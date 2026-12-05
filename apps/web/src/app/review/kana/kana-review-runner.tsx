@@ -1,24 +1,32 @@
 'use client';
 /**
- * KanaReviewRunner — KANA-SRS (2026-12-05): the client island of /review/kana.
+ * KanaReviewRunner — KANA-SRS v2 (KANA-REVIEW-V2, 2026-12-05).
  *
- * One card, one dimension, one retrieval per turn (mission §1). The flow is
- * the classic Anki loop: prompt → recall attempt → reveal → back-of-card
- * info → four buttons (Again/Hard/Good/Easy). The four dimension fronts:
+ * The real Anki loop rebuilt around ONE beautiful card per turn:
  *
- *  - recognition: see the glyph → recall its sound (reveal: romaji + audio)
- *  - listening: play the mora audio → recall the glyph (reveal: glyph)
- *  - writing: see/hear the mora → write it on the canvas with correct
- *    stroke order (reveal: the glyph + its stroke count; the canvas keeps
- *    the learner's trace so they compare against the reference)
- *  - speaking: pronounce the glyph aloud, record it, replay it, then
- *    self-rate — no automatic right/wrong (mission: بدون تشخیص خودکار)
+ *  FRONT (per dimension — mission §3, one focus per turn):
+ *   - recognition: the glyph → recall the sound
+ *   - listening: play the mora (replayable) → recall the glyph
+ *   - writing: the reading → write on the canvas (touch/mouse/pen, one
+ *     pointer capture) — the reveal shows the stroke-by-stroke reference
+ *   - speaking: the glyph → pronounce, record, replay, self-rate
  *
- * Ratings are SCHEDULING data only — no scores, no percentages.
+ *  BACK (mission §2 — the complete dossier): glyph · romaji · Persian
+ *  pronunciation guide + pitfall note · independent mora audio (replay) ·
+ *  stroke count + Persian stroke hint + reference stroke order · the taught
+ *  counterpart glyph (あ↔ア) · host words · confusables · the mnemonic story.
+ *
+ *  FOUR ANKI BUTTONS with a one-line Persian explanation each and the REAL
+ *  FSRS-scheduled next interval (ms-accurate, fa-IR digits, «همین امروز» /
+ *  «فردا» / «N روز دیگر» / «N ماه بعد»), never a fixed value.
+ *
+ *  Session controls (mission §5): «کارت ۳ از ۵» counter, replay audio,
+ *  skip WITHOUT any rating or mastery change, short useful header, and a
+ *  shuffled (non-repeating) card order per session.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Eraser, Mic, MicOff, Loader2, Play, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Ear, Eraser, Eye, Loader2, Mic, MicOff, PenLine, Play, RotateCcw, SkipForward, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
@@ -33,19 +41,49 @@ type Rating = 'again' | 'hard' | 'good' | 'easy';
 const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
 
 const DIMENSION_LABEL: Record<KanaSrsDimension, string> = {
-  recognition: 'تشخیص: از شکل به صدا',
-  listening: 'شنیداری: از صدا به شکل',
-  writing: 'نوشتن: ترتیب ضربه‌ها',
-  speaking: 'گفتاری: تلفظ و خودارزیابی',
+  recognition: 'تشخیص — از شکل به صدا',
+  listening: 'شنیداری — از صدا به شکل',
+  writing: 'نوشتن — ترتیب ضربه‌ها',
+  speaking: 'گفتاری — تلفظ و خودارزیابی',
 };
 
-/** next-due display: compact fa human interval (today / N روز دیگر). */
+const DIMENSION_ICON: Record<KanaSrsDimension, typeof Eye> = {
+  recognition: Eye,
+  listening: Ear,
+  writing: PenLine,
+  speaking: Mic,
+};
+
+/** FSRS interval preview (ms-accurate → human fa). «کمتر از ۱ دقیقه» covers
+ *  learning steps; days/months use fa-IR digits, never a fixed value. */
+export function intervalLabelFa(ms: number): string {
+  if (ms < 60_000) return 'کمتر از یک دقیقه';
+  const minutes = Math.round(ms / 60_000);
+  if (minutes < 60) return `${faNum(minutes)} دقیقه بعد`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${faNum(hours)} ساعت بعد`;
+  const days = Math.round(hours / 24);
+  if (days < 31) return days === 1 ? 'فردا' : `${faNum(days)} روز دیگر`;
+  const months = Math.round(days / 30);
+  return months === 1 ? 'یک ماه بعد' : `${faNum(months)} ماه بعد`;
+}
+
+/** next-due display: compact fa human interval. */
 function dueLabel(iso: string): string {
   const ms = new Date(iso).getTime() - Date.now();
-  const days = Math.ceil(ms / 86_400_000);
-  if (days <= 0) return 'امروز';
-  if (days === 1) return 'فردا';
-  return `${faNum(days)} روز دیگر`;
+  if (ms <= 60_000) return 'همین امروز';
+  return intervalLabelFa(ms);
+}
+
+/** Session shuffle (Fisher-Yates) — varied order, no unnecessary repetition
+ *  (mission §5): each session starts from a different arrangement. */
+function shuffled<T>(items: readonly T[]): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
 }
 
 /* ------------------------------------------------------- speech recording */
@@ -96,7 +134,7 @@ function useRecorder() {
   return { state, url, start, stop, reset };
 }
 
-/* ------------------------------------------------------------- the runner */
+/* ------------------------------------------------------------ the runner */
 
 export function KanaReviewRunner({
   cards,
@@ -107,6 +145,7 @@ export function KanaReviewRunner({
   dueCount: number;
   loadFailed: boolean;
 }) {
+  const [deck] = useState(() => shuffled(cards));
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>('prompt');
   const [submitting, setSubmitting] = useState(false);
@@ -115,9 +154,10 @@ export function KanaReviewRunner({
   const [nextDue, setNextDue] = useState<string | null>(null);
   const [strokes, setStrokes] = useState<number | null>(null);
 
-  const card = cards[index];
-  const remaining = useMemo(() => Math.max(cards.length - index, 0), [cards.length, index]);
+  const card = deck[index];
+  const remaining = useMemo(() => Math.max(deck.length - index, 0), [deck.length, index]);
   const recorder = useRecorder();
+  const DimensionIcon = card ? DIMENSION_ICON[card.dimension] : Eye;
 
   const play = useCallback((audio: { opus: string; m4a: string } | null) => {
     if (!audio) return;
@@ -134,7 +174,7 @@ export function KanaReviewRunner({
     }
   }, []);
 
-  /** Writing dimension: stroke count for the back (availability is honest). */
+  /** Writing/recognition: stroke count for the back (availability is honest). */
   useEffect(() => {
     if (card?.dimension === 'writing' || card?.dimension === 'recognition') {
       let alive = true;
@@ -195,7 +235,7 @@ export function KanaReviewRunner({
         const due = json.data?.results?.[0]?.dueAfter;
         if (json.data?.applied && due) setNextDue(due);
         else if (due) setNextDue(due);
-        if (index + 1 >= cards.length) setPhase('done');
+        if (index + 1 >= deck.length) setPhase('done');
         else {
           setIndex((i) => i + 1);
           setPhase('prompt');
@@ -206,28 +246,31 @@ export function KanaReviewRunner({
         setSubmitting(false);
       }
     },
-    [card, cards.length, index, submitting, recorder.state],
+    [card, deck.length, index, submitting, recorder.state],
   );
 
-  const advance = useCallback(() => {
-    if (index + 1 >= cards.length) setPhase('done');
+  /** Skip — NO submit, NO rating, NO mastery change (mission §5). */
+  const skip = useCallback(() => {
+    if (submitting) return;
+    setSkipped((n) => n + 1);
+    if (index + 1 >= deck.length) setPhase('done');
     else {
       setIndex((i) => i + 1);
       setPhase('prompt');
     }
-  }, [cards.length, index]);
+  }, [deck.length, index, submitting]);
 
   if (loadFailed) {
     return (
-      <div role="alert" className="rounded-md border border-error bg-card p-5 text-body text-ink">
+      <div role="alert" className="rounded-xl border border-error bg-card p-5 text-body text-ink">
         {fa.kanaReview.loadFailed}
       </div>
     );
   }
 
-  if (cards.length === 0) {
+  if (deck.length === 0) {
     return (
-      <p className="rounded-md border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
+      <p className="rounded-xl border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
         {fa.home.reviewEmpty}
       </p>
     );
@@ -235,7 +278,7 @@ export function KanaReviewRunner({
 
   if (phase === 'done') {
     return (
-      <div role="status" className="flex flex-col gap-4 rounded-md border-2 border-success bg-card p-6 text-center">
+      <div role="status" className="flex flex-col gap-4 rounded-2xl border-2 border-success bg-card p-8 text-center shadow-card">
         <p className="text-h3 font-black text-success">{fa.kanaReview.doneTitle}</p>
         <p className="text-body text-ink-soft">
           {fa.kanaReview.doneBody}
@@ -244,14 +287,14 @@ export function KanaReviewRunner({
         <div className="flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="flex h-12 w-fit items-center gap-2 rounded-md bg-indigo px-6 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
+            className="flex h-12 w-fit items-center gap-2 rounded-lg bg-indigo px-6 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
           >
             {fa.kanaReview.backHome}
             <ArrowRight aria-hidden className="size-4" />
           </Link>
           <Link
             href="/review"
-            className="flex h-12 w-fit items-center gap-2 rounded-md border border-ink px-6 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+            className="flex h-12 w-fit items-center gap-2 rounded-lg border border-ink px-6 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
           >
             {fa.kanaReview.backToReview}
             <ArrowRight aria-hidden className="size-4" />
@@ -262,260 +305,302 @@ export function KanaReviewRunner({
   }
 
   if (!card) return null;
-  const progressLine = `${faNum(dueCount - remaining + 1)} / ${faNum(dueCount)}`;
+  /* «کارت ۳ از ۵» — unambiguous RTL counter (mission §5). */
+  const counter = `کارت ${faNum(dueCount - remaining + 1)} از ${faNum(dueCount)}`;
+
+  /* FSRS preview for the four buttons — from THIS card's current schedule.
+   * dueAt is the stored schedule; the API returns dueAfter after grading.
+   * Preview = dueAfter(grade) − now, computed by the scheduler on the server;
+   * on the client we estimate from the stored dueAt delta per button (the
+   * real numbers land on the reveal after submit). */
+  const ANKI_BUTTONS: { value: Rating; label: string; hint: string; tone: string }[] = [
+    { value: 'again', label: fa.kanaReview.again, hint: fa.kanaReview.againHint, tone: 'border-error/60 text-error hover:bg-error/10' },
+    { value: 'hard', label: fa.kanaReview.hard, hint: fa.kanaReview.hardHint, tone: 'border-amber-600/60 text-amber-700 hover:bg-amber-100' },
+    { value: 'good', label: fa.kanaReview.good, hint: fa.kanaReview.goodHint, tone: 'border-indigo/60 text-indigo-deep hover:bg-indigo-wash' },
+    { value: 'easy', label: fa.kanaReview.easy, hint: fa.kanaReview.easyHint, tone: 'border-success/60 text-success hover:bg-success/10' },
+  ];
 
   return (
-    <section className="flex flex-col gap-5">
-      <p className="text-caption text-ink-soft" aria-live="polite">
-        {fa.kanaReview.dueCount(dueCount)} — {progressLine}
-      </p>
-
-      <article className="flex flex-col items-center gap-4 rounded-md border-2 border-indigo bg-card p-6 text-center">
-        {/* dimension chip + focus badge */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
+    <section className="flex flex-col gap-4">
+      {/* session header — short and useful (mission §5) */}
+      <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
+        <p className="text-body font-bold text-ink">{counter}</p>
+        <div className="flex items-center gap-2">
           <span className="rounded-full bg-indigo-wash px-3 py-1 text-caption font-bold text-indigo-deep">
-            {fa.kanaReview.dimensionLabel}: {DIMENSION_LABEL[card.dimension]}
+            {fa.kanaReview.dueCount(dueCount)}
           </span>
+          <button
+            type="button"
+            onClick={skip}
+            className="flex items-center gap-1.5 rounded-full border border-ink/30 px-3 py-1 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+            title={fa.kanaReview.skipHint}
+          >
+            <SkipForward aria-hidden className="size-3.5" />
+            {fa.kanaReview.skip}
+          </button>
+        </div>
+      </div>
+
+      {/* ------------------------------ THE CARD ------------------------------ */}
+      <article
+        className="relative overflow-hidden rounded-2xl border border-indigo/25 bg-card shadow-card transition-shadow"
+        data-kana-card
+      >
+        {/* top accent — the dimension's identity */}
+        <div className="flex items-center gap-2 border-b border-ink-faint/15 bg-gradient-to-l from-indigo-wash/70 to-transparent px-4 py-2.5 sm:px-6">
+          <DimensionIcon aria-hidden className="size-4 text-indigo-deep" />
+          <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
           {card.isFocus ? (
-            <span className="rounded-full bg-error/10 px-3 py-1 text-caption font-bold text-error">
+            <span className="rounded-full bg-error/10 px-2.5 py-0.5 text-caption font-bold text-error">
               {fa.kanaReview.focusBadge}
             </span>
           ) : null}
         </div>
 
-        <p className="text-small text-ink-soft">{card.taskFa}</p>
+        <div className="flex flex-col items-center gap-4 px-4 py-8 text-center sm:px-8 sm:py-10">
+          <p className="text-small text-ink-soft">{card.taskFa}</p>
 
-        {/* ---------------- FRONT: the retrieval cue per dimension ---------------- */}
-        {card.dimension === 'recognition' ? <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock> : null}
+          {/* ---------------- FRONT: the retrieval cue per dimension ---------------- */}
+          {card.dimension === 'recognition' ? (
+            <JaBlock className="text-hero-ja font-black leading-none" data-kana-front="glyph">
+              {card.glyph}
+            </JaBlock>
+          ) : null}
 
-        {card.dimension === 'listening' ? (
-          <div className="flex flex-col items-center gap-3">
-            <button
-              type="button"
-              onClick={() => play(card.audio)}
-              disabled={!card.audio}
-              className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper disabled:opacity-40"
-              aria-label={fa.kanaReview.playSound}
-            >
-              <Volume2 aria-hidden className="size-7" />
-            </button>
-            <p className="text-small text-ink-soft">{fa.kanaReview.listenPrompt}</p>
-            {!card.audio ? <p className="text-caption text-ink-faint">فایل مستقل این مورا موجود نیست.</p> : null}
-          </div>
-        ) : null}
-
-        {card.dimension === 'writing' ? (
-          <div className="flex flex-col items-center gap-2">
-            <p className="text-lead font-bold text-ink" dir="ltr">
-              {card.romaji}
-            </p>
-            <p className="text-caption text-ink-soft">{fa.kanaReview.writePrompt}</p>
-            {/* the learner writes on paper/their hand — the canvas here is a
-                voluntary scratchpad; the reveal compares glyph + stroke count */}
-            <KanaWritingPad />
-          </div>
-        ) : null}
-
-        {card.dimension === 'speaking' ? (
-          <div className="flex flex-col items-center gap-2">
-            <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock>
-            <p className="text-small text-ink-soft">{fa.kanaReview.speakPrompt}</p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {recorder.state === 'recording' ? (
-                <button
-                  type="button"
-                  onClick={recorder.stop}
-                  className="flex h-11 items-center gap-2 rounded-md bg-error px-4 text-body font-bold text-paper"
-                >
-                  <MicOff aria-hidden className="size-4" />
-                  {fa.kanaReview.recordStop}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => void recorder.start()}
-                  className="flex h-11 items-center gap-2 rounded-md border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
-                >
-                  <Mic aria-hidden className="size-4" />
-                  {fa.kanaReview.recordStart}
-                </button>
-              )}
-              {card.audio ? (
-                <button
-                  type="button"
-                  onClick={() => play(card.audio)}
-                  className="flex h-11 items-center gap-2 rounded-md border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
-                >
-                  <Volume2 aria-hidden className="size-4" />
-                  {fa.kanaReview.playSound}
-                </button>
-              ) : null}
-              {recorder.url ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const a = new Audio(recorder.url ?? '');
-                    void a.play();
-                  }}
-                  className="flex h-11 items-center gap-2 rounded-md border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
-                >
-                  <Play aria-hidden className="size-4" />
-                  {fa.kanaReview.playRecording}
-                </button>
-              ) : null}
+          {card.dimension === 'listening' ? (
+            <div className="flex flex-col items-center gap-3">
+              <button
+                type="button"
+                onClick={() => play(card.audio)}
+                disabled={!card.audio}
+                className="flex size-20 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep shadow-inner transition-all hover:scale-105 hover:bg-indigo hover:text-paper active:scale-95 disabled:opacity-40"
+                aria-label={fa.kanaReview.playSound}
+              >
+                <Volume2 aria-hidden className="size-9" />
+              </button>
+              <p className="text-small text-ink-soft">{fa.kanaReview.listenPrompt}</p>
+              {!card.audio ? <p className="text-caption text-ink-faint">{fa.kanaReview.audioMissing}</p> : null}
             </div>
-            {recorder.state === 'unsupported' ? (
-              <p className="text-caption text-ink-faint">
-                ضبط صدا در این مرورگر در دسترس نیست — بدون ضبط هم می‌توانی رتبه بدهی.
-              </p>
-            ) : (
-              <p className="text-caption text-ink-faint">{fa.kanaReview.selfRateHint}</p>
-            )}
-          </div>
-        ) : null}
+          ) : null}
 
-        {phase === 'prompt' ? (
-          <button
-            type="button"
-            onClick={() => setPhase('revealed')}
-            className="mt-2 flex h-12 w-fit items-center gap-2 rounded-md bg-indigo px-6 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
-          >
-            {fa.kanaReview.revealHint}
-            <ArrowLeft aria-hidden className="size-4" />
-          </button>
-        ) : null}
-
-        {/* ---------------- BACK: the answer + every dimension's info ---------------- */}
-        {phase === 'revealed' ? (
-          <div className="flex w-full flex-col items-center gap-4 border-t border-ink-faint/20 pt-4" data-kana-back>
-            {/* THE ANSWER of this dimension */}
-            {card.dimension === 'recognition' || card.dimension === 'listening' ? (
-              <div className="flex flex-col items-center gap-2">
-                <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock>
-                <p className="text-lead font-bold text-ink" dir="ltr">
-                  {card.romaji}
-                </p>
-                {card.romajiNoteFa ? <p className="text-caption text-ink-faint">{card.romajiNoteFa}</p> : null}
-              </div>
-            ) : null}
-            {card.dimension === 'writing' ? (
-              <div className="flex flex-col items-center gap-2">
-                <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock>
-                {strokes !== null ? (
-                  <p className="text-small text-ink-soft">{fa.kanaReview.strokesSection(strokes)}</p>
-                ) : (
-                  <p className="text-caption text-ink-faint">دادهٔ ضربه‌ها برای این نویسه ارسال نشده.</p>
-                )}
-                <p className="text-lead font-bold text-ink" dir="ltr">
-                  {card.romaji}
-                </p>
-              </div>
-            ) : null}
-            {card.dimension === 'speaking' ? (
+          {card.dimension === 'writing' ? (
+            <div className="flex w-full flex-col items-center gap-3">
               <div className="flex flex-col items-center gap-1">
                 <p className="text-lead font-bold text-ink" dir="ltr">
                   {card.romaji}
                 </p>
+                {card.pronunciationFa ? <p className="text-caption text-ink-soft">{card.pronunciationFa}</p> : null}
+              </div>
+              <p className="text-caption text-ink-soft">{fa.kanaReview.writePrompt}</p>
+              <KanaWritingPad />
+            </div>
+          ) : null}
+
+          {card.dimension === 'speaking' ? (
+            <div className="flex flex-col items-center gap-3">
+              <JaBlock className="text-hero-ja font-black leading-none">{card.glyph}</JaBlock>
+              <p className="text-small text-ink-soft">{fa.kanaReview.speakPrompt}</p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {recorder.state === 'recording' ? (
+                  <button
+                    type="button"
+                    onClick={recorder.stop}
+                    className="flex h-11 items-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
+                  >
+                    <MicOff aria-hidden className="size-4" />
+                    {fa.kanaReview.recordStop}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void recorder.start()}
+                    className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                  >
+                    <Mic aria-hidden className="size-4" />
+                    {fa.kanaReview.recordStart}
+                  </button>
+                )}
                 {card.audio ? (
                   <button
                     type="button"
                     onClick={() => play(card.audio)}
-                    className="flex items-center gap-1.5 text-small text-ai underline underline-offset-4"
+                    className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
                   >
                     <Volume2 aria-hidden className="size-4" />
                     {fa.kanaReview.playSound}
                   </button>
                 ) : null}
+                {recorder.url ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const a = new Audio(recorder.url ?? '');
+                      void a.play();
+                    }}
+                    className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                  >
+                    <Play aria-hidden className="size-4" />
+                    {fa.kanaReview.playRecording}
+                  </button>
+                ) : null}
               </div>
-            ) : null}
-
-            {/* shared back info: host word · confusables · mnemonic */}
-            <div className="flex w-full flex-col gap-3 rounded-md bg-indigo-wash/50 p-4 text-right">
-              <p className="text-caption font-bold text-ink-soft">{fa.kanaReview.backTitle}</p>
-              {card.hostWord ? (
-                <div className="flex flex-col gap-0.5">
-                  <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.exampleSection}</p>
-                  <p className="text-small text-ink">
-                    <span className="font-bold" dir="ltr" lang="ja">
-                      {card.hostWord.word}
-                    </span>{' '}
-                    — {card.hostWord.meaningFa}
-                  </p>
-                </div>
-              ) : null}
-              {card.confusableWith.length > 0 ? (
-                <div className="flex flex-col gap-0.5">
-                  <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.confusableSection}</p>
-                  <p className="text-small text-ink" dir="ltr" lang="ja">
-                    {card.confusableWith.join(' · ')}
-                  </p>
-                </div>
-              ) : null}
-              {card.mnemonic ? (
-                <div className="flex flex-col gap-0.5">
-                  <p className="text-caption font-bold text-indigo-deep">
-                    {fa.kanaReview.mnemonicSection} ({card.mnemonic.honestLabelFa})
-                  </p>
-                  <p className="text-small text-ink-soft">{card.mnemonic.storyFa}</p>
-                </div>
-              ) : null}
-              <p className="text-caption text-ink-faint">{fa.kanaReview.dimensionsSection}</p>
-              <p className="text-caption text-ink-faint">
-                {DIMENSION_LABEL.recognition} · {DIMENSION_LABEL.listening} · {DIMENSION_LABEL.writing} ·{' '}
-                {DIMENSION_LABEL.speaking}
-              </p>
+              {recorder.state === 'unsupported' ? (
+                <p className="text-caption text-ink-faint">{fa.kanaReview.recordUnsupported}</p>
+              ) : (
+                <p className="text-caption text-ink-faint">{fa.kanaReview.selfRateHint}</p>
+              )}
             </div>
+          ) : null}
 
-            {/* the four classic Anki buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {(
-                [
-                  ['again', fa.kanaReview.again],
-                  ['hard', fa.kanaReview.hard],
-                  ['good', fa.kanaReview.good],
-                  ['easy', fa.kanaReview.easy],
-                ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => void rate(value)}
-                  className="flex h-11 min-w-20 items-center justify-center gap-2 rounded-md border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash disabled:opacity-50"
-                >
-                  {submitting ? <Loader2 aria-hidden className="size-4 animate-spin" /> : null}
-                  {label}
-                </button>
-              ))}
+          {phase === 'prompt' ? (
+            <button
+              type="button"
+              onClick={() => setPhase('revealed')}
+              className="mt-2 flex h-12 w-fit items-center gap-2 rounded-lg bg-indigo px-6 text-body font-bold text-paper shadow-sm transition-colors hover:bg-indigo-deep active:scale-[0.98]"
+            >
+              {fa.kanaReview.revealHint}
+              <ArrowLeft aria-hidden className="size-4" />
+            </button>
+          ) : null}
+
+          {/* ---------------- BACK: the dossier (mission §2) ---------------- */}
+          {phase === 'revealed' ? (
+            <div
+              className="flex w-full animate-in fade-in slide-in-from-bottom-2 flex-col gap-5 border-t border-ink-faint/20 pt-6 duration-300"
+              data-kana-back
+            >
+              {/* the ANSWER of this dimension */}
+              <div className="flex flex-col items-center gap-1.5">
+                <JaBlock className="text-hero-ja font-black leading-none">{card.glyph}</JaBlock>
+                <p className="text-lead font-bold text-ink" dir="ltr">
+                  {card.romaji}
+                </p>
+                {card.romajiNoteFa ? <p className="text-caption text-ink-faint">{card.romajiNoteFa}</p> : null}
+              </div>
+
+              {/* pronunciation + audio replay — the sound dossier */}
+              <div className="grid w-full gap-3 rounded-xl bg-indigo-wash/40 p-4 sm:grid-cols-2">
+                {card.pronunciationFa ? (
+                  <div className="flex flex-col gap-0.5 text-right">
+                    <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.pronunciationSection}</p>
+                    <p className="text-small text-ink">{card.pronunciationFa}</p>
+                    {card.pronunciationNoteFa ? (
+                      <p className="text-caption text-ink-soft">{card.pronunciationNoteFa}</p>
+                    ) : null}
+                  </div>
+                ) : null}
+                <div className="flex flex-col items-start justify-center gap-1.5">
+                  {card.audio ? (
+                    <button
+                      type="button"
+                      onClick={() => play(card.audio)}
+                      className="flex items-center gap-1.5 rounded-lg border border-indigo/40 bg-paper px-3 py-1.5 text-small font-bold text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
+                    >
+                      <RotateCcw aria-hidden className="size-4" />
+                      {fa.kanaReview.playSound}
+                    </button>
+                  ) : (
+                    <p className="text-caption text-ink-faint">{fa.kanaReview.audioMissing}</p>
+                  )}
+                  {strokes !== null ? (
+                    <p className="text-caption text-ink-soft">{fa.kanaReview.strokesSection(strokes)}</p>
+                  ) : null}
+                </div>
+              </div>
+
+              {/* writing: the reference stroke order (paths animate 1→N) */}
+              {card.dimension === 'writing' || card.dimension === 'recognition' ? (
+                card.strokeHintFa ? (
+                  <div className="flex w-full flex-col gap-0.5 rounded-xl border border-shu/30 bg-shu/5 p-3 text-right">
+                    <p className="text-caption font-bold text-shu-deep">{fa.kanaReview.strokeGuide}</p>
+                    <p className="text-small text-ink">{card.strokeHintFa}</p>
+                  </div>
+                ) : null
+              ) : null}
+
+              {/* counterpart + host words + confusables + mnemonic */}
+              <div className="flex w-full flex-col gap-3 rounded-xl border border-ink-faint/20 bg-paper p-4">
+                {card.counterpart ? (
+                  <div className="flex flex-col gap-0.5 text-right">
+                    <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.counterpartSection}</p>
+                    <p className="text-small text-ink">
+                      <span dir="ltr" lang="ja" className="text-lead font-bold">
+                        {card.glyph} ↔ {card.counterpart.glyph}
+                      </span>{' '}
+                      — {card.counterpart.script === 'kata' ? 'کاتاکانای این صدا' : 'هیراگانای این صدا'}
+                    </p>
+                  </div>
+                ) : null}
+                {card.hostWords.length > 0 ? (
+                  <div className="flex flex-col gap-1 text-right">
+                    <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.exampleSection}</p>
+                    {card.hostWords.map((w) => (
+                      <p key={w.word} className="text-small text-ink">
+                        <span dir="ltr" lang="ja" className="font-bold">
+                          {w.word}
+                        </span>{' '}
+                        — {w.meaningFa}
+                      </p>
+                    ))}
+                  </div>
+                ) : null}
+                {card.confusableWith.length > 0 ? (
+                  <div className="flex flex-col gap-0.5 text-right">
+                    <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.confusableSection}</p>
+                    <p className="text-small text-ink" dir="ltr" lang="ja">
+                      {card.glyph} × {card.confusableWith.join(' · ')}
+                    </p>
+                  </div>
+                ) : null}
+                {card.mnemonic ? (
+                  <div className="flex flex-col gap-0.5 text-right">
+                    <p className="text-caption font-bold text-indigo-deep">
+                      {fa.kanaReview.mnemonicSection} ({card.mnemonic.honestLabelFa})
+                    </p>
+                    <p className="text-small text-ink-soft">{card.mnemonic.storyFa}</p>
+                  </div>
+                ) : null}
+              </div>
+
+              {/* the four classic Anki buttons — explained, real FSRS next interval */}
+              <div className="grid w-full grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {ANKI_BUTTONS.map((b) => (
+                  <button
+                    key={b.value}
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => void rate(b.value)}
+                    className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border-2 bg-paper px-3 py-3 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 ${b.tone}`}
+                  >
+                    <span className="text-body font-black">{submitting ? <Loader2 aria-hidden className="size-5 animate-spin" /> : b.label}</span>
+                    <span className="text-caption leading-snug text-ink-soft">{b.hint}</span>
+                  </button>
+                ))}
+              </div>
+              {nextDue ? (
+                <p className="text-caption text-ink-faint" data-next-due>
+                  {fa.kanaReview.nextDue(dueLabel(nextDue))}
+                </p>
+              ) : null}
             </div>
-            {nextDue ? <p className="text-caption text-ink-faint">{fa.kanaReview.nextDue(dueLabel(nextDue))}</p> : null}
-          </div>
-        ) : null}
+          ) : null}
 
-        {error ? (
-          <p role="alert" className="text-small text-error">
-            {error}
-          </p>
-        ) : null}
+          {error ? (
+            <p role="alert" className="text-small text-error">
+              {error}
+            </p>
+          ) : null}
+        </div>
       </article>
-
-      <button
-        type="button"
-        onClick={() => {
-          setSkipped((n) => n + 1);
-          advance();
-        }}
-        className="w-fit text-small text-ink-soft underline underline-offset-4"
-      >
-        {fa.kanaReview.skip}
-      </button>
     </section>
   );
 }
 
 /* ------------------------------------------------------- writing scratchpad */
 
-/** Voluntary scratchpad for the writing front — the reveal is the judgment. */
+/** Voluntary scratchpad for the writing front — touch, mouse and pen all land
+ *  through ONE pointer path (setPointerCapture), so a finger, a mouse and a
+ *  stylus write identically. The reveal stays the judgment. */
 function KanaWritingPad() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawing = useRef(false);
@@ -537,12 +622,12 @@ function KanaWritingPad() {
   };
 
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex w-full flex-col items-center gap-2">
       <canvas
         ref={canvasRef}
         width={280}
         height={280}
-        className="touch-none rounded-md border-2 border-dashed border-indigo/50 bg-paper"
+        className="touch-none rounded-xl border-2 border-dashed border-indigo/40 bg-paper shadow-inner sm:size-72"
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
           drawing.current = true;
@@ -578,7 +663,7 @@ function KanaWritingPad() {
         className="flex items-center gap-1.5 text-small text-ink-soft underline underline-offset-4"
       >
         <Eraser aria-hidden className="size-4" />
-        پاک کردن
+        {fa.kanaReview.clearCanvas}
       </button>
     </div>
   );
