@@ -22,6 +22,7 @@ import { KANA_ITEMS, KANA_ITEMS_BY_ID } from '@/modules/curriculum/content/kana-
 import { KANA_TEACHING_BY_ID } from '@/modules/curriculum/content/kana-teaching';
 import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 import { KANA_SRS_DIMENSION_TASK_FA, type KanaSrsDimension } from './scheduler';
+import { createEmptyCard, fsrs, FSRS_PARAMETERS, Rating, type Card } from '@/modules/fsrs';
 
 /** Persian reading of a host word for display (JaBlock renders the word). */
 export interface KanaHostWord {
@@ -66,6 +67,8 @@ export interface KanaSrsReviewCard {
   taskFa: string;
   isFocus: boolean;
   dueAt: string;
+  /** Real per-button FSRS intervals in ms (server-computed) — absent → no sub-labels. */
+  previewIntervalsMs?: Record<'again' | 'hard' | 'good' | 'easy', number>;
 }
 
 /** Host-word candidates for the back: the item's own host word plus any other
@@ -95,17 +98,87 @@ function counterpartOf(kanaId: string): KanaCounterpart | null {
   return { glyph: other.glyph, kanaId: other.kanaId, script: other.script };
 }
 
+/** Per-button FSRS preview intervals (ms) — the runner's button sub-labels.
+ *
+ * KANA-REVIEW-V3 (owner field report 2026-12-05): the four Anki buttons each
+ * show their REAL next interval, taken from the SAME engine the submit path
+ * uses (`applyKanaSrsReview`'s `fsrs(FSRS_PARAMETERS).next()`), so what the
+ * button promises is exactly what the API lands when pressed. Precomputed
+ * SERVER-side — the client never re-derives scheduler math.
+ */
+export function previewKanaSrsIntervals(
+  schedule:
+    | {
+        state: number;
+        stability: number;
+        difficulty: number;
+        due: Date;
+        last_review?: Date | null;
+        reps: number;
+        lapses: number;
+      }
+    | undefined,
+  now: Date = new Date(),
+): Record<'again' | 'hard' | 'good' | 'easy', number> | null {
+  if (!schedule) return null;
+  try {
+    const engineInstance = fsrs(FSRS_PARAMETERS);
+    // ts-fsrs v6 Card carries extra bookkeeping (scheduled_days/learning_steps)
+    // absent from our stored rows — rebuild the full card from the engine's
+    // own creator so the preview math is identical to the submit path.
+    const base = createEmptyCard(new Date(schedule.due));
+    const card: Card = {
+      ...base,
+      due: new Date(schedule.due),
+      stability: schedule.stability,
+      difficulty: schedule.difficulty,
+      ...(schedule.state === 1 || schedule.state === 2 || schedule.state === 3
+        ? { state: schedule.state as 1 | 2 | 3 }
+        : {}),
+      ...(schedule.last_review ? { last_review: new Date(schedule.last_review) } : {}),
+      reps: schedule.reps,
+      lapses: schedule.lapses,
+    };
+    const toMs = (grade: 1 | 2 | 3 | 4) => {
+      const { card: next } = engineInstance.next(card, now, grade);
+      return Math.max(0, next.due.getTime() - now.getTime());
+    };
+    return {
+      again: toMs(Rating.Again),
+      hard: toMs(Rating.Hard),
+      good: toMs(Rating.Good),
+      easy: toMs(Rating.Easy),
+    };
+  } catch {
+    return null; // honest-absent — the buttons then show no interval line
+  }
+}
+
 /** Resolve a queue entry — returns null when the kana is not in the registry (honest). */
-export function resolveKanaSrsCard(entry: {
-  kanaId: string;
-  dimension: KanaSrsDimension;
-  isFocus: boolean;
-  dueAt: string;
-}): KanaSrsReviewCard | null {
+export function resolveKanaSrsCard(
+  entry: {
+    kanaId: string;
+    dimension: KanaSrsDimension;
+    isFocus: boolean;
+    dueAt: string;
+    /** The dimension's live FSRS Card (from the queue row) — powers the button previews. */
+    schedule?: {
+      state: number;
+      stability: number;
+      difficulty: number;
+      due: Date;
+      last_review?: Date | null;
+      reps: number;
+      lapses: number;
+    };
+  },
+  now: Date = new Date(),
+): KanaSrsReviewCard | null {
   const item = KANA_ITEMS_BY_ID[entry.kanaId];
   if (!item) return null;
   const teaching = KANA_TEACHING_BY_ID[entry.kanaId];
   const counterpart = counterpartOf(entry.kanaId);
+  const preview = previewKanaSrsIntervals(entry.schedule, now);
   return {
     kanaId: entry.kanaId,
     dimension: entry.dimension,
@@ -129,6 +202,7 @@ export function resolveKanaSrsCard(entry: {
           },
         }
       : {}),
+    ...(preview ? { previewIntervalsMs: preview } : {}),
     strokes: null, // client-side from writing-data index (async fetch — the client island fills it)
     taskFa: KANA_SRS_DIMENSION_TASK_FA[entry.dimension],
     isFocus: entry.isFocus,

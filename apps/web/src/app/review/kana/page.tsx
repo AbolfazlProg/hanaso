@@ -2,7 +2,7 @@ import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
 import { getKanaSrsStore } from '@/lib/poc/stores';
-import { resolveKanaSrsCard } from '@/modules/kana-srs/resolve';
+import { resolveKanaSrsCard, type KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
@@ -41,6 +41,7 @@ export default async function KanaReviewPage() {
     dimension: 'recognition' | 'listening' | 'writing' | 'speaking';
     dueAt: string;
     isFocus: boolean;
+    schedule?: Parameters<typeof resolveKanaSrsCard>[0]['schedule'];
   }[] = [];
   let dueCount = 0;
   let loadFailed = false;
@@ -53,13 +54,21 @@ export default async function KanaReviewPage() {
       store.listDueQueue(learnerId, now, 50),
       store.countDue(learnerId, now),
     ]);
-    queue = entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension, dueAt: e.dueAt, isFocus: e.isFocus }));
+    queue = entries.map((e) => ({
+      kanaId: e.kanaId,
+      dimension: e.dimension,
+      dueAt: e.dueAt,
+      isFocus: e.isFocus,
+      // KANA-REVIEW-V3: carry the dimension's FSRS Card so resolve() can
+      // precompute the REAL per-button intervals server-side.
+      ...(e.schedule ? { schedule: e.schedule } : {}),
+    }));
     dueCount = count;
   } catch {
     loadFailed = true;
   }
 
-  const cards = queue.map((q) => resolveKanaSrsCard(q)).filter((c): c is NonNullable<typeof c> => c !== null);
+  const cards = queue.map((q) => resolveKanaSrsCard(q)).filter((c): c is KanaSrsReviewCard => c !== null);
   const accountDoor = await resolveAccountDoor();
 
   return (

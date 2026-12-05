@@ -193,6 +193,9 @@ export const fa = {
     confusableSection: 'نویسه‌های شبیه',
     mnemonicSection: 'داستانِ یادسپار',
     strokesSection: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} ضربه`,
+    /* KANA-REVIEW-V3 — back sections + keyboard hint */
+    strokesTitle: 'ترتیب نوشتن',
+    keyboardHint: 'کلید فاصله = نمایش پاسخ · ۱ تا ۴ = ارزیابی',
     nextDue: (d: string) => `مرور بعدیِ همین جنبه: ${d}`,
   },
   uiKit: {
