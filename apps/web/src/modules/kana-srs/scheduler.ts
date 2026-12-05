@@ -182,6 +182,20 @@ export interface KanaSrsQueueEntry {
   /** Focus cards surface first within their due instant (weakness lock-in). */
   isFocus: boolean;
   state: number; // 0=New 1=Learning 2=Review 3=Relearning
+  /**
+   * The dimension's live FSRS Card fields (KANA-REVIEW-V3) — powers the
+   * per-button interval previews resolved server-side. Absent only when a
+   * caller built the entry without one (resolvers degrade honestly).
+   */
+  schedule?: {
+    state: number;
+    stability: number;
+    difficulty: number;
+    due: Date;
+    last_review?: Date | null;
+    reps: number;
+    lapses: number;
+  };
 }
 
 /**
@@ -202,6 +216,15 @@ export function buildKanaSrsQueue(cards: readonly KanaSrsCard[], now: Date, limi
         dueAt: schedule.due.toISOString(),
         isFocus: card.focusDimension === dim,
         state: Number(schedule.state),
+        schedule: {
+          state: Number(schedule.state),
+          stability: schedule.stability,
+          difficulty: schedule.difficulty,
+          due: schedule.due,
+          ...(schedule.last_review ? { last_review: schedule.last_review } : {}),
+          reps: schedule.reps,
+          lapses: schedule.lapses,
+        },
         dueMs,
       });
     }
