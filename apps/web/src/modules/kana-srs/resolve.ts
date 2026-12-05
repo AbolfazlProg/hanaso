@@ -107,7 +107,17 @@ function counterpartOf(kanaId: string): KanaCounterpart | null {
  * SERVER-side — the client never re-derives scheduler math.
  */
 export function previewKanaSrsIntervals(
-  schedule: { state: number; stability: number; difficulty: number; due: Date; last_review?: Date | null; reps: number; lapses: number } | undefined,
+  schedule:
+    | {
+        state: number;
+        stability: number;
+        difficulty: number;
+        due: Date;
+        last_review?: Date | null;
+        reps: number;
+        lapses: number;
+      }
+    | undefined,
   now: Date = new Date(),
 ): Record<'again' | 'hard' | 'good' | 'easy', number> | null {
   if (!schedule) return null;

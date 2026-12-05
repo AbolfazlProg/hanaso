@@ -68,9 +68,7 @@ export default async function KanaReviewPage() {
     loadFailed = true;
   }
 
-  const cards = queue
-    .map((q) => resolveKanaSrsCard(q))
-    .filter((c): c is KanaSrsReviewCard => c !== null);
+  const cards = queue.map((q) => resolveKanaSrsCard(q)).filter((c): c is KanaSrsReviewCard => c !== null);
   const accountDoor = await resolveAccountDoor();
 
   return (

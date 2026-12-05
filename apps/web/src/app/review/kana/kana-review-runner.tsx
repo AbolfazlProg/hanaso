@@ -644,7 +644,9 @@ export function KanaReviewRunner({
                 <div className="flex flex-col gap-1.5 rounded-xl border border-ink-faint/20 bg-paper p-3">
                   {card.counterpart ? (
                     <p className="text-small text-ink">
-                      <span className="text-caption font-bold text-indigo-deep">{fa.kanaReview.counterpartSection}: </span>
+                      <span className="text-caption font-bold text-indigo-deep">
+                        {fa.kanaReview.counterpartSection}:{' '}
+                      </span>
                       <span dir="ltr" lang="ja" className="text-lead font-bold">
                         {card.glyph} – {card.counterpart.glyph}
                       </span>{' '}

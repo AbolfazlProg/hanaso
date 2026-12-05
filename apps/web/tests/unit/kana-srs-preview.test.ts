@@ -71,7 +71,13 @@ describe('resolveKanaSrsCard — previewIntervalsMs rides the DTO (V3)', () => {
   it('a queue entry WITH schedule carries previewIntervalsMs', () => {
     const card = createKanaSrsCard('hira-a', null, NOW);
     const resolved = resolveKanaSrsCard(
-      { kanaId: 'hira-a', dimension: 'recognition', isFocus: false, dueAt: NOW.toISOString(), schedule: rowSchedule(card, 'recognition') },
+      {
+        kanaId: 'hira-a',
+        dimension: 'recognition',
+        isFocus: false,
+        dueAt: NOW.toISOString(),
+        schedule: rowSchedule(card, 'recognition'),
+      },
       LATER(1),
     );
     expect(resolved).not.toBeNull();
