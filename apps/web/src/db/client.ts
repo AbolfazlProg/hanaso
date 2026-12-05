@@ -38,9 +38,14 @@ function poolOptions(): PoolConfig {
     // Small VPS with PgBouncer in front: few real connections are plenty for the PoC.
     max: Number(process.env.DB_POOL_MAX ?? 8),
     idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 5_000,
+    connectionTimeoutMillis: 10_000,
     // Hard ceiling for every query (readiness included) — fail fast, never hang.
-    query_timeout: 5_000,
+    // PART1-FIX-6 (owner field report 2026-12-05): 5s proved too tight on the
+    // 1-core shared VPS — a checkpoint/backup burst pushed ordinary upserts
+    // past 5s and surfaced as «نمره‌گذاری در دسترس نیست» mid-session. 12s
+    // matches the client's grade timeout (the browser aborts at 12s anyway, so
+    // a slower server never serves a dead connection). Env-tunable for ops.
+    query_timeout: Number(process.env.DB_QUERY_TIMEOUT_MS ?? 12_000),
     application_name: 'hanaso-web',
   };
 }

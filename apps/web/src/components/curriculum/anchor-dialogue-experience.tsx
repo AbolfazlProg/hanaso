@@ -73,6 +73,11 @@ export function AnchorDialogueExperience({ chapterSlug, station, bundle }: Ancho
   const pick = async (optionId: string) => {
     if (picked !== null || !playerBlock) return;
     setPicked(optionId);
+    // PART1-FIX-6 (owner field report 2026-12-05): time-boxed POST — an
+    // unbounded fetch on a stalled connection left the prediction UI frozen
+    // with no feedback (page refresh was the only recovery).
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12_000);
     try {
       const res = await fetch('/api/curriculum/station', {
         method: 'POST',
@@ -84,6 +89,7 @@ export function AnchorDialogueExperience({ chapterSlug, station, bundle }: Ancho
           blockId: playerBlock.id,
           answer: { kind: 'option', optionId },
         }),
+        signal: controller.signal,
       });
       const json = (await res.json()) as { ok: boolean; data?: { outcome: { correct: boolean; feedbackFa: string } } };
       const outcome = json.data?.outcome;
@@ -97,6 +103,8 @@ export function AnchorDialogueExperience({ chapterSlug, station, bundle }: Ancho
     } catch {
       setCorrect(null);
       setRevealFa(fa.curriculum.gradingUnavailable);
+    } finally {
+      clearTimeout(timeout);
     }
   };
 

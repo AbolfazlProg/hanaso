@@ -1,11 +1,12 @@
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
-import { getFsrsReviewStore } from '@/lib/poc/stores';
+import { getFsrsReviewStore, getKanaSrsStore } from '@/lib/poc/stores';
 import { resolveReviewCard } from '@/modules/fsrs/item-registry';
 import { ReviewRunner } from '@/app/review/review-runner';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
+import { redirect } from 'next/navigation';
 
 /**
  * /review — Part-2 ج: the REAL FSRS daily review runner.
@@ -15,6 +16,14 @@ import { fa } from '@/messages/fa';
  * so the honest home-badge branch rendered «the route does not exist yet».
  * This page is that route: the learner's actual due cards, rated through the
  * idempotent submission API.
+ *
+ * KANA-REVIEW-V2 follow-up (owner field report 2026-12-05): every current
+ * review item IS a kana card, and the kana system moved to the per-dimension
+ * KANA-SRS runner at /review/kana. A learner landing HERE would meet the
+ * legacy fsrs surface — the redesigned card was effectively unreachable.
+ * Policy: if the learner has NO non-kana legacy cards, /review forwards to
+ * /review/kana (the old runner stays for genuinely non-kana content later;
+ * the legacy-kn migration runs there so the counts agree).
  *
  * Honesty rules kept intact (UX-AUDIT #134 — the RESOLVER IS THE CONTRACT):
  *  - ratings are SCHEDULING data (again/hard/good/easy → FSRS grades) — never
@@ -41,6 +50,28 @@ export default async function ReviewPage() {
   }
 
   const learnerId = await resolveLearnerId();
+
+  // Forward kana-only learners to the per-dimension runner (see header note).
+  // A store failure must never trap the learner on the legacy surface — the
+  // forward only needs the NON-kana count, so a failed count reads as 0.
+  let nonKanaDue = 0;
+  try {
+    const legacy = await getFsrsReviewStore().listDue(learnerId, new Date(), 200);
+    nonKanaDue = legacy.filter((c) => c.kind !== 'kn' && c.kind !== 'kn-migrated').length;
+  } catch {
+    nonKanaDue = 0;
+  }
+  if (nonKanaDue === 0) {
+    // Best-effort one-time legacy carry so both surfaces agree on the count
+    // (the same idempotent migration /review/kana runs; failures are ignored —
+    // the kana queue endpoint retries it anyway).
+    try {
+      await getKanaSrsStore().migrateLegacyKanaCards(learnerId, new Date());
+    } catch {
+      // ignore — /review/kana retries the idempotent migration
+    }
+    redirect('/review/kana');
+  }
 
   let queue: { itemId: string; kind: string; dueAt: string }[] = [];
   let dueCount = 0;
