@@ -26,7 +26,7 @@ import { Home, LogIn, Map, Repeat2, Settings, UserRound } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveAccount } from '@/lib/auth/server';
-import { getFsrsReviewStore } from '@/lib/poc/stores';
+import { getKanaSrsStore } from '@/lib/poc/stores';
 
 export type NavDestination = 'home' | 'learn' | 'review';
 
@@ -43,14 +43,19 @@ export interface SiteNavProps {
 const DESTINATIONS: { key: NavDestination; href: string; label: string; Icon: typeof Home }[] = [
   { key: 'home', href: '/', label: fa.nav.home, Icon: Home },
   { key: 'learn', href: '/learn', label: fa.nav.journey, Icon: Map },
-  { key: 'review', href: '/review', label: fa.nav.review, Icon: Repeat2 },
+  // KANA-REVIEW-V2 follow-up: the learner-facing «مرور» entry now routes to
+  // /review/kana — the per-dimension KANA-SRS runner. The old /review runner
+  // stays reachable for future non-kana review content; every current review
+  // item IS kana, and sending the learner to the legacy fsrs runner meant the
+  // redesigned surface was effectively unreachable (owner field report).
+  { key: 'review', href: '/review/kana', label: fa.nav.review, Icon: Repeat2 },
 ];
 
 /** Best-effort due count for the review badge (never throws, never fakes). */
 export async function resolveReviewDueCount(): Promise<number | null> {
   try {
     const learnerId = await resolveLearnerId();
-    return await getFsrsReviewStore().countDue(learnerId, new Date());
+    return await getKanaSrsStore().countDue(learnerId, new Date());
   } catch {
     return null; // no identity / store unavailable → badge-less link
   }

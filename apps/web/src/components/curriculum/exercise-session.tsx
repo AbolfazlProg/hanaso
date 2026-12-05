@@ -527,6 +527,14 @@ export function ExerciseSession({
             // backoff before the automatic re-send (1.5s, then 3s)
             await new Promise((resolve) => setTimeout(resolve, attempt === 1 ? 1500 : 3000));
           }
+          // PART1-FIX-6 (owner field report 2026-12-05): the grade POST is
+          // time-boxed. A fetch with NO timeout can hang on a stalled TCP
+          // connection forever — gradingRef stays closed, «بررسی پاسخ» looks
+          // dead, and a page refresh was the only recovery. The abort turns a
+          // hang into the SAME retry path as any transport failure (bounded
+          // waits, honest error, the question stays with the learner).
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 12_000);
           try {
             const res = await fetch('/api/curriculum/station', {
               method: 'POST',
@@ -539,6 +547,7 @@ export function ExerciseSession({
                 attemptNo,
                 answer: payload,
               }),
+              signal: controller.signal,
             });
             if (!res.ok) {
               // 5xx/503 = transient (retryable per the server contract); any
@@ -552,9 +561,11 @@ export function ExerciseSession({
             if (!outcome) throw new Error('grade failed');
             break;
           } catch {
-            // transport failure of THIS attempt — retry while attempts remain
+            // transport failure of THIS attempt (incl. the 12s abort) — retry
             outcome = null;
             if (attempt === 2) break;
+          } finally {
+            clearTimeout(timeout);
           }
         }
         if (!outcome) {
