@@ -1,36 +1,63 @@
 /**
- * HANASO — KANA-SRS card resolver (2026-12-05).
+ * HANASO — KANA-SRS card resolver v2 (KANA-REVIEW-V2, 2026-12-05).
  *
  * Server-side resolution of a (kanaId, dimension) queue entry into the client
- * DTO. The card BACK carries every dimension's info (mission §1: «اطلاعات
- * سایر ابعاد مرتبط روی پشت همان کارت نمایش داده شوند») — shape, sound, stroke
- * order and a host-word example — while the FRONT carries only the retrieval
- * cue the dimension asks for.
+ * DTO. The v2 back-of-card is the COMPLETE teaching dossier of the character
+ * (mission §2): glyph + romaji + Persian pronunciation guide, independent
+ * mora audio, stroke count + Persian stroke hint, the script counterpart
+ * (hiragana↔katakana) WHEN that counterpart was taught, host words the glyph
+ * rides in, and the short practical notes — everything from the TEACHING
+ * layer (kana-teaching.ts), never fabricated, honest-absent when missing.
+ *
+ * The FRONT stays one retrieval cue per dimension (mission §3) — resolve only
+ * provides the data; the runner decides what the front shows.
  *
  * Data sources (all shipped, all honest-absent):
  *  - KANA_ITEMS registry (glyph / romaji / confusables / host word / mnemonic)
- *  - kana-audio manifest — one INDEPENDENT file per mora (mission §4: «صوت
- *    شنیداری حتماً فایل مستقل همان مورا باشد» — kanaAudioUrls(kanaId) is
- *    exactly that per-mora asset, never a synthesized or reused file)
- *  - public/writing-data — the stroke-path JSON the writing front already uses
+ *  - KANA_TEACHING layer (pronunciationFa / pronunciationNoteFa / strokeHintFa)
+ *  - kana-audio manifest — one INDEPENDENT file per mora
+ *  - public/writing-data index (stroke counts — the runner fetches paths)
  */
-import { KANA_ITEMS_BY_ID } from '@/modules/curriculum/content/kana-items';
+import { KANA_ITEMS, KANA_ITEMS_BY_ID } from '@/modules/curriculum/content/kana-items';
+import { KANA_TEACHING_BY_ID } from '@/modules/curriculum/content/kana-teaching';
 import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 import { KANA_SRS_DIMENSION_TASK_FA, type KanaSrsDimension } from './scheduler';
+
+/** Persian reading of a host word for display (JaBlock renders the word). */
+export interface KanaHostWord {
+  word: string;
+  meaningFa: string;
+}
+
+/** The script counterpart shown on the back — only when BOTH sides were taught. */
+export interface KanaCounterpart {
+  glyph: string;
+  kanaId: string;
+  script: 'hira' | 'kata';
+}
 
 /** The client DTO for one queued kana review (front + back resolved server-side). */
 export interface KanaSrsReviewCard {
   kanaId: string;
   dimension: KanaSrsDimension;
   glyph: string;
+  script: 'hira' | 'kata';
   romaji: string;
   romajiNoteFa?: string;
+  /** Persian approximation of the sound (e.g. «آ» کوتاه) — the back's guide. */
+  pronunciationFa?: string;
+  /** Persian-speaker pitfall for this mora (unrounded u, flap r, …). */
+  pronunciationNoteFa?: string;
+  /** One-line writing hint (stroke order/direction where it matters). */
+  strokeHintFa?: string;
   /** The independent mora audio files (absent → the affordance hides honestly). */
   audio: { opus: string; m4a: string } | null;
   /** Documented confusable glyphs (the back's discrimination hint). */
   confusableWith: string[];
-  /** A real decodable word this glyph rides in (the back's context example). */
-  hostWord?: { word: string; meaningFa: string };
+  /** Host words this glyph rides in — the back's context examples (1..2). */
+  hostWords: KanaHostWord[];
+  /** The taught counterpart in the OTHER script (ア↔あ) — absent when untaught. */
+  counterpart?: KanaCounterpart;
   /** Persian mnemonic story (the back's memory hook, honest draft label kept). */
   mnemonic?: { coreImageFa: string; storyFa: string; honestLabelFa: string };
   /** Stroke count for the writing front (absent → writing hides the trace). */
@@ -39,6 +66,33 @@ export interface KanaSrsReviewCard {
   taskFa: string;
   isFocus: boolean;
   dueAt: string;
+}
+
+/** Host-word candidates for the back: the item's own host word plus any other
+ * registry entry sharing this mora as its FIRST kana (words the learner can
+ * already decode). Bounded to 2 — the back is a dossier, not a dictionary. */
+function hostWordDossier(kanaId: string): KanaHostWord[] {
+  const item = KANA_ITEMS_BY_ID[kanaId];
+  if (!item?.hostWord) return [];
+  const out: KanaHostWord[] = [{ word: item.hostWord.word, meaningFa: item.hostWord.meaningFa }];
+  // one sibling host word that STARTS with this glyph (same script, not itself)
+  const sibling = KANA_ITEMS.find(
+    (k) => k.kanaId !== kanaId && k.script === item.script && k.hostWord && k.hostWord.word.startsWith(item.glyph),
+  );
+  if (sibling?.hostWord) out.push({ word: sibling.hostWord.word, meaningFa: sibling.hostWord.meaningFa });
+  return out;
+}
+
+/** The script counterpart (あ↔ア) — returned only when the OTHER script's
+ * same-mora kana exists in the registry (= it is taught content). */
+function counterpartOf(kanaId: string): KanaCounterpart | null {
+  const item = KANA_ITEMS_BY_ID[kanaId];
+  if (!item) return null;
+  const romaji = item.romaji.replace(/^(.)[a-z]*$/u, '$1'); // row consonant+? — match by romaji equality instead
+  void romaji;
+  const other = KANA_ITEMS.find((k) => k.script !== item.script && k.romaji === item.romaji && k.row === item.row);
+  if (!other) return null;
+  return { glyph: other.glyph, kanaId: other.kanaId, script: other.script };
 }
 
 /** Resolve a queue entry — returns null when the kana is not in the registry (honest). */
@@ -50,15 +104,22 @@ export function resolveKanaSrsCard(entry: {
 }): KanaSrsReviewCard | null {
   const item = KANA_ITEMS_BY_ID[entry.kanaId];
   if (!item) return null;
+  const teaching = KANA_TEACHING_BY_ID[entry.kanaId];
+  const counterpart = counterpartOf(entry.kanaId);
   return {
     kanaId: entry.kanaId,
     dimension: entry.dimension,
     glyph: item.glyph,
+    script: item.script,
     romaji: item.romaji,
     ...(item.romajiNoteFa ? { romajiNoteFa: item.romajiNoteFa } : {}),
+    ...(teaching?.pronunciationFa ? { pronunciationFa: teaching.pronunciationFa } : {}),
+    ...(teaching?.pronunciationNoteFa ? { pronunciationNoteFa: teaching.pronunciationNoteFa } : {}),
+    ...(teaching?.strokeHintFa ? { strokeHintFa: teaching.strokeHintFa } : {}),
     audio: kanaAudioUrls(`kn-${item.kanaId}`),
     confusableWith: item.confusableWith ?? [],
-    ...(item.hostWord ? { hostWord: item.hostWord } : {}),
+    hostWords: hostWordDossier(entry.kanaId),
+    ...(counterpart ? { counterpart } : {}),
     ...(item.mnemonic
       ? {
           mnemonic: {
