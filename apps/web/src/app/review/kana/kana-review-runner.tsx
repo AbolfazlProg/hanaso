@@ -470,8 +470,11 @@ export function KanaReviewRunner({
             }}
           >
             {/* ------------------- FRONT FACE ------------------- */}
+            {/* §5 no-scroll: bounded front height (compact paddings) so the
+                BACK — which caps the card's height — keeps the whole flow
+                inside a normal viewport without scrolling. */}
             <div
-              className="flex min-h-[300px] flex-col items-center justify-center gap-4 px-4 py-6 text-center sm:min-h-[340px] sm:px-8"
+              className="flex min-h-[260px] flex-col items-center justify-center gap-3 px-4 py-4 text-center sm:min-h-[300px] sm:px-8"
               style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
               data-kana-front
             >
@@ -580,7 +583,7 @@ export function KanaReviewRunner({
 
             {/* ------------------- BACK FACE (rotated 180°) ------------------- */}
             <div
-              className="inset-0 flex flex-col gap-3 px-4 py-5 sm:px-6"
+              className="inset-0 flex flex-col gap-2 px-4 py-3 sm:px-6"
               style={{
                 position: 'absolute',
                 top: 0,
@@ -615,7 +618,7 @@ export function KanaReviewRunner({
               </div>
 
               {/* 2 — sound + writing dossier (only what exists & was taught) */}
-              <div className="grid gap-x-4 gap-y-2 rounded-xl bg-indigo-wash/40 p-3 sm:grid-cols-2">
+              <div className="grid gap-x-4 gap-y-1.5 rounded-xl bg-indigo-wash/40 p-2.5 sm:grid-cols-2">
                 {card.pronunciationFa ? (
                   <div className="flex flex-col gap-0.5 text-right">
                     <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.pronunciationSection}</p>
@@ -641,7 +644,7 @@ export function KanaReviewRunner({
 
               {/* 3 — relations (counterpart / host words / confusables — taught only) */}
               {card.counterpart || card.hostWords.length > 0 || card.confusableWith.length > 0 ? (
-                <div className="flex flex-col gap-1.5 rounded-xl border border-ink-faint/20 bg-paper p-3">
+                <div className="flex flex-col gap-1 rounded-xl border border-ink-faint/20 bg-paper p-2.5">
                   {card.counterpart ? (
                     <p className="text-small text-ink">
                       <span className="text-caption font-bold text-indigo-deep">
@@ -681,7 +684,7 @@ export function KanaReviewRunner({
 
               {/* 4 — memory */}
               {card.mnemonic ? (
-                <div className="flex flex-col gap-0.5 rounded-xl border border-ink-faint/20 bg-paper p-3">
+                <div className="flex flex-col gap-0.5 rounded-xl border border-ink-faint/20 bg-paper p-2.5">
                   <p className="text-caption font-bold text-indigo-deep">
                     {fa.kanaReview.mnemonicSection} ({card.mnemonic.honestLabelFa})
                   </p>
@@ -697,7 +700,7 @@ export function KanaReviewRunner({
                     type="button"
                     disabled={submitting || flipLock}
                     onClick={() => void rate(b.value)}
-                    className={`flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-xl border-2 bg-paper px-2 py-2 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 ${b.tone}`}
+                    className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl border-2 bg-paper px-2 py-1.5 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 ${b.tone}`}
                     data-rating={b.value}
                   >
                     <span className="text-small font-black">{b.label}</span>

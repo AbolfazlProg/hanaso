@@ -79,10 +79,13 @@ export default async function KanaReviewPage() {
         active="learn"
         reviewDueCount={dueCount}
       />
-      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-24 pt-10">
-        <header className="mb-6 flex flex-col gap-2">
-          <h1 className="text-h1 font-black text-indigo">{fa.kanaReview.title}</h1>
-          <p className="text-lead text-ink-soft">{fa.kanaReview.lead}</p>
+      {/* KANA-REVIEW-V3 §5 (no-scroll): the page header folds to ONE compact row
+          and the vertical padding shrinks — header + card + four buttons must
+          fit a normal viewport WITHOUT scrolling. */}
+      <main className="mx-auto flex w-full max-w-2xl flex-col px-4 pb-16 pt-4 sm:pt-6">
+        <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1 className="text-h3 font-black text-indigo">{fa.kanaReview.title}</h1>
+          <p className="hidden text-small text-ink-soft sm:block">{fa.kanaReview.leadShort}</p>
         </header>
         <KanaReviewRunner cards={cards} dueCount={dueCount} loadFailed={loadFailed} />
       </main>
