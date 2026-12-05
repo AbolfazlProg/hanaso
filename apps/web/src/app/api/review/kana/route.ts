@@ -28,7 +28,9 @@ const reviewInputSchema = z.object({
     .array(
       z.object({
         kanaId: z.string().min(1).max(64),
-        dimension: z.string().refine(isKanaSrsDimension, 'dimension باید یکی از recognition/listening/writing/speaking باشد.'),
+        dimension: z
+          .string()
+          .refine(isKanaSrsDimension, 'dimension باید یکی از recognition/listening/writing/speaking باشد.'),
         rating: z.enum(['again', 'hard', 'good', 'easy']),
         clientReviewId: z.string().uuid(),
         recorded: z.boolean().optional(),
@@ -81,7 +83,10 @@ export async function POST(req: Request): Promise<NextResponse> {
     }
   } catch (err) {
     console.error('[hanaso/kana-review] submit failed', err);
-    return jsonEnvelope(fail({ code: 'kana-review/submit_failed', message: 'ثبت مرور کانا ناموفق بود — بعداً تلاش کنید.' }), 500);
+    return jsonEnvelope(
+      fail({ code: 'kana-review/submit_failed', message: 'ثبت مرور کانا ناموفق بود — بعداً تلاش کنید.' }),
+      500,
+    );
   }
 
   return jsonEnvelope(

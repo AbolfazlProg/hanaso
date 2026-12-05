@@ -36,7 +36,12 @@ export default async function KanaReviewPage() {
 
   const learnerId = await resolveLearnerId();
 
-  let queue: { kanaId: string; dimension: 'recognition' | 'listening' | 'writing' | 'speaking'; dueAt: string; isFocus: boolean }[] = [];
+  let queue: {
+    kanaId: string;
+    dimension: 'recognition' | 'listening' | 'writing' | 'speaking';
+    dueAt: string;
+    isFocus: boolean;
+  }[] = [];
   let dueCount = 0;
   let loadFailed = false;
   try {
@@ -44,16 +49,17 @@ export default async function KanaReviewPage() {
     const now = new Date();
     // one-time legacy carry (idempotent — retired rows never re-migrate)
     await store.migrateLegacyKanaCards(learnerId, now);
-    const [entries, count] = await Promise.all([store.listDueQueue(learnerId, now, 50), store.countDue(learnerId, now)]);
+    const [entries, count] = await Promise.all([
+      store.listDueQueue(learnerId, now, 50),
+      store.countDue(learnerId, now),
+    ]);
     queue = entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension, dueAt: e.dueAt, isFocus: e.isFocus }));
     dueCount = count;
   } catch {
     loadFailed = true;
   }
 
-  const cards = queue
-    .map((q) => resolveKanaSrsCard(q))
-    .filter((c): c is NonNullable<typeof c> => c !== null);
+  const cards = queue.map((q) => resolveKanaSrsCard(q)).filter((c): c is NonNullable<typeof c> => c !== null);
   const accountDoor = await resolveAccountDoor();
 
   return (

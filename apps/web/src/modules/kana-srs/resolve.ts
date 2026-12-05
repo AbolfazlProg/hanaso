@@ -42,9 +42,12 @@ export interface KanaSrsReviewCard {
 }
 
 /** Resolve a queue entry — returns null when the kana is not in the registry (honest). */
-export function resolveKanaSrsCard(
-  entry: { kanaId: string; dimension: KanaSrsDimension; isFocus: boolean; dueAt: string },
-): KanaSrsReviewCard | null {
+export function resolveKanaSrsCard(entry: {
+  kanaId: string;
+  dimension: KanaSrsDimension;
+  isFocus: boolean;
+  dueAt: string;
+}): KanaSrsReviewCard | null {
   const item = KANA_ITEMS_BY_ID[entry.kanaId];
   if (!item) return null;
   return {
@@ -56,7 +59,15 @@ export function resolveKanaSrsCard(
     audio: kanaAudioUrls(`kn-${item.kanaId}`),
     confusableWith: item.confusableWith ?? [],
     ...(item.hostWord ? { hostWord: item.hostWord } : {}),
-    ...(item.mnemonic ? { mnemonic: { coreImageFa: item.mnemonic.coreImageFa, storyFa: item.mnemonic.storyFa, honestLabelFa: item.mnemonic.honestLabelFa } } : {}),
+    ...(item.mnemonic
+      ? {
+          mnemonic: {
+            coreImageFa: item.mnemonic.coreImageFa,
+            storyFa: item.mnemonic.storyFa,
+            honestLabelFa: item.mnemonic.honestLabelFa,
+          },
+        }
+      : {}),
     strokes: null, // client-side from writing-data index (async fetch — the client island fills it)
     taskFa: KANA_SRS_DIMENSION_TASK_FA[entry.dimension],
     isFocus: entry.isFocus,

@@ -57,7 +57,9 @@ const h2 = chapter.stations.find((s) => s.slug === 'stn-kana-h2')!;
 
 /** Complete the prerequisite + the station itself (one server-graded answer). */
 async function completeStation(id: string, station: Station, prereq = 'stn-kana-h0'): Promise<void> {
-  await stationPost(stationReq(id, { action: 'complete', chapterSlug: chapter.slug, stationSlug: prereq, score: null }));
+  await stationPost(
+    stationReq(id, { action: 'complete', chapterSlug: chapter.slug, stationSlug: prereq, score: null }),
+  );
   const exBlock = station.blocks.find((b) => b.kind === 'exercise') as { exerciseIds: string[] } | undefined;
   if (exBlock) {
     const ex = chapter.exercises[exBlock.exerciseIds[0]!]!;
@@ -75,7 +77,13 @@ async function completeStation(id: string, station: Station, prereq = 'stn-kana-
     expect(json.ok).toBe(true);
   }
   const done = await stationPost(
-    stationReq(id, { action: 'complete', chapterSlug: chapter.slug, stationSlug: station.slug, score: null, taskCompleted: true }),
+    stationReq(id, {
+      action: 'complete',
+      chapterSlug: chapter.slug,
+      stationSlug: station.slug,
+      score: null,
+      taskCompleted: true,
+    }),
   );
   const doneJson = (await asJson(done)) as { ok?: boolean };
   expect(doneJson.ok).toBe(true);
@@ -133,7 +141,13 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
     await completeStation(UUID_A, h1);
     const dues: number[] = [];
     for (const [i, rating] of ['again', 'hard', 'good', 'easy'].entries()) {
-      const r = await submitOne(UUID_A, 'hira-a', 'recognition', rating as 'again', `c100000${i}-0000-4000-8000-000000000000`);
+      const r = await submitOne(
+        UUID_A,
+        'hira-a',
+        'recognition',
+        rating as 'again',
+        `c100000${i}-0000-4000-8000-000000000000`,
+      );
       expect(r.applied).toBe(1);
       const results = r.results as { dueAfter?: string }[];
       const due = results[0]!.dueAfter;
@@ -161,7 +175,10 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
     const hiraA = cards.find((c) => c.kanaId === 'hira-a')!;
     const { introducePendingDimensions } = await import('@/modules/kana-srs/scheduler');
     const introduced = introducePendingDimensions(
-      { ...hiraA, dimensions: { ...hiraA.dimensions, recognition: { ...hiraA.dimensions.recognition!, state: 2 as 2 } } },
+      {
+        ...hiraA,
+        dimensions: { ...hiraA.dimensions, recognition: { ...hiraA.dimensions.recognition!, state: 2 as 2 } },
+      },
       new Date(),
     );
     // patch the in-memory card directly (test scaffolding)
@@ -169,7 +186,9 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
       ...introduced.card,
       lastReviewAt: undefined,
     });
-    const listeningDue = (await store.listCards(UUID_A)).find((c) => c.kanaId === 'hira-a')!.dimensions.listening!.due.getTime();
+    const listeningDue = (await store.listCards(UUID_A))
+      .find((c) => c.kanaId === 'hira-a')!
+      .dimensions.listening!.due.getTime();
     // grade recognition good — twice
     await submitOne(UUID_A, 'hira-a', 'recognition', 'good', 'c3000000-0000-4000-8000-000000000000');
     await submitOne(UUID_A, 'hira-a', 'recognition', 'good', 'c3000001-0000-4000-8000-000000000000');
@@ -188,7 +207,11 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
     // time-travel: apply the next good AT the due instant (state → Review)
     const outcome = await import('@/modules/kana-srs/scheduler');
     const cardA = cards1.find((c) => c.kanaId === 'hira-a')!;
-    const moved = outcome.applyKanaSrsReview(cardA, { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' }, due1);
+    const moved = outcome.applyKanaSrsReview(
+      cardA,
+      { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' },
+      due1,
+    );
     const withListening = outcome.introducePendingDimensions(moved.card, due1);
     store['cards'].set(`${UUID_A}\u0000hira-a`, { ...withListening.card, lastReviewAt: undefined });
     // listening is now introduced and due
@@ -222,7 +245,11 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
     // drive to Review (second good at the due instant) → listening joins
     card = (await store.listCards(UUID_A)).find((c) => c.kanaId === 'hira-a')!;
     const { applyKanaSrsReview, introducePendingDimensions } = await import('@/modules/kana-srs/scheduler');
-    const moved = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' }, card.dimensions.recognition!.due);
+    const moved = applyKanaSrsReview(
+      card,
+      { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' },
+      card.dimensions.recognition!.due,
+    );
     const withListening = introducePendingDimensions(moved.card, new Date());
     expect(withListening.introduced).toEqual(['listening']);
     expect(Object.keys(withListening.card.dimensions).sort()).toEqual(['listening', 'recognition']);
@@ -232,7 +259,12 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
   });
 
   it('⑥ back-of-card — the resolver carries glyph+romaji+audio+hostword+confusables+mnemonic', async () => {
-    const card = resolveKanaSrsCard({ kanaId: 'hira-a', dimension: 'recognition', isFocus: false, dueAt: new Date().toISOString() });
+    const card = resolveKanaSrsCard({
+      kanaId: 'hira-a',
+      dimension: 'recognition',
+      isFocus: false,
+      dueAt: new Date().toISOString(),
+    });
     expect(card).not.toBeNull();
     expect(card!.glyph).toBe('あ');
     expect(card!.romaji).toBe('a');
@@ -243,7 +275,12 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
     expect(card!.mnemonic?.storyFa).toContain('A');
     // every dimension gets its task sentence
     for (const dim of ['recognition', 'listening', 'writing', 'speaking'] as const) {
-      const c = resolveKanaSrsCard({ kanaId: 'hira-a', dimension: dim, isFocus: false, dueAt: new Date().toISOString() });
+      const c = resolveKanaSrsCard({
+        kanaId: 'hira-a',
+        dimension: dim,
+        isFocus: false,
+        dueAt: new Date().toISOString(),
+      });
       expect(c!.taskFa.length).toBeGreaterThan(10);
     }
   });
@@ -256,15 +293,27 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
     let card = (await store.listCards(UUID_A)).find((c) => c.kanaId === 'hira-i')!;
     // simulate full stabilization to bring speaking in
     const mkReview = (c: typeof card) =>
-      applyKanaSrsReview(c, { kanaId: 'hira-i', dimension: 'recognition', rating: 'good' }, c.dimensions.recognition!.due).card;
+      applyKanaSrsReview(
+        c,
+        { kanaId: 'hira-i', dimension: 'recognition', rating: 'good' },
+        c.dimensions.recognition!.due,
+      ).card;
     card = mkReview(card);
     card = mkReview(card);
     let introduced = introducePendingDimensions(card, new Date());
     card = introduced.card;
     // stabilize listening, then writing
     for (const dim of ['listening', 'writing'] as const) {
-      card = applyKanaSrsReview(card, { kanaId: 'hira-i', dimension: dim, rating: 'good' }, card.dimensions[dim]!.due).card;
-      card = applyKanaSrsReview(card, { kanaId: 'hira-i', dimension: dim, rating: 'good' }, card.dimensions[dim]!.due).card;
+      card = applyKanaSrsReview(
+        card,
+        { kanaId: 'hira-i', dimension: dim, rating: 'good' },
+        card.dimensions[dim]!.due,
+      ).card;
+      card = applyKanaSrsReview(
+        card,
+        { kanaId: 'hira-i', dimension: dim, rating: 'good' },
+        card.dimensions[dim]!.due,
+      ).card;
       introduced = introducePendingDimensions(card, new Date());
       card = introduced.card;
     }
@@ -287,7 +336,22 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
     const qb = await queueOf(UUID_B);
     expect(qa.every((e) => ['hira-a', 'hira-i', 'hira-u', 'hira-e', 'hira-o'].includes(e.kanaId))).toBe(true);
     // B walked h1 then h2 — B's own ten kana (both rows), A's kana never leak in
-    expect(qb.every((e) => ['hira-a', 'hira-i', 'hira-u', 'hira-e', 'hira-o', 'hira-ka', 'hira-ki', 'hira-ku', 'hira-ke', 'hira-ko'].includes(e.kanaId))).toBe(true);
+    expect(
+      qb.every((e) =>
+        [
+          'hira-a',
+          'hira-i',
+          'hira-u',
+          'hira-e',
+          'hira-o',
+          'hira-ka',
+          'hira-ki',
+          'hira-ku',
+          'hira-ke',
+          'hira-ko',
+        ].includes(e.kanaId),
+      ),
+    ).toBe(true);
     // A never completed h2 — A's queue holds NO ka-row kana (B-only content)
     expect(qa.some((e) => e.kanaId === 'hira-ka')).toBe(false);
     // persistence across a "reload": the store data survives (in-memory here;
@@ -304,7 +368,11 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
       [{ itemId: 'kn-rec-hira-a', kind: 'kn', wave: 1, enrollStationSlug: 'stn-kana-h1' }],
       new Date(),
     );
-    await legacy.submit(UUID_A, { itemId: 'kn-rec-hira-a', rating: 'good', clientReviewId: 'c7000000-0000-4000-8000-000000000000' }, new Date());
+    await legacy.submit(
+      UUID_A,
+      { itemId: 'kn-rec-hira-a', rating: 'good', clientReviewId: 'c7000000-0000-4000-8000-000000000000' },
+      new Date(),
+    );
     // visiting the kana queue migrates it (recognition carried, not reset)
     const json = (await asJson(await kanaQueueGet(queueReq(UUID_A)))) as {
       data?: { migrated?: number; queue?: QueueEntry[] };

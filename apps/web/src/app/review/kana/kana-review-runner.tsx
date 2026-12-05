@@ -288,9 +288,7 @@ export function KanaReviewRunner({
         <p className="text-small text-ink-soft">{card.taskFa}</p>
 
         {/* ---------------- FRONT: the retrieval cue per dimension ---------------- */}
-        {card.dimension === 'recognition' ? (
-          <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock>
-        ) : null}
+        {card.dimension === 'recognition' ? <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock> : null}
 
         {card.dimension === 'listening' ? (
           <div className="flex flex-col items-center gap-3">
@@ -369,7 +367,9 @@ export function KanaReviewRunner({
               ) : null}
             </div>
             {recorder.state === 'unsupported' ? (
-              <p className="text-caption text-ink-faint">ضبط صدا در این مرورگر در دسترس نیست — بدون ضبط هم می‌توانی رتبه بدهی.</p>
+              <p className="text-caption text-ink-faint">
+                ضبط صدا در این مرورگر در دسترس نیست — بدون ضبط هم می‌توانی رتبه بدهی.
+              </p>
             ) : (
               <p className="text-caption text-ink-faint">{fa.kanaReview.selfRateHint}</p>
             )}

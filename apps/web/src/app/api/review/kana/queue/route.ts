@@ -48,7 +48,10 @@ export async function GET(req: Request): Promise<NextResponse> {
     const now = new Date();
     // One-time legacy carry (idempotent; retired rows never re-migrate).
     const migration = await store.migrateLegacyKanaCards(guard.userId, now);
-    const [queue, dueCount] = await Promise.all([store.listDueQueue(guard.userId, now, limit), store.countDue(guard.userId, now)]);
+    const [queue, dueCount] = await Promise.all([
+      store.listDueQueue(guard.userId, now, limit),
+      store.countDue(guard.userId, now),
+    ]);
     return jsonEnvelope(
       {
         ok: true,
@@ -63,6 +66,9 @@ export async function GET(req: Request): Promise<NextResponse> {
     );
   } catch (err) {
     console.error('[hanaso/kana-review] queue read failed', err);
-    return jsonEnvelope(fail({ code: 'kana-review/queue_failed', message: 'خواندن صف مرور کانا ناموفق بود — بعداً تلاش کنید.' }), 500);
+    return jsonEnvelope(
+      fail({ code: 'kana-review/queue_failed', message: 'خواندن صف مرور کانا ناموفق بود — بعداً تلاش کنید.' }),
+      500,
+    );
   }
 }

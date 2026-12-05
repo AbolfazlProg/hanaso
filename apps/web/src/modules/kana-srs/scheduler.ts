@@ -66,11 +66,7 @@ export interface KanaSrsCard {
   updatedAt: string;
 }
 
-export function createKanaSrsCard(
-  kanaId: string,
-  station: string | null,
-  now: Date,
-): KanaSrsCard {
+export function createKanaSrsCard(kanaId: string, station: string | null, now: Date): KanaSrsCard {
   return {
     kanaId,
     enrolledStation: station,
@@ -192,11 +188,7 @@ export interface KanaSrsQueueEntry {
  * Build the due queue: every dimension whose schedule is due, focus cards
  * first within the same due ordering, capped at `limit`.
  */
-export function buildKanaSrsQueue(
-  cards: readonly KanaSrsCard[],
-  now: Date,
-  limit = 20,
-): KanaSrsQueueEntry[] {
+export function buildKanaSrsQueue(cards: readonly KanaSrsCard[], now: Date, limit = 20): KanaSrsQueueEntry[] {
   const entries: (KanaSrsQueueEntry & { dueMs: number })[] = [];
   for (const card of cards) {
     for (const dim of KANA_SRS_DIMENSIONS) {
@@ -243,7 +235,11 @@ export function introducePendingDimensions(
   const rec = dims.recognition;
   const stable = (c: Card | undefined) => c !== undefined && Number(c.state) >= 2; // Review/Relearning
   const prior = (dim: KanaSrsDimension) =>
-    dim === 'listening' ? stable(dims.recognition) : dim === 'writing' ? stable(dims.recognition) && stable(dims.listening) : stable(dims.recognition) && stable(dims.listening) && stable(dims.writing);
+    dim === 'listening'
+      ? stable(dims.recognition)
+      : dim === 'writing'
+        ? stable(dims.recognition) && stable(dims.listening)
+        : stable(dims.recognition) && stable(dims.listening) && stable(dims.writing);
   for (const dim of order) {
     if (dims[dim]) continue;
     if (!prior(dim) || !rec) continue;

@@ -21,7 +21,16 @@ import type { Card } from 'ts-fsrs';
 import { getDbClient } from '@/db/client';
 import { runInTx, usingDbTransactions } from '@/db/transactions';
 import { fsrsCards, kanaSrsCards, kanaSrsRevlogs } from '../../../db/schema';
-import { createKanaSrsCard, applyKanaSrsReview, buildKanaSrsQueue, introducePendingDimensions, type KanaSrsCard, type KanaSrsDimension, type KanaSrsQueueEntry, type KanaSrsReviewOutcome } from './scheduler';
+import {
+  createKanaSrsCard,
+  applyKanaSrsReview,
+  buildKanaSrsQueue,
+  introducePendingDimensions,
+  type KanaSrsCard,
+  type KanaSrsDimension,
+  type KanaSrsQueueEntry,
+  type KanaSrsReviewOutcome,
+} from './scheduler';
 import type { FsrsRating } from '@/modules/fsrs/integration';
 
 /** Legacy itemId shape: 'kn-rec-<kanaId>' (DD-119 — the old kana card id). */
@@ -59,7 +68,12 @@ export interface KanaSrsStore {
   /** Count of due dimension-slices (badge). */
   countDue(userId: string, now: Date): Promise<number>;
   /** Station-completion enrollment (idempotent — existing cards untouched). */
-  enroll(userId: string, kanaIds: string[], station: string | null, now: Date): Promise<{ enrolled: string[]; already: string[] }>;
+  enroll(
+    userId: string,
+    kanaIds: string[],
+    station: string | null,
+    now: Date,
+  ): Promise<{ enrolled: string[]; already: string[] }>;
   /** One graded retrieval — idempotent on clientReviewId. */
   submit(userId: string, input: KanaSrsSubmitInput, now: Date): Promise<KanaSrsSubmitResult>;
   /** Carry legacy fsrs_cards kn rows into kana_srs_cards (progress preserved). */
@@ -97,7 +111,7 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
   }
 
   async countDue(userId: string, now: Date): Promise<number> {
-    return (await this.listDueQueue(userId, now, 50)).length === 50 ? 50 : (await this.countAll(userId, now));
+    return (await this.listDueQueue(userId, now, 50)).length === 50 ? 50 : await this.countAll(userId, now);
   }
 
   private async countAll(userId: string, now: Date): Promise<number> {
@@ -112,7 +126,12 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return n;
   }
 
-  async enroll(userId: string, kanaIds: string[], station: string | null, now: Date): Promise<{ enrolled: string[]; already: string[] }> {
+  async enroll(
+    userId: string,
+    kanaIds: string[],
+    station: string | null,
+    now: Date,
+  ): Promise<{ enrolled: string[]; already: string[] }> {
     const enrolled: string[] = [];
     const already: string[] = [];
     for (const kanaId of kanaIds) {
@@ -129,13 +148,27 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
 
   async submit(userId: string, input: KanaSrsSubmitInput, now: Date): Promise<KanaSrsSubmitResult> {
     if (this.seenReviewIds.has(input.clientReviewId)) {
-      return { kanaId: input.kanaId, dimension: input.dimension, clientReviewId: input.clientReviewId, outcome: 'duplicate' };
+      return {
+        kanaId: input.kanaId,
+        dimension: input.dimension,
+        clientReviewId: input.clientReviewId,
+        outcome: 'duplicate',
+      };
     }
     const row = this.cards.get(this.key(userId, input.kanaId));
     if (!row || !row.dimensions[input.dimension]) {
-      return { kanaId: input.kanaId, dimension: input.dimension, clientReviewId: input.clientReviewId, outcome: 'unknown_kana' };
+      return {
+        kanaId: input.kanaId,
+        dimension: input.dimension,
+        clientReviewId: input.clientReviewId,
+        outcome: 'unknown_kana',
+      };
     }
-    const outcome = applyKanaSrsReview(row, { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating }, now);
+    const outcome = applyKanaSrsReview(
+      row,
+      { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating },
+      now,
+    );
     // gradual entry: after a strong recognition the next dimensions may join
     const introduced = introducePendingDimensions(outcome.card, now);
     const finalCard = introduced.card;
@@ -163,7 +196,8 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     const legacyStore = getFsrsReviewStore();
     const legacyRows =
       legacyStore instanceof InMemoryFsrsReviewStore
-        ? ((legacyStore as unknown as { cards: Map<string, { kind: string; card: Card; enrollStationSlug: string }> }).cards)
+        ? (legacyStore as unknown as { cards: Map<string, { kind: string; card: Card; enrollStationSlug: string }> })
+            .cards
         : null;
     if (legacyRows) {
       for (const [key, row] of legacyRows) {
@@ -256,10 +290,7 @@ function rowToCard(r: {
 export class PgKanaSrsStore implements KanaSrsStore {
   async listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]> {
     const { db } = getDbClient();
-    const rows = await db
-      .select()
-      .from(kanaSrsCards)
-      .where(eq(kanaSrsCards.userId, userId));
+    const rows = await db.select().from(kanaSrsCards).where(eq(kanaSrsCards.userId, userId));
     const cards = rows.map(rowToCard);
     return buildKanaSrsQueue(cards, now, limit);
   }
@@ -281,7 +312,12 @@ export class PgKanaSrsStore implements KanaSrsStore {
     return n;
   }
 
-  async enroll(userId: string, kanaIds: string[], station: string | null, now: Date): Promise<{ enrolled: string[]; already: string[] }> {
+  async enroll(
+    userId: string,
+    kanaIds: string[],
+    station: string | null,
+    now: Date,
+  ): Promise<{ enrolled: string[]; already: string[] }> {
     if (kanaIds.length === 0) return { enrolled: [], already: [] };
     return runInTx(async (tx) => {
       const fresh = createKanaSrsCard('__fresh__', station, now);
@@ -316,7 +352,12 @@ export class PgKanaSrsStore implements KanaSrsStore {
 
       // Idempotency FIRST — same clientReviewId replays as duplicate.
       const [prior] = await tx.db
-        .select({ kanaId: kanaSrsRevlogs.kanaId, dimension: kanaSrsRevlogs.dimension, dueAfter: kanaSrsRevlogs.dueAfter, cardAfter: kanaSrsRevlogs.cardAfter })
+        .select({
+          kanaId: kanaSrsRevlogs.kanaId,
+          dimension: kanaSrsRevlogs.dimension,
+          dueAfter: kanaSrsRevlogs.dueAfter,
+          cardAfter: kanaSrsRevlogs.cardAfter,
+        })
         .from(kanaSrsRevlogs)
         .where(eq(kanaSrsRevlogs.clientReviewId, input.clientReviewId))
         .limit(1);
@@ -337,12 +378,21 @@ export class PgKanaSrsStore implements KanaSrsStore {
         .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, input.kanaId)))
         .limit(1);
       if (!row || !row.dimensions[input.dimension]) {
-        return { kanaId: input.kanaId, dimension: input.dimension, clientReviewId: input.clientReviewId, outcome: 'unknown_kana' as const };
+        return {
+          kanaId: input.kanaId,
+          dimension: input.dimension,
+          clientReviewId: input.clientReviewId,
+          outcome: 'unknown_kana' as const,
+        };
       }
       const card = rowToCard(row);
       const cardBefore = card.dimensions[input.dimension]!;
 
-      const outcome: KanaSrsReviewOutcome = applyKanaSrsReview(card, { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating }, now);
+      const outcome: KanaSrsReviewOutcome = applyKanaSrsReview(
+        card,
+        { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating },
+        now,
+      );
       const introduced = introducePendingDimensions(outcome.card, now);
       const finalCard = introduced.card;
       const finalSchedule = finalCard.dimensions[input.dimension]!;
@@ -390,7 +440,12 @@ export class PgKanaSrsStore implements KanaSrsStore {
     return runInTx(async (tx) => {
       // legacy kn-rec rows not yet carried over (retired rows are kind 'kn-migrated')
       const legacy = await tx.db
-        .select({ itemId: fsrsCards.itemId, kind: fsrsCards.kind, enrolledStation: fsrsCards.enrolledStation, card: fsrsCards.card })
+        .select({
+          itemId: fsrsCards.itemId,
+          kind: fsrsCards.kind,
+          enrolledStation: fsrsCards.enrolledStation,
+          card: fsrsCards.card,
+        })
         .from(fsrsCards)
         .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.kind, 'kn')));
       const migrated: string[] = [];
@@ -406,18 +461,21 @@ export class PgKanaSrsStore implements KanaSrsStore {
         if (existing) {
           skipped.push(kanaId);
         } else {
-          await tx.db.insert(kanaSrsCards).values({
-            userId,
-            kanaId,
-            enrolledStation: leg.enrolledStation,
-            dimensions: { recognition: leg.card },
-            introducedAt: { recognition: now.toISOString() },
-            focusDimension: null,
-            focusStreak: 0,
-            kanaMigratedAt: now,
-            enrolledAt: now,
-            updatedAt: now,
-          }).onConflictDoNothing();
+          await tx.db
+            .insert(kanaSrsCards)
+            .values({
+              userId,
+              kanaId,
+              enrolledStation: leg.enrolledStation,
+              dimensions: { recognition: leg.card },
+              introducedAt: { recognition: now.toISOString() },
+              focusDimension: null,
+              focusStreak: 0,
+              kanaMigratedAt: now,
+              enrolledAt: now,
+              updatedAt: now,
+            })
+            .onConflictDoNothing();
           migrated.push(kanaId);
         }
         // retire the legacy row (history + revlogs stay; queue stops serving)

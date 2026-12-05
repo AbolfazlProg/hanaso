@@ -130,7 +130,11 @@ describe('KANA-SRS scheduler — gradual introduction (§۳/§۴)', () => {
 describe('KANA-SRS scheduler — the queue (§۴/§۶)', () => {
   it('serves due slices focus-first within the same due instant', () => {
     const cardA = createKanaSrsCard('hira-a', null, NOW); // due NOW (New)
-    const cardB: KanaSrsCard = { ...createKanaSrsCard('hira-i', null, NOW), focusDimension: 'recognition', focusStreak: 2 };
+    const cardB: KanaSrsCard = {
+      ...createKanaSrsCard('hira-i', null, NOW),
+      focusDimension: 'recognition',
+      focusStreak: 2,
+    };
     const queue = buildKanaSrsQueue([cardA, cardB], LATER(1), 10);
     expect(queue).toHaveLength(2);
     expect(queue[0]!.kanaId).toBe('hira-i'); // focus first
