@@ -148,6 +148,8 @@ export const fa = {
   kanaReview: {
     title: 'مرور کانا',
     lead: 'هر نویسه یک کارت است با چند جنبه — هر نوبت یکی را تمرین می‌کند؛ بقیهٔ اطلاعات همان پشت کارت است.',
+    /* KANA-REVIEW-V3 §5: the compact header line (no-scroll layout). */
+    leadShort: 'هر نوبت یکی از جنبه‌های نویسه — بقیهٔ اطلاعات پشت کارت است.',
     dueCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} مرور سرِ قرار`,
     dimensionLabel: 'جنبهٔ این نوبت',
     focusBadge: 'نقطهٔ ضعف — تمرکز',
