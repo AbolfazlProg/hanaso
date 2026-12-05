@@ -29,6 +29,7 @@ import type { PocEvent } from './event-store';
 import { InMemoryEventStore } from './event-store';
 import { assertProductionDatabase, databaseConfigured, getDbClient } from '@/db/client';
 import { createFsrsReviewStore, InMemoryFsrsReviewStore, type FsrsReviewStore } from '@/modules/fsrs/review-store';
+import { createKanaSrsStore, InMemoryKanaSrsStore, type KanaSrsStore } from '@/modules/kana-srs/store';
 import {
   createLearningEventsStore,
   InMemoryLearningEventsStore,
@@ -54,6 +55,7 @@ const storeCache = globalThis as typeof globalThis & {
     practiceSessionStore: PracticeSessionRepository | null;
     learningObjectStore: LearningObjectRepository | null;
     fsrsReviewStore: FsrsReviewStore | null;
+    kanaSrsStore: KanaSrsStore | null;
     learningEventsStore: LearningEventsStore | null;
   };
 };
@@ -66,6 +68,7 @@ storeCache.__hanasoStores ??= {
   practiceSessionStore: null,
   learningObjectStore: null,
   fsrsReviewStore: null,
+  kanaSrsStore: null,
   learningEventsStore: null,
 };
 const singletons = storeCache.__hanasoStores;
@@ -155,6 +158,13 @@ export function getFsrsReviewStore(): FsrsReviewStore {
   return singletons.fsrsReviewStore;
 }
 
+/** KANA-SRS store (2026-12-05 — modules/kana-srs/store.ts): the per-dimension kana review system. */
+export function getKanaSrsStore(): KanaSrsStore {
+  assertStoreBackend();
+  singletons.kanaSrsStore ??= usingPostgresStores() ? createKanaSrsStore() : new InMemoryKanaSrsStore();
+  return singletons.kanaSrsStore;
+}
+
 /** Durable learning-behavior events (owner-pass monitoring mandate — modules/analytics/store.ts). */
 export function getLearningEventsStore(): LearningEventsStore {
   assertStoreBackend();
@@ -174,6 +184,7 @@ export function resetStoresForTests(): void {
   singletons.practiceSessionStore = null;
   singletons.learningObjectStore = null;
   singletons.fsrsReviewStore = null;
+  singletons.kanaSrsStore = null;
   singletons.learningEventsStore = null;
 }
 

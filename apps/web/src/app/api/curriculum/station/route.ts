@@ -21,7 +21,7 @@ import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import { listChapterCards, fsrsPort } from '@/modules/fsrs/integration';
-import { getFsrsReviewStore } from '@/lib/poc/stores';
+import { getFsrsReviewStore, getKanaSrsStore } from '@/lib/poc/stores';
 import { resumeFreshness, parseActivityAt } from '@/modules/curriculum/resume-policy';
 import { completeStationWalk } from '@/lib/poc/completions';
 import type { StationState } from '@/modules/curriculum/types';
@@ -745,6 +745,38 @@ async function handleStationPost(req: Request): Promise<Response> {
         items: station.fsrsItems,
         engine: fsrsPort.status === 'integrated' ? 'FSRS-6' : 'not-integrated',
         enrolled_count: enrolledCount,
+      },
+      userId,
+    );
+  }
+  /*
+   * KANA-SRS (2026-12-05): the NEW kana review system enrolls its per-dimension
+   * cards at the SAME moment — completing the station that teaches characters
+   * creates their logical cards automatically (mission §4: «پس از آموزش واقعی
+   * هر نویسه، کارت آن به‌صورت خودکار وارد مرحله یادگیری اولیه شود»). Only the
+   * station's OWN kana (kana-card blocks) enroll — never untaught characters.
+   * The legacy kn-rec enrollment above stays (history/audit) but the old queue
+   * rows are retired by the kana queue's migration carry on first review visit.
+   */
+  let kanaEnrolled = 0;
+  const stationKanaIds = station.blocks
+    .flatMap((b) => (b.kind === 'kana-card' ? [b.kanaId] : []))
+    .filter((kanaId, i, all) => all.indexOf(kanaId) === i);
+  if (station.type === 'kana' && stationKanaIds.length > 0) {
+    try {
+      const kanaResult = await getKanaSrsStore().enroll(userId, stationKanaIds, station.slug, new Date());
+      kanaEnrolled = kanaResult.enrolled.length;
+    } catch (err) {
+      console.error('[hanaso/kana-review] enrollment failed', err);
+    }
+    recordLearningEvent(
+      'fsrs_cards_enrolled',
+      {
+        chapter_id: payload.chapterSlug,
+        station_id: station.slug,
+        items: stationKanaIds,
+        engine: 'KANA-SRS',
+        enrolled_count: kanaEnrolled,
       },
       userId,
     );

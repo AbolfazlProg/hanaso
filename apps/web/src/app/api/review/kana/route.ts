@@ -1,0 +1,100 @@
+/**
+ * HANASO — POST /api/review/kana (KANA-SRS 2026-12-05).
+ *
+ * The idempotent kana-SRS review submission — one graded retrieval of ONE
+ * dimension of ONE card (mission §1: «هر نوبت مرور فقط یک تمرکز اصلی داشته
+ * باشد»). The four classic Anki buttons land here: again/hard/good/easy.
+ *
+ * Contract:
+ *  - private: valid `hanaso_lid` session cookie; guest → 401
+ *  - body: { reviews: [{ kanaId, dimension, rating, clientReviewId, recorded? }] } — batch ≤ 25
+ *  - per-item outcome: applied | duplicate | unknown_kana (honest refusal —
+ *    a kana never enrolled for this learner is never a fake success)
+ *  - every outcome is a server-side `kana_review_logged` analytics event
+ */
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+
+import { jsonEnvelope, readJson, requireLearner, validationFailed } from '@/lib/api/guard';
+import { getKanaSrsStore } from '@/lib/poc/stores';
+import { recordLearningEvent } from '@/modules/curriculum/events';
+import { fail } from '@/modules/shared';
+import { isKanaSrsDimension } from '@/modules/kana-srs/scheduler';
+
+export const dynamic = 'force-dynamic';
+
+const reviewInputSchema = z.object({
+  reviews: z
+    .array(
+      z.object({
+        kanaId: z.string().min(1).max(64),
+        dimension: z.string().refine(isKanaSrsDimension, 'dimension باید یکی از recognition/listening/writing/speaking باشد.'),
+        rating: z.enum(['again', 'hard', 'good', 'easy']),
+        clientReviewId: z.string().uuid(),
+        recorded: z.boolean().optional(),
+      }),
+    )
+    .min(1)
+    .max(25, 'بستهٔ مرور کانا حداکثر ۲۵ آیتم است.'),
+});
+
+interface SubmitRow {
+  kanaId: string;
+  dimension: string;
+  clientReviewId: string;
+  outcome: 'applied' | 'duplicate' | 'unknown_kana';
+  dueAfter?: string;
+  stateAfter?: number;
+  focusAfter?: string | null;
+  introduced?: string[];
+}
+
+export async function POST(req: Request): Promise<NextResponse> {
+  const guard = await requireLearner(req);
+  if (!guard.ok) return guard.response;
+
+  const body = await readJson(req);
+  if (!body.ok) return body.response;
+
+  const parsed = reviewInputSchema.safeParse(body.body);
+  if (!parsed.success) return validationFailed('kana-review', parsed.error.flatten());
+
+  const store = getKanaSrsStore();
+  const results: SubmitRow[] = [];
+  try {
+    for (const item of parsed.data.reviews) {
+      const result = await store.submit(guard.userId, item, new Date());
+      results.push(result);
+      recordLearningEvent(
+        'kana_review_logged',
+        {
+          kana_id: item.kanaId,
+          dimension: item.dimension,
+          rating: item.rating,
+          outcome: result.outcome,
+          due_after: result.dueAfter,
+          focus_after: result.focusAfter,
+          recorded: item.recorded === true,
+        },
+        guard.userId,
+      );
+    }
+  } catch (err) {
+    console.error('[hanaso/kana-review] submit failed', err);
+    return jsonEnvelope(fail({ code: 'kana-review/submit_failed', message: 'ثبت مرور کانا ناموفق بود — بعداً تلاش کنید.' }), 500);
+  }
+
+  return jsonEnvelope(
+    {
+      ok: true,
+      data: {
+        submitted: results.length,
+        applied: results.filter((r) => r.outcome === 'applied').length,
+        duplicate: results.filter((r) => r.outcome === 'duplicate').length,
+        unknown_kana: results.filter((r) => r.outcome === 'unknown_kana').length,
+        results,
+      },
+    },
+    200,
+  );
+}

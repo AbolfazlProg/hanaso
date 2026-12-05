@@ -354,3 +354,79 @@ export const learningEvents = app.table(
     index('learning_events_received_idx').on(t.receivedAt),
   ],
 );
+
+/* -------------------------------------------------- kana_srs_cards (KANA-SRS 2026-12-05) */
+/**
+ * The NEW kana review system (mission «بازسازی سیستم مرور HANASO — فقط Kana»):
+ * ONE logical card per character with FOUR independent FSRS schedules —
+ * recognition / listening / writing / speaking each carry their own ts-fsrs
+ * Card (same jsonb shape as fsrs_cards.card), so a grade on one dimension
+ * never moves another dimension's date. `dimensions` holds only the dimensions
+ * already introduced (the gradual-entry policy parks the rest — mission §3).
+ *
+ * Migration honesty (mission: «بدون حذف پیشرفت و اطلاعات ارزشمند کاربران»):
+ * a legacy `fsrs_cards` kn-rec row for the same (user, kana) is carried over
+ * on first touch — the recognition schedule is preserved, never reset.
+ */
+export const kanaSrsCards = app.table(
+  'kana_srs_cards',
+  {
+    userId: text('user_id').notNull(),
+    /** KanaItem.kanaId — the stable content id ('hira-a', 'kata-ka', …). */
+    kanaId: text('kana_id').notNull(),
+    /** The station whose completion enrolled this card (traceability). */
+    enrolledStation: text('enrolled_station'),
+    /** Per-dimension ts-fsrs Card — absent dimensions are NOT yet introduced. */
+    dimensions: jsonb('dimensions')
+      .$type<Partial<Record<'recognition' | 'listening' | 'writing' | 'speaking', import('ts-fsrs').Card>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** Introduction instant per dimension (ISO strings — analytics/gradual entry). */
+    introducedAt: jsonb('introduced_at')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** The dimension currently flagged as the card's focus (weakness lock-in). */
+    focusDimension: text('focus_dimension'),
+    focusStreak: integer('focus_streak').notNull().default(0),
+    /** Legacy fsrs_cards kn-rec row carried over at this instant (audit). */
+    kanaMigratedAt: timestamp('kana_migrated_at', { withTimezone: true }),
+    enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.kanaId] })],
+);
+
+/* ------------------------------------------------- kana_srs_revlogs (KANA-SRS 2026-12-05) */
+/**
+ * Append-only kana-SRS review log — one row per graded retrieval (dimension
+ * included). `client_review_id` is UNIQUE: a retried submit replays as a
+ * duplicate and never applies the grade twice (same contract as fsrs_revlogs).
+ */
+export const kanaSrsRevlogs = app.table(
+  'kana_srs_revlogs',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    kanaId: text('kana_id').notNull(),
+    /** The dimension this retrieval exercised (recognition/listening/writing/speaking). */
+    dimension: text('dimension').notNull(),
+    clientReviewId: uuid('client_review_id').notNull(),
+    rating: text('rating').notNull(),
+    grade: integer('grade').notNull(),
+    cardBefore: jsonb('card_before').notNull(),
+    cardAfter: jsonb('card_after').notNull(),
+    dueAfter: timestamp('due_after', { withTimezone: true }).notNull(),
+    /** Speaking only: the learner chose to record + self-rate (no auto judging). */
+    recorded: boolean('recorded').notNull().default(false),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('kana_srs_revlogs_client_review_id_key').on(t.clientReviewId),
+    index('kana_srs_revlogs_user_idx').on(t.userId, t.reviewedAt),
+    index('kana_srs_revlogs_kana_idx').on(t.userId, t.kanaId),
+  ],
+);

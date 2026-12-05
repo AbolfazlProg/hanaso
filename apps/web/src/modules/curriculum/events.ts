@@ -48,10 +48,19 @@ export interface LearningEventPayloads {
     chapter_id: string;
     station_id: string;
     items: string[];
-    engine: 'not-integrated' | 'FSRS-6';
+    engine: 'not-integrated' | 'FSRS-6' | 'KANA-SRS';
     enrolled_count: number;
   };
   kana_gate_measure_completed: { measure: string; score: number; attempt_loop: number };
+  kana_review_logged: {
+    kana_id: string;
+    dimension: string;
+    rating: string;
+    outcome: string;
+    due_after?: string;
+    focus_after?: string | null;
+    recorded?: boolean;
+  };
   reading_word_played: { word: string };
   mnemonic_revealed: { kana_id: string };
   /** Writing practice — structured summary only (DD-111: raw pen paths never leave the browser). */

@@ -1,0 +1,443 @@
+/**
+ * HANASO — KANA-SRS store (2026-12-05): persistence + migration + idempotency.
+ *
+ * The persistence twin of ./scheduler.ts (pure math). Same architecture as the
+ * live fsrs review store (modules/fsrs/review-store.ts): Postgres when
+ * DATABASE_URL is set, honest in-memory DEV/TEST fallback otherwise; the
+ * submit path is idempotent on clientReviewId and serialized per user with a
+ * transaction-scoped advisory lock.
+ *
+ * THE MIGRATION (mission: «مسیر قدیمی مرور کانا را پس از مهاجرت امن به تجربه
+ * جدید منتقل یا بازنشسته کن، بدون حذف پیشرفت و اطلاعات ارزشمند کاربران»):
+ * `migrateLegacyKanaCards()` carries every legacy `fsrs_cards` row of kind
+ * 'kn' into `kana_srs_cards` — the recognition schedule (Card jsonb) is copied
+ * AS-IS (progress preserved, never reset), enrolledStation is kept, and the
+ * legacy row is retired (kind flipped to 'kn-migrated') so the old queue stops
+ * serving it while the historical row + revlogs stay untouched for audit.
+ */
+import { and, eq, sql } from 'drizzle-orm';
+import type { Card } from 'ts-fsrs';
+
+import { getDbClient } from '@/db/client';
+import { runInTx, usingDbTransactions } from '@/db/transactions';
+import { fsrsCards, kanaSrsCards, kanaSrsRevlogs } from '../../../db/schema';
+import { createKanaSrsCard, applyKanaSrsReview, buildKanaSrsQueue, introducePendingDimensions, type KanaSrsCard, type KanaSrsDimension, type KanaSrsQueueEntry, type KanaSrsReviewOutcome } from './scheduler';
+import type { FsrsRating } from '@/modules/fsrs/integration';
+
+/** Legacy itemId shape: 'kn-rec-<kanaId>' (DD-119 — the old kana card id). */
+export function kanaIdFromLegacyItemId(itemId: string): string | null {
+  return itemId.startsWith('kn-rec-') ? itemId.slice('kn-rec-'.length) : null;
+}
+
+/* ------------------------------------------------------------------ contracts */
+
+export interface KanaSrsSubmitInput {
+  kanaId: string;
+  dimension: KanaSrsDimension;
+  rating: FsrsRating;
+  clientReviewId: string;
+  /** Speaking only — the learner recorded + self-rated (analytics, no judging). */
+  recorded?: boolean;
+}
+
+export type KanaSrsSubmitOutcome = 'applied' | 'duplicate' | 'unknown_kana';
+
+export interface KanaSrsSubmitResult {
+  kanaId: string;
+  dimension: KanaSrsDimension;
+  clientReviewId: string;
+  outcome: KanaSrsSubmitOutcome;
+  dueAfter?: string;
+  stateAfter?: number;
+  focusAfter?: KanaSrsDimension | null;
+  introduced?: KanaSrsDimension[];
+}
+
+export interface KanaSrsStore {
+  /** The full due queue (focus cards first within their due instant). */
+  listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]>;
+  /** Count of due dimension-slices (badge). */
+  countDue(userId: string, now: Date): Promise<number>;
+  /** Station-completion enrollment (idempotent — existing cards untouched). */
+  enroll(userId: string, kanaIds: string[], station: string | null, now: Date): Promise<{ enrolled: string[]; already: string[] }>;
+  /** One graded retrieval — idempotent on clientReviewId. */
+  submit(userId: string, input: KanaSrsSubmitInput, now: Date): Promise<KanaSrsSubmitResult>;
+  /** Carry legacy fsrs_cards kn rows into kana_srs_cards (progress preserved). */
+  migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }>;
+  /** All cards of a learner (tests/analytics only). */
+  listCards(userId: string): Promise<KanaSrsCard[]>;
+}
+
+const GRADE_NUM: Record<FsrsRating, 1 | 2 | 3 | 4> = { again: 1, hard: 2, good: 3, easy: 4 };
+
+/* --------------------------------------------------------- in-memory (DEV/TEST) */
+
+interface MemCardRow extends KanaSrsCard {
+  lastReviewAt?: Date;
+  kanaMigratedAt?: string;
+}
+
+export class InMemoryKanaSrsStore implements KanaSrsStore {
+  // DEV/TEST ONLY — production is fail-closed to Postgres.
+  private readonly cards = new Map<string, MemCardRow>();
+  private readonly seenReviewIds = new Set<string>();
+  /** Legacy rows (kind 'kn') keyed by itemId — the migration source of truth. */
+  legacyKnRows: { itemId: string; card: Card; enrolledStation: string | null }[] = [];
+
+  private key(userId: string, kanaId: string): string {
+    return `${userId}\u0000${kanaId}`;
+  }
+
+  async listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]> {
+    const cards: KanaSrsCard[] = [];
+    for (const [k, row] of this.cards) {
+      if (k.startsWith(`${userId}\u0000`)) cards.push(row);
+    }
+    return buildKanaSrsQueue(cards, now, limit);
+  }
+
+  async countDue(userId: string, now: Date): Promise<number> {
+    return (await this.listDueQueue(userId, now, 50)).length === 50 ? 50 : (await this.countAll(userId, now));
+  }
+
+  private async countAll(userId: string, now: Date): Promise<number> {
+    let n = 0;
+    for (const [k, row] of this.cards) {
+      if (!k.startsWith(`${userId}\u0000`)) continue;
+      for (const dim of ['recognition', 'listening', 'writing', 'speaking'] as const) {
+        const schedule = row.dimensions[dim];
+        if (schedule && schedule.due.getTime() <= now.getTime()) n += 1;
+      }
+    }
+    return n;
+  }
+
+  async enroll(userId: string, kanaIds: string[], station: string | null, now: Date): Promise<{ enrolled: string[]; already: string[] }> {
+    const enrolled: string[] = [];
+    const already: string[] = [];
+    for (const kanaId of kanaIds) {
+      const key = this.key(userId, kanaId);
+      if (this.cards.has(key)) {
+        already.push(kanaId);
+        continue;
+      }
+      this.cards.set(key, { ...createKanaSrsCard(kanaId, station, now) });
+      enrolled.push(kanaId);
+    }
+    return { enrolled, already };
+  }
+
+  async submit(userId: string, input: KanaSrsSubmitInput, now: Date): Promise<KanaSrsSubmitResult> {
+    if (this.seenReviewIds.has(input.clientReviewId)) {
+      return { kanaId: input.kanaId, dimension: input.dimension, clientReviewId: input.clientReviewId, outcome: 'duplicate' };
+    }
+    const row = this.cards.get(this.key(userId, input.kanaId));
+    if (!row || !row.dimensions[input.dimension]) {
+      return { kanaId: input.kanaId, dimension: input.dimension, clientReviewId: input.clientReviewId, outcome: 'unknown_kana' };
+    }
+    const outcome = applyKanaSrsReview(row, { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating }, now);
+    // gradual entry: after a strong recognition the next dimensions may join
+    const introduced = introducePendingDimensions(outcome.card, now);
+    const finalCard = introduced.card;
+    Object.assign(row, finalCard, { lastReviewAt: now });
+    this.seenReviewIds.add(input.clientReviewId);
+    return {
+      kanaId: input.kanaId,
+      dimension: input.dimension,
+      clientReviewId: input.clientReviewId,
+      outcome: 'applied',
+      dueAfter: outcome.dueAfter,
+      stateAfter: outcome.stateAfter,
+      focusAfter: outcome.focusAfter,
+      introduced: introduced.introduced,
+    };
+  }
+
+  async migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }> {
+    const migrated: string[] = [];
+    const skipped: string[] = [];
+    // pull the legacy rows from the shared in-memory FSRS store (same singleton
+    // family as the Pg twin reading app.fsrs_cards)
+    const { getFsrsReviewStore } = await import('@/lib/poc/stores');
+    const { InMemoryFsrsReviewStore } = await import('@/modules/fsrs/review-store');
+    const legacyStore = getFsrsReviewStore();
+    const legacyRows =
+      legacyStore instanceof InMemoryFsrsReviewStore
+        ? ((legacyStore as unknown as { cards: Map<string, { kind: string; card: Card; enrollStationSlug: string }> }).cards)
+        : null;
+    if (legacyRows) {
+      for (const [key, row] of legacyRows) {
+        if (!key.startsWith(`${userId}\u0000`)) continue;
+        if (row.kind !== 'kn') continue; // retired rows are 'kn-migrated'
+        const itemId = key.slice(userId.length + 1);
+        this.legacyKnRows.push({ itemId, card: row.card, enrolledStation: row.enrollStationSlug });
+      }
+    }
+    for (const legacy of this.legacyKnRows) {
+      const kanaId = kanaIdFromLegacyItemId(legacy.itemId);
+      if (!kanaId) continue;
+      const key = this.key(userId, kanaId);
+      if (this.cards.has(key)) {
+        skipped.push(kanaId);
+        continue;
+      }
+      this.cards.set(key, {
+        kanaId,
+        enrolledStation: legacy.enrolledStation,
+        dimensions: { recognition: legacy.card },
+        introducedAt: { recognition: now.toISOString() },
+        focusDimension: null,
+        focusStreak: 0,
+        enrolledAt: now.toISOString(),
+        updatedAt: now.toISOString(),
+        kanaMigratedAt: now.toISOString(),
+      });
+      migrated.push(kanaId);
+      // retire the legacy row (history stays; the old queue stops serving it)
+      if (legacyRows) {
+        const row = legacyRows.get(`${userId}\u0000${legacy.itemId}`);
+        if (row) row.kind = 'kn-migrated';
+      }
+    }
+    this.legacyKnRows = this.legacyKnRows.filter((l) => migrated.includes(kanaIdFromLegacyItemId(l.itemId) ?? ''));
+    return { migrated, skipped };
+  }
+
+  async listCards(userId: string): Promise<KanaSrsCard[]> {
+    const out: KanaSrsCard[] = [];
+    for (const [k, row] of this.cards) {
+      if (k.startsWith(`${userId}\u0000`)) out.push(row);
+    }
+    return out;
+  }
+
+  reset(): void {
+    this.cards.clear();
+    this.seenReviewIds.clear();
+    this.legacyKnRows = [];
+  }
+}
+
+/* ------------------------------------------------------------------ Postgres */
+
+function advisoryKey(userId: string): string {
+  return `126200:${userId}`;
+}
+
+function rowToCard(r: {
+  kanaId: string;
+  enrolledStation: string | null;
+  dimensions: KanaSrsCard['dimensions'];
+  introducedAt: Record<string, string>;
+  focusDimension: string | null;
+  focusStreak: number;
+  kanaMigratedAt: Date | null;
+  enrolledAt: Date;
+  updatedAt: Date;
+}): KanaSrsCard {
+  const dims: KanaSrsCard['dimensions'] = {};
+  for (const dim of ['recognition', 'listening', 'writing', 'speaking'] as const) {
+    const c = r.dimensions[dim];
+    if (c) dims[dim] = { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined };
+  }
+  return {
+    kanaId: r.kanaId,
+    enrolledStation: r.enrolledStation,
+    dimensions: dims,
+    introducedAt: { ...r.introducedAt },
+    focusDimension: (r.focusDimension as KanaSrsDimension | null) ?? null,
+    focusStreak: r.focusStreak,
+    enrolledAt: r.enrolledAt.toISOString(),
+    updatedAt: r.updatedAt.toISOString(),
+    ...(r.kanaMigratedAt ? { kanaMigratedAt: r.kanaMigratedAt.toISOString() } : {}),
+  };
+}
+
+export class PgKanaSrsStore implements KanaSrsStore {
+  async listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select()
+      .from(kanaSrsCards)
+      .where(eq(kanaSrsCards.userId, userId));
+    const cards = rows.map(rowToCard);
+    return buildKanaSrsQueue(cards, now, limit);
+  }
+
+  async countDue(userId: string, now: Date): Promise<number> {
+    const { db } = getDbClient();
+    // count due slices in SQL — dimensions jsonb, due per dimension
+    const rows = await db
+      .select({ dims: kanaSrsCards.dimensions })
+      .from(kanaSrsCards)
+      .where(eq(kanaSrsCards.userId, userId));
+    let n = 0;
+    for (const r of rows) {
+      for (const dim of ['recognition', 'listening', 'writing', 'speaking'] as const) {
+        const c = r.dims[dim];
+        if (c && new Date(c.due).getTime() <= now.getTime()) n += 1;
+      }
+    }
+    return n;
+  }
+
+  async enroll(userId: string, kanaIds: string[], station: string | null, now: Date): Promise<{ enrolled: string[]; already: string[] }> {
+    if (kanaIds.length === 0) return { enrolled: [], already: [] };
+    return runInTx(async (tx) => {
+      const fresh = createKanaSrsCard('__fresh__', station, now);
+      const freshDims = fresh.dimensions;
+      const rows = kanaIds.map((kanaId) => ({
+        userId,
+        kanaId,
+        enrolledStation: station,
+        dimensions: freshDims,
+        introducedAt: fresh.introducedAt,
+        focusDimension: null,
+        focusStreak: 0,
+        enrolledAt: now,
+        updatedAt: now,
+      }));
+      const inserted = await tx.db
+        .insert(kanaSrsCards)
+        .values(rows)
+        .onConflictDoNothing()
+        .returning({ kanaId: kanaSrsCards.kanaId });
+      const insertedSet = new Set(inserted.map((r) => r.kanaId));
+      return {
+        enrolled: kanaIds.filter((id) => insertedSet.has(id)),
+        already: kanaIds.filter((id) => !insertedSet.has(id)),
+      };
+    });
+  }
+
+  async submit(userId: string, input: KanaSrsSubmitInput, now: Date): Promise<KanaSrsSubmitResult> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+
+      // Idempotency FIRST — same clientReviewId replays as duplicate.
+      const [prior] = await tx.db
+        .select({ kanaId: kanaSrsRevlogs.kanaId, dimension: kanaSrsRevlogs.dimension, dueAfter: kanaSrsRevlogs.dueAfter, cardAfter: kanaSrsRevlogs.cardAfter })
+        .from(kanaSrsRevlogs)
+        .where(eq(kanaSrsRevlogs.clientReviewId, input.clientReviewId))
+        .limit(1);
+      if (prior) {
+        return {
+          kanaId: prior.kanaId,
+          dimension: prior.dimension as KanaSrsDimension,
+          clientReviewId: input.clientReviewId,
+          outcome: 'duplicate' as const,
+          dueAfter: prior.dueAfter.toISOString(),
+          stateAfter: Number((prior.cardAfter as { state?: number }).state ?? 2),
+        };
+      }
+
+      const [row] = await tx.db
+        .select()
+        .from(kanaSrsCards)
+        .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, input.kanaId)))
+        .limit(1);
+      if (!row || !row.dimensions[input.dimension]) {
+        return { kanaId: input.kanaId, dimension: input.dimension, clientReviewId: input.clientReviewId, outcome: 'unknown_kana' as const };
+      }
+      const card = rowToCard(row);
+      const cardBefore = card.dimensions[input.dimension]!;
+
+      const outcome: KanaSrsReviewOutcome = applyKanaSrsReview(card, { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating }, now);
+      const introduced = introducePendingDimensions(outcome.card, now);
+      const finalCard = introduced.card;
+      const finalSchedule = finalCard.dimensions[input.dimension]!;
+
+      await tx.db.insert(kanaSrsRevlogs).values({
+        userId,
+        kanaId: input.kanaId,
+        dimension: input.dimension,
+        clientReviewId: input.clientReviewId,
+        rating: input.rating,
+        grade: GRADE_NUM[input.rating],
+        cardBefore,
+        cardAfter: finalSchedule,
+        dueAfter: finalSchedule.due,
+        recorded: input.recorded === true,
+        reviewedAt: now,
+      });
+
+      await tx.db
+        .update(kanaSrsCards)
+        .set({
+          dimensions: finalCard.dimensions,
+          introducedAt: finalCard.introducedAt,
+          focusDimension: finalCard.focusDimension,
+          focusStreak: finalCard.focusStreak,
+          updatedAt: now,
+          lastReviewAt: now,
+        })
+        .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, input.kanaId)));
+
+      return {
+        kanaId: input.kanaId,
+        dimension: input.dimension,
+        clientReviewId: input.clientReviewId,
+        outcome: 'applied' as const,
+        dueAfter: outcome.dueAfter,
+        stateAfter: outcome.stateAfter,
+        focusAfter: outcome.focusAfter,
+        introduced: introduced.introduced,
+      };
+    });
+  }
+
+  async migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }> {
+    return runInTx(async (tx) => {
+      // legacy kn-rec rows not yet carried over (retired rows are kind 'kn-migrated')
+      const legacy = await tx.db
+        .select({ itemId: fsrsCards.itemId, kind: fsrsCards.kind, enrolledStation: fsrsCards.enrolledStation, card: fsrsCards.card })
+        .from(fsrsCards)
+        .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.kind, 'kn')));
+      const migrated: string[] = [];
+      const skipped: string[] = [];
+      for (const leg of legacy) {
+        const kanaId = kanaIdFromLegacyItemId(leg.itemId);
+        if (!kanaId) continue;
+        const [existing] = await tx.db
+          .select({ kanaId: kanaSrsCards.kanaId })
+          .from(kanaSrsCards)
+          .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, kanaId)))
+          .limit(1);
+        if (existing) {
+          skipped.push(kanaId);
+        } else {
+          await tx.db.insert(kanaSrsCards).values({
+            userId,
+            kanaId,
+            enrolledStation: leg.enrolledStation,
+            dimensions: { recognition: leg.card },
+            introducedAt: { recognition: now.toISOString() },
+            focusDimension: null,
+            focusStreak: 0,
+            kanaMigratedAt: now,
+            enrolledAt: now,
+            updatedAt: now,
+          }).onConflictDoNothing();
+          migrated.push(kanaId);
+        }
+        // retire the legacy row (history + revlogs stay; queue stops serving)
+        await tx.db
+          .update(fsrsCards)
+          .set({ kind: 'kn-migrated', updatedAt: now })
+          .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.itemId, leg.itemId)));
+      }
+      return { migrated, skipped };
+    });
+  }
+
+  async listCards(userId: string): Promise<KanaSrsCard[]> {
+    const { db } = getDbClient();
+    const rows = await db.select().from(kanaSrsCards).where(eq(kanaSrsCards.userId, userId));
+    return rows.map(rowToCard);
+  }
+}
+
+/** The active store (DATABASE_URL switch — mirrors lib/poc/stores.ts). */
+export function createKanaSrsStore(): KanaSrsStore {
+  return usingDbTransactions() ? new PgKanaSrsStore() : new InMemoryKanaSrsStore();
+}

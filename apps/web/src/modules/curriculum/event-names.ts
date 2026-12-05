@@ -40,6 +40,8 @@ export const LEARNING_EVENTS = [
   'writing_practice_completed',
   // review engine (owner-pass 2026-11-19 — the FSRS port went live)
   'review_logged',
+  // kana-SRS (2026-12-05 — the per-dimension kana review system)
+  'kana_review_logged',
 ] as const;
 
 export type LearningEventName = (typeof LEARNING_EVENTS)[number];
