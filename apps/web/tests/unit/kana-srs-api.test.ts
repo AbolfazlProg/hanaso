@@ -177,7 +177,7 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
     const introduced = introducePendingDimensions(
       {
         ...hiraA,
-        dimensions: { ...hiraA.dimensions, recognition: { ...hiraA.dimensions.recognition!, state: 2 as 2 } },
+        dimensions: { ...hiraA.dimensions, recognition: { ...hiraA.dimensions.recognition!, state: 2 as const } },
       },
       new Date(),
     );

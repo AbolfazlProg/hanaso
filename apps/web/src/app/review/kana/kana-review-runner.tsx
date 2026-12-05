@@ -151,15 +151,13 @@ export function KanaReviewRunner({
   /** Listening: autoplay the mora once on card entry (its own independent file). */
   useEffect(() => {
     if (card?.dimension === 'listening' && phase === 'prompt') play(card.audio);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, phase]);
+  }, [card, index, phase, play]);
 
   /** Reset per-card transient state on advance. */
   useEffect(() => {
     recorder.reset();
     setNextDue(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index]);
+  }, [index, recorder.reset]);
 
   const rate = useCallback(
     async (rating: Rating) => {
