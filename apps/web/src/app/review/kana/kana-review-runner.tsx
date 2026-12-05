@@ -26,7 +26,21 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Ear, Eraser, Eye, Loader2, Mic, MicOff, PenLine, Play, RotateCcw, SkipForward, Volume2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Ear,
+  Eraser,
+  Eye,
+  Loader2,
+  Mic,
+  MicOff,
+  PenLine,
+  Play,
+  RotateCcw,
+  SkipForward,
+  Volume2,
+} from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
@@ -278,7 +292,10 @@ export function KanaReviewRunner({
 
   if (phase === 'done') {
     return (
-      <div role="status" className="flex flex-col gap-4 rounded-2xl border-2 border-success bg-card p-8 text-center shadow-card">
+      <div
+        role="status"
+        className="flex flex-col gap-4 rounded-2xl border-2 border-success bg-card p-8 text-center shadow-card"
+      >
         <p className="text-h3 font-black text-success">{fa.kanaReview.doneTitle}</p>
         <p className="text-body text-ink-soft">
           {fa.kanaReview.doneBody}
@@ -314,10 +331,30 @@ export function KanaReviewRunner({
    * on the client we estimate from the stored dueAt delta per button (the
    * real numbers land on the reveal after submit). */
   const ANKI_BUTTONS: { value: Rating; label: string; hint: string; tone: string }[] = [
-    { value: 'again', label: fa.kanaReview.again, hint: fa.kanaReview.againHint, tone: 'border-error/60 text-error hover:bg-error/10' },
-    { value: 'hard', label: fa.kanaReview.hard, hint: fa.kanaReview.hardHint, tone: 'border-amber-600/60 text-amber-700 hover:bg-amber-100' },
-    { value: 'good', label: fa.kanaReview.good, hint: fa.kanaReview.goodHint, tone: 'border-indigo/60 text-indigo-deep hover:bg-indigo-wash' },
-    { value: 'easy', label: fa.kanaReview.easy, hint: fa.kanaReview.easyHint, tone: 'border-success/60 text-success hover:bg-success/10' },
+    {
+      value: 'again',
+      label: fa.kanaReview.again,
+      hint: fa.kanaReview.againHint,
+      tone: 'border-error/60 text-error hover:bg-error/10',
+    },
+    {
+      value: 'hard',
+      label: fa.kanaReview.hard,
+      hint: fa.kanaReview.hardHint,
+      tone: 'border-amber-600/60 text-amber-700 hover:bg-amber-100',
+    },
+    {
+      value: 'good',
+      label: fa.kanaReview.good,
+      hint: fa.kanaReview.goodHint,
+      tone: 'border-indigo/60 text-indigo-deep hover:bg-indigo-wash',
+    },
+    {
+      value: 'easy',
+      label: fa.kanaReview.easy,
+      hint: fa.kanaReview.easyHint,
+      tone: 'border-success/60 text-success hover:bg-success/10',
+    },
   ];
 
   return (
@@ -572,7 +609,9 @@ export function KanaReviewRunner({
                     onClick={() => void rate(b.value)}
                     className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border-2 bg-paper px-3 py-3 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 ${b.tone}`}
                   >
-                    <span className="text-body font-black">{submitting ? <Loader2 aria-hidden className="size-5 animate-spin" /> : b.label}</span>
+                    <span className="text-body font-black">
+                      {submitting ? <Loader2 aria-hidden className="size-5 animate-spin" /> : b.label}
+                    </span>
                     <span className="text-caption leading-snug text-ink-soft">{b.hint}</span>
                   </button>
                 ))}

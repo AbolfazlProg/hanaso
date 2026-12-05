@@ -90,9 +90,7 @@ function counterpartOf(kanaId: string): KanaCounterpart | null {
   if (!item) return null;
   const romaji = item.romaji.replace(/^(.)[a-z]*$/u, '$1'); // row consonant+? — match by romaji equality instead
   void romaji;
-  const other = KANA_ITEMS.find(
-    (k) => k.script !== item.script && k.romaji === item.romaji && k.row === item.row,
-  );
+  const other = KANA_ITEMS.find((k) => k.script !== item.script && k.romaji === item.romaji && k.row === item.row);
   if (!other) return null;
   return { glyph: other.glyph, kanaId: other.kanaId, script: other.script };
 }
