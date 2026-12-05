@@ -14,7 +14,7 @@
  *  BACK (mission §2 — the complete dossier): glyph · romaji · Persian
  *  pronunciation guide + pitfall note · independent mora audio (replay) ·
  *  stroke count + Persian stroke hint + reference stroke order · the taught
- *  counterpart glyph (あ↔ア) · host words · confusables · the mnemonic story.
+ *  counterpart glyph (あ/ア) · host words · confusables · the mnemonic story.
  *
  *  FOUR ANKI BUTTONS with a one-line Persian explanation each and the REAL
  *  FSRS-scheduled next interval (ms-accurate, fa-IR digits, «همین امروز» /
@@ -562,7 +562,7 @@ export function KanaReviewRunner({
                     <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.counterpartSection}</p>
                     <p className="text-small text-ink">
                       <span dir="ltr" lang="ja" className="text-lead font-bold">
-                        {card.glyph} ↔ {card.counterpart.glyph}
+                        {card.glyph} — {card.counterpart.glyph}
                       </span>{' '}
                       — {card.counterpart.script === 'kata' ? 'کاتاکانای این صدا' : 'هیراگانای این صدا'}
                     </p>
