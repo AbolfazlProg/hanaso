@@ -9,6 +9,11 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    // KANA-REVIEW-V9: the CI runner (4GB) OOMed a fork worker during the
+    // unit run (heap 4GB ceiling, 'Ineffective mark-compacts'). Two levers:
+    // a raised worker heap + capped fork concurrency keeps the memory flat
+    // without re-sequencing tests.
+    poolOptions: { forks: { maxForks: 2, minForks: 1 } },
     // .tsx (component markup via react-dom/server) added in TASK-M0-09
     include: ['tests/**/*.test.ts', 'tests/**/*.spec.ts', 'tests/**/*.test.tsx', 'db/tests/**/*.spec.ts'],
     // real-PostgreSQL suite lives in tests/integration-pg (own config: pnpm test:integration)
