@@ -430,3 +430,31 @@ export const kanaSrsRevlogs = app.table(
     index('kana_srs_revlogs_kana_idx').on(t.userId, t.kanaId),
   ],
 );
+
+/* ---------------------------------------------- kana_srs_sessions (KANA-REVIEW-V6 §7 2026-12-06) */
+/**
+ * The SERVER-SIDE review session — «refresh must behave like pausing the
+ * review» (owner V6 §7). One row per user holds the pinned queue snapshot
+ * (ordered entries) plus the active-card pointer and the reveal flag, so a
+ * page reload / logout / reconnect resumes the EXACT same card at the exact
+ * same face. The pointer only moves on an explicit rating (submit → advance);
+ * a duplicate submit (same clientReviewId) advances nothing.
+ */
+export const kanaSrsSessions = app.table(
+  'kana_srs_sessions',
+  {
+    userId: text('user_id').primaryKey(),
+    /** The pinned queue at session build: [{kanaId, dimension}] in order. */
+    queue: jsonb('queue')
+      .$type<Array<{ kanaId: string; dimension: string }>>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    /** Index of the ACTIVE card inside `queue` (0-based; ≥ length → done). */
+    position: integer('position').notNull().default(0),
+    /** true = the learner already revealed THIS card's back (survives refresh). */
+    revealed: boolean('revealed').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('kana_srs_sessions_updated_idx').on(t.updatedAt)],
+);

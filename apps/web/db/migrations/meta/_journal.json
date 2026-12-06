@@ -64,6 +64,13 @@
       "when": 1799200000000,
       "tag": "0008_kana_srs",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1799300000000,
+      "tag": "0009_kana_srs_sessions",
+      "breakpoints": true
     }
   ]
 }

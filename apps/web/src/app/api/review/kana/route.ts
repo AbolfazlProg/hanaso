@@ -64,8 +64,9 @@ export async function POST(req: Request): Promise<NextResponse> {
   const store = getKanaSrsStore();
   const results: SubmitRow[] = [];
   try {
+    const now = new Date();
     for (const item of parsed.data.reviews) {
-      const result = await store.submit(guard.userId, item, new Date());
+      const result = await store.submit(guard.userId, item, now);
       results.push(result);
       recordLearningEvent(
         'kana_review_logged',
@@ -80,6 +81,19 @@ export async function POST(req: Request): Promise<NextResponse> {
         },
         guard.userId,
       );
+    }
+    // KANA-REVIEW-V6 §7: ONLY an applied rating advances the pinned session —
+    // a duplicate replay (double-click / refreshed submit) moves nothing.
+    // Absent session (a caller that never opened the page) advances nothing —
+    // the review itself still landed; the page builds the session on next visit.
+    const applied = results.some((r) => r.outcome === 'applied');
+    if (applied) {
+      const existing = await store.getSession(guard.userId);
+      if (existing) {
+        const session = await store.advanceSession(guard.userId, now);
+        // queue exhausted → the next visit builds a fresh session
+        if (session.position >= session.queue.length) await store.clearSession(guard.userId);
+      }
     }
   } catch (err) {
     console.error('[hanaso/kana-review] submit failed', err);
