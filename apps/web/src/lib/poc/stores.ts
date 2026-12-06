@@ -30,6 +30,7 @@ import { InMemoryEventStore } from './event-store';
 import { assertProductionDatabase, databaseConfigured, getDbClient } from '@/db/client';
 import { createFsrsReviewStore, InMemoryFsrsReviewStore, type FsrsReviewStore } from '@/modules/fsrs/review-store';
 import { createKanaSrsStore, InMemoryKanaSrsStore, type KanaSrsStore } from '@/modules/kana-srs/store';
+import { createFsrsProfileStore, type FsrsProfileStore } from '@/modules/kana-srs/profile-store';
 import {
   createLearningEventsStore,
   InMemoryLearningEventsStore,
@@ -56,6 +57,7 @@ const storeCache = globalThis as typeof globalThis & {
     learningObjectStore: LearningObjectRepository | null;
     fsrsReviewStore: FsrsReviewStore | null;
     kanaSrsStore: KanaSrsStore | null;
+    fsrsProfileStore: FsrsProfileStore | null;
     learningEventsStore: LearningEventsStore | null;
   };
 };
@@ -69,6 +71,7 @@ storeCache.__hanasoStores ??= {
   learningObjectStore: null,
   fsrsReviewStore: null,
   kanaSrsStore: null,
+  fsrsProfileStore: null,
   learningEventsStore: null,
 };
 const singletons = storeCache.__hanasoStores;
@@ -156,6 +159,12 @@ export function getFsrsReviewStore(): FsrsReviewStore {
   assertStoreBackend();
   singletons.fsrsReviewStore ??= usingPostgresStores() ? createFsrsReviewStore() : new InMemoryFsrsReviewStore();
   return singletons.fsrsReviewStore;
+}
+
+/** V9 (2026-12-06): the per-user FSRS personalization row store. */
+export function getFsrsProfileStore(): FsrsProfileStore {
+  singletons.fsrsProfileStore ??= createFsrsProfileStore();
+  return singletons.fsrsProfileStore;
 }
 
 /** KANA-SRS store (2026-12-05 — modules/kana-srs/store.ts): the per-dimension kana review system. */

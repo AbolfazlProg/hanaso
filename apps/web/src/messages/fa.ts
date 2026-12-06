@@ -707,6 +707,19 @@ export const fa = {
     chapterCompleteTitle: 'فصل کامل شد',
     poUnitLabel: 'واحد آزمایشی (نمونهٔ فنی)',
   },
+  /* KANA-REVIEW-V9 §5 (2026-12-06): the Review Library — مخزن جامع مرور. */
+  library: {
+    title: 'مخزن مرور',
+    lead: 'همهٔ نویسه‌های آموزش‌دیدهٔ تو، با وضعیت هر جنبه و تاریخچهٔ مرور — فقط برای مشاهده و پیش‌نمایش؛ هیچ تغییری در زمان‌بندی نمی‌دهد.',
+    searchPlaceholder: 'جست‌وجو: نویسه، روماجی یا شناسه…',
+    empty: 'موردی با این فیلترها پیدا نشد.',
+    facetStates: 'وضعیت جنبه‌های یادگیری',
+    previewTitle: 'پیش‌نمایش قالب‌های مرور',
+    previewNotIntroduced: 'این جنبه هنوز وارد چرخهٔ مرورت نشده است؛ قالبش همین‌جا قابل مشاهده است.',
+    historyTitle: 'تاریخچهٔ مرور',
+    historyEmpty: 'هنوز مروری برای این نویسه ثبت نشده است.',
+  },
+
   /*
    * UX-AUDIT #144 — the minimal product shell: the settings/profile page
    * (previously a 404). Honest minimal scope: device-local display defaults +

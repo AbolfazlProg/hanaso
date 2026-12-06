@@ -1,7 +1,8 @@
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
-import { getKanaSrsStore } from '@/lib/poc/stores';
+import { getFsrsProfileStore, getKanaSrsStore } from '@/lib/poc/stores';
+import type { FsrsProfile } from '@/modules/kana-srs/engine';
 import { resolveKanaSrsCard, type KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
@@ -51,8 +52,12 @@ export default async function KanaReviewPage() {
   // KANA-REVIEW-V6 §7: the SERVER-side session pins the queue + active card +
   // reveal flag, so a refresh resumes the SAME card on the SAME face.
   let sessionRevealed = false;
+  let profile: FsrsProfile | null = null;
   try {
     const store = getKanaSrsStore();
+    // V9: the learner's personalization row — the previews and the page's
+    // resolved intervals come from the learner's OWN engine parameters.
+    profile = await getFsrsProfileStore().get(learnerId);
     const now = new Date();
     // one-time legacy carry (idempotent — retired rows never re-migrate)
     await store.migrateLegacyKanaCards(learnerId, now);
@@ -61,7 +66,24 @@ export default async function KanaReviewPage() {
     const buildQueue = () => store.listDueQueue(learnerId, new Date(), 50);
     // ensureSession ONLY builds when absent — refresh returns the pinned
     // session untouched (no reshuffle, no card consumed).
-    const session = await store.ensureSession(learnerId, buildQueue, now);
+    let session = await store.ensureSession(learnerId, buildQueue, now);
+
+    /* V9 (mission §1 — the intraday learning cycle): a pinned session whose
+     * remaining slice is exhausted, while minute-step slices HAVE crossed
+     * their due in the meantime, is extended (not rebuilt) with those slices
+     * — «کارت‌های دارای زمان‌بندی دقیقه‌ای همان روز باقی بمانند». The extension
+     * is idempotent per (kanaId, dimension), so a page refresh never
+     * duplicates them; the loop only needs one pass in practice. */
+    for (let guard = 0; guard < 2 && session.queue.slice(session.position).length === 0; guard += 1) {
+      const intraday = (await buildQueue()).filter((e) => Number(e.state) === 1 || Number(e.state) === 3);
+      if (intraday.length === 0) break;
+      const extended = await store.extendSession(
+        learnerId,
+        intraday.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension })),
+      );
+      if (!extended) break;
+      session = extended;
+    }
 
     // resolve ONLY the cards the pinned session still has ahead of it;
     // entries already rated in this session (position < i) are done
@@ -87,7 +109,10 @@ export default async function KanaReviewPage() {
     loadFailed = true;
   }
 
-  const cards = queue.map((q) => resolveKanaSrsCard(q)).filter((c): c is KanaSrsReviewCard => c !== null);
+  const profileRef: FsrsProfile | null = profile ?? null;
+  const cards = queue
+    .map((q) => resolveKanaSrsCard(q, new Date(), profileRef))
+    .filter((c): c is KanaSrsReviewCard => c !== null);
   const accountDoor = await resolveAccountDoor();
 
   return (

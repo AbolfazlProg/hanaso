@@ -15,7 +15,7 @@
  * legacy row is retired (kind flipped to 'kn-migrated') so the old queue stops
  * serving it while the historical row + revlogs stay untouched for audit.
  */
-import { and, eq, sql } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
@@ -60,6 +60,8 @@ export interface KanaSrsSubmitResult {
   stateAfter?: number;
   focusAfter?: KanaSrsDimension | null;
   introduced?: KanaSrsDimension[];
+  /** V9: the graded slice stays in the pinned session (intraday minute step). */
+  requeued?: boolean;
 }
 
 export interface KanaSrsStore {
@@ -75,11 +77,21 @@ export interface KanaSrsStore {
     now: Date,
   ): Promise<{ enrolled: string[]; already: string[] }>;
   /** One graded retrieval — idempotent on clientReviewId. */
-  submit(userId: string, input: KanaSrsSubmitInput, now: Date): Promise<KanaSrsSubmitResult>;
+  submit(
+    userId: string,
+    input: KanaSrsSubmitInput,
+    now: Date,
+    profile?: import('./engine').FsrsProfile | null,
+  ): Promise<KanaSrsSubmitResult>;
   /** Carry legacy fsrs_cards kn rows into kana_srs_cards (progress preserved). */
   migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }>;
   /** All cards of a learner (tests/analytics only). */
   listCards(userId: string): Promise<KanaSrsCard[]>;
+  /** V9 (library §5): the per-kana review history (read-only, newest first). */
+  listCardHistory(
+    userId: string,
+    kanaId: string,
+  ): Promise<Array<{ dimension: string; rating: string; reviewedAt: Date; dueAfter: Date }>>;
   /* ————— KANA-REVIEW-V6 §7: the server-side review session ————— */
   /** The user's pinned session, or null when none exists yet. */
   getSession(userId: string): Promise<KanaSrsSession | null>;
@@ -92,6 +104,8 @@ export interface KanaSrsStore {
   backSession(userId: string, now: Date): Promise<KanaSrsSession | null>;
   /** Persist the reveal flag (survives refresh; reset on advance). */
   markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void>;
+  /** V9: append re-queued intraday slices to the pinned session's tail. */
+  extendSession(userId: string, slice: Array<{ kanaId: string; dimension: string }>): Promise<KanaSrsSession | null>;
   /** Drop the session (queue exhausted → next visit builds a fresh one). */
   clearSession(userId: string): Promise<void>;
 }
@@ -119,6 +133,15 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
   private readonly seenReviewIds = new Set<string>();
   /** Legacy rows (kind 'kn') keyed by itemId — the migration source of truth. */
   legacyKnRows: { itemId: string; card: Card; enrolledStation: string | null }[] = [];
+  /** V9: in-memory revlog rows (the Pg twin reads the kana_srs_revlogs table). */
+  private readonly revlogs: Array<{
+    userId: string;
+    kanaId: string;
+    dimension: string;
+    rating: string;
+    reviewedAt: Date;
+    dueAfter: Date;
+  }> = [];
 
   private key(userId: string, kanaId: string): string {
     return `${userId}\u0000${kanaId}`;
@@ -168,7 +191,12 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return { enrolled, already };
   }
 
-  async submit(userId: string, input: KanaSrsSubmitInput, now: Date): Promise<KanaSrsSubmitResult> {
+  async submit(
+    userId: string,
+    input: KanaSrsSubmitInput,
+    now: Date,
+    profile: import('./engine').FsrsProfile | null = null,
+  ): Promise<KanaSrsSubmitResult> {
     if (this.seenReviewIds.has(input.clientReviewId)) {
       return {
         kanaId: input.kanaId,
@@ -190,12 +218,26 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
       row,
       { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating },
       now,
+      profile,
     );
     // gradual entry: after a strong recognition the next dimensions may join
     const introduced = introducePendingDimensions(outcome.card, now);
     const finalCard = introduced.card;
+    const finalSchedule = finalCard.dimensions[input.dimension]!;
     Object.assign(row, finalCard, { lastReviewAt: now });
     this.seenReviewIds.add(input.clientReviewId);
+    this.revlogs.push({
+      userId,
+      kanaId: input.kanaId,
+      dimension: input.dimension,
+      rating: input.rating,
+      reviewedAt: now,
+      dueAfter: finalSchedule.due,
+    });
+    // V9 (mission §1): a minute-step outcome re-enters the pinned session's
+    // tail — the twin of the Pg store's requeue path.
+    const requeued = finalSchedule.due.getTime() - now.getTime() <= 45 * 60 * 1000;
+    if (requeued) await this.extendSession(userId, [{ kanaId: input.kanaId, dimension: input.dimension }]);
     return {
       kanaId: input.kanaId,
       dimension: input.dimension,
@@ -205,6 +247,7 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
       stateAfter: outcome.stateAfter,
       focusAfter: outcome.focusAfter,
       introduced: introduced.introduced,
+      requeued,
     };
   }
 
@@ -267,6 +310,15 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return out;
   }
 
+  async listCardHistory(
+    userId: string,
+    kanaId: string,
+  ): Promise<Array<{ dimension: string; rating: string; reviewedAt: Date; dueAfter: Date }>> {
+    return this.revlogs
+      .filter((r) => r.userId === userId && r.kanaId === kanaId)
+      .sort((a, b) => b.reviewedAt.getTime() - a.reviewedAt.getTime());
+  }
+
   private readonly sessions = new Map<string, KanaSrsSession>();
 
   async getSession(userId: string): Promise<KanaSrsSession | null> {
@@ -289,6 +341,32 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
       revealed: false,
     };
     this.sessions.set(userId, session);
+    return session;
+  }
+
+  /** V9 (mission §1 — the intraday learning cycle): append the re-queued
+   *  slice to the PINNED session's remaining tail. A Learning/Relearning
+   *  card whose new due is minutes away re-enters the SAME session once
+   *  its clock crosses — never left for tomorrow, never a second session.
+   *  Idempotent per (kanaId, dimension) — a slice already ahead of the
+   *  pointer is not duplicated. */
+  async extendSession(
+    userId: string,
+    slice: Array<{ kanaId: string; dimension: string }>,
+  ): Promise<KanaSrsSession | null> {
+    const session = this.sessions.get(userId);
+    if (!session || slice.length === 0) return session ?? null;
+    // V9 fix: dedupe against the slice AFTER the active card (position+1) —
+    // the graded card itself sits AT the pointer and MUST be able to re-enter
+    // the tail (the Anki back-of-queue rule). Without this, a requeue of the
+    // active card is silently swallowed (found live: requeued=true, queue
+    // unchanged).
+    const ahead = new Set(session.queue.slice(session.position + 1).map((e) => `${e.kanaId}\u0000${e.dimension}`));
+    for (const e of slice) {
+      if (ahead.has(`${e.kanaId}\u0000${e.dimension}`)) continue;
+      session.queue.push({ kanaId: e.kanaId, dimension: e.dimension as KanaSrsDimension });
+      ahead.add(`${e.kanaId}\u0000${e.dimension}`);
+    }
     return session;
   }
 
@@ -334,6 +412,7 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     this.cards.clear();
     this.seenReviewIds.clear();
     this.legacyKnRows = [];
+    this.revlogs.length = 0;
     this.sessions.clear();
   }
 }
@@ -432,7 +511,12 @@ export class PgKanaSrsStore implements KanaSrsStore {
     });
   }
 
-  async submit(userId: string, input: KanaSrsSubmitInput, now: Date): Promise<KanaSrsSubmitResult> {
+  async submit(
+    userId: string,
+    input: KanaSrsSubmitInput,
+    now: Date,
+    profile: import('./engine').FsrsProfile | null = null,
+  ): Promise<KanaSrsSubmitResult> {
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
 
@@ -478,6 +562,7 @@ export class PgKanaSrsStore implements KanaSrsStore {
         card,
         { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating },
         now,
+        profile,
       );
       const introduced = introducePendingDimensions(outcome.card, now);
       const finalCard = introduced.card;
@@ -509,6 +594,31 @@ export class PgKanaSrsStore implements KanaSrsStore {
         })
         .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, input.kanaId)));
 
+      /* V9 (mission §1 — the intraday learning cycle): the graded slice's
+       * new due decides whether it re-enters THIS session. A Learning/
+       * Relearning outcome (again / the 1m-10m steps) lands minutes away —
+       * the slice is appended to the pinned session's tail, so the learner
+       * meets it again AFTER the other remaining cards («Again بدون تکرار
+       * آزاردهندهٔ فوری»). A day-scale due (Review state) leaves the queue —
+       * graduation is FSRS's own, never "come back tomorrow". */
+      const finalDue = finalSchedule.due.getTime();
+      const intradayMs = 45 * 60 * 1000; // minute-steps live here; a day-scale due is ≥ hours away
+      const requeued = finalDue - now.getTime() <= intradayMs;
+      if (requeued) {
+        const [sess] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
+        if (sess) {
+          const queue = [...(sess.queue as Array<{ kanaId: string; dimension: string }>)];
+          const ahead = new Set(queue.slice(sess.position).map((e) => `${e.kanaId}\u0000${e.dimension}`));
+          if (!ahead.has(`${input.kanaId}\u0000${input.dimension}`)) {
+            queue.push({ kanaId: input.kanaId, dimension: input.dimension });
+            await tx.db
+              .update(kanaSrsSessions)
+              .set({ queue, updatedAt: now })
+              .where(eq(kanaSrsSessions.userId, userId));
+          }
+        }
+      }
+
       return {
         kanaId: input.kanaId,
         dimension: input.dimension,
@@ -518,6 +628,10 @@ export class PgKanaSrsStore implements KanaSrsStore {
         stateAfter: outcome.stateAfter,
         focusAfter: outcome.focusAfter,
         introduced: introduced.introduced,
+        /** V9: the slice stays in the live session (the UI's counter keeps
+         *  counting it — «کارت‌های دقیقه‌ای تا رسیدن به مرحله روزانه در چرخه
+         *  باقی می‌مانند»). */
+        requeued,
       };
     });
   }
@@ -578,6 +692,25 @@ export class PgKanaSrsStore implements KanaSrsStore {
     const { db } = getDbClient();
     const rows = await db.select().from(kanaSrsCards).where(eq(kanaSrsCards.userId, userId));
     return rows.map(rowToCard);
+  }
+
+  async listCardHistory(
+    userId: string,
+    kanaId: string,
+  ): Promise<Array<{ dimension: string; rating: string; reviewedAt: Date; dueAfter: Date }>> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select({
+        dimension: kanaSrsRevlogs.dimension,
+        rating: kanaSrsRevlogs.rating,
+        reviewedAt: kanaSrsRevlogs.reviewedAt,
+        dueAfter: kanaSrsRevlogs.dueAfter,
+      })
+      .from(kanaSrsRevlogs)
+      .where(and(eq(kanaSrsRevlogs.userId, userId), eq(kanaSrsRevlogs.kanaId, kanaId)))
+      .orderBy(desc(kanaSrsRevlogs.reviewedAt))
+      .limit(100);
+    return rows;
   }
 
   /* ————— KANA-REVIEW-V6 §7: the server-side review session (Pg) ————— */
@@ -657,6 +790,40 @@ export class PgKanaSrsStore implements KanaSrsStore {
   async markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void> {
     const { db } = getDbClient();
     await db.update(kanaSrsSessions).set({ revealed, updatedAt: now }).where(eq(kanaSrsSessions.userId, userId));
+  }
+
+  /** V9 (mission §1): append the re-queued intraday slice to the pinned
+   *  session's tail (the Pg twin of the mem store's extendSession). The
+   *  update is a single jsonb write under the user's advisory lock. */
+  async extendSession(
+    userId: string,
+    slice: Array<{ kanaId: string; dimension: string }>,
+  ): Promise<KanaSrsSession | null> {
+    if (slice.length === 0) return this.getSession(userId);
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
+      if (!row) return null;
+      // V9 fix: dedupe against the slice AFTER the active card (position+1)
+      // — the graded card at the pointer must be able to re-enter the tail.
+      const ahead = new Set(
+        (row.queue as Array<{ kanaId: string; dimension: string }>)
+          .slice(row.position + 1)
+          .map((e) => `${e.kanaId}\u0000${e.dimension}`),
+      );
+      const queue = [...(row.queue as Array<{ kanaId: string; dimension: string }>)];
+      for (const e of slice) {
+        if (ahead.has(`${e.kanaId}\u0000${e.dimension}`)) continue;
+        queue.push({ kanaId: e.kanaId, dimension: e.dimension });
+        ahead.add(`${e.kanaId}\u0000${e.dimension}`);
+      }
+      const [updated] = await tx.db
+        .update(kanaSrsSessions)
+        .set({ queue, updatedAt: new Date() })
+        .where(eq(kanaSrsSessions.userId, userId))
+        .returning();
+      return this.rowToSession(updated!);
+    });
   }
 
   async clearSession(userId: string): Promise<void> {

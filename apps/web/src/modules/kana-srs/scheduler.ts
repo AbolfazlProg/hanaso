@@ -13,6 +13,7 @@
  * so both systems stay on the same parameters and the same `Card` jsonb shape.
  */
 import { createEmptyCard, fsrs, FSRS_PARAMETERS, Rating, type Card, type Grade, type ReviewLog } from '@/modules/fsrs';
+import { engineFor, type FsrsProfile } from './engine';
 import type { FsrsRating } from '@/modules/fsrs/integration';
 
 /* ------------------------------------------------------------------ dimensions */
@@ -107,8 +108,10 @@ export interface KanaSrsReviewOutcome {
   focusAfter: KanaSrsDimension | null;
 }
 
-function engine() {
-  return fsrs(FSRS_PARAMETERS);
+function engine(profile?: FsrsProfile | null) {
+  // V9: a per-user profile (desired retention / optimized weights) builds
+  // its own engine; the default path is byte-identical to the old global.
+  return profile ? engineFor(profile) : fsrs(FSRS_PARAMETERS);
 }
 
 /**
@@ -125,9 +128,10 @@ export function applyKanaSrsReview(
   card: KanaSrsCard,
   input: KanaSrsReviewInput,
   now: Date = new Date(),
+  profile: FsrsProfile | null = null,
 ): KanaSrsReviewOutcome {
   const schedule = card.dimensions[input.dimension] ?? createEmptyCard(now);
-  const engineInstance = engine();
+  const engineInstance = engine(profile);
   const grade = GRADE_BY_RATING[input.rating];
   const { card: nextCard, log } = engineInstance.next(schedule, now, grade);
   void log; // the revlog row persists the log fields (store layer)

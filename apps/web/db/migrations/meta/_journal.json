@@ -71,6 +71,13 @@
       "when": 1799300000000,
       "tag": "0009_kana_srs_sessions",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1799400000000,
+      "tag": "0010_fsrs_profiles",
+      "breakpoints": true
     }
   ]
 }

@@ -77,9 +77,11 @@ const DIMENSION_ICON: Record<KanaSrsDimension, typeof Eye> = {
   speaking: Mic,
 };
 
-/** FSRS interval (ms → human fa). «کمتر از ۱ دقیقه» covers learning steps. */
+/** FSRS interval (ms → human fa). Learning steps are MINUTES (1m/10m) —
+ * V9 (mission §1: real minute scheduling under the buttons): a 1m step
+ * reads «۱ دقیقه» — «کمتر از ۱ دقیقه» only under ~50s (fuzz tail). */
 function intervalLabelFa(ms: number): string {
-  if (ms < 60_000) return 'کمتر از ۱ دقیقه';
+  if (ms < 50_000) return 'کمتر از ۱ دقیقه';
   const minutes = Math.round(ms / 60_000);
   if (minutes < 60) return `${faNum(minutes)} دقیقه بعد`;
   const hours = Math.round(minutes / 60);
