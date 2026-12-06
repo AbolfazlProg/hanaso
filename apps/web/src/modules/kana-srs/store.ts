@@ -15,7 +15,7 @@
  * legacy row is retired (kind flipped to 'kn-migrated') so the old queue stops
  * serving it while the historical row + revlogs stay untouched for audit.
  */
-import { and, eq, sql } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
@@ -87,6 +87,11 @@ export interface KanaSrsStore {
   migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }>;
   /** All cards of a learner (tests/analytics only). */
   listCards(userId: string): Promise<KanaSrsCard[]>;
+  /** V9 (library §5): the per-kana review history (read-only, newest first). */
+  listCardHistory(
+    userId: string,
+    kanaId: string,
+  ): Promise<Array<{ dimension: string; rating: string; reviewedAt: Date; dueAfter: Date }>>;
   /* ————— KANA-REVIEW-V6 §7: the server-side review session ————— */
   /** The user's pinned session, or null when none exists yet. */
   getSession(userId: string): Promise<KanaSrsSession | null>;
@@ -128,6 +133,15 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
   private readonly seenReviewIds = new Set<string>();
   /** Legacy rows (kind 'kn') keyed by itemId — the migration source of truth. */
   legacyKnRows: { itemId: string; card: Card; enrolledStation: string | null }[] = [];
+  /** V9: in-memory revlog rows (the Pg twin reads the kana_srs_revlogs table). */
+  private readonly revlogs: Array<{
+    userId: string;
+    kanaId: string;
+    dimension: string;
+    rating: string;
+    reviewedAt: Date;
+    dueAfter: Date;
+  }> = [];
 
   private key(userId: string, kanaId: string): string {
     return `${userId}\u0000${kanaId}`;
@@ -209,11 +223,19 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     // gradual entry: after a strong recognition the next dimensions may join
     const introduced = introducePendingDimensions(outcome.card, now);
     const finalCard = introduced.card;
+    const finalSchedule = finalCard.dimensions[input.dimension]!;
     Object.assign(row, finalCard, { lastReviewAt: now });
     this.seenReviewIds.add(input.clientReviewId);
+    this.revlogs.push({
+      userId,
+      kanaId: input.kanaId,
+      dimension: input.dimension,
+      rating: input.rating,
+      reviewedAt: now,
+      dueAfter: finalSchedule.due,
+    });
     // V9 (mission §1): a minute-step outcome re-enters the pinned session's
     // tail — the twin of the Pg store's requeue path.
-    const finalSchedule = finalCard.dimensions[input.dimension]!;
     const requeued = finalSchedule.due.getTime() - now.getTime() <= 45 * 60 * 1000;
     if (requeued) await this.extendSession(userId, [{ kanaId: input.kanaId, dimension: input.dimension }]);
     return {
@@ -288,6 +310,15 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return out;
   }
 
+  async listCardHistory(
+    userId: string,
+    kanaId: string,
+  ): Promise<Array<{ dimension: string; rating: string; reviewedAt: Date; dueAfter: Date }>> {
+    return this.revlogs
+      .filter((r) => r.userId === userId && r.kanaId === kanaId)
+      .sort((a, b) => b.reviewedAt.getTime() - a.reviewedAt.getTime());
+  }
+
   private readonly sessions = new Map<string, KanaSrsSession>();
 
   async getSession(userId: string): Promise<KanaSrsSession | null> {
@@ -319,10 +350,18 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
    *  its clock crosses — never left for tomorrow, never a second session.
    *  Idempotent per (kanaId, dimension) — a slice already ahead of the
    *  pointer is not duplicated. */
-  async extendSession(userId: string, slice: Array<{ kanaId: string; dimension: string }>): Promise<KanaSrsSession | null> {
+  async extendSession(
+    userId: string,
+    slice: Array<{ kanaId: string; dimension: string }>,
+  ): Promise<KanaSrsSession | null> {
     const session = this.sessions.get(userId);
     if (!session || slice.length === 0) return session ?? null;
-    const ahead = new Set(session.queue.slice(session.position).map((e) => `${e.kanaId}\u0000${e.dimension}`));
+    // V9 fix: dedupe against the slice AFTER the active card (position+1) —
+    // the graded card itself sits AT the pointer and MUST be able to re-enter
+    // the tail (the Anki back-of-queue rule). Without this, a requeue of the
+    // active card is silently swallowed (found live: requeued=true, queue
+    // unchanged).
+    const ahead = new Set(session.queue.slice(session.position + 1).map((e) => `${e.kanaId}\u0000${e.dimension}`));
     for (const e of slice) {
       if (ahead.has(`${e.kanaId}\u0000${e.dimension}`)) continue;
       session.queue.push({ kanaId: e.kanaId, dimension: e.dimension as KanaSrsDimension });
@@ -373,6 +412,7 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     this.cards.clear();
     this.seenReviewIds.clear();
     this.legacyKnRows = [];
+    this.revlogs.length = 0;
     this.sessions.clear();
   }
 }
@@ -654,6 +694,25 @@ export class PgKanaSrsStore implements KanaSrsStore {
     return rows.map(rowToCard);
   }
 
+  async listCardHistory(
+    userId: string,
+    kanaId: string,
+  ): Promise<Array<{ dimension: string; rating: string; reviewedAt: Date; dueAfter: Date }>> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select({
+        dimension: kanaSrsRevlogs.dimension,
+        rating: kanaSrsRevlogs.rating,
+        reviewedAt: kanaSrsRevlogs.reviewedAt,
+        dueAfter: kanaSrsRevlogs.dueAfter,
+      })
+      .from(kanaSrsRevlogs)
+      .where(and(eq(kanaSrsRevlogs.userId, userId), eq(kanaSrsRevlogs.kanaId, kanaId)))
+      .orderBy(desc(kanaSrsRevlogs.reviewedAt))
+      .limit(100);
+    return rows;
+  }
+
   /* ————— KANA-REVIEW-V6 §7: the server-side review session (Pg) ————— */
 
   private rowToSession(r: {
@@ -736,15 +795,20 @@ export class PgKanaSrsStore implements KanaSrsStore {
   /** V9 (mission §1): append the re-queued intraday slice to the pinned
    *  session's tail (the Pg twin of the mem store's extendSession). The
    *  update is a single jsonb write under the user's advisory lock. */
-  async extendSession(userId: string, slice: Array<{ kanaId: string; dimension: string }>): Promise<KanaSrsSession | null> {
+  async extendSession(
+    userId: string,
+    slice: Array<{ kanaId: string; dimension: string }>,
+  ): Promise<KanaSrsSession | null> {
     if (slice.length === 0) return this.getSession(userId);
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
       const [row] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
       if (!row) return null;
+      // V9 fix: dedupe against the slice AFTER the active card (position+1)
+      // — the graded card at the pointer must be able to re-enter the tail.
       const ahead = new Set(
         (row.queue as Array<{ kanaId: string; dimension: string }>)
-          .slice(row.position)
+          .slice(row.position + 1)
           .map((e) => `${e.kanaId}\u0000${e.dimension}`),
       );
       const queue = [...(row.queue as Array<{ kanaId: string; dimension: string }>)];

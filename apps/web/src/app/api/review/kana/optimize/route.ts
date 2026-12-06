@@ -72,8 +72,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     // action === 'check' — the 20-day gate
     const stats = await profileStore.historyStats(guard.userId);
-    const sufficient =
-      stats.reviewCount >= FSRS_OPTIMIZER_MIN_REVIEWS && stats.dayCount >= FSRS_OPTIMIZER_MIN_DAYS;
+    const sufficient = stats.reviewCount >= FSRS_OPTIMIZER_MIN_REVIEWS && stats.dayCount >= FSRS_OPTIMIZER_MIN_DAYS;
     const current = await profileStore.get(guard.userId);
 
     if (!sufficient) {
@@ -88,9 +87,7 @@ export async function POST(req: Request): Promise<NextResponse> {
             reviewCount: stats.reviewCount,
             dayCount: stats.dayCount,
             needed: { reviews: FSRS_OPTIMIZER_MIN_REVIEWS, days: FSRS_OPTIMIZER_MIN_DAYS },
-            kept: current
-              ? { desiredRetention: current.desiredRetention, optimizedAt: current.optimizedAt }
-              : null,
+            kept: current ? { desiredRetention: current.desiredRetention, optimizedAt: current.optimizedAt } : null,
           },
         },
         200,
@@ -110,9 +107,7 @@ export async function POST(req: Request): Promise<NextResponse> {
           reason: 'optimizer_unavailable',
           reviewCount: stats.reviewCount,
           dayCount: stats.dayCount,
-          kept: current
-            ? { desiredRetention: current.desiredRetention, optimizedAt: current.optimizedAt }
-            : null,
+          kept: current ? { desiredRetention: current.desiredRetention, optimizedAt: current.optimizedAt } : null,
         },
       },
       200,
