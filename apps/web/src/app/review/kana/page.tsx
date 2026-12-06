@@ -45,25 +45,41 @@ export default async function KanaReviewPage() {
   }[] = [];
   let dueCount = 0;
   let loadFailed = false;
+  // KANA-REVIEW-V6 §7: the SERVER-side session pins the queue + active card +
+  // reveal flag, so a refresh resumes the SAME card on the SAME face.
+  let sessionRevealed = false;
   try {
     const store = getKanaSrsStore();
     const now = new Date();
     // one-time legacy carry (idempotent — retired rows never re-migrate)
     await store.migrateLegacyKanaCards(learnerId, now);
-    const [entries, count] = await Promise.all([
-      store.listDueQueue(learnerId, now, 50),
-      store.countDue(learnerId, now),
-    ]);
-    queue = entries.map((e) => ({
-      kanaId: e.kanaId,
-      dimension: e.dimension,
-      dueAt: e.dueAt,
-      isFocus: e.isFocus,
-      // KANA-REVIEW-V3: carry the dimension's FSRS Card so resolve() can
-      // precompute the REAL per-button intervals server-side.
-      ...(e.schedule ? { schedule: e.schedule } : {}),
-    }));
+
+    /** The due queue, resolved fresh (focus-first, same-due ordering). */
+    const buildQueue = () => store.listDueQueue(learnerId, new Date(), 50);
+    // ensureSession ONLY builds when absent — refresh returns the pinned
+    // session untouched (no reshuffle, no card consumed).
+    const session = await store.ensureSession(learnerId, buildQueue, now);
+
+    // resolve ONLY the cards the pinned session still has ahead of it;
+    // entries already rated in this session (position < i) are done
+    const liveEntries = session.queue.slice(session.position);
+    const entries = liveEntries.length > 0 ? await buildQueue() : [];
+    const byKey = new Map(entries.map((e) => [`${e.kanaId}\u0000${e.dimension}`, e]));
+    queue = liveEntries.map((sq) => {
+      const e = byKey.get(`${sq.kanaId}\u0000${sq.dimension}`);
+      return {
+        kanaId: sq.kanaId,
+        dimension: sq.dimension,
+        dueAt: e?.dueAt ?? new Date().toISOString(),
+        isFocus: e?.isFocus ?? false,
+        // KANA-REVIEW-V3: carry the dimension's FSRS Card so resolve() can
+        // precompute the REAL per-button intervals server-side.
+        ...(e?.schedule ? { schedule: e.schedule } : {}),
+      };
+    });
+    const count = await store.countDue(learnerId, now);
     dueCount = count;
+    sessionRevealed = session.revealed;
   } catch {
     loadFailed = true;
   }
@@ -87,7 +103,7 @@ export default async function KanaReviewPage() {
           <h1 className="text-h3 font-black text-indigo">{fa.kanaReview.title}</h1>
           <p className="hidden text-small text-ink-soft sm:block">{fa.kanaReview.leadShort}</p>
         </header>
-        <KanaReviewRunner cards={cards} dueCount={dueCount} loadFailed={loadFailed} />
+        <KanaReviewRunner cards={cards} dueCount={dueCount} loadFailed={loadFailed} initialRevealed={sessionRevealed} />
       </main>
     </>
   );
