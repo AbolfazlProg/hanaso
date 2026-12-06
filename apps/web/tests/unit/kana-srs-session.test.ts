@@ -29,8 +29,7 @@ const BASE = 'http://localhost/api';
 
 const h1 = chapter.stations.find((s) => s.slug === 'stn-kana-h1')!;
 
-const asJson = async (res: Response): Promise<Record<string, unknown>> =>
-  (await res.json()) as Record<string, unknown>;
+const asJson = async (res: Response): Promise<Record<string, unknown>> => (await res.json()) as Record<string, unknown>;
 
 /** The pinned session, read straight from the store (page.tsx does the same). */
 async function pinnedSession(id: string) {
@@ -84,7 +83,9 @@ function stationReq(id: string, body: unknown): Request {
 
 /** Enroll h1's five kana for the learner (one graded completion). */
 async function enrollH1(id: string): Promise<void> {
-  await stationPost(stationReq(id, { action: 'complete', chapterSlug: chapter.slug, stationSlug: 'stn-kana-h0', score: null }));
+  await stationPost(
+    stationReq(id, { action: 'complete', chapterSlug: chapter.slug, stationSlug: 'stn-kana-h0', score: null }),
+  );
   const exBlock = h1.blocks.find((b) => b.kind === 'exercise') as { exerciseIds: string[] } | undefined;
   if (exBlock) {
     const ex = chapter.exercises[exBlock.exerciseIds[0]!]!;
@@ -186,9 +187,7 @@ describe('KANA-REVIEW-V6 §7 — the pinned session (refresh = pause)', () => {
     const active = session.queue[0]!;
     const ID = 'd0000000-0000-4000-8000-000000000001';
     const body = {
-      reviews: [
-        { kanaId: active.kanaId, dimension: active.dimension, rating: 'good' as const, clientReviewId: ID },
-      ],
+      reviews: [{ kanaId: active.kanaId, dimension: active.dimension, rating: 'good' as const, clientReviewId: ID }],
     };
     const first = (await asJson(await kanaReviewPost(reviewReq(UUID_A, body)))) as {
       data?: { applied?: number };
@@ -221,7 +220,12 @@ describe('KANA-REVIEW-V6 §7 — the pinned session (refresh = pause)', () => {
     await kanaReviewPost(
       reviewReq(UUID_A, {
         reviews: [
-          { kanaId: active.kanaId, dimension: active.dimension, rating: 'good', clientReviewId: 'd0000001-0000-4000-8000-000000000002' },
+          {
+            kanaId: active.kanaId,
+            dimension: active.dimension,
+            rating: 'good',
+            clientReviewId: 'd0000001-0000-4000-8000-000000000002',
+          },
         ],
       }),
     );
