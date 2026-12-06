@@ -41,18 +41,19 @@ V9 fixes the two things the V5-V8 engine left out:
 - **Per-user profile (new table `fsrs_profiles`)**: `desiredRetention`
   (0.80-0.98, default 0.9) + optimized `w` (21 weights) + timestamps. The
   engine instance is built per user: `fsrs(generatorParameters({
-  request_retention: profile.desiredRetention, w: profile.w ?? default,
-  enable_fuzz: false }))`. Anonymous/no profile → defaults (fail-open).
+request_retention: profile.desiredRetention, w: profile.w ?? default,
+enable_fuzz: false }))`. Anonymous/no profile → defaults (fail-open).
 - Learning/Relearning steps preserved by ts-fsrs card state.
 
 ## 3. The 20-day optimization gate
 
 `POST /api/review/kana/optimize` (learner-authenticated):
+
 - reads the user's `kana_srs_revlogs` history;
 - **sufficiency gate**: needs ≥ 400 distinct review-log entries spanning
   ≥ 10 distinct days (the honest py-fsrs heuristic — below that, the
   optimizer output is noise). Insufficient → `{ optimized: false, reason:
-  'insufficient_history', kept: previous }` — the previous parameters are
+'insufficient_history', kept: previous }` — the previous parameters are
   KEPT (mission: «صرفاً گذشت ۲۰ روز نباید باعث تغییر بی‌منطق شود»);
 - sufficient → the 21 weights are fitted (VPS-side, py-fsrs optimizer
   container; until that lands, the endpoint honestly reports
@@ -71,6 +72,7 @@ implemented in `scheduler.ts` and stay.
 ## 5. Review Library (`/library`)
 
 Anki-Browse-like, read-only (`Preview` never touches state):
+
 - **Categories** (architecture-ready): Kana (active), Kanji /
   Vocabulary / Grammar / Expressions (visible, marked «به‌زودی» — never
   fake content).
