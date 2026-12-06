@@ -199,6 +199,12 @@ export const fa = {
     strokesTitle: 'ترتیب نوشتن',
     keyboardHint: 'کلید فاصله = نمایش پاسخ · ۱ تا ۴ = ارزیابی',
     nextDue: (d: string) => `مرور بعدیِ همین جنبه: ${d}`,
+    /* KANA-REVIEW-V4 (owner report 2026-12-06) — the still stroke-order sheet,
+     * per-order list items, and the host-word audio affordances. */
+    strokeSheetLabel: (n: number) => `تصویر ترتیب نوشتن — ${new Intl.NumberFormat('fa-IR').format(n)} ضربه`,
+    strokeOrderItem: (i: number, n: number) =>
+      `ضربهٔ ${new Intl.NumberFormat('fa-IR').format(i)} از ${new Intl.NumberFormat('fa-IR').format(n)}`,
+    playWord: (w: string) => `پخش صدای واژهٔ ${w}`,
   },
   uiKit: {
     title: 'نمونهٔ رندر دوزبانه — HANASO',

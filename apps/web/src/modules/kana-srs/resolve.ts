@@ -1,26 +1,30 @@
 /**
- * HANASO — KANA-SRS card resolver v2 (KANA-REVIEW-V2, 2026-12-05).
+ * HANASO — KANA-SRS card resolver v4 (KANA-REVIEW-V4, 2026-12-06 owner report).
  *
  * Server-side resolution of a (kanaId, dimension) queue entry into the client
- * DTO. The v2 back-of-card is the COMPLETE teaching dossier of the character
- * (mission §2): glyph + romaji + Persian pronunciation guide, independent
- * mora audio, stroke count + Persian stroke hint, the script counterpart
- * (hiragana↔katakana) WHEN that counterpart was taught, host words the glyph
- * rides in, and the short practical notes — everything from the TEACHING
- * layer (kana-teaching.ts), never fabricated, honest-absent when missing.
- *
- * The FRONT stays one retrieval cue per dimension (mission §3) — resolve only
- * provides the data; the runner decides what the front shows.
+ * DTO. The back-of-card is the COMPLETE teaching dossier of the character:
+ * glyph + romaji + Persian pronunciation guide, independent mora audio, the
+ * STROKE-ORDER SHEET (static numbered SVG paths — owner: «طریقه نوشتنش اونجا
+ * باشه، فقط به صورت یه تصویر»), stroke hint, the script counterpart
+ * (hiragana↔katakana) WHEN taught, host words WITH their own word audio
+ * (owner: «کلمات پشت کارت هم باید وویس داشته باشه»), and the short practical
+ * notes — everything from the TEACHING layer, never fabricated, honest-absent
+ * when missing.
  *
  * Data sources (all shipped, all honest-absent):
  *  - KANA_ITEMS registry (glyph / romaji / confusables / host word / mnemonic)
  *  - KANA_TEACHING layer (pronunciationFa / pronunciationNoteFa / strokeHintFa)
  *  - kana-audio manifest — one INDEPENDENT file per mora
- *  - public/writing-data index (stroke counts — the runner fetches paths)
+ *  - hostwords-audio manifest — one INDEPENDENT file per word (owner report)
+ *  - public/writing-data index + per-char JSON (stroke SVG paths — server-side
+ *    read so the client renders a static image, no animation, no fetch churn)
  */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { KANA_ITEMS, KANA_ITEMS_BY_ID } from '@/modules/curriculum/content/kana-items';
 import { KANA_TEACHING_BY_ID } from '@/modules/curriculum/content/kana-teaching';
 import { kanaAudioUrls } from '@/modules/audio/kana-audio';
+import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
 import { KANA_SRS_DIMENSION_TASK_FA, type KanaSrsDimension } from './scheduler';
 import { createEmptyCard, fsrs, FSRS_PARAMETERS, Rating, type Card } from '@/modules/fsrs';
 
@@ -28,6 +32,8 @@ import { createEmptyCard, fsrs, FSRS_PARAMETERS, Rating, type Card } from '@/mod
 export interface KanaHostWord {
   word: string;
   meaningFa: string;
+  /** The word's OWN audio files (owner report) — absent → no play control. */
+  audio?: { opus: string; m4a: string };
 }
 
 /** The script counterpart shown on the back — only when BOTH sides were taught. */
@@ -35,6 +41,13 @@ export interface KanaCounterpart {
   glyph: string;
   kanaId: string;
   script: 'hira' | 'kata';
+}
+
+/** The static stroke-order sheet (owner report): SVG path per stroke, numbered
+ *  by list order — the back renders ONE still image, never an animation. */
+export interface KanaStrokeSheet {
+  /** SVG path strings, one per stroke, in the 0..1024 space (y down). */
+  paths: string[];
 }
 
 /** The client DTO for one queued kana review (front + back resolved server-side). */
@@ -63,6 +76,9 @@ export interface KanaSrsReviewCard {
   mnemonic?: { coreImageFa: string; storyFa: string; honestLabelFa: string };
   /** Stroke count for the writing front (absent → writing hides the trace). */
   strokes: number | null;
+  /** The static stroke-order sheet (SVG paths, numbered) — absent when the
+   *  character's writing-data asset was never shipped (honest-absent). */
+  strokeSheet?: KanaStrokeSheet;
   /** The task sentence for THIS dimension (the front instruction). */
   taskFa: string;
   isFocus: boolean;
@@ -73,17 +89,45 @@ export interface KanaSrsReviewCard {
 
 /** Host-word candidates for the back: the item's own host word plus any other
  * registry entry sharing this mora as its FIRST kana (words the learner can
- * already decode). Bounded to 2 — the back is a dossier, not a dictionary. */
+ * already decode). Bounded to 2 — the back is a dossier, not a dictionary.
+ * Each word carries its OWN audio when the hostwords manifest has it. */
 function hostWordDossier(kanaId: string): KanaHostWord[] {
   const item = KANA_ITEMS_BY_ID[kanaId];
   if (!item?.hostWord) return [];
-  const out: KanaHostWord[] = [{ word: item.hostWord.word, meaningFa: item.hostWord.meaningFa }];
+  const withAudio = (word: string, meaningFa: string): KanaHostWord => {
+    const audio = hostWordAudioUrls(word);
+    return { word, meaningFa, ...(audio ? { audio } : {}) };
+  };
+  const out: KanaHostWord[] = [withAudio(item.hostWord.word, item.hostWord.meaningFa)];
   // one sibling host word that STARTS with this glyph (same script, not itself)
   const sibling = KANA_ITEMS.find(
     (k) => k.kanaId !== kanaId && k.script === item.script && k.hostWord && k.hostWord.word.startsWith(item.glyph),
   );
-  if (sibling?.hostWord) out.push({ word: sibling.hostWord.word, meaningFa: sibling.hostWord.meaningFa });
+  if (sibling?.hostWord) out.push(withAudio(sibling.hostWord.word, sibling.hostWord.meaningFa));
   return out;
+}
+
+/** The static stroke-order sheet for a glyph — read server-side from the
+ * shipped writing-data JSON (no animation: just the numbered paths). Absent
+ * when the asset is missing — the back then keeps only the text hint. */
+function strokeSheetOf(glyph: string): KanaStrokeSheet | null {
+  try {
+    const candidates = [
+      path.join(process.cwd(), 'public', 'writing-data', `${glyph}.json`),
+      path.join(process.cwd(), 'apps', 'web', 'public', 'writing-data', `${glyph}.json`),
+    ];
+    for (const p of candidates) {
+      try {
+        const data = JSON.parse(readFileSync(p, 'utf-8')) as { strokes?: string[] };
+        if (Array.isArray(data.strokes) && data.strokes.length > 0) return { paths: data.strokes };
+      } catch {
+        // try next candidate
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 /** The script counterpart (あ↔ア) — returned only when the OTHER script's
@@ -179,6 +223,8 @@ export function resolveKanaSrsCard(
   const teaching = KANA_TEACHING_BY_ID[entry.kanaId];
   const counterpart = counterpartOf(entry.kanaId);
   const preview = previewKanaSrsIntervals(entry.schedule, now);
+  const strokeSheet = strokeSheetOf(item.glyph);
+  const strokeCount = strokeSheet ? strokeSheet.paths.length : null;
   return {
     kanaId: entry.kanaId,
     dimension: entry.dimension,
@@ -203,7 +249,8 @@ export function resolveKanaSrsCard(
         }
       : {}),
     ...(preview ? { previewIntervalsMs: preview } : {}),
-    strokes: null, // client-side from writing-data index (async fetch — the client island fills it)
+    ...(strokeSheet ? { strokeSheet } : {}),
+    strokes: strokeCount, // from the SAME writing-data asset the sheet came from
     taskFa: KANA_SRS_DIMENSION_TASK_FA[entry.dimension],
     isFocus: entry.isFocus,
     dueAt: entry.dueAt,

@@ -270,7 +270,13 @@ describe('KANA-SRS — the eight mission criteria through the real API', () => {
     expect(card!.romaji).toBe('a');
     // the independent mora audio file (its OWN files, not a reused one)
     expect(card!.audio).toEqual({ opus: '/audio/kana/kn-hira-a.opus', m4a: '/audio/kana/kn-hira-a.m4a' });
-    expect(card!.hostWords[0]).toEqual({ word: 'あう', meaningFa: 'ملاقات کردن' });
+    // V4: the host word carries its OWN audio too (owner report 2026-12-06) —
+    // the committed hostwords manifest really has あう.
+    expect(card!.hostWords[0]).toEqual({
+      word: 'あう',
+      meaningFa: 'ملاقات کردن',
+      audio: { opus: '/audio/hostwords/w-f59fa14c0c97bd00.opus', m4a: '/audio/hostwords/w-f59fa14c0c97bd00.m4a' },
+    });
     expect(card!.pronunciationFa).toBe('«آ» کوتاه');
     expect(card!.hostWords.length).toBeGreaterThanOrEqual(1);
     expect(card!.confusableWith).toEqual(['お']);
