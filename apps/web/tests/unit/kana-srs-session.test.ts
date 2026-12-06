@@ -20,8 +20,6 @@ import { LEARNER_COOKIE_NAME } from '@/lib/learner/server';
 import { signSessionTokenSync } from '@/lib/learner/session-node';
 import { resolveKanaSrsCard } from '@/modules/kana-srs/resolve';
 import { buildKanaSrsQueue } from '@/modules/kana-srs/scheduler';
-import type { Station } from '@/modules/curriculum/types';
-
 const chapter = getChapter('kana-foundation-01')!;
 const UUID_A = 'aaaa1111-2222-4333-8444-555555555555';
 const cookieFor = (id: string) => `${LEARNER_COOKIE_NAME}=${signSessionTokenSync(id)}`;
