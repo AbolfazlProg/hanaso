@@ -238,9 +238,14 @@ describe('KANA-REVIEW-V6 §7 — the pinned session (refresh = pause)', () => {
     await enrollH1(UUID_A);
     const store = getKanaSrsStore();
     const session = await store.ensureSession(UUID_A, () => store.listDueQueue(UUID_A, new Date(), 50), new Date());
-    // rate every card in the pinned queue
-    for (let i = 0; i < session.queue.length; i += 1) {
-      const cur = (await pinnedSession(UUID_A))!;
+    // V9 (mission §1): an 'again' grade re-enters the pinned session's tail
+    // (the minute-step cycle) — the queue GROWS while un-rated cards remain.
+    // Rating 'good' instead: no requeue, the pointer crosses the whole
+    // original queue, the session clears — the honest exhaustion contract.
+    const deadline = session.queue.length + 10; // hard bound — never a runaway loop
+    for (let i = 0; i < deadline; i += 1) {
+      const cur = await pinnedSession(UUID_A);
+      if (!cur || cur.position >= cur.queue.length) break;
       const active = cur.queue[cur.position]!;
       await kanaReviewPost(
         reviewReq(UUID_A, {
@@ -248,7 +253,7 @@ describe('KANA-REVIEW-V6 §7 — the pinned session (refresh = pause)', () => {
             {
               kanaId: active.kanaId,
               dimension: active.dimension,
-              rating: 'again',
+              rating: 'good',
               clientReviewId: `d0000002-0000-4000-8000-${String(i).padStart(12, '0')}`,
             },
           ],
