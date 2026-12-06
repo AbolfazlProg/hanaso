@@ -200,10 +200,10 @@ export const fa = {
     keyboardHint: 'کلید فاصله = نمایش پاسخ · ۱ تا ۴ = ارزیابی',
     nextDue: (d: string) => `مرور بعدیِ همین جنبه: ${d}`,
     /* KANA-REVIEW-V4 (owner report 2026-12-06) — the still stroke-order sheet,
-     * per-order list items, and the host-word audio affordances. */
+     * per-order list items, and the host-word audio affordances. V5: the
+     * stroke numbers moved ONTO the glyph — the «ضربهٔ n از m» list was
+     * useless filler and is gone (owner 2026-12-06). */
     strokeSheetLabel: (n: number) => `تصویر ترتیب نوشتن — ${new Intl.NumberFormat('fa-IR').format(n)} ضربه`,
-    strokeOrderItem: (i: number, n: number) =>
-      `ضربهٔ ${new Intl.NumberFormat('fa-IR').format(i)} از ${new Intl.NumberFormat('fa-IR').format(n)}`,
     playWord: (w: string) => `پخش صدای واژهٔ ${w}`,
   },
   uiKit: {
