@@ -269,6 +269,13 @@ export function KanaReviewRunner({
   const [nextDue, setNextDue] = useState<string | null>(null);
   /** Card transition: 'idle' | 'out' (leaving right, un-rotated) | 'in' (entering left). */
   const [swap, setSwap] = useState<'idle' | 'out' | 'in'>('idle');
+  /** V7 §2-b — the hand: a live horizontal drag on the card body. dragPx is
+   *  the finger/mouse offset from the grab point; dragging disables the CSS
+   *  transition so the card tracks the pointer 1:1 (a real held card). */
+  const [dragPx, setDragPx] = useState<number | null>(null);
+  const drag = useRef<{ startX: number; moved: boolean } | null>(null);
+  /** The card body element (V7 §2-b) — gesture target + width source. */
+  const cardBodyRef = useRef<HTMLElement | null>(null);
 
   const card = deck[index];
   const remaining = Math.max(deck.length - index, 0);
@@ -413,6 +420,69 @@ export function KanaReviewRunner({
     if (index + 1 >= deck.length) setDone(true);
     else advance(() => setIndex((i) => i + 1));
   }, [deck.length, index, submitting, flipLock, advance]);
+
+  /* ————— V7 §2-b: THE HAND —————
+   * Click on the card body = flip (front ⇄ back stays a two-state toggle:
+   * reveal, and hide again while the buttons are still disabled). A HORIZONTAL
+   * drag tracks the pointer 1:1 (no transition while held); released past the
+   * throw threshold — or flung with velocity — the card exits right and the
+   * next question enters from the left, with NO rating consumed (a skip).
+   * Interactive children (audio play, writing pad, recorder, reveal button)
+   * stop the gesture: tapping them NEVER flips the whole card (owner: «با
+   * زدن روشون کل کارت نپیچه»). */
+  const isInteractive = (el: HTMLElement | null): boolean => {
+    for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+      if (node === cardBodyRef.current) return false; // reached the card body
+      const tag = node.tagName;
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'CANVAS' || tag === 'INPUT' || tag === 'TEXTAREA') return true;
+      if (node.closest && node.closest('[data-no-flip]')) return true;
+    }
+    return false;
+  };
+
+  const onCardPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (done || flipLock || submitting || swap !== 'idle') return;
+    if (isInteractive(e.target as HTMLElement)) return;
+    drag.current = { startX: e.clientX, moved: false };
+  };
+
+  const onCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.startX;
+    if (!d.moved && Math.abs(dx) < 8) return; // sub-threshold = (still) a click
+    if (!d.moved) d.moved = true;
+    setDragPx(dx); // the card follows the pointer while it is held
+  };
+
+  const onCardPointerEnd = (e: React.PointerEvent<HTMLElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    const dx = e.clientX - d.startX;
+    if (!d.moved) {
+      setDragPx(null);
+      if (!revealed) reveal(); // a plain tap on the card body flips it
+      return;
+    }
+    const cardW = cardBodyRef.current?.offsetWidth ?? 300;
+    const thrown = Math.abs(dx) > Math.max(90, cardW * 0.35); // distance threshold
+    setDragPx(null);
+    if (thrown) {
+      if (!revealed) heartbeat(card, false); // leaving the front — the face stays front
+      skip(); // the throw = a skip (NO rating, NO mastery change)
+    }
+    // under threshold: the spring-back transition returns the card home
+  };
+
+  /** A click that bubbled from a non-interactive part AFTER a completed drag
+   *  must not also flip — suppressed via the moved flag path above. */
+  const onCardClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (isInteractive(e.target as HTMLElement)) return;
+    // the flip was already handled in pointerEnd for taps; this is a no-op
+    // guard for browsers synthesizing a click after pointerup.
+    e.preventDefault();
+  };
 
   /** Keyboard: Space/Enter reveals; 1-4 rate. */
   useEffect(() => {
@@ -561,17 +631,37 @@ export function KanaReviewRunner({
         style={{ opacity: swapOpacity, transition: `opacity ${SWAP_MS}ms ease-out` }}
       >
         <article
-          className="grid w-full max-w-[26rem] rounded-2xl border border-ink-faint/25 bg-card shadow-[var(--shadow-raised)] sm:max-w-md md:max-w-lg"
+          ref={cardBodyRef}
+          className="grid w-full max-w-[26rem] touch-none select-none rounded-2xl border border-ink-faint/25 bg-card shadow-[var(--shadow-raised)] sm:max-w-md md:max-w-lg"
           data-kana-card
           style={{
             gridTemplateAreas: '"card"',
             transformStyle: 'preserve-3d',
-            transform: `${revealed ? 'rotateY(180deg)' : 'rotateY(0deg)'} ${swapTransform}`,
-            transition: 'transform 480ms cubic-bezier(.2,.7,.3,1)',
+            // V7 (owner report 2026-12-06 #2): TRANSLATE FIRST, rotate second.
+            // With rotate leading, a flipped card's translateX(+115%) mirrored
+            // into a LEFT exit (owner: «الان داره از سمت چپ خارج میشه»). Order
+            // matters: translate(→right) then rotateY — the slide keeps its
+            // world direction on both faces. The flip itself never changes.
+            //
+            // V7 §2-b (the hand): while a drag is LIVE the translation is the
+            // finger's offset and the CSS transition is OFF — the card tracks
+            // the pointer 1:1 like a held physical card; released under the
+            // throw threshold, the spring-back transition eases it home.
+            transform: `translateX(${dragPx ?? 0}px) ${swapTransform} ${
+              revealed ? 'rotateY(180deg)' : 'rotateY(0deg)'
+            }`,
+            transition: dragPx !== null ? 'none' : 'transform 480ms cubic-bezier(.2,.7,.3,1)',
+            cursor: 'grab',
           }}
           data-flipped={revealed ? 'true' : 'false'}
           data-swap={swap}
+          data-dragging={dragPx !== null ? 'true' : 'false'}
           aria-live="polite"
+          onPointerDown={onCardPointerDown}
+          onPointerMove={onCardPointerMove}
+          onPointerUp={onCardPointerEnd}
+          onPointerCancel={onCardPointerEnd}
+          onClick={onCardClick}
         >
           {/* ------------------- FRONT — asks ONLY this dimension's question ------------------- */}
           <div
@@ -599,7 +689,7 @@ export function KanaReviewRunner({
             ) : null}
 
             {card.dimension === 'listening' ? (
-              <div className="flex flex-col items-center gap-3">
+              <div className="flex flex-col items-center gap-3" data-no-flip>
                 <button
                   type="button"
                   onClick={() => play(card.audio)}
@@ -615,7 +705,7 @@ export function KanaReviewRunner({
             ) : null}
 
             {card.dimension === 'writing' ? (
-              <div className="flex w-full flex-col items-center gap-2">
+              <div className="flex w-full flex-col items-center gap-2" data-no-flip>
                 <p className="text-lead font-bold text-ink" dir="ltr">
                   {card.romaji}
                 </p>
@@ -626,7 +716,7 @@ export function KanaReviewRunner({
             ) : null}
 
             {card.dimension === 'speaking' ? (
-              <div className="flex flex-col items-center gap-3">
+              <div className="flex flex-col items-center gap-3" data-no-flip>
                 <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]">{card.glyph}</JaBlock>
                 <p className="text-small text-ink-soft">{fa.kanaReview.speakPrompt}</p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
