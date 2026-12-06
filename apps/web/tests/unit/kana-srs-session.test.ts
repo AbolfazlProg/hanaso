@@ -13,6 +13,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { POST as kanaReviewPost } from '@/app/api/review/kana/route';
 import { POST as kanaRevealPost } from '@/app/api/review/kana/reveal/route';
 import { POST as kanaSkipPost } from '@/app/api/review/kana/skip/route';
+import { POST as kanaBackPost } from '@/app/api/review/kana/back/route';
 import { GET as kanaQueueGet } from '@/app/api/review/kana/queue/route';
 import { POST as stationPost } from '@/app/api/curriculum/station/route';
 import { getKanaSrsStore, resetStoresForTests } from '@/lib/poc/stores';
@@ -312,5 +313,46 @@ describe('KANA-REVIEW-V6 §7 — the pinned session (refresh = pause)', () => {
     expect(cards.length).toBeGreaterThan(0);
     expect(cards.every((c) => c.focusDimension === null)).toBe(true);
     expect((await store.listDueQueue(UUID_A, new Date(), 50)).length).toBe(cards.length); // nothing consumed
+  });
+
+  it('§V8 — the LEFT pull rewinds to the previous card (0 stays 0, no grading)', async () => {
+    await enrollH1(UUID_A);
+    const store = getKanaSrsStore();
+    const session = await store.ensureSession(UUID_A, () => store.listDueQueue(UUID_A, new Date(), 50), new Date());
+    const req = (body: unknown) =>
+      new Request(BASE + '/review/kana/back', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', cookie: cookieFor(UUID_A) },
+        body: JSON.stringify(body),
+      });
+    // position 0 — nothing to rewind («کارت قبلی» does not exist)
+    const zero = (await asJson(
+      await kanaBackPost(req({ kanaId: session.queue[0]!.kanaId, dimension: session.queue[0]!.dimension })),
+    )) as {
+      data?: { rewound?: boolean; position?: number };
+    };
+    expect(zero.data!.rewound).toBe(false);
+    expect(zero.data!.position).toBe(0);
+    // skip forward one, then pull LEFT — the pointer comes back home
+    const skipReq = (body: unknown) =>
+      new Request(BASE + '/review/kana/skip', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', cookie: cookieFor(UUID_A) },
+        body: JSON.stringify(body),
+      });
+    await kanaSkipPost(skipReq({ kanaId: session.queue[0]!.kanaId, dimension: session.queue[0]!.dimension }));
+    const afterSkip = await pinnedSession(UUID_A);
+    expect(afterSkip!.position).toBe(1);
+    const back = (await asJson(
+      await kanaBackPost(req({ kanaId: session.queue[1]!.kanaId, dimension: session.queue[1]!.dimension })),
+    )) as { data?: { rewound?: boolean; position?: number } };
+    expect(back.data!.rewound).toBe(true);
+    expect(back.data!.position).toBe(0);
+    // the reveal flag reset on rewind — the returned card lands on its FRONT
+    const s = await pinnedSession(UUID_A);
+    expect(s!.revealed).toBe(false);
+    // and still nothing was ever graded
+    const cards = await store.listCards(UUID_A);
+    expect((await store.listDueQueue(UUID_A, new Date(), 50)).length).toBe(cards.length);
   });
 });

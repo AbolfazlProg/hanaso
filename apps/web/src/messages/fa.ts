@@ -148,8 +148,15 @@ export const fa = {
   kanaReview: {
     title: 'مرور کانا',
     lead: 'هر نویسه یک کارت است با چند جنبه — هر نوبت یکی را تمرین می‌کند؛ بقیهٔ اطلاعات همان پشت کارت است.',
-    /* KANA-REVIEW-V3 §5: the compact header line (no-scroll layout). */
-    leadShort: 'هر نوبت یکی از جنبه‌های نویسه — بقیهٔ اطلاعات پشت کارت است.',
+    /* KANA-REVIEW-V3 §5: the compact header line (no-scroll layout).
+     * V8 (owner report #3): the old «هر نوبت یکی از جنبه‌های نویسه...» was
+     * jargon — plain Persian + the hand gestures, one readable sentence. */
+    leadShort: 'هر کارت یک مهارت می‌سنجد؛ بقیهٔ جزئیات همان پشت کارت است.',
+    gestureHint: 'برای دیدن پاسخ روی کارت بزن · با کشیدن کارت به چپ یا راست بین کارت‌ها حرکت کن',
+    /* V8: the no-answer skip note — professional tone, the card STAYS in
+     * today's list (owner: «جوابشو هنوز نداده و تو لیست مرورش هستش»). */
+    skippedNote: 'این کارت بدون پاسخ رد شد؛ هنوز در مرورِ امروز تو می‌ماند.',
+    skippedNoteShort: 'بی‌پاسخ رد شد — در مرور امروز می‌ماند',
     dueCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} مرور سرِ قرار`,
     dimensionLabel: 'جنبهٔ این نوبت',
     focusBadge: 'نقطهٔ ضعف — تمرکز',
@@ -171,6 +178,10 @@ export const fa = {
     counterpartSection: 'نویسهٔ معادل',
     doneTitle: 'مرور کانای امروز تمام شد',
     doneBody: 'زمان‌بندی هر جنبه به‌روز شد — ضعف‌ها با فاصله برمی‌گردند.',
+    /* V8: what remains un-answered (skipped) from today's pinned session —
+     * shown on the done panel so the count in the nav makes sense. */
+    doneSkippedNote: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} کارت بی‌پاسخ رد شد و در مرورِ امروز می‌ماند.`,
     backHome: 'بازگشت به خانه',
     backToReview: 'مرور عمومی',
     loadFailed: 'خواندن صف مرور کانا ناموفق بود — بعداً تلاش کنید.',

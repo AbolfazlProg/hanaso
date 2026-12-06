@@ -26,7 +26,10 @@ export default async function KanaReviewPage() {
     const accountDoor = await resolveAccountDoor();
     return (
       <>
-        <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="learn" reviewDueCount={0} />
+        {/* V8: review is a review surface — the nav's underline now points
+            at «مرور» here (was hardcoded 'learn': the owner never saw the
+            active underline on the review page). */}
+        <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={0} />
         <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-24 pt-10">
           <StudyDoor next="/review/kana" />
         </main>
@@ -92,7 +95,7 @@ export default async function KanaReviewPage() {
       <SiteNav
         accountHref={accountDoor.href}
         accountLabel={accountDoor.label}
-        active="learn"
+        active="review"
         reviewDueCount={dueCount}
       />
       {/* KANA-REVIEW-V3 §5 (no-scroll): the page header folds to ONE compact row
