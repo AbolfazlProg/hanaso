@@ -413,13 +413,25 @@ export function KanaReviewRunner({
     [card, deck.length, index, submitting, flipLock, revealed, recorder.state, advance],
   );
 
-  /** Skip — NO submit, NO rating, NO mastery change (still a card exit). */
+  /** Skip — NO rating, NO mastery change (still a card exit). The SERVER
+   *  session advances in lockstep (V7: the #231 bug class reborn — a purely
+   *  client-side skip diverges the deck from the pinned pointer, so the next
+   *  reveal heartbeat names a card the guard rejects). Fire-and-forget: the
+   *  exit animation is the answer; a lost request just leaves the card due. */
   const skip = useCallback(() => {
     if (submitting || flipLock) return;
     setSkipped((n) => n + 1);
+    if (card) {
+      void fetch('/api/review/kana/skip', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ kanaId: card.kanaId, dimension: card.dimension }),
+        keepalive: true,
+      }).catch(() => undefined);
+    }
     if (index + 1 >= deck.length) setDone(true);
     else advance(() => setIndex((i) => i + 1));
-  }, [deck.length, index, submitting, flipLock, advance]);
+  }, [card, deck.length, index, submitting, flipLock, advance]);
 
   /* ————— V7 §2-b: THE HAND —————
    * Click on the card body = flip (front ⇄ back stays a two-state toggle:

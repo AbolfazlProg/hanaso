@@ -12,6 +12,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { POST as kanaReviewPost } from '@/app/api/review/kana/route';
 import { POST as kanaRevealPost } from '@/app/api/review/kana/reveal/route';
+import { POST as kanaSkipPost } from '@/app/api/review/kana/skip/route';
 import { GET as kanaQueueGet } from '@/app/api/review/kana/queue/route';
 import { POST as stationPost } from '@/app/api/curriculum/station/route';
 import { getKanaSrsStore, resetStoresForTests } from '@/lib/poc/stores';
@@ -275,5 +276,41 @@ describe('KANA-REVIEW-V6 §7 — the pinned session (refresh = pause)', () => {
     const entries = await store.listDueQueue(UUID_A, new Date(), 50);
     const built = buildKanaSrsQueue(await store.listCards(UUID_A), new Date(), 50);
     expect(built.length).toBe(entries.length);
+  });
+
+  it("§V7 — skip advances the pinned session in lockstep (the hand's throw never diverges the deck)", async () => {
+    await enrollH1(UUID_A);
+    const store = getKanaSrsStore();
+    const session = await store.ensureSession(UUID_A, () => store.listDueQueue(UUID_A, new Date(), 50), new Date());
+    const active = session.queue[0]!;
+    // the runner's skip button / drag-throw lands here — no rating, no mastery
+    const skipReq = (body: unknown) =>
+      new Request(BASE + '/review/kana/skip', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', cookie: cookieFor(UUID_A) },
+        body: JSON.stringify(body),
+      });
+    const res = (await asJson(await kanaSkipPost(skipReq({ kanaId: active.kanaId, dimension: active.dimension })))) as {
+      data?: { advanced?: boolean; position?: number };
+    };
+    expect(res.data!.advanced).toBe(true);
+    expect(res.data!.position).toBe(1);
+    // a STALE skip (a card that is not the active one) advances nothing
+    const stale = (await asJson(await kanaSkipPost(skipReq({ kanaId: 'hira-zz', dimension: active.dimension })))) as {
+      data?: { advanced?: boolean; position?: number };
+    };
+    expect(stale.data!.advanced).toBe(false);
+    expect(stale.data!.position).toBe(1);
+    // the deck and the pointer stay 1:1 — the live slice IS the next card
+    const live = await liveCards(UUID_A);
+    const s = await pinnedSession(UUID_A);
+    expect(live[0]!.kanaId).toBe(s!.queue[s!.position]!.kanaId);
+    // and the FSRS math was never touched: a skip never grades — no revlog
+    // exists for a skip (only the two reveals above, which log nothing) and
+    // no focus was ever locked by a rating.
+    const cards = await store.listCards(UUID_A);
+    expect(cards.length).toBeGreaterThan(0);
+    expect(cards.every((c) => c.focusDimension === null)).toBe(true);
+    expect((await store.listDueQueue(UUID_A, new Date(), 50)).length).toBe(cards.length); // nothing consumed
   });
 });
