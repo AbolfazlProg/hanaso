@@ -12,7 +12,7 @@
  */
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ear, Eye, Mic, PenLine, Search, Volume2, X } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
@@ -112,10 +112,12 @@ export function KanaLibraryList({
   const [previewFacet, setPreviewFacet] = useState<string | null>(null);
 
   // seed with the SSR items; every filter interaction re-queries the honest API
+  const seeded = useRef(false);
   useEffect(() => {
+    if (seeded.current) return;
+    seeded.current = true;
     if (initialItems && items === null) setItems(initialItems);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- seed-once only
-  }, []);
+  }, [initialItems, items]);
 
   const load = useCallback(async () => {
     const params = new URLSearchParams();

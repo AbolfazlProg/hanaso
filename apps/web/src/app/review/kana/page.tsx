@@ -57,7 +57,7 @@ export default async function KanaReviewPage() {
     const store = getKanaSrsStore();
     // V9: the learner's personalization row — the previews and the page's
     // resolved intervals come from the learner's OWN engine parameters.
-    const profile = await getFsrsProfileStore().get(learnerId);
+    profile = await getFsrsProfileStore().get(learnerId);
     const now = new Date();
     // one-time legacy carry (idempotent — retired rows never re-migrate)
     await store.migrateLegacyKanaCards(learnerId, now);
