@@ -43,11 +43,16 @@ export interface KanaCounterpart {
   script: 'hira' | 'kata';
 }
 
-/** The static stroke-order sheet (owner report): SVG path per stroke, numbered
- *  by list order — the back renders ONE still image, never an animation. */
+/** The static stroke-order sheet (owner report): the glyph's stroke paths
+ *  drawn in ORDER, each numbered ON the glyph itself at the stroke's start
+ *  point (from the KanjiVG medians) — the back renders ONE still image with
+ *  the order visible on the strokes, never an animation. */
 export interface KanaStrokeSheet {
   /** SVG path strings, one per stroke, in the 0..1024 space (y down). */
   paths: string[];
+  /** Per-stroke start point (x, y in the same 0..1024 space) — where the
+   *  stroke's number badge sits on the glyph. */
+  starts: Array<[number, number]>;
 }
 
 /** The client DTO for one queued kana review (front + back resolved server-side). */
@@ -108,8 +113,9 @@ function hostWordDossier(kanaId: string): KanaHostWord[] {
 }
 
 /** The static stroke-order sheet for a glyph — read server-side from the
- * shipped writing-data JSON (no animation: just the numbered paths). Absent
- * when the asset is missing — the back then keeps only the text hint. */
+ * shipped writing-data JSON (no animation: the strokes in order, each with
+ * its number ON the glyph at the stroke's start point). Absent when the
+ * asset is missing — the back then keeps only the text hint. */
 function strokeSheetOf(glyph: string): KanaStrokeSheet | null {
   try {
     const candidates = [
@@ -118,8 +124,21 @@ function strokeSheetOf(glyph: string): KanaStrokeSheet | null {
     ];
     for (const p of candidates) {
       try {
-        const data = JSON.parse(readFileSync(p, 'utf-8')) as { strokes?: string[] };
-        if (Array.isArray(data.strokes) && data.strokes.length > 0) return { paths: data.strokes };
+        const data = JSON.parse(readFileSync(p, 'utf-8')) as {
+          strokes?: string[];
+          medians?: number[][][];
+        };
+        if (Array.isArray(data.strokes) && data.strokes.length > 0) {
+          // KanjiVG medians: one polyline per stroke; [x, y] per point.
+          // The first point of each median is the stroke's START.
+          const starts = data.medians
+            ? data.medians.map((m) => {
+                const first = Array.isArray(m?.[0]) ? m[0] : null;
+                return [first?.[0] ?? 512, first?.[1] ?? 512] as [number, number];
+              })
+            : data.strokes.map(() => [512, 512] as [number, number]);
+          return { paths: data.strokes, starts };
+        }
       } catch {
         // try next candidate
       }
