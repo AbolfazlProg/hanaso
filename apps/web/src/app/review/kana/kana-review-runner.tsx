@@ -763,10 +763,12 @@ export function KanaReviewRunner({
         </div>
       </article>
 
-      {/* ================= THE BUTTONS — sticky bottom bar =================
-          (owner #3: on mobile «خوب» و «سخت» fell off-screen — the bar is now
-          sticky at the viewport bottom, always visible, separate from the card.) */}
-      <div className="sticky bottom-0 z-10 -mx-1 bg-paper/95 pt-1 backdrop-blur-sm">
+      {/* ================= THE BUTTONS — sticky bar on MOBILE only =================
+          (owner #3: on mobile «خوب» و «سخت» fell off-screen — the bar sticks to
+          the viewport bottom there. On ≥sm it stays a normal row below the
+          card: a floating sticky bar OVERLAPPED the card and swallowed clicks
+          on desktop (live finding: reveal covered at 657px viewport).) */}
+      <div className="sticky bottom-0 z-10 -mx-1 bg-paper/95 pt-1 backdrop-blur-sm sm:static sm:z-auto sm:bg-transparent sm:backdrop-blur-none sm:mx-0 sm:pt-0">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-anki-buttons>
           {ANKI_BUTTONS.map((b) => (
             <button
