@@ -20,7 +20,7 @@ import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
 import { runInTx, usingDbTransactions } from '@/db/transactions';
-import { fsrsCards, kanaSrsCards, kanaSrsRevlogs } from '../../../db/schema';
+import { fsrsCards, kanaSrsCards, kanaSrsRevlogs, kanaSrsSessions } from '../../../db/schema';
 import {
   createKanaSrsCard,
   applyKanaSrsReview,
@@ -80,6 +80,26 @@ export interface KanaSrsStore {
   migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }>;
   /** All cards of a learner (tests/analytics only). */
   listCards(userId: string): Promise<KanaSrsCard[]>;
+  /* ————— KANA-REVIEW-V6 §7: the server-side review session ————— */
+  /** The user's pinned session, or null when none exists yet. */
+  getSession(userId: string): Promise<KanaSrsSession | null>;
+  /** Build (only when absent) the session: queue snapshot + position 0. An
+   *  existing session is returned untouched — refresh NEVER reshuffles. */
+  ensureSession(userId: string, buildQueue: () => Promise<KanaSrsQueueEntry[]>, now: Date): Promise<KanaSrsSession>;
+  /** The pointer moves ONLY on an applied rating — duplicates advance nothing. */
+  advanceSession(userId: string, now: Date): Promise<KanaSrsSession>;
+  /** Persist the reveal flag (survives refresh; reset on advance). */
+  markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void>;
+  /** Drop the session (queue exhausted → next visit builds a fresh one). */
+  clearSession(userId: string): Promise<void>;
+}
+
+/** The pinned review session (V6 §7): queue snapshot + pointer + reveal flag. */
+export interface KanaSrsSession {
+  userId: string;
+  queue: Array<{ kanaId: string; dimension: KanaSrsDimension }>;
+  position: number;
+  revealed: boolean;
 }
 
 const GRADE_NUM: Record<FsrsRating, 1 | 2 | 3 | 4> = { again: 1, hard: 2, good: 3, easy: 4 };
@@ -245,10 +265,62 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return out;
   }
 
+  private readonly sessions = new Map<string, KanaSrsSession>();
+
+  async getSession(userId: string): Promise<KanaSrsSession | null> {
+    return this.sessions.get(userId) ?? null;
+  }
+
+  async ensureSession(
+    userId: string,
+    buildQueue: () => Promise<KanaSrsQueueEntry[]>,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- signature parity with the Pg twin
+    _now: Date,
+  ): Promise<KanaSrsSession> {
+    const existing = this.sessions.get(userId);
+    if (existing) return existing;
+    const entries = await buildQueue();
+    const session: KanaSrsSession = {
+      userId,
+      queue: entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension })),
+      position: 0,
+      revealed: false,
+    };
+    this.sessions.set(userId, session);
+    return session;
+  }
+
+  async advanceSession(
+    userId: string,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- signature parity with the Pg twin
+    _now: Date,
+  ): Promise<KanaSrsSession> {
+    const session = this.sessions.get(userId);
+    if (!session) throw new Error('kana-srs: advance on a session that does not exist');
+    session.position = Math.min(session.position + 1, session.queue.length);
+    session.revealed = false;
+    return session;
+  }
+
+  async markSessionRevealed(
+    userId: string,
+    revealed: boolean,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- signature parity with the Pg twin
+    _now: Date,
+  ): Promise<void> {
+    const session = this.sessions.get(userId);
+    if (session) session.revealed = revealed;
+  }
+
+  async clearSession(userId: string): Promise<void> {
+    this.sessions.delete(userId);
+  }
+
   reset(): void {
     this.cards.clear();
     this.seenReviewIds.clear();
     this.legacyKnRows = [];
+    this.sessions.clear();
   }
 }
 
@@ -492,6 +564,71 @@ export class PgKanaSrsStore implements KanaSrsStore {
     const { db } = getDbClient();
     const rows = await db.select().from(kanaSrsCards).where(eq(kanaSrsCards.userId, userId));
     return rows.map(rowToCard);
+  }
+
+  /* ————— KANA-REVIEW-V6 §7: the server-side review session (Pg) ————— */
+
+  private rowToSession(r: {
+    userId: string;
+    queue: Array<{ kanaId: string; dimension: string }>;
+    position: number;
+    revealed: boolean;
+  }): KanaSrsSession {
+    return {
+      userId: r.userId,
+      queue: r.queue.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension as KanaSrsDimension })),
+      position: r.position,
+      revealed: r.revealed,
+    };
+  }
+
+  async getSession(userId: string): Promise<KanaSrsSession | null> {
+    const { db } = getDbClient();
+    const [row] = await db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
+    return row ? this.rowToSession(row) : null;
+  }
+
+  async ensureSession(
+    userId: string,
+    buildQueue: () => Promise<KanaSrsQueueEntry[]>,
+    now: Date,
+  ): Promise<KanaSrsSession> {
+    const existing = await this.getSession(userId);
+    if (existing) return existing;
+    const entries = await buildQueue();
+    const snapshot = entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension }));
+    const { db } = getDbClient();
+    const [row] = await db
+      .insert(kanaSrsSessions)
+      .values({ userId, queue: snapshot, position: 0, revealed: false, createdAt: now, updatedAt: now })
+      .onConflictDoUpdate({ target: kanaSrsSessions.userId, set: { updatedAt: now } }) // a concurrent builder lost the race — its row stands
+      .returning();
+    return this.rowToSession(row!);
+  }
+
+  async advanceSession(userId: string, now: Date): Promise<KanaSrsSession> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
+      if (!row) throw new Error('kana-srs: advance on a session that does not exist');
+      const nextPosition = Math.min(row.position + 1, row.queue.length);
+      const [updated] = await tx.db
+        .update(kanaSrsSessions)
+        .set({ position: nextPosition, revealed: false, updatedAt: now })
+        .where(eq(kanaSrsSessions.userId, userId))
+        .returning();
+      return this.rowToSession(updated!);
+    });
+  }
+
+  async markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void> {
+    const { db } = getDbClient();
+    await db.update(kanaSrsSessions).set({ revealed, updatedAt: now }).where(eq(kanaSrsSessions.userId, userId));
+  }
+
+  async clearSession(userId: string): Promise<void> {
+    const { db } = getDbClient();
+    await db.delete(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId));
   }
 }
 

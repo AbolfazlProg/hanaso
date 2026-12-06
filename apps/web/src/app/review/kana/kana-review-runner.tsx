@@ -1,35 +1,40 @@
 'use client';
 /**
- * KanaReviewRunner — KANA-SRS v5 (KANA-REVIEW-V5, owner field report 2026-12-06 #2).
+ * KanaReviewRunner — KANA-SRS v6 (KANA-REVIEW-V6, owner mission 2026-12-06).
  *
- * One logical card per character, one dimension per turn.
+ * A REAL flashcard experience. The design contract, verbatim from the owner:
  *
- * TWO ANIMATIONS (owner: «دو نوع انیمیشن باید داشته باشیم»):
- *  1. THE FLIP — the WHOLE white card frame turns over, background and border
- *     included. The rotating element IS the card box itself (rounded-2xl,
- *     bg-card, border, shadow all on it), holding both faces stacked in ONE
- *     CSS-grid cell. Previously the frame was a STATIC wrapper and only the
- *     inner content turned — that is exactly what the owner rejected
- *     («هنوزم کل کارت نمیگرده فقط محتوای درونش میگرده»): the white card now
- *     visibly flips as one physical object.
- *  2. CARD TRANSITION — on advance, the current card slides OUT to the RIGHT
- *     edge of the page and the next card slides IN from the LEFT edge
- *     (owner: «کارت از سمت راست خارج بشه و بعدی از سمت چپ بیاد»), like real
- *     cards being swapped. The two moves overlap — the old card leaves while
- *     the new one enters.
+ * §1 THE CARD IS A FLASHCARD — one distinct, focused card centered on the
+ *    page, bounded size, real card depth (shadow-raised + hairline frame),
+ *    clear hierarchy: focus title → primary content → supplementary info.
+ *    The FRONT asks ONLY the current dimension's question. The BACK is a
+ *    tidy, condensed answer sheet — never a long cluttered page.
  *
- * THE STROKE-ORDER SHEET (owner #2: «به جای خودِ کانا، ترتیب نوشتن رو بزار،
- * و شماره‌ها روی خود کانا نوشته بشه»): the back's sheet is now the GLYPH
- * IMAGE with each stroke's number printed ON the glyph at the stroke's start
- * point (KanjiVG medians) — which stroke comes first is readable on the image
- * itself. The old side-list («ضربهٔ ۱ از ۴» …) was useless filler and is GONE.
- * Still a STILL image — no animation.
+ * §2 TWO SEPARATE ANIMATIONS — reveal flips the SAME card in place
+ *    (rotateY 3D); front and back are never shown side by side. Moving to
+ *    the next card slides the current card OUT to the page's RIGHT edge
+ *    WITHOUT rotating, and the next card enters from the LEFT as an
+ *    independent move. The card does NOT spin before leaving — V5's
+ *    flip-back-then-swap is gone: the out-slide IS the exit.
  *
- * MOBILE FIT (owner #3): the card gets a bounded max-height on small screens
- * (minus the sticky button bar) and its BACK SCROLLS INTERNALLY — the whole
- * dossier stays, no font shrinking, no content removal, no page-level scroll
- * hunt. The four Anki buttons are STICKY at the bottom of the viewport so
- * «خوب» و «سخت» are always visible without scrolling.
+ * §3 THE BACK'S LAYOUT — related info grouped (reading/romaji/pronunciation/
+ *    audio · stroke order · examples), primaries first, supplements compact,
+ *    duplicates removed (the stroke count appears ONCE, on the stroke sheet
+ *    caption), untaught info hidden, nothing clipped.
+ *
+ * §4 THE FOUR BUTTONS — Again/Hard/Good/Easy with the REAL FSRS interval
+ *    under each. The long descriptions are GONE; each button carries a small
+ *    gray `!` icon whose tooltip (hover on desktop, tap on mobile) holds the
+ *    short hint. Hard vs Good is spelled out in those hints.
+ *
+ * §5 RESPONSIVE — desktop centers the card in the viewport; mobile stacks
+ *    card + buttons without overlap; animations stay transform-only.
+ *
+ * §7 STATE SURVIVES REFRESH — the server pins the session (queue + pointer +
+ *    revealed). `initialRevealed` lands the card on the same face; the reveal
+ *    heartbeat persists the face; only an explicit rating advances (the POST
+ *    route advances the session only on `applied` — a duplicate moves it
+ *    nowhere).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -91,7 +96,8 @@ function dueLabel(iso: string): string {
   return intervalLabelFa(ms);
 }
 
-/** Session shuffle (Fisher-Yates) — varied order, no unnecessary repetition. */
+/** Session shuffle (Fisher-Yates) — the CLIENT deck only mirrors the server
+ *  queue slice; ordering authority is the pinned session (V6 §7). */
 function shuffled<T>(items: readonly T[]): T[] {
   const out = [...items];
   for (let i = out.length - 1; i > 0; i -= 1) {
@@ -103,7 +109,7 @@ function shuffled<T>(items: readonly T[]): T[] {
 
 /** Flip duration (ms) — the lock window matches the animation. */
 const FLIP_MS = 480;
-/** Card-swap duration (ms): out to the right + in from the left. */
+/** Card-exit duration (ms): out to the right, then the next enters from the left. */
 const SWAP_MS = 420;
 
 /* ------------------------------------------------------- speech recording */
@@ -158,18 +164,18 @@ function useRecorder() {
 
 /* ------------------------------------------- the stroke-order sheet image */
 
-/** A STILL stroke-order image (owner V5): the glyph drawn from the SAME KanjiVG
- *  paths the writing engine judges on, with EACH STROKE'S NUMBER printed ON
- *  the glyph at the stroke's start point (from the medians) — the order is
- *  readable on the image itself. No side-list, no animation.
- *  The 1024² coordinate space of writing-data maps 1:1 into the viewBox. */
+/** A STILL stroke-order image (owner §3): the glyph drawn from the SAME
+ *  KanjiVG paths the writing engine judges on, each stroke's number printed
+ *  ON the glyph at the stroke's start point (medians) — the order is readable
+ *  on the image itself. No animation, ever. §3 de-duplication: the stroke
+ *  COUNT rides the sheet's caption, not a separate dossier row. */
 function KanaStrokeSheet({ sheet }: { sheet: KanaStrokeSheet }) {
-  const badge = 150; // badge circle diameter, in the 1024² space
+  const badge = 150; // badge circle diameter, in the 1024² glyph space
   return (
-    <div className="flex justify-center" data-stroke-sheet>
+    <div className="flex flex-col items-center gap-1.5" data-stroke-sheet>
       <svg
         viewBox="0 0 1024 1024"
-        className="size-32 shrink-0 rounded-lg border border-ink-faint/20 bg-paper sm:size-36"
+        className="size-28 shrink-0 rounded-md border border-ink-faint/25 bg-paper sm:size-32"
         role="img"
         aria-label={fa.kanaReview.strokeSheetLabel(sheet.paths.length)}
       >
@@ -202,7 +208,45 @@ function KanaStrokeSheet({ sheet }: { sheet: KanaStrokeSheet }) {
           </g>
         ))}
       </svg>
+      <p className="text-caption text-ink-soft">{fa.kanaReview.strokesSection(sheet.paths.length)}</p>
     </div>
+  );
+}
+
+/* --------------------------------------------- the button tooltip (§4) */
+
+/** The gray `!` affordance: hover on desktop (group-hover pairs with explicit
+ *  state) and tap on mobile (click toggles) reveal the SHORT hint — the long
+ *  descriptions never occupy layout space. */
+function HintDot({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <span className="relative inline-flex">
+      <button
+        type="button"
+        aria-label={fa.kanaReview.hintA11y}
+        onClick={(e) => {
+          e.stopPropagation(); // never triggers the parent rating button
+          setOpen((v) => !v);
+        }}
+        onBlur={() => setOpen(false)}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        className="flex size-5 items-center justify-center rounded-full border border-ink-faint/50 bg-paper text-[11px] font-bold leading-none text-ink-soft transition-colors hover:border-ink-soft hover:text-ink"
+        data-hint-dot
+      >
+        !
+      </button>
+      {open ? (
+        <span
+          role="tooltip"
+          className="absolute bottom-full right-1/2 z-20 mb-1.5 w-44 translate-x-1/2 rounded-md border border-ink-faint/30 bg-ink px-2.5 py-1.5 text-center text-caption leading-snug text-paper shadow-md"
+          data-hint-pop
+        >
+          {text}
+        </span>
+      ) : null}
+    </span>
   );
 }
 
@@ -212,21 +256,24 @@ export function KanaReviewRunner({
   cards,
   dueCount,
   loadFailed,
+  initialRevealed = false,
 }: {
   cards: KanaSrsReviewCard[];
   dueCount: number;
   loadFailed: boolean;
+  /** V6 §7 — the server-pinned reveal flag: refresh lands on the same face. */
+  initialRevealed?: boolean;
 }) {
   const [deck] = useState(() => shuffled(cards));
   const [index, setIndex] = useState(0);
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState(initialRevealed);
   const [flipLock, setFlipLock] = useState(false); // clicks swallowed mid-flip
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skipped, setSkipped] = useState(0);
   const [done, setDone] = useState(false);
   const [nextDue, setNextDue] = useState<string | null>(null);
-  /** Card-swap animation: 'idle' | 'out' (leaving right) | 'in' (entering left). */
+  /** Card transition: 'idle' | 'out' (leaving right, un-rotated) | 'in' (entering left). */
   const [swap, setSwap] = useState<'idle' | 'out' | 'in'>('idle');
 
   const card = deck[index];
@@ -249,13 +296,29 @@ export function KanaReviewRunner({
     }
   }, []);
 
+  /** The reveal heartbeat (V6 §7): persist the face so a refresh resumes it.
+   *  Fire-and-forget — a lost heartbeat degrades to a front landing. */
+  const heartbeat = useCallback((nextCard: KanaSrsReviewCard | undefined, isRevealed: boolean) => {
+    if (!nextCard) return;
+    void fetch('/api/review/kana/reveal', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        kanaId: nextCard.kanaId,
+        dimension: nextCard.dimension,
+        revealed: isRevealed,
+      }),
+      keepalive: true,
+    }).catch(() => undefined);
+  }, []);
+
   /** Listening: autoplay the mora once on card entry (its own independent file). */
   useEffect(() => {
     if (card?.dimension === 'listening' && !revealed && swap === 'idle') play(card.audio);
   }, [card, index, revealed, swap, play]);
 
-  /** AUTO-PLAY ON FLIP (owner 2026-12-06): the mora sounds the moment the
-   *  card turns to its back — the reveal is also the pronunciation moment. */
+  /** AUTO-PLAY ON FLIP: the mora sounds the moment the card turns to its
+   *  back — the reveal is also the pronunciation moment. */
   useEffect(() => {
     if (revealed && card?.audio && swap === 'idle') play(card.audio);
   }, [revealed, card, swap, play]);
@@ -266,15 +329,17 @@ export function KanaReviewRunner({
     setNextDue(null);
   }, [index, recorder.reset]);
 
-  /** THE CARD SWAP (owner #2): the current card slides out to the RIGHT edge
-   *  and the next slides in from the LEFT — real cards changing hands. Both
-   *  moves are transform-based (GPU) so the flip's preserve-3d stays clean. */
+  /** THE CARD EXIT (§2): the current card slides OUT to the right edge
+   *  WITHOUT rotating; then the next card enters from the left. The exit is
+   *  pure translateX — the flip never fires here (V5's spin-then-leave is
+   *  exactly what the owner rejected: «کارت هنگام رفتن به آیتم بعدی نباید
+   *  ابتدا دور خودش بچرخد»). */
   const advance = useCallback((next: () => void) => {
     setFlipLock(true);
-    setSwap('out'); // leave toward the right edge
+    setSwap('out');
     window.setTimeout(() => {
       next();
-      setSwap('in'); // enter from the left edge
+      setSwap('in');
       window.setTimeout(() => {
         setSwap('idle');
         setFlipLock(false);
@@ -282,14 +347,15 @@ export function KanaReviewRunner({
     }, SWAP_MS);
   }, []);
 
-  /** THE FLIP — the WHOLE white card frame turns over. The lock releases when
-   *  the turn finishes; clicks during the turn are swallowed. */
+  /** THE FLIP (§2): the SAME card turns over in place. The lock releases
+   *  when the turn finishes; clicks during the turn are swallowed. */
   const reveal = useCallback(() => {
     if (revealed || flipLock) return;
     setFlipLock(true);
     setRevealed(true);
+    heartbeat(card, true);
     window.setTimeout(() => setFlipLock(false), FLIP_MS);
-  }, [revealed, flipLock]);
+  }, [revealed, flipLock, card, heartbeat]);
 
   const rate = useCallback(
     async (rating: Rating) => {
@@ -329,12 +395,13 @@ export function KanaReviewRunner({
         if (index + 1 >= deck.length) {
           window.setTimeout(() => setDone(true), 700); // let the due line land
         } else {
-          // flip the card BACK, then SWAP it out right while the next enters left
-          setFlipLock(true);
-          setRevealed(false);
-          window.setTimeout(() => {
-            advance(() => setIndex((i) => i + 1));
-          }, FLIP_MS);
+          // §2 — the card EXITS un-rotated to the right; the next enters left.
+          // (The card may currently be face-up on its back — that's fine: the
+          // slide-out is the exit; the next card starts on its FRONT.)
+          advance(() => {
+            setRevealed(false);
+            setIndex((i) => i + 1);
+          });
         }
       } catch {
         setError(fa.kanaReview.submitFailed);
@@ -345,7 +412,7 @@ export function KanaReviewRunner({
     [card, deck.length, index, submitting, flipLock, revealed, recorder.state, advance],
   );
 
-  /** Skip — NO submit, NO rating, NO mastery change (still a card swap). */
+  /** Skip — NO submit, NO rating, NO mastery change (still a card exit). */
   const skip = useCallback(() => {
     if (submitting || flipLock) return;
     setSkipped((n) => n + 1);
@@ -425,12 +492,12 @@ export function KanaReviewRunner({
   /* «کارت ۳ از ۵» — unambiguous RTL counter. */
   const counter = `کارت ${faNum(dueCount - remaining + 1)} از ${faNum(dueCount)}`;
 
-  /* The card-swap transform: OUT exits toward the page's right edge, IN
-   * enters from the left edge (owner: right-out / left-in like real cards). */
+  /* The exit transform: pure horizontal slide, NO rotation (§2). The entering
+   * card comes from the left edge. */
   const swapTransform = swap === 'out' ? 'translateX(115%)' : swap === 'in' ? 'translateX(-115%)' : 'translateX(0)';
-  const swapOpacity = swap === 'idle' ? 1 : 0;
+  const swapOpacity = swap === 'idle' ? 1 : 0.001;
 
-  /* The four buttons — each carries its OWN real FSRS interval. */
+  /* The four buttons (§4): label + REAL FSRS interval + gray `!` tooltip. */
   const ANKI_BUTTONS: {
     value: Rating;
     label: string;
@@ -489,317 +556,304 @@ export function KanaReviewRunner({
         </div>
       </div>
 
-      {/* ================= THE CARD — the whole white frame rotates =================
-          The rotating element IS the card box (rounded-2xl + bg-card + border +
-          shadow), so the WHITE CARD ITSELF visibly turns over — not just the
-          content inside it (owner: «کل کارت باید بگرده نه فقط محتوا»).
-          The same box carries the swap animation (out right / in left). */}
-      <article
-        className="grid rounded-2xl border border-indigo/25 bg-card shadow-card [perspective:1400px]"
-        data-kana-card
-        style={{
-          gridTemplateAreas: '"card"',
-          transformStyle: 'preserve-3d',
-          transform: `${revealed ? 'rotateY(180deg)' : 'rotateY(0deg)'} ${swapTransform}`,
-          opacity: swapOpacity,
-          transition:
-            'transform 480ms cubic-bezier(.2,.7,.3,1), ' +
-            `transform ${SWAP_MS}ms cubic-bezier(.4,.1,.6,.9), opacity ${SWAP_MS}ms ease-out`,
-        }}
-        data-flipped={revealed ? 'true' : 'false'}
-        data-swap={swap}
-        aria-live="polite"
+      {/* ============ THE FLASHCARD (§1) — centered, bounded, with depth ============
+          The card element IS the rotating box (§2 flip) AND the sliding box
+          (§2 exit). Depth = shadow-raised + hairline frame; the perspective
+          sits on the STAGE (not the card) so the 3D flip reads correctly.
+          The stage fades during the swap so the incoming card lands clean. */}
+      <div
+        className="flex w-full justify-center [perspective:1600px]"
+        data-kana-stage
+        style={{ opacity: swapOpacity, transition: `opacity ${SWAP_MS}ms ease-out` }}
       >
-        {/* ------------------- FRONT FACE ------------------- */}
-        <div
-          className="flex flex-col items-center justify-center gap-3 px-4 py-4 text-center"
-          style={{ gridArea: 'card', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-          data-kana-front
-        >
-          {/* the dimension strip lives INSIDE each face (so the white frame
-              carries it on both sides through the flip) */}
-          <div className="flex items-center gap-2">
-            <DimensionIcon aria-hidden className="size-4 text-indigo-deep" />
-            <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
-            {card.isFocus ? (
-              <span className="rounded-full bg-error/10 px-2.5 py-0.5 text-caption font-bold text-error">
-                {fa.kanaReview.focusBadge}
-              </span>
-            ) : null}
-          </div>
-
-          <p className="text-small text-ink-soft">{card.taskFa}</p>
-
-          {card.dimension === 'recognition' ? (
-            <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]" data-kana-front="glyph">
-              {card.glyph}
-            </JaBlock>
-          ) : null}
-
-          {card.dimension === 'listening' ? (
-            <div className="flex flex-col items-center gap-3">
-              <button
-                type="button"
-                onClick={() => play(card.audio)}
-                disabled={!card.audio}
-                className="flex size-20 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep shadow-inner transition-all hover:scale-105 hover:bg-indigo hover:text-paper active:scale-95 disabled:opacity-40"
-                aria-label={fa.kanaReview.playSound}
-              >
-                <Volume2 aria-hidden className="size-9" />
-              </button>
-              <p className="text-small text-ink-soft">{fa.kanaReview.listenPrompt}</p>
-              {!card.audio ? <p className="text-caption text-ink-faint">{fa.kanaReview.audioMissing}</p> : null}
-            </div>
-          ) : null}
-
-          {card.dimension === 'writing' ? (
-            <div className="flex w-full flex-col items-center gap-2">
-              <p className="text-lead font-bold text-ink" dir="ltr">
-                {card.romaji}
-              </p>
-              {card.pronunciationFa ? <p className="text-caption text-ink-soft">{card.pronunciationFa}</p> : null}
-              <p className="text-caption text-ink-soft">{fa.kanaReview.writePrompt}</p>
-              <KanaWritingPad />
-            </div>
-          ) : null}
-
-          {card.dimension === 'speaking' ? (
-            <div className="flex flex-col items-center gap-3">
-              <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]">{card.glyph}</JaBlock>
-              <p className="text-small text-ink-soft">{fa.kanaReview.speakPrompt}</p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                {recorder.state === 'recording' ? (
-                  <button
-                    type="button"
-                    onClick={recorder.stop}
-                    className="flex h-11 items-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
-                  >
-                    <MicOff aria-hidden className="size-4" />
-                    {fa.kanaReview.recordStop}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => void recorder.start()}
-                    className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
-                  >
-                    <Mic aria-hidden className="size-4" />
-                    {fa.kanaReview.recordStart}
-                  </button>
-                )}
-                {card.audio ? (
-                  <button
-                    type="button"
-                    onClick={() => play(card.audio)}
-                    className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
-                  >
-                    <Volume2 aria-hidden className="size-4" />
-                    {fa.kanaReview.playSound}
-                  </button>
-                ) : null}
-                {recorder.url ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const a = new Audio(recorder.url ?? '');
-                      void a.play();
-                    }}
-                    className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
-                  >
-                    <Play aria-hidden className="size-4" />
-                    {fa.kanaReview.playRecording}
-                  </button>
-                ) : null}
-              </div>
-              {recorder.state === 'unsupported' ? (
-                <p className="text-caption text-ink-faint">{fa.kanaReview.recordUnsupported}</p>
-              ) : (
-                <p className="text-caption text-ink-faint">{fa.kanaReview.selfRateHint}</p>
-              )}
-            </div>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={reveal}
-            className="mt-1 flex h-12 w-fit items-center gap-2 rounded-lg bg-indigo px-6 text-body font-bold text-paper shadow-sm transition-colors hover:bg-indigo-deep active:scale-[0.98]"
-            data-reveal-button
-          >
-            {fa.kanaReview.revealHint}
-            <ArrowLeft aria-hidden className="size-4" />
-          </button>
-          <p className="text-caption text-ink-faint">{fa.kanaReview.keyboardHint}</p>
-        </div>
-
-        {/* ------------------- BACK FACE (pre-rotated 180°) ------------------- */}
-        {/* Mobile (owner #3): the dossier keeps EVERYTHING — no font shrink,
-            no section removal — and scrolls INTERNALLY when the card's
-            bounded height runs out. Desktop keeps the natural fit. */}
-        <div
-          className="flex flex-col gap-2 px-4 py-3 sm:px-6 max-sm:max-h-[min(58dvh,520px)] max-sm:overflow-y-auto"
+        <article
+          className="grid w-full max-w-[26rem] rounded-2xl border border-ink-faint/25 bg-card shadow-[var(--shadow-raised)] sm:max-w-md md:max-w-lg"
+          data-kana-card
           style={{
-            gridArea: 'card',
-            transform: 'rotateY(180deg)',
-            backfaceVisibility: 'hidden',
-            WebkitBackfaceVisibility: 'hidden',
+            gridTemplateAreas: '"card"',
+            transformStyle: 'preserve-3d',
+            transform: `${revealed ? 'rotateY(180deg)' : 'rotateY(0deg)'} ${swapTransform}`,
+            transition: 'transform 480ms cubic-bezier(.2,.7,.3,1)',
           }}
-          data-kana-back
+          data-flipped={revealed ? 'true' : 'false'}
+          data-swap={swap}
+          aria-live="polite"
         >
-          {/* dimension strip on the back too — the identity survives the flip */}
-          <div className="flex items-center gap-2">
-            <DimensionIcon aria-hidden className="size-4 text-indigo-deep" />
-            <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
-          </div>
-
-          {/* 1 — the ANSWER line (compact: glyph + romaji + replay in one row) */}
-          <div className="flex items-center justify-center gap-3">
-            <JaBlock className="text-[40px] font-black leading-none sm:text-[48px]">{card.glyph}</JaBlock>
-            <div className="flex flex-col items-start gap-0.5">
-              <p className="text-lead font-bold text-ink" dir="ltr">
-                {card.romaji}
-              </p>
-              {card.romajiNoteFa ? <p className="text-caption text-ink-faint">{card.romajiNoteFa}</p> : null}
-            </div>
-            {card.audio ? (
-              <button
-                type="button"
-                onClick={() => play(card.audio)}
-                className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
-                aria-label={fa.kanaReview.playSound}
-              >
-                <Volume2 aria-hidden className="size-5" />
-              </button>
-            ) : null}
-          </div>
-
-          {/* 2 — the STILL stroke-order sheet: the glyph with the stroke
-              numbers printed ON it at each stroke's start point (owner V5) */}
-          {card.strokeSheet ? (
-            <div className="flex flex-col gap-1 rounded-xl bg-indigo-wash/40 p-2.5">
-              <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.strokesTitle}</p>
-              <KanaStrokeSheet sheet={card.strokeSheet} />
-              {card.strokeHintFa ? (
-                <p className="text-caption leading-snug text-ink-soft">{card.strokeHintFa}</p>
+          {/* ------------------- FRONT — asks ONLY this dimension's question ------------------- */}
+          <div
+            className="flex flex-col items-center justify-center gap-3 px-5 py-4 text-center sm:py-6"
+            style={{ gridArea: 'card', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+            data-kana-front
+          >
+            {/* the focus title — the card's single hierarchy crown (§1) */}
+            <div className="flex items-center gap-2">
+              <DimensionIcon aria-hidden className="size-4 text-indigo-deep" />
+              <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
+              {card.isFocus ? (
+                <span className="rounded-full bg-error/10 px-2.5 py-0.5 text-caption font-bold text-error">
+                  {fa.kanaReview.focusBadge}
+                </span>
               ) : null}
             </div>
-          ) : null}
 
-          {/* 3 — sound dossier (only what exists & was taught) */}
-          <div className="grid gap-x-4 gap-y-1.5 rounded-xl bg-indigo-wash/40 p-2.5 sm:grid-cols-2">
-            {card.pronunciationFa ? (
-              <div className="flex flex-col gap-0.5 text-right">
-                <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.pronunciationSection}</p>
-                <p className="text-small text-ink">{card.pronunciationFa}</p>
+            <p className="text-small text-ink-soft">{card.taskFa}</p>
+
+            {card.dimension === 'recognition' ? (
+              <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]" data-kana-front="glyph">
+                {card.glyph}
+              </JaBlock>
+            ) : null}
+
+            {card.dimension === 'listening' ? (
+              <div className="flex flex-col items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => play(card.audio)}
+                  disabled={!card.audio}
+                  className="flex size-20 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep shadow-inner transition-all hover:scale-105 hover:bg-indigo hover:text-paper active:scale-95 disabled:opacity-40"
+                  aria-label={fa.kanaReview.playSound}
+                >
+                  <Volume2 aria-hidden className="size-9" />
+                </button>
+                <p className="text-small text-ink-soft">{fa.kanaReview.listenPrompt}</p>
+                {!card.audio ? <p className="text-caption text-ink-faint">{fa.kanaReview.audioMissing}</p> : null}
+              </div>
+            ) : null}
+
+            {card.dimension === 'writing' ? (
+              <div className="flex w-full flex-col items-center gap-2">
+                <p className="text-lead font-bold text-ink" dir="ltr">
+                  {card.romaji}
+                </p>
+                {card.pronunciationFa ? <p className="text-caption text-ink-soft">{card.pronunciationFa}</p> : null}
+                <p className="text-caption text-ink-soft">{fa.kanaReview.writePrompt}</p>
+                <KanaWritingPad />
+              </div>
+            ) : null}
+
+            {card.dimension === 'speaking' ? (
+              <div className="flex flex-col items-center gap-3">
+                <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]">{card.glyph}</JaBlock>
+                <p className="text-small text-ink-soft">{fa.kanaReview.speakPrompt}</p>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  {recorder.state === 'recording' ? (
+                    <button
+                      type="button"
+                      onClick={recorder.stop}
+                      className="flex h-11 items-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
+                    >
+                      <MicOff aria-hidden className="size-4" />
+                      {fa.kanaReview.recordStop}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void recorder.start()}
+                      className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                    >
+                      <Mic aria-hidden className="size-4" />
+                      {fa.kanaReview.recordStart}
+                    </button>
+                  )}
+                  {card.audio ? (
+                    <button
+                      type="button"
+                      onClick={() => play(card.audio)}
+                      className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                    >
+                      <Volume2 aria-hidden className="size-4" />
+                      {fa.kanaReview.playSound}
+                    </button>
+                  ) : null}
+                  {recorder.url ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const a = new Audio(recorder.url ?? '');
+                        void a.play();
+                      }}
+                      className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                    >
+                      <Play aria-hidden className="size-4" />
+                      {fa.kanaReview.playRecording}
+                    </button>
+                  ) : null}
+                </div>
+                {recorder.state === 'unsupported' ? (
+                  <p className="text-caption text-ink-faint">{fa.kanaReview.recordUnsupported}</p>
+                ) : (
+                  <p className="text-caption text-ink-faint">{fa.kanaReview.selfRateHint}</p>
+                )}
+              </div>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={reveal}
+              className="mt-1 flex h-12 w-fit items-center gap-2 rounded-lg bg-indigo px-6 text-body font-bold text-paper shadow-sm transition-colors hover:bg-indigo-deep active:scale-[0.98]"
+              data-reveal-button
+            >
+              {fa.kanaReview.revealHint}
+              <ArrowLeft aria-hidden className="size-4" />
+            </button>
+            <p className="text-caption text-ink-faint">{fa.kanaReview.keyboardHint}</p>
+          </div>
+
+          {/* ------------------- BACK (§3) — a condensed answer sheet -------------------
+              Groups: answer row (glyph + romaji + pronunciation + replay) →
+              stroke sheet (count on its caption) → examples · counterpart ·
+              confusables → mnemonic. Supplementary rows stay compact so the
+              whole back fits one card without clipping. */}
+          <div
+            className="flex flex-col gap-2 px-4 py-3 sm:px-5"
+            style={{
+              gridArea: 'card',
+              transform: 'rotateY(180deg)',
+              backfaceVisibility: 'hidden',
+              WebkitBackfaceVisibility: 'hidden',
+            }}
+            data-kana-back
+          >
+            {/* identity strip — survives the flip */}
+            <div className="flex items-center gap-2">
+              <DimensionIcon aria-hidden className="size-4 text-indigo-deep" />
+              <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
+            </div>
+
+            {/* 1 — THE ANSWER: glyph + romaji + pronunciation + replay */}
+            <div className="flex items-center justify-center gap-3">
+              <JaBlock className="text-[40px] font-black leading-none sm:text-[48px]">{card.glyph}</JaBlock>
+              <div className="flex flex-col items-start gap-0.5">
+                <p className="text-lead font-bold text-ink" dir="ltr">
+                  {card.romaji}
+                </p>
+                {card.romajiNoteFa ? <p className="text-caption text-ink-faint">{card.romajiNoteFa}</p> : null}
+                {card.pronunciationFa ? <p className="text-small text-ink-soft">{card.pronunciationFa}</p> : null}
                 {card.pronunciationNoteFa ? (
                   <p className="text-caption leading-snug text-ink-soft">{card.pronunciationNoteFa}</p>
                 ) : null}
               </div>
+              {card.audio ? (
+                <button
+                  type="button"
+                  onClick={() => play(card.audio)}
+                  className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
+                  aria-label={fa.kanaReview.playSound}
+                >
+                  <Volume2 aria-hidden className="size-5" />
+                </button>
+              ) : null}
+            </div>
+
+            {/* 2 — the STILL stroke-order sheet: numbers ON the glyph, count
+                in the caption (§3 — no duplicate dossier row) */}
+            {card.strokeSheet ? (
+              <div className="flex items-center justify-center gap-3 rounded-lg bg-indigo-wash/40 p-2">
+                <KanaStrokeSheet sheet={card.strokeSheet} />
+                {card.strokeHintFa ? (
+                  <p className="max-w-40 text-caption leading-snug text-ink-soft">{card.strokeHintFa}</p>
+                ) : null}
+              </div>
             ) : null}
-            {card.strokes !== null ? (
-              <div className="flex flex-col gap-0.5 text-right">
-                <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.strokesTitle}</p>
-                <p className="text-small text-ink">{fa.kanaReview.strokesSection(card.strokes)}</p>
+
+            {/* 3 — relations: examples with audio · counterpart · confusables */}
+            {card.hostWords.length > 0 || card.counterpart || card.confusableWith.length > 0 ? (
+              <div className="flex flex-col gap-1 rounded-lg border border-ink-faint/20 bg-paper p-2">
+                {card.hostWords.length > 0 ? (
+                  <div className="flex flex-col gap-0.5">
+                    <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.exampleSection}</p>
+                    {card.hostWords.map((w) => (
+                      <div key={w.word} className="flex items-center gap-2">
+                        <p className="text-small text-ink">
+                          <span dir="ltr" lang="ja" className="font-bold">
+                            {w.word}
+                          </span>{' '}
+                          — {w.meaningFa}
+                        </p>
+                        {w.audio ? (
+                          <button
+                            type="button"
+                            onClick={() => play(w.audio ?? null)}
+                            className="flex size-7 shrink-0 items-center justify-center rounded-full border border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
+                            aria-label={fa.kanaReview.playWord(w.word)}
+                          >
+                            <Volume2 aria-hidden className="size-3.5" />
+                          </button>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                {card.counterpart ? (
+                  <p className="text-small text-ink">
+                    <span className="text-caption font-bold text-indigo-deep">
+                      {fa.kanaReview.counterpartSection}:{' '}
+                    </span>
+                    <span dir="ltr" lang="ja" className="text-lead font-bold">
+                      {card.glyph} – {card.counterpart.glyph}
+                    </span>{' '}
+                    — {card.counterpart.script === 'kata' ? 'کاتاکانای همین صدا' : 'هیراگانای همین صدا'}
+                  </p>
+                ) : null}
+                {card.confusableWith.length > 0 ? (
+                  <p className="text-small text-ink">
+                    <span className="text-caption font-bold text-indigo-deep">{fa.kanaReview.confusableSection}: </span>
+                    <span dir="ltr" lang="ja" className="font-bold">
+                      {card.glyph} × {card.confusableWith.join(' · ')}
+                    </span>
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+
+            {/* 4 — memory (compact) */}
+            {card.mnemonic ? (
+              <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
+                <p className="text-caption font-bold text-indigo-deep">
+                  {fa.kanaReview.mnemonicSection} ({card.mnemonic.honestLabelFa})
+                </p>
+                <p className="text-small leading-relaxed text-ink-soft">{card.mnemonic.storyFa}</p>
               </div>
             ) : null}
           </div>
-
-          {/* 4 — relations (counterpart / host words WITH audio / confusables) */}
-          {card.counterpart || card.hostWords.length > 0 || card.confusableWith.length > 0 ? (
-            <div className="flex flex-col gap-1 rounded-xl border border-ink-faint/20 bg-paper p-2.5">
-              {card.counterpart ? (
-                <p className="text-small text-ink">
-                  <span className="text-caption font-bold text-indigo-deep">{fa.kanaReview.counterpartSection}: </span>
-                  <span dir="ltr" lang="ja" className="text-lead font-bold">
-                    {card.glyph} – {card.counterpart.glyph}
-                  </span>{' '}
-                  — {card.counterpart.script === 'kata' ? 'کاتاکانای همین صدا' : 'هیراگانای همین صدا'}
-                </p>
-              ) : null}
-              {card.hostWords.length > 0 ? (
-                <div className="flex flex-col gap-0.5">
-                  <p className="text-caption font-bold text-indigo-deep">{fa.kanaReview.exampleSection}</p>
-                  {card.hostWords.map((w) => (
-                    <div key={w.word} className="flex items-center gap-2">
-                      <p className="text-small text-ink">
-                        <span dir="ltr" lang="ja" className="font-bold">
-                          {w.word}
-                        </span>{' '}
-                        — {w.meaningFa}
-                      </p>
-                      {w.audio ? (
-                        <button
-                          type="button"
-                          onClick={() => play(w.audio ?? null)}
-                          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
-                          aria-label={fa.kanaReview.playWord(w.word)}
-                        >
-                          <Volume2 aria-hidden className="size-4" />
-                        </button>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-              {card.confusableWith.length > 0 ? (
-                <p className="text-small text-ink">
-                  <span className="text-caption font-bold text-indigo-deep">{fa.kanaReview.confusableSection}: </span>
-                  <span dir="ltr" lang="ja" className="font-bold">
-                    {card.glyph} × {card.confusableWith.join(' · ')}
-                  </span>
-                </p>
-              ) : null}
-            </div>
-          ) : null}
-
-          {/* 5 — memory */}
-          {card.mnemonic ? (
-            <div className="flex flex-col gap-0.5 rounded-xl border border-ink-faint/20 bg-paper p-2.5">
-              <p className="text-caption font-bold text-indigo-deep">
-                {fa.kanaReview.mnemonicSection} ({card.mnemonic.honestLabelFa})
-              </p>
-              <p className="text-small leading-relaxed text-ink-soft">{card.mnemonic.storyFa}</p>
-            </div>
-          ) : null}
-        </div>
-      </article>
-
-      {/* ================= THE BUTTONS — sticky bar on MOBILE only =================
-          (owner #3: on mobile «خوب» و «سخت» fell off-screen — the bar sticks to
-          the viewport bottom there. On ≥sm it stays a normal row below the
-          card: a floating sticky bar OVERLAPPED the card and swallowed clicks
-          on desktop (live finding: reveal covered at 657px viewport).) */}
-      <div className="sticky bottom-0 z-10 -mx-1 bg-paper/95 pt-1 backdrop-blur-sm sm:static sm:z-auto sm:bg-transparent sm:backdrop-blur-none sm:mx-0 sm:pt-0">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-anki-buttons>
-          {ANKI_BUTTONS.map((b) => (
-            <button
-              key={b.value}
-              type="button"
-              disabled={!revealed || submitting || flipLock}
-              onClick={() => void rate(b.value)}
-              className={`flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-xl border-2 bg-card px-2 py-2 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 ${b.tone}`}
-              data-rating={b.value}
-            >
-              <span className="text-small font-black">{b.label}</span>
-              <span className="text-caption leading-tight text-ink-soft">{b.hint}</span>
-              {b.intervalMs !== null ? (
-                <span className="text-caption font-bold leading-tight" data-interval={b.value}>
-                  {intervalLabelFa(b.intervalMs)}
-                </span>
-              ) : null}
-            </button>
-          ))}
-        </div>
-        {nextDue ? (
-          <p className="mt-1 text-caption text-center text-ink-faint" data-next-due>
-            {fa.kanaReview.nextDue(dueLabel(nextDue))}
-          </p>
-        ) : null}
-        {error ? (
-          <p role="alert" className="mt-1 text-center text-small text-error">
-            {error}
-          </p>
-        ) : null}
+        </article>
       </div>
+
+      {/* ============ THE FOUR BUTTONS (§4) — label + real interval + `!` tooltip ============
+          In the flow right below the card (§5 — never overlapping the card);
+          the long descriptions live in the tooltips only. */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-anki-buttons>
+        {ANKI_BUTTONS.map((b) => (
+          <button
+            key={b.value}
+            type="button"
+            disabled={!revealed || submitting || flipLock}
+            onClick={() => void rate(b.value)}
+            className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl border-2 bg-card px-2 py-2 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 ${b.tone}`}
+            data-rating={b.value}
+          >
+            <span className="flex items-center gap-1 text-small font-black">
+              {b.label}
+              <HintDot text={b.hint} />
+            </span>
+            {b.intervalMs !== null ? (
+              <span className="text-caption font-bold leading-tight" data-interval={b.value}>
+                {intervalLabelFa(b.intervalMs)}
+              </span>
+            ) : null}
+          </button>
+        ))}
+      </div>
+      {nextDue ? (
+        <p className="text-caption text-center text-ink-faint" data-next-due>
+          {fa.kanaReview.nextDue(dueLabel(nextDue))}
+        </p>
+      ) : null}
+      {error ? (
+        <p role="alert" className="text-center text-small text-error">
+          {error}
+        </p>
+      ) : null}
     </section>
   );
 }
