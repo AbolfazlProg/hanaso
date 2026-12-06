@@ -16,7 +16,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 
 import { jsonEnvelope, readJson, requireLearner, validationFailed } from '@/lib/api/guard';
-import { getKanaSrsStore } from '@/lib/poc/stores';
+import { getFsrsProfileStore, getKanaSrsStore } from '@/lib/poc/stores';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import { fail } from '@/modules/shared';
 import { isKanaSrsDimension } from '@/modules/kana-srs/scheduler';
@@ -62,11 +62,15 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (!parsed.success) return validationFailed('kana-review', parsed.error.flatten());
 
   const store = getKanaSrsStore();
+  // V9: the learner's personalization row — the engine instance for this
+  // submit is built from it (desired retention / optimized weights). No row
+  // → defaults (the exact pre-V9 math).
+  const profile = await getFsrsProfileStore().get(guard.userId);
   const results: SubmitRow[] = [];
   try {
     const now = new Date();
     for (const item of parsed.data.reviews) {
-      const result = await store.submit(guard.userId, item, now);
+      const result = await store.submit(guard.userId, item, now, profile);
       results.push(result);
       recordLearningEvent(
         'kana_review_logged',

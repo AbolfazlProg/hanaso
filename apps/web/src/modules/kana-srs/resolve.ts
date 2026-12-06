@@ -26,7 +26,8 @@ import { KANA_TEACHING_BY_ID } from '@/modules/curriculum/content/kana-teaching'
 import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
 import { KANA_SRS_DIMENSION_TASK_FA, type KanaSrsDimension } from './scheduler';
-import { createEmptyCard, fsrs, FSRS_PARAMETERS, Rating, type Card } from '@/modules/fsrs';
+import { createEmptyCard, Rating, type Card } from '@/modules/fsrs';
+import { engineFor } from './engine';
 
 /** Persian reading of a host word for display (JaBlock renders the word). */
 export interface KanaHostWord {
@@ -182,10 +183,13 @@ export function previewKanaSrsIntervals(
       }
     | undefined,
   now: Date = new Date(),
+  profile: import('./engine').FsrsProfile | null = null,
 ): Record<'again' | 'hard' | 'good' | 'easy', number> | null {
   if (!schedule) return null;
   try {
-    const engineInstance = fsrs(FSRS_PARAMETERS);
+    // V9: the preview engine is the learner's OWN (desired retention /
+    // optimized weights) — the button promise and the submit math agree.
+    const engineInstance = engineFor(profile);
     // ts-fsrs v6 Card carries extra bookkeeping (scheduled_days/learning_steps)
     // absent from our stored rows — rebuild the full card from the engine's
     // own creator so the preview math is identical to the submit path.
@@ -236,12 +240,13 @@ export function resolveKanaSrsCard(
     };
   },
   now: Date = new Date(),
+  profile: import('./engine').FsrsProfile | null = null,
 ): KanaSrsReviewCard | null {
   const item = KANA_ITEMS_BY_ID[entry.kanaId];
   if (!item) return null;
   const teaching = KANA_TEACHING_BY_ID[entry.kanaId];
   const counterpart = counterpartOf(entry.kanaId);
-  const preview = previewKanaSrsIntervals(entry.schedule, now);
+  const preview = previewKanaSrsIntervals(entry.schedule, now, profile);
   const strokeSheet = strokeSheetOf(item.glyph);
   const strokeCount = strokeSheet ? strokeSheet.paths.length : null;
   return {

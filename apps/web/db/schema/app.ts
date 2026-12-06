@@ -26,6 +26,7 @@ import {
   index,
   integer,
   jsonb,
+  numeric,
   pgSchema,
   primaryKey,
   real,
@@ -440,6 +441,33 @@ export const kanaSrsRevlogs = app.table(
  * same face. The pointer only moves on an explicit rating (submit → advance);
  * a duplicate submit (same clientReviewId) advances nothing.
  */
+/* --------------------------------------------------- fsrs_profiles (KANA-REVIEW-V9 2026-12-06) */
+/**
+ * Per-user FSRS personalization (mission §2: «تنظیم Desired Retention و
+ * پارامترهای شخصی Scheduler»). DEFAULTS ONLY until the learner runs the
+ * 20-day optimization gate — the live engine keeps the default parameters
+ * unless a verified profile row exists with its own 21 weights.
+ * Columns: reviewCount/dayCount are the OPTIMIZER'S OWN bookkeeping (the
+ * sufficiency gate reads them cheaply); optimizedAt guards re-runs.
+ */
+export const fsrsProfiles = app.table(
+  'fsrs_profiles',
+  {
+    userId: text('user_id').primaryKey(),
+    /** Desired retention 0.80..0.98 (mission §2) — engine request_retention. */
+    desiredRetention: numeric('desired_retention').notNull().default('0.9'),
+    /** The optimized 21 weights (fsrs v6 w[]) — null = defaults in use. */
+    w: jsonb('w').$type<number[]>(),
+    /** The sufficiency bookkeeping (>= 400 reviews across >= 10 days). */
+    reviewCount: integer('review_count').notNull().default(0),
+    dayCount: integer('day_count').notNull().default(0),
+    optimizedAt: timestamp('optimized_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('fsrs_profiles_updated_idx').on(t.updatedAt)],
+);
+
 export const kanaSrsSessions = app.table(
   'kana_srs_sessions',
   {
