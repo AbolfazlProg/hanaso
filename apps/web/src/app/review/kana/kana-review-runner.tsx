@@ -96,17 +96,6 @@ function dueLabel(iso: string): string {
   return intervalLabelFa(ms);
 }
 
-/** Session shuffle (Fisher-Yates) — the CLIENT deck only mirrors the server
- *  queue slice; ordering authority is the pinned session (V6 §7). */
-function shuffled<T>(items: readonly T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j]!, out[i]!];
-  }
-  return out;
-}
-
 /** Flip duration (ms) — the lock window matches the animation. */
 const FLIP_MS = 480;
 /** Card-exit duration (ms): out to the right, then the next enters from the left. */
@@ -264,7 +253,12 @@ export function KanaReviewRunner({
   /** V6 §7 — the server-pinned reveal flag: refresh lands on the same face. */
   initialRevealed?: boolean;
 }) {
-  const [deck] = useState(() => shuffled(cards));
+  // V6 §7 (live fix): the deck IS the server session's order — NO client
+  // shuffle. The runner's card order and the pinned session's pointer must
+  // stay 1:1, or the reveal heartbeat / advance guard would target the
+  // wrong card (found live: session active hira-a/listening while the page
+  // showed a shuffled first card — the heartbeat was rejected silently).
+  const [deck] = useState(() => [...cards]);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(initialRevealed);
   const [flipLock, setFlipLock] = useState(false); // clicks swallowed mid-flip
