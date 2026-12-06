@@ -88,6 +88,8 @@ export interface KanaSrsStore {
   ensureSession(userId: string, buildQueue: () => Promise<KanaSrsQueueEntry[]>, now: Date): Promise<KanaSrsSession>;
   /** The pointer moves ONLY on an applied rating — duplicates advance nothing. */
   advanceSession(userId: string, now: Date): Promise<KanaSrsSession>;
+  /** V8: the LEFT pull — rewind one card (0 stays 0; reveal resets). */
+  backSession(userId: string, now: Date): Promise<KanaSrsSession | null>;
   /** Persist the reveal flag (survives refresh; reset on advance). */
   markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void>;
   /** Drop the session (queue exhausted → next visit builds a fresh one). */
@@ -298,6 +300,18 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     const session = this.sessions.get(userId);
     if (!session) throw new Error('kana-srs: advance on a session that does not exist');
     session.position = Math.min(session.position + 1, session.queue.length);
+    session.revealed = false;
+    return session;
+  }
+
+  async backSession(
+    userId: string,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- signature parity with the Pg twin
+    _now: Date,
+  ): Promise<KanaSrsSession | null> {
+    const session = this.sessions.get(userId);
+    if (!session) return null;
+    session.position = Math.max(session.position - 1, 0);
     session.revealed = false;
     return session;
   }
@@ -615,6 +629,25 @@ export class PgKanaSrsStore implements KanaSrsStore {
       const [updated] = await tx.db
         .update(kanaSrsSessions)
         .set({ position: nextPosition, revealed: false, updatedAt: now })
+        .where(eq(kanaSrsSessions.userId, userId))
+        .returning();
+      return this.rowToSession(updated!);
+    });
+  }
+
+  /** V8 (owner report #3): the LEFT pull — pulling the card back to the
+   *  PREVIOUS question rewinds the pointer. position 0 stays 0 (no rewind
+   *  before the first card). Revealed resets — the back card lands on its
+   *  question face (its answer was already seen). */
+  async backSession(userId: string, now: Date): Promise<KanaSrsSession | null> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
+      if (!row) return null;
+      if (row.position === 0) return this.rowToSession(row); // nothing to rewind
+      const [updated] = await tx.db
+        .update(kanaSrsSessions)
+        .set({ position: row.position - 1, revealed: false, updatedAt: now })
         .where(eq(kanaSrsSessions.userId, userId))
         .returning();
       return this.rowToSession(updated!);

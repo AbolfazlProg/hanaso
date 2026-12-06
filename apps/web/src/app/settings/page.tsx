@@ -33,10 +33,12 @@ export default async function SettingsPage() {
 
   return (
     <>
+      {/* V8 (report #3): the settings page underlines NOTHING (was
+          active="home" — misleading). No destination is active here. */}
       <SiteNav
         accountHref={accountDoor.href}
         accountLabel={accountDoor.label}
-        active="home"
+        active={null}
         reviewDueCount={reviewDueCount}
       />
       <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-28 pt-10 md:pb-12">

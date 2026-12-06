@@ -31,7 +31,9 @@ import { getKanaSrsStore } from '@/lib/poc/stores';
 export type NavDestination = 'home' | 'learn' | 'review';
 
 export interface SiteNavProps {
-  active: NavDestination;
+  /** V8: null = a surface that is NO nav destination (settings, profile…)
+   *  — no underline is honest there (owner: «تو تنظیمات نمیره اون خطش»). */
+  active: NavDestination | null;
   /**
    * The learner's REAL due count (server-resolved). Undefined → the badge-less
    * link (404 pages / surfaces without an identity). The NAV never resolves
@@ -115,15 +117,26 @@ export function SiteNav({
             </Link>
           ))}
           {/* M1 · AUTH-ACCOUNTS: the account door — logged-in users manage
-           * their security methods, anonymous visitors reach the login hub. */}
-          <AuthNavLink accountHref={accountHref} accountLabel={accountLabel} />
-          {/* settings gear — the shell's control surface (#144; was a 404) */}
+              their security methods, anonymous visitors reach the login hub. */}
+          <AuthNavLink
+            accountHref={accountHref}
+            accountLabel={accountLabel}
+            active={active === null && !!accountHref}
+          />
           <Link
             href="/settings"
             hrefLang="fa"
             aria-label={fa.nav.settings}
-            aria-current={false}
-            className="hidden h-11 w-11 items-center justify-center rounded-md text-ink-soft transition-colors hover:bg-surface-warm hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai md:flex"
+            aria-current={active === null ? 'false' : undefined}
+            className={[
+              'hidden h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai md:flex',
+              // V8 (report #3): the settings gear underlines ONLY on the
+              // settings surface (active === null) — «تو تنظیمات … اون خطش
+              // نشون نمیده» was a missing-state bug, fixed with a visible one.
+              active === null
+                ? 'bg-indigo-wash text-indigo underline decoration-2 underline-offset-8'
+                : 'text-ink-soft hover:bg-surface-warm hover:text-ink',
+            ].join(' ')}
           >
             <Settings aria-hidden className="size-5" />
           </Link>
@@ -173,7 +186,17 @@ export function SiteNav({
 }
 
 /** M1 · AUTH-ACCOUNTS — the account door on the top bar (all sizes). */
-function AuthNavLink({ accountHref, accountLabel }: { accountHref?: string; accountLabel?: string }) {
+function AuthNavLink({
+  accountHref,
+  accountLabel,
+  active = false,
+}: {
+  accountHref?: string;
+  accountLabel?: string;
+  /** V8: the security/profile pages underline the door (their surface's
+   *  honest active state); login/other pages never do. */
+  active?: boolean;
+}) {
   const href = accountHref ?? '/auth/login';
   const label = accountLabel ?? fa.auth.navLogin;
   const AuthIcon = accountHref ? UserRound : LogIn;
@@ -182,7 +205,13 @@ function AuthNavLink({ accountHref, accountLabel }: { accountHref?: string; acco
       href={href}
       hrefLang="fa"
       aria-label={label}
-      className="inline-flex h-11 items-center gap-1.5 rounded-md px-3 text-small font-bold text-ink-soft transition-colors hover:bg-surface-warm hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+      aria-current={active ? 'page' : undefined}
+      className={[
+        'inline-flex h-11 items-center gap-1.5 rounded-md px-3 text-small font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai',
+        active
+          ? 'bg-indigo-wash text-indigo underline decoration-2 underline-offset-8'
+          : 'text-ink-soft hover:bg-surface-warm hover:text-ink',
+      ].join(' ')}
     >
       <AuthIcon aria-hidden className="size-5" />
       <span className="hidden sm:inline">{label}</span>

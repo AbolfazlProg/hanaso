@@ -38,6 +38,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
@@ -267,15 +268,28 @@ export function KanaReviewRunner({
   const [skipped, setSkipped] = useState(0);
   const [done, setDone] = useState(false);
   const [nextDue, setNextDue] = useState<string | null>(null);
-  /** Card transition: 'idle' | 'out' (leaving right, un-rotated) | 'in' (entering left). */
-  const [swap, setSwap] = useState<'idle' | 'out' | 'in'>('idle');
+  /** V8 (report #3): refresh the server props when the session ends so the
+   *  nav's review badge shows the TRUE remaining count (the skipped cards
+   *  stay in today's list — «کنار بخش مرور عدد 9 رو نوشته ... این باگه»). */
+  const router = useRouter();
+  /** Card transition: 'idle' | 'out' (leaving right) | 'in' (entering left)
+   *  | 'back-out' (leaving LEFT — V8 rewind) | 'back-in' (re-entering right). */
+  const [swap, setSwap] = useState<'idle' | 'out' | 'in' | 'back-out' | 'back-in'>('idle');
+  /** V8: the professional under-card note (the unanswered skip). */
+  const [note, setNote] = useState<string | null>(null);
   /** V7 §2-b — the hand: a live horizontal drag on the card body. dragPx is
    *  the finger/mouse offset from the grab point; dragging disables the CSS
    *  transition so the card tracks the pointer 1:1 (a real held card). */
   const [dragPx, setDragPx] = useState<number | null>(null);
-  const drag = useRef<{ startX: number; moved: boolean } | null>(null);
+  const drag = useRef<{ startX: number; moved: boolean; id: number } | null>(null);
   /** The card body element (V7 §2-b) — gesture target + width source. */
   const cardBodyRef = useRef<HTMLElement | null>(null);
+  /** V8: clear the live drag state — hoisted ABOVE the skip/back handlers
+   *  that call it (a pointer gesture resolves into a card exit). */
+  const resetDrag = useCallback(() => {
+    drag.current = null;
+    setDragPx(null);
+  }, []);
 
   const card = deck[index];
   const remaining = Math.max(deck.length - index, 0);
@@ -324,10 +338,20 @@ export function KanaReviewRunner({
     if (revealed && card?.audio && swap === 'idle') play(card.audio);
   }, [revealed, card, swap, play]);
 
-  /** Reset per-card transient state on advance. */
+  /** V8: the session ended → the server recomputes the badge (the skipped
+   *  cards remain due). Re-fetches the page props exactly once, on done. */
+  useEffect(() => {
+    if (done) router.refresh();
+  }, [done, router]);
+
+  /** Reset per-card transient state on advance — V8: the drag state too.
+   *  A stuck dragPx (pointerup lost) would freeze the card un-transitioned;
+   *  this sweep is the belt to the capture braces. */
   useEffect(() => {
     recorder.reset();
     setNextDue(null);
+    drag.current = null;
+    setDragPx(null);
   }, [index, recorder.reset]);
 
   /** THE CARD EXIT (§2): the current card slides OUT to the right edge
@@ -348,15 +372,35 @@ export function KanaReviewRunner({
     }, SWAP_MS);
   }, []);
 
-  /** THE FLIP (§2): the SAME card turns over in place. The lock releases
-   *  when the turn finishes; clicks during the turn are swallowed. */
-  const reveal = useCallback(() => {
-    if (revealed || flipLock) return;
+  /** V8: the LEFT pull — the current card slides out to the LEFT edge and
+   *  the previous card re-enters from the right (the mirror of advance). */
+  const retreat = useCallback((next: () => void) => {
     setFlipLock(true);
-    setRevealed(true);
-    heartbeat(card, true);
+    setSwap('back-out');
+    window.setTimeout(() => {
+      next();
+      setSwap('back-in');
+      window.setTimeout(() => {
+        setSwap('idle');
+        setFlipLock(false);
+      }, SWAP_MS);
+    }, SWAP_MS);
+  }, []);
+
+  /** THE FLIP (§2): the SAME card turns over in place — BOTH ways (V8 owner
+   *  report #3: «وقتی روی حالت پاسخ هستش دیگه نمیره رو سوال» — the flip was
+   *  one-way). Front tap → answer; answer tap → back to the question. The
+   *  lock releases when the turn finishes; taps during the turn swallow. */
+  const reveal = useCallback(() => {
+    if (flipLock) return;
+    setFlipLock(true);
+    setRevealed((r) => {
+      const next = !r;
+      heartbeat(card, next);
+      return next;
+    });
     window.setTimeout(() => setFlipLock(false), FLIP_MS);
-  }, [revealed, flipLock, card, heartbeat]);
+  }, [flipLock, card, heartbeat]);
 
   const rate = useCallback(
     async (rating: Rating) => {
@@ -417,31 +461,62 @@ export function KanaReviewRunner({
    *  session advances in lockstep (V7: the #231 bug class reborn — a purely
    *  client-side skip diverges the deck from the pinned pointer, so the next
    *  reveal heartbeat names a card the guard rejects). Fire-and-forget: the
-   *  exit animation is the answer; a lost request just leaves the card due. */
-  const skip = useCallback(() => {
-    if (submitting || flipLock) return;
-    setSkipped((n) => n + 1);
-    if (card) {
-      void fetch('/api/review/kana/skip', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ kanaId: card.kanaId, dimension: card.dimension }),
-        keepalive: true,
-      }).catch(() => undefined);
-    }
-    if (index + 1 >= deck.length) setDone(true);
-    else advance(() => setIndex((i) => i + 1));
-  }, [card, deck.length, index, submitting, flipLock, advance]);
+   *  exit animation is the answer; a lost request just leaves the card due.
+   *  V8 (report #3): an UNSWERED skip also raises the professional note —
+   *  the learner must know the card stays in today's list. */
+  const skip = useCallback(
+    (fromGesture = false) => {
+      if (submitting || flipLock) return;
+      setSkipped((n) => n + 1);
+      setNote(fa.kanaReview.skippedNote);
+      window.setTimeout(() => setNote(null), 2600);
+      if (card) {
+        void fetch('/api/review/kana/skip', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ kanaId: card.kanaId, dimension: card.dimension }),
+          keepalive: true,
+        }).catch(() => undefined);
+      }
+      if (index + 1 >= deck.length) setDone(true);
+      else advance(() => setIndex((i) => i + 1));
+      if (fromGesture) resetDrag();
+    },
+    [card, deck.length, index, submitting, flipLock, advance, resetDrag],
+  );
 
-  /* ————— V7 §2-b: THE HAND —————
-   * Click on the card body = flip (front ⇄ back stays a two-state toggle:
-   * reveal, and hide again while the buttons are still disabled). A HORIZONTAL
-   * drag tracks the pointer 1:1 (no transition while held); released past the
-   * throw threshold — or flung with velocity — the card exits right and the
-   * next question enters from the left, with NO rating consumed (a skip).
+  /** V8 (owner report #3): the LEFT pull — «اگر به سمت چپ بگیری بکشی کارت رو،
+   *  کارت قبلی برگرده». Rewinds the deck AND the server pointer (0 stays 0);
+   *  the previous card lands on its FRONT (its answer was already seen). */
+  const back = useCallback(() => {
+    if (submitting || flipLock || index === 0) return;
+    resetDrag();
+    void fetch('/api/review/kana/back', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ kanaId: card?.kanaId, dimension: card?.dimension }),
+      keepalive: true,
+    }).catch(() => undefined);
+    retreat(() => {
+      setRevealed(false);
+      setIndex((i) => Math.max(i - 1, 0)); // the previous card lands on its front
+      setSkipped((n) => Math.max(n - 1, 0)); // the returned card is no longer counted
+    });
+  }, [card, index, submitting, flipLock, retreat, resetDrag]);
+
+  /* ————— V8: THE HAND (directional) —————
+   * Tap on the card body = flip BOTH ways (question ⇄ answer — V8 owner
+   * report #3). A drag tracks the pointer 1:1. Released past the threshold:
+   *   pulled LEFT  → the previous card returns (a rewind — V8 report #3:
+   *                  «به چپ بگیری کارت قبلی برگرده»)
+   *   pulled RIGHT → skip to the next question (NO rating — V7 semantics)
    * Interactive children (audio play, writing pad, recorder, reveal button)
-   * stop the gesture: tapping them NEVER flips the whole card (owner: «با
-   * زدن روشون کل کارت نپیچه»). */
+   * stop the gesture: tapping them NEVER flips the whole card.
+   *
+   * THE STUCK-CARD FIX (owner: «یکی دو بار بکشی باگ میخوره و گیر میکنه»):
+   * the pointer is CAPTURED on press, so pointerup/outside still resolves
+   * the gesture; and every exit path (tap, throw, spring-back, cancel) ends
+   * with resetDrag() — dragPx can never survive into the next card. */
   const isInteractive = (el: HTMLElement | null): boolean => {
     for (let node: HTMLElement | null = el; node; node = node.parentElement) {
       if (node === cardBodyRef.current) return false; // reached the card body
@@ -455,12 +530,17 @@ export function KanaReviewRunner({
   const onCardPointerDown = (e: React.PointerEvent<HTMLElement>) => {
     if (done || flipLock || submitting || swap !== 'idle') return;
     if (isInteractive(e.target as HTMLElement)) return;
-    drag.current = { startX: e.clientX, moved: false };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId); // release outside the card still fires
+    } catch {
+      /* older browsers — the window listener below is the safety net */
+    }
+    drag.current = { startX: e.clientX, moved: false, id: e.pointerId };
   };
 
   const onCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const d = drag.current;
-    if (!d) return;
+    if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.startX;
     if (!d.moved && Math.abs(dx) < 8) return; // sub-threshold = (still) a click
     if (!d.moved) d.moved = true;
@@ -469,30 +549,27 @@ export function KanaReviewRunner({
 
   const onCardPointerEnd = (e: React.PointerEvent<HTMLElement>) => {
     const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
     drag.current = null;
-    if (!d) return;
     const dx = e.clientX - d.startX;
     if (!d.moved) {
-      setDragPx(null);
-      if (!revealed) reveal(); // a plain tap on the card body flips it
+      resetDrag(); // a tap clears any sub-8px residue, then flips (BOTH ways)
+      reveal();
       return;
     }
     const cardW = cardBodyRef.current?.offsetWidth ?? 300;
     const thrown = Math.abs(dx) > Math.max(90, cardW * 0.35); // distance threshold
-    setDragPx(null);
-    if (thrown) {
-      if (!revealed) heartbeat(card, false); // leaving the front — the face stays front
-      skip(); // the throw = a skip (NO rating, NO mastery change)
-    }
-    // under threshold: the spring-back transition returns the card home
+    resetDrag(); // spring-back / exit transition takes over
+    if (!thrown) return; // under threshold — the card eases home
+    if (dx > 0)
+      skip(true); // RIGHT pull → next question
+    else back(); // LEFT pull → the previous card returns
   };
 
   /** A click that bubbled from a non-interactive part AFTER a completed drag
    *  must not also flip — suppressed via the moved flag path above. */
   const onCardClick = (e: React.MouseEvent<HTMLElement>) => {
     if (isInteractive(e.target as HTMLElement)) return;
-    // the flip was already handled in pointerEnd for taps; this is a no-op
-    // guard for browsers synthesizing a click after pointerup.
     e.preventDefault();
   };
 
@@ -540,10 +617,14 @@ export function KanaReviewRunner({
         className="flex flex-col gap-4 rounded-2xl border-2 border-success bg-card p-8 text-center shadow-card"
       >
         <p className="text-h3 font-black text-success">{fa.kanaReview.doneTitle}</p>
-        <p className="text-body text-ink-soft">
-          {fa.kanaReview.doneBody}
-          {skipped > 0 ? ` (${faNum(skipped)} ${fa.kanaReview.skip})` : ''}
-        </p>
+        <p className="text-body text-ink-soft">{fa.kanaReview.doneBody}</p>
+        {/* V8 (report #3): the nav badge's number finally makes sense — the
+            skipped cards stay in TODAY's list, said in plain Persian. */}
+        {skipped > 0 ? (
+          <p className="text-small font-bold text-indigo-deep" data-done-skipped>
+            {fa.kanaReview.doneSkippedNote(skipped)}
+          </p>
+        ) : null}
         <div className="flex flex-wrap justify-center gap-3">
           <Link
             href="/"
@@ -568,9 +649,19 @@ export function KanaReviewRunner({
   /* «کارت ۳ از ۵» — unambiguous RTL counter. */
   const counter = `کارت ${faNum(dueCount - remaining + 1)} از ${faNum(dueCount)}`;
 
-  /* The exit transform: pure horizontal slide, NO rotation (§2). The entering
-   * card comes from the left edge. */
-  const swapTransform = swap === 'out' ? 'translateX(115%)' : swap === 'in' ? 'translateX(-115%)' : 'translateX(0)';
+  /* The exit transform: pure horizontal slide, NO rotation (§2). V8: the
+   * 'out' path leaves RIGHT (+115%) for the next question; the rewind path
+   * leaves LEFT (−115%) and the previous card re-enters from the RIGHT. */
+  const swapTransform =
+    swap === 'out'
+      ? 'translateX(115%)'
+      : swap === 'in'
+        ? 'translateX(-115%)'
+        : swap === 'back-out'
+          ? 'translateX(-115%)'
+          : swap === 'back-in'
+            ? 'translateX(115%)'
+            : 'translateX(0)';
   const swapOpacity = swap === 'idle' ? 1 : 0.001;
 
   /* The four buttons (§4): label + REAL FSRS interval + gray `!` tooltip. */
@@ -622,7 +713,7 @@ export function KanaReviewRunner({
           </span>
           <button
             type="button"
-            onClick={skip}
+            onClick={() => skip(false)}
             className="flex items-center gap-1.5 rounded-full border border-ink/30 px-3 py-1 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
             title={fa.kanaReview.skipHint}
           >
@@ -915,6 +1006,12 @@ export function KanaReviewRunner({
         </article>
       </div>
 
+      {/* V8 (report #3): the gesture line — plain Persian, one readable
+          sentence: tap = answer, drag left/right = previous/next. */}
+      <p className="text-center text-caption text-ink-faint" data-gesture-hint>
+        {fa.kanaReview.gestureHint}
+      </p>
+
       {/* ============ THE FOUR BUTTONS (§4) — label + real interval + `!` tooltip ============
           In the flow right below the card (§5 — never overlapping the card);
           the long descriptions live in the tooltips only. */}
@@ -943,6 +1040,13 @@ export function KanaReviewRunner({
       {nextDue ? (
         <p className="text-caption text-center text-ink-faint" data-next-due>
           {fa.kanaReview.nextDue(dueLabel(nextDue))}
+        </p>
+      ) : null}
+      {/* V8 (report #3): the unanswered-skip note — professional tone, the
+          card STAYS in today's list. Replaces the old bare skip counter. */}
+      {note ? (
+        <p role="status" data-skip-note className="text-center text-small font-bold text-indigo-deep">
+          {note}
         </p>
       ) : null}
       {error ? (
