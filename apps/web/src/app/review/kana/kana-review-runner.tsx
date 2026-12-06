@@ -169,13 +169,15 @@ function useRecorder() {
 /** A STILL numbered stroke-order image (owner: «طریقه نوشتنش … فقط به صورت یه
  *  تصویر»). Rendered from the SAME KanjiVG paths the writing engine judges on;
  *  each stroke gets a numbered badge (شمارهٔ ترتیب) — no animation, ever.
- *  The glyph box carries the 1024² coordinate space of writing-data. */
+ *  The glyph box carries the 1024² coordinate space of writing-data.
+ *  Compact (§5 no-scroll): the image and the ordered list sit side by side in
+ *  ONE row — the sheet never grows the card. */
 function KanaStrokeSheet({ paths }: { paths: string[] }) {
   return (
     <div className="flex items-center gap-3" data-stroke-sheet>
       <svg
         viewBox="0 0 1024 1024"
-        className="size-24 shrink-0 rounded-lg border border-ink-faint/20 bg-paper sm:size-28"
+        className="size-20 shrink-0 rounded-lg border border-ink-faint/20 bg-paper sm:size-24"
         role="img"
         aria-label={fa.kanaReview.strokeSheetLabel(paths.length)}
       >
@@ -192,7 +194,7 @@ function KanaStrokeSheet({ paths }: { paths: string[] }) {
           />
         ))}
       </svg>
-      <ol className="flex flex-col gap-0.5 text-right" dir="rtl">
+      <ol className="flex flex-wrap gap-x-2 gap-y-0.5 text-right" dir="rtl">
         {paths.map((_, i) => (
           <li key={i} className="text-caption text-ink-soft">
             {fa.kanaReview.strokeOrderItem(i + 1, paths.length)}
@@ -623,9 +625,9 @@ export function KanaReviewRunner({
               <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
             </div>
 
-            {/* 1 — the ANSWER line */}
-            <div className="flex items-center justify-center gap-4">
-              <JaBlock className="text-[44px] font-black leading-none sm:text-[54px]">{card.glyph}</JaBlock>
+            {/* 1 — the ANSWER line (compact: glyph + romaji + replay in one row) */}
+            <div className="flex items-center justify-center gap-3">
+              <JaBlock className="text-[40px] font-black leading-none sm:text-[48px]">{card.glyph}</JaBlock>
               <div className="flex flex-col items-start gap-0.5">
                 <p className="text-lead font-bold text-ink" dir="ltr">
                   {card.romaji}
