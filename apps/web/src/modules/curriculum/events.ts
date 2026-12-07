@@ -48,10 +48,19 @@ export interface LearningEventPayloads {
     chapter_id: string;
     station_id: string;
     items: string[];
-    engine: 'not-integrated' | 'FSRS-6' | 'KANA-SRS';
+    engine: 'not-integrated' | 'FSRS-6' | 'KANA-SRS' | 'VOCAB-SRS';
     enrolled_count: number;
   };
   kana_gate_measure_completed: { measure: string; score: number; attempt_loop: number };
+  vocab_review_logged: {
+    word_id: string;
+    facet: string;
+    rating: string;
+    outcome: string;
+    due_after?: string;
+    focus_after?: string | null;
+    writing_attempt?: unknown;
+  };
   kana_review_logged: {
     kana_id: string;
     dimension: string;

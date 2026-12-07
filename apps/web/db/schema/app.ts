@@ -468,6 +468,108 @@ export const fsrsProfiles = app.table(
   (t) => [index('fsrs_profiles_updated_idx').on(t.updatedAt)],
 );
 
+
+/* ---------------------------------------------- vocab_srs_cards (VOCAB-SRS 2026-12-07) */
+/**
+ * The vocabulary review system (owner mission 2026-12-07 «پیاده‌سازی Review
+ * واژگان»): ONE logical card per word with FIVE independent FSRS facets —
+ * recognition (visual) / listening / active-recall / contextual / writing —
+ * same ts-fsrs Card jsonb shape as kana_srs_cards.dimensions. The writing
+ * facet serves only while the learner's vocab_writing_prefs row is enabled.
+ */
+export const vocabSrsCards = app.table(
+  'vocab_srs_cards',
+  {
+    userId: text('user_id').notNull(),
+    /** VocabItem.id — the stable content id ('voc-watashi', …). */
+    wordId: text('word_id').notNull(),
+    /** The station whose completion enrolled this card (traceability). */
+    enrolledStation: text('enrolled_station'),
+    /** Per-facet ts-fsrs Card — absent facets are NOT yet introduced. */
+    facets: jsonb('facets')
+      .$type<Partial<Record<'recognition' | 'listening' | 'active-recall' | 'contextual' | 'writing', import('ts-fsrs').Card>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** Introduction instant per facet (ISO strings — gradual entry). */
+    introducedAt: jsonb('introduced_at')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** The facet currently flagged as the card's focus (weakness lock-in). */
+    focusFacet: text('focus_facet'),
+    focusStreak: integer('focus_streak').notNull().default(0),
+    enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.wordId] })],
+);
+
+/* --------------------------------------------- vocab_srs_revlogs (VOCAB-SRS) */
+/** Append-only vocab review log — one row per graded retrieval. The UNIQUE
+ *  client_review_id makes a retried submit replay as a duplicate (same
+ *  contract as kana_srs_revlogs). The writing facet carries its structured
+ *  per-character attempt summary here (raw strokes never leave the browser). */
+export const vocabSrsRevlogs = app.table(
+  'vocab_srs_revlogs',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    wordId: text('word_id').notNull(),
+    facet: text('facet').notNull(),
+    clientReviewId: uuid('client_review_id').notNull(),
+    rating: text('rating').notNull(),
+    grade: integer('grade').notNull(),
+    cardBefore: jsonb('card_before').notNull(),
+    cardAfter: jsonb('card_after').notNull(),
+    dueAfter: timestamp('due_after', { withTimezone: true }).notNull(),
+    /** Writing facet only: per-character structured summary (mission §2). */
+    writingAttempt: jsonb('writing_attempt'),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('vocab_srs_revlogs_client_review_id_key').on(t.clientReviewId),
+    index('vocab_srs_revlogs_user_idx').on(t.userId, t.reviewedAt),
+    index('vocab_srs_revlogs_word_idx').on(t.userId, t.wordId),
+  ],
+);
+
+/* ---------------------------------------- vocab_srs_sessions (VOCAB-SRS §7) */
+/** The server-pinned vocab review session — the kana_srs_sessions contract
+ *  verbatim (refresh resumes the same card on the same face; the pointer
+ *  only moves on an applied rating; skip advances without grading). */
+export const vocabSrsSessions = app.table(
+  'vocab_srs_sessions',
+  {
+    userId: text('user_id').primaryKey(),
+    queue: jsonb('queue')
+      .$type<Array<{ wordId: string; facet: string }>>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    position: integer('position').notNull().default(0),
+    revealed: boolean('revealed').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('vocab_srs_sessions_updated_idx').on(t.updatedAt)],
+);
+
+/* --------------------------------------- vocab_writing_prefs (VOCAB-SRS §2) */
+/** The writing-facet opt-in (mission §2: «کاربر بتواند این Facet را فعال یا
+ *  غیرفعال کند» — skip/disable is never a grade, never a penalty). Absent
+ *  row = enabled (the course default). */
+export const vocabWritingPrefs = app.table(
+  'vocab_writing_prefs',
+  {
+    userId: text('user_id').primaryKey(),
+    enabled: boolean('enabled').notNull().default(true),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('vocab_writing_prefs_updated_idx').on(t.updatedAt)],
+);
+
 export const kanaSrsSessions = app.table(
   'kana_srs_sessions',
   {

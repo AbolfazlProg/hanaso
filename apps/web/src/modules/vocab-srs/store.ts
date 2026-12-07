@@ -1,0 +1,684 @@
+/**
+ * HANASO — VOCAB-SRS (2026-12-07): the per-facet FSRS store for words.
+ *
+ * The exact KANA-SRS store pattern (modules/kana-srs/store.ts) carried to
+ * vocabulary: ONE row per (userId, wordId) in vocab_srs_cards with five
+ * independent facet schedules; idempotent submit on clientReviewId; a
+ * server-pinned review session (vocab_srs_sessions) so refresh resumes the
+ * same card on the same face; per-word facet history in vocab_srs_revlogs.
+ *
+ * Differences from the kana twin, on purpose:
+ *  - no legacy migration (words were never served by the old kn runner);
+ *  - `writingEnabled(userId)` — the learner's opt-in for the handwriting
+ *    facet (mission §2: «کاربر بتواند این Facet را فعال یا غیرفعال کند»).
+ *    A disabled writing facet is PARKED (not graded, not scheduled, no new
+ *    introduction); skip is never a grade.
+ */
+import { and, desc, eq, sql } from 'drizzle-orm';
+import type { Card } from 'ts-fsrs';
+
+import { getDbClient } from '@/db/client';
+import { runInTx, usingDbTransactions } from '@/db/transactions';
+import { fsrsCards, kanaSrsSessions, vocabSrsCards, vocabSrsRevlogs, vocabSrsSessions, vocabWritingPrefs } from '@/db/schema/app';
+import {
+  applyVocabSrsReview,
+  buildVocabSrsQueue,
+  createVocabSrsCard,
+  introducePendingFacets,
+  VOCAB_SRS_FACETS,
+  type VocabSrsCard,
+  type VocabSrsFacet,
+  type VocabSrsQueueEntry,
+} from './scheduler';
+import { engineFor, type FsrsProfile } from './engine';
+
+export type { VocabSrsQueueEntry } from './scheduler';
+
+/* ------------------------------------------------------------- the contract */
+
+export interface VocabSrsSubmitInput {
+  wordId: string;
+  facet: VocabSrsFacet;
+  rating: 'again' | 'hard' | 'good' | 'easy';
+  clientReviewId: string;
+  /** writing facet only: the per-character results (mission §2 — structured
+   *  locally, sent once with the facet grade; raw strokes NEVER leave the
+   *  browser). Stored on the revlog row for the word's history. */
+  writingAttempt?: {
+    character: string;
+    verdict: 'pass' | 'fail' | 'skipped';
+    strokesTotal: number;
+    strokesFirstTry: number;
+    totalMistakes: number;
+    durationMs: number;
+  }[];
+}
+
+export type VocabSrsSubmitOutcome = 'applied' | 'duplicate' | 'unknown_word';
+
+export interface VocabSrsSubmitResult {
+  wordId: string;
+  facet: VocabSrsFacet;
+  clientReviewId: string;
+  outcome: VocabSrsSubmitOutcome;
+  dueAfter?: string;
+  stateAfter?: number;
+  focusAfter?: VocabSrsFacet | null;
+  introduced?: VocabSrsFacet[];
+  requeued?: boolean;
+}
+
+export interface VocabSrsSession {
+  userId: string;
+  queue: Array<{ wordId: string; facet: VocabSrsFacet }>;
+  position: number;
+  revealed: boolean;
+}
+
+export interface VocabSrsStore {
+  listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]>;
+  countDue(userId: string, now: Date): Promise<number>;
+  enroll(userId: string, wordIds: string[], station: string | null, now: Date): Promise<{ enrolled: string[]; already: string[] }>;
+  submit(userId: string, input: VocabSrsSubmitInput, now: Date, profile?: FsrsProfile | null): Promise<VocabSrsSubmitResult>;
+  listCards(userId: string): Promise<VocabSrsCard[]>;
+  listCardHistory(userId: string, wordId: string): Promise<Array<{ facet: string; rating: string; reviewedAt: Date; dueAfter: Date }>>;
+  /* the pinned session (V6 §7 / V7 / V8 — the kana contract verbatim) */
+  getSession(userId: string): Promise<VocabSrsSession | null>;
+  ensureSession(userId: string, buildQueue: () => Promise<VocabSrsQueueEntry[]>, now: Date): Promise<VocabSrsSession>;
+  advanceSession(userId: string, now: Date): Promise<VocabSrsSession>;
+  backSession(userId: string, now: Date): Promise<VocabSrsSession | null>;
+  markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void>;
+  extendSession(userId: string, slice: Array<{ wordId: string; facet: string }>): Promise<VocabSrsSession | null>;
+  clearSession(userId: string): Promise<void>;
+  /* the writing-facet opt-in (mission §2 — never a grade, never a penalty) */
+  writingEnabled(userId: string): Promise<boolean>;
+  setWritingEnabled(userId: string, enabled: boolean, now: Date): Promise<void>;
+}
+
+const GRADE_NUM: Record<'again' | 'hard' | 'good' | 'easy', 1 | 2 | 3 | 4> = {
+  again: 1,
+  hard: 2,
+  good: 3,
+  easy: 4,
+};
+
+/** The writing facet serves only when the learner opted in (default: on —
+ *  the mission's default for a handwriting-first course; the toggle is one
+ *  POST away). A parked facet is skipped at QUEUE BUILD, never graded. */
+async function writingEnabledRow(userId: string): Promise<boolean> {
+  const { db } = getDbClient();
+  const [row] = await db
+    .select({ enabled: vocabWritingPrefs.enabled })
+    .from(vocabWritingPrefs)
+    .where(eq(vocabWritingPrefs.userId, userId))
+    .limit(1);
+  return row ? row.enabled : true;
+}
+
+/* ------------------------------------------------- in-memory (DEV/TEST) */
+
+interface MemCardRow extends VocabSrsCard {
+  lastReviewAt?: Date;
+}
+
+export class InMemoryVocabSrsStore implements VocabSrsStore {
+  private readonly cards = new Map<string, MemCardRow>();
+  private readonly seenReviewIds = new Set<string>();
+  private readonly revlogs: Array<{
+    userId: string;
+    wordId: string;
+    facet: string;
+    rating: string;
+    reviewedAt: Date;
+    dueAfter: Date;
+    writingAttempt?: VocabSrsSubmitInput['writingAttempt'];
+  }> = [];
+  private readonly sessions = new Map<string, VocabSrsSession>();
+  private readonly writingPrefs = new Map<string, boolean>();
+
+  private key(userId: string, wordId: string): string {
+    return `${userId}\u0000${wordId}`;
+  }
+
+  private activeFacets(row: MemCardRow): Partial<Record<VocabSrsFacet, Card>> {
+    const enabled = this.writingPrefs.get(row.wordId.slice(0, 0) + 'user') ?? true; // placeholder never used; see listDueQueue
+    void enabled;
+    return row.facets;
+  }
+
+  async listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]> {
+    const writing = this.writingPrefs.get(userId) ?? true;
+    const cards: VocabSrsCard[] = [];
+    for (const [k, row] of this.cards) {
+      if (!k.startsWith(`${userId}\u0000`)) continue;
+      if (!writing) {
+        cards.push({ ...row, facets: { ...row.facets, writing: undefined } });
+      } else {
+        cards.push(row);
+      }
+    }
+    return buildVocabSrsQueue(cards, now, limit);
+  }
+
+  async countDue(userId: string, now: Date): Promise<number> {
+    const queue = await this.listDueQueue(userId, now, 50);
+    if (queue.length < 50) return queue.length;
+    let n = 0;
+    for (const [k, row] of this.cards) {
+      if (!k.startsWith(`${userId}\u0000`)) continue;
+      for (const facet of VOCAB_SRS_FACETS) {
+        if (facet === 'writing' && !(this.writingPrefs.get(userId) ?? true)) continue;
+        const schedule = row.facets[facet];
+        if (schedule && schedule.due.getTime() <= now.getTime()) n += 1;
+      }
+    }
+    return n;
+  }
+
+  async enroll(
+    userId: string,
+    wordIds: string[],
+    station: string | null,
+    now: Date,
+  ): Promise<{ enrolled: string[]; already: string[] }> {
+    const enrolled: string[] = [];
+    const already: string[] = [];
+    for (const wordId of wordIds) {
+      const key = this.key(userId, wordId);
+      if (this.cards.has(key)) {
+        already.push(wordId);
+        continue;
+      }
+      this.cards.set(key, { ...createVocabSrsCard(wordId, station, now) });
+      enrolled.push(wordId);
+    }
+    return { enrolled, already };
+  }
+
+  async submit(
+    userId: string,
+    input: VocabSrsSubmitInput,
+    now: Date,
+    profile: FsrsProfile | null = null,
+  ): Promise<VocabSrsSubmitResult> {
+    if (this.seenReviewIds.has(input.clientReviewId)) {
+      return { wordId: input.wordId, facet: input.facet, clientReviewId: input.clientReviewId, outcome: 'duplicate' };
+    }
+    const row = this.cards.get(this.key(userId, input.wordId));
+    if (!row || !row.facets[input.facet]) {
+      return { wordId: input.wordId, facet: input.facet, clientReviewId: input.clientReviewId, outcome: 'unknown_word' };
+    }
+    const outcome = applyVocabSrsReview(row, { wordId: input.wordId, facet: input.facet, rating: input.rating }, now, profile);
+    const introduced = introducePendingFacets(outcome.card, now);
+    const finalCard = introduced.card;
+    const finalSchedule = finalCard.facets[input.facet]!;
+    Object.assign(row, finalCard, { lastReviewAt: now });
+    this.seenReviewIds.add(input.clientReviewId);
+    this.revlogs.push({
+      userId,
+      wordId: input.wordId,
+      facet: input.facet,
+      rating: input.rating,
+      reviewedAt: now,
+      dueAfter: finalSchedule.due,
+      writingAttempt: input.writingAttempt,
+    });
+    const requeued = finalSchedule.due.getTime() - now.getTime() <= 45 * 60 * 1000;
+    if (requeued) await this.extendSession(userId, [{ wordId: input.wordId, facet: input.facet }]);
+    return {
+      wordId: input.wordId,
+      facet: input.facet,
+      clientReviewId: input.clientReviewId,
+      outcome: 'applied',
+      dueAfter: outcome.dueAfter,
+      stateAfter: outcome.stateAfter,
+      focusAfter: outcome.focusAfter,
+      introduced: introduced.introduced,
+      requeued,
+    };
+  }
+
+  async listCards(userId: string): Promise<VocabSrsCard[]> {
+    const out: VocabSrsCard[] = [];
+    for (const [k, row] of this.cards) {
+      if (k.startsWith(`${userId}\u0000`)) out.push(row);
+    }
+    return out;
+  }
+
+  async listCardHistory(
+    userId: string,
+    wordId: string,
+  ): Promise<Array<{ facet: string; rating: string; reviewedAt: Date; dueAfter: Date }>> {
+    return this.revlogs
+      .filter((r) => r.userId === userId && r.wordId === wordId)
+      .sort((a, b) => b.reviewedAt.getTime() - a.reviewedAt.getTime());
+  }
+
+  async getSession(userId: string): Promise<VocabSrsSession | null> {
+    return this.sessions.get(userId) ?? null;
+  }
+
+  async ensureSession(
+    userId: string,
+    buildQueue: () => Promise<VocabSrsQueueEntry[]>,
+    _now: Date,
+  ): Promise<VocabSrsSession> {
+    const existing = this.sessions.get(userId);
+    if (existing && existing.position < existing.queue.length) return existing;
+    const entries = await buildQueue();
+    const session: VocabSrsSession = {
+      userId,
+      queue: entries.map((e) => ({ wordId: e.wordId, facet: e.facet })),
+      position: 0,
+      revealed: false,
+    };
+    this.sessions.set(userId, session);
+    return session;
+  }
+
+  async extendSession(userId: string, slice: Array<{ wordId: string; facet: string }>): Promise<VocabSrsSession | null> {
+    const session = this.sessions.get(userId);
+    if (!session || slice.length === 0) return session ?? null;
+    const ahead = new Set(session.queue.slice(session.position + 1).map((e) => `${e.wordId}\u0000${e.facet}`));
+    for (const e of slice) {
+      if (ahead.has(`${e.wordId}\u0000${e.facet}`)) continue;
+      session.queue.push({ wordId: e.wordId, facet: e.facet as VocabSrsFacet });
+      ahead.add(`${e.wordId}\u0000${e.facet}`);
+    }
+    return session;
+  }
+
+  async advanceSession(userId: string, _now: Date): Promise<VocabSrsSession> {
+    const session = this.sessions.get(userId);
+    if (!session) throw new Error('vocab-srs: advance on a session that does not exist');
+    session.position = Math.min(session.position + 1, session.queue.length);
+    session.revealed = false;
+    return session;
+  }
+
+  async backSession(userId: string, _now: Date): Promise<VocabSrsSession | null> {
+    const session = this.sessions.get(userId);
+    if (!session) return null;
+    session.position = Math.max(session.position - 1, 0);
+    session.revealed = false;
+    return session;
+  }
+
+  async markSessionRevealed(userId: string, revealed: boolean, _now: Date): Promise<void> {
+    const session = this.sessions.get(userId);
+    if (session) session.revealed = revealed;
+  }
+
+  async clearSession(userId: string): Promise<void> {
+    this.sessions.delete(userId);
+  }
+
+  async writingEnabled(userId: string): Promise<boolean> {
+    return this.writingPrefs.get(userId) ?? true;
+  }
+
+  async setWritingEnabled(userId: string, enabled: boolean, _now: Date): Promise<void> {
+    this.writingPrefs.set(userId, enabled);
+  }
+
+  reset(): void {
+    this.cards.clear();
+    this.seenReviewIds.clear();
+    this.revlogs.length = 0;
+    this.sessions.clear();
+    this.writingPrefs.clear();
+  }
+}
+
+/* ------------------------------------------------------------------ Postgres */
+
+function advisoryKey(userId: string): string {
+  return `126300:${userId}`;
+}
+
+function rowToCard(r: {
+  wordId: string;
+  enrolledStation: string | null;
+  facets: VocabSrsCard['facets'];
+  introducedAt: Record<string, string>;
+  focusFacet: string | null;
+  focusStreak: number;
+  enrolledAt: Date;
+  updatedAt: Date;
+}): VocabSrsCard {
+  const out: VocabSrsCard['facets'] = {};
+  for (const facet of VOCAB_SRS_FACETS) {
+    const c = r.facets[facet];
+    if (c) out[facet] = { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined };
+  }
+  return {
+    wordId: r.wordId,
+    enrolledStation: r.enrolledStation,
+    facets: out,
+    introducedAt: { ...r.introducedAt },
+    focusFacet: (r.focusFacet as VocabSrsFacet | null) ?? null,
+    focusStreak: r.focusStreak,
+    enrolledAt: r.enrolledAt.toISOString(),
+    updatedAt: r.updatedAt.toISOString(),
+  };
+}
+
+export class PgVocabSrsStore implements VocabSrsStore {
+  async listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]> {
+    const { db } = getDbClient();
+    const rows = await db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId));
+    const cards = rows.map(rowToCard);
+    const writing = await this.writingEnabled(userId);
+    const serveable = writing ? cards : cards.map((c) => ({ ...c, facets: { ...c.facets, writing: undefined } }));
+    return buildVocabSrsQueue(serveable, now, limit);
+  }
+
+  async countDue(userId: string, now: Date): Promise<number> {
+    const queue = await this.listDueQueue(userId, now, 50);
+    if (queue.length < 50) return queue.length;
+    return queue.length; // capped like the kana twin (badge is capped at 50)
+  }
+
+  async enroll(
+    userId: string,
+    wordIds: string[],
+    station: string | null,
+    now: Date,
+  ): Promise<{ enrolled: string[]; already: string[] }> {
+    if (wordIds.length === 0) return { enrolled: [], already: [] };
+    return runInTx(async (tx) => {
+      const fresh = createVocabSrsCard('__fresh__', station, now);
+      const rows = wordIds.map((wordId) => ({
+        userId,
+        wordId,
+        enrolledStation: station,
+        facets: fresh.facets,
+        introducedAt: fresh.introducedAt,
+        focusFacet: null as string | null,
+        focusStreak: 0,
+        enrolledAt: now,
+        updatedAt: now,
+      }));
+      const inserted = await tx.db
+        .insert(vocabSrsCards)
+        .values(rows)
+        .onConflictDoNothing()
+        .returning({ wordId: vocabSrsCards.wordId });
+      const insertedSet = new Set(inserted.map((r) => r.wordId));
+      return {
+        enrolled: wordIds.filter((id) => insertedSet.has(id)),
+        already: wordIds.filter((id) => !insertedSet.has(id)),
+      };
+    });
+  }
+
+  async submit(
+    userId: string,
+    input: VocabSrsSubmitInput,
+    now: Date,
+    profile: FsrsProfile | null = null,
+  ): Promise<VocabSrsSubmitResult> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+
+      // Idempotency FIRST — same clientReviewId replays as duplicate.
+      const [prior] = await tx.db
+        .select({
+          wordId: vocabSrsRevlogs.wordId,
+          facet: vocabSrsRevlogs.facet,
+          dueAfter: vocabSrsRevlogs.dueAfter,
+          cardAfter: vocabSrsRevlogs.cardAfter,
+        })
+        .from(vocabSrsRevlogs)
+        .where(eq(vocabSrsRevlogs.clientReviewId, input.clientReviewId))
+        .limit(1);
+      if (prior) {
+        return {
+          wordId: prior.wordId,
+          facet: prior.facet as VocabSrsFacet,
+          clientReviewId: input.clientReviewId,
+          outcome: 'duplicate' as const,
+          dueAfter: prior.dueAfter.toISOString(),
+          stateAfter: Number((prior.cardAfter as { state?: number }).state ?? 2),
+        };
+      }
+
+      const [row] = await tx.db
+        .select()
+        .from(vocabSrsCards)
+        .where(and(eq(vocabSrsCards.userId, userId), eq(vocabSrsCards.wordId, input.wordId)))
+        .limit(1);
+      if (!row || !row.facets[input.facet]) {
+        return {
+          wordId: input.wordId,
+          facet: input.facet,
+          clientReviewId: input.clientReviewId,
+          outcome: 'unknown_word' as const,
+        };
+      }
+      const card = rowToCard(row);
+      const cardBefore = card.facets[input.facet]!;
+
+      const outcome = applyVocabSrsReview(
+        card,
+        { wordId: input.wordId, facet: input.facet, rating: input.rating },
+        now,
+        profile,
+      );
+      const introduced = introducePendingFacets(outcome.card, now);
+      const finalCard = introduced.card;
+      const finalSchedule = finalCard.facets[input.facet]!;
+
+      await tx.db.insert(vocabSrsRevlogs).values({
+        userId,
+        wordId: input.wordId,
+        facet: input.facet,
+        clientReviewId: input.clientReviewId,
+        rating: input.rating,
+        grade: GRADE_NUM[input.rating],
+        cardBefore,
+        cardAfter: finalSchedule,
+        dueAfter: finalSchedule.due,
+        writingAttempt: input.writingAttempt ?? null,
+        reviewedAt: now,
+      });
+
+      await tx.db
+        .update(vocabSrsCards)
+        .set({
+          facets: finalCard.facets,
+          introducedAt: finalCard.introducedAt,
+          focusFacet: finalCard.focusFacet,
+          focusStreak: finalCard.focusStreak,
+          updatedAt: now,
+          lastReviewAt: now,
+        })
+        .where(and(eq(vocabSrsCards.userId, userId), eq(vocabSrsCards.wordId, input.wordId)));
+
+      // the intraday requeue (V9 §1 — minute-steps stay in THIS session)
+      const finalDue = finalSchedule.due.getTime();
+      const intradayMs = 45 * 60 * 1000;
+      const requeued = finalDue - now.getTime() <= intradayMs;
+      if (requeued) {
+        const [sess] = await tx.db.select().from(vocabSrsSessions).where(eq(vocabSrsSessions.userId, userId)).limit(1);
+        if (sess) {
+          const queue = [...(sess.queue as Array<{ wordId: string; facet: string }>)];
+          const ahead = new Set(queue.slice(sess.position).map((e) => `${e.wordId}\u0000${e.facet}`));
+          if (!ahead.has(`${input.wordId}\u0000${input.facet}`)) {
+            queue.push({ wordId: input.wordId, facet: input.facet });
+            await tx.db
+              .update(vocabSrsSessions)
+              .set({ queue, updatedAt: now })
+              .where(eq(vocabSrsSessions.userId, userId));
+          }
+        }
+      }
+
+      return {
+        wordId: input.wordId,
+        facet: input.facet,
+        clientReviewId: input.clientReviewId,
+        outcome: 'applied' as const,
+        dueAfter: outcome.dueAfter,
+        stateAfter: outcome.stateAfter,
+        focusAfter: outcome.focusAfter,
+        introduced: introduced.introduced,
+        requeued,
+      };
+    });
+  }
+
+  async listCards(userId: string): Promise<VocabSrsCard[]> {
+    const { db } = getDbClient();
+    const rows = await db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId));
+    return rows.map(rowToCard);
+  }
+
+  async listCardHistory(
+    userId: string,
+    wordId: string,
+  ): Promise<Array<{ facet: string; rating: string; reviewedAt: Date; dueAfter: Date }>> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select({
+        facet: vocabSrsRevlogs.facet,
+        rating: vocabSrsRevlogs.rating,
+        reviewedAt: vocabSrsRevlogs.reviewedAt,
+        dueAfter: vocabSrsRevlogs.dueAfter,
+      })
+      .from(vocabSrsRevlogs)
+      .where(and(eq(vocabSrsRevlogs.userId, userId), eq(vocabSrsRevlogs.wordId, wordId)))
+      .orderBy(desc(vocabSrsRevlogs.reviewedAt))
+      .limit(100);
+    return rows;
+  }
+
+  /* ————— the pinned session (Pg — the kana contract verbatim) ————— */
+
+  private rowToSession(r: {
+    userId: string;
+    queue: Array<{ wordId: string; facet: string }>;
+    position: number;
+    revealed: boolean;
+  }): VocabSrsSession {
+    return {
+      userId: r.userId,
+      queue: r.queue.map((e) => ({ wordId: e.wordId, facet: e.facet as VocabSrsFacet })),
+      position: r.position,
+      revealed: r.revealed,
+    };
+  }
+
+  async getSession(userId: string): Promise<VocabSrsSession | null> {
+    const { db } = getDbClient();
+    const [row] = await db.select().from(vocabSrsSessions).where(eq(vocabSrsSessions.userId, userId)).limit(1);
+    return row ? this.rowToSession(row) : null;
+  }
+
+  async ensureSession(
+    userId: string,
+    buildQueue: () => Promise<VocabSrsQueueEntry[]>,
+    now: Date,
+  ): Promise<VocabSrsSession> {
+    const existing = await this.getSession(userId);
+    if (existing && existing.position < existing.queue.length) return existing;
+    const entries = await buildQueue();
+    const snapshot = entries.map((e) => ({ wordId: e.wordId, facet: e.facet }));
+    const { db } = getDbClient();
+    const [row] = await db
+      .insert(vocabSrsSessions)
+      .values({ userId, queue: snapshot, position: 0, revealed: false, createdAt: now, updatedAt: now })
+      .onConflictDoUpdate({ target: vocabSrsSessions.userId, set: { updatedAt: now } })
+      .returning();
+    return this.rowToSession(row!);
+  }
+
+  async advanceSession(userId: string, now: Date): Promise<VocabSrsSession> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(vocabSrsSessions).where(eq(vocabSrsSessions.userId, userId)).limit(1);
+      if (!row) throw new Error('vocab-srs: advance on a session that does not exist');
+      const nextPosition = Math.min(row.position + 1, row.queue.length);
+      const [updated] = await tx.db
+        .update(vocabSrsSessions)
+        .set({ position: nextPosition, revealed: false, updatedAt: now })
+        .where(eq(vocabSrsSessions.userId, userId))
+        .returning();
+      return this.rowToSession(updated!);
+    });
+  }
+
+  async backSession(userId: string, now: Date): Promise<VocabSrsSession | null> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(vocabSrsSessions).where(eq(vocabSrsSessions.userId, userId)).limit(1);
+      if (!row) return null;
+      if (row.position === 0) return this.rowToSession(row);
+      const [updated] = await tx.db
+        .update(vocabSrsSessions)
+        .set({ position: row.position - 1, revealed: false, updatedAt: now })
+        .where(eq(vocabSrsSessions.userId, userId))
+        .returning();
+      return this.rowToSession(updated!);
+    });
+  }
+
+  async markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void> {
+    const { db } = getDbClient();
+    await db.update(vocabSrsSessions).set({ revealed, updatedAt: now }).where(eq(vocabSrsSessions.userId, userId));
+  }
+
+  async extendSession(
+    userId: string,
+    slice: Array<{ wordId: string; facet: string }>,
+  ): Promise<VocabSrsSession | null> {
+    if (slice.length === 0) return this.getSession(userId);
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(vocabSrsSessions).where(eq(vocabSrsSessions.userId, userId)).limit(1);
+      if (!row) return null;
+      const ahead = new Set(
+        (row.queue as Array<{ wordId: string; facet: string }>)
+          .slice(row.position + 1)
+          .map((e) => `${e.wordId}\u0000${e.facet}`),
+      );
+      const queue = [...(row.queue as Array<{ wordId: string; facet: string }>)];
+      for (const e of slice) {
+        if (ahead.has(`${e.wordId}\u0000${e.facet}`)) continue;
+        queue.push({ wordId: e.wordId, facet: e.facet });
+        ahead.add(`${e.wordId}\u0000${e.facet}`);
+      }
+      const [updated] = await tx.db
+        .update(vocabSrsSessions)
+        .set({ queue, updatedAt: new Date() })
+        .where(eq(vocabSrsSessions.userId, userId))
+        .returning();
+      return this.rowToSession(updated!);
+    });
+  }
+
+  async clearSession(userId: string): Promise<void> {
+    const { db } = getDbClient();
+    await db.delete(vocabSrsSessions).where(eq(vocabSrsSessions.userId, userId));
+  }
+
+  async writingEnabled(userId: string): Promise<boolean> {
+    return writingEnabledRow(userId);
+  }
+
+  async setWritingEnabled(userId: string, enabled: boolean, now: Date): Promise<void> {
+    const { db } = getDbClient();
+    await db
+      .insert(vocabWritingPrefs)
+      .values({ userId, enabled, updatedAt: now })
+      .onConflictDoUpdate({ target: vocabWritingPrefs.userId, set: { enabled, updatedAt: now } });
+  }
+}
+
+/** The active store (DATABASE_URL switch — mirrors lib/poc/stores.ts). */
+export function createVocabSrsStore(): VocabSrsStore {
+  return usingDbTransactions() ? new PgVocabSrsStore() : new InMemoryVocabSrsStore();
+}
+
+export { engineFor };
