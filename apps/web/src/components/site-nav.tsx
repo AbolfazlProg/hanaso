@@ -102,6 +102,12 @@ export function SiteNav({
               key={key}
               href={href}
               hrefLang="fa"
+              /* FIX-D (owner 2026-12-07: «سایت کند شده»): the nav links no
+               * longer prefetch — 8 parallel RSC prefetches (~2.5s of the
+               * 1-core VPS) competed with the real page load, and these
+               * auth-gated pages are force-dynamic anyway: the prefetched
+               * payload was stale by the time it was needed. */
+              prefetch={false}
               aria-current={active === key ? 'page' : undefined}
               aria-label={
                 key === 'review' && dueCount !== null && dueCount > 0 ? fa.nav.reviewAriaDue(dueCount) : undefined
@@ -126,6 +132,7 @@ export function SiteNav({
           <Link
             href="/settings"
             hrefLang="fa"
+            prefetch={false} /* FIX-D — see the DESTINATIONS note above */
             aria-label={fa.nav.settings}
             aria-current={active === 'settings' ? 'page' : undefined}
             className={[
@@ -155,6 +162,7 @@ active === 'settings'
               <Link
                 href={href}
                 hrefLang="fa"
+                prefetch={false} /* FIX-D — same as the top bar */
                 aria-current={active === key ? 'page' : undefined}
                 aria-label={
                   key === 'review' && dueCount !== null && dueCount > 0 ? fa.nav.reviewAriaDue(dueCount) : undefined
@@ -204,6 +212,7 @@ function AuthNavLink({
     <Link
       href={href}
       hrefLang="fa"
+      prefetch={false} /* FIX-D — same as the nav destinations */
       aria-label={label}
       aria-current={active ? 'page' : undefined}
       className={[

@@ -691,12 +691,19 @@ export function KanaReviewRunner({
   }
 
   if (!card) return null;
-  /* «کارت ۳ از ۵» — unambiguous RTL counter. */
+  /* «کارت ۳ از ۵» — unambiguous RTL counter.
+   * FIX-A (owner 2026-12-07: «کارت ۵ از ۶» while the pinned deck held 5):
+   * the old formula (dueCount - remaining + 1) mixed two bases — dueCount is
+   * the GLOBAL due count while `remaining` is the SESSION deck's tail, so the
+   * counter overflowed whenever countDue ≠ deck length (an intraday extension,
+   * new enrollments since the session was pinned, or the capped 50-card
+   * session dropping facets). The counter describes THIS pinned deck only:
+   * position + 1 of deck.length. The global number keeps its own chip. */
   /* V10 §A: preview reads «پیش‌نمایش …» — the card LOOKS like a review but
    * never claims to be one (no session, no count against today's queue). */
   const counter = preview
     ? `پیش‌نمایش ${faNum(index + 1)} از ${faNum(deck.length)}`
-    : `کارت ${faNum(dueCount - remaining + 1)} از ${faNum(dueCount)}`;
+    : `کارت ${faNum(index + 1)} از ${faNum(deck.length)}`;
 
   /* The exit transform: pure horizontal slide, NO rotation (§2). V8: the
    * 'out' path leaves RIGHT (+115%) for the next question; the rewind path
@@ -894,7 +901,12 @@ export function KanaReviewRunner({
             ) : null}
 
             {card.dimension === 'writing' ? (
-              <div className="flex w-full flex-col items-center gap-2" data-no-flip>
+              /* FIX-C (owner 2026-12-07): the front is gesture-live again —
+               * only the PAD itself (inside KanaWritingPad) is no-flip. The
+               * old blanket data-no-flip killed tap-to-flip and drag on the
+               * whole writing face («دور باکس نوشتار هم لمس کنی کارت
+               * نمی‌چرخه و نمی‌شود گرفتش»). */
+              <div className="flex w-full flex-col items-center gap-2">
                 <p className="text-lead font-bold text-ink" dir="ltr">
                   {card.romaji}
                 </p>
@@ -1164,7 +1176,10 @@ function KanaWritingPad() {
   };
 
   return (
-    <div className="flex w-full flex-col items-center gap-1.5">
+    /* FIX-C: the pad (canvas + clear) is the ONLY no-flip zone on the card —
+     * drawing never flips/drag the card; everything else on the writing front
+     * follows the normal card gestures. */
+    <div className="flex w-full flex-col items-center gap-1.5" data-no-flip>
       <canvas
         ref={canvasRef}
         width={280}

@@ -144,6 +144,20 @@ export const fa = {
     loadFailed: 'خواندن صف مرور ناموفق بود — بعداً تلاش کنید.',
     submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
   },
+  /* FIX-B (owner 2026-12-07): the /review HUB — the learner picks the review
+   * surface; nothing auto-redirects («هیچ اپشنی برای مرور کردن نیست»). */
+  reviewHub: {
+    title: 'مرور',
+    lead: 'چیزی که امروز سرِ قرار یادآوری‌اش است — نوع مرور را خودت انتخاب کن.',
+    kanaTitle: 'مرور کانا',
+    kanaLead: 'هر نویسه یک کارت با چند جنبه — تشخیص، شنیداری، نوشتن، گفتاری.',
+    vocabTitle: 'مرور واژگان',
+    vocabLead: 'واژه‌هایی که واقعاً درس داده‌ای — تشخیص، شنیداری، یادآوری، جمله، نوشتن.',
+    legacyTitle: 'کارت‌های درس (قدیمی)',
+    legacyLead: 'کارت‌های متنی/صوتی عمومی از فصل‌های قبلی که هنوز سرِ قرارند.',
+    dueCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت سرِ قرار`,
+    emptyNote: 'امروز چیزی برای مرور نداری — یک درس تازه بخوان تا کارت‌های مرور ساخته شوند.',
+  },
   /* KANA-SRS (2026-12-05) — the per-dimension kana review runner (/review/kana). */
   kanaReview: {
     title: 'مرور کانا',
