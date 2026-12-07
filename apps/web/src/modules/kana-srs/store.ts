@@ -328,11 +328,13 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
   async ensureSession(
     userId: string,
     buildQueue: () => Promise<KanaSrsQueueEntry[]>,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- signature parity with the Pg twin
     _now: Date,
   ): Promise<KanaSrsSession> {
     const existing = this.sessions.get(userId);
-    if (existing) return existing;
+    /* V10: an exhausted/EMPTY pinned session is not a session — the learner
+     * opened review before any card was due. Rebuild from the live queue so
+     * newly-due cards surface (the stuck-empty-session bug, live 2026-12-07). */
+    if (existing && existing.position < existing.queue.length) return existing;
     const entries = await buildQueue();
     const session: KanaSrsSession = {
       userId,
@@ -741,7 +743,10 @@ export class PgKanaSrsStore implements KanaSrsStore {
     now: Date,
   ): Promise<KanaSrsSession> {
     const existing = await this.getSession(userId);
-    if (existing) return existing;
+    /* V10: a pinned session with no live entries left is rebuilt — the
+     * stuck-empty-session bug (pinned while nothing was due → «no reviews»
+     * forever even as the badge counts the newly-due cards). */
+    if (existing && existing.position < existing.queue.length) return existing;
     const entries = await buildQueue();
     const snapshot = entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension }));
     const { db } = getDbClient();

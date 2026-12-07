@@ -176,6 +176,11 @@ export const fa = {
     recordUnsupported: 'ضبط صدا در این مرورگر در دسترس نیست — بدون ضبط هم می‌توانی رتبه بدهی.',
     pronunciationSection: 'راهنمای تلفظ',
     counterpartSection: 'نویسهٔ معادل',
+    /* V10 §A: preview-mode strings — the card reads «پیش‌نمایش» not a session
+     * counter, and the done panel says preview ended (nothing was recorded). */
+    previewMode: 'پیش‌نمایش — بدون ثبت مرور',
+    previewDoneTitle: 'پیش‌نمایش تمام شد',
+    previewDoneBody: 'هیچ مروری ثبت نشد؛ زمان‌بندی و تاریخچه‌ات دست‌نخورده ماند.',
     doneTitle: 'مرور کانای امروز تمام شد',
     doneBody: 'زمان‌بندی هر جنبه به‌روز شد — ضعف‌ها با فاصله برمی‌گردند.',
     /* V8: what remains un-answered (skipped) from today's pinned session —

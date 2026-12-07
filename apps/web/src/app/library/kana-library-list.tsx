@@ -16,6 +16,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ear, Eye, Mic, PenLine, Search, Volume2, X } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
+import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { JaBlock } from '@/components/patterns/ja-block';
 import type { KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import type { KanaSrsDimension } from '@/modules/kana-srs/scheduler';
@@ -68,6 +69,25 @@ const FACET_ICON: Record<string, typeof Eye> = {
   listening: Ear,
   writing: PenLine,
   speaking: Mic,
+};
+
+/* V10 §B: the learning sequence the scheduler introduces facets in —
+ * shown as «۱»..«۴» in the drawer so the learner sees the ORDER, not just
+ * a bag of states (owner: «ترتیب حالت‌های یادگیریم چیه و بعدی قراره چی یاد
+ * بگیرم بر اساس تشخیص سیستم»). */
+const FACET_ORDER: string[] = ['recognition', 'listening', 'writing', 'speaking'];
+const FACET_ORDER_LABEL: Record<string, string> = {
+  recognition: '۱',
+  listening: '۲',
+  writing: '۳',
+  speaking: '۴',
+};
+/** why the scheduler currently focuses a facet (mirrors scheduler priority). */
+const FOCUS_REASON: Record<string, string> = {
+  recognition: 'سیستم تشخیص را اول می‌آورد؛ تا دیده نشود، سراغ بقیه نمی‌رود.',
+  listening: 'شنیداری ضعیف‌تر دیده شده — تمرکز همان‌جا می‌ماند تا تثبیت شود.',
+  writing: 'نوشتن هنوز نیازمند تمرین است — تکرارِ هدایت‌شده ادامه دارد.',
+  speaking: 'تلفظ در بازبینی است؛ خودارزیابیِ ضبطشده ملاک است.',
 };
 
 const FACET_LABEL: Record<string, string> = {
@@ -331,8 +351,18 @@ export function KanaLibraryList({
             {/* facet states — readable status, never a mastery % */}
             <section className="flex flex-col gap-1.5">
               <p className="text-caption font-bold text-indigo-deep">{fa.library.facetStates}</p>
-              {selected.facets.map((f) => (
+              {selected.facets
+                .slice()
+                .sort((a, b) => FACET_ORDER.indexOf(a.dimension) - FACET_ORDER.indexOf(b.dimension))
+                .map((f) => (
                 <p key={f.dimension} className="flex flex-wrap items-center gap-x-2 text-small text-ink">
+                  <span
+                    aria-hidden
+                    data-facet-order={FACET_ORDER_LABEL[f.dimension]}
+                    className="grid size-5 place-items-center rounded-full bg-indigo-wash text-micro font-black text-indigo-deep"
+                  >
+                    {FACET_ORDER_LABEL[f.dimension]}
+                  </span>
                   <span className="font-bold">{FACET_LABEL[f.dimension]}:</span>
                   {f.introduced ? (
                     <>
@@ -354,6 +384,13 @@ export function KanaLibraryList({
                   )}
                 </p>
               ))}
+              {selected.nextFocus ? (
+                <p className="rounded-lg border border-indigo/30 bg-indigo-wash/60 px-3 py-2 text-caption leading-relaxed text-indigo-deep" data-focus-reason>
+                  <span className="font-bold">چرا این تمرکز؟ </span>
+                  {FOCUS_REASON[selected.nextFocus] ??
+                    'بر اساس سابقهٔ همین جنسه — ضعف‌ها اول می‌آیند، بعد نمرورها، بعد سررسیدشده‌ها.'}
+                </p>
+              ) : null}
             </section>
 
             {/* template previews — Front/Back per facet, read-only */}
@@ -377,7 +414,15 @@ export function KanaLibraryList({
                 ))}
               </div>
               {previewFacet && previews[`${selected.kanaId}\u0000${previewFacet}`] !== undefined ? (
-                <KanaTemplatePreview card={previews[`${selected.kanaId}\u0000${previewFacet}`]!} />
+                <div data-live-preview className="rounded-2xl bg-surface-warm/60 p-2 sm:p-3">
+                  <KanaReviewRunner
+                    key={`${selected.kanaId}-${previewFacet}`}
+                    cards={[previews[`${selected.kanaId}\u0000${previewFacet}`]!]}
+                    dueCount={1}
+                    loadFailed={false}
+                    preview
+                  />
+                </div>
               ) : previewFacet ? (
                 <p className="rounded-lg border border-ink-faint/20 bg-card px-3 py-2 text-small text-ink-faint">
                   {fa.library.previewNotIntroduced}

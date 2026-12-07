@@ -121,19 +121,19 @@ export function SiteNav({
           <AuthNavLink
             accountHref={accountHref}
             accountLabel={accountLabel}
-            active={active === null && !!accountHref}
+            active={active === 'account'}
           />
           <Link
             href="/settings"
             hrefLang="fa"
             aria-label={fa.nav.settings}
-            aria-current={active === null ? 'false' : undefined}
+            aria-current={active === 'settings' ? 'page' : undefined}
             className={[
               'hidden h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai md:flex',
               // V8 (report #3): the settings gear underlines ONLY on the
               // settings surface (active === null) — «تو تنظیمات … اون خطش
               // نشون نمیده» was a missing-state bug, fixed with a visible one.
-              active === null
+active === 'settings'
                 ? 'bg-indigo-wash text-indigo underline decoration-2 underline-offset-8'
                 : 'text-ink-soft hover:bg-surface-warm hover:text-ink',
             ].join(' ')}
