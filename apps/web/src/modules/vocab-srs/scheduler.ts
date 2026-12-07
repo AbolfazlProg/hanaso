@@ -231,6 +231,7 @@ export function introducePendingFacets(
           stable(facets.contextual)
         );
     }
+    return false; // unreachable in practice; satisfies the boolean return type
   };
   let budget = 1; // one facet per strong answer — the gradual entry, never a flood
   for (const facet of order) {

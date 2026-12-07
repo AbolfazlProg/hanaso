@@ -19,7 +19,7 @@ import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
 import { runInTx, usingDbTransactions } from '@/db/transactions';
-import { fsrsCards, kanaSrsSessions, vocabSrsCards, vocabSrsRevlogs, vocabSrsSessions, vocabWritingPrefs } from '@/db/schema/app';
+import { vocabSrsCards, vocabSrsRevlogs, vocabSrsSessions, vocabWritingPrefs } from '../../../db/schema';
 import {
   applyVocabSrsReview,
   buildVocabSrsQueue,
@@ -30,7 +30,7 @@ import {
   type VocabSrsFacet,
   type VocabSrsQueueEntry,
 } from './scheduler';
-import { engineFor, type FsrsProfile } from './engine';
+import { engineFor, type FsrsProfile } from '../kana-srs/engine';
 
 export type { VocabSrsQueueEntry } from './scheduler';
 
@@ -138,12 +138,6 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
 
   private key(userId: string, wordId: string): string {
     return `${userId}\u0000${wordId}`;
-  }
-
-  private activeFacets(row: MemCardRow): Partial<Record<VocabSrsFacet, Card>> {
-    const enabled = this.writingPrefs.get(row.wordId.slice(0, 0) + 'user') ?? true; // placeholder never used; see listDueQueue
-    void enabled;
-    return row.facets;
   }
 
   async listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]> {
@@ -681,4 +675,4 @@ export function createVocabSrsStore(): VocabSrsStore {
   return usingDbTransactions() ? new PgVocabSrsStore() : new InMemoryVocabSrsStore();
 }
 
-export { engineFor };
+

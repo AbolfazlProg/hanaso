@@ -15,7 +15,7 @@
  */
 import { CHAPTER_FIRST_MEETING, type Chapter, type VocabItem } from '@/modules/curriculum';
 import { wordAudioEntry } from '@/modules/audio/word-audio';
-import { engineFor, type FsrsProfile } from '@/modules/kana-srs/engine';
+import { engineFor, type FsrsProfile } from '../kana-srs/engine';
 import type { Card } from 'ts-fsrs';
 import { applyVocabSrsReview, type VocabSrsFacet } from './scheduler';
 

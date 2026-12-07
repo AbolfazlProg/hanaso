@@ -27,7 +27,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+
 import { Eraser, Play, SkipForward, Volume2, PenLine } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
@@ -69,12 +69,12 @@ function useWordAudio() {
     if (!src) return;
     try {
       audioRef.current?.pause();
-      const audio = await getCachedAudio(src.opus, src.m4a);
-      audioRef.current = audio;
-      audio.currentTime = 0;
-      await audio.play();
-    } catch (err) {
-      reportPlaybackError(err);
+      const audio = getCachedAudio(src.opus);
+      audioRef.current = audio ?? new Audio(src.opus);
+      audioRef.current.currentTime = 0;
+      await audioRef.current.play();
+    } catch {
+      reportPlaybackError(src.opus);
     }
   }, []);
   useEffect(() => () => audioRef.current?.pause(), []);
@@ -173,9 +173,9 @@ function VocabWritingPad({
         onAttemptComplete={(state) => {
           setAttemptDone(true);
           recordUnit('pass', {
-            strokesTotal: state.strokes.length,
-            strokesFirstTry: state.strokesFirstTry,
-            totalMistakes: state.missCount,
+            strokesTotal: state.completed.length,
+            strokesFirstTry: state.firstTry,
+            totalMistakes: state.totalMisses,
           });
         }}
       />
@@ -233,7 +233,6 @@ export function VocabReviewRunner({
   const [swap, setSwap] = useState<'idle' | 'out' | 'in' | 'back-out' | 'back-in'>('idle');
   const [writingResults, setWritingResults] = useState<UnitResult[] | null>(null);
   const play = useWordAudio();
-  const router = useRouter();
 
   const card = deck[index] as VocabSrsReviewCard | undefined;
   const remaining = Math.max(deck.length - index, 0);
@@ -406,7 +405,7 @@ export function VocabReviewRunner({
   if (deck.length === 0) {
     return (
       <div className="rounded-xl border-2 border-success/50 bg-card p-6 text-center">
-        <p className="text-body font-bold text-success">{fa.vocabReview.doneTitle}</p>
+        <p className="text-body font-bold text-success">{fa.vocabReview.writingDoneTitle}</p>
         <p className="mt-2 text-small text-ink-soft">{fa.vocabReview.leadShort}</p>
         <div className="mt-4 flex justify-center gap-3">
           <Link href="/review" className="text-small font-bold text-indigo underline">
@@ -423,7 +422,7 @@ export function VocabReviewRunner({
   if (done) {
     return (
       <div className="rounded-xl border-2 border-success/50 bg-card p-6 text-center" role="status">
-        <p className="text-h3 font-black text-success">{fa.vocabReview.doneTitle}</p>
+        <p className="text-h3 font-black text-success">{fa.vocabReview.writingDoneTitle}</p>
         <p className="mt-2 text-small text-ink-soft">{fa.vocabReview.writingDoneBody}</p>
         {skipped > 0 ? <p className="mt-1 text-caption text-ink-soft">{fa.vocabReview.doneSkippedNote(skipped)}</p> : null}
         <div className="mt-4 flex justify-center gap-3">
