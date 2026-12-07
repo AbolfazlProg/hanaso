@@ -28,7 +28,7 @@ import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveAccount } from '@/lib/auth/server';
 import { getKanaSrsStore } from '@/lib/poc/stores';
 
-export type NavDestination = 'home' | 'learn' | 'review';
+export type NavDestination = 'home' | 'learn' | 'review' | 'account' | 'settings';
 
 export interface SiteNavProps {
   /** V8: null = a surface that is NO nav destination (settings, profile…)
