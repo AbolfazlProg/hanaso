@@ -81,7 +81,6 @@ export class InMemoryStationProgressRepository implements StationProgressReposit
     }
     return out;
   }
-  }
 
   async incrementAttempts(userId: string, stationSlug: string): Promise<number> {
     const key = this.key(userId, stationSlug);
