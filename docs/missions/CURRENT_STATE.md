@@ -1,3 +1,20 @@
+# CURRENT_STATE — Review-Unify RELEASE (2026-12-08) — LIVE on production
+
+## Production: ca6ad314 (image ca6ad314faaed8d0bc25df7506cf6185671bd7ee — digest sha256:b22306f29a950ab29bf02e5040966145946c40010e7108b455d12a47d5b18d3d)
+
+- PR #238 squash-merged به main @ ca6ad314 (2026-12-08 19:52 UTC)؛ CI روی head acbce6fa سبز (run 48138848466: format/lint/typecheck/test/integration/build/audit/smoke + compose smoke — هر دو success؛ job image→GHCR طبق طراحی dispatch-only در run وابسته به PR skip شد).
+- Image رسمی با dispatch مخزن ساخته شد: build-ghcr روی SHA ادغام (run 48147284443، success؛ GHCR smoke = HEALTH OK) → `ghcr.io/abolfazlprog/hanaso:ca6ad314faaed8d0bc25df7506cf6185671bd7ee` — digest بین push-log و pull روی VPS تطبیق شد.
+- Backup پیش از deploy: `/opt/backups/hanaso-pre-ca6ad314faaed8d0bc25df7506cf6185671bd7ee-1796759617.dump` (pg_dump -Fc، 177310 bytes، TOC 294 entries تأییدشده، sha256 c14486255a673ccee142b0f447de2e330a8b992ff6afa8eadedc8a411d37fd8b).
+- Migration 0013 (additive: `vocab_writing_prefs.speaking_enabled`) اعمال شد — journal drizzle = 14؛ اجرای دوباره migrate بدون خطا (idempotent بودن عملاً اثبات شد)؛ ستون در DB تأیید شد (default true، NOT NULL).
+- Deploy مرحله‌ای دستی با همان الگوی اثبات‌شده release قبلی (`/opt/deploy-c596d28.sh`): env swap → pull web+worker → migrate one-shot → `up -d web worker` → health gate از اولین try سبز: `commit=ca6ad314…، version=1.1.0-hanaso33-r11`.
+- سلامت: Tier1 loopback:3100 OK؛ Tier2b عمومی https://hanaso.ir OK؛ /api/ready دیتابیس OK (PG 18.6)؛ صفحات /، /review، /review/kana، /review/vocab، /review/all، /library، /auth/login همگی 200؛ web/worker healthy؛ پیام‌رسان‌ها و postgres/pgbouncer دست‌نخورده (worker cron‌ها بالا).
+- تست Production با حساب آزمایشی `agent_deploy_chk`: ثبت‌نام OK؛ toggle گفتاری رفت‌وبرگشت OK (مسیر واقعی migration 0013: route → store → ستون جدید)؛ صف‌های kana/vocab و libraryها envelope سالم و صادقانه (حساب تازه = صف خالی)؛ `/api/review/queue` = FSRS-6 integrated.
+- Rollback آماده بود و لازم نشد: image c596d281 روی VPS موجود + الگوی `sed .env → up -d web worker` (DB در rollback هرگز دست نمی‌خورد؛ migration افزایشی برای image قدیمی بی‌ضرر است).
+- محدودیت صادقانه: رفتار ژستی/DOM کارت در مرورگر Production را مالک با چک‌لیست زیر می‌بیند (محیط release به hanaso.ir از بیرون دسترسی مرورگر ندارد)؛ فواصل واقعی FSRS زیر دکمه‌ها برای یادگیرنده با پیشرفت واقعی نمایش داده می‌شود — پوشش موجود: تست‌های CI + هارنس قبلی (۲۴ اسکرین‌شات، اثبات ۳۵/۳۵).
+- نگهداری: دو image قدیمی‌تر (36748c52، ba29d322) برای آزادسازی دیسک حذف شدند (89% → 78% قبل از pull)؛ workflow رسمی production-deploy.yml همچنان در مرحله SSH fail می‌شود (exit 255) — مسیر عملی deploy همان updater دستی مرحله‌ای است (این مورد برای مالک باز است).
+
+---
+
 # CURRENT_STATE — Review Unify Mission (updated live)
 
 ## Branch: review-unify (from main @ c596d28) — commits f87977a / c59097a

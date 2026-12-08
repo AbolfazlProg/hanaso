@@ -34,3 +34,16 @@
 - فیکس‌های پالش از همین پاس: HintDot → span[role=button] (nested-button = HTML نامعتبر — اصل کانا هم داشت)، خط task حالت‌آگاه contextual (cloze↔situational) و حذف خط تکراری، فلش ← روی دکمهٔ آشکارسازی واژگان مثل کانا، لاگ شدن catch صفحات (قبلاً ساکت بود).
 - راستی‌آزمایی نهایی: tsc=0، vitest 1464/1464 (130 فایل)، eslint سبز، next build سبز.
 - محدودیت صادقانه: اسکرین‌شات‌ها روی هارنس محلی‌اند (نه Production)؛ تعاملات ژستی/ضبط با اثبات ۳۵/۳۵ marker + تست‌ها پوشش داده می‌شوند؛ اعتبارسنجی نهایی پس از deploy با حساب آزمایشی.
+
+## CP-R0 — 2026-12-08 20:10 UTC — انتشار PR #238 روی Production (مأموریت تحویل‌گیری/انتشار)
+
+- تحویل‌گیری: SHA شاخه تأیید شد acbce6fa…7588 (۶ کامیت/۲۵ فایل)، PR باز و mergeable (clean)، CI run 48138848466 success روی همان head — بدون انقضا، بدون push اضافی.
+- مرور معنایی Diff انجام شد: موتور مشترک verbatim در components/review-card (۴ فایل)؛ هر دو runner همان kit را مصرف می‌کنند؛ preview کتابخانه = runner واقعی (data-live-preview)؛ ۶ فاست با گیت صوت/Preference؛ ریشه‌یاب cloze (dialogueSlug) و فواصل واقعی FSRS در کد تأیید شد؛ migration 0013 افزایشی تک‌خطی.
+- Merge: squash #238 → main @ ca6ad314faaed8d0bc25df7506cf6185671bd7ee (commit message کامل، ارجاع به SHA شاخه).
+- Image: dispatch build-ghcr با SHA ادغام — run 48147284443 success؛ tag immutable = ca6ad314…؛ digest sha256:b22306f29a950ab29bf02e5040966145946c40010e7108b455d12a47d5b18d3d (تطبیق push-log ↔ pull VPS)؛ GHCR smoke HEALTH OK.
+- Backup واقعی: pg_dump -Fc از hanaso-postgres → /opt/backups/hanaso-pre-ca6ad314…-1796759617.dump؛ TOC 294 entries داخل کانتینر تأیید شد؛ sha256 ثبت شد.
+- Migration 0013: اعمال (journal=14)؛ re-run بدون خطا (idempotent)؛ ستون speaking_enabled در information_schema تأیید شد (default true، NOT NULL).
+- Deploy: الگوی اثبات‌شده دستی (env swap → pull → migrate → up -d web worker)؛ health gate از try اول: commit=ca6ad314، version=1.1.0-hanaso33-r11؛ Tier2b عمومی سبز؛ /api/ready DB OK.
+- تست حساب آزمایشی (agent_deploy_chk / userId 01a25742-7b87-743c-abd3-735aa2b110e8): register OK؛ speaking toggle OFF→ON رفت‌وبرگشت OK (مسیر جدید migration 0013)؛ kana/vocab queue و libraryها envelope سالم؛ صفحات مرور و کتابخانه 200.
+- Rollback: آماده (image c596d281 محفوظ + الگوی مستند) — استفاده نشد؛ داده‌ی کاربران واقعی دست‌نخورد.
+- مورد باز برای مالک: چک‌لیست تجربه‌ی مرورگر (OWNER_CHECKLIST) + تعمیر/جایگزینی workflow production-deploy.yml (SSH exit 255).
