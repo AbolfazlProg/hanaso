@@ -1,3 +1,18 @@
+# CURRENT_STATE — Review Unify Mission (updated live)
+
+## Branch: review-unify (from main @ c596d28) — commits f87977a / c59097a
+
+## Scope (owner mission 2026-12-08 — «بازگرداندن یکپارچگی Review واژگان با سیستم اصلی کانا»)
+
+- مرجع سالم: kana-review-runner در HEAD = V9/V10 (#236) دست‌نخورده — Restore کانا لازم نبود.
+- گزارش اختلاف ۱۴ ناحیه‌ای: docs/missions/VOCAB-CARD-ENGINE-DIFF.md.
+- اجرا: موتور کارت کانا VERBATIM → components/review-card/ (۴ فایل kit)؛ runner واژگان بازسازی روی همان موتور با ۶ فاست؛ preview = runner واقعی؛ کانجی شخصی‌سازی‌شده با Registry؛ فواصل واقعی FSRS؛ speaking اختیاری با gate صوت.
+- ریشه‌یاب‌های جدید: cloze مردهٔ #237 (chapter.dialogue ناموجود) + استاب previewIntervals — هر دو فیکس شد.
+- migration 0013 additive (speaking_enabled). تست‌ها 1464/1464، tsc/lint سبز، اثبات هویت کانا 35/35.
+- push/PR: BLOCKED (بدون credential مجاز) — کامیت‌ها محلی روی review-unify.
+
+---
+
 # CURRENT_STATE — Review Root-Fix Mission (updated live)
 
 ## Branch: vocab-review (from v10-review-library @ ba29d32)
