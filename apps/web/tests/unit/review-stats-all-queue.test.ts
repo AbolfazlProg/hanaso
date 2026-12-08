@@ -154,9 +154,9 @@ describe('ReviewAllSessionStore — the mixed pinned session (§۶ + §۴)', () 
     const session = await store.ensureSession(USER, now);
     expect(session.queue.length).toBeGreaterThanOrEqual(2);
     expect(session.position).toBe(0);
-    const advanced = await store.advanceSession(USER, now);
+    const advanced = await store.advanceSession(USER);
     expect(advanced.position).toBe(1);
-    await expect(store.advanceSession('nobody', now)).rejects.toThrow();
+    await expect(store.advanceSession('nobody')).rejects.toThrow();
   });
 
   it('reconcile: a newly-due card joins the pinned session; the current card survives', async () => {
@@ -181,10 +181,10 @@ describe('ReviewAllSessionStore — the mixed pinned session (§۶ + §۴)', () 
     await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', now);
     const store = new InMemoryReviewAllSessionStore();
     await store.ensureSession(USER, now);
-    await store.markSessionRevealed(USER, true, now);
+    await store.markSessionRevealed(USER, true);
     const s = await store.getSession(USER);
     expect(s?.revealed).toBe(true);
-    const back = await store.backSession(USER, now);
+    const back = await store.backSession(USER);
     expect(back?.position).toBe(0);
   });
 });

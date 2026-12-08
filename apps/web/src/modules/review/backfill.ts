@@ -28,6 +28,7 @@ import { getKanaSrsStore, getStationProgressStore, getVocabSrsStore } from '@/li
 
 /** content station slug → what its cards teach (computed once per process). */
 interface StationInventory {
+  chapterId: string;
   vocabWordIds: string[];
   kanaIds: string[];
 }
@@ -45,7 +46,7 @@ for (const chapter of CHAPTERS) {
       }
     }
     if (vocabWordIds.length > 0 || kanaIds.length > 0) {
-      INVENTORY_BY_SLUG.set(station.slug, { vocabWordIds, kanaIds });
+      INVENTORY_BY_SLUG.set(station.slug, { chapterId: chapter.slug, vocabWordIds, kanaIds });
     }
   }
 }
@@ -79,6 +80,7 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
   const vocabWordIds = new Set<string>();
   const kanaIds = new Set<string>();
   const skippedUnknownStations: string[] = [];
+  const contributions: Array<{ chapterId: string; stationId: string; vocab: string[]; kana: string[] }> = [];
   let completedWithCards = 0;
   for (const slug of completed) {
     const inv = INVENTORY_BY_SLUG.get(slug);
@@ -92,6 +94,7 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
     completedWithCards += 1;
     for (const w of inv.vocabWordIds) vocabWordIds.add(w);
     for (const k of inv.kanaIds) kanaIds.add(k);
+    contributions.push({ chapterId: inv.chapterId, stationId: slug, vocab: inv.vocabWordIds, kana: inv.kanaIds });
   }
 
   const outcome: BackfillOutcome = {
@@ -116,19 +119,27 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
   }
 
   if (outcome.vocabEnrolled.length > 0 || outcome.kanaEnrolled.length > 0) {
-    recordLearningEvent(
-      'fsrs_cards_enrolled',
-      {
-        source: 'backfill',
-        stations_scanned: outcome.scannedStations,
-        stations_with_cards: outcome.completedWithCards,
-        vocab_items: outcome.vocabEnrolled,
-        kana_items: outcome.kanaEnrolled,
-        enrolled_count: outcome.vocabEnrolled.length + outcome.kanaEnrolled.length,
-        engine: outcome.vocabEnrolled.length > 0 ? 'VOCAB-SRS' : 'KANA-SRS',
-      },
-      userId,
-    );
+    // one HONEST event per contributing station (the payload contract is
+    // per-station) — only the items THIS run actually enrolled, stamped
+    // source=backfill so the event log replays the backfill exactly.
+    for (const c of contributions) {
+      const newVocab = c.vocab.filter((id) => outcome.vocabEnrolled.includes(id));
+      const newKana = c.kana.filter((id) => outcome.kanaEnrolled.includes(id));
+      const enrolled = newVocab.length + newKana.length;
+      if (enrolled === 0) continue;
+      recordLearningEvent(
+        'fsrs_cards_enrolled',
+        {
+          chapter_id: c.chapterId,
+          station_id: c.stationId,
+          items: [...newVocab, ...newKana],
+          engine: newVocab.length > 0 ? 'VOCAB-SRS' : 'KANA-SRS',
+          enrolled_count: enrolled,
+          source: 'backfill',
+        },
+        userId,
+      );
+    }
   }
   return outcome;
 }

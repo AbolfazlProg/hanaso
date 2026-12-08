@@ -109,7 +109,7 @@ describe('the per-facet scheduler', () => {
   });
 
   it('the queue serves only introduced facets, focus-first at the same instant', () => {
-    const card = createVocabSrsCard('voc-kimashita', null, new Date(NOW.getTime() - 86_400_000));
+    let card = createVocabSrsCard('voc-kimashita', null, new Date(NOW.getTime() - 86_400_000));
     // force: recognition + listening due, listening is focus
     card = {
       ...card,

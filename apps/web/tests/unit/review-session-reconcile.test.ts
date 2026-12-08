@@ -117,11 +117,11 @@ describe('schedulerPriority — the REAL FSRS order rule', () => {
   it('orders by due instant first, focus second, learning-state third', () => {
     const sooner = schedulerPriority(entry('a', 10));
     const later = schedulerPriority(entry('b', 1));
-    expect(sooner[0]).toBeLessThan(later[0]);
+    expect(sooner[0]!).toBeLessThan(later[0]!);
     const focus = schedulerPriority(entry('a', 5, { focus: true }));
     const plain = schedulerPriority(entry('b', 5));
-    expect(focus[1]).toBeLessThan(plain[1]);
+    expect(focus[1]!).toBeLessThan(plain[1]!);
     const learning = schedulerPriority(entry('a', 5, { state: 1 }));
-    expect(learning[2]).toBeLessThan(plain[2]);
+    expect(learning[2]!).toBeLessThan(plain[2]!);
   });
 });
