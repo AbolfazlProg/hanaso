@@ -152,7 +152,6 @@ function clozeFor(word: VocabItem, chapter: Chapter): VocabSrsReviewCard['cloze'
   return { sentenceJa: pick.ja, translationFa: pick.fa, blanked, answer: word.surfaceInLine };
 }
 
-
 /**
  * Resolve the review card for one queue entry. `knownKanji`/`knownReadings`
  * come from the caller's Knowledge Registry view (the page resolves them
