@@ -1,30 +1,40 @@
-# CURRENT_STATE — Vocab Review Mission (updated live)
+# CURRENT_STATE — Review Root-Fix Mission (updated live)
 
 ## Branch: vocab-review (from v10-review-library @ ba29d32)
-## Baseline: V10 deployed live (commit ba29d322e5ef, health OK, 2026-12-07)
+## Baseline: image 36748c5 live (built 2026-12-08 09:12 on VPS), branch NOT pushed before this mission
+## Previous mission state: r0 vocab-srs + bugfixes A-D (کانا/واژگان SRS زنده، سند قبلی در git history)
 
-## Scope (owner message 2026-12-07)
-1. BUGFIX-A: card counter shows «کارت ۵ از ۶» while deck=5 (dueCount vs remaining mismatch after skips — counter = dueCount - remaining + 1 overshoots when session ≠ countDue).
-2. BUGFIX-B: /review forwards directly into kana review — needs a REVIEW HUB (options: kana / vocab / future).
-3. BUGFIX-C: writing-mode card gestures — canvas touch must NOT drag/flip/skip the card; card OUTSIDE canvas must still flip/drag. Currently isInteractive() checks CANVAS tag → canvas touch is gesture-dead but ALSO card non-responsive around canvas? (verify live)
-4. BUGFIX-D: overall sluggishness — audit render/N+1.
-5. MISSION: vocabulary review — 5 facets, extend KANA-SRS pattern to vocab.
+## Scope (owner mission 2026-12-08 — «رفع ریشه‌ای Review + تکمیل Review Hub»)
+1. ورود خودکار واژگان + Backfill کنترل‌شده idempotent.
+2. Review Hub واقعی: Review All + دسته‌ها (کانا/واژگان فعال؛ کانجی/گرامر/عبارت صادقانه به‌زودی) + Library.
+3. صف/session ریشه‌ای: reconcile با وضعیت واقعی Scheduler، کارت X از Y صادق، ثبت idempotent.
+4. یک‌منبعی‌سازی شمارنده‌ها (stats.ts + مرز روز ۰۴:۰۰ تهران).
+5. توضیح واقعی FSRS در Hub؛ Library دودسته‌ای read-only با پیش‌نمایش.
+6. تست‌های الزامی ۱۵ سناریو + CI + deploy با backup/rollback.
+
+## Root causes (full evidence): docs/missions/REVIEW-ROOT-CAUSES.md — R1..R7
 
 ## Decisions
-- Vocab SRS = NEW store modeled on KanaSrsStore (per-facet FSRS, same ts-fsrs engine, same shape) — parallel table vocab_srs_cards keyed (userId, wordId), facets: recognition/listening/active/contextual/writing.
-- Enrollment: on station complete, if station carries vocab-card blocks → vocabSrsStore.enroll(userId, wordIds, station.slug). Reuses same site as kana enrollment (station route complete action).
-- Content projection: resolve vocab review cards from CHAPTER content (in-process static bundle — same as kana resolve). No Learning API fetch per card.
-- Writing facet: uses loadWritingCharData per character; stepped word writing = sequence of chars; per-char results kept local, one FSRS grade per word (facet-level).
-- 20 fm01 words (11 VOCAB-1 + VOCAB-2). Pilot chapter = first-meeting-01 ✓ verified in content/index.ts.
-- Kanji display policy: registry.isKanjiTaughtAtOrBefore + reading-model for furigana policy.
+- stats.ts = تنها منبع آمار مرور؛ nav/Home/Hub/session/Library از آن می‌خوانند. واحدها: dueTurns (نوبت facet) ≠ cardsTotal ≠ todayReviewed.
+- reconcileSession به هر سه store (kana/vocab) + all-store اضافه می‌شود؛ ensureSession برای ساخت اولیه می‌ماند؛ صفحات reconcile را در load صدا می‌زنند.
+- Review All: جدول جدید review_all_sessions (migration 0012) — مستقل از sessionهای دسته‌ای تا تداخل نکند؛ صف مشترک با kind tags؛ runner یکپارچه با embedded mode روی runnerهای موجود (بدون کپی رندر کارت‌ها).
+- Backfill: modules/review/backfill.ts — استگاه‌های completed از station_progress (روش جدید listForUser) → واژه‌های vocab-card/kana-card همان استگاه → enroll idempotent؛ رویداد learning_event با source=backfill؛ از /api/review/backfill + hub/vocab page (best-effort) اجرا می‌شود.
+- Legacy FSRS cards در Review All به‌عنوان kind:'legacy' وارد صف مشترک می‌شوند (دستهٔ فعال واقعی) — بدون ساخت کارت جعلی.
+- Deploy: CI روی main image را در GHCR می‌سازد (tag=SHA)؛ update-hanaso.sh حالت HANASO_PREBUILT_IMAGE=1 می‌گیرد (pull به‌جای build روی VPS) با همان backup/health-gates/rollback. پیش‌فرض رفتار قدیمی دست‌نخورده.
 
 ## Done
-- [x] exploration
-- [x] branch created
+- [x] کشف کامل + شواهد DB/code
+- [x] REVIEW-ROOT-CAUSES.md
+- [x] checkpoint docs (این فایل + CHECKPOINT_LOG + OWNER_CHECKLIST)
 
 ## Next
-- [ ] BUGFIX A-D first (they block good UX for the new system too)
-- [ ] vocab-srs store + schema + migration
-- [ ] API routes /api/review/vocab/*
-- [ ] /review hub + /review/vocab page + runner
-- [ ] tests + build + deploy
+- [ ] stats.ts + store extensions (countReviewsSince/listForUser)
+- [ ] reconcileSession (pure + 3 stores)
+- [ ] backfill module + endpoint
+- [ ] migration 0012 + all-store
+- [ ] all-queue + /review/all page + runner + embedded modes
+- [ ] hub rebuild + nav fix + home via stats
+- [ ] library vocab feed + tabs
+- [ ] fa.ts keys
+- [ ] tests (unit + integration) + build green
+- [ ] PR → CI → deploy (prebuilt image) → live verification
