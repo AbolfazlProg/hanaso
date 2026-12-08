@@ -95,7 +95,8 @@ export default async function KanaReviewPage() {
     dueCount = count;
     sessionRevealed = session.revealed;
   } catch (err) {
-    console.error("[hanaso/kana-review] page load failed", err); loadFailed = true;
+    console.error('[hanaso/kana-review] page load failed', err);
+    loadFailed = true;
   }
 
   const profileRef: FsrsProfile | null = profile ?? null;
