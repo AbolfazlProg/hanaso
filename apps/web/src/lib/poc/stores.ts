@@ -33,7 +33,6 @@ import { createKanaSrsStore, InMemoryKanaSrsStore, type KanaSrsStore } from '@/m
 import { createVocabSrsStore, InMemoryVocabSrsStore, type VocabSrsStore } from '@/modules/vocab-srs/store';
 import {
   createReviewAllSessionStore,
-  InMemoryReviewAllSessionStore,
   type ReviewAllSessionStore,
 } from '@/modules/review/all-store';
 import { createFsrsProfileStore, type FsrsProfileStore } from '@/modules/kana-srs/profile-store';
