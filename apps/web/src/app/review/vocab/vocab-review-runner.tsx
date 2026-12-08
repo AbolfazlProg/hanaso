@@ -28,7 +28,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-import { Eraser, Play, SkipForward, Volume2, PenLine } from 'lucide-react';
+import { Eraser, Play, SkipForward, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
@@ -49,17 +49,6 @@ const FACET_LABEL: Record<VocabSrsFacet, string> = {
   contextual: 'جمله — جای خالی',
   writing: 'نوشتن — حرف‌به‌حرف',
 };
-
-function intervalLabelFa(ms: number): string {
-  if (ms < 50_000) return 'کمتر از ۱ دقیقه';
-  const minutes = Math.round(ms / 60_000);
-  if (minutes < 60) return `${faNum(minutes)} دقیقه بعد`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${faNum(hours)} ساعت بعد`;
-  const days = Math.round(hours / 24);
-  if (days < 31) return `${faNum(days)} روز بعد`;
-  return `${faNum(Math.round(days / 30))} ماه بعد`;
-}
 
 /* ---------------------------------------------------- the audio hook (kana) */
 

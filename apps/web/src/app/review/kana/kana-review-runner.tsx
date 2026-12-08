@@ -326,7 +326,6 @@ export function KanaReviewRunner({
   }, []);
 
   const card = deck[index];
-  const remaining = Math.max(deck.length - index, 0);
   const recorder = useRecorder();
   const DimensionIcon = card ? DIMENSION_ICON[card.dimension] : Eye;
 

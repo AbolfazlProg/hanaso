@@ -62,7 +62,7 @@ export function AllReviewRunner({
   const entry = entries[index];
   const remaining = Math.max(entries.length - index, 0);
 
-  const advance = useCallback(async (_outcome: 'rated' | 'skipped') => {
+  const advance = useCallback(async () => {
     // 1) the server pointer follows (best-effort — reconcile repairs drift)
     try {
       await fetch('/api/review/all', {
@@ -158,7 +158,7 @@ export function AllReviewRunner({
           dueCount={totalDue}
           loadFailed={false}
           embedded
-          onAdvance={(outcome) => void advance(outcome)}
+          onAdvance={() => void advance()}
         />
       ) : null}
       {entry.kind === 'vocab' && entry.vocabCard ? (
@@ -168,7 +168,7 @@ export function AllReviewRunner({
           dueCount={totalDue}
           loadFailed={false}
           embedded
-          onAdvance={(outcome) => void advance(outcome)}
+          onAdvance={() => void advance()}
         />
       ) : null}
       {entry.kind === 'legacy' && entry.legacyCard ? (
@@ -178,7 +178,7 @@ export function AllReviewRunner({
           dueCount={totalDue}
           loadFailed={false}
           embedded
-          onAdvance={(outcome) => void advance(outcome)}
+          onAdvance={() => void advance()}
         />
       ) : null}
       {/* an unresolvable entry is an honest skip-only card (never a fake card):

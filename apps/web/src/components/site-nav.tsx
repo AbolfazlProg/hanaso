@@ -24,9 +24,7 @@
 import Link from 'next/link';
 import { Home, LogIn, Map, Repeat2, Settings, UserRound } from 'lucide-react';
 import { fa } from '@/messages/fa';
-import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveAccount } from '@/lib/auth/server';
-import { getKanaSrsStore } from '@/lib/poc/stores';
 
 export type NavDestination = 'home' | 'learn' | 'review' | 'account' | 'settings';
 

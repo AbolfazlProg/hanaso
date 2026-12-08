@@ -1,7 +1,7 @@
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
-import { getFsrsProfileStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { getVocabSrsStore } from '@/lib/poc/stores';
 import { resolveReviewStats } from '@/modules/review/stats';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { resolveVocabSrsCard, type VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
