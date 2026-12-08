@@ -1,22 +1,23 @@
 'use client';
 /**
- * VocabLibraryList — ROOT-FIX mission §۳ج (2026-12-08): the vocabulary
- * repository surface (the kana list's honest pattern carried to words).
+ * VocabLibraryList — ROOT-FIX mission §۳ج (2026-12-08); REVIEW-UNIFY
+ * 2026-12-08: the vocabulary repository surface.
  *
  *  - search (wordId / chapter) + state/facet/due/weak/chapter filters;
  *  - item detail: per-facet state (a readable state, never a fake mastery %),
  *    next focus, next due, the word's review history;
- *  - Front/Back PREVIEW per facet from the SERVER-resolved templates —
- *    read-only by construction: no rating, no session, no FSRS write.
+ *  - THE PREVIEW IS THE REAL RUNNER (owner mission §۷ — «باید همان کامپوننت
+ *    واقعی کارت Review را با حالت Preview اجرا کند»): the kana list's
+ *    data-live-preview pattern — the SAME VocabReviewRunner the session
+ *    renders, in preview mode (every write inert). The #237 text-box
+ *    look-alike is gone.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
-import { JaBlock } from '@/components/patterns/ja-block';
+import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
 import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
-
-/* ------------------------------------------------------------------ types */
 
 interface VocabFacetRow {
   facet: string;
@@ -55,8 +56,9 @@ const FACET_LABEL: Record<string, string> = {
   'active-recall': 'یادآوری فعال',
   contextual: 'جمله',
   writing: 'نوشتن',
+  speaking: 'گفتاری',
 };
-const FACET_ORDER = ['recognition', 'listening', 'active-recall', 'contextual', 'writing'];
+const FACET_ORDER = ['recognition', 'listening', 'active-recall', 'contextual', 'writing', 'speaking'];
 const RATING_LABEL: Record<string, string> = { again: 'دوباره', hard: 'سخت', good: 'خوب', easy: 'آسان' };
 
 const dueLabelFa = (iso: string) => {
@@ -81,6 +83,7 @@ export function VocabLibraryList({
   const [chapterF, setChapterF] = useState('');
   const [open, setOpen] = useState<VocabLibraryItem | null>(null);
   const [history, setHistory] = useState<HistoryRow[] | null>(null);
+  const [previewFacet, setPreviewFacet] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const firstRender = useRef(true);
 
@@ -309,57 +312,42 @@ export function VocabLibraryList({
               )}
             </div>
 
-            {/* the front/back previews (server-resolved templates — pure) */}
+            {/* the live preview — the REAL runner in preview mode (mission
+                §۷): the same card, the same flip, the same rating surface;
+                every write inert. Tabs pick the facet (kana list pattern). */}
             <p className="mb-2 text-caption font-black text-indigo-deep">{fa.library.previewTitle}</p>
-            <div className="flex flex-col gap-3">
+            <div className="mb-2 flex flex-wrap gap-1.5">
               {open.facets
                 .filter((f) => f.introduced)
                 .slice()
                 .sort((a, b) => FACET_ORDER.indexOf(a.facet) - FACET_ORDER.indexOf(b.facet))
-                .map((f) => {
-                  const card = previews[`${open.wordId}\u0000${f.facet}`];
-                  if (!card) return null;
-                  return (
-                    <div
-                      key={f.facet}
-                      className="rounded-xl border-2 border-ink-faint/30 bg-card p-3"
-                      data-vocab-preview={f.facet}
-                    >
-                      <p className="mb-1 text-caption font-bold text-indigo-deep">{FACET_LABEL[f.facet] ?? f.facet}</p>
-                      <p className="text-caption text-ink-faint">{card.taskFa || fa.library.previewFront}</p>
-                      <div className="mt-2 rounded-lg bg-paper p-2 text-center">
-                        {f.facet === 'recognition' ? (
-                          <JaBlock className="text-h2 font-black">{card.term}</JaBlock>
-                        ) : null}
-                        {f.facet === 'listening' ? (
-                          <p className="text-small text-ink-soft">{fa.library.previewAudio}</p>
-                        ) : null}
-                        {f.facet === 'active-recall' ? (
-                          <p className="text-lead font-bold text-ink">{card.meaningFa}</p>
-                        ) : null}
-                        {f.facet === 'contextual' && card.cloze ? (
-                          <JaBlock className="text-lead font-bold">{card.cloze.blanked}</JaBlock>
-                        ) : null}
-                        {f.facet === 'writing' ? (
-                          <p className="text-small text-ink-soft" dir="ltr">
-                            {(card.writingUnits ?? []).map((u) => u.char).join(' · ')}
-                          </p>
-                        ) : null}
-                      </div>
-                      <div
-                        className="mt-2 rounded-lg border border-success/30 bg-paper p-2 text-center"
-                        data-preview-back
-                      >
-                        <JaBlock className="text-lead font-black text-indigo">{card.term}</JaBlock>
-                        <p className="text-small font-bold text-ink">{card.meaningFa}</p>
-                        <p className="text-caption text-ink-soft" dir="ltr" lang="ja">
-                          {card.readingKana}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
+                .map((f) => (
+                  <button
+                    key={f.facet}
+                    type="button"
+                    onClick={() => setPreviewFacet(f.facet)}
+                    data-library-preview-tab={f.facet}
+                    className={`rounded-full border px-3 py-1 text-caption font-bold transition-colors ${
+                      previewFacet === f.facet
+                        ? 'border-indigo bg-indigo-wash text-indigo-deep'
+                        : 'border-ink-faint/40 bg-card text-ink-soft hover:border-indigo'
+                    }`}
+                  >
+                    {FACET_LABEL[f.facet] ?? f.facet}
+                  </button>
+                ))}
             </div>
+            {previewFacet && previews[`${open.wordId}\u0000${previewFacet}`] !== undefined ? (
+              <div data-live-preview className="rounded-2xl bg-surface-warm/60 p-2 sm:p-3">
+                <VocabReviewRunner
+                  key={`${open.wordId}-${previewFacet}`}
+                  cards={[previews[`${open.wordId}\u0000${previewFacet}`]!]}
+                  dueCount={0}
+                  loadFailed={false}
+                  preview
+                />
+              </div>
+            ) : null}
           </div>
         </div>
       ) : null}

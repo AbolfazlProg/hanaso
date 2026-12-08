@@ -256,6 +256,10 @@ export const fa = {
     kanjiUntaught: 'هنوز درس نداده‌ای',
     clozeTranslation: 'ترجمهٔ جمله',
     writingDataMissing: 'دادهٔ نوشتار این نویسه هنوز ساخته نشده — این حرف قابل تمرین نیست.',
+    /* REVIEW-UNIFY (2026-12-08) — the contextual rotation + the speaking facet */
+    situationalPrompt: 'این موقعیت را بخوان و واژهٔ مناسب را به یاد بیاور.',
+    situationalAnswer: 'جملهٔ آموزش‌داده‌شدهٔ همین موقعیت',
+    speakingToggleOff: 'جنبهٔ گفتاری غیرفعال است',
   },
   /* KANA-SRS (2026-12-05) — the per-dimension kana review runner (/review/kana). */
   kanaReview: {

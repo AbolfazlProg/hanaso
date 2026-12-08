@@ -488,7 +488,10 @@ export const vocabSrsCards = app.table(
     facets: jsonb('facets')
       .$type<
         Partial<
-          Record<'recognition' | 'listening' | 'active-recall' | 'contextual' | 'writing', import('ts-fsrs').Card>
+          Record<
+            'recognition' | 'listening' | 'active-recall' | 'contextual' | 'writing' | 'speaking',
+            import('ts-fsrs').Card
+          >
         >
       >()
       .notNull()
@@ -562,12 +565,14 @@ export const vocabSrsSessions = app.table(
 /* --------------------------------------- vocab_writing_prefs (VOCAB-SRS §2) */
 /** The writing-facet opt-in (mission §2: «کاربر بتواند این Facet را فعال یا
  *  غیرفعال کند» — skip/disable is never a grade, never a penalty). Absent
- *  row = enabled (the course default). */
+ *  row = enabled (the course default). REVIEW-UNIFY 0013: the SPEAKING facet
+ *  rides the same prefs row (additive column — no destructive change). */
 export const vocabWritingPrefs = app.table(
   'vocab_writing_prefs',
   {
     userId: text('user_id').primaryKey(),
     enabled: boolean('enabled').notNull().default(true),
+    speakingEnabled: boolean('speaking_enabled').notNull().default(true),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('vocab_writing_prefs_updated_idx').on(t.updatedAt)],

@@ -221,7 +221,109 @@ describe('the store contract (InMemory twin)', () => {
     expect(back!.position).toBe(0);
   });
 
-  it('VOCAB_SRS_FACETS is the mission five, in the §2 order', () => {
-    expect([...VOCAB_SRS_FACETS]).toEqual(['recognition', 'listening', 'active-recall', 'contextual', 'writing']);
+  it('VOCAB_SRS_FACETS is the mission six, in the §4 order (review-unify)', () => {
+    expect([...VOCAB_SRS_FACETS]).toEqual([
+      'recognition',
+      'listening',
+      'active-recall',
+      'contextual',
+      'writing',
+      'speaking',
+    ]);
+  });
+});
+
+describe('REVIEW-UNIFY (2026-12-08) — the six-facet contract', () => {
+  it('speaking introduction is GATED: no valid word audio → the facet never enters the cycle', () => {
+    const card = createVocabSrsCard('voc-test', null, NOW);
+    // drive the reading chain to Review state (two Goods per facet = Review)
+    let c = card;
+    for (const facet of ['recognition', 'listening', 'active-recall', 'contextual'] as const) {
+      c = applyVocabSrsReview(c, { wordId: c.wordId, facet, rating: 'good' }, NOW).card;
+      c = applyVocabSrsReview(c, { wordId: c.wordId, facet, rating: 'good' }, NOW).card;
+    }
+    // exhaust the earlier pending facets (ONE per call — the gradual budget)
+    let drained = c;
+    for (let i = 0; i < 4; i += 1) drained = introducePendingFacets(drained, NOW).card;
+    const denied = introducePendingFacets(drained, NOW, { speakingAllowed: false });
+    expect(denied.introduced).not.toContain('speaking');
+    const allowed = introducePendingFacets(denied.card, NOW, { speakingAllowed: true });
+    expect(allowed.introduced).toContain('speaking');
+  });
+
+  it('the contextual facet ROTATES: cloze ↔ situational alternates by round', async () => {
+    const { resolveVocabSrsCardWithContext } = await import('@/modules/vocab-srs/resolve');
+    const mkSchedule = (reps: number) =>
+      ({
+        state: 2,
+        stability: 3,
+        difficulty: 5,
+        due: NOW,
+        last_review: NOW,
+        reps,
+        lapses: 0,
+      }) as Parameters<typeof resolveVocabSrsCardWithContext>[0]['schedule'];
+    // reps=0 → cloze round; reps=1 → situational round (the honest alternation)
+    const cloze = resolveVocabSrsCardWithContext(
+      { wordId: 'voc-watashi', facet: 'contextual', dueAt: NOW.toISOString(), isFocus: false, schedule: mkSchedule(0) },
+      {},
+    ).card;
+    const situational = resolveVocabSrsCardWithContext(
+      { wordId: 'voc-watashi', facet: 'contextual', dueAt: NOW.toISOString(), isFocus: false, schedule: mkSchedule(1) },
+      {},
+    ).card;
+    expect(cloze.contextualMode).toBe('cloze');
+    expect(cloze.cloze?.blanked).toContain('＿＿＿');
+    expect(cloze.cloze?.blanked).not.toContain('わたし'); // the answer never rides the front
+    expect(situational.contextualMode).toBe('situational');
+    expect(situational.situational?.situationFa.trim().length ?? 0).toBeGreaterThan(0);
+    expect(situational.situational?.answerJa).toContain('わたし'); // the answer is ON THE BACK only
+  });
+
+  it('the card carries REAL FSRS intervals (the #237 zeros stub is gone)', async () => {
+    const { resolveVocabSrsCardWithContext } = await import('@/modules/vocab-srs/resolve');
+    const card = resolveVocabSrsCardWithContext(
+      {
+        wordId: 'voc-watashi',
+        facet: 'recognition',
+        dueAt: NOW.toISOString(),
+        isFocus: false,
+        schedule: { state: 2, stability: 3, difficulty: 5, due: NOW, last_review: NOW, reps: 2, lapses: 0 },
+      },
+      {},
+    ).card;
+    const iv = card.previewIntervalsMs!;
+    expect(iv.again).toBeGreaterThan(0);
+    expect(iv.hard).toBeGreaterThan(0);
+    expect(iv.good).toBeGreaterThan(0);
+    expect(iv.easy).toBeGreaterThan(iv.again); // the engine spreads the four grades
+    expect(new Set([iv.again, iv.hard, iv.good, iv.easy]).size).toBe(4);
+    expect(card.taskFa.length).toBeGreaterThan(0); // the front instruction is served
+  });
+
+  it('the speaking audio gate refuses unknown words and contentless ids', async () => {
+    const { vocabWordAudioAvailable } = await import('@/modules/vocab-srs/resolve');
+    expect(vocabWordAudioAvailable('voc-watashi')).toBe(true); // a pilot word WITH its own audio
+    expect(vocabWordAudioAvailable('voc-never-existed')).toBe(false);
+  });
+
+  it('speaking disabled parks the facet at queue build — like writing, never a grade', async () => {
+    const { InMemoryVocabSrsStore } = await import('@/modules/vocab-srs/store');
+    const store = new InMemoryVocabSrsStore();
+    await store.enroll('u9', ['voc-watashi'], 'stn-x', NOW);
+    // force-introduce speaking directly through the scheduler path
+    const cards = await store.listCards('u9');
+    const c = cards[0]!;
+    c.facets = {
+      recognition: { ...c.facets.recognition!, state: 2, due: new Date(NOW.getTime() - 1000) },
+      speaking: { ...c.facets.recognition!, state: 2, due: new Date(NOW.getTime() - 2000) },
+    };
+    await store.setSpeakingEnabled('u9', false, NOW);
+    const queue = await store.listDueQueue('u9', NOW, 50);
+    expect(queue.some((e) => e.facet === 'speaking')).toBe(false);
+    expect(queue.some((e) => e.facet === 'recognition')).toBe(true);
+    await store.setSpeakingEnabled('u9', true, NOW);
+    const queue2 = await store.listDueQueue('u9', NOW, 50);
+    expect(queue2.some((e) => e.facet === 'speaking')).toBe(true);
   });
 });

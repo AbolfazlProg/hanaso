@@ -14,6 +14,7 @@ import { getFsrsProfileStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import { fail } from '@/modules/shared';
 import { isVocabSrsFacet } from '@/modules/vocab-srs/scheduler';
+import { vocabWordAudioAvailable } from '@/modules/vocab-srs/resolve';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,7 +34,10 @@ const reviewInputSchema = z.object({
         wordId: z.string().min(1).max(64),
         facet: z
           .string()
-          .refine(isVocabSrsFacet, 'facet باید یکی از recognition/listening/active-recall/contextual/writing باشد.'),
+          .refine(
+            isVocabSrsFacet,
+            'facet باید یکی از recognition/listening/active-recall/contextual/writing/speaking باشد.',
+          ),
         rating: z.enum(['again', 'hard', 'good', 'easy']),
         clientReviewId: z.string().uuid(),
         writingAttempt: z.array(writingAttemptSchema).max(12).optional(),
@@ -69,7 +73,12 @@ export async function POST(req: Request): Promise<NextResponse> {
   try {
     const now = new Date();
     for (const item of parsed.data.reviews) {
-      const result = await store.submit(guard.userId, item, now, profile);
+      /* REVIEW-UNIFY §۴: the speaking facet's gradual introduction is gated
+       * on the word's OWN independent audio — the store never schedules a
+       * speaking facet without valid content. */
+      const result = await store.submit(guard.userId, item, now, profile, {
+        speakingAudioAvailable: vocabWordAudioAvailable(item.wordId),
+      });
       results.push(result);
       recordLearningEvent(
         'vocab_review_logged',

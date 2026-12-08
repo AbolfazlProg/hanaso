@@ -5,7 +5,8 @@ import { getFsrsProfileStore, getReviewAllSessionStore } from '@/lib/poc/stores'
 import { resolveReviewStats } from '@/modules/review/stats';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { resolveKanaSrsCard } from '@/modules/kana-srs/resolve';
-import { resolveVocabSrsCard } from '@/modules/vocab-srs/resolve';
+import { resolveVocabSrsCardWithContext } from '@/modules/vocab-srs/resolve';
+import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { resolveReviewCard } from '@/modules/fsrs/item-registry';
 import { AllReviewRunner, type AllRunnerEntry } from './all-review-runner';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
@@ -52,9 +53,12 @@ export default async function ReviewAllPage() {
 
     const store = getReviewAllSessionStore();
     const session = await store.ensureSession(learnerId, now);
-    const profile = await getFsrsProfileStore()
-      .get(learnerId)
-      .catch(() => null);
+    const [profile, learnerKanji] = await Promise.all([
+      getFsrsProfileStore()
+        .get(learnerId)
+        .catch(() => null),
+      loadVocabLearnerKanji(learnerId),
+    ]);
 
     const slice = session.queue.slice(session.position, session.position + 50);
     entries = slice.map((ref): AllRunnerEntry => {
@@ -73,12 +77,15 @@ export default async function ReviewAllPage() {
         return { kind: 'kana', refKey, kanaCard: resolved ?? undefined };
       }
       if (ref.kind === 'vocab') {
-        const resolved = resolveVocabSrsCard({
-          wordId: ref.id,
-          facet: (ref.slot ?? 'recognition') as Parameters<typeof resolveVocabSrsCard>[0]['facet'],
-          dueAt: now.toISOString(),
-          isFocus: false,
-        });
+        const resolved = resolveVocabSrsCardWithContext(
+          {
+            wordId: ref.id,
+            facet: (ref.slot ?? 'recognition') as Parameters<typeof resolveVocabSrsCardWithContext>[0]['facet'],
+            dueAt: now.toISOString(),
+            isFocus: false,
+          },
+          { profile, learnerKanji, now },
+        );
         return { kind: 'vocab', refKey, vocabCard: resolved.card };
       }
       const legacyResolved = resolveReviewCard(ref.id, (ref.slot ?? 'w') as Parameters<typeof resolveReviewCard>[1]);
