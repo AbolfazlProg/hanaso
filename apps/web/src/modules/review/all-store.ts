@@ -34,7 +34,12 @@ export interface ReviewAllSessionStore {
   clearSession(userId: string): Promise<void>;
 }
 
-function rowToSession(r: { userId: string; queue: ReviewAllQueueRef[]; position: number; revealed: boolean }): ReviewAllSession {
+function rowToSession(r: {
+  userId: string;
+  queue: ReviewAllQueueRef[];
+  position: number;
+  revealed: boolean;
+}): ReviewAllSession {
   return { userId: r.userId, queue: r.queue, position: r.position, revealed: r.revealed };
 }
 
@@ -124,7 +129,10 @@ export class PgReviewAllSessionStore implements ReviewAllSessionStore {
         const [inserted] = await tx.db
           .insert(reviewAllSessions)
           .values({ userId, queue: fresh.map(toRef), position: 0, revealed: false, createdAt: now, updatedAt: now })
-          .onConflictDoUpdate({ target: reviewAllSessions.userId, set: { queue: fresh.map(toRef), position: 0, revealed: false, updatedAt: now } })
+          .onConflictDoUpdate({
+            target: reviewAllSessions.userId,
+            set: { queue: fresh.map(toRef), position: 0, revealed: false, updatedAt: now },
+          })
           .returning();
         return rowToSession(inserted!);
       }

@@ -162,21 +162,29 @@ export const fa = {
     /* ROOT-FIX (owner mission 2026-12-08) — the REAL hub: Review All first,
      * five honest categories, the library door, the FSRS explainer. */
     reviewAllTitle: 'مرور همه',
-    reviewAllLead: 'یک چرخهٔ هوشمند روی همهٔ دسته‌های فعال — مرورِ اصلی و پیش‌فرض هاناسو. ترتیب کارت‌ها را زمان‌بند FSRS از بین کانا، واژگان و کارت‌های درس‌های قبلی تعیین می‌کند.',
+    reviewAllLead:
+      'یک چرخهٔ هوشمند روی همهٔ دسته‌های فعال — مرورِ اصلی و پیش‌فرض هاناسو. ترتیب کارت‌ها را زمان‌بند FSRS از بین کانا، واژگان و کارت‌های درس‌های قبلی تعیین می‌کند.',
     reviewAllCta: 'شروع مرور همه',
     reviewAllEmpty: 'همهٔ کارت‌های امروز مرور شده‌اند — دوباره برگرد!',
-    vocabCoverage: (done: number, total: number) => `${new Intl.NumberFormat('fa-IR').format(done)} واژه از ${new Intl.NumberFormat('fa-IR').format(total)} واژهٔ فصل‌های تمام‌شده‌ات در مرور است — باقی وقتی بخش واژگانشان را کامل کنی اضافه می‌شود.`,
+    vocabCoverage: (done: number, total: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(done)} واژه از ${new Intl.NumberFormat('fa-IR').format(total)} واژهٔ فصل‌های تمام‌شده‌ات در مرور است — باقی وقتی بخش واژگانشان را کامل کنی اضافه می‌شود.`,
     categoryComingSoon: 'به‌زودی',
-    categoryComingSoonLead: 'موتور مرور این دسته هنوز فعال نشده — وقتی آماده شود همین‌جا با شمارندهٔ واقعی ظاهر می‌شود؛ نه کارت جعلی، نه عدد ساختگی.',
+    categoryComingSoonLead:
+      'موتور مرور این دسته هنوز فعال نشده — وقتی آماده شود همین‌جا با شمارندهٔ واقعی ظاهر می‌شود؛ نه کارت جعلی، نه عدد ساختگی.',
     libraryCta: 'مخزن کارت‌ها',
     libraryLead: 'همه‌چیزِ یادگرفته‌شده — جست‌وجو، فیلتر، جزئیات و پیش‌نمایش پشت‌ورو (بدون تغییر برنامهٔ مرور).',
     explainTitle: 'مرور چگونه زمان‌بندی می‌شود؟',
     explainLead: 'خلاصهٔ منطق واقعی FSRS-6 — همان موتوری که صف تو را می‌چیند؛ نه جدول ساختگی:',
-    explainDue: '• کارت‌های موعددار: هر کارت یک «موعد» دقیق دارد؛ هرچه عقب‌افتاده‌تر، جلوتر در صف. کارت‌های «دوباره» و «سخت»ِ قبلی زودتر سرِ قرار می‌آیند.',
-    explainNew: '• کارت‌های جدید: واژه و نویسه فقط بعد از آموزشِ واقعی وارد مرور می‌شوند و facetها پله‌پله اضافه می‌شوند — اول تشخیص، بعد شنیداری، یادآوری، جمله و در پایان نوشتن.',
-    explainMinutes: '• چرا همان کارت چند دقیقه بعد دوباره آمد؟ چون در مرحلهٔ یادگیری چنددقیقه‌ای است؛ پاسخ «دوباره» یا «سخت» موعد را به همین لحظه‌های نزدیک برمی‌گرداند تا مغز تمرین بازیابی را همین امروز ببیند.',
-    explainRatings: '• چهار ارزیابی: «دوباره» فاصله را تا چند دقیقه عقب می‌کشد، «سخت» کمی بلندتر، «خوب» طبق منحنی فراموشی FSRS جلو می‌رود و «آسان» بیشترین پرش را می‌دهد. پیش‌نمایش فواصل زیر دکمه‌ها از پارامترهای خود تو محاسبه می‌شود.',
-    explainUnits: 'شمارنده‌ها سه چیز متفاوت‌اند: «نوبت مرور» یک facet سرِ قرار است، «کارت» یک واژه/نویسه با چند facet، و «مرور امروز» تعداد پاسخ‌هایی که امروز ثبت کرده‌ای.',
+    explainDue:
+      '• کارت‌های موعددار: هر کارت یک «موعد» دقیق دارد؛ هرچه عقب‌افتاده‌تر، جلوتر در صف. کارت‌های «دوباره» و «سخت»ِ قبلی زودتر سرِ قرار می‌آیند.',
+    explainNew:
+      '• کارت‌های جدید: واژه و نویسه فقط بعد از آموزشِ واقعی وارد مرور می‌شوند و facetها پله‌پله اضافه می‌شوند — اول تشخیص، بعد شنیداری، یادآوری، جمله و در پایان نوشتن.',
+    explainMinutes:
+      '• چرا همان کارت چند دقیقه بعد دوباره آمد؟ چون در مرحلهٔ یادگیری چنددقیقه‌ای است؛ پاسخ «دوباره» یا «سخت» موعد را به همین لحظه‌های نزدیک برمی‌گرداند تا مغز تمرین بازیابی را همین امروز ببیند.',
+    explainRatings:
+      '• چهار ارزیابی: «دوباره» فاصله را تا چند دقیقه عقب می‌کشد، «سخت» کمی بلندتر، «خوب» طبق منحنی فراموشی FSRS جلو می‌رود و «آسان» بیشترین پرش را می‌دهد. پیش‌نمایش فواصل زیر دکمه‌ها از پارامترهای خود تو محاسبه می‌شود.',
+    explainUnits:
+      'شمارنده‌ها سه چیز متفاوت‌اند: «نوبت مرور» یک facet سرِ قرار است، «کارت» یک واژه/نویسه با چند facet، و «مرور امروز» تعداد پاسخ‌هایی که امروز ثبت کرده‌ای.',
   },
   /* VOCAB-SRS (2026-12-07 — owner mission «پیاده‌سازی Review واژگان») — the
    * per-facet vocabulary review runner (/review/vocab). */
@@ -201,7 +209,8 @@ export const fa = {
     kindKana: 'کانا',
     kindVocab: 'واژگان',
     kindLegacy: 'کارت درس',
-    counter: (index: number, total: number) => `کارت ${new Intl.NumberFormat('fa-IR').format(index + 1)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
+    counter: (index: number, total: number) =>
+      `کارت ${new Intl.NumberFormat('fa-IR').format(index + 1)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
     remainingChip: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} نوبت در صف امروز`,
     skip: 'رد کردن',
     skipHint: 'رد کردن هیچ پاسخی ثبت نمی‌کند و وضعیت یادگیری را تغییر نمی‌دهد.',
@@ -214,7 +223,8 @@ export const fa = {
     writingToggleOn: 'جنبهٔ نوشتن فعال است',
     writingToggleOff: 'جنبهٔ نوشتن غیرفعال است',
     writingToggleHint: 'غیرفعال‌کردن نوشتن هیچ جریمه‌ای ندارد و تاریخچه‌ات می‌ماند.',
-    writingProgress: (n: number, total: number) => `حرف ${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
+    writingProgress: (n: number, total: number) =>
+      `حرف ${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
     writingClear: 'پاک‌کردن و تلاش دوباره',
     writingNext: 'حرف بعدی',
     writingFinish: 'پایان واژه',
@@ -223,7 +233,8 @@ export const fa = {
     writingCharMiss: 'با تلاش/خطا',
     writingDoneTitle: 'مرور واژگان امروز تمام شد',
     writingDoneBody: 'زمان‌بندی هر جنبه به‌روز شد — ضعف‌ها با فاصله برمی‌گردند.',
-    doneSkippedNote: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت بی‌پاسخ رد شد و در مرورِ امروز می‌ماند.`,
+    doneSkippedNote: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} کارت بی‌پاسخ رد شد و در مرورِ امروز می‌ماند.`,
     backHome: 'بازگشت به خانه',
     backToReview: 'بازگشت به مرور',
     loadFailed: 'خواندن صف مرور واژگان ناموفق بود — بعداً تلاش کنید.',
@@ -843,7 +854,8 @@ export const fa = {
     dueToday: 'سرِ قرارِ امروز',
     vocabCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} واژه`,
     vocabEmpty: 'هنوز واژه‌ای در مخزن نداری — با تکمیل بخش واژگان درس‌ها، خودکار اضافه می‌شوند.',
-    facetCount: (done: number, total: number) => `${new Intl.NumberFormat('fa-IR').format(done)} از ${new Intl.NumberFormat('fa-IR').format(total)} جنبه فعال`,
+    facetCount: (done: number, total: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(done)} از ${new Intl.NumberFormat('fa-IR').format(total)} جنبه فعال`,
     nextFocus: (label: string) => `تمرکز بعدی: ${label}`,
     nextDue: (when: string) => `موعد بعدی: ${when}`,
     dueBadge: 'سرِ قرار',

@@ -52,14 +52,21 @@ export default async function ReviewAllPage() {
 
     const store = getReviewAllSessionStore();
     const session = await store.ensureSession(learnerId, now);
-    const profile = await getFsrsProfileStore().get(learnerId).catch(() => null);
+    const profile = await getFsrsProfileStore()
+      .get(learnerId)
+      .catch(() => null);
 
     const slice = session.queue.slice(session.position, session.position + 50);
     entries = slice.map((ref): AllRunnerEntry => {
       const refKey = `${ref.kind}\u0000${ref.id}\u0000${ref.slot ?? ''}`;
       if (ref.kind === 'kana') {
         const resolved = resolveKanaSrsCard(
-          { kanaId: ref.id, dimension: (ref.slot ?? 'recognition') as Parameters<typeof resolveKanaSrsCard>[0]['dimension'], dueAt: now.toISOString(), isFocus: false },
+          {
+            kanaId: ref.id,
+            dimension: (ref.slot ?? 'recognition') as Parameters<typeof resolveKanaSrsCard>[0]['dimension'],
+            dueAt: now.toISOString(),
+            isFocus: false,
+          },
           now,
           profile,
         );

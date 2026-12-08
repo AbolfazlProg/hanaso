@@ -78,10 +78,23 @@ export interface VocabSrsSession {
 export interface VocabSrsStore {
   listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]>;
   countDue(userId: string, now: Date): Promise<number>;
-  enroll(userId: string, wordIds: string[], station: string | null, now: Date): Promise<{ enrolled: string[]; already: string[] }>;
-  submit(userId: string, input: VocabSrsSubmitInput, now: Date, profile?: FsrsProfile | null): Promise<VocabSrsSubmitResult>;
+  enroll(
+    userId: string,
+    wordIds: string[],
+    station: string | null,
+    now: Date,
+  ): Promise<{ enrolled: string[]; already: string[] }>;
+  submit(
+    userId: string,
+    input: VocabSrsSubmitInput,
+    now: Date,
+    profile?: FsrsProfile | null,
+  ): Promise<VocabSrsSubmitResult>;
   listCards(userId: string): Promise<VocabSrsCard[]>;
-  listCardHistory(userId: string, wordId: string): Promise<Array<{ facet: string; rating: string; reviewedAt: Date; dueAfter: Date }>>;
+  listCardHistory(
+    userId: string,
+    wordId: string,
+  ): Promise<Array<{ facet: string; rating: string; reviewedAt: Date; dueAfter: Date }>>;
   /* the pinned session (V6 §7 / V7 / V8 — the kana contract verbatim) */
   getSession(userId: string): Promise<VocabSrsSession | null>;
   ensureSession(userId: string, buildQueue: () => Promise<VocabSrsQueueEntry[]>, now: Date): Promise<VocabSrsSession>;
@@ -211,9 +224,19 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     }
     const row = this.cards.get(this.key(userId, input.wordId));
     if (!row || !row.facets[input.facet]) {
-      return { wordId: input.wordId, facet: input.facet, clientReviewId: input.clientReviewId, outcome: 'unknown_word' };
+      return {
+        wordId: input.wordId,
+        facet: input.facet,
+        clientReviewId: input.clientReviewId,
+        outcome: 'unknown_word',
+      };
     }
-    const outcome = applyVocabSrsReview(row, { wordId: input.wordId, facet: input.facet, rating: input.rating }, now, profile);
+    const outcome = applyVocabSrsReview(
+      row,
+      { wordId: input.wordId, facet: input.facet, rating: input.rating },
+      now,
+      profile,
+    );
     const introduced = introducePendingFacets(outcome.card, now);
     const finalCard = introduced.card;
     const finalSchedule = finalCard.facets[input.facet]!;
@@ -282,7 +305,10 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     return session;
   }
 
-  async extendSession(userId: string, slice: Array<{ wordId: string; facet: string }>): Promise<VocabSrsSession | null> {
+  async extendSession(
+    userId: string,
+    slice: Array<{ wordId: string; facet: string }>,
+  ): Promise<VocabSrsSession | null> {
     const session = this.sessions.get(userId);
     if (!session || slice.length === 0) return session ?? null;
     const ahead = new Set(session.queue.slice(session.position + 1).map((e) => `${e.wordId}\u0000${e.facet}`));
@@ -337,7 +363,11 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     const fresh = await buildQueue();
     const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
     const result = reconcileQueue(
-      { queue: existing.queue.map((e) => `${e.wordId}\u0000${e.facet}`), position: existing.position, revealed: existing.revealed },
+      {
+        queue: existing.queue.map((e) => `${e.wordId}\u0000${e.facet}`),
+        position: existing.position,
+        revealed: existing.revealed,
+      },
       fresh.map((e) => ({ key: `${e.wordId}\u0000${e.facet}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
     );
     assertReconcileInvariants(result);
@@ -388,7 +418,8 @@ function rowToCard(r: {
   const out: VocabSrsCard['facets'] = {};
   for (const facet of VOCAB_SRS_FACETS) {
     const c = r.facets[facet];
-    if (c) out[facet] = { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined };
+    if (c)
+      out[facet] = { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined };
   }
   return {
     wordId: r.wordId,
@@ -734,7 +765,11 @@ export class PgVocabSrsStore implements VocabSrsStore {
       const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
       const pinnedQueue = row.queue as Array<{ wordId: string; facet: string }>;
       const result = reconcileQueue(
-        { queue: pinnedQueue.map((e) => `${e.wordId}\u0000${e.facet}`), position: row.position, revealed: row.revealed },
+        {
+          queue: pinnedQueue.map((e) => `${e.wordId}\u0000${e.facet}`),
+          position: row.position,
+          revealed: row.revealed,
+        },
         fresh.map((e) => ({ key: `${e.wordId}\u0000${e.facet}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
       );
       assertReconcileInvariants(result);
@@ -774,5 +809,3 @@ export class PgVocabSrsStore implements VocabSrsStore {
 export function createVocabSrsStore(): VocabSrsStore {
   return usingDbTransactions() ? new PgVocabSrsStore() : new InMemoryVocabSrsStore();
 }
-
-

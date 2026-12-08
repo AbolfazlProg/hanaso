@@ -62,24 +62,21 @@ export function AllReviewRunner({
   const entry = entries[index];
   const remaining = Math.max(entries.length - index, 0);
 
-  const advance = useCallback(
-    async (_outcome: 'rated' | 'skipped') => {
-      // 1) the server pointer follows (best-effort — reconcile repairs drift)
-      try {
-        await fetch('/api/review/all', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ action: 'advance' }),
-        });
-        setAdvanceErr(false);
-      } catch {
-        setAdvanceErr(true);
-      }
-      // 2) the local step (the counter reads the merged queue)
-      setIndex((i) => i + 1);
-    },
-    [],
-  );
+  const advance = useCallback(async (_outcome: 'rated' | 'skipped') => {
+    // 1) the server pointer follows (best-effort — reconcile repairs drift)
+    try {
+      await fetch('/api/review/all', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'advance' }),
+      });
+      setAdvanceErr(false);
+    } catch {
+      setAdvanceErr(true);
+    }
+    // 2) the local step (the counter reads the merged queue)
+    setIndex((i) => i + 1);
+  }, []);
 
   const done = entries.length === 0 || index >= entries.length;
 

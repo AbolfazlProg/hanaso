@@ -60,7 +60,9 @@ export async function GET(req: Request): Promise<NextResponse> {
 
     const q = parsed.data.q?.trim().toLowerCase() ?? '';
     const facetFilter = parsed.data.facet;
-    const stateFilter = parsed.data.state ? ({ learning: 1, review: 2, relearning: 3, new: 0 } as const)[parsed.data.state] : null;
+    const stateFilter = parsed.data.state
+      ? ({ learning: 1, review: 2, relearning: 3, new: 0 } as const)[parsed.data.state]
+      : null;
 
     const items = [];
     for (const card of cards) {

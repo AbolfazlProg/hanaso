@@ -468,7 +468,6 @@ export const fsrsProfiles = app.table(
   (t) => [index('fsrs_profiles_updated_idx').on(t.updatedAt)],
 );
 
-
 /* ---------------------------------------------- vocab_srs_cards (VOCAB-SRS 2026-12-07) */
 /**
  * The vocabulary review system (owner mission 2026-12-07 «پیاده‌سازی Review
@@ -487,7 +486,11 @@ export const vocabSrsCards = app.table(
     enrolledStation: text('enrolled_station'),
     /** Per-facet ts-fsrs Card — absent facets are NOT yet introduced. */
     facets: jsonb('facets')
-      .$type<Partial<Record<'recognition' | 'listening' | 'active-recall' | 'contextual' | 'writing', import('ts-fsrs').Card>>>()
+      .$type<
+        Partial<
+          Record<'recognition' | 'listening' | 'active-recall' | 'contextual' | 'writing', import('ts-fsrs').Card>
+        >
+      >()
       .notNull()
       .default(sql`'{}'::jsonb`),
     /** Introduction instant per facet (ISO strings — gradual entry). */

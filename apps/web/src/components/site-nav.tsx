@@ -126,11 +126,7 @@ export function SiteNav({
           ))}
           {/* M1 · AUTH-ACCOUNTS: the account door — logged-in users manage
               their security methods, anonymous visitors reach the login hub. */}
-          <AuthNavLink
-            accountHref={accountHref}
-            accountLabel={accountLabel}
-            active={active === 'account'}
-          />
+          <AuthNavLink accountHref={accountHref} accountLabel={accountLabel} active={active === 'account'} />
           <Link
             href="/settings"
             hrefLang="fa"
@@ -142,7 +138,7 @@ export function SiteNav({
               // V8 (report #3): the settings gear underlines ONLY on the
               // settings surface (active === null) — «تو تنظیمات … اون خطش
               // نشون نمیده» was a missing-state bug, fixed with a visible one.
-active === 'settings'
+              active === 'settings'
                 ? 'bg-indigo-wash text-indigo underline decoration-2 underline-offset-8'
                 : 'text-ink-soft hover:bg-surface-warm hover:text-ink',
             ].join(' ')}

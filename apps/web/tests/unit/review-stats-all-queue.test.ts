@@ -17,11 +17,7 @@
  */
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import {
-  bucketizeFacetCards,
-  resolveReviewStats,
-  reviewDayStart,
-} from '@/modules/review/stats';
+import { bucketizeFacetCards, resolveReviewStats, reviewDayStart } from '@/modules/review/stats';
 import { buildReviewAllQueue, reviewAllRefKey } from '@/modules/review/all-queue';
 import { InMemoryReviewAllSessionStore } from '@/modules/review/all-store';
 import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
@@ -42,7 +38,7 @@ describe('reviewDayStart — the ONE day boundary (04:00 Asia/Tehran)', () => {
     expect(start.toISOString()).toBe('2026-12-07T23:30:00.000Z'); // 04:00 Tehran
   });
 
-  it('a 02:00 Tehran instant belongs to the PREVIOUS local day\'s review day', () => {
+  it("a 02:00 Tehran instant belongs to the PREVIOUS local day's review day", () => {
     const now = new Date('2026-12-08T22:30:00.000Z'); // 02:00 Tehran on Dec 9
     const start = reviewDayStart(now);
     // 02:00 Tehran Dec 9 is BEFORE 04:00 Dec 9 → the review day began at
@@ -55,7 +51,12 @@ describe('bucketizeFacetCards — the pure counter (facets ≠ cards ≠ reviews
   const dayStart = reviewDayStart(NOW);
   it('counts due/overdue/new/learning per facet slot, and never merges units', () => {
     const cards = [
-      { facets: { recognition: { due: NOW, state: 2 }, writing: { due: new Date(NOW.getTime() - 2 * 86_400_000), state: 1 } } },
+      {
+        facets: {
+          recognition: { due: NOW, state: 2 },
+          writing: { due: new Date(NOW.getTime() - 2 * 86_400_000), state: 1 },
+        },
+      },
       { facets: { recognition: { due: new Date(NOW.getTime() + 3600_000), state: 0 } } },
     ];
     const b = bucketizeFacetCards(cards, NOW, dayStart);
@@ -97,7 +98,11 @@ describe('resolveReviewStats — the ONE source of truth', () => {
   it('todayReviewed counts submitted revlogs since the day boundary', async () => {
     const vocab = getVocabSrsStore();
     await vocab.enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', NOW);
-    await vocab.submit(USER, { wordId: 'voc-watashi', facet: 'recognition', rating: 'good', clientReviewId: 'r1' }, NOW);
+    await vocab.submit(
+      USER,
+      { wordId: 'voc-watashi', facet: 'recognition', rating: 'good', clientReviewId: 'r1' },
+      NOW,
+    );
     const stats = await resolveReviewStats(USER, NOW);
     expect(stats.vocab.todayReviewed).toBe(1);
     expect(stats.totalTodayReviewed).toBe(1);

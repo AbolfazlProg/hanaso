@@ -93,13 +93,7 @@ interface UnitResult {
   durationMs: number;
 }
 
-function VocabWritingPad({
-  units,
-  onDone,
-}: {
-  units: string[];
-  onDone: (results: UnitResult[]) => void;
-}) {
+function VocabWritingPad({ units, onDone }: { units: string[]; onDone: (results: UnitResult[]) => void }) {
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<UnitResult[]>([]);
   const [unitStart, setUnitStart] = useState(() => Date.now());
@@ -151,15 +145,23 @@ function VocabWritingPad({
 
   return (
     <div className="flex w-full flex-col items-center gap-1.5" data-no-flip>
-      <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.writingProgress(index + 1, units.length)}</p>
+      <p className="text-caption font-bold text-indigo-deep">
+        {fa.vocabReview.writingProgress(index + 1, units.length)}
+      </p>
       {/* the square shows ONLY the current unit — a big readable target */}
       <div className="flex items-center gap-3">
-        <div className="flex size-14 items-center justify-center rounded-xl border-2 border-indigo/40 bg-indigo-wash text-h2 font-black text-indigo-deep" aria-hidden>
+        <div
+          className="flex size-14 items-center justify-center rounded-xl border-2 border-indigo/40 bg-indigo-wash text-h2 font-black text-indigo-deep"
+          aria-hidden
+        >
           {unit}
         </div>
         <div className="flex flex-col gap-0.5 text-caption text-ink-soft">
           {units.map((u, i) => (
-            <span key={`${u}-${i}`} className={i === index ? 'font-black text-indigo-deep' : i < index ? 'text-success' : 'text-ink-faint'}>
+            <span
+              key={`${u}-${i}`}
+              className={i === index ? 'font-black text-indigo-deep' : i < index ? 'text-success' : 'text-ink-faint'}
+            >
               {i < index ? '✓' : ''} {u}
             </span>
           ))}
@@ -248,18 +250,15 @@ export function VocabReviewRunner({
   const card = deck[index] as VocabSrsReviewCard | undefined;
   const remaining = Math.max(deck.length - index, 0);
 
-  const heartbeat = useCallback(
-    (c: VocabSrsReviewCard, revealed: boolean) => {
-      void fetch('/api/review/vocab/reveal', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ revealed }),
-        keepalive: true,
-      }).catch(() => undefined);
-      void c;
-    },
-    [],
-  );
+  const heartbeat = useCallback((c: VocabSrsReviewCard, revealed: boolean) => {
+    void fetch('/api/review/vocab/reveal', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ revealed }),
+      keepalive: true,
+    }).catch(() => undefined);
+    void c;
+  }, []);
 
   const advance = useCallback((then: () => void) => {
     setSwap('out');
@@ -445,7 +444,9 @@ export function VocabReviewRunner({
       <div className="rounded-xl border-2 border-success/50 bg-card p-6 text-center" role="status">
         <p className="text-h3 font-black text-success">{fa.vocabReview.writingDoneTitle}</p>
         <p className="mt-2 text-small text-ink-soft">{fa.vocabReview.writingDoneBody}</p>
-        {skipped > 0 ? <p className="mt-1 text-caption text-ink-soft">{fa.vocabReview.doneSkippedNote(skipped)}</p> : null}
+        {skipped > 0 ? (
+          <p className="mt-1 text-caption text-ink-soft">{fa.vocabReview.doneSkippedNote(skipped)}</p>
+        ) : null}
         <div className="mt-4 flex justify-center gap-3">
           <Link href="/review" className="text-small font-bold text-indigo underline">
             {fa.vocabReview.backToReview}
@@ -468,16 +469,16 @@ export function VocabReviewRunner({
   return (
     <section className="flex flex-col gap-3" data-vocab-runner>
       {note ? (
-        <div role="status" className="mx-auto flex w-fit items-center gap-2 rounded-xl border-2 border-indigo/40 bg-indigo-wash px-4 py-2 shadow-card">
+        <div
+          role="status"
+          className="mx-auto flex w-fit items-center gap-2 rounded-xl border-2 border-indigo/40 bg-indigo-wash px-4 py-2 shadow-card"
+        >
           <SkipForward aria-hidden className="size-4 text-indigo-deep" />
           <p className="text-small font-bold text-indigo-deep">{note}</p>
         </div>
       ) : null}
 
-      <div
-        className={embedded ? 'hidden' : 'flex flex-wrap items-center justify-between gap-2'}
-        aria-live="polite"
-      >
+      <div className={embedded ? 'hidden' : 'flex flex-wrap items-center justify-between gap-2'} aria-live="polite">
         <p className="text-body font-bold text-ink">
           {counter}
           {!writingEnabled ? (
@@ -527,7 +528,10 @@ export function VocabReviewRunner({
           }}
         >
           {/* ——— FRONT (the facet's question ONLY — the leak rule) ——— */}
-          <div className="flex min-h-[22rem] flex-col items-center justify-center gap-4 text-center" style={{ backfaceVisibility: 'hidden' }}>
+          <div
+            className="flex min-h-[22rem] flex-col items-center justify-center gap-4 text-center"
+            style={{ backfaceVisibility: 'hidden' }}
+          >
             <p className="text-caption font-bold text-indigo-deep">{FACET_LABEL[card.facet]}</p>
 
             {card.facet === 'recognition' ? (
@@ -578,10 +582,7 @@ export function VocabReviewRunner({
             {card.facet === 'writing' && writingUnits.length > 0 ? (
               <div className="w-full" onClick={(e) => e.stopPropagation()}>
                 <p className="mb-2 text-caption text-ink-soft">{fa.vocabReview.writingPrompt}</p>
-                <VocabWritingPad
-                  units={writingUnits}
-                  onDone={(results) => setWritingResults(results)}
-                />
+                <VocabWritingPad units={writingUnits} onDone={(results) => setWritingResults(results)} />
                 {writingResults ? (
                   <div className="mt-3 rounded-lg border border-success/40 bg-indigo-wash/30 p-3 text-caption">
                     <p className="font-bold text-success">{fa.vocabReview.writingSummary}</p>
@@ -591,7 +592,8 @@ export function VocabReviewRunner({
                           key={`${r.character}-${i}`}
                           className={`rounded-full border px-2 py-0.5 ${r.verdict === 'pass' ? 'border-success/50 text-success' : 'border-amber-600/50 text-amber-700'}`}
                         >
-                          {r.character} — {r.verdict === 'pass' ? fa.vocabReview.writingCharOk : fa.vocabReview.writingCharMiss}
+                          {r.character} —{' '}
+                          {r.verdict === 'pass' ? fa.vocabReview.writingCharOk : fa.vocabReview.writingCharMiss}
                         </li>
                       ))}
                     </ul>
@@ -657,8 +659,16 @@ export function VocabReviewRunner({
         {(
           [
             { value: 'again', label: fa.vocabReview.again, tone: 'border-error/60 text-error hover:bg-error/10' },
-            { value: 'hard', label: fa.vocabReview.hard, tone: 'border-amber-600/60 text-amber-700 hover:bg-amber-100' },
-            { value: 'good', label: fa.vocabReview.good, tone: 'border-indigo/60 text-indigo-deep hover:bg-indigo-wash' },
+            {
+              value: 'hard',
+              label: fa.vocabReview.hard,
+              tone: 'border-amber-600/60 text-amber-700 hover:bg-amber-100',
+            },
+            {
+              value: 'good',
+              label: fa.vocabReview.good,
+              tone: 'border-indigo/60 text-indigo-deep hover:bg-indigo-wash',
+            },
             { value: 'easy', label: fa.vocabReview.easy, tone: 'border-success/60 text-success hover:bg-success/10' },
           ] as const
         ).map((b) => (
@@ -678,15 +688,25 @@ export function VocabReviewRunner({
       {/* prev/next strip (the kana hand gestures' button equivalents) — the
           Review-All embedded mode hides it: the mixed session is one-way. */}
       {!embedded ? (
-      <div className="flex items-center justify-between text-caption">
-        <button type="button" onClick={back} disabled={index === 0} className="font-bold text-ink-soft disabled:opacity-30">
-          ← کارت قبلی
-        </button>
-        <span className="text-ink-faint">{fa.vocabReview.gestureHint}</span>
-        <button type="button" onClick={() => skip(true)} disabled={remaining <= 1} className="font-bold text-ink-soft disabled:opacity-30">
-          کارت بعدی →
-        </button>
-      </div>
+        <div className="flex items-center justify-between text-caption">
+          <button
+            type="button"
+            onClick={back}
+            disabled={index === 0}
+            className="font-bold text-ink-soft disabled:opacity-30"
+          >
+            ← کارت قبلی
+          </button>
+          <span className="text-ink-faint">{fa.vocabReview.gestureHint}</span>
+          <button
+            type="button"
+            onClick={() => skip(true)}
+            disabled={remaining <= 1}
+            className="font-bold text-ink-soft disabled:opacity-30"
+          >
+            کارت بعدی →
+          </button>
+        </div>
       ) : null}
     </section>
   );

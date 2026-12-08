@@ -685,9 +685,7 @@ export function KanaReviewRunner({
         <p className="text-h3 font-black text-success">
           {preview ? fa.kanaReview.previewDoneTitle : fa.kanaReview.doneTitle}
         </p>
-        <p className="text-body text-ink-soft">
-          {preview ? fa.kanaReview.previewDoneBody : fa.kanaReview.doneBody}
-        </p>
+        <p className="text-body text-ink-soft">{preview ? fa.kanaReview.previewDoneBody : fa.kanaReview.doneBody}</p>
         {/* V8 (report #3): the nav badge's number finally makes sense — the
             skipped cards stay in TODAY's list, said in plain Persian. */}
         {skipped > 0 ? (

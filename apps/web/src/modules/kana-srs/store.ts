@@ -436,8 +436,17 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     const fresh = await buildQueue();
     const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
     const result = reconcileQueue(
-      { queue: existing.queue.map((e) => `${e.kanaId}\u0000${e.dimension}`), position: existing.position, revealed: existing.revealed },
-      fresh.map((e) => ({ key: `${e.kanaId}\u0000${e.dimension}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+      {
+        queue: existing.queue.map((e) => `${e.kanaId}\u0000${e.dimension}`),
+        position: existing.position,
+        revealed: existing.revealed,
+      },
+      fresh.map((e) => ({
+        key: `${e.kanaId}\u0000${e.dimension}`,
+        dueAt: e.dueAt,
+        isFocus: e.isFocus,
+        state: e.state,
+      })),
     );
     assertReconcileInvariants(result);
     const byKey = new Map<string, { kanaId: string; dimension: KanaSrsDimension }>(
@@ -911,8 +920,17 @@ export class PgKanaSrsStore implements KanaSrsStore {
       const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
       const pinnedQueue = row.queue as Array<{ kanaId: string; dimension: string }>;
       const result = reconcileQueue(
-        { queue: pinnedQueue.map((e) => `${e.kanaId}\u0000${e.dimension}`), position: row.position, revealed: row.revealed },
-        fresh.map((e) => ({ key: `${e.kanaId}\u0000${e.dimension}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+        {
+          queue: pinnedQueue.map((e) => `${e.kanaId}\u0000${e.dimension}`),
+          position: row.position,
+          revealed: row.revealed,
+        },
+        fresh.map((e) => ({
+          key: `${e.kanaId}\u0000${e.dimension}`,
+          dueAt: e.dueAt,
+          isFocus: e.isFocus,
+          state: e.state,
+        })),
       );
       assertReconcileInvariants(result);
       const byKey = new Map<string, { kanaId: string; dimension: string }>(

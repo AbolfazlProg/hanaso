@@ -153,7 +153,9 @@ export default async function HomePage() {
                 {[
                   stats.kana.dueTurns ? `${new Intl.NumberFormat('fa-IR').format(stats.kana.dueTurns)} کانا` : null,
                   stats.vocab.dueTurns ? `${new Intl.NumberFormat('fa-IR').format(stats.vocab.dueTurns)} واژگان` : null,
-                  stats.legacy.dueTurns ? `${new Intl.NumberFormat('fa-IR').format(stats.legacy.dueTurns)} کارت درس` : null,
+                  stats.legacy.dueTurns
+                    ? `${new Intl.NumberFormat('fa-IR').format(stats.legacy.dueTurns)} کارت درس`
+                    : null,
                 ]
                   .filter(Boolean)
                   .join(' · ') || fa.home.reviewEmpty}

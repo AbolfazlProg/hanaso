@@ -132,7 +132,9 @@ interface FacetLike {
 /** The pure counter behind kana/vocab buckets: one turn per facet/dimension
  *  whose FSRS Card exists. Mirrors the stores' queue filter (due ≤ now, the
  *  writing opt-out is applied by the CALLER passing already-filtered cards). */
-export function bucketizeFacetCards<T extends { facets?: Partial<Record<string, FacetLike>>; dimensions?: Partial<Record<string, FacetLike>> }>(
+export function bucketizeFacetCards<
+  T extends { facets?: Partial<Record<string, FacetLike>>; dimensions?: Partial<Record<string, FacetLike>> },
+>(
   cards: T[],
   now: Date,
   dayStart: Date,
@@ -199,11 +201,19 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   };
 
   // ——— kana: cards + counts + today's revlogs ———
-  const kanaCards = await safe(() => getKanaSrsStore().listCards(learnerId)) as KanaSrsCard[] | null;
+  const kanaCards = (await safe(() => getKanaSrsStore().listCards(learnerId))) as KanaSrsCard[] | null;
   if (kanaCards) {
-    Object.assign(kana, bucketizeFacetCards(kanaCards.map((c) => ({ dimensions: c.dimensions })), now, dayStart), {
-      cardsTotal: kanaCards.length,
-    });
+    Object.assign(
+      kana,
+      bucketizeFacetCards(
+        kanaCards.map((c) => ({ dimensions: c.dimensions })),
+        now,
+        dayStart,
+      ),
+      {
+        cardsTotal: kanaCards.length,
+      },
+    );
   } else {
     kana.dueTurns = null;
   }
@@ -217,12 +227,19 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     safe(() => getVocabSrsStore().writingEnabled(learnerId)),
   ]);
   if (vocabCards) {
-    const filtered = writingOn === false
-      ? vocabCards.map((c) => ({ ...c, facets: { ...c.facets, writing: undefined } }))
-      : vocabCards;
-    Object.assign(vocab, bucketizeFacetCards(filtered.map((c) => ({ facets: c.facets })), now, dayStart), {
-      cardsTotal: vocabCards.length,
-    });
+    const filtered =
+      writingOn === false ? vocabCards.map((c) => ({ ...c, facets: { ...c.facets, writing: undefined } })) : vocabCards;
+    Object.assign(
+      vocab,
+      bucketizeFacetCards(
+        filtered.map((c) => ({ facets: c.facets })),
+        now,
+        dayStart,
+      ),
+      {
+        cardsTotal: vocabCards.length,
+      },
+    );
   } else {
     vocab.dueTurns = null;
   }
@@ -230,9 +247,10 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   vocab.todayReviewed = vocabReviewed;
 
   // ——— legacy FSRS cards ———
-  const legacyCards = await safe(() => getFsrsReviewStore().listCards(learnerId)) as
-    | Array<{ due: Date; state: number }>
-    | null;
+  const legacyCards = (await safe(() => getFsrsReviewStore().listCards(learnerId))) as Array<{
+    due: Date;
+    state: number;
+  }> | null;
   if (legacyCards) {
     Object.assign(legacy, bucketizeLegacy(legacyCards, now, dayStart), { cardsTotal: legacyCards.length });
   } else {
@@ -243,9 +261,10 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
 
   const enabledDue = [kana.dueTurns, vocab.dueTurns, legacy.dueTurns];
   const enabledReviewed = [kana.todayReviewed, vocab.todayReviewed, legacy.todayReviewed];
-  const totalDue = enabledDue.some((v) => v === null) && enabledDue.every((v) => v === null)
-    ? null
-    : enabledDue.reduce<number>((a, v) => a + (v ?? 0), 0);
+  const totalDue =
+    enabledDue.some((v) => v === null) && enabledDue.every((v) => v === null)
+      ? null
+      : enabledDue.reduce<number>((a, v) => a + (v ?? 0), 0);
   const totalTodayReviewed = enabledReviewed.every((v) => v === null)
     ? null
     : enabledReviewed.reduce<number>((a, v) => a + (v ?? 0), 0);
@@ -272,9 +291,15 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
 async function sumSessionRemaining(learnerId: string): Promise<number> {
   const { getReviewAllSessionStore } = await import('@/lib/poc/stores');
   const parts: Array<{ queue: unknown[]; position: number } | null> = await Promise.all([
-    getKanaSrsStore().getSession(learnerId).catch(() => null),
-    getVocabSrsStore().getSession(learnerId).catch(() => null),
-    getReviewAllSessionStore().getSession(learnerId).catch(() => null),
+    getKanaSrsStore()
+      .getSession(learnerId)
+      .catch(() => null),
+    getVocabSrsStore()
+      .getSession(learnerId)
+      .catch(() => null),
+    getReviewAllSessionStore()
+      .getSession(learnerId)
+      .catch(() => null),
   ]);
   let sum = 0;
   for (const s of parts) {

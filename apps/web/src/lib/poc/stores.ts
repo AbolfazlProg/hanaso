@@ -31,7 +31,11 @@ import { assertProductionDatabase, databaseConfigured, getDbClient } from '@/db/
 import { createFsrsReviewStore, InMemoryFsrsReviewStore, type FsrsReviewStore } from '@/modules/fsrs/review-store';
 import { createKanaSrsStore, InMemoryKanaSrsStore, type KanaSrsStore } from '@/modules/kana-srs/store';
 import { createVocabSrsStore, InMemoryVocabSrsStore, type VocabSrsStore } from '@/modules/vocab-srs/store';
-import { createReviewAllSessionStore, InMemoryReviewAllSessionStore, type ReviewAllSessionStore } from '@/modules/review/all-store';
+import {
+  createReviewAllSessionStore,
+  InMemoryReviewAllSessionStore,
+  type ReviewAllSessionStore,
+} from '@/modules/review/all-store';
 import { createFsrsProfileStore, type FsrsProfileStore } from '@/modules/kana-srs/profile-store';
 import {
   createLearningEventsStore,
@@ -59,7 +63,7 @@ const storeCache = globalThis as typeof globalThis & {
     learningObjectStore: LearningObjectRepository | null;
     fsrsReviewStore: FsrsReviewStore | null;
     kanaSrsStore: KanaSrsStore | null;
-  vocabSrsStore: VocabSrsStore | null;
+    vocabSrsStore: VocabSrsStore | null;
     fsrsProfileStore: FsrsProfileStore | null;
     learningEventsStore: LearningEventsStore | null;
   };
@@ -177,9 +181,7 @@ export function getFsrsProfileStore(): FsrsProfileStore {
 /** VOCAB-SRS (2026-12-07): the per-facet vocabulary review store. */
 export function getVocabSrsStore(): VocabSrsStore {
   assertStoreBackend();
-  singletons.vocabSrsStore ??= usingPostgresStores()
-    ? createVocabSrsStore()
-    : new InMemoryVocabSrsStore();
+  singletons.vocabSrsStore ??= usingPostgresStores() ? createVocabSrsStore() : new InMemoryVocabSrsStore();
   return singletons.vocabSrsStore;
 }
 

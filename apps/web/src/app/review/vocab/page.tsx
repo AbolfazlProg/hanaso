@@ -63,18 +63,16 @@ export default async function VocabReviewPage() {
     writingEnabled = writing;
     // The pinned session's order is the deck (1:1 with the runner's pointer).
     const byEntry = new Map(queue.map((e) => [`${e.wordId}\u0000${e.facet}`, e]));
-    cards = session.queue
-      .slice(session.position, session.position + 50)
-      .map((entry) => {
-        const q = byEntry.get(`${entry.wordId}\u0000${entry.facet}`);
-        return resolveVocabSrsCard({
-          wordId: entry.wordId,
-          facet: entry.facet,
-          dueAt: q?.dueAt ?? now.toISOString(),
-          isFocus: q?.isFocus ?? false,
-          schedule: q?.schedule,
-        }).card;
-      });
+    cards = session.queue.slice(session.position, session.position + 50).map((entry) => {
+      const q = byEntry.get(`${entry.wordId}\u0000${entry.facet}`);
+      return resolveVocabSrsCard({
+        wordId: entry.wordId,
+        facet: entry.facet,
+        dueAt: q?.dueAt ?? now.toISOString(),
+        isFocus: q?.isFocus ?? false,
+        schedule: q?.schedule,
+      }).card;
+    });
     dueCount = count;
   } catch {
     loadFailed = true;
@@ -87,7 +85,12 @@ export default async function VocabReviewPage() {
   const stats = await resolveReviewStats(learnerId, new Date());
   return (
     <>
-      <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={stats.totalDue} />
+      <SiteNav
+        accountHref={accountDoor.href}
+        accountLabel={accountDoor.label}
+        active="review"
+        reviewDueCount={stats.totalDue}
+      />
       <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-24 pt-10">
         <header className="mb-6 flex flex-col gap-2">
           <h1 className="text-h1 font-black text-indigo">{fa.vocabReview.title}</h1>

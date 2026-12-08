@@ -92,14 +92,43 @@ export default async function ReviewPage() {
       cardsTotal: stats.vocab.cardsTotal,
       extra: vocabCoverage ? fa.reviewHub.vocabCoverage(vocabCoverage.enrolled, vocabCoverage.chapterTotal) : null,
     },
-    { key: 'kanji', href: null, title: 'مرور کانجی', lead: fa.reviewHub.categoryComingSoonLead, enabled: false, dueTurns: null, cardsTotal: null },
-    { key: 'grammar', href: null, title: 'مرور گرامر', lead: fa.reviewHub.categoryComingSoonLead, enabled: false, dueTurns: null, cardsTotal: null },
-    { key: 'phrases', href: null, title: 'مرور عبارت‌ها و اصطلاحات', lead: fa.reviewHub.categoryComingSoonLead, enabled: false, dueTurns: null, cardsTotal: null },
+    {
+      key: 'kanji',
+      href: null,
+      title: 'مرور کانجی',
+      lead: fa.reviewHub.categoryComingSoonLead,
+      enabled: false,
+      dueTurns: null,
+      cardsTotal: null,
+    },
+    {
+      key: 'grammar',
+      href: null,
+      title: 'مرور گرامر',
+      lead: fa.reviewHub.categoryComingSoonLead,
+      enabled: false,
+      dueTurns: null,
+      cardsTotal: null,
+    },
+    {
+      key: 'phrases',
+      href: null,
+      title: 'مرور عبارت‌ها و اصطلاحات',
+      lead: fa.reviewHub.categoryComingSoonLead,
+      enabled: false,
+      dueTurns: null,
+      cardsTotal: null,
+    },
   ];
 
   return (
     <>
-      <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={stats.totalDue} />
+      <SiteNav
+        accountHref={accountDoor.href}
+        accountLabel={accountDoor.label}
+        active="review"
+        reviewDueCount={stats.totalDue}
+      />
       <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-24 pt-10">
         <header className="mb-6 flex flex-col gap-2">
           <h1 className="text-h1 font-black text-indigo">{fa.reviewHub.title}</h1>
@@ -113,7 +142,10 @@ export default async function ReviewPage() {
             className="group relative overflow-hidden rounded-2xl border-2 border-indigo bg-indigo p-5 text-paper shadow-card transition-colors hover:bg-indigo-deep"
             data-review-hub="all"
           >
-            <span aria-hidden className="pointer-events-none absolute -end-6 -top-6 grid size-24 place-items-center rounded-full bg-paper/10">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -end-6 -top-6 grid size-24 place-items-center rounded-full bg-paper/10"
+            >
               <Layers aria-hidden className="size-10" />
             </span>
             <span className="flex items-center justify-between gap-2">
@@ -187,7 +219,9 @@ export default async function ReviewPage() {
                 <BookOpenText className="size-5" />
               </span>
               <span className="flex flex-col">
-                <span className="text-h3 font-black text-ink group-hover:text-indigo-deep">{fa.reviewHub.libraryCta}</span>
+                <span className="text-h3 font-black text-ink group-hover:text-indigo-deep">
+                  {fa.reviewHub.libraryCta}
+                </span>
                 <span className="text-small text-ink-soft">{fa.reviewHub.libraryLead}</span>
               </span>
             </span>
@@ -216,7 +250,6 @@ export default async function ReviewPage() {
             <p className="text-ink-faint">{fa.reviewHub.explainUnits}</p>
           </div>
         </details>
-
       </main>
     </>
   );

@@ -19,10 +19,7 @@ export async function GET(req: Request): Promise<NextResponse> {
   const url = new URL(req.url);
   const wordId = url.searchParams.get('wordId') ?? '';
   if (!wordId || wordId.length > 64) {
-    return jsonEnvelope(
-      fail({ code: 'vocab-library/invalid_word', message: 'wordId لازم است.' }),
-      400,
-    );
+    return jsonEnvelope(fail({ code: 'vocab-library/invalid_word', message: 'wordId لازم است.' }), 400);
   }
 
   try {

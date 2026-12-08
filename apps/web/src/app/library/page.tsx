@@ -30,11 +30,7 @@ import { fa } from '@/messages/fa';
  */
 export const dynamic = 'force-dynamic';
 
-export default async function LibraryPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ tab?: string }>;
-}) {
+export default async function LibraryPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   if ((await resolveStudyAccess()).mode === 'guest') {
     const accountDoor = await resolveAccountDoor();
     return (
@@ -162,7 +158,14 @@ export default async function LibraryPage({
                 facet,
                 introduced: true,
                 isFocus: card.focusFacet === facet,
-                stateLabel: schedule.state === 0 ? 'تازه' : schedule.state === 1 ? 'در حال یادگیری' : schedule.state === 3 ? 'بازآموزی' : 'تثبیت‌شده',
+                stateLabel:
+                  schedule.state === 0
+                    ? 'تازه'
+                    : schedule.state === 1
+                      ? 'در حال یادگیری'
+                      : schedule.state === 3
+                        ? 'بازآموزی'
+                        : 'تثبیت‌شده',
                 state: Number(schedule.state),
                 dueAt: schedule.due.toISOString(),
                 reps: schedule.reps,
@@ -171,16 +174,17 @@ export default async function LibraryPage({
             : { facet, introduced: false };
         }),
         nextFocus: card.focusFacet,
-        nextDueAt:
-          Object.values(card.facets)
-            .filter((x): x is NonNullable<typeof x> => Boolean(x))
-            .map((x) => x.due.getTime())
-            .sort((a, b) => a - b)[0]
-            ? new Date(Object.values(card.facets)
+        nextDueAt: Object.values(card.facets)
+          .filter((x): x is NonNullable<typeof x> => Boolean(x))
+          .map((x) => x.due.getTime())
+          .sort((a, b) => a - b)[0]
+          ? new Date(
+              Object.values(card.facets)
                 .filter((x): x is NonNullable<typeof x> => Boolean(x))
                 .map((x) => x.due.getTime())
-                .sort((a, b) => a - b)[0]!).toISOString()
-            : null,
+                .sort((a, b) => a - b)[0]!,
+            ).toISOString()
+          : null,
         reviewCount: VOCAB_SRS_FACETS.reduce((n, f) => n + (card.facets[f]?.reps ?? 0), 0),
       });
     }
@@ -218,7 +222,9 @@ export default async function LibraryPage({
                 prefetch={false}
                 aria-current={t.active ? 'page' : undefined}
                 className={`rounded-full px-4 py-1.5 text-caption font-bold transition-colors ${
-                  t.active ? 'bg-indigo text-paper' : 'border border-ink-faint/50 bg-card text-ink-soft hover:border-indigo'
+                  t.active
+                    ? 'bg-indigo text-paper'
+                    : 'border border-ink-faint/50 bg-card text-ink-soft hover:border-indigo'
                 }`}
               >
                 {t.label}

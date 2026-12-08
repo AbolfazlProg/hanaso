@@ -193,9 +193,7 @@ export function VocabLibraryList({
           </button>
           {loading ? <span className="self-center text-caption text-ink-faint">…</span> : null}
         </div>
-        <p className="text-caption text-ink-faint">
-          {fa.library.vocabCount(filteredCount)}
-        </p>
+        <p className="text-caption text-ink-faint">{fa.library.vocabCount(filteredCount)}</p>
       </div>
 
       {/* the list — one row per word */}
@@ -265,10 +263,15 @@ export function VocabLibraryList({
                 .slice()
                 .sort((a, b) => FACET_ORDER.indexOf(a.facet) - FACET_ORDER.indexOf(b.facet))
                 .map((f) => (
-                  <li key={f.facet} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-ink-faint/30 bg-card px-3 py-2">
+                  <li
+                    key={f.facet}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-ink-faint/30 bg-card px-3 py-2"
+                  >
                     <span className="text-small font-bold text-ink">
                       {FACET_LABEL[f.facet] ?? f.facet}
-                      {f.isFocus ? <span className="ms-2 text-micro font-black text-shu">{fa.library.weakBadge}</span> : null}
+                      {f.isFocus ? (
+                        <span className="ms-2 text-micro font-black text-shu">{fa.library.weakBadge}</span>
+                      ) : null}
                     </span>
                     {f.introduced ? (
                       <span className="text-caption text-ink-soft">
@@ -292,7 +295,10 @@ export function VocabLibraryList({
               ) : (
                 <ul className="flex flex-col gap-1">
                   {history.slice(0, 12).map((h, i) => (
-                    <li key={`${h.facet}-${h.reviewedAt}-${i}`} className="flex items-center justify-between text-caption text-ink-soft">
+                    <li
+                      key={`${h.facet}-${h.reviewedAt}-${i}`}
+                      className="flex items-center justify-between text-caption text-ink-soft"
+                    >
                       <span>{FACET_LABEL[h.facet] ?? h.facet}</span>
                       <span>
                         {RATING_LABEL[h.rating] ?? h.rating} · {dueLabelFa(h.reviewedAt)}
@@ -314,13 +320,23 @@ export function VocabLibraryList({
                   const card = previews[`${open.wordId}\u0000${f.facet}`];
                   if (!card) return null;
                   return (
-                    <div key={f.facet} className="rounded-xl border-2 border-ink-faint/30 bg-card p-3" data-vocab-preview={f.facet}>
+                    <div
+                      key={f.facet}
+                      className="rounded-xl border-2 border-ink-faint/30 bg-card p-3"
+                      data-vocab-preview={f.facet}
+                    >
                       <p className="mb-1 text-caption font-bold text-indigo-deep">{FACET_LABEL[f.facet] ?? f.facet}</p>
                       <p className="text-caption text-ink-faint">{card.taskFa || fa.library.previewFront}</p>
                       <div className="mt-2 rounded-lg bg-paper p-2 text-center">
-                        {f.facet === 'recognition' ? <JaBlock className="text-h2 font-black">{card.term}</JaBlock> : null}
-                        {f.facet === 'listening' ? <p className="text-small text-ink-soft">🔊 {fa.library.previewAudio}</p> : null}
-                        {f.facet === 'active-recall' ? <p className="text-lead font-bold text-ink">{card.meaningFa}</p> : null}
+                        {f.facet === 'recognition' ? (
+                          <JaBlock className="text-h2 font-black">{card.term}</JaBlock>
+                        ) : null}
+                        {f.facet === 'listening' ? (
+                          <p className="text-small text-ink-soft">🔊 {fa.library.previewAudio}</p>
+                        ) : null}
+                        {f.facet === 'active-recall' ? (
+                          <p className="text-lead font-bold text-ink">{card.meaningFa}</p>
+                        ) : null}
                         {f.facet === 'contextual' && card.cloze ? (
                           <JaBlock className="text-lead font-bold">{card.cloze.blanked}</JaBlock>
                         ) : null}
@@ -330,7 +346,10 @@ export function VocabLibraryList({
                           </p>
                         ) : null}
                       </div>
-                      <div className="mt-2 rounded-lg border border-success/30 bg-paper p-2 text-center" data-preview-back>
+                      <div
+                        className="mt-2 rounded-lg border border-success/30 bg-paper p-2 text-center"
+                        data-preview-back
+                      >
                         <JaBlock className="text-lead font-black text-indigo">{card.term}</JaBlock>
                         <p className="text-small font-bold text-ink">{card.meaningFa}</p>
                         <p className="text-caption text-ink-soft" dir="ltr" lang="ja">

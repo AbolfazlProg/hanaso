@@ -36,8 +36,7 @@ function resetStores() {
 function fm01StationWords(slug: string): string[] {
   const chapter = CHAPTERS.find((c) => c.slug === 'first-meeting-01')!;
   const station = chapter.stations.find((s) => s.slug === slug) as
-    | { blocks: Array<{ kind: string; wordId?: string }> }
-    | undefined;
+    { blocks: Array<{ kind: string; wordId?: string }> } | undefined;
   return (station?.blocks ?? []).flatMap((b) => (b.kind === 'vocab-card' && b.wordId ? [b.wordId] : []));
 }
 
@@ -96,7 +95,11 @@ describe('vocab backfill (mission §۲ — ورود خودکار و Backfill)', 
 
     // the learner then grades a facet (a real schedule exists)
     const store = getVocabSrsStore();
-    await store.submit(USER, { wordId: 'voc-watashi', facet: 'recognition', rating: 'good', clientReviewId: 'r1' }, NOW);
+    await store.submit(
+      USER,
+      { wordId: 'voc-watashi', facet: 'recognition', rating: 'good', clientReviewId: 'r1' },
+      NOW,
+    );
 
     const second = await backfillReviewEnrollments(USER, NOW);
     expect(second.vocabEnrolled).toEqual([]);

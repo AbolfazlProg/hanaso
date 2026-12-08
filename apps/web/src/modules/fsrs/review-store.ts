@@ -197,7 +197,12 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
     const out: Array<{ itemId: string; kind: string; due: Date; state: number }> = [];
     for (const [key, row] of this.cards) {
       if (!key.startsWith(`${userId}\u0000`)) continue;
-      out.push({ itemId: key.slice(userId.length + 1), kind: row.kind, due: row.card.due, state: Number(row.card.state) });
+      out.push({
+        itemId: key.slice(userId.length + 1),
+        kind: row.kind,
+        due: row.card.due,
+        state: Number(row.card.state),
+      });
     }
     return out;
   }

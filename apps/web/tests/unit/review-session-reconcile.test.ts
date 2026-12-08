@@ -89,10 +89,7 @@ describe('reconcileQueue — the pinned session meets the live scheduler', () =>
     const pinned = { queue: ['a', 'b', 'c'], position: 1 };
     const fresh = [entry('a', 5), entry('b', 3), entry('c', 1), entry('n', 2)];
     const first = reconcileQueue(pinned, fresh);
-    const second = reconcileQueue(
-      { queue: first.queue, position: first.position },
-      fresh,
-    );
+    const second = reconcileQueue({ queue: first.queue, position: first.position }, fresh);
     expect(second.queue).toEqual(first.queue);
     expect(second.added).toEqual([]);
     expect(second.currentPreserved).toBe(first.currentPreserved);
