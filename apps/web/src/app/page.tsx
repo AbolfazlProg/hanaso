@@ -42,7 +42,7 @@ export default async function HomePage() {
   /* ROOT-FIX §۵: the card's STATE also follows the unified total — a learner
    * whose due cards are all vocab (legacy count 0) still sees the review CTA. */
   const reviewKindOverride: 'due' | 'empty' | 'queue_pending' | null =
-    (stats.totalDue ?? 0) > 0 ? 'due' : view.review.kind;
+    (stats.totalDue ?? 0) > 0 ? 'due' : view.review.kind === 'hidden' ? null : view.review.kind;
 
   const primaryLabel =
     view.primary.state === 'resume'

@@ -62,6 +62,7 @@ const storeCache = globalThis as typeof globalThis & {
     vocabSrsStore: VocabSrsStore | null;
     fsrsProfileStore: FsrsProfileStore | null;
     learningEventsStore: LearningEventsStore | null;
+    reviewAllSessionStore: ReviewAllSessionStore | null;
   };
 };
 storeCache.__hanasoStores ??= {

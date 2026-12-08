@@ -307,11 +307,6 @@ function chapterProgressId(chapterSlug: string): string {
   return unitContentId(chapterSlug);
 }
 
-/** Warm the reverse cache for a slug list (used by listForUnit). */
-export function primeStationIdCache(stationSlugs: string[]): void {
-  for (const slug of stationSlugs) stationProgressId(slug);
-}
-
 /** Used by tests: the lessons row ids the seed must have written. */
 export function seededStationIds(stationSlugs: string[]): string[] {
   return stationSlugs.map((s) => lessonContentId(s));

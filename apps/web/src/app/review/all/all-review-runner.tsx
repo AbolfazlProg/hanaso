@@ -190,7 +190,7 @@ export function AllReviewRunner({
           <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>
           <button
             type="button"
-            onClick={() => void advance('skipped')}
+            onClick={() => void advance()}
             className="rounded-full border border-ink/30 px-4 py-1.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
           >
             {fa.vocabReview.skip}
