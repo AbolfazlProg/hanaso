@@ -71,7 +71,7 @@ jobs:
         with:
           context: .
           file: infra/docker/Dockerfile
-          platforms: linux/amd64 # the VPS arch (x86_64)
+          platforms: linux/amd64   # the VPS arch (x86_64)
           push: true
           tags: ${{ steps.sha.outputs.image }}
           build-args: |
