@@ -15,7 +15,7 @@
  * legacy row is retired (kind flipped to 'kn-migrated') so the old queue stops
  * serving it while the historical row + revlogs stay untouched for audit.
  */
-import { and, desc, eq, sql } from 'drizzle-orm';
+import { and, desc, eq, gte, sql } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
@@ -108,6 +108,14 @@ export interface KanaSrsStore {
   extendSession(userId: string, slice: Array<{ kanaId: string; dimension: string }>): Promise<KanaSrsSession | null>;
   /** Drop the session (queue exhausted → next visit builds a fresh one). */
   clearSession(userId: string): Promise<void>;
+  /* ————— ROOT-FIX (owner mission §۴, 2026-12-08) ————— */
+  /** Count revlog rows since `since` (todayReviewed for the unified stats). */
+  countReviewsSince(userId: string, since: Date): Promise<number>;
+  /** Merge the pinned session with the scheduler's LIVE due queue: the
+   *  current card survives when still valid, stale entries drop, newly-due
+   *  entries join in REAL scheduler order (never trapped behind a snapshot).
+   *  No session yet ⇒ builds one (ensureSession semantics). */
+  reconcileSession(userId: string, buildQueue: () => Promise<KanaSrsQueueEntry[]>, now: Date): Promise<KanaSrsSession>;
 }
 
 /** The pinned review session (V6 §7): queue snapshot + pointer + reveal flag. */
@@ -408,6 +416,39 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
 
   async clearSession(userId: string): Promise<void> {
     this.sessions.delete(userId);
+  }
+
+  /* ROOT-FIX (owner mission §۴): the unified counter + the live-merge. */
+
+  async countReviewsSince(userId: string, since: Date): Promise<number> {
+    return this.revlogs.filter((r) => r.userId === userId && r.reviewedAt.getTime() >= since.getTime()).length;
+  }
+
+  async reconcileSession(
+    userId: string,
+    buildQueue: () => Promise<KanaSrsQueueEntry[]>,
+    _now: Date,
+  ): Promise<KanaSrsSession> {
+    const existing = this.sessions.get(userId);
+    if (!existing || existing.position >= existing.queue.length) {
+      return this.ensureSession(userId, buildQueue, _now);
+    }
+    const fresh = await buildQueue();
+    const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
+    const result = reconcileQueue(
+      { queue: existing.queue.map((e) => `${e.kanaId}\u0000${e.dimension}`), position: existing.position, revealed: existing.revealed },
+      fresh.map((e) => ({ key: `${e.kanaId}\u0000${e.dimension}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+    );
+    assertReconcileInvariants(result);
+    const byKey = new Map<string, { kanaId: string; dimension: KanaSrsDimension }>(
+      existing.queue.map((e) => [`${e.kanaId}\u0000${e.dimension}`, e] as const),
+    );
+    for (const e of fresh) byKey.set(`${e.kanaId}\u0000${e.dimension}`, { kanaId: e.kanaId, dimension: e.dimension });
+    const merged = result.queue.map((k) => byKey.get(k)!);
+    existing.queue = merged;
+    existing.position = result.position;
+    if (!result.currentPreserved) existing.revealed = false;
+    return existing;
   }
 
   reset(): void {
@@ -834,6 +875,63 @@ export class PgKanaSrsStore implements KanaSrsStore {
   async clearSession(userId: string): Promise<void> {
     const { db } = getDbClient();
     await db.delete(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId));
+  }
+
+  /* ROOT-FIX (owner mission §۴): the unified counter + the live-merge (Pg). */
+
+  async countReviewsSince(userId: string, since: Date): Promise<number> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select({ one: sql<number>`1` })
+      .from(kanaSrsRevlogs)
+      .where(and(eq(kanaSrsRevlogs.userId, userId), gte(kanaSrsRevlogs.reviewedAt, since)));
+    return rows.length;
+  }
+
+  async reconcileSession(
+    userId: string,
+    buildQueue: () => Promise<KanaSrsQueueEntry[]>,
+    now: Date,
+  ): Promise<KanaSrsSession> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
+      if (!row || row.position >= row.queue.length) {
+        // no live session ⇒ build fresh inside this tx (ensureSession semantics)
+        const entries = await buildQueue();
+        const snapshot = entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension }));
+        const [inserted] = await tx.db
+          .insert(kanaSrsSessions)
+          .values({ userId, queue: snapshot, position: 0, revealed: false, createdAt: now, updatedAt: now })
+          .onConflictDoUpdate({ target: kanaSrsSessions.userId, set: { updatedAt: now } })
+          .returning();
+        return this.rowToSession(inserted!);
+      }
+      const fresh = await buildQueue();
+      const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
+      const pinnedQueue = row.queue as Array<{ kanaId: string; dimension: string }>;
+      const result = reconcileQueue(
+        { queue: pinnedQueue.map((e) => `${e.kanaId}\u0000${e.dimension}`), position: row.position, revealed: row.revealed },
+        fresh.map((e) => ({ key: `${e.kanaId}\u0000${e.dimension}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+      );
+      assertReconcileInvariants(result);
+      const byKey = new Map<string, { kanaId: string; dimension: string }>(
+        pinnedQueue.map((e) => [`${e.kanaId}\u0000${e.dimension}`, e] as const),
+      );
+      for (const e of fresh) byKey.set(`${e.kanaId}\u0000${e.dimension}`, { kanaId: e.kanaId, dimension: e.dimension });
+      const merged = result.queue.map((k) => byKey.get(k)!);
+      const [updated] = await tx.db
+        .update(kanaSrsSessions)
+        .set({
+          queue: merged,
+          position: result.position,
+          revealed: result.currentPreserved ? row.revealed : false,
+          updatedAt: now,
+        })
+        .where(eq(kanaSrsSessions.userId, userId))
+        .returning();
+      return this.rowToSession(updated!);
+    });
   }
 }
 

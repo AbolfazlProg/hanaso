@@ -21,7 +21,7 @@
  * Postgres; otherwise the honest in-memory DEV/TEST fallback (identical
  * semantics, production is fail-closed through assertStoreBackend).
  */
-import { and, eq, lte, sql } from 'drizzle-orm';
+import { and, eq, gte, lte, sql } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
@@ -73,6 +73,11 @@ export interface FsrsReviewStore {
     input: { itemId: string; rating: FsrsRating; clientReviewId: string },
     now: Date,
   ): Promise<FsrsSubmitResult>;
+  /* ————— ROOT-FIX (owner mission «رفع ریشه‌ای Review» §۵, 2026-12-08) ————— */
+  /** All cards of a learner (unified stats: totals + state buckets). */
+  listCards(userId: string): Promise<Array<{ itemId: string; kind: string; due: Date; state: number }>>;
+  /** Count revlog rows since `since` (todayReviewed for the unified stats). */
+  countReviewsSince(userId: string, since: Date): Promise<number>;
 }
 
 const GRADE_BY_RATING: Record<FsrsRating, 1 | 2 | 3 | 4> = { again: 1, hard: 2, good: 3, easy: 4 };
@@ -185,6 +190,23 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
   reset(): void {
     this.cards.clear();
     this.seenReviewIds.clear();
+  }
+
+  /* ROOT-FIX: unified stats reads (InMemory). */
+  async listCards(userId: string): Promise<Array<{ itemId: string; kind: string; due: Date; state: number }>> {
+    const out: Array<{ itemId: string; kind: string; due: Date; state: number }> = [];
+    for (const [key, row] of this.cards) {
+      if (!key.startsWith(`${userId}\u0000`)) continue;
+      out.push({ itemId: key.slice(userId.length + 1), kind: row.kind, due: row.card.due, state: Number(row.card.state) });
+    }
+    return out;
+  }
+
+  async countReviewsSince(_userId: string, _since: Date): Promise<number> {
+    // the in-memory legacy store keeps no revlog rows (submit returns only the
+    // outcome) — the unified stats treats the legacy todayReviewed as unknown
+    // (null) by design; production (Pg) counts fsrs_revlogs properly.
+    return 0;
   }
 }
 
@@ -337,6 +359,31 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
         stateAfter: Number(after.state),
       };
     });
+  }
+
+  /* ROOT-FIX: unified stats reads (Pg). */
+
+  async listCards(userId: string): Promise<Array<{ itemId: string; kind: string; due: Date; state: number }>> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select({
+        itemId: fsrsCards.itemId,
+        kind: fsrsCards.kind,
+        due: fsrsCards.due,
+        state: fsrsCards.cardState,
+      })
+      .from(fsrsCards)
+      .where(eq(fsrsCards.userId, userId));
+    return rows.map((r) => ({ itemId: r.itemId, kind: r.kind, due: r.due, state: Number(r.state) }));
+  }
+
+  async countReviewsSince(userId: string, since: Date): Promise<number> {
+    const { db } = getDbClient();
+    const [row] = await db
+      .select({ n: sql<number>`count(*)::int` })
+      .from(fsrsRevlogs)
+      .where(and(eq(fsrsRevlogs.userId, userId), gte(fsrsRevlogs.reviewedAt, since)));
+    return row?.n ?? 0;
   }
 }
 

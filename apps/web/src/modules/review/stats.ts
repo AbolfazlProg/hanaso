@@ -1,0 +1,302 @@
+/**
+ * HANASO — REVIEW STATS (owner mission «رفع ریشه‌ای Review» §۵, 2026-12-08):
+ * the ONE source of truth for every review counter in the product.
+ *
+ * The pre-fix code had THREE disagreeing counters: the nav badge read the
+ * KANA store only (site-nav.tsx), Home read the LEGACY FSRS store only
+ * (modules/home/server.ts), and the hub summed three stores itself — vocab
+ * cards were invisible everywhere except /review/vocab, which is precisely
+ * why the owner concluded «واژه‌ها وارد Review نشده‌اند» while 8 cards sat in
+ * vocab_srs_cards (evidence: docs/missions/REVIEW-ROOT-CAUSES.md R1/R4).
+ *
+ * Rules this service enforces:
+ *  - every surface (nav badge, Home card, hub, session pages, library) reads
+ *    ITS numbers here — never from a store directly;
+ *  - the units stay distinct and labeled: a dueTurn is ONE facet/dimension
+ *    scheduling slot served by the queue; cardsTotal counts logical cards;
+ *    todayReviewed counts submitted reviews (revlog rows) — three concepts,
+ *    never merged;
+ *  - one shared day boundary (REVIEW_DAY_TZ 04:00 — the legacy queue's
+ *    documented 4am Asia/Tehran rule) decides «today»/«overdue» everywhere;
+ *  - inactive categories (kanji / grammar / expressions) report honestly as
+ *    `enabled:false` — no fake zeros dressed as real counts, no fake cards;
+ *  - store outages degrade one category to null without poisoning the others.
+ */
+import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { KANA_SRS_DIMENSIONS, type KanaSrsCard } from '@/modules/kana-srs/scheduler';
+import { VOCAB_SRS_FACETS, type VocabSrsCard } from '@/modules/vocab-srs/scheduler';
+
+/** The product's shared review day boundary: 04:00 Asia/Tehran (the legacy
+ *  queue's documented rendering rule, now THE boundary for every counter). */
+export const REVIEW_DAY_TZ = 'Asia/Tehran';
+export const REVIEW_DAY_START_HOUR = 4;
+
+/** The start of the learner's «review day» containing `now` (04:00 Tehran). */
+export function reviewDayStart(now: Date = new Date()): Date {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: REVIEW_DAY_TZ,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).formatToParts(now);
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  let y = get('year');
+  let mo = get('month');
+  let d = get('day');
+  const h = get('hour');
+  // before 04:00 local ⇒ the review day started YESTERDAY (local calendar)
+  if (h < REVIEW_DAY_START_HOUR) {
+    const prev = new Date(Date.UTC(y, mo - 1, d) - 24 * 3600 * 1000);
+    y = prev.getUTCFullYear();
+    mo = prev.getUTCMonth() + 1;
+    d = prev.getUTCDate();
+  }
+  // 04:00 Tehran = 00:30 UTC (standard time; +03:30) — but DST-era Iran now
+  // stays +03:30 year-round, so compute the offset from the zone itself.
+  const tzOffsetMin = tehranOffsetMinutes(now);
+  const utcMs = Date.UTC(y, mo - 1, d, REVIEW_DAY_START_HOUR, 0, 0) - tzOffsetMin * 60_000;
+  return new Date(utcMs);
+}
+
+/** Tehran's current offset in minutes (Iran fixed +03:30 since 2022). */
+function tehranOffsetMinutes(now: Date): number {
+  const dtf = new Intl.DateTimeFormat('en-US', { timeZone: REVIEW_DAY_TZ, hour12: false });
+  const p = dtf.formatToParts(now).reduce<Record<string, string>>((acc, part) => {
+    acc[part.type] = part.value;
+    return acc;
+  }, {});
+  const asUTC = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), Number(p.hour) % 24, Number(p.minute));
+  return Math.round((asUTC - now.getTime()) / 60_000);
+}
+
+/* ------------------------------------------------------------------ shapes */
+
+export interface ReviewCategoryStats {
+  /** The category's review engine is live (false = honest «به‌زودی»). */
+  enabled: boolean;
+  /** Queue-servable scheduling slots due ≤ now (facet/dimension/card turns). */
+  dueTurns: number | null;
+  /** Of those, due BEFORE today's 04:00 Tehran boundary (عقب‌افتاده). */
+  overdueTurns: number | null;
+  /** Turns whose FSRS state is New (first cycle — «کارت‌های جدید»). */
+  newTurns: number | null;
+  /** Turns in Learning/Relearning state (multi-minute steps). */
+  learningTurns: number | null;
+  /** Logical cards enrolled (a word / a kana / a legacy item). */
+  cardsTotal: number | null;
+  /** Reviews submitted since the day boundary (revlog rows). */
+  todayReviewed: number | null;
+}
+
+function emptyCategory(enabled: boolean): ReviewCategoryStats {
+  return {
+    enabled,
+    dueTurns: enabled ? 0 : null,
+    overdueTurns: enabled ? 0 : null,
+    newTurns: enabled ? 0 : null,
+    learningTurns: enabled ? 0 : null,
+    cardsTotal: enabled ? 0 : null,
+    todayReviewed: enabled ? 0 : null,
+  };
+}
+
+export interface ReviewStats {
+  kana: ReviewCategoryStats;
+  vocab: ReviewCategoryStats;
+  /** The retired FSRS-6 in-app cards (w-/s- text/audio) — a real legacy queue. */
+  legacy: ReviewCategoryStats;
+  kanji: ReviewCategoryStats;
+  grammar: ReviewCategoryStats;
+  phrases: ReviewCategoryStats;
+  /** Sum of enabled categories' dueTurns (null only if EVERY read failed). */
+  totalDue: number | null;
+  /** Sum of todayReviewed across enabled categories. */
+  totalTodayReviewed: number | null;
+  /** Remaining turns across ALL live review sessions (category + Review All). */
+  sessionRemaining: number | null;
+  /** Absolute UTC instant of the day boundary used (traceability). */
+  dayStartISO: string;
+}
+
+/* -------------------------------------------------------------- bucketizing */
+
+interface FacetLike {
+  due: Date;
+  state: number;
+}
+
+/** The pure counter behind kana/vocab buckets: one turn per facet/dimension
+ *  whose FSRS Card exists. Mirrors the stores' queue filter (due ≤ now, the
+ *  writing opt-out is applied by the CALLER passing already-filtered cards). */
+export function bucketizeFacetCards<T extends { facets?: Partial<Record<string, FacetLike>>; dimensions?: Partial<Record<string, FacetLike>> }>(
+  cards: T[],
+  now: Date,
+  dayStart: Date,
+): Pick<ReviewCategoryStats, 'dueTurns' | 'overdueTurns' | 'newTurns' | 'learningTurns'> {
+  let dueTurns = 0;
+  let overdueTurns = 0;
+  let newTurns = 0;
+  let learningTurns = 0;
+  for (const card of cards) {
+    const slots = card.facets ?? card.dimensions ?? {};
+    for (const key of Object.keys(slots)) {
+      const f = slots[key];
+      if (!f) continue;
+      const due = f.due instanceof Date ? f.due : new Date(f.due);
+      if (due.getTime() <= now.getTime()) {
+        dueTurns += 1;
+        if (due.getTime() < dayStart.getTime()) overdueTurns += 1;
+        if (Number(f.state) === 0) newTurns += 1;
+      }
+      if (Number(f.state) === 1 || Number(f.state) === 3) learningTurns += 1;
+    }
+  }
+  return { dueTurns, overdueTurns, newTurns, learningTurns };
+}
+
+/** Legacy FSRS rows: one row = one card = one turn (no facet split). */
+function bucketizeLegacy(cards: Array<{ due: Date; state: number }>, now: Date, dayStart: Date) {
+  let dueTurns = 0;
+  let overdueTurns = 0;
+  let newTurns = 0;
+  let learningTurns = 0;
+  for (const c of cards) {
+    const due = c.due instanceof Date ? c.due : new Date(c.due);
+    if (due.getTime() <= now.getTime()) {
+      dueTurns += 1;
+      if (due.getTime() < dayStart.getTime()) overdueTurns += 1;
+      if (Number(c.state) === 0) newTurns += 1;
+    }
+    if (Number(c.state) === 1 || Number(c.state) === 3) learningTurns += 1;
+  }
+  return { dueTurns, overdueTurns, newTurns, learningTurns };
+}
+
+/* ----------------------------------------------------------------- resolve */
+
+/** The ONE stats read every surface calls. Never throws — per-category
+ *  failures read as null (that category renders its own honest failure). */
+export async function resolveReviewStats(learnerId: string, now: Date = new Date()): Promise<ReviewStats> {
+  const dayStart = reviewDayStart(now);
+
+  const kana = emptyCategory(true);
+  const vocab = emptyCategory(true);
+  const legacy = emptyCategory(true);
+  const kanji = emptyCategory(false);
+  const grammar = emptyCategory(false);
+  const phrases = emptyCategory(false);
+
+  const safe = async <T>(fn: () => Promise<T>): Promise<T | null> => {
+    try {
+      return await fn();
+    } catch {
+      return null;
+    }
+  };
+
+  // ——— kana: cards + counts + today's revlogs ———
+  const kanaCards = await safe(() => getKanaSrsStore().listCards(learnerId)) as KanaSrsCard[] | null;
+  if (kanaCards) {
+    Object.assign(kana, bucketizeFacetCards(kanaCards.map((c) => ({ dimensions: c.dimensions })), now, dayStart), {
+      cardsTotal: kanaCards.length,
+    });
+  } else {
+    kana.dueTurns = null;
+  }
+  const kanaReviewed = await safe(() => getKanaSrsStore().countReviewsSince(learnerId, dayStart));
+  kana.todayReviewed = kanaReviewed;
+
+  // ——— vocab: the writing opt-out filters the writing facet at the queue, the
+  // stats mirror that (a parked facet is honestly not a servable turn) ———
+  const [vocabCards, writingOn] = await Promise.all([
+    safe(() => getVocabSrsStore().listCards(learnerId)) as Promise<VocabSrsCard[] | null>,
+    safe(() => getVocabSrsStore().writingEnabled(learnerId)),
+  ]);
+  if (vocabCards) {
+    const filtered = writingOn === false
+      ? vocabCards.map((c) => ({ ...c, facets: { ...c.facets, writing: undefined } }))
+      : vocabCards;
+    Object.assign(vocab, bucketizeFacetCards(filtered.map((c) => ({ facets: c.facets })), now, dayStart), {
+      cardsTotal: vocabCards.length,
+    });
+  } else {
+    vocab.dueTurns = null;
+  }
+  const vocabReviewed = await safe(() => getVocabSrsStore().countReviewsSince(learnerId, dayStart));
+  vocab.todayReviewed = vocabReviewed;
+
+  // ——— legacy FSRS cards ———
+  const legacyCards = await safe(() => getFsrsReviewStore().listCards(learnerId)) as
+    | Array<{ due: Date; state: number }>
+    | null;
+  if (legacyCards) {
+    Object.assign(legacy, bucketizeLegacy(legacyCards, now, dayStart), { cardsTotal: legacyCards.length });
+  } else {
+    legacy.dueTurns = null;
+  }
+  const legacyReviewed = await safe(() => getFsrsReviewStore().countReviewsSince(learnerId, dayStart));
+  legacy.todayReviewed = legacyReviewed;
+
+  const enabledDue = [kana.dueTurns, vocab.dueTurns, legacy.dueTurns];
+  const enabledReviewed = [kana.todayReviewed, vocab.todayReviewed, legacy.todayReviewed];
+  const totalDue = enabledDue.some((v) => v === null) && enabledDue.every((v) => v === null)
+    ? null
+    : enabledDue.reduce<number>((a, v) => a + (v ?? 0), 0);
+  const totalTodayReviewed = enabledReviewed.every((v) => v === null)
+    ? null
+    : enabledReviewed.reduce<number>((a, v) => a + (v ?? 0), 0);
+
+  const sessionRemaining = await safe(() => sumSessionRemaining(learnerId));
+
+  return {
+    kana,
+    vocab,
+    legacy,
+    kanji,
+    grammar,
+    phrases,
+    totalDue,
+    totalTodayReviewed,
+    sessionRemaining,
+    dayStartISO: dayStart.toISOString(),
+  };
+}
+
+/** Remaining (queue.length − position) across every live review session —
+ *  category sessions AND the Review All session (each store reports only its
+ *  own; a missing session counts as 0). */
+async function sumSessionRemaining(learnerId: string): Promise<number> {
+  const { getReviewAllSessionStore } = await import('@/lib/poc/stores');
+  const parts: Array<{ queue: unknown[]; position: number } | null> = await Promise.all([
+    getKanaSrsStore().getSession(learnerId).catch(() => null),
+    getVocabSrsStore().getSession(learnerId).catch(() => null),
+    getReviewAllSessionStore().getSession(learnerId).catch(() => null),
+  ]);
+  let sum = 0;
+  for (const s of parts) {
+    if (s && Array.isArray(s.queue)) sum += Math.max(s.queue.length - s.position, 0);
+  }
+  return sum;
+}
+
+/* ------------------------------------------------------------- the nav badge */
+
+/** The ONE badge number: totalDue of the enabled categories. null → the
+ *  badge-less nav (store outage / no identity) — never a fake number. */
+export async function resolveReviewBadgeCount(): Promise<number | null> {
+  try {
+    const { resolveLearnerId } = await import('@/lib/learner/server');
+    const learnerId = await resolveLearnerId();
+    const stats = await resolveReviewStats(learnerId, new Date());
+    return stats.totalDue;
+  } catch {
+    return null;
+  }
+}
+
+/* re-exports so callers import dimension lists from one module */
+export { KANA_SRS_DIMENSIONS, VOCAB_SRS_FACETS };

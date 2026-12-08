@@ -14,7 +14,7 @@
  *    A disabled writing facet is PARKED (not graded, not scheduled, no new
  *    introduction); skip is never a grade.
  */
-import { and, desc, eq, sql } from 'drizzle-orm';
+import { and, desc, eq, gte, sql } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
@@ -93,6 +93,17 @@ export interface VocabSrsStore {
   /* the writing-facet opt-in (mission §2 — never a grade, never a penalty) */
   writingEnabled(userId: string): Promise<boolean>;
   setWritingEnabled(userId: string, enabled: boolean, now: Date): Promise<void>;
+  /* ————— ROOT-FIX (owner mission «رفع ریشه‌ای Review» §۴, 2026-12-08) ————— */
+  /** Count revlog rows since `since` (todayReviewed for the unified stats). */
+  countReviewsSince(userId: string, since: Date): Promise<number>;
+  /** Merge the pinned session with the scheduler's LIVE due queue (the kana
+   *  reconcile contract verbatim): current card preserved when valid, stale
+   *  entries drop, newly-due entries join in REAL scheduler order. */
+  reconcileSession(
+    userId: string,
+    buildQueue: () => Promise<VocabSrsQueueEntry[]>,
+    now: Date,
+  ): Promise<VocabSrsSession>;
 }
 
 const GRADE_NUM: Record<'again' | 'hard' | 'good' | 'easy', 1 | 2 | 3 | 4> = {
@@ -306,6 +317,39 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
 
   async clearSession(userId: string): Promise<void> {
     this.sessions.delete(userId);
+  }
+
+  /* ROOT-FIX (owner mission §۴): the unified counter + the live-merge. */
+
+  async countReviewsSince(userId: string, since: Date): Promise<number> {
+    return this.revlogs.filter((r) => r.userId === userId && r.reviewedAt.getTime() >= since.getTime()).length;
+  }
+
+  async reconcileSession(
+    userId: string,
+    buildQueue: () => Promise<VocabSrsQueueEntry[]>,
+    now: Date,
+  ): Promise<VocabSrsSession> {
+    const existing = this.sessions.get(userId);
+    if (!existing || existing.position >= existing.queue.length) {
+      return this.ensureSession(userId, buildQueue, now);
+    }
+    const fresh = await buildQueue();
+    const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
+    const result = reconcileQueue(
+      { queue: existing.queue.map((e) => `${e.wordId}\u0000${e.facet}`), position: existing.position, revealed: existing.revealed },
+      fresh.map((e) => ({ key: `${e.wordId}\u0000${e.facet}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+    );
+    assertReconcileInvariants(result);
+    const byKey = new Map<string, { wordId: string; facet: VocabSrsFacet }>(
+      existing.queue.map((e) => [`${e.wordId}\u0000${e.facet}`, e] as const),
+    );
+    for (const e of fresh) byKey.set(`${e.wordId}\u0000${e.facet}`, { wordId: e.wordId, facet: e.facet });
+    const merged = result.queue.map((k) => byKey.get(k)!);
+    existing.queue = merged;
+    existing.position = result.position;
+    if (!result.currentPreserved) existing.revealed = false;
+    return existing;
   }
 
   async writingEnabled(userId: string): Promise<boolean> {
@@ -655,6 +699,62 @@ export class PgVocabSrsStore implements VocabSrsStore {
   async clearSession(userId: string): Promise<void> {
     const { db } = getDbClient();
     await db.delete(vocabSrsSessions).where(eq(vocabSrsSessions.userId, userId));
+  }
+
+  /* ROOT-FIX (owner mission §۴): the unified counter + the live-merge (Pg). */
+
+  async countReviewsSince(userId: string, since: Date): Promise<number> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select({ one: sql<number>`1` })
+      .from(vocabSrsRevlogs)
+      .where(and(eq(vocabSrsRevlogs.userId, userId), gte(vocabSrsRevlogs.reviewedAt, since)));
+    return rows.length;
+  }
+
+  async reconcileSession(
+    userId: string,
+    buildQueue: () => Promise<VocabSrsQueueEntry[]>,
+    now: Date,
+  ): Promise<VocabSrsSession> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(vocabSrsSessions).where(eq(vocabSrsSessions.userId, userId)).limit(1);
+      if (!row || row.position >= row.queue.length) {
+        const entries = await buildQueue();
+        const snapshot = entries.map((e) => ({ wordId: e.wordId, facet: e.facet }));
+        const [inserted] = await tx.db
+          .insert(vocabSrsSessions)
+          .values({ userId, queue: snapshot, position: 0, revealed: false, createdAt: now, updatedAt: now })
+          .onConflictDoUpdate({ target: vocabSrsSessions.userId, set: { updatedAt: now } })
+          .returning();
+        return this.rowToSession(inserted!);
+      }
+      const fresh = await buildQueue();
+      const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
+      const pinnedQueue = row.queue as Array<{ wordId: string; facet: string }>;
+      const result = reconcileQueue(
+        { queue: pinnedQueue.map((e) => `${e.wordId}\u0000${e.facet}`), position: row.position, revealed: row.revealed },
+        fresh.map((e) => ({ key: `${e.wordId}\u0000${e.facet}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+      );
+      assertReconcileInvariants(result);
+      const byKey = new Map<string, { wordId: string; facet: string }>(
+        pinnedQueue.map((e) => [`${e.wordId}\u0000${e.facet}`, e] as const),
+      );
+      for (const e of fresh) byKey.set(`${e.wordId}\u0000${e.facet}`, { wordId: e.wordId, facet: e.facet });
+      const merged = result.queue.map((k) => byKey.get(k)!);
+      const [updated] = await tx.db
+        .update(vocabSrsSessions)
+        .set({
+          queue: merged,
+          position: result.position,
+          revealed: result.currentPreserved ? row.revealed : false,
+          updatedAt: now,
+        })
+        .where(eq(vocabSrsSessions.userId, userId))
+        .returning();
+      return this.rowToSession(updated!);
+    });
   }
 
   async writingEnabled(userId: string): Promise<boolean> {

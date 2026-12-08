@@ -85,6 +85,13 @@
       "when": 1799500000000,
       "tag": "0011_vocab_srs",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1799600000000,
+      "tag": "0012_review_all_sessions",
+      "breakpoints": true
     }
   ]
 }

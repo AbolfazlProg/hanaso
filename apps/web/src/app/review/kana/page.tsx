@@ -2,6 +2,7 @@ import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
 import { getFsrsProfileStore, getKanaSrsStore } from '@/lib/poc/stores';
+import { resolveReviewStats } from '@/modules/review/stats';
 import type { FsrsProfile } from '@/modules/kana-srs/engine';
 import { resolveKanaSrsCard, type KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
@@ -64,26 +65,14 @@ export default async function KanaReviewPage() {
 
     /** The due queue, resolved fresh (focus-first, same-due ordering). */
     const buildQueue = () => store.listDueQueue(learnerId, new Date(), 50);
-    // ensureSession ONLY builds when absent — refresh returns the pinned
-    // session untouched (no reshuffle, no card consumed).
-    let session = await store.ensureSession(learnerId, buildQueue, now);
-
-    /* V9 (mission §1 — the intraday learning cycle): a pinned session whose
-     * remaining slice is exhausted, while minute-step slices HAVE crossed
-     * their due in the meantime, is extended (not rebuilt) with those slices
-     * — «کارت‌های دارای زمان‌بندی دقیقه‌ای همان روز باقی بمانند». The extension
-     * is idempotent per (kanaId, dimension), so a page refresh never
-     * duplicates them; the loop only needs one pass in practice. */
-    for (let guard = 0; guard < 2 && session.queue.slice(session.position).length === 0; guard += 1) {
-      const intraday = (await buildQueue()).filter((e) => Number(e.state) === 1 || Number(e.state) === 3);
-      if (intraday.length === 0) break;
-      const extended = await store.extendSession(
-        learnerId,
-        intraday.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension })),
-      );
-      if (!extended) break;
-      session = extended;
-    }
+    /* ROOT-FIX §۴ (owner mission 2026-12-08): the pinned session MERGES with
+     * the live queue on every load — the current card survives when still
+     * valid, stale entries drop, and newly-due entries (new enrollments AND
+     * intraday minute-steps) join in REAL scheduler order. The old behavior
+     * returned the stale snapshot verbatim and left new cards trapped behind
+     * it until the old array ran out. Reconcile is a pure (pinned, fresh)
+     * merge — refresh can never consume a card or duplicate entries. */
+    const session = await store.reconcileSession(learnerId, buildQueue, now);
 
     // resolve ONLY the cards the pinned session still has ahead of it;
     // entries already rated in this session (position < i) are done
@@ -115,13 +104,16 @@ export default async function KanaReviewPage() {
     .filter((c): c is KanaSrsReviewCard => c !== null);
   const accountDoor = await resolveAccountDoor();
 
+  /* ROOT-FIX §۵: the nav badge is the ONE number (all active categories);
+   * the runner's own chip keeps the kana-scoped count. */
+  const stats = await resolveReviewStats(learnerId, new Date());
   return (
     <>
       <SiteNav
         accountHref={accountDoor.href}
         accountLabel={accountDoor.label}
         active="review"
-        reviewDueCount={dueCount}
+        reviewDueCount={stats.totalDue}
       />
       {/* KANA-REVIEW-V3 §5 (no-scroll): the page header folds to ONE compact row
           and the vertical padding shrinks — header + card + four buttons must

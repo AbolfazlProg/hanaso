@@ -1,0 +1,134 @@
+/**
+ * HANASO — REVIEW BACKFILL (owner mission §۲, 2026-12-08): the controlled,
+ * idempotent enrollment of review cards for content the learner has ALREADY
+ * completed.
+ *
+ * Root cause this closes (docs/missions/REVIEW-ROOT-CAUSES.md R1.2): vocab
+ * enrollment only fired at station completion — a station completed before
+ * the VOCAB-SRS build shipped kept its words out of review forever. The
+ * backfill walks the learner's COMPLETED stations, extracts exactly what
+ * those stations really taught (vocab-card blocks → word ids, kana-card
+ * blocks → kana ids), and enrolls what is missing through the SAME idempotent
+ * store paths the live completion uses (onConflictDoNothing — re-running can
+ * never duplicate a card or touch an existing FSRS schedule).
+ *
+ * Honesty rules (the mission's §۵ admission rule, verbatim):
+ *  - ONLY stations with status='completed' count — an in-progress station
+ *    has not taught its words yet;
+ *  - ONLY words carried by a vocab-card block in THAT station enroll — a
+ *    word merely seen in dialogue/examples never enters review;
+ *  - unknown stations (content changed since completion) are skipped;
+ *  - the outcome is recorded as a learning event with source=backfill so the
+ *    enrollment is auditable against the completion-time event.
+ */
+import { CHAPTERS } from '@/modules/curriculum';
+import type { Station } from '@/modules/curriculum/types';
+import { recordLearningEvent } from '@/modules/curriculum/events';
+import { getKanaSrsStore, getStationProgressStore, getVocabSrsStore } from '@/lib/poc/stores';
+
+/** content station slug → what its cards teach (computed once per process). */
+interface StationInventory {
+  vocabWordIds: string[];
+  kanaIds: string[];
+}
+const INVENTORY_BY_SLUG = new Map<string, StationInventory>();
+for (const chapter of CHAPTERS) {
+  for (const station of chapter.stations as Station[]) {
+    const vocabWordIds: string[] = [];
+    const kanaIds: string[] = [];
+    for (const block of station.blocks ?? []) {
+      if (block.kind === 'vocab-card' && block.wordId && !vocabWordIds.includes(block.wordId)) {
+        vocabWordIds.push(block.wordId);
+      }
+      if (block.kind === 'kana-card' && block.kanaId && !kanaIds.includes(block.kanaId)) {
+        kanaIds.push(block.kanaId);
+      }
+    }
+    if (vocabWordIds.length > 0 || kanaIds.length > 0) {
+      INVENTORY_BY_SLUG.set(station.slug, { vocabWordIds, kanaIds });
+    }
+  }
+}
+
+/** Test seam: the inventory for one station (empty for stations that teach
+ *  no reviewable cards — most exercise/grammar stations). */
+export function stationInventoryForTests(slug: string): StationInventory | null {
+  return INVENTORY_BY_SLUG.get(slug) ?? null;
+}
+
+export interface BackfillOutcome {
+  scannedStations: number;
+  completedWithCards: number;
+  vocabEnrolled: string[];
+  vocabAlready: number;
+  kanaEnrolled: string[];
+  kanaAlready: number;
+  skippedUnknownStations: string[];
+}
+
+/**
+ * Enroll the review cards the learner's completed stations should have
+ * created. Idempotent end-to-end: run it twice (or from two surfaces at
+ * once) and the second run reports everything as `already`.
+ */
+export async function backfillReviewEnrollments(userId: string, now: Date = new Date()): Promise<BackfillOutcome> {
+  const progressStore = getStationProgressStore();
+  const rows = await progressStore.listForUser(userId);
+  const completed = rows.filter((r) => r.status === 'completed').map((r) => r.stationSlug);
+
+  const vocabWordIds = new Set<string>();
+  const kanaIds = new Set<string>();
+  const skippedUnknownStations: string[] = [];
+  let completedWithCards = 0;
+  for (const slug of completed) {
+    const inv = INVENTORY_BY_SLUG.get(slug);
+    if (!inv) {
+      // a station the current content no longer knows (renamed/rebuilt) — its
+      // live completion already enrolled what it taught; nothing to infer.
+      if (rows.find((r) => r.stationSlug === slug)) skippedUnknownStations.push(slug);
+      continue;
+    }
+    if (inv.vocabWordIds.length === 0 && inv.kanaIds.length === 0) continue;
+    completedWithCards += 1;
+    for (const w of inv.vocabWordIds) vocabWordIds.add(w);
+    for (const k of inv.kanaIds) kanaIds.add(k);
+  }
+
+  const outcome: BackfillOutcome = {
+    scannedStations: completed.length,
+    completedWithCards,
+    vocabEnrolled: [],
+    vocabAlready: 0,
+    kanaEnrolled: [],
+    kanaAlready: 0,
+    skippedUnknownStations,
+  };
+
+  if (vocabWordIds.size > 0) {
+    const res = await getVocabSrsStore().enroll(userId, [...vocabWordIds], null, now);
+    outcome.vocabEnrolled = res.enrolled;
+    outcome.vocabAlready = res.already.length;
+  }
+  if (kanaIds.size > 0) {
+    const res = await getKanaSrsStore().enroll(userId, [...kanaIds], null, now);
+    outcome.kanaEnrolled = res.enrolled;
+    outcome.kanaAlready = res.already.length;
+  }
+
+  if (outcome.vocabEnrolled.length > 0 || outcome.kanaEnrolled.length > 0) {
+    recordLearningEvent(
+      'fsrs_cards_enrolled',
+      {
+        source: 'backfill',
+        stations_scanned: outcome.scannedStations,
+        stations_with_cards: outcome.completedWithCards,
+        vocab_items: outcome.vocabEnrolled,
+        kana_items: outcome.kanaEnrolled,
+        enrolled_count: outcome.vocabEnrolled.length + outcome.kanaEnrolled.length,
+        engine: outcome.vocabEnrolled.length > 0 ? 'VOCAB-SRS' : 'KANA-SRS',
+      },
+      userId,
+    );
+  }
+  return outcome;
+}

@@ -18,6 +18,10 @@ export interface StationProgressRepository {
   get(userId: string, stationSlug: string): Promise<StationState | null>;
   upsert(userId: string, stationSlug: string, state: StationState): Promise<StationState>;
   listForUnit(userId: string, stationSlugs: string[]): Promise<StationState[]>;
+  /** ROOT-FIX (backfill §۲): every stored station row of a learner in ONE
+   *  query — the vocab backfill matches completed stations against content
+   *  without N point-reads. */
+  listForUser(userId: string): Promise<StationState[]>;
   incrementAttempts(userId: string, stationSlug: string): Promise<number>;
 }
 
@@ -68,6 +72,15 @@ export class InMemoryStationProgressRepository implements StationProgressReposit
       const st = this.rows.get(this.key(userId, slug));
       return st ? [{ ...st }] : [];
     });
+  }
+
+  async listForUser(userId: string): Promise<StationState[]> {
+    const out: StationState[] = [];
+    for (const [key, row] of this.rows) {
+      if (key.startsWith(`${userId}::`)) out.push({ ...row });
+    }
+    return out;
+  }
   }
 
   async incrementAttempts(userId: string, stationSlug: string): Promise<number> {

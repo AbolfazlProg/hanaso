@@ -31,6 +31,7 @@ import { assertProductionDatabase, databaseConfigured, getDbClient } from '@/db/
 import { createFsrsReviewStore, InMemoryFsrsReviewStore, type FsrsReviewStore } from '@/modules/fsrs/review-store';
 import { createKanaSrsStore, InMemoryKanaSrsStore, type KanaSrsStore } from '@/modules/kana-srs/store';
 import { createVocabSrsStore, InMemoryVocabSrsStore, type VocabSrsStore } from '@/modules/vocab-srs/store';
+import { createReviewAllSessionStore, InMemoryReviewAllSessionStore, type ReviewAllSessionStore } from '@/modules/review/all-store';
 import { createFsrsProfileStore, type FsrsProfileStore } from '@/modules/kana-srs/profile-store';
 import {
   createLearningEventsStore,
@@ -74,6 +75,7 @@ storeCache.__hanasoStores ??= {
   fsrsReviewStore: null,
   kanaSrsStore: null,
   vocabSrsStore: null,
+  reviewAllSessionStore: null,
   fsrsProfileStore: null,
   learningEventsStore: null,
 };
@@ -185,6 +187,13 @@ export function getKanaSrsStore(): KanaSrsStore {
   assertStoreBackend();
   singletons.kanaSrsStore ??= usingPostgresStores() ? createKanaSrsStore() : new InMemoryKanaSrsStore();
   return singletons.kanaSrsStore;
+}
+
+/** REVIEW-ALL (2026-12-08): the mixed Review-All pinned session store. */
+export function getReviewAllSessionStore(): ReviewAllSessionStore {
+  assertStoreBackend();
+  singletons.reviewAllSessionStore ??= createReviewAllSessionStore();
+  return singletons.reviewAllSessionStore;
 }
 
 /** Durable learning-behavior events (owner-pass monitoring mandate — modules/analytics/store.ts). */
