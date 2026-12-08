@@ -68,7 +68,7 @@ describe('the per-facet scheduler', () => {
   });
 
   it('a weak answer locks the focus to the graded facet; strength drains it', () => {
-    let card = createVocabSrsCard('voc-san', null, NOW);
+    const card = createVocabSrsCard('voc-san', null, NOW);
     const weak = applyVocabSrsReview(card, { wordId: 'voc-san', facet: 'recognition', rating: 'again' }, LATER);
     expect(weak.card.focusFacet).toBe('recognition');
     expect(weak.card.focusStreak).toBe(1);
@@ -90,7 +90,7 @@ describe('the per-facet scheduler', () => {
   });
 
   it('introduces at most ONE pending facet per strong submit', () => {
-    let card = createVocabSrsCard('voc-daigaku', null, NOW);
+    const card = createVocabSrsCard('voc-daigaku', null, NOW);
     // recognition still New (state 0) — nothing joins
     const none = introducePendingFacets(card, LATER);
     expect(none.introduced).toEqual([]);
@@ -109,7 +109,7 @@ describe('the per-facet scheduler', () => {
   });
 
   it('the queue serves only introduced facets, focus-first at the same instant', () => {
-    let card = createVocabSrsCard('voc-kimashita', null, new Date(NOW.getTime() - 86_400_000));
+    const card = createVocabSrsCard('voc-kimashita', null, new Date(NOW.getTime() - 86_400_000));
     // force: recognition + listening due, listening is focus
     card = {
       ...card,
@@ -175,7 +175,6 @@ describe('the store contract (InMemory twin)', () => {
     await store.enroll('u1', ['voc-daigaku'], 'stn-1', new Date(NOW.getTime() - 90_000_000));
     // force the writing facet introduced + due
     const [base] = await store.listCards('u1');
-    const forced = {
       ...base!,
       facets: {
         ...base!.facets,

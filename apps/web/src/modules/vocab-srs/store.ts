@@ -15,7 +15,6 @@
  *    introduction); skip is never a grade.
  */
 import { and, desc, eq, gte, sql } from 'drizzle-orm';
-import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
 import { runInTx, usingDbTransactions } from '@/db/transactions';
@@ -30,7 +29,7 @@ import {
   type VocabSrsFacet,
   type VocabSrsQueueEntry,
 } from './scheduler';
-import { engineFor, type FsrsProfile } from '../kana-srs/engine';
+import type { FsrsProfile } from '../kana-srs/engine';
 
 export type { VocabSrsQueueEntry } from './scheduler';
 
@@ -290,7 +289,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
   async ensureSession(
     userId: string,
     buildQueue: () => Promise<VocabSrsQueueEntry[]>,
-    _now: Date,
+    now: Date,
   ): Promise<VocabSrsSession> {
     const existing = this.sessions.get(userId);
     if (existing && existing.position < existing.queue.length) return existing;
@@ -320,7 +319,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     return session;
   }
 
-  async advanceSession(userId: string, _now: Date): Promise<VocabSrsSession> {
+  async advanceSession(userId: string, now: Date): Promise<VocabSrsSession> {
     const session = this.sessions.get(userId);
     if (!session) throw new Error('vocab-srs: advance on a session that does not exist');
     session.position = Math.min(session.position + 1, session.queue.length);
@@ -328,7 +327,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     return session;
   }
 
-  async backSession(userId: string, _now: Date): Promise<VocabSrsSession | null> {
+  async backSession(userId: string, now: Date): Promise<VocabSrsSession | null> {
     const session = this.sessions.get(userId);
     if (!session) return null;
     session.position = Math.max(session.position - 1, 0);
@@ -336,7 +335,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     return session;
   }
 
-  async markSessionRevealed(userId: string, revealed: boolean, _now: Date): Promise<void> {
+  async markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void> {
     const session = this.sessions.get(userId);
     if (session) session.revealed = revealed;
   }
@@ -386,7 +385,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     return this.writingPrefs.get(userId) ?? true;
   }
 
-  async setWritingEnabled(userId: string, enabled: boolean, _now: Date): Promise<void> {
+  async setWritingEnabled(userId: string, enabled: boolean, now: Date): Promise<void> {
     this.writingPrefs.set(userId, enabled);
   }
 

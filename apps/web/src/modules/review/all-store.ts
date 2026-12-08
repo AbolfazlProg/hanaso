@@ -73,7 +73,7 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
     return existing;
   }
 
-  async advanceSession(userId: string, _now: Date): Promise<ReviewAllSession> {
+  async advanceSession(userId: string): Promise<ReviewAllSession> {
     const session = this.sessions.get(userId);
     if (!session) throw new Error('review-all: advance on a session that does not exist');
     session.position = Math.min(session.position + 1, session.queue.length);
@@ -81,7 +81,7 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
     return session;
   }
 
-  async backSession(userId: string, _now: Date): Promise<ReviewAllSession | null> {
+  async backSession(userId: string): Promise<ReviewAllSession | null> {
     const session = this.sessions.get(userId);
     if (!session) return null;
     session.position = Math.max(session.position - 1, 0);
@@ -89,7 +89,7 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
     return session;
   }
 
-  async markSessionRevealed(userId: string, revealed: boolean, _now: Date): Promise<void> {
+  async markSessionRevealed(userId: string, revealed: boolean): Promise<void> {
     const session = this.sessions.get(userId);
     if (session) session.revealed = revealed;
   }
