@@ -31,10 +31,7 @@ import { assertProductionDatabase, databaseConfigured, getDbClient } from '@/db/
 import { createFsrsReviewStore, InMemoryFsrsReviewStore, type FsrsReviewStore } from '@/modules/fsrs/review-store';
 import { createKanaSrsStore, InMemoryKanaSrsStore, type KanaSrsStore } from '@/modules/kana-srs/store';
 import { createVocabSrsStore, InMemoryVocabSrsStore, type VocabSrsStore } from '@/modules/vocab-srs/store';
-import {
-  createReviewAllSessionStore,
-  type ReviewAllSessionStore,
-} from '@/modules/review/all-store';
+import { createReviewAllSessionStore, type ReviewAllSessionStore } from '@/modules/review/all-store';
 import { createFsrsProfileStore, type FsrsProfileStore } from '@/modules/kana-srs/profile-store';
 import {
   createLearningEventsStore,
