@@ -93,8 +93,8 @@ export default async function VocabReviewPage() {
       ).card;
     });
     dueCount = count;
-  } catch {
-    loadFailed = true;
+  } catch (err) {
+    console.error("[hanaso/vocab-review] page load failed", err); loadFailed = true;
   }
 
   const accountDoor = await resolveAccountDoor();

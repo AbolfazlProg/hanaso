@@ -33,7 +33,7 @@ import { lineText, type Dialogue } from '@/modules/dialogue';
 import { loadDialogue } from '@/modules/dialogue/content/loader';
 import { previewKanaSrsIntervals } from '@/modules/kana-srs/resolve';
 import type { FsrsProfile } from '../kana-srs/engine';
-import { VOCAB_SRS_FACET_TASK_FA, type VocabSrsFacet } from './scheduler';
+import { VOCAB_SRS_FACET_TASK_FA, VOCAB_SRS_CONTEXTUAL_SITUATIONAL_TASK_FA, type VocabSrsFacet } from './scheduler';
 
 /** The word chapter of the pilot (mission §6: first-meeting-01 ONLY). */
 const PILOT_CHAPTERS: Chapter[] = [CHAPTER_FIRST_MEETING];
@@ -316,6 +316,13 @@ export function resolveVocabSrsCardWithContext(
   const preview = entry.schedule ? previewKanaSrsIntervals(entry.schedule, now, ctx.profile ?? null) : null;
 
   const round = entry.schedule?.reps ?? 0;
+  const ctxTemplate = entry.facet === 'contextual' ? contextualFor(word, chapter, round) : {};
+  // the front's ONLY guidance must MATCH the served template (a cloze round
+  // says «جای خالی», a situational round says «موقعیت») — one line, no dupes
+  const taskFa =
+    entry.facet === 'contextual' && ctxTemplate.contextualMode === 'situational'
+      ? VOCAB_SRS_CONTEXTUAL_SITUATIONAL_TASK_FA
+      : VOCAB_SRS_FACET_TASK_FA[entry.facet];
 
   return {
     resolved: true,
@@ -328,11 +335,11 @@ export function resolveVocabSrsCardWithContext(
       meaningFa: word.meaningFa,
       noteFa: word.noteFa,
       audio,
-      ...(entry.facet === 'contextual' ? contextualFor(word, chapter, round) : {}),
+      ...ctxTemplate,
       round,
       isFocus: entry.isFocus,
       dueAt: entry.dueAt,
-      taskFa: VOCAB_SRS_FACET_TASK_FA[entry.facet],
+      taskFa,
       writingUnits: entry.facet === 'writing' ? writingUnits : undefined,
       kanjiInfo,
       examples: examplesFor(word, chapter),

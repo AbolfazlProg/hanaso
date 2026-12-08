@@ -36,7 +36,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { Eraser, Mic, MicOff, Play, Volume2 } from 'lucide-react';
+import { ArrowLeft, Eraser, Mic, MicOff, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
@@ -514,7 +514,6 @@ export function VocabReviewRunner({
           <p className="max-w-sm rounded-xl border border-indigo/25 bg-indigo-wash/40 px-4 py-3 text-body leading-relaxed text-ink">
             {card.situational.situationFa}
           </p>
-          <p className="text-caption text-ink-soft">{fa.vocabReview.situationalPrompt}</p>
         </div>
       ) : null}
       {card.facet === 'contextual' && card.contextualMode !== 'situational' && card.cloze ? (
@@ -522,7 +521,6 @@ export function VocabReviewRunner({
           <JaBlock className="max-w-sm text-lead font-bold leading-loose" data-vocab-front="cloze">
             {card.cloze.blanked}
           </JaBlock>
-          <p className="text-caption text-ink-soft">{fa.vocabReview.clozePrompt}</p>
         </div>
       ) : null}
       {card.facet === 'contextual' && !card.cloze && !card.situational ? (
@@ -620,6 +618,7 @@ export function VocabReviewRunner({
         data-reveal-button
       >
         {fa.vocabReview.revealHint}
+        <ArrowLeft aria-hidden className="size-4" />
       </button>
       <KeyboardHint />
     </>

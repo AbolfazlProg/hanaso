@@ -50,6 +50,11 @@ export const VOCAB_SRS_FACET_TASK_FA: Record<VocabSrsFacet, string> = {
   speaking: 'واژه را با صدای بلند بگو؛ صدایت را ضبط کن و با نمونهٔ مرجع بسنج.',
 };
 
+/** The contextual facet's SITUATIONAL round swaps the cloze wording — the
+ *  front's single task line must describe the served template, never both. */
+export const VOCAB_SRS_CONTEXTUAL_SITUATIONAL_TASK_FA =
+  'این موقعیت را بخوان و واژهٔ مناسب را به یاد بیاور.';
+
 /** Reading-side facet ids (writing/speaking are opt-in via the learner's
  *  settings — skip/disable is never a grade, never a penalty). */
 export const VOCAB_SRS_READING_FACETS: readonly VocabSrsFacet[] = [

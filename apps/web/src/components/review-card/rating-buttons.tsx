@@ -18,8 +18,9 @@ export function HintDot({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   return (
     <span className="relative inline-flex">
-      <button
-        type="button"
+      <span
+        role="button"
+        tabIndex={0}
         aria-label={fa.kanaReview.hintA11y}
         onClick={(e) => {
           e.stopPropagation(); // never triggers the parent rating button
@@ -28,11 +29,11 @@ export function HintDot({ text }: { text: string }) {
         onBlur={() => setOpen(false)}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
-        className="flex size-5 items-center justify-center rounded-full border border-ink-faint/50 bg-paper text-[11px] font-bold leading-none text-ink-soft transition-colors hover:border-ink-soft hover:text-ink"
+        className="flex size-5 cursor-pointer items-center justify-center rounded-full border border-ink-faint/50 bg-paper text-[11px] font-bold leading-none text-ink-soft transition-colors hover:border-ink-soft hover:text-ink"
         data-hint-dot
       >
         !
-      </button>
+      </span>
       {open ? (
         <span
           role="tooltip"
