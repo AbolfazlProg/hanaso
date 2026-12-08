@@ -94,7 +94,8 @@ export default async function KanaReviewPage() {
     const count = await store.countDue(learnerId, now);
     dueCount = count;
     sessionRevealed = session.revealed;
-  } catch {
+  } catch (err) {
+    console.error('[hanaso/kana-review] page load failed', err);
     loadFailed = true;
   }
 

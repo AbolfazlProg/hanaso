@@ -1,23 +1,39 @@
 /**
- * HANASO — VOCAB-SRS resolve (2026-12-07): the review card for one word facet.
+ * HANASO — VOCAB-SRS resolve (2026-12-07; REVIEW-UNIFY 2026-12-08): the review
+ * card for one word facet.
  *
  * The kana resolve pattern (modules/kana-srs/resolve.ts) carried to words,
- * with the owner mission's §4 kanji-display policy riding the EXISTING
- * Knowledge Registry + reading model (no parallel source of truth):
+ * with the owner mission's §6 kanji-display policy riding the EXISTING
+ * Knowledge Registry + learner view (no parallel source of truth):
  *  - a kanji the learner has not been taught renders with furigana;
  *  - a taught kanji + taught reading renders clean (no ruby);
  *  - the LEAK rule (§4 exception): on facets whose question IS the word
  *    (recognition/listening/active-recall/contextual fronts + writing), no
  *    furigana, no reading, no meaning — nothing that answers the question.
+ *    (speaking is a production exercise: the word+meaning ARE the prompt.)
+ *
+ * REVIEW-UNIFY fixes (the #237 deviations, owner mission 2026-12-08):
+ *  - previewIntervalsMs is the REAL FSRS math (the kana resolve's exported
+ *    previewKanaSrsIntervals with the learner's own profile) — the #237 stub
+ *    returned zeros and the page never passed a profile;
+ *  - the contextual facet ROTATES among the word's taught host lines
+ *    (round-robin on the facet's review count — «از یک جملهٔ ثابت برای تمام
+ *    مرورها استفاده نکن») and alternates cloze ↔ situational recall;
+ *  - the #237 build read `chapter.dialogue` — a field the Chapter type never
+ *    had — so EVERY cloze silently resolved empty; the dialogue loads via the
+ *    chapter's dialogueSlug now (taught-only content, no fabrication);
+ *  - taskFa comes from the scheduler's facet task sentences (was '').
  *
  * Content source: the static chapter bundle (CHAPTER_FIRST_MEETING words —
  * the in-process registry; NO Learning API call per card, mission §5).
  */
 import { CHAPTER_FIRST_MEETING, type Chapter, type VocabItem } from '@/modules/curriculum';
 import { wordAudioEntry } from '@/modules/audio/word-audio';
-import { engineFor, type FsrsProfile } from '../kana-srs/engine';
-import type { Card } from 'ts-fsrs';
-import type { VocabSrsFacet } from './scheduler';
+import { lineText, type Dialogue } from '@/modules/dialogue';
+import { loadDialogue } from '@/modules/dialogue/content/loader';
+import { previewKanaSrsIntervals } from '@/modules/kana-srs/resolve';
+import type { FsrsProfile } from '../kana-srs/engine';
+import { VOCAB_SRS_FACET_TASK_FA, VOCAB_SRS_CONTEXTUAL_SITUATIONAL_TASK_FA, type VocabSrsFacet } from './scheduler';
 
 /** The word chapter of the pilot (mission §6: first-meeting-01 ONLY). */
 const PILOT_CHAPTERS: Chapter[] = [CHAPTER_FIRST_MEETING];
@@ -74,14 +90,18 @@ export function splitWritingUnits(text: string): string[] {
   return units.filter((u) => u.length > 0);
 }
 
-/** Per-kanji display policy from the learner's Knowledge Registry view (§4). */
+/** Per-kanji display policy from the learner's Knowledge Registry view (§6). */
 export interface KanjiDisplayInfo {
   literal: string;
   /** true = learner has been taught this kanji's shape → clean display. */
   taught: boolean;
-  /** shown when taught but the WORD's reading is not a known reading. */
+  /** The word's reading of the whole run — shown as furigana when the
+   *  learner has not been taught this reading yet. */
   furigana?: string;
 }
+
+/** The contextual facet's round-robin pick (REVIEW-UNIFY §۴ — variety). */
+export type ContextualMode = 'cloze' | 'situational';
 
 /** The review card served to the runner (all display data; no secrets). */
 export interface VocabSrsReviewCard {
@@ -98,7 +118,13 @@ export interface VocabSrsReviewCard {
   audio: { opus: string; m4a: string } | null;
   /** Contextual facet: the cloze sentence (from the taught dialogue). */
   cloze?: { sentenceJa: string; translationFa: string; blanked: string; answer: string };
-  /** The contextual/situational variant sentence pick. */
+  /** Which contextual template THIS round serves (rotates with reps). */
+  contextualMode?: ContextualMode;
+  /** Situational recall: a short real situation (the taught line's Persian
+   *  scene) — the word is recalled, never shown. */
+  situational?: { situationFa: string; answerJa: string };
+  /** The facet's review count (drives the template rotation). */
+  round?: number;
   isFocus: boolean;
   dueAt: string;
   taskFa: string;
@@ -112,61 +138,129 @@ export interface VocabSrsReviewCard {
   previewIntervalsMs?: Record<'again' | 'hard' | 'good' | 'easy', number>;
 }
 
+/* ---- the chapter's ANCHOR DIALOGUE (REVIEW-UNIFY root-fix) ----
+ * The #237 build read `chapter.dialogue` — a field the Chapter type never
+ * had — so the contextual facet silently resolved NO sentence for ANY word
+ * (every cloze card degraded to the «بی‌محتوا» note). The dialogue is a
+ * SEPARATE content module addressed by the chapter's dialogueSlug: loaded
+ * once per process here, taught-only by construction. */
+const DIALOGUES_BY_SLUG = new Map<string, Dialogue | null>();
+function dialogueLines(chapter: Chapter): Array<{ id: string; ja: string; fa: string }> {
+  const slug = (chapter as { dialogueSlug?: string }).dialogueSlug;
+  if (!slug) return [];
+  if (!DIALOGUES_BY_SLUG.has(slug)) {
+    try {
+      DIALOGUES_BY_SLUG.set(slug, loadDialogue(slug));
+    } catch {
+      DIALOGUES_BY_SLUG.set(slug, null); // honest-absent — no fabricated lines
+    }
+  }
+  const dialogue = DIALOGUES_BY_SLUG.get(slug);
+  if (!dialogue) return [];
+  return dialogue.lines.map((l) => ({ id: l.id, ja: lineText(l), fa: l.fa }));
+}
+
 /** The example sentences for the back: the word's OWN source dialogue line
  *  (first teaching encounter) + its host line's translation — taught-only,
  *  exactly the mission's §3 («مثال طبیعی و قبلاً آموزش‌داده‌شده»). */
 function examplesFor(word: VocabItem, chapter: Chapter): VocabSrsReviewCard['examples'] {
-  const dialogue = (chapter as { dialogue?: { lines?: Array<{ id: string; ja: string; fa: string }> } }).dialogue;
-  const lines = dialogue?.lines ?? [];
+  const lines = dialogueLines(chapter);
   const out: VocabSrsReviewCard['examples'] = [];
-  const host = lines.find((l) => l.id === word.lineRef) ?? lines.find((l) => (l.ja ?? '').includes(word.surfaceInLine));
+  const host = lines.find((l) => l.id === word.lineRef) ?? lines.find((l) => l.ja.includes(word.surfaceInLine));
   if (host) out.push({ ja: host.ja, fa: host.fa });
   return out.slice(0, 2);
 }
 
-/** Furigana DSL → per-kanji readings (中国人[ちゅうごくじん] → 中=ちゅう, 国=ごく, 人=じん). */
-function furiganaParts(termFurigana: string | undefined, term: string): string[] | null {
+/** Furigana DSL → the whole-run reading (中国人[ちゅうごくじん] → ちゅうごくじん). */
+function furiganaParts(termFurigana: string | undefined): string | null {
   if (!termFurigana) return null;
   const m = termFurigana.match(/^(.*)\[(.*)\]$/);
   if (!m) return null;
-  const base = m[1]!;
-  const reading = m[2]!;
-  // distribute the reading over the kanji run + trailing kana
-  const kanjiRun = base.replace(/[^\u4E00-\u9FFF]/g, '');
-  if (kanjiRun.length === 0) return null;
-  void term;
-  return [reading]; // whole-run reading; per-kanji split when readings register ships
+  return m[2]!;
 }
 
-/** The cloze for the contextual facet: the word's host line with the word
- *  blanked. Rotation between the (up to 2) valid lines is the learner-agnostic
- *  modulo pick (variety, mission §2-۴). */
-function clozeFor(word: VocabItem, chapter: Chapter): VocabSrsReviewCard['cloze'] {
-  const dialogue = (chapter as { dialogue?: { lines?: Array<{ id: string; ja: string; fa: string }> } }).dialogue;
-  const lines = dialogue?.lines ?? [];
-  const hosts = lines.filter((l) => (l.ja ?? '').includes(word.surfaceInLine));
-  if (hosts.length === 0) return undefined;
-  const pick = hosts[(word.id.charCodeAt(0) + hosts.length) % hosts.length]!;
-  const blanked = pick.ja.replace(word.surfaceInLine, '＿＿＿');
-  if (blanked === pick.ja) return undefined; // nothing to blank — refuse honestly
-  return { sentenceJa: pick.ja, translationFa: pick.fa, blanked, answer: word.surfaceInLine };
+/** The taught dialogue lines containing the word — the pool the contextual
+ *  facet rotates across (variety, mission §۴: «بین مثال‌های معتبر تنوع»). */
+function hostLines(word: VocabItem, chapter: Chapter): Array<{ id: string; ja: string; fa: string }> {
+  return dialogueLines(chapter).filter((l) => l.ja.includes(word.surfaceInLine));
 }
+
+/** The contextual templates for ONE round: the round-robin host line pick
+ *  (stirred by the word id so different words do not sync) + the cloze ↔
+ *  situational alternation. Both come from TAUGHT dialogue only. */
+function contextualFor(
+  word: VocabItem,
+  chapter: Chapter,
+  round: number,
+): Pick<VocabSrsReviewCard, 'cloze' | 'contextualMode' | 'situational'> {
+  const hosts = hostLines(word, chapter);
+  if (hosts.length === 0) return {};
+  const pick = hosts[(word.id.length + round) % hosts.length]!;
+  const blanked = pick.ja.replace(word.surfaceInLine, '＿＿＿');
+  const mode: ContextualMode = round % 2 === 1 ? 'situational' : 'cloze';
+  const out: Pick<VocabSrsReviewCard, 'cloze' | 'contextualMode' | 'situational'> = { contextualMode: mode };
+  if (blanked !== pick.ja) {
+    out.cloze = { sentenceJa: pick.ja, translationFa: pick.fa, blanked, answer: word.surfaceInLine };
+  }
+  if (mode === 'situational' && pick.fa.trim()) {
+    // the SITUATION is the taught line's Persian scene; the answer stays Japanese
+    out.situational = { situationFa: pick.fa, answerJa: pick.ja };
+  }
+  return out;
+}
+
+/** The per-learner kanji truth the page resolves once per request (from the
+ *  Knowledge Registry learner view — completed stations ONLY). */
+export interface VocabLearnerKanjiView {
+  /** literal → taught state + the readings this learner was taught. */
+  get(literal: string): { taught: boolean; readings: string[] } | undefined;
+}
+
+const UNTAUGHT_KANJI: { taught: boolean; readings: string[] } = { taught: false, readings: [] };
 
 /**
- * Resolve the review card for one queue entry. `knownKanji`/`knownReadings`
- * come from the caller's Knowledge Registry view (the page resolves them
- * once per request — no per-card registry walks).
+ * Resolve the review card for one queue entry.
+ *
+ * `profile` powers the REAL per-button FSRS intervals (the learner's own
+ * engine). `learnerKanji` is the caller's Knowledge Registry view (one walk
+ * per request — never per card). `schedule` carries the facet's live FSRS
+ * Card; its `reps` drives the contextual rotation.
  */
 export function resolveVocabSrsCard(entry: {
   wordId: string;
   facet: VocabSrsFacet;
   dueAt: string;
   isFocus: boolean;
-  schedule?: Card;
+  schedule?: {
+    state: number;
+    stability: number;
+    difficulty: number;
+    due: Date;
+    last_review?: Date | null;
+    reps: number;
+    lapses: number;
+  };
 }): {
   card: VocabSrsReviewCard;
   resolved: boolean;
 } {
+  return resolveVocabSrsCardWithContext(entry, { profile: null, learnerKanji: undefined });
+}
+
+/** The full-context resolve — the pages (and the Review-All resolver) call
+ *  this; the thin `resolveVocabSrsCard` stays for existing callers. */
+export function resolveVocabSrsCardWithContext(
+  entry: Parameters<typeof resolveVocabSrsCard>[0],
+  ctx: {
+    profile?: FsrsProfile | null;
+    learnerKanji?: VocabLearnerKanjiView;
+    now?: Date;
+  },
+): {
+  card: VocabSrsReviewCard;
+  resolved: boolean;
+} {
+  const now = ctx.now ?? new Date();
   const found = WORDS_BY_ID.get(entry.wordId);
   if (!found) {
     // honest unknown — the runner renders an unrateable card (kana pattern)
@@ -194,30 +288,41 @@ export function resolveVocabSrsCard(entry: {
   const audioEntry = wordAudioEntry(word.wordAudio ?? word.id);
   const audio = audioEntry?.path ? { opus: audioEntry.path.opus, m4a: audioEntry.path.m4a } : null;
 
-  const leaky =
-    entry.facet === 'recognition' ||
-    entry.facet === 'listening' ||
-    entry.facet === 'active-recall' ||
-    entry.facet === 'contextual' ||
-    entry.facet === 'writing';
-
-  // per-kanji display info (§4 — the Registry view decides; back side only
-  // for leaky facets, front allowed only where it cannot answer the question)
+  // per-kanji display info (§6 — the Registry view decides): a kanji the
+  // learner was taught + whose word-reading they were taught renders clean;
+  // otherwise the run's furigana rides the info for the ruby decisions.
+  const runReading = furiganaParts(word.termFurigana);
   const kanjiInfo: KanjiDisplayInfo[] = [];
   for (const literal of word.term) {
     if (!/[\u4E00-\u9FFF\u3005]/.test(literal)) continue;
-    kanjiInfo.push({ literal, taught: false, furigana: furiganaParts(word.termFurigana, word.term)?.join('') });
+    const learner = ctx.learnerKanji?.get(literal) ?? UNTAUGHT_KANJI;
+    // the WORD's reading counts as taught only when the learner's own view
+    // lists it among this kanji's taught readings
+    const readingTaught = learner.readings.some((r) => !!r && runReading?.includes(r));
+    kanjiInfo.push({
+      literal,
+      taught: learner.taught && readingTaught,
+      furigana: learner.taught && readingTaught ? undefined : (runReading ?? word.readingKana),
+    });
   }
-  void leaky;
 
-  const writingUnits = word
-    ? splitWritingUnits(word.readingKana.startsWith('〜') ? word.readingKana : word.readingKana).map((char) => ({
-        char,
-        available: true, // the CLIENT's loadWritingCharData decides per unit honestly
-      }))
-    : [];
+  const writingUnits = splitWritingUnits(word.readingKana).map((char) => ({
+    char,
+    available: true, // the CLIENT's loadWritingCharData decides per unit honestly
+  }));
 
-  const intervals = entry.schedule ? previewIntervals(entry.schedule) : undefined;
+  // the REAL per-button FSRS intervals (kana resolve's contract — the
+  // learner's own engine parameters; the #237 zeros stub is gone)
+  const preview = entry.schedule ? previewKanaSrsIntervals(entry.schedule, now, ctx.profile ?? null) : null;
+
+  const round = entry.schedule?.reps ?? 0;
+  const ctxTemplate = entry.facet === 'contextual' ? contextualFor(word, chapter, round) : {};
+  // the front's ONLY guidance must MATCH the served template (a cloze round
+  // says «جای خالی», a situational round says «موقعیت») — one line, no dupes
+  const taskFa =
+    entry.facet === 'contextual' && ctxTemplate.contextualMode === 'situational'
+      ? VOCAB_SRS_CONTEXTUAL_SITUATIONAL_TASK_FA
+      : VOCAB_SRS_FACET_TASK_FA[entry.facet];
 
   return {
     resolved: true,
@@ -230,27 +335,35 @@ export function resolveVocabSrsCard(entry: {
       meaningFa: word.meaningFa,
       noteFa: word.noteFa,
       audio,
-      cloze: entry.facet === 'contextual' ? clozeFor(word, chapter) : undefined,
+      ...ctxTemplate,
+      round,
       isFocus: entry.isFocus,
       dueAt: entry.dueAt,
-      taskFa: '',
+      taskFa,
       writingUnits: entry.facet === 'writing' ? writingUnits : undefined,
       kanjiInfo,
       examples: examplesFor(word, chapter),
-      previewIntervalsMs: intervals,
+      ...(preview ? { previewIntervalsMs: preview } : {}),
     },
   };
 }
 
-/** The four real FSRS preview intervals (kana resolve's contract — the
- *  learner's own engine parameters when a profile row exists). */
-function previewIntervals(
-  schedule: Card,
+/** Kept for compatibility with the #237 import sites — the interval helper
+ *  now computes REAL numbers (the stub that returned {0,0,0,0} is gone). */
+export function previewIntervals(
+  schedule: NonNullable<Parameters<typeof resolveVocabSrsCard>[0]['schedule']>,
   profile?: FsrsProfile | null,
-): Record<'again' | 'hard' | 'good' | 'easy', number> {
-  const engine = profile ? engineFor(profile) : undefined;
-  const e = engine;
-  void e;
-  // filled by the page (it owns the profile); the pure fn keeps the shape
-  return { again: 0, hard: 0, good: 0, easy: 0 };
+  now: Date = new Date(),
+): Record<'again' | 'hard' | 'good' | 'easy', number> | null {
+  return previewKanaSrsIntervals(schedule, now, profile ?? null);
+}
+
+/** The speaking facet's content gate (§۴): a word earns the speaking cycle
+ *  ONLY when its own INDEPENDENT audio exists in the DD-119 registry — a
+ *  sentence/conversation audio never stands in for the word (honest-absent). */
+export function vocabWordAudioAvailable(wordId: string): boolean {
+  const found = WORDS_BY_ID.get(wordId);
+  if (!found) return false;
+  const audioEntry = wordAudioEntry(found.word.wordAudio ?? found.word.id);
+  return !!audioEntry?.path?.opus;
 }

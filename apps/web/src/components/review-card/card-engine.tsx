@@ -1,0 +1,394 @@
+'use client';
+/**
+ * THE SHARED CARD ENGINE (review-unify 2026-12-08) — ONE flashcard engine for
+ * every review surface.
+ *
+ * This file is a VERBATIM extraction from the kana reference runner
+ * (`app/review/kana/kana-review-runner.tsx`, V9/V10 — the design contract in
+ * its header §1–§7): the stage, the 3D flip, the exit/enter transitions, the
+ * drag hand, the flip lock windows and the transform ordering are THE SAME
+ * CODE that the owner approved for kana — moved, not rewritten. Both runners
+ * (kana + vocab) consume this engine, so the two surfaces cannot drift again
+ * (the mission: «یک Card Surface مشترک، یک Flip Mechanism مشترک …»).
+ *
+ * Runners keep ONLY their surface-specific content: the facet's front, the
+ * back dossier rows, and the API calls (rating/skip/back/reveal). Everything
+ * visual/kinetic lives here.
+ */
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+
+export type Rating = 'again' | 'hard' | 'good' | 'easy';
+
+export const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
+
+/** FSRS interval (ms → human fa). Learning steps are MINUTES (1m/10m) —
+ * V9 (mission §1: real minute scheduling under the buttons): a 1m step
+ * reads «۱ دقیقه» — «کمتر از ۱ دقیقه» only under ~50s (fuzz tail). */
+export function intervalLabelFa(ms: number): string {
+  if (ms < 50_000) return 'کمتر از ۱ دقیقه';
+  const minutes = Math.round(ms / 60_000);
+  if (minutes < 60) return `${faNum(minutes)} دقیقه بعد`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${faNum(hours)} ساعت بعد`;
+  const days = Math.round(hours / 24);
+  if (days < 31) return days === 1 ? 'فردا' : `${faNum(days)} روز دیگر`;
+  const months = Math.round(days / 30);
+  return months === 1 ? 'یک ماه بعد' : `${faNum(months)} ماه بعد`;
+}
+
+/** next-due display after submit: compact fa human interval. */
+export function dueLabel(iso: string): string {
+  const ms = new Date(iso).getTime() - Date.now();
+  if (ms <= 60_000) return 'همین امروز';
+  return intervalLabelFa(ms);
+}
+
+/** Flip duration (ms) — the lock window matches the animation. */
+export const FLIP_MS = 480;
+/** Card-exit duration (ms): out to the right, then the next enters from the left.
+ * V10 (owner feedback): 420ms felt slow — the gap between the old card
+ * leaving and the new one arriving dragged. 240ms out + 200ms in keeps the
+ * motion legible but brisk (the flip stays 480 — different gesture). */
+export const SWAP_MS = 240;
+export const SWAP_IN_MS = 200;
+
+export type SwapState = 'idle' | 'out' | 'in' | 'back-out' | 'back-in';
+
+/* ------------------------------------------------------------ the engine hook */
+
+/** The motion state of ONE runner session — flip in place, slide swap, drag
+ *  hand, flip-lock windows and the skip note. Extracted verbatim from the
+ *  kana runner's body; the two runners bind their own API calls on top. */
+export interface CardEngineApi<C> {
+  index: number;
+  setIndex: React.Dispatch<React.SetStateAction<number>>;
+  card: C | undefined;
+  revealed: boolean;
+  setRevealed: React.Dispatch<React.SetStateAction<boolean>>;
+  flipLock: boolean;
+  swap: SwapState;
+  dragPx: number | null;
+  note: string | null;
+  notePhase: 'shown' | 'fading';
+  /** Flip BOTH ways in place (§2) — guarded by the lock and the runner's veto. */
+  reveal: () => void;
+  /** §2 exit: out to the right (no rotation), then `next()` runs and the next
+   *  card enters from the left. */
+  advance: (next: () => void) => void;
+  /** V8 mirror: out to the LEFT, previous card re-enters from the right. */
+  retreat: (next: () => void) => void;
+  /** The unanswered-skip toast — shown → fades → unmounts (V10). */
+  showSkipNote: (text: string) => void;
+  resetDrag: () => void;
+  cardBodyRef: React.RefObject<HTMLElement | null>;
+  onCardPointerDown: (e: React.PointerEvent<HTMLElement>) => void;
+  onCardPointerMove: (e: React.PointerEvent<HTMLElement>) => void;
+  onCardPointerEnd: (e: React.PointerEvent<HTMLElement>) => void;
+  onCardClick: (e: React.MouseEvent<HTMLElement>) => void;
+}
+
+export function useCardEngine<C>(opts: {
+  deck: C[];
+  initialRevealed?: boolean;
+  /** Persist the face (V6 §7) — the runner's reveal POST. */
+  heartbeat?: (card: C | undefined, revealed: boolean) => void;
+  /** RIGHT pull resolved — the runner's skip semantics (no rating). */
+  gestureForward?: () => void;
+  /** LEFT pull resolved — the runner's rewind semantics. */
+  gestureBackward?: () => void;
+  /** Runner veto (e.g. the vocab writing front owns its own surface). */
+  flipVeto?: (card: C | undefined) => boolean;
+  /** Set when the session already ended — gestures stand down. */
+  done?: boolean;
+}): CardEngineApi<C> {
+  const { deck, initialRevealed = false } = opts;
+  const heartbeatRef = useRef(opts.heartbeat);
+  heartbeatRef.current = opts.heartbeat;
+  const forwardRef = useRef(opts.gestureForward);
+  forwardRef.current = opts.gestureForward;
+  const backwardRef = useRef(opts.gestureBackward);
+  backwardRef.current = opts.gestureBackward;
+  const vetoRef = useRef(opts.flipVeto);
+  vetoRef.current = opts.flipVeto;
+  const doneRef = useRef(opts.done);
+  doneRef.current = opts.done;
+
+  const [index, setIndex] = useState(0);
+  const [revealed, setRevealed] = useState(initialRevealed);
+  const [flipLock, setFlipLock] = useState(false); // clicks swallowed mid-flip
+  const [swap, setSwap] = useState<SwapState>('idle');
+  const [note, setNote] = useState<string | null>(null);
+  const [notePhase, setNotePhase] = useState<'shown' | 'fading'>('shown');
+  const [dragPx, setDragPx] = useState<number | null>(null);
+  const drag = useRef<{ startX: number; moved: boolean; id: number } | null>(null);
+  const cardBodyRef = useRef<HTMLElement | null>(null);
+
+  const resetDrag = useCallback(() => {
+    drag.current = null;
+    setDragPx(null);
+  }, []);
+
+  /** Reset per-card transient state on advance — V8: the drag state too.
+   *  A stuck dragPx (pointerup lost) would freeze the card un-transitioned;
+   *  this sweep is the belt to the capture braces. */
+  useEffect(() => {
+    drag.current = null;
+    setDragPx(null);
+  }, [index]);
+
+  /** THE CARD EXIT (§2): the current card slides OUT to the right edge
+   *  WITHOUT rotating; then the next card enters from the left. The exit is
+   *  pure translateX — the flip never fires here (V5's spin-then-leave is
+   *  exactly what the owner rejected). */
+  const advance = useCallback((next: () => void) => {
+    setFlipLock(true);
+    setSwap('out');
+    window.setTimeout(() => {
+      next();
+      setSwap('in');
+      window.setTimeout(() => {
+        setSwap('idle');
+        setFlipLock(false);
+      }, SWAP_IN_MS);
+    }, SWAP_MS);
+  }, []);
+
+  /** V8: the LEFT pull — the current card slides out to the LEFT edge and
+   *  the previous card re-enters from the right (the mirror of advance). */
+  const retreat = useCallback((next: () => void) => {
+    setFlipLock(true);
+    setSwap('back-out');
+    window.setTimeout(() => {
+      next();
+      setSwap('back-in');
+      window.setTimeout(() => {
+        setSwap('idle');
+        setFlipLock(false);
+      }, SWAP_IN_MS);
+    }, SWAP_MS);
+  }, []);
+
+  /** THE FLIP (§2): the SAME card turns over in place — BOTH ways. The lock
+   *  releases when the turn finishes; taps during the turn swallow. */
+  const reveal = useCallback(() => {
+    if (flipLock) return;
+    const card = deck[index];
+    if (vetoRef.current?.(card)) return;
+    setFlipLock(true);
+    setRevealed((r) => {
+      const next = !r;
+      heartbeatRef.current?.(card, next);
+      return next;
+    });
+    window.setTimeout(() => setFlipLock(false), FLIP_MS);
+  }, [flipLock, deck, index]);
+
+  const showSkipNote = useCallback((text: string) => {
+    setNotePhase('shown');
+    setNote(text);
+    // V10: hold ~1.9s, then fade over ~0.7s, then unmount.
+    window.setTimeout(() => setNotePhase('fading'), 1900);
+    window.setTimeout(() => setNote(null), 2650);
+  }, []);
+
+  /* ————— V8: THE HAND (directional) —————
+   * Tap on the card body = flip BOTH ways (question ⇄ answer). A drag tracks
+   * the pointer 1:1. Released past the threshold: pulled LEFT → the previous
+   * card returns; pulled RIGHT → skip to the next question (NO rating).
+   * Interactive children (audio play, writing pad, recorder) stop the
+   * gesture: tapping them NEVER flips the whole card.
+   *
+   * THE STUCK-CARD FIX: the pointer is CAPTURED on press, so pointerup/
+   * outside still resolves the gesture; and every exit path ends with
+   * resetDrag() — dragPx can never survive into the next card. */
+  const isInteractive = (el: HTMLElement | null): boolean => {
+    for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+      if (node === cardBodyRef.current) return false; // reached the card body
+      const tag = node.tagName;
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'CANVAS' || tag === 'INPUT' || tag === 'TEXTAREA') return true;
+      if (node.closest && node.closest('[data-no-flip]')) return true;
+    }
+    return false;
+  };
+
+  const onCardPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (doneRef.current || flipLock || swap !== 'idle') return;
+    if (isInteractive(e.target as HTMLElement)) return;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId); // release outside the card still fires
+    } catch {
+      /* older browsers — the window listener below is the safety net */
+    }
+    drag.current = { startX: e.clientX, moved: false, id: e.pointerId };
+  };
+
+  const onCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.startX;
+    if (!d.moved && Math.abs(dx) < 8) return; // sub-threshold = (still) a click
+    if (!d.moved) d.moved = true;
+    setDragPx(dx); // the card follows the pointer while it is held
+  };
+
+  const onCardPointerEnd = (e: React.PointerEvent<HTMLElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    const dx = e.clientX - d.startX;
+    if (!d.moved) {
+      resetDrag(); // a tap clears any sub-8px residue, then flips (BOTH ways)
+      reveal();
+      return;
+    }
+    const cardW = cardBodyRef.current?.offsetWidth ?? 300;
+    const thrown = Math.abs(dx) > Math.max(90, cardW * 0.35); // distance threshold
+    resetDrag(); // spring-back / exit transition takes over
+    if (!thrown) return; // under threshold — the card eases home
+    if (dx > 0)
+      forwardRef.current?.(); // RIGHT pull → next question
+    else backwardRef.current?.(); // LEFT pull → the previous card returns
+  };
+
+  /** A click that bubbled from a non-interactive part AFTER a completed drag
+   *  must not also flip — suppressed via the moved flag path above. */
+  const onCardClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (isInteractive(e.target as HTMLElement)) return;
+    e.preventDefault();
+  };
+
+  return {
+    index,
+    setIndex,
+    card: deck[index],
+    revealed,
+    setRevealed,
+    flipLock,
+    swap,
+    dragPx,
+    note,
+    notePhase,
+    reveal,
+    advance,
+    retreat,
+    showSkipNote,
+    resetDrag,
+    cardBodyRef,
+    onCardPointerDown,
+    onCardPointerMove,
+    onCardPointerEnd,
+    onCardClick,
+  };
+}
+
+/* --------------------------------------------------------- the card shell */
+
+/** THE FLASHCARD (§1) — stage + rotating article. The markup is the kana
+ *  reference verbatim: perspective on the STAGE, translate-first transform
+ *  order, bounded width, hairline frame, raised shadow. `surface` tags the
+ *  surface-specific data attribute alongside the shared ones. */
+export function ReviewCardShell({
+  engine,
+  surface,
+  front,
+  back,
+}: {
+  engine: CardEngineApi<unknown>;
+  /** 'kana' | 'vocab' — keeps the surface's existing DOM hooks alive. */
+  surface: 'kana' | 'vocab';
+  front: ReactNode;
+  back: ReactNode;
+}) {
+  const { swap, dragPx, revealed } = engine;
+  /* The exit transform: pure horizontal slide, NO rotation (§2). V8: the
+   * 'out' path leaves RIGHT (+115%) for the next question; the rewind path
+   * leaves LEFT (−115%) and the previous card re-enters from the RIGHT. */
+  const swapTransform =
+    swap === 'out'
+      ? 'translateX(115%)'
+      : swap === 'in'
+        ? 'translateX(-115%)'
+        : swap === 'back-out'
+          ? 'translateX(-115%)'
+          : swap === 'back-in'
+            ? 'translateX(115%)'
+            : 'translateX(0)';
+  const swapOpacity = swap === 'idle' ? 1 : 0.001;
+
+  return (
+    <div
+      className="flex w-full justify-center [perspective:1600px]"
+      data-review-stage
+      {...(surface === 'kana' ? { 'data-kana-stage': true } : { 'data-vocab-stage': true })}
+      data-surface={surface}
+      style={{ opacity: swapOpacity, transition: `opacity ${SWAP_MS}ms ease-out` }}
+    >
+      <article
+        ref={engine.cardBodyRef as React.RefObject<HTMLElement>}
+        className="grid w-full max-w-[26rem] touch-none select-none rounded-2xl border border-ink-faint/25 bg-card shadow-[var(--shadow-raised)] sm:max-w-md md:max-w-lg"
+        data-review-card
+        {...(surface === 'kana' ? { 'data-kana-card': true } : { 'data-vocab-card': true })}
+        style={{
+          gridTemplateAreas: '"card"',
+          transformStyle: 'preserve-3d',
+          // V7 (owner report 2026-12-06 #2): TRANSLATE FIRST, rotate second.
+          // With rotate leading, a flipped card's translateX(+115%) mirrored
+          // into a LEFT exit. Order matters: translate(→right) then rotateY —
+          // the slide keeps its world direction on both faces.
+          //
+          // V7 §2-b (the hand): while a drag is LIVE the translation is the
+          // finger's offset and the CSS transition is OFF — the card tracks
+          // the pointer 1:1 like a held physical card; released under the
+          // throw threshold, the spring-back transition eases it home.
+          transform: `translateX(${dragPx ?? 0}px) ${swapTransform} ${revealed ? 'rotateY(180deg)' : 'rotateY(0deg)'}`,
+          /* V10: the duration follows the gesture — the flip (in-place
+           * turn) keeps its 480; the swap out/in run their own shorter
+           * windows so the visual never lags the JS lock. */
+          transition:
+            dragPx !== null
+              ? 'none'
+              : swap === 'out' || swap === 'back-out'
+                ? `transform ${SWAP_MS}ms cubic-bezier(.2,.7,.3,1)`
+                : swap === 'in' || swap === 'back-in'
+                  ? `transform ${SWAP_IN_MS}ms cubic-bezier(.2,.7,.3,1)`
+                  : 'transform 480ms cubic-bezier(.2,.7,.3,1)',
+          cursor: 'grab',
+        }}
+        data-flipped={revealed ? 'true' : 'false'}
+        data-swap={swap}
+        data-dragging={dragPx !== null ? 'true' : 'false'}
+        aria-live="polite"
+        onPointerDown={engine.onCardPointerDown}
+        onPointerMove={engine.onCardPointerMove}
+        onPointerUp={engine.onCardPointerEnd}
+        onPointerCancel={engine.onCardPointerEnd}
+        onClick={engine.onCardClick}
+      >
+        {/* -------- FRONT — asks ONLY this facet's question -------- */}
+        <div
+          className="flex flex-col items-center justify-center gap-3 px-5 py-4 text-center sm:py-6"
+          style={{ gridArea: 'card', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+          data-review-front
+          {...(surface === 'kana' ? { 'data-kana-front': true } : { 'data-vocab-front': true })}
+        >
+          {front}
+        </div>
+        {/* -------- BACK (§3) — a condensed answer sheet, SAME level -------- */}
+        <div
+          className="flex flex-col gap-2 px-4 py-3 sm:px-5"
+          style={{
+            gridArea: 'card',
+            transform: 'rotateY(180deg)',
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
+          }}
+          data-review-back
+          {...(surface === 'kana' ? { 'data-kana-back': true } : { 'data-vocab-back': true })}
+        >
+          {back}
+        </div>
+      </article>
+    </div>
+  );
+}

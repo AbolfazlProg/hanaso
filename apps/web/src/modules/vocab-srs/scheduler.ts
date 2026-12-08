@@ -13,8 +13,21 @@ import type { FsrsRating } from '@/modules/fsrs/integration';
 
 /* ------------------------------------------------------------------ facets */
 
-/** The five review facets of one word card (owner mission §2 — nothing more). */
-export const VOCAB_SRS_FACETS = ['recognition', 'listening', 'active-recall', 'contextual', 'writing'] as const;
+/**
+ * The SIX review facets of one word card (owner mission 2026-12-08 §۴ — the
+ * kana engine's surfaces carried to words: visual recognition / listening /
+ * active recall / contextual recall / handwriting / speaking). speaking and
+ * writing are OPTIONAL (prefs-gated; speaking additionally requires a
+ * real independent word audio — never a stand-in).
+ */
+export const VOCAB_SRS_FACETS = [
+  'recognition',
+  'listening',
+  'active-recall',
+  'contextual',
+  'writing',
+  'speaking',
+] as const;
 
 export type VocabSrsFacet = (typeof VOCAB_SRS_FACETS)[number];
 
@@ -24,6 +37,7 @@ export const VOCAB_SRS_FACET_LABELS_FA: Record<VocabSrsFacet, string> = {
   'active-recall': 'یادآوری فعال — از معنا به واژه',
   contextual: 'کاربرد در جمله — جای خالی',
   writing: 'نوشتن — ترتیب حروف/خطوط',
+  speaking: 'گفتاری — تلفظ و خودارزیابی',
 };
 
 /** Persian task instruction on the front (the front's ONLY guidance). */
@@ -33,15 +47,27 @@ export const VOCAB_SRS_FACET_TASK_FA: Record<VocabSrsFacet, string> = {
   'active-recall': 'معنی را ببین و معادل ژاپنی آن را به یاد بیاور.',
   contextual: 'واژهٔ مناسب جای خالی را به یاد بیاور.',
   writing: 'این واژه را حرف‌به‌حرف با ترتیب درست بنویس.',
+  speaking: 'واژه را با صدای بلند بگو؛ صدایت را ضبط کن و با نمونهٔ مرجع بسنج.',
 };
 
-/** Reading-side facet ids (writing is opt-in via the learner's setting). */
+/** The contextual facet's SITUATIONAL round swaps the cloze wording — the
+ *  front's single task line must describe the served template, never both. */
+export const VOCAB_SRS_CONTEXTUAL_SITUATIONAL_TASK_FA = 'این موقعیت را بخوان و واژهٔ مناسب را به یاد بیاور.';
+
+/** Reading-side facet ids (writing/speaking are opt-in via the learner's
+ *  settings — skip/disable is never a grade, never a penalty). */
 export const VOCAB_SRS_READING_FACETS: readonly VocabSrsFacet[] = [
   'recognition',
   'listening',
   'active-recall',
   'contextual',
 ];
+
+/** Facets whose card front shows the WORD ITSELF (the leak rule's exception
+ *  set — mission §۴: nothing that answers the question may ride these
+ *  fronts). speaking is a production exercise: the word and meaning are the
+ *  PROMPT, not the answer. */
+export const VOCAB_SRS_WORD_VISIBLE_FACETS: readonly VocabSrsFacet[] = ['speaking'];
 
 export function isVocabSrsFacet(value: string): value is VocabSrsFacet {
   return (VOCAB_SRS_FACETS as readonly string[]).includes(value);
@@ -213,8 +239,9 @@ export function buildVocabSrsQueue(cards: VocabSrsCard[], now: Date, limit: numb
 export function introducePendingFacets(
   card: VocabSrsCard,
   now: Date = new Date(),
+  opts: { speakingAllowed?: boolean } = {},
 ): { card: VocabSrsCard; introduced: VocabSrsFacet[] } {
-  const order: VocabSrsFacet[] = ['listening', 'active-recall', 'contextual', 'writing'];
+  const order: VocabSrsFacet[] = ['listening', 'active-recall', 'contextual', 'writing', 'speaking'];
   const introduced: VocabSrsFacet[] = [];
   let facets = card.facets;
   let introAt = card.introducedAt;
@@ -235,6 +262,15 @@ export function introducePendingFacets(
           stable(facets['active-recall']) &&
           stable(facets.contextual)
         );
+      case 'speaking':
+        // speaking rides the READING chain (writing is an independent opt-in —
+        // a learner who disabled handwriting still earns the speaking facet)
+        return (
+          stable(facets.recognition) &&
+          stable(facets.listening) &&
+          stable(facets['active-recall']) &&
+          stable(facets.contextual)
+        );
     }
     return false; // unreachable in practice; satisfies the boolean return type
   };
@@ -242,6 +278,7 @@ export function introducePendingFacets(
   for (const facet of order) {
     if (facets[facet]) continue;
     if (budget <= 0) break;
+    if (facet === 'speaking' && opts.speakingAllowed !== true) continue; // prefs/audio gate — never a fake facet
     if (!prior(facet) || !rec) continue;
     facets = { ...facets, [facet]: createEmptyCard(now) };
     introAt = { ...introAt, [facet]: now.toISOString() };

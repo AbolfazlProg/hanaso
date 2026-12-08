@@ -74,6 +74,16 @@ export interface VocabSrsSession {
   revealed: boolean;
 }
 
+/** The content-side gate for the OPTIONAL facets' gradual introduction
+ *  (REVIEW-UNIFY §۴): speaking enters the cycle ONLY when the word has a
+ *  real independent audio (the route resolves it) AND the learner has not
+ *  disabled the facet. Absent/false-positive-proof defaults keep the queue
+ *  honest — a facet without valid content is never scheduled. */
+export interface VocabSrsSubmitOpts {
+  /** The route's wordAudioEntry check — false DENIES speaking introduction. */
+  speakingAudioAvailable?: boolean;
+}
+
 export interface VocabSrsStore {
   listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]>;
   countDue(userId: string, now: Date): Promise<number>;
@@ -88,6 +98,7 @@ export interface VocabSrsStore {
     input: VocabSrsSubmitInput,
     now: Date,
     profile?: FsrsProfile | null,
+    opts?: VocabSrsSubmitOpts,
   ): Promise<VocabSrsSubmitResult>;
   listCards(userId: string): Promise<VocabSrsCard[]>;
   listCardHistory(
@@ -105,6 +116,9 @@ export interface VocabSrsStore {
   /* the writing-facet opt-in (mission §2 — never a grade, never a penalty) */
   writingEnabled(userId: string): Promise<boolean>;
   setWritingEnabled(userId: string, enabled: boolean, now: Date): Promise<void>;
+  /* the speaking-facet opt-in (REVIEW-UNIFY §۴ — the same contract) */
+  speakingEnabled(userId: string): Promise<boolean>;
+  setSpeakingEnabled(userId: string, enabled: boolean, now: Date): Promise<void>;
   /* ————— ROOT-FIX (owner mission «رفع ریشه‌ای Review» §۴, 2026-12-08) ————— */
   /** Count revlog rows since `since` (todayReviewed for the unified stats). */
   countReviewsSince(userId: string, since: Date): Promise<number>;
@@ -127,11 +141,22 @@ const GRADE_NUM: Record<'again' | 'hard' | 'good' | 'easy', 1 | 2 | 3 | 4> = {
 
 /** The writing facet serves only when the learner opted in (default: on —
  *  the mission's default for a handwriting-first course; the toggle is one
- *  POST away). A parked facet is skipped at QUEUE BUILD, never graded. */
+ *  POST away). A parked facet is skipped at QUEUE BUILD, never graded.
+ *  REVIEW-UNIFY: the speaking facet rides the same contract. */
 async function writingEnabledRow(userId: string): Promise<boolean> {
   const { db } = getDbClient();
   const [row] = await db
     .select({ enabled: vocabWritingPrefs.enabled })
+    .from(vocabWritingPrefs)
+    .where(eq(vocabWritingPrefs.userId, userId))
+    .limit(1);
+  return row ? row.enabled : true;
+}
+
+async function speakingEnabledRow(userId: string): Promise<boolean> {
+  const { db } = getDbClient();
+  const [row] = await db
+    .select({ enabled: vocabWritingPrefs.speakingEnabled })
     .from(vocabWritingPrefs)
     .where(eq(vocabWritingPrefs.userId, userId))
     .limit(1);
@@ -158,6 +183,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
   }> = [];
   private readonly sessions = new Map<string, VocabSrsSession>();
   private readonly writingPrefs = new Map<string, boolean>();
+  private readonly speakingPrefs = new Map<string, boolean>();
 
   private key(userId: string, wordId: string): string {
     return `${userId}\u0000${wordId}`;
@@ -165,11 +191,19 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
 
   async listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]> {
     const writing = this.writingPrefs.get(userId) ?? true;
+    const speaking = this.speakingPrefs.get(userId) ?? true;
     const cards: VocabSrsCard[] = [];
     for (const [k, row] of this.cards) {
       if (!k.startsWith(`${userId}\u0000`)) continue;
-      if (!writing) {
-        cards.push({ ...row, facets: { ...row.facets, writing: undefined } });
+      if (!writing || !speaking) {
+        cards.push({
+          ...row,
+          facets: {
+            ...row.facets,
+            writing: writing ? row.facets.writing : undefined,
+            speaking: speaking ? row.facets.speaking : undefined,
+          },
+        });
       } else {
         cards.push(row);
       }
@@ -185,6 +219,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
       if (!k.startsWith(`${userId}\u0000`)) continue;
       for (const facet of VOCAB_SRS_FACETS) {
         if (facet === 'writing' && !(this.writingPrefs.get(userId) ?? true)) continue;
+        if (facet === 'speaking' && !(this.speakingPrefs.get(userId) ?? true)) continue;
         const schedule = row.facets[facet];
         if (schedule && schedule.due.getTime() <= now.getTime()) n += 1;
       }
@@ -217,6 +252,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     input: VocabSrsSubmitInput,
     now: Date,
     profile: FsrsProfile | null = null,
+    opts: VocabSrsSubmitOpts = {},
   ): Promise<VocabSrsSubmitResult> {
     if (this.seenReviewIds.has(input.clientReviewId)) {
       return { wordId: input.wordId, facet: input.facet, clientReviewId: input.clientReviewId, outcome: 'duplicate' };
@@ -236,7 +272,8 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
       now,
       profile,
     );
-    const introduced = introducePendingFacets(outcome.card, now);
+    const speakingAllowed = (this.speakingPrefs.get(userId) ?? true) && opts.speakingAudioAvailable !== false;
+    const introduced = introducePendingFacets(outcome.card, now, { speakingAllowed });
     const finalCard = introduced.card;
     const finalSchedule = finalCard.facets[input.facet]!;
     Object.assign(row, finalCard, { lastReviewAt: now });
@@ -394,12 +431,22 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     this.writingPrefs.set(userId, enabled);
   }
 
+  async speakingEnabled(userId: string): Promise<boolean> {
+    return this.speakingPrefs.get(userId) ?? true;
+  }
+
+  async setSpeakingEnabled(userId: string, enabled: boolean, now: Date): Promise<void> {
+    void now; // InMemory twin keeps no clock — param kept for interface parity
+    this.speakingPrefs.set(userId, enabled);
+  }
+
   reset(): void {
     this.cards.clear();
     this.seenReviewIds.clear();
     this.revlogs.length = 0;
     this.sessions.clear();
     this.writingPrefs.clear();
+    this.speakingPrefs.clear();
   }
 }
 
@@ -443,7 +490,18 @@ export class PgVocabSrsStore implements VocabSrsStore {
     const rows = await db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId));
     const cards = rows.map(rowToCard);
     const writing = await this.writingEnabled(userId);
-    const serveable = writing ? cards : cards.map((c) => ({ ...c, facets: { ...c.facets, writing: undefined } }));
+    const speaking = await this.speakingEnabled(userId);
+    const serveable =
+      writing && speaking
+        ? cards
+        : cards.map((c) => ({
+            ...c,
+            facets: {
+              ...c.facets,
+              writing: writing ? c.facets.writing : undefined,
+              speaking: speaking ? c.facets.speaking : undefined,
+            },
+          }));
     return buildVocabSrsQueue(serveable, now, limit);
   }
 
@@ -491,6 +549,7 @@ export class PgVocabSrsStore implements VocabSrsStore {
     input: VocabSrsSubmitInput,
     now: Date,
     profile: FsrsProfile | null = null,
+    opts: VocabSrsSubmitOpts = {},
   ): Promise<VocabSrsSubmitResult> {
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
@@ -539,7 +598,8 @@ export class PgVocabSrsStore implements VocabSrsStore {
         now,
         profile,
       );
-      const introduced = introducePendingFacets(outcome.card, now);
+      const speakingAllowed = (await this.speakingEnabled(userId)) && opts.speakingAudioAvailable !== false;
+      const introduced = introducePendingFacets(outcome.card, now, { speakingAllowed });
       const finalCard = introduced.card;
       const finalSchedule = finalCard.facets[input.facet]!;
 
@@ -806,6 +866,18 @@ export class PgVocabSrsStore implements VocabSrsStore {
       .insert(vocabWritingPrefs)
       .values({ userId, enabled, updatedAt: now })
       .onConflictDoUpdate({ target: vocabWritingPrefs.userId, set: { enabled, updatedAt: now } });
+  }
+
+  async speakingEnabled(userId: string): Promise<boolean> {
+    return speakingEnabledRow(userId);
+  }
+
+  async setSpeakingEnabled(userId: string, enabled: boolean, now: Date): Promise<void> {
+    const { db } = getDbClient();
+    await db
+      .insert(vocabWritingPrefs)
+      .values({ userId, speakingEnabled: enabled, updatedAt: now })
+      .onConflictDoUpdate({ target: vocabWritingPrefs.userId, set: { speakingEnabled: enabled, updatedAt: now } });
   }
 }
 

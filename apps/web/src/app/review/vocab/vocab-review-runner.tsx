@@ -1,56 +1,65 @@
 'use client';
 /**
- * VocabReviewRunner — VOCAB-SRS (owner mission 2026-12-07).
+ * VocabReviewRunner — VOCAB-SRS on the SHARED CARD ENGINE (REVIEW-UNIFY,
+ * owner mission 2026-12-08: «سیستم Review کانا باید مرجع اصلی و الگوی عینی
+ * Review واژگان باشد»).
  *
- * The KANA review experience carried to words verbatim (the same design
- * contract — the card is a flashcard; §2 two separate animations; §3 the
- * back's tidy dossier; §4 the four buttons with the REAL FSRS interval;
- * §5 responsive; §7 state survives refresh) with the five word facets:
+ * The #237 build re-implemented the card (different border/shadow/perspective,
+ * no drag hand, no real FSRS intervals under the buttons, native-title
+ * tooltips, a text-box preview in the library) — a SECOND experience. THIS
+ * build deletes that divergence: the stage, the 3D flip, the slide swap, the
+ * drag hand, the flip locks, the rating system (real intervals + `!` hints),
+ * the session frame and the recorder are the kana reference's OWN components
+ * (components/review-card/*) consumed verbatim. Only the CONTENT differs.
+ *
+ * The six word facets (owner mission §۴), one Review Item per word, ONE
+ * facet per turn, each with its own FSRS schedule and history:
  *
  *  1 recognition — the Japanese word on the front; meaning+reading recalled.
- *  2 listening — ONLY the independent word audio; no text on the front.
+ *    No reading/romaji/furigana/meaning on the front (the LEAK rule).
+ *  2 listening — ONLY the independent word audio (DD-119); no Japanese text
+ *    on the front. Never a stand-in sentence audio.
  *  3 active-recall — the Persian meaning on the front; the word recalled.
- *  4 contextual — a taught dialogue sentence with the word blanked (＿＿＿).
- *  5 writing — the word split into writing units, written one by one in a
- *     small canvas (mission §2-۵: never the whole word in one tiny square).
+ *  4 contextual — alternates per review round between Sentence Cloze (the
+ *    taught dialogue line blanked) and Situational Recall (the taught line's
+ *    real scene, word recalled). Rotation on the facet's reps — never one
+ *    fixed sentence for every review.
+ *  5 writing — OPTIONAL (prefs), the kana/kanji writing engine (WritingCanvas),
+ *    staged per writing unit (dakuten/handakuten/yōon/っ/ー correct), per-unit
+ *    results recorded locally, ONE FSRS grade for the whole word's writing.
+ *  6 speaking — OPTIONAL (prefs + a real independent word audio). Record,
+ *    compare with the reference sample, SELF-assessed rating only — no fake
+ *    pronunciation scoring, ever.
  *
- * LEAK RULE (mission §2 per-facet «answers must not leak»): the front of
- * every facet shows ONLY that facet's question — no reading, no furigana,
- * no meaning, no romaji; the writing front shows only the expected units
- * count + the unit being written. The BACK is the full dossier (§3).
- *
- * Writing specifics (mission §2-۵):
- *  - per-character results are kept in LOCAL state only; the FSRS grade is
- *    ONE submit for the whole word's writing facet (never per character);
- *  - the structured attempt summary rides the submit (idempotent);
- *  - the facet's toggle (writingEnabled) skips it — never a penalty.
+ * Preview mode mirrors the kana contract exactly (V10 §A): the real card,
+ * real flip, real sounds — every write inert.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 
-import { Eraser, Play, SkipForward, Volume2 } from 'lucide-react';
+import { ArrowLeft, Eraser, Mic, MicOff, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { loadWritingCharData } from '@/modules/writing';
 import { WritingCanvas } from '@/components/writing/writing-canvas';
+import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
+import { RatingButtons } from '@/components/review-card/rating-buttons';
+import {
+  DoneScreen,
+  EmptyQueue,
+  FocusBadge,
+  GestureHint,
+  KeyboardHint,
+  LoadFailed,
+  SessionHeader,
+  SkipNote,
+} from '@/components/review-card/session-frame';
+import { useRecorder } from '@/components/review-card/use-recorder';
+import { VOCAB_SRS_FACET_LABELS_FA } from '@/modules/vocab-srs/scheduler';
 import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
-import type { VocabSrsFacet } from '@/modules/vocab-srs/scheduler';
 
-type Rating = 'again' | 'hard' | 'good' | 'easy';
-
-const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
-
-const FACET_LABEL: Record<VocabSrsFacet, string> = {
-  recognition: 'تشخیص — شکل واژه',
-  listening: 'شنیداری — صدا',
-  'active-recall': 'یادآوری فعال — معنی',
-  contextual: 'جمله — جای خالی',
-  writing: 'نوشتن — حرف‌به‌حرف',
-};
-
-/* ---------------------------------------------------- the audio hook (kana) */
+/* ------------------------------------------- the audio hook (kana pattern) */
 
 function useWordAudio() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -204,6 +213,8 @@ export function VocabReviewRunner({
   loadFailed,
   initialRevealed = false,
   writingEnabled = true,
+  speakingEnabled = true,
+  preview = false,
   embedded = false,
   onAdvance,
 }: {
@@ -212,6 +223,10 @@ export function VocabReviewRunner({
   loadFailed: boolean;
   initialRevealed?: boolean;
   writingEnabled?: boolean;
+  speakingEnabled?: boolean;
+  /** V10 §A — PREVIEW MODE: the exact review experience with every write
+   *  inert (the library renders the REAL runner, not a look-alike). */
+  preview?: boolean;
   /** ROOT-FIX §۶ (Review All): EMBEDDED MODE — exactly ONE card, only the
    *  card-face + grade buttons; after an applied rating or a skip the MIXED
    *  session decides the next card (onAdvance), never this runner. */
@@ -222,59 +237,81 @@ export function VocabReviewRunner({
   onAdvanceRef.current = onAdvance;
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
+  // the deck IS the server session's order — NO client shuffle (V6 §7).
   const [deck] = useState(() => [...cards]);
-  const [index, setIndex] = useState(0);
-  const [revealed, setRevealed] = useState(initialRevealed);
-  const [flipLock, setFlipLock] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [nextDue, setNextDue] = useState<string | null>(null);
   const [skipped, setSkipped] = useState(0);
-  const [note, setNote] = useState<string | null>(null);
-  const [swap, setSwap] = useState<'idle' | 'out' | 'in' | 'back-out' | 'back-in'>('idle');
   const [writingResults, setWritingResults] = useState<UnitResult[] | null>(null);
   const play = useWordAudio();
 
-  const card = deck[index] as VocabSrsReviewCard | undefined;
-  const remaining = Math.max(deck.length - index, 0);
+  const skipRef = useRef<(fromGesture?: boolean) => void>(() => undefined);
+  const backRef = useRef<() => void>(() => undefined);
+  /* the flip veto's live inputs — declared BEFORE the engine (the closure
+   * below reads them through refs, never through the engine's own state) */
+  const engineRevealedRef = useRef(false);
+  const writingResultsRef = useRef<UnitResult[] | null>(null);
 
-  const heartbeat = useCallback((c: VocabSrsReviewCard, revealed: boolean) => {
-    void fetch('/api/review/vocab/reveal', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ revealed }),
-      keepalive: true,
-    }).catch(() => undefined);
-    void c;
-  }, []);
+  /* THE SHARED ENGINE — identical motion to the kana runner (review-unify). */
+  const engine = useCardEngine<VocabSrsReviewCard>({
+    deck,
+    initialRevealed,
+    done,
+    heartbeat: useCallback(
+      (_card: VocabSrsReviewCard | undefined, isRevealed: boolean) => {
+        if (preview) return; // preview: the face is never persisted
+        void fetch('/api/review/vocab/reveal', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ revealed: isRevealed }),
+          keepalive: true,
+        }).catch(() => undefined);
+      },
+      [preview],
+    ),
+    /* the vocab writing front is the stepper's OWN surface until the results
+     * land (then the reveal button/flip shows the summary) */
+    flipVeto: (card) => card?.facet === 'writing' && !engineRevealedRef.current && !writingResultsRef.current,
+    gestureForward: () => skipRef.current?.(true), // RIGHT pull → skip (no rating)
+    gestureBackward: () => backRef.current?.(), // LEFT pull → the previous card
+  });
+  const { card, revealed, flipLock, swap, index } = engine;
 
-  const advance = useCallback((then: () => void) => {
-    setSwap('out');
-    window.setTimeout(() => {
-      then();
-      setSwap('in');
-      window.setTimeout(() => setSwap('idle'), 90);
-    }, 120);
-  }, []);
+  /* the flip veto reads the live revealed/writingResults without rebinding */
+  engineRevealedRef.current = revealed;
+  writingResultsRef.current = writingResults;
 
-  const flip = useCallback(() => {
-    if (flipLock || !card) return;
-    setFlipLock(true);
-    setRevealed((r) => {
-      const next = !r;
-      heartbeat(card, next);
-      return next;
-    });
-    window.setTimeout(() => setFlipLock(false), 500);
-  }, [flipLock, card, heartbeat]);
+  const recorder = useRecorder();
+  const facetLabel = card ? VOCAB_SRS_FACET_LABELS_FA[card.facet] : '';
+
+  /** Listening: autoplay the word once on card entry (its own file). */
+  useEffect(() => {
+    if (card?.facet === 'listening' && !revealed && swap === 'idle') void play(card.audio);
+  }, [card, index, revealed, swap, play]);
 
   const rate = useCallback(
     async (rating: Rating) => {
-      if (!card || submitting || !revealed) return;
+      if (!card || submitting || flipLock || !revealed) return;
       setSubmitting(true);
       setError(null);
       try {
+        /* PREVIEW MODE: the answer flows exactly like a review (interval line
+         * + exit animation) but nothing is submitted — no POST, no FSRS
+         * write, no history row. The deck just moves on. */
+        if (preview) {
+          if (index + 1 >= deck.length) {
+            window.setTimeout(() => setDone(true), 700);
+          } else {
+            engine.advance(() => {
+              engine.setRevealed(false);
+              engine.setIndex((i) => i + 1);
+            });
+          }
+          setSubmitting(false);
+          return;
+        }
         const id =
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
@@ -322,11 +359,11 @@ export function VocabReviewRunner({
           return;
         }
         if (index + 1 >= deck.length) {
-          window.setTimeout(() => setDone(true), 700);
+          window.setTimeout(() => setDone(true), 700); // let the due line land
         } else {
-          advance(() => {
-            setRevealed(false);
-            setIndex((i) => i + 1);
+          engine.advance(() => {
+            engine.setRevealed(false);
+            engine.setIndex((i) => i + 1);
           });
         }
       } catch {
@@ -335,367 +372,374 @@ export function VocabReviewRunner({
         setSubmitting(false);
       }
     },
-    [card, deck.length, index, revealed, submitting, advance, writingResults],
+    [card, deck.length, index, preview, submitting, flipLock, revealed, writingResults, engine],
   );
 
   const skip = useCallback(
     (fromGesture = false) => {
-      if (submitting) return;
+      if (submitting || flipLock) return;
       setSkipped((n) => n + 1);
-      setNote(fa.vocabReview.skippedNote);
-      window.setTimeout(() => setNote(null), 2600);
+      engine.showSkipNote(fa.vocabReview.skippedNote);
       if (card) {
-        void fetch('/api/review/vocab/skip', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ wordId: card.wordId, facet: card.facet }),
-          keepalive: true,
-        }).catch(() => undefined);
+        void (preview
+          ? Promise.resolve() // preview: inert — nothing is recorded
+          : fetch('/api/review/vocab/skip', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ wordId: card.wordId, facet: card.facet }),
+              keepalive: true,
+            }).catch(() => undefined));
       }
-      void fromGesture;
-      /* ROOT-FIX §۶: the mixed session decides the next card — hand back. */
       if (embeddedRef.current) {
         onAdvanceRef.current?.('skipped');
+        if (fromGesture) engine.resetDrag();
         return;
       }
       if (index + 1 >= deck.length) {
         window.setTimeout(() => setDone(true), 300);
       } else {
-        advance(() => {
-          setRevealed(false);
-          setIndex((i) => i + 1);
+        engine.advance(() => {
+          engine.setRevealed(false);
+          engine.setIndex((i) => i + 1);
         });
       }
+      if (fromGesture) engine.resetDrag();
     },
-    [card, index, deck.length, submitting, advance],
+    [card, deck.length, index, preview, submitting, flipLock, engine],
   );
 
   const back = useCallback(() => {
-    if (index === 0) return;
-    setSwap('back-out');
-    window.setTimeout(() => {
-      setIndex((i) => Math.max(i - 1, 0));
-      setRevealed(false);
-      setSwap('back-in');
-      window.setTimeout(() => setSwap('idle'), 90);
-    }, 120);
-    void fetch('/api/review/vocab/back', { method: 'POST' }).catch(() => undefined);
-  }, [index]);
+    if (submitting || flipLock || index === 0) return;
+    engine.resetDrag();
+    void (preview
+      ? Promise.resolve() // preview: inert
+      : fetch('/api/review/vocab/back', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ wordId: card?.wordId, facet: card?.facet }),
+          keepalive: true,
+        }).catch(() => undefined));
+    engine.retreat(() => {
+      engine.setRevealed(false);
+      engine.setIndex((i) => Math.max(i - 1, 0)); // the previous card lands on its front
+      setSkipped((n) => Math.max(n - 1, 0));
+    });
+  }, [card, deck.length, index, preview, submitting, flipLock, engine]);
 
-  const counter = `کارت ${faNum(index + 1)} از ${faNum(deck.length)}`;
+  skipRef.current = skip;
+  backRef.current = back;
 
-  /* keyboard: space flips · 1..4 rate (desktop a11y, the kana contract) */
+  /** Keyboard: Space/Enter reveals; 1-4 rate (the kana contract). */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (done) return;
-      if (e.key === ' ' || e.key === 'Spacebar') {
+      if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        flip();
-      } else if (['1', '2', '3', '4'].includes(e.key) && revealed) {
-        const rating = (['again', 'hard', 'good', 'easy'] as const)[Number(e.key) - 1]!;
+        engine.reveal();
+        return;
+      }
+      if (!revealed || submitting || flipLock) return;
+      const byKey: Record<string, Rating> = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
+      const rating = byKey[e.key];
+      if (rating) {
+        e.preventDefault();
         void rate(rating);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [flip, rate, revealed, done]);
+  }, [done, revealed, submitting, flipLock, engine, rate]);
 
-  if (loadFailed) {
-    return (
-      <div className="rounded-xl border-2 border-error/40 bg-card p-6 text-center">
-        <p className="text-body font-bold text-error">{fa.vocabReview.loadFailed}</p>
-        <Link href="/" className="mt-4 inline-block text-small font-bold text-indigo underline">
-          {fa.vocabReview.backHome}
-        </Link>
-      </div>
-    );
-  }
+  if (loadFailed) return <LoadFailed />;
 
-  if (deck.length === 0) {
-    return (
-      <div className="rounded-xl border-2 border-success/50 bg-card p-6 text-center">
-        <p className="text-body font-bold text-success">{fa.vocabReview.writingDoneTitle}</p>
-        <p className="mt-2 text-small text-ink-soft">{fa.vocabReview.leadShort}</p>
-        <div className="mt-4 flex justify-center gap-3">
-          <Link href="/review" className="text-small font-bold text-indigo underline">
-            {fa.vocabReview.backToReview}
-          </Link>
-          <Link href="/" className="text-small font-bold text-indigo underline">
-            {fa.vocabReview.backHome}
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (deck.length === 0) return <EmptyQueue />;
 
-  if (done) {
-    return (
-      <div className="rounded-xl border-2 border-success/50 bg-card p-6 text-center" role="status">
-        <p className="text-h3 font-black text-success">{fa.vocabReview.writingDoneTitle}</p>
-        <p className="mt-2 text-small text-ink-soft">{fa.vocabReview.writingDoneBody}</p>
-        {skipped > 0 ? (
-          <p className="mt-1 text-caption text-ink-soft">{fa.vocabReview.doneSkippedNote(skipped)}</p>
-        ) : null}
-        <div className="mt-4 flex justify-center gap-3">
-          <Link href="/review" className="text-small font-bold text-indigo underline">
-            {fa.vocabReview.backToReview}
-          </Link>
-          <Link href="/" className="text-small font-bold text-indigo underline">
-            {fa.vocabReview.backHome}
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (done) return <DoneScreen preview={preview} skipped={skipped} />;
 
   if (!card) return null;
 
-  const unresolvable = card.term === '' && card.meaningFa === '';
-
-  /* the writing facet's stepper: units + local results, ONE grade at the end */
   const writingUnits = card.writingUnits?.map((u) => u.char) ?? [];
+  const extraBadge = !writingEnabled
+    ? fa.vocabReview.writingToggleOff
+    : !speakingEnabled
+      ? fa.vocabReview.speakingToggleOff
+      : null;
 
-  return (
-    <section className="flex flex-col gap-3" data-vocab-runner>
-      {note ? (
-        <div
-          role="status"
-          className="mx-auto flex w-fit items-center gap-2 rounded-xl border-2 border-indigo/40 bg-indigo-wash px-4 py-2 shadow-card"
-        >
-          <SkipForward aria-hidden className="size-4 text-indigo-deep" />
-          <p className="text-small font-bold text-indigo-deep">{note}</p>
+  const counter = preview
+    ? `پیش‌نمایش ${faNum(index + 1)} از ${faNum(deck.length)}`
+    : `کارت ${faNum(index + 1)} از ${faNum(deck.length)}`;
+
+  /* The per-facet FRONT — asks ONLY this facet's question (the LEAK rule).
+   * speaking is a production exercise: the word + meaning ARE the prompt. */
+  const front = (
+    <>
+      {/* the focus title — the card's single hierarchy crown (§1) */}
+      <div className="flex items-center gap-2">
+        <span className="text-caption font-bold text-indigo-deep">{facetLabel}</span>
+        {card.isFocus ? <FocusBadge /> : null}
+      </div>
+
+      <p className="text-small text-ink-soft">{card.taskFa}</p>
+
+      {card.facet === 'recognition' ? (
+        <JaBlock className="text-[56px] font-black leading-tight sm:text-[64px]" data-vocab-front="term">
+          {card.term}
+        </JaBlock>
+      ) : null}
+
+      {card.facet === 'listening' ? (
+        <div className="flex flex-col items-center gap-3" data-no-flip>
+          <button
+            type="button"
+            onClick={() => void play(card.audio)}
+            disabled={!card.audio}
+            className="flex size-20 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep shadow-inner transition-all hover:scale-105 hover:bg-indigo hover:text-paper active:scale-95 disabled:opacity-40"
+            aria-label={fa.kanaReview.playSound}
+          >
+            <Volume2 aria-hidden className="size-9" />
+          </button>
+          <p className="text-small text-ink-soft">{fa.vocabReview.listenPrompt}</p>
+          {!card.audio ? <p className="text-caption text-ink-faint">{fa.vocabReview.audioMissing}</p> : null}
         </div>
       ) : null}
 
-      <div className={embedded ? 'hidden' : 'flex flex-wrap items-center justify-between gap-2'} aria-live="polite">
-        <p className="text-body font-bold text-ink">
-          {counter}
-          {!writingEnabled ? (
-            <span className="ms-2 rounded-full border border-ink-faint/40 px-2.5 py-0.5 text-caption font-bold text-ink-soft">
-              {fa.vocabReview.writingToggleOff}
-            </span>
-          ) : null}
+      {card.facet === 'active-recall' ? (
+        <p className="max-w-sm text-h2 font-black leading-relaxed text-ink" data-vocab-front="meaning">
+          {card.meaningFa}
         </p>
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-indigo-wash px-3 py-1 text-caption font-bold text-indigo-deep">
-            {fa.vocabReview.dueCount(dueCount)}
-          </span>
-          <button
-            type="button"
-            onClick={() => skip(false)}
-            className="flex items-center gap-1.5 rounded-full border border-ink/30 px-3 py-1 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
-            title={fa.vocabReview.skipHint}
-          >
-            <SkipForward aria-hidden className="size-3.5" />
-            {fa.vocabReview.skip}
-          </button>
+      ) : null}
+
+      {card.facet === 'contextual' && card.contextualMode === 'situational' && card.situational ? (
+        <div className="flex w-full flex-col items-center gap-2">
+          <p className="max-w-sm rounded-xl border border-indigo/25 bg-indigo-wash/40 px-4 py-3 text-body leading-relaxed text-ink">
+            {card.situational.situationFa}
+          </p>
         </div>
-      </div>
+      ) : null}
+      {card.facet === 'contextual' && card.contextualMode !== 'situational' && card.cloze ? (
+        <div className="flex w-full flex-col items-center gap-2">
+          <JaBlock className="max-w-sm text-lead font-bold leading-loose" data-vocab-front="cloze">
+            {card.cloze.blanked}
+          </JaBlock>
+        </div>
+      ) : null}
+      {card.facet === 'contextual' && !card.cloze && !card.situational ? (
+        <p className="text-small text-ink-soft">{fa.vocabReview.unknownWordNote}</p>
+      ) : null}
 
-      <div style={{ perspective: '1200px' }} className="mx-auto w-full max-w-md">
-        <div
-          data-vocab-card
-          data-flipped={revealed}
-          data-swap={swap}
-          role="button"
-          tabIndex={0}
-          aria-label={fa.vocabReview.revealHint}
-          onClick={() => {
-            if (card.facet === 'writing' && !revealed) return; // the writing front is the stepper's own surface
-            flip();
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              if (card.facet === 'writing' && !revealed) return;
-              flip();
-            }
-          }}
-          className="relative min-h-[26rem] w-full cursor-pointer rounded-2xl border-2 border-indigo/30 bg-card p-5 shadow-card transition-transform"
-          style={{
-            transform: `rotateY(${revealed ? 180 : 0}deg)`,
-            transformStyle: 'preserve-3d',
-          }}
-        >
-          {/* ——— FRONT (the facet's question ONLY — the leak rule) ——— */}
-          <div
-            className="flex min-h-[22rem] flex-col items-center justify-center gap-4 text-center"
-            style={{ backfaceVisibility: 'hidden' }}
-          >
-            <p className="text-caption font-bold text-indigo-deep">{FACET_LABEL[card.facet]}</p>
-
-            {card.facet === 'recognition' ? (
-              <>
-                <JaBlock className="text-title font-black">{card.term}</JaBlock>
-                <p className="text-caption text-ink-soft">{fa.vocabReview.revealHint}</p>
-              </>
-            ) : null}
-
-            {card.facet === 'listening' ? (
-              <>
-                <p className="text-lead font-bold text-ink">{fa.vocabReview.listenPrompt}</p>
-                {card.audio ? (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      void play(card.audio);
-                    }}
-                    className="flex size-16 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
-                    aria-label={fa.vocabReview.playSound}
+      {card.facet === 'writing' && writingUnits.length > 0 ? (
+        <div className="flex w-full flex-col items-center gap-2">
+          <VocabWritingPad units={writingUnits} onDone={(results) => setWritingResults(results)} />
+          {writingResults ? (
+            <div className="w-full rounded-lg border border-success/40 bg-indigo-wash/30 p-3 text-caption">
+              <p className="font-bold text-success">{fa.vocabReview.writingSummary}</p>
+              <ul className="mt-1 flex flex-wrap justify-center gap-2">
+                {writingResults.map((r, i) => (
+                  <li
+                    key={`${r.character}-${i}`}
+                    className={`rounded-full border px-2 py-0.5 ${
+                      r.verdict === 'pass' ? 'border-success/50 text-success' : 'border-amber-600/50 text-amber-700'
+                    }`}
                   >
-                    <Play aria-hidden className="size-7" />
-                  </button>
-                ) : (
-                  <p className="text-small text-ink-soft">{fa.vocabReview.audioMissing}</p>
-                )}
-              </>
-            ) : null}
+                    {r.character} —{' '}
+                    {r.verdict === 'pass' ? fa.vocabReview.writingCharOk : fa.vocabReview.writingCharMiss}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {card.facet === 'writing' && writingUnits.length === 0 ? (
+        <p className="text-small text-ink-soft">{fa.vocabReview.writingDataMissing}</p>
+      ) : null}
 
-            {card.facet === 'active-recall' ? (
-              <>
-                <p className="text-caption text-ink-soft">{fa.vocabReview.meaningPrompt}</p>
-                <p className="text-h2 font-black text-ink">{card.meaningFa}</p>
-              </>
-            ) : null}
-
-            {card.facet === 'contextual' && card.cloze ? (
-              <>
-                <p className="text-caption text-ink-soft">{fa.vocabReview.clozePrompt}</p>
-                <JaBlock className="text-lead font-bold">{card.cloze.blanked}</JaBlock>
-              </>
-            ) : null}
-            {card.facet === 'contextual' && !card.cloze ? (
-              <p className="text-small text-ink-soft">{fa.vocabReview.unknownWordNote}</p>
-            ) : null}
-
-            {card.facet === 'writing' && writingUnits.length > 0 ? (
-              <div className="w-full" onClick={(e) => e.stopPropagation()}>
-                <p className="mb-2 text-caption text-ink-soft">{fa.vocabReview.writingPrompt}</p>
-                <VocabWritingPad units={writingUnits} onDone={(results) => setWritingResults(results)} />
-                {writingResults ? (
-                  <div className="mt-3 rounded-lg border border-success/40 bg-indigo-wash/30 p-3 text-caption">
-                    <p className="font-bold text-success">{fa.vocabReview.writingSummary}</p>
-                    <ul className="mt-1 flex flex-wrap justify-center gap-2">
-                      {writingResults.map((r, i) => (
-                        <li
-                          key={`${r.character}-${i}`}
-                          className={`rounded-full border px-2 py-0.5 ${r.verdict === 'pass' ? 'border-success/50 text-success' : 'border-amber-600/50 text-amber-700'}`}
-                        >
-                          {r.character} —{' '}
-                          {r.verdict === 'pass' ? fa.vocabReview.writingCharOk : fa.vocabReview.writingCharMiss}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-2 text-ink-soft">{fa.vocabReview.revealHint}</p>
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
-            {card.facet === 'writing' && writingUnits.length === 0 ? (
-              <p className="text-small text-ink-soft">{fa.vocabReview.writingDataMissing}</p>
-            ) : null}
-          </div>
-
-          {/* ——— BACK (§3: the full dossier, answer first) ——— */}
-          <div
-            className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-paper p-5 text-center"
-            style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-          >
-            <JaBlock className="text-h2 font-black text-indigo">{card.term}</JaBlock>
-            <p className="text-lead font-bold text-ink">{card.meaningFa}</p>
-            <p className="text-body text-ink-soft" dir="ltr" lang="ja">
-              {card.readingKana} · {card.romaji}
-            </p>
+      {card.facet === 'speaking' ? (
+        <div className="flex flex-col items-center gap-3" data-no-flip>
+          <JaBlock className="text-[44px] font-black leading-tight sm:text-[52px]">{card.term}</JaBlock>
+          <p className="text-body font-bold text-ink">{card.meaningFa}</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {recorder.state === 'recording' ? (
+              <button
+                type="button"
+                onClick={recorder.stop}
+                className="flex h-11 items-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
+              >
+                <MicOff aria-hidden className="size-4" />
+                {fa.kanaReview.recordStop}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void recorder.start()}
+                className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+              >
+                <Mic aria-hidden className="size-4" />
+                {fa.kanaReview.recordStart}
+              </button>
+            )}
             {card.audio ? (
               <button
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  void play(card.audio);
-                }}
-                className="flex size-11 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
-                aria-label={fa.vocabReview.playWord(card.term)}
+                onClick={() => void play(card.audio)}
+                className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
               >
-                <Volume2 aria-hidden className="size-5" />
+                <Volume2 aria-hidden className="size-4" />
+                {fa.kanaReview.playSound}
               </button>
             ) : null}
-            {card.noteFa ? (
-              <p className="rounded-lg border border-ink-faint/20 bg-card p-2 text-caption leading-snug text-ink-soft">
-                <span className="font-bold text-indigo-deep">{fa.vocabReview.noteSection}: </span>
-                {card.noteFa}
-              </p>
+            {recorder.url ? (
+              <button
+                type="button"
+                onClick={() => {
+                  const a = new Audio(recorder.url ?? '');
+                  void a.play();
+                }}
+                className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+              >
+                <Play aria-hidden className="size-4" />
+                {fa.kanaReview.playRecording}
+              </button>
             ) : null}
-            {card.examples.length > 0 ? (
-              <div className="flex flex-col gap-0.5 rounded-lg border border-ink-faint/20 bg-card p-2">
-                <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.examplesSection}</p>
-                {card.examples.map((ex, i) => (
-                  <div key={`${ex.ja}-${i}`} className="flex flex-col">
-                    <JaBlock className="text-small font-bold text-ink">{ex.ja}</JaBlock>
-                    <p className="text-caption text-ink-soft">{ex.fa}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-            {nextDue ? <p className="text-caption text-ink-faint">مرور بعدی: {nextDue}</p> : null}
           </div>
+          {recorder.state === 'unsupported' ? (
+            <p className="text-caption text-ink-faint">{fa.kanaReview.recordUnsupported}</p>
+          ) : (
+            <p className="text-caption text-ink-faint">{fa.kanaReview.selfRateHint}</p>
+          )}
         </div>
+      ) : null}
+
+      {/* the reveal stays an explicit affordance (the flip is also tap/gesture) */}
+      <button
+        type="button"
+        onClick={engine.reveal}
+        className="mt-1 flex h-12 w-fit items-center gap-2 rounded-lg bg-indigo px-6 text-body font-bold text-paper shadow-sm transition-colors hover:bg-indigo-deep active:scale-[0.98]"
+        data-reveal-button
+      >
+        {fa.vocabReview.revealHint}
+        <ArrowLeft aria-hidden className="size-4" />
+      </button>
+      <KeyboardHint />
+    </>
+  );
+
+  /* The BACK — the kana dossier's structure (§3): identity strip → answer
+   * row → furigana/kanji info → examples → note. Answer FIRST, biggest. */
+  const backContent = (
+    <>
+      {/* identity strip — survives the flip */}
+      <div className="flex items-center gap-2">
+        <span className="text-caption font-bold text-indigo-deep">{facetLabel}</span>
       </div>
 
-      {error ? <p className="text-center text-small font-bold text-error">{error}</p> : null}
-
-      {/* the four buttons (§4) — real FSRS intervals + gray `!` tooltip hints */}
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-        {(
-          [
-            { value: 'again', label: fa.vocabReview.again, tone: 'border-error/60 text-error hover:bg-error/10' },
-            {
-              value: 'hard',
-              label: fa.vocabReview.hard,
-              tone: 'border-amber-600/60 text-amber-700 hover:bg-amber-100',
-            },
-            {
-              value: 'good',
-              label: fa.vocabReview.good,
-              tone: 'border-indigo/60 text-indigo-deep hover:bg-indigo-wash',
-            },
-            { value: 'easy', label: fa.vocabReview.easy, tone: 'border-success/60 text-success hover:bg-success/10' },
-          ] as const
-        ).map((b) => (
+      {/* 1 — THE ANSWER: term + reading + romaji + replay */}
+      <div className="flex items-center justify-center gap-3">
+        <JaBlock className="text-[40px] font-black leading-none sm:text-[48px]">{card.term}</JaBlock>
+        <div className="flex flex-col items-start gap-0.5">
+          <p className="text-lead font-bold text-ink" dir="ltr" lang="ja">
+            {card.readingKana}
+          </p>
+          <p className="text-small text-ink-soft" dir="ltr">
+            {card.romaji}
+          </p>
+          <p className="text-lead font-bold text-indigo-deep">{card.meaningFa}</p>
+        </div>
+        {card.audio ? (
           <button
-            key={b.value}
             type="button"
-            disabled={!revealed || submitting || unresolvable}
-            onClick={() => void rate(b.value as Rating)}
-            title={fa.vocabReview[`${b.value}Hint` as 'againHint']}
-            className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl border-2 bg-paper px-2 py-2 text-body font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${b.tone}`}
+            onClick={() => void play(card.audio)}
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
+            aria-label={fa.vocabReview.playWord(card.term)}
           >
-            <span>{b.label}</span>
+            <Volume2 aria-hidden className="size-5" />
           </button>
-        ))}
+        ) : null}
       </div>
 
-      {/* prev/next strip (the kana hand gestures' button equivalents) — the
-          Review-All embedded mode hides it: the mixed session is one-way. */}
-      {!embedded ? (
-        <div className="flex items-center justify-between text-caption">
-          <button
-            type="button"
-            onClick={back}
-            disabled={index === 0}
-            className="font-bold text-ink-soft disabled:opacity-30"
-          >
-            {fa.vocabReview.prevCard}
-          </button>
-          <span className="text-ink-faint">{fa.vocabReview.gestureHint}</span>
-          <button
-            type="button"
-            onClick={() => skip(true)}
-            disabled={remaining <= 1}
-            className="font-bold text-ink-soft disabled:opacity-30"
-          >
-            {fa.vocabReview.nextCard}
-          </button>
+      {/* 2 — kanji display policy (§6): untaught kanji/readings carry their
+          furigana; taught ones render clean — from the learner's own view */}
+      {card.kanjiInfo.some((k) => !k.taught) ? (
+        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2 text-center">
+          <p className="text-caption text-ink-soft" data-vocab-ruby>
+            {card.kanjiInfo
+              .filter((k) => !k.taught)
+              .map((k) => `${k.literal} (${k.furigana ?? ''})`)
+              .join(' · ')}
+          </p>
         </div>
+      ) : null}
+
+      {/* 3 — the contextual answer: the full taught line + its translation */}
+      {card.cloze ? (
+        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
+          <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.examplesSection}</p>
+          <JaBlock className="text-small font-bold leading-loose text-ink">{card.cloze.sentenceJa}</JaBlock>
+          <p className="text-caption text-ink-soft">{card.cloze.translationFa}</p>
+        </div>
+      ) : null}
+      {card.situational ? (
+        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
+          <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.situationalAnswer}</p>
+          <JaBlock className="text-small font-bold leading-loose text-ink">{card.situational.answerJa}</JaBlock>
+        </div>
+      ) : null}
+
+      {/* 4 — the taught examples (§3 dossier rows, compact) */}
+      {card.examples.length > 0 && !card.cloze ? (
+        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
+          <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.examplesSection}</p>
+          {card.examples.map((ex, i) => (
+            <div key={`${ex.ja}-${i}`} className="flex flex-col gap-0.5 py-0.5">
+              <JaBlock className="text-small font-bold text-ink">{ex.ja}</JaBlock>
+              <p className="text-caption text-ink-soft">{ex.fa}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      {/* 5 — the practical note (compact, low-priority) */}
+      {card.noteFa ? (
+        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
+          <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.noteSection}</p>
+          <p className="text-small leading-relaxed text-ink-soft">{card.noteFa}</p>
+        </div>
+      ) : null}
+    </>
+  );
+
+  return (
+    <section className="flex flex-col gap-3" data-vocab-runner>
+      <SkipNote note={engine.note} notePhase={engine.notePhase} />
+
+      <SessionHeader
+        counter={counter}
+        preview={preview}
+        extraBadge={extraBadge}
+        dueCount={dueCount}
+        onSkip={() => skip(false)}
+        hidden={embedded}
+      />
+
+      {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
+      <ReviewCardShell engine={engine} surface="vocab" front={front} back={backContent} />
+
+      <GestureHint hidden={embedded} />
+
+      {/* ============ THE FOUR BUTTONS (§4) — the SHARED rating system ============ */}
+      <RatingButtons
+        intervals={card.previewIntervalsMs}
+        revealed={revealed}
+        submitting={submitting}
+        flipLock={flipLock}
+        onRate={(r) => void rate(r)}
+        nextDue={nextDue}
+      />
+
+      {error ? (
+        <p role="alert" className="text-center text-small text-error">
+          {error}
+        </p>
       ) : null}
     </section>
   );

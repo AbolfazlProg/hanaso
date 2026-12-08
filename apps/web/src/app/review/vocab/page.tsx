@@ -1,26 +1,33 @@
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
-import { getVocabSrsStore } from '@/lib/poc/stores';
+import { getFsrsProfileStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { resolveReviewStats } from '@/modules/review/stats';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
-import { resolveVocabSrsCard, type VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
+import { resolveVocabSrsCardWithContext, type VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
+import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
+import type { FsrsProfile } from '@/modules/kana-srs/engine';
 
 /**
- * /review/vocab — VOCAB-SRS (2026-12-07): the vocabulary review surface.
+ * /review/vocab — VOCAB-SRS on the SHARED card engine (REVIEW-UNIFY).
  *
  * The per-facet queue (recognition / listening / active-recall / contextual /
- * writing each scheduled independently for every word) renders here through
- * the same Anki loop as /review/kana. Same honesty rules:
+ * writing / speaking — each scheduled independently for every word) renders
+ * here through the SAME Anki loop as /review/kana — the same card engine, the
+ * same rating system, the same session frame. Same honesty rules:
  *  - ratings are SCHEDULING data — never a score;
  *  - a queue entry whose word is not in the content registry is skipped at
  *    resolution (never rated, never a fake card);
  *  - the empty queue is the honest «nothing due today» state;
  *  - the SERVER pins the session (queue + pointer + reveal flag) so refresh
  *    resumes the same card on the same face (§7).
+ *
+ * REVIEW-UNIFY: the page resolves the learner's OWN FSRS profile (the real
+ * per-button intervals) and the Knowledge Registry's kanji view (the §6
+ * display policy) ONCE per request — the cards never re-derive them.
  */
 export const dynamic = 'force-dynamic';
 
@@ -45,6 +52,8 @@ export default async function VocabReviewPage() {
   let loadFailed = false;
   let sessionRevealed = false;
   let writingEnabled = true;
+  let speakingEnabled = true;
+  let profile: FsrsProfile | null = null;
   try {
     const store = getVocabSrsStore();
     const now = new Date();
@@ -55,26 +64,37 @@ export default async function VocabReviewPage() {
     await backfillReviewEnrollments(learnerId, now).catch(() => undefined);
     const session = await store.reconcileSession(learnerId, buildQueue, now);
     sessionRevealed = session.revealed;
-    const [queue, count, writing] = await Promise.all([
+    const [queue, count, writing, speaking, profileRow, learnerKanji] = await Promise.all([
       store.listDueQueue(learnerId, now, 50),
       store.countDue(learnerId, now),
       store.writingEnabled(learnerId),
+      store.speakingEnabled(learnerId),
+      getFsrsProfileStore()
+        .get(learnerId)
+        .catch(() => null),
+      loadVocabLearnerKanji(learnerId),
     ]);
     writingEnabled = writing;
+    speakingEnabled = speaking;
+    profile = profileRow;
     // The pinned session's order is the deck (1:1 with the runner's pointer).
     const byEntry = new Map(queue.map((e) => [`${e.wordId}\u0000${e.facet}`, e]));
     cards = session.queue.slice(session.position, session.position + 50).map((entry) => {
       const q = byEntry.get(`${entry.wordId}\u0000${entry.facet}`);
-      return resolveVocabSrsCard({
-        wordId: entry.wordId,
-        facet: entry.facet,
-        dueAt: q?.dueAt ?? now.toISOString(),
-        isFocus: q?.isFocus ?? false,
-        schedule: q?.schedule,
-      }).card;
+      return resolveVocabSrsCardWithContext(
+        {
+          wordId: entry.wordId,
+          facet: entry.facet,
+          dueAt: q?.dueAt ?? now.toISOString(),
+          isFocus: q?.isFocus ?? false,
+          schedule: q?.schedule,
+        },
+        { profile, learnerKanji, now },
+      ).card;
     });
     dueCount = count;
-  } catch {
+  } catch (err) {
+    console.error('[hanaso/vocab-review] page load failed', err);
     loadFailed = true;
   }
 
@@ -102,6 +122,7 @@ export default async function VocabReviewPage() {
           loadFailed={loadFailed}
           initialRevealed={sessionRevealed}
           writingEnabled={writingEnabled}
+          speakingEnabled={speakingEnabled}
         />
       </main>
     </>
