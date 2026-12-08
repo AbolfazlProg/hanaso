@@ -114,6 +114,14 @@ describe('vocab backfill (mission §۲ — ورود خودکار و Backfill)', 
 
   it('the live completion and the backfill agree — enroll is the same idempotent path', async () => {
     const store = getVocabSrsStore();
+    // the station IS completed in this scenario (isolated per test — the row
+    // must be seeded here, nothing leaks from the previous test anymore)
+    await getStationProgressStore().upsert(USER, 'stn-fm01-02-vocab', {
+      stationSlug: 'stn-fm01-02-vocab',
+      status: 'completed',
+      bestScore: null,
+      attemptCount: 1,
+    });
     // the live path enrolls at completion…
     await store.enroll(USER, fm01StationWords('stn-fm01-02-vocab'), 'stn-fm01-02-vocab', NOW);
     // …then the backfill runs (e.g. first hub visit after deploy)

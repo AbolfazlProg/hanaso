@@ -33,9 +33,10 @@ function resetStores() {
 
 describe('reviewDayStart — the ONE day boundary (04:00 Asia/Tehran)', () => {
   it('a 10:30 Tehran instant belongs to the 04:00 day that started the same local morning', () => {
-    const now = new Date('2026-12-08T07:00:00.000Z'); // 10:30 Tehran (+03:30)
+    const now = new Date('2026-12-08T07:00:00.000Z'); // 10:30 Tehran (+03:30, fixed since 2022)
     const start = reviewDayStart(now);
-    expect(start.toISOString()).toBe('2026-12-07T23:30:00.000Z'); // 04:00 Tehran
+    // 04:00 Tehran Dec 8 = 00:30 UTC Dec 8 (Iran has NO DST — +03:30 year-round)
+    expect(start.toISOString()).toBe('2026-12-08T00:30:00.000Z');
   });
 
   it("a 02:00 Tehran instant belongs to the PREVIOUS local day's review day", () => {
