@@ -176,4 +176,439 @@ export const lessonProgress = app.table(
     unitStage: text('unit_stage').notNull().default('A_selfcheck'),
     /** 'active' | 'understood' — understood ONLY from a passed stage-D attempt (DD-048). */
     status: text('status').notNull().default('active'),
-    /** Logical ref �
+    /** Logical ref → app.dialogue_mastery_attempts (the passing attempt, when understood). */
+    masteryAttemptId: uuid('mastery_attempt_id'),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.lessonId] }),
+    index('lesson_progress_user_dialogue_idx').on(t.userId, t.dialogueId),
+  ],
+);
+
+/* ------------------------------------------------------- practice_sessions (TASK-HANASO-22) */
+/**
+ * Append-only log of completed independent-practice sessions (Learn↔Practice
+ * separation: practice records EVIDENCE, never gates, never FSRS mutations).
+ * One row per completed session; partial sessions are only logged when at
+ * least one item was answered (the honest exit).
+ */
+export const practiceSessions = app.table(
+  'practice_sessions',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    /** Logical ref → app."user" (same learner identity as the walk tables). */
+    userId: text('user_id').notNull(),
+    /** 'kana' today (registry-scope; future skills extend, never rename). */
+    skill: text('skill').notNull(),
+    /** 'focused' (one station's glyphs) | 'mixed' (taught scope, weak-weighted). */
+    kind: text('kind').notNull(),
+    /** Station slug (focused) or chapter scope key (mixed). */
+    scopeKey: text('scope_key').notNull(),
+    /** [{itemId, objectId, dimension, firstTryCorrect, attempts, ms}] — honest evidence. */
+    itemResults: jsonb('item_results')
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+  },
+  (t) => [index('practice_sessions_user_idx').on(t.userId, t.startedAt)],
+);
+
+/* -------------------------------------------------- learning_object_states (TASK-HANASO-22) */
+/**
+ * Per-user Learning Object practice state (PRACTICE_DESIGN_DECISIONS §4):
+ * introduced → practiced → eligible_for_review. HONESTY: no review dates and
+ * no `reviewed`/mastery states — the future FSRS engine (M2) consumes
+ * eligible_for_review; it is never displayed as a scheduled review.
+ */
+export const learningObjectStates = app.table(
+  'learning_object_states',
+  {
+    userId: text('user_id').notNull(),
+    /** Stable content id — the SAME id the FSRS inventory uses (kn-rec-hira-a, word-あう…). */
+    objectId: text('object_id').notNull(),
+    skill: text('skill').notNull(),
+    /** 'introduced' | 'practiced' | 'eligible_for_review' (evidence-backed only). */
+    state: text('state').notNull(),
+    /** { K2: {seen, firstTryCorrect}, … } — per-dimension honest counts. */
+    dimensionStats: jsonb('dimension_stats')
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.objectId] }), index('learning_object_states_user_idx').on(t.userId)],
+);
+
+/* --------------------------------------------------------- fsrs_cards (M2 / OTD-001) */
+/**
+ * Per-user FSRS card state (fsrs-architecture §۱): ONE row per (user, item) —
+ * the ts-fsrs `Card` lives as jsonb, with `due`/`state` lifted into indexed
+ * columns for the queue scan. `item_id` is the STABLE content id the inventory
+ * ships (`w-watashi`, `gr-desu-identity`, `kn-rec-hira-a`) — never order-based.
+ * Enrollment is station-completion-driven (DD-095 §۲, wave 1) via ON CONFLICT
+ * DO NOTHING — re-completing a station never resets a card's schedule.
+ */
+export const fsrsCards = app.table(
+  'fsrs_cards',
+  {
+    userId: text('user_id').notNull(),
+    /** Stable content id — same id space as fsrsItems / learning_object_states. */
+    itemId: text('item_id').notNull(),
+    /** 'w' | 's' | 'w-p' | 's-line' | 'gr' | 'chrk' | 'kn' (inventory enum). */
+    kind: text('kind').notNull(),
+    /** 1 = recognition (station end), 2 = productive direction (declared data). */
+    wave: integer('wave').notNull().default(1),
+    /** The station whose completion enrolled this card (traceability). */
+    enrolledStation: text('enrolled_station'),
+    /** First-encounter dialogue line (fsrs contract §۴ — context review). */
+    contextLineId: text('context_line_id'),
+    /** ts-fsrs v6 Card (due, stability, difficulty, reps, lapses, state, last_review). */
+    card: jsonb('card').$type<import('ts-fsrs').Card>().notNull(),
+    /** Lifted from card.due — the queue scan column (indexed, absolute UTC). */
+    due: timestamp('due', { withTimezone: true }).notNull(),
+    /** Lifted ts-fsrs state: 0=New 1=Learning 2=Review 3=Relearning. */
+    cardState: integer('card_state').notNull().default(0),
+    enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.itemId] }), index('fsrs_cards_due_idx').on(t.userId, t.due)],
+);
+
+/* --------------------------------------------------------- fsrs_revlogs (M2 / OTD-001) */
+/**
+ * Append-only FSRS review log (fsrs-architecture §۲ — the honest evidence, the
+ * replay source and the analytics base for review behavior). `client_review_id`
+ * (uuidv7 from the client) is UNIQUE across the table: a retried submit is an
+ * ON CONFLICT DO NOTHING — the review is NEVER applied twice (mission rule:
+ * جلوگیری از ثبت تکراری). Ratings map AC-945: again/hard/good/easy.
+ */
+export const fsrsRevlogs = app.table(
+  'fsrs_revlogs',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    itemId: text('item_id').notNull(),
+    /** Client-generated uuidv7 — the idempotency key (contract: clientReviewId). */
+    clientReviewId: uuid('client_review_id').notNull(),
+    /** 'again' | 'hard' | 'good' | 'easy' (AC-945 mapping). */
+    rating: text('rating').notNull(),
+    /** ts-fsrs numeric grade 1..4 (again=1 … easy=4). */
+    grade: integer('grade').notNull(),
+    /** Card state before / after the review (jsonb ts-fsrs Card). */
+    cardBefore: jsonb('card_before').notNull(),
+    cardAfter: jsonb('card_after').notNull(),
+    /** Lifted from the post-review card — the next time this card is due. */
+    dueAfter: timestamp('due_after', { withTimezone: true }).notNull(),
+    /** Server clock of the accept (the schedule math uses the client ts-fsrs now). */
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('fsrs_revlogs_client_review_id_key').on(t.clientReviewId),
+    index('fsrs_revlogs_user_idx').on(t.userId, t.reviewedAt),
+    index('fsrs_revlogs_item_idx').on(t.userId, t.itemId),
+  ],
+);
+
+/* ----------------------------------------------------- learning_events (owner-pass 2026-11-19) */
+/**
+ * DURABLE learning-behavior event log (the owner's monitoring mandate: «نظارت
+ * خیلی شدید بر روند دانش‌آموز» — where learners stall, how they practice).
+ * Append-only; written BOTH by server-side emitters (critical events — grading,
+ * gates, review results) and the client batch endpoint (behavioral signals),
+ * always stamped with the caller's learner id. `quarantined` marks names outside
+ * the frozen registry (ADR-016: unknown ⇒ quarantine, never dropped silently) so
+ * the future admin panel can audit the taxonomy drift. Retention is swept daily
+ * by the worker (HANASO_EVENTS_RETENTION_DAYS, default 180 — OQ-020/021 policy).
+ * PRIVACY: no free text / PII — zod-bounded props only; analytics consumers must
+ * aggregate with k≥10 before exposing counts (API-AND-EVENTS.md).
+ */
+export const learningEvents = app.table(
+  'learning_events',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    /** object_action snake_case — frozen registry names; unknown names quarantine. */
+    name: text('name').notNull(),
+    /** Flat, bounded props (≤16 keys / ≤4KB) — the event contract payload. */
+    props: jsonb('props')
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** 'server' (trust-boundary emitters) | 'client' (behavioral signals via POST /api/events). */
+    source: text('source').notNull().default('client'),
+    /** true = name outside the registry (kept, flagged — never silently dropped). */
+    quarantined: boolean('quarantined').notNull().default(false),
+    /** Client clock when provided (batch events carry their local timestamp); server stamp otherwise. */
+    occurredAt: timestamp('occurred_at', { withTimezone: true }).notNull().defaultNow(),
+    receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('learning_events_user_idx').on(t.userId, t.occurredAt),
+    index('learning_events_name_idx').on(t.name, t.receivedAt),
+    index('learning_events_received_idx').on(t.receivedAt),
+  ],
+);
+
+/* -------------------------------------------------- kana_srs_cards (KANA-SRS 2026-12-05) */
+/**
+ * The NEW kana review system (mission «بازسازی سیستم مرور HANASO — فقط Kana»):
+ * ONE logical card per character with FOUR independent FSRS schedules —
+ * recognition / listening / writing / speaking each carry their own ts-fsrs
+ * Card (same jsonb shape as fsrs_cards.card), so a grade on one dimension
+ * never moves another dimension's date. `dimensions` holds only the dimensions
+ * already introduced (the gradual-entry policy parks the rest — mission §3).
+ *
+ * Migration honesty (mission: «بدون حذف پیشرفت و اطلاعات ارزشمند کاربران»):
+ * a legacy `fsrs_cards` kn-rec row for the same (user, kana) is carried over
+ * on first touch — the recognition schedule is preserved, never reset.
+ */
+export const kanaSrsCards = app.table(
+  'kana_srs_cards',
+  {
+    userId: text('user_id').notNull(),
+    /** KanaItem.kanaId — the stable content id ('hira-a', 'kata-ka', …). */
+    kanaId: text('kana_id').notNull(),
+    /** The station whose completion enrolled this card (traceability). */
+    enrolledStation: text('enrolled_station'),
+    /** Per-dimension ts-fsrs Card — absent dimensions are NOT yet introduced. */
+    dimensions: jsonb('dimensions')
+      .$type<Partial<Record<'recognition' | 'listening' | 'writing' | 'speaking', import('ts-fsrs').Card>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** Introduction instant per dimension (ISO strings — analytics/gradual entry). */
+    introducedAt: jsonb('introduced_at')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** The dimension currently flagged as the card's focus (weakness lock-in). */
+    focusDimension: text('focus_dimension'),
+    focusStreak: integer('focus_streak').notNull().default(0),
+    /** Legacy fsrs_cards kn-rec row carried over at this instant (audit). */
+    kanaMigratedAt: timestamp('kana_migrated_at', { withTimezone: true }),
+    enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.kanaId] })],
+);
+
+/* ------------------------------------------------- kana_srs_revlogs (KANA-SRS 2026-12-05) */
+/**
+ * Append-only kana-SRS review log — one row per graded retrieval (dimension
+ * included). `client_review_id` is UNIQUE: a retried submit replays as a
+ * duplicate and never applies the grade twice (same contract as fsrs_revlogs).
+ */
+export const kanaSrsRevlogs = app.table(
+  'kana_srs_revlogs',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    kanaId: text('kana_id').notNull(),
+    /** The dimension this retrieval exercised (recognition/listening/writing/speaking). */
+    dimension: text('dimension').notNull(),
+    clientReviewId: uuid('client_review_id').notNull(),
+    rating: text('rating').notNull(),
+    grade: integer('grade').notNull(),
+    cardBefore: jsonb('card_before').notNull(),
+    cardAfter: jsonb('card_after').notNull(),
+    dueAfter: timestamp('due_after', { withTimezone: true }).notNull(),
+    /** Speaking only: the learner chose to record + self-rate (no auto judging). */
+    recorded: boolean('recorded').notNull().default(false),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('kana_srs_revlogs_client_review_id_key').on(t.clientReviewId),
+    index('kana_srs_revlogs_user_idx').on(t.userId, t.reviewedAt),
+    index('kana_srs_revlogs_kana_idx').on(t.userId, t.kanaId),
+  ],
+);
+
+/* ---------------------------------------------- kana_srs_sessions (KANA-REVIEW-V6 §7 2026-12-06) */
+/**
+ * The SERVER-SIDE review session — «refresh must behave like pausing the
+ * review» (owner V6 §7). One row per user holds the pinned queue snapshot
+ * (ordered entries) plus the active-card pointer and the reveal flag, so a
+ * page reload / logout / reconnect resumes the EXACT same card at the exact
+ * same face. The pointer only moves on an explicit rating (submit → advance);
+ * a duplicate submit (same clientReviewId) advances nothing.
+ */
+/* --------------------------------------------------- fsrs_profiles (KANA-REVIEW-V9 2026-12-06) */
+/**
+ * Per-user FSRS personalization (mission §2: «تنظیم Desired Retention و
+ * پارامترهای شخصی Scheduler»). DEFAULTS ONLY until the learner runs the
+ * 20-day optimization gate — the live engine keeps the default parameters
+ * unless a verified profile row exists with its own 21 weights.
+ * Columns: reviewCount/dayCount are the OPTIMIZER'S OWN bookkeeping (the
+ * sufficiency gate reads them cheaply); optimizedAt guards re-runs.
+ */
+export const fsrsProfiles = app.table(
+  'fsrs_profiles',
+  {
+    userId: text('user_id').primaryKey(),
+    /** Desired retention 0.80..0.98 (mission §2) — engine request_retention. */
+    desiredRetention: numeric('desired_retention').notNull().default('0.9'),
+    /** The optimized 21 weights (fsrs v6 w[]) — null = defaults in use. */
+    w: jsonb('w').$type<number[]>(),
+    /** The sufficiency bookkeeping (>= 400 reviews across >= 10 days). */
+    reviewCount: integer('review_count').notNull().default(0),
+    dayCount: integer('day_count').notNull().default(0),
+    optimizedAt: timestamp('optimized_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('fsrs_profiles_updated_idx').on(t.updatedAt)],
+);
+
+
+/* ---------------------------------------------- vocab_srs_cards (VOCAB-SRS 2026-12-07) */
+/**
+ * The vocabulary review system (owner mission 2026-12-07 «پیاده‌سازی Review
+ * واژگان»): ONE logical card per word with FIVE independent FSRS facets —
+ * recognition (visual) / listening / active-recall / contextual / writing —
+ * same ts-fsrs Card jsonb shape as kana_srs_cards.dimensions. The writing
+ * facet serves only while the learner's vocab_writing_prefs row is enabled.
+ */
+export const vocabSrsCards = app.table(
+  'vocab_srs_cards',
+  {
+    userId: text('user_id').notNull(),
+    /** VocabItem.id — the stable content id ('voc-watashi', …). */
+    wordId: text('word_id').notNull(),
+    /** The station whose completion enrolled this card (traceability). */
+    enrolledStation: text('enrolled_station'),
+    /** Per-facet ts-fsrs Card — absent facets are NOT yet introduced. */
+    facets: jsonb('facets')
+      .$type<Partial<Record<'recognition' | 'listening' | 'active-recall' | 'contextual' | 'writing', import('ts-fsrs').Card>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** Introduction instant per facet (ISO strings — gradual entry). */
+    introducedAt: jsonb('introduced_at')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** The facet currently flagged as the card's focus (weakness lock-in). */
+    focusFacet: text('focus_facet'),
+    focusStreak: integer('focus_streak').notNull().default(0),
+    enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.wordId] })],
+);
+
+/* --------------------------------------------- vocab_srs_revlogs (VOCAB-SRS) */
+/** Append-only vocab review log — one row per graded retrieval. The UNIQUE
+ *  client_review_id makes a retried submit replay as a duplicate (same
+ *  contract as kana_srs_revlogs). The writing facet carries its structured
+ *  per-character attempt summary here (raw strokes never leave the browser). */
+export const vocabSrsRevlogs = app.table(
+  'vocab_srs_revlogs',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    wordId: text('word_id').notNull(),
+    facet: text('facet').notNull(),
+    clientReviewId: uuid('client_review_id').notNull(),
+    rating: text('rating').notNull(),
+    grade: integer('grade').notNull(),
+    cardBefore: jsonb('card_before').notNull(),
+    cardAfter: jsonb('card_after').notNull(),
+    dueAfter: timestamp('due_after', { withTimezone: true }).notNull(),
+    /** Writing facet only: per-character structured summary (mission §2). */
+    writingAttempt: jsonb('writing_attempt'),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('vocab_srs_revlogs_client_review_id_key').on(t.clientReviewId),
+    index('vocab_srs_revlogs_user_idx').on(t.userId, t.reviewedAt),
+    index('vocab_srs_revlogs_word_idx').on(t.userId, t.wordId),
+  ],
+);
+
+/* ---------------------------------------- vocab_srs_sessions (VOCAB-SRS §7) */
+/** The server-pinned vocab review session — the kana_srs_sessions contract
+ *  verbatim (refresh resumes the same card on the same face; the pointer
+ *  only moves on an applied rating; skip advances without grading). */
+export const vocabSrsSessions = app.table(
+  'vocab_srs_sessions',
+  {
+    userId: text('user_id').primaryKey(),
+    queue: jsonb('queue')
+      .$type<Array<{ wordId: string; facet: string }>>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    position: integer('position').notNull().default(0),
+    revealed: boolean('revealed').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('vocab_srs_sessions_updated_idx').on(t.updatedAt)],
+);
+
+/* --------------------------------------- vocab_writing_prefs (VOCAB-SRS §2) */
+/** The writing-facet opt-in (mission §2: «کاربر بتواند این Facet را فعال یا
+ *  غیرفعال کند» — skip/disable is never a grade, never a penalty). Absent
+ *  row = enabled (the course default). */
+export const vocabWritingPrefs = app.table(
+  'vocab_writing_prefs',
+  {
+    userId: text('user_id').primaryKey(),
+    enabled: boolean('enabled').notNull().default(true),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('vocab_writing_prefs_updated_idx').on(t.updatedAt)],
+);
+
+/* ------------------------------------- review_all_sessions (ROOT-FIX §۶) */
+/** The Review-All pinned session (owner mission «رفع ریشه‌ای Review» §۶):
+ *  ONE mixed queue across the ACTIVE review categories (kana + vocab + the
+ *  retired legacy cards), kind-tagged per entry so the unified runner can
+ *  render the right card. Deliberately a SEPARATE table from the category
+ *  sessions — a category session and the mixed session never disturb each
+ *  other's pointers (mission: «بدون تداخل مدیریت شوند»). */
+export const reviewAllSessions = app.table(
+  'review_all_sessions',
+  {
+    userId: text('user_id').primaryKey(),
+    /** The pinned mixed queue: ReviewAllQueueEntryRef[] (kind-tagged). */
+    queue: jsonb('queue')
+      .$type<Array<import('@/modules/review/all-queue').ReviewAllQueueRef>>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    position: integer('position').notNull().default(0),
+    revealed: boolean('revealed').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('review_all_sessions_updated_idx').on(t.updatedAt)],
+);
+
+export const kanaSrsSessions = app.table(
+  'kana_srs_sessions',
+  {
+    userId: text('user_id').primaryKey(),
+    /** The pinned queue at session build: [{kanaId, dimension}] in order. */
+    queue: jsonb('queue')
+      .$type<Array<{ kanaId: string; dimension: string }>>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    /** Index of the ACTIVE card inside `queue` (0-based; ≥ length → done). */
+    position: integer('position').notNull().default(0),
+    /** true = the learner already revealed THIS card's back (survives refresh). */
+    revealed: boolean('revealed').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('kana_srs_sessions_updated_idx').on(t.updatedAt)],
+);

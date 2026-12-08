@@ -2,6 +2,8 @@ import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
 import { getFsrsProfileStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { resolveReviewStats } from '@/modules/review/stats';
+import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { resolveVocabSrsCard, type VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
@@ -47,7 +49,11 @@ export default async function VocabReviewPage() {
     const store = getVocabSrsStore();
     const now = new Date();
     const buildQueue = () => store.listDueQueue(learnerId, now, 50);
-    const session = await store.ensureSession(learnerId, buildQueue, now);
+    /* ROOT-FIX §۲ + §۴: the controlled backfill (completed stations that
+     * predate the vocab-srs build) + the live-merge reconcile — new words and
+     * newly-due facets join the pinned session in REAL scheduler order. */
+    await backfillReviewEnrollments(learnerId, now).catch(() => undefined);
+    const session = await store.reconcileSession(learnerId, buildQueue, now);
     sessionRevealed = session.revealed;
     const [queue, count, writing] = await Promise.all([
       store.listDueQueue(learnerId, now, 50),
@@ -76,9 +82,12 @@ export default async function VocabReviewPage() {
 
   const accountDoor = await resolveAccountDoor();
 
+  /* ROOT-FIX §۵: the nav badge is the ONE number; the runner chip stays
+   * vocab-scoped. */
+  const stats = await resolveReviewStats(learnerId, new Date());
   return (
     <>
-      <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={dueCount} />
+      <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={stats.totalDue} />
       <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-24 pt-10">
         <header className="mb-6 flex flex-col gap-2">
           <h1 className="text-h1 font-black text-indigo">{fa.vocabReview.title}</h1>

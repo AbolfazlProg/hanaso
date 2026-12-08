@@ -213,13 +213,24 @@ export function VocabReviewRunner({
   loadFailed,
   initialRevealed = false,
   writingEnabled = true,
+  embedded = false,
+  onAdvance,
 }: {
   cards: VocabSrsReviewCard[];
   dueCount: number;
   loadFailed: boolean;
   initialRevealed?: boolean;
   writingEnabled?: boolean;
+  /** ROOT-FIX §۶ (Review All): EMBEDDED MODE — exactly ONE card, only the
+   *  card-face + grade buttons; after an applied rating or a skip the MIXED
+   *  session decides the next card (onAdvance), never this runner. */
+  embedded?: boolean;
+  onAdvance?: (outcome: 'rated' | 'skipped') => void;
 }) {
+  const onAdvanceRef = useRef(onAdvance);
+  onAdvanceRef.current = onAdvance;
+  const embeddedRef = useRef(embedded);
+  embeddedRef.current = embedded;
   const [deck] = useState(() => [...cards]);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(initialRevealed);
@@ -317,6 +328,11 @@ export function VocabReviewRunner({
         setWritingResults(null);
         const due = json.data?.results?.[0]?.dueAfter;
         setNextDue(due ?? null);
+        /* ROOT-FIX §۶: the mixed session's pointer is the one that moves. */
+        if (embeddedRef.current) {
+          onAdvanceRef.current?.('rated');
+          return;
+        }
         if (index + 1 >= deck.length) {
           window.setTimeout(() => setDone(true), 700);
         } else {
@@ -349,6 +365,11 @@ export function VocabReviewRunner({
         }).catch(() => undefined);
       }
       void fromGesture;
+      /* ROOT-FIX §۶: the mixed session decides the next card — hand back. */
+      if (embeddedRef.current) {
+        onAdvanceRef.current?.('skipped');
+        return;
+      }
       if (index + 1 >= deck.length) {
         window.setTimeout(() => setDone(true), 300);
       } else {
@@ -453,7 +474,10 @@ export function VocabReviewRunner({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
+      <div
+        className={embedded ? 'hidden' : 'flex flex-wrap items-center justify-between gap-2'}
+        aria-live="polite"
+      >
         <p className="text-body font-bold text-ink">
           {counter}
           {!writingEnabled ? (
@@ -651,7 +675,9 @@ export function VocabReviewRunner({
         ))}
       </div>
 
-      {/* prev/next strip (the kana hand gestures' button equivalents) */}
+      {/* prev/next strip (the kana hand gestures' button equivalents) — the
+          Review-All embedded mode hides it: the mixed session is one-way. */}
+      {!embedded ? (
       <div className="flex items-center justify-between text-caption">
         <button type="button" onClick={back} disabled={index === 0} className="font-bold text-ink-soft disabled:opacity-30">
           ← کارت قبلی
@@ -661,6 +687,7 @@ export function VocabReviewRunner({
           کارت بعدی →
         </button>
       </div>
+      ) : null}
     </section>
   );
 }

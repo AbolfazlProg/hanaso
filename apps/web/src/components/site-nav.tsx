@@ -45,22 +45,24 @@ export interface SiteNavProps {
 const DESTINATIONS: { key: NavDestination; href: string; label: string; Icon: typeof Home }[] = [
   { key: 'home', href: '/', label: fa.nav.home, Icon: Home },
   { key: 'learn', href: '/learn', label: fa.nav.journey, Icon: Map },
-  // KANA-REVIEW-V2 follow-up: the learner-facing «مرور» entry now routes to
-  // /review/kana — the per-dimension KANA-SRS runner. The old /review runner
-  // stays reachable for future non-kana review content; every current review
-  // item IS kana, and sending the learner to the legacy fsrs runner meant the
-  // redesigned surface was effectively unreachable (owner field report).
-  { key: 'review', href: '/review/kana', label: fa.nav.review, Icon: Repeat2 },
+  /* ROOT-FIX §۳ (owner mission 2026-12-08: «با انتخاب مرور مستقیماً وارد
+   * کارت‌ها می‌شویم»): the nav lands on the REVIEW HUB (/review) — the
+   * decision page with the Review-All primary path, the five honest
+   * categories and the library door. The runners stay one click away; the
+   * hub is now unreachable-by-nav bug is closed. */
+  { key: 'review', href: '/review', label: fa.nav.review, Icon: Repeat2 },
 ];
 
-/** Best-effort due count for the review badge (never throws, never fakes). */
+/**
+ * Best-effort due count for the review badge — ROOT-FIX §۵: the ONE number.
+ * The badge used to read the KANA store only (vocab cards were invisible →
+ * the owner concluded words never entered review). It now reads the unified
+ * stats service (kana + vocab + legacy due turns), the same source Home, the
+ * hub and the session pages use. Never throws, never fakes.
+ */
 export async function resolveReviewDueCount(): Promise<number | null> {
-  try {
-    const learnerId = await resolveLearnerId();
-    return await getKanaSrsStore().countDue(learnerId, new Date());
-  } catch {
-    return null; // no identity / store unavailable → badge-less link
-  }
+  const { resolveReviewBadgeCount } = await import('@/modules/review/stats');
+  return resolveReviewBadgeCount();
 }
 
 export function SiteNav({

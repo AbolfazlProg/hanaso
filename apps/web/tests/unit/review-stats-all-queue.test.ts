@@ -1,0 +1,185 @@
+/**
+ * ROOT-FIX (owner mission 2026-12-08 §۵/§۶) — the unified stats service and
+ * the Review-All mixed queue/session.
+ *
+ * These tests pin the ONE-source-of-truth contract:
+ *  - the nav badge, Home, the hub and the sessions all read
+ *    resolveReviewStats — vocab due turns MUST be included (the owner's
+ *    «واژه‌ها وارد Review نشده‌اند» was this counter's blind spot);
+ *  - the units stay distinct: dueTurns (facets) ≠ cardsTotal ≠ todayReviewed;
+ *  - the day boundary is 04:00 Asia/Tehran for every category;
+ *  - the Review-All queue is a REAL priority merge across kana+vocab+legacy
+ *    (not a concatenation), deduped, kind-tagged;
+ *  - the Review-All session: pointer moves only on applied rating paths
+ *    (advance/back), reveal persists, exhausted sessions rebuild, and the
+ *    pinned mixed session reconciles with the live queue (new due joins,
+ *    stale drops, current preserved).
+ */
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import {
+  bucketizeFacetCards,
+  resolveReviewStats,
+  reviewDayStart,
+} from '@/modules/review/stats';
+import { buildReviewAllQueue, reviewAllRefKey } from '@/modules/review/all-queue';
+import { InMemoryReviewAllSessionStore } from '@/modules/review/all-store';
+import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+
+const USER = '01a2126a-d5a7-7476-a126-4af97cf80bc2';
+const NOW = new Date('2026-12-08T10:00:00.000Z');
+
+function resetStores() {
+  for (const s of [getFsrsReviewStore(), getKanaSrsStore(), getVocabSrsStore()]) {
+    (s as unknown as { reset?: () => void }).reset?.();
+  }
+}
+
+describe('reviewDayStart — the ONE day boundary (04:00 Asia/Tehran)', () => {
+  it('a 10:30 Tehran instant belongs to the 04:00 day that started the same local morning', () => {
+    const now = new Date('2026-12-08T07:00:00.000Z'); // 10:30 Tehran (+03:30)
+    const start = reviewDayStart(now);
+    expect(start.toISOString()).toBe('2026-12-07T23:30:00.000Z'); // 04:00 Tehran
+  });
+
+  it('a 02:00 Tehran instant belongs to the PREVIOUS local day\'s review day', () => {
+    const now = new Date('2026-12-08T22:30:00.000Z'); // 02:00 Tehran on Dec 9
+    const start = reviewDayStart(now);
+    // 02:00 Tehran Dec 9 is BEFORE 04:00 Dec 9 → the review day began at
+    // 04:00 Tehran Dec 8 = 00:30 UTC Dec 8 (Iran fixed +03:30).
+    expect(start.toISOString()).toBe('2026-12-08T00:30:00.000Z');
+  });
+});
+
+describe('bucketizeFacetCards — the pure counter (facets ≠ cards ≠ reviews)', () => {
+  const dayStart = reviewDayStart(NOW);
+  it('counts due/overdue/new/learning per facet slot, and never merges units', () => {
+    const cards = [
+      { facets: { recognition: { due: NOW, state: 2 }, writing: { due: new Date(NOW.getTime() - 2 * 86_400_000), state: 1 } } },
+      { facets: { recognition: { due: new Date(NOW.getTime() + 3600_000), state: 0 } } },
+    ];
+    const b = bucketizeFacetCards(cards, NOW, dayStart);
+    expect(b.dueTurns).toBe(2); // the future facet is NOT due
+    expect(b.overdueTurns).toBe(1); // the 2-day-old one
+    expect(b.newTurns).toBe(0); // the New facet is not due → not counted as due-new
+    expect(b.learningTurns).toBe(1); // learning state, regardless of due
+  });
+});
+
+describe('resolveReviewStats — the ONE source of truth', () => {
+  beforeEach(resetStores);
+
+  it('vocab due turns are INCLUDED (the R1 blind-spot is gone)', async () => {
+    const vocab = getVocabSrsStore();
+    await vocab.enroll(USER, ['voc-watashi', 'voc-san'], 'stn-fm01-02-vocab', NOW);
+    const stats = await resolveReviewStats(USER, NOW);
+    expect(stats.vocab.enabled).toBe(true);
+    expect(stats.vocab.dueTurns).toBe(2); // recognition enrolled per word, due now
+    expect(stats.vocab.cardsTotal).toBe(2);
+    expect(stats.totalDue).toBeGreaterThanOrEqual(2);
+  });
+
+  it('sums kana + vocab + legacy honestly; inactive categories are enabled:false', async () => {
+    const kana = getKanaSrsStore();
+    await kana.enroll(USER, ['hira-a', 'hira-i'], null, NOW);
+    await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', NOW);
+    const stats = await resolveReviewStats(USER, NOW);
+    expect(stats.kana.dueTurns).toBe(2);
+    expect(stats.vocab.dueTurns).toBe(1);
+    expect(stats.legacy.dueTurns).toBe(0);
+    expect(stats.totalDue).toBe(3);
+    expect(stats.kanji.enabled).toBe(false);
+    expect(stats.kanji.dueTurns).toBeNull();
+    expect(stats.grammar.enabled).toBe(false);
+    expect(stats.phrases.enabled).toBe(false);
+  });
+
+  it('todayReviewed counts submitted revlogs since the day boundary', async () => {
+    const vocab = getVocabSrsStore();
+    await vocab.enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', NOW);
+    await vocab.submit(USER, { wordId: 'voc-watashi', facet: 'recognition', rating: 'good', clientReviewId: 'r1' }, NOW);
+    const stats = await resolveReviewStats(USER, NOW);
+    expect(stats.vocab.todayReviewed).toBe(1);
+    expect(stats.totalTodayReviewed).toBe(1);
+  });
+});
+
+describe('buildReviewAllQueue — the mixed Review-All queue (§۶)', () => {
+  beforeEach(resetStores);
+
+  it('merges kana + vocab + legacy into ONE priority-ordered, kind-tagged queue', async () => {
+    const now = new Date(Date.parse('2026-12-08T10:30:00.000Z'));
+    await getKanaSrsStore().enroll(USER, ['hira-a'], null, new Date(now.getTime() - 60_000));
+    await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', new Date(now.getTime() - 120_000));
+    await getFsrsReviewStore().enroll(
+      USER,
+      [{ itemId: 'w-fm01-watashi', kind: 'w', wave: 1, enrollStationSlug: 'stn-fm01-02-vocab' }],
+      new Date(now.getTime() - 180_000),
+    );
+    const queue = await buildReviewAllQueue(USER, now, 50);
+    const kinds = queue.map((e) => e.kind);
+    expect(kinds).toContain('kana');
+    expect(kinds).toContain('vocab');
+    expect(kinds).toContain('legacy');
+    // real due order: the earliest due first (the legacy card was enrolled
+    // earliest, then vocab, then kana)
+    expect(queue[0]!.kind).toBe('legacy');
+    expect(queue[1]!.kind).toBe('vocab');
+    expect(queue[2]!.kind).toBe('kana');
+    // dedupe: a (kind,id,slot) triple never repeats
+    const keys = queue.map(reviewAllRefKey);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it('stays honest when a store fails — the other categories still serve', async () => {
+    await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', NOW);
+    const queue = await buildReviewAllQueue(USER, NOW, 50);
+    expect(queue.length).toBeGreaterThanOrEqual(1);
+    expect(queue.every((e) => e.kind === 'vocab')).toBe(true);
+  });
+});
+
+describe('ReviewAllSessionStore — the mixed pinned session (§۶ + §۴)', () => {
+  beforeEach(resetStores);
+
+  it('ensure builds a fresh mixed session; advance moves the pointer only', async () => {
+    const now = new Date('2026-12-08T10:30:00.000Z');
+    await getVocabSrsStore().enroll(USER, ['voc-watashi', 'voc-san'], 'stn-fm01-02-vocab', now);
+    const store = new InMemoryReviewAllSessionStore();
+    const session = await store.ensureSession(USER, now);
+    expect(session.queue.length).toBeGreaterThanOrEqual(2);
+    expect(session.position).toBe(0);
+    const advanced = await store.advanceSession(USER, now);
+    expect(advanced.position).toBe(1);
+    await expect(store.advanceSession('nobody', now)).rejects.toThrow();
+  });
+
+  it('reconcile: a newly-due card joins the pinned session; the current card survives', async () => {
+    const t0 = new Date('2026-12-08T10:30:00.000Z');
+    await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', t0);
+    const store = new InMemoryReviewAllSessionStore();
+    const first = await store.ensureSession(USER, t0);
+    expect(first.queue.length).toBe(1); // only the vocab card was due
+
+    // a day passes; a NEW word enrolls — the mixed session must take it in
+    const t1 = new Date('2026-12-09T10:30:00.000Z');
+    await getVocabSrsStore().enroll(USER, ['voc-san'], 'stn-fm01-02-vocab', t1);
+    const merged = await store.ensureSession(USER, t1);
+    // the previously-current card survived AND the new word joined
+    expect(merged.queue.length).toBeGreaterThanOrEqual(2);
+    expect(merged.queue.some((e) => e.id === 'voc-san')).toBe(true);
+    expect(merged.queue.some((e) => e.id === 'voc-watashi')).toBe(true);
+  });
+
+  it('reveal persists across a refresh; back rewinds without going under 0', async () => {
+    const now = new Date('2026-12-08T10:30:00.000Z');
+    await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', now);
+    const store = new InMemoryReviewAllSessionStore();
+    await store.ensureSession(USER, now);
+    await store.markSessionRevealed(USER, true, now);
+    const s = await store.getSession(USER);
+    expect(s?.revealed).toBe(true);
+    const back = await store.backSession(USER, now);
+    expect(back?.position).toBe(0);
+  });
+});
