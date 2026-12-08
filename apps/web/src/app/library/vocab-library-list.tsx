@@ -332,7 +332,7 @@ export function VocabLibraryList({
                           <JaBlock className="text-h2 font-black">{card.term}</JaBlock>
                         ) : null}
                         {f.facet === 'listening' ? (
-                          <p className="text-small text-ink-soft">🔊 {fa.library.previewAudio}</p>
+                          <p className="text-small text-ink-soft">{fa.library.previewAudio}</p>
                         ) : null}
                         {f.facet === 'active-recall' ? (
                           <p className="text-lead font-bold text-ink">{card.meaningFa}</p>

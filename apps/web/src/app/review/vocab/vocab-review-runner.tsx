@@ -151,7 +151,7 @@ function VocabWritingPad({ units, onDone }: { units: string[]; onDone: (results:
               key={`${u}-${i}`}
               className={i === index ? 'font-black text-indigo-deep' : i < index ? 'text-success' : 'text-ink-faint'}
             >
-              {i < index ? '✓' : ''} {u}
+              {i < index ? fa.vocabReview.unitDone : ''} {u}
             </span>
           ))}
         </div>
@@ -684,7 +684,7 @@ export function VocabReviewRunner({
             disabled={index === 0}
             className="font-bold text-ink-soft disabled:opacity-30"
           >
-            ← کارت قبلی
+            {fa.vocabReview.prevCard}
           </button>
           <span className="text-ink-faint">{fa.vocabReview.gestureHint}</span>
           <button
@@ -693,7 +693,7 @@ export function VocabReviewRunner({
             disabled={remaining <= 1}
             className="font-bold text-ink-soft disabled:opacity-30"
           >
-            کارت بعدی →
+            {fa.vocabReview.nextCard}
           </button>
         </div>
       ) : null}

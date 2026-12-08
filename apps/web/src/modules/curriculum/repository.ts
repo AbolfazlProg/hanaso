@@ -82,6 +82,11 @@ export class InMemoryStationProgressRepository implements StationProgressReposit
     return out;
   }
 
+  /** TEST-ONLY: drop every cached row (unit tests isolate per test). */
+  reset(): void {
+    this.rows.clear();
+  }
+
   async incrementAttempts(userId: string, stationSlug: string): Promise<number> {
     const key = this.key(userId, stationSlug);
     const current = this.rows.get(key) ?? {
@@ -111,6 +116,11 @@ export class InMemoryChapterProgressRepository implements ChapterProgressReposit
   async get(userId: string, chapterSlug: string): Promise<ChapterState | null> {
     const row = this.rows.get(this.key(userId, chapterSlug));
     return row ? { ...row } : null;
+  }
+
+  /** TEST-ONLY: drop every cached row (unit tests isolate per test). */
+  reset(): void {
+    this.rows.clear();
   }
 
   async upsert(

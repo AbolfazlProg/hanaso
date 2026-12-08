@@ -10,9 +10,10 @@
  *
  *   1. the CURRENT card is preserved when it is still validly due (refresh,
  *      exit-and-return, and a day passing never consume it);
- *   2. entries already GRADED this session (before the pointer) never re-enter
- *      unless the scheduler itself made them due again (minute-step learning
- *      cards — the intraday rule);
+ *   2. entries already GRADED this session (before the pointer) re-enter
+ *      exactly when the scheduler's fresh due set contains them again
+ *      (minute-step learning cards — the intraday rule); membership in
+ *      `fresh` IS the re-due signal (fresh is the full due≤now set);
  *   3. entries still ahead of the pointer are kept only if still due, and are
  *      RE-ORDERED by the scheduler's real priority (due instant → focus →
  *      learning-state) — never by the old array order;
@@ -85,15 +86,15 @@ export function reconcileQueue(pinned: ReconcilePinnedQueue, fresh: ReconcileEnt
   const currentKey = position < pinnedQueue.length ? pinnedQueue[position]! : null;
   const currentPreserved = currentKey !== null && freshByKey.has(currentKey);
 
-  // (2) graded-before-pointer: stay out unless the scheduler re-due'd them
-  const gradedKeys = new Set(pinnedQueue.slice(0, position));
   // (3) ahead-of-pointer: keep only still-due entries
   const aheadKeys = pinnedQueue.slice(position + (currentPreserved ? 1 : 0)).filter((k) => freshByKey.has(k));
 
   const keepSet = new Set<string>([...(currentPreserved && currentKey ? [currentKey] : []), ...aheadKeys]);
 
-  // (4) newly-due = fresh entries not already kept and not graded this session
-  const added = fresh.map((e) => e.key).filter((k) => !keepSet.has(k) && !gradedKeys.has(k));
+  // (2)+(4) newly-due = fresh entries not already kept — a graded entry whose
+  // key shows up in `fresh` IS re-due'd (membership is the signal) and rejoins
+  // the tail; one absent from `fresh` stays retired.
+  const added = fresh.map((e) => e.key).filter((k) => !keepSet.has(k));
 
   // (3)+(4) the tail runs in the SCHEDULER's order, not the old array order
   const tail = [...aheadKeys, ...added].map((k) => freshByKey.get(k) ?? { key: k, dueAt: '' });

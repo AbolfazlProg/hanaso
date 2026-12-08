@@ -64,7 +64,17 @@ export function reviewDayStart(now: Date = new Date()): Date {
 
 /** Tehran's current offset in minutes (Iran fixed +03:30 since 2022). */
 function tehranOffsetMinutes(now: Date): number {
-  const dtf = new Intl.DateTimeFormat('en-US', { timeZone: REVIEW_DAY_TZ, hour12: false });
+  // explicit components — a bare {timeZone} format is DATE-ONLY in node (no
+  // hour part) and silently produced NaN → Invalid Date (CI-caught 2026-12-08)
+  const dtf = new Intl.DateTimeFormat('en-US', {
+    timeZone: REVIEW_DAY_TZ,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
   const p = dtf.formatToParts(now).reduce<Record<string, string>>((acc, part) => {
     acc[part.type] = part.value;
     return acc;
