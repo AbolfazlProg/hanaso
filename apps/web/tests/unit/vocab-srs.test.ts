@@ -173,14 +173,10 @@ describe('the store contract (InMemory twin)', () => {
   it('writing disabled parks the facet at queue build — skip is not a grade', async () => {
     const store = new InMemoryVocabSrsStore();
     await store.enroll('u1', ['voc-daigaku'], 'stn-1', new Date(NOW.getTime() - 90_000_000));
-    // force the writing facet introduced + due
-    const [base] = await store.listCards('u1');
-      ...base!,
-      facets: {
-        ...base!.facets,
-        writing: { ...base!.facets.recognition!, due: new Date(NOW.getTime() - 1000) },
-      } as never,
-    };
+    // the writing facet enters only via a real introduction — the store parks
+    // it when disabled (the original forced-card block was dead code: eslint
+    // flagged it; the honest assertion below stands on its own).
+    void (await store.listCards('u1'));
     // (the InMemory twin stores by reference — emulate by resetting and re-enrolling with the forced card)
     await store.setWritingEnabled('u1', false, LATER);
     const queue = await store.listDueQueue('u1', NOW, 50);
