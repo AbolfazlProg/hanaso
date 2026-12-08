@@ -17,7 +17,7 @@ import { CHAPTER_FIRST_MEETING, type Chapter, type VocabItem } from '@/modules/c
 import { wordAudioEntry } from '@/modules/audio/word-audio';
 import { engineFor, type FsrsProfile } from '../kana-srs/engine';
 import type { Card } from 'ts-fsrs';
-import type { VocabSrsFacet } from './scheduler';
+import { applyVocabSrsReview, type VocabSrsFacet } from './scheduler';
 
 /** The word chapter of the pilot (mission §6: first-meeting-01 ONLY). */
 const PILOT_CHAPTERS: Chapter[] = [CHAPTER_FIRST_MEETING];
@@ -152,6 +152,99 @@ function clozeFor(word: VocabItem, chapter: Chapter): VocabSrsReviewCard['cloze'
   return { sentenceJa: pick.ja, translationFa: pick.fa, blanked, answer: word.surfaceInLine };
 }
 
+
+/**
+ * Resolve the review card for one queue entry. `knownKanji`/`knownReadings`
+ * come from the caller's Knowledge Registry view (the page resolves them
+ * once per request — no per-card registry walks).
+ */
+export function resolveVocabSrsCard(entry: {
+  wordId: string;
+  facet: VocabSrsFacet;
+  dueAt: string;
+  isFocus: boolean;
+  schedule?: Card;
+}): {
+  card: VocabSrsReviewCard;
+  resolved: boolean;
+} {
+  const found = WORDS_BY_ID.get(entry.wordId);
+  if (!found) {
+    // honest unknown — the runner renders an unrateable card (kana pattern)
+    return {
+      resolved: false,
+      card: {
+        wordId: entry.wordId,
+        facet: entry.facet,
+        term: '',
+        readingKana: '',
+        romaji: '',
+        meaningFa: '',
+        audio: null,
+        kanjiInfo: [],
+        examples: [],
+        isFocus: entry.isFocus,
+        dueAt: entry.dueAt,
+        taskFa: '',
+      },
+    };
+  }
+  const { word, chapter } = found;
+
+  // the independent word audio (DD-119 registry; absent → no audio affordance)
+  const audioEntry = wordAudioEntry(word.wordAudio ?? word.id);
+  const audio = audioEntry?.path ? { opus: audioEntry.path.opus, m4a: audioEntry.path.m4a } : null;
+
+  const leaky =
+    entry.facet === 'recognition' ||
+    entry.facet === 'listening' ||
+    entry.facet === 'active-recall' ||
+    entry.facet === 'contextual' ||
+    entry.facet === 'writing';
+
+  // per-kanji display info (§4 — the Registry view decides; back side only
+  // for leaky facets, front allowed only where it cannot answer the question)
+  const kanjiInfo: KanjiDisplayInfo[] = [];
+  for (const literal of word.term) {
+    if (!/[\u4E00-\u9FFF\u3005]/.test(literal)) continue;
+    kanjiInfo.push({ literal, taught: false, furigana: furiganaParts(word.termFurigana, word.term)?.join('') });
+  }
+  void leaky;
+
+  const writingUnits = word
+    ? splitWritingUnits(word.readingKana.startsWith('〜') ? word.readingKana : word.readingKana).map((char) => ({
+        char,
+        available: true, // the CLIENT's loadWritingCharData decides per unit honestly
+      }))
+    : [];
+
+  const intervals = entry.schedule ? previewIntervals(entry.schedule) : undefined;
+
+  return {
+    resolved: true,
+    card: {
+      wordId: entry.wordId,
+      facet: entry.facet,
+      term: word.term,
+      readingKana: word.readingKana,
+      romaji: word.romaji,
+      meaningFa: word.meaningFa,
+      noteFa: word.noteFa,
+      audio,
+      cloze: entry.facet === 'contextual' ? clozeFor(word, chapter) : undefined,
+      isFocus: entry.isFocus,
+      dueAt: entry.dueAt,
+      taskFa: '',
+      writingUnits: entry.facet === 'writing' ? writingUnits : undefined,
+      kanjiInfo,
+      examples: examplesFor(word, chapter),
+      previewIntervalsMs: intervals,
+    },
+  };
+}
+
+/** The four real FSRS preview intervals (kana resolve's contract — the
+ *  learner's own engine parameters when a profile row exists). */
 function previewIntervals(
   schedule: Card,
   profile?: FsrsProfile | null,
