@@ -291,6 +291,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     buildQueue: () => Promise<VocabSrsQueueEntry[]>,
     now: Date,
   ): Promise<VocabSrsSession> {
+    void now; // InMemory twin keeps no clock — param kept for interface parity
     const existing = this.sessions.get(userId);
     if (existing && existing.position < existing.queue.length) return existing;
     const entries = await buildQueue();
@@ -320,6 +321,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
   }
 
   async advanceSession(userId: string, now: Date): Promise<VocabSrsSession> {
+    void now; // InMemory twin keeps no clock — param kept for interface parity
     const session = this.sessions.get(userId);
     if (!session) throw new Error('vocab-srs: advance on a session that does not exist');
     session.position = Math.min(session.position + 1, session.queue.length);
@@ -328,6 +330,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
   }
 
   async backSession(userId: string, now: Date): Promise<VocabSrsSession | null> {
+    void now; // InMemory twin keeps no clock — param kept for interface parity
     const session = this.sessions.get(userId);
     if (!session) return null;
     session.position = Math.max(session.position - 1, 0);
@@ -336,6 +339,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
   }
 
   async markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void> {
+    void now; // InMemory twin keeps no clock — param kept for interface parity
     const session = this.sessions.get(userId);
     if (session) session.revealed = revealed;
   }
@@ -386,6 +390,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
   }
 
   async setWritingEnabled(userId: string, enabled: boolean, now: Date): Promise<void> {
+    void now; // InMemory twin keeps no clock — param kept for interface parity
     this.writingPrefs.set(userId, enabled);
   }
 

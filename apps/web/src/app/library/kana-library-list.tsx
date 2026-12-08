@@ -13,11 +13,10 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Ear, Eye, Mic, PenLine, Search, Volume2, X } from 'lucide-react';
+import { Ear, Eye, Mic, PenLine, Search, X } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
-import { JaBlock } from '@/components/patterns/ja-block';
 import type { KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import type { KanaSrsDimension } from '@/modules/kana-srs/scheduler';
 

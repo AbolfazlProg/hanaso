@@ -207,7 +207,7 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
     return out;
   }
 
-  async countReviewsSince(_userId: string, _since: Date): Promise<number> {
+  async countReviewsSince(): Promise<number> {
     // the in-memory legacy store keeps no revlog rows (submit returns only the
     // outcome) — the unified stats treats the legacy todayReviewed as unknown
     // (null) by design; production (Pg) counts fsrs_revlogs properly.

@@ -338,6 +338,7 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     buildQueue: () => Promise<KanaSrsQueueEntry[]>,
     _now: Date,
   ): Promise<KanaSrsSession> {
+    void _now; // InMemory twin keeps no clock — param kept for interface parity
     const existing = this.sessions.get(userId);
     /* V10: an exhausted/EMPTY pinned session is not a session — the learner
      * opened review before any card was due. Rebuild from the live queue so
@@ -429,6 +430,7 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     buildQueue: () => Promise<KanaSrsQueueEntry[]>,
     _now: Date,
   ): Promise<KanaSrsSession> {
+    void _now; // InMemory twin keeps no clock — param kept for interface parity
     const existing = this.sessions.get(userId);
     if (!existing || existing.position >= existing.queue.length) {
       return this.ensureSession(userId, buildQueue, _now);
