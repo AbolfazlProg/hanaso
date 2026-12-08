@@ -18,7 +18,9 @@ export const dynamic = 'force-dynamic';
 
 const skipInputSchema = z.object({
   wordId: z.string().min(1).max(64),
-  facet: z.string().refine(isVocabSrsFacet, 'facet باید یکی از recognition/listening/active-recall/contextual/writing باشد.'),
+  facet: z
+    .string()
+    .refine(isVocabSrsFacet, 'facet باید یکی از recognition/listening/active-recall/contextual/writing باشد.'),
 });
 
 export async function POST(req: Request): Promise<NextResponse> {
@@ -51,10 +53,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     const next = await store.advanceSession(guard.userId, now);
     const remaining = Math.max(next.queue.length - next.position, 0);
     if (next.position >= next.queue.length) await store.clearSession(guard.userId);
-    return jsonEnvelope(
-      { ok: true, data: { advanced: true, position: next.position, remaining } },
-      200,
-    );
+    return jsonEnvelope({ ok: true, data: { advanced: true, position: next.position, remaining } }, 200);
   } catch (err) {
     console.error('[hanaso/vocab-review] skip failed', err);
     return jsonEnvelope(

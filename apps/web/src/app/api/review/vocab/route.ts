@@ -31,7 +31,9 @@ const reviewInputSchema = z.object({
     .array(
       z.object({
         wordId: z.string().min(1).max(64),
-        facet: z.string().refine(isVocabSrsFacet, 'facet باید یکی از recognition/listening/active-recall/contextual/writing باشد.'),
+        facet: z
+          .string()
+          .refine(isVocabSrsFacet, 'facet باید یکی از recognition/listening/active-recall/contextual/writing باشد.'),
         rating: z.enum(['again', 'hard', 'good', 'easy']),
         clientReviewId: z.string().uuid(),
         writingAttempt: z.array(writingAttemptSchema).max(12).optional(),

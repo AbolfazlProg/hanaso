@@ -36,7 +36,12 @@ export const VOCAB_SRS_FACET_TASK_FA: Record<VocabSrsFacet, string> = {
 };
 
 /** Reading-side facet ids (writing is opt-in via the learner's setting). */
-export const VOCAB_SRS_READING_FACETS: readonly VocabSrsFacet[] = ['recognition', 'listening', 'active-recall', 'contextual'];
+export const VOCAB_SRS_READING_FACETS: readonly VocabSrsFacet[] = [
+  'recognition',
+  'listening',
+  'active-recall',
+  'contextual',
+];
 
 export function isVocabSrsFacet(value: string): value is VocabSrsFacet {
   return (VOCAB_SRS_FACETS as readonly string[]).includes(value);

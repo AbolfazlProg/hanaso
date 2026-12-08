@@ -234,9 +234,7 @@ export function resolveVocabSrsCard(entry: {
       }))
     : [];
 
-  const intervals = entry.schedule
-    ? previewIntervals(entry.schedule)
-    : undefined;
+  const intervals = entry.schedule ? previewIntervals(entry.schedule) : undefined;
 
   return {
     resolved: true,
@@ -263,7 +261,10 @@ export function resolveVocabSrsCard(entry: {
 
 /** The four real FSRS preview intervals (kana resolve's contract — the
  *  learner's own engine parameters when a profile row exists). */
-function previewIntervals(schedule: Card, profile?: FsrsProfile | null): Record<'again' | 'hard' | 'good' | 'easy', number> {
+function previewIntervals(
+  schedule: Card,
+  profile?: FsrsProfile | null,
+): Record<'again' | 'hard' | 'good' | 'easy', number> {
   const engine = profile ? engineFor(profile) : undefined;
   const e = engine;
   void e;

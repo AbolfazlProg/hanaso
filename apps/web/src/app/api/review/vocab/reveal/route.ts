@@ -30,9 +30,6 @@ export async function POST(req: Request): Promise<NextResponse> {
     return jsonEnvelope({ ok: true, data: { revealed: parsed.data.revealed } }, 200);
   } catch (err) {
     console.error('[hanaso/vocab-review] reveal failed', err);
-    return jsonEnvelope(
-      fail({ code: 'vocab-review/reveal_failed', message: 'ثبت وضعیت کارت ناموفق بود.' }),
-      500,
-    );
+    return jsonEnvelope(fail({ code: 'vocab-review/reveal_failed', message: 'ثبت وضعیت کارت ناموفق بود.' }), 500);
   }
 }

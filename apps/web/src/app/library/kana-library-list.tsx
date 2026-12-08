@@ -355,37 +355,40 @@ export function KanaLibraryList({
                 .slice()
                 .sort((a, b) => FACET_ORDER.indexOf(a.dimension) - FACET_ORDER.indexOf(b.dimension))
                 .map((f) => (
-                <p key={f.dimension} className="flex flex-wrap items-center gap-x-2 text-small text-ink">
-                  <span
-                    aria-hidden
-                    data-facet-order={FACET_ORDER_LABEL[f.dimension]}
-                    className="grid size-5 place-items-center rounded-full bg-indigo-wash text-micro font-black text-indigo-deep"
-                  >
-                    {FACET_ORDER_LABEL[f.dimension]}
-                  </span>
-                  <span className="font-bold">{FACET_LABEL[f.dimension]}:</span>
-                  {f.introduced ? (
-                    <>
-                      <span>{f.stateLabel}</span>
-                      <span dir="rtl" className="text-caption text-ink-faint">
-                        سررسید: {faDateTime(f.dueAt!)}
-                      </span>
-                      {f.isFocus ? (
-                        <span className="rounded-full bg-shu px-2 py-0.5 text-caption font-bold text-paper">
-                          تمرکز بعدی
+                  <p key={f.dimension} className="flex flex-wrap items-center gap-x-2 text-small text-ink">
+                    <span
+                      aria-hidden
+                      data-facet-order={FACET_ORDER_LABEL[f.dimension]}
+                      className="grid size-5 place-items-center rounded-full bg-indigo-wash text-micro font-black text-indigo-deep"
+                    >
+                      {FACET_ORDER_LABEL[f.dimension]}
+                    </span>
+                    <span className="font-bold">{FACET_LABEL[f.dimension]}:</span>
+                    {f.introduced ? (
+                      <>
+                        <span>{f.stateLabel}</span>
+                        <span dir="rtl" className="text-caption text-ink-faint">
+                          سررسید: {faDateTime(f.dueAt!)}
                         </span>
-                      ) : null}
-                      <span dir="rtl" className="text-caption text-ink-faint">
-                        {faNum(f.reps ?? 0)} تکرار · {faNum(f.lapses ?? 0)} فراموشی
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-ink-faint">هنوز وارد مرور نشده</span>
-                  )}
-                </p>
-              ))}
+                        {f.isFocus ? (
+                          <span className="rounded-full bg-shu px-2 py-0.5 text-caption font-bold text-paper">
+                            تمرکز بعدی
+                          </span>
+                        ) : null}
+                        <span dir="rtl" className="text-caption text-ink-faint">
+                          {faNum(f.reps ?? 0)} تکرار · {faNum(f.lapses ?? 0)} فراموشی
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-ink-faint">هنوز وارد مرور نشده</span>
+                    )}
+                  </p>
+                ))}
               {selected.nextFocus ? (
-                <p className="rounded-lg border border-indigo/30 bg-indigo-wash/60 px-3 py-2 text-caption leading-relaxed text-indigo-deep" data-focus-reason>
+                <p
+                  className="rounded-lg border border-indigo/30 bg-indigo-wash/60 px-3 py-2 text-caption leading-relaxed text-indigo-deep"
+                  data-focus-reason
+                >
                   <span className="font-bold">چرا این تمرکز؟ </span>
                   {FOCUS_REASON[selected.nextFocus] ??
                     'بر اساس سابقهٔ همین جنسه — ضعف‌ها اول می‌آیند، بعد نمرورها، بعد سررسیدشده‌ها.'}

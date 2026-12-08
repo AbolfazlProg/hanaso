@@ -5,13 +5,15 @@
 ## R1 — «واژگان فصل دوم وارد Review نشده» — علت واقعی، سه‌لایه‌ای
 
 **شواهد Production:**
+
 - تنها تکمیل استگاه واژگانِ ثبت‌شده: `stn-fm01-02-vocab` در ۲۰۲۶–۱۲–۰۸ ۱۰:۲۹:۲۵ UTC توسط کاربر `01a2126a` — رویداد `station_completed` + رویداد `fsrs_cards_enrolled` با `engine=VOCAB-SRS` و `enrolled_count=8`.
 - جدول `app.vocab_srs_cards` دقیقاً ۸ ردیف برای همین کاربر دارد (voc-watashi, voc-san, voc-nihonjin, voc-chuugokujin, voc-daigaku, voc-sensee, voc-anokata, voc-iranjin) — یعنی **مسیر enrollment در همان لحظهٔ تکمیل، کار می‌کند**.
 - ۳ واژهٔ دیگرِ فصل (voc-kankokujin, voc-kara, voc-kimashita) به استگاه دیگری تعلق دارند: `stn-fm01-11-vocab2` — که تا امروز **توسط هیچ‌کس کامل نشده** (فقط `station_entered` در ۱۰:۲۵ داریم؛ استگاه در وضعیت in_progress است).
 
 **علت‌های ریشه‌ای:**
+
 1. **لایهٔ شمارنده واژگان را هرگز نشان نداد** (باگ اصلی اعتمادپذیری): badge «مرور» در SiteNav فقط از store کانا می‌خواند (`site-nav.tsx:60` → `getKanaSrsStore().countDue`)؛ کارت مرورِ Home فقط از store قدیمی FSRS (`modules/home/server.ts:93` → `getFsrsReviewStore().countDue`). کارت‌های واژگان در هیچ‌کدام ظاهر نمی‌شدند → مالک نتیجه گرفت واژه‌ها وارد مرور نشده‌اند، در حالی که در `/review/vocab` موجود بودند.
-2. **هیچ مسیر Backfill وجود نداشت**: enrollment فقط در endpoint تکمیل استگاه اجرا می‌شود؛ هر استگاهی که *قبل از انتشار VOCAB-SRS* کامل شده باشد برای همیشه بدون کارت می‌ماند.
+2. **هیچ مسیر Backfill وجود نداشت**: enrollment فقط در endpoint تکمیل استگاه اجرا می‌شود؛ هر استگاهی که _قبل از انتشار VOCAB-SRS_ کامل شده باشد برای همیشه بدون کارت می‌ماند.
 3. **شکاف انتظار ↔ محتوا**: فصل ۰۲ (first-meeting-01) رویهم ۱۱ واژه دارد ولی در **دو استگاه**: بخش واژگان اول = ۸ واژه، بخش واژگان دوم (`stn-fm01-11-vocab2`) = ۳ واژه. تکمیل یک بخش فقط واژه‌های همان بخش را وارد می‌کند (قانون مأموریت §۵: فقط واژه‌های واقعاً آموزش‌دیده). مرجع نهایی = محتوای Learning (`chapter-fm01.items.ts`: ۸+۳=۱۱).
 
 **اصلاح:** سرویس واحد آمار (stats.ts) + backfill idempotent برای استگاه‌های تکمیل‌شدهٔ قبلی + نمایش صادقانهٔ پوشش در Hub.
@@ -23,6 +25,7 @@
 ## R3 — Session فقط یک Snapshot آرایه است
 
 `ensureSession` در هر دو store (vocab `store.ts:573-589`، کانای هم‌سان): اگر session موجود داشته باشد `position < queue.length` → همان snapshot قدیمی برگردانده می‌شود. نتیجه:
+
 - کارت‌های جدیدِ واجدشرایط تا اتمام snapshot قدیمی وارد صف نمی‌شوند (فقط requeue همان‌روزِ ۴۵دقیقه‌ای با `extendSession` اضافه می‌شود).
 - شمارندهٔ «کارت X از Y» در runner از طول همان snapshot محاسبه می‌شود (`vocab-review-runner.tsx:376`)، در حالی که dueCount جداگانه از صف زنده می‌آید → دو عدد ناسازگار.
 - refresh خالی بی‌خطر است (فقط revealed flag) ولی «به‌روزرسانی با وضعیت واقعی Scheduler» وجود ندارد.

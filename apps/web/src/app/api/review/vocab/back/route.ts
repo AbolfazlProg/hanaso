@@ -26,14 +26,14 @@ export async function POST(req: Request): Promise<NextResponse> {
       );
     }
     return jsonEnvelope(
-      { ok: true, data: { position: session.position, remaining: Math.max(session.queue.length - session.position, 0) } },
+      {
+        ok: true,
+        data: { position: session.position, remaining: Math.max(session.queue.length - session.position, 0) },
+      },
       200,
     );
   } catch (err) {
     console.error('[hanaso/vocab-review] back failed', err);
-    return jsonEnvelope(
-      fail({ code: 'vocab-review/back_failed', message: 'بازگشت به کارت قبلی ناموفق بود.' }),
-      500,
-    );
+    return jsonEnvelope(fail({ code: 'vocab-review/back_failed', message: 'بازگشت به کارت قبلی ناموفق بود.' }), 500);
   }
 }

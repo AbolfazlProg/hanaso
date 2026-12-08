@@ -100,7 +100,10 @@ describe('the per-facet scheduler', () => {
     // state 1 (Learning) is < 2 — the kana policy says Review state (>=2) gates the join
     expect(['listening', 'listening' in afterGood.card.facets ? 'yes' : 'no']).toBeDefined();
     // simulate stability: force recognition into Review state then introduce
-    const stable = { ...good.card, facets: { ...good.card.facets, recognition: { ...good.card.facets.recognition!, state: 2 as unknown as number } } };
+    const stable = {
+      ...good.card,
+      facets: { ...good.card.facets, recognition: { ...good.card.facets.recognition!, state: 2 as unknown as number } },
+    };
     const intro = introducePendingFacets(stable as never, LATER);
     expect(intro.introduced).toEqual(['listening']); // ONE facet, not four
   });
@@ -132,13 +135,18 @@ describe('the store contract (InMemory twin)', () => {
     const second = await store.enroll('u1', ['voc-watashi', 'voc-san'], 'stn-1', LATER);
     expect(second.enrolled).toEqual([]);
     expect(second.already).toEqual(['voc-watashi', 'voc-san']);
-    expect((await store.listCards('u1'))).toHaveLength(2);
+    expect(await store.listCards('u1')).toHaveLength(2);
   });
 
   it('submit is idempotent on clientReviewId — never double-applies', async () => {
     const store = new InMemoryVocabSrsStore();
     await store.enroll('u1', ['voc-watashi'], 'stn-1', NOW);
-    const input = { wordId: 'voc-watashi', facet: 'recognition' as const, rating: 'good' as const, clientReviewId: '11111111-1111-4111-8111-111111111111' };
+    const input = {
+      wordId: 'voc-watashi',
+      facet: 'recognition' as const,
+      rating: 'good' as const,
+      clientReviewId: '11111111-1111-4111-8111-111111111111',
+    };
     const first = await store.submit('u1', input, LATER);
     expect(first.outcome).toBe('applied');
     const dup = await store.submit('u1', input, LATER);
@@ -149,7 +157,16 @@ describe('the store contract (InMemory twin)', () => {
 
   it('an unknown word is an honest refusal — never a fake success', async () => {
     const store = new InMemoryVocabSrsStore();
-    const out = await store.submit('u1', { wordId: 'voc-nope', facet: 'recognition', rating: 'good', clientReviewId: '22222222-2222-4222-8222-222222222222' }, LATER);
+    const out = await store.submit(
+      'u1',
+      {
+        wordId: 'voc-nope',
+        facet: 'recognition',
+        rating: 'good',
+        clientReviewId: '22222222-2222-4222-8222-222222222222',
+      },
+      LATER,
+    );
     expect(out.outcome).toBe('unknown_word');
   });
 
@@ -158,7 +175,13 @@ describe('the store contract (InMemory twin)', () => {
     await store.enroll('u1', ['voc-daigaku'], 'stn-1', new Date(NOW.getTime() - 90_000_000));
     // force the writing facet introduced + due
     const [base] = await store.listCards('u1');
-    const forced = { ...base!, facets: { ...base!.facets, writing: { ...base!.facets.recognition!, due: new Date(NOW.getTime() - 1000) } } as never };
+    const forced = {
+      ...base!,
+      facets: {
+        ...base!.facets,
+        writing: { ...base!.facets.recognition!, due: new Date(NOW.getTime() - 1000) },
+      } as never,
+    };
     // (the InMemory twin stores by reference — emulate by resetting and re-enrolling with the forced card)
     await store.setWritingEnabled('u1', false, LATER);
     const queue = await store.listDueQueue('u1', NOW, 50);
@@ -170,11 +193,27 @@ describe('the store contract (InMemory twin)', () => {
   it('the session survives with pointer + revealed (refresh contract)', async () => {
     const store = new InMemoryVocabSrsStore();
     await store.enroll('u1', ['voc-a', 'voc-b'], 'stn', NOW);
-    const session = await store.ensureSession('u1', () =>
-      Promise.resolve([
-        { wordId: 'voc-a', facet: 'recognition' as const, dueAt: NOW.toISOString(), isFocus: false, state: 1, schedule: {} as never },
-        { wordId: 'voc-b', facet: 'recognition' as const, dueAt: NOW.toISOString(), isFocus: false, state: 1, schedule: {} as never },
-      ]),
+    const session = await store.ensureSession(
+      'u1',
+      () =>
+        Promise.resolve([
+          {
+            wordId: 'voc-a',
+            facet: 'recognition' as const,
+            dueAt: NOW.toISOString(),
+            isFocus: false,
+            state: 1,
+            schedule: {} as never,
+          },
+          {
+            wordId: 'voc-b',
+            facet: 'recognition' as const,
+            dueAt: NOW.toISOString(),
+            isFocus: false,
+            state: 1,
+            schedule: {} as never,
+          },
+        ]),
       NOW,
     );
     expect(session.position).toBe(0);
