@@ -21,7 +21,7 @@ import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import { listChapterCards, fsrsPort } from '@/modules/fsrs/integration';
-import { getFsrsReviewStore, getKanaSrsStore } from '@/lib/poc/stores';
+import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { resumeFreshness, parseActivityAt } from '@/modules/curriculum/resume-policy';
 import { completeStationWalk } from '@/lib/poc/completions';
 import type { StationState } from '@/modules/curriculum/types';
@@ -777,6 +777,37 @@ async function handleStationPost(req: Request): Promise<Response> {
         items: stationKanaIds,
         engine: 'KANA-SRS',
         enrolled_count: kanaEnrolled,
+      },
+      userId,
+    );
+  }
+  /*
+   * VOCAB-SRS (2026-12-07 — owner mission «پیاده‌سازی Review واژگان»): the
+   * words the completed station REALLY taught (vocab-card blocks) enroll their
+   * per-facet cards at the same moment the kana cards do. Admission rule =
+   * the mission's §5: only words taught by a vocab-card in THIS station — a
+   * word merely seen in the dialogue enrolls NOTHING. Idempotent: completing
+   * again never resets schedules (onConflictDoNothing on (user, word)).
+   */
+  let vocabEnrolled = 0;
+  const stationWordIds = station.blocks
+    .flatMap((b) => (b.kind === 'vocab-card' && b.wordId ? [b.wordId] : []))
+    .filter((id, i, all) => all.indexOf(id) === i);
+  if (stationWordIds.length > 0) {
+    try {
+      const vocabResult = await getVocabSrsStore().enroll(userId, stationWordIds, station.slug, new Date());
+      vocabEnrolled = vocabResult.enrolled.length;
+    } catch (err) {
+      console.error('[hanaso/vocab-review] enrollment failed', err);
+    }
+    recordLearningEvent(
+      'fsrs_cards_enrolled',
+      {
+        chapter_id: payload.chapterSlug,
+        station_id: station.slug,
+        items: stationWordIds,
+        engine: 'VOCAB-SRS',
+        enrolled_count: vocabEnrolled,
       },
       userId,
     );

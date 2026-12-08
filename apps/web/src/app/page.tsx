@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ArrowLeft, BookOpenText, CircleCheck, Compass, Repeat2 } from 'lucide-react';
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveHome } from '@/modules/home/server';
-import { SiteNav, resolveReviewDueCount, resolveAccountDoor } from '@/components/site-nav';
+import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
+import { resolveReviewStats } from '@/modules/review/stats';
 import { RecoveryNudge } from '@/components/auth/recovery-nudge';
 import { fa } from '@/messages/fa';
 
@@ -30,8 +31,18 @@ export const dynamic = 'force-dynamic';
 export default async function HomePage() {
   const learnerId = await resolveLearnerId();
   const { view, dateLine } = await resolveHome(learnerId);
-  const reviewDueCount = await resolveReviewDueCount();
+  /* ROOT-FIX §۵: Home's review card reads the UNIFIED stats (kana + vocab +
+   * legacy) — the same single source the nav badge, hub and sessions use.
+   * The old card counted the LEGACY store only, so vocab cards were
+   * invisible here (the «واژه‌ها وارد Review نشده‌اند» report's root). */
+  const stats = await resolveReviewStats(learnerId);
+  const reviewDueCount = stats.totalDue;
   const accountDoor = await resolveAccountDoor();
+
+  /* ROOT-FIX §۵: the card's STATE also follows the unified total — a learner
+   * whose due cards are all vocab (legacy count 0) still sees the review CTA. */
+  const reviewKindOverride: 'due' | 'empty' | 'queue_pending' | null =
+    (stats.totalDue ?? 0) > 0 ? 'due' : view.review.kind === 'hidden' ? null : view.review.kind;
 
   const primaryLabel =
     view.primary.state === 'resume'
@@ -126,17 +137,30 @@ export default async function HomePage() {
         {/* ---- review: HONEST states only (mission §3.2 — no fake counts).
          * Engine not integrated + enrolled cards exist → one quiet line;
          * brand-new learner → nothing (the primary CTA is the whole page). ---- */}
-        {view.review.kind === 'queue_pending' ? (
+        {(reviewKindOverride === 'due' ? false : view.review.kind === 'queue_pending') ? (
           <p className="flex items-start gap-2.5 rounded-md border border-ink-faint bg-surface-warm px-4 py-3 text-small leading-[var(--leading-fa)] text-ink-soft">
             <Repeat2 aria-hidden className="mt-0.5 size-4 shrink-0 text-ink-faint" />
             {fa.home.reviewQueuePending}
           </p>
-        ) : view.review.kind === 'due' ? (
+        ) : reviewKindOverride === 'due' ? (
           /* Part-2 ج: the FSRS engine is LIVE and /review is the REAL queue
            * runner — the due state is now a one-click honest CTA with the real
            * count (ratings move the schedule; they are never a score). */
           <article className="flex flex-wrap items-center justify-between gap-3 rounded-md border-2 border-ink-faint bg-card p-5">
-            <p className="text-body font-bold text-ink">{fa.home.reviewDue(view.review.count)}</p>
+            <div className="flex flex-col gap-1">
+              <p className="text-body font-bold text-ink">{fa.home.reviewDue(stats.totalDue ?? 0)}</p>
+              <p className="text-caption text-ink-soft">
+                {[
+                  stats.kana.dueTurns ? `${new Intl.NumberFormat('fa-IR').format(stats.kana.dueTurns)} کانا` : null,
+                  stats.vocab.dueTurns ? `${new Intl.NumberFormat('fa-IR').format(stats.vocab.dueTurns)} واژگان` : null,
+                  stats.legacy.dueTurns
+                    ? `${new Intl.NumberFormat('fa-IR').format(stats.legacy.dueTurns)} کارت درس`
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · ') || fa.home.reviewEmpty}
+              </p>
+            </div>
             <Link
               href="/review"
               className="flex h-11 items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
@@ -145,7 +169,7 @@ export default async function HomePage() {
               <ArrowLeft aria-hidden className="size-4" />
             </Link>
           </article>
-        ) : view.review.kind === 'empty' ? (
+        ) : reviewKindOverride === 'empty' ? (
           <p className="rounded-md border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
             {fa.home.reviewEmpty}
           </p>

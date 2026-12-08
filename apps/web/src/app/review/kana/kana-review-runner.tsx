@@ -101,8 +101,12 @@ function dueLabel(iso: string): string {
 
 /** Flip duration (ms) — the lock window matches the animation. */
 const FLIP_MS = 480;
-/** Card-exit duration (ms): out to the right, then the next enters from the left. */
-const SWAP_MS = 420;
+/** Card-exit duration (ms): out to the right, then the next enters from the left.
+ * V10 (owner feedback): 420ms felt slow — the gap between the old card
+ * leaving and the new one arriving dragged. 240ms out + 200ms in keeps the
+ * motion legible but brisk (the flip stays 480 — different gesture). */
+const SWAP_MS = 240;
+const SWAP_IN_MS = 200;
 
 /* ------------------------------------------------------- speech recording */
 
@@ -249,19 +253,43 @@ export function KanaReviewRunner({
   dueCount,
   loadFailed,
   initialRevealed = false,
+  preview = false,
+  embedded = false,
+  onAdvance,
 }: {
   cards: KanaSrsReviewCard[];
   dueCount: number;
   loadFailed: boolean;
   /** V6 §7 — the server-pinned reveal flag: refresh lands on the same face. */
   initialRevealed?: boolean;
+  /** V10 §A (owner: «دقیقا شبیه حالتی که داری مرور میکنی، با این تفاوت که
+   *  دیگه مرور حساب نمیشه») — PREVIEW MODE: the exact review experience
+   *  (real card, real flip, real sounds) with every write inert: no rating
+   *  POST, no skip/back POST, no reveal heartbeat. The session, FSRS state
+   *  and history never move. */
+  preview?: boolean;
+  /** ROOT-FIX §۶ (Review All): EMBEDDED MODE — the runner owns exactly ONE
+   *  card (deck=[card]) and only its card-face + grade buttons; the counter,
+   *  header chip and done/empty screens belong to the unified runner. After
+   *  an applied rating or a skip it hands control back via onAdvance — the
+   *  MIXED session's pointer is the one that moves. */
+  embedded?: boolean;
+  onAdvance?: (outcome: 'rated' | 'skipped') => void;
 }) {
+  const onAdvanceRef = useRef(onAdvance);
+  onAdvanceRef.current = onAdvance;
+  const embeddedRef = useRef(embedded);
+  embeddedRef.current = embedded;
   // V6 §7 (live fix): the deck IS the server session's order — NO client
   // shuffle. The runner's card order and the pinned session's pointer must
   // stay 1:1, or the reveal heartbeat / advance guard would target the
   // wrong card (found live: session active hira-a/listening while the page
   // showed a shuffled first card — the heartbeat was rejected silently).
   const [deck] = useState(() => [...cards]);
+  /* V10: the preview flag as a ref — callbacks read the live value without
+   * rebinding (heartbeat/rate guards stay stable across renders). */
+  const previewRef = useRef(preview);
+  previewRef.current = preview;
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(initialRevealed);
   const [flipLock, setFlipLock] = useState(false); // clicks swallowed mid-flip
@@ -277,8 +305,12 @@ export function KanaReviewRunner({
   /** Card transition: 'idle' | 'out' (leaving right) | 'in' (entering left)
    *  | 'back-out' (leaving LEFT — V8 rewind) | 'back-in' (re-entering right). */
   const [swap, setSwap] = useState<'idle' | 'out' | 'in' | 'back-out' | 'back-in'>('idle');
-  /** V8: the professional under-card note (the unanswered skip). */
+  /** V8→V10: the unanswered-skip note — now a framed TOP toast that fades
+   *  out gently instead of a bare paragraph lost under the buttons. The
+   *  states: null → 'shown' (instant) → 'fading' (opacity CSS transition)
+   *  → null. */
   const [note, setNote] = useState<string | null>(null);
+  const [notePhase, setNotePhase] = useState<'shown' | 'fading'>('shown');
   /** V7 §2-b — the hand: a live horizontal drag on the card body. dragPx is
    *  the finger/mouse offset from the grab point; dragging disables the CSS
    *  transition so the card tracks the pointer 1:1 (a real held card). */
@@ -294,7 +326,6 @@ export function KanaReviewRunner({
   }, []);
 
   const card = deck[index];
-  const remaining = Math.max(deck.length - index, 0);
   const recorder = useRecorder();
   const DimensionIcon = card ? DIMENSION_ICON[card.dimension] : Eye;
 
@@ -317,6 +348,7 @@ export function KanaReviewRunner({
    *  Fire-and-forget — a lost heartbeat degrades to a front landing. */
   const heartbeat = useCallback((nextCard: KanaSrsReviewCard | undefined, isRevealed: boolean) => {
     if (!nextCard) return;
+    if (previewRef.current) return; // V10 preview: the face is never persisted
     void fetch('/api/review/kana/reveal', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -370,7 +402,7 @@ export function KanaReviewRunner({
       window.setTimeout(() => {
         setSwap('idle');
         setFlipLock(false);
-      }, SWAP_MS);
+      }, SWAP_IN_MS);
     }, SWAP_MS);
   }, []);
 
@@ -385,7 +417,7 @@ export function KanaReviewRunner({
       window.setTimeout(() => {
         setSwap('idle');
         setFlipLock(false);
-      }, SWAP_MS);
+      }, SWAP_IN_MS);
     }, SWAP_MS);
   }, []);
 
@@ -410,6 +442,18 @@ export function KanaReviewRunner({
       setSubmitting(true);
       setError(null);
       try {
+        /* V10 §A — PREVIEW MODE: the answer flows exactly like a review
+         * (interval line + exit animation) but nothing is submitted: no
+         * POST, no FSRS write, no history row. The deck just moves on. */
+        if (preview) {
+          if (index + 1 >= deck.length) {
+            window.setTimeout(() => setDone(true), 700);
+          } else {
+            advance(() => setIndex((i) => i + 1));
+          }
+          setSubmitting(false);
+          return;
+        }
         const id =
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
@@ -439,6 +483,12 @@ export function KanaReviewRunner({
         }
         const due = json.data?.results?.[0]?.dueAfter;
         setNextDue(due ?? null);
+        /* ROOT-FIX §۶: in the Review-All embedded mode the card advance is the
+         * MIXED session's business — hand control back, never move locally. */
+        if (embeddedRef.current) {
+          onAdvanceRef.current?.('rated');
+          return;
+        }
         if (index + 1 >= deck.length) {
           window.setTimeout(() => setDone(true), 700); // let the due line land
         } else {
@@ -456,7 +506,7 @@ export function KanaReviewRunner({
         setSubmitting(false);
       }
     },
-    [card, deck.length, index, submitting, flipLock, revealed, recorder.state, advance],
+    [card, deck.length, index, preview, submitting, flipLock, revealed, recorder.state, advance],
   );
 
   /** Skip — NO rating, NO mastery change (still a card exit). The SERVER
@@ -470,15 +520,26 @@ export function KanaReviewRunner({
     (fromGesture = false) => {
       if (submitting || flipLock) return;
       setSkipped((n) => n + 1);
+      setNotePhase('shown');
       setNote(fa.kanaReview.skippedNote);
-      window.setTimeout(() => setNote(null), 2600);
+      // V10: hold ~1.9s, then fade over ~0.7s, then unmount.
+      window.setTimeout(() => setNotePhase('fading'), 1900);
+      window.setTimeout(() => setNote(null), 2650);
       if (card) {
-        void fetch('/api/review/kana/skip', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ kanaId: card.kanaId, dimension: card.dimension }),
-          keepalive: true,
-        }).catch(() => undefined);
+        void (preview
+          ? Promise.resolve() // V10 preview: inert — nothing is recorded
+          : fetch('/api/review/kana/skip', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ kanaId: card.kanaId, dimension: card.dimension }),
+              keepalive: true,
+            }).catch(() => undefined));
+      }
+      /* ROOT-FIX §۶: the mixed session decides the next card — hand back. */
+      if (embeddedRef.current) {
+        onAdvanceRef.current?.('skipped');
+        if (fromGesture) resetDrag();
+        return;
       }
       if (index + 1 >= deck.length) setDone(true);
       else advance(() => setIndex((i) => i + 1));
@@ -493,12 +554,14 @@ export function KanaReviewRunner({
   const back = useCallback(() => {
     if (submitting || flipLock || index === 0) return;
     resetDrag();
-    void fetch('/api/review/kana/back', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ kanaId: card?.kanaId, dimension: card?.dimension }),
-      keepalive: true,
-    }).catch(() => undefined);
+    void (preview
+      ? Promise.resolve() // V10 preview: inert
+      : fetch('/api/review/kana/back', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ kanaId: card?.kanaId, dimension: card?.dimension }),
+          keepalive: true,
+        }).catch(() => undefined));
     retreat(() => {
       setRevealed(false);
       setIndex((i) => Math.max(i - 1, 0)); // the previous card lands on its front
@@ -618,8 +681,10 @@ export function KanaReviewRunner({
         role="status"
         className="flex flex-col gap-4 rounded-2xl border-2 border-success bg-card p-8 text-center shadow-card"
       >
-        <p className="text-h3 font-black text-success">{fa.kanaReview.doneTitle}</p>
-        <p className="text-body text-ink-soft">{fa.kanaReview.doneBody}</p>
+        <p className="text-h3 font-black text-success">
+          {preview ? fa.kanaReview.previewDoneTitle : fa.kanaReview.doneTitle}
+        </p>
+        <p className="text-body text-ink-soft">{preview ? fa.kanaReview.previewDoneBody : fa.kanaReview.doneBody}</p>
         {/* V8 (report #3): the nav badge's number finally makes sense — the
             skipped cards stay in TODAY's list, said in plain Persian. */}
         {skipped > 0 ? (
@@ -648,8 +713,19 @@ export function KanaReviewRunner({
   }
 
   if (!card) return null;
-  /* «کارت ۳ از ۵» — unambiguous RTL counter. */
-  const counter = `کارت ${faNum(dueCount - remaining + 1)} از ${faNum(dueCount)}`;
+  /* «کارت ۳ از ۵» — unambiguous RTL counter.
+   * FIX-A (owner 2026-12-07: «کارت ۵ از ۶» while the pinned deck held 5):
+   * the old formula (dueCount - remaining + 1) mixed two bases — dueCount is
+   * the GLOBAL due count while `remaining` is the SESSION deck's tail, so the
+   * counter overflowed whenever countDue ≠ deck length (an intraday extension,
+   * new enrollments since the session was pinned, or the capped 50-card
+   * session dropping facets). The counter describes THIS pinned deck only:
+   * position + 1 of deck.length. The global number keeps its own chip. */
+  /* V10 §A: preview reads «پیش‌نمایش …» — the card LOOKS like a review but
+   * never claims to be one (no session, no count against today's queue). */
+  const counter = preview
+    ? `پیش‌نمایش ${faNum(index + 1)} از ${faNum(deck.length)}`
+    : `کارت ${faNum(index + 1)} از ${faNum(deck.length)}`;
 
   /* The exit transform: pure horizontal slide, NO rotation (§2). V8: the
    * 'out' path leaves RIGHT (+115%) for the next question; the rewind path
@@ -706,9 +782,37 @@ export function KanaReviewRunner({
 
   return (
     <section className="flex flex-col gap-3" data-kana-runner>
-      {/* session header — compact, one row */}
-      <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
-        <p className="text-body font-bold text-ink">{counter}</p>
+      {/* V10 (owner feedback): the unanswered-skip note — a framed toast at
+          the TOP (it was a bare <p> lost at the bottom, «گم و گور»), held
+          ~1.9s then fading out gently. role=status keeps it announced. */}
+      {note ? (
+        <div
+          role="status"
+          data-skip-note
+          aria-live="polite"
+          className={`mx-auto flex w-fit items-center gap-2 rounded-xl border-2 border-indigo/40 bg-indigo-wash px-4 py-2 shadow-card transition-opacity duration-700 ${
+            notePhase === 'fading' ? 'opacity-0' : 'opacity-100'
+          }`}
+        >
+          <SkipForward aria-hidden className="size-4 text-indigo-deep" />
+          <p className="text-small font-bold text-indigo-deep">{note}</p>
+        </div>
+      ) : null}
+
+      {/* session header — compact, one row (hidden in Review-All embedded
+          mode: the unified runner owns the counter and the due chip) */}
+      <div className={embedded ? 'hidden' : 'flex flex-wrap items-center justify-between gap-2'} aria-live="polite">
+        <p className="text-body font-bold text-ink">
+          {counter}
+          {preview ? (
+            <span
+              data-preview-badge
+              className="ms-2 rounded-full border border-indigo/50 bg-indigo-wash px-2.5 py-0.5 text-caption font-bold text-indigo-deep"
+            >
+              {fa.kanaReview.previewMode}
+            </span>
+          ) : null}
+        </p>
         <div className="flex items-center gap-2">
           <span className="rounded-full bg-indigo-wash px-3 py-1 text-caption font-bold text-indigo-deep">
             {fa.kanaReview.dueCount(dueCount)}
@@ -755,7 +859,17 @@ export function KanaReviewRunner({
             transform: `translateX(${dragPx ?? 0}px) ${swapTransform} ${
               revealed ? 'rotateY(180deg)' : 'rotateY(0deg)'
             }`,
-            transition: dragPx !== null ? 'none' : 'transform 480ms cubic-bezier(.2,.7,.3,1)',
+            /* V10: the duration follows the gesture — the flip (in-place
+             * turn) keeps its 480; the swap out/in run their own shorter
+             * windows so the visual never lags the JS lock. */
+            transition:
+              dragPx !== null
+                ? 'none'
+                : swap === 'out' || swap === 'back-out'
+                  ? `transform ${SWAP_MS}ms cubic-bezier(.2,.7,.3,1)`
+                  : swap === 'in' || swap === 'back-in'
+                    ? `transform ${SWAP_IN_MS}ms cubic-bezier(.2,.7,.3,1)`
+                    : 'transform 480ms cubic-bezier(.2,.7,.3,1)',
             cursor: 'grab',
           }}
           data-flipped={revealed ? 'true' : 'false'}
@@ -810,7 +924,12 @@ export function KanaReviewRunner({
             ) : null}
 
             {card.dimension === 'writing' ? (
-              <div className="flex w-full flex-col items-center gap-2" data-no-flip>
+              /* FIX-C (owner 2026-12-07): the front is gesture-live again —
+               * only the PAD itself (inside KanaWritingPad) is no-flip. The
+               * old blanket data-no-flip killed tap-to-flip and drag on the
+               * whole writing face («دور باکس نوشتار هم لمس کنی کارت
+               * نمی‌چرخه و نمی‌شود گرفتش»). */
+              <div className="flex w-full flex-col items-center gap-2">
                 <p className="text-lead font-bold text-ink" dir="ltr">
                   {card.romaji}
                 </p>
@@ -1010,9 +1129,11 @@ export function KanaReviewRunner({
 
       {/* V8 (report #3): the gesture line — plain Persian, one readable
           sentence: tap = answer, drag left/right = previous/next. */}
-      <p className="text-center text-caption text-ink-faint" data-gesture-hint>
-        {fa.kanaReview.gestureHint}
-      </p>
+      {!embedded ? (
+        <p className="text-center text-caption text-ink-faint" data-gesture-hint>
+          {fa.kanaReview.gestureHint}
+        </p>
+      ) : null}
 
       {/* ============ THE FOUR BUTTONS (§4) — label + real interval + `!` tooltip ============
           In the flow right below the card (§5 — never overlapping the card);
@@ -1044,13 +1165,7 @@ export function KanaReviewRunner({
           {fa.kanaReview.nextDue(dueLabel(nextDue))}
         </p>
       ) : null}
-      {/* V8 (report #3): the unanswered-skip note — professional tone, the
-          card STAYS in today's list. Replaces the old bare skip counter. */}
-      {note ? (
-        <p role="status" data-skip-note className="text-center text-small font-bold text-indigo-deep">
-          {note}
-        </p>
-      ) : null}
+
       {error ? (
         <p role="alert" className="text-center text-small text-error">
           {error}
@@ -1086,7 +1201,10 @@ function KanaWritingPad() {
   };
 
   return (
-    <div className="flex w-full flex-col items-center gap-1.5">
+    /* FIX-C: the pad (canvas + clear) is the ONLY no-flip zone on the card —
+     * drawing never flips/drag the card; everything else on the writing front
+     * follows the normal card gestures. */
+    <div className="flex w-full flex-col items-center gap-1.5" data-no-flip>
       <canvas
         ref={canvasRef}
         width={280}

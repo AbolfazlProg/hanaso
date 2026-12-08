@@ -38,7 +38,7 @@ export default async function SettingsPage() {
       <SiteNav
         accountHref={accountDoor.href}
         accountLabel={accountDoor.label}
-        active={null}
+        active="settings"
         reviewDueCount={reviewDueCount}
       />
       <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-28 pt-10 md:pb-12">

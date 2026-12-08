@@ -24,11 +24,9 @@
 import Link from 'next/link';
 import { Home, LogIn, Map, Repeat2, Settings, UserRound } from 'lucide-react';
 import { fa } from '@/messages/fa';
-import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveAccount } from '@/lib/auth/server';
-import { getKanaSrsStore } from '@/lib/poc/stores';
 
-export type NavDestination = 'home' | 'learn' | 'review';
+export type NavDestination = 'home' | 'learn' | 'review' | 'account' | 'settings';
 
 export interface SiteNavProps {
   /** V8: null = a surface that is NO nav destination (settings, profile…)
@@ -45,22 +43,24 @@ export interface SiteNavProps {
 const DESTINATIONS: { key: NavDestination; href: string; label: string; Icon: typeof Home }[] = [
   { key: 'home', href: '/', label: fa.nav.home, Icon: Home },
   { key: 'learn', href: '/learn', label: fa.nav.journey, Icon: Map },
-  // KANA-REVIEW-V2 follow-up: the learner-facing «مرور» entry now routes to
-  // /review/kana — the per-dimension KANA-SRS runner. The old /review runner
-  // stays reachable for future non-kana review content; every current review
-  // item IS kana, and sending the learner to the legacy fsrs runner meant the
-  // redesigned surface was effectively unreachable (owner field report).
-  { key: 'review', href: '/review/kana', label: fa.nav.review, Icon: Repeat2 },
+  /* ROOT-FIX §۳ (owner mission 2026-12-08: «با انتخاب مرور مستقیماً وارد
+   * کارت‌ها می‌شویم»): the nav lands on the REVIEW HUB (/review) — the
+   * decision page with the Review-All primary path, the five honest
+   * categories and the library door. The runners stay one click away; the
+   * hub is now unreachable-by-nav bug is closed. */
+  { key: 'review', href: '/review', label: fa.nav.review, Icon: Repeat2 },
 ];
 
-/** Best-effort due count for the review badge (never throws, never fakes). */
+/**
+ * Best-effort due count for the review badge — ROOT-FIX §۵: the ONE number.
+ * The badge used to read the KANA store only (vocab cards were invisible →
+ * the owner concluded words never entered review). It now reads the unified
+ * stats service (kana + vocab + legacy due turns), the same source Home, the
+ * hub and the session pages use. Never throws, never fakes.
+ */
 export async function resolveReviewDueCount(): Promise<number | null> {
-  try {
-    const learnerId = await resolveLearnerId();
-    return await getKanaSrsStore().countDue(learnerId, new Date());
-  } catch {
-    return null; // no identity / store unavailable → badge-less link
-  }
+  const { resolveReviewBadgeCount } = await import('@/modules/review/stats');
+  return resolveReviewBadgeCount();
 }
 
 export function SiteNav({
@@ -102,6 +102,12 @@ export function SiteNav({
               key={key}
               href={href}
               hrefLang="fa"
+              /* FIX-D (owner 2026-12-07: «سایت کند شده»): the nav links no
+               * longer prefetch — 8 parallel RSC prefetches (~2.5s of the
+               * 1-core VPS) competed with the real page load, and these
+               * auth-gated pages are force-dynamic anyway: the prefetched
+               * payload was stale by the time it was needed. */
+              prefetch={false}
               aria-current={active === key ? 'page' : undefined}
               aria-label={
                 key === 'review' && dueCount !== null && dueCount > 0 ? fa.nav.reviewAriaDue(dueCount) : undefined
@@ -118,22 +124,19 @@ export function SiteNav({
           ))}
           {/* M1 · AUTH-ACCOUNTS: the account door — logged-in users manage
               their security methods, anonymous visitors reach the login hub. */}
-          <AuthNavLink
-            accountHref={accountHref}
-            accountLabel={accountLabel}
-            active={active === null && !!accountHref}
-          />
+          <AuthNavLink accountHref={accountHref} accountLabel={accountLabel} active={active === 'account'} />
           <Link
             href="/settings"
             hrefLang="fa"
+            prefetch={false} /* FIX-D — see the DESTINATIONS note above */
             aria-label={fa.nav.settings}
-            aria-current={active === null ? 'false' : undefined}
+            aria-current={active === 'settings' ? 'page' : undefined}
             className={[
               'hidden h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai md:flex',
               // V8 (report #3): the settings gear underlines ONLY on the
               // settings surface (active === null) — «تو تنظیمات … اون خطش
               // نشون نمیده» was a missing-state bug, fixed with a visible one.
-              active === null
+              active === 'settings'
                 ? 'bg-indigo-wash text-indigo underline decoration-2 underline-offset-8'
                 : 'text-ink-soft hover:bg-surface-warm hover:text-ink',
             ].join(' ')}
@@ -155,6 +158,7 @@ export function SiteNav({
               <Link
                 href={href}
                 hrefLang="fa"
+                prefetch={false} /* FIX-D — same as the top bar */
                 aria-current={active === key ? 'page' : undefined}
                 aria-label={
                   key === 'review' && dueCount !== null && dueCount > 0 ? fa.nav.reviewAriaDue(dueCount) : undefined
@@ -204,6 +208,7 @@ function AuthNavLink({
     <Link
       href={href}
       hrefLang="fa"
+      prefetch={false} /* FIX-D — same as the nav destinations */
       aria-label={label}
       aria-current={active ? 'page' : undefined}
       className={[

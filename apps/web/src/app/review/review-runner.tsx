@@ -8,7 +8,7 @@
  * Ratings are SCHEDULING DATA (they move the next due date), never a score:
  * the UI shows no points, no percentages, no rank — only the remaining count.
  */
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Ear, Loader2, Volume2 } from 'lucide-react';
 import { fa } from '@/messages/fa';
@@ -28,11 +28,21 @@ export function ReviewRunner({
   cards,
   dueCount,
   loadFailed,
+  embedded = false,
+  onAdvance,
 }: {
   cards: ReviewCard[];
   dueCount: number;
   loadFailed: boolean;
+  /** ROOT-FIX §۶ (Review All): EMBEDDED MODE — one card, no chrome; the
+   *  mixed session owns the pointer (onAdvance hands control back). */
+  embedded?: boolean;
+  onAdvance?: (outcome: 'rated' | 'skipped') => void;
 }) {
+  const onAdvanceRef = useRef(onAdvance);
+  onAdvanceRef.current = onAdvance;
+  const embeddedRef = useRef(embedded);
+  embeddedRef.current = embedded;
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>('recall');
   const [submitting, setSubmitting] = useState(false);
@@ -77,6 +87,11 @@ export function ReviewRunner({
         const json = (await res.json()) as { ok?: boolean; data?: { applied?: number } };
         if (!res.ok || !json.ok) {
           setError(fa.review.submitFailed);
+          return;
+        }
+        /* ROOT-FIX §۶: the mixed session's pointer is the one that moves. */
+        if (embeddedRef.current) {
+          onAdvanceRef.current?.('rated');
           return;
         }
         if (index + 1 >= cards.length) setPhase('done');
@@ -135,9 +150,11 @@ export function ReviewRunner({
 
   return (
     <section className="flex flex-col gap-5">
-      <p className="text-caption text-ink-soft" aria-live="polite">
-        {fa.review.dueCount(dueCount)} — {progressLine}
-      </p>
+      {!embedded ? (
+        <p className="text-caption text-ink-soft" aria-live="polite">
+          {fa.review.dueCount(dueCount)} — {progressLine}
+        </p>
+      ) : null}
 
       <article className="flex flex-col items-center gap-4 rounded-md border-2 border-indigo bg-card p-6 text-center">
         {card.unknown ? (
@@ -337,6 +354,11 @@ export function ReviewRunner({
         type="button"
         onClick={() => {
           setSkipped((n) => n + 1);
+          /* ROOT-FIX §۶: hand the pointer back to the mixed session. */
+          if (embeddedRef.current) {
+            onAdvanceRef.current?.('skipped');
+            return;
+          }
           if (index + 1 >= cards.length) setPhase('done');
           else {
             setIndex((i) => i + 1);

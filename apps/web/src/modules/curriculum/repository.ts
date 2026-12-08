@@ -18,6 +18,10 @@ export interface StationProgressRepository {
   get(userId: string, stationSlug: string): Promise<StationState | null>;
   upsert(userId: string, stationSlug: string, state: StationState): Promise<StationState>;
   listForUnit(userId: string, stationSlugs: string[]): Promise<StationState[]>;
+  /** ROOT-FIX (backfill §۲): every stored station row of a learner in ONE
+   *  query — the vocab backfill matches completed stations against content
+   *  without N point-reads. */
+  listForUser(userId: string): Promise<StationState[]>;
   incrementAttempts(userId: string, stationSlug: string): Promise<number>;
 }
 
@@ -70,6 +74,19 @@ export class InMemoryStationProgressRepository implements StationProgressReposit
     });
   }
 
+  async listForUser(userId: string): Promise<StationState[]> {
+    const out: StationState[] = [];
+    for (const [key, row] of this.rows) {
+      if (key.startsWith(`${userId}::`)) out.push({ ...row });
+    }
+    return out;
+  }
+
+  /** TEST-ONLY: drop every cached row (unit tests isolate per test). */
+  reset(): void {
+    this.rows.clear();
+  }
+
   async incrementAttempts(userId: string, stationSlug: string): Promise<number> {
     const key = this.key(userId, stationSlug);
     const current = this.rows.get(key) ?? {
@@ -99,6 +116,11 @@ export class InMemoryChapterProgressRepository implements ChapterProgressReposit
   async get(userId: string, chapterSlug: string): Promise<ChapterState | null> {
     const row = this.rows.get(this.key(userId, chapterSlug));
     return row ? { ...row } : null;
+  }
+
+  /** TEST-ONLY: drop every cached row (unit tests isolate per test). */
+  reset(): void {
+    this.rows.clear();
   }
 
   async upsert(

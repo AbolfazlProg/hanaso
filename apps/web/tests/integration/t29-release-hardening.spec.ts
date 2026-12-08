@@ -110,8 +110,9 @@ describe('TASK-HANASO-29 F1 — the home review CTA links the REAL /review route
 
   it('the /review route files exist (page + runner)', () => {
     const page = readFileSync(join(srcDir, 'app/review/page.tsx'), 'utf8');
-    expect(page).toContain('ReviewRunner');
-    expect(page).toContain('getFsrsReviewStore');
+    // the ROOT-FIX hub: the unified counter feeds the hub; runners live in the
+    // per-surface routes the hub links to
+    expect(page).toContain('resolveReviewStats');
     const runner = readFileSync(join(srcDir, 'app/review/review-runner.tsx'), 'utf8');
     // the runner submits through the idempotent review API — never a fake queue
     expect(runner).toContain("fetch('/api/review'");
@@ -120,7 +121,8 @@ describe('TASK-HANASO-29 F1 — the home review CTA links the REAL /review route
 
   it('the due-review branch renders the REAL CTA with the live count', () => {
     const page = readFileSync(join(srcDir, 'app/page.tsx'), 'utf8');
-    expect(page).toContain("view.review.kind === 'due'");
+    // the unified-total override (R1): a vocab-only due state still shows the CTA
+    expect(page).toContain('reviewKindOverride');
     expect(page).toContain('href="/review"');
     expect(page).toContain('reviewStartCta');
     // the obsolete «route pending» key is gone entirely

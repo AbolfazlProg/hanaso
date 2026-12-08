@@ -42,6 +42,7 @@ export const LEARNING_EVENTS = [
   'review_logged',
   // kana-SRS (2026-12-05 — the per-dimension kana review system)
   'kana_review_logged',
+  'vocab_review_logged',
 ] as const;
 
 export type LearningEventName = (typeof LEARNING_EVENTS)[number];

@@ -1,0 +1,202 @@
+'use client';
+/**
+ * AllReviewRunner — ROOT-FIX mission §۶ (2026-12-08): the ONE loop over the
+ * mixed Review-All queue.
+ *
+ * The mixed session's pointer is the single source of truth: every entry is
+ * rendered by its OWN surface's runner in EMBEDDED mode (kana →
+ * KanaReviewRunner, vocab → VocabReviewRunner, legacy → ReviewRunner), so
+ * each card keeps its full real experience (canvas writing, recorder, drag)
+ * without any duplicated card faces. After an applied rating or a skip the
+ * embedded runner hands control back here; this component then:
+ *   1. POSTs {action:'advance'} so the SERVER pointer moves with the client
+ *      (a failed POST never blocks the learner — the pinned session
+ *      reconciles with the live queue on the next load anyway);
+ *   2. steps the local index — the counter «کارت X از Y» reads THIS merged
+ *      queue (the same data the hub's total counts), so it can no longer
+ *      drift from the real page (the §۴ counter bug).
+ *
+ * A refresh re-lands on the server's pinned position (page passes
+ * initialIndex) — an unanswered card is never consumed, and a re-serve of an
+ * already-graded card is impossible: entries behind the pointer stay behind.
+ */
+import { useCallback, useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+
+import { fa } from '@/messages/fa';
+import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
+import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
+import { ReviewRunner } from '@/app/review/review-runner';
+import type { KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
+import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
+import type { ResolvedReviewCard } from '@/modules/fsrs/item-registry';
+import type { ReviewAllKind } from '@/modules/review/all-queue';
+
+const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
+
+/** One resolved mixed entry (the page resolves the ref → real card). */
+export interface AllRunnerEntry {
+  kind: ReviewAllKind;
+  refKey: string;
+  kanaCard?: KanaSrsReviewCard;
+  vocabCard?: VocabSrsReviewCard;
+  legacyCard?: ResolvedReviewCard;
+}
+
+export function AllReviewRunner({
+  entries,
+  totalDue,
+  loadFailed,
+  initialIndex = 0,
+}: {
+  entries: AllRunnerEntry[];
+  totalDue: number;
+  loadFailed: boolean;
+  /** The server-pinned session position (refresh resumes the same card). */
+  initialIndex?: number;
+}) {
+  const [index, setIndex] = useState(initialIndex);
+  const [advanceErr, setAdvanceErr] = useState(false);
+
+  const entry = entries[index];
+  const remaining = Math.max(entries.length - index, 0);
+
+  const advance = useCallback(async () => {
+    // 1) the server pointer follows (best-effort — reconcile repairs drift)
+    try {
+      await fetch('/api/review/all', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'advance' }),
+      });
+      setAdvanceErr(false);
+    } catch {
+      setAdvanceErr(true);
+    }
+    // 2) the local step (the counter reads the merged queue)
+    setIndex((i) => i + 1);
+  }, []);
+
+  const done = entries.length === 0 || index >= entries.length;
+
+  if (loadFailed) {
+    return (
+      <div role="alert" className="rounded-2xl border-2 border-error/40 bg-card p-6 text-center">
+        <p className="text-body font-bold text-error">{fa.kanaReview.loadFailed}</p>
+        <Link href="/review" className="mt-4 inline-block text-small font-bold text-indigo underline">
+          {fa.vocabReview.backToReview}
+        </Link>
+      </div>
+    );
+  }
+
+  if (done) {
+    return (
+      <div role="status" className="flex flex-col gap-3 rounded-2xl border-2 border-success/50 bg-card p-8 text-center">
+        <p className="text-h3 font-black text-success">{fa.reviewHub.reviewAllEmpty}</p>
+        <p className="text-small text-ink-soft">{fa.vocabReview.writingDoneBody}</p>
+        <div className="mt-2 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/review"
+            className="flex h-12 w-fit items-center gap-2 rounded-lg border border-ink px-6 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+          >
+            {fa.vocabReview.backToReview}
+          </Link>
+          <Link
+            href="/"
+            className="flex h-12 w-fit items-center gap-2 rounded-lg bg-indigo px-6 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
+          >
+            {fa.kanaReview.backHome}
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (!entry) return null;
+
+  const kindLabel =
+    entry.kind === 'kana'
+      ? fa.vocabReview.kindKana
+      : entry.kind === 'vocab'
+        ? fa.vocabReview.kindVocab
+        : fa.vocabReview.kindLegacy;
+
+  return (
+    <section className="flex flex-col gap-3" data-all-runner>
+      {/* the honest counter — THIS merged queue is the deck (mission §۴/§۶) */}
+      <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
+        <p className="text-body font-bold text-ink">
+          {fa.vocabReview.counter(index, entries.length)}
+          <span className="ms-2 rounded-full bg-indigo-wash px-2.5 py-0.5 text-caption font-bold text-indigo-deep">
+            {kindLabel}
+          </span>
+        </p>
+        <div className="flex items-center gap-2">
+          <span className="rounded-full bg-indigo-wash px-3 py-1 text-caption font-bold text-indigo-deep">
+            {fa.vocabReview.remainingChip(remaining)}
+          </span>
+          {totalDue > remaining ? (
+            <span className="text-caption text-ink-faint">+{faNum(totalDue - remaining)}</span>
+          ) : null}
+        </div>
+      </div>
+
+      {advanceErr ? (
+        <p className="text-center text-caption text-amber-700" role="status">
+          وضعیت سرور با تأخیر هم‌گام می‌شود — نگران نباش، پاسخ تو ثبت شده است.
+        </p>
+      ) : null}
+
+      {/* the card — rendered by its OWN surface's runner in embedded mode */}
+      {entry.kind === 'kana' && entry.kanaCard ? (
+        <KanaReviewRunner
+          key={entry.refKey}
+          cards={[entry.kanaCard]}
+          dueCount={totalDue}
+          loadFailed={false}
+          embedded
+          onAdvance={() => void advance()}
+        />
+      ) : null}
+      {entry.kind === 'vocab' && entry.vocabCard ? (
+        <VocabReviewRunner
+          key={entry.refKey}
+          cards={[entry.vocabCard]}
+          dueCount={totalDue}
+          loadFailed={false}
+          embedded
+          onAdvance={() => void advance()}
+        />
+      ) : null}
+      {entry.kind === 'legacy' && entry.legacyCard ? (
+        <ReviewRunner
+          key={entry.refKey}
+          cards={[entry.legacyCard]}
+          dueCount={totalDue}
+          loadFailed={false}
+          embedded
+          onAdvance={() => void advance()}
+        />
+      ) : null}
+      {/* an unresolvable entry is an honest skip-only card (never a fake card):
+          the underlying content vanished from the registry while the schedule
+          row survived — the learner sees why and moves on. */}
+      {!entry.kanaCard && !entry.vocabCard && !entry.legacyCard ? (
+        <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-ink-faint/50 bg-card p-6 text-center">
+          <p className="text-small text-ink-soft">{fa.review.unknownCard}</p>
+          <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>
+          <button
+            type="button"
+            onClick={() => void advance()}
+            className="rounded-full border border-ink/30 px-4 py-1.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+          >
+            {fa.vocabReview.skip}
+          </button>
+        </div>
+      ) : null}
+    </section>
+  );
+}

@@ -1,37 +1,33 @@
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
-import { getFsrsReviewStore, getKanaSrsStore } from '@/lib/poc/stores';
-import { resolveReviewCard } from '@/modules/fsrs/item-registry';
-import { ReviewRunner } from '@/app/review/review-runner';
+import { resolveReviewStats, type ReviewStats } from '@/modules/review/stats';
+import { backfillReviewEnrollments } from '@/modules/review/backfill';
+import { countChapterVocabCoverage } from '@/modules/review/coverage';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
-import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowLeft, BookOpenText, Info, Layers } from 'lucide-react';
 
 /**
- * /review — Part-2 ج: the REAL FSRS daily review runner.
+ * /review — THE REVIEW HUB (ROOT-FIX mission §۳, 2026-12-08).
  *
- * The engine went live with the owner-pass (app.fsrs_cards + app.fsrs_revlogs,
- * GET /api/review/queue · POST /api/review) — but no UI ever served the queue,
- * so the honest home-badge branch rendered «the route does not exist yet».
- * This page is that route: the learner's actual due cards, rated through the
- * idempotent submission API.
+ * The nav «مرور» lands HERE — never straight into a runner (the old nav
+ * pointed at /review/kana, so the hub itself was unreachable). The hub is
+ * the decision page: the primary «مرور همه» path over every ACTIVE
+ * category, the five category doors (inactive ones honestly «به‌زودی» — no
+ * fake counters, no synthetic cards), the card-repository door, and the
+ * REAL FSRS logic explained (§۷ — no invented schedules).
  *
- * KANA-REVIEW-V2 follow-up (owner field report 2026-12-05): every current
- * review item IS a kana card, and the kana system moved to the per-dimension
- * KANA-SRS runner at /review/kana. A learner landing HERE would meet the
- * legacy fsrs surface — the redesigned card was effectively unreachable.
- * Policy: if the learner has NO non-kana legacy cards, /review forwards to
- * /review/kana (the old runner stays for genuinely non-kana content later;
- * the legacy-kn migration runs there so the counts agree).
+ * Every number on this page comes from resolveReviewStats — the ONE source
+ * of truth shared with the nav badge, Home and the session pages (mission
+ * §۵). The unit labels distinguish نوبت مرور (a facet slot) from کارت (a
+ * logical card) — they are never mixed (§۵).
  *
- * Honesty rules kept intact (UX-AUDIT #134 — the RESOLVER IS THE CONTRACT):
- *  - ratings are SCHEDULING data (again/hard/good/easy → FSRS grades) — never
- *    a score, never a rank (the no-score principle);
- *  - an item the content registry cannot resolve renders an honest unknown
- *    card that CANNOT BE RATED (skip only — the learner never rates an
- *    invisible card again);
- *  - the empty queue is the honest «nothing due today» state.
+ * The controlled backfill (mission §۲) runs best-effort here AND on
+ * /review/vocab: completing a station before the vocab-srs build shipped
+ * still gets its words on the learner's first hub visit — idempotent, so a
+ * re-render can never duplicate a card or touch a schedule.
  */
 export const dynamic = 'force-dynamic';
 
@@ -41,7 +37,7 @@ export default async function ReviewPage() {
     const accountDoor = await resolveAccountDoor();
     return (
       <>
-        <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="learn" reviewDueCount={0} />
+        <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={0} />
         <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-24 pt-10">
           <StudyDoor next="/review" />
         </main>
@@ -50,61 +46,210 @@ export default async function ReviewPage() {
   }
 
   const learnerId = await resolveLearnerId();
+  const now = new Date();
 
-  // Forward kana-only learners to the per-dimension runner (see header note).
-  // A store failure must never trap the learner on the legacy surface — the
-  // forward only needs the NON-kana count, so a failed count reads as 0.
-  let nonKanaDue = 0;
+  /* The controlled backfill (§۲) — best-effort: a failure must never make
+   * the hub unreachable; the stores report their own honest states. */
   try {
-    const legacy = await getFsrsReviewStore().listDue(learnerId, new Date(), 200);
-    nonKanaDue = legacy.filter((c) => c.kind !== 'kn' && c.kind !== 'kn-migrated').length;
+    await backfillReviewEnrollments(learnerId, now);
   } catch {
-    nonKanaDue = 0;
-  }
-  if (nonKanaDue === 0) {
-    // Best-effort one-time legacy carry so both surfaces agree on the count
-    // (the same idempotent migration /review/kana runs; failures are ignored —
-    // the kana queue endpoint retries it anyway).
-    try {
-      await getKanaSrsStore().migrateLegacyKanaCards(learnerId, new Date());
-    } catch {
-      // ignore — /review/kana retries the idempotent migration
-    }
-    redirect('/review/kana');
+    // the category counts below are still the REAL post-failure state
   }
 
-  let queue: { itemId: string; kind: string; dueAt: string }[] = [];
-  let dueCount = 0;
-  let loadFailed = false;
-  try {
-    const store = getFsrsReviewStore();
-    const [due, count] = await Promise.all([
-      store.listDue(learnerId, new Date(), 50),
-      store.countDue(learnerId, new Date()),
-    ]);
-    queue = due.map((d) => ({ itemId: d.itemId, kind: d.kind, dueAt: d.dueAt }));
-    dueCount = count;
-  } catch {
-    loadFailed = true;
-  }
+  const stats: ReviewStats = await resolveReviewStats(learnerId, now);
+  const vocabCoverage = await countChapterVocabCoverage(learnerId).catch(() => null);
 
-  const cards = queue.map((q) => resolveReviewCard(q.itemId, q.kind));
+  const totalDue = stats.totalDue ?? 0;
   const accountDoor = await resolveAccountDoor();
+  const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
+
+  const categoryCards: Array<{
+    key: string;
+    href: string | null;
+    title: string;
+    lead: string;
+    enabled: boolean;
+    dueTurns: number | null;
+    cardsTotal: number | null;
+    extra?: string | null;
+  }> = [
+    {
+      key: 'kana',
+      href: '/review/kana',
+      title: fa.reviewHub.kanaTitle,
+      lead: fa.reviewHub.kanaLead,
+      enabled: true,
+      dueTurns: stats.kana.dueTurns,
+      cardsTotal: stats.kana.cardsTotal,
+    },
+    {
+      key: 'vocab',
+      href: '/review/vocab',
+      title: fa.reviewHub.vocabTitle,
+      lead: fa.reviewHub.vocabLead,
+      enabled: true,
+      dueTurns: stats.vocab.dueTurns,
+      cardsTotal: stats.vocab.cardsTotal,
+      extra: vocabCoverage ? fa.reviewHub.vocabCoverage(vocabCoverage.enrolled, vocabCoverage.chapterTotal) : null,
+    },
+    {
+      key: 'kanji',
+      href: null,
+      title: 'مرور کانجی',
+      lead: fa.reviewHub.categoryComingSoonLead,
+      enabled: false,
+      dueTurns: null,
+      cardsTotal: null,
+    },
+    {
+      key: 'grammar',
+      href: null,
+      title: 'مرور گرامر',
+      lead: fa.reviewHub.categoryComingSoonLead,
+      enabled: false,
+      dueTurns: null,
+      cardsTotal: null,
+    },
+    {
+      key: 'phrases',
+      href: null,
+      title: 'مرور عبارت‌ها و اصطلاحات',
+      lead: fa.reviewHub.categoryComingSoonLead,
+      enabled: false,
+      dueTurns: null,
+      cardsTotal: null,
+    },
+  ];
 
   return (
     <>
       <SiteNav
         accountHref={accountDoor.href}
         accountLabel={accountDoor.label}
-        active="learn"
-        reviewDueCount={dueCount}
+        active="review"
+        reviewDueCount={stats.totalDue}
       />
       <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-24 pt-10">
         <header className="mb-6 flex flex-col gap-2">
-          <h1 className="text-h1 font-black text-indigo">{fa.review.title}</h1>
-          <p className="text-lead text-ink-soft">{fa.review.lead}</p>
+          <h1 className="text-h1 font-black text-indigo">{fa.reviewHub.title}</h1>
+          <p className="text-lead text-ink-soft">{fa.reviewHub.lead}</p>
         </header>
-        <ReviewRunner cards={cards} dueCount={dueCount} loadFailed={loadFailed} />
+
+        <div className="flex flex-col gap-3">
+          {/* ——— مرور همه: the PRIMARY path (mission §۶) ——— */}
+          <Link
+            href="/review/all"
+            className="group relative overflow-hidden rounded-2xl border-2 border-indigo bg-indigo p-5 text-paper shadow-card transition-colors hover:bg-indigo-deep"
+            data-review-hub="all"
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -end-6 -top-6 grid size-24 place-items-center rounded-full bg-paper/10"
+            >
+              <Layers aria-hidden className="size-10" />
+            </span>
+            <span className="flex items-center justify-between gap-2">
+              <span className="text-h3 font-black">{fa.reviewHub.reviewAllTitle}</span>
+              {totalDue > 0 ? (
+                <span className="rounded-full bg-paper px-3 py-1 text-caption font-black text-indigo-deep">
+                  {fa.reviewHub.dueCount(totalDue)}
+                </span>
+              ) : null}
+            </span>
+            <span className="mt-1 block text-small text-indigo-mist">{fa.reviewHub.reviewAllLead}</span>
+            <span className="mt-3 flex w-fit items-center gap-2 rounded-md bg-paper px-5 py-2.5 text-body font-black text-indigo transition-colors group-hover:bg-white">
+              {totalDue > 0 ? fa.reviewHub.reviewAllCta : fa.reviewHub.emptyNote}
+              <ArrowLeft aria-hidden className="size-4" />
+            </span>
+          </Link>
+
+          {/* ——— دسته‌ها: real counters for the live engines, honest «به‌زودی»
+              for the ones whose engine is not active yet (mission §۳ب) ——— */}
+          {categoryCards.map((cat) =>
+            cat.enabled ? (
+              <Link
+                key={cat.key}
+                href={cat.href ?? '/review'}
+                className="group flex flex-col gap-1 rounded-2xl border-2 border-indigo/30 bg-card p-5 shadow-card transition-colors hover:border-indigo hover:bg-indigo-wash"
+                data-review-hub={cat.key}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-h3 font-black text-ink group-hover:text-indigo-deep">{cat.title}</span>
+                  {cat.dueTurns !== null && cat.dueTurns > 0 ? (
+                    <span className="rounded-full bg-indigo px-3 py-1 text-caption font-bold text-paper">
+                      {fa.reviewHub.dueCount(cat.dueTurns)}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="text-small text-ink-soft">{cat.lead}</span>
+                {cat.cardsTotal !== null && cat.cardsTotal > 0 ? (
+                  <span className="text-caption text-ink-faint">
+                    {faNum(cat.cardsTotal)} کارت در مخزن
+                    {cat.dueTurns === 0 ? ' — همه سرِ قرار نیستند' : ''}
+                  </span>
+                ) : null}
+                {cat.extra ? <span className="text-caption text-ink-faint">{cat.extra}</span> : null}
+              </Link>
+            ) : (
+              <div
+                key={cat.key}
+                aria-disabled
+                className="flex flex-col gap-1 rounded-2xl border-2 border-dashed border-ink-faint/40 bg-surface-warm p-5 opacity-75"
+                data-review-hub={`${cat.key}-soon`}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-h3 font-black text-ink-soft">{cat.title}</span>
+                  <span className="rounded-full border border-ink-faint/50 px-3 py-1 text-caption font-bold text-ink-soft">
+                    {fa.reviewHub.categoryComingSoon}
+                  </span>
+                </span>
+                <span className="text-small text-ink-soft">{cat.lead}</span>
+              </div>
+            ),
+          )}
+
+          {/* ——— مخزن کارت‌ها: the always-findable library door (mission §۳ج) ——— */}
+          <Link
+            href="/library"
+            className="group flex items-center justify-between gap-3 rounded-2xl border-2 border-ink-faint/50 bg-card p-5 shadow-card transition-colors hover:border-indigo hover:bg-indigo-wash"
+            data-review-hub="library"
+          >
+            <span className="flex items-center gap-3">
+              <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-indigo-wash text-indigo-deep">
+                <BookOpenText className="size-5" />
+              </span>
+              <span className="flex flex-col">
+                <span className="text-h3 font-black text-ink group-hover:text-indigo-deep">
+                  {fa.reviewHub.libraryCta}
+                </span>
+                <span className="text-small text-ink-soft">{fa.reviewHub.libraryLead}</span>
+              </span>
+            </span>
+            <ArrowLeft aria-hidden className="size-5 shrink-0 text-indigo" />
+          </Link>
+        </div>
+
+        {totalDue === 0 ? (
+          <p className="mt-6 rounded-xl border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
+            {fa.reviewHub.emptyNote}
+          </p>
+        ) : null}
+
+        {/* ——— §۷: the REAL FSRS logic, honestly explained ——— */}
+        <details className="mt-8 rounded-2xl border border-ink-faint/40 bg-card px-5 py-4" data-fsrs-explainer>
+          <summary className="flex cursor-pointer items-center gap-2 text-body font-bold text-indigo-deep">
+            <Info aria-hidden className="size-4" />
+            {fa.reviewHub.explainTitle}
+          </summary>
+          <div className="mt-3 flex flex-col gap-2 text-small leading-[var(--leading-fa)] text-ink-soft">
+            <p>{fa.reviewHub.explainLead}</p>
+            <p>{fa.reviewHub.explainDue}</p>
+            <p>{fa.reviewHub.explainNew}</p>
+            <p>{fa.reviewHub.explainMinutes}</p>
+            <p>{fa.reviewHub.explainRatings}</p>
+            <p className="text-ink-faint">{fa.reviewHub.explainUnits}</p>
+          </div>
+        </details>
       </main>
     </>
   );

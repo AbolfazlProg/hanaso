@@ -121,6 +121,20 @@ export class PgStationProgressRepository implements StationProgressRepository {
     });
   }
 
+  /** ROOT-FIX (backfill §۲): all rows of a learner in ONE query. The caller
+   *  warms the slug↔id cache first (primeStationIdCache) so the reverse map
+   *  resolves every row — an unresolvable row is skipped, never guessed. */
+  async listForUser(userId: string): Promise<StationState[]> {
+    const rows = await this.client.db
+      .select(stationColumns)
+      .from(stationProgress)
+      .where(eq(stationProgress.userId, userId));
+    return rows.flatMap((r) => {
+      const slug = slugFromStationProgressId(r.stationId);
+      return slug.startsWith('unknown:') ? [] : [stationRowToState(r)];
+    });
+  }
+
   /** Count graded answers for a station (server-tracked attempt counter).
    *
    * PART1-FIX-1 (evaluation criterion 8 / station-API P0): the previous impl
@@ -283,13 +297,14 @@ function slugFromStationProgressId(id: string): string {
   return idToSlugCache.get(id) ?? `unknown:${id}`;
 }
 
-function chapterProgressId(chapterSlug: string): string {
-  return unitContentId(chapterSlug);
-}
-
-/** Warm the reverse cache for a slug list (used by listForUnit). */
+/** Warm the slug↔id caches for a list of content station slugs — call before
+ *  listForUser so the reverse map resolves every stored row. */
 export function primeStationIdCache(stationSlugs: string[]): void {
   for (const slug of stationSlugs) stationProgressId(slug);
+}
+
+function chapterProgressId(chapterSlug: string): string {
+  return unitContentId(chapterSlug);
 }
 
 /** Used by tests: the lessons row ids the seed must have written. */

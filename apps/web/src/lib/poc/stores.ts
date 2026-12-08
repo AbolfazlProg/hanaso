@@ -30,6 +30,8 @@ import { InMemoryEventStore } from './event-store';
 import { assertProductionDatabase, databaseConfigured, getDbClient } from '@/db/client';
 import { createFsrsReviewStore, InMemoryFsrsReviewStore, type FsrsReviewStore } from '@/modules/fsrs/review-store';
 import { createKanaSrsStore, InMemoryKanaSrsStore, type KanaSrsStore } from '@/modules/kana-srs/store';
+import { createVocabSrsStore, InMemoryVocabSrsStore, type VocabSrsStore } from '@/modules/vocab-srs/store';
+import { createReviewAllSessionStore, type ReviewAllSessionStore } from '@/modules/review/all-store';
 import { createFsrsProfileStore, type FsrsProfileStore } from '@/modules/kana-srs/profile-store';
 import {
   createLearningEventsStore,
@@ -57,8 +59,10 @@ const storeCache = globalThis as typeof globalThis & {
     learningObjectStore: LearningObjectRepository | null;
     fsrsReviewStore: FsrsReviewStore | null;
     kanaSrsStore: KanaSrsStore | null;
+    vocabSrsStore: VocabSrsStore | null;
     fsrsProfileStore: FsrsProfileStore | null;
     learningEventsStore: LearningEventsStore | null;
+    reviewAllSessionStore: ReviewAllSessionStore | null;
   };
 };
 storeCache.__hanasoStores ??= {
@@ -71,6 +75,8 @@ storeCache.__hanasoStores ??= {
   learningObjectStore: null,
   fsrsReviewStore: null,
   kanaSrsStore: null,
+  vocabSrsStore: null,
+  reviewAllSessionStore: null,
   fsrsProfileStore: null,
   learningEventsStore: null,
 };
@@ -168,10 +174,25 @@ export function getFsrsProfileStore(): FsrsProfileStore {
 }
 
 /** KANA-SRS store (2026-12-05 — modules/kana-srs/store.ts): the per-dimension kana review system. */
+
+/** VOCAB-SRS (2026-12-07): the per-facet vocabulary review store. */
+export function getVocabSrsStore(): VocabSrsStore {
+  assertStoreBackend();
+  singletons.vocabSrsStore ??= usingPostgresStores() ? createVocabSrsStore() : new InMemoryVocabSrsStore();
+  return singletons.vocabSrsStore;
+}
+
 export function getKanaSrsStore(): KanaSrsStore {
   assertStoreBackend();
   singletons.kanaSrsStore ??= usingPostgresStores() ? createKanaSrsStore() : new InMemoryKanaSrsStore();
   return singletons.kanaSrsStore;
+}
+
+/** REVIEW-ALL (2026-12-08): the mixed Review-All pinned session store. */
+export function getReviewAllSessionStore(): ReviewAllSessionStore {
+  assertStoreBackend();
+  singletons.reviewAllSessionStore ??= createReviewAllSessionStore();
+  return singletons.reviewAllSessionStore;
 }
 
 /** Durable learning-behavior events (owner-pass monitoring mandate — modules/analytics/store.ts). */

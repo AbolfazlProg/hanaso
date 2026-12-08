@@ -33,7 +33,9 @@ export const fa = {
     /* UX-AUDIT #135/#144 — the review surface is REAL (/review), the third
      * mobile tab slot is filled, and the badge carries the true due count. */
     review: 'مرور',
-    reviewAriaDue: (n: number) => `مرور — ${new Intl.NumberFormat('fa-IR').format(n)} کارت سرِ قرار`,
+    reviewAriaDue: (n: number) => `مرور — ${new Intl.NumberFormat('fa-IR').format(n)} نوبت مرور سرِ قرار`,
+    /* ROOT-FIX §۳ج: the card repository is a REAL nav destination now. */
+    library: 'مخزن کارت‌ها',
     settings: 'تنظیمات',
     ariaLabel: 'ناوبری اصلی',
   },
@@ -100,7 +102,7 @@ export const fa = {
     /* مرور — موتور FSRS زنده است (owner-pass 2026-11-19)؛ پیام‌ها واقعی‌اند.
      * Part-2 ج: پیام‌های «فعال می‌شود» حذف شدند — صف مرور واقعاً در /review کار می‌کند. */
     reviewQueuePending: 'کارت‌های مرورِ آنچه یاد گرفته‌ای ثبت شده‌اند — صفحهٔ «مرور» هر روز سرِ قرارِ یادآوری توست.',
-    reviewDue: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت برای مرور امروز`,
+    reviewDue: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} نوبت مرور برای امروز`,
     reviewStartCta: 'شروع مرور امروز',
     reviewEmpty: 'امروز مروری نداری — درس بدهی یا بخوانی؟',
     /* خط مسیر */
@@ -144,6 +146,117 @@ export const fa = {
     loadFailed: 'خواندن صف مرور ناموفق بود — بعداً تلاش کنید.',
     submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
   },
+  /* FIX-B (owner 2026-12-07): the /review HUB — the learner picks the review
+   * surface; nothing auto-redirects («هیچ اپشنی برای مرور کردن نیست»). */
+  reviewHub: {
+    title: 'مرور',
+    lead: 'چیزی که امروز سرِ قرار یادآوری‌اش است — نوع مرور را خودت انتخاب کن.',
+    kanaTitle: 'مرور کانا',
+    kanaLead: 'هر نویسه یک کارت با چند جنبه — تشخیص، شنیداری، نوشتن، گفتاری.',
+    vocabTitle: 'مرور واژگان',
+    vocabLead: 'واژه‌هایی که واقعاً درس داده‌ای — تشخیص، شنیداری، یادآوری، جمله، نوشتن.',
+    legacyTitle: 'کارت‌های درس (قدیمی)',
+    legacyLead: 'کارت‌های متنی/صوتی عمومی از فصل‌های قبلی که هنوز سرِ قرارند.',
+    dueCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} نوبت مرور سرِ قرار`,
+    emptyNote: 'امروز چیزی برای مرور نداری — یک درس تازه بخوان تا کارت‌های مرور ساخته شوند.',
+    /* ROOT-FIX (owner mission 2026-12-08) — the REAL hub: Review All first,
+     * five honest categories, the library door, the FSRS explainer. */
+    reviewAllTitle: 'مرور همه',
+    reviewAllLead:
+      'یک چرخهٔ هوشمند روی همهٔ دسته‌های فعال — مرورِ اصلی و پیش‌فرض هاناسو. ترتیب کارت‌ها را زمان‌بند FSRS از بین کانا، واژگان و کارت‌های درس‌های قبلی تعیین می‌کند.',
+    reviewAllCta: 'شروع مرور همه',
+    reviewAllEmpty: 'همهٔ کارت‌های امروز مرور شده‌اند — دوباره برگرد!',
+    vocabCoverage: (done: number, total: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(done)} واژه از ${new Intl.NumberFormat('fa-IR').format(total)} واژهٔ فصل‌های تمام‌شده‌ات در مرور است — باقی وقتی بخش واژگانشان را کامل کنی اضافه می‌شود.`,
+    categoryComingSoon: 'به‌زودی',
+    categoryComingSoonLead:
+      'موتور مرور این دسته هنوز فعال نشده — وقتی آماده شود همین‌جا با شمارندهٔ واقعی ظاهر می‌شود؛ نه کارت جعلی، نه عدد ساختگی.',
+    libraryCta: 'مخزن کارت‌ها',
+    libraryLead: 'همه‌چیزِ یادگرفته‌شده — جست‌وجو، فیلتر، جزئیات و پیش‌نمایش پشت‌ورو (بدون تغییر برنامهٔ مرور).',
+    explainTitle: 'مرور چگونه زمان‌بندی می‌شود؟',
+    explainLead: 'خلاصهٔ منطق واقعی FSRS-6 — همان موتوری که صف تو را می‌چیند؛ نه جدول ساختگی:',
+    explainDue:
+      '• کارت‌های موعددار: هر کارت یک «موعد» دقیق دارد؛ هرچه عقب‌افتاده‌تر، جلوتر در صف. کارت‌های «دوباره» و «سخت»ِ قبلی زودتر سرِ قرار می‌آیند.',
+    explainNew:
+      '• کارت‌های جدید: واژه و نویسه فقط بعد از آموزشِ واقعی وارد مرور می‌شوند و facetها پله‌پله اضافه می‌شوند — اول تشخیص، بعد شنیداری، یادآوری، جمله و در پایان نوشتن.',
+    explainMinutes:
+      '• چرا همان کارت چند دقیقه بعد دوباره آمد؟ چون در مرحلهٔ یادگیری چنددقیقه‌ای است؛ پاسخ «دوباره» یا «سخت» موعد را به همین لحظه‌های نزدیک برمی‌گرداند تا مغز تمرین بازیابی را همین امروز ببیند.',
+    explainRatings:
+      '• چهار ارزیابی: «دوباره» فاصله را تا چند دقیقه عقب می‌کشد، «سخت» کمی بلندتر، «خوب» طبق منحنی فراموشی FSRS جلو می‌رود و «آسان» بیشترین پرش را می‌دهد. پیش‌نمایش فواصل زیر دکمه‌ها از پارامترهای خود تو محاسبه می‌شود.',
+    explainUnits:
+      'شمارنده‌ها سه چیز متفاوت‌اند: «نوبت مرور» یک facet سرِ قرار است، «کارت» یک واژه/نویسه با چند facet، و «مرور امروز» تعداد پاسخ‌هایی که امروز ثبت کرده‌ای.',
+  },
+  /* VOCAB-SRS (2026-12-07 — owner mission «پیاده‌سازی Review واژگان») — the
+   * per-facet vocabulary review runner (/review/vocab). */
+  vocabReview: {
+    title: 'مرور واژگان',
+    leadShort: 'هر کارت یک جنبه از یک واژه را می‌سنجد؛ پاسخ و جزئیات کامل پشت کارت است.',
+    gestureHint: 'روی کارت بزن تا بچرخد · با کشیدن کارت بین کارت‌ها حرکت کن',
+    unitDone: 'انجام شد',
+    prevCard: 'کارت قبلی',
+    nextCard: 'کارت بعدی',
+    dueCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} مرور سرِ قرار`,
+    skippedNote: 'این کارت بدون پاسخ رد شد؛ هنوز در مرورِ امروز تو می‌ماند.',
+    again: 'دوباره',
+    hard: 'سخت',
+    good: 'خوب',
+    easy: 'آسان',
+    againHint: 'پاسخ را به یاد نیاوردم — همین امروز برمی‌گردد.',
+    hardHint: 'با تلاش و مکث به یاد آوردم؛ زودتر دوباره مرور می‌شود.',
+    goodHint: 'درست و بدون مکث یادآوری کردم؛ برنامهٔ عادی ادامه می‌یابد.',
+    easyHint: 'بی‌درنگ و آسان یادآوری کردم؛ فاصلهٔ مرور بلندتر می‌شود.',
+    hintA11y: 'توضیح کوتاه این گزینه',
+    /* ROOT-FIX §۶ — the Review-All runner copy */
+    allTitle: 'مرور همه',
+    allLead: 'صف ترکیبی همهٔ دسته‌های فعال — ترتیب واقعی FSRS.',
+    kindKana: 'کانا',
+    kindVocab: 'واژگان',
+    kindLegacy: 'کارت درس',
+    counter: (index: number, total: number) =>
+      `کارت ${new Intl.NumberFormat('fa-IR').format(index + 1)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
+    remainingChip: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} نوبت در صف امروز`,
+    skip: 'رد کردن',
+    skipHint: 'رد کردن هیچ پاسخی ثبت نمی‌کند و وضعیت یادگیری را تغییر نمی‌دهد.',
+    playSound: 'پخش صدا',
+    playWord: (w: string) => `پخش صدای ${w}`,
+    listenPrompt: 'صدا را گوش کن و واژه‌اش را به یاد بیاور.',
+    meaningPrompt: 'معنی را ببین و معادل ژاپنی‌اش را به یاد بیاور.',
+    clozePrompt: 'واژهٔ مناسب جای خالی را به یاد بیاور.',
+    writingPrompt: 'این واژه را حرف‌به‌حرف با ترتیب درست بنویس.',
+    writingToggleOn: 'جنبهٔ نوشتن فعال است',
+    writingToggleOff: 'جنبهٔ نوشتن غیرفعال است',
+    writingToggleHint: 'غیرفعال‌کردن نوشتن هیچ جریمه‌ای ندارد و تاریخچه‌ات می‌ماند.',
+    writingProgress: (n: number, total: number) =>
+      `حرف ${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
+    writingClear: 'پاک‌کردن و تلاش دوباره',
+    writingNext: 'حرف بعدی',
+    writingFinish: 'پایان واژه',
+    writingSummary: 'نتیجهٔ نوشتن واژه',
+    writingCharOk: 'درست نوشته شد',
+    writingCharMiss: 'با تلاش/خطا',
+    writingDoneTitle: 'مرور واژگان امروز تمام شد',
+    writingDoneBody: 'زمان‌بندی هر جنبه به‌روز شد — ضعف‌ها با فاصله برمی‌گردند.',
+    doneSkippedNote: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} کارت بی‌پاسخ رد شد و در مرورِ امروز می‌ماند.`,
+    backHome: 'بازگشت به خانه',
+    backToReview: 'بازگشت به مرور',
+    loadFailed: 'خواندن صف مرور واژگان ناموفق بود — بعداً تلاش کنید.',
+    submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
+    unknownWord: 'این واژه در محتوای فعلی پیدا نشد.',
+    unknownWordNote: 'رتبه‌ای ثبت نمی‌شود — کارتِ بی‌محتوا از زمان‌بندی خارج نمی‌شود و فقط می‌توانی ردش کنی.',
+    audioMissing: 'فایل مستقل این واژه موجود نیست.',
+    revealHint: 'اول از حافظه بگو، بعد نشان بده',
+    romajiSection: 'روماجی',
+    pronunciationSection: 'راهنمای تلفظ',
+    readingSection: 'خوانش',
+    examplesSection: 'مثال‌های آموزش‌داده‌شده',
+    noteSection: 'نکتهٔ کاربردی',
+    kanjiSection: 'کانجی‌های واژه',
+    kanjiTaught: 'یاد گرفته‌ای',
+    kanjiUntaught: 'هنوز درس نداده‌ای',
+    clozeTranslation: 'ترجمهٔ جمله',
+    writingDataMissing: 'دادهٔ نوشتار این نویسه هنوز ساخته نشده — این حرف قابل تمرین نیست.',
+  },
   /* KANA-SRS (2026-12-05) — the per-dimension kana review runner (/review/kana). */
   kanaReview: {
     title: 'مرور کانا',
@@ -176,6 +289,11 @@ export const fa = {
     recordUnsupported: 'ضبط صدا در این مرورگر در دسترس نیست — بدون ضبط هم می‌توانی رتبه بدهی.',
     pronunciationSection: 'راهنمای تلفظ',
     counterpartSection: 'نویسهٔ معادل',
+    /* V10 §A: preview-mode strings — the card reads «پیش‌نمایش» not a session
+     * counter, and the done panel says preview ended (nothing was recorded). */
+    previewMode: 'پیش‌نمایش — بدون ثبت مرور',
+    previewDoneTitle: 'پیش‌نمایش تمام شد',
+    previewDoneBody: 'هیچ مروری ثبت نشد؛ زمان‌بندی و تاریخچه‌ات دست‌نخورده ماند.',
     doneTitle: 'مرور کانای امروز تمام شد',
     doneBody: 'زمان‌بندی هر جنبه به‌روز شد — ضعف‌ها با فاصله برمی‌گردند.',
     /* V8: what remains un-answered (skipped) from today's pinned session —
@@ -718,6 +836,38 @@ export const fa = {
     previewNotIntroduced: 'این جنبه هنوز وارد چرخهٔ مرورت نشده است؛ قالبش همین‌جا قابل مشاهده است.',
     historyTitle: 'تاریخچهٔ مرور',
     historyEmpty: 'هنوز مروری برای این نویسه ثبت نشده است.',
+    /* ROOT-FIX §۳ج — the tabs + the vocab repository keys */
+    tabsAria: 'دسته‌های مخزن',
+    tabKana: 'کانا',
+    tabVocab: 'واژگان',
+    tabKanji: 'کانجی',
+    tabGrammar: 'گرامر',
+    tabPhrases: 'عبارت‌ها',
+    searchAria: 'جست‌وجو در مخزن',
+    stateFilterAria: 'فیلتر وضعیت',
+    stateAll: 'همهٔ وضعیت‌ها',
+    stateNew: 'تازه',
+    stateLearning: 'در حال یادگیری',
+    stateReview: 'تثبیت‌شده',
+    stateRelearning: 'بازآموزی',
+    facetFilterAria: 'فیلتر جنبه',
+    facetAll: 'همهٔ جنبه‌ها',
+    chapterFilterAria: 'فیلتر فصل',
+    chapterAll: 'همهٔ فصل‌ها',
+    dueToday: 'سرِ قرارِ امروز',
+    vocabCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} واژه`,
+    vocabEmpty: 'هنوز واژه‌ای در مخزن نداری — با تکمیل بخش واژگان درس‌ها، خودکار اضافه می‌شوند.',
+    facetCount: (done: number, total: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(done)} از ${new Intl.NumberFormat('fa-IR').format(total)} جنبه فعال`,
+    nextFocus: (label: string) => `تمرکز بعدی: ${label}`,
+    nextDue: (when: string) => `موعد بعدی: ${when}`,
+    dueBadge: 'سرِ قرار',
+    weakBadge: 'ضعیف',
+    closeAria: 'بستن جزئیات',
+    facetNotIntroduced: 'هنوز وارد چرخه نشده',
+    previewFront: 'روی کارت',
+    previewAudio: 'صدا پخش می‌شود',
+    searchPlaceholderVocab: 'جست‌وجو: واژه یا فصل…',
   },
 
   /*

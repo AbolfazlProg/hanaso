@@ -13,10 +13,10 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Ear, Eye, Mic, PenLine, Search, Volume2, X } from 'lucide-react';
+import { Ear, Eye, Mic, PenLine, Search, X } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
-import { JaBlock } from '@/components/patterns/ja-block';
+import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import type { KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import type { KanaSrsDimension } from '@/modules/kana-srs/scheduler';
 
@@ -68,6 +68,25 @@ const FACET_ICON: Record<string, typeof Eye> = {
   listening: Ear,
   writing: PenLine,
   speaking: Mic,
+};
+
+/* V10 §B: the learning sequence the scheduler introduces facets in —
+ * shown as «۱»..«۴» in the drawer so the learner sees the ORDER, not just
+ * a bag of states (owner: «ترتیب حالت‌های یادگیریم چیه و بعدی قراره چی یاد
+ * بگیرم بر اساس تشخیص سیستم»). */
+const FACET_ORDER: string[] = ['recognition', 'listening', 'writing', 'speaking'];
+const FACET_ORDER_LABEL: Record<string, string> = {
+  recognition: '۱',
+  listening: '۲',
+  writing: '۳',
+  speaking: '۴',
+};
+/** why the scheduler currently focuses a facet (mirrors scheduler priority). */
+const FOCUS_REASON: Record<string, string> = {
+  recognition: 'سیستم تشخیص را اول می‌آورد؛ تا دیده نشود، سراغ بقیه نمی‌رود.',
+  listening: 'شنیداری ضعیف‌تر دیده شده — تمرکز همان‌جا می‌ماند تا تثبیت شود.',
+  writing: 'نوشتن هنوز نیازمند تمرین است — تکرارِ هدایت‌شده ادامه دارد.',
+  speaking: 'تلفظ در بازبینی است؛ خودارزیابیِ ضبطشده ملاک است.',
 };
 
 const FACET_LABEL: Record<string, string> = {
@@ -331,29 +350,49 @@ export function KanaLibraryList({
             {/* facet states — readable status, never a mastery % */}
             <section className="flex flex-col gap-1.5">
               <p className="text-caption font-bold text-indigo-deep">{fa.library.facetStates}</p>
-              {selected.facets.map((f) => (
-                <p key={f.dimension} className="flex flex-wrap items-center gap-x-2 text-small text-ink">
-                  <span className="font-bold">{FACET_LABEL[f.dimension]}:</span>
-                  {f.introduced ? (
-                    <>
-                      <span>{f.stateLabel}</span>
-                      <span dir="rtl" className="text-caption text-ink-faint">
-                        سررسید: {faDateTime(f.dueAt!)}
-                      </span>
-                      {f.isFocus ? (
-                        <span className="rounded-full bg-shu px-2 py-0.5 text-caption font-bold text-paper">
-                          تمرکز بعدی
+              {selected.facets
+                .slice()
+                .sort((a, b) => FACET_ORDER.indexOf(a.dimension) - FACET_ORDER.indexOf(b.dimension))
+                .map((f) => (
+                  <p key={f.dimension} className="flex flex-wrap items-center gap-x-2 text-small text-ink">
+                    <span
+                      aria-hidden
+                      data-facet-order={FACET_ORDER_LABEL[f.dimension]}
+                      className="grid size-5 place-items-center rounded-full bg-indigo-wash text-micro font-black text-indigo-deep"
+                    >
+                      {FACET_ORDER_LABEL[f.dimension]}
+                    </span>
+                    <span className="font-bold">{FACET_LABEL[f.dimension]}:</span>
+                    {f.introduced ? (
+                      <>
+                        <span>{f.stateLabel}</span>
+                        <span dir="rtl" className="text-caption text-ink-faint">
+                          سررسید: {faDateTime(f.dueAt!)}
                         </span>
-                      ) : null}
-                      <span dir="rtl" className="text-caption text-ink-faint">
-                        {faNum(f.reps ?? 0)} تکرار · {faNum(f.lapses ?? 0)} فراموشی
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-ink-faint">هنوز وارد مرور نشده</span>
-                  )}
+                        {f.isFocus ? (
+                          <span className="rounded-full bg-shu px-2 py-0.5 text-caption font-bold text-paper">
+                            تمرکز بعدی
+                          </span>
+                        ) : null}
+                        <span dir="rtl" className="text-caption text-ink-faint">
+                          {faNum(f.reps ?? 0)} تکرار · {faNum(f.lapses ?? 0)} فراموشی
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-ink-faint">هنوز وارد مرور نشده</span>
+                    )}
+                  </p>
+                ))}
+              {selected.nextFocus ? (
+                <p
+                  className="rounded-lg border border-indigo/30 bg-indigo-wash/60 px-3 py-2 text-caption leading-relaxed text-indigo-deep"
+                  data-focus-reason
+                >
+                  <span className="font-bold">چرا این تمرکز؟ </span>
+                  {FOCUS_REASON[selected.nextFocus] ??
+                    'بر اساس سابقهٔ همین جنسه — ضعف‌ها اول می‌آیند، بعد نمرورها، بعد سررسیدشده‌ها.'}
                 </p>
-              ))}
+              ) : null}
             </section>
 
             {/* template previews — Front/Back per facet, read-only */}
@@ -377,7 +416,15 @@ export function KanaLibraryList({
                 ))}
               </div>
               {previewFacet && previews[`${selected.kanaId}\u0000${previewFacet}`] !== undefined ? (
-                <KanaTemplatePreview card={previews[`${selected.kanaId}\u0000${previewFacet}`]!} />
+                <div data-live-preview className="rounded-2xl bg-surface-warm/60 p-2 sm:p-3">
+                  <KanaReviewRunner
+                    key={`${selected.kanaId}-${previewFacet}`}
+                    cards={[previews[`${selected.kanaId}\u0000${previewFacet}`]!]}
+                    dueCount={1}
+                    loadFailed={false}
+                    preview
+                  />
+                </div>
               ) : previewFacet ? (
                 <p className="rounded-lg border border-ink-faint/20 bg-card px-3 py-2 text-small text-ink-faint">
                   {fa.library.previewNotIntroduced}
@@ -424,54 +471,3 @@ export function KanaLibraryList({
  * language, but with ZERO writes: no rating buttons, no reveal heartbeat, no
  * session pointer. The FRONT asks; the BACK answers; both visible at once.
  */
-function KanaTemplatePreview({ card }: { card: KanaSrsReviewCard }) {
-  return (
-    <div className="flex flex-col gap-2 sm:flex-row" data-kana-preview-pair>
-      {/* FRONT */}
-      <div className="flex-1 rounded-xl border-2 border-indigo bg-card p-3 shadow-sm">
-        <p className="text-caption font-bold text-indigo-deep">
-          رو {card.dimension === 'listening' ? fa.kanaReview.listenPrompt : card.taskFa}
-        </p>
-        {card.dimension === 'listening' ? (
-          <p className="mt-2 flex items-center gap-1.5 text-small text-ink-soft">
-            <Volume2 aria-hidden className="size-4 shrink-0" />
-            {fa.kanaReview.listenPrompt}
-          </p>
-        ) : (
-          <div className="mt-2 flex flex-col items-center gap-1">
-            <JaBlock className="text-[44px] font-black leading-none sm:text-[56px]">{card.glyph}</JaBlock>
-            <span dir="ltr" className="text-small font-bold text-ink-soft">
-              {card.romaji}
-            </span>
-          </div>
-        )}
-      </div>
-      {/* BACK */}
-      <div className="flex-1 rounded-xl border-2 border-success bg-card p-3 shadow-sm">
-        <p className="text-caption font-bold text-success">پشت کارت</p>
-        <div className="mt-1 flex flex-col gap-1 text-small text-ink">
-          <p>
-            <span dir="ltr" lang="ja" className="font-black">
-              {card.glyph}
-            </span>{' '}
-            —{' '}
-            <span dir="ltr" className="font-bold">
-              {card.romaji}
-            </span>
-            {card.pronunciationFa ? ` · ${card.pronunciationFa}` : ''}
-          </p>
-          {card.hostWords.length > 0 ? (
-            <p className="text-caption text-ink-soft">
-              {fa.kanaReview.exampleSection}: {card.hostWords.map((w) => w.word).join(' · ')}
-            </p>
-          ) : null}
-          {card.strokes != null ? (
-            <p className="text-caption text-ink-soft">
-              {fa.kanaReview.strokesSection(card.strokes)} · {fa.kanaReview.dimensionsSection}
-            </p>
-          ) : null}
-        </div>
-      </div>
-    </div>
-  );
-}
