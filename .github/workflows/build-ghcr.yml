@@ -1,0 +1,116 @@
+name: Build Image → GHCR
+
+# HANASO-OWNER (vocab-review deploy track): builds the FULL production image
+# (infra/docker/Dockerfile, identical to the ci.yml `docker` job) on a
+# GitHub-hosted runner and pushes it to GHCR with an IMMUTABLE full-SHA tag.
+# Rationale: the 19GB VPS cannot fit local builds (overlayfs extract blows the
+# disk); the release path is now CI-build + VPS pull.
+#
+# Trigger: manual dispatch with a commit SHA/ref (defaults to the branch tip).
+# Auth: the workflow-scoped GITHUB_TOKEN only — contents:read + packages:write.
+# Cache: GitHub Actions cache (gha) exported per-branch, prune=true so stale
+# entries age out; later builds reuse the pnpm/next layer cache.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Commit SHA to build (empty = branch tip)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: build-ghcr-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: image → GHCR (tag = full SHA)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Resolve the exact commit to build
+        id: sha
+        run: |
+          SHA_INPUT="${{ inputs.sha }}"
+          if [ -n "$SHA_INPUT" ]; then
+            SHA="$SHA_INPUT"
+          else
+            SHA="${{ github.sha }}"
+          fi
+          # full 40-char SHA required for the immutable tag
+          if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::expected a full 40-char commit SHA, got: $SHA"
+            exit 1
+          fi
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:$SHA" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          # the pinned build commit — NOT the dispatch tip
+          ref: ${{ steps.sha.outputs.sha }}
+          fetch-depth: 1
+
+      - name: Set up Docker Buildx (BuildKit + gha cache)
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR (workflow GITHUB_TOKEN)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push the image (immutable SHA tag)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/Dockerfile
+          platforms: linux/amd64   # the VPS arch (x86_64)
+          push: true
+          tags: ${{ steps.sha.outputs.image }}
+          build-args: |
+            NEXT_PUBLIC_BUILD_SHA=${{ steps.sha.outputs.sha }}
+            NEXT_PUBLIC_APP_VERSION=1.1.0-hanaso33-r11
+            NEXT_PUBLIC_ENV=production
+          cache-from: |
+            type=gha,scope=hanaso-web
+          cache-to: |
+            type=gha,scope=hanaso-web,mode=max,prune=true
+
+      - name: Record the image digest and compressed size
+        run: |
+          IMAGE="${{ steps.sha.outputs.image }}"
+          DIGEST=$(docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifest.Digest}}' | tr -d '"')
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          echo "DIGEST=$DIGEST" >> "$GITHUB_ENV"
+          docker buildx imagetools inspect "$IMAGE" --format 'manifests={{json .Manifests}}' | head -c 400 || true
+
+      - name: Smoke — pull the pushed image from GHCR and boot-check it
+        run: |
+          # Pull back the exact tag from the registry (proves the pull path the
+          # VPS will use), then verify the health binary contract: the pg
+          # toolchain gates ran at build time; here we only check the image
+          # starts and answers /api/health without a DATABASE_URL.
+          IMAGE="${{ steps.sha.outputs.image }}"
+          docker pull "$IMAGE"
+          docker image inspect "$IMAGE" --format 'size={{.Size}} arch={{.Architecture}}'
+          SMOKE_SECRET="$(openssl rand -hex 32)"
+          docker run -d --name ghcr-smoke -e PORT=3100 -e HANASO_SESSION_SECRET="$SMOKE_SECRET" -p 127.0.0.1:3102:3100 "$IMAGE"
+          trap 'docker rm -f ghcr-smoke >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3102/api/health 2>/dev/null | grep -q '"ok":true'; then
+              echo "GHCR image smoke: HEALTH OK"
+              curl -fsS http://127.0.0.1:3102/api/health
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::pushed image never became healthy on :3102"
+          docker logs --tail 50 ghcr-smoke || true
+          exit 1
