@@ -17,7 +17,7 @@ import { CHAPTER_FIRST_MEETING, type Chapter, type VocabItem } from '@/modules/c
 import { wordAudioEntry } from '@/modules/audio/word-audio';
 import { engineFor, type FsrsProfile } from '../kana-srs/engine';
 import type { Card } from 'ts-fsrs';
-import { applyVocabSrsReview, type VocabSrsFacet } from './scheduler';
+import type { VocabSrsFacet } from './scheduler';
 
 /** The word chapter of the pilot (mission §6: first-meeting-01 ONLY). */
 const PILOT_CHAPTERS: Chapter[] = [CHAPTER_FIRST_MEETING];
