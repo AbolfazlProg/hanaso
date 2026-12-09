@@ -1,5 +1,12 @@
 # CHECKPOINT_LOG — مأموریت «REVIEW ROOT-FIX» (Issue #247)
 
+## CP-R2 — 2026-12-10 — پیاده‌سازی کامل §۲..§۷ + کیفیت کامل (برنچ review-root-fix)
+
+- کامیت‌ها: bccbe0a (§۲الف اسکلتون) / bccbe0a (§۲ب/ج/۳/۴ faces) / ff9ee8a (§۵ slim) / fc765dd (§۶ legacy روی Card Engine مشترک) / d502f1a (§۷ ریشه‌ی ۲۴) / 3c71119 (دروازه‌های کیفیت).
+- شواهد تست: 1529/1529 واحد · tsc=0 · eslint=0 · prettier clean · stylelint=0 · تست طلایی «۲۴→۸» در tests/unit/review-counters-rootfix.test.ts.
+- ریز تغییرات فایل: writing-canvas.tsx (اسکلتون fit-aware) · vocab-review-runner.tsx (پد نوشتار: معنی+صدا+خوانش قانون‌دار+راهنما؛ دکمه‌های گفتاری یکنواخت؛ cloze کامل) · kana-review-runner.tsx (گفتاری یکنواخت + حذف کروم) · session-frame.tsx (شمارنده‌ی ریز فقط) · rating-buttons.tsx (grid-cols-4 فشرده) · review-runner.tsx (بازسازی کامل روی موتور مشترک) · card-engine.tsx (surface legacy) · item-registry.ts (previewIntervals + صوت DD-119 + resolveReviewCardWithContext) · review-store.ts (listDueWithSchedule + فیلتر retired) · vocab-srs/store.ts (migrateLegacyWordCards هر دو پیاده‌سازی) · backfill.ts (اجرای مهاجرت) · station/route.ts (بدون enroll w/s) · page.tsx (Home هم backfill) · صفحات سه‌گانه فشرده.
+- گام بعد: PR → CI → GHCR → Backup → Deploy → بازتست §۸ روی Production.
+
 ## CP-R1 — 2026-12-10 — ریشه‌یابی کامل (R1) — بدون تغییر کد
 
 - سند: docs/missions/REVIEW-ROOTFIX-ROOT-CAUSES.md — همه‌ی موارد با فایل:خط.
