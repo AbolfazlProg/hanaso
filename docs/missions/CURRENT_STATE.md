@@ -1,4 +1,27 @@
-# CURRENT_STATE — REVIEW ROOT-FIX MISSION (2026-12-10) — R2 implemented, awaiting CI/PR
+# CURRENT_STATE — REVIEW ROOT-FIX RELEASE (2026-12-10) — R3: LIVE on production
+
+## Production: 46c60ff5 (+ 150cbc89 equal-width follow-up deploying) — Issue #247
+
+مأموریت مالک 2026-12-10 «مأموریت اول: ROOT-FIX تجربه‌ی Review در HANASO»:
+
+- **انتشار اصلی**: PR #248 squash @ `46c60ff5d59079f9521c05209d004620139e2e13` (CI pull_request 48355913415 سبز) → image GHCR با dispatch (run 48357482167) → backup `hanaso-pre-46c60ff5…-1796836297.dump` (TOC 305/52 TABLE DATA، sha256 2d8ffc35…) → pull با تطبیق digest رجیستری (ce4dc1f5… = manifest API GHCR) → migrate no-op → swap → **health gate اول-try: commit=46c60ff5**.
+- **فالوآپ**: PR #249 (w-30 عرض دقیق دکمه‌های گفتاری — اندازه‌گیری تولید 125 vs 130px را صادر کرد) squash @ `150cbc89` → backup 8d6b0863… → digest 077a34f2… → در حال deploy مرحله‌ای (پول GHCR کند بود).
+- **بازتست واقعی مرورگر (§۸) — حساب آزمایشی rootfix_chk_ez8wu (ایستگاه‌های 1-2 = دقیقاً سناریوی مالک)**:
+  - **شمارنده‌ها**: یک ایستگاه ۸-واژه‌ای → kana 0 · vocab 8 · legacy 0 → **۸ همه‌جا** (Home «۸ نوبت مرور»، Hub، Review All). عدد ۲۴ در DB هم ریشه‌ای بسته شد: ردیف w/s = صفر (پیش از فیکس ۱۶+۱۶ می‌شد).
+  - **Session**: شمارنده «کارت N از ۸»؛ بدون taskFa/لیبل Facet؛ flip واقعی؛ **۴ دکمه در یک ردیف** (grid-cols-4؛ عرض‌ها 154px برابر؛ ارتفاع 58.19 برابر)؛ فواصل واقعی FSRS زیر ۴ دکمه؛ submit واقعی Good → کارت جلو رفت.
+  - **Review All**: همان کارت واژگان (data-vocab-card) + همان ردیف دکمه‌ها — بدون کارت زشت legacy.
+  - **نوشتار (هدف کانایی)**: معنی فارسی پرامپت + دکمه‌ی اختیاری صدا؛ هیچ خوانش (خودِ پاسخ بود!)؛ دکمه‌ی راهنمای ضربه؛ اسلات‌ها؛ جواب کانا هرگز روی Front.
+  - **Cloze**: ترجمه‌ی کامل بدون ماسک.
+  - **موبایل 390px**: بدون overflow افقی؛ ۴ دکمه در یک ردیف (85px هرکدام)؛ فقط یک اسکرولر درونی کارت.
+  - **§۲د (سناریوی کامل زنده)**: خروج → ورود واقعی (فرم لاگین) → واژه‌ی イランじん: هدف نوشتار **خودکار イラン人 شد** (۴ واحد با کانجی 人)؛ خوانش آموخته پیش‌فرض مخفی + لمس → イランじん؛ 中国人 (中 آموزش‌دیده نیست) → کل کانایی ちゅうごくじان ماند. ۱۱/۱۱ چک.
+  - **مهاجرت زنده**: دو ردیف w/s ساختگی (حالت پیش از فیکس) در DB درج شد → بازدید Home → **هر دو retired (w-migrated/s-migrated) + schedule واژه‌ی kankokujin به vocab-srs حمل شد** («۹ واژه از ۱۱» در Hub) — شمارنده‌ها صادق ماندند.
+- شواهد: download/review-rootfix/ (۲۳ اسکرین‌شات + report.json)؛ اسکریپت‌ها: scripts/rootfix-walk.ts (سندباکس)+ rootfix-verify.py + rootfix-flip.py.
+- Rollback آماده: image 46c60ff5 روی VPS موجود + الگوی sed .env → up -d (DB در rollback دست نمی‌خورد؛ بدون migration جدید).
+
+---
+
+# CURRENT_STATE — REVIEW ROOT-FIX MISSION (archived R2)
+
 
 ## Branch: review-root-fix (from main @ 194942d) — Issue: #247
 
