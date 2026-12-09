@@ -1,3 +1,18 @@
+# CURRENT_STATE — REVIEW ROOT-FIX MISSION (started 2026-12-10) — CP-R0
+
+## Branch: review-root-fix (from main @ 194942d) — Issue: #247
+
+مأموریت مالک 2026-12-10 «مأموریت اول: ROOT-FIX تجربه‌ی Review در HANASO» — اصلاح مشکلات واقعی تجربه‌ی مرور: ریشه‌یابی باگ ظاهرشدن/محوشدن بوم، ضد-نشت پاسخ در کارت نوشتار، نوشتن مرحله‌ای با همان موتور Auto-correction آموزش، انتخاب خودکار کانا→کانجی، Speaking هم‌اندازه، Cloze با ترجمه‌ی فارسی کامل، طراحی مجدد صفحه‌ی مرور (حذف شلوغی، چهار دکمه در یک ردیف)، یکپارچه‌سازی کامل Review All روی Card Engine مشترک، و ریشه‌یابی عدد ۲۴ شمارنده‌ها.
+
+- وضعیت شروع: main @ `194942d310e1d83983cb27d2d3b479f172a9bf40` (PR #244 docs)؛ Production `https://hanaso.ir` سالم روی `e801bb4eb425803e7e8aaf9b4c86bc856480d467` (WRITING-UX release، health/ready هر دو OK، DB 18.6). مبنای تست فقط hanaso.ir (learn.kotodama.ir منسوخ/ممنوع).
+- PR باز مانده از مأموریت‌های دیگر: #246 (content-studio Export، در انتظار مالک) — این مأموریت با آن تداخل ندارد.
+- Issue #247 ثبت شد (چک‌لیست کامل §۱..§۸).
+- برنچ review-root-fix از main ساخته شد؛ این کامیت = Checkpoint پیش از هر تغییر کد.
+- برنامه فازها: R1 ریشه‌یابی (کد + تولید) → R2 پیاده‌سازی مرحله‌به‌مرحله با commit+push → R3 تست کامل + CI → R4 PR/انتشار/بازتست تولید.
+- یادداشت: مأموریت WRITING-UX (#240→#241→#243) بخش عمده‌ی §۲ را پیاده کرده بود؛ این مأموریت ادعاها را با شواهد تولید دوباره راستی‌آزمایی می‌کند و باگ‌های باقی‌مانده/بازگشته را از ریشه اصلاح می‌کند.
+
+---
+
 # CURRENT_STATE — WRITING-UX RELEASE (2026-12-09) — LIVE on production
 
 ## Production: e801bb4e (image ghcr.io/abolfazlprog/hanaso:e801bb4eb425803e7e8aaf9b4c86bc856480d467 — registry digest sha256:d0c187bea9abe7957a8279f0f4a2b1d1288882b0acc8834dfec2dbf1ef9717c2)

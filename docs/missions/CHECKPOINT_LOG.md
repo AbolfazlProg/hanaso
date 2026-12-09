@@ -1,3 +1,14 @@
+# CHECKPOINT_LOG — مأموریت «REVIEW ROOT-FIX» (Issue #247)
+
+## CP-R0 — 2026-12-10 — شروع مأموریت (برنچ review-root-fix، پیش از هر تغییر کد)
+
+- وضعیت واقعی: main @ 194942d؛ Production https://hanaso.ir سالم روی e801bb4e (health: commit/uptime واقعی؛ /api/ready DB OK). مبنای تست = فقط hanaso.ir.
+- Issue #247 ثبت شد با چک‌لیست کامل مأموریت (§۱ مدیریت، §۲ الف-د نوشتار، §۳ Speaking، §۴ Cloze، §۵ UI مرور، §۶ Review All یکپارچه، §۷ شمارنده‌ها/عدد ۲۴، §۸ تست و تحویل).
+- برنچ review-root-fix از main @ 194942d ساخته شد. تغییر کد در CP-R0: صفر (فقط اسناد مأموریت).
+- برنامه: R1 ریشه‌یابی با خواندن واقعی کد (writing-canvas، vocab-review-runner، card-engine، all-queue، stats) + راستی‌آزمایی روی تولید → R2 پیاده‌سازی مرحله‌به‌مرحله → R3 تست/CI → R4 انتشار/بازتست.
+
+---
+
 # CHECKPOINT_LOG — مأموریت «REVIEW-STABILITY» (تثبیت تجربهٔ Review)
 
 ## CP-W5 — 2026-12-09 — انتشار روی Production + بازتست واقعی (PR #243، e801bb4e)
