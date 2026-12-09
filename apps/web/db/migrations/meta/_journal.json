@@ -99,6 +99,13 @@
       "when": 1799700000000,
       "tag": "0013_vocab_speaking_pref",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1799800000000,
+      "tag": "0014_vocab_kanji_display_pref",
+      "breakpoints": true
     }
   ]
 }

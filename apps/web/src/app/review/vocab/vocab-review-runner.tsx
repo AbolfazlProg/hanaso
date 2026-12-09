@@ -40,11 +40,13 @@ import { ArrowLeft, Eraser, Mic, MicOff, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { FuriganaText, type FuriganaToken } from '@/components/patterns/furigana-text';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { loadWritingCharData } from '@/modules/writing';
 import { WritingCanvas } from '@/components/writing/writing-canvas';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
 import { RatingButtons } from '@/components/review-card/rating-buttons';
+import { kanaPersianPronunciation } from '@/modules/vocab-srs/pronunciation';
 import {
   DoneScreen,
   EmptyQueue,
@@ -57,7 +59,7 @@ import {
 } from '@/components/review-card/session-frame';
 import { useRecorder } from '@/components/review-card/use-recorder';
 import { VOCAB_SRS_FACET_LABELS_FA } from '@/modules/vocab-srs/scheduler';
-import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
+import type { VocabSrsReviewCard, VocabWritingUnit } from '@/modules/vocab-srs/resolve';
 
 /* ------------------------------------------- the audio hook (kana pattern) */
 
@@ -79,6 +81,33 @@ function useWordAudio() {
   return play;
 }
 
+/* ------------------------------- the WRITING-UX font ladder (mission §4) ---
+ * One Japanese word, ANY length, inside the FIXED card box: the size adapts
+ * to the word's length (code points), never the other way round. Exported
+ * for the regression tests. */
+export function jaTermSizeClass(term: string): string {
+  const len = [...term].length;
+  if (len <= 2) return 'text-[44px] sm:text-[56px]';
+  if (len <= 4) return 'text-[36px] sm:text-[44px]';
+  if (len <= 6) return 'text-[30px] sm:text-[36px]';
+  return 'text-[24px] sm:text-[28px]';
+}
+
+/** §6 — the cloze line's Persian translation rides the front, but if it
+ *  spells out the word's own meaning, that span blanks with the cloze.
+ *  Pure — exported for the regression tests. */
+export function maskTranslationFa(translationFa: string, meaningFa: string | undefined): string {
+  if (!meaningFa) return translationFa;
+  const candidates = [meaningFa, ...meaningFa.split('/').map((part) => part.trim())]
+    .filter((c) => c.length >= 2)
+    .sort((a, b) => b.length - a.length);
+  let out = translationFa;
+  for (const candidate of candidates) {
+    if (out.includes(candidate)) out = out.split(candidate).join('＿＿＿');
+  }
+  return out;
+}
+
 /* ------------------------------------------- the writing stepper (§2-۵) */
 
 /** One writing unit's local result (kept in state; the summary rides submit). */
@@ -91,30 +120,53 @@ interface UnitResult {
   durationMs: number;
 }
 
-function VocabWritingPad({ units, onDone }: { units: string[]; onDone: (results: UnitResult[]) => void }) {
+function VocabWritingPad({
+  units,
+  readingKana,
+  onDone,
+}: {
+  units: VocabWritingUnit[];
+  readingKana: string;
+  onDone: (results: UnitResult[]) => void;
+}) {
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<UnitResult[]>([]);
   const [unitStart, setUnitStart] = useState(() => Date.now());
   const [charDataMissing, setCharDataMissing] = useState(false);
+  const [feedbackFa, setFeedbackFa] = useState<string | null>(null);
   const [attemptDone, setAttemptDone] = useState(false);
   const [restartSignal, setRestartSignal] = useState(0);
   const unit = units[index]!;
+  const advanceTimer = useRef<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     setCharDataMissing(false);
-    loadWritingCharData(unit)
-      .then(() => setCharDataMissing(false))
-      .catch(() => !cancelled && setCharDataMissing(true));
+    setFeedbackFa(null);
+    loadWritingCharData(unit.char)
+      .then(() => {
+        if (!cancelled) setCharDataMissing(false);
+      })
+      .catch(() => {
+        if (!cancelled) setCharDataMissing(true);
+      });
     return () => {
       cancelled = true;
     };
-  }, [unit]);
+  }, [unit.char]);
+
+  /* unmount sweep — a pending advance beat never fires into a dead card */
+  useEffect(
+    () => () => {
+      if (advanceTimer.current !== null) window.clearTimeout(advanceTimer.current);
+    },
+    [],
+  );
 
   const recordUnit = useCallback(
     (verdict: UnitResult['verdict'], metrics: Omit<UnitResult, 'verdict' | 'character' | 'durationMs'>) => {
       const row: UnitResult = {
-        character: unit,
+        character: unit.char,
         verdict,
         ...metrics,
         durationMs: Date.now() - unitStart,
@@ -122,7 +174,7 @@ function VocabWritingPad({ units, onDone }: { units: string[]; onDone: (results:
       const next = [...results, row];
       setResults(next);
       setAttemptDone(false);
-      setRestartSignal((n) => n + 1);
+      setRestartSignal((n) => n + 1); // the canvas REMOUNTS — every stroke of this unit is gone
       if (index + 1 >= units.length) {
         onDone(next);
       } else {
@@ -130,60 +182,88 @@ function VocabWritingPad({ units, onDone }: { units: string[]; onDone: (results:
         setUnitStart(Date.now());
       }
     },
-    [index, onDone, results, unit, unitStart, units.length],
+    [index, onDone, results, unit.char, unitStart, units.length],
   );
 
-  if (charDataMissing) {
-    return (
-      <div className="rounded-lg border border-ink-faint/30 bg-card p-4 text-center text-small text-ink-soft">
-        {fa.vocabReview.writingDataMissing}
-      </div>
-    );
-  }
+  /** §2ب — the confirm beat: the accepted unit settles (morph + slot fill),
+   *  THEN the canvas wipes for the next character. */
+  const scheduleAdvance = useCallback(
+    (metrics: Omit<UnitResult, 'verdict' | 'character' | 'durationMs'>) => {
+      setAttemptDone(true);
+      if (advanceTimer.current !== null) window.clearTimeout(advanceTimer.current);
+      advanceTimer.current = window.setTimeout(() => {
+        advanceTimer.current = null;
+        recordUnit('pass', metrics);
+      }, 700);
+    },
+    [recordUnit],
+  );
+
+  /* the slots — the written unit lands SMALL in its own box; pending boxes
+   * stay EMPTY: a kanji slot never previews its glyph (mission §2ج) */
+  const slotClass = (i: number) =>
+    `grid size-9 place-items-center rounded-lg border-2 text-h3 font-black ${
+      i < index
+        ? 'border-success/60 bg-indigo-wash/60 text-indigo-deep'
+        : i === index
+          ? 'border-indigo bg-paper text-ink-faint animate-pulse'
+          : 'border-dashed border-ink-faint/40 bg-card text-ink-faint'
+    }`;
 
   return (
-    <div className="flex w-full flex-col items-center gap-1.5" data-no-flip>
+    /* flex-1 min-h-0: the pad OWNS the face's free height and gives it to the
+     * canvas — the whole writing UI stays inside the fixed card face (§2الف) */
+    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5" data-no-flip>
+      {/* THE READING — the spec of what to write, big and readable (§2ج:
+       * the target glyph itself is never shown) */}
+      <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.readingSection}</p>
+      <JaBlock className="text-h2 font-black leading-none text-ink" data-vocab-front="write-reading">
+        {readingKana || '…'}
+      </JaBlock>
       <p className="text-caption font-bold text-indigo-deep">
         {fa.vocabReview.writingProgress(index + 1, units.length)}
       </p>
-      {/* the square shows ONLY the current unit — a big readable target */}
-      <div className="flex items-center gap-3">
-        <div
-          className="flex size-14 items-center justify-center rounded-xl border-2 border-indigo/40 bg-indigo-wash text-h2 font-black text-indigo-deep"
-          aria-hidden
-        >
-          {unit}
-        </div>
-        <div className="flex flex-col gap-0.5 text-caption text-ink-soft">
-          {units.map((u, i) => (
-            <span
-              key={`${u}-${i}`}
-              className={i === index ? 'font-black text-indigo-deep' : i < index ? 'text-success' : 'text-ink-faint'}
-            >
-              {i < index ? fa.vocabReview.unitDone : ''} {u}
-            </span>
-          ))}
-        </div>
+      <div className="flex flex-wrap items-center justify-center gap-1.5" data-vocab-write-slots>
+        {units.map((u, i) => (
+          <span key={`${u.char}-${i}`} className={slotClass(i)} aria-hidden>
+            {i < index ? u.char : ''}
+          </span>
+        ))}
       </div>
-      <WritingCanvas
-        character={unit}
-        mode="guided"
-        key={`${unit}-${restartSignal}`}
-        restartSignal={restartSignal}
-        onAttemptComplete={(state) => {
-          setAttemptDone(true);
-          recordUnit('pass', {
-            strokesTotal: state.completed.length,
-            strokesFirstTry: state.firstTry,
-            totalMistakes: state.totalMisses,
-          });
-        }}
-      />
+      {charDataMissing ? (
+        <div className="w-full rounded-lg border border-ink-faint/30 bg-card p-2 text-center text-caption text-ink-soft">
+          {fa.vocabReview.writingDataMissing}
+        </div>
+      ) : (
+        <div className="flex min-h-0 w-full flex-1 items-center justify-center" data-vocab-write-canvas>
+          <WritingCanvas
+            character={unit.char}
+            mode="free" // §2ج: write FROM MEMORY — no dashed ghost, no outline
+            fit="face" // §2الف: height-driven — the square fits the face
+            key={`${unit.char}-${restartSignal}`}
+            restartSignal={restartSignal}
+            onJudgement={(j) => setFeedbackFa(j.feedbackFa)}
+            onAttemptComplete={(state) => {
+              scheduleAdvance({
+                strokesTotal: state.completed.length,
+                strokesFirstTry: state.firstTry,
+                totalMistakes: state.totalMisses,
+              });
+            }}
+          />
+        </div>
+      )}
+      {feedbackFa ? <p className="text-caption text-ink-soft">{feedbackFa}</p> : null}
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => {
+            if (advanceTimer.current !== null) {
+              window.clearTimeout(advanceTimer.current);
+              advanceTimer.current = null;
+            }
             setAttemptDone(false);
+            setFeedbackFa(null);
             setRestartSignal((n) => n + 1);
           }}
           className="flex items-center gap-1.5 rounded-full border border-ink/30 px-3 py-1 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
@@ -205,6 +285,50 @@ function VocabWritingPad({ units, onDone }: { units: string[]; onDone: (results:
   );
 }
 
+/* ------------------------------------------------ the back's kanji ruby (§3) */
+
+/** The word's display form with the learner's OWN furigana policy:
+ *  - a kanji whose WORD reading the learner has not been taught shows its
+ *    furigana by default (the ruby the learner needs to read it);
+ *  - a taught reading renders clean — the furigana is HIDDEN by default and
+ *    revealed by tapping the row (mission §۳: «با لمس یا کلیک نمایش داده
+ *    شود»). One tap toggles; the state never rides the review. */
+function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
+  const [revealTaught, setRevealTaught] = useState(false);
+  const segments = card.wordForm.segments;
+  const hasHiddenRuby = segments.some((s) => s.kind === 'kanji' && s.furigana === undefined && s.reading);
+  const tokens: FuriganaToken[] = segments.map((s) =>
+    s.kind === 'kanji' && (s.furigana || (revealTaught && s.reading))
+      ? { t: 'ruby', base: s.text, rt: (s.furigana ?? s.reading)! }
+      : { t: 'plain', v: s.text },
+  );
+  const untaught = card.kanjiInfo.filter((k) => !k.taught);
+  return (
+    <div className="w-full rounded-lg border border-ink-faint/20 bg-paper px-2 py-1.5 text-center" data-vocab-ruby>
+      <button
+        type="button"
+        onClick={() => setRevealTaught((v) => !v)}
+        className="mx-auto block"
+        aria-pressed={revealTaught}
+        aria-label={fa.vocabReview.furiganaToggleAria}
+        data-vocab-ruby-toggle
+      >
+        <FuriganaText tokens={tokens} className="text-h3 font-black text-ink" />
+      </button>
+      {untaught.length > 0 ? (
+        <p className="mt-0.5 text-micro text-ink-faint" dir="rtl">
+          {untaught.map((k) => `${k.literal} ${fa.vocabReview.kanjiUntaught}`).join(' · ')}
+        </p>
+      ) : null}
+      {hasHiddenRuby ? (
+        <p className="mt-0.5 text-micro text-ink-faint" dir="rtl">
+          {revealTaught ? '' : fa.vocabReview.furiganaHiddenHint}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------ the runner */
 
 export function VocabReviewRunner({
@@ -214,6 +338,13 @@ export function VocabReviewRunner({
   initialRevealed = false,
   writingEnabled = true,
   speakingEnabled = true,
+  /** WRITING-UX §7 — the learner's kanji-display choice (vocab prefs): ON →
+   *  the recognition/speaking fronts show the personalized display form
+   *  (kanji ONLY where the learner really completed the station — the
+   *  word-form law); OFF → those fronts show the word's safe kana form.
+   *  Either way an untaught kanji can never appear, and the back always
+   *  shows the full truth. */
+  kanjiDisplayEnabled = true,
   preview = false,
   embedded = false,
   onAdvance,
@@ -224,6 +355,7 @@ export function VocabReviewRunner({
   initialRevealed?: boolean;
   writingEnabled?: boolean;
   speakingEnabled?: boolean;
+  kanjiDisplayEnabled?: boolean;
   /** V10 §A — PREVIEW MODE: the exact review experience with every write
    *  inert (the library renders the REAL runner, not a look-alike). */
   preview?: boolean;
@@ -458,7 +590,7 @@ export function VocabReviewRunner({
 
   if (!card) return null;
 
-  const writingUnits = card.writingUnits?.map((u) => u.char) ?? [];
+  const writingUnits = card.writingUnits ?? [];
   const extraBadge = !writingEnabled
     ? fa.vocabReview.writingToggleOff
     : !speakingEnabled
@@ -470,7 +602,13 @@ export function VocabReviewRunner({
     : `کارت ${faNum(index + 1)} از ${faNum(deck.length)}`;
 
   /* The per-facet FRONT — asks ONLY this facet's question (the LEAK rule).
-   * speaking is a production exercise: the word + meaning ARE the prompt. */
+   * speaking is a production exercise: the word + meaning ARE the prompt.
+   * §7: recognition/speaking respect the learner's kanji-display choice —
+   * the kanji form only when BOTH the choice and the station completion
+   * allow it; the kana form otherwise. */
+  const frontTerm =
+    kanjiDisplayEnabled || card.kanaForm === '' ? card.displayTerm || card.term : card.kanaForm || card.term;
+
   const front = (
     <>
       {/* the focus title — the card's single hierarchy crown (§1) */}
@@ -482,8 +620,11 @@ export function VocabReviewRunner({
       <p className="text-small text-ink-soft">{card.taskFa}</p>
 
       {card.facet === 'recognition' ? (
-        <JaBlock className="text-[56px] font-black leading-tight sm:text-[64px]" data-vocab-front="term">
-          {card.displayTerm || card.term}
+        <JaBlock
+          className={`${jaTermSizeClass(frontTerm)} max-w-full font-black leading-tight break-words`}
+          data-vocab-front="term"
+        >
+          {frontTerm}
         </JaBlock>
       ) : null}
 
@@ -521,6 +662,16 @@ export function VocabReviewRunner({
           <JaBlock className="max-w-sm text-lead font-bold leading-loose" data-vocab-front="cloze">
             {card.cloze.blanked}
           </JaBlock>
+          {/* §6 — the sentence's natural Persian translation rides the
+               front; a span that spells out the answer's meaning blanks
+               with the cloze (mission §۶) */}
+          <p
+            className="max-w-sm rounded-lg border border-ink-faint/20 bg-paper px-3 py-2 text-small leading-relaxed text-ink-soft"
+            data-vocab-front="cloze-translation"
+            dir="rtl"
+          >
+            {maskTranslationFa(card.cloze.translationFa, card.meaningFa)}
+          </p>
         </div>
       ) : null}
       {card.facet === 'contextual' && !card.cloze && !card.situational ? (
@@ -528,8 +679,12 @@ export function VocabReviewRunner({
       ) : null}
 
       {card.facet === 'writing' && writingUnits.length > 0 ? (
-        <div className="flex w-full flex-col items-center gap-2">
-          <VocabWritingPad units={writingUnits} onDone={(results) => setWritingResults(results)} />
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2">
+          <VocabWritingPad
+            units={writingUnits}
+            readingKana={card.readingKana || card.kanaForm}
+            onDone={(results) => setWritingResults(results)}
+          />
           {writingResults ? (
             <div className="w-full rounded-lg border border-success/40 bg-indigo-wash/30 p-3 text-caption">
               <p className="font-bold text-success">{fa.vocabReview.writingSummary}</p>
@@ -556,8 +711,11 @@ export function VocabReviewRunner({
 
       {card.facet === 'speaking' ? (
         <div className="flex flex-col items-center gap-3" data-no-flip>
-          <JaBlock className="text-[44px] font-black leading-tight sm:text-[52px]">
-            {card.displayTerm || card.term}
+          <JaBlock
+            className={`${jaTermSizeClass(frontTerm)} max-w-full font-black leading-tight break-words`}
+            data-vocab-front="speaking-term"
+          >
+            {frontTerm}
           </JaBlock>
           <p className="text-body font-bold text-ink">{card.meaningFa}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -627,7 +785,12 @@ export function VocabReviewRunner({
   );
 
   /* The BACK — the kana dossier's structure (§3): identity strip → answer
-   * row → furigana/kanji info → examples → note. Answer FIRST, biggest. */
+   * row → furigana/kanji info → examples → note. Answer FIRST, biggest.
+   * WRITING-UX §5: the agreed sections all render — reading + romaji +
+   * the Persian pronunciation aid, the per-learner kanji ruby (tap-to-show
+   * furigana for taught readings), the taught examples with translation,
+   * the practical note. Data that does not exist (alternative meanings,
+   * collocations) stays honestly absent — never fabricated. */
   const backContent = (
     <>
       {/* identity strip — survives the flip */}
@@ -635,57 +798,65 @@ export function VocabReviewRunner({
         <span className="text-caption font-bold text-indigo-deep">{facetLabel}</span>
       </div>
 
-      {/* 1 — THE ANSWER: term + reading + romaji + replay */}
-      <div className="flex items-center justify-center gap-3">
-        <JaBlock className="text-[40px] font-black leading-none sm:text-[48px]">
-          {card.displayTerm || card.term}
-        </JaBlock>
-        <div className="flex flex-col items-start gap-0.5">
-          <p className="text-lead font-bold text-ink" dir="ltr" lang="ja">
-            {card.readingKana}
-          </p>
-          <p className="text-small text-ink-soft" dir="ltr">
-            {card.romaji}
-          </p>
-          <p className="text-lead font-bold text-indigo-deep">{card.meaningFa}</p>
-        </div>
-        {card.audio ? (
-          <button
-            type="button"
-            onClick={() => void play(card.audio)}
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
-            aria-label={fa.vocabReview.playWord(card.displayTerm || card.term)}
+      {/* 1 — THE ANSWER: term (length-adaptive, §4) + reading + romaji +
+          Persian pronunciation + replay */}
+      <div className="flex w-full flex-col items-center gap-1">
+        <div className="flex max-w-full items-center justify-center gap-3">
+          <JaBlock
+            className={`${jaTermSizeClass(card.displayTerm || card.term)} font-black leading-none break-words`}
+            data-vocab-back="term"
           >
-            <Volume2 aria-hidden className="size-5" />
-          </button>
+            {card.displayTerm || card.term}
+          </JaBlock>
+          {card.audio ? (
+            <button
+              type="button"
+              onClick={() => void play(card.audio)}
+              className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
+              aria-label={fa.vocabReview.playWord(card.displayTerm || card.term)}
+            >
+              <Volume2 aria-hidden className="size-5" />
+            </button>
+          ) : null}
+        </div>
+        <p className="text-lead font-bold text-ink" dir="ltr" lang="ja">
+          {card.readingKana}
+        </p>
+        <p className="text-small text-ink-soft" dir="ltr">
+          {card.romaji}
+        </p>
+        {card.readingKana ? (
+          <p className="text-small text-ink-soft" dir="rtl" data-vocab-back="pronunciation">
+            <span className="font-bold text-indigo-deep">{fa.vocabReview.pronunciationSection}: </span>
+            {kanaPersianPronunciation(card.readingKana)}
+          </p>
         ) : null}
+        <p className="text-lead font-bold text-indigo-deep" dir="rtl">
+          {card.meaningFa}
+        </p>
       </div>
 
-      {/* 2 — kanji display policy (§6): untaught kanji/readings carry their
-          furigana; taught ones render clean — from the learner's own view */}
-      {card.kanjiInfo.some((k) => !k.taught) ? (
-        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2 text-center">
-          <p className="text-caption text-ink-soft" data-vocab-ruby>
-            {card.kanjiInfo
-              .filter((k) => !k.taught)
-              .map((k) => `${k.literal} (${k.furigana ?? ''})`)
-              .join(' · ')}
-          </p>
-        </div>
-      ) : null}
+      {/* 2 — the per-learner kanji ruby (§3/§5): untaught readings show
+          their furigana by default; taught ones hide it and reveal on tap */}
+      {card.wordForm.segments.some((s) => s.kind === 'kanji') ? <KanjiRubyLine card={card} /> : null}
 
       {/* 3 — the contextual answer: the full taught line + its translation */}
       {card.cloze ? (
         <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
           <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.examplesSection}</p>
           <JaBlock className="text-small font-bold leading-loose text-ink">{card.cloze.sentenceJa}</JaBlock>
-          <p className="text-caption text-ink-soft">{card.cloze.translationFa}</p>
+          <p className="text-caption text-ink-soft" dir="rtl">
+            {card.cloze.translationFa}
+          </p>
         </div>
       ) : null}
       {card.situational ? (
         <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
           <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.situationalAnswer}</p>
           <JaBlock className="text-small font-bold leading-loose text-ink">{card.situational.answerJa}</JaBlock>
+          <p className="text-caption text-ink-soft" dir="rtl">
+            {card.situational.situationFa}
+          </p>
         </div>
       ) : null}
 
@@ -696,7 +867,9 @@ export function VocabReviewRunner({
           {card.examples.map((ex, i) => (
             <div key={`${ex.ja}-${i}`} className="flex flex-col gap-0.5 py-0.5">
               <JaBlock className="text-small font-bold text-ink">{ex.ja}</JaBlock>
-              <p className="text-caption text-ink-soft">{ex.fa}</p>
+              <p className="text-caption text-ink-soft" dir="rtl">
+                {ex.fa}
+              </p>
             </div>
           ))}
         </div>
@@ -706,7 +879,9 @@ export function VocabReviewRunner({
       {card.noteFa ? (
         <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
           <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.noteSection}</p>
-          <p className="text-small leading-relaxed text-ink-soft">{card.noteFa}</p>
+          <p className="text-small leading-relaxed text-ink-soft" dir="rtl">
+            {card.noteFa}
+          </p>
         </div>
       ) : null}
     </>

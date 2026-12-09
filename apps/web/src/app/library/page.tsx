@@ -134,20 +134,25 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const vocabItems: VocabLibraryItem[] = [];
   const vocabPreviews: Record<string, VocabSrsReviewCard> = {};
   const vocabChapters = new Set<string>();
+  /* WRITING-UX §7: the kanji-display choice rides the previews (the preview
+   * IS the review card); the store being down keeps the default (ON). */
+  let kanjiDisplayOn = true;
   try {
     const store = getVocabSrsStore();
     const now = new Date();
     const cards = await store.listCards(learnerId);
     /* REVIEW-UNIFY: the previews resolve with the learner's OWN FSRS profile
      * + Knowledge Registry view — the preview card IS the review card. */
-    const [profile, learnerKanji, writingOn, speakingOn] = await Promise.all([
+    const [profile, learnerKanji, writingOn, speakingOn, kanjiDisplayResolved] = await Promise.all([
       getFsrsProfileStore()
         .get(learnerId)
         .catch(() => null),
       loadVocabLearnerKanji(learnerId),
       store.writingEnabled(learnerId),
       store.speakingEnabled(learnerId),
+      store.kanjiDisplayEnabled(learnerId).catch(() => true),
     ]);
+    kanjiDisplayOn = kanjiDisplayResolved;
     for (const card of cards) {
       for (const facet of VOCAB_SRS_FACETS) {
         const schedule = card.facets[facet];
@@ -284,6 +289,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
             initialItems={vocabItems}
             previews={vocabPreviews}
             chapters={[...new Set([...vocabChapters].filter(Boolean))]}
+            kanjiDisplayEnabled={kanjiDisplayOn}
           />
         )}
       </main>

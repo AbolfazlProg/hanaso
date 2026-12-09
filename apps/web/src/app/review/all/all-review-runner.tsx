@@ -42,6 +42,9 @@ export interface AllRunnerEntry {
   kanaCard?: KanaSrsReviewCard;
   vocabCard?: VocabSrsReviewCard;
   legacyCard?: ResolvedReviewCard;
+  /** WRITING-UX §7: the learner's kanji-display choice rides the entry so
+   *  the embedded vocab runner's fronts match /review/vocab exactly. */
+  vocabKanjiDisplay?: boolean;
 }
 
 export function AllReviewRunner({
@@ -167,6 +170,7 @@ export function AllReviewRunner({
           cards={[entry.vocabCard]}
           dueCount={totalDue}
           loadFailed={false}
+          kanjiDisplayEnabled={entry.vocabKanjiDisplay ?? true}
           embedded
           onAdvance={() => void advance()}
         />

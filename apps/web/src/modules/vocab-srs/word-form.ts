@@ -66,6 +66,11 @@ export interface WordFormSegment {
   /** The reading this segment carries — set ONLY for a kanji whose WORD
    *  reading the learner has not been taught yet (the furigana decision). */
   furigana?: string;
+  /** WRITING-UX §3: the kanji segment's OWN reading from the registry
+   *  alignment — ALWAYS set on kanji segments so a surface can offer the
+   *  tap-to-show furigana even when the reading is taught (ruby hidden by
+   *  default there). Kana segments are their own reading — never set. */
+  reading?: string;
 }
 
 export interface ResolvedWordForm {
@@ -179,7 +184,12 @@ export function resolveWordDisplayForm(
         if (taught) {
           kanaOnly = false;
           const readingTaught = (learnerKanji?.get(s.ch)?.readings ?? []).some((r) => !!r && r === s.reading);
-          segments.push({ text: s.ch, kind: 'kanji', ...(readingTaught ? {} : { furigana: s.reading }) });
+          segments.push({
+            text: s.ch,
+            kind: 'kanji',
+            reading: s.reading,
+            ...(readingTaught ? {} : { furigana: s.reading }),
+          });
           form += s.ch;
         } else {
           partial = true;

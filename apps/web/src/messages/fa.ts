@@ -256,6 +256,15 @@ export const fa = {
     kanjiUntaught: 'هنوز درس نداده‌ای',
     clozeTranslation: 'ترجمهٔ جمله',
     writingDataMissing: 'دادهٔ نوشتار این نویسه هنوز ساخته نشده — این حرف قابل تمرین نیست.',
+    /* WRITING-UX (2026-12-09) — the honest write face, the full back, the
+     * kanji-display choice */
+    furiganaToggleAria: 'نمایش یا پنهان‌کردن خوانش کانجی‌های این واژه',
+    furiganaHiddenHint: 'خوانش کانجی را یاد گرفته‌ای — برای دیدنش روی واژه بزن',
+    kanjiDisplayToggle: 'کانجی در کارت‌های تشخیص و گفتاری',
+    kanjiDisplayHint:
+      'خاموشش کنی، همین کارت‌ها شکل کانایی امن واژه را نشان می‌دهند؛ کانجیِ ناآموخته هیچ‌وقت نمایش داده نمی‌شود.',
+    kanjiDisplayToggleOff: 'نمایش کانجی خاموش است',
+    speakingToggleOn: 'جنبهٔ گفتاری فعال است',
     /* REVIEW-UNIFY (2026-12-08) — the contextual rotation + the speaking facet */
     situationalPrompt: 'این موقعیت را بخوان و واژهٔ مناسب را به یاد بیاور.',
     situationalAnswer: 'جملهٔ آموزش‌داده‌شدهٔ همین موقعیت',

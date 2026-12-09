@@ -1,7 +1,7 @@
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
-import { getFsrsProfileStore, getReviewAllSessionStore } from '@/lib/poc/stores';
+import { getFsrsProfileStore, getReviewAllSessionStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { resolveReviewStats } from '@/modules/review/stats';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { resolveKanaSrsCard } from '@/modules/kana-srs/resolve';
@@ -53,11 +53,16 @@ export default async function ReviewAllPage() {
 
     const store = getReviewAllSessionStore();
     const session = await store.ensureSession(learnerId, now);
-    const [profile, learnerKanji] = await Promise.all([
+    /* WRITING-UX §7: the kanji-display choice rides every vocab entry (the
+     * embedded runner's fronts must match /review/vocab). */
+    const [profile, learnerKanji, vocabKanjiDisplay] = await Promise.all([
       getFsrsProfileStore()
         .get(learnerId)
         .catch(() => null),
       loadVocabLearnerKanji(learnerId),
+      getVocabSrsStore()
+        .kanjiDisplayEnabled(learnerId)
+        .catch(() => true),
     ]);
 
     const slice = session.queue.slice(session.position, session.position + 50);
@@ -86,7 +91,7 @@ export default async function ReviewAllPage() {
           },
           { profile, learnerKanji, now },
         );
-        return { kind: 'vocab', refKey, vocabCard: resolved.card };
+        return { kind: 'vocab', refKey, vocabCard: resolved.card, vocabKanjiDisplay };
       }
       const legacyResolved = resolveReviewCard(ref.id, (ref.slot ?? 'w') as Parameters<typeof resolveReviewCard>[1]);
       return { kind: 'legacy', refKey, legacyCard: legacyResolved };
