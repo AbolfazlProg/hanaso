@@ -1,5 +1,14 @@
 # CHECKPOINT_LOG — مأموریت «CONTENT-STUDIO CH02» (بستهٔ محتوای فصل دوم)
 
+## CP-S2..S5 — 2026-12-09 — اکسترکتور + بستهٔ Markdown + اعتبارسنج گردشی + تست کامل (ref #245)
+
+- **S2** (`ee6deb6`): `apps/web/scripts/content-studio/extract-chapter.ts` — import مستقیم `CHAPTER_FIRST_MEETING` + loader دیالوگ + مانیفست‌های صوت (words/hostwords/dialogues) + n5-reference + رجیستری دانش قطعی؛ خروجی `ops/content-studio/ch02/export/chapter-snapshot.json` (+`sourceDigest` sha256). شمارش از کد: ۲۳ ایستگاه / ۹۷ سؤال / ۱۱ واژه / ۵ گرامر / ۸ عبارت / ۲ کانجی / ۱۳ خط.
+- **S3** (`9eb2c7a`): `generate-pack.ts` (مسیر payload مشترک `lib.buildChapterPayload`) → بستهٔ استاندارد در `ops/content-studio/ch02/pack/`: README دستورالعمل مدل + manifest (اتصال منبع: gitCommit/sourceDigest/registryDigest/payloadDigest) + ۲۳ فایل ایستگاه (front-matter محافظت‌شده + بلوک‌های yaml `ex:`/`blk:` با کل فیلدها) + ۸ مرجع مشترک + فایل تجمیعی `HANASO-CHAPTER-02-CONTENT-PACK.md` با نشانه‌های `SECTION`.
+- **S4** (`cad10a7`): `validate-pack.ts` — پارس بسته (dir یا فایل تجمیعی، شکافتن با `SECTION`)، بازسازی payload، دیف فیلدهای محافظت‌شده، schema + قرارداد ۱۷ نوع Renderer (MCQ=3، نردبان بازخورد، اتصال صوت، cloze-blank، chips/order) و **اجرای `runEqa` واقعی** (همه‌ی گیت‌ها + معافیت‌ها + صوت commit‌شده) روی فصل بازسازی‌شده. نتیجه بستهٔ سالم: `IMPORT-READY`، صفر خطا، round-trip keep-محض = byte-identical با payload زنده (apply = صفر تغییر داده).
+- تست ضد دستکاری‌ها (همه در vitest، ۱۸ تست): keep-with-edits / protected-field / stale-source / missing-exercise / type-unsupported / mcq-options / feedback-incomplete / EQA-8 R3 روی chunks بازنویسی‌شده — همگی BLOCKED می‌شوند.
+- **S5**: سوئیت کامل ۱۵۳۹/۱۵۳۹ · tsc=0 · eslint=0 (استثنای اسکوپ‌شده `scripts/**`) · prettier clean · رندر واقعی Production (`hanaso.ir`) با حساب `contentchk1` در موبایل ۳۹۰px و دسکتاپ ۱۲۸۰px: journey فصل ۰۲، anchor، گرامر (خط‌آموزی + جدول LTR درون RTL + سؤال chips) — ۱۱ اسکرین‌شات، بدون نقص bidi/overflow.
+- برنچ `content-studio-ch02` push شد؛ CI جداگانه در CP-S6 (PR بدون merge — انتشار ممنوع تا تأیید مالک).
+
 ## CP-S1 — 2026-12-09 — شروع مأموریت CONTENT-STUDIO (برنچ content-studio-ch02، پیش از هر تغییر کد)
 
 - وضعیت واقعی هنگام شروع: main @ `194942d310e1d83983cb27d2d3b479f172a9bf40`؛ Production = `e801bb4e…` روی `https://hanaso.ir` (health مستقیم OK، uptime واقعی) — دامنهٔ قدیمی منسوخ طبق دستور مالک.
