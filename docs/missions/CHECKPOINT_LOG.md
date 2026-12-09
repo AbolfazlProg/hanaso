@@ -7,7 +7,7 @@
 - **S4** (`cad10a7`): `validate-pack.ts` — پارس بسته (dir یا فایل تجمیعی، شکافتن با `SECTION`)، بازسازی payload، دیف فیلدهای محافظت‌شده، schema + قرارداد ۱۷ نوع Renderer (MCQ=3، نردبان بازخورد، اتصال صوت، cloze-blank، chips/order) و **اجرای `runEqa` واقعی** (همه‌ی گیت‌ها + معافیت‌ها + صوت commit‌شده) روی فصل بازسازی‌شده. نتیجه بستهٔ سالم: `IMPORT-READY`، صفر خطا، round-trip keep-محض = byte-identical با payload زنده (apply = صفر تغییر داده).
 - تست ضد دستکاری‌ها (همه در vitest، ۱۸ تست): keep-with-edits / protected-field / stale-source / missing-exercise / type-unsupported / mcq-options / feedback-incomplete / EQA-8 R3 روی chunks بازنویسی‌شده — همگی BLOCKED می‌شوند.
 - **S5**: سوئیت کامل ۱۵۳۹/۱۵۳۹ · tsc=0 · eslint=0 (استثنای اسکوپ‌شده `scripts/**`) · prettier clean · رندر واقعی Production (`hanaso.ir`) با حساب `contentchk1` در موبایل ۳۹۰px و دسکتاپ ۱۲۸۰px: journey فصل ۰۲، anchor، گرامر (خط‌آموزی + جدول LTR درون RTL + سؤال chips) — ۱۱ اسکرین‌شات، بدون نقص bidi/overflow.
-- برنچ `content-studio-ch02` push شد؛ CI جداگانه در CP-S6 (PR بدون merge — انتشار ممنوع تا تأیید مالک).
+- برنچ `content-studio-ch02` push شد؛ **CI سبز کامل روی برنچ: run 48339572966** (format/lint/typecheck/1540-test battery/integration PG/build/audit/smoke) — PR #246 باز ماند (بدون merge — انتشار ممنوع تا تأیید مالک).
 
 ## CP-S1 — 2026-12-09 — شروع مأموریت CONTENT-STUDIO (برنچ content-studio-ch02، پیش از هر تغییر کد)
 
