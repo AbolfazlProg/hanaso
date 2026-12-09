@@ -477,7 +477,7 @@ export function KanaReviewRunner({
                     <button
                       type="button"
                       onClick={recorder.stop}
-                      className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
+                      className="flex h-12 w-30 items-center justify-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
                       data-kana-speaking="record-stop"
                     >
                       <MicOff aria-hidden className="size-4" />
@@ -487,7 +487,7 @@ export function KanaReviewRunner({
                     <button
                       type="button"
                       onClick={() => void recorder.start()}
-                      className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                      className="flex h-12 w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
                       data-kana-speaking="record-start"
                     >
                       <Mic aria-hidden className="size-4" />
@@ -498,7 +498,7 @@ export function KanaReviewRunner({
                     <button
                       type="button"
                       onClick={() => play(card.audio)}
-                      className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                      className="flex h-12 w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
                       data-kana-speaking="play-word"
                     >
                       <Volume2 aria-hidden className="size-4" />
@@ -512,7 +512,7 @@ export function KanaReviewRunner({
                         const a = new Audio(recorder.url ?? '');
                         void a.play();
                       }}
-                      className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                      className="flex h-12 w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
                       data-kana-speaking="play-recording"
                     >
                       <Play aria-hidden className="size-4" />
