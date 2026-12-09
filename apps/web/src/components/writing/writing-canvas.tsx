@@ -88,6 +88,12 @@ export function canvasTouchClass(
 export interface WritingCanvasProps {
   character: string;
   mode: WritingMode;
+  /** WRITING-UX §2الف — how the square sizes itself:
+   *  - 'width' (default, every lesson surface): width-driven, up to 26rem;
+   *  - 'face': HEIGHT-driven (inside a flex-1 min-h-0 wrapper) so the
+   *    square can NEVER overflow the review card's fixed face — the canvas
+   *    shrinks to the space the face actually has. */
+  fit?: 'width' | 'face';
   /** Fired for every judged stroke (accepted or not) with the live attempt state. */
   onJudgement?: (judgement: StrokeJudgement, state: WritingAttemptState) => void;
   /** Fired once when ALL strokes of the practice attempt are accepted. */
@@ -293,6 +299,7 @@ function ReferenceGlyph({
 export function WritingCanvas({
   character,
   mode,
+  fit = 'width',
   onJudgement,
   onAttemptComplete,
   onIntroDone,
@@ -678,7 +685,13 @@ export function WritingCanvas({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
-      style={{ width: '100%', maxWidth: '26rem', aspectRatio: '1 / 1' }}
+      style={
+        fit === 'face'
+          ? /* height-driven: the square shrinks to the face's real space —
+             * never wider than the face, never taller than the wrapper */
+            { height: '100%', width: 'auto', maxWidth: '100%', aspectRatio: '1 / 1' }
+          : { width: '100%', maxWidth: '26rem', aspectRatio: '1 / 1' }
+      }
       data-replaying={replaying ? 'true' : undefined}
     >
       {/* faint character frame guides (paper feel) */}

@@ -35,6 +35,7 @@ import { previewKanaSrsIntervals } from '@/modules/kana-srs/resolve';
 import type { FsrsProfile } from '../kana-srs/engine';
 import { VOCAB_SRS_FACET_TASK_FA, VOCAB_SRS_CONTEXTUAL_SITUATIONAL_TASK_FA, type VocabSrsFacet } from './scheduler';
 import { resolveWordDisplayForm, wordReadingOf, type ResolvedWordForm } from './word-form';
+import { isKanjiChar } from '@/modules/curriculum/knowledge/reading-model';
 
 /** The word chapter of the pilot (mission §6: first-meeting-01 ONLY). */
 const PILOT_CHAPTERS: Chapter[] = [CHAPTER_FIRST_MEETING];
@@ -91,6 +92,23 @@ export function splitWritingUnits(text: string): string[] {
   return units.filter((u) => u.length > 0);
 }
 
+/** NOT hand-written glyphs — the tilde placeholder and Japanese punctuation
+ *  have no stroke form; they never become writing units (WRITING-UX §2: the
+ *  word splits into its WRITING units, not every code point). */
+const NON_WRITABLE = /[〜〜・。、！？「」『』（）]/;
+
+/** One writing unit of the LEARNER'S legal target form. */
+export interface VocabWritingUnit {
+  /** The exact glyph(s) to write (a kanji, a kana, a yōon digraph…). */
+  char: string;
+  /** 'kanji' = the shape must be produced from the reading (its glyph is
+   *  NEVER displayed on the front); 'kana' = the reading IS the spec. */
+  kind: 'kanji' | 'kana';
+  /** Honest per-unit availability — the client re-verifies with the real
+   *  stroke-data index; the server never fabricates a writable unit. */
+  available: boolean;
+}
+
 /** Per-kanji display policy from the learner's Knowledge Registry view (§6). */
 export interface KanjiDisplayInfo {
   literal: string;
@@ -137,8 +155,16 @@ export interface VocabSrsReviewCard {
   isFocus: boolean;
   dueAt: string;
   taskFa: string;
-  /** Writing facet: the expected units + per-unit availability. */
-  writingUnits?: Array<{ char: string; available: boolean }>;
+  /** Writing facet: the learner's LEGAL target form split into units —
+   *  WRITING-UX §3: the KANJI shape is the target the day its station is
+   *  really completed (the central word-form resolver's run law applies —
+   *  a mixed run falls back to its kana as a whole, never a hybrid); §2ج:
+   *  kanji units carry kind:'kanji' so no surface ever shows their glyph. */
+  writingUnits?: VocabWritingUnit[];
+  /** WRITING-UX §7: the word's SAFE kana display form — the recognition and
+   *  speaking fronts fall back to this when the learner turns kanji display
+   *  off. Never contains an untaught kanji (it is the reading). */
+  kanaForm: string;
   /** Per-kanji display info for ruby decisions (back side + non-leaky). */
   kanjiInfo: KanjiDisplayInfo[];
   /** 1..2 taught example sentences with audio, for the back. */
@@ -281,6 +307,7 @@ export function resolveVocabSrsCardWithContext(
         term: '',
         displayTerm: '',
         wordForm: { form: '', segments: [], partial: false, kanaOnly: true, unresolved: [] },
+        kanaForm: '',
         readingKana: '',
         romaji: '',
         meaningFa: '',
@@ -326,10 +353,13 @@ export function resolveVocabSrsCardWithContext(
     });
   }
 
-  const writingUnits = splitWritingUnits(word.readingKana).map((char) => ({
-    char,
-    available: true, // the CLIENT's loadWritingCharData decides per unit honestly
-  }));
+  const writingUnits = splitWritingUnits(wordForm.form)
+    .filter((char) => !NON_WRITABLE.test(char))
+    .map((char) => ({
+      char,
+      kind: isKanjiChar(char[0]!) ? ('kanji' as const) : ('kana' as const),
+      available: true, // the CLIENT's loadWritingCharData decides per unit honestly
+    }));
 
   // the REAL per-button FSRS intervals (kana resolve's contract — the
   // learner's own engine parameters; the #237 zeros stub is gone)
@@ -352,6 +382,7 @@ export function resolveVocabSrsCardWithContext(
       term: word.term,
       displayTerm: wordForm.form,
       wordForm,
+      kanaForm: word.readingKana || word.term,
       readingKana: word.readingKana,
       romaji: word.romaji,
       meaningFa: word.meaningFa,
