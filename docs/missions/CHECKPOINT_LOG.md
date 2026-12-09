@@ -1,5 +1,11 @@
 # CHECKPOINT_LOG — مأموریت «REVIEW ROOT-FIX» (Issue #247)
 
+## CP-R1 — 2026-12-10 — ریشه‌یابی کامل (R1) — بدون تغییر کد
+
+- سند: docs/missions/REVIEW-ROOTFIX-ROOT-CAUSES.md — همه‌ی موارد با فایل:خط.
+- یافته‌های کلیدی: ۱) اسکلتون بوم عرض-محور است ولی بوم فیت-به-ارتفاع — فلش «بوم بزرگ و محو» بین بارگذاری/remount؛ ۲) Front نوشتار همیشه خوانش را نشان می‌دهد (برای هدف کانایی = خودِ پاسخ) و معنی/صدا ندارد؛ ۳) cloze معنی را ماسک می‌کند (مأموریت: کامل)؛ ۴) RatingButtons موبایل ۲×۲ است نه یک ردیف؛ ۵) legacy ReviewRunner هرگز روی Card Engine مشترک نرفت (کارت‌های زشت در Review All)؛ ۶) **عدد ۲۴ = ۸ vocab-srs + ۱۶ legacy w/s (دومین‌گانی enroll در همان تکمیل ایستگاه)** + ردیف‌های migrated هرگز فیلتر نمی‌شوند؛ ۷) دکمه‌های کارت گفتاری عرض‌های ناهمگن.
+- برنامه اصلاح (مرحله‌ها A..J) در todo ثبت شد؛ هر مرحله commit+push مستقل.
+
 ## CP-R0 — 2026-12-10 — شروع مأموریت (برنچ review-root-fix، پیش از هر تغییر کد)
 
 - وضعیت واقعی: main @ 194942d؛ Production https://hanaso.ir سالم روی e801bb4e (health: commit/uptime واقعی؛ /api/ready DB OK). مبنای تست = فقط hanaso.ir.
