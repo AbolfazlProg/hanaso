@@ -14,11 +14,12 @@
  *    A disabled writing facet is PARKED (not graded, not scheduled, no new
  *    introduction); skip is never a grade.
  */
-import { and, desc, eq, gte, sql } from 'drizzle-orm';
+import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm';
+import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
 import { runInTx, usingDbTransactions } from '@/db/transactions';
-import { vocabSrsCards, vocabSrsRevlogs, vocabSrsSessions, vocabWritingPrefs } from '../../../db/schema';
+import { fsrsCards, vocabSrsCards, vocabSrsRevlogs, vocabSrsSessions, vocabWritingPrefs } from '../../../db/schema';
 import {
   applyVocabSrsReview,
   buildVocabSrsQueue,
@@ -32,6 +33,38 @@ import {
 import type { FsrsProfile } from '../kana-srs/engine';
 
 export type { VocabSrsQueueEntry } from './scheduler';
+
+/* ------------------------------------------------ ROOT-FIX §7: the legacy map */
+
+/** legacy word itemId (w-/s-) → the word's content id — built ONCE per
+ *  process from the SAME descriptor list (listChapterCards) the enrollment
+ *  path builds. Builder and migrator share one contract, exactly like the
+ *  item registry's resolveReviewCard. Async: both modules are server-only
+ *  (fs reads) so the import is dynamic (the kana migration's own pattern). */
+let LEGACY_WORD_ID_MAP: Map<string, string> | null = null;
+
+async function legacyWordIdMap(): Promise<Map<string, string>> {
+  if (LEGACY_WORD_ID_MAP) return LEGACY_WORD_ID_MAP;
+  const map = new Map<string, string>();
+  try {
+    const { listChapters } = await import('@/modules/curriculum/content');
+    const { listChapterCards } = await import('@/modules/fsrs/integration');
+    for (const chapter of listChapters()) {
+      for (const card of listChapterCards(chapter)) {
+        if ((card.kind === 'w' || card.kind === 's') && card.contentRef) map.set(card.itemId, card.contentRef);
+      }
+    }
+  } catch {
+    // content unavailable — an empty map retires nothing (honest no-op).
+  }
+  LEGACY_WORD_ID_MAP = map;
+  return map;
+}
+
+/** Test seam: reset the lazily-built legacy map (content hot-reload). */
+export function resetLegacyWordIdMapForTests(): void {
+  LEGACY_WORD_ID_MAP = null;
+}
 
 /* ------------------------------------------------------------- the contract */
 
@@ -110,6 +143,12 @@ export interface VocabSrsStore {
     station: string | null,
     now: Date,
   ): Promise<{ enrolled: string[]; already: string[] }>;
+  /** ROOT-FIX §7 (Issue #247) — the one-time legacy w/s carry: every legacy
+   *  word row migrates into vocab-srs (progress preserved when the word has
+   *  no vocab card yet) and RETIRES (kind → 'w-migrated'/'s-migrated') so the
+   *  old queue stops double-serving words. Idempotent — retired rows never
+   *  re-migrate. The kana store's migrateLegacyKanaCards, for words. */
+  migrateLegacyWordCards(userId: string, now: Date): Promise<{ migrated: string[]; retiredOnly: string[]; skipped: string[] }>;
   submit(
     userId: string,
     input: VocabSrsSubmitInput,
@@ -308,6 +347,57 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
       enrolled.push(wordId);
     }
     return { enrolled, already };
+  }
+
+  async migrateLegacyWordCards(
+    userId: string,
+    now: Date,
+  ): Promise<{ migrated: string[]; retiredOnly: string[]; skipped: string[] }> {
+    const migrated: string[] = [];
+    const retiredOnly: string[] = [];
+    const skipped: string[] = [];
+    const { getFsrsReviewStore } = await import('@/lib/poc/stores');
+    const { InMemoryFsrsReviewStore } = await import('@/modules/fsrs/review-store');
+    const legacyStore = getFsrsReviewStore();
+    const legacyRows =
+      legacyStore instanceof InMemoryFsrsReviewStore
+        ? (
+            legacyStore as unknown as {
+              cards: Map<string, { kind: string; card: Card; enrollStationSlug: string }>;
+            }
+          ).cards
+        : null;
+    if (!legacyRows) return { migrated, retiredOnly, skipped }; // the Pg twin owns the Pg rows
+    const wordOf = await legacyWordIdMap();
+    for (const [key, row] of legacyRows) {
+      if (!key.startsWith(`${userId}\u0000`)) continue;
+      if (row.kind !== 'w' && row.kind !== 's') continue; // retired rows are '*-migrated'
+      const itemId = key.slice(userId.length + 1);
+      const wordId = wordOf.get(itemId);
+      if (!wordId) {
+        skipped.push(itemId);
+        continue;
+      }
+      const k = this.key(userId, wordId);
+      if (this.cards.has(k)) {
+        retiredOnly.push(wordId); // the vocab card already serves this word
+      } else {
+        // progress preserved, never reset — the kana migration's own law
+        this.cards.set(k, {
+          wordId,
+          enrolledStation: row.enrollStationSlug,
+          facets: { recognition: row.card },
+          introducedAt: { recognition: now.toISOString() },
+          focusFacet: null,
+          focusStreak: 0,
+          enrolledAt: now.toISOString(),
+          updatedAt: now.toISOString(),
+        });
+        migrated.push(wordId);
+      }
+      row.kind = `${row.kind}-migrated`; // retire — history stays, the queue stops serving it
+    }
+    return { migrated, retiredOnly, skipped };
   }
 
   async submit(
@@ -637,6 +727,77 @@ export class PgVocabSrsStore implements VocabSrsStore {
         enrolled: wordIds.filter((id) => insertedSet.has(id)),
         already: wordIds.filter((id) => !insertedSet.has(id)),
       };
+    });
+  }
+
+  async migrateLegacyWordCards(
+    userId: string,
+    now: Date,
+  ): Promise<{ migrated: string[]; retiredOnly: string[]; skipped: string[] }> {
+    /* the cheap probe OUTSIDE the tx (the kana migration's R4 pattern): in
+     * the steady state — no unretired w/s rows left — this is ONE select. */
+    const { db } = getDbClient();
+    const [probe] = await db
+      .select({ itemId: fsrsCards.itemId })
+      .from(fsrsCards)
+      .where(and(eq(fsrsCards.userId, userId), inArray(fsrsCards.kind, ['w', 's'])))
+      .limit(1);
+    if (!probe) return { migrated: [], retiredOnly: [], skipped: [] };
+    return runInTx(async (tx) => {
+      const legacy = await tx.db
+        .select({
+          itemId: fsrsCards.itemId,
+          kind: fsrsCards.kind,
+          enrolledStation: fsrsCards.enrolledStation,
+          card: fsrsCards.card,
+        })
+        .from(fsrsCards)
+        .where(and(eq(fsrsCards.userId, userId), inArray(fsrsCards.kind, ['w', 's'])));
+      const wordOf = await legacyWordIdMap();
+      const migrated: string[] = [];
+      const retiredOnly: string[] = [];
+      const skipped: string[] = [];
+      for (const leg of legacy) {
+        const wordId = wordOf.get(leg.itemId);
+        if (!wordId) {
+          skipped.push(leg.itemId); // no content mapping — leave the row untouched
+          continue;
+        }
+        const [existing] = await tx.db
+          .select({ wordId: vocabSrsCards.wordId })
+          .from(vocabSrsCards)
+          .where(and(eq(vocabSrsCards.userId, userId), eq(vocabSrsCards.wordId, wordId)))
+          .limit(1);
+        if (existing) {
+          retiredOnly.push(wordId); // the vocab card already serves this word
+        } else {
+          // progress preserved, never reset (the legacy recognition schedule
+          // carries AS-IS — the kana migration's own law). A word with BOTH
+          // w and s rows creates its vocab card from the first one it hits;
+          // the second finds `existing` and retires only.
+          await tx.db
+            .insert(vocabSrsCards)
+            .values({
+              userId,
+              wordId,
+              enrolledStation: leg.enrolledStation,
+              facets: { recognition: leg.card },
+              introducedAt: { recognition: now.toISOString() },
+              focusFacet: null,
+              focusStreak: 0,
+              enrolledAt: now,
+              updatedAt: now,
+            })
+            .onConflictDoNothing();
+          migrated.push(wordId);
+        }
+        // retire the legacy row (history + revlogs stay; queue stops serving)
+        await tx.db
+          .update(fsrsCards)
+          .set({ kind: `${leg.kind}-migrated`, updatedAt: now })
+          .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.itemId, leg.itemId)));
+      }
+      return { migrated, retiredOnly, skipped };
     });
   }
 

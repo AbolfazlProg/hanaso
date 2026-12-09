@@ -4,6 +4,7 @@ import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveHome } from '@/modules/home/server';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { resolveReviewStats } from '@/modules/review/stats';
+import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { RecoveryNudge } from '@/components/auth/recovery-nudge';
 import { fa } from '@/messages/fa';
 
@@ -31,6 +32,11 @@ export const dynamic = 'force-dynamic';
 export default async function HomePage() {
   const learnerId = await resolveLearnerId();
   const { view, dateLine } = await resolveHome(learnerId);
+  /* ROOT-FIX §7 (Issue #247): Home runs the SAME controlled backfill + legacy
+   * w/s retirement the review surfaces run (best-effort, idempotent) — the
+   * counters Home shows are the post-carry truth from the ONE source, on the
+   * very first visit, without requiring a hop through /review first. */
+  await backfillReviewEnrollments(learnerId).catch(() => undefined);
   /* ROOT-FIX §۵: Home's review card reads the UNIFIED stats (kana + vocab +
    * legacy) — the same single source the nav badge, hub and sessions use.
    * The old card counted the LEGACY store only, so vocab cards were

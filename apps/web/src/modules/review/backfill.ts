@@ -118,6 +118,36 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
     outcome.kanaAlready = res.already.length;
   }
 
+  /* ROOT-FIX §7 (Issue #247) — the one-time legacy w/s retirement. Completing
+   * a station used to enroll the SAME words into vocab-srs AND the legacy
+   * w/s deck (16 legacy + 8 vocab for one 8-word station = the «۲۴ نوبت»),
+   * and both queues served the word forever. New completions stopped the
+   * double-enrollment (station route); the rows a learner already carries
+   * migrate here: progress carries into vocab-srs when the word has no vocab
+   * card yet, and the legacy row retires (kind → 'w-migrated'/'s-migrated')
+   * so the old queue stops serving and every counter stops double-counting.
+   * Idempotent: retired rows never re-migrate. */
+  try {
+    const legacyOutcome = await getVocabSrsStore().migrateLegacyWordCards(userId, now);
+    if (legacyOutcome.migrated.length > 0 || legacyOutcome.retiredOnly.length > 0) {
+      recordLearningEvent(
+        'fsrs_cards_enrolled',
+        {
+          chapter_id: 'legacy-word-carry',
+          station_id: 'legacy-word-carry',
+          items: legacyOutcome.migrated,
+          engine: 'VOCAB-SRS',
+          enrolled_count: legacyOutcome.migrated.length,
+          source: 'legacy-word-migration',
+          retired: legacyOutcome.retiredOnly.length,
+        },
+        userId,
+      );
+    }
+  } catch {
+    // the migration is best-effort here — a failure never blocks the hub
+  }
+
   if (outcome.vocabEnrolled.length > 0 || outcome.kanaEnrolled.length > 0) {
     // one HONEST event per contributing station (the payload contract is
     // per-station) — only the items THIS run actually enrolled, stamped

@@ -21,7 +21,7 @@
  * Postgres; otherwise the honest in-memory DEV/TEST fallback (identical
  * semantics, production is fail-closed through assertStoreBackend).
  */
-import { and, eq, gte, lte, sql } from 'drizzle-orm';
+import { and, eq, gte, lte, notInArray, sql } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
@@ -86,6 +86,19 @@ export interface FsrsReviewStore {
 
 const GRADE_BY_RATING: Record<FsrsRating, 1 | 2 | 3 | 4> = { again: 1, hard: 2, good: 3, easy: 4 };
 
+/** ROOT-FIX §7 (Issue #247) — a row whose kind was flipped to '*-migrated' is
+ *  RETIRED: its content lives in the per-dimension SRS now (kn → kana-srs,
+ *  w/s → vocab-srs, carried with progress by the migrations). A retired row
+ *  must NEVER count, NEVER serve — not in the queue, not in countDue, not in
+ *  the stats' listCards (the pre-fix code counted retired rows forever, which
+ *  is half of the «۲۴ نوبت» mystery: one completed station double-enrolled
+ *  every word into w + s legacy rows alongside vocab-srs). */
+export const RETIRED_KINDS = ['kn-migrated', 'w-migrated', 's-migrated'] as const;
+
+export function isRetiredKind(kind: string): boolean {
+  return (RETIRED_KINDS as readonly string[]).includes(kind);
+}
+
 /* ------------------------------------------------------------ in-memory (DEV/TEST) */
 
 interface MemCard {
@@ -110,6 +123,7 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
     const items: (FsrsQueueItem & { dueMs: number })[] = [];
     for (const [key, row] of this.cards) {
       if (!key.startsWith(`${userId}\u0000`)) continue;
+      if (isRetiredKind(row.kind)) continue; // ROOT-FIX §7 — retired never serves
       if (row.card.due.getTime() > now.getTime()) continue;
       items.push({
         itemId: key.slice(userId.length + 1),
@@ -139,7 +153,8 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
   async countDue(userId: string, now: Date): Promise<number> {
     let n = 0;
     for (const [key, row] of this.cards) {
-      if (key.startsWith(`${userId}\u0000`) && row.card.due.getTime() <= now.getTime()) n += 1;
+      if (key.startsWith(`${userId}\u0000`) && !isRetiredKind(row.kind) && row.card.due.getTime() <= now.getTime())
+        n += 1;
     }
     return n;
   }
@@ -209,6 +224,7 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
     const out: Array<{ itemId: string; kind: string; due: Date; state: number }> = [];
     for (const [key, row] of this.cards) {
       if (!key.startsWith(`${userId}\u0000`)) continue;
+      if (isRetiredKind(row.kind)) continue; // ROOT-FIX §7 — retired never counts
       out.push({
         itemId: key.slice(userId.length + 1),
         kind: row.kind,
@@ -246,7 +262,7 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
         contextLineId: fsrsCards.contextLineId,
       })
       .from(fsrsCards)
-      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now)))
+      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now), notInArray(fsrsCards.kind, [...RETIRED_KINDS])))
       .orderBy(fsrsCards.due)
       .limit(Math.min(Math.max(limit, 1), 50));
     return rows.map((r) => ({
@@ -270,7 +286,7 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
         card: fsrsCards.card,
       })
       .from(fsrsCards)
-      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now)))
+      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now), notInArray(fsrsCards.kind, [...RETIRED_KINDS])))
       .orderBy(fsrsCards.due)
       .limit(Math.min(Math.max(limit, 1), 50));
     return rows.map((r) => ({
@@ -288,7 +304,7 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
     const [row] = await db
       .select({ n: sql<number>`count(*)::int` })
       .from(fsrsCards)
-      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now)));
+      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now), notInArray(fsrsCards.kind, [...RETIRED_KINDS])));
     return row?.n ?? 0;
   }
 
@@ -415,7 +431,7 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
         state: fsrsCards.cardState,
       })
       .from(fsrsCards)
-      .where(eq(fsrsCards.userId, userId));
+      .where(and(eq(fsrsCards.userId, userId), notInArray(fsrsCards.kind, [...RETIRED_KINDS])));
     return rows.map((r) => ({ itemId: r.itemId, kind: r.kind, due: r.due, state: Number(r.state) }));
   }
 
