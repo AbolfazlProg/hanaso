@@ -98,9 +98,20 @@ describe('§7-2 — migrateLegacyWordCards (the one-time carry + retirement)', (
     );
 
     const before = await resolveReviewStats(USER, NOW);
-    expect(before.vocab.dueTurns).toBe(8);
+    /* ADAPTIVE-SCHEDULER (Issue #251): the coverage entry materializes every
+     * VALID facet per word — the real number is read from the cards, never
+     * hardcoded: the ROOT-FIX invariant under test is the LEGACY
+     * DOUBLE-COUNT (16 phantom rows on top of the real due set), not a
+     * pinned facet count. */
+    const vocabCards = await vocab.listCards(USER);
+    const realVocabDue = vocabCards.reduce(
+      (a, c) => a + Object.values(c.facets).filter((f) => f.due.getTime() <= NOW.getTime()).length,
+      0,
+    );
+    expect(realVocabDue).toBeGreaterThanOrEqual(8 * 4); // at least the reading four per word
+    expect(before.vocab.dueTurns).toBe(realVocabDue);
     expect(before.legacy.dueTurns).toBe(16); // the double-count
-    expect(before.totalDue).toBe(24); // ← the owner's number, reproduced
+    expect(before.totalDue).toBe(realVocabDue + 16); // ← the double-count, reproduced
 
     // the fix runs (backfillReviewEnrollments does exactly this call)
     const outcome = await vocab.migrateLegacyWordCards(USER, NOW);
@@ -110,11 +121,11 @@ describe('§7-2 — migrateLegacyWordCards (the one-time carry + retirement)', (
 
     const after = await resolveReviewStats(USER, NOW);
     expect(after.legacy.dueTurns).toBe(0);
-    expect(after.totalDue).toBe(8); // ← ONE number: the real due turns
+    expect(after.totalDue).toBe(realVocabDue); // ← ONE number: the real due turns
 
     // the Review All queue agrees with the stats
     const queue = await buildReviewAllQueue(USER, NOW);
-    expect(queue.length).toBe(8);
+    expect(queue.length).toBe(realVocabDue);
     expect(queue.every((e) => e.kind === 'vocab')).toBe(true);
 
     // the legacy queue no longer serves the retired rows

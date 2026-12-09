@@ -24,8 +24,11 @@ import {
   applyVocabSrsReview,
   buildVocabSrsQueue,
   createVocabSrsCard,
-  introducePendingFacets,
+  ensureCoverageFacets,
+  validVocabSrsFacets,
+  vocabSrsPriority,
   VOCAB_SRS_FACETS,
+  VOCAB_SRS_READING_FACETS,
   type VocabSrsCard,
   type VocabSrsFacet,
   type VocabSrsQueueEntry,
@@ -96,7 +99,7 @@ export interface VocabSrsSubmitResult {
   dueAfter?: string;
   stateAfter?: number;
   focusAfter?: VocabSrsFacet | null;
-  introduced?: VocabSrsFacet[];
+  phaseAfter?: 'coverage' | 'adaptive';
   requeued?: boolean;
 }
 
@@ -152,6 +155,15 @@ export interface VocabSrsStore {
     userId: string,
     now: Date,
   ): Promise<{ migrated: string[]; retiredOnly: string[]; skipped: string[] }>;
+  /** ADAPTIVE-SCHEDULER (Issue #251 §۵): the incremental coverage migration —
+   *  materialize an empty FSRS card for every VALID facet an existing card
+   *  does not carry yet (prefs + the word's own audio decide validity).
+   *  Existing schedules, history and due dates are never touched; covered
+   *  facets never re-enter coverage. Idempotent — second run adds nothing. */
+  ensureCoverageFacets(
+    userId: string,
+    now: Date,
+  ): Promise<{ materialized: Array<{ wordId: string; facets: string[] }> }>;
   submit(
     userId: string,
     input: VocabSrsSubmitInput,
@@ -197,6 +209,58 @@ export interface VocabSrsStore {
     now: Date,
     precomputed?: VocabSrsQueueEntry[],
   ): Promise<VocabSrsSession>;
+}
+
+/* ------------------------------------------------ the valid-facet resolver */
+
+/** The word's OWN independent audio availability (the DD-119 content
+ *  registry — a pure in-process lookup, never a network call). Cached per
+ *  process like the legacy map; content is static per deploy. */
+let WORD_AUDIO_CACHE: Map<string, boolean> | null = null;
+async function wordAudioMap(): Promise<Map<string, boolean>> {
+  if (WORD_AUDIO_CACHE) return WORD_AUDIO_CACHE;
+  const map = new Map<string, boolean>();
+  try {
+    const { vocabWordAudioAvailable } = await import('./resolve');
+    const { CHAPTER_FIRST_MEETING } = await import('@/modules/curriculum');
+    for (const word of CHAPTER_FIRST_MEETING.words) {
+      map.set(word.id, vocabWordAudioAvailable(word.id) === true);
+    }
+  } catch {
+    // content unavailable — no word is audio-valid (honest: speaking never
+    // enters coverage on an assumption)
+  }
+  WORD_AUDIO_CACHE = map;
+  return map;
+}
+
+/** Test seam: reset the lazily-built audio map (content hot-reload). */
+export function resetWordAudioMapForTests(): void {
+  WORD_AUDIO_CACHE = null;
+}
+
+/** The per-word VALID facet sets (prefs + per-word audio) — ONE resolver for
+ *  enroll, the coverage migration, submit's phase derivation and the queue
+ *  build; never a second truth. The prefs reader is store-owned (InMemory
+ *  maps / Pg rows); the audio map is the shared content registry. */
+async function validFacetSets(
+  userId: string,
+  wordIds: readonly string[],
+  prefs: { writing: () => Promise<boolean>; speaking: () => Promise<boolean> },
+): Promise<Map<string, VocabSrsFacet[]>> {
+  const [writing, speaking, audio] = await Promise.all([prefs.writing(), prefs.speaking(), wordAudioMap()]);
+  const out = new Map<string, VocabSrsFacet[]>();
+  for (const wordId of wordIds) {
+    out.set(
+      wordId,
+      validVocabSrsFacets({
+        writingEnabled: writing,
+        speakingEnabled: speaking,
+        speakingAudioAvailable: audio.get(wordId) ?? false,
+      }),
+    );
+  }
+  return out;
 }
 
 const GRADE_NUM: Record<'again' | 'hard' | 'good' | 'easy', 1 | 2 | 3 | 4> = {
@@ -269,52 +333,38 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
   }
 
   async listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]> {
-    const writing = this.writingPrefs.get(userId) ?? true;
-    const speaking = this.speakingPrefs.get(userId) ?? true;
-    const cards: VocabSrsCard[] = [];
-    for (const [k, row] of this.cards) {
-      if (!k.startsWith(`${userId}\u0000`)) continue;
-      if (!writing || !speaking) {
-        cards.push({
-          ...row,
-          facets: {
-            ...row.facets,
-            writing: writing ? row.facets.writing : undefined,
-            speaking: speaking ? row.facets.speaking : undefined,
-          },
-        });
-      } else {
-        cards.push(row);
-      }
-    }
-    return buildVocabSrsQueue(cards, now, limit);
+    // same serveable set as the count twin — one filter, one truth.
+    return (await this.listDueQueueWithCount(userId, now, limit)).entries;
   }
 
-  /** REVIEW-STABILITY: one pass — the serveable set (parked facets filtered),
-   *  the UNCAPPED due count over that same set, and the prefs. */
+  /** REVIEW-STABILITY: one pass — the serveable set (parked facets filtered,
+   *  incl. the per-word speaking-audio gate), the UNCAPPED due count over
+   *  that same set, and the prefs. */
   async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<VocabSrsQueueWithCount> {
     const writing = this.writingPrefs.get(userId) ?? true;
     const speaking = this.speakingPrefs.get(userId) ?? true;
     const kanjiDisplay = this.kanjiDisplayPrefs.get(userId) ?? true;
+    const audio = await wordAudioMap();
     const serveable: VocabSrsCard[] = [];
     let dueCount = 0;
     for (const [k, row] of this.cards) {
       if (!k.startsWith(`${userId}\u0000`)) continue;
+      const speakable = speaking && (audio.get(row.wordId) ?? false);
       for (const facet of VOCAB_SRS_FACETS) {
         if (facet === 'writing' && !writing) continue;
-        if (facet === 'speaking' && !speaking) continue;
+        if (facet === 'speaking' && !speakable) continue;
         const schedule = row.facets[facet];
         if (schedule && schedule.due.getTime() <= now.getTime()) dueCount += 1;
       }
       serveable.push(
-        writing && speaking
+        writing && speakable
           ? row
           : {
               ...row,
               facets: {
                 ...row.facets,
                 writing: writing ? row.facets.writing : undefined,
-                speaking: speaking ? row.facets.speaking : undefined,
+                speaking: speakable ? row.facets.speaking : undefined,
               },
             },
       );
@@ -338,6 +388,10 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     station: string | null,
     now: Date,
   ): Promise<{ enrolled: string[]; already: string[] }> {
+    const valid = await validFacetSets(userId, wordIds, {
+      writing: () => this.writingEnabled(userId),
+      speaking: () => this.speakingEnabled(userId),
+    });
     const enrolled: string[] = [];
     const already: string[] = [];
     for (const wordId of wordIds) {
@@ -346,10 +400,38 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
         already.push(wordId);
         continue;
       }
-      this.cards.set(key, { ...createVocabSrsCard(wordId, station, now) });
+      // Coverage entry (Issue #251 §۱): ALL valid facets ride the card from
+      // the start — the first cycle experiences every method, in order.
+      this.cards.set(key, {
+        ...createVocabSrsCard(wordId, station, now, valid.get(wordId) ?? VOCAB_SRS_READING_FACETS),
+      });
       enrolled.push(wordId);
     }
     return { enrolled, already };
+  }
+
+  async ensureCoverageFacets(
+    userId: string,
+    now: Date,
+  ): Promise<{ materialized: Array<{ wordId: string; facets: string[] }> }> {
+    const materialized: Array<{ wordId: string; facets: string[] }> = [];
+    const keys = [...this.cards.keys()].filter((k) => k.startsWith(`${userId}\u0000`));
+    if (keys.length === 0) return { materialized };
+    const valid = await validFacetSets(
+      userId,
+      keys.map((k) => k.slice(userId.length + 1)),
+      { writing: () => this.writingEnabled(userId), speaking: () => this.speakingEnabled(userId) },
+    );
+    for (const key of keys) {
+      const row = this.cards.get(key)!;
+      const facets = valid.get(row.wordId) ?? [];
+      const { card, added } = ensureCoverageFacets(row, now, facets);
+      if (added.length > 0) {
+        Object.assign(row, card);
+        materialized.push({ wordId: row.wordId, facets: added });
+      }
+    }
+    return { materialized };
   }
 
   async migrateLegacyWordCards(
@@ -385,7 +467,9 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
       if (this.cards.has(k)) {
         retiredOnly.push(wordId); // the vocab card already serves this word
       } else {
-        // progress preserved, never reset — the kana migration's own law
+        // progress preserved, never reset — the kana migration's own law.
+        // phase 'coverage' is honest: only recognition carried; the word's
+        // remaining valid facets join coverage via ensureCoverageFacets.
         this.cards.set(k, {
           wordId,
           enrolledStation: row.enrollStationSlug,
@@ -393,6 +477,8 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
           introducedAt: { recognition: now.toISOString() },
           focusFacet: null,
           focusStreak: 0,
+          facetStats: {},
+          phase: 'coverage',
           enrolledAt: now.toISOString(),
           updatedAt: now.toISOString(),
         });
@@ -410,6 +496,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     profile: FsrsProfile | null = null,
     opts: VocabSrsSubmitOpts = {},
   ): Promise<VocabSrsSubmitResult> {
+    void opts; // speaking's audio gate rides enroll/coverage materialization now
     if (this.seenReviewIds.has(input.clientReviewId)) {
       return { wordId: input.wordId, facet: input.facet, clientReviewId: input.clientReviewId, outcome: 'duplicate' };
     }
@@ -422,15 +509,17 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
         outcome: 'unknown_word',
       };
     }
+    const validOf = await validFacetSets(userId, [input.wordId], {
+      writing: () => this.writingEnabled(userId),
+      speaking: () => this.speakingEnabled(userId),
+    });
     const outcome = applyVocabSrsReview(
       row,
-      { wordId: input.wordId, facet: input.facet, rating: input.rating },
+      { wordId: input.wordId, facet: input.facet, rating: input.rating, validFacets: validOf.get(input.wordId) },
       now,
       profile,
     );
-    const speakingAllowed = (this.speakingPrefs.get(userId) ?? true) && opts.speakingAudioAvailable !== false;
-    const introduced = introducePendingFacets(outcome.card, now, { speakingAllowed });
-    const finalCard = introduced.card;
+    const finalCard = outcome.card;
     const finalSchedule = finalCard.facets[input.facet]!;
     Object.assign(row, finalCard, { lastReviewAt: now });
     this.seenReviewIds.add(input.clientReviewId);
@@ -453,7 +542,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
       dueAfter: outcome.dueAfter,
       stateAfter: outcome.stateAfter,
       focusAfter: outcome.focusAfter,
-      introduced: introduced.introduced,
+      phaseAfter: finalCard.phase,
       requeued,
     };
   }
@@ -558,14 +647,22 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
       return this.ensureSession(userId, buildQueue, now);
     }
     const fresh = precomputed ?? (await buildQueue());
-    const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
+    const { reconcileQueue, assertReconcileInvariants, schedulerPriority } =
+      await import('@/modules/review/session-reconcile');
     const result = reconcileQueue(
       {
         queue: existing.queue.map((e) => `${e.wordId}\u0000${e.facet}`),
         position: existing.position,
         revealed: existing.revealed,
       },
-      fresh.map((e) => ({ key: `${e.wordId}\u0000${e.facet}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+      fresh.map((e) => ({
+        key: `${e.wordId}\u0000${e.facet}`,
+        dueAt: e.dueAt,
+        isFocus: e.isFocus,
+        state: e.state,
+        order: vocabSrsPriority(e), // the adaptive scheduler's [band, rank]
+      })),
+      (en) => en.order ?? schedulerPriority(en),
     );
     assertReconcileInvariants(result);
     const byKey = new Map<string, { wordId: string; facet: VocabSrsFacet }>(
@@ -628,6 +725,8 @@ function rowToCard(r: {
   introducedAt: Record<string, string>;
   focusFacet: string | null;
   focusStreak: number;
+  facetStats: Partial<Record<string, import('./scheduler').VocabFacetPerf>> | null;
+  phase: string | null;
   enrolledAt: Date;
   updatedAt: Date;
 }): VocabSrsCard {
@@ -644,6 +743,8 @@ function rowToCard(r: {
     introducedAt: { ...r.introducedAt },
     focusFacet: (r.focusFacet as VocabSrsFacet | null) ?? null,
     focusStreak: r.focusStreak,
+    facetStats: (r.facetStats ?? {}) as VocabSrsCard['facetStats'],
+    phase: (r.phase === 'adaptive' ? 'adaptive' : 'coverage') as VocabSrsCard['phase'],
     enrolledAt: r.enrolledAt.toISOString(),
     updatedAt: r.updatedAt.toISOString(),
   };
@@ -658,35 +759,39 @@ export class PgVocabSrsStore implements VocabSrsStore {
     return (await this.listDueQueueWithCount(userId, now, 50)).dueCount;
   }
 
-  /** REVIEW-STABILITY: ONE cards scan + the two pref rows (parallel) → queue +
-   *  UNCAPPED due count + prefs — the page/route quadruple sweep collapses here. */
+  /** REVIEW-STABILITY: ONE cards scan + the two pref rows (parallel) + the
+   *  per-word audio map → queue (three bands) + UNCAPPED due count + prefs.
+   *  The speaking facet parks per-word when the word has no own audio — the
+   *  same gate that kept it honest at introduction. */
   async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<VocabSrsQueueWithCount> {
     const { db } = getDbClient();
-    const [rows, writing, speaking, kanjiDisplay] = await Promise.all([
+    const [rows, writing, speaking, kanjiDisplay, audio] = await Promise.all([
       db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId)),
       writingEnabledRow(userId),
       speakingEnabledRow(userId),
       kanjiDisplayEnabledRow(userId),
+      wordAudioMap(),
     ]);
     const cards = rows.map(rowToCard);
     let dueCount = 0;
     const serveable: VocabSrsCard[] = [];
     for (const card of cards) {
+      const speakable = speaking && (audio.get(card.wordId) ?? false);
       for (const facet of VOCAB_SRS_FACETS) {
         if (facet === 'writing' && !writing) continue;
-        if (facet === 'speaking' && !speaking) continue;
+        if (facet === 'speaking' && !speakable) continue;
         const schedule = card.facets[facet];
         if (schedule && schedule.due.getTime() <= now.getTime()) dueCount += 1;
       }
       serveable.push(
-        writing && speaking
+        writing && speakable
           ? card
           : {
               ...card,
               facets: {
                 ...card.facets,
                 writing: writing ? card.facets.writing : undefined,
-                speaking: speaking ? card.facets.speaking : undefined,
+                speaking: speakable ? card.facets.speaking : undefined,
               },
             },
       );
@@ -707,19 +812,29 @@ export class PgVocabSrsStore implements VocabSrsStore {
     now: Date,
   ): Promise<{ enrolled: string[]; already: string[] }> {
     if (wordIds.length === 0) return { enrolled: [], already: [] };
+    /* Coverage entry (Issue #251 §۱): every valid facet rides the card from
+     *  the start — the first cycle experiences every method, in order. */
+    const valid = await validFacetSets(userId, wordIds, {
+      writing: () => writingEnabledRow(userId),
+      speaking: () => speakingEnabledRow(userId),
+    });
     return runInTx(async (tx) => {
-      const fresh = createVocabSrsCard('__fresh__', station, now);
-      const rows = wordIds.map((wordId) => ({
-        userId,
-        wordId,
-        enrolledStation: station,
-        facets: fresh.facets,
-        introducedAt: fresh.introducedAt,
-        focusFacet: null as string | null,
-        focusStreak: 0,
-        enrolledAt: now,
-        updatedAt: now,
-      }));
+      const rows = wordIds.map((wordId) => {
+        const fresh = createVocabSrsCard(wordId, station, now, valid.get(wordId) ?? VOCAB_SRS_READING_FACETS);
+        return {
+          userId,
+          wordId,
+          enrolledStation: station,
+          facets: fresh.facets,
+          introducedAt: fresh.introducedAt,
+          focusFacet: null as string | null,
+          focusStreak: 0,
+          facetStats: fresh.facetStats,
+          phase: fresh.phase,
+          enrolledAt: now,
+          updatedAt: now,
+        };
+      });
       const inserted = await tx.db
         .insert(vocabSrsCards)
         .values(rows)
@@ -788,6 +903,8 @@ export class PgVocabSrsStore implements VocabSrsStore {
               introducedAt: { recognition: now.toISOString() },
               focusFacet: null,
               focusStreak: 0,
+              facetStats: {},
+              phase: 'coverage',
               enrolledAt: now,
               updatedAt: now,
             })
@@ -804,6 +921,55 @@ export class PgVocabSrsStore implements VocabSrsStore {
     });
   }
 
+  /** ADAPTIVE-SCHEDULER (Issue #251 §۵): the incremental coverage migration
+   *  — materialize the missing VALID facets (empty FSRS cards, due now) on
+   *  existing rows. Never touches carried schedules/history/dues; covered
+   *  facets never re-enter coverage; idempotent. */
+  async ensureCoverageFacets(
+    userId: string,
+    now: Date,
+  ): Promise<{ materialized: Array<{ wordId: string; facets: string[] }> }> {
+    const { db } = getDbClient();
+    const rows = await db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId));
+    if (rows.length === 0) return { materialized: [] };
+    const valid = await validFacetSets(
+      userId,
+      rows.map((r) => r.wordId),
+      { writing: () => writingEnabledRow(userId), speaking: () => speakingEnabledRow(userId) },
+    );
+    const materialized: Array<{ wordId: string; facets: string[] }> = [];
+    const updates: Array<{
+      wordId: string;
+      facets: VocabSrsCard['facets'];
+      introducedAt: Record<string, string>;
+      phase: string;
+    }> = [];
+    for (const row of rows) {
+      const card = rowToCard(row);
+      const { card: ensured, added } = ensureCoverageFacets(card, now, valid.get(card.wordId) ?? []);
+      if (added.length > 0) {
+        updates.push({
+          wordId: card.wordId,
+          facets: ensured.facets,
+          introducedAt: ensured.introducedAt,
+          phase: ensured.phase,
+        });
+        materialized.push({ wordId: card.wordId, facets: added });
+      }
+    }
+    if (updates.length === 0) return { materialized };
+    await runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      for (const u of updates) {
+        await tx.db
+          .update(vocabSrsCards)
+          .set({ facets: u.facets, introducedAt: u.introducedAt, phase: u.phase, updatedAt: now })
+          .where(and(eq(vocabSrsCards.userId, userId), eq(vocabSrsCards.wordId, u.wordId)));
+      }
+    });
+    return { materialized };
+  }
+
   async submit(
     userId: string,
     input: VocabSrsSubmitInput,
@@ -811,6 +977,7 @@ export class PgVocabSrsStore implements VocabSrsStore {
     profile: FsrsProfile | null = null,
     opts: VocabSrsSubmitOpts = {},
   ): Promise<VocabSrsSubmitResult> {
+    void opts; // the speaking audio gate rides enroll/coverage materialization now
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
 
@@ -852,15 +1019,20 @@ export class PgVocabSrsStore implements VocabSrsStore {
       const card = rowToCard(row);
       const cardBefore = card.facets[input.facet]!;
 
+      /* the word's VALID facet set (prefs + its own audio) — ONE resolver
+       * shared with enroll/coverage/queue; the phase derives from the same
+       * truth the queue reads. */
+      const validOf = await validFacetSets(userId, [input.wordId], {
+        writing: () => writingEnabledRow(userId),
+        speaking: () => speakingEnabledRow(userId),
+      });
       const outcome = applyVocabSrsReview(
         card,
-        { wordId: input.wordId, facet: input.facet, rating: input.rating },
+        { wordId: input.wordId, facet: input.facet, rating: input.rating, validFacets: validOf.get(input.wordId) },
         now,
         profile,
       );
-      const speakingAllowed = (await this.speakingEnabled(userId)) && opts.speakingAudioAvailable !== false;
-      const introduced = introducePendingFacets(outcome.card, now, { speakingAllowed });
-      const finalCard = introduced.card;
+      const finalCard = outcome.card;
       const finalSchedule = finalCard.facets[input.facet]!;
 
       await tx.db.insert(vocabSrsRevlogs).values({
@@ -884,6 +1056,8 @@ export class PgVocabSrsStore implements VocabSrsStore {
           introducedAt: finalCard.introducedAt,
           focusFacet: finalCard.focusFacet,
           focusStreak: finalCard.focusStreak,
+          facetStats: finalCard.facetStats,
+          phase: finalCard.phase,
           updatedAt: now,
           lastReviewAt: now,
         })
@@ -916,7 +1090,7 @@ export class PgVocabSrsStore implements VocabSrsStore {
         dueAfter: outcome.dueAfter,
         stateAfter: outcome.stateAfter,
         focusAfter: outcome.focusAfter,
-        introduced: introduced.introduced,
+        phaseAfter: finalCard.phase,
         requeued,
       };
     });
@@ -1087,7 +1261,8 @@ export class PgVocabSrsStore implements VocabSrsStore {
         return this.rowToSession(inserted!);
       }
       const fresh = precomputed ?? (await buildQueue());
-      const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
+      const { reconcileQueue, assertReconcileInvariants, schedulerPriority } =
+        await import('@/modules/review/session-reconcile');
       const pinnedQueue = row.queue as Array<{ wordId: string; facet: string }>;
       const result = reconcileQueue(
         {
@@ -1095,7 +1270,14 @@ export class PgVocabSrsStore implements VocabSrsStore {
           position: row.position,
           revealed: row.revealed,
         },
-        fresh.map((e) => ({ key: `${e.wordId}\u0000${e.facet}`, dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+        fresh.map((e) => ({
+          key: `${e.wordId}\u0000${e.facet}`,
+          dueAt: e.dueAt,
+          isFocus: e.isFocus,
+          state: e.state,
+          order: vocabSrsPriority(e), // the adaptive scheduler's [band, rank]
+        })),
+        (en) => en.order ?? schedulerPriority(en),
       );
       assertReconcileInvariants(result);
       const byKey = new Map<string, { wordId: string; facet: string }>(

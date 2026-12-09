@@ -62,7 +62,16 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
     }
     const result = reconcileQueue(
       { queue: existing.queue.map(reviewAllRefKey), position: existing.position, revealed: existing.revealed },
-      fresh.map((e) => ({ key: reviewAllRefKey(e), dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+      fresh.map((e, i) => ({
+        key: reviewAllRefKey(e),
+        dueAt: e.dueAt,
+        isFocus: e.isFocus,
+        state: e.state,
+        // the merged queue's own order IS the scheduler's order (vocab
+        // sequence + time-woven others) — reconcile in THAT order.
+        order: [i],
+      })),
+      (en) => en.order ?? [0],
     );
     assertReconcileInvariants(result);
     const byKey = new Map<string, ReviewAllQueueRef>(existing.queue.map((e) => [reviewAllRefKey(e), e] as const));
@@ -138,7 +147,16 @@ export class PgReviewAllSessionStore implements ReviewAllSessionStore {
       }
       const result = reconcileQueue(
         { queue: row.queue.map(reviewAllRefKey), position: row.position, revealed: row.revealed },
-        fresh.map((e) => ({ key: reviewAllRefKey(e), dueAt: e.dueAt, isFocus: e.isFocus, state: e.state })),
+        fresh.map((e, i) => ({
+          key: reviewAllRefKey(e),
+          dueAt: e.dueAt,
+          isFocus: e.isFocus,
+          state: e.state,
+          // the merged queue's own order IS the scheduler's order (vocab
+          // sequence + time-woven others) — reconcile in THAT order.
+          order: [i],
+        })),
+        (en) => en.order ?? [0],
       );
       assertReconcileInvariants(result);
       const byKey = new Map<string, ReviewAllQueueRef>(row.queue.map((e) => [reviewAllRefKey(e), e] as const));
