@@ -1,3 +1,22 @@
+# CURRENT_STATE — REVIEW-STABILITY RELEASE (2026-12-09)
+
+## Branch: review-stability (from main @ c9fc353)
+
+## Mission (owner 2026-12-09 — «مأموریت نهایی: تکمیل REVIEW-STABILITY و انتشار روی Production»)
+
+حالت واقعی هنگام تحویل: برنچ/کامیت‌های مأموریت قبلی (f33c627/06bbc52) در هیچ نقطه‌ای وجود نداشتند — نه روی GitHub، نه روی VPS (کاوش کامل: API برنچ‌ها/کامیت‌ها/PRها/فورک‌ها، همهٔ کلون‌های VPS با git cat-file، reflog/stash). سندباکس قبلی بازیافت شده بود و کلون محلی (hrepo) خالی مانده بود. بر پایهٔ گزارش تفصیلی همان مأموریت، پیاده‌سازی کامل روی main @ c9fc353 بازسازی شد و همهٔ ادعاها با تست واقعی دوباره اثبات شد:
+
+- **Lag (§1)**: `listDueQueueWithCount` در هر دو store — یک اسکن → صف + شمار واقعیِ بدون کپ (+ prefs واژگان). صفحات /review/kana و /review/vocab و هر دو route صف یک‌اسکانی شدند (اسکن ۴→۲). `resolveReviewStats` کاملاً موازی (خروجی بیت‌به‌بیت یکسان). مهاجرت legacy کانا با probe ارزان بیرون از tx. stroke sheet با memo فرایند-سطحی (نبودِ فایل هم کش می‌شود).
+- **ابعاد کارت (§2)**: یک جفت توکن `--review-card-w/h` (26rem→sm 28rem→md 32rem؛ ارتفاع ثابت هر breakpoint: clamp(16rem,100dvh−18.5rem,23rem)/28rem/31rem) + `ReviewCardShell` به‌عنوان نقطهٔ مصرف یگانه؛ ردیف grid کارت = جعبهٔ ثابت، هر دو وجه fill 100%، یک اسکرول درونی (justify-center-safe + touch-action:pan-y)، قاب و ردیف ارزیابی ثابت. کلاس‌های max-w مستقل سطح حذف شدند.
+- **Resolver کانجی (§3)**: `modules/vocab-srs/word-form.ts` — مرکزی و قابل‌استفادهٔ مجدد؛ جداسازی خوانش با `alignBaseToReading` خودِ رجیستری (یک منبع با قانون روبی)، داوری per-kanji در واحد «ران» (ترکیب مخلوطِ غیرقانونی ممنوع — 中国人 ناتمام → ちゅうごくじん، هرگز ちゅう国人)، فوریگانا برای خوانش نیاموخته، بدون حدس: خوانش مرکبِ نیاموخته (にほん) → کل واژه روی شکل امن کانایی + گزارش شکست برای audit محتوا. زنجیرهٔ واقعی روز۱→روز۳ با تست پین شد (§11).
+- **Invalidate (§3)**: `invalidateLearnerJa()` — پاک‌سازی cache مرورگر (۵ دقیقه) + refetch فوری در هر دو مسیر موفق completion (station-runner + anchor-dialogue)؛ سمت سرور resolveها per-request هستند.
+- **Preview (§4)**: هر ۶ فاست تب دارد؛ introduced → کارت زندهٔ runner واقعی؛ قابل‌تولید ولی introduced نشده → «قالب آینده» با یادداشت صادقانه؛ غیرقابل‌تولید → تب disabled با دلیل (نوشتن خاموش / گفتاری خاموش / صوت مستقل ندارد). عنوان لیست و کشو = displayTerm شخصی‌سازی‌شده. اثبات بی‌نویسندگی preview (بدون POST) پین شد.
+- **تست‌ها**: 1492/1492 (135 فایل) — ۲۸ تست جدید در ۵ فایل (vocab-word-form ۱۱، review-queue-single-scan ۳، review-card-geometry ۴، vocab-library-preview ۷، learner-ja-invalidation ۳). tsc=0 · eslint 0 · prettier clean · stylelint 0.
+- **Baseline Performance (Production قبل از این release، ۵ اجرا)**: /review/kana ~110ms TTFB · /review/vocab ~123ms · /library ~275ms · GET kana/queue ~25ms · vocab/queue ~31ms — جدول پس از deploy با همان probe تکمیل می‌شود.
+- شواهد ابعاد در مرورگر واقعی: docs/missions/evidence/review-stability-card-dimensions.json (۲۰ سناریو × ۲ viewport؛ جعبهٔ کارت کاملاً ثابت).
+
+---
+
 # CURRENT_STATE — Review-Unify RELEASE (2026-12-08) — LIVE on production
 
 ## Production: ca6ad314 (image ca6ad314faaed8d0bc25df7506cf6185671bd7ee — digest sha256:b22306f29a950ab29bf02e5040966145946c40010e7108b455d12a47d5b18d3d)
