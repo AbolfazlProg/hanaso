@@ -2,7 +2,7 @@
 
 <!-- ==== SECTION: HEADER ==== -->
 - بسته: HANASO-CONTENT-PACK/1.0 · فصل: `first-meeting-01`
-- gitCommit: `ee6deb612a569ca531054fae76b50cf0a78c9709` · sourceDigest: `c563dc540c6e88e26ace7cd8caa905cb118b03786f9a3f581af9ed8e19e090e0` · registryDigest: `ce276228` · payloadDigest: `d4fb5b103cb530e916a67551680d26c1d3db52486c618ac60b0dd5a70e1f5ea4`
+- gitCommit: `9eb2c7a4ea9ff414c37b96cd8f7a02f5d37cbd5b` · sourceDigest: `c563dc540c6e88e26ace7cd8caa905cb118b03786f9a3f581af9ed8e19e090e0` · registryDigest: `ce276228` · payloadDigest: `d4fb5b103cb530e916a67551680d26c1d3db52486c618ac60b0dd5a70e1f5ea4`
 - این فایل = کل بسته در یک فایل (README + manifest + reference + ۲۳ ایستگاه). نشانه‌های `SECTION` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
 <!-- ==== /SECTION ==== -->
 
@@ -60,7 +60,7 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 این بسته به نسخهٔ مشخصی از محتوای مخزن گره خورده است:
 
 ```yaml
-gitCommit: ee6deb612a569ca531054fae76b50cf0a78c9709
+gitCommit: 9eb2c7a4ea9ff414c37b96cd8f7a02f5d37cbd5b
 sourceDigest: c563dc540c6e88e26ace7cd8caa905cb118b03786f9a3f581af9ed8e19e090e0
 registryDigest: ce276228
 payloadDigest: d4fb5b103cb530e916a67551680d26c1d3db52486c618ac60b0dd5a70e1f5ea4
@@ -84,7 +84,7 @@ contract: HANASO-CONTENT-PACK/1.0
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: ee6deb612a569ca531054fae76b50cf0a78c9709
+gitCommit: 9eb2c7a4ea9ff414c37b96cd8f7a02f5d37cbd5b
 sourceDigest: c563dc540c6e88e26ace7cd8caa905cb118b03786f9a3f581af9ed8e19e090e0
 registryDigest: ce276228
 payloadDigest: d4fb5b103cb530e916a67551680d26c1d3db52486c618ac60b0dd5a70e1f5ea4

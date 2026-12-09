@@ -12,7 +12,7 @@
  */
 import { createHash } from 'node:crypto';
 import { stringify as yamlStringify } from 'yaml';
-import type { Exercise } from '../../src/modules/curriculum/types';
+import type { Chapter, Exercise, Station } from '../../src/modules/curriculum/types';
 
 export function sha256(s: string): string {
   return createHash('sha256').update(s, 'utf8').digest('hex');
@@ -43,7 +43,14 @@ export const RENDERER_EXERCISE_TYPES = [
 export type RendererExerciseType = (typeof RENDERER_EXERCISE_TYPES)[number];
 
 export const TARGET_SKILLS = ['vocab', 'grammar', 'listening', 'expression', 'production', 'structure'] as const;
-export const ASSESSMENT_ROLES = ['practice', 'mastery_M1', 'mastery_M2', 'mastery_M3', 'mastery_M4', 'mastery_M5'] as const;
+export const ASSESSMENT_ROLES = [
+  'practice',
+  'mastery_M1',
+  'mastery_M2',
+  'mastery_M3',
+  'mastery_M4',
+  'mastery_M5',
+] as const;
 export const OPS = ['keep', 'revise', 'replace', 'add', 'delete'] as const;
 export type PackOp = (typeof OPS)[number];
 
@@ -72,9 +79,12 @@ export const CHIP_TYPES: readonly RendererExerciseType[] = ['produce-template'];
 
 /** Field contract per exercise type — what the Renderer actually reads. */
 export const TYPE_FIELD_CONTRACT: Record<RendererExerciseType, { required: string[]; optional: string[] }> = {
-  'meaning-select': { required: ['promptFa', 'options', 'correctOptionId'], optional: ['promptJa', 'promptJaReading', 'audio'] },
+  'meaning-select': {
+    required: ['promptFa', 'options', 'correctOptionId'],
+    optional: ['promptJa', 'promptJaReading', 'audio'],
+  },
   'audio-meaning': { required: ['audio', 'promptFa', 'options', 'correctOptionId'], optional: ['promptJa'] },
-  cloze: { required: ['promptFa', 'clozeTokens', 'options', 'correctOptionId'], optional: ['promptJa', 'audio'] },
+  cloze: { required: ['promptFa', 'options', 'correctOptionId'], optional: ['promptJa', 'clozeTokens', 'audio'] },
   'match-in-line': { required: ['promptFa', 'options', 'correctOptionId'], optional: ['lineRef', 'promptJa'] },
   'word-order': { required: ['promptFa', 'chunks', 'correctOrder'], optional: ['promptJa'] },
   'speaker-identify': { required: ['audio', 'promptFa', 'options', 'correctOptionId'], optional: ['promptJa'] },
@@ -83,7 +93,7 @@ export const TYPE_FIELD_CONTRACT: Record<RendererExerciseType, { required: strin
   'listen-minimal-pair': { required: ['audio', 'promptFa', 'options', 'correctOptionId'], optional: ['promptJa'] },
   'listen-who-asked': { required: ['audio', 'promptFa', 'options', 'correctOptionId'], optional: ['promptJa'] },
   'produce-template': { required: ['promptFa', 'chips', 'acceptedChipOrder'], optional: ['promptJa'] },
-  'gist-select': { required: ['audio', 'promptFa', 'options', 'correctOptionId'], optional: ['promptJa'] },
+  'gist-select': { required: ['promptFa', 'options', 'correctOptionId'], optional: ['promptJa', 'audio'] },
   'kana-recognition': { required: ['promptJa', 'promptFa', 'options', 'correctOptionId'], optional: [] },
   'kana-recall': { required: ['promptFa', 'options', 'correctOptionId'], optional: ['promptJa'] },
   'kana-decode': { required: ['promptJa', 'promptFa', 'options', 'correctOptionId'], optional: [] },
@@ -92,7 +102,17 @@ export const TYPE_FIELD_CONTRACT: Record<RendererExerciseType, { required: strin
 };
 
 /** Feedback ladder + bookkeeping — required on EVERY exercise. */
-export const EXERCISE_COMMON_REQUIRED = ['id', 'type', 'targetSkill', 'targetConcept', 'difficulty', 'promptFa', 'feedback', 'assessmentRole', 'op'] as const;
+export const EXERCISE_COMMON_REQUIRED = [
+  'id',
+  'type',
+  'targetSkill',
+  'targetConcept',
+  'difficulty',
+  'promptFa',
+  'feedback',
+  'assessmentRole',
+  'op',
+] as const;
 
 /** EDITABLE allowlist on an exercise (everything else is byte-protected). */
 export const EXERCISE_EDITABLE_FIELDS = [
@@ -154,7 +174,7 @@ export const BLOCK_EDITABLE_BY_KIND: Record<string, string[]> = {
 
 /** Deterministic YAML dump (sorted keys off — field order is meaningful documentation; sortMaps false). */
 export function toYaml(data: unknown): string {
-  return yamlStringify(data, { sortMaps: false, lineWidth: 0, singleQuote: true });
+  return yamlStringify(data, { lineWidth: 0, singleQuote: true });
 }
 
 export function canonicalJson(data: unknown): string {
@@ -176,7 +196,13 @@ export interface FieldDiff {
 }
 
 /** Deep-diff two JSON values; `editableCheck(path)` decides the editable flag. */
-export function deepDiff(before: unknown, after: unknown, editableCheck: (path: string) => boolean, path = '', out: FieldDiff[] = []): FieldDiff[] {
+export function deepDiff(
+  before: unknown,
+  after: unknown,
+  editableCheck: (path: string) => boolean,
+  path = '',
+  out: FieldDiff[] = [],
+): FieldDiff[] {
   const pathIsEditable = editableCheck(path);
   if (JSON.stringify(before) === JSON.stringify(after)) return out;
   if (
@@ -194,8 +220,10 @@ export function deepDiff(before: unknown, after: unknown, editableCheck: (path: 
     const b = (before as Record<string, unknown>)[k];
     const a = (after as Record<string, unknown>)[k];
     const p = path ? `${path}.${k}` : k;
-    if (b === undefined && a !== undefined) out.push({ path: p, before: null, after: a, kind: 'added', editable: pathIsEditable });
-    else if (b !== undefined && a === undefined) out.push({ path: p, before: b, after: null, kind: 'removed', editable: pathIsEditable });
+    if (b === undefined && a !== undefined)
+      out.push({ path: p, before: null, after: a, kind: 'added', editable: pathIsEditable });
+    else if (b !== undefined && a === undefined)
+      out.push({ path: p, before: b, after: null, kind: 'removed', editable: pathIsEditable });
     else deepDiff(b, a, editableCheck, p, out);
   }
   return out;
@@ -232,4 +260,83 @@ export function exercisePayload(ex: Exercise, op: PackOp = 'keep'): Record<strin
     referenceBlockId: ex.referenceBlockId ?? null,
   };
   return base;
+}
+
+/* ------------------------------------------------------------------ chapter payload (shared by generator + validator) */
+
+/**
+ * The canonical machine payload of the whole chapter — ONE code path for the
+ * generator (export) and the validator (round-trip proof): if the payload
+ * rebuilt from a returned pack equals this, applying it back changes nothing.
+ */
+export function buildChapterPayload(
+  chapter: Chapter & { stations: Station[]; exercises: Record<string, Exercise> },
+  unitOfStation: Map<string, string>,
+): Record<string, unknown> {
+  const stationPayloads = chapter.stations.map((st) => ({
+    station: {
+      slug: st.slug,
+      type: st.type,
+      order: st.order,
+      core: st.core,
+      prerequisites: st.prerequisites,
+      lineRefs: st.lineRefs,
+      objectiveCode: st.objectiveCode,
+      teachesConcepts: st.teachesConcepts ?? null,
+      estMinutes: st.estMinutes,
+      estLoad: st.estLoad,
+      completion: st.completion,
+      mastery: st.mastery ?? null,
+      introducesGlyphs: st.introducesGlyphs ?? null,
+      fsrsItems: st.fsrsItems,
+    },
+    unit: unitOfStation.get(st.slug) ?? null,
+    titleFa: st.titleFa,
+    objectiveFa: st.objectiveFa,
+    blocks: st.blocks.map((b) => {
+      if (b.kind === 'exercise') {
+        return {
+          kind: b.kind,
+          id: b.id,
+          exerciseIds: b.exerciseIds,
+          exercises: b.exerciseIds.map((id) => {
+            const ex = chapter.exercises[id];
+            if (!ex) throw new Error(`exercise ${id} missing for block ${b.id}`);
+            return exercisePayload(ex, 'keep');
+          }),
+        };
+      }
+      return b;
+    }),
+  }));
+
+  const allExercises: Record<string, Record<string, unknown>> = {};
+  for (const sp of stationPayloads) {
+    for (const b of sp.blocks as Record<string, unknown>[]) {
+      if (b.kind === 'exercise')
+        for (const ex of b.exercises as Record<string, unknown>[]) allExercises[ex.id as string] = ex;
+    }
+  }
+
+  return {
+    contract: 'HANASO-CONTENT-PACK/1.0',
+    chapterSlug: chapter.slug,
+    stations: stationPayloads,
+    exercises: allExercises,
+    masteryBank: {
+      weights: chapter.mastery.weights,
+      weakPointMap: chapter.mastery.weakPointMap,
+      measureLabelsFa: chapter.mastery.measureLabelsFa ?? null,
+      exercises: Object.values(chapter.exercises)
+        .filter((e) => e.assessmentRole !== 'practice')
+        .map((e) => exercisePayload(e, 'keep')),
+    },
+  };
+}
+
+/** Unit map from the chapter's units (grouping only — never a walk gate). */
+export function unitMapOf(chapter: Chapter): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const u of chapter.units ?? []) for (const s of u.stationSlugs) m.set(s, u.slug);
+  return m;
 }

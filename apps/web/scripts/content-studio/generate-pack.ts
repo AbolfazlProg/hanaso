@@ -16,99 +16,35 @@ import { execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import {
-  BLOCK_EDITABLE_BY_KIND,
-  EXERCISE_EDITABLE_FIELDS,
-  RENDERER_EXERCISE_TYPES,
-  canonicalJson,
-  exercisePayload,
-  payloadDigest,
-  sha256,
-  toYaml,
-} from './lib.mts';
+import { RENDERER_EXERCISE_TYPES, buildChapterPayload, exercisePayload, payloadDigest, toYaml, unitMapOf } from './lib';
 
 const REPO_ROOT = path.resolve(process.cwd(), '..', '..');
 const SNAPSHOT = path.join(REPO_ROOT, 'ops', 'content-studio', 'ch02', 'export', 'chapter-snapshot.json');
 const PACK_DIR = path.join(REPO_ROOT, 'ops', 'content-studio', 'ch02', 'pack');
 const PAYLOAD_OUT = path.join(REPO_ROOT, 'ops', 'content-studio', 'ch02', 'export', 'pack-payload.json');
 
-type Snapshot = typeof import('./extract-chapter.mts') extends never ? never : any;
+type Snapshot = typeof import('./extract-chapter.ts') extends never ? never : any;
 const snap: Snapshot = JSON.parse(readFileSync(SNAPSHOT, 'utf8'));
 
 const chapter = snap.chapter;
-const gitCommit = String(execSync('git rev-parse HEAD', { cwd: REPO_ROOT })).trim();
+const gitCommit = String(execSync('git rev-parse HEAD', { cwd: REPO_ROOT }))
+  .toString()
+  .trim();
 
-/* ------------------------------------------------------------------ payload build */
+/* ------------------------------------------------------------------ payload build (SHARED code path — lib.buildChapterPayload) */
 
-interface StationPayload {
-  station: Record<string, unknown>;
-  unit: string | null;
-  titleFa: string;
-  objectiveFa: string;
-  blocks: Record<string, unknown>[];
-}
-
-const unitOfStation = new Map<string, string>();
-for (const u of chapter.units ?? []) for (const s of u.stationSlugs) unitOfStation.set(s, u.slug);
-
-function stationPayload(st: any): StationPayload {
-  const blocks = st.blocks.map((b: any) => {
-    if (b.kind === 'exercise') {
-      return {
-        kind: b.kind,
-        id: b.id,
-        exerciseIds: b.exerciseIds,
-        exercises: b.exercises.map((e: any) => exercisePayload(e, 'keep')),
-      };
-    }
-    return b;
-  });
-  return {
-    station: {
-      slug: st.slug,
-      type: st.type,
-      order: st.order,
-      core: st.core,
-      prerequisites: st.prerequisites,
-      lineRefs: st.lineRefs,
-      objectiveCode: st.objectiveCode,
-      teachesConcepts: st.teachesConcepts ?? null,
-      estMinutes: st.estMinutes,
-      estLoad: st.estLoad,
-      completion: st.completion,
-      mastery: st.mastery ?? null,
-      introducesGlyphs: st.introducesGlyphs ?? null,
-      fsrsItems: st.fsrsItems,
-    },
-    unit: unitOfStation.get(st.slug) ?? null,
-    titleFa: st.titleFa,
-    objectiveFa: st.objectiveFa,
-    blocks,
-  };
-}
-
-const stationPayloads = snap.stations.map(stationPayload);
-const allExercises: Record<string, Record<string, unknown>> = {};
-for (const sp of stationPayloads) {
-  for (const b of sp.blocks) {
-    if (b.kind === 'exercise') for (const ex of b.exercises as Record<string, unknown>[]) allExercises[ex.id as string] = ex;
-  }
-}
-
-const packPayload = {
-  contract: 'HANASO-CONTENT-PACK/1.0',
-  chapterSlug: chapter.slug,
-  stations: stationPayloads,
-  exercises: allExercises,
-  masteryBank: {
-    weights: chapter.mastery.weights,
-    weakPointMap: chapter.mastery.weakPointMap,
-    measureLabelsFa: chapter.mastery.measureLabelsFa ?? null,
-    exercises: Object.values(snap.exercises as Record<string, any>)
-      .filter((e) => e.assessmentRole !== 'practice')
-      .map((e) => exercisePayload(e, 'keep')),
-  },
+const packPayload = buildChapterPayload(
+  { ...chapter, stations: snap.stations, exercises: snap.exercises } as never,
+  unitMapOf(chapter as never),
+) as {
+  contract: string;
+  chapterSlug: string;
+  stations: any[];
+  exercises: Record<string, any>;
+  masteryBank: { weights: any; weakPointMap: any; measureLabelsFa: any; exercises: any[] };
 };
+const stationPayloads = packPayload.stations;
+const allExercises = packPayload.exercises;
 const payloadHash = payloadDigest(packPayload);
 
 /* ------------------------------------------------------------------ reference sections */
@@ -158,8 +94,7 @@ const SOURCE_BINDING = {
   contract: 'HANASO-CONTENT-PACK/1.0',
 };
 
-const faNum = (n: number | string): string =>
-  String(n).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+const faNum = (n: number | string): string => String(n).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)] ?? d);
 
 /* --------------------------------------------------------------- README.md */
 
@@ -498,7 +433,9 @@ ${kmRows.join('\n\n')}
 );
 
 /* mastery bank — the 12 gate exercises (assessment page, not a walk station) */
-const masteryExercises = Object.values(snap.exercises as Record<string, any>).filter((e) => e.assessmentRole !== 'practice');
+const masteryExercises = Object.values(snap.exercises as Record<string, any>).filter(
+  (e) => e.assessmentRole !== 'practice',
+);
 const masteryByMeasure: Record<string, any[]> = {};
 for (const e of masteryExercises) {
   const m = e.assessmentRole.replace('mastery_', '');
@@ -605,7 +542,9 @@ ${toYaml(fm).trim()}
     const b = sp.blocks[i];
     parts.push(`\n${blockHeading(i, b)}\n`);
     if (b.kind === 'exercise') {
-      parts.push(`\`\`\`yaml blk:${b.id}\n${toYaml({ kind: b.kind, id: b.id, exerciseIds: b.exerciseIds }).trim()}\n\`\`\`\n`);
+      parts.push(
+        `\`\`\`yaml blk:${b.id}\n${toYaml({ kind: b.kind, id: b.id, exerciseIds: b.exerciseIds }).trim()}\n\`\`\`\n`,
+      );
       (b.exercises as any[]).forEach((ex) => {
         const exExtra = ((ex.assessesConcepts as string[] | null) ?? []).filter((c) => c !== ex.targetConcept);
         parts.push(`\n### سؤال \`${ex.id}\` — ${ex.type} (${faType[ex.type] ?? ''}) · d${faNum(ex.difficulty)} · ${ex.assessmentRole}
@@ -620,7 +559,9 @@ ${toYaml(ex).trim()}
       continue;
     }
     if (b.kind === 'vocab-card' || b.kind === 'expression-card') {
-      parts.push(`\`\`\`yaml blk:${b.id}\n${toYaml(b).trim()}\n\`\`\`\n→ محتوای کامل در \`reference/${b.kind === 'vocab-card' ? 'vocabulary' : 'expressions'}.md\`\n`);
+      parts.push(
+        `\`\`\`yaml blk:${b.id}\n${toYaml(b).trim()}\n\`\`\`\n→ محتوای کامل در \`reference/${b.kind === 'vocab-card' ? 'vocabulary' : 'expressions'}.md\`\n`,
+      );
       continue;
     }
     if (b.kind === 'kanji-card') {
@@ -628,7 +569,9 @@ ${toYaml(ex).trim()}
       continue;
     }
     if (b.kind === 'dialogue-player') {
-      parts.push(`\`\`\`yaml blk:${b.id}\n${toYaml(b).trim()}\n\`\`\`\n→ خطوط مکالمه در \`reference/dialogue.md\` — مواجهه، نه سؤال.\n`);
+      parts.push(
+        `\`\`\`yaml blk:${b.id}\n${toYaml(b).trim()}\n\`\`\`\n→ خطوط مکالمه در \`reference/dialogue.md\` — مواجهه، نه سؤال.\n`,
+      );
       continue;
     }
     if (b.kind === 'rule-card') {
@@ -644,13 +587,15 @@ ${rows ? `\nجدول ساختار (dir=${b.structureTable?.dir ?? 'rtl'}):\n\n| 
     if (b.kind === 'character-scene') {
       parts.push(`\`\`\`yaml blk:${b.id}\n${toYaml(b).trim()}\n\`\`\`
 \nگام‌های صحنه:\n\n${(b.steps as any[])
-  .map((s, j) => `${j + 1}. **${snap.characters[s.speaker]?.nameFa ?? s.speaker}**: ${s.ja}［${s.reading}］ — ${s.fa}${s.userReply ? `\n   - پاسخ کاربر (${s.userReply.kind})${s.userReply.chips ? ` — chips: ${s.userReply.chips.map((c: any) => `${c.ja}(\`${c.id}\`)`).join(' · ')}` : ''}` : ''}`)
-  .join('\n')}\n`);
+        .map(
+          (s, j) =>
+            `${j + 1}. **${snap.characters[s.speaker]?.nameFa ?? s.speaker}**: ${s.ja}［${s.reading}］ — ${s.fa}${s.userReply ? `\n   - پاسخ کاربر (${s.userReply.kind})${s.userReply.chips ? ` — chips: ${s.userReply.chips.map((c: any) => `${c.ja}(\`${c.id}\`)`).join(' · ')}` : ''}` : ''}`,
+        )
+        .join('\n')}\n`);
       continue;
     }
     parts.push(`\`\`\`yaml blk:${b.id}\n${toYaml(b).trim()}\n\`\`\`\n`);
   }
-  void BLOCK_EDITABLE_BY_KIND;
 
   writeFileSync(path.join(PACK_DIR, 'stations', `${st.slug}.md`), parts.join(''), 'utf8');
 }
@@ -666,7 +611,16 @@ combinedParts.push(SECTION_END);
 combinedParts.push(SECTION_BEGIN('manifest.md'));
 combinedParts.push(manifest);
 combinedParts.push(SECTION_END);
-for (const rf of ['vocabulary', 'grammar', 'expressions', 'kanji', 'dialogue', 'audio', 'knowledge-map', 'mastery-bank']) {
+for (const rf of [
+  'vocabulary',
+  'grammar',
+  'expressions',
+  'kanji',
+  'dialogue',
+  'audio',
+  'knowledge-map',
+  'mastery-bank',
+]) {
   combinedParts.push(SECTION_BEGIN(`reference/${rf}.md`));
   combinedParts.push(readFileSync(path.join(PACK_DIR, 'reference', `${rf}.md`), 'utf8'));
   combinedParts.push(SECTION_END);
@@ -694,5 +648,12 @@ writeFileSync(PAYLOAD_OUT, JSON.stringify(packPayload, null, 2), 'utf8');
 
 /* ------------------------------------------------------------------ report */
 console.log('PACK OK →', path.relative(REPO_ROOT, PACK_DIR));
-console.log('stations:', stationPayloads.length, '| exercises:', Object.keys(allExercises).length, '| payloadDigest:', payloadHash.slice(0, 16));
+console.log(
+  'stations:',
+  stationPayloads.length,
+  '| exercises:',
+  Object.keys(allExercises).length,
+  '| payloadDigest:',
+  payloadHash.slice(0, 16),
+);
 console.log('sourceDigest:', snap.meta.sourceDigest, '| git:', gitCommit.slice(0, 12));

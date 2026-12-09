@@ -34,4 +34,9 @@ export default tseslint.config(
       ],
     },
   },
+  // CONTENT-STUDIO (2026-12-09): offline content tooling under scripts/ glues
+  // JSON/YAML snapshots (no runtime surface) — `any` is tolerated there only
+  // (flat config: this scoped override comes LAST so it wins over the global rule);
+  // src/ and tests/ keep the strict rule.
+  { files: ['scripts/**/*.ts'], rules: { '@typescript-eslint/no-explicit-any': 'off' } },
 );

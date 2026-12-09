@@ -17,7 +17,7 @@
  *   (+ sourceDigest = sha256 over the canonical serialization → the pack binds
  *     to this digest; the import validator detects a stale/tampered source.)
  *
- * Run: cd apps/web && npx tsx scripts/content-studio/extract-chapter.mts
+ * Run: cd apps/web && npx tsx scripts/content-studio/extract-chapter.ts
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -93,10 +93,8 @@ function isTaughtThrough(
   return e.firstTaught.stationSlug === target.slug;
 }
 
-const perStationKnowledge: Record<
-  string,
-  { cumulativeBefore: string[]; cumulative: string[]; taughtHere: string[] }
-> = {};
+const perStationKnowledge: Record<string, { cumulativeBefore: string[]; cumulative: string[]; taughtHere: string[] }> =
+  {};
 for (const st of chapter.stations) {
   const before = new Set<string>();
   const after = new Set<string>();
@@ -134,7 +132,10 @@ function expandStation(st: Station) {
 /* ------------------------------------------------------------------ characters */
 
 const characters = Object.fromEntries(
-  listCharacters().map((c) => [c.id, { id: c.id, nameJa: c.nameJa, nameFa: c.nameFa, role: c.role, voiceId: c.voiceId }]),
+  listCharacters().map((c) => [
+    c.id,
+    { id: c.id, nameJa: c.nameJa, nameFa: c.nameFa, role: c.role, voiceId: c.voiceId },
+  ]),
 );
 
 /* ------------------------------------------------------------------ assemble snapshot */
@@ -178,7 +179,7 @@ const snapshot = {
     units: chapter.units,
   },
   dialogue: {
-    slug: dialogue.slug,
+    slug: chapter.dialogueSlug,
     scene: dialogue.scene,
     lines: dialogue.lines.map((l) => ({
       id: l.id,
@@ -189,7 +190,7 @@ const snapshot = {
       text: l.tokens.map((t) => t.surface).join(''),
       fa: l.fa,
       teaches: l.teaches ?? [],
-      emotion: l.emotion ?? null,
+      emotion: (l as unknown as { emotion?: string }).emotion ?? null,
     })),
   },
   characters,
@@ -239,7 +240,16 @@ for (const e of Object.values(snapshot.exercises)) byType[e.type] = (byType[e.ty
 console.log('EXTRACT OK →', path.relative(REPO_ROOT, OUT_FILE));
 console.log('chapter:', chapter.slug, '| stations:', chapter.stations.length, '| exercises:', exCount);
 console.log('exercise types:', JSON.stringify(byType, null, 0));
-console.log('words:', chapter.words.length, '| grammar:', chapter.grammar.length, '| expressions:', chapter.expressions.length, '| kanji:', kanjiFacts.length);
+console.log(
+  'words:',
+  chapter.words.length,
+  '| grammar:',
+  chapter.grammar.length,
+  '| expressions:',
+  chapter.expressions.length,
+  '| kanji:',
+  kanjiFacts.length,
+);
 console.log('dialogue lines:', dialogue.lines.length);
 console.log('registry digest:', registry.digest);
 console.log('sourceDigest:', sourceDigest);
