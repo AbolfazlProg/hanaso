@@ -566,13 +566,17 @@ export const vocabSrsSessions = app.table(
 /** The writing-facet opt-in (mission §2: «کاربر بتواند این Facet را فعال یا
  *  غیرفعال کند» — skip/disable is never a grade, never a penalty). Absent
  *  row = enabled (the course default). REVIEW-UNIFY 0013: the SPEAKING facet
- *  rides the same prefs row (additive column — no destructive change). */
+ *  rides the same prefs row (additive column — no destructive change).
+ *  WRITING-UX 0014: the KANJI-DISPLAY choice rides it too (display-only —
+ *  OFF shows the recognition/speaking fronts on the word's safe kana form;
+ *  an untaught kanji can never display either way). */
 export const vocabWritingPrefs = app.table(
   'vocab_writing_prefs',
   {
     userId: text('user_id').primaryKey(),
     enabled: boolean('enabled').notNull().default(true),
     speakingEnabled: boolean('speaking_enabled').notNull().default(true),
+    kanjiDisplayEnabled: boolean('kanji_display_enabled').notNull().default(true),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('vocab_writing_prefs_updated_idx').on(t.updatedAt)],

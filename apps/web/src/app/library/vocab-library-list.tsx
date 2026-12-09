@@ -78,10 +78,14 @@ export function VocabLibraryList({
   initialItems,
   previews,
   chapters,
+  kanjiDisplayEnabled = true,
 }: {
   initialItems: VocabLibraryItem[];
   previews: Record<string, VocabSrsReviewCard>;
   chapters: string[];
+  /** WRITING-UX §7: the learner's kanji-display choice — the preview IS the
+   *  review card, so its recognition/speaking fronts honor the choice too. */
+  kanjiDisplayEnabled?: boolean;
 }) {
   const [items, setItems] = useState(initialItems);
   const [q, setQ] = useState('');
@@ -383,6 +387,7 @@ export function VocabLibraryList({
                   cards={[previews[`${open.wordId}\u0000${previewFacet}`]!]}
                   dueCount={0}
                   loadFailed={false}
+                  kanjiDisplayEnabled={kanjiDisplayEnabled}
                   preview
                 />
               </div>

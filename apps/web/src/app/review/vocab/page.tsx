@@ -7,6 +7,7 @@ import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { resolveVocabSrsCardWithContext, type VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
+import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
 import type { FsrsProfile } from '@/modules/kana-srs/engine';
@@ -53,6 +54,7 @@ export default async function VocabReviewPage() {
   let sessionRevealed = false;
   let writingEnabled = true;
   let speakingEnabled = true;
+  let kanjiDisplayEnabled = true;
   let profile: FsrsProfile | null = null;
   try {
     const store = getVocabSrsStore();
@@ -73,6 +75,7 @@ export default async function VocabReviewPage() {
       dueCount: count,
       writingEnabled: writing,
       speakingEnabled: speaking,
+      kanjiDisplayEnabled: kanjiDisplay,
     } = await store.listDueQueueWithCount(learnerId, now, 50);
     const session = await store.reconcileSession(
       learnerId,
@@ -89,6 +92,7 @@ export default async function VocabReviewPage() {
     ]);
     writingEnabled = writing;
     speakingEnabled = speaking;
+    kanjiDisplayEnabled = kanjiDisplay;
     profile = profileRow;
     // The pinned session's order is the deck (1:1 with the runner's pointer).
     const byEntry = new Map(entries.map((e) => [`${e.wordId}\u0000${e.facet}`, e]));
@@ -129,6 +133,11 @@ export default async function VocabReviewPage() {
           <h1 className="text-h1 font-black text-indigo">{fa.vocabReview.title}</h1>
           <p className="text-lead text-ink-soft">{fa.vocabReview.leadShort}</p>
         </header>
+        {!loadFailed ? (
+          <div className="mb-4">
+            <VocabPrefsBar writing={writingEnabled} speaking={speakingEnabled} kanjiDisplay={kanjiDisplayEnabled} />
+          </div>
+        ) : null}
         <VocabReviewRunner
           cards={cards}
           dueCount={dueCount}
@@ -136,6 +145,7 @@ export default async function VocabReviewPage() {
           initialRevealed={sessionRevealed}
           writingEnabled={writingEnabled}
           speakingEnabled={speakingEnabled}
+          kanjiDisplayEnabled={kanjiDisplayEnabled}
         />
       </main>
     </>

@@ -94,6 +94,9 @@ export interface VocabSrsQueueWithCount {
   dueCount: number;
   writingEnabled: boolean;
   speakingEnabled: boolean;
+  /** WRITING-UX §7: the learner's kanji-display choice (display-only —
+   *  never parks a facet, never touches a schedule). */
+  kanjiDisplayEnabled: boolean;
 }
 
 export interface VocabSrsStore {
@@ -133,6 +136,10 @@ export interface VocabSrsStore {
   /* the speaking-facet opt-in (REVIEW-UNIFY §۴ — the same contract) */
   speakingEnabled(userId: string): Promise<boolean>;
   setSpeakingEnabled(userId: string, enabled: boolean, now: Date): Promise<void>;
+  /* WRITING-UX §7 — the kanji-display choice (recognition/speaking fronts;
+   * display-only: OFF shows the word's safe kana form there). */
+  kanjiDisplayEnabled(userId: string): Promise<boolean>;
+  setKanjiDisplayEnabled(userId: string, enabled: boolean, now: Date): Promise<void>;
   /* ————— ROOT-FIX (owner mission «رفع ریشه‌ای Review» §۴, 2026-12-08) ————— */
   /** Count revlog rows since `since` (todayReviewed for the unified stats). */
   countReviewsSince(userId: string, since: Date): Promise<number>;
@@ -181,6 +188,17 @@ async function speakingEnabledRow(userId: string): Promise<boolean> {
   return row ? row.enabled : true;
 }
 
+/** WRITING-UX §7 — display-only choice (default ON: the personalized form). */
+async function kanjiDisplayEnabledRow(userId: string): Promise<boolean> {
+  const { db } = getDbClient();
+  const [row] = await db
+    .select({ enabled: vocabWritingPrefs.kanjiDisplayEnabled })
+    .from(vocabWritingPrefs)
+    .where(eq(vocabWritingPrefs.userId, userId))
+    .limit(1);
+  return row ? row.enabled : true;
+}
+
 /* ------------------------------------------------- in-memory (DEV/TEST) */
 
 interface MemCardRow extends VocabSrsCard {
@@ -202,6 +220,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
   private readonly sessions = new Map<string, VocabSrsSession>();
   private readonly writingPrefs = new Map<string, boolean>();
   private readonly speakingPrefs = new Map<string, boolean>();
+  private readonly kanjiDisplayPrefs = new Map<string, boolean>();
 
   private key(userId: string, wordId: string): string {
     return `${userId}\u0000${wordId}`;
@@ -234,6 +253,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
   async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<VocabSrsQueueWithCount> {
     const writing = this.writingPrefs.get(userId) ?? true;
     const speaking = this.speakingPrefs.get(userId) ?? true;
+    const kanjiDisplay = this.kanjiDisplayPrefs.get(userId) ?? true;
     const serveable: VocabSrsCard[] = [];
     let dueCount = 0;
     for (const [k, row] of this.cards) {
@@ -262,6 +282,7 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
       dueCount,
       writingEnabled: writing,
       speakingEnabled: speaking,
+      kanjiDisplayEnabled: kanjiDisplay,
     };
   }
 
@@ -482,6 +503,14 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     void now; // InMemory twin keeps no clock — param kept for interface parity
     this.speakingPrefs.set(userId, enabled);
   }
+  async kanjiDisplayEnabled(userId: string): Promise<boolean> {
+    return this.kanjiDisplayPrefs.get(userId) ?? true;
+  }
+
+  async setKanjiDisplayEnabled(userId: string, enabled: boolean, now: Date): Promise<void> {
+    void now; // InMemory twin keeps no clock — param kept for interface parity
+    this.kanjiDisplayPrefs.set(userId, enabled);
+  }
 
   reset(): void {
     this.cards.clear();
@@ -540,10 +569,11 @@ export class PgVocabSrsStore implements VocabSrsStore {
    *  UNCAPPED due count + prefs — the page/route quadruple sweep collapses here. */
   async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<VocabSrsQueueWithCount> {
     const { db } = getDbClient();
-    const [rows, writing, speaking] = await Promise.all([
+    const [rows, writing, speaking, kanjiDisplay] = await Promise.all([
       db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId)),
       writingEnabledRow(userId),
       speakingEnabledRow(userId),
+      kanjiDisplayEnabledRow(userId),
     ]);
     const cards = rows.map(rowToCard);
     let dueCount = 0;
@@ -573,6 +603,7 @@ export class PgVocabSrsStore implements VocabSrsStore {
       dueCount,
       writingEnabled: writing,
       speakingEnabled: speaking,
+      kanjiDisplayEnabled: kanjiDisplay,
     };
   }
 
@@ -944,6 +975,18 @@ export class PgVocabSrsStore implements VocabSrsStore {
       .insert(vocabWritingPrefs)
       .values({ userId, speakingEnabled: enabled, updatedAt: now })
       .onConflictDoUpdate({ target: vocabWritingPrefs.userId, set: { speakingEnabled: enabled, updatedAt: now } });
+  }
+
+  async kanjiDisplayEnabled(userId: string): Promise<boolean> {
+    return kanjiDisplayEnabledRow(userId);
+  }
+
+  async setKanjiDisplayEnabled(userId: string, enabled: boolean, now: Date): Promise<void> {
+    const { db } = getDbClient();
+    await db
+      .insert(vocabWritingPrefs)
+      .values({ userId, kanjiDisplayEnabled: enabled, updatedAt: now })
+      .onConflictDoUpdate({ target: vocabWritingPrefs.userId, set: { kanjiDisplayEnabled: enabled, updatedAt: now } });
   }
 }
 
