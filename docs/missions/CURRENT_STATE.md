@@ -1,4 +1,20 @@
-# CURRENT_STATE — WRITING-UX MISSION (فعال — 2026-12-09)
+# CURRENT_STATE — WRITING-UX RELEASE (2026-12-09) — LIVE on production
+
+## Production: e801bb4e (image ghcr.io/abolfazlprog/hanaso:e801bb4eb425803e7e8aaf9b4c86bc856480d467 — registry digest sha256:d0c187bea9abe7957a8279f0f4a2b1d1288882b0acc8834dfec2dbf1ef9717c2)
+
+مأموریت مالک 2026-12-09 «اصلاح UX و منطق نوشتار Review واژگان» (Issue #240) منتشر شد:
+
+- **ریشه‌یابی** (docs/missions/WRITING-UX-ROOT-CAUSES.md — با فایل:خط): بومِ maxWidth-ثابت در وجه ارتفاع‌ثابت؛ سه مسیر نشت پاسخ در وجه نوشتار؛ هدف نوشتار همیشه از readingKana (کانجی هرگز)؛ فونت‌های ثابت ۵۶/۶۴ و ۴۰/۴۸؛ کلیدهای پشت‌کارتِ آماده ولی بلااستفاده؛ cloze بدون ترجمه؛ بدون گزینهٔ کانجی.
+- **پیاده‌سازی** (PR #241 squash @ cd82171 + PR #243 @ e801bb4e): `WritingCanvas fit="face"`؛ pad کاراکتربه‌کاراکتر (خوانش=تنها راهنما، slots per-unit، remount بوم پس از هر تأیید، clear/skip همیشه در دسترس، بازخورد داوری)؛ هدف نوشتار از resolver فرمِ قانونی (قانون ران؛ FSRS دست‌نخورده)؛ نردبان فونت ۴۴/۳۶/۳۰/۲۴؛ پشت‌کارت کامل با تلفظ فارسی (نگاشت قطعی کانا→فارسی، ماژول جدید+تست طلایی) و روبی کلیک‌دار؛ ترجمهٔ cloze با ماسک معنی؛ pref `kanji_display_enabled` (migration 0014 افزایشی) + ردیف prefs سه‌تایی؛ گزارش §۸ (FACET-SELECTION-REPORT.md — بدون تغییر منطق).
+- **تست‌ها**: 1521/1521 (۲۹ جدید) · tsc/eslint/prettier/stylelint صفر · CI سبز: 48300714569 (9b8b304)، 48315413107 (e9f8230)، push run 48301807882 (cd82171).
+- **انتشار**: backup پیش از دیپل (TOC 305، pg_restore --list exit 0): `hanaso-pre-cd82171f…-1796819571.dump` (sha256 0ea68a5e…) و `hanaso-pre-e801bb4e…-1796824447.dump` (a73fc0cb…) → pull با تطبیق digest رجیستری از خود GHCR (gate یک‌بار DIGEST-MISMATCH امن گرفت — digest build-log با index رجیستری متفاوت بود؛ از imagetools inspect سرور resolve شد) → migrate (0014 applied؛ ستون `kanji_display_enabled` در DB تأیید) → swap web+worker → health gate اول-try: `commit=e801bb4e…`.
+- **بازتست واقعی Production** (docs/missions/evidence/WRITING-UX-EVIDENCE.md + اسکرین‌شات‌های wux-01..10): سناریوی اجباری §۳ با حساب `writingux_chk` در مرورگر واقعی — ایستگاه واژگان (۱۶ کارت) → ایستگاه کانجی 人/国 با نوشتن واقعی ضربه‌ها → همان آیتم‌ها خودکار کانجی شدند (イランじん→イラン人) و مخلوط‌ها صادقانه کانایی ماندند؛ نوشتن چند-کاراکتر با پاک‌شدن بوم؛ بوم داخل قاب (موبایل ۱۶۰px، دسکتاپ ۱۶۷px — قبل از فیکس ۴px/۸۴px)؛ ماسک ترجمه؛ toggle کانجی دو-طرفه؛ preview بی‌اثر روی FSRS (history 0 قبل/بعد)؛ یک مرور واقعی با فاصلهٔ واقعی FSRS.
+- نگهداری: image دو-release-قبل (ca6ad314) آزاد شد (۹۴٪→۸۹٪)؛ rollback = image 80e6b76 موجود + الگوی sed/up؛ workflow رسمی production-deploy.yml همچنان در SSH fail است (مسیر عملی همان updater مرحله‌ای مستند) — باز برای مالک.
+- زیرساخت باز: `learn.kotodama.ir` (87.107.129.210) TCP-dead از همهٔ نقاط؛ مبنای تست/انتشار `hanaso.ir`.
+
+---
+
+# CURRENT_STATE — WRITING-UX MISSION (بایگانی CP-W1)
 
 ## Branch: writing-ux (from main @ 80e6b76) — Issue: #240
 
@@ -11,7 +27,7 @@
 - Issue پیگیری مأموریت: #240 (چک‌لیست کامل §۲..§۱۰).
 - Branch: `writing-ux` از main @ 80e6b76 ساخته شد؛ این کامیت = Checkpoint پیش از هر تغییر کد.
 
-نقشهٔ فازها (هنوز شروع نشده — این فقط برنامه است، نه ادعای انجام):
+نقشهٔ فازها (در CP-W4/W5 اجرا شد — سابقهٔ کامل در CHECKPOINT_LOG):
 
 - **F1 ریشه‌یابی**: مؤلفه نوشتار واژگان، کارت Front/Back، word-form resolver موجود (#239)، جملهٔ cloze، و مسیر دادهٔ Back — با خواندن واقعی کد و بازکردن سایت؛ خروجی: سند ریشه‌یابی.
 - **F2 پیاده‌سازی مرحله‌به‌مرحله**: §۲ (بوم درون قاب + کاراکتربه‌کاراکتر + پاک‌سازی بوم + پیشرفت)، §۲ج/§۳ (حذف لو رفتن پاسخ + کانجی سیستمیک روی تکمیل واقعی ایستگاه)، §۴ (فونت/ابعاد)، §۵ (پشت کارت کامل از دادهٔ واقعی)، §۶ (ترجمهٔ فارسی جمله)، §۷ (گزینهٔ کانجی در تشخیص/گفتاری) — هر مرحله commit+push.
