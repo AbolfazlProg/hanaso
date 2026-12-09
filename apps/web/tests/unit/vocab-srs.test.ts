@@ -82,21 +82,20 @@ describe('the per-facet scheduler', () => {
   it('validVocabSrsFacets: inactive/content-less facets are excluded honestly', () => {
     // writing and speaking are INDEPENDENT opt-ins (a learner who disabled
     // handwriting still earns the speaking facet — the mission's law)
-    expect(validVocabSrsFacets({ writingEnabled: false, speakingEnabled: true, speakingAudioAvailable: true })).toEqual([
-      ...VOCAB_SRS_READING_FACETS,
-      'speaking',
-    ]);
-    expect(
-      validVocabSrsFacets({ writingEnabled: true, speakingEnabled: true, speakingAudioAvailable: false }),
-    ).toEqual([...VOCAB_SRS_READING_FACETS, 'writing']);
+    expect(validVocabSrsFacets({ writingEnabled: false, speakingEnabled: true, speakingAudioAvailable: true })).toEqual(
+      [...VOCAB_SRS_READING_FACETS, 'speaking'],
+    );
+    expect(validVocabSrsFacets({ writingEnabled: true, speakingEnabled: true, speakingAudioAvailable: false })).toEqual(
+      [...VOCAB_SRS_READING_FACETS, 'writing'],
+    );
     expect(validVocabSrsFacets({ writingEnabled: true, speakingEnabled: true, speakingAudioAvailable: true })).toEqual([
       ...VOCAB_SRS_READING_FACETS,
       'writing',
       'speaking',
     ]);
-    expect(validVocabSrsFacets({ writingEnabled: false, speakingEnabled: false, speakingAudioAvailable: true })).toEqual(
-      VOCAB_SRS_READING_FACETS,
-    );
+    expect(
+      validVocabSrsFacets({ writingEnabled: false, speakingEnabled: false, speakingAudioAvailable: true }),
+    ).toEqual(VOCAB_SRS_READING_FACETS);
   });
 
   it('a weak answer locks the focus to the graded facet; strength drains it', () => {
@@ -132,7 +131,7 @@ describe('the per-facet scheduler', () => {
   it('ensureCoverageFacets (§۵ migration): only uncovered VALID facets materialize — idempotent, never a reset', () => {
     const card = createVocabSrsCard('voc-daigaku', null, NOW); // reading four only
     // grade recognition twice → covered; its schedule carries AS-IS
-    let c = applyVocabSrsReview(card, { wordId: 'voc-daigaku', facet: 'recognition', rating: 'good' }, LATER).card;
+    const c = applyVocabSrsReview(card, { wordId: 'voc-daigaku', facet: 'recognition', rating: 'good' }, LATER).card;
     const recognitionDue = c.facets.recognition!.due.getTime();
     // the migration: writing/speaking valid → materialized as empty cards
     const valid: VocabSrsFacet[] = [...VOCAB_SRS_READING_FACETS, 'writing', 'speaking'];

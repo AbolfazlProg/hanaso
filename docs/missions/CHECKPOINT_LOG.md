@@ -1,5 +1,14 @@
 # CHECKPOINT_LOG — مأموریت «ADAPTIVE REVIEW SCHEDULER» (Issue #251)
 
+## CP-A4 — 2026-12-10 — ۱۲ سناریوی §۶ + دروازه‌های کیفیت کامل (A4 بسته شد)
+
+- ادامه از CP-A0 (جلسه‌ی قبل قطع شد): هسته (A1+A2+A3) در کامیت 22b28c2 روی برنچ بود — کلون تازه، وابستگی‌ها نصب، راستی‌آزمایی مستقل از صفر.
+- **فایل اختصاصی ۱۲ سناریو**: `apps/web/tests/unit/adaptive-scheduler.test.ts` — س۱..س۱۲ مطابق متن مالک، هرکدام یک it مستقل (جدول کامل اثبات‌ها در §۷ سند گزارش). ۱۱/۱۲ در اجرای اول؛ ۴ اصلاح ادعای تست (نه کد): حساب dueCount با writing خاموش (۵+۴)، بازگشت فاست در FAR بدون قید باند (Good از New → Learning Steps می‌ماند)، ضعف شنیداری با Hard در state=2 (Again → Relearning می‌برد)، هم‌واژه‌ی متوالی فقط در دنباله‌ی ته‌صف مجاز (هیچ واژه‌ی دیگری برای interleave نمانده).
+- **پروب‌های واقعی FSRS** (پیش از تست): New+Good/Hard → state=1 (due دقیقه‌ای)؛ New+Easy → state=2 (due~۸ روز)؛ از state=2: Hard→Review می‌ماند (~۹ روز)، Again→Relearning(state=3) — همه در باندها بازتابیده.
+- **کیفیت**: واحد ۱۵۴۲/۱۵۴۲ (۱۴۱ فایل؛ +۱۲) · tsc=0 · eslint=0 (یک prefer-const در تست قبلی اصلاح) · prettier clean (۷ فایل بازفرمت) · stylelint=0. Integration (Pg) در CI.
+- اسناد به‌روز: CURRENT_STATE (A1-A4 تیک) + گزارش §۷ در ADAPTIVE-SCHEDULER-REPORT.
+- گام بعد (A5): commit+push → PR → CI → GHCR → Backup → Deploy مرحله‌ای → تست مرورگر واقعی Production → SHA نهایی.
+
 ## CP-A0 — 2026-12-10 — شروع مأموریت (برنچ feat/adaptive-review-scheduler، پیش از هر تغییر کد)
 
 - وضعیت واقعی: main @ 2b0a427 (سند ROOT-FIX #250)؛ Production https://hanaso.ir سالم روی 150cbc89 (health: commit/DB OK از VPS loopback). مبنای تست = فقط hanaso.ir.

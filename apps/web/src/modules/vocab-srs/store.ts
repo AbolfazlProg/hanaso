@@ -402,10 +402,9 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
       }
       // Coverage entry (Issue #251 §۱): ALL valid facets ride the card from
       // the start — the first cycle experiences every method, in order.
-      this.cards.set(
-        key,
-        { ...createVocabSrsCard(wordId, station, now, valid.get(wordId) ?? VOCAB_SRS_READING_FACETS) },
-      );
+      this.cards.set(key, {
+        ...createVocabSrsCard(wordId, station, now, valid.get(wordId) ?? VOCAB_SRS_READING_FACETS),
+      });
       enrolled.push(wordId);
     }
     return { enrolled, already };
@@ -648,9 +647,8 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
       return this.ensureSession(userId, buildQueue, now);
     }
     const fresh = precomputed ?? (await buildQueue());
-    const { reconcileQueue, assertReconcileInvariants, schedulerPriority } = await import(
-      '@/modules/review/session-reconcile'
-    );
+    const { reconcileQueue, assertReconcileInvariants, schedulerPriority } =
+      await import('@/modules/review/session-reconcile');
     const result = reconcileQueue(
       {
         queue: existing.queue.map((e) => `${e.wordId}\u0000${e.facet}`),
@@ -940,7 +938,12 @@ export class PgVocabSrsStore implements VocabSrsStore {
       { writing: () => writingEnabledRow(userId), speaking: () => speakingEnabledRow(userId) },
     );
     const materialized: Array<{ wordId: string; facets: string[] }> = [];
-    const updates: Array<{ wordId: string; facets: VocabSrsCard['facets']; introducedAt: Record<string, string>; phase: string }> = [];
+    const updates: Array<{
+      wordId: string;
+      facets: VocabSrsCard['facets'];
+      introducedAt: Record<string, string>;
+      phase: string;
+    }> = [];
     for (const row of rows) {
       const card = rowToCard(row);
       const { card: ensured, added } = ensureCoverageFacets(card, now, valid.get(card.wordId) ?? []);
@@ -1258,9 +1261,8 @@ export class PgVocabSrsStore implements VocabSrsStore {
         return this.rowToSession(inserted!);
       }
       const fresh = precomputed ?? (await buildQueue());
-      const { reconcileQueue, assertReconcileInvariants, schedulerPriority } = await import(
-        '@/modules/review/session-reconcile'
-      );
+      const { reconcileQueue, assertReconcileInvariants, schedulerPriority } =
+        await import('@/modules/review/session-reconcile');
       const pinnedQueue = row.queue as Array<{ wordId: string; facet: string }>;
       const result = reconcileQueue(
         {

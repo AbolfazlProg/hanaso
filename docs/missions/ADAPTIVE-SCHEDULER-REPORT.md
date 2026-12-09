@@ -117,18 +117,18 @@
 
 ## ۳) تفاوت رفتاری (قدیم → جدید)
 
-| رفتار | قدیم | جدید |
-|---|---|---|
-| ورود facetها به مرور | تدریجی: ۱ facet در هر پاسخ قوی با شرط زنجیره | همه‌ی facetهای معتبر در enroll (کارت New، due=now) |
-| اولین تجربه‌ی واژه | هر facet هر وقت موعدش رسید | چرخه‌ی Coverage به‌ترتیب قانونی (tier-major بین واژه‌ها) |
-| ترتیب صف | dueMs (+focus) | سه باند: Learning-step → Coverage → Adaptive(ضعف‌محور) |
-| ضعف | قفل focus تک‌facet | امتیاز ضعف per-facet (decay ۱۴روزه) — همه‌ی ضعف‌ها همزمان فعال |
-| دو facet هم‌واژه پشت‌سرهم | می‌افتاد | anti-consecutive (مگر تکرار موعددار Learning) |
-| Good/Easy | قفل focus تخلیه | decay شمارنده‌ها + موعد FSRS — «قوت» دوباره زودهنگام سرو نمی‌شود |
-| رفرش وسط Coverage | ترتیب صف پین‌شده حفظ | همان + بازتولید قطعی از وضعیت پایدار (facet_stats/facets) |
-| Review All | ادغام زمانی + refKey الفبایی در تساوی | همان ادغام + rank scheduler در تساوی (ترتیب Coverage/Adaptive حفظ) |
-| شمارنده‌ی واژگان | facetهای موعددار (writing-pref فیلتر) | همان + speaking-pref فیلتر + facetهای Coverage (New) شمرده می‌شوند |
-| migration | — | افزایشی: backfill پوشش (facets معتبرِ غایب = کارت New) + ستون facet_stats/phase؛ هیچ reset |
+| رفتار                     | قدیم                                         | جدید                                                                                       |
+| ------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| ورود facetها به مرور      | تدریجی: ۱ facet در هر پاسخ قوی با شرط زنجیره | همه‌ی facetهای معتبر در enroll (کارت New، due=now)                                         |
+| اولین تجربه‌ی واژه        | هر facet هر وقت موعدش رسید                   | چرخه‌ی Coverage به‌ترتیب قانونی (tier-major بین واژه‌ها)                                   |
+| ترتیب صف                  | dueMs (+focus)                               | سه باند: Learning-step → Coverage → Adaptive(ضعف‌محور)                                     |
+| ضعف                       | قفل focus تک‌facet                           | امتیاز ضعف per-facet (decay ۱۴روزه) — همه‌ی ضعف‌ها همزمان فعال                             |
+| دو facet هم‌واژه پشت‌سرهم | می‌افتاد                                     | anti-consecutive (مگر تکرار موعددار Learning)                                              |
+| Good/Easy                 | قفل focus تخلیه                              | decay شمارنده‌ها + موعد FSRS — «قوت» دوباره زودهنگام سرو نمی‌شود                           |
+| رفرش وسط Coverage         | ترتیب صف پین‌شده حفظ                         | همان + بازتولید قطعی از وضعیت پایدار (facet_stats/facets)                                  |
+| Review All                | ادغام زمانی + refKey الفبایی در تساوی        | همان ادغام + rank scheduler در تساوی (ترتیب Coverage/Adaptive حفظ)                         |
+| شمارنده‌ی واژگان          | facetهای موعددار (writing-pref فیلتر)        | همان + speaking-pref فیلتر + facetهای Coverage (New) شمرده می‌شوند                         |
+| migration                 | —                                            | افزایشی: backfill پوشش (facets معتبرِ غایب = کارت New) + ستون facet_stats/phase؛ هیچ reset |
 
 ## ۴) سیاست انتقال کاربران قبلی (§۵ مأموریت)
 
@@ -159,9 +159,42 @@
   validFacets/ensureCoverage/facetStats/سه باند/vocabPriority) — تست واحد هسته.
 - **A2** store.ts (هر دو پیاده‌سازی): enroll معتبر-محور، ensureCoverageFacets، submit
   (facetStats/decay/phase، حذف introducePendingFacets)، listDueQueueWithCount (باند‌ها
-  + فیلتر صوت per-word)، stats.ts (فیلتر speaking) — تست‌ها.
+  - فیلتر صوت per-word)، stats.ts (فیلتر speaking) — تست‌ها.
 - **A3** session-reconcile (priorityOf قابل‌تزریق) + all-queue (rank tie-break) + backfill
   (ensureCoverage) — تست‌ها (۱۲ سناریوی §۶).
 - **A4** integration (Pg) + کیفیت (tsc/eslint/prettier/stylelint) + گزارش نهایی.
 - **A5** PR → CI → GHCR → Backup → Deploy مرحله‌ای → تست مرورگر واقعی Production
   (Coverage → Adaptive با حساب آزمایشی) → مستندسازی SHA نهایی.
+
+---
+
+## ۷) گزارش A4 — ۱۲ سناریوی §۶ + دروازه‌های کیفیت (تاریخ: ۲۰۲۶-۱۲-۱۰)
+
+فایل اختصاصی `apps/web/tests/unit/adaptive-scheduler.test.ts` — هر سناریوی اجباری
+مأموریت، شماره‌گذاری س۱..س۱۲ دقیقاً مطابق متن مالک، هرکدام یک `it` مستقل:
+
+| # | سناریو (متن مالک) | اثبات |
+|---|---|---|
+| س۱ | شش facet معتبر → ترتیب اولیه ۱..۶ | enroll واژه‌ی صوت‌دار → صف دقیقاً [recognition→speaking]، همه باند coverage، dueCount=6 |
+| س۲ | غیرفعال/بی‌صوت وارد Coverage نشوند | writing خاموش → فاست متریالیزه نمی‌شود؛ واژه‌ی بی‌صوت → speaking صادقانه حذف؛ شمارش ۵+۴ |
+| س۳ | refresh/خروج-ورود وسط Coverage ترتیب را حفظ کند | دو Good واقعی → بازسازی صف تازه = همان ترتیب بقیه‌ی قانونی؛ clearSession+ensureSession = همان صف؛ rebuild دوم = rebuild اول (قطعی) |
+| س۴ | Again → Relearning زودتر مطابق FSRS | submit Again → stateAfter=1، requeued=true (همان نشست)؛ صف در +۲ دقیقه: باند steps قبل از coverage؛ due دقیقه‌ای واقعی |
+| س۵ | Hard ثبت و تمرکز بیشتر در چرخه تطبیقی | facetStats: hardCount/hardStreak/lastRating ثبت؛ weaknessOf>0 در برابر Good=0 |
+| س۶ | Good/Easy حذف بی‌دلیل از تاریخچه/مواعد نکند | revlog دو ردیف با rating ها؛ هر شش فاست روی کارت؛ due جلو رفته؛ در FAR دوباره برمی‌گردد |
+| س۷ | بعد از پایان Coverage انتخاب واقعاً تطبیقی | پوشش کامل → phase='adaptive'؛ هر شش مدخل در باند adaptive |
+| س۸ | ضعف شنیداری → مرور بیشتر همان مهارت | دو Hard شنیداری → listening اول در باند adaptive؛ قوی‌ها فقط بعد از؛ ضعف قدیمیِ اصلاح‌شده decay شده پایین‌تر از ضعف تازه |
+| س۹ | جلوگیری از تکرار متوالی یک واژه (مگر Relearning) | دو واژه × ۶ فاست: tier-major + spreadWords → هیچ دو هم‌واژه‌ی متوالی جز دنباله‌ی ته‌صف؛ تکرار steps (Relearning موعددار) = پشت‌سرهم «با دلیل» |
+| س۱۰ | Review All و مرور اختصاصی دقیقاً یک منطق | برش vocab در buildReviewAllQueue = دقیقاً همان ترتیب listDueQueue همان store (رشته‌ی id:slot برابر رشته‌ی wordId:facet) |
+| س۱۱ | شمارنده‌ها با تعداد واقعی واجد شرایط و موعددار | ۶+۵=۱۱؛ کپ صف ۳ اما dueCount=۱۱؛ خاموش‌کردن writing → ۹ در صف و شمارنده با هم |
+| س۱۲ | هیچ کارت/facetی با خروج گم نشود | نشست ۱۲تایی → دو submit → clearSession → rebuild = ۱۰ باقی‌مانده همه حاضر؛ دو فاستِ امتیازخورده در FAR دوباره در صف |
+
+**یافته‌ی واقعی از پروب‌ها (مهم):** کارت New با Good/Hard/Again وارد Learning Steps می‌شود
+(state=1، due دقیقه‌ای) و فقط Easy مستقیم Review می‌شود (state=2)؛ از state=2، Hard در
+Review می‌ماند (due~۹ روز) و Again به Relearning (state=3) می‌رود — همه‌ی این‌ها در
+باند steps/adaptive دقیقاً بازتابیده و در س۴/س۸ پین شده‌اند. فاصله‌ی واقعی زیر
+دکمه‌ها همین موتور است.
+
+**کیفیت (A4):** واحد **۱۵۴۲/۱۵۴۲** (۱۴۱ فایل؛ +۱۲ سناریو) · tsc=0 · eslint=0 ·
+prettier clean (۷ فایل بازفرمت شد) · stylelint=0. Integration (Pg) در CI اجرا می‌شود.
+گام بعد (A5): PR → CI → GHCR → Backup → Deploy مرحله‌ای → تست مرورگر واقعی روی
+https://hanaso.ir (Coverage → Adaptive با حساب آزمایشی).

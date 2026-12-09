@@ -479,7 +479,14 @@ export function buildVocabSrsQueue(cards: VocabSrsCard[], now: Date, limit: numb
         });
       } else {
         // Band 3 — coverage: tier-major, the canonical first-cycle order.
-        coverage.push({ ...base, band: 'coverage', rank: 0, weakness: 0, dueMs, facetIdx: VOCAB_SRS_FACET_INDEX[facet] });
+        coverage.push({
+          ...base,
+          band: 'coverage',
+          rank: 0,
+          weakness: 0,
+          dueMs,
+          facetIdx: VOCAB_SRS_FACET_INDEX[facet],
+        });
       }
     }
   }

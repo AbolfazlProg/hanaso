@@ -83,10 +83,7 @@ function nonVocabComparator(a: ReviewAllQueueEntry, b: ReviewAllQueueEntry): num
  * order is never inverted, the non-vocab order is never inverted, and each
  * vocab card sits no later than the first non-vocab card that out-due's it.
  * Deterministic; no comparator cycles (it is a merge, not a sort). */
-function weaveVocabSequence(
-  nonVocab: ReviewAllQueueEntry[],
-  vocab: ReviewAllQueueEntry[],
-): ReviewAllQueueEntry[] {
+function weaveVocabSequence(nonVocab: ReviewAllQueueEntry[], vocab: ReviewAllQueueEntry[]): ReviewAllQueueEntry[] {
   const out: ReviewAllQueueEntry[] = [];
   let vi = 0;
   for (const nv of nonVocab) {

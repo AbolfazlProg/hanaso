@@ -8,10 +8,10 @@ Coverage (همه‌ی facetهای معتبر به‌ترتیب قانونی، ti
 سیاست انتقال: docs/missions/ADAPTIVE-SCHEDULER-REPORT.md.
 
 - [x] CP-A0: Issue #251 + برنچ + Checkpoint (اسناد).
-- [ ] A1 هسته‌ی خالص scheduler + migration 0015 (facet_stats/phase)
-- [ ] A2 storeها (enroll معتبر-محور / ensureCoverageFacets / submit با facetStats) + stats
-- [ ] A3 reconcile (priorityOf) + all-queue (rank) + backfill (پوشش افزایشی)
-- [ ] A4 ۱۲ سناریوی §۶ (unit) + integration + کیفیت
+- [x] A1 هسته‌ی خالص scheduler + migration 0015 (facet_stats/phase) — کامیت 22b28c2
+- [x] A2 storeها (enroll معتبر-محور / ensureCoverageFacets / submit با facetStats) + stats — کامیت 22b28c2
+- [x] A3 reconcile (priorityOf) + all-queue (rank) + backfill (پوشش افزایشی) — کامیت 22b28c2
+- [x] A4 ۱۲ سناریوی §۶ (فایل اختصاصی tests/unit/adaptive-scheduler.test.ts، س۱..س۱۲ هرکدام یک it) + کیفیت کامل: **۱۵۴۲/۱۵۴۲ واحد (۱۴۱ فایل)** · tsc=0 · eslint=0 · prettier clean · stylelint=0. Integration (Pg) در CI.
 - [ ] A5 PR → CI → GHCR → Backup → Deploy → تست مرورگر واقعی Production → SHA نهایی
 
 ---
