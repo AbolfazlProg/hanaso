@@ -1,3 +1,19 @@
+# CURRENT_STATE — CONTENT-STUDIO CH02 AUTHORING PACK (2026-12-09) — بستهٔ Export تحویل شد؛ در انتظار بازنویسی مالک/مدل خارجی
+
+## Branch: content-studio-ch02 (from main @ 194942d) — Issue: #245
+
+مأموریت مالک 2026-12-09 «آماده‌سازی و بازطراحی محتوای فصل دوم HANASO با Content Studio» — فاز Export کامل شد؛ **هیچ محتوایی بازنویسی/اعمال/منتشر نشده**. گام بعدی = تحویل بسته به مالک برای مدل نویسندهٔ فارسی؛ سپس اعتبارسنجی نسخهٔ بازگشتی با همین زیرساخت (گام ۵..۹ مأموریت).
+
+- منبع حقیقت تألیف: `apps/web/src/modules/curriculum/content/` (ADR-008 content-as-code) + `apps/web/src/modules/dialogue/content/dialogue.first-meeting-01.yaml` + مانیفست‌های صوت + `kanji/n5-reference.ts`. پلن YAML فصل (`content/lesson-engine/plans/first-meeting-01.plan.yaml`) فقط مرجع جانبی است (phaseStatus: extracted — با کد runtime هم‌گام نیست؛ مثلاً canDo آن «۱۴ نوبتی» و کد «۱۳ خطی»).
+- وضعیت شروع: main @ `194942d310e1d83983cb27d2d3b479f172a9bf40` (PR #244 — رکورد انتشار WRITING-UX)؛ Production سالم روی `e801bb4e` (health مستقیم از بیرون OK). مأموریت قبلی WRITING-UX کامل منتشر شده (بایگانی در همین فایل).
+- **تحویل نهایی بسته**: `ops/content-studio/ch02/pack/` — `README.md` (دستورالعمل مدل) + `manifest.md` (gitCommit `cad10a7`/sourceDigest/registryDigest `ce276228`/payloadDigest) + ۲۳ فایل ایستگاه + ۸ فایل مرجع (واژگان/گرامر/عبارت/کانجی/مکالمه/صوت/نقشهٔ دانش/بانک تسلط) + فایل تجمیعی `HANASO-CHAPTER-02-CONTENT-PACK.md` (~۷.۲k خط با نشانه‌های `SECTION` برای شکافتن ماشینی). شمارش از کد: ۲۳ ایستگاه / ۹۷ سؤال (۸۵ practice + ۱۲ mastery) / ۱۱ واژه / ۵ گرامر / ۸ عبارت / ۲ کانجی / ۱۳ خط مکالمه / ۱۴ صوت خط + ۱۱ صوت مستقل واژه.
+- **اعتبارسنجی**: `validate-pack.ts` (مسیر dir یا فایل تجمیعی) — بازسازی payload از YAML + گیت‌های واقعی `runEqa` (همه‌ی EQA + معافیت‌ها + صوت commit‌شده) روی فصل بازسازی‌شده؛ نتیجه روی بستهٔ سالم: `IMPORT-READY`، صفر خطا، round-trip keep-محض = **byte-identical با payload زندهٔ مخزن** (apply = صفر تغییر). تست ضد دستکاری/نسخهٔ قدیمی/سؤال گم‌شده/نوع اختراعی/MCQ<3/نردبان بازخورد ناقص/پیش‌نیاز نقض — همگی در `tests/unit/content-pack.test.ts` (۱۸ تست) و در CI.
+- **تست کامل**: سوئیت کامل ۱۵۳۹/۱۵۳۹ سبز · tsc=0 · eslint=0 (استثنای محدودِ `scripts/**` برای no-explicit-any در ابزار آفلاین) · prettier clean (`ops/content-studio/**` تولیدی ignore شد) · CI روی برنچ سبز (run مربوط در CHECKPOINT_LOG).
+- **رندر RTL/ژاپنی موبایل+دسکتاپ روی Production واقعی** (`hanaso.ir`، حساب آزمایشی `contentchk1`): journey فصل ۰۲ + ایستگاه anchor (player دو‌زبانه) + ایستگاه گرامر (خط‌آموزی دوزبانه + جدول ساختار LTR درون RTL + سؤال word-order با chips) — ۱۱ اسکرین‌شات در `download/content-studio-ch02/render-check/`. هیچ overflow/bidi شکسته دیده نشد؛ ارقام فارسی/روماجی/فوریگانا درست.
+- محدودیت فعال: مدل خارجی فقط محتواست؛ شناسه‌های سیستمی/روابط Registry/پیش‌نیازها محافظت‌شده‌اند؛ صوت روی VPS/Production ممنوع.
+
+---
+
 # CURRENT_STATE — WRITING-UX RELEASE (2026-12-09) — LIVE on production
 
 ## Production: e801bb4e (image ghcr.io/abolfazlprog/hanaso:e801bb4eb425803e7e8aaf9b4c86bc856480d467 — registry digest sha256:d0c187bea9abe7957a8279f0f4a2b1d1288882b0acc8834dfec2dbf1ef9717c2)
