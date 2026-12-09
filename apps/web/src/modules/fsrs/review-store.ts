@@ -63,6 +63,10 @@ export interface FsrsSubmitResult {
 export interface FsrsReviewStore {
   /** Cards due at-or-before `now`, oldest due first, bounded (limit ≤ 50). */
   listDue(userId: string, now: Date, limit: number): Promise<FsrsQueueItem[]>;
+  /** ROOT-FIX §6 (Issue #247) — the due queue WITH each row's live FSRS Card:
+   *  the legacy runner's shared RatingButtons need the real per-button
+   *  intervals (the same schedule payload the kana/vocab queues carry). */
+  listDueWithSchedule(userId: string, now: Date, limit: number): Promise<Array<FsrsQueueItem & { schedule: Card }>>;
   /** Count of currently-due cards (for «پنل من» — no card payload crosses). */
   countDue(userId: string, now: Date): Promise<number>;
   /** Station-completion enrollment — idempotent (existing cards untouched). */
@@ -121,6 +125,14 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
       const { dueMs, ...rest } = item;
       void dueMs;
       return rest;
+    });
+  }
+
+  async listDueWithSchedule(userId: string, now: Date, limit: number): Promise<Array<FsrsQueueItem & { schedule: Card }>> {
+    const due = await this.listDue(userId, now, limit);
+    return due.map((d) => {
+      const row = this.cards.get(this.key(userId, d.itemId));
+      return { ...d, schedule: row ? row.card : createEmptyCard(now) };
     });
   }
 
@@ -243,6 +255,31 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
       wave: r.wave === 2 ? 2 : 1,
       dueAt: r.due.toISOString(),
       contextLineId: r.contextLineId ?? undefined,
+    }));
+  }
+
+  async listDueWithSchedule(userId: string, now: Date, limit: number): Promise<Array<FsrsQueueItem & { schedule: Card }>> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select({
+        itemId: fsrsCards.itemId,
+        kind: fsrsCards.kind,
+        wave: fsrsCards.wave,
+        due: fsrsCards.due,
+        contextLineId: fsrsCards.contextLineId,
+        card: fsrsCards.card,
+      })
+      .from(fsrsCards)
+      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now)))
+      .orderBy(fsrsCards.due)
+      .limit(Math.min(Math.max(limit, 1), 50));
+    return rows.map((r) => ({
+      itemId: r.itemId,
+      kind: r.kind,
+      wave: r.wave === 2 ? 2 : 1,
+      dueAt: r.due.toISOString(),
+      contextLineId: r.contextLineId ?? undefined,
+      schedule: r.card,
     }));
   }
 

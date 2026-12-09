@@ -1,12 +1,12 @@
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
-import { getFsrsProfileStore, getReviewAllSessionStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { getFsrsProfileStore, getFsrsReviewStore, getReviewAllSessionStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { resolveKanaSrsCard } from '@/modules/kana-srs/resolve';
 import { resolveVocabSrsCardWithContext } from '@/modules/vocab-srs/resolve';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
-import { resolveReviewCard } from '@/modules/fsrs/item-registry';
+import { resolveReviewCardWithContext } from '@/modules/fsrs/item-registry';
 import { AllReviewRunner, type AllRunnerEntry } from './all-review-runner';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
@@ -53,7 +53,11 @@ export default async function ReviewAllPage() {
     const session = await store.ensureSession(learnerId, now);
     /* WRITING-UX §7: the kanji-display choice rides every vocab entry (the
      * embedded runner's fronts must match /review/vocab). */
-    const [profile, learnerKanji, vocabKanjiDisplay] = await Promise.all([
+    /* ROOT-FIX §6 (Issue #247) — the legacy entries resolve with their live
+     * FSRS Card + the learner's profile, so the shared RatingButtons show the
+     * REAL per-button intervals on legacy cards too (one due-with-schedule
+     * scan feeds the map; an entry no longer due renders honest-absent). */
+    const [profile, learnerKanji, vocabKanjiDisplay, legacyDue] = await Promise.all([
       getFsrsProfileStore()
         .get(learnerId)
         .catch(() => null),
@@ -61,7 +65,11 @@ export default async function ReviewAllPage() {
       getVocabSrsStore()
         .kanjiDisplayEnabled(learnerId)
         .catch(() => true),
+      getFsrsReviewStore()
+        .listDueWithSchedule(learnerId, now, 50)
+        .catch(() => []),
     ]);
+    const legacyScheduleById = new Map(legacyDue.map((l) => [l.itemId, l]));
 
     const slice = session.queue.slice(session.position, session.position + 50);
     entries = slice.map((ref): AllRunnerEntry => {
@@ -91,7 +99,11 @@ export default async function ReviewAllPage() {
         );
         return { kind: 'vocab', refKey, vocabCard: resolved.card, vocabKanjiDisplay };
       }
-      const legacyResolved = resolveReviewCard(ref.id, (ref.slot ?? 'w') as Parameters<typeof resolveReviewCard>[1]);
+      const legacyResolved = resolveReviewCardWithContext(ref.id, (ref.slot ?? 'w') as Parameters<typeof resolveReviewCardWithContext>[1], {
+        schedule: legacyScheduleById.get(ref.id)?.schedule,
+        now,
+        profile,
+      });
       return { kind: 'legacy', refKey, legacyCard: legacyResolved };
     });
     initialIndex = 0; // the slice STARTS at the session pointer — index 0 IS the current card

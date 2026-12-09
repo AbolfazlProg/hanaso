@@ -23,9 +23,11 @@ import { transliterateKanaToFa } from '@/modules/curriculum/content/translit-sta
 import { listChapterCards, type FsrsCardKind, type FsrsCardDescriptor } from './integration';
 import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
+import { wordAudioEntry } from '@/modules/audio/word-audio';
 import { loadDialogueBundle } from '@/lib/poc/dialogue-bundle';
 import { KANJI_ITEMS_BY_ID } from '@/modules/curriculum/kanji';
 import { cardSatisfiesTemplate } from './review-contract';
+import { previewKanaSrsIntervals } from '@/modules/kana-srs/resolve';
 
 /** The display payload of one review card (the client DTO, server-resolved). */
 export interface ResolvedReviewCard {
@@ -54,6 +56,11 @@ export interface ResolvedReviewCard {
   note?: string;
   /** The registry could not resolve this item — honest unknown card. */
   unknown?: boolean;
+  /** ROOT-FIX §6 (Issue #247): real per-button FSRS intervals (ms), computed
+   *  from the legacy row's LIVE Card with the learner's own engine — the
+   *  shared RatingButtons show them under the four labels. Absent → no
+   *  sub-labels (honest-absent, same as the kana/vocab contract). */
+  previewIntervalsMs?: Record<'again' | 'hard' | 'good' | 'easy', number>;
 }
 
 interface IndexedCard extends FsrsCardDescriptor {
@@ -102,6 +109,38 @@ function resolveKanaCard(itemId: string): ResolvedReviewCard | null {
     audio: kanaAudioUrls(kana.kanaId) ?? undefined,
     note: itemId.startsWith('kn-disc-') ? 'کارت تمایز جفت — شکل را از جفتِ شبیهش جدا کن.' : undefined,
   };
+}
+
+/**
+ * ROOT-FIX §6 (Issue #247) — the CONTEXT-aware resolve: the legacy surface's
+ * pages call this so the shared RatingButtons get the REAL FSRS intervals
+ * (the row's live Card + the learner's profile — the same preview helper the
+ * kana/vocab resolves ride). `resolveReviewCard` stays the thin path for
+ * callers without a schedule.
+ */
+export function resolveReviewCardWithContext(
+  itemId: string,
+  kind: string,
+  ctx: {
+    schedule?:
+      | {
+          state: number;
+          stability: number;
+          difficulty: number;
+          due: Date;
+          last_review?: Date | null;
+          reps: number;
+          lapses: number;
+        }
+      | undefined;
+    now?: Date;
+    profile?: import('@/modules/kana-srs/engine').FsrsProfile | null;
+  } = {},
+): ResolvedReviewCard {
+  const card = resolveReviewCard(itemId, kind);
+  if (card.unknown || !ctx.schedule) return card;
+  const preview = previewKanaSrsIntervals(ctx.schedule, ctx.now ?? new Date(), ctx.profile ?? null);
+  return preview ? { ...card, previewIntervalsMs: preview } : card;
 }
 
 /**
@@ -183,7 +222,17 @@ export function resolveReviewCard(itemId: string, kind: string): ResolvedReviewC
       readingKana: word.readingKana,
       romaji: word.romaji,
       translitFa: errors.length === 0 ? translitFa : undefined,
-      audio: hostWordAudioUrls(word.term) ?? undefined,
+      /* ROOT-FIX §6 (Issue #247) — the word's OWN independent audio (the
+       * DD-119 registry, keyed by the word's audio id — the same source the
+       * vocab-srs resolve reads); the host-word registry stays a fallback for
+       * words whose committed asset lives there. Never a sentence stand-in. */
+      audio:
+        (() => {
+          const entry = wordAudioEntry(word.wordAudio ?? word.id);
+          if (entry?.path?.opus) return { opus: entry.path.opus, m4a: entry.path.m4a };
+          const host = hostWordAudioUrls(word.term);
+          return host ?? undefined;
+        })(),
     };
   }
   // grammar clusters — contentRef IS the cluster id (gr-desu-identity …)
