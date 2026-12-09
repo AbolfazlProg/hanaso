@@ -1,3 +1,15 @@
+# CHECKPOINT_LOG — مأموریت «CONTENT-STUDIO CH02» (بستهٔ محتوای فصل دوم)
+
+## CP-S1 — 2026-12-09 — شروع مأموریت CONTENT-STUDIO (برنچ content-studio-ch02، پیش از هر تغییر کد)
+
+- وضعیت واقعی هنگام شروع: main @ `194942d310e1d83983cb27d2d3b479f172a9bf40`؛ Production = `e801bb4e…` روی `https://hanaso.ir` (health مستقیم OK، uptime واقعی) — دامنهٔ قدیمی منسوخ طبق دستور مالک.
+- کشف منابع انجام شد (بدون حدس): منبع حقیقت تألیف = `modules/curriculum/content/` (index.ts + chapter-fm01.{items,stations,exercises}.ts + kana-items + n5-reference) + دیالوگ YAML (۱۳ خط، tokens/reading/teaches) + مانیفست صوت واژه‌ها (۱۱ مدخل wa-fm01-*، همه asr-verified در مانیفست) + پلن YAML جانبی.
+- فصل شمارش شد از کد: ۲۳ ایستگاه (۲ unit)، ۹۷ تمرین (۸۵ practice + ۱۲ mastery)، ۱۱ واژه، ۵ خوشهٔ گرامر، ۸ عبارت، ۲ کانجی اختصاصی (人/国)، ۱۷ نوع ExerciseType در Renderer.
+- این کامیت = Checkpoint اولیه برنچ `content-studio-ch02` (فقط اسناد مأموریت؛ صفر تغییر محتوا).
+- Issue پیگیری مأموریت: ثبت در همین چک‌پوینت (شماره در CURRENT_STATE).
+
+---
+
 # CHECKPOINT_LOG — مأموریت «REVIEW-STABILITY» (تثبیت تجربهٔ Review)
 
 ## CP-W5 — 2026-12-09 — انتشار روی Production + بازتست واقعی (PR #243، e801bb4e)

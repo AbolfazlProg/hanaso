@@ -1,3 +1,16 @@
+# CURRENT_STATE — CONTENT-STUDIO CH02 AUTHORING PACK (2026-12-09) — در جریان
+
+## Branch: content-studio-ch02 (from main @ 194942d) — Issue: (ثبت می‌شود در CP-S1)
+
+مأموریت مالک 2026-12-09 «آماده‌سازی و بازطراحی محتوای فصل دوم HANASO با Content Studio» — فاز فعلی: **Export فقط** (تولید بستهٔ Markdown فصل `first-meeting-01` برای مدل نویسندهٔ خارجی). بازنویسی محتوا توسط ایجنت انجام نمی‌شود؛ انتشار به Production این مرحله ممنوع است.
+
+- منبع حقیقت تألیف: `apps/web/src/modules/curriculum/content/` (ADR-008 content-as-code) + `apps/web/src/modules/dialogue/content/dialogue.first-meeting-01.yaml` + مانیفست‌های صوت + `kanji/n5-reference.ts`. پلن YAML فصل (`content/lesson-engine/plans/first-meeting-01.plan.yaml`) فقط مرجع جانبی است (phaseStatus: extracted — با کد runtime هم‌گام نیست؛ مثلاً canDo آن «۱۴ نوبتی» و کد «۱۳ خطی»).
+- وضعیت شروع: main @ `194942d310e1d83983cb27d2d3b479f172a9bf40` (PR #244 — رکورد انتشار WRITING-UX)؛ Production سالم روی `e801bb4e` (health مستقیم از بیرون OK). مأموریت قبلی WRITING-UX کامل منتشر شده (بایگانی در همین فایل).
+- فازها: S1 ثبت GitHub + برنچ + Checkpoint اولیه → S2 اکسترکتور JSON از ماژول واقعی → S3 مولد بستهٔ Markdown (README/manifest/ایستگاه‌ها/مرجع/فایل تجمیعی) → S4 اعتبارسنج + Import گردشی (dry-run) + تست ضد دستکاری/نسخهٔ قدیمی/پیش‌نیاز نقض → S5 تست‌های کامل + رندر RTL/ژاپنی → S6 گزارش نهایی فارسی.
+- محدودیت فعال: مدل خارجی فقط محتواست؛ شناسه‌های سیستمی/روابط Registry/پیش‌نیازها محافظت‌شده‌اند؛ صوت روی VPS/Production ممنوع.
+
+---
+
 # CURRENT_STATE — WRITING-UX RELEASE (2026-12-09) — LIVE on production
 
 ## Production: e801bb4e (image ghcr.io/abolfazlprog/hanaso:e801bb4eb425803e7e8aaf9b4c86bc856480d467 — registry digest sha256:d0c187bea9abe7957a8279f0f4a2b1d1288882b0acc8834dfec2dbf1ef9717c2)
