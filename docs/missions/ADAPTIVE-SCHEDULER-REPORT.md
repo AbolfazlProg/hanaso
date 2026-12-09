@@ -173,20 +173,20 @@
 فایل اختصاصی `apps/web/tests/unit/adaptive-scheduler.test.ts` — هر سناریوی اجباری
 مأموریت، شماره‌گذاری س۱..س۱۲ دقیقاً مطابق متن مالک، هرکدام یک `it` مستقل:
 
-| # | سناریو (متن مالک) | اثبات |
-|---|---|---|
-| س۱ | شش facet معتبر → ترتیب اولیه ۱..۶ | enroll واژه‌ی صوت‌دار → صف دقیقاً [recognition→speaking]، همه باند coverage، dueCount=6 |
-| س۲ | غیرفعال/بی‌صوت وارد Coverage نشوند | writing خاموش → فاست متریالیزه نمی‌شود؛ واژه‌ی بی‌صوت → speaking صادقانه حذف؛ شمارش ۵+۴ |
-| س۳ | refresh/خروج-ورود وسط Coverage ترتیب را حفظ کند | دو Good واقعی → بازسازی صف تازه = همان ترتیب بقیه‌ی قانونی؛ clearSession+ensureSession = همان صف؛ rebuild دوم = rebuild اول (قطعی) |
-| س۴ | Again → Relearning زودتر مطابق FSRS | submit Again → stateAfter=1، requeued=true (همان نشست)؛ صف در +۲ دقیقه: باند steps قبل از coverage؛ due دقیقه‌ای واقعی |
-| س۵ | Hard ثبت و تمرکز بیشتر در چرخه تطبیقی | facetStats: hardCount/hardStreak/lastRating ثبت؛ weaknessOf>0 در برابر Good=0 |
-| س۶ | Good/Easy حذف بی‌دلیل از تاریخچه/مواعد نکند | revlog دو ردیف با rating ها؛ هر شش فاست روی کارت؛ due جلو رفته؛ در FAR دوباره برمی‌گردد |
-| س۷ | بعد از پایان Coverage انتخاب واقعاً تطبیقی | پوشش کامل → phase='adaptive'؛ هر شش مدخل در باند adaptive |
-| س۸ | ضعف شنیداری → مرور بیشتر همان مهارت | دو Hard شنیداری → listening اول در باند adaptive؛ قوی‌ها فقط بعد از؛ ضعف قدیمیِ اصلاح‌شده decay شده پایین‌تر از ضعف تازه |
-| س۹ | جلوگیری از تکرار متوالی یک واژه (مگر Relearning) | دو واژه × ۶ فاست: tier-major + spreadWords → هیچ دو هم‌واژه‌ی متوالی جز دنباله‌ی ته‌صف؛ تکرار steps (Relearning موعددار) = پشت‌سرهم «با دلیل» |
-| س۱۰ | Review All و مرور اختصاصی دقیقاً یک منطق | برش vocab در buildReviewAllQueue = دقیقاً همان ترتیب listDueQueue همان store (رشته‌ی id:slot برابر رشته‌ی wordId:facet) |
-| س۱۱ | شمارنده‌ها با تعداد واقعی واجد شرایط و موعددار | ۶+۵=۱۱؛ کپ صف ۳ اما dueCount=۱۱؛ خاموش‌کردن writing → ۹ در صف و شمارنده با هم |
-| س۱۲ | هیچ کارت/facetی با خروج گم نشود | نشست ۱۲تایی → دو submit → clearSession → rebuild = ۱۰ باقی‌مانده همه حاضر؛ دو فاستِ امتیازخورده در FAR دوباره در صف |
+| #   | سناریو (متن مالک)                                | اثبات                                                                                                                                         |
+| --- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| س۱  | شش facet معتبر → ترتیب اولیه ۱..۶                | enroll واژه‌ی صوت‌دار → صف دقیقاً [recognition→speaking]، همه باند coverage، dueCount=6                                                       |
+| س۲  | غیرفعال/بی‌صوت وارد Coverage نشوند               | writing خاموش → فاست متریالیزه نمی‌شود؛ واژه‌ی بی‌صوت → speaking صادقانه حذف؛ شمارش ۵+۴                                                       |
+| س۳  | refresh/خروج-ورود وسط Coverage ترتیب را حفظ کند  | دو Good واقعی → بازسازی صف تازه = همان ترتیب بقیه‌ی قانونی؛ clearSession+ensureSession = همان صف؛ rebuild دوم = rebuild اول (قطعی)            |
+| س۴  | Again → Relearning زودتر مطابق FSRS              | submit Again → stateAfter=1، requeued=true (همان نشست)؛ صف در +۲ دقیقه: باند steps قبل از coverage؛ due دقیقه‌ای واقعی                        |
+| س۵  | Hard ثبت و تمرکز بیشتر در چرخه تطبیقی            | facetStats: hardCount/hardStreak/lastRating ثبت؛ weaknessOf>0 در برابر Good=0                                                                 |
+| س۶  | Good/Easy حذف بی‌دلیل از تاریخچه/مواعد نکند      | revlog دو ردیف با rating ها؛ هر شش فاست روی کارت؛ due جلو رفته؛ در FAR دوباره برمی‌گردد                                                       |
+| س۷  | بعد از پایان Coverage انتخاب واقعاً تطبیقی       | پوشش کامل → phase='adaptive'؛ هر شش مدخل در باند adaptive                                                                                     |
+| س۸  | ضعف شنیداری → مرور بیشتر همان مهارت              | دو Hard شنیداری → listening اول در باند adaptive؛ قوی‌ها فقط بعد از؛ ضعف قدیمیِ اصلاح‌شده decay شده پایین‌تر از ضعف تازه                      |
+| س۹  | جلوگیری از تکرار متوالی یک واژه (مگر Relearning) | دو واژه × ۶ فاست: tier-major + spreadWords → هیچ دو هم‌واژه‌ی متوالی جز دنباله‌ی ته‌صف؛ تکرار steps (Relearning موعددار) = پشت‌سرهم «با دلیل» |
+| س۱۰ | Review All و مرور اختصاصی دقیقاً یک منطق         | برش vocab در buildReviewAllQueue = دقیقاً همان ترتیب listDueQueue همان store (رشته‌ی id:slot برابر رشته‌ی wordId:facet)                       |
+| س۱۱ | شمارنده‌ها با تعداد واقعی واجد شرایط و موعددار   | ۶+۵=۱۱؛ کپ صف ۳ اما dueCount=۱۱؛ خاموش‌کردن writing → ۹ در صف و شمارنده با هم                                                                 |
+| س۱۲ | هیچ کارت/facetی با خروج گم نشود                  | نشست ۱۲تایی → دو submit → clearSession → rebuild = ۱۰ باقی‌مانده همه حاضر؛ دو فاستِ امتیازخورده در FAR دوباره در صف                           |
 
 **یافته‌ی واقعی از پروب‌ها (مهم):** کارت New با Good/Hard/Again وارد Learning Steps می‌شود
 (state=1، due دقیقه‌ای) و فقط Easy مستقیم Review می‌شود (state=2)؛ از state=2، Hard در
