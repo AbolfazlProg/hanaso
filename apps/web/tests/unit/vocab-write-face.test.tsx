@@ -56,9 +56,14 @@ const resolve = (wordId: string, facet: VocabSrsReviewCard['facet'], learner?: u
     { learnerKanji: learner as any, now: NOW },
   ).card;
 
-/** a fully-taught 中国人 — the writing target is kanji. */
+/** a fully-taught 中国人 — shape AND the word's per-kanji readings taught
+ * (中→ちゅう، 国→ごく، 人→じん): the ruby is hidden by default (tap shows). */
+const CHUUGOKUJIN_READINGS: Record<string, string> = { 中: 'ちゅう', 国: 'ごく', 人: 'じん' };
 const TAUGHT = {
-  get: (literal: string) => ({ taught: true, readings: ['ちゅう', 'ごく', 'じん'].includes(literal) ? [literal] : [] }),
+  get: (literal: string) => {
+    const reading = CHUUGOKUJIN_READINGS[literal];
+    return reading ? { taught: true, readings: [reading] } : undefined;
+  },
 };
 
 describe('the write face — no leak, real reading, slots (§2)', () => {
