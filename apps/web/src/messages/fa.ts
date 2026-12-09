@@ -229,6 +229,9 @@ export const fa = {
     writingProgress: (n: number, total: number) =>
       `حرف ${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
     writingClear: 'پاک‌کردن و تلاش دوباره',
+    /* ROOT-FIX §2B/§2C (Issue #247): the writing front's new affordances */
+    readingShow: 'نمایش خوانش',
+    writingHint: 'راهنمای ضربه',
     writingNext: 'حرف بعدی',
     writingFinish: 'پایان واژه',
     writingSummary: 'نتیجهٔ نوشتن واژه',

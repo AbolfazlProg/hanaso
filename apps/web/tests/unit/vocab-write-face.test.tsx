@@ -21,7 +21,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 
-import { VocabReviewRunner, jaTermSizeClass, maskTranslationFa } from '@/app/review/vocab/vocab-review-runner';
+import { VocabReviewRunner, jaTermSizeClass, fullTranslationFa } from '@/app/review/vocab/vocab-review-runner';
 import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
 import { resolveVocabSrsCardWithContext, type VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
 
@@ -66,45 +66,53 @@ const TAUGHT = {
   },
 };
 
-describe('the write face — no leak, real reading, slots (§2)', () => {
-  it('shows the READING and never the kanji target glyph (taught 中国人)', () => {
+describe('the write face — meaning prompt, no leak, kanji reading law (§2B/§2C, Issue #247)', () => {
+  it('a taught kanji target: the meaning IS the prompt, the reading rides hidden (tap reveals), the glyph NEVER', () => {
     const card = resolve('voc-chuugokujin', 'writing', TAUGHT);
     expect(card.writingUnits?.every((u) => u.kind === 'kanji')).toBe(true);
     const { container } = render(<VocabReviewRunner cards={[card]} dueCount={0} loadFailed={false} />);
     const face = container.querySelector('[data-vocab-front]')!;
     const faceText = face.textContent ?? '';
-    expect(faceText).toContain('ちゅうごくじん'); // the reading IS shown, big
+    expect(faceText).toContain(card.meaningFa); // the COMPLETE Persian meaning is the front's prompt
     expect(faceText).not.toContain('中'); // the target kanji NEVER
     expect(faceText).not.toContain('国');
     expect(faceText).not.toContain('人');
+    expect(faceText).not.toContain('ちゅうごくじん'); // a TAUGHT reading defaults HIDDEN (the furigana rule)
+    // one tap reveals the reading above the canvas
+    const reveal = container.querySelector('[data-vocab-reading-reveal]') as HTMLButtonElement;
+    expect(reveal).toBeTruthy();
+    fireEvent.click(reveal);
     expect(container.querySelector('[data-vocab-front="write-reading"]')).toBeTruthy();
+    expect(face.textContent).toContain('ちゅうごくじん');
     expect(container.querySelector('[data-vocab-write-slots]')).toBeTruthy();
-    expect(faceText).toContain('حرف ۱ از'); // the honest progress wording
+    expect(face.textContent).toContain('حرف ۱ از'); // the honest progress wording
+    expect(container.querySelector('[data-vocab-write-hint]')).toBeTruthy(); // §2C — the per-stroke hint button
     cleanup();
   });
 
-  it('kana words write from the reading too (わたし)', () => {
+  it('a kana target: ONLY the meaning — the reading would spell the answer', () => {
     const card = resolve('voc-watashi', 'writing');
     const { container } = render(<VocabReviewRunner cards={[card]} dueCount={0} loadFailed={false} />);
     const face = container.querySelector('[data-vocab-front]')!;
-    expect(face.textContent).toContain('わたし');
+    expect(face.textContent).toContain(card.meaningFa);
+    expect(face.textContent).not.toContain('わたし'); // the kana answer never rides the front
+    expect(container.querySelector('[data-vocab-reading-reveal]')).toBeFalsy(); // nothing to reveal
     cleanup();
   });
 });
 
-describe('§6 — the cloze front carries the Persian translation, masked', () => {
-  it('maskTranslationFa blanks the answer meaning', () => {
-    expect(maskTranslationFa('من دانشجوی دانشگاه هستم', 'دانشگاه')).toBe('من دانشجوی ＿＿＿ هستم');
-    expect(maskTranslationFa('سلام آقای / خانم تاناکا', 'پسوند احترام پس از نام (مثل «آقای/خانمِ»)')).toBe(
-      'سلام آقای / خانم تاناکا', // the meaning text itself does not appear in the line
-    );
+describe('§4 — the cloze front carries the FULL Persian translation (no masking, Issue #247)', () => {
+  it('fullTranslationFa returns the sentence unchanged — nothing is blanked', () => {
+    expect(fullTranslationFa('من دانشجوی دانشگاه هستم')).toBe('من دانشجوی دانشگاه هستم');
   });
 
-  it('the front renders the translation node', () => {
+  it('the front renders the complete translation node', () => {
     const card = resolve('voc-watashi', 'contextual');
     if (!card.cloze) return; // the pilot's watashi may have no host line — the test rides the data
     const { container } = render(<VocabReviewRunner cards={[card]} dueCount={0} loadFailed={false} />);
-    expect(container.querySelector('[data-vocab-front="cloze-translation"]')).toBeTruthy();
+    const node = container.querySelector('[data-vocab-front="cloze-translation"]');
+    expect(node).toBeTruthy();
+    expect(node?.textContent).toBe(card.cloze.translationFa); // COMPLETE — never masked
     cleanup();
   });
 });
