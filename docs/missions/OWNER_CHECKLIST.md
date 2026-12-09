@@ -1,3 +1,11 @@
+# OWNER_CHECKLIST — REVIEW ROOT-FIX (Issue #247) — در تکمیل است
+
+چک‌لیست چشمی مالک پس از انتشار این مأموریت روی https://hanaso.ir. در CP-R4 کامل می‌شود.
+
+- [ ] (در تکمیل — پس از انتشار)
+
+---
+
 # OWNER_CHECKLIST — چک‌لیست مالک پس از انتشار WRITING-UX (2026-12-09)
 
 تیک‌هایی که خود مالک باید روی https://hanaso.ir ببیند. Production = `e801bb4eb425803e7e8aaf9b4c86bc856480d467` (PR #241+#243، Issue #240). سناریوی اجباری §۳ و بخش عمدهٔ §۹ با حساب آزمایشی `writingux_chk` در مرورگر واقعی اجرا و ثبت شده (docs/missions/evidence/WRITING-UX-EVIDENCE.md) — این‌ها تجربهٔ چشمی خودتان است.

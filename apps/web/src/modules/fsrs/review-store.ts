@@ -21,7 +21,7 @@
  * Postgres; otherwise the honest in-memory DEV/TEST fallback (identical
  * semantics, production is fail-closed through assertStoreBackend).
  */
-import { and, eq, gte, lte, sql } from 'drizzle-orm';
+import { and, eq, gte, lte, notInArray, sql } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
@@ -63,6 +63,10 @@ export interface FsrsSubmitResult {
 export interface FsrsReviewStore {
   /** Cards due at-or-before `now`, oldest due first, bounded (limit ≤ 50). */
   listDue(userId: string, now: Date, limit: number): Promise<FsrsQueueItem[]>;
+  /** ROOT-FIX §6 (Issue #247) — the due queue WITH each row's live FSRS Card:
+   *  the legacy runner's shared RatingButtons need the real per-button
+   *  intervals (the same schedule payload the kana/vocab queues carry). */
+  listDueWithSchedule(userId: string, now: Date, limit: number): Promise<Array<FsrsQueueItem & { schedule: Card }>>;
   /** Count of currently-due cards (for «پنل من» — no card payload crosses). */
   countDue(userId: string, now: Date): Promise<number>;
   /** Station-completion enrollment — idempotent (existing cards untouched). */
@@ -81,6 +85,19 @@ export interface FsrsReviewStore {
 }
 
 const GRADE_BY_RATING: Record<FsrsRating, 1 | 2 | 3 | 4> = { again: 1, hard: 2, good: 3, easy: 4 };
+
+/** ROOT-FIX §7 (Issue #247) — a row whose kind was flipped to '*-migrated' is
+ *  RETIRED: its content lives in the per-dimension SRS now (kn → kana-srs,
+ *  w/s → vocab-srs, carried with progress by the migrations). A retired row
+ *  must NEVER count, NEVER serve — not in the queue, not in countDue, not in
+ *  the stats' listCards (the pre-fix code counted retired rows forever, which
+ *  is half of the «۲۴ نوبت» mystery: one completed station double-enrolled
+ *  every word into w + s legacy rows alongside vocab-srs). */
+export const RETIRED_KINDS = ['kn-migrated', 'w-migrated', 's-migrated'] as const;
+
+export function isRetiredKind(kind: string): boolean {
+  return (RETIRED_KINDS as readonly string[]).includes(kind);
+}
 
 /* ------------------------------------------------------------ in-memory (DEV/TEST) */
 
@@ -106,6 +123,7 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
     const items: (FsrsQueueItem & { dueMs: number })[] = [];
     for (const [key, row] of this.cards) {
       if (!key.startsWith(`${userId}\u0000`)) continue;
+      if (isRetiredKind(row.kind)) continue; // ROOT-FIX §7 — retired never serves
       if (row.card.due.getTime() > now.getTime()) continue;
       items.push({
         itemId: key.slice(userId.length + 1),
@@ -124,10 +142,23 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
     });
   }
 
+  async listDueWithSchedule(
+    userId: string,
+    now: Date,
+    limit: number,
+  ): Promise<Array<FsrsQueueItem & { schedule: Card }>> {
+    const due = await this.listDue(userId, now, limit);
+    return due.map((d) => {
+      const row = this.cards.get(this.key(userId, d.itemId));
+      return { ...d, schedule: row ? row.card : createEmptyCard(now) };
+    });
+  }
+
   async countDue(userId: string, now: Date): Promise<number> {
     let n = 0;
     for (const [key, row] of this.cards) {
-      if (key.startsWith(`${userId}\u0000`) && row.card.due.getTime() <= now.getTime()) n += 1;
+      if (key.startsWith(`${userId}\u0000`) && !isRetiredKind(row.kind) && row.card.due.getTime() <= now.getTime())
+        n += 1;
     }
     return n;
   }
@@ -197,6 +228,7 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
     const out: Array<{ itemId: string; kind: string; due: Date; state: number }> = [];
     for (const [key, row] of this.cards) {
       if (!key.startsWith(`${userId}\u0000`)) continue;
+      if (isRetiredKind(row.kind)) continue; // ROOT-FIX §7 — retired never counts
       out.push({
         itemId: key.slice(userId.length + 1),
         kind: row.kind,
@@ -234,7 +266,7 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
         contextLineId: fsrsCards.contextLineId,
       })
       .from(fsrsCards)
-      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now)))
+      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now), notInArray(fsrsCards.kind, [...RETIRED_KINDS])))
       .orderBy(fsrsCards.due)
       .limit(Math.min(Math.max(limit, 1), 50));
     return rows.map((r) => ({
@@ -246,12 +278,43 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
     }));
   }
 
+  async listDueWithSchedule(
+    userId: string,
+    now: Date,
+    limit: number,
+  ): Promise<Array<FsrsQueueItem & { schedule: Card }>> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select({
+        itemId: fsrsCards.itemId,
+        kind: fsrsCards.kind,
+        wave: fsrsCards.wave,
+        due: fsrsCards.due,
+        contextLineId: fsrsCards.contextLineId,
+        card: fsrsCards.card,
+      })
+      .from(fsrsCards)
+      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now), notInArray(fsrsCards.kind, [...RETIRED_KINDS])))
+      .orderBy(fsrsCards.due)
+      .limit(Math.min(Math.max(limit, 1), 50));
+    return rows.map((r) => ({
+      itemId: r.itemId,
+      kind: r.kind,
+      wave: r.wave === 2 ? 2 : 1,
+      dueAt: r.due.toISOString(),
+      contextLineId: r.contextLineId ?? undefined,
+      schedule: r.card,
+    }));
+  }
+
   async countDue(userId: string, now: Date): Promise<number> {
     const { db } = getDbClient();
     const [row] = await db
       .select({ n: sql<number>`count(*)::int` })
       .from(fsrsCards)
-      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now)));
+      .where(
+        and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now), notInArray(fsrsCards.kind, [...RETIRED_KINDS])),
+      );
     return row?.n ?? 0;
   }
 
@@ -378,7 +441,7 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
         state: fsrsCards.cardState,
       })
       .from(fsrsCards)
-      .where(eq(fsrsCards.userId, userId));
+      .where(and(eq(fsrsCards.userId, userId), notInArray(fsrsCards.kind, [...RETIRED_KINDS])));
     return rows.map((r) => ({ itemId: r.itemId, kind: r.kind, due: r.due, state: Number(r.state) }));
   }
 

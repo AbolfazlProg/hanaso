@@ -716,9 +716,17 @@ async function handleStationPost(req: Request): Promise<Response> {
    * and the count is the true operation result, never a template.
    */
   let enrolledCount = 0;
-  const enrollTotal = station.fsrsItems.length;
-  if (station.fsrsItems.length > 0) {
-    const stationCards = listChapterCards(bundle.chapter).filter((c) => c.enrollStationSlug === station.slug);
+  /* ROOT-FIX §7 (Issue #247) — a word's review engine is VOCAB-SRS (the
+   * station's own vocab enroll below); the legacy w/s pair for the SAME word
+   * must never enroll again — one completed station used to mint 3 review
+   * tracks per word (w + s + vocab-srs = the «۲۴ نوبت» for 8 words). The
+   * legacy deck keeps everything with no vocab-srs twin: gr / chrk / s-line /
+   * kj / kn-disc. */
+  const stationCards = listChapterCards(bundle.chapter).filter(
+    (c) => c.enrollStationSlug === station.slug && c.kind !== 'w' && c.kind !== 's',
+  );
+  const enrollTotal = stationCards.length;
+  if (stationCards.length > 0) {
     try {
       const result = await getFsrsReviewStore().enroll(
         userId,
@@ -742,7 +750,9 @@ async function handleStationPost(req: Request): Promise<Response> {
       {
         chapter_id: payload.chapterSlug,
         station_id: station.slug,
-        items: station.fsrsItems,
+        /* ROOT-FIX §7 — the HONEST enrolled set (word w/s items no longer
+         * enroll into the legacy deck; the words' own engine is VOCAB-SRS). */
+        items: stationCards.map((c) => c.itemId),
         engine: fsrsPort.status === 'integrated' ? 'FSRS-6' : 'not-integrated',
         enrolled_count: enrolledCount,
       },

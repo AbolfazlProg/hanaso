@@ -44,16 +44,7 @@ import { JaBlock } from '@/components/patterns/ja-block';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
 import { RatingButtons } from '@/components/review-card/rating-buttons';
-import {
-  DoneScreen,
-  EmptyQueue,
-  FocusBadge,
-  GestureHint,
-  KeyboardHint,
-  LoadFailed,
-  SessionHeader,
-  SkipNote,
-} from '@/components/review-card/session-frame';
+import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader, SkipNote } from '@/components/review-card/session-frame';
 import { useRecorder } from '@/components/review-card/use-recorder';
 import type { KanaSrsReviewCard, KanaStrokeSheet } from '@/modules/kana-srs/resolve';
 import type { KanaSrsDimension } from '@/modules/kana-srs/scheduler';
@@ -127,7 +118,6 @@ function KanaStrokeSheet({ sheet }: { sheet: KanaStrokeSheet }) {
 
 export function KanaReviewRunner({
   cards,
-  dueCount,
   loadFailed,
   initialRevealed = false,
   preview = false,
@@ -135,7 +125,6 @@ export function KanaReviewRunner({
   onAdvance,
 }: {
   cards: KanaSrsReviewCard[];
-  dueCount: number;
   loadFailed: boolean;
   /** V6 §7 — the server-pinned reveal flag: refresh lands on the same face. */
   initialRevealed?: boolean;
@@ -430,13 +419,7 @@ export function KanaReviewRunner({
     <section className="flex flex-col gap-3" data-kana-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
-      <SessionHeader
-        counter={counter}
-        preview={preview}
-        dueCount={dueCount}
-        onSkip={() => skip(false)}
-        hidden={embedded}
-      />
+      <SessionHeader counter={counter} preview={preview} onSkip={() => skip(false)} hidden={embedded} />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
       <ReviewCardShell
@@ -444,14 +427,9 @@ export function KanaReviewRunner({
         surface="kana"
         front={
           <>
-            {/* the focus title — the card's single hierarchy crown (§1) */}
-            <div className="flex items-center gap-2">
-              <DimensionIcon aria-hidden className="size-4 text-indigo-deep" />
-              <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
-              {card.isFocus ? <FocusBadge /> : null}
-            </div>
-
-            <p className="text-small text-ink-soft">{card.taskFa}</p>
+            {/* ROOT-FIX §5 (Issue #247) — the front asks ONLY its question:
+                no facet crown, no focus badge, no task paragraph — the card
+                body owns the whole face. */}
 
             {card.dimension === 'recognition' ? (
               <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]" data-kana-front="glyph">
@@ -492,12 +470,15 @@ export function KanaReviewRunner({
               <div className="flex flex-col items-center gap-3" data-no-flip>
                 <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]">{card.glyph}</JaBlock>
                 <p className="text-small text-ink-soft">{fa.kanaReview.speakPrompt}</p>
-                <div className="flex flex-wrap items-center justify-center gap-3">
+                {/* ROOT-FIX §3 (Issue #247) — ONE uniform action-button size on
+                    this card: same height/min-width/padding/font/touch area. */}
+                <div className="flex flex-wrap items-center justify-center gap-2" data-kana-speaking-actions>
                   {recorder.state === 'recording' ? (
                     <button
                       type="button"
                       onClick={recorder.stop}
-                      className="flex h-11 items-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
+                      className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
+                      data-kana-speaking="record-stop"
                     >
                       <MicOff aria-hidden className="size-4" />
                       {fa.kanaReview.recordStop}
@@ -506,7 +487,8 @@ export function KanaReviewRunner({
                     <button
                       type="button"
                       onClick={() => void recorder.start()}
-                      className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                      className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                      data-kana-speaking="record-start"
                     >
                       <Mic aria-hidden className="size-4" />
                       {fa.kanaReview.recordStart}
@@ -516,7 +498,8 @@ export function KanaReviewRunner({
                     <button
                       type="button"
                       onClick={() => play(card.audio)}
-                      className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                      className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                      data-kana-speaking="play-word"
                     >
                       <Volume2 aria-hidden className="size-4" />
                       {fa.kanaReview.playSound}
@@ -529,7 +512,8 @@ export function KanaReviewRunner({
                         const a = new Audio(recorder.url ?? '');
                         void a.play();
                       }}
-                      className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                      className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                      data-kana-speaking="play-recording"
                     >
                       <Play aria-hidden className="size-4" />
                       {fa.kanaReview.playRecording}
@@ -553,7 +537,6 @@ export function KanaReviewRunner({
               {fa.kanaReview.revealHint}
               <ArrowLeft aria-hidden className="size-4" />
             </button>
-            <KeyboardHint />
           </>
         }
         back={
@@ -663,7 +646,7 @@ export function KanaReviewRunner({
         }
       />
 
-      <GestureHint hidden={embedded} />
+      {/* ============ THE FOUR BUTTONS — the SHARED rating system ============ */}
 
       {/* ============ THE FOUR BUTTONS (§4) — the SHARED rating system ============ */}
       <RatingButtons

@@ -295,8 +295,9 @@ export function ReviewCardShell({
   back,
 }: {
   engine: CardEngineApi<unknown>;
-  /** 'kana' | 'vocab' — keeps the surface's existing DOM hooks alive. */
-  surface: 'kana' | 'vocab';
+  /** 'kana' | 'vocab' | 'legacy' — keeps each surface's existing DOM hooks
+   * alive (ROOT-FIX §6: the legacy deck rides the same shell). */
+  surface: 'kana' | 'vocab' | 'legacy';
   front: ReactNode;
   back: ReactNode;
 }) {
@@ -320,7 +321,11 @@ export function ReviewCardShell({
     <div
       className="flex w-full justify-center [perspective:1600px]"
       data-review-stage
-      {...(surface === 'kana' ? { 'data-kana-stage': true } : { 'data-vocab-stage': true })}
+      {...(surface === 'kana'
+        ? { 'data-kana-stage': true }
+        : surface === 'vocab'
+          ? { 'data-vocab-stage': true }
+          : { 'data-legacy-stage': true })}
       data-surface={surface}
       style={{ opacity: swapOpacity, transition: `opacity ${SWAP_MS}ms ease-out` }}
     >
@@ -334,7 +339,11 @@ export function ReviewCardShell({
          * scrolls inside its face (one scroll), the frame stays constant. */
         className="grid touch-none select-none rounded-2xl border border-ink-faint/25 bg-card shadow-[var(--shadow-raised)]"
         data-review-card
-        {...(surface === 'kana' ? { 'data-kana-card': true } : { 'data-vocab-card': true })}
+        {...(surface === 'kana'
+          ? { 'data-kana-card': true }
+          : surface === 'vocab'
+            ? { 'data-vocab-card': true }
+            : { 'data-legacy-card': true })}
         style={{
           width: 'min(var(--review-card-w), 100%)',
           height: 'var(--review-card-h)',
@@ -385,7 +394,11 @@ export function ReviewCardShell({
           className="flex min-h-0 flex-col items-center justify-center-safe gap-3 overflow-y-auto px-5 py-4 text-center [touch-action:pan-y] sm:py-6"
           style={{ gridArea: 'card', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
           data-review-front
-          {...(surface === 'kana' ? { 'data-kana-front': true } : { 'data-vocab-front': true })}
+          {...(surface === 'kana'
+            ? { 'data-kana-front': true }
+            : surface === 'vocab'
+              ? { 'data-vocab-front': true }
+              : { 'data-legacy-front': true })}
         >
           {front}
         </div>
@@ -400,7 +413,11 @@ export function ReviewCardShell({
             WebkitBackfaceVisibility: 'hidden',
           }}
           data-review-back
-          {...(surface === 'kana' ? { 'data-kana-back': true } : { 'data-vocab-back': true })}
+          {...(surface === 'kana'
+            ? { 'data-kana-back': true }
+            : surface === 'vocab'
+              ? { 'data-vocab-back': true }
+              : { 'data-legacy-back': true })}
         >
           {back}
         </div>

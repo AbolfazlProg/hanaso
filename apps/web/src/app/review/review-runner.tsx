@@ -1,61 +1,56 @@
 'use client';
 /**
- * ReviewRunner — Part-2 ج: the client island of the /review page.
+ * ReviewRunner — the LEGACY FSRS surface on THE SHARED CARD ENGINE.
  *
- * One card at a time: the learner recalls from the FRONT (glyph for kn cards,
- * meaning for word cards), reveals, then rates the retrieval honestly —
- * again/hard/good/easy map 1:1 to the FSRS grades the submission API expects.
- * Ratings are SCHEDULING DATA (they move the next due date), never a score:
- * the UI shows no points, no percentages, no rank — only the remaining count.
+ * ROOT-FIX §6 (Issue #247, 2026-12-10): the legacy deck's cards used to run
+ * on a private, primitive island — a plain bordered box, wrapped rating
+ * buttons without FSRS intervals, no flip stage, no drag hand, no session
+ * frame — so Review All (which embeds this runner for its legacy entries)
+ * looked like «a second, uglier review experience». The mission's law: Review
+ * All is ONE experience; no simplified renderer survives.
+ *
+ * This rebuild moves the legacy surface onto the SAME components the kana and
+ * vocab runners ride (components/review-card/*): the card engine (3D flip,
+ * slide swap, drag hand, flip locks), the shell (fixed box, one scroll per
+ * face), the rating system (real FSRS intervals under the four buttons), the
+ * session frame (small counter + skip note + done screen). Only the CONTENT
+ * differs — each legacy kind renders its honest template front/back
+ * (modules/fsrs/review-contract.ts):
+ *
+ *   w        front: the term            → back: meaning + reading + audio
+ *   s        front: the word's audio    → back: the word + pronunciation
+ *   w-p      front: the Persian meaning → back: the term + reading
+ *   s-line   front: the sentence        → back: the line's translation
+ *   gr       front: the pattern          → back: the function
+ *   chrk     front: the expression       → back: the function + reading
+ *   kn       front: the glyph            → back: the sound (romaji) + audio
+ *   kj-rec   front: the glyph            → back: meaning + readings + anchors
+ *   kj-wri   front: the meaning+readings→ back: the glyph + stroke count
+ *
+ * The API calls are unchanged: POST /api/review (idempotent on
+ * clientReviewId) with the same ratings; a skip is an honest local no-op.
  */
-import { useCallback, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Ear, Loader2, Volume2 } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { ArrowLeft, Ear, Volume2 } from 'lucide-react';
+
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
-import { SmartJaText, SmartMixedFaJaText } from '@/components/patterns/smart-ja-text';
+import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { WordPronunciation } from '@/components/curriculum/word-pronunciation';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
+import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
+import { RatingButtons } from '@/components/review-card/rating-buttons';
+import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader, SkipNote } from '@/components/review-card/session-frame';
 import type { ResolvedReviewCard } from '@/modules/fsrs/item-registry';
 
 export type ReviewCard = ResolvedReviewCard;
 
-type Phase = 'recall' | 'revealed' | 'done';
-
-const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
-
-export function ReviewRunner({
-  cards,
-  dueCount,
-  loadFailed,
-  embedded = false,
-  onAdvance,
-}: {
-  cards: ReviewCard[];
-  dueCount: number;
-  loadFailed: boolean;
-  /** ROOT-FIX §۶ (Review All): EMBEDDED MODE — one card, no chrome; the
-   *  mixed session owns the pointer (onAdvance hands control back). */
-  embedded?: boolean;
-  onAdvance?: (outcome: 'rated' | 'skipped') => void;
-}) {
-  const onAdvanceRef = useRef(onAdvance);
-  onAdvanceRef.current = onAdvance;
-  const embeddedRef = useRef(embedded);
-  embeddedRef.current = embedded;
-  const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState<Phase>('recall');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  /** Items the learner chose to skip (stay due — an honest no-op). */
-  const [skipped, setSkipped] = useState(0);
-
-  const card = cards[index];
-  const remaining = useMemo(() => Math.max(cards.length - index, 0), [cards.length, index]);
-
-  const play = useCallback((audio: { opus: string; m4a: string } | null | undefined) => {
-    if (!audio) return;
-    const el = getCachedAudio(audio.opus);
+/* the audio hook (the kana pattern — one element, restart-safe) */
+function useLegacyAudio() {
+  const play = useCallback((src: { opus: string; m4a: string } | null | undefined) => {
+    if (!src) return;
+    const el = getCachedAudio(src.opus);
     if (!el) return;
     try {
       el.playbackRate = 1;
@@ -64,13 +59,63 @@ export function ReviewRunner({
       const p = el.play();
       if (p && typeof p.then === 'function') p.catch(() => reportPlaybackError(el.src));
     } catch {
-      reportPlaybackError(audio.opus);
+      reportPlaybackError(src.opus);
     }
   }, []);
+  return play;
+}
+
+/** The legacy size ladder — one law with the vocab runner's proportions. */
+function legacyTermSizeClass(term: string): string {
+  const len = [...term].length;
+  if (len <= 2) return 'text-[44px] sm:text-[56px]';
+  if (len <= 4) return 'text-[36px] sm:text-[44px]';
+  if (len <= 6) return 'text-[30px] sm:text-[36px]';
+  return 'text-[24px] sm:text-[28px]';
+}
+
+export function ReviewRunner({
+  cards,
+  loadFailed,
+  embedded = false,
+  onAdvance,
+}: {
+  cards: ReviewCard[];
+  /** ROOT-FIX §۶ (Review All): EMBEDDED MODE — exactly ONE card, only the
+   *  card-face + grade buttons; after an applied rating or a skip the MIXED
+   *  session decides the next card (onAdvance), never this runner. */
+  loadFailed: boolean;
+  embedded?: boolean;
+  onAdvance?: (outcome: 'rated' | 'skipped') => void;
+}) {
+  const onAdvanceRef = useRef(onAdvance);
+  onAdvanceRef.current = onAdvance;
+  const embeddedRef = useRef(embedded);
+  embeddedRef.current = embedded;
+  // the deck IS the server session's order — NO client shuffle.
+  const [deck] = useState(() => [...cards]);
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [nextDue, setNextDue] = useState<string | null>(null);
+  const [skipped, setSkipped] = useState(0);
+  const play = useLegacyAudio();
+
+  const skipRef = useRef<(fromGesture?: boolean) => void>(() => undefined);
+  const backRef = useRef<() => void>(() => undefined);
+
+  /* THE SHARED ENGINE — identical motion to the kana/vocab runners. */
+  const engine = useCardEngine<ReviewCard>({
+    deck,
+    done,
+    gestureForward: () => skipRef.current?.(true), // RIGHT pull → skip (no rating)
+    gestureBackward: () => backRef.current?.(), // LEFT pull → the previous card
+  });
+  const { card, revealed, flipLock, index } = engine;
 
   const rate = useCallback(
-    async (rating: 'again' | 'hard' | 'good' | 'easy') => {
-      if (!card || submitting || card.unknown) return;
+    async (rating: Rating) => {
+      if (!card || submitting || flipLock || !revealed || card.unknown) return;
       setSubmitting(true);
       setError(null);
       try {
@@ -84,20 +129,28 @@ export function ReviewRunner({
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ reviews: [{ itemId: card.itemId, rating, clientReviewId: id }] }),
         });
-        const json = (await res.json()) as { ok?: boolean; data?: { applied?: number } };
+        const json = (await res.json()) as {
+          ok?: boolean;
+          data?: { results?: { dueAfter?: string; outcome?: string }[] };
+        };
         if (!res.ok || !json.ok) {
           setError(fa.review.submitFailed);
           return;
         }
+        const due = json.data?.results?.[0]?.dueAfter;
+        setNextDue(due ?? null);
         /* ROOT-FIX §۶: the mixed session's pointer is the one that moves. */
         if (embeddedRef.current) {
           onAdvanceRef.current?.('rated');
           return;
         }
-        if (index + 1 >= cards.length) setPhase('done');
-        else {
-          setIndex((i) => i + 1);
-          setPhase('recall');
+        if (index + 1 >= deck.length) {
+          window.setTimeout(() => setDone(true), 700); // let the due line land
+        } else {
+          engine.advance(() => {
+            engine.setRevealed(false);
+            engine.setIndex((i) => i + 1);
+          });
         }
       } catch {
         setError(fa.review.submitFailed);
@@ -105,270 +158,297 @@ export function ReviewRunner({
         setSubmitting(false);
       }
     },
-    [card, cards.length, index, submitting],
+    [card, deck.length, index, submitting, flipLock, revealed, engine],
   );
 
-  if (loadFailed) {
-    return (
-      <div role="alert" className="rounded-md border border-error bg-card p-5 text-body text-ink">
-        {fa.review.loadFailed}
-      </div>
-    );
-  }
+  const skip = useCallback(
+    (fromGesture = false) => {
+      if (submitting || flipLock) return;
+      setSkipped((n) => n + 1);
+      engine.showSkipNote(fa.review.skipNote);
+      if (embeddedRef.current) {
+        onAdvanceRef.current?.('skipped');
+        if (fromGesture) engine.resetDrag();
+        return;
+      }
+      if (index + 1 >= deck.length) {
+        window.setTimeout(() => setDone(true), 300);
+      } else {
+        engine.advance(() => {
+          engine.setRevealed(false);
+          engine.setIndex((i) => i + 1);
+        });
+      }
+      if (fromGesture) engine.resetDrag();
+    },
+    [index, deck.length, submitting, flipLock, engine],
+  );
 
-  if (cards.length === 0) {
-    return (
-      <p className="rounded-md border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
-        {fa.home.reviewEmpty}
-      </p>
-    );
-  }
+  const back = useCallback(() => {
+    if (submitting || flipLock || index === 0) return;
+    engine.resetDrag();
+    engine.retreat(() => {
+      engine.setRevealed(false);
+      engine.setIndex((i) => Math.max(i - 1, 0));
+      setSkipped((n) => Math.max(n - 1, 0));
+    });
+  }, [submitting, flipLock, index, engine]);
 
-  if (phase === 'done') {
-    return (
-      <div role="status" className="flex flex-col gap-4 rounded-md border-2 border-success bg-card p-6 text-center">
-        <p className="text-h3 font-black text-success">{fa.review.doneTitle}</p>
-        <p className="text-body text-ink-soft">
-          {fa.review.doneBody}
-          {skipped > 0 ? ` (${faNum(skipped)} ${fa.review.skip})` : ''}
-        </p>
-        <Link
-          href="/"
-          className="mx-auto flex h-12 w-fit items-center gap-2 rounded-md bg-indigo px-6 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
-        >
-          {fa.review.backHome}
-          {/* ENGINE-NEXTGEN W-A: a RETURN home points RIGHT (→) — the app-wide
-           * back-link convention; forward CTAs keep ArrowLeft. */}
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
-      </div>
-    );
-  }
+  skipRef.current = skip;
+  backRef.current = back;
 
+  /** Keyboard: Space/Enter reveals; 1-4 rate (the shared contract). */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (done) return;
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        engine.reveal();
+        return;
+      }
+      if (!revealed || submitting || flipLock) return;
+      const byKey: Record<string, Rating> = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
+      const rating = byKey[e.key];
+      if (rating) {
+        e.preventDefault();
+        void rate(rating);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [done, revealed, submitting, flipLock, engine, rate]);
+
+  if (loadFailed) return <LoadFailed />;
+  if (deck.length === 0) return <EmptyQueue />;
+  if (done) return <DoneScreen skipped={skipped} />;
   if (!card) return null;
-  const progressLine = `${faNum(dueCount - remaining + 1)} / ${faNum(dueCount)}`;
 
-  return (
-    <section className="flex flex-col gap-5">
-      {!embedded ? (
-        <p className="text-caption text-ink-soft" aria-live="polite">
-          {fa.review.dueCount(dueCount)} — {progressLine}
-        </p>
-      ) : null}
+  const counter = `کارت ${faNum(index + 1)} از ${faNum(deck.length)}`;
 
-      <article className="flex flex-col items-center gap-4 rounded-md border-2 border-indigo bg-card p-6 text-center">
-        {card.unknown ? (
-          /*
-           * UX-AUDIT #134: an unresolvable card is HONESTLY inert — the
-           * learner sees why, and the rating keys never appear (rating an
-           * invisible card pollutes the schedule). Skip is the only action.
-           */
-          <div className="flex flex-col items-center gap-3 py-4" data-unknown-card>
-            <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.review.unknownCard}</p>
-            <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>
+  /* ---------------- the FRONT — each kind's honest question ---------------- */
+  const front = (
+    <>
+      {/* UX-AUDIT #134: an unresolvable card is HONESTLY inert — the learner
+          sees why, and the rating keys never appear (rating an invisible card
+          pollutes the schedule). Skip is the only action. */}
+      {card.unknown ? (
+        <div className="flex flex-col items-center gap-3 py-4" data-unknown-card>
+          <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.review.unknownCard}</p>
+          <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>
+        </div>
+      ) : card.kind === 'kj-wri' ? (
+        /* KANJI-TWO-PHASE §۳ — kj-wri FRONT is the meaning + readings (the
+         * recall target is the CHARACTER + its stroke order). */
+        <div className="flex flex-col items-center gap-2" data-kanji-writing-front>
+          <p className="text-lead font-bold text-ink">{card.meaningFa}</p>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-small text-ink-soft" dir="ltr" lang="ja">
+            {card.on && card.on.length > 0 ? (
+              <span>
+                <span className="text-ink-faint">音 </span>
+                {card.on.join('・')}
+              </span>
+            ) : null}
+            {card.kun && card.kun.length > 0 ? (
+              <span>
+                <span className="text-ink-faint">訓 </span>
+                {card.kun.join('・')}
+              </span>
+            ) : null}
           </div>
-        ) : card.kind === 'kj-wri' ? (
-          /* KANJI-TWO-PHASE §۳ — kj-wri FRONT is the meaning + readings (the
-           * recall target is the CHARACTER + its stroke order — revealed after
-           * the attempt; the glyph is never shown up front). */
-          <div className="flex flex-col items-center gap-2" data-kanji-writing-front>
-            <p className="text-lead font-bold text-ink">{card.meaningFa}</p>
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-small text-ink-soft" dir="ltr" lang="ja">
-              {card.on && card.on.length > 0 ? (
-                <span>
-                  <span className="text-ink-faint">音 </span>
-                  {card.on.join('・')}
-                </span>
-              ) : null}
-              {card.kun && card.kun.length > 0 ? (
-                <span>
-                  <span className="text-ink-faint">訓 </span>
-                  {card.kun.join('・')}
-                </span>
-              ) : null}
-            </div>
-          </div>
-        ) : card.glyph ? (
-          <>
-            {/* ENGINE-NEXTGEN W-B: two font-size utilities collided on this
-               element (h1 vs hero-ja — cascade-dependent winner) — the hero
-               token alone IS the intended kana-glyph review size. */}
-            <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock>
-            {card.audio ? (
-              <button
-                type="button"
-                onClick={() => play(card.audio)}
-                className="flex items-center gap-1.5 text-small text-ai underline underline-offset-4"
-              >
-                <Ear aria-hidden className="size-4" />
-                {fa.review.playSound}
-              </button>
-            ) : null}
-          </>
-        ) : card.term ? (
-          <>
-            {/* SMART-RUBY §۲ — the Memory Station front rides the learner-aware
-                law: the reading rides above an untaught kanji and HIDES once
-                the kanji + that reading are taught to THIS learner (the front
-                stays a honest recall target; the reveal shows it regardless).
-                No tap affordance here — inspecting would spoil the recall. */}
-            <JaBlock className="text-h2 font-black">
-              <SmartJaText tokens={[{ surface: card.term, reading: card.readingKana }]} inspect={false} />
-            </JaBlock>
-            <p className="text-lead font-bold text-ink">{card.meaningFa}</p>
-            {/* ENGINE-NEXTGEN W-D: word cards carry the SAME derived dual
-             * pronunciation the teaching card shows — the ONE shared component
-             * (reading · romaji + آوانویسی). Cards without romaji (expression
-             * cards) keep the plain reading. */}
-            {card.readingKana ? (
-              card.romaji ? (
-                <WordPronunciation
-                  className="mt-0.5"
-                  readingKana={card.readingKana}
-                  romaji={card.romaji}
-                  translitFa={card.translitFa}
-                />
-              ) : (
-                <p className="text-small text-ink-soft" dir="ltr" lang="ja">
-                  {card.readingKana}
-                </p>
-              )
-            ) : null}
-            {card.audio ? (
-              <button
-                type="button"
-                onClick={() => play(card.audio)}
-                className="flex items-center gap-1.5 text-small text-ai underline underline-offset-4"
-              >
-                <Volume2 aria-hidden className="size-4" />
-                {fa.review.playSound}
-              </button>
-            ) : null}
-          </>
-        ) : null}
-
-        {card.note ? (
-          <p className="text-small text-ink-soft">
-            <SmartMixedFaJaText text={card.note} />
-          </p>
-        ) : null}
-
-        {phase === 'recall' && !card.unknown ? (
+        </div>
+      ) : card.kind === 's' && card.audio ? (
+        /* the 's' template: recall FROM SOUND — the front is the audio, the
+         * word itself is the answer (the leak law). */
+        <div className="flex flex-col items-center gap-3" data-no-flip>
           <button
             type="button"
-            onClick={() => setPhase('revealed')}
-            className="mt-2 flex h-12 w-fit items-center gap-2 rounded-md bg-indigo px-6 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
+            onClick={() => play(card.audio)}
+            className="flex size-20 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep shadow-inner transition-all hover:scale-105 hover:bg-indigo hover:text-paper active:scale-95"
+            aria-label={fa.review.playSound}
+            data-legacy-front="audio"
           >
-            {fa.review.revealHint}
-            <ArrowLeft aria-hidden className="size-4" />
+            <Volume2 aria-hidden className="size-9" />
           </button>
-        ) : null}
+          <p className="text-small text-ink-soft">صدا را گوش کن و واژه‌اش را به یاد بیاور.</p>
+        </div>
+      ) : card.glyph ? (
+        /* kn / kn-disc / kj-rec — the glyph IS the question (hear its sound). */
+        <JaBlock className="text-hero-ja font-black" data-legacy-front="glyph">
+          {card.glyph}
+        </JaBlock>
+      ) : card.term ? (
+        /* w / w-p / gr / chrk / s-line — the template's front: the term (or
+         * the Persian meaning for the production direction w-p). The old
+         * island showed the meaning too — a leak the shared rebuild fixes. */
+        card.kind === 'w-p' ? (
+          <p className="max-w-sm text-h2 font-black leading-relaxed text-ink" data-legacy-front="meaning" dir="rtl">
+            {card.meaningFa}
+          </p>
+        ) : (
+          <JaBlock
+            className={`${legacyTermSizeClass(card.term)} max-w-full font-black leading-tight break-words`}
+            data-legacy-front="term"
+          >
+            {/* the learner-aware ruby law rides the untaught kanji; inspecting
+                would spoil the recall so there is no tap affordance here */}
+            <SmartJaText tokens={[{ surface: card.term, reading: card.readingKana }]} inspect={false} />
+          </JaBlock>
+        )
+      ) : null}
 
-        {/*
-         * KANJI-TWO-PHASE §۳ — the kanji reveal: meaning + readings (on/kun)
-         * + stroke count + the anchor words the kanji rides inside. kj-wri
-         * cards run the same reveal in reverse (meaning is the front — the
-         * glyph + strokes ARE the recall target).
-         */}
-        {phase === 'revealed' && card.kind === 'kj-rec' ? (
-          <div className="flex flex-col items-center gap-2" data-kanji-reveal>
-            <p className="text-lead font-bold text-ink">{card.meaningFa}</p>
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-small text-ink-soft" dir="ltr" lang="ja">
-              {card.on && card.on.length > 0 ? (
-                <span>
-                  <span className="text-ink-faint">音 </span>
-                  {card.on.join('・')}
-                </span>
-              ) : null}
-              {card.kun && card.kun.length > 0 ? (
-                <span>
-                  <span className="text-ink-faint">訓 </span>
-                  {card.kun.join('・')}
-                </span>
-              ) : null}
-              {card.strokeCount ? <span className="text-ink-faint">{faNum(card.strokeCount)} ضرب</span> : null}
-            </div>
-            {card.anchorWords && card.anchorWords.length > 0 ? (
-              <ul className="flex flex-col items-center gap-1 pt-1" dir="ltr" lang="ja">
-                {card.anchorWords.slice(0, 3).map((a) => (
-                  <li key={a.term} className="text-small text-ink-soft">
-                    <span className="font-bold text-ink">
-                      <SmartJaText tokens={[{ surface: a.term, reading: a.readingKana }]} />
-                    </span>
-                    <span className="text-ink-faint"> · </span>
-                    {a.meaningFa}
-                  </li>
-                ))}
-              </ul>
+      {/* the reveal stays an explicit affordance (the flip is also tap/gesture) */}
+      {!card.unknown ? (
+        <button
+          type="button"
+          onClick={engine.reveal}
+          className="mt-1 flex h-12 w-fit items-center gap-2 rounded-lg bg-indigo px-6 text-body font-bold text-paper shadow-sm transition-colors hover:bg-indigo-deep active:scale-[0.98]"
+          data-reveal-button
+        >
+          {fa.review.revealHint}
+          <ArrowLeft aria-hidden className="size-4" />
+        </button>
+      ) : null}
+    </>
+  );
+
+  /* ---------------- the BACK — each kind's honest answer ---------------- */
+  const backContent = (
+    <>
+      {/* identity strip — survives the flip */}
+      <p className="text-caption font-bold text-indigo-deep">{fa.review.cardOf}</p>
+
+      {/* THE ANSWER: the biggest row on the back */}
+      {card.unknown ? null : card.kind === 'kj-wri' ? (
+        <div className="flex flex-col items-center gap-2" data-kanji-writing-reveal>
+          <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock>
+          <p className="text-small text-ink-soft">
+            {faNum(card.strokeCount ?? 0)} ضرب — {fa.review.kanjiStrokeNote}
+          </p>
+        </div>
+      ) : card.kind === 'kj-rec' ? (
+        <div className="flex flex-col items-center gap-2" data-kanji-reveal>
+          <p className="text-lead font-bold text-ink">{card.meaningFa}</p>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-small text-ink-soft" dir="ltr" lang="ja">
+            {card.on && card.on.length > 0 ? (
+              <span>
+                <span className="text-ink-faint">音 </span>
+                {card.on.join('・')}
+              </span>
             ) : null}
+            {card.kun && card.kun.length > 0 ? (
+              <span>
+                <span className="text-ink-faint">訓 </span>
+                {card.kun.join('・')}
+              </span>
+            ) : null}
+            {card.strokeCount ? <span className="text-ink-faint">{faNum(card.strokeCount)} ضرب</span> : null}
           </div>
-        ) : null}
-
-        {phase === 'revealed' && card.kind === 'kj-wri' ? (
-          <div className="flex flex-col items-center gap-2" data-kanji-writing-reveal>
-            <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock>
-            <p className="text-small text-ink-soft">
-              {faNum(card.strokeCount ?? 0)} ضرب — {fa.review.kanjiStrokeNote}
-            </p>
-          </div>
-        ) : null}
-
-        {phase === 'revealed' && card.glyph && card.kind !== 'kj-rec' && card.kind !== 'kj-wri' ? (
+          {card.anchorWords && card.anchorWords.length > 0 ? (
+            <ul className="flex flex-col items-center gap-1 pt-1" dir="ltr" lang="ja">
+              {card.anchorWords.slice(0, 3).map((a) => (
+                <li key={a.term} className="text-small text-ink-soft">
+                  <span className="font-bold text-ink">
+                    <SmartJaText tokens={[{ surface: a.term, reading: a.readingKana }]} />
+                  </span>
+                  <span className="text-ink-faint"> · </span>
+                  {a.meaningFa}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : card.glyph ? (
+        /* kn / kn-disc — the reveal is the SOUND */
+        <div className="flex flex-col items-center gap-1">
           <p className="text-lead font-bold text-ink" dir="ltr">
             {card.romaji}
           </p>
-        ) : null}
-
-        {phase === 'revealed' && !card.unknown ? (
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-            {(
-              [
-                ['again', fa.review.again],
-                ['hard', fa.review.hard],
-                ['good', fa.review.good],
-                ['easy', fa.review.easy],
-              ] as const
-            ).map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                disabled={submitting}
-                onClick={() => void rate(value)}
-                className="flex h-11 min-w-20 items-center justify-center gap-2 rounded-md border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash disabled:opacity-50"
-              >
-                {submitting ? <Loader2 aria-hidden className="size-4 animate-spin" /> : null}
-                {label}
-              </button>
-            ))}
-          </div>
-        ) : null}
-
-        {error ? (
-          <p role="alert" className="text-small text-error">
-            {error}
+          {card.audio ? (
+            <button
+              type="button"
+              onClick={() => play(card.audio)}
+              className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
+              aria-label={fa.review.playSound}
+            >
+              <Volume2 aria-hidden className="size-5" />
+            </button>
+          ) : null}
+        </div>
+      ) : (
+        <div className="flex w-full flex-col items-center gap-1">
+          {card.kind === 'w-p' || card.kind === 's' ? (
+            /* production / from-sound — the WORD is the answer */
+            <JaBlock
+              className={`${legacyTermSizeClass(card.term ?? '')} font-black leading-none break-words`}
+              data-legacy-back="term"
+            >
+              <SmartJaText tokens={[{ surface: card.term ?? '', reading: card.readingKana }]} />
+            </JaBlock>
+          ) : null}
+          <p className="text-lead font-bold text-indigo-deep" dir="rtl">
+            {card.meaningFa}
           </p>
-        ) : null}
-      </article>
+          {/* the shared derived pronunciation (reading · romaji + آوانویسی) */}
+          {card.readingKana && card.kind !== 's-line' && card.kind !== 'gr' ? (
+            card.romaji ? (
+              <WordPronunciation
+                className="mt-0.5"
+                readingKana={card.readingKana}
+                romaji={card.romaji}
+                translitFa={card.translitFa}
+              />
+            ) : (
+              <p className="text-small text-ink-soft" dir="ltr" lang="ja">
+                {card.readingKana}
+              </p>
+            )
+          ) : null}
+          {card.audio ? (
+            <button
+              type="button"
+              onClick={() => play(card.audio)}
+              className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
+              aria-label={fa.review.playSound}
+              data-legacy-back="audio"
+            >
+              <Ear aria-hidden className="size-5" />
+            </button>
+          ) : null}
+        </div>
+      )}
 
-      <button
-        type="button"
-        onClick={() => {
-          setSkipped((n) => n + 1);
-          /* ROOT-FIX §۶: hand the pointer back to the mixed session. */
-          if (embeddedRef.current) {
-            onAdvanceRef.current?.('skipped');
-            return;
-          }
-          if (index + 1 >= cards.length) setPhase('done');
-          else {
-            setIndex((i) => i + 1);
-            setPhase('recall');
-          }
-        }}
-        className="w-fit text-small text-ink-soft underline underline-offset-4"
-      >
-        {fa.review.skip}
-      </button>
+      {card.note ? (
+        <p className="text-small text-ink-soft" dir="rtl">
+          {card.note}
+        </p>
+      ) : null}
+    </>
+  );
+
+  return (
+    <section className="flex flex-col gap-3" data-legacy-runner>
+      <SkipNote note={engine.note} notePhase={engine.notePhase} />
+
+      <SessionHeader counter={counter} onSkip={() => skip(false)} hidden={embedded} />
+
+      {/* ============ THE FLASHCARD — the SHARED card shell ============ */}
+      <ReviewCardShell engine={engine} surface="legacy" front={front} back={backContent} />
+
+      {/* ============ THE FOUR BUTTONS — the SHARED rating system ============ */}
+      <RatingButtons
+        intervals={card.previewIntervalsMs}
+        revealed={revealed && !card.unknown}
+        submitting={submitting}
+        flipLock={flipLock}
+        onRate={(r) => void rate(r)}
+        nextDue={nextDue}
+      />
+
+      {error ? (
+        <p role="alert" className="text-center text-small text-error">
+          {error}
+        </p>
+      ) : null}
     </section>
   );
 }

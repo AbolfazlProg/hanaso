@@ -36,7 +36,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { ArrowLeft, Eraser, Mic, MicOff, Play, Volume2 } from 'lucide-react';
+import { ArrowLeft, Eraser, HelpCircle, Mic, MicOff, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
@@ -47,16 +47,7 @@ import { WritingCanvas } from '@/components/writing/writing-canvas';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
 import { RatingButtons } from '@/components/review-card/rating-buttons';
 import { kanaPersianPronunciation } from '@/modules/vocab-srs/pronunciation';
-import {
-  DoneScreen,
-  EmptyQueue,
-  FocusBadge,
-  GestureHint,
-  KeyboardHint,
-  LoadFailed,
-  SessionHeader,
-  SkipNote,
-} from '@/components/review-card/session-frame';
+import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader, SkipNote } from '@/components/review-card/session-frame';
 import { useRecorder } from '@/components/review-card/use-recorder';
 import { VOCAB_SRS_FACET_LABELS_FA } from '@/modules/vocab-srs/scheduler';
 import type { VocabSrsReviewCard, VocabWritingUnit } from '@/modules/vocab-srs/resolve';
@@ -93,19 +84,12 @@ export function jaTermSizeClass(term: string): string {
   return 'text-[24px] sm:text-[28px]';
 }
 
-/** §6 — the cloze line's Persian translation rides the front, but if it
- *  spells out the word's own meaning, that span blanks with the cloze.
- *  Pure — exported for the regression tests. */
-export function maskTranslationFa(translationFa: string, meaningFa: string | undefined): string {
-  if (!meaningFa) return translationFa;
-  const candidates = [meaningFa, ...meaningFa.split('/').map((part) => part.trim())]
-    .filter((c) => c.length >= 2)
-    .sort((a, b) => b.length - a.length);
-  let out = translationFa;
-  for (const candidate of candidates) {
-    if (out.includes(candidate)) out = out.split(candidate).join('＿＿＿');
-  }
-  return out;
+/** ROOT-FIX §4 (Issue #247) — the cloze line's Persian translation rides the
+ *  front COMPLETE and natural: no span is masked (the learner needs the full
+ *  situation to produce the missing word). Pure — exported for the regression
+ *  tests as the old masking behavior's tombstone. */
+export function fullTranslationFa(translationFa: string): string {
+  return translationFa;
 }
 
 /* ------------------------------------------- the writing stepper (§2-۵) */
@@ -122,11 +106,25 @@ interface UnitResult {
 
 function VocabWritingPad({
   units,
-  readingKana,
+  meaningFa,
+  reading,
+  readingHiddenDefault,
+  onPlayAudio,
+  audioAvailable,
   onDone,
 }: {
   units: VocabWritingUnit[];
-  readingKana: string;
+  /** §2B — the front's ONLY prompt: the COMPLETE Persian meaning. */
+  meaningFa: string;
+  /** §2B — the reading rides above the canvas ONLY for a KANJI target (the
+   *  prompt for which kanji to produce). For a kana target it is NULL — there
+   *  the reading IS the answer (the letter list the mission bans). */
+  reading: string | null;
+  /** §2B — a reading the learner was already taught defaults HIDDEN (one tap
+   *  reveals); an untaught reading shows — the learner needs the prompt. */
+  readingHiddenDefault: boolean;
+  onPlayAudio: () => void;
+  audioAvailable: boolean;
   onDone: (results: UnitResult[]) => void;
 }) {
   const [index, setIndex] = useState(0);
@@ -136,6 +134,10 @@ function VocabWritingPad({
   const [feedbackFa, setFeedbackFa] = useState<string | null>(null);
   const [attemptDone, setAttemptDone] = useState(false);
   const [restartSignal, setRestartSignal] = useState(0);
+  /* §2C — the per-stroke guide flash: ONLY on an explicit tap, scoped to the
+   * stroke it was requested for (the canvas's zero-spoiler law). */
+  const [hintSignal, setHintSignal] = useState(0);
+  const [readingShown, setReadingShown] = useState(() => !readingHiddenDefault);
   const unit = units[index]!;
   const advanceTimer = useRef<number | null>(null);
 
@@ -214,18 +216,47 @@ function VocabWritingPad({
     /* flex-1 min-h-0: the pad OWNS the face's free height and gives it to the
      * canvas — the whole writing UI stays inside the fixed card face (§2الف) */
     <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1" data-no-flip>
-      {/* THE READING — the spec of what to write, big and readable (§2ج:
-       * the target glyph itself is never shown). ONE compact row so the
-       * canvas keeps the face's real space. */}
-      <div className="flex items-baseline gap-2">
-        <span className="text-caption font-bold text-indigo-deep">{fa.vocabReview.readingSection}</span>
-        <JaBlock className="text-lead font-black leading-none text-ink" data-vocab-front="write-reading">
-          {readingKana || '…'}
-        </JaBlock>
-        <span className="text-caption font-bold text-indigo-deep">
-          {fa.vocabReview.writingProgress(index + 1, units.length)}
-        </span>
+      {/* §2B — THE PROMPT: the complete Persian meaning + the OPTIONAL audio
+           button (never autoplay — the learner asks for help explicitly, so the
+           writing stays challenging). */}
+      <div className="flex flex-wrap items-center justify-center gap-2" data-vocab-front="write-prompt">
+        <p className="text-h2 font-black leading-relaxed text-ink">{meaningFa}</p>
+        {audioAvailable ? (
+          <button
+            type="button"
+            onClick={onPlayAudio}
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-ink/30 px-3 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+            aria-label={fa.vocabReview.playSound}
+            data-vocab-write-audio
+          >
+            <Volume2 aria-hidden className="size-4" />
+            {fa.vocabReview.playSound}
+          </button>
+        ) : null}
       </div>
+      {/* §2B — the reading line: ONLY for a kanji target (clear size); a
+           TAUGHT reading defaults hidden and reveals on tap (the furigana
+           rule); a kana target shows NO reading — it would spell the answer. */}
+      {reading ? (
+        readingShown ? (
+          <div className="flex items-baseline gap-2" data-vocab-front="write-reading">
+            <span className="text-caption font-bold text-indigo-deep">{fa.vocabReview.readingSection}</span>
+            <JaBlock className="text-lead font-black leading-none text-ink">{reading}</JaBlock>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setReadingShown(true)}
+            className="text-caption font-bold text-ink-soft underline underline-offset-4"
+            data-vocab-reading-reveal
+          >
+            {fa.vocabReview.readingShow}
+          </button>
+        )
+      ) : null}
+      <span className="text-caption font-bold text-indigo-deep">
+        {fa.vocabReview.writingProgress(index + 1, units.length)}
+      </span>
       <div className="flex flex-wrap items-center justify-center gap-1.5" data-vocab-write-slots>
         {units.map((u, i) => (
           <span key={`${u.char}-${i}`} className={slotClass(i)} aria-hidden>
@@ -247,6 +278,7 @@ function VocabWritingPad({
             fit="face" // §2الف: height-driven — the square fits the face
             key={`${unit.char}-${restartSignal}`}
             restartSignal={restartSignal}
+            hintSignal={hintSignal} // §2ج — the explicit per-stroke guide flash
             onJudgement={(j) => setFeedbackFa(j.feedbackFa)}
             onAttemptComplete={(state) => {
               scheduleAdvance({
@@ -258,8 +290,26 @@ function VocabWritingPad({
           />
         </div>
       )}
-      {feedbackFa ? <p className="text-caption text-ink-soft">{feedbackFa}</p> : null}
+      {feedbackFa ? (
+        <p className="text-caption text-ink-soft" data-vocab-write-feedback>
+          {feedbackFa}
+        </p>
+      ) : null}
       <div className="flex items-center gap-2">
+        {/* §2C — the per-stroke HINT: flashes ONLY the expected stroke's guide
+             for the stroke it was requested for — precise, never the whole
+             answer (the zero-spoiler law). */}
+        {attemptDone ? null : (
+          <button
+            type="button"
+            onClick={() => setHintSignal((n) => n + 1)}
+            className="flex h-8 items-center gap-1.5 rounded-full border border-ink/30 px-2.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+            data-vocab-write-hint
+          >
+            <HelpCircle aria-hidden className="size-3.5" />
+            {fa.vocabReview.writingHint}
+          </button>
+        )}
         <button
           type="button"
           onClick={() => {
@@ -338,7 +388,6 @@ function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
 
 export function VocabReviewRunner({
   cards,
-  dueCount,
   loadFailed,
   initialRevealed = false,
   writingEnabled = true,
@@ -355,7 +404,6 @@ export function VocabReviewRunner({
   onAdvance,
 }: {
   cards: VocabSrsReviewCard[];
-  dueCount: number;
   loadFailed: boolean;
   initialRevealed?: boolean;
   writingEnabled?: boolean;
@@ -616,13 +664,9 @@ export function VocabReviewRunner({
 
   const front = (
     <>
-      {/* the focus title — the card's single hierarchy crown (§1) */}
-      <div className="flex items-center gap-2">
-        <span className="text-caption font-bold text-indigo-deep">{facetLabel}</span>
-        {card.isFocus ? <FocusBadge /> : null}
-      </div>
-
-      <p className="text-small text-ink-soft">{card.taskFa}</p>
+      {/* ROOT-FIX §5 (Issue #247) — the front asks ONLY its question: no facet
+          label, no focus badge, no task paragraph — the card body owns the
+          whole face. The back keeps the small identity strip. */}
 
       {card.facet === 'recognition' ? (
         <JaBlock
@@ -667,15 +711,16 @@ export function VocabReviewRunner({
           <JaBlock className="max-w-sm text-lead font-bold leading-loose" data-vocab-front="cloze">
             {card.cloze.blanked}
           </JaBlock>
-          {/* §6 — the sentence's natural Persian translation rides the
-               front; a span that spells out the answer's meaning blanks
-               with the cloze (mission §۶) */}
+          {/* ROOT-FIX §4 (Issue #247) — the sentence's COMPLETE, natural Persian
+               translation rides the front. No masking: the learner must
+               understand the full situation to produce the missing word — the
+               old blank-the-meaning span made the meaning itself incomplete. */}
           <p
             className="max-w-sm rounded-lg border border-ink-faint/20 bg-paper px-3 py-2 text-small leading-relaxed text-ink-soft"
             data-vocab-front="cloze-translation"
             dir="rtl"
           >
-            {maskTranslationFa(card.cloze.translationFa, card.meaningFa)}
+            {card.cloze.translationFa}
           </p>
         </div>
       ) : null}
@@ -687,7 +732,16 @@ export function VocabReviewRunner({
         <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2">
           <VocabWritingPad
             units={writingUnits}
-            readingKana={card.readingKana || card.kanaForm}
+            meaningFa={card.meaningFa}
+            /* §2B — the reading rides above the canvas ONLY when the legal
+             * target actually contains a kanji (the prompt for WHICH kanji);
+             * a kana target gets NO reading — it would spell the answer. */
+            reading={writingUnits.some((u) => u.kind === 'kanji') ? card.readingKana || card.kanaForm : null}
+            /* §2B — a reading the learner was already taught defaults hidden
+             * (tap reveals); the untaught one shows as the needed prompt. */
+            readingHiddenDefault={card.kanjiInfo.length > 0 && card.kanjiInfo.every((k) => k.taught)}
+            onPlayAudio={() => void play(card.audio)}
+            audioAvailable={!!card.audio}
             onDone={(results) => setWritingResults(results)}
           />
           {writingResults ? (
@@ -723,12 +777,17 @@ export function VocabReviewRunner({
             {frontTerm}
           </JaBlock>
           <p className="text-body font-bold text-ink">{card.meaningFa}</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          {/* ROOT-FIX §3 (Issue #247) — every action button on this card is
+              ONE uniform size: same height, same min-width, same padding,
+              same font, same touch area. The old row mixed h-11 with uneven
+              widths (the «main button looks smaller» report). */}
+          <div className="flex flex-wrap items-center justify-center gap-2" data-vocab-speaking-actions>
             {recorder.state === 'recording' ? (
               <button
                 type="button"
                 onClick={recorder.stop}
-                className="flex h-11 items-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
+                className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg bg-error px-4 text-body font-bold text-paper transition-colors hover:bg-error/90"
+                data-vocab-speaking="record-stop"
               >
                 <MicOff aria-hidden className="size-4" />
                 {fa.kanaReview.recordStop}
@@ -737,7 +796,8 @@ export function VocabReviewRunner({
               <button
                 type="button"
                 onClick={() => void recorder.start()}
-                className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                data-vocab-speaking="record-start"
               >
                 <Mic aria-hidden className="size-4" />
                 {fa.kanaReview.recordStart}
@@ -747,7 +807,8 @@ export function VocabReviewRunner({
               <button
                 type="button"
                 onClick={() => void play(card.audio)}
-                className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                data-vocab-speaking="play-word"
               >
                 <Volume2 aria-hidden className="size-4" />
                 {fa.kanaReview.playSound}
@@ -760,7 +821,8 @@ export function VocabReviewRunner({
                   const a = new Audio(recorder.url ?? '');
                   void a.play();
                 }}
-                className="flex h-11 items-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                className="flex h-12 min-w-30 items-center justify-center gap-2 rounded-lg border border-ink bg-paper px-4 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+                data-vocab-speaking="play-recording"
               >
                 <Play aria-hidden className="size-4" />
                 {fa.kanaReview.playRecording}
@@ -785,7 +847,6 @@ export function VocabReviewRunner({
         {fa.vocabReview.revealHint}
         <ArrowLeft aria-hidden className="size-4" />
       </button>
-      <KeyboardHint />
     </>
   );
 
@@ -900,15 +961,12 @@ export function VocabReviewRunner({
         counter={counter}
         preview={preview}
         extraBadge={extraBadge}
-        dueCount={dueCount}
         onSkip={() => skip(false)}
         hidden={embedded}
       />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
       <ReviewCardShell engine={engine} surface="vocab" front={front} back={backContent} />
-
-      <GestureHint hidden={embedded} />
 
       {/* ============ THE FOUR BUTTONS (§4) — the SHARED rating system ============ */}
       <RatingButtons

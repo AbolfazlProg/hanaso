@@ -1,3 +1,21 @@
+# CURRENT_STATE — REVIEW ROOT-FIX MISSION (2026-12-10) — R2 implemented, awaiting CI/PR
+
+## Branch: review-root-fix (from main @ 194942d) — Issue: #247
+
+مأموریت مالک 2026-12-10 «مأموریت اول: ROOT-FIX تجربه‌ی Review در HANASO» — پیاده‌سازی کامل R2 انجام شد (کامیت‌های 6f19a3b..3c71119 روی برنچ). همه‌ی فازها:
+
+- **§۲الف**: اسکلتون بوم همان قانون اندازه‌ی بوم واقعی را گرفت (SVG فیت-به-ارتفاع) — فلش «بوم بزرگ ظاهر و محو» بین بارگذاری/remount حذف شد.
+- **§۲ب/ج**: Front نوشتار = معنی کامل فارسی (پرامپت) + دکمه‌ی اختیاری صدا (هرگز خودکار)؛ خوانش فقط برای هدفِ کانجی‌دار بالای بوم (آموخته ⇒ مخفی+لمس)؛ برای هدف کانایی هیچ خوانشی نیست (خودِ پاسخ بود)؛ دکمه‌ی «راهنمای ضربه» (hintSignal) + بازخورد زنده‌ی داوری؛ همان موتور WritingCanvas.
+- **§۳**: همه‌ی دکمه‌های کارت گفتاری یک اندازه/min-width/padding/touch (h-12 min-w-30) — واژگان+کانا.
+- **§۴**: ترجمه‌ی cloze کامل و طبیعی — ماسک حذف شد (fullTranslationFa).
+- **§۵**: صفحه‌ی Session فقط شمارنده‌ی کوچک «کارت X از Y» + skip ریز؛ حذف: due-chip، لیبل Facet، FocusBadge روی Front، taskFa، GestureHint، KeyboardHint، هدر h1/lead بلند (هر سه صفحه فشرده شدند)؛ RatingButtons از این پس grid-cols-4 (یک ردیف در همه‌ی بریک‌پوینت‌ها) + فشرده (min-h-11/12) با فواصل واقعی FSRS زیر هر دکمه.
+- **§۶**: ReviewRunner (legacy) به‌طور کامل روی Card Engine مشترک بازسازی شد — همان Shell/Flip/دست درگ/RatingButtons با فواصل واقعی FSRS (listDueWithSchedule جدید + resolveReviewCardWithContext)، Front بدون نشت (w: فقط واژه؛ s: فقط صدا؛ w-p: فقط معنی)، صوت DD-119 واقعی واژه؛ Review All حالا از یک تجربه‌ی واحد استفاده می‌کند.
+- **§۷**: ریشه‌ی عدد ۲۴ بسته شد: تکمیل ایستگاه دیگر w/s legacy ثبت نمی‌کند (فقط gr/chrk/s-line/kj/kn-disc)؛ مهاجرت یک‌بارهٔ migrateLegacyWordCards (الگوی کانا؛ داخل backfill که Hub/واژگان/Review All/Home اجرایش می‌کنند)؛ ردیف‌های retired ('*-migrated') هرگز نمی‌شمارند/سرو نمی‌شوند (listDue/countDue/listCards/listDueWithSchedule هر دو پیاده‌سازی). تست طلایی: بازتولید ۲۴ → مهاجرت → ۸ در همه‌جا.
+- **تست‌ها**: 1529/1529 واحد سبز (۱۴۰ فایل؛ ۵ تست جدید rootfix + ۳ runner مشترک legacy) · tsc=0 · eslint=0 · prettier clean · stylelint=0. Integration (Pg) در CI.
+- گام بعد: PR → CI → GHCR → Backup → Deploy مرحله‌ای → بازتست واقعی مرورگر روی hanaso.ir (§۸: شمارنده‌ها همه‌جا ۸/۸، بدون فلش/نشت، Review All با همان کارت‌ها، چهار دکمه یک ردیف، موبایل+دسکتاپ).
+
+---
+
 # CURRENT_STATE — WRITING-UX RELEASE (2026-12-09) — LIVE on production
 
 ## Production: e801bb4e (image ghcr.io/abolfazlprog/hanaso:e801bb4eb425803e7e8aaf9b4c86bc856480d467 — registry digest sha256:d0c187bea9abe7957a8279f0f4a2b1d1288882b0acc8834dfec2dbf1ef9717c2)

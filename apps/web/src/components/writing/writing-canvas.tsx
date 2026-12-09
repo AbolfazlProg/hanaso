@@ -631,18 +631,39 @@ export function WritingCanvas({
     // ink shimmer — never a text box that reflows the layout or old content
     // that flashes. (With the §10 prefetch the real data is usually already
     // cached and this frame is never seen at all.)
+    // ROOT-FIX §2A (2026-12-10, Issue #247): the skeleton is now an <svg> with
+    // the SAME fit-aware sizing law as the real canvas. The previous skeleton
+    // was a width-driven div (up to 26rem) — inside the review face the real
+    // canvas is HEIGHT-driven (~150-230px), so every fresh character painted a
+    // huge square that then vanished when the data landed («بوم بزرگ ظاهر و
+    // محو می‌شود»). Same element type + same style ⇒ the box never changes
+    // between loading and ready — zero layout shift, no resize observer, no
+    // mount-measure dance (plain percent CSS on both sides).
     return (
-      <div
-        className={`frame-ink relative overflow-hidden rounded-lg bg-paper shadow-card ${className ?? ''}`}
-        style={{ width: '100%', maxWidth: '26rem', aspectRatio: '1 / 1' }}
-        role="img"
-        aria-label="در حال آماده‌سازی دفتر نوشتن"
+      <svg
+        viewBox="0 0 1024 1024"
+        aria-hidden="true"
         data-canvas-skeleton
+        className={`frame-ink select-none rounded-lg bg-paper shadow-card ${className ?? ''}`}
+        style={
+          fit === 'face'
+            ? { height: '100%', width: 'auto', maxWidth: '100%', aspectRatio: '1 / 1' }
+            : { width: '100%', maxWidth: '26rem', aspectRatio: '1 / 1' }
+        }
       >
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="size-24 rounded-full border-2 border-dashed border-ink-faint/60 ink-shimmer" />
-        </div>
-      </div>
+        <g className="ink-shimmer" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+          <circle
+            cx="512"
+            cy="512"
+            r="150"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="10"
+            strokeDasharray="90 60"
+            className="text-ink-faint"
+          />
+        </g>
+      </svg>
     );
   }
   if (availability === 'data_missing') {

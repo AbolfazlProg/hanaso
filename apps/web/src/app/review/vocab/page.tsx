@@ -49,7 +49,6 @@ export default async function VocabReviewPage() {
   const learnerId = await resolveLearnerId();
 
   let cards: VocabSrsReviewCard[] = [];
-  let dueCount = 0;
   let loadFailed = false;
   let sessionRevealed = false;
   let writingEnabled = true;
@@ -72,7 +71,6 @@ export default async function VocabReviewPage() {
     await backfillReviewEnrollments(learnerId, now).catch(() => undefined);
     const {
       entries,
-      dueCount: count,
       writingEnabled: writing,
       speakingEnabled: speaking,
       kanjiDisplayEnabled: kanjiDisplay,
@@ -109,7 +107,6 @@ export default async function VocabReviewPage() {
         { profile, learnerKanji, now },
       ).card;
     });
-    dueCount = count;
   } catch (err) {
     console.error('[hanaso/vocab-review] page load failed', err);
     loadFailed = true;
@@ -128,10 +125,11 @@ export default async function VocabReviewPage() {
         active="review"
         reviewDueCount={stats.totalDue}
       />
-      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-24 pt-10">
-        <header className="mb-6 flex flex-col gap-2">
-          <h1 className="text-h1 font-black text-indigo">{fa.vocabReview.title}</h1>
-          <p className="text-lead text-ink-soft">{fa.vocabReview.leadShort}</p>
+      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-16 pt-4 sm:pt-6">
+        {/* ROOT-FIX §5 (Issue #247) — the session page's header is one compact
+            row: the review session is about THE CARD, not a title block. */}
+        <header className="mb-2">
+          <h1 className="text-h3 font-black text-indigo">{fa.vocabReview.title}</h1>
         </header>
         {!loadFailed ? (
           <div className="mb-4">
@@ -140,7 +138,6 @@ export default async function VocabReviewPage() {
         ) : null}
         <VocabReviewRunner
           cards={cards}
-          dueCount={dueCount}
           loadFailed={loadFailed}
           initialRevealed={sessionRevealed}
           writingEnabled={writingEnabled}

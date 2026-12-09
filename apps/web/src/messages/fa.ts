@@ -143,6 +143,9 @@ export const fa = {
     /* KANJI-TWO-PHASE §۳ — the kj-wri reveal note (stroke-order reminder). */
     kanjiStrokeNote: 'ترتیب ضربه‌ها را در مسیر یادگیری تمرین کن.',
     skip: 'رد کردن',
+    /* ROOT-FIX §6 (Issue #247) — the legacy runner on the shared session frame */
+    skipNote: 'این کارت بدون پاسخ رد شد؛ هنوز در مرورِ امروز تو می‌ماند.',
+    cardOf: 'کارت مرور',
     loadFailed: 'خواندن صف مرور ناموفق بود — بعداً تلاش کنید.',
     submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
   },
@@ -229,6 +232,9 @@ export const fa = {
     writingProgress: (n: number, total: number) =>
       `حرف ${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
     writingClear: 'پاک‌کردن و تلاش دوباره',
+    /* ROOT-FIX §2B/§2C (Issue #247): the writing front's new affordances */
+    readingShow: 'نمایش خوانش',
+    writingHint: 'راهنمای ضربه',
     writingNext: 'حرف بعدی',
     writingFinish: 'پایان واژه',
     writingSummary: 'نتیجهٔ نوشتن واژه',
