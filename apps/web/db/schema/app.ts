@@ -36,6 +36,7 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 import { dialogues, lessons, units } from './content';
+import type { VocabFacetPerf } from '../../src/modules/vocab-srs/scheduler';
 
 /** Schema `app` — user data; never rewritten from content publishes. */
 export const app = pgSchema('app');
@@ -504,6 +505,18 @@ export const vocabSrsCards = app.table(
     /** The facet currently flagged as the card's focus (weakness lock-in). */
     focusFacet: text('focus_facet'),
     focusStreak: integer('focus_streak').notNull().default(0),
+    /** ADAPTIVE-SCHEDULER (Issue #251): per-facet performance bookkeeping —
+     *  coverage progress + real weak-rating counts (decayed on write) for the
+     *  adaptive selection priority. Pure derived-from-reviews data; never a
+     *  synthetic mastery score. */
+    facetStats: jsonb('facet_stats')
+      .$type<Partial<Record<string, VocabFacetPerf>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** ADAPTIVE-SCHEDULER: the card's life-cycle phase ('coverage' until every
+     *  valid facet is graded at least once, then 'adaptive'). Denormalized
+     *  observability copy — the queue derives the phase from the data itself. */
+    phase: text('phase').notNull().default('coverage'),
     enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
     lastReviewAt: timestamp('last_review_at', { withTimezone: true }),

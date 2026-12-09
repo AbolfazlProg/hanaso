@@ -38,6 +38,11 @@ export interface ReconcileEntry {
   isFocus?: boolean;
   /** FSRS card state 0=New 1=Learning 2=Review 3=Relearning. */
   state?: number;
+  /** ADAPTIVE-SCHEDULER (Issue #251): the caller's OWN total-order key
+   *  (e.g. the vocab scheduler's [band, rank]). Present ⇒ it REPLACES
+   *  schedulerPriority for this entry — the pinned session reconciles in
+   *  the SCHEDULER's order, never a parallel priority. */
+  order?: number[];
 }
 
 export interface ReconcilePinnedQueue {
@@ -71,10 +76,16 @@ export function schedulerPriority(e: ReconcileEntry): number[] {
  * @param pinned the stored session (queue keys + pointer). position may sit
  *        at queue.length (finished session) — treated as "no current card".
  * @param fresh the scheduler's CURRENT due entries (due ≤ now), full set.
- * @param now — present for signature symmetry/logic clarity; the freshness
- *        decision belongs to the caller (it built `fresh`).
+ * @param priorityOf the comparator key per entry — defaults to
+ *        schedulerPriority (kana/legacy); the vocab scheduler passes its own
+ *        [band, rank] total order so the merged tail runs in THE scheduler's
+ *        order (Issue #251 — never a parallel priority).
  */
-export function reconcileQueue(pinned: ReconcilePinnedQueue, fresh: ReconcileEntry[]): ReconcileResult {
+export function reconcileQueue(
+  pinned: ReconcilePinnedQueue,
+  fresh: ReconcileEntry[],
+  priorityOf: (e: ReconcileEntry) => number[] = schedulerPriority,
+): ReconcileResult {
   const freshByKey = new Map(fresh.map((e) => [e.key, e]));
 
   // dedupe the pinned queue defensively (a corrupted double-entry must never
@@ -99,8 +110,8 @@ export function reconcileQueue(pinned: ReconcilePinnedQueue, fresh: ReconcileEnt
   // (3)+(4) the tail runs in the SCHEDULER's order, not the old array order
   const tail = [...aheadKeys, ...added].map((k) => freshByKey.get(k) ?? { key: k, dueAt: '' });
   tail.sort((a, b) => {
-    const pa = schedulerPriority(a);
-    const pb = schedulerPriority(b);
+    const pa = a.order ?? priorityOf(a);
+    const pb = b.order ?? priorityOf(b);
     for (let i = 0; i < pa.length; i += 1) {
       if (pa[i] !== pb[i]) return pa[i]! - pb[i]!;
     }

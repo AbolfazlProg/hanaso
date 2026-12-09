@@ -76,9 +76,15 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     await vocab.enroll(USER, ['voc-watashi', 'voc-san'], 'stn-fm01-02-vocab', NOW);
     const stats = await resolveReviewStats(USER, NOW);
     expect(stats.vocab.enabled).toBe(true);
-    expect(stats.vocab.dueTurns).toBe(2); // recognition enrolled per word, due now
+    // ADAPTIVE-SCHEDULER (Issue #251 §۶-11): the coverage entry materializes
+    // every VALID facet (writing on by default; speaking only with the word's
+    // own audio) — the ONE-source law: stats.dueTurns == the queue's real
+    // dueCount over the same serveable set, never a hardcoded number.
+    const { dueCount } = await vocab.listDueQueueWithCount(USER, NOW, 50);
+    expect(dueCount).toBeGreaterThanOrEqual(2 * 4); // at least the reading four per word
+    expect(stats.vocab.dueTurns).toBe(dueCount);
     expect(stats.vocab.cardsTotal).toBe(2);
-    expect(stats.totalDue).toBeGreaterThanOrEqual(2);
+    expect(stats.totalDue).toBeGreaterThanOrEqual(dueCount);
   });
 
   it('sums kana + vocab + legacy honestly; inactive categories are enabled:false', async () => {
@@ -86,10 +92,11 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     await kana.enroll(USER, ['hira-a', 'hira-i'], null, NOW);
     await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', NOW);
     const stats = await resolveReviewStats(USER, NOW);
+    const { dueCount: vocabDue } = await getVocabSrsStore().listDueQueueWithCount(USER, NOW, 50);
     expect(stats.kana.dueTurns).toBe(2);
-    expect(stats.vocab.dueTurns).toBe(1);
+    expect(stats.vocab.dueTurns).toBe(vocabDue);
     expect(stats.legacy.dueTurns).toBe(0);
-    expect(stats.totalDue).toBe(3);
+    expect(stats.totalDue).toBe(2 + vocabDue);
     expect(stats.kanji.enabled).toBe(false);
     expect(stats.kanji.dueTurns).toBeNull();
     expect(stats.grammar.enabled).toBe(false);
@@ -127,11 +134,15 @@ describe('buildReviewAllQueue — the mixed Review-All queue (§۶)', () => {
     expect(kinds).toContain('kana');
     expect(kinds).toContain('vocab');
     expect(kinds).toContain('legacy');
-    // real due order: the earliest due first (the legacy card was enrolled
-    // earliest, then vocab, then kana)
+    // ADAPTIVE-SCHEDULER §۴: the vocab sequence rides the queue UNINVERTED in
+    // the adaptive scheduler's own order, woven by due-time anchors — the
+    // legacy card (earliest due) runs first, the kana card (latest due) last.
     expect(queue[0]!.kind).toBe('legacy');
     expect(queue[1]!.kind).toBe('vocab');
-    expect(queue[2]!.kind).toBe('kana');
+    expect(queue[queue.length - 1]!.kind).toBe('kana');
+    // the vocab slice keeps its coverage tier order (recognition → …)
+    const vocabSlots = queue.filter((e) => e.kind === 'vocab').map((e) => e.slot);
+    expect(vocabSlots[0]).toBe('recognition');
     // dedupe: a (kind,id,slot) triple never repeats
     const keys = queue.map(reviewAllRefKey);
     expect(new Set(keys).size).toBe(keys.length);
@@ -165,14 +176,17 @@ describe('ReviewAllSessionStore — the mixed pinned session (§۶ + §۴)', () 
     await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', t0);
     const store = new InMemoryReviewAllSessionStore();
     const first = await store.ensureSession(USER, t0);
-    expect(first.queue.length).toBe(1); // only the vocab card was due
+    // the whole coverage cycle of the word rides the queue (all valid facets)
+    expect(first.queue.length).toBeGreaterThanOrEqual(4);
+    expect(first.queue.every((e) => e.id === 'voc-watashi')).toBe(true);
+    const firstLen = first.queue.length; // the InMemory twin MUTATES the same object on reconcile
 
     // a day passes; a NEW word enrolls — the mixed session must take it in
     const t1 = new Date('2026-12-09T10:30:00.000Z');
     await getVocabSrsStore().enroll(USER, ['voc-san'], 'stn-fm01-02-vocab', t1);
     const merged = await store.ensureSession(USER, t1);
     // the previously-current card survived AND the new word joined
-    expect(merged.queue.length).toBeGreaterThanOrEqual(2);
+    expect(merged.queue.length).toBeGreaterThanOrEqual(firstLen + 4);
     expect(merged.queue.some((e) => e.id === 'voc-san')).toBe(true);
     expect(merged.queue.some((e) => e.id === 'voc-watashi')).toBe(true);
   });

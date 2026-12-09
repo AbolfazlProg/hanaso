@@ -213,12 +213,13 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   // ——— every category reads IN PARALLEL (REVIEW-STABILITY R2): the TTFB is
   //  the SLOWEST branch, not the sum of sequential round-trips. The output
   //  is bit-identical to the sequential version (same reads, same buckets). ———
-  const [kanaCards, kanaReviewed, vocabCards, writingOn, vocabReviewed, legacyCards, legacyReviewed, sessionRemaining] =
+  const [kanaCards, kanaReviewed, vocabCards, writingOn, speakingOn, vocabReviewed, legacyCards, legacyReviewed, sessionRemaining] =
     await Promise.all([
       safe(() => getKanaSrsStore().listCards(learnerId)) as Promise<KanaSrsCard[] | null>,
       safe(() => getKanaSrsStore().countReviewsSince(learnerId, dayStart)),
       safe(() => getVocabSrsStore().listCards(learnerId)) as Promise<VocabSrsCard[] | null>,
       safe(() => getVocabSrsStore().writingEnabled(learnerId)),
+      safe(() => getVocabSrsStore().speakingEnabled(learnerId)),
       safe(() => getVocabSrsStore().countReviewsSince(learnerId, dayStart)),
       safe(() => getFsrsReviewStore().listCards(learnerId)) as Promise<Array<{ due: Date; state: number }> | null>,
       safe(() => getFsrsReviewStore().countReviewsSince(learnerId, dayStart)),
@@ -245,9 +246,21 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
 
   // ——— vocab: the writing opt-out filters the writing facet at the queue, the
   // stats mirror that (a parked facet is honestly not a servable turn) ———
+  // ADAPTIVE-SCHEDULER (Issue #251 §۶-11): the speaking opt-out parks its facet
+  // at the queue too — the stats MUST apply the same filter or the shared
+  // counter drifts from the servable set (the mission's one-source law).
   if (vocabCards) {
     const filtered =
-      writingOn === false ? vocabCards.map((c) => ({ ...c, facets: { ...c.facets, writing: undefined } })) : vocabCards;
+      writingOn === false || speakingOn === false
+        ? vocabCards.map((c) => ({
+            ...c,
+            facets: {
+              ...c.facets,
+              writing: writingOn === false ? undefined : c.facets.writing,
+              speaking: speakingOn === false ? undefined : c.facets.speaking,
+            },
+          }))
+        : vocabCards;
     Object.assign(
       vocab,
       bucketizeFacetCards(

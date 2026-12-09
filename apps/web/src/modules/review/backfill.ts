@@ -148,6 +148,32 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
     // the migration is best-effort here — a failure never blocks the hub
   }
 
+  /* ADAPTIVE-SCHEDULER (Issue #251 §۵) — the incremental coverage
+   * migration: every existing card materializes its missing VALID facets
+   * (empty FSRS cards — prefs + the word's own audio gate) so the REMAINING
+   * coverage cycle is servable. Covered facets never re-enter coverage;
+   * existing schedules/dues/history are never touched; idempotent. */
+  try {
+    const coverage = await getVocabSrsStore().ensureCoverageFacets(userId, now);
+    const added = coverage.materialized.reduce((a, m) => a + m.facets.length, 0);
+    if (added > 0) {
+      recordLearningEvent(
+        'fsrs_cards_enrolled',
+        {
+          chapter_id: 'coverage-backfill',
+          station_id: 'coverage-backfill',
+          items: coverage.materialized.map((m) => m.wordId),
+          engine: 'VOCAB-SRS',
+          enrolled_count: added,
+          source: 'coverage-backfill',
+        },
+        userId,
+      );
+    }
+  } catch {
+    // best-effort — a failure never blocks the hub
+  }
+
   if (outcome.vocabEnrolled.length > 0 || outcome.kanaEnrolled.length > 0) {
     // one HONEST event per contributing station (the payload contract is
     // per-station) — only the items THIS run actually enrolled, stamped
