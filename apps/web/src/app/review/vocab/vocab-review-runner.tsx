@@ -202,7 +202,7 @@ function VocabWritingPad({
   /* the slots — the written unit lands SMALL in its own box; pending boxes
    * stay EMPTY: a kanji slot never previews its glyph (mission §2ج) */
   const slotClass = (i: number) =>
-    `grid size-9 place-items-center rounded-lg border-2 text-h3 font-black ${
+    `grid size-8 place-items-center rounded-lg border-2 text-h3 font-black ${
       i < index
         ? 'border-success/60 bg-indigo-wash/60 text-indigo-deep'
         : i === index
@@ -213,16 +213,19 @@ function VocabWritingPad({
   return (
     /* flex-1 min-h-0: the pad OWNS the face's free height and gives it to the
      * canvas — the whole writing UI stays inside the fixed card face (§2الف) */
-    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5" data-no-flip>
+    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1" data-no-flip>
       {/* THE READING — the spec of what to write, big and readable (§2ج:
-       * the target glyph itself is never shown) */}
-      <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.readingSection}</p>
-      <JaBlock className="text-h2 font-black leading-none text-ink" data-vocab-front="write-reading">
-        {readingKana || '…'}
-      </JaBlock>
-      <p className="text-caption font-bold text-indigo-deep">
-        {fa.vocabReview.writingProgress(index + 1, units.length)}
-      </p>
+       * the target glyph itself is never shown). ONE compact row so the
+       * canvas keeps the face's real space. */}
+      <div className="flex items-baseline gap-2">
+        <span className="text-caption font-bold text-indigo-deep">{fa.vocabReview.readingSection}</span>
+        <JaBlock className="text-lead font-black leading-none text-ink" data-vocab-front="write-reading">
+          {readingKana || '…'}
+        </JaBlock>
+        <span className="text-caption font-bold text-indigo-deep">
+          {fa.vocabReview.writingProgress(index + 1, units.length)}
+        </span>
+      </div>
       <div className="flex flex-wrap items-center justify-center gap-1.5" data-vocab-write-slots>
         {units.map((u, i) => (
           <span key={`${u.char}-${i}`} className={slotClass(i)} aria-hidden>
@@ -235,7 +238,9 @@ function VocabWritingPad({
           {fa.vocabReview.writingDataMissing}
         </div>
       ) : (
-        <div className="flex min-h-0 w-full flex-1 items-center justify-center" data-vocab-write-canvas>
+        /* the floor: even a cramped face gives the pen square a usable
+         * minimum; the face's ONE scroll absorbs the rest (§2الف) */
+        <div className="flex min-h-40 w-full flex-1 items-center justify-center" data-vocab-write-canvas>
           <WritingCanvas
             character={unit.char}
             mode="free" // §2ج: write FROM MEMORY — no dashed ghost, no outline
@@ -266,7 +271,7 @@ function VocabWritingPad({
             setFeedbackFa(null);
             setRestartSignal((n) => n + 1);
           }}
-          className="flex items-center gap-1.5 rounded-full border border-ink/30 px-3 py-1 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+          className="flex h-8 items-center gap-1.5 rounded-full border border-ink/30 px-2.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
         >
           <Eraser aria-hidden className="size-3.5" />
           {fa.vocabReview.writingClear}
@@ -275,7 +280,7 @@ function VocabWritingPad({
           <button
             type="button"
             onClick={() => recordUnit('skipped', { strokesTotal: 0, strokesFirstTry: 0, totalMistakes: 0 })}
-            className="rounded-full border border-ink/30 px-3 py-1 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+            className="h-8 rounded-full border border-ink/30 px-2.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
           >
             {fa.vocabReview.skip}
           </button>
