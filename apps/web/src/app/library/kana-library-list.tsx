@@ -420,7 +420,6 @@ export function KanaLibraryList({
                   <KanaReviewRunner
                     key={`${selected.kanaId}-${previewFacet}`}
                     cards={[previews[`${selected.kanaId}\u0000${previewFacet}`]!]}
-                    dueCount={1}
                     loadFailed={false}
                     preview
                   />

@@ -32,7 +32,9 @@ export function ReviewRunner({
   onAdvance,
 }: {
   cards: ReviewCard[];
-  dueCount: number;
+  /** optional — ROOT-FIX §5: the session header no longer shows a due chip;
+   * the counter line falls back to the deck length when absent. */
+  dueCount?: number;
   loadFailed: boolean;
   /** ROOT-FIX §۶ (Review All): EMBEDDED MODE — one card, no chrome; the
    *  mixed session owns the pointer (onAdvance hands control back). */
@@ -146,13 +148,14 @@ export function ReviewRunner({
   }
 
   if (!card) return null;
-  const progressLine = `${faNum(dueCount - remaining + 1)} / ${faNum(dueCount)}`;
+  const total = dueCount ?? cards.length;
+  const progressLine = `${faNum(total - remaining + 1)} / ${faNum(total)}`;
 
   return (
     <section className="flex flex-col gap-5">
       {!embedded ? (
         <p className="text-caption text-ink-soft" aria-live="polite">
-          {fa.review.dueCount(dueCount)} — {progressLine}
+          {fa.review.dueCount(total)} — {progressLine}
         </p>
       ) : null}
 

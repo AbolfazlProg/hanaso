@@ -48,7 +48,6 @@ export default async function KanaReviewPage() {
     isFocus: boolean;
     schedule?: Parameters<typeof resolveKanaSrsCard>[0]['schedule'];
   }[] = [];
-  let dueCount = 0;
   let loadFailed = false;
   // KANA-REVIEW-V6 §7: the SERVER-side session pins the queue + active card +
   // reveal flag, so a refresh resumes the SAME card on the SAME face.
@@ -76,7 +75,7 @@ export default async function KanaReviewPage() {
      * TRUE uncapped due count and the reconcile's fresh input all come from
      * ONE listDueQueueWithCount read — the same pure merge fed with the SAME
      * entries (identical meaning, one table sweep saved). */
-    const { entries, dueCount: count } = await store.listDueQueueWithCount(learnerId, now, 50);
+    const { entries } = await store.listDueQueueWithCount(learnerId, now, 50);
     const session = await store.reconcileSession(
       learnerId,
       () => store.listDueQueue(learnerId, new Date(), 50),
@@ -100,7 +99,6 @@ export default async function KanaReviewPage() {
         ...(e?.schedule ? { schedule: e.schedule } : {}),
       };
     });
-    dueCount = count;
     sessionRevealed = session.revealed;
   } catch (err) {
     console.error('[hanaso/kana-review] page load failed', err);
@@ -132,7 +130,7 @@ export default async function KanaReviewPage() {
           <h1 className="text-h3 font-black text-indigo">{fa.kanaReview.title}</h1>
           <p className="hidden text-small text-ink-soft sm:block">{fa.kanaReview.leadShort}</p>
         </header>
-        <KanaReviewRunner cards={cards} dueCount={dueCount} loadFailed={loadFailed} initialRevealed={sessionRevealed} />
+        <KanaReviewRunner cards={cards} loadFailed={loadFailed} initialRevealed={sessionRevealed} />
       </main>
     </>
   );

@@ -106,22 +106,26 @@ export function RatingButtons({
   ];
   return (
     <>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-anki-buttons>
+      {/* ROOT-FIX §5 (Issue #247) — the four buttons sit in ONE row on every
+          breakpoint (the old grid-cols-2 stacked them 2×2 on mobile). Compact,
+          equal cells: same width, same height, the REAL FSRS interval under
+          each label, a comfortable touch target. */}
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-2" data-anki-buttons>
         {ANKI_BUTTONS.map((b) => (
           <button
             key={b.value}
             type="button"
             disabled={!revealed || submitting || flipLock}
             onClick={() => onRate(b.value)}
-            className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl border-2 bg-card px-2 py-2 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 ${b.tone}`}
+            className={`flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-lg border-2 bg-card px-1 py-1.5 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 sm:min-h-12 ${b.tone}`}
             data-rating={b.value}
           >
-            <span className="flex items-center gap-1 text-small font-black">
+            <span className="flex items-center gap-1 text-caption font-black sm:text-small">
               {b.label}
               <HintDot text={b.hint} />
             </span>
             {b.intervalMs !== null ? (
-              <span className="text-caption font-bold leading-tight" data-interval={b.value}>
+              <span className="text-micro font-bold leading-tight sm:text-caption" data-interval={b.value}>
                 {intervalLabelFa(b.intervalMs)}
               </span>
             ) : null}

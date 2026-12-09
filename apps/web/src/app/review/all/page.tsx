@@ -2,7 +2,6 @@ import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
 import { getFsrsProfileStore, getReviewAllSessionStore, getVocabSrsStore } from '@/lib/poc/stores';
-import { resolveReviewStats } from '@/modules/review/stats';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { resolveKanaSrsCard } from '@/modules/kana-srs/resolve';
 import { resolveVocabSrsCardWithContext } from '@/modules/vocab-srs/resolve';
@@ -44,7 +43,6 @@ export default async function ReviewAllPage() {
 
   let entries: AllRunnerEntry[] = [];
   let initialIndex = 0;
-  let totalDue = 0;
   let loadFailed = false;
   try {
     const now = new Date();
@@ -98,8 +96,6 @@ export default async function ReviewAllPage() {
     });
     initialIndex = 0; // the slice STARTS at the session pointer — index 0 IS the current card
 
-    const stats = await resolveReviewStats(learnerId, now);
-    totalDue = stats.totalDue ?? 0;
   } catch {
     loadFailed = true;
   }
@@ -110,11 +106,11 @@ export default async function ReviewAllPage() {
     <>
       <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={null} />
       <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-16 pt-4 sm:pt-6">
-        <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        {/* ROOT-FIX §5 — compact one-row header; the session is about the cards. */}
+        <header className="mb-2">
           <h1 className="text-h3 font-black text-indigo">{fa.vocabReview.allTitle}</h1>
-          <p className="hidden text-small text-ink-soft sm:block">{fa.vocabReview.allLead}</p>
         </header>
-        <AllReviewRunner entries={entries} totalDue={totalDue} loadFailed={loadFailed} initialIndex={initialIndex} />
+        <AllReviewRunner entries={entries} loadFailed={loadFailed} initialIndex={initialIndex} />
       </main>
     </>
   );

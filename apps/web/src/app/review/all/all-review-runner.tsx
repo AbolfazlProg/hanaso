@@ -33,8 +33,6 @@ import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
 import type { ResolvedReviewCard } from '@/modules/fsrs/item-registry';
 import type { ReviewAllKind } from '@/modules/review/all-queue';
 
-const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
-
 /** One resolved mixed entry (the page resolves the ref → real card). */
 export interface AllRunnerEntry {
   kind: ReviewAllKind;
@@ -49,12 +47,10 @@ export interface AllRunnerEntry {
 
 export function AllReviewRunner({
   entries,
-  totalDue,
   loadFailed,
   initialIndex = 0,
 }: {
   entries: AllRunnerEntry[];
-  totalDue: number;
   loadFailed: boolean;
   /** The server-pinned session position (refresh resumes the same card). */
   initialIndex?: number;
@@ -63,7 +59,6 @@ export function AllReviewRunner({
   const [advanceErr, setAdvanceErr] = useState(false);
 
   const entry = entries[index];
-  const remaining = Math.max(entries.length - index, 0);
 
   const advance = useCallback(async () => {
     // 1) the server pointer follows (best-effort — reconcile repairs drift)
@@ -129,22 +124,17 @@ export function AllReviewRunner({
 
   return (
     <section className="flex flex-col gap-3" data-all-runner>
-      {/* the honest counter — THIS merged queue is the deck (mission §۴/§۶) */}
+      {/* ROOT-FIX §5 (Issue #247) — the mixed session shows ONLY the small
+          counter «کارت X از Y» plus a tiny deck tag (functional in a mixed
+          queue). The remaining/total-due chips are gone — those numbers live
+          on the hub and the nav badge (§7: one source, no drift). */}
       <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
-        <p className="text-body font-bold text-ink">
+        <p className="text-caption font-bold text-ink-faint">
           {fa.vocabReview.counter(index, entries.length)}
-          <span className="ms-2 rounded-full bg-indigo-wash px-2.5 py-0.5 text-caption font-bold text-indigo-deep">
+          <span className="ms-2 rounded-full bg-indigo-wash px-2 py-0.5 text-micro font-bold text-indigo-deep">
             {kindLabel}
           </span>
         </p>
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-indigo-wash px-3 py-1 text-caption font-bold text-indigo-deep">
-            {fa.vocabReview.remainingChip(remaining)}
-          </span>
-          {totalDue > remaining ? (
-            <span className="text-caption text-ink-faint">+{faNum(totalDue - remaining)}</span>
-          ) : null}
-        </div>
       </div>
 
       {advanceErr ? (
@@ -158,7 +148,6 @@ export function AllReviewRunner({
         <KanaReviewRunner
           key={entry.refKey}
           cards={[entry.kanaCard]}
-          dueCount={totalDue}
           loadFailed={false}
           embedded
           onAdvance={() => void advance()}
@@ -168,7 +157,6 @@ export function AllReviewRunner({
         <VocabReviewRunner
           key={entry.refKey}
           cards={[entry.vocabCard]}
-          dueCount={totalDue}
           loadFailed={false}
           kanjiDisplayEnabled={entry.vocabKanjiDisplay ?? true}
           embedded
@@ -179,7 +167,6 @@ export function AllReviewRunner({
         <ReviewRunner
           key={entry.refKey}
           cards={[entry.legacyCard]}
-          dueCount={totalDue}
           loadFailed={false}
           embedded
           onAdvance={() => void advance()}

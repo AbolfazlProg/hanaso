@@ -11,22 +11,23 @@ import { ArrowRight, SkipForward } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 
-/** The session header — compact, one row (hidden in Review-All embedded
- *  mode: the unified runner owns the counter and the due chip). */
+/** The session header — ROOT-FIX §5 (Issue #247): ONLY the small, low-key
+ * counter «کارت X از Y» rides the session page (plus the tiny skip control
+ * and the honest pref notices). The due chip, the facet chrome and the long
+ * gesture/keyboard instructions are gone — the CARD owns the space. Hidden in
+ * Review-All embedded mode (the unified runner owns the counter). */
 export function SessionHeader({
   counter,
   preview = false,
   extraBadge,
-  dueCount,
   onSkip,
   hidden = false,
 }: {
   /** e.g. «کارت ۳ از ۵» / «پیش‌نمایش ۱ از ۱». */
   counter: string;
   preview?: boolean;
-  /** Runner-specific chip (e.g. «جنبهٔ نوشتن غیرفعال است»). */
+  /** Runner-specific chip (e.g. «جنبهٔ نوشتن غیرفعال است») — functional, tiny. */
   extraBadge?: string | null;
-  dueCount: number;
   onSkip: () => void;
   hidden?: boolean;
 }) {
@@ -36,36 +37,32 @@ export function SessionHeader({
       aria-live="polite"
       data-session-header
     >
-      <p className="text-body font-bold text-ink">
+      <p className="text-caption font-bold text-ink-faint">
         {counter}
         {preview ? (
           <span
             data-preview-badge
-            className="ms-2 rounded-full border border-indigo/50 bg-indigo-wash px-2.5 py-0.5 text-caption font-bold text-indigo-deep"
+            className="ms-2 rounded-full border border-indigo/50 bg-indigo-wash px-2 py-0.5 text-micro font-bold text-indigo-deep"
           >
             {fa.kanaReview.previewMode}
           </span>
         ) : null}
         {extraBadge ? (
-          <span className="ms-2 rounded-full border border-ink-faint/40 px-2.5 py-0.5 text-caption font-bold text-ink-soft">
+          <span className="ms-2 rounded-full border border-ink-faint/40 px-2 py-0.5 text-micro font-bold text-ink-soft">
             {extraBadge}
           </span>
         ) : null}
       </p>
-      <div className="flex items-center gap-2">
-        <span className="rounded-full bg-indigo-wash px-3 py-1 text-caption font-bold text-indigo-deep">
-          {fa.kanaReview.dueCount(dueCount)}
-        </span>
-        <button
-          type="button"
-          onClick={onSkip}
-          className="flex items-center gap-1.5 rounded-full border border-ink/30 px-3 py-1 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
-          title={fa.kanaReview.skipHint}
-        >
-          <SkipForward aria-hidden className="size-3.5" />
-          {fa.kanaReview.skip}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onSkip}
+        className="flex items-center gap-1.5 rounded-full border border-ink-faint/50 px-2.5 py-1 text-micro font-bold text-ink-faint transition-colors hover:bg-indigo-wash"
+        title={fa.kanaReview.skipHint}
+        data-session-skip
+      >
+        <SkipForward aria-hidden className="size-3" />
+        {fa.kanaReview.skip}
+      </button>
     </div>
   );
 }
@@ -154,26 +151,12 @@ export function LoadFailed() {
   );
 }
 
-/** The gesture hint line (V8) — hidden in embedded mode. */
-export function GestureHint({ hidden = false }: { hidden?: boolean }) {
-  if (hidden) return null;
-  return (
-    <p className="text-center text-caption text-ink-faint" data-gesture-hint>
-      {fa.kanaReview.gestureHint}
-    </p>
-  );
-}
-
-/** The focus badge (kana §1 hierarchy) — shared by vocab's isFocus cards. */
+/** The focus badge (kana §1 hierarchy) — kept for surfaces that still crown a
+ *  weak card; the session FRONT no longer carries facet chrome (§5). */
 export function FocusBadge() {
   return (
     <span className="rounded-full bg-error/10 px-2.5 py-0.5 text-caption font-bold text-error">
       {fa.kanaReview.focusBadge}
     </span>
   );
-}
-
-/** The keyboard hint caption under the reveal button. */
-export function KeyboardHint() {
-  return <p className="text-caption text-ink-faint">{fa.kanaReview.keyboardHint}</p>;
 }

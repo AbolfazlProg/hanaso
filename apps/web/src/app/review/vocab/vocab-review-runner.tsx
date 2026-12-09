@@ -50,9 +50,6 @@ import { kanaPersianPronunciation } from '@/modules/vocab-srs/pronunciation';
 import {
   DoneScreen,
   EmptyQueue,
-  FocusBadge,
-  GestureHint,
-  KeyboardHint,
   LoadFailed,
   SessionHeader,
   SkipNote,
@@ -397,7 +394,6 @@ function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
 
 export function VocabReviewRunner({
   cards,
-  dueCount,
   loadFailed,
   initialRevealed = false,
   writingEnabled = true,
@@ -414,7 +410,6 @@ export function VocabReviewRunner({
   onAdvance,
 }: {
   cards: VocabSrsReviewCard[];
-  dueCount: number;
   loadFailed: boolean;
   initialRevealed?: boolean;
   writingEnabled?: boolean;
@@ -675,13 +670,9 @@ export function VocabReviewRunner({
 
   const front = (
     <>
-      {/* the focus title — the card's single hierarchy crown (§1) */}
-      <div className="flex items-center gap-2">
-        <span className="text-caption font-bold text-indigo-deep">{facetLabel}</span>
-        {card.isFocus ? <FocusBadge /> : null}
-      </div>
-
-      <p className="text-small text-ink-soft">{card.taskFa}</p>
+      {/* ROOT-FIX §5 (Issue #247) — the front asks ONLY its question: no facet
+          label, no focus badge, no task paragraph — the card body owns the
+          whole face. The back keeps the small identity strip. */}
 
       {card.facet === 'recognition' ? (
         <JaBlock
@@ -866,7 +857,6 @@ export function VocabReviewRunner({
         {fa.vocabReview.revealHint}
         <ArrowLeft aria-hidden className="size-4" />
       </button>
-      <KeyboardHint />
     </>
   );
 
@@ -981,15 +971,12 @@ export function VocabReviewRunner({
         counter={counter}
         preview={preview}
         extraBadge={extraBadge}
-        dueCount={dueCount}
         onSkip={() => skip(false)}
         hidden={embedded}
       />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
       <ReviewCardShell engine={engine} surface="vocab" front={front} back={backContent} />
-
-      <GestureHint hidden={embedded} />
 
       {/* ============ THE FOUR BUTTONS (§4) — the SHARED rating system ============ */}
       <RatingButtons

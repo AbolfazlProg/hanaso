@@ -70,7 +70,7 @@ describe('the write face — meaning prompt, no leak, kanji reading law (§2B/§
   it('a taught kanji target: the meaning IS the prompt, the reading rides hidden (tap reveals), the glyph NEVER', () => {
     const card = resolve('voc-chuugokujin', 'writing', TAUGHT);
     expect(card.writingUnits?.every((u) => u.kind === 'kanji')).toBe(true);
-    const { container } = render(<VocabReviewRunner cards={[card]} dueCount={0} loadFailed={false} />);
+    const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
     const face = container.querySelector('[data-vocab-front]')!;
     const faceText = face.textContent ?? '';
     expect(faceText).toContain(card.meaningFa); // the COMPLETE Persian meaning is the front's prompt
@@ -92,7 +92,7 @@ describe('the write face — meaning prompt, no leak, kanji reading law (§2B/§
 
   it('a kana target: ONLY the meaning — the reading would spell the answer', () => {
     const card = resolve('voc-watashi', 'writing');
-    const { container } = render(<VocabReviewRunner cards={[card]} dueCount={0} loadFailed={false} />);
+    const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
     const face = container.querySelector('[data-vocab-front]')!;
     expect(face.textContent).toContain(card.meaningFa);
     expect(face.textContent).not.toContain('わたし'); // the kana answer never rides the front
@@ -109,7 +109,7 @@ describe('§4 — the cloze front carries the FULL Persian translation (no maski
   it('the front renders the complete translation node', () => {
     const card = resolve('voc-watashi', 'contextual');
     if (!card.cloze) return; // the pilot's watashi may have no host line — the test rides the data
-    const { container } = render(<VocabReviewRunner cards={[card]} dueCount={0} loadFailed={false} />);
+    const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
     const node = container.querySelector('[data-vocab-front="cloze-translation"]');
     expect(node).toBeTruthy();
     expect(node?.textContent).toBe(card.cloze.translationFa); // COMPLETE — never masked
@@ -120,7 +120,7 @@ describe('§4 — the cloze front carries the FULL Persian translation (no maski
 describe('§5 — the back dossier', () => {
   it('renders reading + romaji + the Persian pronunciation aid + ruby with the tap toggle', async () => {
     const card = resolve('voc-chuugokujin', 'recognition', TAUGHT);
-    const { container } = render(<VocabReviewRunner cards={[card]} dueCount={0} loadFailed={false} />);
+    const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
     // flip to the back
     const flipButton = container.querySelector('[data-reveal-button]') as HTMLButtonElement;
     fireEvent.click(flipButton);
@@ -140,17 +140,17 @@ describe('§5 — the back dossier', () => {
 describe('§7 — the recognition front honors the kanji-display choice', () => {
   it('ON + taught → the kanji form; OFF → the safe kana form; untaught → kana either way', () => {
     const taughtCard = resolve('voc-chuugokujin', 'recognition', TAUGHT);
-    const on = render(<VocabReviewRunner cards={[taughtCard]} dueCount={0} loadFailed={false} kanjiDisplayEnabled />);
+    const on = render(<VocabReviewRunner cards={[taughtCard]} loadFailed={false} kanjiDisplayEnabled />);
     expect(on.container.querySelector('[data-vocab-front="term"]')?.textContent).toBe('中国人');
     cleanup();
     const off = render(
-      <VocabReviewRunner cards={[taughtCard]} dueCount={0} loadFailed={false} kanjiDisplayEnabled={false} />,
+      <VocabReviewRunner cards={[taughtCard]} loadFailed={false} kanjiDisplayEnabled={false} />,
     );
     expect(off.container.querySelector('[data-vocab-front="term"]')?.textContent).toBe('ちゅうごくじん');
     cleanup();
     const untaught = resolve('voc-chuugokujin', 'recognition');
     const offUntaught = render(
-      <VocabReviewRunner cards={[untaught]} dueCount={0} loadFailed={false} kanjiDisplayEnabled={false} />,
+      <VocabReviewRunner cards={[untaught]} loadFailed={false} kanjiDisplayEnabled={false} />,
     );
     expect(offUntaught.container.querySelector('[data-vocab-front="term"]')?.textContent).toBe('ちゅうごくじん');
     cleanup();

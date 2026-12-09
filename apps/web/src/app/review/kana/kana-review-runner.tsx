@@ -47,9 +47,6 @@ import { RatingButtons } from '@/components/review-card/rating-buttons';
 import {
   DoneScreen,
   EmptyQueue,
-  FocusBadge,
-  GestureHint,
-  KeyboardHint,
   LoadFailed,
   SessionHeader,
   SkipNote,
@@ -127,7 +124,6 @@ function KanaStrokeSheet({ sheet }: { sheet: KanaStrokeSheet }) {
 
 export function KanaReviewRunner({
   cards,
-  dueCount,
   loadFailed,
   initialRevealed = false,
   preview = false,
@@ -135,7 +131,6 @@ export function KanaReviewRunner({
   onAdvance,
 }: {
   cards: KanaSrsReviewCard[];
-  dueCount: number;
   loadFailed: boolean;
   /** V6 §7 — the server-pinned reveal flag: refresh lands on the same face. */
   initialRevealed?: boolean;
@@ -430,13 +425,7 @@ export function KanaReviewRunner({
     <section className="flex flex-col gap-3" data-kana-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
-      <SessionHeader
-        counter={counter}
-        preview={preview}
-        dueCount={dueCount}
-        onSkip={() => skip(false)}
-        hidden={embedded}
-      />
+      <SessionHeader counter={counter} preview={preview} onSkip={() => skip(false)} hidden={embedded} />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
       <ReviewCardShell
@@ -444,14 +433,9 @@ export function KanaReviewRunner({
         surface="kana"
         front={
           <>
-            {/* the focus title — the card's single hierarchy crown (§1) */}
-            <div className="flex items-center gap-2">
-              <DimensionIcon aria-hidden className="size-4 text-indigo-deep" />
-              <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
-              {card.isFocus ? <FocusBadge /> : null}
-            </div>
-
-            <p className="text-small text-ink-soft">{card.taskFa}</p>
+            {/* ROOT-FIX §5 (Issue #247) — the front asks ONLY its question:
+                no facet crown, no focus badge, no task paragraph — the card
+                body owns the whole face. */}
 
             {card.dimension === 'recognition' ? (
               <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]" data-kana-front="glyph">
@@ -559,7 +543,6 @@ export function KanaReviewRunner({
               {fa.kanaReview.revealHint}
               <ArrowLeft aria-hidden className="size-4" />
             </button>
-            <KeyboardHint />
           </>
         }
         back={
@@ -669,7 +652,7 @@ export function KanaReviewRunner({
         }
       />
 
-      <GestureHint hidden={embedded} />
+      {/* ============ THE FOUR BUTTONS — the SHARED rating system ============ */}
 
       {/* ============ THE FOUR BUTTONS (§4) — the SHARED rating system ============ */}
       <RatingButtons

@@ -385,7 +385,6 @@ export function VocabLibraryList({
                 <VocabReviewRunner
                   key={`${open.wordId}-${previewFacet}`}
                   cards={[previews[`${open.wordId}\u0000${previewFacet}`]!]}
-                  dueCount={0}
                   loadFailed={false}
                   kanjiDisplayEnabled={kanjiDisplayEnabled}
                   preview
