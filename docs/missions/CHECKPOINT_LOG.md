@@ -1,5 +1,13 @@
 # CHECKPOINT_LOG — مأموریت «REVIEW-STABILITY» (تثبیت تجربهٔ Review)
 
+## CP-W1 — 2026-12-09 — شروع مأموریت WRITING-UX (برنچ writing-ux، پیش از هر تغییر کد)
+
+- وضعیت واقعی: main @ 80e6b76 (PR #239 merge شده، CI run 48269568005 سبز)؛ Production https://hanaso.ir سالم روی همین commit؛ web+worker healthy؛ حساب آزمایشی agent_deploy_chk از مأموریت قبلی.
+- زیرساخت: learn.kotodama.ir (87.107.129.210) از همهٔ نقاط TCP-unreachable؛ مبنای تست طبق دستور مالک = hanaso.ir. موضوع برای مالک باز.
+- Issue #240 ثبت شد (چک‌لیست کامل §۲..§۱۰ مأموریت).
+- برنچ writing-ux از main @ 80e6b76 ساخته شد. تغییر کد در CP-W1: صفر (فقط اسناد + ثبت مأموریت).
+- برنامه: F1 ریشه‌یابی با خواندن واقعی کد → F2 پیاده‌سازی مرحله‌به‌مرحله (commit پس از هر مرحله) → F3 گزارش Facet Selection بدون تغییر کد → F4 CI/PR/GHCR/Backup/Deploy/بازتست.
+
 ## CP-S2 — 2026-12-09 — بازسازی کامل پیاده‌سازی روی main @ c9fc353 (برنچ review-stability)
 
 - راستی‌آزمایی وضعیت واقعی: f33c627/06bbc52 در GitHub (API: برنچ‌ها/کامیت‌ها/PRها/forks/events)، روی VPS (۵ کلون × git cat-file + reflog/stash) و در سندباکس محلی موجود نیستند — سندباکس قبلی بازیافت شده و hrepo خالی مانده بود. کل پیشرفت کدِ مأموریت قبلی از بین رفته بود؛ Production (ca6ad314) سالم و دست‌نخورده.

@@ -1,3 +1,25 @@
+# CURRENT_STATE — WRITING-UX MISSION (فعال — 2026-12-09)
+
+## Branch: writing-ux (from main @ 80e6b76) — Issue: #240
+
+## Mission (owner 2026-12-09 — «مأموریت: اصلاح UX و منطق نوشتار Review واژگان») — CP-W1
+
+وضعیت واقعی هنگام شروع: main @ `80e6b76a32fc6691591dd0d9df03979672408d32` (PR #239 REVIEW-STABILITY، merge 2026-12-09 09:26 UTC، CI سبز run 48269568005)؛ Production سالم روی همین commit (`https://hanaso.ir/api/health` مستقیم از بیرون OK — commit/uptime واقعی برگرداند)؛ web+worker healthy؛ حساب آزمایشی موجود از مأموریت قبلی: `agent_deploy_chk`. یادداشت زیرساخت: دامنهٔ قدیمی `learn.kotodama.ir` (87.107.129.210) از همهٔ نقاط (سندباکس، GitHub runner، خودِ VPS) در سطح TCP بی‌پاسخ است؛ مبنای تست طبق دستور مالک `hanaso.ir` است و این مورد برای مالک باز می‌ماند.
+
+ثبت شده تا CP-W1:
+
+- Issue پیگیری مأموریت: #240 (چک‌لیست کامل §۲..§۱۰).
+- Branch: `writing-ux` از main @ 80e6b76 ساخته شد؛ این کامیت = Checkpoint پیش از هر تغییر کد.
+
+نقشهٔ فازها (هنوز شروع نشده — این فقط برنامه است، نه ادعای انجام):
+
+- **F1 ریشه‌یابی**: مؤلفه نوشتار واژگان، کارت Front/Back، word-form resolver موجود (#239)، جملهٔ cloze، و مسیر دادهٔ Back — با خواندن واقعی کد و بازکردن سایت؛ خروجی: سند ریشه‌یابی.
+- **F2 پیاده‌سازی مرحله‌به‌مرحله**: §۲ (بوم درون قاب + کاراکتربه‌کاراکتر + پاک‌سازی بوم + پیشرفت)، §۲ج/§۳ (حذف لو رفتن پاسخ + کانجی سیستمیک روی تکمیل واقعی ایستگاه)، §۴ (فونت/ابعاد)، §۵ (پشت کارت کامل از دادهٔ واقعی)، §۶ (ترجمهٔ فارسی جمله)، §۷ (گزینهٔ کانجی در تشخیص/گفتاری) — هر مرحله commit+push.
+- **F3 گزارش §۸**: تحلیل Scheduler/Facet Selection بدون هیچ تغییر کد.
+- **F4 انتشار**: CI → PR → Merge → GHCR → Backup+Rollback-proof → Deploy → بازتست واقعی روی Production (موبایل+دسکتاپ).
+
+---
+
 # CURRENT_STATE — REVIEW-STABILITY RELEASE (2026-12-09)
 
 ## Branch: review-stability (from main @ c9fc353)
