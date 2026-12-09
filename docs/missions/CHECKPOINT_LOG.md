@@ -1,5 +1,14 @@
 # CHECKPOINT_LOG — مأموریت «REVIEW-STABILITY» (تثبیت تجربهٔ Review)
 
+## CP-W5 — 2026-12-09 — انتشار روی Production + بازتست واقعی (PR #243، e801bb4e)
+
+- PR #242 تعارض داشت (برنچِ re-push شده تاریخچهٔ pre-squash داشت) → بسته شد؛ برنچ تازه `writing-ux-2` از main + cherry-pick فیکس → PR #243 → CI dispatch 48315413107 سبز → squash @ `e801bb4eb425803e7e8aaf9b4c86bc856480d467`.
+- Image رسمی: dispatch build-ghcr روی SHA ادغام (run 48316706123، HEALTH OK) → tag `ghcr.io/abolfazlprog/hanaso:e801bb4e…`، digest index رجیستری (imagetools inspect روی VPS) `sha256:d0c187be…`. یادداشت: dispatch قبلی با sha خالی روی tip قدیمی راه افتاده بود → cancel شد (48315297035).
+- Backup پیش از دیپل: `hanaso-pre-e801bb4e…-1796824447.dump` (TOC 305، pg_restore exit 0، sha256 a73fc0cb…).
+- Deploy مرحله‌ای: digest gate پاس (بعد از resolve digest رجیستری) → migrate no-op → swap → **health gate اول-try**: `commit=e801bb4e…` — DEPLOY-OK.
+- بازتست واقعی مرورگر روی تولید: سناریوی اجباری §۳ کامل (ایستگاه واژگان → ایستگاه کانجی با نوشتن واقعی → همان آیتم کانجی شد)، بوم داخل قاب موبایل ۱۶۰px/دسکتاپ ۱۶۷px، ماسک ترجمه، toggle کانجی، preview بی‌اثر (history 0)، یک مرور واقعی FSRS — شواهد: evidence/WRITING-UX-EVIDENCE.md.
+- Issue #240 با نتیجه‌ها به‌روز و بسته شد.
+
 ## CP-W4 — 2026-12-09 — پیاده‌سازی کامل §۲..§۸ + PR (برنچ writing-ux)
 
 - §۲الف: `fit="face"` (بوم height-driven) + pad flex-ارتفاع‌آگاه — بوم هرگز از وجه ثابت کارت بیرون نمی‌زند.
