@@ -34,6 +34,7 @@ import { loadDialogue } from '@/modules/dialogue/content/loader';
 import { previewKanaSrsIntervals } from '@/modules/kana-srs/resolve';
 import type { FsrsProfile } from '../kana-srs/engine';
 import { VOCAB_SRS_FACET_TASK_FA, VOCAB_SRS_CONTEXTUAL_SITUATIONAL_TASK_FA, type VocabSrsFacet } from './scheduler';
+import { resolveWordDisplayForm, wordReadingOf, type ResolvedWordForm } from './word-form';
 
 /** The word chapter of the pilot (mission §6: first-meeting-01 ONLY). */
 const PILOT_CHAPTERS: Chapter[] = [CHAPTER_FIRST_MEETING];
@@ -109,6 +110,14 @@ export interface VocabSrsReviewCard {
   facet: VocabSrsFacet;
   /** The kanji-form term (front of recognition; back of active-recall). */
   term: string;
+  /** REVIEW-STABILITY §3: the LEARNER's display form — the canonical term
+   *  with every kanji whose station the learner has not REALLY completed
+   *  substituted by its own kana (イランじん → イラン人 the day the station
+   *  lands). Every surface renders THIS (never the raw term) — one central
+   *  resolver (word-form.ts), no surface-local policy. */
+  displayTerm: string;
+  /** The per-segment breakdown of displayTerm (ruby + the audit consume it). */
+  wordForm: ResolvedWordForm;
   /** The kana reading (never on a leaky front). */
   readingKana: string;
   romaji: string;
@@ -270,6 +279,8 @@ export function resolveVocabSrsCardWithContext(
         wordId: entry.wordId,
         facet: entry.facet,
         term: '',
+        displayTerm: '',
+        wordForm: { form: '', segments: [], partial: false, kanaOnly: true, unresolved: [] },
         readingKana: '',
         romaji: '',
         meaningFa: '',
@@ -287,6 +298,15 @@ export function resolveVocabSrsCardWithContext(
   // the independent word audio (DD-119 registry; absent → no audio affordance)
   const audioEntry = wordAudioEntry(word.wordAudio ?? word.id);
   const audio = audioEntry?.path ? { opus: audioEntry.path.opus, m4a: audioEntry.path.m4a } : null;
+
+  // REVIEW-STABILITY §3: the CENTRAL word-form resolve — per-kanji, from the
+  // caller's completed-station view (once per request, never per card), with
+  // the no-guess safe-kana fallback for unsegmentable readings.
+  const wordForm = resolveWordDisplayForm(
+    word.term,
+    wordReadingOf(word.term, word.termFurigana, word.readingKana),
+    ctx.learnerKanji,
+  );
 
   // per-kanji display info (§6 — the Registry view decides): a kanji the
   // learner was taught + whose word-reading they were taught renders clean;
@@ -330,6 +350,8 @@ export function resolveVocabSrsCardWithContext(
       wordId: entry.wordId,
       facet: entry.facet,
       term: word.term,
+      displayTerm: wordForm.form,
+      wordForm,
       readingKana: word.readingKana,
       romaji: word.romaji,
       meaningFa: word.meaningFa,
@@ -366,4 +388,18 @@ export function vocabWordAudioAvailable(wordId: string): boolean {
   if (!found) return false;
   const audioEntry = wordAudioEntry(found.word.wordAudio ?? found.word.id);
   return !!audioEntry?.path?.opus;
+}
+
+/** REVIEW-STABILITY §3: the word's canonical content (term + reading sources)
+ *  for surfaces that resolve the display form THEMSELVES (the Library's
+ *  personalized titles). Null when the wordId is not in the content registry. */
+export function vocabWordContent(wordId: string): { term: string; readingKana: string; termFurigana?: string } | null {
+  const found = WORDS_BY_ID.get(wordId);
+  if (!found) return null;
+  const { word } = found;
+  return {
+    term: word.term,
+    readingKana: word.readingKana,
+    ...(word.termFurigana ? { termFurigana: word.termFurigana } : {}),
+  };
 }

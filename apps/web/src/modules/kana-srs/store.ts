@@ -64,11 +64,23 @@ export interface KanaSrsSubmitResult {
   requeued?: boolean;
 }
 
+/** REVIEW-STABILITY (2026-12-09): ONE scan → the queue AND the true due
+ *  count (uncapped) — the page/route pattern that replaced the quadruple
+ *  table sweep (queue + explicit second queue + capped countDue + listCards
+ *  in stats read the SAME rows four times). `dueCount` counts every due
+ *  dimension-slice in the user's table, never capped by `limit`. */
+export interface KanaSrsQueueWithCount {
+  entries: KanaSrsQueueEntry[];
+  dueCount: number;
+}
+
 export interface KanaSrsStore {
   /** The full due queue (focus cards first within their due instant). */
   listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]>;
   /** Count of due dimension-slices (badge). */
   countDue(userId: string, now: Date): Promise<number>;
+  /** REVIEW-STABILITY: the queue + the REAL uncapped due count in ONE scan. */
+  listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<KanaSrsQueueWithCount>;
   /** Station-completion enrollment (idempotent — existing cards untouched). */
   enroll(
     userId: string,
@@ -114,8 +126,16 @@ export interface KanaSrsStore {
   /** Merge the pinned session with the scheduler's LIVE due queue: the
    *  current card survives when still valid, stale entries drop, newly-due
    *  entries join in REAL scheduler order (never trapped behind a snapshot).
-   *  No session yet ⇒ builds one (ensureSession semantics). */
-  reconcileSession(userId: string, buildQueue: () => Promise<KanaSrsQueueEntry[]>, now: Date): Promise<KanaSrsSession>;
+   *  No session yet ⇒ builds one (ensureSession semantics).
+   *  REVIEW-STABILITY: `precomputed` feeds the merge with entries the caller
+   *  ALREADY scanned (the page's one-scan pattern) — a pure merge over the
+   *  same entries, identical meaning, one table sweep saved. */
+  reconcileSession(
+    userId: string,
+    buildQueue: () => Promise<KanaSrsQueueEntry[]>,
+    now: Date,
+    precomputed?: KanaSrsQueueEntry[],
+  ): Promise<KanaSrsSession>;
 }
 
 /** The pinned review session (V6 §7): queue snapshot + pointer + reveal flag. */
@@ -164,19 +184,22 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
   }
 
   async countDue(userId: string, now: Date): Promise<number> {
-    return (await this.listDueQueue(userId, now, 50)).length === 50 ? 50 : await this.countAll(userId, now);
+    return (await this.listDueQueueWithCount(userId, now, 50)).dueCount;
   }
 
-  private async countAll(userId: string, now: Date): Promise<number> {
-    let n = 0;
-    for (const [k, row] of this.cards) {
-      if (!k.startsWith(`${userId}\u0000`)) continue;
+  /** REVIEW-STABILITY: one pass over the user's rows feeds BOTH the queue
+   *  (buildKanaSrsQueue, capped) and the UNCAPPED due count — the exact same
+   *  filter (`due <= now`), so queue and count can never disagree. */
+  async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<KanaSrsQueueWithCount> {
+    const cards = await this.listCards(userId);
+    let dueCount = 0;
+    for (const row of cards) {
       for (const dim of ['recognition', 'listening', 'writing', 'speaking'] as const) {
         const schedule = row.dimensions[dim];
-        if (schedule && schedule.due.getTime() <= now.getTime()) n += 1;
+        if (schedule && schedule.due.getTime() <= now.getTime()) dueCount += 1;
       }
     }
-    return n;
+    return { entries: buildKanaSrsQueue(cards, now, limit), dueCount };
   }
 
   async enroll(
@@ -429,13 +452,14 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     userId: string,
     buildQueue: () => Promise<KanaSrsQueueEntry[]>,
     _now: Date,
+    precomputed?: KanaSrsQueueEntry[],
   ): Promise<KanaSrsSession> {
     void _now; // InMemory twin keeps no clock — param kept for interface parity
     const existing = this.sessions.get(userId);
     if (!existing || existing.position >= existing.queue.length) {
       return this.ensureSession(userId, buildQueue, _now);
     }
-    const fresh = await buildQueue();
+    const fresh = precomputed ?? (await buildQueue());
     const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
     const result = reconcileQueue(
       {
@@ -508,27 +532,28 @@ function rowToCard(r: {
 
 export class PgKanaSrsStore implements KanaSrsStore {
   async listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]> {
-    const { db } = getDbClient();
-    const rows = await db.select().from(kanaSrsCards).where(eq(kanaSrsCards.userId, userId));
-    const cards = rows.map(rowToCard);
+    const cards = await this.listCards(userId);
     return buildKanaSrsQueue(cards, now, limit);
   }
 
   async countDue(userId: string, now: Date): Promise<number> {
+    return (await this.listDueQueueWithCount(userId, now, 50)).dueCount;
+  }
+
+  /** REVIEW-STABILITY: ONE table read feeds the queue AND the true (uncapped)
+   *  due count — the page/route quadruple sweep collapses to this single scan. */
+  async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<KanaSrsQueueWithCount> {
     const { db } = getDbClient();
-    // count due slices in SQL — dimensions jsonb, due per dimension
-    const rows = await db
-      .select({ dims: kanaSrsCards.dimensions })
-      .from(kanaSrsCards)
-      .where(eq(kanaSrsCards.userId, userId));
-    let n = 0;
-    for (const r of rows) {
+    const rows = await db.select().from(kanaSrsCards).where(eq(kanaSrsCards.userId, userId));
+    const cards = rows.map(rowToCard);
+    let dueCount = 0;
+    for (const card of cards) {
       for (const dim of ['recognition', 'listening', 'writing', 'speaking'] as const) {
-        const c = r.dims[dim];
-        if (c && new Date(c.due).getTime() <= now.getTime()) n += 1;
+        const c = card.dimensions[dim];
+        if (c && c.due.getTime() <= now.getTime()) dueCount += 1;
       }
     }
-    return n;
+    return { entries: buildKanaSrsQueue(cards, now, limit), dueCount };
   }
 
   async enroll(
@@ -691,6 +716,18 @@ export class PgKanaSrsStore implements KanaSrsStore {
   }
 
   async migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }> {
+    /* REVIEW-STABILITY (R4): the migration was an UNCONDITIONAL tx + advisory
+     * lock on EVERY kana queue/page read — in the steady state (no legacy rows
+     * left) it opened BEGIN/COMMIT for nothing on every visit. A cheap probe
+     * OUTSIDE the tx answers «is there anything to carry?»; only a real carry
+     * pays for the transaction. Idempotency and semantics unchanged. */
+    const { db } = getDbClient();
+    const [probe] = await db
+      .select({ itemId: fsrsCards.itemId })
+      .from(fsrsCards)
+      .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.kind, 'kn')))
+      .limit(1);
+    if (!probe) return { migrated: [], skipped: [] };
     return runInTx(async (tx) => {
       // legacy kn-rec rows not yet carried over (retired rows are kind 'kn-migrated')
       const legacy = await tx.db
@@ -903,13 +940,14 @@ export class PgKanaSrsStore implements KanaSrsStore {
     userId: string,
     buildQueue: () => Promise<KanaSrsQueueEntry[]>,
     now: Date,
+    precomputed?: KanaSrsQueueEntry[],
   ): Promise<KanaSrsSession> {
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
       const [row] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
       if (!row || row.position >= row.queue.length) {
         // no live session ⇒ build fresh inside this tx (ensureSession semantics)
-        const entries = await buildQueue();
+        const entries = precomputed ?? (await buildQueue());
         const snapshot = entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension }));
         const [inserted] = await tx.db
           .insert(kanaSrsSessions)
@@ -918,7 +956,7 @@ export class PgKanaSrsStore implements KanaSrsStore {
           .returning();
         return this.rowToSession(inserted!);
       }
-      const fresh = await buildQueue();
+      const fresh = precomputed ?? (await buildQueue());
       const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
       const pinnedQueue = row.queue as Array<{ kanaId: string; dimension: string }>;
       const result = reconcileQueue(

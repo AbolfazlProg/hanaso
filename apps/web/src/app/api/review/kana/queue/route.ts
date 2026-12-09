@@ -48,10 +48,9 @@ export async function GET(req: Request): Promise<NextResponse> {
     const now = new Date();
     // One-time legacy carry (idempotent; retired rows never re-migrate).
     const migration = await store.migrateLegacyKanaCards(guard.userId, now);
-    const [queue, dueCount] = await Promise.all([
-      store.listDueQueue(guard.userId, now, limit),
-      store.countDue(guard.userId, now),
-    ]);
+    // REVIEW-STABILITY: ONE scan - the queue and the TRUE (uncapped) due
+    // count come from the same table read (previously two full sweeps).
+    const { entries: queue, dueCount } = await store.listDueQueueWithCount(guard.userId, now, limit);
     return jsonEnvelope(
       {
         ok: true,

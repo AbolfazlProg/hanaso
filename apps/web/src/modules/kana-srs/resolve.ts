@@ -116,8 +116,23 @@ function hostWordDossier(kanaId: string): KanaHostWord[] {
 /** The static stroke-order sheet for a glyph — read server-side from the
  * shipped writing-data JSON (no animation: the strokes in order, each with
  * its number ON the glyph at the stroke's start point). Absent when the
- * asset is missing — the back then keeps only the text hint. */
+ * asset is missing — the back then keeps only the text hint.
+ *
+ * REVIEW-STABILITY (R3): the kana resolve ran ONE SYNCHRONOUS readFileSync
+ * PER CARD per render — the Library sweeps every card × 4 dimensions, i.e.
+ * hundreds of blocking disk reads per page. The sheet is immutable content:
+ * memoized PER PROCESS (glyph → sheet | null), the ABSENT file cached too,
+ * so a glyph costs its disk read exactly once per process. */
+const STROKE_SHEET_CACHE = new Map<string, KanaStrokeSheet | null>();
+
 function strokeSheetOf(glyph: string): KanaStrokeSheet | null {
+  if (STROKE_SHEET_CACHE.has(glyph)) return STROKE_SHEET_CACHE.get(glyph) ?? null;
+  const sheet = readStrokeSheetFromDisk(glyph);
+  STROKE_SHEET_CACHE.set(glyph, sheet);
+  return sheet;
+}
+
+function readStrokeSheetFromDisk(glyph: string): KanaStrokeSheet | null {
   try {
     const candidates = [
       path.join(process.cwd(), 'public', 'writing-data', `${glyph}.json`),

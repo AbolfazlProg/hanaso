@@ -37,10 +37,9 @@ export async function GET(req: Request): Promise<NextResponse> {
   try {
     const store = getVocabSrsStore();
     const now = new Date();
-    const [queue, dueCount] = await Promise.all([
-      store.listDueQueue(guard.userId, now, limit),
-      store.countDue(guard.userId, now),
-    ]);
+    // REVIEW-STABILITY: ONE scan - the queue and the true due count come
+    // from the same serveable set (previously two full table sweeps).
+    const { entries: queue, dueCount } = await store.listDueQueueWithCount(guard.userId, now, limit);
     return jsonEnvelope(
       {
         ok: true,

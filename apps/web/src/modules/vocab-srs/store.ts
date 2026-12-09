@@ -84,9 +84,23 @@ export interface VocabSrsSubmitOpts {
   speakingAudioAvailable?: boolean;
 }
 
+/** REVIEW-STABILITY (2026-12-09): ONE scan → the queue + the TRUE (uncapped)
+ *  due count + the learner's facet preferences — the page/route pattern that
+ *  replaced the quadruple sweep (queue + second queue + countDue's re-scan +
+ *  separate pref reads). The parked-facet rule (writing/speaking opt-out) is
+ *  applied INSIDE the same scan, so queue and count can never disagree. */
+export interface VocabSrsQueueWithCount {
+  entries: VocabSrsQueueEntry[];
+  dueCount: number;
+  writingEnabled: boolean;
+  speakingEnabled: boolean;
+}
+
 export interface VocabSrsStore {
   listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]>;
   countDue(userId: string, now: Date): Promise<number>;
+  /** REVIEW-STABILITY: the queue + the real due count + prefs in ONE scan. */
+  listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<VocabSrsQueueWithCount>;
   enroll(
     userId: string,
     wordIds: string[],
@@ -124,11 +138,15 @@ export interface VocabSrsStore {
   countReviewsSince(userId: string, since: Date): Promise<number>;
   /** Merge the pinned session with the scheduler's LIVE due queue (the kana
    *  reconcile contract verbatim): current card preserved when valid, stale
-   *  entries drop, newly-due entries join in REAL scheduler order. */
+   *  entries drop, newly-due entries join in REAL scheduler order.
+   *  REVIEW-STABILITY: `precomputed` feeds the merge with entries the caller
+   *  ALREADY scanned (the page's one-scan pattern) — a pure merge over the
+   *  same entries, identical meaning, one table sweep saved. */
   reconcileSession(
     userId: string,
     buildQueue: () => Promise<VocabSrsQueueEntry[]>,
     now: Date,
+    precomputed?: VocabSrsQueueEntry[],
   ): Promise<VocabSrsSession>;
 }
 
@@ -211,20 +229,44 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     return buildVocabSrsQueue(cards, now, limit);
   }
 
-  async countDue(userId: string, now: Date): Promise<number> {
-    const queue = await this.listDueQueue(userId, now, 50);
-    if (queue.length < 50) return queue.length;
-    let n = 0;
+  /** REVIEW-STABILITY: one pass — the serveable set (parked facets filtered),
+   *  the UNCAPPED due count over that same set, and the prefs. */
+  async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<VocabSrsQueueWithCount> {
+    const writing = this.writingPrefs.get(userId) ?? true;
+    const speaking = this.speakingPrefs.get(userId) ?? true;
+    const serveable: VocabSrsCard[] = [];
+    let dueCount = 0;
     for (const [k, row] of this.cards) {
       if (!k.startsWith(`${userId}\u0000`)) continue;
       for (const facet of VOCAB_SRS_FACETS) {
-        if (facet === 'writing' && !(this.writingPrefs.get(userId) ?? true)) continue;
-        if (facet === 'speaking' && !(this.speakingPrefs.get(userId) ?? true)) continue;
+        if (facet === 'writing' && !writing) continue;
+        if (facet === 'speaking' && !speaking) continue;
         const schedule = row.facets[facet];
-        if (schedule && schedule.due.getTime() <= now.getTime()) n += 1;
+        if (schedule && schedule.due.getTime() <= now.getTime()) dueCount += 1;
       }
+      serveable.push(
+        writing && speaking
+          ? row
+          : {
+              ...row,
+              facets: {
+                ...row.facets,
+                writing: writing ? row.facets.writing : undefined,
+                speaking: speaking ? row.facets.speaking : undefined,
+              },
+            },
+      );
     }
-    return n;
+    return {
+      entries: buildVocabSrsQueue(serveable, now, limit),
+      dueCount,
+      writingEnabled: writing,
+      speakingEnabled: speaking,
+    };
+  }
+
+  async countDue(userId: string, now: Date): Promise<number> {
+    return (await this.listDueQueueWithCount(userId, now, 50)).dueCount;
   }
 
   async enroll(
@@ -395,12 +437,13 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     userId: string,
     buildQueue: () => Promise<VocabSrsQueueEntry[]>,
     now: Date,
+    precomputed?: VocabSrsQueueEntry[],
   ): Promise<VocabSrsSession> {
     const existing = this.sessions.get(userId);
     if (!existing || existing.position >= existing.queue.length) {
       return this.ensureSession(userId, buildQueue, now);
     }
-    const fresh = await buildQueue();
+    const fresh = precomputed ?? (await buildQueue());
     const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
     const result = reconcileQueue(
       {
@@ -486,29 +529,51 @@ function rowToCard(r: {
 
 export class PgVocabSrsStore implements VocabSrsStore {
   async listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]> {
-    const { db } = getDbClient();
-    const rows = await db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId));
-    const cards = rows.map(rowToCard);
-    const writing = await this.writingEnabled(userId);
-    const speaking = await this.speakingEnabled(userId);
-    const serveable =
-      writing && speaking
-        ? cards
-        : cards.map((c) => ({
-            ...c,
-            facets: {
-              ...c.facets,
-              writing: writing ? c.facets.writing : undefined,
-              speaking: speaking ? c.facets.speaking : undefined,
-            },
-          }));
-    return buildVocabSrsQueue(serveable, now, limit);
+    return (await this.listDueQueueWithCount(userId, now, limit)).entries;
   }
 
   async countDue(userId: string, now: Date): Promise<number> {
-    const queue = await this.listDueQueue(userId, now, 50);
-    if (queue.length < 50) return queue.length;
-    return queue.length; // capped like the kana twin (badge is capped at 50)
+    return (await this.listDueQueueWithCount(userId, now, 50)).dueCount;
+  }
+
+  /** REVIEW-STABILITY: ONE cards scan + the two pref rows (parallel) → queue +
+   *  UNCAPPED due count + prefs — the page/route quadruple sweep collapses here. */
+  async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<VocabSrsQueueWithCount> {
+    const { db } = getDbClient();
+    const [rows, writing, speaking] = await Promise.all([
+      db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId)),
+      writingEnabledRow(userId),
+      speakingEnabledRow(userId),
+    ]);
+    const cards = rows.map(rowToCard);
+    let dueCount = 0;
+    const serveable: VocabSrsCard[] = [];
+    for (const card of cards) {
+      for (const facet of VOCAB_SRS_FACETS) {
+        if (facet === 'writing' && !writing) continue;
+        if (facet === 'speaking' && !speaking) continue;
+        const schedule = card.facets[facet];
+        if (schedule && schedule.due.getTime() <= now.getTime()) dueCount += 1;
+      }
+      serveable.push(
+        writing && speaking
+          ? card
+          : {
+              ...card,
+              facets: {
+                ...card.facets,
+                writing: writing ? card.facets.writing : undefined,
+                speaking: speaking ? card.facets.speaking : undefined,
+              },
+            },
+      );
+    }
+    return {
+      entries: buildVocabSrsQueue(serveable, now, limit),
+      dueCount,
+      writingEnabled: writing,
+      speakingEnabled: speaking,
+    };
   }
 
   async enroll(
@@ -811,12 +876,13 @@ export class PgVocabSrsStore implements VocabSrsStore {
     userId: string,
     buildQueue: () => Promise<VocabSrsQueueEntry[]>,
     now: Date,
+    precomputed?: VocabSrsQueueEntry[],
   ): Promise<VocabSrsSession> {
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
       const [row] = await tx.db.select().from(vocabSrsSessions).where(eq(vocabSrsSessions.userId, userId)).limit(1);
       if (!row || row.position >= row.queue.length) {
-        const entries = await buildQueue();
+        const entries = precomputed ?? (await buildQueue());
         const snapshot = entries.map((e) => ({ wordId: e.wordId, facet: e.facet }));
         const [inserted] = await tx.db
           .insert(vocabSrsSessions)
@@ -825,7 +891,7 @@ export class PgVocabSrsStore implements VocabSrsStore {
           .returning();
         return this.rowToSession(inserted!);
       }
-      const fresh = await buildQueue();
+      const fresh = precomputed ?? (await buildQueue());
       const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
       const pinnedQueue = row.queue as Array<{ wordId: string; facet: string }>;
       const result = reconcileQueue(

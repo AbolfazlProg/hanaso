@@ -33,6 +33,14 @@ interface VocabFacetRow {
 export interface VocabLibraryItem {
   category: 'vocab';
   wordId: string;
+  /** REVIEW-STABILITY §3: the LEARNER's display form (the central word-form
+   *  resolver) — kanji appear only for REALLY completed kanji stations. */
+  displayTerm?: string;
+  /** REVIEW-STABILITY §4: the HONEST facet producibility — a preview tab
+   *  that cannot exist is disabled WITH its reason (never silently missing). */
+  writingAvailable?: boolean;
+  speakingOff?: boolean;
+  speakingNoAudio?: boolean;
   chapter: string;
   stations: string[];
   enrolledStation: string | null;
@@ -213,7 +221,14 @@ export function VocabLibraryList({
                 data-vocab-library-item={item.wordId}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="text-body font-black text-ink">{item.wordId}</span>
+                  <span
+                    dir="ltr"
+                    lang="ja"
+                    className="text-body font-black text-ink"
+                    data-vocab-library-term={item.wordId}
+                  >
+                    {item.displayTerm || item.wordId}
+                  </span>
                   {dueNow ? (
                     <span className="rounded-full bg-shu px-2 py-0.5 text-micro font-black text-paper">
                       {fa.library.dueBadge}
@@ -249,7 +264,9 @@ export function VocabLibraryList({
         >
           <div className="max-h-[86dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-paper p-5 sm:rounded-2xl">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-h3 font-black text-indigo">{open.wordId}</h2>
+              <h2 dir="ltr" lang="ja" className="text-h3 font-black text-indigo" data-vocab-library-title>
+                {open.displayTerm || open.wordId}
+              </h2>
               <button
                 type="button"
                 onClick={() => setOpen(null)}
@@ -316,29 +333,51 @@ export function VocabLibraryList({
                 §۷): the same card, the same flip, the same rating surface;
                 every write inert. Tabs pick the facet (kana list pattern). */}
             <p className="mb-2 text-caption font-black text-indigo-deep">{fa.library.previewTitle}</p>
+            {/* REVIEW-STABILITY §4: ALL SIX facets get a tab. introduced → the
+                live facet card; producible-but-unintroduced → the facet's
+                FUTURE template (the kana list's own pattern); not producible →
+                a DISABLED tab with its honest reason (preference off / no
+                independent audio). No facet silently vanishes again. */}
             <div className="mb-2 flex flex-wrap gap-1.5">
-              {open.facets
-                .filter((f) => f.introduced)
-                .slice()
-                .sort((a, b) => FACET_ORDER.indexOf(a.facet) - FACET_ORDER.indexOf(b.facet))
-                .map((f) => (
+              {FACET_ORDER.map((facet) => {
+                const disabledReason =
+                  facet === 'writing' && open.writingAvailable === false
+                    ? fa.library.previewDisabledWriting
+                    : facet === 'speaking' && open.speakingOff === true
+                      ? fa.library.previewDisabledSpeakingOff
+                      : facet === 'speaking' && open.speakingNoAudio === true
+                        ? fa.library.previewDisabledSpeakingAudio
+                        : null;
+                return (
                   <button
-                    key={f.facet}
+                    key={facet}
                     type="button"
-                    onClick={() => setPreviewFacet(f.facet)}
-                    data-library-preview-tab={f.facet}
+                    onClick={() => setPreviewFacet(facet)}
+                    data-library-preview-tab={facet}
+                    {...(disabledReason ? { 'data-library-preview-disabled': 'true' } : {})}
+                    title={disabledReason ?? undefined}
+                    aria-disabled={disabledReason ? true : undefined}
+                    disabled={disabledReason ? true : undefined}
                     className={`rounded-full border px-3 py-1 text-caption font-bold transition-colors ${
-                      previewFacet === f.facet
+                      previewFacet === facet
                         ? 'border-indigo bg-indigo-wash text-indigo-deep'
-                        : 'border-ink-faint/40 bg-card text-ink-soft hover:border-indigo'
+                        : disabledReason
+                          ? 'cursor-not-allowed border-dashed border-ink-faint/40 bg-card text-ink-faint'
+                          : 'border-ink-faint/40 bg-card text-ink-soft hover:border-indigo'
                     }`}
                   >
-                    {FACET_LABEL[f.facet] ?? f.facet}
+                    {FACET_LABEL[facet] ?? facet}
                   </button>
-                ))}
+                );
+              })}
             </div>
             {previewFacet && previews[`${open.wordId}\u0000${previewFacet}`] !== undefined ? (
               <div data-live-preview className="rounded-2xl bg-surface-warm/60 p-2 sm:p-3">
+                {!open.facets.some((f) => f.facet === previewFacet && f.introduced) ? (
+                  <p className="mb-1 text-caption text-ink-faint" data-library-preview-future>
+                    {fa.library.previewNotIntroduced}
+                  </p>
+                ) : null}
                 <VocabReviewRunner
                   key={`${open.wordId}-${previewFacet}`}
                   cards={[previews[`${open.wordId}\u0000${previewFacet}`]!]}

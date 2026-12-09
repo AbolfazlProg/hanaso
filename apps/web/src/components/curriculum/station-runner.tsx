@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { AizenSeal } from '@/components/curriculum/aizen-seal';
+import { invalidateLearnerJa } from '@/components/patterns/learner-ja-provider';
 import type { ClientExercise } from '@/modules/curriculum/grading';
 import type { ClientStation, ClientTeachingBlock } from '@/modules/curriculum/client-transport';
 import type { Chapter, Station } from '@/modules/curriculum/types';
@@ -1001,6 +1002,12 @@ export function StationRunner(props: StationRunnerProps) {
         if (res === null) throw new Error('transport unavailable');
         setCompleted(res.ok);
         if (res.ok) {
+          /* REVIEW-STABILITY §3: a completed station may teach kanji the
+           * learner's OLD vocab words render with — the learner-ja cache is
+           * invalidated NOW so every subsequent review/library surface shows
+           * the fresh display forms (per-request resolves need no server
+           * invalidation; this is the client cache's only stale window). */
+          invalidateLearnerJa();
           setCompletionFailed(false);
           setCompletionFailure(null);
           clearWalkSnapshot(chapterSlug, station.slug); // walk done — no stale resume
