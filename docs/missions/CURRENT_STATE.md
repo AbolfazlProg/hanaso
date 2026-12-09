@@ -1,3 +1,21 @@
+# CURRENT_STATE — ADAPTIVE REVIEW SCHEDULER MISSION (live) — Issue #251
+
+## Branch: feat/adaptive-review-scheduler (from main @ 2b0a427)
+
+مأموریت مالک ۲۰۲۶-۱۲-۱۰ «مأموریت دوم: بازطراحی Adaptive Review Scheduler» — دو فاز:
+Coverage (همه‌ی facetهای معتبر به‌ترتیب قانونی، tier-major بین واژه‌ها) + Adaptive
+(انتخاب ضعف‌محور بین موعدها؛ FSRS موتور فواصل می‌ماند). طراحی کامل + تفاوت رفتاری +
+سیاست انتقال: docs/missions/ADAPTIVE-SCHEDULER-REPORT.md.
+
+- [x] CP-A0: Issue #251 + برنچ + Checkpoint (اسناد).
+- [ ] A1 هسته‌ی خالص scheduler + migration 0015 (facet_stats/phase)
+- [ ] A2 storeها (enroll معتبر-محور / ensureCoverageFacets / submit با facetStats) + stats
+- [ ] A3 reconcile (priorityOf) + all-queue (rank) + backfill (پوشش افزایشی)
+- [ ] A4 ۱۲ سناریوی §۶ (unit) + integration + کیفیت
+- [ ] A5 PR → CI → GHCR → Backup → Deploy → تست مرورگر واقعی Production → SHA نهایی
+
+---
+
 # CURRENT_STATE — REVIEW ROOT-FIX RELEASE (2026-12-10) — R3: LIVE on production
 
 ## Production: 46c60ff5 (+ 150cbc89 equal-width follow-up deploying) — Issue #247

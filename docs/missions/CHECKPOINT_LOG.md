@@ -1,3 +1,15 @@
+# CHECKPOINT_LOG — مأموریت «ADAPTIVE REVIEW SCHEDULER» (Issue #251)
+
+## CP-A0 — 2026-12-10 — شروع مأموریت (برنچ feat/adaptive-review-scheduler، پیش از هر تغییر کد)
+
+- وضعیت واقعی: main @ 2b0a427 (سند ROOT-FIX #250)؛ Production https://hanaso.ir سالم روی 150cbc89 (health: commit/DB OK از VPS loopback). مبنای تست = فقط hanaso.ir.
+- Issue #251 ثبت شد با چک‌لیست کامل مأموریت (دو فاز Coverage/Adaptive + §۲..§۷).
+- برنچ feat/adaptive-review-scheduler از main @ 2b0a427 ساخته شد. تغییر کد در CP-A0: صفر (فقط اسناد مأموریت).
+- سند طراحی/گزارش تفاوت رفتاری/سیاست انتقال: docs/missions/ADAPTIVE-SCHEDULER-REPORT.md.
+- برنامه: A1 هسته‌ی خالص scheduler (سه باند + facet_stats) → A2 storeها/stats → A3 reconcile/all-queue/backfill → A4 تست‌ها/کیفیت/integration → A5 PR→CI→GHCR→Backup→Deploy→تست مرورگر واقعی.
+
+---
+
 # CHECKPOINT_LOG — مأموریت «REVIEW ROOT-FIX» (Issue #247)
 
 ## CP-R4 — 2026-12-10 — تحویل نهایی مأموریت
