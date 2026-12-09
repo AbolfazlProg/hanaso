@@ -145,7 +145,7 @@ export const fa = {
     skip: 'رد کردن',
     /* ROOT-FIX §6 (Issue #247) — the legacy runner on the shared session frame */
     skipNote: 'این کارت بدون پاسخ رد شد؛ هنوز در مرورِ امروز تو می‌ماند.',
-    cardOf: (_kind: string) => 'کارت مرور',
+    cardOf: 'کارت مرور',
     loadFailed: 'خواندن صف مرور ناموفق بود — بعداً تلاش کنید.',
     submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
   },

@@ -143,15 +143,11 @@ describe('§7 — the recognition front honors the kanji-display choice', () => 
     const on = render(<VocabReviewRunner cards={[taughtCard]} loadFailed={false} kanjiDisplayEnabled />);
     expect(on.container.querySelector('[data-vocab-front="term"]')?.textContent).toBe('中国人');
     cleanup();
-    const off = render(
-      <VocabReviewRunner cards={[taughtCard]} loadFailed={false} kanjiDisplayEnabled={false} />,
-    );
+    const off = render(<VocabReviewRunner cards={[taughtCard]} loadFailed={false} kanjiDisplayEnabled={false} />);
     expect(off.container.querySelector('[data-vocab-front="term"]')?.textContent).toBe('ちゅうごくじん');
     cleanup();
     const untaught = resolve('voc-chuugokujin', 'recognition');
-    const offUntaught = render(
-      <VocabReviewRunner cards={[untaught]} loadFailed={false} kanjiDisplayEnabled={false} />,
-    );
+    const offUntaught = render(<VocabReviewRunner cards={[untaught]} loadFailed={false} kanjiDisplayEnabled={false} />);
     expect(offUntaught.container.querySelector('[data-vocab-front="term"]')?.textContent).toBe('ちゅうごくじん');
     cleanup();
   });

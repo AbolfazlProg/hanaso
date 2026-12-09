@@ -148,7 +148,10 @@ export interface VocabSrsStore {
    *  no vocab card yet) and RETIRES (kind → 'w-migrated'/'s-migrated') so the
    *  old queue stops double-serving words. Idempotent — retired rows never
    *  re-migrate. The kana store's migrateLegacyKanaCards, for words. */
-  migrateLegacyWordCards(userId: string, now: Date): Promise<{ migrated: string[]; retiredOnly: string[]; skipped: string[] }>;
+  migrateLegacyWordCards(
+    userId: string,
+    now: Date,
+  ): Promise<{ migrated: string[]; retiredOnly: string[]; skipped: string[] }>;
   submit(
     userId: string,
     input: VocabSrsSubmitInput,

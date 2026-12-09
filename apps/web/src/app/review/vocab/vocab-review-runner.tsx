@@ -47,13 +47,7 @@ import { WritingCanvas } from '@/components/writing/writing-canvas';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
 import { RatingButtons } from '@/components/review-card/rating-buttons';
 import { kanaPersianPronunciation } from '@/modules/vocab-srs/pronunciation';
-import {
-  DoneScreen,
-  EmptyQueue,
-  LoadFailed,
-  SessionHeader,
-  SkipNote,
-} from '@/components/review-card/session-frame';
+import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader, SkipNote } from '@/components/review-card/session-frame';
 import { useRecorder } from '@/components/review-card/use-recorder';
 import { VOCAB_SRS_FACET_LABELS_FA } from '@/modules/vocab-srs/scheduler';
 import type { VocabSrsReviewCard, VocabWritingUnit } from '@/modules/vocab-srs/resolve';
@@ -742,14 +736,10 @@ export function VocabReviewRunner({
             /* §2B — the reading rides above the canvas ONLY when the legal
              * target actually contains a kanji (the prompt for WHICH kanji);
              * a kana target gets NO reading — it would spell the answer. */
-            reading={
-              writingUnits.some((u) => u.kind === 'kanji') ? card.readingKana || card.kanaForm : null
-            }
+            reading={writingUnits.some((u) => u.kind === 'kanji') ? card.readingKana || card.kanaForm : null}
             /* §2B — a reading the learner was already taught defaults hidden
              * (tap reveals); the untaught one shows as the needed prompt. */
-            readingHiddenDefault={
-              card.kanjiInfo.length > 0 && card.kanjiInfo.every((k) => k.taught)
-            }
+            readingHiddenDefault={card.kanjiInfo.length > 0 && card.kanjiInfo.every((k) => k.taught)}
             onPlayAudio={() => void play(card.audio)}
             audioAvailable={!!card.audio}
             onDone={(results) => setWritingResults(results)}

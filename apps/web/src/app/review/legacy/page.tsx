@@ -41,9 +41,7 @@ export default async function LegacyReviewPage() {
         .get(learnerId)
         .catch(() => null),
     ]);
-    cards = due.map((q) =>
-      resolveReviewCardWithContext(q.itemId, q.kind, { schedule: q.schedule, now, profile }),
-    );
+    cards = due.map((q) => resolveReviewCardWithContext(q.itemId, q.kind, { schedule: q.schedule, now, profile }));
   } catch {
     loadFailed = true;
   }
@@ -52,12 +50,7 @@ export default async function LegacyReviewPage() {
 
   return (
     <>
-      <SiteNav
-        accountHref={accountDoor.href}
-        accountLabel={accountDoor.label}
-        active="review"
-        reviewDueCount={null}
-      />
+      <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={null} />
       {/* ROOT-FIX §5 — compact header: the session is about the cards. */}
       <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-16 pt-4 sm:pt-6">
         <header className="mb-2">

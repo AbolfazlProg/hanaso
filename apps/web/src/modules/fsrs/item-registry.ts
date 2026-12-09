@@ -226,13 +226,12 @@ export function resolveReviewCard(itemId: string, kind: string): ResolvedReviewC
        * DD-119 registry, keyed by the word's audio id — the same source the
        * vocab-srs resolve reads); the host-word registry stays a fallback for
        * words whose committed asset lives there. Never a sentence stand-in. */
-      audio:
-        (() => {
-          const entry = wordAudioEntry(word.wordAudio ?? word.id);
-          if (entry?.path?.opus) return { opus: entry.path.opus, m4a: entry.path.m4a };
-          const host = hostWordAudioUrls(word.term);
-          return host ?? undefined;
-        })(),
+      audio: (() => {
+        const entry = wordAudioEntry(word.wordAudio ?? word.id);
+        if (entry?.path?.opus) return { opus: entry.path.opus, m4a: entry.path.m4a };
+        const host = hostWordAudioUrls(word.term);
+        return host ?? undefined;
+      })(),
     };
   }
   // grammar clusters — contentRef IS the cluster id (gr-desu-identity …)

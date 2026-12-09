@@ -99,15 +99,18 @@ export default async function ReviewAllPage() {
         );
         return { kind: 'vocab', refKey, vocabCard: resolved.card, vocabKanjiDisplay };
       }
-      const legacyResolved = resolveReviewCardWithContext(ref.id, (ref.slot ?? 'w') as Parameters<typeof resolveReviewCardWithContext>[1], {
-        schedule: legacyScheduleById.get(ref.id)?.schedule,
-        now,
-        profile,
-      });
+      const legacyResolved = resolveReviewCardWithContext(
+        ref.id,
+        (ref.slot ?? 'w') as Parameters<typeof resolveReviewCardWithContext>[1],
+        {
+          schedule: legacyScheduleById.get(ref.id)?.schedule,
+          now,
+          profile,
+        },
+      );
       return { kind: 'legacy', refKey, legacyCard: legacyResolved };
     });
     initialIndex = 0; // the slice STARTS at the session pointer — index 0 IS the current card
-
   } catch {
     loadFailed = true;
   }

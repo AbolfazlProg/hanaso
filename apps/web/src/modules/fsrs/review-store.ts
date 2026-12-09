@@ -142,7 +142,11 @@ export class InMemoryFsrsReviewStore implements FsrsReviewStore {
     });
   }
 
-  async listDueWithSchedule(userId: string, now: Date, limit: number): Promise<Array<FsrsQueueItem & { schedule: Card }>> {
+  async listDueWithSchedule(
+    userId: string,
+    now: Date,
+    limit: number,
+  ): Promise<Array<FsrsQueueItem & { schedule: Card }>> {
     const due = await this.listDue(userId, now, limit);
     return due.map((d) => {
       const row = this.cards.get(this.key(userId, d.itemId));
@@ -274,7 +278,11 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
     }));
   }
 
-  async listDueWithSchedule(userId: string, now: Date, limit: number): Promise<Array<FsrsQueueItem & { schedule: Card }>> {
+  async listDueWithSchedule(
+    userId: string,
+    now: Date,
+    limit: number,
+  ): Promise<Array<FsrsQueueItem & { schedule: Card }>> {
     const { db } = getDbClient();
     const rows = await db
       .select({
@@ -304,7 +312,9 @@ export class PgFsrsReviewStore implements FsrsReviewStore {
     const [row] = await db
       .select({ n: sql<number>`count(*)::int` })
       .from(fsrsCards)
-      .where(and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now), notInArray(fsrsCards.kind, [...RETIRED_KINDS])));
+      .where(
+        and(eq(fsrsCards.userId, userId), lte(fsrsCards.due, now), notInArray(fsrsCards.kind, [...RETIRED_KINDS])),
+      );
     return row?.n ?? 0;
   }
 

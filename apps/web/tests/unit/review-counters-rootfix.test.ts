@@ -34,7 +34,16 @@ const NOW = new Date('2026-12-10T10:00:00.000Z');
 
 /** the 8 words stn-fm01-02-vocab teaches (the owner's completed station). */
 const STATION = 'stn-fm01-02-vocab';
-const WORD_IDS = ['voc-watashi', 'voc-san', 'voc-nihonjin', 'voc-chuugokujin', 'voc-daigaku', 'voc-sensee', 'voc-anokata', 'voc-iranjin'];
+const WORD_IDS = [
+  'voc-watashi',
+  'voc-san',
+  'voc-nihonjin',
+  'voc-chuugokujin',
+  'voc-daigaku',
+  'voc-sensee',
+  'voc-anokata',
+  'voc-iranjin',
+];
 const STATION_WORD_ITEMS = WORD_IDS.flatMap((id) => [`w-fm01-${id.slice(4)}`, `s-fm01-${id.slice(4)}`]);
 
 function resetStores() {
@@ -55,7 +64,7 @@ describe('§7-1 — the trap, documented: the legacy w/s pair per word', () => {
     expect(WORD_IDS.length + w.length + s.length).toBe(24);
   });
 
-  it('the station route\'s filter law — word w/s items never enroll into the legacy deck again', () => {
+  it("the station route's filter law — word w/s items never enroll into the legacy deck again", () => {
     const stationCards = listChapterCards(CHAPTER_FIRST_MEETING).filter(
       (c) => c.enrollStationSlug === STATION && c.kind !== 'w' && c.kind !== 's',
     );
@@ -170,8 +179,6 @@ describe('§7-3 — retired rows never count, never serve (the store-level law)'
     expect((await legacy.listDue(USER, NOW, 50)).map((d) => d.itemId)).toEqual(['gr-fm01-desu-identity']);
     expect(await legacy.countDue(USER, NOW)).toBe(1);
     expect((await legacy.listCards(USER)).map((c) => c.itemId)).toEqual(['gr-fm01-desu-identity']);
-    expect((await legacy.listDueWithSchedule(USER, NOW, 50)).map((d) => d.itemId)).toEqual([
-      'gr-fm01-desu-identity',
-    ]);
+    expect((await legacy.listDueWithSchedule(USER, NOW, 50)).map((d) => d.itemId)).toEqual(['gr-fm01-desu-identity']);
   });
 });
