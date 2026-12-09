@@ -1,0 +1,526 @@
+{
+  "mobile-375": [
+    {
+      "surface": "kana",
+      "facet": "recognition",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "listening",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "writing",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "speaking",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "recognition",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "listening",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "writing",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "speaking",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "recognition",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "listening",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "active-recall",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "contextual",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "writing",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "speaking",
+      "tall": "false",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "recognition",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "listening",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "active-recall",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "contextual",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "writing",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "speaking",
+      "tall": "true",
+      "front": {
+        "width": 343,
+        "height": 368
+      },
+      "back": {
+        "width": 343,
+        "height": 368
+      }
+    }
+  ],
+  "desktop-1280": [
+    {
+      "surface": "kana",
+      "facet": "recognition",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "listening",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "writing",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "speaking",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "recognition",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "listening",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "writing",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "kana",
+      "facet": "speaking",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "recognition",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "listening",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "active-recall",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "contextual",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "writing",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "speaking",
+      "tall": "false",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "recognition",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "listening",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "active-recall",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "contextual",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "writing",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    },
+    {
+      "surface": "vocab",
+      "facet": "speaking",
+      "tall": "true",
+      "front": {
+        "width": 512,
+        "height": 496
+      },
+      "back": {
+        "width": 512,
+        "height": 496
+      }
+    }
+  ]
+}

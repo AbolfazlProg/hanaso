@@ -326,11 +326,20 @@ export function ReviewCardShell({
     >
       <article
         ref={engine.cardBodyRef as React.RefObject<HTMLElement>}
-        className="grid w-full max-w-[26rem] touch-none select-none rounded-2xl border border-ink-faint/25 bg-card shadow-[var(--shadow-raised)] sm:max-w-md md:max-w-lg"
+        /* REVIEW-STABILITY (2026-12-09): the ONE card box. The kana reference
+         * measures (--review-card-w / --review-card-h, styles/tokens.css) —
+         * the same width ladder the shell had (26rem → sm 28rem → md 32rem)
+         * plus a FIXED height per breakpoint. Content never resizes the card:
+         * a very short and a very long card occupy the SAME box; long content
+         * scrolls inside its face (one scroll), the frame stays constant. */
+        className="grid touch-none select-none rounded-2xl border border-ink-faint/25 bg-card shadow-[var(--shadow-raised)]"
         data-review-card
         {...(surface === 'kana' ? { 'data-kana-card': true } : { 'data-vocab-card': true })}
         style={{
+          width: 'min(var(--review-card-w), 100%)',
+          height: 'var(--review-card-h)',
           gridTemplateAreas: '"card"',
+          gridTemplateRows: '100%', // the face row IS the box — both faces fill it exactly, content never stretches it
           transformStyle: 'preserve-3d',
           // V7 (owner report 2026-12-06 #2): TRANSLATE FIRST, rotate second.
           // With rotate leading, a flipped card's translateX(+115%) mirrored
@@ -365,18 +374,25 @@ export function ReviewCardShell({
         onPointerCancel={engine.onCardPointerEnd}
         onClick={engine.onCardClick}
       >
-        {/* -------- FRONT — asks ONLY this facet's question -------- */}
+        {/* -------- FRONT — asks ONLY this facet's question --------
+            REVIEW-STABILITY: the face FILLS the fixed box (the grid row is
+            100%). `justify-center-safe` keeps the centered look for normal
+            content and falls back to start when it overflows, so nothing is
+            clipped at the top; the face itself is the ONE scroll area
+            (pan-y keeps native vertical touch scrolling under the card's
+            horizontal drag hand). -------- */}
         <div
-          className="flex flex-col items-center justify-center gap-3 px-5 py-4 text-center sm:py-6"
+          className="flex min-h-0 flex-col items-center justify-center-safe gap-3 overflow-y-auto px-5 py-4 text-center [touch-action:pan-y] sm:py-6"
           style={{ gridArea: 'card', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
           data-review-front
           {...(surface === 'kana' ? { 'data-kana-front': true } : { 'data-vocab-front': true })}
         >
           {front}
         </div>
-        {/* -------- BACK (§3) — a condensed answer sheet, SAME level -------- */}
+        {/* -------- BACK (§3) — a condensed answer sheet, SAME level — the
+            same fixed box, the same one-scroll rule -------- */}
         <div
-          className="flex flex-col gap-2 px-4 py-3 sm:px-5"
+          className="flex min-h-0 flex-col gap-2 overflow-y-auto px-4 py-3 [touch-action:pan-y] sm:px-5"
           style={{
             gridArea: 'card',
             transform: 'rotateY(180deg)',

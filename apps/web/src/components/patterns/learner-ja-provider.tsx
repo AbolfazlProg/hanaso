@@ -49,6 +49,20 @@ export function LearnerJaProvider({ model, children }: { model: ReadingModel; ch
     fetchedRef.current = true;
     let cancelled = false;
 
+    /* REVIEW-STABILITY §3: station completion invalidates the cache — this
+     * provider re-fetches IMMEDIATELY (no TTL wait, no full reload). */
+    const refetch = () => {
+      fetch('/api/curriculum/learner-ja')
+        .then(async (res) => {
+          const json = (await res.json()) as { ok?: boolean; data?: LearnerJaView };
+          if (!res.ok || !json.ok || !json.data) throw new Error('learner-ja fetch failed');
+          writeCache(json.data);
+          if (!cancelled) setView(json.data);
+        })
+        .catch(() => undefined); // the previous view stays — never a fake blank
+    };
+    INVALIDATION_LISTENERS.push(refetch);
+
     const cached = readCache();
     if (cached) {
       setView(cached);
@@ -69,12 +83,42 @@ export function LearnerJaProvider({ model, children }: { model: ReadingModel; ch
       });
     return () => {
       cancelled = true;
+      const idx = INVALIDATION_LISTENERS.indexOf(refetch);
+      if (idx >= 0) INVALIDATION_LISTENERS.splice(idx, 1);
     };
   }, []);
 
   const value = useMemo<LearnerJaContextValue>(() => ({ model, view, loading }), [model, view, loading]);
   return <LearnerJaContext.Provider value={value}>{children}</LearnerJaContext.Provider>;
 }
+
+/** REVIEW-STABILITY §3 — the station-completion invalidation hook. The
+ *  learner-ja view is cached (sessionStorage, 5-min TTL); completing a kanji
+ *  station MUST NOT leave old words on their kana form until the TTL dies.
+ *  Callers (station-runner / anchor dialogue) invoke this on a SUCCESSFUL
+ *  `POST /api/curriculum/station {action:'complete'}`: the cache is cleared
+ *  and the fresh view (with the newly completed station) is fetched at once.
+ *  Server-side resolves are per-request and were never cached — this hook is
+ *  the client cache's only stale window. */
+export function invalidateLearnerJa(): void {
+  try {
+    sessionStorage.removeItem(CACHE_KEY);
+    sessionStorage.removeItem(`${CACHE_KEY}.at`);
+  } catch {
+    /* best-effort — private browsing */
+  }
+  const listeners = INVALIDATION_LISTENERS;
+  for (const fn of listeners) {
+    try {
+      fn();
+    } catch {
+      /* a broken listener never blocks the others */
+    }
+  }
+}
+
+/** Provider-internal: the refetch callbacks invalidateLearnerJa notifies. */
+const INVALIDATION_LISTENERS: Array<() => void> = [];
 
 export function useLearnerJa(): LearnerJaContextValue {
   const ctx = useContext(LearnerJaContext);

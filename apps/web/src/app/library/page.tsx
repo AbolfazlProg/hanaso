@@ -3,7 +3,13 @@ import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
 import { getKanaSrsStore, getFsrsProfileStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { resolveKanaSrsCard, type KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
-import { resolveVocabSrsCardWithContext, type VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
+import {
+  resolveVocabSrsCardWithContext,
+  vocabWordAudioAvailable,
+  vocabWordContent,
+  type VocabSrsReviewCard,
+} from '@/modules/vocab-srs/resolve';
+import { wordReadingOf, resolveWordDisplayForm } from '@/modules/vocab-srs/word-form';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { VOCAB_WORD_SOURCE } from '@/modules/review/coverage';
 import { KANA_SRS_DIMENSIONS } from '@/modules/kana-srs/scheduler';
@@ -134,11 +140,13 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     const cards = await store.listCards(learnerId);
     /* REVIEW-UNIFY: the previews resolve with the learner's OWN FSRS profile
      * + Knowledge Registry view — the preview card IS the review card. */
-    const [profile, learnerKanji] = await Promise.all([
+    const [profile, learnerKanji, writingOn, speakingOn] = await Promise.all([
       getFsrsProfileStore()
         .get(learnerId)
         .catch(() => null),
       loadVocabLearnerKanji(learnerId),
+      store.writingEnabled(learnerId),
+      store.speakingEnabled(learnerId),
     ]);
     for (const card of cards) {
       for (const facet of VOCAB_SRS_FACETS) {
@@ -157,9 +165,23 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       }
       const source = VOCAB_WORD_SOURCE.get(card.wordId);
       if (source) vocabChapters.add(source.chapter);
+      /* REVIEW-STABILITY §3/§4: the personalized display form + the honest
+       * producibility flags the six-tab preview needs (disabled WITH reason). */
+      const content = vocabWordContent(card.wordId);
+      const displayTerm = content
+        ? resolveWordDisplayForm(
+            content.term,
+            wordReadingOf(content.term, content.termFurigana, content.readingKana),
+            learnerKanji,
+          ).form
+        : card.wordId;
       vocabItems.push({
         category: 'vocab',
         wordId: card.wordId,
+        displayTerm,
+        writingAvailable: writingOn,
+        speakingOff: !speakingOn,
+        speakingNoAudio: speakingOn && !vocabWordAudioAvailable(card.wordId),
         chapter: source?.chapter ?? '',
         stations: source?.stations ?? [],
         enrolledStation: card.enrolledStation,

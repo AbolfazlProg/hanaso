@@ -483,7 +483,7 @@ export function VocabReviewRunner({
 
       {card.facet === 'recognition' ? (
         <JaBlock className="text-[56px] font-black leading-tight sm:text-[64px]" data-vocab-front="term">
-          {card.term}
+          {card.displayTerm || card.term}
         </JaBlock>
       ) : null}
 
@@ -556,7 +556,9 @@ export function VocabReviewRunner({
 
       {card.facet === 'speaking' ? (
         <div className="flex flex-col items-center gap-3" data-no-flip>
-          <JaBlock className="text-[44px] font-black leading-tight sm:text-[52px]">{card.term}</JaBlock>
+          <JaBlock className="text-[44px] font-black leading-tight sm:text-[52px]">
+            {card.displayTerm || card.term}
+          </JaBlock>
           <p className="text-body font-bold text-ink">{card.meaningFa}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {recorder.state === 'recording' ? (
@@ -635,7 +637,9 @@ export function VocabReviewRunner({
 
       {/* 1 — THE ANSWER: term + reading + romaji + replay */}
       <div className="flex items-center justify-center gap-3">
-        <JaBlock className="text-[40px] font-black leading-none sm:text-[48px]">{card.term}</JaBlock>
+        <JaBlock className="text-[40px] font-black leading-none sm:text-[48px]">
+          {card.displayTerm || card.term}
+        </JaBlock>
         <div className="flex flex-col items-start gap-0.5">
           <p className="text-lead font-bold text-ink" dir="ltr" lang="ja">
             {card.readingKana}
@@ -650,7 +654,7 @@ export function VocabReviewRunner({
             type="button"
             onClick={() => void play(card.audio)}
             className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
-            aria-label={fa.vocabReview.playWord(card.term)}
+            aria-label={fa.vocabReview.playWord(card.displayTerm || card.term)}
           >
             <Volume2 aria-hidden className="size-5" />
           </button>

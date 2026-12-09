@@ -15,6 +15,9 @@ import { jsonEnvelope, requireLearner, validationFailed } from '@/lib/api/guard'
 import { getVocabSrsStore } from '@/lib/poc/stores';
 import { fail } from '@/modules/shared';
 import { isVocabSrsFacet, VOCAB_SRS_FACETS } from '@/modules/vocab-srs/scheduler';
+import { vocabWordAudioAvailable, vocabWordContent } from '@/modules/vocab-srs/resolve';
+import { wordReadingOf, resolveWordDisplayForm } from '@/modules/vocab-srs/word-form';
+import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { VOCAB_WORD_SOURCE } from '@/modules/review/coverage';
 
 export const dynamic = 'force-dynamic';
@@ -56,7 +59,11 @@ export async function GET(req: Request): Promise<NextResponse> {
     const store = getVocabSrsStore();
     const now = new Date();
     const cards = await store.listCards(guard.userId);
-    const writing = await store.writingEnabled(guard.userId);
+    const [writing, speaking, learnerKanji] = await Promise.all([
+      store.writingEnabled(guard.userId),
+      store.speakingEnabled(guard.userId),
+      loadVocabLearnerKanji(guard.userId),
+    ]);
 
     const q = parsed.data.q?.trim().toLowerCase() ?? '';
     const facetFilter = parsed.data.facet;
@@ -114,9 +121,27 @@ export async function GET(req: Request): Promise<NextResponse> {
         .map((s) => s.due.getTime())
         .sort((a, b) => a - b)[0];
 
+      /* REVIEW-STABILITY §3/§4: the learner-personalized title (the central
+       * word-form resolver) + the HONEST facet producibility — a tab that
+       * cannot exist (preference off / no independent audio) is disabled
+       * WITH its reason instead of silently vanishing. */
+      const content = vocabWordContent(card.wordId);
+      const displayTerm = content
+        ? resolveWordDisplayForm(
+            content.term,
+            wordReadingOf(content.term, content.termFurigana, content.readingKana),
+            learnerKanji,
+          ).form
+        : card.wordId;
+      const speakingOff = !speaking;
+      const speakingNoAudio = speaking && !vocabWordAudioAvailable(card.wordId);
       items.push({
         category: 'vocab',
         wordId: card.wordId,
+        displayTerm,
+        writingAvailable: writing,
+        speakingOff,
+        speakingNoAudio,
         chapter: source.chapter,
         stations: source.stations,
         enrolledStation: card.enrolledStation,
@@ -134,6 +159,7 @@ export async function GET(req: Request): Promise<NextResponse> {
         data: {
           items,
           writingEnabled: writing,
+          speakingEnabled: speaking,
           /** The chapter filter options (real slugs that carry vocab). */
           chapters: [...new Set([...VOCAB_WORD_SOURCE.values()].map((v) => v.chapter))],
         },

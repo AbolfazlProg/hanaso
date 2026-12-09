@@ -838,6 +838,11 @@ export const fa = {
     facetStates: 'وضعیت جنبه‌های یادگیری',
     previewTitle: 'پیش‌نمایش قالب‌های مرور',
     previewNotIntroduced: 'این جنبه هنوز وارد چرخهٔ مرورت نشده است؛ قالبش همین‌جا قابل مشاهده است.',
+    /* REVIEW-STABILITY §4 — the honest disabled-tab reasons */
+    previewDisabledWriting: 'نوشتن خاموش است — با تنظیمات فعلی تو این جنبه ساخته نمی‌شود.',
+    previewDisabledSpeakingOff: 'گفتاری خاموش است — با تنظیمات فعلی تو این جنبه ساخته نمی‌شود.',
+    previewDisabledSpeakingAudio:
+      'برای این واژه صوت مستقل ثبت نشده — جنبهٔ گفتاری هرگز ساخته نمی‌شود (صادقانه، بدون فیک).',
     historyTitle: 'تاریخچهٔ مرور',
     historyEmpty: 'هنوز مروری برای این نویسه ثبت نشده است.',
     /* ROOT-FIX §۳ج — the tabs + the vocab repository keys */

@@ -57,18 +57,31 @@ export default async function VocabReviewPage() {
   try {
     const store = getVocabSrsStore();
     const now = new Date();
-    const buildQueue = () => store.listDueQueue(learnerId, now, 50);
     /* ROOT-FIX §۲ + §۴: the controlled backfill (completed stations that
      * predate the vocab-srs build) + the live-merge reconcile — new words and
-     * newly-due facets join the pinned session in REAL scheduler order. */
+     * newly-due facets join the pinned session in REAL scheduler order.
+     *
+     * REVIEW-STABILITY (2026-12-09): ONE scan. The page previously swept the
+     * cards table FOUR times (the reconcile's own queue + the explicit second
+     * queue + countDue's re-scan + the stats read below) and read the two
+     * facet preferences separately; now the queue, the TRUE uncapped due
+     * count and BOTH preferences come from ONE listDueQueueWithCount read —
+     * the same pure merge fed with the SAME entries. */
     await backfillReviewEnrollments(learnerId, now).catch(() => undefined);
-    const session = await store.reconcileSession(learnerId, buildQueue, now);
+    const {
+      entries,
+      dueCount: count,
+      writingEnabled: writing,
+      speakingEnabled: speaking,
+    } = await store.listDueQueueWithCount(learnerId, now, 50);
+    const session = await store.reconcileSession(
+      learnerId,
+      () => store.listDueQueue(learnerId, now, 50),
+      now,
+      entries, // the SAME scan feeds the merge — no second sweep
+    );
     sessionRevealed = session.revealed;
-    const [queue, count, writing, speaking, profileRow, learnerKanji] = await Promise.all([
-      store.listDueQueue(learnerId, now, 50),
-      store.countDue(learnerId, now),
-      store.writingEnabled(learnerId),
-      store.speakingEnabled(learnerId),
+    const [profileRow, learnerKanji] = await Promise.all([
       getFsrsProfileStore()
         .get(learnerId)
         .catch(() => null),
@@ -78,7 +91,7 @@ export default async function VocabReviewPage() {
     speakingEnabled = speaking;
     profile = profileRow;
     // The pinned session's order is the deck (1:1 with the runner's pointer).
-    const byEntry = new Map(queue.map((e) => [`${e.wordId}\u0000${e.facet}`, e]));
+    const byEntry = new Map(entries.map((e) => [`${e.wordId}\u0000${e.facet}`, e]));
     cards = session.queue.slice(session.position, session.position + 50).map((entry) => {
       const q = byEntry.get(`${entry.wordId}\u0000${entry.facet}`);
       return resolveVocabSrsCardWithContext(

@@ -1,3 +1,21 @@
+# CHECKPOINT_LOG — مأموریت «REVIEW-STABILITY» (تثبیت تجربهٔ Review)
+
+## CP-S2 — 2026-12-09 — بازسازی کامل پیاده‌سازی روی main @ c9fc353 (برنچ review-stability)
+
+- راستی‌آزمایی وضعیت واقعی: f33c627/06bbc52 در GitHub (API: برنچ‌ها/کامیت‌ها/PRها/forks/events)، روی VPS (۵ کلون × git cat-file + reflog/stash) و در سندباکس محلی موجود نیستند — سندباکس قبلی بازیافت شده و hrepo خالی مانده بود. کل پیشرفت کدِ مأموریت قبلی از بین رفته بود؛ Production (ca6ad314) سالم و دست‌نخورده.
+- بازسازی بر پایهٔ گزارش تفصیلی مأموریت قبلی + اعتبارسنجی خط‌به‌خط کد main: هیچ فرضی بدون بررسی واقعی پذیرفته نشد. کشف مهم: main خودش بخش بزرگی از زیرساخت را داشت (ReviewCardShell از #238، loadVocabLearnerKanji، learner-view، reconcile/backfill) — بازسازی روی همین زیرساخت انجام شد، نه علیه آن.
+- Lag: listDueQueueWithCount (کانا+واژگان، یک اسکن، شمار واقعی بدون کپ، prefs همراه)، صفحات+routeها یک‌اسکانی (۴→۲)، stats موازی، probe مهاجرت legacy بیرون tx، memo فرایندی stroke sheet.
+- ابعاد کارت: توکن‌های --review-card-w/h + ladder breakpoint + ReviewCardShell جعبهٔ ثابت (grid rows 100%، faces fill، یک اسکرول درونی، touch-pannable، justify-center-safe)؛ max-w مستقل سطح حذف.
+- Resolver کانجی: word-form.ts مرکزی روی alignBaseToReading رجیستری؛ قانون ران (بدون ترکیب غیرقانونی)؛ فوریگانا per-kanji؛ safe-kana + audit برای خوانش‌های جداناپذیر؛ day-chain با ایستگاه واقعی stn-fm01-23-kanji پین شد؛ invalidateLearnerJa در دو مسیر completion.
+- Preview: ۶ تب صادقانه + disabled-با-دلیل + displayTerm شخصی‌سازی‌شده در لیست/کشو/route.
+- تست‌ها: 1492/1492 (۲۸ جدید) · tsc=0 · eslint=0 · prettier · stylelint=0. push/PR/CI در CP-S3.
+
+## CP-S3 — 2026-12-09 — Push + PR + CI (این کامیت)
+
+- برنچ review-stability (دو کامیت: کد + اسناد) push شد؛ PR به main ساخته شد؛ CI واقعی GitHub Actions (format/lint/typecheck/unit/eqa/integration-PG18/build/audit/smoke) نتیجه در PR ثبت می‌شود.
+
+---
+
 # CHECKPOINT_LOG — مأموریت «رفع ریشه‌ای Review + تکمیل Review Hub»
 
 هر checkpoint: چه ثابت شد، چه تغییر کرد، وضعیت push. قالب: تاریخ UTC — کامیت — خلاصه.

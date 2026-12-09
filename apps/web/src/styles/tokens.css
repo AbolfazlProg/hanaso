@@ -211,6 +211,33 @@
   --touch-main: 48px; /* primary touch action / answer button */
   --frame-scene-w: 1024px; /* desktop scene frame (16:9) */
   --focus-ring: 3px solid var(--color-shu); /* focus ring ≥3:1 (4.85 on paper) */
+
+  /* ابعاد کارت مرور — REVIEW-STABILITY (2026-12-09): ONE measure for EVERY
+     review card (kana + vocab, every facet, both faces) — the kana reference
+     card. Width = the kana reference (26rem → sm 28rem → md 32rem, unchanged);
+     height is FIXED per breakpoint and content-INDEPENDENT: very short and
+     very long content render inside the SAME box — long content scrolls
+     INSIDE the face area, the frame and the rating row never move or resize
+     (mission §2: «ابعاد کارت نباید با محتوا تغییر کند»). */
+  --review-card-w: 26rem;
+  --review-card-h: clamp(16rem, 100dvh - 18.5rem, 23rem);
+}
+
+/* REVIEW-STABILITY: the card's breakpoint ladder — width matches the shell's
+   former max-w classes exactly (sm:max-w-md = 28rem, md:max-w-lg = 32rem) and
+   the height is a constant per breakpoint (no dvh dependence above sm where
+   the viewport is tall enough to fit the fixed measures). */
+@media (min-width: 40rem) {
+  :root {
+    --review-card-w: 28rem;
+    --review-card-h: 28rem;
+  }
+}
+@media (min-width: 48rem) {
+  :root {
+    --review-card-w: 32rem;
+    --review-card-h: 31rem;
+  }
 }
 
 /* کاهش حرکت: مقدار مؤثر = سیستم OR کلید درون‌برنامه‌ای (FEAT-109) */

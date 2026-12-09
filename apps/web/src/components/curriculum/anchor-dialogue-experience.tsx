@@ -15,6 +15,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CircleCheck, MessageCircleQuestion } from 'lucide-react';
 import { fa } from '@/messages/fa';
+import { invalidateLearnerJa } from '@/components/patterns/learner-ja-provider';
 import type { CharacterRef, Dialogue } from '@/modules/dialogue';
 import type { Station } from '@/modules/curriculum/types';
 import { DialogueScene } from '@/app/poc/dialogue/dialogue-scene';
@@ -133,6 +134,9 @@ export function AnchorDialogueExperience({ chapterSlug, station, bundle }: Ancho
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ action: 'complete', chapterSlug, stationSlug: station.slug, score: null }),
       });
+      /* REVIEW-STABILITY §3: the completed station may teach kanji that OLD
+       * vocab words render with — invalidate the learner-ja cache now. */
+      invalidateLearnerJa();
       setDone(true);
     } finally {
       setPosting(false);

@@ -210,8 +210,22 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     }
   };
 
+  // ——— every category reads IN PARALLEL (REVIEW-STABILITY R2): the TTFB is
+  //  the SLOWEST branch, not the sum of sequential round-trips. The output
+  //  is bit-identical to the sequential version (same reads, same buckets). ———
+  const [kanaCards, kanaReviewed, vocabCards, writingOn, vocabReviewed, legacyCards, legacyReviewed, sessionRemaining] =
+    await Promise.all([
+      safe(() => getKanaSrsStore().listCards(learnerId)) as Promise<KanaSrsCard[] | null>,
+      safe(() => getKanaSrsStore().countReviewsSince(learnerId, dayStart)),
+      safe(() => getVocabSrsStore().listCards(learnerId)) as Promise<VocabSrsCard[] | null>,
+      safe(() => getVocabSrsStore().writingEnabled(learnerId)),
+      safe(() => getVocabSrsStore().countReviewsSince(learnerId, dayStart)),
+      safe(() => getFsrsReviewStore().listCards(learnerId)) as Promise<Array<{ due: Date; state: number }> | null>,
+      safe(() => getFsrsReviewStore().countReviewsSince(learnerId, dayStart)),
+      safe(() => sumSessionRemaining(learnerId)),
+    ]);
+
   // ——— kana: cards + counts + today's revlogs ———
-  const kanaCards = (await safe(() => getKanaSrsStore().listCards(learnerId))) as KanaSrsCard[] | null;
   if (kanaCards) {
     Object.assign(
       kana,
@@ -227,15 +241,10 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   } else {
     kana.dueTurns = null;
   }
-  const kanaReviewed = await safe(() => getKanaSrsStore().countReviewsSince(learnerId, dayStart));
   kana.todayReviewed = kanaReviewed;
 
   // ——— vocab: the writing opt-out filters the writing facet at the queue, the
   // stats mirror that (a parked facet is honestly not a servable turn) ———
-  const [vocabCards, writingOn] = await Promise.all([
-    safe(() => getVocabSrsStore().listCards(learnerId)) as Promise<VocabSrsCard[] | null>,
-    safe(() => getVocabSrsStore().writingEnabled(learnerId)),
-  ]);
   if (vocabCards) {
     const filtered =
       writingOn === false ? vocabCards.map((c) => ({ ...c, facets: { ...c.facets, writing: undefined } })) : vocabCards;
@@ -253,20 +262,14 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   } else {
     vocab.dueTurns = null;
   }
-  const vocabReviewed = await safe(() => getVocabSrsStore().countReviewsSince(learnerId, dayStart));
   vocab.todayReviewed = vocabReviewed;
 
   // ——— legacy FSRS cards ———
-  const legacyCards = (await safe(() => getFsrsReviewStore().listCards(learnerId))) as Array<{
-    due: Date;
-    state: number;
-  }> | null;
   if (legacyCards) {
     Object.assign(legacy, bucketizeLegacy(legacyCards, now, dayStart), { cardsTotal: legacyCards.length });
   } else {
     legacy.dueTurns = null;
   }
-  const legacyReviewed = await safe(() => getFsrsReviewStore().countReviewsSince(learnerId, dayStart));
   legacy.todayReviewed = legacyReviewed;
 
   const enabledDue = [kana.dueTurns, vocab.dueTurns, legacy.dueTurns];
@@ -278,8 +281,6 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   const totalTodayReviewed = enabledReviewed.every((v) => v === null)
     ? null
     : enabledReviewed.reduce<number>((a, v) => a + (v ?? 0), 0);
-
-  const sessionRemaining = await safe(() => sumSessionRemaining(learnerId));
 
   return {
     kana,

@@ -63,21 +63,30 @@ export default async function KanaReviewPage() {
     // one-time legacy carry (idempotent — retired rows never re-migrate)
     await store.migrateLegacyKanaCards(learnerId, now);
 
-    /** The due queue, resolved fresh (focus-first, same-due ordering). */
-    const buildQueue = () => store.listDueQueue(learnerId, new Date(), 50);
     /* ROOT-FIX §۴ (owner mission 2026-12-08): the pinned session MERGES with
      * the live queue on every load — the current card survives when still
      * valid, stale entries drop, and newly-due entries (new enrollments AND
-     * intraday minute-steps) join in REAL scheduler order. The old behavior
-     * returned the stale snapshot verbatim and left new cards trapped behind
-     * it until the old array ran out. Reconcile is a pure (pinned, fresh)
-     * merge — refresh can never consume a card or duplicate entries. */
-    const session = await store.reconcileSession(learnerId, buildQueue, now);
+     * intraday minute-steps) join in REAL scheduler order. Reconcile is a
+     * pure (pinned, fresh) merge — refresh can never consume a card or
+     * duplicate entries.
+     *
+     * REVIEW-STABILITY (2026-12-09): ONE scan. The page previously swept the
+     * cards table FOUR times (the reconcile's own queue + the explicit second
+     * queue + countDue's re-scan + the stats read below); now the queue, the
+     * TRUE uncapped due count and the reconcile's fresh input all come from
+     * ONE listDueQueueWithCount read — the same pure merge fed with the SAME
+     * entries (identical meaning, one table sweep saved). */
+    const { entries, dueCount: count } = await store.listDueQueueWithCount(learnerId, now, 50);
+    const session = await store.reconcileSession(
+      learnerId,
+      () => store.listDueQueue(learnerId, new Date(), 50),
+      now,
+      entries, // the SAME scan feeds the merge — no second sweep
+    );
 
     // resolve ONLY the cards the pinned session still has ahead of it;
     // entries already rated in this session (position < i) are done
     const liveEntries = session.queue.slice(session.position);
-    const entries = liveEntries.length > 0 ? await buildQueue() : [];
     const byKey = new Map(entries.map((e) => [`${e.kanaId}\u0000${e.dimension}`, e]));
     queue = liveEntries.map((sq) => {
       const e = byKey.get(`${sq.kanaId}\u0000${sq.dimension}`);
@@ -91,7 +100,6 @@ export default async function KanaReviewPage() {
         ...(e?.schedule ? { schedule: e.schedule } : {}),
       };
     });
-    const count = await store.countDue(learnerId, now);
     dueCount = count;
     sessionRevealed = session.revealed;
   } catch (err) {
