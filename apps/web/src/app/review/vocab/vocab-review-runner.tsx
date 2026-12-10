@@ -389,6 +389,36 @@ function VocabWritingPad({
  *  - a taught reading renders clean — the furigana is HIDDEN by default and
  *    revealed by tapping the row (mission §۳: «با لمس یا کلیک نمایش داده
  *    شود»). One tap toggles; the state never rides the review. */
+/** BUG-2 (owner 2026-12-10, addendum §3): the GUESS-side furigana strip —
+ *  the fronts that SHOW the word (recognition term, speaking prompt) render
+ *  the standard form with its reading underneath while ANY prerequisite is
+ *  untaught (kanjiReady false); once everything is taught the reading hides
+ *  behind the same subtle dashed underline, tap to reveal. The toggle never
+ *  flips the card (data-no-flip). */
+function FrontFurigana({ card }: { card: VocabSrsReviewCard }) {
+  const [revealed, setRevealed] = useState(false);
+  const furiganaOpen = !card.wordForm.kanjiReady;
+  const tokens: FuriganaToken[] = card.wordForm.segments.map((s) =>
+    s.kind === 'kanji' && (furiganaOpen || (revealed && s.reading))
+      ? { t: 'ruby', base: s.text, rt: s.reading! }
+      : { t: 'plain', v: s.text },
+  );
+  return (
+    <button
+      type="button"
+      onClick={() => setRevealed((v) => !v)}
+      aria-pressed={revealed}
+      aria-label={fa.vocabReview.furiganaToggleAria}
+      data-vocab-front="reading-hint"
+      data-vocab-reading-reveal
+      data-no-flip
+      className={`mt-1 block${furiganaOpen ? '' : ' decoration-dotted underline underline-offset-4'}`}
+    >
+      <FuriganaText tokens={tokens} className="text-caption font-bold text-ink-soft" />
+    </button>
+  );
+}
+
 function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
   /* ADDENDUM §3 (Issue #265): the ruby is ALL-OR-NOTHING per word — the full
    * reading rides OPEN whenever ANY required kanji (or the word's reading)
@@ -405,6 +435,9 @@ function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
   const untaught = card.kanjiInfo.filter((k) => !k.taught);
   return (
     <div className="w-full rounded-lg border border-ink-faint/20 bg-paper px-2 py-1.5 text-center" data-vocab-ruby>
+      {/* BUG-3 (owner 2026-12-10): tapping the ruby toggles the FURIGANA —
+       * it must never flip the whole card; data-no-flip stops the card's
+       * pointer handler at this subtree, the toggle still fires normally. */}
       <button
         type="button"
         onClick={() => setRevealTaught((v) => !v)}
@@ -412,6 +445,7 @@ function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
         aria-pressed={revealTaught}
         aria-label={fa.vocabReview.furiganaToggleAria}
         data-vocab-ruby-toggle
+        data-no-flip
       >
         <FuriganaText
           tokens={tokens}
@@ -721,12 +755,18 @@ export function VocabReviewRunner({
           whole face. The back keeps the small identity strip. */}
 
       {card.facet === 'recognition' ? (
-        <JaBlock
-          className={`${jaTermSizeClass(frontTerm)} max-w-full font-black leading-tight break-words`}
-          data-vocab-front="term"
-        >
-          {frontTerm}
-        </JaBlock>
+        <>
+          <JaBlock
+            className={`${jaTermSizeClass(frontTerm)} max-w-full font-black leading-tight break-words`}
+            data-vocab-front="term"
+          >
+            {frontTerm}
+          </JaBlock>
+          {/* BUG-2 (§3): the word is on the card — the reading rides under it
+           * while any kanji/reading is untaught so the learner can GUESS the
+           * word; fully-taught → hidden behind the dashed toggle. */}
+          <FrontFurigana card={card} />
+        </>
       ) : null}
 
       {card.facet === 'listening' ? (

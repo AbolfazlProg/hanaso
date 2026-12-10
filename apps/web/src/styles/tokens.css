@@ -230,6 +230,20 @@
   --review-card-h: clamp(21rem, 100dvh - 13rem, 36rem);
 }
 
+/* CARD-GEOMETRY follow-up (owner 2026-12-10): the card's face is the ONE
+   scroll area, but its RAIL must never show — a visible scrollbar gutter on
+   the card's left edge looks broken on a framed flashcard. Scrolling itself
+   stays (wheel/touch/pan-y); the indicator is purely cosmetic. */
+[data-review-front],
+[data-review-back] {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge */
+}
+[data-review-front]::-webkit-scrollbar,
+[data-review-back]::-webkit-scrollbar {
+  display: none; /* Chromium/Safari */
+}
+
 /* CARD-GEOMETRY: the breakpoint ladder — the vertical ratio HOLDS on every
    breakpoint (w = h × 0.72); the height still uses the real remaining space
    so short windows shrink the card instead of overflowing it. */
@@ -241,7 +255,10 @@
 }
 @media (min-width: 48rem) {
   :root {
-    --review-card-w: clamp(21.5rem, 100dvh * 0.72 - 3rem, 32rem);
+    /* the width DERIVES from the height (w = h × 0.72, capped at 32rem) so a
+       SHORT desktop window (1280×800) keeps the tarot ratio at ~450px width
+       instead of a fixed 512px card standing squat. */
+    --review-card-w: clamp(21.5rem, calc(100dvh - 11rem) * 0.72, 32rem);
     --review-card-h: clamp(26rem, 100dvh - 11rem, 44.5rem);
   }
 }

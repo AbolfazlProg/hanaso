@@ -34,7 +34,7 @@ describe('review-card-geometry — the ONE card box', () => {
       /@media \(min-width: 40rem\)[\s\S]*?--review-card-w: clamp\(20rem[^;]*;\s*--review-card-h: clamp\(24rem,/s,
     );
     expect(tokens).toMatch(
-      /@media \(min-width: 48rem\)[\s\S]*?--review-card-w: clamp\(21.5rem[^;]*;\s*--review-card-h: clamp\(26rem,/s,
+      /@media \(min-width: 48rem\)[\s\S]*?--review-card-w: clamp\(21.5rem, calc\(100dvh - 11rem\) \* 0.72, 32rem\);\s*--review-card-h: clamp\(26rem,/s,
     );
   });
 
