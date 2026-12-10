@@ -277,8 +277,10 @@ describe('writing state machine + LTR order + single result (§2/§3/§4, 2026-1
         expect(counter).not.toMatch(/۵ از ۴/); // never total+1 — the §3 cap law
         // the double-commit guard: a duplicate beat inside the SAME step must
         // be a no-op (committedRef) — fire the control twice, then ONE advance
-        fireEvent.click(canvas!);
-        fireEvent.click(canvas!);
+        const btn = container.querySelector('[data-vocab-write-canvas] button') as HTMLButtonElement;
+        expect(btn).toBeTruthy();
+        fireEvent.click(btn);
+        fireEvent.click(btn);
         act(() => {
           vi.advanceTimersByTime(720);
         });
