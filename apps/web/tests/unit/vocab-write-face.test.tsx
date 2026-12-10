@@ -197,3 +197,66 @@ describe('the prefs bar (§7 toggles)', () => {
     ).toBe('false');
   });
 });
+
+/* ============================================================ *
+ * CARD-LAYOUT + WRITING-STATE (owner 2026-12-10) — §2/§3/§4
+ * The three hard laws:
+ *  §2 the slot row is an LTR island — だ い が く reads LEFT-to-RIGHT;
+ *  §3 the counter NEVER exceeds the total; after the last unit commits the
+ *     state is wordCompleted and the counter reads the DONE wording, never
+ *     total+1; each index commits exactly ONCE (the re-entry lock);
+ *  §4 the completed word renders ONE final result — the duplicate chips
+ *     block is gone; the slot row stays the single per-character surface.
+ * ============================================================ */
+describe('writing state machine + LTR order + single result (§2/§3/§4, 2026-12-10)', () => {
+  it('§2 — the slot row is an LTR island: slots render in the SOURCE order だ い が く', () => {
+    const card = resolve('voc-daigaku', 'writing', TAUGHT);
+    const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
+    const row = container.querySelector('[data-vocab-write-slots]') as HTMLElement;
+    expect(row).toBeTruthy();
+    expect(row.getAttribute('dir')).toBe('ltr'); // the island — RTL flex never reverses the glyphs
+    const slots = [...row.children].map((c) => (c as HTMLElement).textContent ?? '');
+    expect(slots).toEqual(['だ', 'い', 'が', 'く']); // filled in SOURCE order — written units only
+    cleanup();
+  });
+
+  it('§3+§4 — counter caps at total; the last commit lands ONCE; ONE final result; no duplicate chips', async () => {
+    /* 大学 with NO taught learner view → kana target だいがく (4 kana units).
+     * Drive the pad's REAL stepper: the WritingCanvas mock fires
+     * onAttemptComplete; the pad schedules the 700ms beat; we flush it and
+     * assert the machine's laws after each unit. */
+    const card = resolve('voc-daigaku', 'writing');
+    const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
+    const progress = () => container.querySelector('[data-vocab-write-progress]') as HTMLElement;
+    expect(progress().textContent).toContain('حرف ۱ از');
+    for (let i = 0; i < 4; i++) {
+      const canvas = container.querySelector('[data-vocab-write-canvas]');
+      expect(canvas).toBeTruthy(); // a LIVE writable canvas on every valid index — no invalid-index render
+      const counter = progress().textContent ?? '';
+      expect(counter).not.toMatch(/[۵-۹] از ۴/); // never total+1 — the §3 cap law
+      // the double-commit guard: the same unit's beat must append exactly one
+      // commit — firing the pad's own advance twice between ticks is a no-op
+      // (committedRef). We simulate the real beat with the canvas interaction
+      // surface then flush the timer.
+      fireEvent.click(canvas!);
+      // eslint-disable-next-line no-await-in-loop
+      await new Promise((r) => setTimeout(r, 60));
+      // a duplicate beat inside the SAME step must not double-commit
+      fireEvent.click(canvas!);
+      // eslint-disable-next-line no-await-in-loop
+      await new Promise((r) => setTimeout(r, 780));
+    }
+    // the word is completed: the DONE wording, NEVER ۵ از ۴
+    const p2 = container.querySelector('[data-vocab-write-progress]') as HTMLElement;
+    expect(p2.textContent).toContain('واژه تکمیل شد');
+    expect(p2.textContent).not.toMatch(/از ۴/);
+    // §4 — ONE final result, the word in source order, LTR; no chips block
+    const final = container.querySelector('[data-vocab-write-final]') as HTMLElement;
+    expect(final).toBeTruthy();
+    expect(final.textContent).toBe('だいがく');
+    expect(final.getAttribute('dir')).toBe('ltr');
+    expect(container.querySelectorAll('[data-vocab-write-slots]')).toHaveLength(1); // ONE slot row
+    expect(container.querySelector('[data-vocab-write-complete]')).toBeTruthy();
+    cleanup();
+  });
+});
