@@ -219,24 +219,30 @@
      very long content render inside the SAME box — long content scrolls
      INSIDE the face area, the frame and the rating row never move or resize
      (mission §2: «ابعاد کارت نباید با محتوا تغییر کند»). */
-  --review-card-w: 26rem;
-  --review-card-h: clamp(16rem, 100dvh - 18.5rem, 23rem);
+  /* CARD-GEOMETRY (Issue #264, 2026-12-10): the tarot-style VERTICAL card.
+     Width = height × 0.72 (ratio 0.70–0.75 band); height = the REAL remaining
+     viewport space — 100dvh minus the chrome the page actually stacks above
+     and below the card: site header (3.625rem) + page header + prefs bar
+     (~5.5rem) + rating row (~3.25rem) + bottom nav (3.625rem) + paddings.
+     The card NEVER exceeds its width ladder (no over-widening) and always
+     fills the free vertical space (no dead band under the buttons). */
+  --review-card-w: clamp(18rem, 100dvh * 0.72 - 6.5rem, 26rem);
+  --review-card-h: clamp(21rem, 100dvh - 13rem, 36rem);
 }
 
-/* REVIEW-STABILITY: the card's breakpoint ladder — width matches the shell's
-   former max-w classes exactly (sm:max-w-md = 28rem, md:max-w-lg = 32rem) and
-   the height is a constant per breakpoint (no dvh dependence above sm where
-   the viewport is tall enough to fit the fixed measures). */
+/* CARD-GEOMETRY: the breakpoint ladder — the vertical ratio HOLDS on every
+   breakpoint (w = h × 0.72); the height still uses the real remaining space
+   so short windows shrink the card instead of overflowing it. */
 @media (min-width: 40rem) {
   :root {
-    --review-card-w: 28rem;
-    --review-card-h: 28rem;
+    --review-card-w: clamp(20rem, 100dvh * 0.72 - 4rem, 28rem);
+    --review-card-h: clamp(24rem, 100dvh - 12.5rem, 38.9rem);
   }
 }
 @media (min-width: 48rem) {
   :root {
-    --review-card-w: 32rem;
-    --review-card-h: 31rem;
+    --review-card-w: clamp(21.5rem, 100dvh * 0.72 - 3rem, 32rem);
+    --review-card-h: clamp(26rem, 100dvh - 11rem, 44.5rem);
   }
 }
 

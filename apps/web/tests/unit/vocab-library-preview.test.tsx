@@ -37,7 +37,7 @@ const USER_NOW = new Date('2026-12-09T10:00:00.000Z');
 const ITEM: VocabLibraryItem = {
   category: 'vocab',
   wordId: 'voc-iranjin',
-  displayTerm: 'イランじん', // the learner has NOT completed the kanji station
+  displayTerm: 'イラン人', // ADDENDUM §3 (Issue #265): the STANDARD form shows even before the kanji station
   writingAvailable: false, // the writing preference is OFF for this learner
   speakingOff: true,
   speakingNoAudio: false,
@@ -143,7 +143,7 @@ describe('vocab-library-preview — six honest tabs', () => {
     expect(livePreview()!.querySelector('[data-review-front]')).toBeTruthy();
     // the front shows the LEARNER's display form (the kanji law — untaught
     // station → the word stays on its own kana form)
-    expect(livePreview()!.querySelector('[data-review-front]')!.textContent).toContain('イランじん');
+    expect(livePreview()!.querySelector('[data-review-front]')!.textContent).toContain('イラン人');
   });
 
   it('§6 — a producible-but-unintroduced facet shows its FUTURE template + the honest note', async () => {

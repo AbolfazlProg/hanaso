@@ -306,7 +306,7 @@ export function resolveVocabSrsCardWithContext(
         facet: entry.facet,
         term: '',
         displayTerm: '',
-        wordForm: { form: '', segments: [], partial: false, kanaOnly: true, unresolved: [] },
+        wordForm: { form: '', segments: [], partial: false, kanaOnly: true, kanjiReady: false, unresolved: [] },
         kanaForm: '',
         readingKana: '',
         romaji: '',
@@ -329,11 +329,8 @@ export function resolveVocabSrsCardWithContext(
   // REVIEW-STABILITY §3: the CENTRAL word-form resolve — per-kanji, from the
   // caller's completed-station view (once per request, never per card), with
   // the no-guess safe-kana fallback for unsegmentable readings.
-  const wordForm = resolveWordDisplayForm(
-    word.term,
-    wordReadingOf(word.term, word.termFurigana, word.readingKana),
-    ctx.learnerKanji,
-  );
+  const reading = wordReadingOf(word.term, word.termFurigana, word.readingKana);
+  const wordForm = resolveWordDisplayForm(word.term, reading, ctx.learnerKanji);
 
   // per-kanji display info (§6 — the Registry view decides): a kanji the
   // learner was taught + whose word-reading they were taught renders clean;
@@ -352,8 +349,17 @@ export function resolveVocabSrsCardWithContext(
       furigana: learner.taught && readingTaught ? undefined : (runReading ?? word.readingKana),
     });
   }
+  /* ADDENDUM §3 (Issue #265): the word-level furigana default — OPEN unless
+   * EVERY required kanji is taught AND the word's reading is taught; the
+   * all-or-nothing flag the surfaces consume (never per-kanji mixing). */
 
-  const writingUnits = splitWritingUnits(wordForm.form)
+  /* ADDENDUM §4 (Issue #265) — the writing TARGET is a separate decision
+   * from the display form: the learner writes the full KANA reading until
+   * every required kanji AND the word's reading are taught (kanjiReady);
+   * then — and only then — the target switches to the full standard kanji
+   * form. No hybrid ever: both branches are whole-word targets. */
+  const writingTargetForm = wordForm.kanjiReady ? wordForm.form : reading;
+  const writingUnits = splitWritingUnits(writingTargetForm)
     .filter((char) => !NON_WRITABLE.test(char))
     .map((char) => ({
       char,

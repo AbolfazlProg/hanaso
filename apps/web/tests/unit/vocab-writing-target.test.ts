@@ -1,13 +1,11 @@
 /**
- * WRITING-UX (owner mission 2026-12-09 §2ج + §۳) — THE WRITING TARGET.
+ * THE WRITING TARGET under the ADDENDUM CONTRACT (2026-12-10 — Issue #265 §4).
  *
  * Pinned here:
- *  1. the write target comes from the LEARNER'S LEGAL FORM (the central
- *     word-form resolver), never from the raw reading — a completed kanji
- *     station automatically turns the writing units kanji (same item, no
- *     re-enrollment, no FSRS change);
- *  2. the run law holds for WRITING too — a partially-taught solid compound
- *     falls back to its kana AS A WHOLE (never an illegal hybrid to write);
+ *  1. the target is the full KANA reading until EVERY required kanji AND the
+ *     word's reading are taught (kanjiReady) — then the full standard KANJI
+ *     form, in the SAME review item (no re-enrollment, no FSRS change);
+ *  2. no hybrids at either end — the target is always a WHOLE word form;
  *  3. every kanji unit is flagged kind:'kanji' so no surface ever displays
  *     its glyph on the front;
  *  4. non-writable symbols (〜 and friends) never become writing units;
@@ -52,27 +50,44 @@ describe('the WRITING target — systemic kanji by real station completion (§۳
     expect(card.writingUnits?.every((u) => u.kind === 'kana')).toBe(true);
   });
 
-  it('the completed station day → the SAME item writes kanji (no FSRS change anywhere)', () => {
-    const card = resolveWriting('voc-chuugokujin', taught(['中', '国', '人']));
+  it('the completed station day (shapes AND readings) → the SAME item writes kanji', () => {
+    // all three kanji taught AND each one's word reading taught → kanjiReady
+    const view = {
+      get: (l: string) =>
+        l === '中'
+          ? { taught: true, readings: ['ちゅう'] }
+          : l === '国'
+            ? { taught: true, readings: ['こく', 'ごく'] } // base + the rendaku form the alignment picks
+            : l === '人'
+              ? { taught: true, readings: ['じん'] }
+              : undefined,
+    };
+    const card = resolveWriting('voc-chuugokujin', view);
     expect(card.writingUnits?.map((u) => u.char)).toEqual(['中', '国', '人']);
     expect(card.writingUnits?.every((u) => u.kind === 'kanji')).toBe(true);
-    // displayTerm follows the same law — write-what-you-see consistency
     expect(card.displayTerm).toBe('中国人');
   });
 
-  it('a MIXED solid compound never asks for an illegal hybrid to write', () => {
+  it('§4 — a partially-taught compound writes its KANA target (no hybrid, no kanji)', () => {
     const card = resolveWriting('voc-chuugokujin', taught(['国', '人']));
     expect(card.writingUnits?.map((u) => u.char)).toEqual(['ちゅ', 'う', 'ご', 'く', 'じ', 'ん']);
     expect(card.writingUnits?.every((u) => u.kind === 'kana')).toBe(true);
     expect(card.writingUnits?.some((u) => u.char === '国')).toBe(false);
+    // the DISPLAY meanwhile shows the standard form (display ≠ target)
+    expect(card.displayTerm).toBe('中国人');
   });
 
-  it('kanji separated by literal kana judge independently (イラン人)', () => {
+  it('§4 — shape taught but reading NOT → the target STAYS kana (イラン人)', () => {
     const card = resolveWriting('voc-iranjin', taught(['人']));
     const units = card.writingUnits?.map((u) => u.char) ?? [];
-    expect(units).toEqual(['イ', 'ラ', 'ン', '人']);
-    expect(card.writingUnits?.at(-1)?.kind).toBe('kanji');
-    expect(card.writingUnits?.at(0)?.kind).toBe('kana');
+    expect(units).toEqual(['イ', 'ラ', 'ン', 'じ', 'ん']); // kana target
+    expect(card.writingUnits?.every((u) => u.kind === 'kana')).toBe(true);
+  });
+
+  it('§4 — a kana-only word NEVER enters the kanji path (kanjiReady trivially true)', () => {
+    const card = resolveWriting('voc-san');
+    expect(card.writingUnits?.every((u) => u.kind === 'kana')).toBe(true);
+    expect(card.displayTerm).toBe('〜さん');
   });
 
   it('non-writable symbols never become writing units (〜さん)', () => {
@@ -86,16 +101,16 @@ describe('the WRITING target — systemic kanji by real station completion (§۳
     const untaught = resolveWriting('voc-chuugokujin');
     expect(untaught.kanaForm).toBe('ちゅうごくじん');
     const taughtAll = resolveWriting('voc-chuugokujin', taught(['中', '国', '人']));
-    expect(taughtAll.displayTerm).toBe('中国人');
+    expect(taughtAll.displayTerm).toBe('中国人'); // §3: the standard form
     expect(taughtAll.kanaForm).toBe('ちゅうごくじん'); // the OFF-state shape
   });
 
-  it('recognition cards carry the same forms (the §7 runner choice is honest)', () => {
+  it('recognition cards: displayTerm is the STANDARD form; kanaForm is the OFF-state', () => {
     const card = resolveVocabSrsCardWithContext(
       { wordId: 'voc-chuugokujin', facet: 'recognition', dueAt: NOW.toISOString(), isFocus: false },
       { now: NOW },
     ).card;
     expect(card.kanaForm).toBe('ちゅうごくじん');
-    expect(card.displayTerm).toBe('ちゅうごくじん'); // untaught → kana everywhere
+    expect(card.displayTerm).toBe('中国人'); // §3: standard form always
   });
 });

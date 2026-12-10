@@ -390,12 +390,16 @@ function VocabWritingPad({
  *    revealed by tapping the row (mission §۳: «با لمس یا کلیک نمایش داده
  *    شود»). One tap toggles; the state never rides the review. */
 function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
+  /* ADDENDUM §3 (Issue #265): the ruby is ALL-OR-NOTHING per word — the full
+   * reading rides OPEN whenever ANY required kanji (or the word's reading)
+   * is untaught; only a fully-taught word hides the ruby behind a subtle
+   * dashed underline the learner taps to reveal. Never per-kanji mixing. */
   const [revealTaught, setRevealTaught] = useState(false);
   const segments = card.wordForm.segments;
-  const hasHiddenRuby = segments.some((s) => s.kind === 'kanji' && s.furigana === undefined && s.reading);
+  const furiganaOpen = !card.wordForm.kanjiReady;
   const tokens: FuriganaToken[] = segments.map((s) =>
-    s.kind === 'kanji' && (s.furigana || (revealTaught && s.reading))
-      ? { t: 'ruby', base: s.text, rt: (s.furigana ?? s.reading)! }
+    s.kind === 'kanji' && (furiganaOpen || (revealTaught && s.reading))
+      ? { t: 'ruby', base: s.text, rt: s.reading! }
       : { t: 'plain', v: s.text },
   );
   const untaught = card.kanjiInfo.filter((k) => !k.taught);
@@ -409,14 +413,17 @@ function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
         aria-label={fa.vocabReview.furiganaToggleAria}
         data-vocab-ruby-toggle
       >
-        <FuriganaText tokens={tokens} className="text-h3 font-black text-ink" />
+        <FuriganaText
+          tokens={tokens}
+          className={`text-h3 font-black text-ink ${furiganaOpen ? '' : 'decoration-dotted underline underline-offset-4'}`}
+        />
       </button>
       {untaught.length > 0 ? (
         <p className="mt-0.5 text-micro text-ink-faint" dir="rtl">
           {untaught.map((k) => `${k.literal} ${fa.vocabReview.kanjiUntaught}`).join(' · ')}
         </p>
       ) : null}
-      {hasHiddenRuby ? (
+      {!furiganaOpen ? (
         <p className="mt-0.5 text-micro text-ink-faint" dir="rtl">
           {revealTaught ? '' : fa.vocabReview.furiganaHiddenHint}
         </p>
@@ -701,9 +708,9 @@ export function VocabReviewRunner({
 
   /* The per-facet FRONT — asks ONLY this facet's question (the LEAK rule).
    * speaking is a production exercise: the word + meaning ARE the prompt.
-   * §7: recognition/speaking respect the learner's kanji-display choice —
-   * the kanji form only when BOTH the choice and the station completion
-   * allow it; the kana form otherwise. */
+   * ADDENDUM §3 (Issue #265): the STANDARD kanji form always renders when
+   * the word has one — the learner's display choice may still switch to the
+   * word's full KANA form (the reading), but never to a mixed hybrid. */
   const frontTerm =
     kanjiDisplayEnabled || card.kanaForm === '' ? card.displayTerm || card.term : card.kanaForm || card.term;
 
@@ -781,10 +788,14 @@ export function VocabReviewRunner({
             /* §2B — the reading rides above the canvas ONLY when the legal
              * target actually contains a kanji (the prompt for WHICH kanji);
              * a kana target gets NO reading — it would spell the answer. */
+            /* ADDENDUM §4 (Issue #265): the full kana reading rides above the
+             * canvas ONLY when the writing target is the KANJI form (the
+             * learner knows the kana — the reading names WHICH kanji to
+             * produce); a KANA target shows no reading — it IS the answer. */
             reading={writingUnits.some((u) => u.kind === 'kanji') ? card.readingKana || card.kanaForm : null}
             /* §2B — a reading the learner was already taught defaults hidden
              * (tap reveals); the untaught one shows as the needed prompt. */
-            readingHiddenDefault={card.kanjiInfo.length > 0 && card.kanjiInfo.every((k) => k.taught)}
+            readingHiddenDefault={card.wordForm.kanjiReady}
             onPlayAudio={() => void play(card.audio)}
             audioAvailable={!!card.audio}
             onDone={(results) => setWritingResults(results)}
@@ -999,7 +1010,12 @@ export function VocabReviewRunner({
   );
 
   return (
-    <section className="flex flex-col gap-3" data-vocab-runner>
+    /* CARD-GEOMETRY (Issue #264): the section is a FULL-HEIGHT column — the
+     * card stage grows into the viewport's real free space (min-h-0 + flex-1
+     * on the stage wrapper) so the vertical card fills what is left between
+     * the page header and the rating row; the rating row stays pinned under
+     * the card in one line, never pushed off-screen. */
+    <section className="flex min-h-[calc(100dvh-10.5rem)] flex-col gap-3" data-vocab-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
       <SessionHeader
@@ -1011,7 +1027,9 @@ export function VocabReviewRunner({
       />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
-      <ReviewCardShell engine={engine} surface="vocab" front={front} back={backContent} />
+      <div className="flex min-h-0 flex-1 items-center justify-center">
+        <ReviewCardShell engine={engine} surface="vocab" front={front} back={backContent} />
+      </div>
 
       {/* ============ THE FOUR BUTTONS (§4) — the SHARED rating system ============ */}
       <RatingButtons
