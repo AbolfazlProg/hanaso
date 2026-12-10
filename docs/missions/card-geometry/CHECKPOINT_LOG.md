@@ -28,3 +28,15 @@
 
 - vps: node /home/z/my-project/scripts/vps.mjs "cmd" (vps.mjs exists locally + on VPS at /root/.local/share/ or scripts/)
 - github api helper: scripts/ghapi.py with GH_TOKEN env
+
+## CLOSED — 2026-12-10 evening (mission complete)
+
+- FINAL PRODUCTION: **1ffb86415974c94ac4a5de37ecd535b61bee3952** (PR #268 squash-merge; CI green; GHCR digest sha256:6021ff1952bd506c0c10d8328f0540711640cb0ece40329577bc9479d4294062; backup pre-deploy verified).
+- The three owner bugs fixed and production-verified:
+  1. scrollbar rail hidden (scrollbar-width:none + webkit) — measured live.
+  2. guess-side furigana: recognition front renders あの方（かた） — FrontFurigana per §3.
+  3. ruby/reading toggles carry data-no-flip — tap reveals, never flips (verified both faces).
+- Geometry final: 502→0.722 / 375→0.747 / 768→0.719 / 1280→**0.72** (desktop width now derives from height).
+- Writing QA re-run on the new build: last slot fills, 4 rows no dup, canvas inert after completion, canvas 368px.
+- kanjiReady gate verified live: chuugokujin writes 6 KANA units (中 ちゅう untaught), kana target hides the reading (no answer leak).
+- Issues #264 #265 closed with production evidence.
