@@ -306,7 +306,7 @@ export function resolveVocabSrsCardWithContext(
         facet: entry.facet,
         term: '',
         displayTerm: '',
-        wordForm: { form: '', segments: [], partial: false, kanaOnly: true, unresolved: [] },
+        wordForm: { form: '', segments: [], partial: false, kanaOnly: true, kanjiReady: false, unresolved: [] },
         kanaForm: '',
         readingKana: '',
         romaji: '',
@@ -329,11 +329,8 @@ export function resolveVocabSrsCardWithContext(
   // REVIEW-STABILITY §3: the CENTRAL word-form resolve — per-kanji, from the
   // caller's completed-station view (once per request, never per card), with
   // the no-guess safe-kana fallback for unsegmentable readings.
-  const wordForm = resolveWordDisplayForm(
-    word.term,
-    wordReadingOf(word.term, word.termFurigana, word.readingKana),
-    ctx.learnerKanji,
-  );
+  const reading = wordReadingOf(word.term, word.termFurigana, word.readingKana);
+  const wordForm = resolveWordDisplayForm(word.term, reading, ctx.learnerKanji);
 
   // per-kanji display info (§6 — the Registry view decides): a kanji the
   // learner was taught + whose word-reading they were taught renders clean;

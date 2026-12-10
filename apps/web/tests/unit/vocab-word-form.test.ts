@@ -50,7 +50,7 @@ describe('word-form — the kanji law (mission §3)', () => {
     const r = resolveWordDisplayForm('イラン人', 'イランじん', undefined);
     expect(r.form).toBe('イラン人'); // the standard form — never substituted
     expect(r.partial).toBe(true); // prerequisites missing → furigana stays open
-    expect(r.kanaReady).toBe(false); // and the writing target stays kana
+    expect(r.kanjiReady).toBe(false); // and the writing target stays kana
     const kanji = r.segments.find((s) => s.kind === 'kanji');
     expect(kanji?.furigana).toBe('じん'); // the OPEN ruby the learner needs
   });
@@ -59,7 +59,7 @@ describe('word-form — the kanji law (mission §3)', () => {
     const r = resolveWordDisplayForm('イラン人', 'イランじん', taught(['人']));
     expect(r.form).toBe('イラン人');
     expect(r.partial).toBe(true); // the reading gate keeps the ruby open
-    expect(r.kanaReady).toBe(false);
+    expect(r.kanjiReady).toBe(false);
     const kanji = r.segments.find((s) => s.kind === 'kanji');
     expect(kanji?.text).toBe('人');
     expect(kanji?.furigana).toBe('じん');
