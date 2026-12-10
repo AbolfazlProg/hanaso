@@ -253,7 +253,10 @@ function VocabWritingPad({
       {/* §2B — THE PROMPT: the complete Persian meaning + the OPTIONAL audio
            button (never autoplay — the learner asks for help explicitly, so the
            writing stays challenging). */}
-      <div className="flex w-full max-w-full flex-wrap items-center justify-center gap-1.5" data-vocab-front="write-prompt">
+      <div
+        className="flex w-full max-w-full flex-wrap items-center justify-center gap-1.5"
+        data-vocab-front="write-prompt"
+      >
         <p className="max-w-full truncate text-body font-black leading-snug text-ink">{meaningFa}</p>
         {audioAvailable ? (
           <button
@@ -321,7 +324,11 @@ function VocabWritingPad({
       ) : (
         /* the floor: even a cramped face gives the pen square a usable
          * minimum; the face's ONE scroll absorbs the rest (§2الف) */
-        <div className="flex min-h-[14rem] w-full flex-[3_1_0%] items-center justify-center" data-vocab-write-canvas data-no-flip>
+        <div
+          className="flex min-h-[14rem] w-full flex-[3_1_0%] items-center justify-center"
+          data-vocab-write-canvas
+          data-no-flip
+        >
           <WritingCanvas
             character={unit.char}
             mode="free" // §2ج: write FROM MEMORY — no dashed ghost, no outline
