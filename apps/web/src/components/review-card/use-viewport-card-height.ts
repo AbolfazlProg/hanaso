@@ -32,7 +32,8 @@ export function useViewportCardHeight(stageRef: React.RefObject<HTMLElement | nu
       const stageTop = el.getBoundingClientRect().top + window.scrollY;
       /* the visual viewport height is the REAL visible area — mobile chrome
        * bars hide => it grows; bars show => it shrinks (dvh can lag a frame). */
-      const visible = typeof window.visualViewport !== 'undefined' ? window.visualViewport.height : window.innerHeight;
+      const vv0 = window.visualViewport;
+      const visible = vv0 ? vv0.height : window.innerHeight;
       /* below the card: the rating row lives right after the stage — measure
        * it from the DOM (fallback ~3.25rem + gap) — plus the bottom nav
        * (~3.625rem) + its safe-area + the page's bottom padding (~1rem). */
@@ -49,7 +50,7 @@ export function useViewportCardHeight(stageRef: React.RefObject<HTMLElement | nu
     };
 
     measure();
-    const vv = typeof window !== 'undefined' ? window.visualViewport : undefined;
+    const vv = typeof window !== 'undefined' ? (window.visualViewport ?? undefined) : undefined;
     const events: Array<[EventTarget, string]> = [
       [window, 'resize'],
       [window, 'orientationchange'],
