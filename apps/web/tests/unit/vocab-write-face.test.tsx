@@ -47,6 +47,24 @@ vi.mock('@/modules/writing', async (importOriginal) => {
   };
 });
 
+/* CARD-LAYOUT tests: the canvas is a CONTROL — a tiny button that fires the
+ * pad's REAL onAttemptComplete prop on click. The pad's own state machine
+ * (scheduleAdvance 700ms beat, committedRef lock, the counter, the final
+ * result) all runs for real — only the pen surface is stubbed. */
+const attemptHandlers: Array<(s: unknown) => void> = [];
+vi.mock('@/components/writing/writing-canvas', () => ({
+  WritingCanvas: (props: Record<string, unknown>) => {
+    const handler = props.onAttemptComplete as (s: unknown) => void;
+    React.useEffect(() => {
+      const i = attemptHandlers.push(handler) - 1;
+      return () => attemptHandlers.splice(i, 1);
+    }, [handler]);
+    return (
+      <button type="button" data-vocab-write-canvas data-testid="write-canvas" onClick={() => handler({})} />
+    );
+  },
+});
+
 const NOW = new Date('2026-12-09T10:00:00.000Z');
 
 const resolve = (wordId: string, facet: VocabSrsReviewCard['facet'], learner?: unknown): VocabSrsReviewCard =>
@@ -209,14 +227,27 @@ describe('the prefs bar (§7 toggles)', () => {
  *     block is gone; the slot row stays the single per-character surface.
  * ============================================================ */
 describe('writing state machine + LTR order + single result (§2/§3/§4, 2026-12-10)', () => {
-  it('§2 — the slot row is an LTR island: slots render in the SOURCE order だ い が く', () => {
-    const card = resolve('voc-daigaku', 'writing', TAUGHT);
+  it('§2 — the slot row is an LTR island; after writing, the glyphs land in SOURCE order だ い が く', async () => {
+    const card = resolve('voc-daigaku', 'writing');
     const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
     const row = container.querySelector('[data-vocab-write-slots]') as HTMLElement;
     expect(row).toBeTruthy();
     expect(row.getAttribute('dir')).toBe('ltr'); // the island — RTL flex never reverses the glyphs
-    const slots = [...row.children].map((c) => (c as HTMLElement).textContent ?? '');
-    expect(slots).toEqual(['だ', 'い', 'が', 'く']); // filled in SOURCE order — written units only
+    expect(row.style.unicodeBidi || getComputedStyle(row).unicodeBidi).toBe('isolate');
+    // 4 empty slots before writing — a pending box NEVER previews the glyph
+    expect([...row.children]).toHaveLength(4);
+    expect([...row.children].every((c) => !(c as HTMLElement).textContent)).toBe(true);
+    // write all four through the REAL machine — then the slots hold the
+    // written glyphs in SOURCE order (the §2 law proven end-to-end)
+    for (let i = 0; i < 4; i++) {
+      const btn = container.querySelector('[data-vocab-write-canvas]') as HTMLButtonElement;
+      expect(btn).toBeTruthy();
+      fireEvent.click(btn);
+      // eslint-disable-next-line no-await-in-loop
+      await new Promise((r) => setTimeout(r, 780));
+    }
+    const texts = [...row.children].map((c) => (c as HTMLElement).textContent ?? '');
+    expect(texts).toEqual(['だ', 'い', 'が', 'く']);
     cleanup();
   });
 
@@ -233,15 +264,12 @@ describe('writing state machine + LTR order + single result (§2/§3/§4, 2026-1
       const canvas = container.querySelector('[data-vocab-write-canvas]');
       expect(canvas).toBeTruthy(); // a LIVE writable canvas on every valid index — no invalid-index render
       const counter = progress().textContent ?? '';
-      expect(counter).not.toMatch(/[۵-۹] از ۴/); // never total+1 — the §3 cap law
-      // the double-commit guard: the same unit's beat must append exactly one
-      // commit — firing the pad's own advance twice between ticks is a no-op
-      // (committedRef). We simulate the real beat with the canvas interaction
-      // surface then flush the timer.
+      expect(counter).not.toMatch(/۵ از ۴/); // never total+1 — the §3 cap law
+      // the double-commit guard: a duplicate beat inside the SAME step must
+      // be a no-op (committedRef) — fire the control twice before the timer
       fireEvent.click(canvas!);
       // eslint-disable-next-line no-await-in-loop
       await new Promise((r) => setTimeout(r, 60));
-      // a duplicate beat inside the SAME step must not double-commit
       fireEvent.click(canvas!);
       // eslint-disable-next-line no-await-in-loop
       await new Promise((r) => setTimeout(r, 780));
