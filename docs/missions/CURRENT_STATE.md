@@ -1,18 +1,31 @@
-# CURRENT_STATE — ADAPTIVE REVIEW SCHEDULER MISSION (live) — Issue #251
+# CURRENT_STATE — ADAPTIVE REVIEW SCHEDULER RELEASE (2026-12-10) — LIVE on production
 
-## Branch: feat/adaptive-review-scheduler (from main @ 2b0a427)
+## Production: fdf62d89 (PR #252) — Issue #251 COMPLETE
 
 مأموریت مالک ۲۰۲۶-۱۲-۱۰ «مأموریت دوم: بازطراحی Adaptive Review Scheduler» — دو فاز:
 Coverage (همه‌ی facetهای معتبر به‌ترتیب قانونی، tier-major بین واژه‌ها) + Adaptive
 (انتخاب ضعف‌محور بین موعدها؛ FSRS موتور فواصل می‌ماند). طراحی کامل + تفاوت رفتاری +
 سیاست انتقال: docs/missions/ADAPTIVE-SCHEDULER-REPORT.md.
 
+**انتشار**: PR #252 squash @ `fdf62d8942eeda403fcf7b36f2aeb6f480a326df` (CI run 48432505832 سبز روی head a88b518: unit+integration Pg18+build+audit+smoke) → image GHCR با dispatch (run 48433463070 success) → backup `hanaso-pre-fdf62d89…-1796860015.dump` (TOC 52 TABLE DATA، sha256 b90948a1…) → pull با تطبیق digest (نکته‌ی مذاکره‌ی Accept مثل قبل: digest واقعی pull = 69aa97c5… ≠ ایندکس manifest API f26b855c… — ثبت و استفاده شد) → **migration 0015 اعمال شد (journal 15→16؛ ستون‌های facet_stats jsonb + phase در information_schema تأیید)** → swap → **health gate اول-try: commit=fdf62d89**. دیسک: ۹۵٪→۸۴٪ (ایمیج‌های قدیمی unused حذف؛ rollback anchor 46c60ff5 + جاری قبلی 150cbc89 حفظ شد).
+
+**بازتست زنده‌ی مرورگر (A5) — حساب تازه adapt_chk_sum7x (سناریوی مالک، ایستگاه‌های ۱-۲)**:
+
+- **Coverage زنده**: تکمیل ایستگاه واژگان → صف = ۶۶ نوبت (۱۱ واژه × ۶ facet معتبر — همه‌ی روش‌ها از ابتدا)؛ **tier-major**: همه‌ی recognitionهای واژه‌ها اول (۱۱ مدخل)، بعد listening و…؛ هیچ دو کارت هم‌واژه‌ی متوالی (۰ جفت)؛ باند coverage خالص؛ rebuild دوم = rebuild اول (قطعیت refresh).
+- **س۴ زنده**: Good → stateAfter=1، due+۱۰ دقیقه، requeued همان نشست؛ Again → due+۱ دقیقه؛ بعد از ۲ دقیقه همان کارت Again **در باند steps اول صف** برگشت (جلوی coverage)؛ صف بازسازی: ۶۶→۶۴ با ترتیب حفظ‌شده و مدخل‌های سرو‌شده غایب.
+- **س۱۰ زنده**: نشست Review All → برش ۳۱تایی vocab **دقیقاً head صف دسته‌ی اختصاصی به همان ترتیب** (رشته‌ی کامل برابر).
+- **شمارنده‌ها یک‌منبعی**: nav badge «۸۴ نوبت» = kana(0) + vocab(65) + legacy(19) — تطبیق کامل.
+- **§۵ زنده روی داده‌ی واقعی**: هر ۶۸ ردیف vocab_srs_cards ی production از مسیر کد تازه گذشتند (facet_stats ست شده، phase='coverage')؛ revlogها دست‌نخورده (۲۳ ردیف)؛ کارت‌های قدیمی ۲۰۲۶-۱۲-۰۶ facetهای تازه‌شان متریالیزه شدند؛ سوابق FSRS بدون reset.
+- اسکریپت walk: scripts/adaptive-walk.ts (register/station/coverage/submit/all).
+
+**Rollback آماده**: image قبلی 150cbc89 روی VPS موجود + الگوی sed .env → up -d؛ migration 0015 افزایشی است (دو ستون بی‌اثر برای image قدیمی) — DB در rollback دست نمی‌خورد.
+
 - [x] CP-A0: Issue #251 + برنچ + Checkpoint (اسناد).
 - [x] A1 هسته‌ی خالص scheduler + migration 0015 (facet_stats/phase) — کامیت 22b28c2
 - [x] A2 storeها (enroll معتبر-محور / ensureCoverageFacets / submit با facetStats) + stats — کامیت 22b28c2
 - [x] A3 reconcile (priorityOf) + all-queue (rank) + backfill (پوشش افزایشی) — کامیت 22b28c2
 - [x] A4 ۱۲ سناریوی §۶ (فایل اختصاصی tests/unit/adaptive-scheduler.test.ts، س۱..س۱۲ هرکدام یک it) + کیفیت کامل: **۱۵۴۲/۱۵۴۲ واحد (۱۴۱ فایل)** · tsc=0 · eslint=0 · prettier clean · stylelint=0. Integration (Pg) در CI.
-- [ ] A5 PR → CI → GHCR → Backup → Deploy → تست مرورگر واقعی Production → SHA نهایی
+- [x] A5 PR #252 → CI سبز → GHCR → Backup (TOC تأیید) → Deploy مرحله‌ای (migration اعمال + health اول-try) → تست مرورگر واقعی Production (شواهد بالا) → SHA نهایی fdf62d89.
 
 ---
 

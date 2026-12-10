@@ -1,6 +1,12 @@
-# OWNER_CHECKLIST — ADAPTIVE REVIEW SCHEDULER (Issue #251) — در حال ساخت
+# OWNER_CHECKLIST — ADAPTIVE REVIEW SCHEDULER (Issue #251) — LIVE fdf62d89 (PR #252) — 2026-12-10
 
-چک‌لیست چشمی مالک روی https://hanaso.ir پس از انتشار (به‌روز می‌شود):
+چک‌لیست چشمی مالک روی https://hanaso.ir. شواهد خودکار زنده‌ی امروز (حساب آزمایشی
+adapt_chk_sum7x — سناریوی مالک ایستگاه ۱-۲؛ جزئیات: CURRENT_STATE بخش RELEASE +
+CP-A5): Coverage زنده ۶۶ نوبت (۱۱×۶ روش) با ترتیب tier-major قانونی و صفر جفت
+هم‌واژه‌ی متوالی؛ قطعیت rebuild در refresh؛ Good/Again واقعی → Learning Steps دقیقه‌ای
+
+- بازگشت کارت Again در باند steps اول صف؛ Review All = دسته‌ی اختصاصی رشته‌به‌رشته؛
+  شمارنده‌ی nav ۸۴ = 0+65+19؛ migration §۵ روی هر ۶۸ کارت واقعی، بدون reset.
 
 ## Coverage (فاز ۱)
 
