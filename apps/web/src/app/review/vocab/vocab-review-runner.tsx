@@ -148,6 +148,13 @@ function VocabWritingPad({
   /* C: while the word is COMPLETED the index sits PAST the end — the
    * finished pad renders units from the array itself; every code path that
    * reads a live unit goes through this narrow, typed view instead. */
+  /* C: onDone through a ref — the rate() closures read writingResultsRef anyway. */
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
+  /* C: the word-level completed flag — after it, the pad renders the
+   * finished state (all slots filled, canvas inert), never a writable step. */
+  const [wordCompleted, setWordCompleted] = useState(false);
+  const advanceTimer = useRef<number | null>(null);
   /* §3: while writing, index is ALWAYS a valid unit (the machine clamps on
    * advance); once wordCompleted the live-unit view is null — the finished
    * state renders, never a writable canvas on an out-of-range index. */
@@ -157,20 +164,14 @@ function VocabWritingPad({
       ? units[index]
       : units[units.length - 1];
   const unit: VocabWritingUnit | undefined = activeUnit;
-  /* C: onDone through a ref — the rate() closures read writingResultsRef anyway. */
-  const onDoneRef = useRef(onDone);
-  onDoneRef.current = onDone;
-  /* C: the word-level completed flag — after it, the pad renders the
-   * finished state (all slots filled, canvas inert), never a writable step. */
-  const [wordCompleted, setWordCompleted] = useState(false);
-  const advanceTimer = useRef<number | null>(null);
 
+  const liveChar = unit?.char;
   useEffect(() => {
-    if (!unit) return; // §3: the completed state has no live unit
+    if (!liveChar) return; // §3: the completed state has no live unit
     let cancelled = false;
     setCharDataMissing(false);
     setFeedbackFa(null);
-    loadWritingCharData(unit.char)
+    loadWritingCharData(liveChar)
       .then(() => {
         if (!cancelled) setCharDataMissing(false);
       })
@@ -180,7 +181,7 @@ function VocabWritingPad({
     return () => {
       cancelled = true;
     };
-  }, [unit.char]);
+  }, [liveChar]);
 
   /* unmount sweep — a pending advance beat never fires into a dead card */
   useEffect(
