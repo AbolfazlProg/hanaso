@@ -174,3 +174,11 @@
 - نوشتار: `flipVeto` حذف؛ `data-no-flip` فقط Canvas/کنترل‌ها؛ کلیک اطراف Canvas = flip؛ دکمه‌های clear/retry/skip زیر Canvas حذف؛ hint ماند.
 - تست: ۱۵۵۱/۱۵۵۱ unit سبز (۱۴۲ فایل؛ ۹ تست جدید) · tsc=0 · eslint=0 · build سبز · integration Pg جدید (CI).
 - بعدی: commit/push، PR، CI، GHCR، backup، deploy مرحله‌ای، بازتست زنده QA.
+
+## CP-R4-5 — 2026-12-10 — انتشار R4 روی Production + بازتست زنده
+
+- PR #255 → CI سبز (شامل integration Pg18 و smoke) → squash @ `faba95d3` → GHCR run 48517370189 → backup `hanaso-pre-faba95d3…-1796896211.dump` (۵۲ TABLE DATA، sha256 61729fb9…) → migrate no-op → swap → health اول-try.
+- بازتست زنده (حساب `adapt_chk_duit2`، فقط ایستگاه‌های ۱-۲): dueCount=۴۸ / ۸ واژه؛ Home=Hub=Session=Review All=۸؛ Library ۸ آیتم؛ Coverage ۸ از ۱۱؛ DB ۸×۶=۴۸.
+- نوشتار: flip با کلیک روی معنی بدون نوشتن؛ Good فعال و ثبت (counter ۱→۲)؛ بدون دکمه‌ی clear/skip زیر Canvas.
+- کانجی (حساب دوم، ۲۳ ایستگاه): イランじん → ۴ اسلات؛ خوانش مخفی+لمس؛ بدون نشت کانجی روی Front. Speaking ۱۲۰×۴۸؛ Cloze ترجمه‌ی کامل.
+- Issue #254 با کامنت شواهد باز ماند؛ منتظر تأیید دستی مالک.

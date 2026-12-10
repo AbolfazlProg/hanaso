@@ -1,6 +1,6 @@
-# CURRENT_STATE — REVIEW ROOT-FIX R4 (2026-12-10) — IN PROGRESS (Issue #254)
+# CURRENT_STATE — REVIEW ROOT-FIX R4 (2026-12-10) — LIVE on production (Issue #254)
 
-## Branch: fix/review-primary-count-r4 (from main @ 6855143) — Issue #254
+## Production: faba95d3 (PR #255) — Issue #254 — awaiting owner manual verification
 
 مأموریت مالک 2026-12-10 «ROOT-FIX ساختار و تجربه‌ی Review» — R4 پس از انتشار Adaptive
 (`fdf62d89`). شواهد پایه: حساب آزمایشی با فقط `stn-fm01-02-vocab` (۸ واژه) در
@@ -30,7 +30,20 @@
   `review-primary-count` + به‌روزرسانی قرارداد ۲۴)؛ `tsc=0`؛ eslint=0؛ build سبز.
   Integration Pg جدید `vocab-eligibility.spec.ts` برای گیت تکمیل ایستگاه (در CI اجرا
   می‌شود — سندباکس PostgreSQL ندارد).
-- [ ] CP-R4-5 — PR/CI/GHCR/Deploy/بازتست زنده (QA account).
+- **CP-R4-5 — انتشار و بازتست زنده**: PR #255 → CI سبز (run شامل integration Pg18) →
+  squash @ `faba95d35fdad539dac65f79ac1fe0ff01f44603` → GHCR build run 48517370189 →
+  backup `hanaso-pre-faba95d3…-1796896211.dump` (۵۲ TABLE DATA، sha256 `61729fb9…`) →
+  pull → migrate (no-op) → swap → health اول-try: `commit=faba95d3…`.
+  **بازتست زنده** (حساب QA `adapt_chk_duit2`، فقط ایستگاه‌های ۱-۲):
+  - صف: dueCount=**۴۸** (نوبت روش) · distinct words=**۸**؛ Home **۸ کارت مرور** ·
+    Hub **۸ کارت سرِ قرار** · `/review/vocab` **کارت ۱ از ۸** · `/review/all` **کارت ۱ از ۸**.
+  - Library **۸ آیتم** (نه ۱۱) و Coverage **۸ از ۱۱** — واژه‌های ایستگاه تکمیل‌نشده مخفی.
+  - DB: ۸ ردیف × ۶ facet = ۴۸ slot؛ فقط `stn-fm01-02-vocab`؛ هیچ واژه‌ی فصل اول.
+  - کارت نوشتار واقعی: flip با کلیک روی معنی (اطراف Canvas) بدون نوشتن؛ Good فعال و
+    ثبت شد (counter ۱→۲)؛ هیچ دکمه‌ی clear/skip زیر Canvas؛ فقط راهنمای ضربه.
+  - کانجی (حساب دوم، ۲۳ ایستگاه): `イランじん` → ۴ اسلات (イ ラ ン 人)؛ خوانش مخفی +
+    لمس؛ هیچ کانجی روی Front نشت نکرد. Speaking ۱۲۰×۴۸ برابر؛ Cloze ترجمه‌ی کامل.
+- **وضعیت**: Issue #254 با کامنت شواهد باز ماند؛ منتظر تأیید دستی مالک.
 
 ---
 
