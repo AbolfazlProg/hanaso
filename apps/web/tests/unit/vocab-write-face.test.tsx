@@ -244,7 +244,9 @@ describe('writing state machine + LTR order + single result (§2/§3/§4, 2026-1
       // write all four through the REAL machine — click the control, then
       // act-advance the 700ms confirm beat; the pad commits and re-renders
       for (let i = 0; i < 4; i++) {
-        const btn = container.querySelector('[data-vocab-write-canvas]') as HTMLButtonElement;
+        // the CONTROL is the button the mock renders inside the wrapper —
+        // the wrapper div itself must stay inert to a click
+        const btn = container.querySelector('[data-vocab-write-canvas] button') as HTMLButtonElement;
         expect(btn).toBeTruthy();
         fireEvent.click(btn);
         act(() => {
