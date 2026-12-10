@@ -127,8 +127,13 @@ describe('KANA-REVIEW-V9', () => {
       optimizedAt: null,
     });
     const c = createEmptyCard(new Date());
-    const r1 = e1.next(c, new Date(), 3).card.due.getTime();
-    const r2 = e2.next(c, new Date(), 3).card.due.getTime();
+    /* ONE clock for both engines: two separate `new Date()` calls straddle a
+     * millisecond boundary and made this byte-identical-defaults assertion
+     * flaky in CI (1ms drift). The promise is about the DEFAULTS, not about
+     * the wall clock — share the instant. */
+    const now = new Date();
+    const r1 = e1.next(c, now, 3).card.due.getTime();
+    const r2 = e2.next(c, now, 3).card.due.getTime();
     expect(r1).toBe(r2); // byte-identical defaults — fail-open promise
   });
 
