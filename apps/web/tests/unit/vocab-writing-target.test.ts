@@ -57,7 +57,7 @@ describe('the WRITING target — systemic kanji by real station completion (§۳
         l === '中'
           ? { taught: true, readings: ['ちゅう'] }
           : l === '国'
-            ? { taught: true, readings: ['こく'] }
+            ? { taught: true, readings: ['こく', 'ごく'] } // base + the rendaku form the alignment picks
             : l === '人'
               ? { taught: true, readings: ['じん'] }
               : undefined,

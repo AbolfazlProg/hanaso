@@ -23,18 +23,18 @@ const WEB = path.join(process.cwd(), 'src');
 const read = (rel: string) => readFileSync(path.join(WEB, rel), 'utf-8');
 
 describe('review-card-geometry — the ONE card box', () => {
-  it('§1 — the tokens exist with the kana-reference ladder (26rem → sm 28rem → md 32rem) + fixed heights', () => {
+  it('§1 — the tokens exist with the VERTICAL ladder (Issue #264: w = h×0.72, h = real remaining space)', () => {
     const tokens = read('styles/tokens.css');
-    // base measures
-    expect(tokens).toContain('--review-card-w: 26rem;');
-    expect(tokens).toContain('--review-card-h: clamp(16rem, 100dvh - 18.5rem, 23rem);');
-    // the sm/md ladder — the width matches the shell's former max-w classes
-    expect(tokens).toMatch(/@media \(min-width: 40rem\)\s*\{\s*:root\s*\{\s*--review-card-w: 28rem;/);
+    // base measures — a vertical card whose height is the real free viewport
+    expect(tokens).toContain('clamp(18rem, 100dvh * 0.72 - 6.5rem, 26rem)');
+    expect(tokens).toContain('clamp(21rem, 100dvh - 13rem, 36rem)');
+    // the sm/md ladder keeps the 0.72 ratio and the dvh-derived height
+    expect(tokens).toMatch(/@media \(min-width: 40rem\)\s*\{\s*:root\s*\{\s*--review-card-w: clamp\(20rem,/);
     expect(tokens).toMatch(
-      /@media \(min-width: 40rem\)\s*\{\s*:root\s*\{\s*--review-card-w: 28rem;\s*--review-card-h: 28rem;/s,
+      /@media \(min-width: 40rem\)[\s\S]*?--review-card-w: clamp\(20rem[^;]*;\s*--review-card-h: clamp\(24rem,/s,
     );
     expect(tokens).toMatch(
-      /@media \(min-width: 48rem\)\s*\{\s*:root\s*\{\s*--review-card-w: 32rem;\s*--review-card-h: 31rem;/s,
+      /@media \(min-width: 48rem\)[\s\S]*?--review-card-w: clamp\(21.5rem[^;]*;\s*--review-card-h: clamp\(26rem,/s,
     );
   });
 
