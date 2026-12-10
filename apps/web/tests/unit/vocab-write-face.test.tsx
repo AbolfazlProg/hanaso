@@ -19,7 +19,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 
 import { VocabReviewRunner, jaTermSizeClass, fullTranslationFa } from '@/app/review/vocab/vocab-review-runner';
 import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
@@ -60,7 +60,7 @@ function WritingCanvasControl(props: Record<string, unknown>) {
     type: 'button',
     'data-vocab-write-canvas': true,
     'data-testid': 'write-canvas',
-    onClick: () => handler({}),
+    onClick: () => handler({ completed: [1], firstTry: 1, totalMisses: 0 }),
   });
 }
 vi.mock('@/components/writing/writing-canvas', async () => ({
@@ -229,64 +229,74 @@ describe('the prefs bar (§7 toggles)', () => {
  *     block is gone; the slot row stays the single per-character surface.
  * ============================================================ */
 describe('writing state machine + LTR order + single result (§2/§3/§4, 2026-12-10)', () => {
-  it('§2 — the slot row is an LTR island; after writing, the glyphs land in SOURCE order だ い が く', async () => {
-    const card = resolve('voc-daigaku', 'writing');
-    const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
-    const row = container.querySelector('[data-vocab-write-slots]') as HTMLElement;
-    expect(row).toBeTruthy();
-    expect(row.getAttribute('dir')).toBe('ltr'); // the island — RTL flex never reverses the glyphs
-    expect(row.style.unicodeBidi || getComputedStyle(row).unicodeBidi).toBe('isolate');
-    // 4 empty slots before writing — a pending box NEVER previews the glyph
-    expect([...row.children]).toHaveLength(4);
-    expect([...row.children].every((c) => !(c as HTMLElement).textContent)).toBe(true);
-    // write all four through the REAL machine — then the slots hold the
-    // written glyphs in SOURCE order (the §2 law proven end-to-end)
-    for (let i = 0; i < 4; i++) {
-      const btn = container.querySelector('[data-vocab-write-canvas]') as HTMLButtonElement;
-      expect(btn).toBeTruthy();
-      fireEvent.click(btn);
-      // eslint-disable-next-line no-await-in-loop
-      await new Promise((r) => setTimeout(r, 780));
+  it('§2 — the slot row is an LTR island; after writing, the glyphs land in SOURCE order だ い が く', () => {
+    vi.useFakeTimers();
+    try {
+      const card = resolve('voc-daigaku', 'writing');
+      const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
+      const row = container.querySelector('[data-vocab-write-slots]') as HTMLElement;
+      expect(row).toBeTruthy();
+      expect(row.getAttribute('dir')).toBe('ltr'); // the island — RTL flex never reverses the glyphs
+      expect(row.getAttribute('style') ?? '').toContain('isolate');
+      // 4 empty slots before writing — a pending box NEVER previews the glyph
+      expect([...row.children]).toHaveLength(4);
+      expect([...row.children].every((c) => !(c as HTMLElement).textContent)).toBe(true);
+      // write all four through the REAL machine — click the control, then
+      // act-advance the 700ms confirm beat; the pad commits and re-renders
+      for (let i = 0; i < 4; i++) {
+        const btn = container.querySelector('[data-vocab-write-canvas]') as HTMLButtonElement;
+        expect(btn).toBeTruthy();
+        fireEvent.click(btn);
+        act(() => {
+          vi.advanceTimersByTime(720);
+        });
+      }
+      const texts = [...row.children].map((c) => (c as HTMLElement).textContent ?? '');
+      expect(texts).toEqual(['だ', 'い', 'が', 'く']); // SOURCE order, LTR — the §2 law
+      cleanup();
+    } finally {
+      vi.useRealTimers();
     }
-    const texts = [...row.children].map((c) => (c as HTMLElement).textContent ?? '');
-    expect(texts).toEqual(['だ', 'い', 'が', 'く']);
-    cleanup();
   });
 
-  it('§3+§4 — counter caps at total; the last commit lands ONCE; ONE final result; no duplicate chips', async () => {
+  it('§3+§4 — counter caps at total; the last commit lands ONCE; ONE final result; no duplicate chips', () => {
     /* 大学 with NO taught learner view → kana target だいがく (4 kana units).
      * Drive the pad's REAL stepper: the WritingCanvas mock fires
-     * onAttemptComplete; the pad schedules the 700ms beat; we flush it and
-     * assert the machine's laws after each unit. */
-    const card = resolve('voc-daigaku', 'writing');
-    const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
-    const progress = () => container.querySelector('[data-vocab-write-progress]') as HTMLElement;
-    expect(progress().textContent).toContain('حرف ۱ از');
-    for (let i = 0; i < 4; i++) {
-      const canvas = container.querySelector('[data-vocab-write-canvas]');
-      expect(canvas).toBeTruthy(); // a LIVE writable canvas on every valid index — no invalid-index render
-      const counter = progress().textContent ?? '';
-      expect(counter).not.toMatch(/۵ از ۴/); // never total+1 — the §3 cap law
-      // the double-commit guard: a duplicate beat inside the SAME step must
-      // be a no-op (committedRef) — fire the control twice before the timer
-      fireEvent.click(canvas!);
-      // eslint-disable-next-line no-await-in-loop
-      await new Promise((r) => setTimeout(r, 60));
-      fireEvent.click(canvas!);
-      // eslint-disable-next-line no-await-in-loop
-      await new Promise((r) => setTimeout(r, 780));
+     * onAttemptComplete; the pad schedules the 700ms beat; fake timers make
+     * the beat deterministic; we assert the machine's laws after each unit. */
+    vi.useFakeTimers();
+    try {
+      const card = resolve('voc-daigaku', 'writing');
+      const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
+      const progress = () => container.querySelector('[data-vocab-write-progress]') as HTMLElement;
+      expect(progress().textContent).toContain('حرف ۱ از');
+      for (let i = 0; i < 4; i++) {
+        const canvas = container.querySelector('[data-vocab-write-canvas]');
+        expect(canvas).toBeTruthy(); // a LIVE writable canvas on every valid index — no invalid-index render
+        const counter = progress().textContent ?? '';
+        expect(counter).not.toMatch(/۵ از ۴/); // never total+1 — the §3 cap law
+        // the double-commit guard: a duplicate beat inside the SAME step must
+        // be a no-op (committedRef) — fire the control twice, then ONE advance
+        fireEvent.click(canvas!);
+        fireEvent.click(canvas!);
+        act(() => {
+          vi.advanceTimersByTime(720);
+        });
+      }
+      // the word is completed: the DONE wording, NEVER ۵ از ۴
+      const p2 = container.querySelector('[data-vocab-write-progress]') as HTMLElement;
+      expect(p2.textContent).toContain('واژه تکمیل شد');
+      expect(p2.textContent).not.toMatch(/از ۴/);
+      // §4 — ONE final result, the word in source order, LTR; no chips block
+      const final = container.querySelector('[data-vocab-write-final]') as HTMLElement;
+      expect(final).toBeTruthy();
+      expect(final.textContent).toBe('だいがく');
+      expect(final.getAttribute('dir')).toBe('ltr');
+      expect(container.querySelectorAll('[data-vocab-write-slots]')).toHaveLength(1); // ONE slot row
+      expect(container.querySelector('[data-vocab-write-complete]')).toBeTruthy();
+      cleanup();
+    } finally {
+      vi.useRealTimers();
     }
-    // the word is completed: the DONE wording, NEVER ۵ از ۴
-    const p2 = container.querySelector('[data-vocab-write-progress]') as HTMLElement;
-    expect(p2.textContent).toContain('واژه تکمیل شد');
-    expect(p2.textContent).not.toMatch(/از ۴/);
-    // §4 — ONE final result, the word in source order, LTR; no chips block
-    const final = container.querySelector('[data-vocab-write-final]') as HTMLElement;
-    expect(final).toBeTruthy();
-    expect(final.textContent).toBe('だいがく');
-    expect(final.getAttribute('dir')).toBe('ltr');
-    expect(container.querySelectorAll('[data-vocab-write-slots]')).toHaveLength(1); // ONE slot row
-    expect(container.querySelector('[data-vocab-write-complete]')).toBeTruthy();
-    cleanup();
   });
 });
