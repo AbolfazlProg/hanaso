@@ -949,10 +949,15 @@ export class PgKanaSrsStore implements KanaSrsStore {
         // no live session ⇒ build fresh inside this tx (ensureSession semantics)
         const entries = precomputed ?? (await buildQueue());
         const snapshot = entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension }));
+        /* E3 (mission §۶ / #262): same re-pin law as the vocab store — the
+         * conflict path writes the fresh queue, never just updatedAt. */
         const [inserted] = await tx.db
           .insert(kanaSrsSessions)
           .values({ userId, queue: snapshot, position: 0, revealed: false, createdAt: now, updatedAt: now })
-          .onConflictDoUpdate({ target: kanaSrsSessions.userId, set: { updatedAt: now } })
+          .onConflictDoUpdate({
+            target: kanaSrsSessions.userId,
+            set: { queue: snapshot, position: 0, revealed: false, updatedAt: now },
+          })
           .returning();
         return this.rowToSession(inserted!);
       }

@@ -1291,10 +1291,17 @@ export class PgVocabSrsStore implements VocabSrsStore {
       if (!row || row.position >= row.queue.length) {
         const entries = precomputed ?? (await buildQueue());
         const snapshot = entries.map((e) => ({ wordId: e.wordId, facet: e.facet }));
+        /* E3 (mission §۶ / #262): the conflict path MUST re-pin the queue —
+         * a session row left with queue=[] (built while nothing was due)
+         * would otherwise stay empty forever while the queue API keeps
+         * returning due turns; the page rendered «مروری نداری» indefinitely. */
         const [inserted] = await tx.db
           .insert(vocabSrsSessions)
           .values({ userId, queue: snapshot, position: 0, revealed: false, createdAt: now, updatedAt: now })
-          .onConflictDoUpdate({ target: vocabSrsSessions.userId, set: { updatedAt: now } })
+          .onConflictDoUpdate({
+            target: vocabSrsSessions.userId,
+            set: { queue: snapshot, position: 0, revealed: false, updatedAt: now },
+          })
           .returning();
         return this.rowToSession(inserted!);
       }
