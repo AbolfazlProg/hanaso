@@ -51,19 +51,21 @@ vi.mock('@/modules/writing', async (importOriginal) => {
  * pad's REAL onAttemptComplete prop on click. The pad's own state machine
  * (scheduleAdvance 700ms beat, committedRef lock, the counter, the final
  * result) all runs for real — only the pen surface is stubbed. */
-const attemptHandlers: Array<(s: unknown) => void> = [];
-vi.mock('@/components/writing/writing-canvas', () => ({
-  WritingCanvas: (props: Record<string, unknown>) => {
-    const handler = props.onAttemptComplete as (s: unknown) => void;
-    React.useEffect(() => {
-      const i = attemptHandlers.push(handler) - 1;
-      return () => attemptHandlers.splice(i, 1);
-    }, [handler]);
-    return (
-      <button type="button" data-vocab-write-canvas data-testid="write-canvas" onClick={() => handler({})} />
-    );
-  },
-});
+/* React.createElement (not JSX): the factory cannot trip any parser edge,
+ * and a module-scope function ref is hoist-safe inside vi.mock's lazy
+ * factory. */
+function WritingCanvasControl(props: Record<string, unknown>) {
+  const handler = props.onAttemptComplete as (s: unknown) => void;
+  return React.createElement('button', {
+    type: 'button',
+    'data-vocab-write-canvas': true,
+    'data-testid': 'write-canvas',
+    onClick: () => handler({}),
+  });
+}
+vi.mock('@/components/writing/writing-canvas', async () => ({
+  WritingCanvas: WritingCanvasControl,
+}));
 
 const NOW = new Date('2026-12-09T10:00:00.000Z');
 
