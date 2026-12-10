@@ -138,7 +138,15 @@ function VocabWritingPad({
    * stroke it was requested for (the canvas's zero-spoiler law). */
   const [hintSignal, setHintSignal] = useState(0);
   const [readingShown, setReadingShown] = useState(() => !readingHiddenDefault);
-  const unit = units[index]!;
+  /* B: slots stay small so the canvas owns the face */
+  const slotSizeClass = 'size-7';
+  const unit = index < units.length ? units[index] : units[units.length - 1]!;
+  /* C: onDone through a ref — the rate() closures read writingResultsRef anyway. */
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
+  /* C: the word-level completed flag — after it, the pad renders the
+   * finished state (all slots filled, canvas inert), never a writable step. */
+  const [wordCompleted, setWordCompleted] = useState(false);
   const advanceTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -165,26 +173,47 @@ function VocabWritingPad({
     [],
   );
 
+  /* WRITING-REVIEW-C (mission §۴): the per-unit stepper is now an explicit
+   * mini state machine. `committedRef` is the re-entry lock: exactly ONE
+   * commit per character (index+char pair) — a redraw, a double
+   * onAttemptComplete, or a late timer after the word completed can NEVER
+   * append a second row, never re-fire onDone, never re-open a committed
+   * step. All state updates are functional (no stale-closure results). */
+  const committedRef = useRef<Set<number>>(new Set());
+  useEffect(() => {
+    // a NEW word/card resets the machine (the pad remounts per card via key,
+    // but the sweep keeps restarts honest too)
+    committedRef.current = new Set();
+  }, [units]);
+
   const recordUnit = useCallback(
     (verdict: UnitResult['verdict'], metrics: Omit<UnitResult, 'verdict' | 'character' | 'durationMs'>) => {
-      const row: UnitResult = {
-        character: unit.char,
-        verdict,
-        ...metrics,
-        durationMs: Date.now() - unitStart,
-      };
-      const next = [...results, row];
-      setResults(next);
+      if (committedRef.current.has(index)) return; // idempotent: one cycle per character
+      committedRef.current.add(index);
+      const finishedAt = Date.now();
+      const char = units[index]!.char;
+      setResults((prev) => {
+        const row: UnitResult = {
+          character: char,
+          verdict,
+          ...metrics,
+          durationMs: finishedAt - unitStart,
+        };
+        const next = [...prev, row];
+        if (index + 1 >= units.length) onDoneRef.current?.(next); // word COMPLETED
+        return next;
+      });
       setAttemptDone(false);
       setRestartSignal((n) => n + 1); // the canvas REMOUNTS — every stroke of this unit is gone
       if (index + 1 >= units.length) {
-        onDone(next);
+        setIndex(units.length); // ← THE LAST-CHARACTER FIX: the index PAST the end
+        setWordCompleted(true); // word-level 'completed' state (mission §۴)
       } else {
         setIndex((i) => i + 1);
         setUnitStart(Date.now());
       }
     },
-    [index, onDone, results, unit.char, unitStart, units.length],
+    [index, onDoneRef, unitStart, units],
   );
 
   /** §2ب — the confirm beat: the accepted unit settles (morph + slot fill),
@@ -204,13 +233,15 @@ function VocabWritingPad({
   /* the slots — the written unit lands SMALL in its own box; pending boxes
    * stay EMPTY: a kanji slot never previews its glyph (mission §2ج) */
   const slotClass = (i: number) =>
-    `grid size-8 place-items-center rounded-lg border-2 text-h3 font-black ${
+    `grid place-items-center rounded-lg border-2 text-h3 font-black ${slotSizeClass} ${
       i < index
         ? 'border-success/60 bg-indigo-wash/60 text-indigo-deep'
-        : i === index
+        : i === index && !wordCompleted
           ? 'border-indigo bg-paper text-ink-faint animate-pulse'
           : 'border-dashed border-ink-faint/40 bg-card text-ink-faint'
     }`;
+  const doneSlotClass = (i: number) =>
+    `grid place-items-center rounded-lg border-2 border-success/60 bg-indigo-wash/60 text-h3 font-black ${slotSizeClass} text-indigo-deep`;
 
   return (
     /* flex-1 min-h-0: the pad OWNS the face's free height and gives it to the
@@ -218,12 +249,12 @@ function VocabWritingPad({
      * R4: the OUTER pad no longer blocks the flip — only the canvas and the
      * control row do. Clicking the meaning/reading/slots (around the canvas)
      * flips the card like any other face, exactly as the owner asked. */
-    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1">
+    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5">
       {/* §2B — THE PROMPT: the complete Persian meaning + the OPTIONAL audio
            button (never autoplay — the learner asks for help explicitly, so the
            writing stays challenging). */}
-      <div className="flex flex-wrap items-center justify-center gap-2" data-vocab-front="write-prompt">
-        <p className="text-h2 font-black leading-relaxed text-ink">{meaningFa}</p>
+      <div className="flex w-full max-w-full flex-wrap items-center justify-center gap-1.5" data-vocab-front="write-prompt">
+        <p className="max-w-full truncate text-body font-black leading-snug text-ink">{meaningFa}</p>
         {audioAvailable ? (
           <button
             type="button"
@@ -262,21 +293,35 @@ function VocabWritingPad({
       <span className="text-caption font-bold text-indigo-deep">
         {fa.vocabReview.writingProgress(index + 1, units.length)}
       </span>
-      <div className="flex flex-wrap items-center justify-center gap-1.5" data-vocab-write-slots>
+      <div className="flex flex-wrap items-center justify-center gap-1" data-vocab-write-slots>
         {units.map((u, i) => (
           <span key={`${u.char}-${i}`} className={slotClass(i)} aria-hidden>
             {i < index ? u.char : ''}
           </span>
         ))}
       </div>
-      {charDataMissing ? (
+      {wordCompleted ? (
+        /* C: the word's finished state — every slot filled, no writable canvas.
+         * The card can still be flipped/rated at any time (the mission's
+         * optional-writing law); writing simply never demands more. */
+        <div className="flex flex-col items-center gap-2 py-2" data-vocab-write-complete>
+          <span className="text-caption font-bold text-success">{fa.vocabReview.writingSummary}</span>
+          <div className="flex flex-wrap items-center justify-center gap-1.5" data-vocab-write-slots>
+            {units.map((u, i) => (
+              <span key={`${u.char}-${i}`} className={doneSlotClass(i)} aria-hidden>
+                {u.char}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : charDataMissing ? (
         <div className="w-full rounded-lg border border-ink-faint/30 bg-card p-2 text-center text-caption text-ink-soft">
           {fa.vocabReview.writingDataMissing}
         </div>
       ) : (
         /* the floor: even a cramped face gives the pen square a usable
          * minimum; the face's ONE scroll absorbs the rest (§2الف) */
-        <div className="flex min-h-40 w-full flex-1 items-center justify-center" data-vocab-write-canvas data-no-flip>
+        <div className="flex min-h-[14rem] w-full flex-[3_1_0%] items-center justify-center" data-vocab-write-canvas data-no-flip>
           <WritingCanvas
             character={unit.char}
             mode="free" // §2ج: write FROM MEMORY — no dashed ghost, no outline
