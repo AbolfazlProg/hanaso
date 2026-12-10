@@ -130,7 +130,7 @@ export function AllReviewRunner({
         : fa.vocabReview.kindLegacy;
 
   return (
-    <section className="flex min-h-[calc(100dvh-10.5rem)] flex-col gap-3" data-all-runner>
+    <section className="flex min-h-0 flex-1 flex-col gap-2" data-all-runner>
       {/* ROOT-FIX §5 (Issue #247) — the mixed session shows ONLY the small
           counter «کارت X از Y» plus a tiny deck tag (functional in a mixed
           queue). The remaining/total-due chips are gone — those numbers live

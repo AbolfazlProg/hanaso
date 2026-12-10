@@ -444,11 +444,15 @@ function FrontFurigana({ card }: { card: VocabSrsReviewCard }) {
   );
 }
 
-function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
-  /* ADDENDUM §3 (Issue #265): the ruby is ALL-OR-NOTHING per word — the full
-   * reading rides OPEN whenever ANY required kanji (or the word's reading)
-   * is untaught; only a fully-taught word hides the ruby behind a subtle
-   * dashed underline the learner taps to reveal. Never per-kanji mixing. */
+/* ---------------------------------------------------------- the back's term */
+
+/** THE ANSWER — shown ONCE, with its real ruby furigana attached to the kanji
+ *  (Issue #265 / owner 2026-12-10: the old back rendered the word twice — a
+ *  plain term plus a separate bordered furigana box). One large term carries
+ *  the learner's OWN furigana policy: an untaught reading is open by default;
+ *  a fully-taught word hides the ruby behind a subtle dotted underline and a
+ *  tap reveals it. The tap never flips the card (data-no-flip). */
+function BackTerm({ card, onPlayAudio }: { card: VocabSrsReviewCard; onPlayAudio: () => void }) {
   const [revealTaught, setRevealTaught] = useState(false);
   const segments = card.wordForm.segments;
   const furiganaOpen = !card.wordForm.kanjiReady;
@@ -459,32 +463,44 @@ function KanjiRubyLine({ card }: { card: VocabSrsReviewCard }) {
   );
   const untaught = card.kanjiInfo.filter((k) => !k.taught);
   return (
-    <div className="w-full rounded-lg border border-ink-faint/20 bg-paper px-2 py-1.5 text-center" data-vocab-ruby>
-      {/* BUG-3 (owner 2026-12-10): tapping the ruby toggles the FURIGANA —
-       * it must never flip the whole card; data-no-flip stops the card's
-       * pointer handler at this subtree, the toggle still fires normally. */}
-      <button
-        type="button"
-        onClick={() => setRevealTaught((v) => !v)}
-        className="mx-auto block"
-        aria-pressed={revealTaught}
-        aria-label={fa.vocabReview.furiganaToggleAria}
-        data-vocab-ruby-toggle
-        data-no-flip
-      >
-        <FuriganaText
-          tokens={tokens}
-          className={`text-h3 font-black text-ink ${furiganaOpen ? '' : 'decoration-dotted underline underline-offset-4'}`}
-        />
-      </button>
+    <div className="flex w-full flex-col items-center gap-1" data-vocab-ruby>
+      <div className="flex max-w-full items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => setRevealTaught((v) => !v)}
+          className="block max-w-full"
+          aria-pressed={revealTaught}
+          aria-label={fa.vocabReview.furiganaToggleAria}
+          data-vocab-back="term"
+          data-vocab-ruby-toggle
+          data-no-flip
+        >
+          <FuriganaText
+            tokens={tokens}
+            className={`${jaTermSizeClass(card.displayTerm || card.term)} font-black leading-none break-words text-ink ${
+              furiganaOpen ? '' : 'decoration-dotted underline underline-offset-4'
+            }`}
+          />
+        </button>
+        {card.audio ? (
+          <button
+            type="button"
+            onClick={onPlayAudio}
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
+            aria-label={fa.vocabReview.playWord(card.displayTerm || card.term)}
+          >
+            <Volume2 aria-hidden className="size-5" />
+          </button>
+        ) : null}
+      </div>
       {untaught.length > 0 ? (
-        <p className="mt-0.5 text-micro text-ink-faint" dir="rtl">
+        <p className="text-micro text-ink-faint" dir="rtl">
           {untaught.map((k) => `${k.literal} ${fa.vocabReview.kanjiUntaught}`).join(' · ')}
         </p>
       ) : null}
-      {!furiganaOpen ? (
-        <p className="mt-0.5 text-micro text-ink-faint" dir="rtl">
-          {revealTaught ? '' : fa.vocabReview.furiganaHiddenHint}
+      {!furiganaOpen && !revealTaught ? (
+        <p className="text-micro text-ink-faint" dir="rtl">
+          {fa.vocabReview.furiganaHiddenHint}
         </p>
       ) : null}
     </div>
@@ -967,30 +983,11 @@ export function VocabReviewRunner({
         <span className="text-caption font-bold text-indigo-deep">{facetLabel}</span>
       </div>
 
-      {/* 1 — THE ANSWER: term (length-adaptive, §4) + reading + romaji +
-          Persian pronunciation + replay */}
+      {/* 1 — THE ANSWER: ONE large term with its real ruby furigana (no
+          duplicate plain term + no separate furigana box — owner 2026-12-10),
+          then romaji + the Persian pronunciation aid + the meaning. */}
       <div className="flex w-full flex-col items-center gap-1">
-        <div className="flex max-w-full items-center justify-center gap-3">
-          <JaBlock
-            className={`${jaTermSizeClass(card.displayTerm || card.term)} font-black leading-none break-words`}
-            data-vocab-back="term"
-          >
-            {card.displayTerm || card.term}
-          </JaBlock>
-          {card.audio ? (
-            <button
-              type="button"
-              onClick={() => void play(card.audio)}
-              className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
-              aria-label={fa.vocabReview.playWord(card.displayTerm || card.term)}
-            >
-              <Volume2 aria-hidden className="size-5" />
-            </button>
-          ) : null}
-        </div>
-        <p className="text-lead font-bold text-ink" dir="ltr" lang="ja">
-          {card.readingKana}
-        </p>
+        <BackTerm card={card} onPlayAudio={() => void play(card.audio)} />
         <p className="text-small text-ink-soft" dir="ltr">
           {card.romaji}
         </p>
@@ -1005,11 +1002,7 @@ export function VocabReviewRunner({
         </p>
       </div>
 
-      {/* 2 — the per-learner kanji ruby (§3/§5): untaught readings show
-          their furigana by default; taught ones hide it and reveal on tap */}
-      {card.wordForm.segments.some((s) => s.kind === 'kanji') ? <KanjiRubyLine card={card} /> : null}
-
-      {/* 3 — the contextual answer: the full taught line + its translation */}
+      {/* 2 — the contextual answer: the full taught line + its translation */}
       {card.cloze ? (
         <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
           <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.examplesSection}</p>
@@ -1057,12 +1050,11 @@ export function VocabReviewRunner({
   );
 
   return (
-    /* CARD-GEOMETRY (Issue #264): the section is a FULL-HEIGHT column — the
-     * card stage grows into the viewport's real free space (min-h-0 + flex-1
-     * on the stage wrapper) so the vertical card fills what is left between
-     * the page header and the rating row; the rating row stays pinned under
-     * the card in one line, never pushed off-screen. */
-    <section className="flex min-h-[calc(100dvh-10.5rem)] flex-col gap-3" data-vocab-runner>
+    /* CARD-GEOMETRY (Issue #264): the section is a FULL-HEIGHT flex column —
+       the card stage grows into the real free space between the page header
+       and the rating row (flex-1 + min-h-0), so the vertical card fills what
+       is left; the rating row stays pinned under the card in one line. */
+    <section className="flex min-h-0 flex-1 flex-col gap-2" data-vocab-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
       <SessionHeader

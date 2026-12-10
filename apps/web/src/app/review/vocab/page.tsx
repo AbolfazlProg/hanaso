@@ -138,14 +138,19 @@ export default async function VocabReviewPage() {
         active="review"
         reviewDueCount={stats.totalDue}
       />
-      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-16 pt-4 sm:pt-6">
+      <main
+        className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-16 pt-3 sm:pt-4 md:pb-6"
+        data-review-page
+      >
         {/* ROOT-FIX §5 (Issue #247) — the session page's header is one compact
             row: the review session is about THE CARD, not a title block. */}
-        <header className="mb-2">
-          <h1 className="text-h3 font-black text-indigo">{fa.vocabReview.title}</h1>
+        <header className="mb-1">
+          <h1 className="text-h3 font-black text-indigo" data-review-page-title>
+            {fa.vocabReview.title}
+          </h1>
         </header>
         {!loadFailed ? (
-          <div className="mb-4">
+          <div className="mb-2">
             <VocabPrefsBar writing={writingEnabled} speaking={speakingEnabled} kanjiDisplay={kanjiDisplayEnabled} />
           </div>
         ) : null}
