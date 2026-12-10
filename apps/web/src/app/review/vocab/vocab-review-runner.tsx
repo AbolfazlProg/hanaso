@@ -142,7 +142,11 @@ function VocabWritingPad({
   const [readingShown, setReadingShown] = useState(() => !readingHiddenDefault);
   /* B: slots stay small so the canvas owns the face */
   const slotSizeClass = 'size-7';
-  const unit = index < units.length ? units[index] : units[units.length - 1]!;
+  /* C: while the word is COMPLETED the index sits PAST the end — the
+   * finished pad renders units from the array itself; every code path that
+   * reads a live unit goes through this narrow, typed view instead. */
+  const activeUnit = index < units.length ? units[index] : undefined;
+  const unit: VocabWritingUnit = activeUnit ?? units[0]!;
   /* C: onDone through a ref — the rate() closures read writingResultsRef anyway. */
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
