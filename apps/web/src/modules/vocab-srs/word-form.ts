@@ -16,20 +16,19 @@
  * FSRS reset — the resolve is fresh per request; the station route's client
  * invalidation covers the only stale window, the 5-min learner-ja cache).
  *
- * The rules, verbatim from the mission:
- *  - kanji station completed            → the kanji renders (shape taught);
- *  - station not completed              → the kanji is substituted by ITS OWN
- *    kana span from the word's reading (the kana form the learner CAN read);
- *  - mixed words are judged PER KANJI   → a naturally valid Japanese form
- *    (イラン人 / イランじん), never an illegal hybrid;
- *  - a taught kanji whose reading is not taught yet rides its FURIGANA
- *    (tap-to-show on the surfaces that render ruby);
- *  - NO GUESSING: when the word's reading cannot be decomposed into per-kanji
- *    spans with KNOWN readings (a composite reading the model never taught,
- *    e.g. にほん for 日本; content drift; no reading at all), the resolver
- *    does NOT invent a hybrid — it falls back to the SAFE kana form (or the
- *    plain term when no reading exists) and REPORTS the gap (`unresolved`)
- *    for the content audit.
+ * The rules (ADDENDUM CONTRACT 2026-12-10, Issue #265 — the owner's
+ * word-first education law):
+ *  - the word renders in its STANDARD kanji form ALWAYS — even when some
+ *    required kanji are still untaught (addendum §3);
+ *  - the furigana is ALL-OR-NOTHING per word: the full reading rides the
+ *    ruby when ANY required kanji is untaught OR the word's reading is not
+ *    taught yet; the ruby hides (dashed-underline toggle) ONLY when every
+ *    required kanji AND the word reading are all taught;
+ *  - `kanjiReady` is the ONE flag downstream surfaces key off (both the
+ *    writing target §4 and the furigana default §3);
+ *  - NO GUESSING still: when the word's reading cannot be decomposed into
+ *    per-kanji spans with KNOWN readings, `unresolved` reports the gap for
+ *    the content audit and kanjiReady stays false (the safe defaults).
  *
  * The per-kanji segmentation itself is NOT re-implemented here — it IS the
  * course reading model's own `alignBaseToReading` (the same alignment the
@@ -74,14 +73,20 @@ export interface WordFormSegment {
 }
 
 export interface ResolvedWordForm {
-  /** The full display string (イラン人 / イランじん / ちゅうごくじん). */
+  /** The full display string — the STANDARD kanji form whenever the word has
+   *  one (the kana form only for words that ship none). */
   form: string;
   /** The per-segment breakdown (ruby renderers + the audit consume it). */
   segments: WordFormSegment[];
-  /** At least one kanji was substituted with kana (a partial form). */
+  /** At least one required kanji is still untaught for this learner. */
   partial: boolean;
-  /** The WHOLE word rendered as kana (no kanji shape taught, or safe fallback). */
+  /** The WHOLE word rendered as kana (no kanji in the term, or safe fallback). */
   kanaOnly: boolean;
+  /** ADDENDUM §3/§4 (Issue #265): true ONLY when EVERY required kanji's
+   *  station is completed AND the word's own reading is taught — the single
+   *  gate for hiding the furigana and switching the writing target to the
+   *  kanji form. False whenever ANY prerequisite is missing. */
+  kanjiReady: boolean;
   /** The mapping gaps hit — surfaced for the content audit, never swallowed. */
   unresolved: WordFormGap[];
 }
@@ -115,14 +120,29 @@ export function resolveWordDisplayForm(
   const unresolved: WordFormGap[] = [];
   const hasKanji = [...term].some(isKanjiChar);
   if (!hasKanji) {
-    // a purely kana word has exactly one legal form
-    return { form: term, segments: [{ text: term, kind: 'kana' }], partial: false, kanaOnly: false, unresolved };
+    // a purely kana word has exactly one legal form — no kanji prerequisites
+    // exist, so the addendum's all-taught gate is trivially satisfied.
+    return {
+      form: term,
+      segments: [{ text: term, kind: 'kana' }],
+      partial: false,
+      kanaOnly: false,
+      kanjiReady: true,
+      unresolved,
+    };
   }
   if (!reading) {
-    // no reading shipped: the kanji term is the only renderable form — never
-    // fabricated kana; the gap is reported so content adds the reading
+    // no reading shipped: the standard term is the only renderable form —
+    // never fabricated kana; the gap is reported so content adds the reading
     for (const ch of term) if (isKanjiChar(ch)) unresolved.push({ literal: ch, reason: 'no-reading' });
-    return { form: term, segments: [{ text: term, kind: 'kana' }], partial: false, kanaOnly: false, unresolved };
+    return {
+      form: term,
+      segments: [{ text: term, kind: 'kana' }],
+      partial: false,
+      kanaOnly: false,
+      kanjiReady: false, // the reading is unknown → the §3 gate cannot pass
+      unresolved,
+    };
   }
 
   // kanji the reference cannot even name — reported before any alignment
@@ -137,68 +157,60 @@ export function resolveWordDisplayForm(
   const aligned = alignBaseToReading(term, reading, model);
   if (!aligned) {
     unresolved.push({ literal: term, reason: 'unsegmentable-reading' });
-    // SAFE FALLBACK: the whole word on its kana form — legal, readable, honest
-    return { form: reading, segments: [{ text: reading, kind: 'kana' }], partial: false, kanaOnly: true, unresolved };
+    // SAFE FALLBACK: the whole word on its kana form — legal, readable,
+    // honest (the audit fixes the registry; the display never guesses).
+    // The reading maps to nothing per-kanji → kanjiReady stays false.
+    return {
+      form: reading,
+      segments: [{ text: reading, kind: 'kana' }],
+      partial: false,
+      kanaOnly: true,
+      kanjiReady: false,
+      unresolved,
+    };
   }
 
-  /* ---- assemble the form: PER-KANJI judgment inside NATURAL units ----
-   * The mission's «قانونی بودن» rule: a kanji substituted by kana inside a
-   * SOLID kanji compound (中国人 → ちゅう国人) is NOT natural Japanese —
-   * illegal combinations are forbidden. So the judgment is per kanji, but
-   * the unit is the RUN of consecutive kanji characters:
-   *  - the whole run taught            → the run renders in kanji;
-   *  - the whole run untaught          → the run renders as its kana reading;
-   *  - a MIXED run                     → the run falls back to kana AS A
-   *    WHOLE (the word's own kana form — natural, legal, readable);
-   *  - kanji separated by literal kana (イラン人) are their own runs and
-   *    resolve independently — イランじん ⇄ イラン人 are both real Japanese. */
+  /* ---- assemble the form (ADDENDUM §3, Issue #265) ----
+   * The word renders in its STANDARD kanji form ALWAYS: every aligned kanji
+   * segment renders the kanji glyph (no kana substitution — the addendum
+   * replaced the old substitution law). The safety net stays for the
+   * per-segment data: furigana rides the segment when that kanji (or the
+   * word's reading) is not taught yet, and the WORD-level gate kanjiReady
+   * is true only when EVERY required kanji is taught AND the word's reading
+   * is among the taught readings. The old mixed-run/whole-run kana
+   * fallbacks no longer touch the display form — the addendum wants the
+   * standard form with an ALL-or-NOTHING ruby, never a kana hybrid. */
   const segments: WordFormSegment[] = [];
   let form = '';
-  let partial = false;
-  let kanaOnly = true;
-  for (let i = 0; i < aligned.length;) {
-    const seg = aligned[i]!;
+  let partial = false; // any untaught prerequisite → furigana stays open
+  let allReadingsTaught = true;
+  for (const seg of aligned) {
     if (!seg.isKanji) {
       segments.push({ text: seg.ch, kind: 'kana' });
       form += seg.ch;
-      i += 1;
       continue;
     }
-    // the contiguous kanji run starting here
-    let j = i;
-    while (j < aligned.length && aligned[j]!.isKanji) j += 1;
-    const run = aligned.slice(i, j);
-    const taughtStates = run.map((s) => learnerKanji?.get(s.ch)?.taught === true);
-    const allTaught = taughtStates.every(Boolean);
-    const noneTaught = taughtStates.every((t) => !t);
-    if (!noneTaught && !allTaught) {
-      // MIXED run — no illegal hybrid: the run's own kana reading as a whole
-      for (const s of run) {
-        segments.push({ text: s.reading, kind: 'kana' });
-        form += s.reading;
-      }
-      partial = true;
-    } else {
-      for (const s of run) {
-        const taught = learnerKanji?.get(s.ch)?.taught === true;
-        if (taught) {
-          kanaOnly = false;
-          const readingTaught = (learnerKanji?.get(s.ch)?.readings ?? []).some((r) => !!r && r === s.reading);
-          segments.push({
-            text: s.ch,
-            kind: 'kanji',
-            reading: s.reading,
-            ...(readingTaught ? {} : { furigana: s.reading }),
-          });
-          form += s.ch;
-        } else {
-          partial = true;
-          segments.push({ text: s.reading, kind: 'kana' });
-          form += s.reading;
-        }
-      }
-    }
-    i = j;
+    const learner = learnerKanji?.get(seg.ch);
+    const taught = learner?.taught === true;
+    const readingTaught = taught && (learner?.readings ?? []).some((r) => !!r && r === seg.reading);
+    if (!taught || !readingTaught) partial = true;
+    if (!readingTaught) allReadingsTaught = false;
+    // the STANDARD form: the kanji glyph, with its registry reading as the
+    // hidden-by-default ruby and the OPEN furigana while untaught
+    segments.push({
+      text: seg.ch,
+      kind: 'kanji',
+      reading: seg.reading,
+      ...(readingTaught ? {} : { furigana: seg.reading }),
+    });
+    form += seg.ch;
   }
-  return { form, segments, partial, kanaOnly: kanaOnly && partial, unresolved };
+  return {
+    form,
+    segments,
+    partial,
+    kanaOnly: false, // a kanji word never renders kana-only under §3
+    kanjiReady: !partial && allReadingsTaught,
+    unresolved,
+  };
 }
