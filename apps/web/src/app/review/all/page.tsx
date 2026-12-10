@@ -140,9 +140,9 @@ export default async function ReviewAllPage() {
         active="review"
         reviewDueCount={stats?.totalDue ?? null}
       />
-      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-16 pt-4 sm:pt-6">
+      <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-16 pt-3 sm:pt-4 md:pb-6">
         {/* ROOT-FIX §5 — compact one-row header; the session is about the cards. */}
-        <header className="mb-2">
+        <header className="mb-1">
           <h1 className="text-h3 font-black text-indigo">{fa.vocabReview.allTitle}</h1>
         </header>
         <AllReviewRunner

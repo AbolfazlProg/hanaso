@@ -244,6 +244,35 @@
   display: none; /* Chromium/Safari */
 }
 
+/* CARD-LAYOUT §2 (owner 2026-12-10): on a very short viewport (phone
+   landscape) the decorative page title and the tall prefs pills would eat the
+   card's height. Keep the site nav and every control visible, but compact the
+   chrome: no page title, smaller prefs pills and rating cells, tighter page
+   padding. The card keeps the vertical ratio and the rating row stays on
+   screen. */
+@media (max-height: 560px) {
+  [data-review-page-title] {
+    display: none;
+  }
+  [data-review-page] {
+    padding-top: 0.5rem;
+  }
+  [data-vocab-prefs-bar] {
+    gap: 0.25rem;
+  }
+  [data-vocab-prefs-bar] button {
+    height: 2rem;
+    padding-inline: 0.5rem;
+    font-size: 0.65rem;
+  }
+  [data-anki-buttons] button {
+    min-height: 2.25rem;
+  }
+  [data-session-header] p {
+    font-size: 0.65rem;
+  }
+}
+
 /* CARD-GEOMETRY: the breakpoint ladder — the vertical ratio HOLDS on every
    breakpoint (w = h × 0.72); the height still uses the real remaining space
    so short windows shrink the card instead of overflowing it. */
