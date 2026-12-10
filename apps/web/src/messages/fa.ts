@@ -102,7 +102,7 @@ export const fa = {
     /* مرور — موتور FSRS زنده است (owner-pass 2026-11-19)؛ پیام‌ها واقعی‌اند.
      * Part-2 ج: پیام‌های «فعال می‌شود» حذف شدند — صف مرور واقعاً در /review کار می‌کند. */
     reviewQueuePending: 'کارت‌های مرورِ آنچه یاد گرفته‌ای ثبت شده‌اند — صفحهٔ «مرور» هر روز سرِ قرارِ یادآوری توست.',
-    reviewDue: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} نوبت مرور برای امروز`,
+    reviewDue: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت مرور برای امروز`,
     reviewStartCta: 'شروع مرور امروز',
     reviewEmpty: 'امروز مروری نداری — درس بدهی یا بخوانی؟',
     /* خط مسیر */
@@ -160,7 +160,7 @@ export const fa = {
     vocabLead: 'واژه‌هایی که واقعاً درس داده‌ای — تشخیص، شنیداری، یادآوری، جمله، نوشتن.',
     legacyTitle: 'کارت‌های درس (قدیمی)',
     legacyLead: 'کارت‌های متنی/صوتی عمومی از فصل‌های قبلی که هنوز سرِ قرارند.',
-    dueCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} نوبت مرور سرِ قرار`,
+    dueCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت سرِ قرار`,
     emptyNote: 'امروز چیزی برای مرور نداری — یک درس تازه بخوان تا کارت‌های مرور ساخته شوند.',
     /* ROOT-FIX (owner mission 2026-12-08) — the REAL hub: Review All first,
      * five honest categories, the library door, the FSRS explainer. */

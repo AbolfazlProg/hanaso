@@ -53,6 +53,10 @@ export default async function KanaReviewPage() {
   // reveal flag, so a refresh resumes the SAME card on the SAME face.
   let sessionRevealed = false;
   let profile: FsrsProfile | null = null;
+  /* R4 (2026-12-10): the session counter counts PRIMARY items (one per kana),
+   * never the four dimension turns. */
+  let primaryOrder: number[] = [];
+  let primaryTotal = 0;
   try {
     const store = getKanaSrsStore();
     // V9: the learner's personalization row — the previews and the page's
@@ -100,6 +104,13 @@ export default async function KanaReviewPage() {
       };
     });
     sessionRevealed = session.revealed;
+    // one ordinal per DISTINCT kana, in the session's own order
+    const ordinalByKana = new Map<string, number>();
+    for (const entry of session.queue) {
+      if (!ordinalByKana.has(entry.kanaId)) ordinalByKana.set(entry.kanaId, ordinalByKana.size + 1);
+    }
+    primaryTotal = ordinalByKana.size;
+    primaryOrder = liveEntries.map((entry) => ordinalByKana.get(entry.kanaId) ?? 0);
   } catch (err) {
     console.error('[hanaso/kana-review] page load failed', err);
     loadFailed = true;
@@ -130,7 +141,13 @@ export default async function KanaReviewPage() {
           <h1 className="text-h3 font-black text-indigo">{fa.kanaReview.title}</h1>
           <p className="hidden text-small text-ink-soft sm:block">{fa.kanaReview.leadShort}</p>
         </header>
-        <KanaReviewRunner cards={cards} loadFailed={loadFailed} initialRevealed={sessionRevealed} />
+        <KanaReviewRunner
+          cards={cards}
+          loadFailed={loadFailed}
+          initialRevealed={sessionRevealed}
+          primaryOrder={primaryOrder}
+          primaryTotal={primaryTotal}
+        />
       </main>
     </>
   );

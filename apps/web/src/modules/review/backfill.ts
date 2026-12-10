@@ -25,6 +25,7 @@ import { CHAPTERS } from '@/modules/curriculum';
 import type { Station } from '@/modules/curriculum/types';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import { getKanaSrsStore, getStationProgressStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 
 /** content station slug → what its cards teach (computed once per process). */
 interface StationInventory {
@@ -90,6 +91,11 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
       if (rows.find((r) => r.stationSlug === slug)) skippedUnknownStations.push(slug);
       continue;
     }
+    /* R4 SCOPE LAW (owner mission 2026-12-10 §۲): the word-review scope starts
+     * at first-meeting-01. A completed kana-chapter station teaches characters,
+     * not words — its (currently empty) vocab-card inventory must never enroll
+     * into the word engine. */
+    if (!isVocabReviewChapter(inv.chapterId)) continue;
     if (inv.vocabWordIds.length === 0 && inv.kanaIds.length === 0) continue;
     completedWithCards += 1;
     for (const w of inv.vocabWordIds) vocabWordIds.add(w);

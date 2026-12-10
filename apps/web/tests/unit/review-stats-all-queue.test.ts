@@ -83,8 +83,10 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     const { dueCount } = await vocab.listDueQueueWithCount(USER, NOW, 50);
     expect(dueCount).toBeGreaterThanOrEqual(2 * 4); // at least the reading four per word
     expect(stats.vocab.dueTurns).toBe(dueCount);
+    expect(stats.vocab.dueCards).toBe(2); // ONE primary card per word (R4)
     expect(stats.vocab.cardsTotal).toBe(2);
-    expect(stats.totalDue).toBeGreaterThanOrEqual(dueCount);
+    expect(stats.totalDue).toBe(2); // the display number is PRIMARY, not turns
+    expect(stats.totalDueTurns).toBe(dueCount);
   });
 
   it('sums kana + vocab + legacy honestly; inactive categories are enabled:false', async () => {
@@ -96,7 +98,8 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     expect(stats.kana.dueTurns).toBe(2);
     expect(stats.vocab.dueTurns).toBe(vocabDue);
     expect(stats.legacy.dueTurns).toBe(0);
-    expect(stats.totalDue).toBe(2 + vocabDue);
+    expect(stats.totalDue).toBe(2 + 1); // 2 kana + 1 word = 3 primary cards
+    expect(stats.totalDueTurns).toBe(2 + vocabDue);
     expect(stats.kanji.enabled).toBe(false);
     expect(stats.kanji.dueTurns).toBeNull();
     expect(stats.grammar.enabled).toBe(false);

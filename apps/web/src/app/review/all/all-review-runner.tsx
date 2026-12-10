@@ -49,11 +49,18 @@ export function AllReviewRunner({
   entries,
   loadFailed,
   initialIndex = 0,
+  primaryOrder,
+  primaryTotal,
 }: {
   entries: AllRunnerEntry[];
   loadFailed: boolean;
   /** The server-pinned session position (refresh resumes the same card). */
   initialIndex?: number;
+  /** R4 (2026-12-10): the PRIMARY item ordinal of each entry (one per kana /
+   *  word / legacy card) and the distinct-item total. The counter shows
+   *  «کارت N از M» over PRIMARY items, never over method slots. */
+  primaryOrder?: number[];
+  primaryTotal?: number;
 }) {
   const [index, setIndex] = useState(initialIndex);
   const [advanceErr, setAdvanceErr] = useState(false);
@@ -130,7 +137,7 @@ export function AllReviewRunner({
           on the hub and the nav badge (§7: one source, no drift). */}
       <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
         <p className="text-caption font-bold text-ink-faint">
-          {fa.vocabReview.counter(index, entries.length)}
+          {fa.vocabReview.counter((primaryOrder?.[index] ?? index + 1) - 1, primaryTotal ?? entries.length)}
           <span className="ms-2 rounded-full bg-indigo-wash px-2 py-0.5 text-micro font-bold text-indigo-deep">
             {kindLabel}
           </span>

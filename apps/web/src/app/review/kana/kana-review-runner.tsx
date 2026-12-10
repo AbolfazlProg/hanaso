@@ -120,6 +120,8 @@ export function KanaReviewRunner({
   cards,
   loadFailed,
   initialRevealed = false,
+  primaryOrder,
+  primaryTotal,
   preview = false,
   embedded = false,
   onAdvance,
@@ -128,6 +130,11 @@ export function KanaReviewRunner({
   loadFailed: boolean;
   /** V6 §7 — the server-pinned reveal flag: refresh lands on the same face. */
   initialRevealed?: boolean;
+  /** R4 (2026-12-10): the PRIMARY card ordinal of each deck entry (one per
+   *  kana) and the distinct-kana total. The counter shows «کارت N از M» over
+   *  PRIMARY items, never over dimension turns. */
+  primaryOrder?: number[];
+  primaryTotal?: number;
   /** V10 §A — PREVIEW MODE: the exact review experience (real card, real
    *  flip, real sounds) with every write inert: no rating POST, no skip/back
    *  POST, no reveal heartbeat. The session, FSRS state and history never
@@ -413,7 +420,7 @@ export function KanaReviewRunner({
    * never claims to be one (no session, no count against today's queue). */
   const counter = preview
     ? `پیش‌نمایش ${faNum(index + 1)} از ${faNum(deck.length)}`
-    : `کارت ${faNum(index + 1)} از ${faNum(deck.length)}`;
+    : `کارت ${faNum(primaryOrder?.[index] ?? index + 1)} از ${faNum(primaryTotal ?? deck.length)}`;
 
   return (
     <section className="flex flex-col gap-3" data-kana-runner>

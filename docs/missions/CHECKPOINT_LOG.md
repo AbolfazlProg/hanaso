@@ -165,3 +165,12 @@
 - تست حساب آزمایشی (agent_deploy_chk / userId 01a25742-7b87-743c-abd3-735aa2b110e8): register OK؛ speaking toggle OFF→ON رفت‌وبرگشت OK (مسیر جدید migration 0013)؛ kana/vocab queue و libraryها envelope سالم؛ صفحات مرور و کتابخانه 200.
 - Rollback: آماده (image c596d281 محفوظ + الگوی مستند) — استفاده نشد؛ داده‌ی کاربران واقعی دست‌نخورد.
 - مورد باز برای مالک: چک‌لیست تجربه‌ی مرورگر (OWNER_CHECKLIST) + تعمیر/جایگزینی workflow production-deploy.yml (SSH exit 255).
+
+## CP-R4-1 — 2026-12-10 — شمارش کارت اصلی + دامنه + flip نوشتار (برنچ fix/review-primary-count-r4)
+
+- شواهد: Production `fdf62d89` با حساب ۸-واژه‌ای «۴۸ از ۴۸» = ۸×۶ روش؛ قانون مالک: هر واژه یک Review Item اصلی.
+- شمارش: `dueCards` + `totalDue` اصلی + `totalDueTurns` داخلی؛ Home/Hub/دسته/nav یک‌منبع؛ Session واژگان/کانا و Review All با `primaryOrder/primaryTotal` روی آیتم اصلی (صف همچنان روش‌ها را سرو می‌کند — §۷ دست‌نخورده).
+- دامنه: `vocab-srs/eligibility.ts` (شروع از `first-meeting-01`، گیت ایستگاه Completed) در station route/backfill/migration + Pg `listCards`/queue؛ در-memory برای unit test permissive، قانون با تست pure + integration Pg.
+- نوشتار: `flipVeto` حذف؛ `data-no-flip` فقط Canvas/کنترل‌ها؛ کلیک اطراف Canvas = flip؛ دکمه‌های clear/retry/skip زیر Canvas حذف؛ hint ماند.
+- تست: ۱۵۵۱/۱۵۵۱ unit سبز (۱۴۲ فایل؛ ۹ تست جدید) · tsc=0 · eslint=0 · build سبز · integration Pg جدید (CI).
+- بعدی: commit/push، PR، CI، GHCR، backup، deploy مرحله‌ای، بازتست زنده QA.

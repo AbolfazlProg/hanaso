@@ -157,10 +157,10 @@ export default async function HomePage() {
               <p className="text-body font-bold text-ink">{fa.home.reviewDue(stats.totalDue ?? 0)}</p>
               <p className="text-caption text-ink-soft">
                 {[
-                  stats.kana.dueTurns ? `${new Intl.NumberFormat('fa-IR').format(stats.kana.dueTurns)} کانا` : null,
-                  stats.vocab.dueTurns ? `${new Intl.NumberFormat('fa-IR').format(stats.vocab.dueTurns)} واژگان` : null,
-                  stats.legacy.dueTurns
-                    ? `${new Intl.NumberFormat('fa-IR').format(stats.legacy.dueTurns)} کارت درس`
+                  stats.kana.dueCards ? `${new Intl.NumberFormat('fa-IR').format(stats.kana.dueCards)} کانا` : null,
+                  stats.vocab.dueCards ? `${new Intl.NumberFormat('fa-IR').format(stats.vocab.dueCards)} واژگان` : null,
+                  stats.legacy.dueCards
+                    ? `${new Intl.NumberFormat('fa-IR').format(stats.legacy.dueCards)} کارت درس`
                     : null,
                 ]
                   .filter(Boolean)

@@ -3,6 +3,7 @@ import { resolveStudyAccess } from '@/lib/auth/study-gate';
 import { StudyDoor } from '@/components/auth/study-door';
 import { getFsrsProfileStore, getFsrsReviewStore, getReviewAllSessionStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
+import { resolveReviewStats } from '@/modules/review/stats';
 import { resolveKanaSrsCard } from '@/modules/kana-srs/resolve';
 import { resolveVocabSrsCardWithContext } from '@/modules/vocab-srs/resolve';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
@@ -44,10 +45,16 @@ export default async function ReviewAllPage() {
   let entries: AllRunnerEntry[] = [];
   let initialIndex = 0;
   let loadFailed = false;
+  /* R4 (2026-12-10): the mixed-session counter counts PRIMARY items — one
+   * per kana / word / legacy card — never the method slots. */
+  let primaryOrder: number[] = [];
+  let primaryTotal = 0;
+  let stats: Awaited<ReturnType<typeof resolveReviewStats>> | null = null;
   try {
     const now = new Date();
     /* the controlled backfill (§۲) — best-effort, idempotent */
     await backfillReviewEnrollments(learnerId, now).catch(() => undefined);
+    stats = await resolveReviewStats(learnerId, now).catch(() => null);
 
     const store = getReviewAllSessionStore();
     const session = await store.ensureSession(learnerId, now);
@@ -72,6 +79,14 @@ export default async function ReviewAllPage() {
     const legacyScheduleById = new Map(legacyDue.map((l) => [l.itemId, l]));
 
     const slice = session.queue.slice(session.position, session.position + 50);
+    // one ordinal per DISTINCT primary item (kind + id), in session order
+    const ordinalByKey = new Map<string, number>();
+    for (const ref of session.queue) {
+      const key = `${ref.kind}\u0000${ref.id}`;
+      if (!ordinalByKey.has(key)) ordinalByKey.set(key, ordinalByKey.size + 1);
+    }
+    primaryTotal = ordinalByKey.size;
+    primaryOrder = slice.map((ref) => ordinalByKey.get(`${ref.kind}\u0000${ref.id}`) ?? 0);
     entries = slice.map((ref): AllRunnerEntry => {
       const refKey = `${ref.kind}\u0000${ref.id}\u0000${ref.slot ?? ''}`;
       if (ref.kind === 'kana') {
@@ -119,13 +134,24 @@ export default async function ReviewAllPage() {
 
   return (
     <>
-      <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={null} />
+      <SiteNav
+        accountHref={accountDoor.href}
+        accountLabel={accountDoor.label}
+        active="review"
+        reviewDueCount={stats?.totalDue ?? null}
+      />
       <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-16 pt-4 sm:pt-6">
         {/* ROOT-FIX §5 — compact one-row header; the session is about the cards. */}
         <header className="mb-2">
           <h1 className="text-h3 font-black text-indigo">{fa.vocabReview.allTitle}</h1>
         </header>
-        <AllReviewRunner entries={entries} loadFailed={loadFailed} initialIndex={initialIndex} />
+        <AllReviewRunner
+          entries={entries}
+          loadFailed={loadFailed}
+          initialIndex={initialIndex}
+          primaryOrder={primaryOrder}
+          primaryTotal={primaryTotal}
+        />
       </main>
     </>
   );
