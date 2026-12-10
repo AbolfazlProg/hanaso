@@ -242,7 +242,7 @@ function VocabWritingPad({
           ? 'border-indigo bg-paper text-ink-faint animate-pulse'
           : 'border-dashed border-ink-faint/40 bg-card text-ink-faint'
     }`;
-  const doneSlotClass = (i: number) =>
+  const doneSlotClass = () =>
     `grid place-items-center rounded-lg border-2 border-success/60 bg-indigo-wash/60 text-h3 font-black ${slotSizeClass} text-indigo-deep`;
 
   return (
@@ -313,7 +313,7 @@ function VocabWritingPad({
           <span className="text-caption font-bold text-success">{fa.vocabReview.writingSummary}</span>
           <div className="flex flex-wrap items-center justify-center gap-1.5" data-vocab-write-slots>
             {units.map((u, i) => (
-              <span key={`${u.char}-${i}`} className={doneSlotClass(i)} aria-hidden>
+              <span key={`${u.char}-${i}`} className={doneSlotClass()} aria-hidden>
                 {u.char}
               </span>
             ))}
