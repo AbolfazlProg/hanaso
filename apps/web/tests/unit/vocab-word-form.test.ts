@@ -31,11 +31,6 @@ const taught = (literals: string[]) => ({
   get: (literal: string) => (literals.includes(literal) ? { taught: true, readings: [] as string[] } : undefined),
 });
 
-/** taught SHAPE + taught READING — the §3 gate needs both. */
-const taughtWithReading = (literal: string, reading: string) => ({
-  get: (l: string) => (l === literal ? { taught: true, readings: [reading] } : undefined),
-});
-
 function resetStores() {
   (getStationProgressStore() as unknown as { reset?: () => void }).reset?.();
 }

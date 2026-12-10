@@ -26,13 +26,6 @@ function taught(literals: string[], readings: string[] = []) {
   };
 }
 
-/** shape + the WORD's reading taught for the given literal (the §3/§4 gate). */
-function taughtReading(literal: string, reading: string) {
-  return {
-    get: (l: string) => (l === literal ? { taught: true, readings: [reading] } : undefined),
-  };
-}
-
 const resolveWriting = (wordId: string, learner?: unknown) =>
   resolveVocabSrsCardWithContext(
     { wordId, facet: 'writing', dueAt: NOW.toISOString(), isFocus: false },
