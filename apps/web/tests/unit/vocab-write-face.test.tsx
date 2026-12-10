@@ -19,7 +19,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 
 import { VocabReviewRunner, jaTermSizeClass, fullTranslationFa } from '@/app/review/vocab/vocab-review-runner';
 import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
@@ -46,6 +46,26 @@ vi.mock('@/modules/writing', async (importOriginal) => {
     loadWritingCharData: vi.fn(async () => ({ strokes: ['M0 0'], medians: [[[0, 0]]] })),
   };
 });
+
+/* CARD-LAYOUT tests: the canvas is a CONTROL — a tiny button that fires the
+ * pad's REAL onAttemptComplete prop on click. The pad's own state machine
+ * (scheduleAdvance 700ms beat, committedRef lock, the counter, the final
+ * result) all runs for real — only the pen surface is stubbed. */
+/* React.createElement (not JSX): the factory cannot trip any parser edge,
+ * and a module-scope function ref is hoist-safe inside vi.mock's lazy
+ * factory. */
+function WritingCanvasControl(props: Record<string, unknown>) {
+  const handler = props.onAttemptComplete as (s: unknown) => void;
+  return React.createElement('button', {
+    type: 'button',
+    'data-vocab-write-canvas': true,
+    'data-testid': 'write-canvas',
+    onClick: () => handler({ completed: [1], firstTry: 1, totalMisses: 0 }),
+  });
+}
+vi.mock('@/components/writing/writing-canvas', async () => ({
+  WritingCanvas: WritingCanvasControl,
+}));
 
 const NOW = new Date('2026-12-09T10:00:00.000Z');
 
@@ -195,5 +215,96 @@ describe('the prefs bar (§7 toggles)', () => {
         'data-vocab-pref-on',
       ),
     ).toBe('false');
+  });
+});
+
+/* ============================================================ *
+ * CARD-LAYOUT + WRITING-STATE (owner 2026-12-10) — §2/§3/§4
+ * The three hard laws:
+ *  §2 the slot row is an LTR island — だ い が く reads LEFT-to-RIGHT;
+ *  §3 the counter NEVER exceeds the total; after the last unit commits the
+ *     state is wordCompleted and the counter reads the DONE wording, never
+ *     total+1; each index commits exactly ONCE (the re-entry lock);
+ *  §4 the completed word renders ONE final result — the duplicate chips
+ *     block is gone; the slot row stays the single per-character surface.
+ * ============================================================ */
+describe('writing state machine + LTR order + single result (§2/§3/§4, 2026-12-10)', () => {
+  it('§2 — the slot row is an LTR island; after writing, the glyphs land in SOURCE order だ い が く', () => {
+    vi.useFakeTimers();
+    try {
+      const card = resolve('voc-daigaku', 'writing');
+      const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
+      const row = container.querySelector('[data-vocab-write-slots]') as HTMLElement;
+      expect(row).toBeTruthy();
+      expect(row.getAttribute('dir')).toBe('ltr'); // the island — RTL flex never reverses the glyphs
+      expect(row.getAttribute('style') ?? '').toContain('isolate');
+      // 4 empty slots before writing — a pending box NEVER previews the glyph
+      expect([...row.children]).toHaveLength(4);
+      expect([...row.children].every((c) => !(c as HTMLElement).textContent)).toBe(true);
+      // write all four through the REAL machine — click the control, then
+      // act-advance the 700ms confirm beat; the pad commits and re-renders
+      for (let i = 0; i < 4; i++) {
+        // the CONTROL is the button the mock renders inside the wrapper —
+        // the wrapper div itself must stay inert to a click
+        const btn = container.querySelector('[data-vocab-write-canvas] button') as HTMLButtonElement;
+        expect(btn).toBeTruthy();
+        fireEvent.click(btn);
+        act(() => {
+          vi.advanceTimersByTime(720);
+        });
+      }
+      // re-query AFTER the loop — a re-mounted face leaves the captured row
+      // node stale; the LIVE row holds the written glyphs
+      const liveRow = container.querySelector('[data-vocab-write-slots]') as HTMLElement;
+      expect(liveRow.getAttribute('dir')).toBe('ltr');
+      const texts = [...liveRow.children].map((c) => (c as HTMLElement).textContent ?? '');
+      expect(texts).toEqual(['だ', 'い', 'が', 'く']); // SOURCE order, LTR — the §2 law
+      cleanup();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('§3+§4 — counter caps at total; the last commit lands ONCE; ONE final result; no duplicate chips', () => {
+    /* 大学 with NO taught learner view → kana target だいがく (4 kana units).
+     * Drive the pad's REAL stepper: the WritingCanvas mock fires
+     * onAttemptComplete; the pad schedules the 700ms beat; fake timers make
+     * the beat deterministic; we assert the machine's laws after each unit. */
+    vi.useFakeTimers();
+    try {
+      const card = resolve('voc-daigaku', 'writing');
+      const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
+      const progress = () => container.querySelector('[data-vocab-write-progress]') as HTMLElement;
+      expect(progress().textContent).toContain('حرف ۱ از');
+      for (let i = 0; i < 4; i++) {
+        const canvas = container.querySelector('[data-vocab-write-canvas]');
+        expect(canvas).toBeTruthy(); // a LIVE writable canvas on every valid index — no invalid-index render
+        const counter = progress().textContent ?? '';
+        expect(counter).not.toMatch(/۵ از ۴/); // never total+1 — the §3 cap law
+        // the double-commit guard: a duplicate beat inside the SAME step must
+        // be a no-op (committedRef) — fire the control twice, then ONE advance
+        const btn = container.querySelector('[data-vocab-write-canvas] button') as HTMLButtonElement;
+        expect(btn).toBeTruthy();
+        fireEvent.click(btn);
+        fireEvent.click(btn);
+        act(() => {
+          vi.advanceTimersByTime(720);
+        });
+      }
+      // the word is completed: the DONE wording, NEVER ۵ از ۴
+      const p2 = container.querySelector('[data-vocab-write-progress]') as HTMLElement;
+      expect(p2.textContent).toContain('واژه تکمیل شد');
+      expect(p2.textContent).not.toMatch(/از ۴/);
+      // §4 — ONE final result, the word in source order, LTR; no chips block
+      const final = container.querySelector('[data-vocab-write-final]') as HTMLElement;
+      expect(final).toBeTruthy();
+      expect(final.textContent).toBe('だいがく');
+      expect(final.getAttribute('dir')).toBe('ltr');
+      expect(container.querySelectorAll('[data-vocab-write-slots]')).toHaveLength(1); // ONE slot row
+      expect(container.querySelector('[data-vocab-write-complete]')).toBeTruthy();
+      cleanup();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

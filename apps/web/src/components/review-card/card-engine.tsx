@@ -18,6 +18,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
+import { useViewportCardHeight } from '@/components/review-card/use-viewport-card-height';
+
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
 
 export const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
@@ -302,6 +304,15 @@ export function ReviewCardShell({
   back: ReactNode;
 }) {
   const { swap, dragPx, revealed } = engine;
+  /* CARD-LAYOUT §1 (owner 2026-12-10): the card's height is measured from
+   * the REAL visible viewport (visualViewport — mobile chrome bars included)
+   * minus the page chrome actually above/below the stage. The stage ref feeds
+   * the measurement; the result overrides --review-card-h on the stage, so
+   * EVERY surface through this shell (review, Review All, preview) gets the
+   * same viewport-truth height. The width still derives from the height —
+   * the card stays vertical and narrow. */
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const measuredCardH = useViewportCardHeight(stageRef);
   /* The exit transform: pure horizontal slide, NO rotation (§2). V8: the
    * 'out' path leaves RIGHT (+115%) for the next question; the rewind path
    * leaves LEFT (−115%) and the previous card re-enters from the RIGHT. */
@@ -319,6 +330,7 @@ export function ReviewCardShell({
 
   return (
     <div
+      ref={stageRef}
       className="flex w-full justify-center [perspective:1600px]"
       data-review-stage
       {...(surface === 'kana'
@@ -327,7 +339,11 @@ export function ReviewCardShell({
           ? { 'data-vocab-stage': true }
           : { 'data-legacy-stage': true })}
       data-surface={surface}
-      style={{ opacity: swapOpacity, transition: `opacity ${SWAP_MS}ms ease-out` }}
+      style={{
+        opacity: swapOpacity,
+        transition: `opacity ${SWAP_MS}ms ease-out`,
+        ...(measuredCardH != null ? { '--review-card-h': `${measuredCardH}px` } : {}),
+      }}
     >
       <article
         ref={engine.cardBodyRef as React.RefObject<HTMLElement>}
@@ -347,6 +363,10 @@ export function ReviewCardShell({
         style={{
           width: 'min(var(--review-card-w), 100%)',
           height: 'var(--review-card-h)',
+          /* CARD-LAYOUT §1: with the measured height on the stage, the width
+           * ladder can disagree (a 26rem cap on a tall phone). Derive the
+           * width from the SAME live height when the measure is present: */
+          ...(measuredCardH != null ? { maxWidth: `${Math.round(measuredCardH * 0.72)}px` } : {}),
           gridTemplateAreas: '"card"',
           gridTemplateRows: '100%', // the face row IS the box — both faces fill it exactly, content never stretches it
           transformStyle: 'preserve-3d',
