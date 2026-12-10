@@ -111,7 +111,12 @@ describe('§7-2 — migrateLegacyWordCards (the one-time carry + retirement)', (
     expect(realVocabDue).toBeGreaterThanOrEqual(8 * 4); // at least the reading four per word
     expect(before.vocab.dueTurns).toBe(realVocabDue);
     expect(before.legacy.dueTurns).toBe(16); // the double-count
-    expect(before.totalDue).toBe(realVocabDue + 16); // ← the double-count, reproduced
+    /* R4 (2026-12-10): `totalDue` counts PRIMARY review items — 8 words + 16
+     * legacy cards = the owner's exact «۲۴». The method slots are a separate
+     * internal number (`totalDueTurns`): the 16 phantom legacy rows still sit
+     * on top of the 8 words, which is exactly the double-count being fixed. */
+    expect(before.totalDue).toBe(WORD_IDS.length + 16); // ← 8 + 16 = 24
+    expect(before.totalDueTurns).toBe(realVocabDue + 16);
 
     // the fix runs (backfillReviewEnrollments does exactly this call)
     const outcome = await vocab.migrateLegacyWordCards(USER, NOW);
@@ -121,9 +126,11 @@ describe('§7-2 — migrateLegacyWordCards (the one-time carry + retirement)', (
 
     const after = await resolveReviewStats(USER, NOW);
     expect(after.legacy.dueTurns).toBe(0);
-    expect(after.totalDue).toBe(realVocabDue); // ← ONE number: the real due turns
+    expect(after.totalDue).toBe(WORD_IDS.length); // ← ONE number: 8 primary words
+    expect(after.totalDueTurns).toBe(realVocabDue); // the method slots remain the queue's unit
 
-    // the Review All queue agrees with the stats
+    // the Review All queue serves the method slots (its own contract); the
+    // stats counter stays PRIMARY — the two numbers are different units.
     const queue = await buildReviewAllQueue(USER, NOW);
     expect(queue.length).toBe(realVocabDue);
     expect(queue.every((e) => e.kind === 'vocab')).toBe(true);

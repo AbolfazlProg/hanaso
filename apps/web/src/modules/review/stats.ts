@@ -88,9 +88,14 @@ function tehranOffsetMinutes(now: Date): number {
 export interface ReviewCategoryStats {
   /** The category's review engine is live (false = honest «به‌زودی»). */
   enabled: boolean;
-  /** Queue-servable scheduling slots due ≤ now (facet/dimension/card turns). */
+  /** Queue-servable scheduling slots due ≤ now (facet/dimension/card turns).
+   *  INTERNAL unit — a turn is one method's slot, not a review card. */
   dueTurns: number | null;
-  /** Of those, due BEFORE today's 04:00 Tehran boundary (عقب‌افتاده). */
+  /** PRIMARY review items due ≤ now — ONE per word / kana / legacy card.
+   *  THE number every surface shows (the owner's «هر واژه یک Review Item
+   *  اصلی است» law, R4 2026-12-10). A word with six due facets is ONE card. */
+  dueCards: number | null;
+  /** Of those turns, due BEFORE today's 04:00 Tehran boundary (عقب‌افتاده). */
   overdueTurns: number | null;
   /** Turns whose FSRS state is New (first cycle — «کارت‌های جدید»). */
   newTurns: number | null;
@@ -106,6 +111,7 @@ function emptyCategory(enabled: boolean): ReviewCategoryStats {
   return {
     enabled,
     dueTurns: enabled ? 0 : null,
+    dueCards: enabled ? 0 : null,
     overdueTurns: enabled ? 0 : null,
     newTurns: enabled ? 0 : null,
     learningTurns: enabled ? 0 : null,
@@ -122,8 +128,12 @@ export interface ReviewStats {
   kanji: ReviewCategoryStats;
   grammar: ReviewCategoryStats;
   phrases: ReviewCategoryStats;
-  /** Sum of enabled categories' dueTurns (null only if EVERY read failed). */
+  /** Sum of enabled categories' PRIMARY due cards (one per word/kana/item).
+   *  null only if EVERY read failed. This is the nav/Home/Hub/session number. */
   totalDue: number | null;
+  /** Sum of enabled categories' due TURNS (facet slots) — internal, never the
+   *  display number. Kept for the queue/statistics contract and tests. */
+  totalDueTurns: number | null;
   /** Sum of todayReviewed across enabled categories. */
   totalTodayReviewed: number | null;
   /** Remaining turns across ALL live review sessions (category + Review All). */
@@ -140,34 +150,40 @@ interface FacetLike {
 }
 
 /** The pure counter behind kana/vocab buckets: one turn per facet/dimension
- *  whose FSRS Card exists. Mirrors the stores' queue filter (due ≤ now, the
- *  writing opt-out is applied by the CALLER passing already-filtered cards). */
+ *  whose FSRS Card exists, and one PRIMARY card per logical item with at least
+ *  one due slot (R4: six due facets of one word = 6 turns, 1 card). Mirrors the
+ *  stores' queue filter (due ≤ now, the writing opt-out is applied by the
+ *  CALLER passing already-filtered cards). */
 export function bucketizeFacetCards<
   T extends { facets?: Partial<Record<string, FacetLike>>; dimensions?: Partial<Record<string, FacetLike>> },
 >(
   cards: T[],
   now: Date,
   dayStart: Date,
-): Pick<ReviewCategoryStats, 'dueTurns' | 'overdueTurns' | 'newTurns' | 'learningTurns'> {
+): Pick<ReviewCategoryStats, 'dueCards' | 'dueTurns' | 'overdueTurns' | 'newTurns' | 'learningTurns'> {
   let dueTurns = 0;
+  let dueCards = 0;
   let overdueTurns = 0;
   let newTurns = 0;
   let learningTurns = 0;
   for (const card of cards) {
     const slots = card.facets ?? card.dimensions ?? {};
+    let cardIsDue = false;
     for (const key of Object.keys(slots)) {
       const f = slots[key];
       if (!f) continue;
       const due = f.due instanceof Date ? f.due : new Date(f.due);
       if (due.getTime() <= now.getTime()) {
         dueTurns += 1;
+        cardIsDue = true;
         if (due.getTime() < dayStart.getTime()) overdueTurns += 1;
         if (Number(f.state) === 0) newTurns += 1;
       }
       if (Number(f.state) === 1 || Number(f.state) === 3) learningTurns += 1;
     }
+    if (cardIsDue) dueCards += 1;
   }
-  return { dueTurns, overdueTurns, newTurns, learningTurns };
+  return { dueCards, dueTurns, overdueTurns, newTurns, learningTurns };
 }
 
 /** Legacy FSRS rows: one row = one card = one turn (no facet split). */
@@ -185,7 +201,7 @@ function bucketizeLegacy(cards: Array<{ due: Date; state: number }>, now: Date, 
     }
     if (Number(c.state) === 1 || Number(c.state) === 3) learningTurns += 1;
   }
-  return { dueTurns, overdueTurns, newTurns, learningTurns };
+  return { dueCards: dueTurns, dueTurns, overdueTurns, newTurns, learningTurns };
 }
 
 /* ----------------------------------------------------------------- resolve */
@@ -294,12 +310,17 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   }
   legacy.todayReviewed = legacyReviewed;
 
-  const enabledDue = [kana.dueTurns, vocab.dueTurns, legacy.dueTurns];
+  const enabledDue = [kana.dueCards, vocab.dueCards, legacy.dueCards];
+  const enabledDueTurns = [kana.dueTurns, vocab.dueTurns, legacy.dueTurns];
   const enabledReviewed = [kana.todayReviewed, vocab.todayReviewed, legacy.todayReviewed];
   const totalDue =
     enabledDue.some((v) => v === null) && enabledDue.every((v) => v === null)
       ? null
       : enabledDue.reduce<number>((a, v) => a + (v ?? 0), 0);
+  const totalDueTurns =
+    enabledDueTurns.some((v) => v === null) && enabledDueTurns.every((v) => v === null)
+      ? null
+      : enabledDueTurns.reduce<number>((a, v) => a + (v ?? 0), 0);
   const totalTodayReviewed = enabledReviewed.every((v) => v === null)
     ? null
     : enabledReviewed.reduce<number>((a, v) => a + (v ?? 0), 0);
@@ -312,6 +333,7 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     grammar,
     phrases,
     totalDue,
+    totalDueTurns,
     totalTodayReviewed,
     sessionRemaining,
     dayStartISO: dayStart.toISOString(),

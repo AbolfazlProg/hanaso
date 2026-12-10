@@ -69,7 +69,7 @@ export default async function ReviewPage() {
     title: string;
     lead: string;
     enabled: boolean;
-    dueTurns: number | null;
+    dueCards: number | null;
     cardsTotal: number | null;
     extra?: string | null;
   }> = [
@@ -79,7 +79,7 @@ export default async function ReviewPage() {
       title: fa.reviewHub.kanaTitle,
       lead: fa.reviewHub.kanaLead,
       enabled: true,
-      dueTurns: stats.kana.dueTurns,
+      dueCards: stats.kana.dueCards,
       cardsTotal: stats.kana.cardsTotal,
     },
     {
@@ -88,7 +88,7 @@ export default async function ReviewPage() {
       title: fa.reviewHub.vocabTitle,
       lead: fa.reviewHub.vocabLead,
       enabled: true,
-      dueTurns: stats.vocab.dueTurns,
+      dueCards: stats.vocab.dueCards,
       cardsTotal: stats.vocab.cardsTotal,
       extra: vocabCoverage ? fa.reviewHub.vocabCoverage(vocabCoverage.enrolled, vocabCoverage.chapterTotal) : null,
     },
@@ -98,7 +98,7 @@ export default async function ReviewPage() {
       title: 'مرور کانجی',
       lead: fa.reviewHub.categoryComingSoonLead,
       enabled: false,
-      dueTurns: null,
+      dueCards: null,
       cardsTotal: null,
     },
     {
@@ -107,7 +107,7 @@ export default async function ReviewPage() {
       title: 'مرور گرامر',
       lead: fa.reviewHub.categoryComingSoonLead,
       enabled: false,
-      dueTurns: null,
+      dueCards: null,
       cardsTotal: null,
     },
     {
@@ -116,7 +116,7 @@ export default async function ReviewPage() {
       title: 'مرور عبارت‌ها و اصطلاحات',
       lead: fa.reviewHub.categoryComingSoonLead,
       enabled: false,
-      dueTurns: null,
+      dueCards: null,
       cardsTotal: null,
     },
   ];
@@ -175,9 +175,9 @@ export default async function ReviewPage() {
               >
                 <span className="flex items-center justify-between gap-2">
                   <span className="text-h3 font-black text-ink group-hover:text-indigo-deep">{cat.title}</span>
-                  {cat.dueTurns !== null && cat.dueTurns > 0 ? (
+                  {cat.dueCards !== null && cat.dueCards > 0 ? (
                     <span className="rounded-full bg-indigo px-3 py-1 text-caption font-bold text-paper">
-                      {fa.reviewHub.dueCount(cat.dueTurns)}
+                      {fa.reviewHub.dueCount(cat.dueCards)}
                     </span>
                   ) : null}
                 </span>
@@ -185,7 +185,7 @@ export default async function ReviewPage() {
                 {cat.cardsTotal !== null && cat.cardsTotal > 0 ? (
                   <span className="text-caption text-ink-faint">
                     {faNum(cat.cardsTotal)} کارت در مخزن
-                    {cat.dueTurns === 0 ? ' — همه سرِ قرار نیستند' : ''}
+                    {cat.dueCards === 0 ? ' — همه سرِ قرار نیستند' : ''}
                   </span>
                 ) : null}
                 {cat.extra ? <span className="text-caption text-ink-faint">{cat.extra}</span> : null}

@@ -22,6 +22,7 @@ import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import { listChapterCards, fsrsPort } from '@/modules/fsrs/integration';
 import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 import { resumeFreshness, parseActivityAt } from '@/modules/curriculum/resume-policy';
 import { completeStationWalk } from '@/lib/poc/completions';
 import type { StationState } from '@/modules/curriculum/types';
@@ -803,7 +804,11 @@ async function handleStationPost(req: Request): Promise<Response> {
   const stationWordIds = station.blocks
     .flatMap((b) => (b.kind === 'vocab-card' && b.wordId ? [b.wordId] : []))
     .filter((id, i, all) => all.indexOf(id) === i);
-  if (stationWordIds.length > 0) {
+  /* R4 SCOPE LAW (owner mission 2026-12-10 §۲): the word-review scope starts
+   * at first-meeting-01. A chapter-01 station has no vocab-card blocks today;
+   * the guard makes the law structural — a future content edit can never leak
+   * kana-chapter words into the word engine. */
+  if (stationWordIds.length > 0 && isVocabReviewChapter(payload.chapterSlug)) {
     try {
       const vocabResult = await getVocabSrsStore().enroll(userId, stationWordIds, station.slug, new Date());
       vocabEnrolled = vocabResult.enrolled.length;

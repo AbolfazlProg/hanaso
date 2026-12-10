@@ -1,3 +1,39 @@
+# CURRENT_STATE — REVIEW ROOT-FIX R4 (2026-12-10) — IN PROGRESS (Issue #254)
+
+## Branch: fix/review-primary-count-r4 (from main @ 6855143) — Issue #254
+
+مأموریت مالک 2026-12-10 «ROOT-FIX ساختار و تجربه‌ی Review» — R4 پس از انتشار Adaptive
+(`fdf62d89`). شواهد پایه: حساب آزمایشی با فقط `stn-fm01-02-vocab` (۸ واژه) در
+`/review/vocab` عدد **۴۸ از ۴۸** می‌دید = ۸ واژه × ۶ روش. صف حق دارد ۴۸ نوبت روش را
+سرو کند؛ شمارنده‌ها نباید روش‌ها را بشمارند.
+
+- **CP-R4-0 — ثبت و شاخه**: Issue #254 ساخته شد؛ برنچ `fix/review-primary-count-r4` از
+  main @ `6855143`؛ baseline: ۱۵۴۲ تست سبز، tsc=0.
+- **CP-R4-1 — قانون شمارش اصلی (کد)**: `ReviewCategoryStats.dueCards` (یک به‌ازای
+  واژه/کانا/کارت legacy) + `totalDue` بر اساس آن + `totalDueTurns` به‌عنوان واحد داخلی.
+  Home/Hub/دسته/nav اکنون `dueCards` می‌خوانند. Session واژگان/کانا و Review All شمارنده‌ی
+  «کارت N از M» را روی **آیتم اصلی** می‌سازند (`primaryOrder`/`primaryTotal`)؛ صف همچنان
+  همه‌ی روش‌ها را سرو می‌کند (§۷: منطق Scheduler دست‌نخورده).
+- **CP-R4-2 — دامنه و واجدشرایطی (کد)**: `modules/vocab-srs/eligibility.ts` —
+  `isVocabReviewChapter` (شروع از `first-meeting-01`)، `VOCAB_WORD_SOURCE` و
+  `eligibleVocabCards` (کلمه باید در محتوای دامنه باشد و ایستگاهِ تدریس‌کننده توسط همان
+  کاربر Completed شده باشد). Station route، backfill و legacy migration از همین قانون
+  استفاده می‌کنند. Pg store (`listCards` + queue) قبل از هر خواندن فیلتر می‌کند؛
+  در-memory twin برای unit testها permissive می‌ماند و قانون با تست pure + integration
+  Pg پین شده است.
+- **CP-R4-3 — کارت نوشتار (کد)**: `flipVeto` حذف شد (flip و ارزیابی در هر زمان ممکن)؛
+  `data-no-flip` فقط روی Canvas، دکمه‌ی صدا، دکمه‌ی خوانش و ردیف کنترل ماند؛ کلیک
+  معنی/خوانش/اسلات‌ها کارت را برمی‌گرداند. دکمه‌های اضافی پاک‌کردن/تلاش مجدد/رد کردن
+  زیر Canvas حذف شدند (ضربه‌ی اشتباه خودش fade می‌شود و کاربر دوباره می‌کشد)؛ راهنمای
+  ضربه باقی ماند.
+- **CP-R4-4 — تست**: unit ۱۵۵۱/۱۵۵۱ سبز (۱۴۲ فایل؛ ۹ تست جدید در
+  `review-primary-count` + به‌روزرسانی قرارداد ۲۴)؛ `tsc=0`؛ eslint=0؛ build سبز.
+  Integration Pg جدید `vocab-eligibility.spec.ts` برای گیت تکمیل ایستگاه (در CI اجرا
+  می‌شود — سندباکس PostgreSQL ندارد).
+- [ ] CP-R4-5 — PR/CI/GHCR/Deploy/بازتست زنده (QA account).
+
+---
+
 # CURRENT_STATE — ADAPTIVE REVIEW SCHEDULER RELEASE (2026-12-10) — LIVE on production
 
 ## Production: fdf62d89 (PR #252) — Issue #251 COMPLETE

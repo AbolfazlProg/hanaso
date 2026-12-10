@@ -19,7 +19,15 @@ import type { Card } from 'ts-fsrs';
 
 import { getDbClient } from '@/db/client';
 import { runInTx, usingDbTransactions } from '@/db/transactions';
-import { fsrsCards, vocabSrsCards, vocabSrsRevlogs, vocabSrsSessions, vocabWritingPrefs } from '../../../db/schema';
+import {
+  fsrsCards,
+  vocabSrsCards,
+  vocabSrsRevlogs,
+  vocabSrsSessions,
+  vocabWritingPrefs,
+  stationProgress,
+  lessons,
+} from '../../../db/schema';
 import {
   applyVocabSrsReview,
   buildVocabSrsQueue,
@@ -34,6 +42,7 @@ import {
   type VocabSrsQueueEntry,
 } from './scheduler';
 import type { FsrsProfile } from '../kana-srs/engine';
+import { eligibleVocabCards, VOCAB_WORD_SOURCE } from './eligibility';
 
 export type { VocabSrsQueueEntry } from './scheduler';
 
@@ -463,6 +472,12 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
         skipped.push(itemId);
         continue;
       }
+      /* R4 scope law: a chapter-01 legacy word never enters the word engine —
+       * the row stays retired/untouched, exactly like an unknown item. */
+      if (!VOCAB_WORD_SOURCE.has(wordId)) {
+        skipped.push(itemId);
+        continue;
+      }
       const k = this.key(userId, wordId);
       if (this.cards.has(k)) {
         retiredOnly.push(wordId); // the vocab card already serves this word
@@ -750,6 +765,33 @@ function rowToCard(r: {
   };
 }
 
+/** R4 SCOPE/COMPLETION GATE (owner mission 2026-12-10 §۲): the learner's
+ *  COMPLETED station slugs in one indexed read — the same progress table the
+ *  station route and the backfill write. A failed read degrades to an empty
+ *  set: an unverifiable card is NOT eligible (honest exclusion, never a guess). */
+async function completedStationSlugsPg(userId: string): Promise<Set<string>> {
+  const { db } = getDbClient();
+  const rows = await db
+    .select({ slug: lessons.slug })
+    .from(stationProgress)
+    .innerJoin(lessons, eq(lessons.id, stationProgress.stationId))
+    .where(and(eq(stationProgress.userId, userId), eq(stationProgress.status, 'completed')));
+  return new Set(rows.map((r) => r.slug));
+}
+
+/** The learner's ELIGIBLE vocab cards — chapter scope + station completion.
+ *  Every read path (listCards, the queue, stats, library, preview, Review All)
+ *  starts here, so an ineligible row can never leak into a surface. History is
+ *  untouched: the row stays in the table; it simply stops being served. */
+async function pgEligibleCards(userId: string): Promise<VocabSrsCard[]> {
+  const { db } = getDbClient();
+  const [rows, completed] = await Promise.all([
+    db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId)),
+    completedStationSlugsPg(userId).catch(() => new Set<string>()),
+  ]);
+  return eligibleVocabCards(rows.map(rowToCard), completed);
+}
+
 export class PgVocabSrsStore implements VocabSrsStore {
   async listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]> {
     return (await this.listDueQueueWithCount(userId, now, limit)).entries;
@@ -764,15 +806,13 @@ export class PgVocabSrsStore implements VocabSrsStore {
    *  The speaking facet parks per-word when the word has no own audio — the
    *  same gate that kept it honest at introduction. */
   async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<VocabSrsQueueWithCount> {
-    const { db } = getDbClient();
-    const [rows, writing, speaking, kanjiDisplay, audio] = await Promise.all([
-      db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId)),
+    const [cards, writing, speaking, kanjiDisplay, audio] = await Promise.all([
+      pgEligibleCards(userId), // R4: chapter scope + completed-station gate
       writingEnabledRow(userId),
       speakingEnabledRow(userId),
       kanjiDisplayEnabledRow(userId),
       wordAudioMap(),
     ]);
-    const cards = rows.map(rowToCard);
     let dueCount = 0;
     const serveable: VocabSrsCard[] = [];
     for (const card of cards) {
@@ -1097,9 +1137,7 @@ export class PgVocabSrsStore implements VocabSrsStore {
   }
 
   async listCards(userId: string): Promise<VocabSrsCard[]> {
-    const { db } = getDbClient();
-    const rows = await db.select().from(vocabSrsCards).where(eq(vocabSrsCards.userId, userId));
-    return rows.map(rowToCard);
+    return pgEligibleCards(userId); // R4: scope + completion gate on every read
   }
 
   async listCardHistory(

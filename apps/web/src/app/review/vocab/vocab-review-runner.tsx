@@ -36,7 +36,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { ArrowLeft, Eraser, HelpCircle, Mic, MicOff, Play, Volume2 } from 'lucide-react';
+import { ArrowLeft, HelpCircle, Mic, MicOff, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
@@ -214,8 +214,11 @@ function VocabWritingPad({
 
   return (
     /* flex-1 min-h-0: the pad OWNS the face's free height and gives it to the
-     * canvas — the whole writing UI stays inside the fixed card face (§2الف) */
-    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1" data-no-flip>
+     * canvas — the whole writing UI stays inside the fixed card face (§2الف).
+     * R4: the OUTER pad no longer blocks the flip — only the canvas and the
+     * control row do. Clicking the meaning/reading/slots (around the canvas)
+     * flips the card like any other face, exactly as the owner asked. */
+    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1">
       {/* §2B — THE PROMPT: the complete Persian meaning + the OPTIONAL audio
            button (never autoplay — the learner asks for help explicitly, so the
            writing stays challenging). */}
@@ -225,6 +228,7 @@ function VocabWritingPad({
           <button
             type="button"
             onClick={onPlayAudio}
+            data-no-flip
             className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-ink/30 px-3 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
             aria-label={fa.vocabReview.playSound}
             data-vocab-write-audio
@@ -247,6 +251,7 @@ function VocabWritingPad({
           <button
             type="button"
             onClick={() => setReadingShown(true)}
+            data-no-flip
             className="text-caption font-bold text-ink-soft underline underline-offset-4"
             data-vocab-reading-reveal
           >
@@ -271,7 +276,7 @@ function VocabWritingPad({
       ) : (
         /* the floor: even a cramped face gives the pen square a usable
          * minimum; the face's ONE scroll absorbs the rest (§2الف) */
-        <div className="flex min-h-40 w-full flex-1 items-center justify-center" data-vocab-write-canvas>
+        <div className="flex min-h-40 w-full flex-1 items-center justify-center" data-vocab-write-canvas data-no-flip>
           <WritingCanvas
             character={unit.char}
             mode="free" // §2ج: write FROM MEMORY — no dashed ghost, no outline
@@ -295,10 +300,13 @@ function VocabWritingPad({
           {feedbackFa}
         </p>
       ) : null}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2" data-no-flip>
         {/* §2C — the per-stroke HINT: flashes ONLY the expected stroke's guide
              for the stroke it was requested for — precise, never the whole
-             answer (the zero-spoiler law). */}
+             answer (the zero-spoiler law). R4: the redundant clear/retry/skip
+             buttons are GONE — a wrong stroke fades on its own and the learner
+             simply draws again; the card can be flipped and rated at ANY time
+             (the mission's «کارت نباید کاربر را مجبور کند نوشتن را کامل کند»). */}
         {attemptDone ? null : (
           <button
             type="button"
@@ -308,31 +316,6 @@ function VocabWritingPad({
           >
             <HelpCircle aria-hidden className="size-3.5" />
             {fa.vocabReview.writingHint}
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={() => {
-            if (advanceTimer.current !== null) {
-              window.clearTimeout(advanceTimer.current);
-              advanceTimer.current = null;
-            }
-            setAttemptDone(false);
-            setFeedbackFa(null);
-            setRestartSignal((n) => n + 1);
-          }}
-          className="flex h-8 items-center gap-1.5 rounded-full border border-ink/30 px-2.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
-        >
-          <Eraser aria-hidden className="size-3.5" />
-          {fa.vocabReview.writingClear}
-        </button>
-        {attemptDone ? null : (
-          <button
-            type="button"
-            onClick={() => recordUnit('skipped', { strokesTotal: 0, strokesFirstTry: 0, totalMistakes: 0 })}
-            className="h-8 rounded-full border border-ink/30 px-2.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
-          >
-            {fa.vocabReview.skip}
           </button>
         )}
       </div>
@@ -399,6 +382,8 @@ export function VocabReviewRunner({
    *  Either way an untaught kanji can never appear, and the back always
    *  shows the full truth. */
   kanjiDisplayEnabled = true,
+  primaryOrder,
+  primaryTotal,
   preview = false,
   embedded = false,
   onAdvance,
@@ -409,6 +394,11 @@ export function VocabReviewRunner({
   writingEnabled?: boolean;
   speakingEnabled?: boolean;
   kanjiDisplayEnabled?: boolean;
+  /** R4 (2026-12-10): the PRIMARY card ordinal of each deck entry (one per
+   *  word) and the distinct-word total. The counter shows «کارت N از M» over
+   *  PRIMARY items, never over facet turns. */
+  primaryOrder?: number[];
+  primaryTotal?: number;
   /** V10 §A — PREVIEW MODE: the exact review experience with every write
    *  inert (the library renders the REAL runner, not a look-alike). */
   preview?: boolean;
@@ -434,9 +424,8 @@ export function VocabReviewRunner({
 
   const skipRef = useRef<(fromGesture?: boolean) => void>(() => undefined);
   const backRef = useRef<() => void>(() => undefined);
-  /* the flip veto's live inputs — declared BEFORE the engine (the closure
-   * below reads them through refs, never through the engine's own state) */
-  const engineRevealedRef = useRef(false);
+  /* the live writing results — the submit payload reads them through a ref so
+   * the engine/rate closures never rebind on every stroke */
   const writingResultsRef = useRef<UnitResult[] | null>(null);
 
   /* THE SHARED ENGINE — identical motion to the kana runner (review-unify). */
@@ -456,16 +445,11 @@ export function VocabReviewRunner({
       },
       [preview],
     ),
-    /* the vocab writing front is the stepper's OWN surface until the results
-     * land (then the reveal button/flip shows the summary) */
-    flipVeto: (card) => card?.facet === 'writing' && !engineRevealedRef.current && !writingResultsRef.current,
     gestureForward: () => skipRef.current?.(true), // RIGHT pull → skip (no rating)
     gestureBackward: () => backRef.current?.(), // LEFT pull → the previous card
   });
   const { card, revealed, flipLock, swap, index } = engine;
 
-  /* the flip veto reads the live revealed/writingResults without rebinding */
-  engineRevealedRef.current = revealed;
   writingResultsRef.current = writingResults;
 
   const recorder = useRecorder();
@@ -650,9 +634,12 @@ export function VocabReviewRunner({
       ? fa.vocabReview.speakingToggleOff
       : null;
 
+  /* R4 (2026-12-10): the counter is over PRIMARY review items — one per word.
+   * The deck may hold several method slots of the same word; they all report
+   * that word's ordinal. A preview keeps its own 1:1 deck count. */
   const counter = preview
     ? `پیش‌نمایش ${faNum(index + 1)} از ${faNum(deck.length)}`
-    : `کارت ${faNum(index + 1)} از ${faNum(deck.length)}`;
+    : `کارت ${faNum(primaryOrder?.[index] ?? index + 1)} از ${faNum(primaryTotal ?? deck.length)}`;
 
   /* The per-facet FRONT — asks ONLY this facet's question (the LEAK rule).
    * speaking is a production exercise: the word + meaning ARE the prompt.

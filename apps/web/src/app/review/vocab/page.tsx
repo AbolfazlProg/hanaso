@@ -55,6 +55,11 @@ export default async function VocabReviewPage() {
   let speakingEnabled = true;
   let kanjiDisplayEnabled = true;
   let profile: FsrsProfile | null = null;
+  /* R4 (2026-12-10): the session counter counts PRIMARY review items (one per
+   * word), never the facet turns. The queue still serves every method's slot;
+   * the counter simply names the card the slot belongs to. */
+  let primaryOrder: number[] = [];
+  let primaryTotal = 0;
   try {
     const store = getVocabSrsStore();
     const now = new Date();
@@ -82,6 +87,14 @@ export default async function VocabReviewPage() {
       entries, // the SAME scan feeds the merge — no second sweep
     );
     sessionRevealed = session.revealed;
+    // one ordinal per DISTINCT word, in the session's own order
+    const ordinalByWord = new Map<string, number>();
+    for (const entry of session.queue) {
+      if (!ordinalByWord.has(entry.wordId)) ordinalByWord.set(entry.wordId, ordinalByWord.size + 1);
+    }
+    primaryTotal = ordinalByWord.size;
+    const slice = session.queue.slice(session.position, session.position + 50);
+    primaryOrder = slice.map((entry) => ordinalByWord.get(entry.wordId) ?? 0);
     const [profileRow, learnerKanji] = await Promise.all([
       getFsrsProfileStore()
         .get(learnerId)
@@ -94,7 +107,7 @@ export default async function VocabReviewPage() {
     profile = profileRow;
     // The pinned session's order is the deck (1:1 with the runner's pointer).
     const byEntry = new Map(entries.map((e) => [`${e.wordId}\u0000${e.facet}`, e]));
-    cards = session.queue.slice(session.position, session.position + 50).map((entry) => {
+    cards = slice.map((entry) => {
       const q = byEntry.get(`${entry.wordId}\u0000${entry.facet}`);
       return resolveVocabSrsCardWithContext(
         {
@@ -143,6 +156,8 @@ export default async function VocabReviewPage() {
           writingEnabled={writingEnabled}
           speakingEnabled={speakingEnabled}
           kanjiDisplayEnabled={kanjiDisplayEnabled}
+          primaryOrder={primaryOrder}
+          primaryTotal={primaryTotal}
         />
       </main>
     </>
