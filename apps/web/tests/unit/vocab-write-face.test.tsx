@@ -251,7 +251,11 @@ describe('writing state machine + LTR order + single result (§2/§3/§4, 2026-1
           vi.advanceTimersByTime(720);
         });
       }
-      const texts = [...row.children].map((c) => (c as HTMLElement).textContent ?? '');
+      // re-query AFTER the loop — a re-mounted face leaves the captured row
+      // node stale; the LIVE row holds the written glyphs
+      const liveRow = container.querySelector('[data-vocab-write-slots]') as HTMLElement;
+      expect(liveRow.getAttribute('dir')).toBe('ltr');
+      const texts = [...liveRow.children].map((c) => (c as HTMLElement).textContent ?? '');
       expect(texts).toEqual(['だ', 'い', 'が', 'く']); // SOURCE order, LTR — the §2 law
       cleanup();
     } finally {
