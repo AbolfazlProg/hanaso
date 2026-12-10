@@ -1,5 +1,17 @@
 # CHECKPOINT_LOG — مأموریت «ADAPTIVE REVIEW SCHEDULER» (Issue #251)
 
+## CP-A5 — 2026-12-10 — انتشار + بازتست زنده‌ی Production — مأموریت کامل شد
+
+- PR #252 (head a88b518): CI سبز (run 48432505832 — unit+integration Pg18+build+audit+smoke؛ سه دور CI: lockfile قالب pnpm-9 که بطور عاری بازنویسی شده بود → برگردانده شد؛ فرمت جدول §۷). Squash → main @ `fdf62d89`.
+- GHCR dispatch (run 48433463070 success) → digest رجیستری: ایندکس f26b855c… اما pull واقعی 69aa97c5… (مذاکره‌ی Accept — همان پدیده‌ی CP-R4؛ digest pull مبنا شد).
+- دیسک VPS ۹۵٪ → پاکسازی ایمیج‌های unused (e801bb4e + 80e6b76a حذف؛ 150cbc89 جاری + 46c60ff5 rollback حفظ) → ۸۴٪.
+- Backup پیش از deploy: hanaso-pre-fdf62d89…-1796860015.dump (TOC 52 TABLE DATA داخل کانتینر؛ sha256 b90948a1…).
+- Deploy مرحله‌ای: digest gate پاس → **migration 0015 اعمال (journal 15→16؛ facet_stats jsonb + phase text در information_schema)** → swap → health gate اول-try: commit=fdf62d89 (DEPLOY-OK).
+- **بازتست زنده (حساب تازه adapt_chk_sum7x — سناریوی مالک ایستگاه ۱-۲، ثبت‌نام بدون rate-limit)**: Coverage زنده ۶۶ نوبت (۱۱×۶) با tier-major کامل و صفر جفت هم‌واژه‌ی متوالی + قطعیت rebuild؛ Good/Again واقعی (stateAfter=1، due دقیقه‌ای، requeued)؛ کارت Again بعد از ۲ دقیقه در باند steps اول صف برگشت؛ Review All → برش vocab = head صف دسته رشته‌به‌رشته؛ شمارنده‌ی nav ۸۴ = kana 0 + vocab 65 + legacy 19؛ §۵ روی داده‌ی واقعی: هر ۶۸ کارت migration خورده (facet_stats/phase)، revlogها ۲۳ ردیف دست‌نخورده، کارت‌های ۲۰۲۶-۱۲-۰۶ facetهای تازه متریالیزه.
+- اسکریپت walk: scripts/adaptive-walk.ts — register/station/coverage/submit/all (CSRF: origin/referer لازم).
+- Rollback: آماده (150cbc89 موجود؛ migration افزایشی — بی‌اثر برای image قدیمی). استفاده نشد.
+- Issue #251 با نتیجه‌ها بسته می‌شود؛ SHA نهایی production: **fdf62d89**.
+
 ## CP-A4 — 2026-12-10 — ۱۲ سناریوی §۶ + دروازه‌های کیفیت کامل (A4 بسته شد)
 
 - ادامه از CP-A0 (جلسه‌ی قبل قطع شد): هسته (A1+A2+A3) در کامیت 22b28c2 روی برنچ بود — کلون تازه، وابستگی‌ها نصب، راستی‌آزمایی مستقل از صفر.

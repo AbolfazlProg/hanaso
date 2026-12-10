@@ -196,5 +196,14 @@ Review می‌ماند (due~۹ روز) و Again به Relearning (state=3) می�
 
 **کیفیت (A4):** واحد **۱۵۴۲/۱۵۴۲** (۱۴۱ فایل؛ +۱۲ سناریو) · tsc=0 · eslint=0 ·
 prettier clean (۷ فایل بازفرمت شد) · stylelint=0. Integration (Pg) در CI اجرا می‌شود.
-گام بعد (A5): PR → CI → GHCR → Backup → Deploy مرحله‌ای → تست مرورگر واقعی روی
-https://hanaso.ir (Coverage → Adaptive با حساب آزمایشی).
+
+## ۸) گزارش A5 — انتشار و بازتست زنده (۲۰۲۶-۱۲-۱۰): مأموریت کامل شد
+
+PR #252 → squash → main @ **fdf62d89** → GHCR (run 48433463070) → backup (TOC 52) →
+deploy مرحله‌ای: **migration 0015 اعمال (journal 15→16)** → health اول-try
+commit=fdf62d89. بازتست زنده با حساب تازه (سناریوی مالک ایستگاه ۱-۲): Coverage زنده
+۶۶ نوبت (۱۱ واژه × ۶ روش معتبر) با ترتیب tier-major قانونی و صفر جفت هم‌واژه‌ی
+متوالی؛ Good/Again واقعی → Learning Steps دقیقه‌ای + بازگشت کارت Again در باند steps
+اول صف؛ Review All = دسته‌ی اختصاصی رشته‌به‌رشته؛ شمارنده‌ی nav ۸۴ = 0+65+19 دقیق؛
+§۵ روی داده‌ی واقعی: هر ۶۸ کارت production migration خورده، revlogها دست‌نخورده.
+جزئیات کامل در CURRENT_STATE (بخش RELEASE) و CP-A5 در CHECKPOINT_LOG.
