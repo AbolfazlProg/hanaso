@@ -128,7 +128,9 @@ function VocabWritingPad({
   onDone: (results: UnitResult[]) => void;
 }) {
   const [index, setIndex] = useState(0);
-  const [results, setResults] = useState<UnitResult[]>([]);
+  /* WRITING-REVIEW-C: results are WRITTEN functionally and lifted to the
+   * parent through onDone — the local array itself is never read here. */
+  const [, setResults] = useState<UnitResult[]>([]);
   const [unitStart, setUnitStart] = useState(() => Date.now());
   const [charDataMissing, setCharDataMissing] = useState(false);
   const [feedbackFa, setFeedbackFa] = useState<string | null>(null);
