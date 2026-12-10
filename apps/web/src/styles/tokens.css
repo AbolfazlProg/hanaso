@@ -241,7 +241,10 @@
 }
 @media (min-width: 48rem) {
   :root {
-    --review-card-w: clamp(21.5rem, 100dvh * 0.72 - 3rem, 32rem);
+    /* the width DERIVES from the height (w = h × 0.72, capped at 32rem) so a
+       SHORT desktop window (1280×800) keeps the tarot ratio at ~450px width
+       instead of a fixed 512px card standing squat. */
+    --review-card-w: clamp(21.5rem, calc(100dvh - 11rem) * 0.72, 32rem);
     --review-card-h: clamp(26rem, 100dvh - 11rem, 44.5rem);
   }
 }
