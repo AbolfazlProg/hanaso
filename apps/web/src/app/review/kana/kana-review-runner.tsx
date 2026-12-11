@@ -423,13 +423,13 @@ export function KanaReviewRunner({
     : `کارت ${faNum(primaryOrder?.[index] ?? index + 1)} از ${faNum(primaryTotal ?? deck.length)}`;
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col gap-2" data-kana-runner>
+    <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-kana-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
       <SessionHeader counter={counter} preview={preview} onSkip={() => skip(false)} hidden={embedded} />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
-      <div className="flex min-h-0 flex-1 items-center justify-center">
+      <div className="flex min-h-0 items-center justify-center">
         <ReviewCardShell
           engine={engine}
           surface="kana"
