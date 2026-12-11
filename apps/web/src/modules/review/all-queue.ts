@@ -105,16 +105,16 @@ function weaveVocabSequence(nonVocab: ReviewAllQueueEntry[], vocab: ReviewAllQue
  * The unified due queue. `limit` bounds the RESULT (the runner's deck), the
  * per-category fetches stay capped like their own sessions (50).
  */
-export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 50): Promise<ReviewAllQueueEntry[]> {
+export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 200): Promise<ReviewAllQueueEntry[]> {
   const [kana, vocab, legacy] = await Promise.all([
     getKanaSrsStore()
-      .listDueQueue(learnerId, now, 50)
+      .listDueQueue(learnerId, now, 200)
       .catch(() => [] as KanaSrsQueueEntry[]),
     getVocabSrsStore()
-      .listDueQueue(learnerId, now, 50)
+      .listDueQueue(learnerId, now, 200)
       .catch(() => [] as VocabSrsQueueEntry[]),
     getFsrsReviewStore()
-      .listDue(learnerId, now, 50)
+      .listDue(learnerId, now, 200)
       .catch(() => [] as Array<{ itemId: string; kind: string; wave: 1 | 2; dueAt: string }>),
   ]);
 
@@ -157,7 +157,7 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
   const woven = weaveVocabSequence(nonVocab, vocabEntries);
   const seen = new Set<string>();
   const unique = woven.filter((e) => (seen.has(refKey(e)) ? false : (seen.add(refKey(e)), true)));
-  return unique.slice(0, Math.min(limit, 50));
+  return unique.slice(0, Math.max(limit, 0));
 }
 
 export { refKey as reviewAllRefKey };

@@ -9,6 +9,7 @@ import { resolveVocabSrsCardWithContext } from '@/modules/vocab-srs/resolve';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { resolveReviewCardWithContext } from '@/modules/fsrs/item-registry';
 import { AllReviewRunner, type AllRunnerEntry } from './all-review-runner';
+import { buildReviewAllQueue, reviewAllRefKey } from '@/modules/review/all-queue';
 import { ReviewPageShell } from '@/components/review-card/review-page-shell';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 
@@ -58,6 +59,11 @@ export default async function ReviewAllPage() {
 
     const store = getReviewAllSessionStore();
     const session = await store.ensureSession(learnerId, now);
+    /* The pinned session stores only refs; resolve each ref with its live
+     * FSRS schedule so the shared RatingButtons show the REAL per-button
+     * intervals on kana/vocab cards too (one queue build, mapped by refKey). */
+    const freshAll = await buildReviewAllQueue(learnerId, now, 200);
+    const freshByKey = new Map(freshAll.map((e) => [reviewAllRefKey(e), e]));
     /* WRITING-UX §7: the kanji-display choice rides every vocab entry (the
      * embedded runner's fronts must match /review/vocab). */
     /* ROOT-FIX §6 (Issue #247) — the legacy entries resolve with their live
@@ -78,7 +84,7 @@ export default async function ReviewAllPage() {
     ]);
     const legacyScheduleById = new Map(legacyDue.map((l) => [l.itemId, l]));
 
-    const slice = session.queue.slice(session.position, session.position + 50);
+    const slice = session.queue.slice(session.position, session.position + 200);
     // one ordinal per DISTINCT primary item (kind + id), in session order
     const ordinalByKey = new Map<string, number>();
     for (const ref of session.queue) {
@@ -96,6 +102,8 @@ export default async function ReviewAllPage() {
             dimension: (ref.slot ?? 'recognition') as Parameters<typeof resolveKanaSrsCard>[0]['dimension'],
             dueAt: now.toISOString(),
             isFocus: false,
+            schedule: freshByKey.get(refKey)?.schedule as
+              Parameters<typeof resolveKanaSrsCard>[0]['schedule'] | undefined,
           },
           now,
           profile,
@@ -109,6 +117,8 @@ export default async function ReviewAllPage() {
             facet: (ref.slot ?? 'recognition') as Parameters<typeof resolveVocabSrsCardWithContext>[0]['facet'],
             dueAt: now.toISOString(),
             isFocus: false,
+            schedule: freshByKey.get(refKey)?.schedule as
+              Parameters<typeof resolveVocabSrsCardWithContext>[0]['schedule'] | undefined,
           },
           { profile, learnerKanji, now },
         );
