@@ -24,7 +24,7 @@ station:
   introducesGlyphs: null
   fsrsItems: []
 titleFa: شغل‌ها (اختیاری)
-objectiveFa: ۵ واژهٔ شغل را بشناس تا شغل خودت را بگویی — فقط با انتخاب صریح تو کارت می‌شود
+objectiveFa: چند واژهٔ شغلیِ رایج را فقط برای آشنایی بشناسی.
 knowledge:
   taughtHere:
     - jobs-recognition
@@ -35,7 +35,7 @@ knowledge:
 # ایستگاه ۲۱ — شغل‌ها (اختیاری)
 
 - نوع: `deepdive` · هسته: اختیاری · زمان: ~۳′
-- هدف: ۵ واژهٔ شغل را بشناس تا شغل خودت را بگویی — فقط با انتخاب صریح تو کارت می‌شود
+- هدف: چند واژهٔ شغلیِ رایج را فقط برای آشنایی بشناسی.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-13-grammar-dewa`
 - خطوط مکالمه: `s-first-meeting-01-l8`
 - در این ایستگاه تدریس می‌شود: `jobs-recognition`
@@ -52,39 +52,39 @@ examples:
     ja: がくせい
     reading: gakusee
     fa: دانشجو
-    whyFa: わたしは がくせいです = من دانشجوام.
+    whyFa: یک نمونهٔ رایج برای معرفی خود. (این واژه فقط برای آشنایی در این ایستگاه اختیاری آمده است.)
   - id: od2-ex-2
     role: varied
     ja: エンジニア
     reading: enjinia
     fa: مهندس
-    whyFa: واژهٔ خارجی با کاتاکانا — از فصل کانا می‌شناسی‌اش!
+    whyFa: یک واژهٔ وام‌گرفته‌شده که با کاتاکانا نوشته می‌شود.
   - id: od2-ex-3
     role: varied
     ja: いしゃ
     reading: isha
     fa: پزشک
-    whyFa: い (پزشکی) + しゃ (کار).
+    whyFa: یک شغل رایج دیگر.
   - id: od2-ex-4
     role: varied
     ja: かいしゃいん
     reading: kaishain
     fa: کارمند شرکت
-    whyFa: かいしゃ (شرکت) + いん (عضو).
+    whyFa: واژه‌ای مرکب برای کسی که در شرکت کار می‌کند.
   - id: od2-ex-5
     role: varied
     ja: だいがくの せんせい
-    reading: daigaku no sensee
+    reading: daigaku no sensei
     fa: استاد دانشگاه
-    whyFa: شغل علی — ترکیب با の.
+    whyFa: این ترکیب را در مکالمه (دربارهٔ علی) دیدی.
     lineRef: s-first-meeting-01-l8
   - id: od2-ex-6
     role: faded
     ja: わたしは ___です。
     reading: watashi wa … desu.
-    fa: من … هستم.
-    whyFa: شغل خودت را بگذار!
-    selfExplainFa: エンジニアです！ یا がくせいです！
+    fa: من ... هستم.
+    whyFa: اگر دوست داری، با یکی از همین واژه‌ها یک جملهٔ تمرینی بساز.
+    selfExplainFa: 'مثلاً: エンジニアです یا せんせいです.'
 ```
 
 ## بلوک 2 · `blk-od2-drill` — exercise (تمرین)
@@ -126,18 +126,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: پزشک = いしゃ.
-  c: کارمند شرکت = かいしゃいん.
+  a: «پزشک» در این ایستگاه با «いしゃ» آمده است.
+  c: «کارمند شرکت» با «かいしゃいん» آمده است.
 feedback:
-  f1Fa: واژه‌ای خارجی با کاتاکانا — نام یک شغل فنی.
-  f2HintFa: صدای «انجینیر» انگلیسی.
-  f3ExplainFa: エンジニア = مهندس.
+  f1Fa: این واژه شبیه تلفظ انگلیسیِ همان شغل است.
+  f2HintFa: به صدای «اِن‌جینیا» فکر کن.
+  f3ExplainFa: «エンジニア» یعنی «مهندس».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `jobs-recognition`
 - صوت: —
-- Hint (F2): صدای «انجینیر» انگلیسی.
+- Hint (F2): به صدای «اِن‌جینیا» فکر کن.
 
 ### سؤال `ex-fm01-od2-resp-2` — response-select (پاسخ موقعیتی) · d۱ · practice
 ```yaml ex:ex-fm01-od2-resp-2
@@ -160,7 +160,7 @@ options:
   - id: b
     label: پزشک
   - id: c
-    label: مدیر کافه
+    label: استاد دانشگاه
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -168,18 +168,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: پزشک = いしゃ.
-  c: استاد دانشگاه = だいがくの せんせい — شغلِ علی.
+  b: «پزشک» با «いしゃ» آمده است.
+  c: «استاد دانشگاه» را در این فصل با «だいがくの せんせい» دیدی.
 feedback:
-  f1Fa: かいしゃ (شرکت) + いん (عضو).
-  f2HintFa: واژه‌ای مرکب از «شرکت» و «عضو».
-  f3ExplainFa: かいしゃいん = کارمند شرکت.
+  f1Fa: 'این واژه از دو بخش ساخته شده: «かいしゃ» (شرکت) و «いん» (عضو/کارمند).'
+  f2HintFa: 'به معنی بخش اول واژه فکر کن: شرکت.'
+  f3ExplainFa: «かいしゃいん» یعنی «کارمند شرکت».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `jobs-recognition`
 - صوت: —
-- Hint (F2): واژه‌ای مرکب از «شرکت» و «عضو».
+- Hint (F2): به معنی بخش اول واژه فکر کن: شرکت.
 
 ### سؤال `ex-fm01-od2-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-od2-prod-1
@@ -191,7 +191,7 @@ targetConcept: jobs-recognition
 assessesConcepts: null
 lineRef: s-first-meeting-01-l8
 difficulty: 2
-promptFa: 'شغل خودت را بگو: «من مهندسم»'
+promptFa: جملهٔ «من مهندس هستم» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -212,24 +212,24 @@ acceptedChipOrder:
   - jb1
   - jb2
   - jb3
-distractorRationaleFa: null
+distractorRationaleFa: {}
 feedback:
-  f1Fa: 'سه تکه: موضوع + شغل + پایان‌بندی.'
-  f2HintFa: مثل معرفی یامادا و علی — همان الگوی آشنا.
-  f3ExplainFa: わたしは エンジニアです.
+  f1Fa: این همان الگوی آشنای معرفی هویت/شغل است.
+  f2HintFa: موضوع + شغل + پایان‌بندی مؤدبانه.
+  f3ExplainFa: 'جملهٔ درست: «わたしは エンジニアです».'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `jobs-recognition`
 - صوت: —
-- Hint (F2): مثل معرفی یامادا و علی — همان الگوی آشنا.
+- Hint (F2): موضوع + شغل + پایان‌بندی مؤدبانه.
 
 ## بلوک 3 · `blk-od2-wrap` — wrap-up (جمع‌بندی)
 ```yaml blk:blk-od2-wrap
 kind: wrap-up
 id: blk-od2-wrap
-titleFa: شغلی برای خودت داری
+titleFa: جمع‌بندی
 itemsFa:
-  - '۵ واژهٔ شغل: がくせい · エンジニア · いしゃ · かいしゃいん · だいがくの せんせい.'
-  - 'الگوی گفتنش همان است: わたしは 〜です.'
+  - 'در این ایستگاه اختیاری چند شغل رایج را برای آشنایی دیدی: がくせい، エンジニア، いしゃ، かいしゃいん، だいがくの せんせい.'
+  - 'برای گفتن شغل، همان الگوی ساده را می‌توانی استفاده کنی: わたしは 〜です.'
 ```

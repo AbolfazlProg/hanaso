@@ -33,8 +33,8 @@ station:
     - kj-wri-kj-4eba
     - kj-rec-kj-56fd
     - kj-wri-kj-56fd
-titleFa: کانجی‌های 人 و 国 — شکل نوشتاری ملیت‌ها
-objectiveFa: 'دو کانجیِ نهفته در واژه‌های ملیتی که یاد گرفتی (日本人، 中国人، イラン人، 韓国人) را بشناس: شکل، معنا، اجزا، خوانش درون واژه و ترتیب نوشتن'
+titleFa: کانجی‌های 人 و 国
+objectiveFa: 'دو کانجی رایج در واژه‌های ملیت و کشور را بشناسی: 人 و 国.'
 knowledge:
   taughtHere:
     - OBJ-FM01-KANJI-JIN-KUNI
@@ -46,10 +46,10 @@ knowledge:
   cumulativeCount: 293
 ---
 
-# ایستگاه ۲۳ — کانجی‌های 人 و 国 — شکل نوشتاری ملیت‌ها
+# ایستگاه ۲۳ — کانجی‌های 人 و 国
 
 - نوع: `kanji` · هسته: بله · زمان: ~۷′
-- هدف: دو کانجیِ نهفته در واژه‌های ملیتی که یاد گرفتی (日本人، 中国人، イラン人، 韓国人) را بشناس: شکل، معنا، اجزا، خوانش درون واژه و ترتیب نوشتن
+- هدف: دو کانجی رایج در واژه‌های ملیت و کشور را بشناسی: 人 و 国.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab` · `stn-fm01-11-vocab2`
 - خطوط مکالمه: `s-first-meeting-01-l3` · `s-first-meeting-01-l5` · `s-first-meeting-01-l8` · `s-first-meeting-01-l10`
 - در این ایستگاه تدریس می‌شود: `OBJ-FM01-KANJI-JIN-KUNI` · `kanji-jin-in-nationalities` · `kanji-kuni-in-countries` · `kj-4eba` · `kj-56fd`
@@ -97,18 +97,18 @@ assessesConcepts:
   - kj-4eba
 lineRef: s-first-meeting-01-l3
 difficulty: 1
-promptFa: این کانجی چه معنایی دارد؟
+promptFa: معنی این کانجی چیست؟
 promptJa: 人
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: سرزمین، کشور
+    label: کشور
   - id: b
-    label: یادگیری، درس
+    label: درس
   - id: c
-    label: انسان، شخص
+    label: انسان / شخص
 correctOptionId: c
 clozeTokens: null
 chunks: null
@@ -116,18 +116,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: این معنای 国 است — کانجیِ دیگرِ همین ایستگاه؛ 人 یعنی خودِ آدم.
-  b: یادگیری/درس معنای واژه‌های دیگری از فصل‌های بعد است — 人 با آن‌ها کاری ندارد.
+  a: «کشور» معنی کانجی 国 است.
+  b: این معنی به این کانجی مربوط نیست.
 feedback:
-  f1Fa: شکلِ خودِ آدم است — دو ضربهٔ جدا از بالا.
-  f2HintFa: 'به شکل نگاه کن: دو ضربه که از بالا شروع می‌شوند و به پایین باز می‌شوند.'
-  f3ExplainFa: 人 = انسان/شخص. دو ضربهٔ جدا از بالا؛ همین کانجی آخرِ همهٔ واژه‌های ملیت این فصل می‌نشیند.
+  f1Fa: این کانجی در آخر واژه‌های ملیت می‌آید.
+  f2HintFa: به شکلش نگاه کن؛ شبیه یک آدم ساده است.
+  f3ExplainFa: «人» یعنی «انسان/شخص».
 assessmentRole: practice
 referenceBlockId: kcard-jin
 ```
 - هدف: `kj-4eba`
 - صوت: —
-- Hint (F2): به شکل نگاه کن: دو ضربه که از بالا شروع می‌شوند و به پایین باز می‌شوند.
+- Hint (F2): به شکلش نگاه کن؛ شبیه یک آدم ساده است.
 
 ## بلوک 4 · `blk-ex-kanji-jin-reading` — exercise (تمرین)
 ```yaml blk:blk-ex-kanji-jin-reading
@@ -149,7 +149,7 @@ assessesConcepts:
   - voc-nihonjin
 lineRef: s-first-meeting-01-l3
 difficulty: 2
-promptFa: گوش بده — در این واژه، کانجی 人 چه خوانشی دارد؟
+promptFa: این واژه را بشنو. کانجی «人» در این واژه چه خوانده می‌شود؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -170,18 +170,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: にん خوانشِ دیگری از همین کانجی است که در شمارش آدم‌ها می‌آید (さんにん = سه نفر) — در واژه‌های ملیت، «جین» می‌شنوی.
-  c: ひと خوانشی است که وقتی کانجی تنها و بدون پسوند است می‌آید — در にほんじん آخرِ واژه «جین» است.
+  b: «にん» خوانش دیگری از همین کانجی است، اما در واژه‌های ملیت این فصل این‌طور خوانده نمی‌شود.
+  c: «ひと» خوانش دیگری است که اینجا استفاده نشده.
 feedback:
-  f1Fa: واژهٔ شنیده‌شده با «نی‌هون‌جین» تمام شد — 人 داخل آن «جین» خوانده می‌شود.
-  f2HintFa: 'آخر واژه را بشنو: …جین.'
-  f3ExplainFa: در にほんじん (نی‌هون‌جین) کانجی 人 با خوانش «じん» می‌آید — همهٔ ملیت‌های این فصل همین خوانش را دارند.
+  f1Fa: آخر واژهٔ شنیده‌شده را دقت کن.
+  f2HintFa: پایان واژه «...جین» است.
+  f3ExplainFa: در «にほんじん»، کانجی 人 به صورت «じん» خوانده می‌شود.
 assessmentRole: practice
 referenceBlockId: kcard-jin
 ```
 - هدف: `kj-4eba` + `voc-nihonjin`
 - صوت: صوت مستقل واژه (voc-nihonjin)
-- Hint (F2): آخر واژه را بشنو: …جین.
+- Hint (F2): پایان واژه «...جین» است.
 
 ## بلوک 5 · `kcard-kuni` — kanji-card (کارت کانجی)
 ```yaml blk:kcard-kuni
@@ -259,7 +259,7 @@ characters:
   - 人
   - 国
 initialMode: guided
-instructionsFa: 'اول تماشا کن: ترتیب ضربه‌های این کانجی خودش در بوم نوشته می‌شود و شکلِ نهایی‌اش همان‌جا می‌ماند. بعد با دکمهٔ «شروع تمرین نوشتن» وارد تمرین شو — یک بار با راهنمای خط‌چین بکش و در پایان از حافظه بنویس.'
+instructionsFa: 'اول ببین کانجی چگونه نوشته می‌شود. بعد خودت تمرین کن: یک بار با راهنما و یک بار بدون راهنما.'
 ```
 
 ## بلوک 8 · `blk-ex-kanji-kuni-reading` — exercise (تمرین)
@@ -375,7 +375,7 @@ referenceBlockId: null
 ```yaml blk:wrapup-kanji
 kind: wrap-up
 id: wrapup-kanji
-titleFa: جمع‌بندی ایستگاه کانجی
+titleFa: جمع‌بندی کانجی
 itemsFa:
   - 人 = انسان/شخص — دو ضربهٔ جدا از بالا؛ آخرِ هر ملیت (日本人، 中国人、イラン人، 韓国人) با خوانش «جین»
   - 国 = کشور — قاب مرز + گوهر داخل؛ در ちゅうごく (چین) و かんこく (کره) با خوانش «کُوک»

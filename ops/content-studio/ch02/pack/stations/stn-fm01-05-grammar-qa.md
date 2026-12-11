@@ -27,8 +27,8 @@ station:
   fsrsItems:
     - gr-fm01-desu-qa
     - chrk-fm01-hai
-titleFa: پرسش ですか و تأیید ですね
-objectiveFa: هویت را بپرس (ですか) و شنیده‌ات را تأیید کن (ですね)
+titleFa: پرسیدن و تأیید — ですか و ですね
+objectiveFa: با ですか سؤال بساز و با ですね چیزی را که فهمیده‌ای مودبانه تأیید کن.
 knowledge:
   taughtHere:
     - chrk-hai
@@ -39,10 +39,10 @@ knowledge:
   cumulativeCount: 292
 ---
 
-# ایستگاه ۵ — پرسش ですか و تأیید ですね
+# ایستگاه ۵ — پرسیدن و تأیید — ですか و ですね
 
 - نوع: `grammar` · هسته: بله · زمان: ~۵′
-- هدف: هویت را بپرس (ですか) و شنیده‌ات را تأیید کن (ですね)
+- هدف: با ですか سؤال بساز و با ですね چیزی را که فهمیده‌ای مودبانه تأیید کن.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-03-grammar-desu`
 - خطوط مکالمه: `s-first-meeting-01-l5` · `s-first-meeting-01-l7`
 - در این ایستگاه تدریس می‌شود: `chrk-hai` · `gr-desu-qa` · `identity-question` · `listen-final-intonation`
@@ -65,36 +65,32 @@ focusLineRefs:
 kind: rule-card
 id: blk-g2-rule
 patternJa: です / ですか / ですね
-titleFa: سه شکل یک گزاره
-bodyFa: 'به آخر です فقط یک ذره اضافه کن: か = سؤال شد؛ ね = «پس اینطور است، نه؟». آهنگ پایانی تمیزدهنده است.'
+titleFa: سه پایانِ مهم برای یک جمله
+bodyFa: 'پایان جمله به شنونده کمک می‌کند نوع جمله را تشخیص دهد: «です» برای بیان خبری، «ですか» جمله را پرسشی می‌کند (با جملهٔ خبری، پرسش بله/خیر می‌سازد) و «ですね» برای تأیید یا بازگوییِ مودبانهٔ چیزی است که گوینده برداشت کرده است. آهنگ صدا هم می‌تواند کمک کند، اما به‌تنهایی معیار مطمئنی نیست.'
 structureTable:
   headers:
     - شکل
-    - کار
-    - آهنگ پایانی
+    - کاربرد
     - مثال
   rows:
     - - です
-      - خبر
-      - پایین
-      - にほんじんです
+      - بیان خبر یا هویت
+      - にほんじんです。
     - - ですか
-      - پرسش
-      - بالا
-      - にほんじんですか
+      - ساخت پرسش
+      - にほんじんですか。
     - - ですね
-      - تأیید
-      - نیمه‌پایین
-      - ソラさんですね
+      - تأیید یا بازگوییِ مودبانه
+      - ソラさんですね。
 ```
 
 جدول ساختار (dir=rtl):
 
-| شکل | کار | آهنگ پایانی | مثال |
-| --- | --- | --- | --- |
-| です | خبر | پایین | にほんじんです |
-| ですか | پرسش | بالا | にほんじんですか |
-| ですね | تأیید | نیمه‌پایین | ソラさんですね |
+| شکل | کاربرد | مثال |
+| --- | --- | --- |
+| です | بیان خبر یا هویت | にほんじんです。 |
+| ですか | ساخت پرسش | にほんじんですか。 |
+| ですね | تأیید یا بازگوییِ مودبانه | ソラさんですね。 |
 
 
 ## بلوک 3 · `blk-g2-card-hai` — expression-card (کارت عبارت)
@@ -123,7 +119,7 @@ targetConcept: gr-desu-qa
 assessesConcepts: null
 lineRef: s-first-meeting-01-l5
 difficulty: 1
-promptFa: 'جای خالی: «پس سورا هستید»'
+promptFa: 'جای خالی را کامل کن: «پس شما سورا-سان هستید.»'
 promptJa: ソラさん___。
 promptJaReading: null
 audio: null
@@ -145,18 +141,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: です خبر ساده است — این‌جا «پس سورا هستید، نه؟» می‌خواهی.
-  b: پرسش نیست — خبرِ شنیده‌ات را تأیید می‌کنی.
+  a: «です» فقط خبر ساده می‌دهد؛ اینجا گوینده دارد چیزی را تأیید می‌کند.
+  b: «ですか» سؤال مستقیم می‌سازد، اما این جمله تأییدی است.
 feedback:
-  f1Fa: «پس …» یعنی تأیید شنیده‌ها — پایانهٔ تأکیدی می‌خواهد، نه پرسش و نه خبر ساده.
-  f2HintFa: 'جدول قاعده: ردیفِ تأیید — همان که «پس اینطور است، نه؟» می‌سازد.'
-  f3ExplainFa: ソラさんですね — «پس سورا هستید» (تأیید؛ آهنگ نیمه‌پایین).
+  f1Fa: وقتی چیزی را شنیده‌ای و می‌خواهی برداشتت را مودبانه تأیید کنی، پایان‌بندیِ تأیید در جای خالی می‌نشیند.
+  f2HintFa: معنی جمله «پس شما سورا-سان هستید» است؛ گوینده برداشت خود را تأیید می‌کند.
+  f3ExplainFa: «ソラさんですね» یعنی «پس شما سورا-سان هستید». در اینجا ですね نقش تأییدی دارد.
 assessmentRole: practice
 referenceBlockId: blk-g2-rule
 ```
 - هدف: `gr-desu-qa`
 - صوت: —
-- Hint (F2): جدول قاعده: ردیفِ تأیید — همان که «پس اینطور است، نه؟» می‌سازد.
+- Hint (F2): معنی جمله «پس شما سورا-سان هستید» است؛ گوینده برداشت خود را تأیید می‌کند.
 
 ## بلوک 5 · `blk-g2-examples` — example-set (مجموعهٔ مثال (پلکان fading))
 ```yaml blk:blk-g2-examples
@@ -167,15 +163,15 @@ examples:
     role: anchor
     ja: ソラさんですね。ちゅうごくじんですか。
     reading: sora-san desu ne. chuugokujin desu ka.
-    fa: پس سورا هستید. چینی هستید؟
-    whyFa: بهترین جفتِ آموزشی مکالمه — هر دو در خط ۵.
+    fa: پس شما سورا-سان هستید. آیا چینی هستید؟
+    whyFa: 'این دو جمله در خط ۵ پشت سر هم آمده‌اند: ابتدا یامادا برداشتش را تأیید می‌کند و سپس سؤال می‌پرسد.'
     lineRef: s-first-meeting-01-l5
   - id: g2-ex-2
     role: near
     ja: あのかたは どなたですか。
     reading: anokata wa donata desu ka.
-    fa: آن شخص کیست؟
-    whyFa: پرسش مؤدبانه با همین الگو (خط ۷).
+    fa: ایشان چه کسی هستند؟
+    whyFa: در این جمله، ですか پرسش مودبانه می‌سازد؛ گوینده دربارهٔ شخص دیگری سؤال می‌کند.
     lineRef: s-first-meeting-01-l7
 ```
 
@@ -199,7 +195,7 @@ assessesConcepts:
   - listen-final-intonation
 lineRef: s-first-meeting-01-l7
 difficulty: 2
-promptFa: 'گوش بده: این جمله پرسش است یا تأیید؟ (خط ۷)'
+promptFa: خط ۷ را گوش بده. این جمله سؤال است، خبر است یا تأیید؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -208,9 +204,9 @@ options:
   - id: a
     label: تأیید (ですね)
   - id: b
-    label: خبر (です)
+    label: خبر ساده (です)
   - id: c
-    label: پرسش (ですか)
+    label: سؤال (ですか)
 correctOptionId: c
 clozeTokens: null
 chunks: null
@@ -218,18 +214,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: تأیید (ですね) با آهنگ نیمه‌پایان می‌آید — این جمله با か و آهنگ بالا تمام شد.
-  b: خبر (です) با آهنگ پایین تمام می‌شود — شنیده‌شده بالا تمام شد.
+  a: تأیید با ですね می‌آید و معمولاً آهنگ آخرش مثل سؤال بالا نمی‌رود.
+  b: خبر ساده با です می‌آید و پایانش پایین‌تر است.
 feedback:
-  f1Fa: آهنگ پایانی بالا بود → پرسش با か.
-  f2HintFa: 'به آخر جمله گوش کن: بالا = پرسش، پایین = خبر/تأیید.'
-  f3ExplainFa: あのかたは どなたですか — با か و آهنگ بالاتمام می‌شود.
+  f1Fa: 'به آخر جمله گوش کن: اگر か بشنوی و آهنگ بالا برود، سؤال است.'
+  f2HintFa: این جمله دربارهٔ «چه کسی بودن» یک نفر می‌پرسد.
+  f3ExplainFa: پرسشِ «あのかたは どなたですか» شنیده می‌شود — پس سؤال است.
 assessmentRole: practice
 referenceBlockId: blk-g2-rule
 ```
 - هدف: `gr-desu-qa` + `listen-final-intonation`
 - صوت: —
-- Hint (F2): به آخر جمله گوش کن: بالا = پرسش، پایین = خبر/تأیید.
+- Hint (F2): این جمله دربارهٔ «چه کسی بودن» یک نفر می‌پرسد.
 
 ## بلوک 7 · `blk-g2-drill` — exercise (تمرین)
 ```yaml blk:blk-g2-drill
@@ -251,8 +247,8 @@ targetConcept: gr-desu-qa
 assessesConcepts: null
 lineRef: s-first-meeting-01-l5
 difficulty: 2
-promptFa: 'جای خالی: «پس سورا هستید، نه؟ — چینی هستید؟»'
-promptJa: ソラさんですね。ちゅうごくじん___か。
+promptFa: 'جای خالی را کامل کن: «پس شما سورا-سان هستید. آیا چینی هستید؟»'
+promptJa: ソラさんですね。ちゅうごくじん___。
 promptJaReading: null
 audio: null
 audioLineRef: null
@@ -263,32 +259,29 @@ options:
     label: ですか
   - id: c
     label: ですね
-correctOptionId: a
+correctOptionId: b
 clozeTokens:
-  - ソラさん
-  - ですね
-  - 。
+  - ソラさんですね。
   - ちゅうごくじん
   - null
-  - か
   - 。
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: پیش از か دوبار پرسش‌ساز می‌شود — جمله か را دارد؛ です کافی است.
-  c: ね تأییدِ شنیده‌هاست — این‌جا پرسش با か ساخته می‌شود.
+  a: «です» فقط جملهٔ خبری می‌سازد و در اینجا نشانهٔ سؤال را ندارد.
+  c: «ですね» برداشت یا گفته‌ای را تأیید می‌کند؛ اینجا سؤال مستقیم می‌پرسیم.
 feedback:
-  f1Fa: 'خالی در جملهٔ پرسشی است: گزاره + か.'
-  f2HintFa: جملهٔ نمایش‌داده با か تمام می‌شود — جای خالی، گزارهٔ پرسش است.
-  f3ExplainFa: ソラさんですね (تأیید) + ちゅうごくじんですか (پرسش).
+  f1Fa: جملهٔ اول برداشت گوینده را تأیید می‌کند؛ جملهٔ دوم یک سؤال است.
+  f2HintFa: برای ساخت سؤال بله/خیر، ذرهٔ پرسش را در پایان جملهٔ دوم بیاور.
+  f3ExplainFa: 'جملهٔ درست: «ソラさんですね。ちゅうごくじんですか»؛ یعنی «پس شما سورا-سان هستید. آیا چینی هستید؟».'
 assessmentRole: practice
 referenceBlockId: blk-g2-rule
 ```
 - هدف: `gr-desu-qa`
 - صوت: —
-- Hint (F2): جملهٔ نمایش‌داده با か تمام می‌شود — جای خالی، گزارهٔ پرسش است.
+- Hint (F2): برای ساخت سؤال بله/خیر، ذرهٔ پرسش را در پایان جملهٔ دوم بیاور.
 
 ### سؤال `ex-fm01-g2-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-g2-prod-1
@@ -300,7 +293,7 @@ targetConcept: gr-desu-qa
 assessesConcepts: null
 lineRef: s-first-meeting-01-l7
 difficulty: 2
-promptFa: 'بساز: «[او] استاد است؟» — پرسش مؤدبانه'
+promptFa: با توجه به موضوعی که از قبل معلوم است، سؤال «استاد است؟» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -321,17 +314,17 @@ acceptedChipOrder:
   - q1
   - q2
   - q3
-distractorRationaleFa: null
+distractorRationaleFa: {}
 feedback:
-  f1Fa: پرسش مؤدبانه است — پایانهٔ پرسشی می‌خواهد، نه تأکید.
-  f2HintFa: 'ترتیب: هویت، بعد پایان‌بندی مؤدبانه، بعد ذرهٔ پرسش.'
-  f3ExplainFa: せんせいですか = استاد است؟ (آهنگ پایانی بالا).
+  f1Fa: برای پرسیدن سؤال بله/خیر، か را در پایان جمله می‌آوریم.
+  f2HintFa: ابتدا «استاد»، سپس پایان‌بندی مؤدبانه و در آخر ذرهٔ پرسش.
+  f3ExplainFa: «せんせいですか» یعنی «استاد است؟»؛ موضوع جمله از بافت گفتگو معلوم است.
 assessmentRole: practice
 referenceBlockId: blk-g2-rule
 ```
 - هدف: `gr-desu-qa`
 - صوت: —
-- Hint (F2): ترتیب: هویت، بعد پایان‌بندی مؤدبانه، بعد ذرهٔ پرسش.
+- Hint (F2): ابتدا «استاد»، سپس پایان‌بندی مؤدبانه و در آخر ذرهٔ پرسش.
 
 ### سؤال `ex-fm01-g2-prod-2` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-g2-prod-2
@@ -343,7 +336,7 @@ targetConcept: gr-desu-qa
 assessesConcepts: null
 lineRef: s-first-meeting-01-l5
 difficulty: 2
-promptFa: 'بساز: «خانم کیم هم چینی است؟» (پرسش دربارهٔ کیم — با も)'
+promptFa: 'بساز: «آیا کیم هم چینی است؟» (پرسش دربارهٔ کیم — با も)'
 promptJa: null
 promptJaReading: null
 audio: null
@@ -369,12 +362,12 @@ acceptedChipOrder:
   - m4
 distractorRationaleFa: {}
 feedback:
-  f1Fa: 'ترتیب: موضوع + «هم» → هویت → پایان‌بندی مؤدبانه → ذرهٔ پرسش.'
-  f2HintFa: «هم» روی موضوع می‌نشیند — بعد هویت و پرسش.
-  f3ExplainFa: キムさんも ちゅうごくじんですか — پرسش با も.
+  f1Fa: 'ترتیب: موضوع + «هم» → هویت → پایان‌بندی مودبانه → ذرهٔ پرسش.'
+  f2HintFa: «も» روی موضوع می‌نشیند — بعد هویت و پرسش.
+  f3ExplainFa: «キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟» — پرسش با «も».
 assessmentRole: practice
 referenceBlockId: blk-g2-rule
 ```
 - هدف: `gr-desu-qa`
 - صوت: —
-- Hint (F2): «هم» روی موضوع می‌نشیند — بعد هویت و پرسش.
+- Hint (F2): «も» روی موضوع می‌نشیند — بعد هویت و پرسش.

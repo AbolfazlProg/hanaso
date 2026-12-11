@@ -31,8 +31,8 @@ station:
     - chrk-fm01-yoroshiku
     - chrk-fm01-anokata-donata
     - s-line-fm01-l3
-titleFa: آیین آشنایی — سه فرمول + پرسش مؤدبانه
-objectiveFa: فرمول‌های آشنایی را در جای درست به‌کار ببر
+titleFa: عبارت‌های آشنایی
+objectiveFa: عبارت‌های کلیدی آشنایی را در جای درست به‌کار ببر.
 knowledge:
   taughtHere:
     - chrk-anokata-donata
@@ -43,10 +43,10 @@ knowledge:
   cumulativeCount: 292
 ---
 
-# ایستگاه ۶ — آیین آشنایی — سه فرمول + پرسش مؤدبانه
+# ایستگاه ۶ — عبارت‌های آشنایی
 
 - نوع: `expression` · هسته: بله · زمان: ~۳′
-- هدف: فرمول‌های آشنایی را در جای درست به‌کار ببر
+- هدف: عبارت‌های کلیدی آشنایی را در جای درست به‌کار ببر.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab`
 - خطوط مکالمه: `s-first-meeting-01-l1` · `s-first-meeting-01-l3` · `s-first-meeting-01-l7` · `s-first-meeting-01-l13`
 - در این ایستگاه تدریس می‌شود: `chrk-anokata-donata` · `chrk-hajimemashite` · `chrk-konnichiwa` · `chrk-yoroshiku`
@@ -87,7 +87,7 @@ targetConcept: chrk-hajimemashite
 assessesConcepts: null
 lineRef: s-first-meeting-01-l3
 difficulty: 1
-promptFa: اولین بار کسی را می‌بینی و معرفی می‌شوید — با چه چیزی شروع می‌کنی؟
+promptFa: اولین بار است کسی را می‌بینی و می‌خواهی خودت را معرفی کنی. با کدام عبارت شروع می‌کنی؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -106,18 +106,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: こんにちは سلامِ روزانه است — برای هر ساعتی، نه مخصوص اولین دیدار.
-  c: よろしく おねがいします پایان آیین آشنایی است، نه آغاز آن.
+  b: «こんにちは» سلام روزمره است، اما جملهٔ ویژهٔ شروع آشنایی نیست.
+  c: «よろしく おねがいします» معمولاً در پایان معرفی گفته می‌شود.
 feedback:
-  f1Fa: آغازگرِ آیین آشنایی — عبارتی که فقط در نخستین دیدار گفته می‌شود، نه سلامِ روزانه و نه گامِ پایانی.
-  f2HintFa: 'ترتیب آیین: اول «از آشنایی خوشبختم»، بعد معرفی، بعد یوروشیکو.'
-  f3ExplainFa: はじめまして = از آشنایی‌تان خوشبختم — فقط اولین ملاقات.
+  f1Fa: برای شروع آشناییِ اولین دیدار، یک عبارت ویژه داریم.
+  f2HintFa: 'ترتیب رایج این است: اول عبارتِ آغازینِ آشنایی، بعد معرفی، بعد فرمول پایانی.'
+  f3ExplainFa: «はじめまして» یعنی «از آشنایی‌تان خوشبختم» و برای شروع اولین دیدار استفاده می‌شود.
 assessmentRole: practice
 referenceBlockId: blk-e1-card-hajimemashite
 ```
 - هدف: `chrk-hajimemashite`
 - صوت: —
-- Hint (F2): ترتیب آیین: اول «از آشنایی خوشبختم»، بعد معرفی، بعد یوروشیکو.
+- Hint (F2): ترتیب رایج این است: اول عبارتِ آغازینِ آشنایی، بعد معرفی، بعد فرمول پایانی.
 
 ## بلوک 4 · `blk-e1-card-yoroshiku` — expression-card (کارت عبارت)
 ```yaml blk:blk-e1-card-yoroshiku
@@ -145,7 +145,7 @@ targetConcept: chrk-yoroshiku
 assessesConcepts: null
 lineRef: s-first-meeting-01-l13
 difficulty: 1
-promptFa: آیین معرفی تمام شد — دو طرف با هم چه می‌گویند؟
+promptFa: معرفی تمام شده است. در پایان آشنایی معمولاً چه می‌گویید؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -164,18 +164,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: はじめまして آغاز آیین است — پایانش این نیست.
-  c: こんにちは سلامِ روزانه است — جای آیین آشنایی نیست.
+  b: «はじめまして» برای شروع آشنایی است، نه پایان آن.
+  c: «こんにちは» فقط سلام روزمره است.
 feedback:
-  f1Fa: گامِ پایانی آیین — عبارتی که رابطهٔ تازه را جمع می‌بندد، نه سلامِ روزانه و نه آغازگرِ آشنایی.
-  f2HintFa: 'معنایش: «از رابطهٔمان خوشحال می‌شوم» — بستن آیین.'
-  f3ExplainFa: هر دو طرف در پایان با هم می‌گویند よろしく おねがいします.
+  f1Fa: این جمله برای بستنِ مودبانهٔ آشنایی استفاده می‌شود.
+  f2HintFa: همان جمله‌ای که دو نفر در پایان مکالمه با هم گفتند.
+  f3ExplainFa: در پایان آشنایی می‌گوییم «よろしく おねがいします».
 assessmentRole: practice
 referenceBlockId: blk-e1-card-yoroshiku
 ```
 - هدف: `chrk-yoroshiku`
 - صوت: —
-- Hint (F2): معنایش: «از رابطهٔمان خوشحال می‌شوم» — بستن آیین.
+- Hint (F2): همان جمله‌ای که دو نفر در پایان مکالمه با هم گفتند.
 
 ## بلوک 6 · `blk-e1-ret-2` — exercise (تمرین)
 ```yaml blk:blk-e1-ret-2
@@ -195,7 +195,7 @@ targetConcept: chrk-yoroshiku
 assessesConcepts: null
 lineRef: s-first-meeting-01-l3
 difficulty: 2
-promptFa: معرفی‌ات تمام شد — با چه عبارتی می‌بندی؟
+promptFa: بعد از گفتن اسم و چند جمله دربارهٔ خودت، با کدام عبارت معرفی‌ات را جمع می‌بندی؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -214,18 +214,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: はじめまして آغاز است، نه پایان.
-  c: そうですか واکنش به اطلاعات تازه است — جای آیین معرفی نیست.
+  a: «はじめまして» را اول آشنایی می‌گوییم.
+  c: «そうですか» واکنش به خبر تازه است، نه جملهٔ پایان معرفی.
 feedback:
-  f1Fa: گامِ پایانی آیین — جمع‌بندِ رابطهٔ تازه؛ آغازگر و واکنش‌ها جای این‌جا نیستند.
-  f2HintFa: هر دو طرف در پایان با هم می‌گویندش.
-  f3ExplainFa: よろしく おねがいします = از رابطه‌مان خوشحالم / بردم را بدار.
+  f1Fa: این عبارت پایان طبیعیِ یک معرفی کوتاه است.
+  f2HintFa: بعد از معرفی، معمولاً همین جمله را می‌گویند.
+  f3ExplainFa: جملهٔ درست «よろしく おねがいします» است.
 assessmentRole: practice
 referenceBlockId: blk-e1-card-yoroshiku
 ```
 - هدف: `chrk-yoroshiku`
 - صوت: —
-- Hint (F2): هر دو طرف در پایان با هم می‌گویندش.
+- Hint (F2): بعد از معرفی، معمولاً همین جمله را می‌گویند.
 
 ## بلوک 7 · `blk-e1-card-anokata` — expression-card (کارت عبارت)
 ```yaml blk:blk-e1-card-anokata
@@ -253,7 +253,7 @@ targetConcept: chrk-anokata-donata
 assessesConcepts: null
 lineRef: s-first-meeting-01-l7
 difficulty: 1
-promptFa: مؤدبانه می‌پرسی یک شخص سوم که نمی‌شناسی کیست — کدام جمله؟
+promptFa: می‌خواهی با احترام دربارهٔ شخص دیگری بپرسی «ایشان چه کسی هستند؟». کدام جمله مناسب است؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -272,18 +272,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: پرسش دربارهٔ شغل است، نه «کیست؟» — و せんせい را از قبل نمی‌دانی.
-  c: جوابِ معرفی خودت است، نه پرسش.
+  b: این جمله یعنی «استاد است؟» و فقط دربارهٔ شغل می‌پرسد.
+  c: این یعنی «من هستم» و جواب است، نه سؤال.
 feedback:
-  f1Fa: پرسش با واژهٔ مؤدبانهٔ «آن [آقا/خانم]» آغاز می‌شود و با پرسش‌ساز تمام می‌شود — نه معرفی خودت، نه پرسشِ شغل.
-  f2HintFa: 'معنایش: «آن [آقا/خانم] کیست؟» — با あのかた.'
-  f3ExplainFa: میکی همین را دربارهٔ شخصِ سوم می‌پرسد.
+  f1Fa: برای پرسش محترمانه دربارهٔ شخصی دیگر، از عبارت آموخته‌شده استفاده کن.
+  f2HintFa: جمله با «あのかたは» شروع می‌شود.
+  f3ExplainFa: «あのかたは どなたですか» یعنی «ایشان چه کسی هستند؟».
 assessmentRole: practice
 referenceBlockId: blk-e1-card-anokata
 ```
 - هدف: `chrk-anokata-donata`
 - صوت: —
-- Hint (F2): معنایش: «آن [آقا/خانم] کیست؟» — با あのかた.
+- Hint (F2): جمله با «あのかたは» شروع می‌شود.
 
 ## بلوک 9 · `blk-e1-ret-3` — exercise (تمرین)
 ```yaml blk:blk-e1-ret-3
@@ -303,7 +303,7 @@ targetConcept: chrk-hajimemashite
 assessesConcepts: null
 lineRef: s-first-meeting-01-l3
 difficulty: 2
-promptFa: سه گام آیین معرفی را به ترتیب بچین
+promptFa: سه بخش یک معرفی ساده را به ترتیب درست بچین.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -326,22 +326,22 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa: {}
 feedback:
-  f1Fa: 'ترتیب آیین: خوشبختم → معرفی → یوروشیکو.'
-  f2HintFa: اول خوشبختم می‌آید — معرفی وسط است و بستنِ آیین آخر.
-  f3ExplainFa: はじめまして、やまだです。よろしく おねがいします。
+  f1Fa: اول شروع آشنایی، بعد معرفی خودت، بعد پایان مودبانه.
+  f2HintFa: عبارتِ آغازینِ آشنایی همیشه اول می‌آید و فرمولِ پایانیِ معرفی آخر.
+  f3ExplainFa: 'ترتیب درست: はじめまして → [نام]です → よろしく おねがいします.'
 assessmentRole: practice
 referenceBlockId: blk-e1-card-hajimemashite
 ```
 - هدف: `chrk-hajimemashite`
 - صوت: —
-- Hint (F2): اول خوشبختم می‌آید — معرفی وسط است و بستنِ آیین آخر.
+- Hint (F2): عبارتِ آغازینِ آشنایی همیشه اول می‌آید و فرمولِ پایانیِ معرفی آخر.
 
 ## بلوک 10 · `blk-e1-wrap` — wrap-up (جمع‌بندی)
 ```yaml blk:blk-e1-wrap
 kind: wrap-up
 id: blk-e1-wrap
-titleFa: آیین آشنایی
+titleFa: جمع‌بندی عبارت‌های آشنایی
 itemsFa:
-  - こんにちは (سلام) → はじめまして (از آشنایی‌تان خوشبختم) → [نام]です (معرفی) → よろしく おねがいします (از رابطه‌مان خوشحالم)
-  - ۵ کارت عبارت ثبت شد.
+  - 'یک معرفی ساده معمولاً این طور پیش می‌رود: こんにちは → はじめまして → [نام]です → よろしく おねがいします.'
+  - 'برای پرسیدن مودبانه دربارهٔ یک نفر دیگر هم یاد گرفتی: あのかたは どなたですか.'
 ```

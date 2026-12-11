@@ -29,8 +29,8 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems: []
-titleFa: گوشِ دوم — ん خیشومی و آهنگ ردّ مؤدب
-objectiveFa: かんこく را از かこく تمیز بده و ردّ مؤدبانه را بشناس
+titleFa: گوش دادن ۲ — صدای بینی‌دارِ ん و آهنگ پاسخ مودبانه
+objectiveFa: صدای «ん» را درست بشنوی و بفهمی ردّ مودبانه در مکالمه چگونه شنیده می‌شود.
 knowledge:
   taughtHere:
     - listen-nasal-mora
@@ -38,10 +38,10 @@ knowledge:
   cumulativeCount: 289
 ---
 
-# ایستگاه ۱۵ — گوشِ دوم — ん خیشومی و آهنگ ردّ مؤدب
+# ایستگاه ۱۵ — گوش دادن ۲ — صدای بینی‌دارِ ん و آهنگ پاسخ مودبانه
 
 - نوع: `listen` · هسته: بله · زمان: ~۳′
-- هدف: かんこく را از かこく تمیز بده و ردّ مؤدبانه را بشناس
+- هدف: صدای «ん» را درست بشنوی و بفهمی ردّ مودبانه در مکالمه چگونه شنیده می‌شود.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-11-vocab2` · `stn-fm01-14-expression`
 - خطوط مکالمه: `s-first-meeting-01-l9` · `s-first-meeting-01-l10` · `s-first-meeting-01-l11` · `s-first-meeting-01-l12`
 - در این ایستگاه تدریس می‌شود: `listen-nasal-mora`
@@ -53,8 +53,8 @@ knowledge:
 kind: listening-task
 id: blk-l2-task
 taskId: listen-2
-titleFa: گوشِ دوم
-bodyFa: 'در این درس دوباره فقط با گوش کار می‌کنی: اول مورای خیشومی ん را می‌آموزی، بعد بدون دیدن متن، با صدا پاسخ می‌دهی. دکمهٔ پخش هر پرسش، همان چیزی را که باید بشنوی پخش می‌کند.'
+titleFa: تمرین شنیداری — صدای ん
+bodyFa: 'در این ایستگاه روی یک صدای مهم تمرکز می‌کنیم: «ん». این صدا یک مورای کامل است. اگر آن را نشنوی یا حذف کنی، واژه عوض می‌شود.'
 ```
 
 ## بلوک 2 · `blk-l2-nm-rule` — rule-card (کارت قاعده)
@@ -62,33 +62,33 @@ bodyFa: 'در این درس دوباره فقط با گوش کار می‌کنی
 kind: rule-card
 id: blk-l2-nm-rule
 patternJa: かんこく ↔ かこく
-titleFa: مورای خیشومی — ん
-bodyFa: 'در ژاپنی ん یک مورای کامل است، مثل هر صدای دیگر. かんこく (کره) چهار مورا دارد: か+ん+こ+く — اگر ん را جا بیندازی، かこく می‌ماند که واژه نیست. همین ん را در かんこくじん (کره‌ای) هم می‌شنوی.'
+titleFa: «ん» یک صدای کامل است
+bodyFa: 'در ژاپنی، «ん» یک مورا (واحد زمانی مستقل در تلفظ) به شمار می‌آید؛ پس نباید آن را حذف کرد یا با صدای کناری یکی گرفت. «かんこく» چهار مورا دارد: か・ん・こ・く. در «かんこくじん» نیز شش مورا می‌شنوی: か・ん・こ・く・じ・ん.'
 structureTable:
   headers:
-    - درست (با ん)
-    - نادرست (بدون ん)
-    - شنیدن
+    - صورت معیار
+    - صورت ناقص برای مقایسه
+    - نکتهٔ شنیداری
   rows:
-    - - かんこく — کان‌کوکو (کره)، ۴ مورا
-      - かこく — واژه نیست
-      - کانْ…کو — ん کامل ادا می‌شود
-    - - かんこくじん — کان‌کوکوجین (کره‌ای)
-      - かここじん — واژه نیست
-      - همان ん، داخل واژهٔ ملیت
+    - - かんこく — کرهٔ جنوبی (۴ مورا)
+      - かこく — ん حذف شده
+      - پس از か یک مورا مستقلِ ん می‌آید.
+    - - かんこくじん — اهل کرهٔ جنوبی (۶ مورا)
+      - かこくじん — مورای ん حذف شده
+      - در واژهٔ کامل هم ん را جداگانه می‌شنوی.
 listenWords:
   - かんこく
   - かんこくじん
-listenNoteFa: صدای شکل‌های درست پخش می‌شود؛ شکل‌های نادرست واژه نیستند و صدای ثبت‌شده ندارند.
-persianBridgeFa: 'مثل فارسی: در «فانوس»، «ن» یک صدای کامل است — حذفش کنی «فاوس» می‌شود، بی‌معنا.'
+listenNoteFa: صورت‌های معیار را می‌توانی گوش بدهی. شکل‌های ناقص برای مقایسه‌اند و در این تمرین واژهٔ درست نیستند.
+persianBridgeFa: 'مثل فارسی: در «فانوس»، «ن» یک صدای کامل است — حذفش کنی «فاوس» بی‌معنا می‌شود؛ «ん» هم یک مورای کامل است. برای شنیدنش، پس از «か» یک واحد زمانیِ کامل گوش بده و بعد «こ» شروع می‌شود.'
 ```
 
 جدول ساختار (dir=rtl):
 
-| درست (با ん) | نادرست (بدون ん) | شنیدن |
+| صورت معیار | صورت ناقص برای مقایسه | نکتهٔ شنیداری |
 | --- | --- | --- |
-| かんこく — کان‌کوکو (کره)، ۴ مورا | かこく — واژه نیست | کانْ…کو — ん کامل ادا می‌شود |
-| かんこくじん — کان‌کوکوجین (کره‌ای) | かここじん — واژه نیست | همان ん، داخل واژهٔ ملیت |
+| かんこく — کرهٔ جنوبی (۴ مورا) | かこく — ん حذف شده | پس از か یک مورا مستقلِ ん می‌آید. |
+| かんこくじん — اهل کرهٔ جنوبی (۶ مورا) | かこくじん — مورای ん حذف شده | در واژهٔ کامل هم ん را جداگانه می‌شنوی. |
 
 
 ## بلوک 3 · `blk-l2-engage-1` — exercise (تمرین)
@@ -110,7 +110,7 @@ assessesConcepts:
   - listen-nasal-mora
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: 'گوش بده: واژهٔ «کره» را با کدام شکل شنیدی؟'
+promptFa: به این بخش از واژه گوش بده. کدام شکل درست را می‌شنوی؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -124,7 +124,7 @@ options:
   - id: b
     label: かこく
   - id: c
-    label: かここ
+    label: かんこ
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -132,18 +132,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: かこく مورای خیشومی ん را جا انداخته — «کاکوک» باقی می‌ماند.
-  c: かここ مورای پایانی く را جا انداخته — شنیده‌شده کامل بود.
+  b: در این گزینه صدای بینی‌دارِ «ん» حذف شده است.
+  c: در این گزینه بخش پایانیِ «く» حذف شده است.
 feedback:
-  f1Fa: شنیده‌شده چهار مورا داشت — یکی از آن‌ها صدای خیشومی بود.
-  f2HintFa: 'قاعدهٔ همین درس: ん یک مورای کامل است، وسطِ همین واژه.'
-  f3ExplainFa: かんこく = kankoku = کره — با مورای خیشومی ん.
+  f1Fa: پس از か، یک صدای بینی‌دارِ مستقل می‌آید؛ آن را حذف نکن.
+  f2HintFa: 'این بخش ۴ مورا دارد: か・ん・こ・く.'
+  f3ExplainFa: شکل درست «かんこく» است؛ «ん» یک مورا و بخش مستقلی از تلفظ واژه است.
 assessmentRole: practice
 referenceBlockId: blk-l2-nm-rule
 ```
 - هدف: `voc-kankokujin` + `listen-nasal-mora`
 - صوت: صوت مستقل فرمِ かんこく (خانوادهٔ voc-kankokujin)
-- Hint (F2): قاعدهٔ همین درس: ん یک مورای کامل است، وسطِ همین واژه.
+- Hint (F2): این بخش ۴ مورا دارد: か・ん・こ・く.
 
 ## بلوک 4 · `blk-l2-drill-1` — exercise (تمرین)
 ```yaml blk:blk-l2-drill-1
@@ -159,24 +159,23 @@ op: keep
 id: ex-fm01-l2-aud-1
 type: audio-meaning
 targetSkill: listening
-targetConcept: gr-dewa-arimasen
+targetConcept: listen-final-intonation
 assessesConcepts:
-  - gr-dewa-arimasen
-  - listen-final-intonation
+  - gr-mo
 lineRef: s-first-meeting-01-l9
 difficulty: 2
-promptFa: 'گوش بده (خط ۹): یامادا چه نوع جمله‌ای گفت؟'
+promptFa: خط ۹ را گوش بده. یامادا چه نوع جمله‌ای گفت؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: s-first-meeting-01-l9
 options:
   - id: a
-    label: خبر ساده
+    label: خبر ساده (آهنگ پایانی پایین)
   - id: b
-    label: پرسش با も
+    label: پرسش بله/خیر (آهنگ پایانی بالا)
   - id: c
-    label: نفی
+    label: جملهٔ منفی
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -184,18 +183,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: خبرِ ساده آهنگِ پایینی دارد — این جمله بالا تمام شد و か داشت.
-  c: نفی با では ありません می‌آید — این جمله پرسشِ か داشت.
+  a: خبر ساده با آهنگ پایانی پایین گفته می‌شود؛ این جمله بالا تمام شد و «か» داشت.
+  c: جملهٔ منفی در این فصل با «では ありません» ساخته می‌شود؛ این جمله پرسشی بود و «か» داشت.
 feedback:
-  f1Fa: آهنگ پایانی بالا + ですか = پرسش.
-  f2HintFa: دربارهٔ کیم و شبیه‌بودن به سورا.
-  f3ExplainFa: キムさんも ちゅうごくじんですか = پرسش با も.
+  f1Fa: آهنگ پایانی بالا + «ですか» = پرسش.
+  f2HintFa: دربارهٔ کیم و شبیه‌بودن به سورا — با «も».
+  f3ExplainFa: «キムさんも ちゅうごくじんですか» = پرسش با «も».
 assessmentRole: practice
 referenceBlockId: null
 ```
-- هدف: `gr-dewa-arimasen` + `listen-final-intonation`
+- هدف: `listen-final-intonation` + `gr-mo`
 - صوت: —
-- Hint (F2): دربارهٔ کیم و شبیه‌بودن به سورا.
+- Hint (F2): دربارهٔ کیم و شبیه‌بودن به سورا — با «も».
 
 ## بلوک 5 · `blk-l2-drill-2` — exercise (تمرین)
 ```yaml blk:blk-l2-drill-2
@@ -218,7 +217,7 @@ assessesConcepts:
   - gr-dewa-arimasen
 lineRef: s-first-meeting-01-l10
 difficulty: 2
-promptFa: 'گوش بده: این ردِّ مؤدبانه را چه کسی می‌گوید؟'
+promptFa: خط ۱۰ را گوش بده (یا در مکالمه مرور کن). این ردّ مودبانه را چه کسی می‌گوید؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -237,18 +236,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: یامادا همان کسی است که فرضِ غلط را ساخت — اصلاح از او نیست.
-  c: کیم خودش تازه رسیده و در پایان می‌آید — این اصلاح از کسی دیگر است.
+  b: یامادا حدس را زده بود، نه کسی که آن را اصلاح کند.
+  c: کیم موضوع این جمله است، اما گویندهٔ آن نیست.
 feedback:
-  f1Fa: کسی که همکلاسی‌اش را معرفی می‌کند.
-  f2HintFa: این رد دربارهٔ کیم است — پس خودِ کیم نیست.
-  f3ExplainFa: سورا فرض یامادا را اصلاح می‌کند.
+  f1Fa: این جمله یک اصلاح مودبانه دربارهٔ کیم است.
+  f2HintFa: این رد دربارهٔ کیم است — کیم خودش تازه رسیده است؛ جواب درست را کسی دیگر می‌دهد.
+  f3ExplainFa: 'گوینده سوراست: او می‌گوید کیم چینی نیست و اهل کرهٔ جنوبی است.'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `identity-vocab-core` + `voc-kankokujin` · `gr-dewa-arimasen`
 - صوت: —
-- Hint (F2): این رد دربارهٔ کیم است — پس خودِ کیم نیست.
+- Hint (F2): این رد دربارهٔ کیم است — کیم خودش تازه رسیده است؛ جواب درست را کسی دیگر می‌دهد.
 
 ### سؤال `ex-fm01-l2-mp-1` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
 ```yaml ex:ex-fm01-l2-mp-1
@@ -261,7 +260,7 @@ assessesConcepts:
   - listen-nasal-mora
 lineRef: s-first-meeting-01-l10
 difficulty: 3
-promptFa: 'گوش بده: کدام ملیت را شنیدی؟ (تفاوت ん خیشومی)'
+promptFa: به واژه گوش بده و شکل درستِ آن را انتخاب کن.
 promptJa: null
 promptJaReading: null
 audio:
@@ -270,9 +269,9 @@ audio:
 audioLineRef: null
 options:
   - id: a
-    label: かここじん
+    label: かこくじん
   - id: b
-    label: かんこくじん (کره‌ای)
+    label: かんこくじん (اهل کرهٔ جنوبی)
   - id: c
     label: かんこじん
 correctOptionId: b
@@ -282,15 +281,15 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: かここじん مورای خیشومی ん را جا انداخته — «کاکوجین» باقی می‌ماند.
-  c: かんこじん مورای く را جا انداخته — شنیده‌شده کامل بود.
+  a: در این گزینه، مورای ん حذف شده است.
+  c: در این گزینه، علاوه بر ん، مورای く هم حذف شده است.
 feedback:
-  f1Fa: شنیده‌شده شش مورا داشت — مورای خیشومی وسطش کامل ادا شد.
-  f2HintFa: یک مورای خیشومی در میانه هست.
-  f3ExplainFa: かんこくじん = kankokujin — بدون ん واژهٔ دیگری می‌شود.
+  f1Fa: به «ん» و «く» در میانهٔ واژه دقت کن.
+  f2HintFa: '«かんこくじん» شش مورا دارد: か・ん・こ・く・じ・ん.'
+  f3ExplainFa: شکل درست «かんこくじん» است؛ یعنی «اهل کرهٔ جنوبی».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-kankokujin` + `listen-nasal-mora`
 - صوت: صوت مستقل واژه (voc-kankokujin)
-- Hint (F2): یک مورای خیشومی در میانه هست.
+- Hint (F2): «かんこくじん» شش مورا دارد: か・ん・こ・く・じ・ん.

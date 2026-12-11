@@ -24,8 +24,8 @@ station:
   introducesGlyphs: null
   fsrsItems:
     - gr-fm01-kara-kimashita
-titleFa: خاستگاه — 〜から きました
-objectiveFa: 'بگو از کجا آمده‌ای: かんこくから きました / イランから きました'
+titleFa: گفتن خاستگاه — 〜から きました
+objectiveFa: بگویی از کجا آمده‌ای.
 knowledge:
   taughtHere:
     - gr-kara-kimashita
@@ -34,10 +34,10 @@ knowledge:
   cumulativeCount: 290
 ---
 
-# ایستگاه ۱۶ — خاستگاه — 〜から きました
+# ایستگاه ۱۶ — گفتن خاستگاه — 〜から きました
 
 - نوع: `grammar` · هسته: بله · زمان: ~۵′
-- هدف: بگو از کجا آمده‌ای: かんこくから きました / イランから きました
+- هدف: بگویی از کجا آمده‌ای.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-11-vocab2`
 - خطوط مکالمه: `s-first-meeting-01-l12`
 - در این ایستگاه تدریس می‌شود: `gr-kara-kimashita` · `origin-statement`
@@ -61,18 +61,18 @@ displayLineRef: s-first-meeting-01-l12
 highlightSurfaces:
   - かんこくから
   - きました
-questionFa: در «از کره آمدم»، جای から کجاست؟
+questionFa: در جملهٔ «از کرهٔ جنوبی آمده‌ام»، واژهٔ «から» کجا می‌آید؟
 options:
   - id: a
-    label: بعد از مکان، قبل از فعل
+    label: بعد از نام مکان
   - id: b
-    label: اول جمله، قبل از مکان
+    label: قبل از نام مکان
   - id: c
-    label: آخر جمله
+    label: آخرِ کل جمله
 assessesConcepts:
   - sov-bridge-persian
 correctOptionId: a
-explainFa: 'かんこく + から + きました = مکان + «از» + «آمد» — برعکس فارسی که «از» قبل از مکان می‌آید: ژاپنی می‌گوید «کره‌از آمدم».'
+explainFa: 'در ژاپنی می‌گوییم «かんこくから きました»: ابتدا نام مکان، سپس から و بعد فعل می‌آید. بنابراین から پس از نام مکان قرار می‌گیرد.'
 ```
 
 ## بلوک 3 · `blk-g5-rule` — rule-card (کارت قاعده)
@@ -80,23 +80,23 @@ explainFa: 'かんこく + から + きました = مکان + «از» + «آم�
 kind: rule-card
 id: blk-g5-rule
 patternJa: 〜から きました
-titleFa: خاستگاه
-bodyFa: '[مکان] から きました = از [مکان] آمده‌ام. から بعد از مکان می‌نشیند و ました یعنی کار در گذشته انجام شده. هویت با です، خاستگاه با 〜から きました — دو کار متفاوت، هر دو درست.'
+titleFa: گفتن خاستگاه
+bodyFa: 'برای گفتن اینکه از کجا آمده‌ای، از این الگو استفاده کن: [نام مکان] + から + きました. معنی آن «از [نام مکان] آمده‌ام» است. در فارسی «از» پیش از نام مکان می‌آید، اما در ژاپنی から پس از نام مکان قرار می‌گیرد.'
 structureTable:
   headers:
-    - هویت (です)
-    - خاستگاه (から きました)
+    - گفتن ملیت
+    - گفتن خاستگاه
   rows:
-    - - かんこくじんです (کره‌ای است)
-      - かんこくから きました (از کره آمده)
-persianBridgeFa: 'فارسی: «از تهران آمدم» — ژاپنی همان را برعکس می‌چیند: «تهران-از آمدم». فعل آخر است، مثل همیشه.'
+    - - かんこくじんです (اهل کرهٔ جنوبی است)
+      - かんこくから きました (از کرهٔ جنوبی آمده‌ام)
+persianBridgeFa: 'فارسی: «از کرهٔ جنوبی آمده‌ام»؛ ژاپنی: «かんこく + から + きました». در این الگو، から بعد از مکان و فعل در پایان جمله می‌آید.'
 ```
 
 جدول ساختار (dir=rtl):
 
-| هویت (です) | خاستگاه (から きました) |
+| گفتن ملیت | گفتن خاستگاه |
 | --- | --- |
-| かんこくじんです (کره‌ای است) | かんこくから きました (از کره آمده) |
+| かんこくじんです (اهل کرهٔ جنوبی است) | かんこくから きました (از کرهٔ جنوبی آمده‌ام) |
 
 
 ## بلوک 4 · `blk-g5-examples` — example-set (مجموعهٔ مثال (پلکان fading))
@@ -108,15 +108,15 @@ examples:
     role: anchor
     ja: かんこくから きました。
     reading: kankoku kara kimashita.
-    fa: از کره آمده‌ام.
-    whyFa: از مکالمه (خط ۱۲) — جملهٔ ورود کیم.
+    fa: از کرهٔ جنوبی آمده‌ام.
+    whyFa: این جمله را کیم در خط ۱۲ می‌گوید.
     lineRef: s-first-meeting-01-l12
   - id: g5-ex-2
     role: near
     ja: イランから きました。
     reading: iran kara kimashita.
     fa: از ایران آمده‌ام.
-    whyFa: جملهٔ خودِ تو!
+    whyFa: همین الگو را می‌توانی با نام مکان دیگری هم به کار ببری.
   - id: g5-ex-3
     role: varied
     ja: とうきょうから きました。
@@ -147,18 +147,18 @@ assessesConcepts:
   - chrk-hajimemashite
 lineRef: s-first-meeting-01-l12
 difficulty: 2
-promptFa: 'گوش بده (خط ۱۲): کیم چه کرد؟'
+promptFa: خط ۱۲ را گوش بده (یا در مکالمه مرور کن). کیم در این خط چه می‌کند؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: s-first-meeting-01-l12
 options:
   - id: a
-    label: سفارش نوشیدنی داد
+    label: سفارش می‌دهد
   - id: b
-    label: خودش را کامل معرفی کرد و گفت از کره آمده
+    label: خودش را معرفی می‌کند و می‌گوید از کرهٔ جنوبی آمده است
   - id: c
-    label: از یامادا دربارهٔ علی پرسید
+    label: دربارهٔ علی سؤال می‌پرسد
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -166,18 +166,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: سفارش نوشیدنی نیست — یک آیینِ معرفی کامل شنیدید.
-  c: این معرفیِ خودِ کیم است — پرسشی دربارهٔ علی در کار نیست.
+  a: در این خط سفارشی داده نمی‌شود.
+  c: سؤال دربارهٔ علی مربوط به بخش قبلی مکالمه است.
 feedback:
-  f1Fa: 'معرفی کاملِ تازه‌وارد است: نام + خاستگاه + یوروشیکو.'
-  f2HintFa: はじめまして را که شنیدی، معرفی است.
-  f3ExplainFa: はじめまして、キムです。かんこくから きました。
+  f1Fa: این خط یک معرفی کوتاه کامل است.
+  f2HintFa: در این خط هم «はじめまして» هست و هم «から きました».
+  f3ExplainFa: کیم خودش را معرفی می‌کند و می‌گوید از کرهٔ جنوبی آمده است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `identity-vocab-core` + `gr-kara-kimashita` · `chrk-hajimemashite`
 - صوت: —
-- Hint (F2): はじめまして را که شنیدی، معرفی است.
+- Hint (F2): در این خط هم «はじめまして» هست و هم «から きました».
 
 ### سؤال `ex-fm01-g5-order-1` — word-order (چیدن قطعه‌ها به ترتیب) · d۲ · practice
 ```yaml ex:ex-fm01-g5-order-1
@@ -189,7 +189,7 @@ targetConcept: gr-kara-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 2
-promptFa: 'بچین: «از کره آمدم»'
+promptFa: جملهٔ «از کرهٔ جنوبی آمده‌ام» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -209,15 +209,15 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa: {}
 feedback:
-  f1Fa: مکان + から، بعد فعل.
-  f2HintFa: 'برعکس فارسی: تکهٔ مکان + «از» اولِ جملهٔ ژاپنی می‌نشیند و فعل همیشه آخر.'
-  f3ExplainFa: かんこくから きました = از کره آمدم.
+  f1Fa: اول نام مکان و から را بیاور؛ بعد فعل را قرار بده.
+  f2HintFa: در این ساخت، から پس از نام مکان می‌آید.
+  f3ExplainFa: «かんこくから きました» یعنی «از کرهٔ جنوبی آمده‌ام».
 assessmentRole: practice
 referenceBlockId: blk-g5-rule
 ```
 - هدف: `gr-kara-kimashita`
 - صوت: —
-- Hint (F2): برعکس فارسی: تکهٔ مکان + «از» اولِ جملهٔ ژاپنی می‌نشیند و فعل همیشه آخر.
+- Hint (F2): در این ساخت، から پس از نام مکان می‌آید.
 
 ### سؤال `ex-fm01-g5-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-g5-prod-1
@@ -229,7 +229,7 @@ targetConcept: gr-kara-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 2
-promptFa: 'بساز: «از ایران آمده‌ام»'
+promptFa: جملهٔ «از ایران آمده‌ام» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -243,18 +243,18 @@ chips:
   - id: i1
     ja: イランから
   - id: i2
-    ja: きました
+    ja: きました。
 acceptedChipOrder:
   - i1
   - i2
-distractorRationaleFa: null
+distractorRationaleFa: {}
 feedback:
-  f1Fa: دو تکه کافی است.
-  f2HintFa: اول تکهٔ مکان، بعد فعلِ گذشتهٔ «آمدن».
-  f3ExplainFa: イランから きました = از ایران آمدم — جملهٔ خودت!
+  f1Fa: 'فقط دو تکه لازم داری: مکان + از، و فعل.'
+  f2HintFa: اول نام کشور همراه ذرهٔ «از»، بعد فعلِ آمدن.
+  f3ExplainFa: 'جملهٔ درست: «イランから きました».'
 assessmentRole: practice
 referenceBlockId: blk-g5-rule
 ```
 - هدف: `gr-kara-kimashita`
 - صوت: —
-- Hint (F2): اول تکهٔ مکان، بعد فعلِ گذشتهٔ «آمدن».
+- Hint (F2): اول نام کشور همراه ذرهٔ «از»، بعد فعلِ آمدن.

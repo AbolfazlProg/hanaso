@@ -45,7 +45,7 @@ station:
     - w-fm01-iranjin
     - s-fm01-iranjin
 titleFa: واژه‌های هویت
-objectiveFa: '۸ واژهٔ هویت را با صدا بشناس: من، پسوند さん، سه ملیت، دانشگاه، استاد، آن شخص'
+objectiveFa: '۸ واژهٔ مهم برای معرفی آدم‌ها را بشناس: من، さん، سه ملیت، دانشگاه، استاد و «آن شخص (با احترام)».'
 knowledge:
   taughtHere:
     - identity-vocab-core
@@ -64,7 +64,7 @@ knowledge:
 # ایستگاه ۲ — واژه‌های هویت
 
 - نوع: `vocab` · هسته: بله · زمان: ~۹′
-- هدف: ۸ واژهٔ هویت را با صدا بشناس: من، پسوند さん، سه ملیت، دانشگاه، استاد، آن شخص
+- هدف: ۸ واژهٔ مهم برای معرفی آدم‌ها را بشناس: من، さん، سه ملیت، دانشگاه، استاد و «آن شخص (با احترام)».
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-01-anchor`
 - خطوط مکالمه: `s-first-meeting-01-l1` · `s-first-meeting-01-l3` · `s-first-meeting-01-l5` · `s-first-meeting-01-l6` · `s-first-meeting-01-l7` · `s-first-meeting-01-l8`
 - در این ایستگاه تدریس می‌شود: `identity-vocab-core` · `voc-anokata` · `voc-chuugokujin` · `voc-daigaku` · `voc-iranjin` · `voc-nihonjin` · `voc-san` · `voc-sensee` · `voc-watashi`
@@ -114,7 +114,7 @@ targetConcept: voc-watashi
 assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: به صدا گوش بده — این واژه چه معنایی دارد؟
+promptFa: به این واژه گوش بده. معنی آن چیست؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -125,7 +125,7 @@ options:
   - id: a
     label: شما / تو
   - id: b
-    label: آن شخص
+    label: آن شخص (با احترام)
   - id: c
     label: من
 correctOptionId: c
@@ -135,18 +135,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «شما / تو» مخاطب را خطاب می‌کند — واژهٔ شنیده‌شده دربارهٔ خودِ گوینده است.
-  b: «آن شخص» یعنی あのかた — شخصِ سوم؛ این واژه اول شخص است.
+  a: این معنی برای «من» نیست؛ «わたし» دربارهٔ خودِ گوینده است.
+  b: «آن شخص (با احترام)» در این فصل با «あのかた» می‌آید، نه با این واژه.
 feedback:
-  f1Fa: صدا همین‌جا قابل پخش است — واژهٔ شنیده‌شده دربارهٔ خودِ گوینده است.
-  f2HintFa: واژه‌ای که گوینده با آن به خودش اشاره می‌کند.
-  f3ExplainFa: わたし = من (ضمیر اول شخص).
+  f1Fa: این واژه را وقتی می‌شنوی که کسی دربارهٔ خودش حرف می‌زند.
+  f2HintFa: ضمیری است که گوینده برای اشاره به خودش به کار می‌برد.
+  f3ExplainFa: «わたし» یعنی «من».
 assessmentRole: practice
 referenceBlockId: blk-v1-card-watashi
 ```
 - هدف: `voc-watashi`
 - صوت: صوت مستقل واژه (voc-watashi)
-- Hint (F2): واژه‌ای که گوینده با آن به خودش اشاره می‌کند.
+- Hint (F2): ضمیری است که گوینده برای اشاره به خودش به کار می‌برد.
 
 ### سؤال `ex-fm01-v1-p1-aud-2` — audio-meaning (شنیدن → معنی) · d۱ · practice
 ```yaml ex:ex-fm01-v1-p1-aud-2
@@ -158,7 +158,7 @@ targetConcept: voc-nihonjin
 assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: به صدا گوش بده — کدام ملیت را شنیدی؟
+promptFa: به این واژه گوش بده. نام کدام ملیت را می‌شنوی؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -171,7 +171,7 @@ options:
   - id: b
     label: ژاپنی
   - id: c
-    label: کره‌ای
+    label: اهل کرهٔ جنوبی
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -179,18 +179,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: چینی = ちゅうごくじん — واژهٔ شنیده‌شده با «نی» آغاز می‌شد، نه با «چی».
-  c: کره‌ای = かんこくじん — «نی‌هون‌جین» را شنیدی، نه «کان‌کوکو».
+  a: «چینی» می‌شود «ちゅうごくじん» و با صدای «چو» شروع می‌شود.
+  c: «اهل کرهٔ جنوبی» می‌شود «かんこくじん» و با صدای «کان» شروع می‌شود.
 feedback:
-  f1Fa: ملیتِ گوینده را از صدا تشخیص بده — にほんじん و ちゅうごくじん را قاطی نکن.
-  f2HintFa: 'نی‌هون‌جین — موراها را کامل بشنو: نی+هون+جین.'
-  f3ExplainFa: にほんじん = ژاپنی (اهل ژاپن).
+  f1Fa: 'به بخش اول واژه گوش کن: «نی‌هون...» را شنیدی.'
+  f2HintFa: این واژه ملیت کسی است که اهل «نیهون» (ژاپن) است.
+  f3ExplainFa: «にほんじん» یعنی «ژاپنی (اهل ژاپن)».
 assessmentRole: practice
 referenceBlockId: blk-v1-card-nihonjin
 ```
 - هدف: `voc-nihonjin`
 - صوت: صوت مستقل واژه (voc-nihonjin)
-- Hint (F2): نی‌هون‌جین — موراها را کامل بشنو: نی+هون+جین.
+- Hint (F2): این واژه ملیت کسی است که اهل «نیهون» (ژاپن) است.
 
 ## بلوک 5 · `blk-v1-card-chuugokujin` — vocab-card (واژه‌کارت)
 ```yaml blk:blk-v1-card-chuugokujin
@@ -235,7 +235,7 @@ targetConcept: voc-daigaku
 assessesConcepts: null
 lineRef: s-first-meeting-01-l8
 difficulty: 1
-promptFa: この言葉（ことば）は何（なに）？ — だいがく
+promptFa: معنی واژهٔ «だいがく» کدام است؟
 promptJa: だいがく
 promptJaReading: null
 audio: null
@@ -254,18 +254,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: مدرسه = がっこう — در این فصل نیست؛ جفت اشتباه‌پذیر آینده.
-  c: معلم = せんせい — ربط کار/مکان را قاطی نکن.
+  b: «مدرسه» در ژاپنی واژهٔ دیگری است و در این فصل آموزش داده نشده.
+  c: «معلم یا استاد» در این فصل با «せんせい» می‌آید.
 feedback:
-  f1Fa: این واژه محلِ کارِ علیِ استاد است؛ «د» با صدا، «گ» هم.
-  f2HintFa: محل کارِ علیِ استاد — だいがくの せんせい.
-  f3ExplainFa: 'だいがく = دانشگاه (الگو: だい=بزرگ + がく=مکتب/علم).'
+  f1Fa: این واژه نام جایی است که در آن آموزش عالی ارائه می‌شود.
+  f2HintFa: به معنای خود واژه توجه کن؛ «だいがく» نام یک نهاد آموزشی است.
+  f3ExplainFa: «だいがく» یعنی «دانشگاه».
 assessmentRole: practice
 referenceBlockId: blk-v1-card-daigaku
 ```
 - هدف: `voc-daigaku`
 - صوت: —
-- Hint (F2): محل کارِ علیِ استاد — だいがくの せんせい.
+- Hint (F2): به معنای خود واژه توجه کن؛ «だいがく» نام یک نهاد آموزشی است.
 
 ### سؤال `ex-fm01-v1-p2-aud-1` — audio-meaning (شنیدن → معنی) · d۲ · practice
 ```yaml ex:ex-fm01-v1-p2-aud-1
@@ -277,7 +277,7 @@ targetConcept: voc-chuugokujin
 assessesConcepts: null
 lineRef: null
 difficulty: 2
-promptFa: به صدا گوش بده — کدام ملیت؟
+promptFa: به این واژه گوش بده. نام کدام ملیت را می‌شنوی؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -298,18 +298,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: ژاپنی = にほんじん — «چیووگوکوجین» را شنیدی، نه «نی‌هونجین».
-  b: ایرانی = イランじん — «چیووگوکوجین» را شنیدی، نه «ایران‌جین».
+  a: «ژاپنی» را با «にほんじん» می‌گویند.
+  b: «ایرانی» را با «イランじん» می‌گویند.
 feedback:
-  f1Fa: به ملیتی که در واژهٔ شنیده‌شده آمده گوش کن — کانای «چ» کشیده را با «جو» قاطی نکن.
-  f2HintFa: 'دقت کن: در چیووگوکو فقط واکهٔ «چیوو» کشیده است — ごく کوتاه می‌آید.'
-  f3ExplainFa: ちゅうごくじん = چینی (اهل چین).
+  f1Fa: 'به ابتدای واژه گوش کن: بخش «ちゅう» را با واکهٔ کشیده می‌شنوی.'
+  f2HintFa: 'این واژه شش مورا دارد: ちゅ・う・ご・く・じ・ん.'
+  f3ExplainFa: «ちゅうごくじん» یعنی «چینی؛ اهل چین».
 assessmentRole: practice
 referenceBlockId: blk-v1-card-chuugokujin
 ```
 - هدف: `voc-chuugokujin`
 - صوت: صوت مستقل واژه (voc-chuugokujin)
-- Hint (F2): دقت کن: در چیووگوکو فقط واکهٔ «چیوو» کشیده است — ごく کوتاه می‌آید.
+- Hint (F2): این واژه شش مورا دارد: ちゅ・う・ご・く・じ・ん.
 
 ## بلوک 9 · `blk-v1-card-anokata` — vocab-card (واژه‌کارت)
 ```yaml blk:blk-v1-card-anokata
@@ -345,8 +345,8 @@ targetConcept: voc-iranjin
 assessesConcepts: null
 lineRef: s-first-meeting-01-l8
 difficulty: 1
-promptFa: کدام واژه در خط ۸ آمده است؟
-promptJa: イランじん
+promptFa: در خط ۸، یامادا ملیت علی را با کدام واژه می‌گوید؟
+promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
@@ -364,25 +364,25 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: かんこくじん = کره‌ای — واژهٔ نیمهٔ دوم مکالمه است.
-  b: ちゅうごくじん = چینی — مالِ سورا در نیمهٔ اول مکالمه.
+  a: «かんこくじん» یعنی «اهل کرهٔ جنوبی» و در بخش دوم مکالمه دربارهٔ کیم می‌آید.
+  b: «ちゅうごくじん» یعنی چینی و دربارهٔ سورا استفاده شده است.
 feedback:
-  f1Fa: دربارهٔ علی می‌پرسد، نه میکی یا یامادا — واژهٔ ملیتِ علی را انتخاب کن.
-  f2HintFa: یامادا سه جمله دربارهٔ علی می‌گوید؛ ملیت او کدام است؟
-  f3ExplainFa: アリさん です。イランじん です。だいがくの せんせい です。
+  f1Fa: دربارهٔ علی است؛ دنبال ملیتی باش که به ایران مربوط می‌شود.
+  f2HintFa: نام کشور «ایران» را در یکی از گزینه‌ها می‌بینی.
+  f3ExplainFa: 'می‌شنویم: «アリさんです。イランじんです». پس واژهٔ درست «イランじん» است.'
 assessmentRole: practice
 referenceBlockId: blk-v1-card-iranjin
 ```
 - هدف: `voc-iranjin`
 - صوت: —
-- Hint (F2): یامادا سه جمله دربارهٔ علی می‌گوید؛ ملیت او کدام است؟
+- Hint (F2): نام کشور «ایران» را در یکی از گزینه‌ها می‌بینی.
 
 ## بلوک 12 · `blk-v1-wrap` — wrap-up (جمع‌بندی)
 ```yaml blk:blk-v1-wrap
 kind: wrap-up
 id: blk-v1-wrap
-titleFa: 'امروز: ۸ واژهٔ هویت'
+titleFa: جمع‌بندی این ایستگاه
 itemsFa:
-  - わたし · 〜さん · にほんじん · ちゅうごくじん · だいがく · せんせい · あのかた · イランじん
-  - ۱۶ کارت مرور (متن + صدا) ثبت شد — صف مرور روزانه با موتور FSRS فعال می‌شود.
+  - 'در این ایستگاه ۸ واژهٔ مهم را یاد گرفتی: わたし، 〜さん، にほんじん، ちゅうごくじん، だいがく، せんせい، あのかた و イランじん.'
+  - برای این واژه‌ها کارت مرور هم ثبت شده است تا در مرورهای بعدی دوباره تمرینشان کنی.
 ```

@@ -24,8 +24,8 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems: []
-titleFa: کشورها و زبان‌ها (اختیاری)
-objectiveFa: الگوی 〜じん را با کشورهای بیشتر تمرین کن — پیش‌نمایش 〜ご
+titleFa: الگوی کشور و ملیت (اختیاری)
+objectiveFa: با الگوی «نام کشور + じん» چند ملیت دیگر را هم بشناسی.
 knowledge:
   taughtHere:
     - country-pattern
@@ -33,10 +33,10 @@ knowledge:
   cumulativeCount: 289
 ---
 
-# ایستگاه ۱۹ — کشورها و زبان‌ها (اختیاری)
+# ایستگاه ۱۹ — الگوی کشور و ملیت (اختیاری)
 
 - نوع: `deepdive` · هسته: اختیاری · زمان: ~۳′
-- هدف: الگوی 〜じん را با کشورهای بیشتر تمرین کن — پیش‌نمایش 〜ご
+- هدف: با الگوی «نام کشور + じん» چند ملیت دیگر را هم بشناسی.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab`
 - خطوط مکالمه: `s-first-meeting-01-l10` · `s-first-meeting-01-l12`
 - در این ایستگاه تدریس می‌شود: `country-pattern`
@@ -53,27 +53,27 @@ examples:
     ja: にほんじん
     reading: nihonjin
     fa: ژاپنی — にほん + じん
-    whyFa: الگوی پایه.
+    whyFa: 'این الگو را قبلاً دیدی: نام کشور + じん = اهل آن کشور.'
     lineRef: s-first-meeting-01-l3
   - id: od1-ex-2
     role: varied
     ja: かんこくじん
     reading: kankokujin
-    fa: کره‌ای — かんこく + じん
-    whyFa: 'جدول کشور: نام کشور + じん.'
+    fa: اهل کرهٔ جنوبی — かんこく + じん
+    whyFa: همان الگو با کشور دیگری که در این فصل یاد گرفتی.
     lineRef: s-first-meeting-01-l10
   - id: od1-ex-3
     role: varied
     ja: アメリカじん
     reading: amerika-jin
-    fa: آمریکایی
-    whyFa: کشورهای خارجی با کاتاکانا.
+    fa: آمریکایی — アメリカ + じん
+    whyFa: این فقط یک نمونهٔ آشنایی اضافی است تا ببینی الگو چگونه کار می‌کند.
   - id: od1-ex-4
     role: varied
     ja: にほんご
     reading: nihongo
-    fa: 'زبان ژاپنی — پیش‌نمایش: 〜ご = زبان'
-    whyFa: این الگو بعداً می‌آید؛ فعلاً فقط بشناس!
+    fa: زبان ژاپنی
+    whyFa: 'فقط برای آشنایی: «ご» در بعضی واژه‌ها به معنی «زبان» است. این موضوع بعداً کامل‌تر آموزش داده می‌شود.'
 ```
 
 ## بلوک 2 · `blk-od1-drill` — exercise (تمرین)
@@ -95,7 +95,7 @@ targetConcept: country-pattern
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: با الگوی 〜じん، «آمریکایی» چطور می‌شود؟
+promptFa: اگر بخواهی با همان الگوی این فصل بگویی «آمریکایی»، کدام شکل درست است؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -114,18 +114,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: 〜ご یعنی «زبانِ» — زبانِ آمریکا انگلیسی است؛ این‌جا دنبالِ «آمریکایی» هستی.
-  c: さん برای اسامی اشخاص است.
+  b: «ご» برای «زبان» می‌آید، نه برای «اهل کشور».
+  c: «さん» برای اسم افراد است، نه برای ملیت.
 feedback:
-  f1Fa: 'الگو: نام کشور + じん.'
-  f2HintFa: にほん + じん = にほんじん — همان الگو.
-  f3ExplainFa: アメリカじん = آمریکایی.
+  f1Fa: الگوی ملیت در این فصل «نام کشور + じん» بود.
+  f2HintFa: همان کاری را بکن که با にほん و かんこく دیدی.
+  f3ExplainFa: شکل درست «アメリカじん» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `country-pattern`
 - صوت: —
-- Hint (F2): にほん + じん = にほんじん — همان الگو.
+- Hint (F2): همان کاری را بکن که با にほん و かんこく دیدی.
 
 ### سؤال `ex-fm01-od1-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-od1-prod-1
@@ -137,7 +137,7 @@ targetConcept: country-pattern
 assessesConcepts: null
 lineRef: s-first-meeting-01-l8
 difficulty: 2
-promptFa: 'ملیت خودت را بساز: «من ایرانی‌ام»'
+promptFa: جملهٔ «من ایرانی هستم» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -158,24 +158,24 @@ acceptedChipOrder:
   - cp1
   - cp2
   - cp3
-distractorRationaleFa: null
+distractorRationaleFa: {}
 feedback:
-  f1Fa: سه چیپ کافی است.
-  f2HintFa: 'سه تکه: موضوع + ملیت + پایان‌بندی — الگوی هر معرفی این فصل.'
-  f3ExplainFa: わたしは イランじんです.
+  f1Fa: این همان الگوی آشنای معرفی است.
+  f2HintFa: موضوع + ملیت + پایان‌بندی مؤدبانه.
+  f3ExplainFa: 'جملهٔ درست: «わたしは イランじんです».'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `country-pattern`
 - صوت: —
-- Hint (F2): سه تکه: موضوع + ملیت + پایان‌بندی — الگوی هر معرفی این فصل.
+- Hint (F2): موضوع + ملیت + پایان‌بندی مؤدبانه.
 
 ## بلوک 3 · `blk-od1-wrap` — wrap-up (جمع‌بندی)
 ```yaml blk:blk-od1-wrap
 kind: wrap-up
 id: blk-od1-wrap
-titleFa: الگوی 〜じん مال تو شد
+titleFa: جمع‌بندی
 itemsFa:
-  - نام کشور + じん = اهلِ آن کشور — にほんじん、かんこくじん、アメリカじん.
-  - 'پیش‌نمایشِ فردا: نام کشور + ご = زبانِ آن کشور — にほんご.'
+  - 'الگوی اصلی این بخش: نام کشور + じん = اهل آن کشور.'
+  - 'نمونه‌ها: にほんじん، かんこくじん، イランじん.'
 ```

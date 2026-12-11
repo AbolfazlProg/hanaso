@@ -25,18 +25,18 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems: []
-titleFa: دریل تمایزی (اختیاری)
-objectiveFa: 'جفت‌های مرگبار فصل را جدا کن: ですか/ですね · は/も · صداهای کشیده'
+titleFa: تمرین تمایزها (اختیاری)
+objectiveFa: 'چند جفتِ شبیه‌به‌هم را از هم جدا کنی: ですか/ですね، は/も، و صداهای کشیده.'
 knowledge:
   taughtHere: []
   cumulativeBeforeCount: 325
   cumulativeCount: 288
 ---
 
-# ایستگاه ۲۲ — دریل تمایزی (اختیاری)
+# ایستگاه ۲۲ — تمرین تمایزها (اختیاری)
 
 - نوع: `review` · هسته: اختیاری · زمان: ~۳′
-- هدف: جفت‌های مرگبار فصل را جدا کن: ですか/ですね · は/も · صداهای کشیده
+- هدف: چند جفتِ شبیه‌به‌هم را از هم جدا کنی: ですか/ですね، は/も، و صداهای کشیده.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-17-practice`
 - خطوط مکالمه: `s-first-meeting-01-l5` · `s-first-meeting-01-l8` · `s-first-meeting-01-l9`
 - در این ایستگاه تدریس می‌شود: —
@@ -65,7 +65,7 @@ assessesConcepts:
   - gr-desu-identity
 lineRef: s-first-meeting-01-l5
 difficulty: 2
-promptFa: 'تمایز: تأیید (خط ۵، جملهٔ اول) با چه چیزی تمام می‌شود؟'
+promptFa: کدام پایان برای جملهٔ «پس شما سورا-سان هستید» مناسب است؟
 promptJa: ソラさん___。
 promptJaReading: null
 audio: null
@@ -87,18 +87,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: پرسش می‌سازد — این‌جا تأیید می‌خواهی.
-  b: خبر ساده است — یامادا شنیده‌اش را تأیید می‌کند.
+  a: «ですか» سؤال مستقیم می‌سازد.
+  b: «です» خبر ساده است؛ اینجا تأیید می‌خواهیم.
 feedback:
-  f1Fa: یامادا شنیده‌اش را تأیید می‌کند — پایان‌بندیِ تأیید.
-  f2HintFa: «پس سورا هستید…»
-  f3ExplainFa: ソラさんですね — تأییدِ شنیده‌ها.
+  f1Fa: گوینده برداشت خود را از نامی که شنیده، مودبانه تأیید می‌کند.
+  f2HintFa: در اینجا سؤال مستقیم پرسیده نمی‌شود؛ برداشت گوینده تأیید می‌شود.
+  f3ExplainFa: «ソラさんですね» یعنی «پس شما سورا-سان هستید».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `gr-desu-qa` + `gr-desu-identity`
 - صوت: —
-- Hint (F2): «پس سورا هستید…»
+- Hint (F2): در اینجا سؤال مستقیم پرسیده نمی‌شود؛ برداشت گوینده تأیید می‌شود.
 
 ### سؤال `ex-fm01-or2-cloze-2` — cloze (جای‌خالی الگو) · d۲ · practice
 ```yaml ex:ex-fm01-or2-cloze-2
@@ -112,7 +112,7 @@ assessesConcepts:
   - gr-desu-identity
 lineRef: s-first-meeting-01-l9
 difficulty: 2
-promptFa: 'تمایز は/も: «کیم هم (مثل سورا) چینی است؟»'
+promptFa: 'جای خالی را کامل کن: «کیم هم چینی است؟»'
 promptJa: キムさん___ ちゅうごくじんですか。
 promptJaReading: null
 audio: null
@@ -135,18 +135,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: は فقط موضوع را علامت می‌زند — «هم» نمی‌دهد.
-  c: ね تأکید است.
+  c: «ね» نشانهٔ تأیید/هم‌دلی است و بعد از «です» می‌آید، نه به‌جای «は/も» در جایگاه موضوع جمله.
+  a: با «は» فقط دربارهٔ کیم به‌تنهایی پرسیده می‌شد؛ معنی «هم» را «も» می‌رساند.
 feedback:
-  f1Fa: معنی «هم» با も ساخته می‌شود.
-  f2HintFa: مثل سورا بودن → も.
-  f3ExplainFa: キムさんも ちゅうごくじんですか.
+  f1Fa: این سؤال معنی «هم» دارد.
+  f2HintFa: یامادا دارد ملیت کیم را با ملیت سورا مقایسه می‌کند.
+  f3ExplainFa: پاسخ درست «も» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `gr-mo` + `gr-desu-identity`
 - صوت: —
-- Hint (F2): مثل سورا بودن → も.
+- Hint (F2): یامادا دارد ملیت کیم را با ملیت سورا مقایسه می‌کند.
 
 ### سؤال `ex-fm01-or2-mp-1` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
 ```yaml ex:ex-fm01-or2-mp-1
@@ -159,7 +159,7 @@ assessesConcepts:
   - listen-vowel-length
 lineRef: s-first-meeting-01-l8
 difficulty: 3
-promptFa: 'دریل تمایزی: کدام؟'
+promptFa: به واژه گوش بده و شکل درستِ آن را انتخاب کن.
 promptJa: null
 promptJaReading: null
 audio:
@@ -180,15 +180,15 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: مورای آخر («ای») جا افتاده — «سِنسِ» واژهٔ ژاپنی نیست.
-  c: کشش با «اِ» نوشته شد (せんせえ)؛ در این واژه کشش با «ی» نوشته می‌شود (え+い).
+  c: «せんせえ» کششِ پایانی را با «え+え» می‌نویسد؛ املای درستِ این واژه «え+い» است — همان せんせい.
+  a: صدای آخر کوتاه است — «せんせ» ناقص است؛ آخرین واکه جا افتاده.
 feedback:
-  f1Fa: واکهٔ پایانی بلند بود — شنیده‌شده چهار مورا داشت.
-  f2HintFa: せ+ん+せ+い — چهار مورا.
-  f3ExplainFa: せんせい = sensee = استاد.
+  f1Fa: به کشیدگی آخر واژه توجه کن.
+  f2HintFa: 'واژهٔ درست ۴ مورا دارد: せ・ん・せ・い.'
+  f3ExplainFa: شکل درست «せんせい» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-sensee` + `listen-vowel-length`
 - صوت: صوت مستقل واژه (voc-sensee)
-- Hint (F2): せ+ん+せ+い — چهار مورا.
+- Hint (F2): واژهٔ درست ۴ مورا دارد: せ・ん・せ・い.

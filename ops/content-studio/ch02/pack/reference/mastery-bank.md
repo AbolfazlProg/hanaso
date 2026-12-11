@@ -23,16 +23,16 @@ targetConcept: gr-mo
 assessesConcepts: null
 lineRef: s-first-meeting-01-l9
 difficulty: 2
-promptFa: در خط ۹، も چه کاری می‌کند؟
+promptFa: در خط ۹، «も» چه معنایی به جمله می‌دهد؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: کیم را به همان گروهِ سورا اضافه می‌کند
+    label: نشان می‌دهد کیم هم مثل سورا چینی است
   - id: b
-    label: پرسش را مؤدبانه می‌کند
+    label: جمله را به سؤال تبدیل می‌کند
   - id: c
     label: جمله را منفی می‌کند
 correctOptionId: a
@@ -42,12 +42,12 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: آن کار か است.
-  c: آن کار ではありません است.
+  b: سؤال بودن جمله را か نشان می‌دهد؛ も معنی «هم» دارد.
+  c: برای منفی‌کردن جمله در این فصل از では ありません استفاده می‌کنیم.
 feedback:
-  f1Fa: も = هم/نیز.
-  f2HintFa: «کیم هم چینی است؟»
-  f3ExplainFa: キムさんも = کیم هم.
+  f1Fa: به معنی «هم» توجه کن.
+  f2HintFa: یامادا می‌خواهد بداند آیا کیم هم مثل سورا چینی است یا نه.
+  f3ExplainFa: در «キムさんも ちゅうごくじんですか»، واژهٔ «も» معنی «هم» می‌دهد.
 assessmentRole: mastery_M1
 referenceBlockId: null
 ```
@@ -64,7 +64,7 @@ assessesConcepts:
   - gr-desu-identity
 lineRef: s-first-meeting-01-l3
 difficulty: 2
-promptFa: رویدادهای مکالمه را به ترتیب بچین
+promptFa: اتفاق‌های مکالمه را به ترتیب درست بچین.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -74,15 +74,15 @@ correctOptionId: null
 clozeTokens: null
 chunks:
   - id: e1
-    ja: سلام و احوال‌پرسی
+    ja: سلام و شروع گفتگو
   - id: e2
-    ja: معرفی خود (نام و ملیت)
+    ja: معرفی نام و ملیت
   - id: e3
-    ja: پرسش دربارهٔ شخص سوم
+    ja: پرسیدن دربارهٔ یک نفر دیگر
   - id: e4
-    ja: اصلاح فرض غلط دربارهٔ کیم
+    ja: اصلاح یک حدس نادرست دربارهٔ کیم
   - id: e5
-    ja: ورود و معرفی کیم
+    ja: معرفیِ خودِ کیم
 correctOrder:
   - e1
   - e2
@@ -93,9 +93,9 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa: {}
 feedback:
-  f1Fa: 'مسیر داستان: سلام → معرفی → پرسش → اصلاح → ورود کیم.'
-  f2HintFa: از سلامِ آغاز تا ورودِ کیمِ تازه‌وارد.
-  f3ExplainFa: رویدادها به همین ترتیب رخ می‌دهند و مکالمه با معرفیِ کیم بسته می‌شود.
+  f1Fa: داستان از سلام شروع می‌شود و با معرفی کیم تمام می‌شود.
+  f2HintFa: اول سلام می‌شنویم، وسط مکالمه دربارهٔ یک نفر دیگر پرسش می‌شود و در پایان کیم خودش معرفی می‌کند.
+  f3ExplainFa: 'ترتیب درست این است: سلام و شروع گفتگو → معرفی نام و ملیت → پرسیدن دربارهٔ یک نفر دیگر → اصلاح حدس نادرست دربارهٔ کیم → معرفی خودِ کیم.'
 assessmentRole: mastery_M1
 referenceBlockId: null
 ```
@@ -110,18 +110,18 @@ targetConcept: gr-kara-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 2
-promptFa: چرا گفت‌وگو با تعارف دوطرفه (よろしく) تمام شد؟
-promptJa: null
+promptFa: در خط ۱۲، عبارت «かんこくから きました» چه معنایی دارد؟
+promptJa: かんこくから きました。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: چون معرفی ناقص ماند
+    label: اهل کرهٔ جنوبی هستم.
   - id: b
-    label: آیین ژاپنی پایان آشنایی است
+    label: از کرهٔ جنوبی آمده‌ام.
   - id: c
-    label: چون کسی عصبانی شد
+    label: به کرهٔ جنوبی می‌روم.
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -129,12 +129,12 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: همه کامل معرفی شدند.
-  c: هیچ تنش‌ای نیست!
+  a: این عبارت به‌تنهایی از خاستگاه و آمدن می‌گوید، نه صرفاً ملیت.
+  c: در جملهٔ ژاپنی から مبدأ را نشان می‌دهد؛ معنی «به» نمی‌دهد.
 feedback:
-  f1Fa: よろしく おねがいします فرمول بستن آشنایی است.
-  f2HintFa: هر دو طرف با هم می‌گویند.
-  f3ExplainFa: پایان آیین معرفی = تعارف دوطرفه.
+  f1Fa: به から دقت کن؛ این ذره مبدأ حرکت را نشان می‌دهد.
+  f2HintFa: معنی جمله با «از ... آمدن» ارتباط دارد.
+  f3ExplainFa: «かんこくから きました» یعنی «از کرهٔ جنوبی آمده‌ام».
 assessmentRole: mastery_M1
 referenceBlockId: null
 ```
@@ -151,8 +151,8 @@ targetConcept: voc-daigaku
 assessesConcepts: null
 lineRef: s-first-meeting-01-l8
 difficulty: 2
-promptFa: در جملهٔ ミキさんは だいがくの せんせいです، واژهٔ だいがく یعنی چه؟
-promptJa: ミキさんは だいがくの せんせいです
+promptFa: واژهٔ «だいがく» چه معنایی دارد؟
+promptJa: だいがく
 promptJaReading: null
 audio: null
 audioLineRef: null
@@ -170,12 +170,12 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: کلاس = クラス.
-  b: کتاب = ほん.
+  a: «کلاس» در این فصل آموزش داده نشده و در این جمله هم به کار نرفته است.
+  b: «کتاب» معنای «だいがく» نیست.
 feedback:
-  f1Fa: 'واژهٔ مرکب است: だい (بزرگ) + がく (علم/مکتب) — جای بزرگِ علم و تحصیل.'
-  f2HintFa: 'の دو واژه را به هم می‌چسباند: استادِ آن جای بزرگِ درس.'
-  f3ExplainFa: だいがく = دانشگاه.
+  f1Fa: این واژه نام یک نوع مکان آموزشی است.
+  f2HintFa: جایی است برای آموزش در سطح عالی.
+  f3ExplainFa: «だいがく» یعنی «دانشگاه».
 assessmentRole: mastery_M2
 referenceBlockId: null
 ```
@@ -190,7 +190,7 @@ targetConcept: voc-kankokujin
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
 difficulty: 2
-promptFa: 'گوش بده: کیم چه ملیتی است؟'
+promptFa: این واژه را بشنو. معنی درست کدام است؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -199,11 +199,11 @@ audio:
 audioLineRef: null
 options:
   - id: a
-    label: کره‌ای
+    label: اهل کرهٔ جنوبی
   - id: b
-    label: چینی
+    label: اهل چین
   - id: c
-    label: ژاپنی
+    label: اهل ژاپن
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -211,12 +211,12 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: چینی = ちゅうごくじん — همان فرضِ یامادا بود که رد شد.
-  c: ژاپنی = にほんじん — خودِ یامادا ژاپنی است، نه کیم.
+  b: «اهل چین» می‌شود ちゅうごくじん.
+  c: «اهل ژاپن» می‌شود にほんじん.
 feedback:
-  f1Fa: 'ملیتِ کیم: かんこくじんです.'
-  f2HintFa: سورا فرض یامادا را اصلاح می‌کند.
-  f3ExplainFa: کیم کره‌ای است.
+  f1Fa: به بخش آغازین واژه گوش بده.
+  f2HintFa: واژه با «かんこく» آغاز می‌شود.
+  f3ExplainFa: «かんこくじん» یعنی «اهل کرهٔ جنوبی».
 assessmentRole: mastery_M2
 referenceBlockId: null
 ```
@@ -233,31 +233,35 @@ targetConcept: gr-desu-qa
 assessesConcepts: null
 lineRef: s-first-meeting-01-l5
 difficulty: 2
-promptFa: در خط ۵، ね چه می‌کند؟
-promptJa: null
+promptFa: در خط ۵، جای خالی را کدام پایان‌بندی پر می‌کند؟
+promptJa: ソラさんです___。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: پرسش می‌سازد
+    label: ね
   - id: b
-    label: «هم» می‌دهد
+    label: か
   - id: c
-    label: شنیده‌شده را تأیید می‌کند
-correctOptionId: c
-clozeTokens: null
+    label: も
+correctOptionId: a
+clozeTokens:
+  - ソラさん
+  - です
+  - null
+  - 。
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: پرسش‌سازی کارِ か است.
-  b: «هم» دادن کارِ も است.
+  b: با «か» جمله سؤال مستقیم می‌شود؛ این‌جا یامادا در حال تأیید است، نه پرسیدن.
+  c: «も» معنی «هم» می‌دهد و جای موضوع جمله را می‌گیرد؛ این‌جا دنبال تأیید هستیم.
 feedback:
-  f1Fa: ね = تأیید شنیده‌ها.
-  f2HintFa: «پس سورا هستید…»
-  f3ExplainFa: 'جملهٔ تأیید: ソラさんですね = پس سورا هستید.'
+  f1Fa: «ですね» برداشت گوینده را مودبانه تأیید می‌کند.
+  f2HintFa: یامادا نام سورا را شنیده و آن را به شکل مودبانه تأیید می‌کند.
+  f3ExplainFa: جملهٔ تأیید «ソラさんですね» یعنی «پس شما سورا-سان هستید» — «ね» تأیید مودبانه است؛ سؤال مستقیم با «ですか» ساخته می‌شود.
 assessmentRole: mastery_M3
 referenceBlockId: null
 ```
@@ -272,8 +276,8 @@ targetConcept: gr-dewa-arimasen
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
 difficulty: 2
-promptFa: 'جای خالی: わたしは がくせい___。(دانشجو نیستم)'
-promptJa: わたしは がくせい___。
+promptFa: در خط ۱۰، کدام عبارت می‌گوید کیم چینی نیست؟
+promptJa: キムさんは ちゅうごくじん___。
 promptJaReading: null
 audio: null
 audioLineRef: null
@@ -286,8 +290,8 @@ options:
     label: ですか
 correctOptionId: b
 clozeTokens:
-  - わたしは
-  - がくせい
+  - キムさんは
+  - ちゅうごくじん
   - null
   - 。
 chunks: null
@@ -295,12 +299,12 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: مثبت شد — «نیستم» نفی می‌خواهد.
-  c: جمله را پرسشی کردی — این‌جا خبرِ منفی لازم است.
+  a: «です» جمله را مثبت می‌کند («کیم چینی است»)، اما جملهٔ موردنظر منفی است.
+  c: «ですか» جمله را به سؤال تبدیل می‌کند، اما اینجا به یک جملهٔ خبریِ منفی نیاز داریم.
 feedback:
-  f1Fa: نفی مؤدبانه.
-  f2HintFa: 'ترجمهٔ فارسی «نیستم» می‌گوید: نفی لازم است.'
-  f3ExplainFa: がくせいでは ありません = دانشجو نیستم.
+  f1Fa: در این جمله، سورا حدس یامادا را به شکل مودبانه رد می‌کند.
+  f2HintFa: به دنبال شکل منفیِ مودبانه‌ای بگرد که بعد از نام ملیت می‌آید.
+  f3ExplainFa: «キムさんは ちゅうごくじんでは ありません» یعنی «کیم چینی نیست».
 assessmentRole: mastery_M3
 referenceBlockId: null
 ```
@@ -315,7 +319,7 @@ targetConcept: sov-bridge-persian
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 2
-promptFa: 'بچین: «از کره آمدم»'
+promptFa: جملهٔ «از کرهٔ جنوبی آمده‌ام» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -335,9 +339,9 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa: {}
 feedback:
-  f1Fa: خاستگاه + から + فعل.
-  f2HintFa: مکان اول می‌نشیند؛ فعلِ گذشته آخر.
-  f3ExplainFa: かんこくから きました.
+  f1Fa: اول مبدأ را با から مشخص کن و سپس فعل را بیاور.
+  f2HintFa: ذرهٔ «از» بعد از نام مکان می‌آید و فعلِ آمدن در پایان قرار می‌گیرد.
+  f3ExplainFa: 'ترتیب درست: «かんこくから きました»؛ یعنی «از کرهٔ جنوبی آمده‌ام».'
 assessmentRole: mastery_M3
 referenceBlockId: null
 ```
@@ -356,18 +360,18 @@ assessesConcepts:
   - voc-anokata
 lineRef: s-first-meeting-01-l7
 difficulty: 2
-promptFa: 'گوش بده (خط ۷، بدون متن): دربارهٔ چه کسی پرسید؟'
+promptFa: اگر خط ۷ را گوش بدهی (یا در مکالمه مرور کنی)، این پرسش دربارهٔ چه کسی است؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: s-first-meeting-01-l7
 options:
   - id: a
-    label: خودِ گوینده
+    label: دربارهٔ خودِ گوینده
   - id: b
-    label: شخص سومی که کنار پنجره است
+    label: دربارهٔ یک نفر دیگر که آنجا حضور دارد
   - id: c
-    label: صاحب کافه
+    label: دربارهٔ صاحب کافه
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -375,12 +379,12 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: あのかた شخصِ سوم را می‌گوید — گوینده از خودش نمی‌پرسد.
-  c: گوینده خودش صاحب کافه است — این پرسش دربارهٔ شخصِ سوم بود.
+  a: «あのかた» برای اشاره به خودِ گوینده استفاده نمی‌شود.
+  c: صاحب کافه همان یامادا است؛ این پرسش دربارهٔ یک نفر دیگر مطرح می‌شود.
 feedback:
-  f1Fa: あのかた = شخص سوم.
-  f2HintFa: پرسش دربارهٔ حاضرِ گفت‌وگو نیست.
-  f3ExplainFa: دربارهٔ علی پرسید.
+  f1Fa: واژهٔ «あのかた» برای اشارهٔ محترمانه به یک نفر دیگر استفاده می‌شود.
+  f2HintFa: میکی می‌خواهد بداند آن شخص سوم کیست.
+  f3ExplainFa: 'میکی دربارهٔ یک نفر دیگر (علی) می‌پرسد: «あのかたは どなたですか».'
 assessmentRole: mastery_M4
 referenceBlockId: null
 ```
@@ -391,22 +395,22 @@ op: keep
 id: ex-fm01-gate-m4-2
 type: listen-who-asked
 targetSkill: listening
-targetConcept: listen-vowel-length
+targetConcept: identity-question
 assessesConcepts:
   - gr-mo
-  - voc-kankokujin
+  - voc-chuugokujin
 lineRef: s-first-meeting-01-l9
 difficulty: 3
-promptFa: 'گوش بده (خط ۹): چه پرسشی پرسیده شد؟'
+promptFa: اگر خط ۹ را گوش بدهی (یا در مکالمه مرور کنی)، یامادا چه چیزی می‌پرسد؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: s-first-meeting-01-l9
 options:
   - id: a
-    label: آیا کیم معلم است؟
+    label: آیا کیم استاد است؟
   - id: b
-    label: کیم از کجا آمد؟
+    label: کیم از کجا آمده است؟
   - id: c
     label: آیا کیم هم چینی است؟
 correctOptionId: c
@@ -416,12 +420,12 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: پرسش دربارهٔ شغل نبود — شغلِ علی مطرح شد، نه کیم.
-  b: خاستگاهِ کیم را خودِ کیم در معرفی‌اش می‌گوید — این پرسش با も دربارهٔ هم‌گروهی با سورا بود.
+  a: در این خط دربارهٔ شغل کیم پرسیده نمی‌شود.
+  b: خاستگاه کیم را خودش در معرفی‌اش می‌گوید؛ این پرسش دربارهٔ ملیت کیم بود.
 feedback:
-  f1Fa: پرسش دربارهٔ ملیتِ کیم با も.
-  f2HintFa: キムさんも…
-  f3ExplainFa: キムさんも ちゅうごくじんですか.
+  f1Fa: در این خط، یامادا یک حدس می‌زند و دربارهٔ ملیت کیم سؤال می‌پرسد.
+  f2HintFa: به ساخت «キムさんも ...ですか» توجه کن.
+  f3ExplainFa: 'شنیده‌شده این پرسش است: «キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟».'
 assessmentRole: mastery_M4
 referenceBlockId: null
 ```
@@ -440,18 +444,18 @@ assessesConcepts:
   - gr-dewa-arimasen
 lineRef: s-first-meeting-01-l10
 difficulty: 2
-promptFa: چه کسی با いいえ شروع کرد و چرا؟
+promptFa: در خط ۱۰، چه کسی جمله را با «いいえ» شروع می‌کند و چرا؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: s-first-meeting-01-l10
 options:
   - id: a
-    label: سورا — فرض غلط را مؤدبانه رد کرد
+    label: سورا — چون می‌خواهد حدس نادرست دربارهٔ کیم را مودبانه اصلاح کند
   - id: b
-    label: یامادا — از خبر ناراحت شد
+    label: یامادا — چون از جواب ناراحت شده است
   - id: c
-    label: کیم — خودش را معرفی کرد
+    label: کیم — چون می‌خواهد خودش را معرفی کند
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -459,12 +463,12 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: ناراحتی در کار نیست — اصلاح اطلاعات است.
-  c: گویندهٔ این رد سوراست — کیم فقط موضوعِ جمله است.
+  b: در این جمله نشانه‌ای از ناراحتی یا دعوا نیست؛ فقط یک اصلاح مودبانه است.
+  c: موضوع جمله کیم است، اما گویندهٔ این جمله سوراست.
 feedback:
-  f1Fa: いいえ ردِّ اطلاعاتِ غلط است، نه شخص.
-  f2HintFa: 'صدا همین‌جا قابل پخش است: لحن آرام است — いいえ یعنی «نه»، ردّ مؤدبانهٔ فرض؛ نه خشم و نه معرفی.'
-  f3ExplainFa: 'سورا: いいえ、キムさんは ちゅうごくじんでは ありません。'
+  f1Fa: «いいえ» اینجا برای ردّ مودبانهٔ یک حدس نادرست آمده است.
+  f2HintFa: بعد از «いいえ»، گوینده توضیح می‌دهد که کیم چینی نیست و اهل کرهٔ جنوبی است.
+  f3ExplainFa: 'گوینده سوراست. او می‌گوید: «いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです» یعنی حدس را رد می‌کند و اطلاعات درست را می‌گوید.'
 assessmentRole: mastery_M5
 referenceBlockId: null
 ```
@@ -479,7 +483,7 @@ targetConcept: chrk-wakarimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l11
 difficulty: 2
-promptFa: یامادا اطلاعات تازه‌ای دربارهٔ کیم گرفت — واکنش او چه بود؟ (خط ۱۱)
+promptFa: در خط ۱۱، یامادا بعد از شنیدن اطلاعات درست دربارهٔ کیم چه واکنشی نشان می‌دهد؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -498,12 +502,12 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: این معرفیِ خودِ کیم است — واکنشِ یامادا نیست.
-  c: این معرفیِ خودِ یامادا در آغاز مکالمه بود — واکنش به خبرِ کیم این نیست.
+  a: این جمله معرفی خودِ کیم است، نه واکنش یامادا.
+  c: این جمله معرفی یامادا در آغاز مکالمه است و به خبر تازه مربوط نیست.
 feedback:
-  f1Fa: واکنش = دریافت اطلاعات.
-  f2HintFa: دو جملهٔ پشت‌سرهم.
-  f3ExplainFa: そうですか。わかりました。
+  f1Fa: وقتی خبر تازه‌ای می‌شنوی، می‌توانی اول واکنش نشان بدهی و بعد بگویی فهمیده‌ای.
+  f2HintFa: واکنش یامادا دو جملهٔ کوتاه پشت سر هم است.
+  f3ExplainFa: پاسخ درست «そうですか。わかりました» است؛ یعنی «آه، این‌طور است. فهمیدم.»
 assessmentRole: mastery_M5
 referenceBlockId: null
 ```

@@ -27,8 +27,8 @@ station:
     - chrk-fm01-iie
     - chrk-fm01-soodesuka
     - chrk-fm01-wakarimashita
-titleFa: واکنش‌ها — نه، آه‌می‌فهمم، فهمیدم
-objectiveFa: سه واکنش گفتاری را در جای درست به‌کار ببر
+titleFa: واکنش‌های طبیعی در گفتگو
+objectiveFa: در موقعیت مناسب بگویی «نه»، «آها، این‌طور» و «فهمیدم».
 knowledge:
   taughtHere:
     - chrk-iie
@@ -39,10 +39,10 @@ knowledge:
   cumulativeCount: 292
 ---
 
-# ایستگاه ۱۴ — واکنش‌ها — نه، آه‌می‌فهمم، فهمیدم
+# ایستگاه ۱۴ — واکنش‌های طبیعی در گفتگو
 
 - نوع: `expression` · هسته: بله · زمان: ~۳′
-- هدف: سه واکنش گفتاری را در جای درست به‌کار ببر
+- هدف: در موقعیت مناسب بگویی «نه»، «آها، این‌طور» و «فهمیدم».
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-13-grammar-dewa`
 - خطوط مکالمه: `s-first-meeting-01-l10` · `s-first-meeting-01-l11`
 - در این ایستگاه تدریس می‌شود: `chrk-iie` · `chrk-soodesuka` · `chrk-wakarimashita` · `react-new-info`
@@ -76,7 +76,7 @@ targetConcept: chrk-iie
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: سورا ردّ خود را با چه واژه‌ای شروع می‌کند؟
+promptFa: سورا می‌خواهد حدس یامادا را رد کند. جمله را با واژهٔ درست شروع کن.
 promptJa: ___、キムさんは ちゅうごくじんでは ありません。
 promptJaReading: null
 audio: null
@@ -97,18 +97,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: はい فرضِ غلط را تأیید می‌کند — سورا می‌خواهد ردش کند.
-  c: そうですか واکنشِ شنیدنِ خبرِ تازه است — این‌جا خبری تازه نیست؛ ردّ است.
+  a: «はい» یعنی تأیید می‌کنی، اما اینجا باید رد کنی.
+  c: «そうですか» واکنش به شنیدن خبر تازه است، نه رد کردن یک حدس.
 feedback:
-  f1Fa: ردِّ مؤدبانه کوتاه است — یک واژه.
-  f2HintFa: اول ردّ کن، بعد جملهٔ درست.
-  f3ExplainFa: 'いいえ — و بعد جملهٔ درست می‌آید: かんこくじんです.'
+  f1Fa: برای رد مودبانهٔ یک حدس نادرست، اول «نه» می‌گویی.
+  f2HintFa: بعد از این واژه، جواب درست هم گفته می‌شود.
+  f3ExplainFa: 'جواب درست «いいえ» است: «いいえ、キムさんは ちゅうごくじんでは ありません».'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `chrk-iie`
 - صوت: —
-- Hint (F2): اول ردّ کن، بعد جملهٔ درست.
+- Hint (F2): بعد از این واژه، جواب درست هم گفته می‌شود.
 
 ### سؤال `ex-fm01-e2-resp-1` — response-select (پاسخ موقعیتی) · d۲ · practice
 ```yaml ex:ex-fm01-e2-resp-1
@@ -120,7 +120,7 @@ targetConcept: chrk-iie
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
 difficulty: 2
-promptFa: کسی ملیتت را اشتباه حدس زد — با چه شروع می‌کنی؟
+promptFa: کسی دربارهٔ ملیت تو یک حدس اشتباه زده است. اول چه می‌گویی؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -139,18 +139,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: はい یعنی تأیید حدسِ غلط!
-  c: そうですか برای اطلاعات تازه است — این‌جا باید اصلاح کنی.
+  a: اگر «はい» بگویی، یعنی همان حدس اشتباه را تأیید کرده‌ای.
+  c: «そうですか» برای وقتی است که خبر تازه می‌شنوی، نه وقتی می‌خواهی اصلاح کنی.
 feedback:
-  f1Fa: اول ردّ کن، بعد جملهٔ درست را بگو.
-  f2HintFa: اولین واژهٔ ردِّ مؤدبانه — همان که با آن «نه» می‌گویی.
-  f3ExplainFa: いいえ + نفی + هویتِ درست = ردّ مؤدبانهٔ کامل.
+  f1Fa: اول باید نشان بدهی حدس درست نبوده است.
+  f2HintFa: بعد از این واژه، معمولاً توضیح درست را هم می‌گویی.
+  f3ExplainFa: پاسخ درست «いいえ» است.
 assessmentRole: practice
 referenceBlockId: blk-e2-card-iie
 ```
 - هدف: `chrk-iie`
 - صوت: —
-- Hint (F2): اولین واژهٔ ردِّ مؤدبانه — همان که با آن «نه» می‌گویی.
+- Hint (F2): بعد از این واژه، معمولاً توضیح درست را هم می‌گویی.
 
 ## بلوک 3 · `blk-e2-card-soodesuka` — expression-card (کارت عبارت)
 ```yaml blk:blk-e2-card-soodesuka
@@ -179,7 +179,7 @@ targetConcept: chrk-soodesuka
 assessesConcepts: null
 lineRef: s-first-meeting-01-l11
 difficulty: 1
-promptFa: یامادا به خبرِ تازهٔ سورا چه می‌گوید؟
+promptFa: یامادا یک خبر تازه شنیده است. واکنش طبیعی او چیست؟
 promptJa: キムさんは かんこくじんです。___。
 promptJaReading: null
 audio: null
@@ -201,18 +201,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: いいえ ردّ است — این‌جا چیزی برای ردّکردن نیست؛ خبرِ تازه است.
-  b: はじめまして آغازِ آیینِ آشنایی است — واکنشِ شنیدنِ خبر نیست.
+  a: «いいえ» برای رد کردن است، اما اینجا خبری رد نشده.
+  b: «はじめまして» برای شروع آشنایی است.
 feedback:
-  f1Fa: واکنشِ شنیدنِ خبرِ تازه.
-  f2HintFa: یامادا تازه فهمید کیم کره‌ای است.
-  f3ExplainFa: そうですか — آه، می‌فهمم.
+  f1Fa: وقتی خبر تازه‌ای می‌شنوی، این واکنش طبیعی است.
+  f2HintFa: معنی‌اش نزدیک به «آها، این‌طور است» است.
+  f3ExplainFa: جواب درست «そうですか» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `chrk-soodesuka`
 - صوت: —
-- Hint (F2): یامادا تازه فهمید کیم کره‌ای است.
+- Hint (F2): معنی‌اش نزدیک به «آها، این‌طور است» است.
 
 ### سؤال `ex-fm01-e2-resp-2` — response-select (پاسخ موقعیتی) · d۲ · practice
 ```yaml ex:ex-fm01-e2-resp-2
@@ -224,7 +224,7 @@ targetConcept: chrk-soodesuka
 assessesConcepts: null
 lineRef: s-first-meeting-01-l11
 difficulty: 2
-promptFa: دوستت خبر تازه‌ای گفت («او کره‌ای است») — واکنش مناسب؟
+promptFa: دوستت اطلاعات تازه‌ای به تو می‌گوید. کدام واکنش مناسب‌تر است؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -243,18 +243,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: اولین دیدار نیست.
-  c: پایان آیین معرفی است، نه واکنش به خبر.
+  b: این برای اولین دیدار است.
+  c: این جملهٔ پایان معرفی است.
 feedback:
-  f1Fa: آه، می‌فهمم! — واکنش به اطلاعات نو.
-  f2HintFa: با آهنگ نزولی.
-  f3ExplainFa: そうですか (نزولی) = جالب بود/می‌فهمم.
+  f1Fa: اینجا نه معرفی می‌کنی و نه رد؛ فقط به خبر تازه واکنش می‌دهی.
+  f2HintFa: این عبارت نشان می‌دهد خبر را شنیده‌ای و فهمیده‌ای.
+  f3ExplainFa: پاسخ درست «そうですか» است.
 assessmentRole: practice
 referenceBlockId: blk-e2-card-soodesuka
 ```
 - هدف: `chrk-soodesuka`
 - صوت: —
-- Hint (F2): با آهنگ نزولی.
+- Hint (F2): این عبارت نشان می‌دهد خبر را شنیده‌ای و فهمیده‌ای.
 
 ## بلوک 5 · `blk-e2-card-wakarimashita` — expression-card (کارت عبارت)
 ```yaml blk:blk-e2-card-wakarimashita
@@ -284,7 +284,7 @@ targetConcept: chrk-wakarimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l11
 difficulty: 1
-promptFa: جملهٔ پایانیِ واکنشِ یامادا را کامل کن.
+promptFa: یامادا بعد از شنیدن توضیح، می‌گوید فهمیده است. جمله را کامل کن.
 promptJa: そうですか。___。
 promptJaReading: null
 audio: null
@@ -306,18 +306,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: いいえ ردّ است — یامادا چیزی را رد نمی‌کند؛ فهمیدنش را اعلام می‌کند.
-  c: はじめまして آیینِ آشنایی است — پایانِ واکنش نیست.
+  b: «いいえ» رد کردن است، نه نشان دادن فهمیدن.
+  c: «はじめまして» ربطی به فهمیدن خبر ندارد.
 feedback:
-  f1Fa: اعلامِ فهم — پایانِ واکنش.
-  f2HintFa: بعد از واکنشِ خبرِ تازه، فهم اعلام می‌شود.
-  f3ExplainFa: そうですか。わかりました — آه، می‌فهمم؛ فهمیدم.
+  f1Fa: این واژه یعنی «فهمیدم / متوجه شدم».
+  f2HintFa: بعد از واکنش به خبر تازه، این جمله می‌آید.
+  f3ExplainFa: 'جملهٔ درست: «そうですか。わかりました».'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `chrk-wakarimashita`
 - صوت: —
-- Hint (F2): بعد از واکنشِ خبرِ تازه، فهم اعلام می‌شود.
+- Hint (F2): بعد از واکنش به خبر تازه، این جمله می‌آید.
 
 ### سؤال `ex-fm01-e2-order-1` — dialogue-order (ترتیب یک ردیف مکالمه) · d۲ · practice
 ```yaml ex:ex-fm01-e2-order-1
@@ -329,7 +329,7 @@ targetConcept: chrk-wakarimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l11
 difficulty: 2
-promptFa: واکنش یامادا به اصلاح سورا را کامل بچین (خط ۱۱)
+promptFa: دو واکنش یامادا در خط ۱۱ را به ترتیب درست بچین.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -349,15 +349,15 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa: {}
 feedback:
-  f1Fa: اول واکنش به خبرِ تازه، بعد اعلامِ دریافت.
-  f2HintFa: واکنشِ به خبرِ تازه اول می‌آید، دریافت بعدش.
-  f3ExplainFa: そうですか。わかりました。
+  f1Fa: اول واکنش به خبر، بعد اعلام فهمیدن.
+  f2HintFa: اول «آها، این‌طور» بعد «فهمیدم».
+  f3ExplainFa: 'ترتیب درست: «そうですか。わかりました».'
 assessmentRole: practice
 referenceBlockId: blk-e2-card-soodesuka
 ```
 - هدف: `chrk-wakarimashita`
 - صوت: —
-- Hint (F2): واکنشِ به خبرِ تازه اول می‌آید، دریافت بعدش.
+- Hint (F2): اول «آها، این‌طور» بعد «فهمیدم».
 
 ### سؤال `ex-fm01-e2-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۳ · practice
 ```yaml ex:ex-fm01-e2-prod-1
@@ -369,7 +369,7 @@ targetConcept: chrk-iie
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
 difficulty: 3
-promptFa: 'بساز: ردّ کاملِ فرضِ غلط — «نه، [او] چینی نیست. کره‌ای است.»'
+promptFa: 'جملهٔ کاملِ اصلاح را بساز: «نه، کیم چینی نیست؛ اهل کرهٔ جنوبی است.»'
 promptJa: null
 promptJaReading: null
 audio: null
@@ -398,12 +398,12 @@ acceptedChipOrder:
   - ii5
 distractorRationaleFa: {}
 feedback:
-  f1Fa: رد مؤدب = نه + نفی + هویت درست.
-  f2HintFa: با いいえ شروع کن و با かんこくじんです تمام کن.
-  f3ExplainFa: いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです。
+  f1Fa: 'یک اصلاح مودبانه معمولاً سه بخش دارد: نه + جملهٔ منفی + جواب درست.'
+  f2HintFa: با «いいえ» شروع کن و با «かんこくじんです» تمام کن.
+  f3ExplainFa: 'جملهٔ درست: «いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです».'
 assessmentRole: practice
 referenceBlockId: blk-e2-card-iie
 ```
 - هدف: `chrk-iie`
 - صوت: —
-- Hint (F2): با いいえ شروع کن و با かんこくじんです تمام کن.
+- Hint (F2): با «いいえ» شروع کن و با «かんこくじんです» تمام کن.

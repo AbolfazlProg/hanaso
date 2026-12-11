@@ -26,18 +26,18 @@ station:
     threshold: 0.7
   introducesGlyphs: null
   fsrsItems: []
-titleFa: تمرین — درهم‌آمیزی دو بخش
-objectiveFa: 'الگوهای هر دو بخش را کنار هم بازیابی کن: は/も · ですか/ではありません · خاستگاه'
+titleFa: تمرین — ترکیب بخش اول و دوم
+objectiveFa: الگوهای بخش اول و دوم را کنار هم تمرین کنی.
 knowledge:
   taughtHere: []
   cumulativeBeforeCount: 323
   cumulativeCount: 288
 ---
 
-# ایستگاه ۱۷ — تمرین — درهم‌آمیزی دو بخش
+# ایستگاه ۱۷ — تمرین — ترکیب بخش اول و دوم
 
 - نوع: `practice` · هسته: بله · زمان: ~۵′
-- هدف: الگوهای هر دو بخش را کنار هم بازیابی کن: は/も · ですか/ではありません · خاستگاه
+- هدف: الگوهای بخش اول و دوم را کنار هم تمرین کنی.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-16-grammar-kara` · `stn-fm01-15-listen`
 - خطوط مکالمه: `s-first-meeting-01-l9` · `s-first-meeting-01-l10` · `s-first-meeting-01-l12`
 - در این ایستگاه تدریس می‌شود: —
@@ -64,7 +64,7 @@ assessesConcepts:
   - voc-daigaku
 lineRef: null
 difficulty: 1
-promptFa: 'گرم‌کردن — واژهٔ «دانشگاه» را بخوان:'
+promptFa: برای شروع، واژه را بخوان و خوانش درستش را انتخاب کن.
 promptJa: だいがく
 promptJaReading: daigaku
 audio: null
@@ -83,18 +83,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: پایان واژه く است، نه き — «داایگاکی» نیست.
-  b: だい واکهٔ کشیده دارد (دای) — digaku آن را کوتاه کرده.
+  a: پایان واژه «く» است، نه «ki».
+  b: بخش «だい» کشیده است و نباید کوتاه خوانده شود.
 feedback:
-  f1Fa: 'موراها را کامل بگو: だいがく (دایگاکو).'
-  f2HintFa: だ+い+が+く.
-  f3ExplainFa: だいがく = daigaku = دانشگاه.
+  f1Fa: به کشیدگی و موراهای واژه دقت کن.
+  f2HintFa: 'تکه‌ها: だ + い + が + く.'
+  f3ExplainFa: خوانش درست «daigaku» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-daigaku`
 - صوت: —
-- Hint (F2): だ+い+が+く.
+- Hint (F2): تکه‌ها: だ + い + が + く.
 
 ### سؤال `ex-fm01-p2-c1-decode-2` — kana-decode (خوانش واژهٔ کانایی) · d۲ · practice
 ```yaml ex:ex-fm01-p2-c1-decode-2
@@ -107,7 +107,7 @@ assessesConcepts:
   - voc-kankokujin
 lineRef: null
 difficulty: 2
-promptFa: 'گرم‌کردن — واژهٔ «کره‌ای» را بخوان:'
+promptFa: برای شروع، واژه را بخوان و خوانش درستش را انتخاب کن.
 promptJa: かんこくじん
 promptJaReading: kankokujin
 audio: null
@@ -126,18 +126,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: ん را نیفکن!
-  c: く را رها نکن.
+  b: «ん» را حذف نکن.
+  c: «く» را حذف نکن.
 feedback:
-  f1Fa: 'موراها را کامل بگو: かんこくじん (کان‌کوکوجین).'
-  f2HintFa: か+ん+こ+く+じ+ん.
-  f3ExplainFa: かんこくじん = kankokujin = کره‌ای.
+  f1Fa: این واژه چند مورا دارد و «ん» هم در آن هست.
+  f2HintFa: 'تکه‌ها: か + ん + こ + く + じ + ん.'
+  f3ExplainFa: خوانش درست «kankokujin» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-kankokujin`
 - صوت: —
-- Hint (F2): か+ん+こ+く+じ+ん.
+- Hint (F2): تکه‌ها: か + ん + こ + く + じ + ん.
 
 ## بلوک 2 · `blk-p2-c2` — exercise (تمرین)
 ```yaml blk:blk-p2-c2
@@ -160,7 +160,7 @@ targetConcept: gr-mo
 assessesConcepts: null
 lineRef: s-first-meeting-01-l9
 difficulty: 2
-promptFa: «من هم ایرانی‌ام» — جای خالی؟
+promptFa: اگر پیش‌تر گفته شده باشد که شخص دیگری ایرانی است، جملهٔ «من هم ایرانی هستم» را کامل کن.
 promptJa: わたし___ イランじんです。
 promptJaReading: null
 audio: null
@@ -183,18 +183,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: は معنی «هم» ندارد.
-  c: ね تأکید است، جای موضوع نیست.
+  a: «は» معنی «هم» نمی‌دهد.
+  c: «ね» در این جای جمله قرار نمی‌گیرد.
 feedback:
-  f1Fa: معنی «هم» با も ساخته می‌شود.
-  f2HintFa: مثل کیم/سورا — به همان گروه اضافه شدن.
-  f3ExplainFa: わたしも イランじんです = من هم ایرانی‌ام.
+  f1Fa: در این جمله می‌خواهی خودت را به گروه قبلی اضافه کنی.
+  f2HintFa: برای رساندن معنی «هم»، در این الگو از も استفاده می‌شود.
+  f3ExplainFa: «わたしも イランじんです» یعنی «من هم ایرانی هستم».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `gr-mo`
 - صوت: —
-- Hint (F2): مثل کیم/سورا — به همان گروه اضافه شدن.
+- Hint (F2): برای رساندن معنی «هم»، در این الگو از も استفاده می‌شود.
 
 ### سؤال `ex-fm01-p2-c2-guide-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-p2-c2-guide-1
@@ -207,7 +207,7 @@ assessesConcepts:
   - gr-desu-identity
 lineRef: null
 difficulty: 2
-promptFa: گرم‌کردنِ معرفی — «از آشنایی خوشبختم؛ من استاد هستم.»
+promptFa: جملهٔ «از آشنایی خوشبختم؛ من استاد هستم» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -228,17 +228,17 @@ acceptedChipOrder:
   - gs1
   - gs2
   - gs3
-distractorRationaleFa: null
+distractorRationaleFa: {}
 feedback:
-  f1Fa: 'سه تکه: آیینِ آشنایی + موضوع + هویت.'
-  f2HintFa: فرمولِ آشنایی را اول بگذار.
-  f3ExplainFa: はじめまして、わたしは せんせいです.
+  f1Fa: این یک معرفی کوتاه دو‌بخشی است.
+  f2HintFa: اول عبارت شروع آشنایی می‌آید، بعد جملهٔ معرفی.
+  f3ExplainFa: 'جملهٔ درست: «はじめまして、わたしは せんせいです».'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `self-intro-production` + `gr-desu-identity`
 - صوت: —
-- Hint (F2): فرمولِ آشنایی را اول بگذار.
+- Hint (F2): اول عبارت شروع آشنایی می‌آید، بعد جملهٔ معرفی.
 
 ### سؤال `ex-fm01-p2-c2-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۳ · practice
 ```yaml ex:ex-fm01-p2-c2-prod-1
@@ -250,7 +250,7 @@ targetConcept: gr-dewa-arimasen
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
 difficulty: 3
-promptFa: 'بساز: «[او] استاد دانشگاه نیست. دانشجو است.»'
+promptFa: جملهٔ «کیم چینی نیست؛ اهل کرهٔ جنوبی است» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -262,26 +262,29 @@ chunks: null
 correctOrder: null
 chips:
   - id: x1
-    ja: だいがくの せんせいでは
+    ja: キムさんは
   - id: x2
-    ja: ありません
+    ja: ちゅうごくじんでは
   - id: x3
-    ja: がくせいです
+    ja: ありません。
+  - id: x4
+    ja: かんこくじんです。
 acceptedChipOrder:
   - x1
   - x2
   - x3
+  - x4
 distractorRationaleFa: {}
 feedback:
-  f1Fa: نفی کامل + خبر درست.
-  f2HintFa: اول تکه‌های «نیست»، بعد هویتِ درست.
-  f3ExplainFa: だいがくの せんせいでは ありません。がくせいです.
+  f1Fa: اول جملهٔ منفی را کامل کن؛ سپس اطلاعات درست را بگو.
+  f2HintFa: پس از ちゅうごくじん، عبارت では ありません می‌آید.
+  f3ExplainFa: «キムさんは ちゅうごくじんでは ありません。かんこくじんです» یعنی «کیم چینی نیست؛ اهل کرهٔ جنوبی است».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `gr-dewa-arimasen`
 - صوت: —
-- Hint (F2): اول تکه‌های «نیست»، بعد هویتِ درست.
+- Hint (F2): پس از ちゅうごくじん، عبارت では ありません می‌آید.
 
 ### سؤال `ex-fm01-p2-c2-prod-2` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۳ · practice
 ```yaml ex:ex-fm01-p2-c2-prod-2
@@ -295,7 +298,7 @@ assessesConcepts:
   - gr-kara-kimashita
 lineRef: s-first-meeting-01-l12
 difficulty: 3
-promptFa: 'معرفی کامل خودت را بساز: «[من] ایرانی‌ام. از ایران آمده‌ام.»'
+promptFa: 'برای تمرین، این دو جملهٔ نمونه را بساز: «من ایرانی هستم. از ایران آمده‌ام.»'
 promptJa: null
 promptJaReading: null
 audio: null
@@ -321,15 +324,15 @@ acceptedChipOrder:
   - si4
 distractorRationaleFa: {}
 feedback:
-  f1Fa: 'دو جمله: هویت + خاستگاه.'
-  f2HintFa: اول です، بعد きました.
-  f3ExplainFa: わたしは イランじんです。イランから きました。
+  f1Fa: در جملهٔ اول هویت را می‌گویی و در جملهٔ دوم خاستگاه را.
+  f2HintFa: جملهٔ اول با です و جملهٔ دوم با きました تمام می‌شود.
+  f3ExplainFa: «わたしは イランじんです。イランから きました» یعنی «من ایرانی هستم. از ایران آمده‌ام».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `self-intro-production` + `gr-desu-identity` · `gr-kara-kimashita`
 - صوت: —
-- Hint (F2): اول です، بعد きました.
+- Hint (F2): جملهٔ اول با です و جملهٔ دوم با きました تمام می‌شود.
 
 ## بلوک 3 · `blk-p2-c3` — exercise (تمرین)
 ```yaml blk:blk-p2-c3
@@ -353,24 +356,23 @@ assessesConcepts:
   - gr-mo
 lineRef: s-first-meeting-01-l9
 difficulty: 3
-promptFa: 'میان は と も و پرسش: «آیا یامادا هم استاد است؟»'
-promptJa: やまださん___ だいがくの せんせい___。
+promptFa: 'جای خالی‌ها را کامل کن: «آیا کیم هم چینی است؟»'
+promptJa: キムさん___ ちゅうごくじんです___。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: も + ですか
+    label: も + か
   - id: b
-    label: は + です
+    label: は + ね
   - id: c
-    label: も + ですね
+    label: は + か
 correctOptionId: a
 clozeTokens:
-  - やまださん
+  - キムさん
   - null
-  - だいがくの
-  - せんせい
+  - ちゅうごくじんです
   - null
   - 。
 chunks: null
@@ -378,18 +380,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: «هم» لازم است + پرسش لازم است.
-  c: ね تأیید است.
+  b: این گزینه هم «هم» را نمی‌رساند و هم سؤال بله/خیر نمی‌سازد.
+  c: این گزینه سؤال می‌سازد، اما معنی «هم» را ندارد.
 feedback:
-  f1Fa: 'دو تصمیم: افزوده (も) + نوع جمله (پرسش).'
-  f2HintFa: «هم» + آهنگ بالا.
-  f3ExplainFa: やまださんも だいがくの せんせいですか.
+  f1Fa: این جمله هم معنی «هم» دارد و هم یک سؤال بله/خیر است.
+  f2HintFa: برای «هم» از も و برای سؤال از か استفاده کن.
+  f3ExplainFa: «キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `gr-desu-qa` + `gr-mo`
 - صوت: —
-- Hint (F2): «هم» + آهنگ بالا.
+- Hint (F2): برای «هم» از も و برای سؤال از か استفاده کن.
 
 ### سؤال `ex-fm01-p2-c3-cloze-2` — cloze (جای‌خالی الگو) · d۳ · practice
 ```yaml ex:ex-fm01-p2-c3-cloze-2
@@ -454,7 +456,7 @@ assessesConcepts:
   - chrk-hajimemashite
 lineRef: s-first-meeting-01-l12
 difficulty: 3
-promptFa: معرفی کامل کیم را بچین (خط ۱۲)
+promptFa: جمله‌های معرفی کیم (خط ۱۲) را به ترتیب درست بچین.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -477,22 +479,22 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa: {}
 feedback:
-  f1Fa: 'آیین معرفی: خوشبختم → خاستگاه → یوروشیکو.'
-  f2HintFa: خوشبختم → خاستگاه → یوروشیکو.
-  f3ExplainFa: はじめまして、キムです。かんこくから きました。よろしく おねがいします。
+  f1Fa: معرفی کوتاه با سلام شروع می‌شود و به فرمول پایانی می‌رسد.
+  f2HintFa: اول شروع آشنایی و نام، بعد خاستگاه، بعد جملهٔ پایان معرفی.
+  f3ExplainFa: 'ترتیب درست همان معرفی کیم است: «はじめまして、キムです。かんこくから きました。よろしく おねがいします».'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `gr-kara-kimashita` + `chrk-hajimemashite`
 - صوت: —
-- Hint (F2): خوشبختم → خاستگاه → یوروشیکو.
+- Hint (F2): اول شروع آشنایی و نام، بعد خاستگاه، بعد جملهٔ پایان معرفی.
 
 ## بلوک 4 · `blk-p2-wrap` — wrap-up (جمع‌بندی)
 ```yaml blk:blk-p2-wrap
 kind: wrap-up
 id: blk-p2-wrap
-titleFa: هر دو بخش تثبیت شد
+titleFa: جمع‌بندی تمرین
 itemsFa:
-  - 'حالا هر دو واحد داری: هویت + پرسش + «هم» + نفی + خاستگاه.'
-  - 'گام بعد: بازگشت به کل مکالمه و گیت فهم — «این مکالمه را فهمیدی» منتظر توست.'
+  - حالا می‌توانی هویت، سؤال، «هم»، منفی و خاستگاه را در جمله‌های کوتاه واقعی استفاده کنی.
+  - در مرحلهٔ بعد، یک موقعیت واقعی‌تر را تمرین می‌کنی.
 ```

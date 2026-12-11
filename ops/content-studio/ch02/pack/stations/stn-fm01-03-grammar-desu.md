@@ -26,8 +26,8 @@ station:
   introducesGlyphs: null
   fsrsItems:
     - gr-fm01-desu-identity
-titleFa: الگوی «X هست Y» — AはBです
-objectiveFa: 'جملهٔ هویت را بفهم و بساز: わたしは にほんじんです'
+titleFa: جملهٔ سادهٔ «X هست Y» — AはBです
+objectiveFa: با الگوی «AはBです» یک جملهٔ ساده دربارهٔ خودت یا دیگران بساز.
 knowledge:
   taughtHere:
     - gr-desu-identity
@@ -36,10 +36,10 @@ knowledge:
   cumulativeCount: 290
 ---
 
-# ایستگاه ۳ — الگوی «X هست Y» — AはBです
+# ایستگاه ۳ — جملهٔ سادهٔ «X هست Y» — AはBです
 
 - نوع: `grammar` · هسته: بله · زمان: ~۵′
-- هدف: جملهٔ هویت را بفهم و بساز: わたしは にほんじんです
+- هدف: با الگوی «AはBです» یک جملهٔ ساده دربارهٔ خودت یا دیگران بساز.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab`
 - خطوط مکالمه: `s-first-meeting-01-l3` · `s-first-meeting-01-l6` · `s-first-meeting-01-l8`
 - در این ایستگاه تدریس می‌شود: `gr-desu-identity` · `identity-statement`
@@ -62,8 +62,8 @@ focusLineRefs:
 kind: rule-card
 id: blk-g1-rule
 patternJa: AはBです
-titleFa: گزارهٔ هویت
-bodyFa: '«A هست B»: A (موضوع) + は (علامت موضوع) + B (هویت) + です (پایان مؤدبانه). は اینجا wa خوانده می‌شود.'
+titleFa: 'جملهٔ هویت: «A، B است»'
+bodyFa: 'با این الگو دربارهٔ یک شخص یا چیز حرف می‌زنی: اول موضوع را می‌آوری، بعد は را می‌گذاری، سپس هویت یا نقش را می‌گویی و در پایان です می‌آید. は در این کاربرد «وا» خوانده می‌شود و موضوع جمله را نشان می‌دهد؛ آن را همیشه معادل دقیق فاعل فارسی ندان.'
 structureTable:
   dir: ltr
   headers:
@@ -82,9 +82,9 @@ structureTable:
       - です
     - - アリさん
       - は
-      - だいがくの せんせい
+      - イランじん
       - です
-persianBridgeFa: 'ترتیب فارسی و ژاپنی این‌جا یکی است: «من ژاپنی‌ام» — موضوع اول، «هستم» آخر.'
+persianBridgeFa: 'در این الگوی ساده، ترتیب ژاپنی برای فارسی‌زبان‌ها نسبتاً آشناست: موضوع، سپس اطلاعاتی که دربارهٔ آن می‌دهیم و در پایان です. توجه کن که این شباهت را نباید به همهٔ ساخت‌های ژاپنی تعمیم داد. عبارت «だいがくの せんせい» در خط ۸ به معنی «استاد دانشگاه» است؛ ذرهٔ の در این فصل به‌طور مستقل آموزش داده نمی‌شود.'
 ```
 
 جدول ساختار (dir=ltr):
@@ -93,7 +93,7 @@ persianBridgeFa: 'ترتیب فارسی و ژاپنی این‌جا یکی اس�
 | --- | --- | --- | --- |
 | わたし | は | にほんじん | です |
 | ソラさん | は | ちゅうごくじん | です |
-| アリさん | は | だいがくの せんせい | です |
+| アリさん | は | イランじん | です |
 
 
 ## بلوک 3 · `blk-g1-examples` — example-set (مجموعهٔ مثال (پلکان fading))
@@ -105,15 +105,15 @@ examples:
     role: anchor
     ja: わたしは にほんじんです。
     reading: watashi wa nihonjin desu
-    fa: من ژاپنی‌ام.
-    whyFa: از خود مکالمه (خط ۳) — لنگر الگو.
+    fa: من ژاپنی هستم.
+    whyFa: این جمله از خود مکالمه (خط ۳) آمده و نمونهٔ کامل همین الگو است.
     lineRef: s-first-meeting-01-l3
   - id: g1-ex-2
     role: near
     ja: ソラさんは ちゅうごくじんです。
     reading: sora-san wa chuugokujin desu
-    fa: سورا چینی است.
-    whyFa: همان قاب، شخص سوم.
+    fa: سورا-سان چینی است.
+    whyFa: ساخت جمله همان است؛ فقط موضوع و ملیت تغییر کرده‌اند.
     lineRef: s-first-meeting-01-l6
   - id: g1-ex-3
     role: varied
@@ -126,9 +126,9 @@ examples:
     role: faded
     ja: ___は イランじんです。
     reading: … wa iranjin desu
-    fa: … ایرانی است.
-    whyFa: جای خالی = خودت! [نام]は イランじんです。
-    selfExplainFa: جای خالی را با نام خودت پر کن و بلند بگو.
+    fa: ... ایرانی است/هستم.
+    whyFa: حالا نوبت توست؛ جای خالی را با یک نام پر کن.
+    selfExplainFa: جای خالی را با نام دلخواه پر کن و جمله را یک‌بار بلند بخوان.
 ```
 
 ## بلوک 4 · `blk-g1-engage-1` — exercise (تمرین)
@@ -149,7 +149,7 @@ targetConcept: gr-desu-identity
 assessesConcepts: null
 lineRef: s-first-meeting-01-l6
 difficulty: 1
-promptFa: 'کلمات را بچین: «من چینی‌ام»'
+promptFa: جملهٔ «من چینی هستم» را مرتب کن.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -172,21 +172,21 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa: {}
 feedback:
-  f1Fa: 'ترتیب درست: اول موضوع، بعد هویت — پایان‌بندی مؤدانه در انتها.'
-  f2HintFa: «من» اول می‌آید و は بعدش؛ پایان‌بندی مؤدانه همیشه آخر است.
-  f3ExplainFa: わたしは ちゅうごくじんです = من چینی‌ام (AはBです).
+  f1Fa: اول بگو دربارهٔ چه کسی حرف می‌زنی، بعد هویت را بگو؛ پایان‌بندی مؤدبانه همیشه آخر جمله می‌آید.
+  f2HintFa: ضمیرِ «من» اول می‌آید و پایان‌بندی مؤدبانه همیشه آخر این جمله می‌نشیند.
+  f3ExplainFa: 'جملهٔ درست: «わたしは ちゅうごくじんです» یعنی «من چینی هستم».'
 assessmentRole: practice
 referenceBlockId: blk-g1-rule
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): «من» اول می‌آید و は بعدش؛ پایان‌بندی مؤدانه همیشه آخر است.
+- Hint (F2): ضمیرِ «من» اول می‌آید و پایان‌بندی مؤدبانه همیشه آخر این جمله می‌نشیند.
 
 ## بلوک 5 · `blk-g1-input` — structured-input (ورودی ساختاریافته)
 ```yaml blk:blk-g1-input
 kind: structured-input
 id: blk-g1-input
-questionFa: در خط ۸، چه کسی せんせい است؟
+questionFa: طبق خط ۸، شغل علی-سان چیست؟
 lineRef: s-first-meeting-01-l8
 assessesConcepts:
   - gr-desu-identity
@@ -194,13 +194,13 @@ assessesConcepts:
   - voc-daigaku
 options:
   - id: a
-    label: علی
+    label: استاد دانشگاه
   - id: b
-    label: یامادا
+    label: دانشجوی دانشگاه
   - id: c
-    label: سورا
+    label: مدیر دانشگاه
 correctOptionId: a
-explainFa: アリさんは だいがくの せんせいです — الگوی AはBです دربارهٔ علی.
+explainFa: «だいがく» یعنی «دانشگاه» و «せんせい» یعنی «معلم یا استاد». عبارت «だいがくの せんせい» در این مکالمه یعنی «استاد دانشگاه». ذرهٔ の در این فصل به‌صورت مستقل آموزش داده نمی‌شود.
 ```
 
 ## بلوک 6 · `blk-g1-drill` — exercise (تمرین)
@@ -223,8 +223,8 @@ targetConcept: gr-desu-identity
 assessesConcepts: null
 lineRef: s-first-meeting-01-l8
 difficulty: 1
-promptFa: 'جای خالی را پر کن: «علی استاد دانشگاه است»'
-promptJa: アリさんは だいがくの せんせい ___。
+promptFa: 'جای خالی را کامل کن: «علی-سان ایرانی است.»'
+promptJa: アリさんは イランじん ___。
 promptJaReading: null
 audio: null
 audioLineRef: null
@@ -238,8 +238,7 @@ options:
 correctOptionId: b
 clozeTokens:
   - アリさんは
-  - だいがくの
-  - せんせい
+  - イランじん
   - null
   - 。
 chunks: null
@@ -247,18 +246,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: ですか پرسش می‌سازد — این جمله خبری است.
-  c: ですね = تأیید شنیده‌ها — این‌جا معرفی است نه تأیید.
+  a: «ですか» جمله را به سؤال تبدیل می‌کند، اما اینجا جمله خبری است.
+  c: «ですね» برای تأیید یا بازگوییِ چیزی است که گوینده آن را فهمیده؛ اینجا فقط هویت علی را بیان می‌کنیم.
 feedback:
-  f1Fa: این جمله معرفیِ خبری است — نه پرسش، نه تأیید؛ پایانهٔ خبری ساده کافی است.
-  f2HintFa: پرسش نیست و چیزی را تأیید هم نمی‌کند — همان پایان‌بندی سادهٔ الگو.
-  f3ExplainFa: 'AはBです — جملهٔ خبری: アリさんは だいがくの せんせいです。'
+  f1Fa: این جمله خبری است؛ نه سؤال است و نه تأیید.
+  f2HintFa: برای گفتن «A، B است»، پایان‌بندی مؤدبانهٔ جملهٔ خبری در جای خالی می‌نشیند.
+  f3ExplainFa: 'جملهٔ درست: «アリさんは イランじんです»؛ یعنی «علی-سان ایرانی است».'
 assessmentRole: practice
 referenceBlockId: blk-g1-rule
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): پرسش نیست و چیزی را تأیید هم نمی‌کند — همان پایان‌بندی سادهٔ الگو.
+- Hint (F2): برای گفتن «A، B است»، پایان‌بندی مؤدبانهٔ جملهٔ خبری در جای خالی می‌نشیند.
 
 ### سؤال `ex-fm01-g1-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-g1-prod-1
@@ -270,7 +269,7 @@ targetConcept: gr-desu-identity
 assessesConcepts: null
 lineRef: s-first-meeting-01-l3
 difficulty: 2
-promptFa: 'بساز: «من ایرانی‌ام»'
+promptFa: جملهٔ «من ایرانی هستم» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -291,17 +290,17 @@ acceptedChipOrder:
   - p1
   - p2
   - p3
-distractorRationaleFa: null
+distractorRationaleFa: {}
 feedback:
-  f1Fa: یک چیپ اضافه داری — این جمله خبری است.
-  f2HintFa: 'سه چیپ کافی است: موضوع + هویت + پایان‌بندی.'
-  f3ExplainFa: わたしは イランじんです — الگوی AはBです.
+  f1Fa: 'ترتیب جمله از الگو: موضوع، بعد هویت، بعد پایان جمله.'
+  f2HintFa: اول ضمیر «من»، بعد «ایرانی»؛ پایان‌بندی مؤدبانه هم در آخر می‌آید.
+  f3ExplainFa: 'جملهٔ درست: «わたしは イランじんです».'
 assessmentRole: practice
 referenceBlockId: blk-g1-rule
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): سه چیپ کافی است: موضوع + هویت + پایان‌بندی.
+- Hint (F2): اول ضمیر «من»، بعد «ایرانی»؛ پایان‌بندی مؤدبانه هم در آخر می‌آید.
 
 ### سؤال `ex-fm01-g1-prod-2` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-g1-prod-2
@@ -339,12 +338,12 @@ acceptedChipOrder:
   - n4
 distractorRationaleFa: {}
 feedback:
-  f1Fa: 'ترتیب: نام، بعد علامت موضوع، بعد هویت، و پایانهٔ مؤدبانه آخر.'
-  f2HintFa: واژهٔ «دانشجو» همان هویتِ توست — الگو را با همان سه جزءِ دیگر کامل کن.
-  f3ExplainFa: '[نام]さんは がくせいです — معرفی کامل خودت!'
+  f1Fa: قطعه‌ها را به ترتیب جملهٔ ژاپنی بچین.
+  f2HintFa: اول چیپِ نام، بعد نشانهٔ موضوع، سپس «دانشجو» و در پایان، پایان‌بندی مؤدبانه.
+  f3ExplainFa: 'جملهٔ درست: «アリさんは せんせいです»؛ یعنی «علی-سان استاد است».'
 assessmentRole: practice
 referenceBlockId: blk-g1-rule
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): واژهٔ «دانشجو» همان هویتِ توست — الگو را با همان سه جزءِ دیگر کامل کن.
+- Hint (F2): اول چیپِ نام، بعد نشانهٔ موضوع، سپس «دانشجو» و در پایان، پایان‌بندی مؤدبانه.

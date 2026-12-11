@@ -30,18 +30,18 @@ station:
     threshold: 0.7
   introducesGlyphs: null
   fsrsItems: []
-titleFa: تمرین — تثبیت بخش اول
-objectiveFa: همهٔ آموخته‌های خط‌های ۱ تا ۸ را بازیابی کن
+titleFa: تمرین — جمع‌بندی بخش اول
+objectiveFa: واژه‌ها، جمله‌سازی و پرسش‌های بخش اول را با هم تمرین کن.
 knowledge:
   taughtHere: []
   cumulativeBeforeCount: 310
   cumulativeCount: 288
 ---
 
-# ایستگاه ۸ — تمرین — تثبیت بخش اول
+# ایستگاه ۸ — تمرین — جمع‌بندی بخش اول
 
 - نوع: `practice` · هسته: بله · زمان: ~۵′
-- هدف: همهٔ آموخته‌های خط‌های ۱ تا ۸ را بازیابی کن
+- هدف: واژه‌ها، جمله‌سازی و پرسش‌های بخش اول را با هم تمرین کن.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab` · `stn-fm01-03-grammar-desu` · `stn-fm01-05-grammar-qa` · `stn-fm01-06-expression` · `stn-fm01-07-listen`
 - خطوط مکالمه: `s-first-meeting-01-l3` · `s-first-meeting-01-l5` · `s-first-meeting-01-l6` · `s-first-meeting-01-l8`
 - در این ایستگاه تدریس می‌شود: —
@@ -67,7 +67,7 @@ targetConcept: voc-watashi
 assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: 'گرم‌کردن: این واژه چه بود؟'
+promptFa: 'گرم‌کردن: این واژه را بشنو. معنی‌اش چیست؟'
 promptJa: null
 promptJaReading: null
 audio:
@@ -88,18 +88,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «شما / تو» مخاطب را خطاب می‌کند — واژهٔ شنیده‌شده خودِ گوینده را می‌گوید.
-  c: «دوست» جزو واژه‌های این فصل نیست — واژهٔ شنیده‌شده ضمیر اول شخص است.
+  a: این واژه دربارهٔ خودِ گوینده است، نه مخاطب.
+  c: «دوست» در این فصل نیامده و معنی این واژه هم نیست.
 feedback:
-  f1Fa: این واژه دربارهٔ خودِ گوینده است — ضمیر اول شخص.
-  f2HintFa: 'جملهٔ کامل: わたしは ちゅうごくじんです.'
-  f3ExplainFa: 'わたし یعنی «من» — جملهٔ کامل: わたしは ちゅうごくじんです.'
+  f1Fa: این واژه ضمیر اول‌شخص است.
+  f2HintFa: وقتی کسی می‌خواهد دربارهٔ خودش جمله بسازد، از این واژه استفاده می‌کند.
+  f3ExplainFa: «わたし» یعنی «من».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-watashi`
 - صوت: صوت مستقل واژه (voc-watashi)
-- Hint (F2): جملهٔ کامل: わたしは ちゅうごくじんです.
+- Hint (F2): وقتی کسی می‌خواهد دربارهٔ خودش جمله بسازد، از این واژه استفاده می‌کند.
 
 ### سؤال `ex-fm01-p1-c1-aud-2` — audio-meaning (شنیدن → معنی) · d۱ · practice
 ```yaml ex:ex-fm01-p1-c1-aud-2
@@ -111,7 +111,7 @@ targetConcept: voc-iranjin
 assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: 'گرم‌کردن: این ملیت چه بود؟'
+promptFa: 'گرم‌کردن: این واژه را بشنو. کدام ملیت است؟'
 promptJa: null
 promptJaReading: null
 audio:
@@ -132,18 +132,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: چینی = ちゅうごくじん — «ایران» را شنیدی، نه «چیووگوکو».
-  c: ژاپنی = にほんじん — واژهٔ شنیده‌شده با «ایران» آغاز می‌شد (イランじん)، نه «نی‌هون».
+  b: «چینی» را با «ちゅうごくじん» می‌شنوی.
+  c: «ژاپنی» را با «にほんじん» می‌شنوی.
 feedback:
-  f1Fa: واژهٔ شنیده‌شده با نام کشورِ خودِ تو آغاز شد — الگوی 〜じん.
-  f2HintFa: صدا دربارهٔ علی است.
-  f3ExplainFa: イランじん = ایرانی (الگوی 〜じん).
+  f1Fa: اول واژه نام یک کشور آشنا را می‌شنوی.
+  f2HintFa: این واژه همان الگوی «نام کشور + じん» است.
+  f3ExplainFa: «イランじん» یعنی «ایرانی».
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-iranjin`
 - صوت: صوت مستقل واژه (voc-iranjin)
-- Hint (F2): صدا دربارهٔ علی است.
+- Hint (F2): این واژه همان الگوی «نام کشور + じん» است.
 
 ## بلوک 2 · `blk-p1-c2` — exercise (تمرین)
 ```yaml blk:blk-p1-c2
@@ -167,7 +167,7 @@ targetConcept: gr-desu-identity
 assessesConcepts: null
 lineRef: s-first-meeting-01-l3
 difficulty: 2
-promptFa: 'بچین: «یامادا ژاپنی است»'
+promptFa: جملهٔ «یامادا ژاپنی است» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -190,15 +190,15 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa: {}
 feedback:
-  f1Fa: 'ترتیب فارسیِ آن: موضوع، بعد هویت، بعد پایان‌بندی.'
-  f2HintFa: با موضوع شروع کن؛ واژهٔ ملیت میانه است؛ پایان‌بندی مؤدب آخر می‌آید.
-  f3ExplainFa: やまだは にほんじんです.
+  f1Fa: ترتیب جملهٔ خبری ساده را یادآوری کن.
+  f2HintFa: اول موضوع، بعد هویت، بعد پایان‌بندی مؤدبانه.
+  f3ExplainFa: 'جملهٔ درست: «やまだは にほんじんです».'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): با موضوع شروع کن؛ واژهٔ ملیت میانه است؛ پایان‌بندی مؤدب آخر می‌آید.
+- Hint (F2): اول موضوع، بعد هویت، بعد پایان‌بندی مؤدبانه.
 
 ### سؤال `ex-fm01-p1-c2-cloze-1` — cloze (جای‌خالی الگو) · d۲ · practice
 ```yaml ex:ex-fm01-p1-c2-cloze-1
@@ -210,7 +210,7 @@ targetConcept: gr-desu-qa
 assessesConcepts: null
 lineRef: s-first-meeting-01-l7
 difficulty: 2
-promptFa: 'پرسش مؤدبانه بساز: «آن شخص کیست؟»'
+promptFa: 'جای خالی را کامل کن: «ایشان چه کسی هستند؟»'
 promptJa: あのかたは どなた___。
 promptJaReading: null
 audio: null
@@ -233,18 +233,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: با です خبری می‌شود نه پرسش.
-  b: ですね تأکید/تأیید است.
+  a: «です» جمله را خبری می‌کند، اما این جمله سؤال است.
+  b: «ですね» برای تأیید است، نه برای پرسیدن مستقیم.
 feedback:
-  f1Fa: برای پرسش، عبارت باید پایان‌بندی پرسشی بگیرد.
-  f2HintFa: آهنگ پایانی جمله بالا می‌رود — پرسشی است.
-  f3ExplainFa: あのかたは どなたですか.
+  f1Fa: این جمله یک سؤال مستقیم است.
+  f2HintFa: برای ساخت سؤال مستقیم، ذرهٔ پرسش را در پایان جمله بیاور.
+  f3ExplainFa: 'جملهٔ درست: «あのかたは どなたですか».'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `gr-desu-qa`
 - صوت: —
-- Hint (F2): آهنگ پایانی جمله بالا می‌رود — پرسشی است.
+- Hint (F2): برای ساخت سؤال مستقیم، ذرهٔ پرسش را در پایان جمله بیاور.
 
 ### سؤال `ex-fm01-p1-c2-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-p1-c2-prod-1
@@ -256,7 +256,7 @@ targetConcept: gr-desu-identity
 assessesConcepts: null
 lineRef: s-first-meeting-01-l6
 difficulty: 2
-promptFa: 'بساز: «من چینی‌ام»'
+promptFa: جملهٔ «من چینی هستم» را بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -279,15 +279,15 @@ acceptedChipOrder:
   - r3
 distractorRationaleFa: {}
 feedback:
-  f1Fa: 'سه تکه: موضوع، هویت، پایان‌بندی.'
-  f2HintFa: با ضمیر «من» شروع کن — جمله دربارهٔ خودِ گوینده است.
-  f3ExplainFa: わたしは ちゅうごくじんです.
+  f1Fa: این جمله همان الگوی سادهٔ معرفی است.
+  f2HintFa: اول «من»، بعد ملیت، بعد پایان‌بندی مؤدبانه.
+  f3ExplainFa: 'جملهٔ درست: «わたしは ちゅうごくじんです».'
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): با ضمیر «من» شروع کن — جمله دربارهٔ خودِ گوینده است.
+- Hint (F2): اول «من»، بعد ملیت، بعد پایان‌بندی مؤدبانه.
 
 ### سؤال `ex-fm01-p1-c2-gist-1` — gist-select (جست مکالمه) · d۲ · practice
 ```yaml ex:ex-fm01-p1-c2-gist-1
@@ -302,18 +302,18 @@ assessesConcepts:
   - voc-sensee
 lineRef: s-first-meeting-01-l8
 difficulty: 2
-promptFa: 'گوش بده (خط ۸): یامادا چه چیزهایی دربارهٔ علی می‌گوید؟'
+promptFa: خط ۸ را گوش بده (یا در مکالمه مرور کن). یامادا دربارهٔ علی چه چیزهایی می‌گوید؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: s-first-meeting-01-l8
 options:
   - id: a
-    label: فقط نام
+    label: فقط نامش را می‌گوید
   - id: b
-    label: نام + ملیت + شغل
+    label: نام، ملیت و شغلش را می‌گوید
   - id: c
-    label: نام + سن
+    label: نام و سنش را می‌گوید
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -321,18 +321,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: فقط نام نیست — سه جملهٔ پشت‌سرهم دربارهٔ او شنیدید.
-  c: سنی در مکالمه نیست — جملهٔ سوم شغل او را می‌گوید.
+  a: در این خط فقط نام گفته نمی‌شود؛ دو جملهٔ دیگر هم بعدش می‌آید.
+  c: دربارهٔ سن حرفی زده نمی‌شود.
 feedback:
-  f1Fa: 'سه جملهٔ پشت‌سرهم: نام، ملیت، شغل.'
-  f2HintFa: アリさん です。イランじん です。だいがくの せんせい です。
-  f3ExplainFa: 'معرفی سه‌بخشی علی: アリさん، イランじん、だいがくの せんせい.'
+  f1Fa: یامادا سه جملهٔ کوتاه پشت سر هم می‌گوید.
+  f2HintFa: یکی از جمله‌ها دربارهٔ ملیت است و یکی دربارهٔ شغل.
+  f3ExplainFa: یامادا می‌گوید علی است، ایرانی است و استاد دانشگاه است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `identity-vocab-core` + `gr-desu-identity` · `voc-daigaku` · `voc-sensee`
 - صوت: —
-- Hint (F2): アリさん です。イランじん です。だいがくの せんせい です。
+- Hint (F2): یکی از جمله‌ها دربارهٔ ملیت است و یکی دربارهٔ شغل.
 
 ### سؤال `ex-fm01-p1-c2-mp-1` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
 ```yaml ex:ex-fm01-p1-c2-mp-1
@@ -345,7 +345,7 @@ assessesConcepts:
   - listen-vowel-length
 lineRef: s-first-meeting-01-l8
 difficulty: 3
-promptFa: کدام را شنیدی؟
+promptFa: به واژه گوش بده و شکل درستِ آن را انتخاب کن.
 promptJa: null
 promptJaReading: null
 audio:
@@ -366,18 +366,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: せんせ کوتاه است — شنیده‌شده چهار مورا داشت.
-  c: せいせん ترتیب موراها را جابه‌جا کرده — شنیده‌شده せ+ん+せ+い بود.
+  b: «せんせ» کوتاه است — صدای آخر جا افتاده.
+  c: ترتیب موراها جابه‌جا شده — شنیده‌شده せ+ん+せ+い بود.
 feedback:
-  f1Fa: واکهٔ آخر کشیده بود — شنیده‌شده چهار مورا داشت.
-  f2HintFa: شنیده‌شده را مورا‌به‌مورا بشمار؛ گزینه‌های نادرست کوتاه‌ترند.
-  f3ExplainFa: せんせい (sensee) = استاد.
+  f1Fa: به تعداد موراها و کشیدگی آخر توجه کن.
+  f2HintFa: واژهٔ درست ۴ مورا دارد و با «せ» شروع می‌شود.
+  f3ExplainFa: شکل درست «せんせい» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-sensee` + `listen-vowel-length`
 - صوت: صوت مستقل واژه (voc-sensee)
-- Hint (F2): شنیده‌شده را مورا‌به‌مورا بشمار؛ گزینه‌های نادرست کوتاه‌ترند.
+- Hint (F2): واژهٔ درست ۴ مورا دارد و با «せ» شروع می‌شود.
 
 ## بلوک 3 · `blk-p1-c3` — exercise (تمرین)
 ```yaml blk:blk-p1-c3
@@ -442,7 +442,7 @@ assessesConcepts:
   - voc-chuugokujin
 lineRef: null
 difficulty: 2
-promptFa: 'این واژه را کانا‌به‌کانا بخوان:'
+promptFa: این واژه را بخوان. کدام خوانش درست است؟
 promptJa: ちゅうごくじん
 promptJaReading: chuugokujin
 audio: null
@@ -461,25 +461,25 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: uu را نیفکن — دو موراست.
-  c: صدای «کو» (ku) ناقص شده — u آن جا افتاده است.
+  a: «う» کشیده حذف شده و واژه کوتاه شده است.
+  c: در بخش «ごく» یک صدای «u» جا افتاده است.
 feedback:
-  f1Fa: uu و oo کشیده‌اند.
-  f2HintFa: ちょ+う+ご+く+じ+ん.
-  f3ExplainFa: ちゅうごくじん = chuugokujin = چینی.
+  f1Fa: به بخش کشیدهٔ اول واژه توجه کن.
+  f2HintFa: 'آن را تکه‌تکه بخوان: ちゅう + ごく + じん.'
+  f3ExplainFa: خوانش درست «chuugokujin» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-chuugokujin`
 - صوت: —
-- Hint (F2): ちょ+う+ご+く+じ+ん.
+- Hint (F2): آن را تکه‌تکه بخوان: ちゅう + ごく + じん.
 
 ## بلوک 4 · `blk-p1-wrap` — wrap-up (جمع‌بندی)
 ```yaml blk:blk-p1-wrap
 kind: wrap-up
 id: blk-p1-wrap
-titleFa: بخش اول تمام شد!
+titleFa: پایان بخش اول
 itemsFa:
-  - ۸ واژه + ۲ الگو + ۴ فرمول + اولین معرفی‌ات را داری.
-  - 'قسمت بعد: کیم خودش می‌آید — و یامادا یک پرسش دیگر دارد…'
+  - تا اینجا توانستی واژه‌های اصلی هویت را بشناسی، با は و です جمله بسازی، سؤال بپرسی و چند عبارت مهم آشنایی را استفاده کنی.
+  - در بخش بعدی، وارد نیمهٔ دوم مکالمه می‌شویم و دربارهٔ کیم یاد می‌گیریم.
 ```

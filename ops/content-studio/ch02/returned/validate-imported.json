@@ -1,0 +1,53 @@
+{
+  "packOrigin": "/home/z/my-project/hanaso-work/ops/content-studio/ch02/pack/HANASO-CHAPTER-02-CONTENT-PACK.md",
+  "combinedMarkers": true,
+  "verdict": "IMPORT-READY",
+  "counts": {
+    "stations": 23,
+    "exercises": 97,
+    "ops": {
+      "keep": 97
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "prereqViolations": [
+    {
+      "severity": "warning",
+      "code": "review-EQA-8",
+      "where": "stn-fm01-23-kanji",
+      "message": "[kanji-unregistered] ایستگاه stn-fm01-23-kanji در سطح «rationale-a» نویسهٔ کانجی «国» را به‌عنوان متریال شکل (گزینه/توضیح تمایز دیداری کانجی هدف) استفاده می‌کند — متریال دیداری عمدی؛ بازبینی انسانی (EQA-9). — نمونه‌ها: rationale-a: 国"
+    }
+  ],
+  "gateFindings": [
+    {
+      "gate": "runEqa (all gates, waivers applied)",
+      "findings": [
+        {
+          "gate": "EQA-8",
+          "severity": "warning",
+          "subject": "stn-fm01-23-kanji",
+          "rule": "kanji-unregistered",
+          "messageFa": "ایستگاه stn-fm01-23-kanji در سطح «rationale-a» نویسهٔ کانجی «国» را به‌عنوان متریال شکل (گزینه/توضیح تمایز دیداری کانجی هدف) استفاده می‌کند — متریال دیداری عمدی؛ بازبینی انسانی (EQA-9). — نمونه‌ها: rationale-a: 国",
+          "ruleRef": "ENGINE-REFORM §۳ R4 · Knowledge Registry"
+        }
+      ]
+    }
+  ],
+  "eqaPass": true,
+  "structureChanged": [],
+  "diffs": [],
+  "roundTrip": {
+    "payloadEqual": true,
+    "note": "بستهٔ keep-محض با payload زندهٔ مخزن byte-به-byte برابر است — اعمال آن صفر تغییر داده است."
+  },
+  "sourceBinding": {
+    "staleSource": false,
+    "manifestGitCommit": "97f58a5cae4586c8e23bba71957345d65e15744b",
+    "currentGitCommit": "97f58a5cae4586c8e23bba71957345d65e15744b",
+    "manifestSourceDigest": "c37a47e1eb4c3338ca96512c2ac0b867052b58d857b845b1154ce9f922d2bb1a",
+    "recomputedSourceDigest": "",
+    "manifestPayloadDigest": "b1c4d5b3210ced828b5930f820e19b16126bf78a96349d86220b3d562bcec0a0",
+    "recomputedPayloadDigest": "b1c4d5b3210ced828b5930f820e19b16126bf78a96349d86220b3d562bcec0a0"
+  }
+}

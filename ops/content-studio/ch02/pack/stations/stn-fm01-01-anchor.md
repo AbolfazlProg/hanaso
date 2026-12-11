@@ -34,8 +34,8 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems: []
-titleFa: اولین برخورد — کل مکالمه
-objectiveFa: کل مکالمهٔ ۱۳ خطی را فقط با گوش بشنو (بدون زیرنویس) و حس «شکاف دانستن» را تجربه کن
+titleFa: اولین برخورد — شنیدن کل مکالمه
+objectiveFa: یک‌بار کل مکالمهٔ ۱۳ خطی را فقط با گوش بشنو و فضای کلیِ آشنایی را بگیری؛ لازم نیست الان همه‌چیز را بفهمی.
 knowledge:
   taughtHere:
     - greet-first-meeting
@@ -43,10 +43,10 @@ knowledge:
   cumulativeCount: 289
 ---
 
-# ایستگاه ۱ — اولین برخورد — کل مکالمه
+# ایستگاه ۱ — اولین برخورد — شنیدن کل مکالمه
 
 - نوع: `anchor` · هسته: بله · زمان: ~۷′
-- هدف: کل مکالمهٔ ۱۳ خطی را فقط با گوش بشنو (بدون زیرنویس) و حس «شکاف دانستن» را تجربه کن
+- هدف: یک‌بار کل مکالمهٔ ۱۳ خطی را فقط با گوش بشنو و فضای کلیِ آشنایی را بگیری؛ لازم نیست الان همه‌چیز را بفهمی.
 - پیش‌نیازها (محافظت‌شده): —
 - خطوط مکالمه: `s-first-meeting-01-l1` · `s-first-meeting-01-l2` · `s-first-meeting-01-l3` · `s-first-meeting-01-l4` · `s-first-meeting-01-l5` · `s-first-meeting-01-l6` · `s-first-meeting-01-l7` · `s-first-meeting-01-l8` · `s-first-meeting-01-l9` · `s-first-meeting-01-l10` · `s-first-meeting-01-l11` · `s-first-meeting-01-l12` · `s-first-meeting-01-l13`
 - در این ایستگاه تدریس می‌شود: `greet-first-meeting`
@@ -58,7 +58,7 @@ knowledge:
 kind: scene
 id: blk-a1-scene
 titleFa: کافه، بعدازظهر
-bodyFa: 'مکالمهٔ این فصل را فعلاً لازم نیست بفهمی — کاملاً طبیعی است که هیچ‌چیزش را نمی‌فهمی؛ تا پایان این فصل همهٔ آن را می‌آموزی. حالا فقط گوش کن: میکی دوستش سورا را برای اولین بار به کافهٔ یامادا می‌آورد. کنار پنجره، علی — استاد ایرانی — کتاب ژاپنی می‌خواند. سلام، معرفی، پرسش… و کمی بعد یک مهمان تازه وارد می‌شود.'
+bodyFa: فقط گوش بده و حال‌وهوای مکالمه را حس کن — کاملاً طبیعی است که الان همهٔ جمله‌ها را نمی‌فهمی؛ این اولین مکالمهٔ کامل ژاپنی توست. تا پایان این فصل همهٔ واژه‌ها و الگوهای همین مکالمه برایت روشن می‌شود. میکی دوستش سورا را برای نخستین بار به کافهٔ یامادا می‌آورد؛ علی، استاد ایرانی، کنار پنجره نشسته و کمی بعد کیم هم به جمع می‌رسد.
 ```
 
 ## بلوک 2 · `blk-a1-dialogue` — dialogue-player (پخش مکالمه)
@@ -103,18 +103,18 @@ assessesConcepts:
   - greet-first-meeting
 lineRef: null
 difficulty: 1
-promptFa: کل مکالمه را دیدی — این داستان کجا می‌گذرد؟
+promptFa: این گفتگو در مجموع دربارهٔ چیست؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: در یک کافه
+    label: آشنایی و معرفی چند نفر به یکدیگر
   - id: b
-    label: در کلاس درس
+    label: سفارش غذا در کافه
   - id: c
-    label: در کتابخانه
+    label: پرسیدن مسیر رفت‌وآمد
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -122,18 +122,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: کلاس درس نیست — میکی و یامادا در کافه با هم سلام و احوال‌پرسی می‌کنند.
-  c: کتابخانه نیست — داستان در کافهٔ یامادا می‌گذرد.
+  b: با اینکه صحنه در کافه می‌گذرد، موضوع گفتگو سفارش غذا نیست.
+  c: در گفتگو کسی دربارهٔ مسیر یا آدرس سؤال نمی‌کند.
 feedback:
-  f1Fa: در ابتدای مکالمه، میکی وارد کافهٔ یامادا می‌شود.
-  f2HintFa: سلام آقای یامادا — صاحب کافه.
-  f3ExplainFa: 'محیطِ داستان: کافه‌ای کوچک نزدیک دانشگاه در توکیو.'
+  f1Fa: به گفت‌وگوی آغازین و معرفی افراد توجه کن.
+  f2HintFa: چند نفر به هم سلام می‌کنند و خودشان را معرفی می‌کنند.
+  f3ExplainFa: محور این مکالمه آشنایی و معرفی افراد است. لازم نیست در این مرحله همهٔ واژه‌ها را بفهمی.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `greet-first-meeting`
 - صوت: —
-- Hint (F2): سلام آقای یامادا — صاحب کافه.
+- Hint (F2): چند نفر به هم سلام می‌کنند و خودشان را معرفی می‌کنند.
 
 ### سؤال `ex-fm01-a1-gist-2` — gist-select (جست مکالمه) · d۱ · practice
 ```yaml ex:ex-fm01-a1-gist-2
@@ -146,18 +146,18 @@ assessesConcepts:
   - greet-first-meeting
 lineRef: null
 difficulty: 1
-promptFa: در مکالمه‌ای که دیدی، سورا اهل کجاست؟
+promptFa: در بخش نخست مکالمه، شخصیت‌ها بیشتر چه کاری انجام می‌دهند؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: چین
+    label: به هم سلام می‌کنند و خودشان را معرفی می‌کنند
   - id: b
-    label: کره
+    label: برای سفر برنامه‌ریزی می‌کنند
   - id: c
-    label: ژاپن
+    label: دربارهٔ تکلیف کلاس صحبت می‌کنند
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -165,18 +165,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: کره خاستگاه کیم است، نه سورا — این دو را جا نگیر.
-  c: سورا ژاپنی نیست — او مهمان تازهٔ کافه است.
+  b: در این بخش صحبتی از برنامه‌ریزی سفر نیست.
+  c: موضوع گفتگو تکلیف یا درس نیست؛ افراد در حال آشنایی‌اند.
 feedback:
-  f1Fa: سورا در ابتدای مکالمه خودش را معرفی می‌کند — ملیتش بخشی از همان معرفی است.
-  f2HintFa: 'فرمول مکالمه: نام + ملیت.'
-  f3ExplainFa: 'سورا در همان ابتدا می‌گوید: «من چینی‌ام».'
+  f1Fa: به عبارت‌های آغازین گفتگو و معرفی‌های کوتاه توجه کن.
+  f2HintFa: در این بخش چند نفر نام یا اطلاعاتی دربارهٔ خودشان می‌گویند.
+  f3ExplainFa: بخش نخست مکالمه دربارهٔ سلام و احوال‌پرسی و معرفی اولیهٔ افراد است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `greet-first-meeting`
 - صوت: —
-- Hint (F2): فرمول مکالمه: نام + ملیت.
+- Hint (F2): در این بخش چند نفر نام یا اطلاعاتی دربارهٔ خودشان می‌گویند.
 
 ### سؤال `ex-fm01-a1-gist-3` — gist-select (جست مکالمه) · d۱ · practice
 ```yaml ex:ex-fm01-a1-gist-3
@@ -189,18 +189,18 @@ assessesConcepts:
   - greet-first-meeting
 lineRef: null
 difficulty: 1
-promptFa: در پایان این نیمهٔ مکالمه چه اتفاقی افتاد؟
+promptFa: نزدیک پایان مکالمه چه اتفاقی می‌افتد؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: مهمان تازه‌ای وارد شد و خودش را معرفی کرد
+    label: یک نفر تازه وارد می‌شود و خودش را معرفی می‌کند
   - id: b
-    label: کافه تعطیل شد و همه رفتند
+    label: همه خداحافظی می‌کنند و کافه تعطیل می‌شود
   - id: c
-    label: یامادا از میکی معذرت‌خواهی کرد
+    label: یامادا از میکی عذرخواهی می‌کند
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -208,15 +208,15 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: تعطیلی در کار نیست — مکالمه با ورود کیم گرم‌تر می‌شود.
-  c: معذرت‌خواهی نمی‌بینی — یک آشنایی تازه شروع می‌شود.
+  b: در پایان مکالمه نشانه‌ای از تعطیل شدن کافه یا خداحافظی همه نیست.
+  c: در مکالمه عذرخواهی نمی‌شنویم.
 feedback:
-  f1Fa: یک صدای تازه در پایان بود.
-  f2HintFa: آداب آشنایی — مثل شروع مکالمه.
-  f3ExplainFa: کیم وارد کافه شد و خودش را معرفی کرد — نیمهٔ دوم فصل دربارهٔ اوست.
+  f1Fa: به بخش پایانی مکالمه گوش بده؛ یک نفر تازه وارد گفتگو می‌شود.
+  f2HintFa: بعد از صحبت‌های سورا و یامادا، صدای معرفی تازه‌ای را می‌شنوی.
+  f3ExplainFa: نزدیک پایان، کیم به گفتگو می‌پیوندد و خودش را معرفی می‌کند.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `greet-first-meeting`
 - صوت: —
-- Hint (F2): آداب آشنایی — مثل شروع مکالمه.
+- Hint (F2): بعد از صحبت‌های سورا و یامادا، صدای معرفی تازه‌ای را می‌شنوی.

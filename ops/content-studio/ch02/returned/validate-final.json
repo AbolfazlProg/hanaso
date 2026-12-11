@@ -1,0 +1,5124 @@
+{
+  "packOrigin": "/home/z/my-project/hanaso-work/ops/content-studio/ch02/returned/HANASO-CHAPTER-02-CONTENT-PACK-final.md",
+  "combinedMarkers": true,
+  "verdict": "IMPORT-READY",
+  "counts": {
+    "stations": 23,
+    "exercises": 97,
+    "ops": {
+      "revise": 92,
+      "keep": 5
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "prereqViolations": [
+    {
+      "severity": "warning",
+      "code": "review-EQA-8",
+      "where": "stn-fm01-23-kanji",
+      "message": "[kanji-unregistered] ایستگاه stn-fm01-23-kanji در سطح «rationale-a» نویسهٔ کانجی «国» را به‌عنوان متریال شکل (گزینه/توضیح تمایز دیداری کانجی هدف) استفاده می‌کند — متریال دیداری عمدی؛ بازبینی انسانی (EQA-9). — نمونه‌ها: rationale-a: 国"
+    }
+  ],
+  "gateFindings": [
+    {
+      "gate": "runEqa (all gates, waivers applied)",
+      "findings": [
+        {
+          "gate": "EQA-8",
+          "severity": "warning",
+          "subject": "stn-fm01-23-kanji",
+          "rule": "kanji-unregistered",
+          "messageFa": "ایستگاه stn-fm01-23-kanji در سطح «rationale-a» نویسهٔ کانجی «国» را به‌عنوان متریال شکل (گزینه/توضیح تمایز دیداری کانجی هدف) استفاده می‌کند — متریال دیداری عمدی؛ بازبینی انسانی (EQA-9). — نمونه‌ها: rationale-a: 国",
+          "ruleRef": "ENGINE-REFORM §۳ R4 · Knowledge Registry"
+        }
+      ]
+    }
+  ],
+  "eqaPass": true,
+  "structureChanged": [],
+  "diffs": [
+    {
+      "id": "ex-fm01-a1-gist-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "کلاس درس نیست — میکی و یامادا در کافه با هم سلام و احوال‌پرسی می‌کنند.",
+          "after": "با اینکه صحنه در کافه می‌گذرد، موضوع گفتگو سفارش غذا نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "کتابخانه نیست — داستان در کافهٔ یامادا می‌گذرد.",
+          "after": "در گفتگو کسی دربارهٔ مسیر یا آدرس سؤال نمی‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "در ابتدای مکالمه، میکی وارد کافهٔ یامادا می‌شود.",
+          "after": "به گفت‌وگوی آغازین و معرفی افراد توجه کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "سلام آقای یامادا — صاحب کافه.",
+          "after": "چند نفر به هم سلام می‌کنند و خودشان را معرفی می‌کنند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "محیطِ داستان: کافه‌ای کوچک نزدیک دانشگاه در توکیو.",
+          "after": "محور این مکالمه آشنایی و معرفی افراد است. لازم نیست در این مرحله همهٔ واژه‌ها را بفهمی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "در یک کافه",
+          "after": "آشنایی و معرفی چند نفر به یکدیگر",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "در کلاس درس",
+          "after": "سفارش غذا در کافه",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "در کتابخانه",
+          "after": "پرسیدن مسیر رفت‌وآمد",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "کل مکالمه را دیدی — این داستان کجا می‌گذرد؟",
+          "after": "این گفتگو در مجموع دربارهٔ چیست؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-a1-gist-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "کره خاستگاه کیم است، نه سورا — این دو را جا نگیر.",
+          "after": "در این بخش صحبتی از برنامه‌ریزی سفر نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "سورا ژاپنی نیست — او مهمان تازهٔ کافه است.",
+          "after": "موضوع گفتگو تکلیف یا درس نیست؛ افراد در حال آشنایی‌اند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "سورا در ابتدای مکالمه خودش را معرفی می‌کند — ملیتش بخشی از همان معرفی است.",
+          "after": "به عبارت‌های آغازین گفتگو و معرفی‌های کوتاه توجه کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "فرمول مکالمه: نام + ملیت.",
+          "after": "در این بخش چند نفر نام یا اطلاعاتی دربارهٔ خودشان می‌گویند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "سورا در همان ابتدا می‌گوید: «من چینی‌ام».",
+          "after": "بخش نخست مکالمه دربارهٔ سلام و احوال‌پرسی و معرفی اولیهٔ افراد است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "چین",
+          "after": "به هم سلام می‌کنند و خودشان را معرفی می‌کنند",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "کره",
+          "after": "برای سفر برنامه‌ریزی می‌کنند",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "ژاپن",
+          "after": "دربارهٔ تکلیف کلاس صحبت می‌کنند",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "در مکالمه‌ای که دیدی، سورا اهل کجاست؟",
+          "after": "در بخش نخست مکالمه، شخصیت‌ها بیشتر چه کاری انجام می‌دهند؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-a1-gist-3",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "تعطیلی در کار نیست — مکالمه با ورود کیم گرم‌تر می‌شود.",
+          "after": "در پایان مکالمه نشانه‌ای از تعطیل شدن کافه یا خداحافظی همه نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "معذرت‌خواهی نمی‌بینی — یک آشنایی تازه شروع می‌شود.",
+          "after": "در مکالمه عذرخواهی نمی‌شنویم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "یک صدای تازه در پایان بود.",
+          "after": "به بخش پایانی مکالمه گوش بده؛ یک نفر تازه وارد گفتگو می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "آداب آشنایی — مثل شروع مکالمه.",
+          "after": "بعد از صحبت‌های سورا و یامادا، صدای معرفی تازه‌ای را می‌شنوی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "کیم وارد کافه شد و خودش را معرفی کرد — نیمهٔ دوم فصل دربارهٔ اوست.",
+          "after": "نزدیک پایان، کیم به گفتگو می‌پیوندد و خودش را معرفی می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "مهمان تازه‌ای وارد شد و خودش را معرفی کرد",
+          "after": "یک نفر تازه وارد می‌شود و خودش را معرفی می‌کند",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "کافه تعطیل شد و همه رفتند",
+          "after": "همه خداحافظی می‌کنند و کافه تعطیل می‌شود",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "یامادا از میکی معذرت‌خواهی کرد",
+          "after": "یامادا از میکی عذرخواهی می‌کند",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "در پایان این نیمهٔ مکالمه چه اتفاقی افتاد؟",
+          "after": "نزدیک پایان مکالمه چه اتفاقی می‌افتد؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v1-p1-aud-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "«شما / تو» مخاطب را خطاب می‌کند — واژهٔ شنیده‌شده دربارهٔ خودِ گوینده است.",
+          "after": "این معنی برای «من» نیست؛ «わたし» دربارهٔ خودِ گوینده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "«آن شخص» یعنی あのかた — شخصِ سوم؛ این واژه اول شخص است.",
+          "after": "«آن شخص (با احترام)» در این فصل با «あのかた» می‌آید، نه با این واژه.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "صدا همین‌جا قابل پخش است — واژهٔ شنیده‌شده دربارهٔ خودِ گوینده است.",
+          "after": "این واژه را وقتی می‌شنوی که کسی دربارهٔ خودش حرف می‌زند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "واژه‌ای که گوینده با آن به خودش اشاره می‌کند.",
+          "after": "به اولین واژهٔ کارت‌هایی که دیدی برگرد: این همان ضمیر «من» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたし = من (ضمیر اول شخص).",
+          "after": "«わたし» یعنی «من».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "آن شخص",
+          "after": "آن شخص (با احترام)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "به صدا گوش بده — این واژه چه معنایی دارد؟",
+          "after": "به این واژه گوش بده. معنی آن چیست؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v1-p1-aud-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "چینی = ちゅうごくじん — واژهٔ شنیده‌شده با «نی» آغاز می‌شد، نه با «چی».",
+          "after": "«چینی» می‌شود «ちゅうごくじん» و با صدای «چو» شروع می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "کره‌ای = かんこくじん — «نی‌هون‌جین» را شنیدی، نه «کان‌کوکو».",
+          "after": "«اهل کرهٔ جنوبی» می‌شود «かんこくじん» و با صدای «کان» شروع می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "ملیتِ گوینده را از صدا تشخیص بده — にほんじん و ちゅうごくじん را قاطی نکن.",
+          "after": "به بخش اول واژه گوش کن: «نی‌هون...» را شنیدی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "نی‌هون‌جین — موراها را کامل بشنو: نی+هون+جین.",
+          "after": "این واژه ملیت کسی است که اهل «نیهون» (ژاپن) است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "にほんじん = ژاپنی (اهل ژاپن).",
+          "after": "«にほんじん» یعنی «ژاپنی (اهل ژاپن)».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "کره‌ای",
+          "after": "اهل کرهٔ جنوبی",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "به صدا گوش بده — کدام ملیت را شنیدی؟",
+          "after": "به این واژه گوش بده. نام کدام ملیت را می‌شنوی؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v1-p2-txt-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "مدرسه = がっこう — در این فصل نیست؛ جفت اشتباه‌پذیر آینده.",
+          "after": "«مدرسه» در ژاپنی واژهٔ دیگری است و در این فصل آموزش داده نشده.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "معلم = せんせい — ربط کار/مکان را قاطی نکن.",
+          "after": "«معلم یا استاد» در این فصل با «せんせい» می‌آید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "این واژه محلِ کارِ علیِ استاد است؛ «د» با صدا، «گ» هم.",
+          "after": "این واژه نام جایی است که در آن آموزش عالی ارائه می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "محل کارِ علیِ استاد — だいがくの せんせい.",
+          "after": "به معنای خود واژه توجه کن؛ «だいがく» نام یک نهاد آموزشی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "だいがく = دانشگاه (الگو: だい=بزرگ + がく=مکتب/علم).",
+          "after": "«だいがく» یعنی «دانشگاه».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "この言葉（ことば）は何（なに）？ — だいがく",
+          "after": "معنی واژهٔ «だいがく» کدام است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v1-p2-aud-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "ژاپنی = にほんじん — «چیووگوکوجین» را شنیدی، نه «نی‌هونجین».",
+          "after": "«ژاپنی» را با «にほんじん» می‌گویند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "ایرانی = イランじん — «چیووگوکوجین» را شنیدی، نه «ایران‌جین».",
+          "after": "«ایرانی» را با «イランじん» می‌گویند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "به ملیتی که در واژهٔ شنیده‌شده آمده گوش کن — کانای «چ» کشیده را با «جو» قاطی نکن.",
+          "after": "به ابتدای واژه گوش کن: بخش «ちゅう» را با واکهٔ کشیده می‌شنوی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "دقت کن: در چیووگوکو فقط واکهٔ «چیوو» کشیده است — ごく کوتاه می‌آید.",
+          "after": "این واژه شش مورا دارد: ちゅ・う・ご・く・じ・ん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "ちゅうごくじん = چینی (اهل چین).",
+          "after": "«ちゅうごくじん» یعنی «چینی؛ اهل چین».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "به صدا گوش بده — کدام ملیت؟",
+          "after": "به این واژه گوش بده. نام کدام ملیت را می‌شنوی؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v1-p3-match-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "かんこくじん = کره‌ای — واژهٔ نیمهٔ دوم مکالمه است.",
+          "after": "«かんこくじん» یعنی «اهل کرهٔ جنوبی» و در بخش دوم مکالمه دربارهٔ کیم می‌آید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "ちゅうごくじん = چینی — مالِ سورا در نیمهٔ اول مکالمه.",
+          "after": "«ちゅうごくじん» یعنی چینی و دربارهٔ سورا استفاده شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "دربارهٔ علی می‌پرسد، نه میکی یا یامادا — واژهٔ ملیتِ علی را انتخاب کن.",
+          "after": "خط ۸ دربارهٔ علی است؛ دنبال ملیتی باش که به ایران مربوط می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "یامادا سه جمله دربارهٔ علی می‌گوید؛ ملیت او کدام است؟",
+          "after": "نام کشور «ایران» را در یکی از گزینه‌ها می‌بینی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "アリさん です。イランじん です。だいがくの せんせい です。",
+          "after": "در خط ۸ می‌شنویم: «アリさんです。イランじんです». پس واژهٔ درست «イランじん» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "کدام واژه در خط ۸ آمده است؟",
+          "after": "در خط ۸، یامادا ملیت علی را با کدام واژه می‌گوید؟",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptJa",
+          "before": "イランじん",
+          "after": null,
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g1-order-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "ترتیب درست: اول موضوع، بعد هویت — پایان‌بندی مؤدانه در انتها.",
+          "after": "اول بگو دربارهٔ چه کسی حرف می‌زنی، بعد هویت را بگو، و آخر جمله です بیاید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "«من» اول می‌آید و は بعدش؛ پایان‌بندی مؤدانه همیشه آخر است.",
+          "after": "«わたしは» اول می‌آید و «です» همیشه آخر این جمله می‌نشیند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたしは ちゅうごくじんです = من چینی‌ام (AはBです).",
+          "after": "جملهٔ درست: «わたしは ちゅうごくじんです» یعنی «من چینی هستم».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "کلمات را بچین: «من چینی‌ام»",
+          "after": "جملهٔ «من چینی هستم» را مرتب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g1-cloze-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "clozeTokens.1",
+          "before": "だいがくの",
+          "after": "イランじん",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.2",
+          "before": "せんせい",
+          "after": null,
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.3",
+          "before": null,
+          "after": "。",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.4",
+          "before": "。",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "ですか پرسش می‌سازد — این جمله خبری است.",
+          "after": "«ですか» جمله را به سؤال تبدیل می‌کند، اما اینجا جمله خبری است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ですね = تأیید شنیده‌ها — این‌جا معرفی است نه تأیید.",
+          "after": "«ですね» برای تأیید یا بازگوییِ چیزی است که گوینده آن را فهمیده؛ اینجا فقط هویت علی را بیان می‌کنیم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "این جمله معرفیِ خبری است — نه پرسش، نه تأیید؛ پایانهٔ خبری ساده کافی است.",
+          "after": "این جمله خبری است؛ نه سؤال است و نه تأیید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "پرسش نیست و چیزی را تأیید هم نمی‌کند — همان پایان‌بندی سادهٔ الگو.",
+          "after": "برای گفتن «A، B است» در پایان جمله از です استفاده می‌کنیم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "AはBです — جملهٔ خبری: アリさんは だいがくの せんせいです。",
+          "after": "جملهٔ درست: «アリさんは イランじんです»؛ یعنی «علی-سان ایرانی است».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "جای خالی را پر کن: «علی استاد دانشگاه است»",
+          "after": "جای خالی را کامل کن: «علی-سان ایرانی است.»",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptJa",
+          "before": "アリさんは だいがくの せんせい ___。",
+          "after": "アリさんは イランじん ___。",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g1-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa",
+          "before": null,
+          "after": {},
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "یک چیپ اضافه داری — این جمله خبری است.",
+          "after": "ترتیب جمله را از الگو به یاد بیاور: موضوع، بعد هویت، بعد پایان جمله.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "سه چیپ کافی است: موضوع + هویت + پایان‌بندی.",
+          "after": "اول «من»، بعد «ایرانی»، و در آخر «です».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたしは イランじんです — الگوی AはBです.",
+          "after": "جملهٔ درست: «わたしは イランじんです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: «من ایرانی‌ام»",
+          "after": "جملهٔ «من ایرانی هستم» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g1-prod-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "chips.0.ja",
+          "before": "___NAME___",
+          "after": "アリさん",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chips.2.ja",
+          "before": "がくせい",
+          "after": "せんせい",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "ترتیب: نام، بعد علامت موضوع، بعد هویت، و پایانهٔ مؤدبانه آخر.",
+          "after": "قطعه‌ها را به ترتیب جملهٔ ژاپنی بچین.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "واژهٔ «دانشجو» همان هویتِ توست — الگو را با همان سه جزءِ دیگر کامل کن.",
+          "after": "اول موضوع جمله می‌آید، بعد は، سپس نقش و در پایان です.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "[نام]さんは がくせいです — معرفی کامل خودت!",
+          "after": "جملهٔ درست: «アリさんは せんせいです»؛ یعنی «علی-سان استاد است».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: «[نام تو] دانشجو است» — جای نام، چیپ نام را بگذار",
+          "after": "جملهٔ «علی-سان استاد است» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-st-order-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "ترتیب فارسی و ژاپنی این‌جا یکی است: موضوع اول، فعل آخر.",
+          "after": "اول موضوع می‌آید، بعد هویت، و آخر جمله です.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "فعل/هویت‌ساز جملهٔ ژاپنی همیشه آخر می‌نشیند — موضوع را اول بگذار.",
+          "after": "«やまだは» را اول بگذار و «です» را آخر.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "やまだは にほんじんです — مثل فارسی: «یامادا ژاپنی است».",
+          "after": "جملهٔ درست: «やまだは にほんじんです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "کلمات جملهٔ «یامادا ژاپنی است» را به ترتیب ژاپنی بچین",
+          "after": "جملهٔ «یامادا ژاپنی است» را با ترتیب درست ژاپنی بچین.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g2-engage-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "です خبر ساده است — این‌جا «پس سورا هستید، نه؟» می‌خواهی.",
+          "after": "«です» فقط خبر ساده می‌دهد؛ اینجا گوینده دارد چیزی را تأیید می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "پرسش نیست — خبرِ شنیده‌ات را تأیید می‌کنی.",
+          "after": "«ですか» سؤال مستقیم می‌سازد، اما این جمله تأییدی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "«پس …» یعنی تأیید شنیده‌ها — پایانهٔ تأکیدی می‌خواهد، نه پرسش و نه خبر ساده.",
+          "after": "وقتی چیزی را شنیده‌ای و می‌خواهی برداشتت را مودبانه تأیید کنی، از ですね استفاده می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "جدول قاعده: ردیفِ تأیید — همان که «پس اینطور است، نه؟» می‌سازد.",
+          "after": "معنی جمله «پس شما سورا-سان هستید» است؛ گوینده برداشت خود را تأیید می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "ソラさんですね — «پس سورا هستید» (تأیید؛ آهنگ نیمه‌پایین).",
+          "after": "«ソラさんですね» یعنی «پس شما سورا-سان هستید». در اینجا ですね نقش تأییدی دارد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "جای خالی: «پس سورا هستید»",
+          "after": "جای خالی را کامل کن: «پس شما سورا-سان هستید.»",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g2-aud-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "تأیید (ですね) با آهنگ نیمه‌پایان می‌آید — این جمله با か و آهنگ بالا تمام شد.",
+          "after": "تأیید با ですね می‌آید و معمولاً آهنگ آخرش مثل سؤال بالا نمی‌رود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "خبر (です) با آهنگ پایین تمام می‌شود — شنیده‌شده بالا تمام شد.",
+          "after": "خبر ساده با です می‌آید و پایانش پایین‌تر است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "آهنگ پایانی بالا بود → پرسش با か.",
+          "after": "به آخر جمله گوش کن: اگر か بشنوی و آهنگ بالا برود، سؤال است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "به آخر جمله گوش کن: بالا = پرسش، پایین = خبر/تأیید.",
+          "after": "این جمله دربارهٔ «چه کسی بودن» یک نفر می‌پرسد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "あのかたは どなたですか — با か و آهنگ بالاتمام می‌شود.",
+          "after": "خط ۷ «あのかたは どなたですか» است؛ پس سؤال است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "خبر (です)",
+          "after": "خبر ساده (です)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "پرسش (ですか)",
+          "after": "سؤال (ですか)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده: این جمله پرسش است یا تأیید؟ (خط ۷)",
+          "after": "خط ۷ را گوش بده. این جمله سؤال است، خبر است یا تأیید؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g2-cloze-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "clozeTokens.0",
+          "before": "ソラさん",
+          "after": "ソラさんですね。",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.1",
+          "before": "ですね",
+          "after": "ちゅうごくじん",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.2",
+          "before": "。",
+          "after": null,
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.3",
+          "before": "ちゅうごくじん",
+          "after": "。",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.4",
+          "before": null,
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.5",
+          "before": "か",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.6",
+          "before": "。",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "correctOptionId",
+          "before": "a",
+          "after": "b",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.a",
+          "before": null,
+          "after": "«です» فقط جملهٔ خبری می‌سازد و در اینجا نشانهٔ سؤال را ندارد.",
+          "kind": "added",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "پیش از か دوبار پرسش‌ساز می‌شود — جمله か را دارد؛ です کافی است.",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ね تأییدِ شنیده‌هاست — این‌جا پرسش با か ساخته می‌شود.",
+          "after": "«ですね» برداشت یا گفته‌ای را تأیید می‌کند؛ اینجا سؤال مستقیم می‌پرسیم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "خالی در جملهٔ پرسشی است: گزاره + か.",
+          "after": "جملهٔ اول برداشت گوینده را تأیید می‌کند؛ جملهٔ دوم یک سؤال است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "جملهٔ نمایش‌داده با か تمام می‌شود — جای خالی، گزارهٔ پرسش است.",
+          "after": "برای ساخت سؤال بله/خیر، ですか را در پایان بیاور.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "ソラさんですね (تأیید) + ちゅうごくじんですか (پرسش).",
+          "after": "جملهٔ درست: «ソラさんですね。ちゅうごくじんですか»؛ یعنی «پس شما سورا-سان هستید. آیا چینی هستید؟».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "جای خالی: «پس سورا هستید، نه؟ — چینی هستید؟»",
+          "after": "جای خالی را کامل کن: «پس شما سورا-سان هستید. آیا چینی هستید؟»",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptJa",
+          "before": "ソラさんですね。ちゅうごくじん___か。",
+          "after": "ソラさんですね。ちゅうごくじん___。",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g2-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa",
+          "before": null,
+          "after": {},
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "پرسش مؤدبانه است — پایانهٔ پرسشی می‌خواهد، نه تأکید.",
+          "after": "برای پرسیدن سؤال بله/خیر، か را در پایان جمله می‌آوریم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "ترتیب: هویت، بعد پایان‌بندی مؤدبانه، بعد ذرهٔ پرسش.",
+          "after": "ابتدا せんせい، سپس です و در پایان か.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "せんせいですか = استاد است؟ (آهنگ پایانی بالا).",
+          "after": "«せんせいですか» یعنی «استاد است؟»؛ موضوع جمله از بافت گفتگو معلوم است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: «[او] استاد است؟» — پرسش مؤدبانه",
+          "after": "با توجه به موضوعی که از قبل معلوم است، سؤال «استاد است؟» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g2-prod-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "ترتیب: موضوع + «هم» → هویت → پایان‌بندی مؤدبانه → ذرهٔ پرسش.",
+          "after": "ترتیب: موضوع + «هم» → هویت → پایان‌بندی مودبانه → ذرهٔ پرسش.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "«هم» روی موضوع می‌نشیند — بعد هویت و پرسش.",
+          "after": "«も» روی موضوع می‌نشیند — بعد هویت و پرسش.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "キムさんも ちゅうごくじんですか — پرسش با も.",
+          "after": "«キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟» — پرسش با «も».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: «خانم کیم هم چینی است؟» (پرسش دربارهٔ کیم — با も)",
+          "after": "بساز: «آیا کیم هم چینی است؟» (پرسش دربارهٔ کیم — با も)",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e1-resp-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "こんにちは سلامِ روزانه است — برای هر ساعتی، نه مخصوص اولین دیدار.",
+          "after": "«こんにちは» سلام روزمره است، اما جملهٔ ویژهٔ شروع آشنایی نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "よろしく おねがいします پایان آیین آشنایی است، نه آغاز آن.",
+          "after": "«よろしく おねがいします» معمولاً در پایان معرفی گفته می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "آغازگرِ آیین آشنایی — عبارتی که فقط در نخستین دیدار گفته می‌شود، نه سلامِ روزانه و نه گامِ پایانی.",
+          "after": "برای شروع آشناییِ اولین دیدار، یک عبارت ویژه داریم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "ترتیب آیین: اول «از آشنایی خوشبختم»، بعد معرفی، بعد یوروشیکو.",
+          "after": "ترتیب رایج این است: اول はじめまして، بعد معرفی، بعد よろしく おねがいします.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "はじめまして = از آشنایی‌تان خوشبختم — فقط اولین ملاقات.",
+          "after": "«はじめまして» یعنی «از آشنایی‌تان خوشبختم» و برای شروع اولین دیدار استفاده می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "اولین بار کسی را می‌بینی و معرفی می‌شوید — با چه چیزی شروع می‌کنی؟",
+          "after": "اولین بار است کسی را می‌بینی و می‌خواهی خودت را معرفی کنی. با کدام عبارت شروع می‌کنی؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e1-engage-yoroshiku",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "はじめまして آغاز آیین است — پایانش این نیست.",
+          "after": "«はじめまして» برای شروع آشنایی است، نه پایان آن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "こんにちは سلامِ روزانه است — جای آیین آشنایی نیست.",
+          "after": "«こんにちは» فقط سلام روزمره است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "گامِ پایانی آیین — عبارتی که رابطهٔ تازه را جمع می‌بندد، نه سلامِ روزانه و نه آغازگرِ آشنایی.",
+          "after": "این جمله برای بستنِ مودبانهٔ آشنایی استفاده می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "معنایش: «از رابطهٔمان خوشحال می‌شوم» — بستن آیین.",
+          "after": "همان جمله‌ای که دو نفر در پایان مکالمه با هم گفتند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "هر دو طرف در پایان با هم می‌گویند よろしく おねがいします.",
+          "after": "در پایان آشنایی می‌گوییم «よろしく おねがいします».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "آیین معرفی تمام شد — دو طرف با هم چه می‌گویند؟",
+          "after": "معرفی تمام شده است. در پایان آشنایی معمولاً چه می‌گویید؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e1-resp-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "はじめまして آغاز است، نه پایان.",
+          "after": "«はじめまして» را اول آشنایی می‌گوییم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "そうですか واکنش به اطلاعات تازه است — جای آیین معرفی نیست.",
+          "after": "«そうですか» واکنش به خبر تازه است، نه جملهٔ پایان معرفی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "گامِ پایانی آیین — جمع‌بندِ رابطهٔ تازه؛ آغازگر و واکنش‌ها جای این‌جا نیستند.",
+          "after": "این عبارت پایان طبیعیِ یک معرفی کوتاه است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "هر دو طرف در پایان با هم می‌گویندش.",
+          "after": "بعد از معرفی، معمولاً همین جمله را می‌گویند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "よろしく おねがいします = از رابطه‌مان خوشحالم / بردم را بدار.",
+          "after": "جملهٔ درست «よろしく おねがいします» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "معرفی‌ات تمام شد — با چه عبارتی می‌بندی؟",
+          "after": "بعد از گفتن اسم و چند جمله دربارهٔ خودت، با کدام عبارت معرفی‌ات را جمع می‌بندی؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e1-engage-anokata",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "پرسش دربارهٔ شغل است، نه «کیست؟» — و せんせい را از قبل نمی‌دانی.",
+          "after": "این جمله یعنی «استاد است؟» و فقط دربارهٔ شغل می‌پرسد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "جوابِ معرفی خودت است، نه پرسش.",
+          "after": "این یعنی «من هستم» و جواب است، نه سؤال.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "پرسش با واژهٔ مؤدبانهٔ «آن [آقا/خانم]» آغاز می‌شود و با پرسش‌ساز تمام می‌شود — نه معرفی خودت، نه پرسشِ شغل.",
+          "after": "برای پرسش محترمانه دربارهٔ شخصی دیگر، از عبارت آموخته‌شده استفاده کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "معنایش: «آن [آقا/خانم] کیست؟» — با あのかた.",
+          "after": "جمله با «あのかたは» شروع می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "میکی همین را دربارهٔ شخصِ سوم می‌پرسد.",
+          "after": "«あのかたは どなたですか» یعنی «ایشان چه کسی هستند؟».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "مؤدبانه می‌پرسی یک شخص سوم که نمی‌شناسی کیست — کدام جمله؟",
+          "after": "می‌خواهی با احترام دربارهٔ شخص دیگری بپرسی «ایشان چه کسی هستند؟». کدام جمله مناسب است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e1-order-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "ترتیب آیین: خوشبختم → معرفی → یوروشیکو.",
+          "after": "اول شروع آشنایی، بعد معرفی خودت، بعد پایان مودبانه.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "اول خوشبختم می‌آید — معرفی وسط است و بستنِ آیین آخر.",
+          "after": "«はじめまして» همیشه اول می‌آید و «よろしく おねがいします» آخر.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "はじめまして、やまだです。よろしく おねがいします。",
+          "after": "ترتیب درست: はじめまして → [نام]です → よろしく おねがいします.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "سه گام آیین معرفی را به ترتیب بچین",
+          "after": "سه بخش یک معرفی ساده را به ترتیب درست بچین.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l1-engage-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "せんせ دو موراست — «سِنسِ» واژهٔ ژاپنی نیست؛ آخرین واکه جا افتاده.",
+          "after": "صدای آخر کوتاه شده — «せんせ» ناقص است؛ آخرین واکه جا افتاده.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "せんせえ کشش را با «اِ» می‌نویسد — در این واژه کشش با «ی» نوشته می‌شود (え+い).",
+          "after": "«せんせえ» کشش پایانی را با «え+え» نوشته — در این واژه کشش با «え+い» نوشته می‌شود: せんせい.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "آخرین واکه کشیده بود — شنیده‌شده چهار مورا داشت.",
+          "after": "به آخر واژه دقت کن؛ یک صدای کشیده می‌شنوی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "قاعدهٔ همین درس: واکهٔ پایانی این واژه بلند است و با «ای» نوشته می‌شود.",
+          "after": "این واژه ۴ مورا دارد: せ・ん・せ・い.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "せんせい (sensee) = استاد — با واکهٔ پایانی کشیده.",
+          "after": "شکل درست «せんせい» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده: واژهٔ «استاد» را با کدام شکل شنیدی؟",
+          "after": "به واژه گوش بده و شکل درستِ آن را انتخاب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l1-who-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "یامادا خودش را ژاپنی معرفی کرده — «من چینی‌ام» از او نیست.",
+          "after": "یامادا در مکالمه خودش را ژاپنی معرفی کرده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "میکی خودش سؤال می‌پرسد — این جمله پاسخِ «بله» است.",
+          "after": "میکی سؤال می‌پرسد، اما این جمله یک جواب دربارهٔ خودِ گوینده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "جمله دربارهٔ خودِ گوینده است — کسی که چینی است.",
+          "after": "این جمله یک جواب «بله» است و گوینده دربارهٔ ملیت خودش حرف می‌زند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "یامادا ژاپنی است؛ پس «من چینی‌ام» از او نیست.",
+          "after": "کسی که در این بخش چینی بودنش را تأیید می‌کند، سوراست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "سورا: はい、わたしは ちゅうごくじんです.",
+          "after": "گویندهٔ خط ۶ سوراست: «はい、わたしは ちゅうごくじんです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "این جمله («بله، من چینی‌ام») را چه کسی می‌گوید؟",
+          "after": "خط ۶ را گوش بده (یا در مکالمه ببین). این جمله را چه کسی می‌گوید؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l1-gist-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "سفارش قهوه در این مکالمه نیست — آغاز مکالمه آیینِ آشنایی است.",
+          "after": "در این بخش خبری از سفارش دادن نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "پرسش دربارهٔ علی بعداً مطرح می‌شود — این خط، معرفیِ خودِ گوینده است.",
+          "after": "پرسش دربارهٔ علی بعداً در مکالمه می‌آید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "کل آنچه شنیدی یک معرفی کامل است: نام + ملیت + یوروشیکو.",
+          "after": "در این خط، یامادا نام و ملیتش را می‌گوید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "کلمهٔ はじめまして را که شنیدی، یعنی آغاز آشنایی.",
+          "after": "عبارت «はじめまして» نشانهٔ شروع معرفی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "معرفی کامل یامادا: はじめまして、やまだです…",
+          "after": "یامادا در خط ۳ خودش را معرفی می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "سفارش قهوه می‌دهد",
+          "after": "سفارش غذا می‌دهد",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "از میکی دربارهٔ علی می‌پرسد",
+          "after": "دربارهٔ علی سؤال می‌پرسد",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده (خط ۳): یامادا چه می‌کند؟",
+          "after": "خط ۳ را گوش بده (یا در مکالمه مرور کن). یامادا در این بخش چه کار می‌کند؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l1-mp-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "だがく کششِ «آای» آغازین را جا انداخته — شنیده‌شده با واکهٔ بلند شروع شد.",
+          "after": "در این گزینه کشیدگی اول واژه حذف شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "だいが مورای پایانی «کو» را جا انداخته — شنیده‌شده کامل بود.",
+          "after": "در این گزینه بخش پایانی واژه جا افتاده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واکهٔ آغازین کشیده بود — «آای» بلند شنیدی.",
+          "after": "به بخش اول واژه گوش کن: «دا-ای...» را می‌شنوی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "دو مورا در آغاز: だ+い — واکهٔ اول بلند است.",
+          "after": "این واژه ۴ مورا دارد: だ・い・が・く.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "だいがく = daigaku = دانشگاه — با «آای» کشیده در آغاز.",
+          "after": "شکل درست «だいがく» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده: واژهٔ «دانشگاه» را با کدام شکل شنیدی؟",
+          "after": "به واژه گوش بده و شکل درستِ آن را انتخاب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l1-mp-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "ちゅごく واکهٔ کشیدهٔ «او» را جا انداخته — شنیده‌شده «چیوو» داشت.",
+          "after": "در این گزینه، واکهٔ کشیدهٔ «う» پس از ちゅ حذف شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ちゅうご مورای پایانی «کو» را جا انداخته — شنیده‌شده کامل بود.",
+          "after": "در این گزینه، بخش «く» حذف شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واکهٔ «او» در میانه کشیده بود — «اوی» بلند شنیدی.",
+          "after": "به بخش آغازین واژه گوش کن: ちゅう از ちゅ و یک う کشیده ساخته می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "دو مورا در میانه: ちゅ+う — «اوی» بلند.",
+          "after": "این بخش ۴ مورا دارد: ちゅ・う・ご・く.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "ちゅうごく = chuugoku — طول واکه معنا را عوض می‌کند.",
+          "after": "شکل درست «ちゅうごく» است؛ بخش «う» پس از ちゅ باعث کشیده‌شدن واکه می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده: کدام ملیت؟",
+          "after": "به این بخش از واژه گوش بده. کدام شکل درست را می‌شنوی؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p1-c1-aud-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "«شما / تو» مخاطب را خطاب می‌کند — واژهٔ شنیده‌شده خودِ گوینده را می‌گوید.",
+          "after": "این واژه دربارهٔ خودِ گوینده است، نه مخاطب.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "«دوست» جزو واژه‌های این فصل نیست — واژهٔ شنیده‌شده ضمیر اول شخص است.",
+          "after": "«دوست» در این فصل نیامده و معنی این واژه هم نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "این واژه دربارهٔ خودِ گوینده است — ضمیر اول شخص.",
+          "after": "این واژه ضمیر اول‌شخص است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "جملهٔ کامل: わたしは ちゅうごくじんです.",
+          "after": "وقتی کسی می‌خواهد دربارهٔ خودش جمله بسازد، از این واژه استفاده می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたし یعنی «من» — جملهٔ کامل: わたしは ちゅうごくじんです.",
+          "after": "«わたし» یعنی «من».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گرم‌کردن: این واژه چه بود؟",
+          "after": "گرم‌کردن: این واژه را بشنو. معنی‌اش چیست؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p1-c1-aud-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "چینی = ちゅうごくじん — «ایران» را شنیدی، نه «چیووگوکو».",
+          "after": "«چینی» را با «ちゅうごくじん» می‌شنوی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ژاپنی = にほんじん — واژهٔ شنیده‌شده با «ایران» آغاز می‌شد (イランじん)، نه «نی‌هون».",
+          "after": "«ژاپنی» را با «にほんじん» می‌شنوی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واژهٔ شنیده‌شده با نام کشورِ خودِ تو آغاز شد — الگوی 〜じん.",
+          "after": "اول واژه نام یک کشور آشنا را می‌شنوی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "صدا دربارهٔ علی است.",
+          "after": "این واژه همان الگوی «نام کشور + じん» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "イランじん = ایرانی (الگوی 〜じん).",
+          "after": "«イランじん» یعنی «ایرانی».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گرم‌کردن: این ملیت چه بود؟",
+          "after": "گرم‌کردن: این واژه را بشنو. کدام ملیت است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p1-c2-order-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "ترتیب فارسیِ آن: موضوع، بعد هویت، بعد پایان‌بندی.",
+          "after": "ترتیب جملهٔ خبری ساده را یادآوری کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "با موضوع شروع کن؛ واژهٔ ملیت میانه است؛ پایان‌بندی مؤدب آخر می‌آید.",
+          "after": "اول موضوع، بعد هویت، بعد です.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "やまだは にほんじんです.",
+          "after": "جملهٔ درست: «やまだは にほんじんです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بچین: «یامادا ژاپنی است»",
+          "after": "جملهٔ «یامادا ژاپنی است» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p1-c2-cloze-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "با です خبری می‌شود نه پرسش.",
+          "after": "«です» جمله را خبری می‌کند، اما این جمله سؤال است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "ですね تأکید/تأیید است.",
+          "after": "«ですね» برای تأیید است، نه برای پرسیدن مستقیم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "برای پرسش، عبارت باید پایان‌بندی پرسشی بگیرد.",
+          "after": "این جمله یک سؤال مستقیم است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "آهنگ پایانی جمله بالا می‌رود — پرسشی است.",
+          "after": "برای ساخت سؤال مستقیم از ですか استفاده می‌کنیم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "あのかたは どなたですか.",
+          "after": "جملهٔ درست: «あのかたは どなたですか».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "پرسش مؤدبانه بساز: «آن شخص کیست؟»",
+          "after": "جای خالی را کامل کن: «ایشان چه کسی هستند؟»",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p1-c2-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "سه تکه: موضوع، هویت، پایان‌بندی.",
+          "after": "این جمله همان الگوی سادهٔ معرفی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "با ضمیر «من» شروع کن — جمله دربارهٔ خودِ گوینده است.",
+          "after": "اول «من»، بعد ملیت، بعد です.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたしは ちゅうごくじんです.",
+          "after": "جملهٔ درست: «わたしは ちゅうごくじんです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: «من چینی‌ام»",
+          "after": "جملهٔ «من چینی هستم» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p1-c2-gist-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "فقط نام نیست — سه جملهٔ پشت‌سرهم دربارهٔ او شنیدید.",
+          "after": "در این خط فقط نام گفته نمی‌شود؛ دو جملهٔ دیگر هم بعدش می‌آید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "سنی در مکالمه نیست — جملهٔ سوم شغل او را می‌گوید.",
+          "after": "دربارهٔ سن حرفی زده نمی‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "سه جملهٔ پشت‌سرهم: نام، ملیت، شغل.",
+          "after": "یامادا سه جملهٔ کوتاه پشت سر هم می‌گوید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "アリさん です。イランじん です。だいがくの せんせい です。",
+          "after": "یکی از جمله‌ها دربارهٔ ملیت است و یکی دربارهٔ شغل.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "معرفی سه‌بخشی علی: アリさん، イランじん、だいがくの せんせい.",
+          "after": "در خط ۸، یامادا می‌گوید علی است، ایرانی است و استاد دانشگاه است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "فقط نام",
+          "after": "فقط نامش را می‌گوید",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "نام + ملیت + شغل",
+          "after": "نام، ملیت و شغلش را می‌گوید",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "نام + سن",
+          "after": "نام و سنش را می‌گوید",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده (خط ۸): یامادا چه چیزهایی دربارهٔ علی می‌گوید؟",
+          "after": "خط ۸ را گوش بده (یا در مکالمه مرور کن). یامادا دربارهٔ علی چه چیزهایی می‌گوید؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p1-c2-mp-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "せんせ کوتاه است — شنیده‌شده چهار مورا داشت.",
+          "after": "«せんせ» کوتاه است — صدای آخر جا افتاده.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "せいせん ترتیب موراها را جابه‌جا کرده — شنیده‌شده せ+ん+せ+い بود.",
+          "after": "ترتیب موراها جابه‌جا شده — شنیده‌شده せ+ん+せ+い بود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واکهٔ آخر کشیده بود — شنیده‌شده چهار مورا داشت.",
+          "after": "به تعداد موراها و کشیدگی آخر توجه کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "شنیده‌شده را مورا‌به‌مورا بشمار؛ گزینه‌های نادرست کوتاه‌ترند.",
+          "after": "واژهٔ درست ۴ مورا دارد و با «せ» شروع می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "せんせい (sensee) = استاد.",
+          "after": "شکل درست «せんせい» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "کدام را شنیدی؟",
+          "after": "به واژه گوش بده و شکل درستِ آن را انتخاب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p1-c3-decode-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "uu را نیفکن — دو موراست.",
+          "after": "«う» کشیده حذف شده و واژه کوتاه شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "صدای «کو» (ku) ناقص شده — u آن جا افتاده است.",
+          "after": "در بخش «ごく» یک صدای «u» جا افتاده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "uu و oo کشیده‌اند.",
+          "after": "به بخش کشیدهٔ اول واژه توجه کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "ちょ+う+ご+く+じ+ん.",
+          "after": "آن را تکه‌تکه بخوان: ちゅう + ごく + じん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "ちゅうごくじん = chuugokujin = چینی.",
+          "after": "خوانش درست «chuugokujin» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "این واژه را کانا‌به‌کانا بخوان:",
+          "after": "این واژه را بخوان. کدام خوانش درست است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-a2-gist-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "چین خاستگاه سوراست — یامادا دقیقاً همین را اشتباه گرفت.",
+          "after": "علی از قبل در کافه حضور دارد؛ در این بخش شخص تازه‌ای وارد می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "کیم ژاپنی نیست — او هم مثل سورا مهمان تازه است.",
+          "after": "یامادا صاحب کافه است و از آغاز مکالمه حضور دارد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "فرضِ یامادا دربارهٔ کیم درست از آب درنیامد.",
+          "after": "به آغاز نیمهٔ دوم مکالمه توجه کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "کشوری غیر از چین — کشوری که یامادا گمانش را نکرد.",
+          "after": "شخص تازه‌ای می‌آید و بعد خودش را معرفی می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "کیم می‌گوید: «از کره آمده‌ام» — ردّ مؤدبانهٔ فرض یامادا.",
+          "after": "کیم به جمع اضافه می‌شود و در ادامه خودش را معرفی می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "کره",
+          "after": "کیم",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "چین",
+          "after": "علی",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "ژاپن",
+          "after": "یامادا",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "در مکالمه‌ای که دیدی، کیم اهل کجاست؟",
+          "after": "در نیمهٔ دوم مکالمه، چه کسی به جمع اضافه می‌شود؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-a2-gist-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "گمان اولیه همین بود که غلط از آب درآمد — پاسخ درست گمانِ غلطِ یاماداست.",
+          "after": "کیم واقعاً اهل کرهٔ جنوبی است، اما حدسِ اولِ یامادا این نبود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "یامادا کیم را ژاپنی نمی‌پندارد — او کیم را به سورا شبیه می‌داند.",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "ترجمهٔ فارسی جملهٔ یامادا را دوباره بخوان: «خانم کیم هم چینی است؟»",
+          "after": "یامادا ملیت کیم را با ملیت سورا مقایسه می‌کند و یک حدس می‌زند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "واژهٔ «هم» — شبیه دانستن به سورا.",
+          "after": "بعداً می‌فهمیم این حدس درست نبوده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "یامادا با «هم» گمان کرد کیم هم چینی است — و سورا اصلاحش کرد.",
+          "after": "یامادا اول فکر می‌کند کیم هم چینی است، اما سورا این حدس را اصلاح می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "اینکه او هم مثل سورا چینی است",
+          "after": "فکر می‌کند کیم هم چینی است",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "اینکه او کره‌ای است",
+          "after": "فکر می‌کند کیم اهل کرهٔ جنوبی است",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "اینکه او ژاپنی است",
+          "after": "فکر می‌کند کیم ژاپنی است",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "یامادا در این نیمه ابتدا چه گمانی دربارهٔ کیم داشت؟",
+          "after": "یامادا اول دربارهٔ کیم چه حدسی می‌زند؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-a2-gist-3",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "سکوت نبود — یک ردّ کامل با «نه» دیدی.",
+          "after": "سورا سکوت نمی‌کند و جواب را روشن می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "تأیید نبود — پاسخ با «نه» شروع شد.",
+          "after": "او حدس یامادا را تأیید نمی‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "پاسخ سورا با واژهٔ «نه» شروع می‌شود و بعد با اصلاح ادامه پیدا می‌کند.",
+          "after": "در جواب سورا، هم «نه» هست و هم اطلاعات درست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "نه + اصلاح + واقعیت.",
+          "after": "این یک اصلاح مودبانه است: ردِ حدس + گفتن جواب درست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "سورا گفت: «نه، خانم کیم چینی نیست؛ کره‌ای است.»",
+          "after": "سورا مودبانه می‌گوید «نه» و توضیح می‌دهد که کیم اهل کرهٔ جنوبی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "مؤدبانه گفت نه — و گفت کیم کره‌ای است",
+          "after": "مودبانه می‌گوید «نه» و جواب درست را می‌گوید",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "سکوت کرد و بحث را عوض کرد",
+          "after": "چیزی نمی‌گوید و موضوع را عوض می‌کند",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "تأیید کرد که بله، چینی است",
+          "after": "تأیید می‌کند که حدس درست بوده است",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "سورا فرض غلط یامادا را چگونه رد کرد؟",
+          "after": "وقتی حدس یامادا اشتباه است، سورا چه می‌کند؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v2-dec-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "uu را نیفکن — دو موراست.",
+          "after": "صدای کشیدهٔ «う» حذف شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "صدای «کو» (ku) ناقص شده — u آن جا افتاده است.",
+          "after": "در بخش «ごく» یک «u» جا افتاده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "uu و oo کشیده‌اند.",
+          "after": "به کشیدگی اول واژه دقت کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "ちょ+う+ご+く+じ+ん.",
+          "after": "تکه‌ها: ちゅう + ごく + じん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "ちゅうごくじん = chuugokujin = چینی.",
+          "after": "خوانش درست «chuugokujin» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بازیافت با خواندن: این واژهٔ واحد قبل؟",
+          "after": "برای مرور، واژه را بخوان و خوانش درستش را انتخاب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v2-dec-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "واکهٔ آخر «اِ» نیست.",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "ん این‌جا خیشومیِ سبک است — にほん (نی‌هون).",
+          "after": "یک «n» اضافه در وسط واژه آمده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "موراها را کامل بگو: にほんじん (نی‌هون‌جین).",
+          "after": "این واژه را مورا‌به‌مورا بخوان.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "に+ほ+ん+じ+ん.",
+          "after": "تکه‌ها: に + ほ + ん + じ + ん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "にほんじん = nihonjin = ژاپنی.",
+          "after": "خوانش درست «nihonjin» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بازیافت با خواندن:",
+          "after": "برای مرور، واژه را بخوان و خوانش درستش را انتخاب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v2-aud-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "«به» جهتِ حرکت را می‌دهد — から خاستگاه را.",
+          "after": "«به» معنی から نیست؛ اینجا داریم مبدأ را می‌گوییم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "«در» مکان را می‌دهد — から مبدأِ حرکت است.",
+          "after": "から برای مکانِ بودن «در» استفاده نمی‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "から = از (خاستگاه).",
+          "after": "«から» بعد از نام مکان می‌آید و مبدأ یا خاستگاه را نشان می‌دهد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "かんこくから = از کره.",
+          "after": "جمله یعنی «از کرهٔ جنوبی آمده‌ام».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "〜から きました = از … آمدم.",
+          "after": "در «かんこくから きました»، واژهٔ «から» یعنی «از» و پس از نام مکان قرار می‌گیرد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "«از» — نشانهٔ خاستگاه",
+          "after": "مبدأ/خاستگاه را نشان می‌دهد («از …»)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "«به» — جهت",
+          "after": "مقصد را نشان می‌دهد («به …»)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "«در» — مکان",
+          "after": "مکانِ بودن را نشان می‌دهد («در …»)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "به صدا گوش بده — から چه کار می‌کند؟",
+          "after": "این جمله را بشنو. «から» در این جمله چه نقشی دارد؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v2-aud-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "چینی = ちゅうごくじん — «کان‌کوکوجین» را شنیدی (かんこくじん)، نه «چیووگوکو».",
+          "after": "«اهل چین» می‌شود ちゅうごくじん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ژاپنی = にほんじん — واژهٔ «کان‌کوکوجین» را شنیدی، نه «نی‌هونجین».",
+          "after": "«اهل ژاپن» می‌شود にほんじん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واژهٔ شنیده‌شده ん خیشومی داشت — مال کشوری جز چین و ژاپن نیست.",
+          "after": "به بخش آغازین واژه گوش بده.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "موراها را کامل بگو — «کان» آغازین را از دست نده.",
+          "after": "واژه با «かんこく» آغاز می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "かんこくじん = کره‌ای (اهل کره).",
+          "after": "«かんこくじん» یعنی «اهل کرهٔ جنوبی».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "چینی",
+          "after": "اهل چین",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "کره‌ای",
+          "after": "اهل کرهٔ جنوبی",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "ژاپنی",
+          "after": "اهل ژاپن",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "به صدا گوش بده — کدام ملیت؟",
+          "after": "این واژه را بشنو. کدام ملیت است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-v2-txt-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "حال استعلایی است — شکل きます؛ این گذشته است.",
+          "after": "این معنی حال/عادت نیست؛ شکل جمله دربارهٔ آمدنِ انجام‌شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "آینده در این سطح نیست.",
+          "after": "این معنی آینده نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "きました = آمد (مؤدبانه، گذشته).",
+          "after": "این واژه شکل گذشتهٔ مودبانهٔ «آمدن» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "کیم دربارهٔ آمدنِ خودش می‌گوید — かんこくから …",
+          "after": "در جملهٔ کیم یعنی «از کرهٔ جنوبی آمده‌ام».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "かんこくから きました = از کره آمدم.",
+          "after": "«きました» یعنی «آمد / آمده‌ام».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "می‌آید (اکنون)",
+          "after": "می‌آید (الان/معمولاً)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "آمد (گذشتهٔ مؤدبانه)",
+          "after": "آمد / آمده‌ام",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "きました یعنی چه؟",
+          "after": "معنی «きました» چیست؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g3-cloze-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "は = «دربارهٔ» — معنی «هم» نمی‌دهد.",
+          "after": "«は» فقط موضوع را نشان می‌دهد و معنی «هم» نمی‌دهد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "か فقط پایان پرسش است؛ این‌جا داخل جمله است.",
+          "after": "«か» در پایان جملهٔ سؤال می‌آید، نه در جای خالی وسط جمله.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "«هم» با も است.",
+          "after": "وقتی می‌خواهی بگویی «هم مثل قبلی»، از も استفاده می‌کنیم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "یامادا فکر می‌کند کیم مثل سورا چینی است.",
+          "after": "یامادا می‌خواهد بداند کیم هم مثل سورا چینی است یا نه.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "キムさんも ちゅうごくじんですか = کیم هم چینی است؟",
+          "after": "جملهٔ درست: «キムさんも ちゅうごくじんですか».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "جای خالی: «کیم هم چینی است؟»",
+          "after": "جای خالی را کامل کن: «کیم هم چینی است؟»",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g3-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "chips.1.ja",
+          "before": "がくせい",
+          "after": "せんせい",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chips.2.ja",
+          "before": "です",
+          "after": "です。",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa",
+          "before": null,
+          "after": {},
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "も جای は را می‌گیرد — با هم نمی‌آیند.",
+          "after": "اینجا می‌خواهی خودت را به همان گروه اضافه کنی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "بعد از «موضوع + هم»، هویت می‌آید و جمله با پایان‌بندی مؤدب بسته می‌شود.",
+          "after": "برای رساندن معنی «من هم»، «わたしも» را در ابتدای جمله بیاور.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたしも がくせいです = من هم دانشجوام.",
+          "after": "«わたしも せんせいです» یعنی «من هم استاد هستم».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: «من هم دانشجوام» (がくせい = دانشجو)",
+          "after": "اگر پیش‌تر دربارهٔ استاد بودنِ شخص دیگری صحبت کرده‌ایم، جملهٔ «من هم استاد هستم» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g4-cloze-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "です یعنی «است» — این‌جا نفی لازم است.",
+          "after": "«です» جمله را مثبت می‌کند، اما جمله باید منفی باشد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "ですか پرسش می‌سازد — این‌جا یک نفیِ خبری لازم است.",
+          "after": "«ですか» سؤال می‌سازد، نه جملهٔ خبری منفی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "ترجمهٔ فارسی «نیست» می‌گوید: پایان‌بندیِ منفیِ مؤدبانه لازم است.",
+          "after": "جملهٔ اول باید بگوید «چینی نیست».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "سورا فرض یامادا را رد می‌کند — نه + درست.",
+          "after": "برای نفی مودبانه به‌جای です از では ありません استفاده کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "ちゅうごくじんでは ありません = چینی نیست.",
+          "after": "جملهٔ درست: «キムさんは ちゅうごくじんでは ありません。かんこくじんです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "جای خالی: «کیم چینی نیست. کره‌ای است.»",
+          "after": "جای خالی را کامل کن: «کیم چینی نیست؛ اهل کرهٔ جنوبی است.»",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g4-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "chips.0.ja",
+          "before": "せんせい",
+          "after": "にほんじん",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chips.2.ja",
+          "before": "ありません",
+          "after": "ありません。",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chips.3.ja",
+          "before": "がくせいです",
+          "after": "イランじんです。",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa",
+          "before": null,
+          "after": {},
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "دو جمله داری: نفی + درست — هرکدام یک پایان‌بندی.",
+          "after": "ابتدا بگو ژاپنی نیستی و بعد ملیت درست را بیان کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "با تکهٔ نفی‌شده شروع کن؛ دو تکهٔ «نیست» وسط؛ تکهٔ هویتِ درست آخر.",
+          "after": "برای نفی مودبانه از では ありません و برای جملهٔ مثبت از です استفاده کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "せんせいでは ありません。がくせいです.",
+          "after": "«にほんじんでは ありません。イランじんです» یعنی «ژاپنی نیستم؛ ایرانی هستم».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: «او استاد نیست. دانشجو است.»",
+          "after": "جملهٔ «ژاپنی نیستم؛ ایرانی هستم» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e2-engage-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "はい فرضِ غلط را تأیید می‌کند — سورا می‌خواهد ردش کند.",
+          "after": "«はい» یعنی تأیید می‌کنی، اما اینجا باید رد کنی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "そうですか واکنشِ شنیدنِ خبرِ تازه است — این‌جا خبری تازه نیست؛ ردّ است.",
+          "after": "«そうですか» واکنش به شنیدن خبر تازه است، نه رد کردن یک حدس.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "ردِّ مؤدبانه کوتاه است — یک واژه.",
+          "after": "برای رد مودبانهٔ یک حدس نادرست، اول «نه» می‌گویی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "اول ردّ کن، بعد جملهٔ درست.",
+          "after": "بعد از این واژه، جواب درست هم گفته می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "いいえ — و بعد جملهٔ درست می‌آید: かんこくじんです.",
+          "after": "جواب درست «いいえ» است: «いいえ、キムさんは ちゅうごくじんでは ありません».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "سورا ردّ خود را با چه واژه‌ای شروع می‌کند؟",
+          "after": "سورا می‌خواهد حدس یامادا را رد کند. جمله را با واژهٔ درست شروع کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e2-resp-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "はい یعنی تأیید حدسِ غلط!",
+          "after": "اگر «はい» بگویی، یعنی همان حدس اشتباه را تأیید کرده‌ای.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "そうですか برای اطلاعات تازه است — این‌جا باید اصلاح کنی.",
+          "after": "«そうですか» برای وقتی است که خبر تازه می‌شنوی، نه وقتی می‌خواهی اصلاح کنی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "اول ردّ کن، بعد جملهٔ درست را بگو.",
+          "after": "اول باید نشان بدهی حدس درست نبوده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "اولین واژهٔ ردِّ مؤدبانه — همان که با آن «نه» می‌گویی.",
+          "after": "بعد از این واژه، معمولاً توضیح درست را هم می‌گویی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "いいえ + نفی + هویتِ درست = ردّ مؤدبانهٔ کامل.",
+          "after": "پاسخ درست «いいえ» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "کسی ملیتت را اشتباه حدس زد — با چه شروع می‌کنی؟",
+          "after": "کسی دربارهٔ ملیت تو یک حدس اشتباه زده است. اول چه می‌گویی؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e2-engage-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "いいえ ردّ است — این‌جا چیزی برای ردّکردن نیست؛ خبرِ تازه است.",
+          "after": "«いいえ» برای رد کردن است، اما اینجا خبری رد نشده.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "はじめまして آغازِ آیینِ آشنایی است — واکنشِ شنیدنِ خبر نیست.",
+          "after": "«はじめまして» برای شروع آشنایی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واکنشِ شنیدنِ خبرِ تازه.",
+          "after": "وقتی خبر تازه‌ای می‌شنوی، این واکنش طبیعی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "یامادا تازه فهمید کیم کره‌ای است.",
+          "after": "معنی‌اش نزدیک به «آها، این‌طور است» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "そうですか — آه، می‌فهمم.",
+          "after": "جواب درست «そうですか» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "یامادا به خبرِ تازهٔ سورا چه می‌گوید؟",
+          "after": "یامادا یک خبر تازه شنیده است. واکنش طبیعی او چیست؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e2-resp-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "اولین دیدار نیست.",
+          "after": "این برای اولین دیدار است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "پایان آیین معرفی است، نه واکنش به خبر.",
+          "after": "این جملهٔ پایان معرفی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "آه، می‌فهمم! — واکنش به اطلاعات نو.",
+          "after": "اینجا نه معرفی می‌کنی و نه رد؛ فقط به خبر تازه واکنش می‌دهی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "با آهنگ نزولی.",
+          "after": "این عبارت نشان می‌دهد خبر را شنیده‌ای و فهمیده‌ای.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "そうですか (نزولی) = جالب بود/می‌فهمم.",
+          "after": "پاسخ درست «そうですか» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "دوستت خبر تازه‌ای گفت («او کره‌ای است») — واکنش مناسب؟",
+          "after": "دوستت اطلاعات تازه‌ای به تو می‌گوید. کدام واکنش مناسب‌تر است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e2-engage-3",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "いいえ ردّ است — یامادا چیزی را رد نمی‌کند؛ فهمیدنش را اعلام می‌کند.",
+          "after": "«いいえ» رد کردن است، نه نشان دادن فهمیدن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "はじめまして آیینِ آشنایی است — پایانِ واکنش نیست.",
+          "after": "«はじめまして» ربطی به فهمیدن خبر ندارد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "اعلامِ فهم — پایانِ واکنش.",
+          "after": "این واژه یعنی «فهمیدم / متوجه شدم».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "بعد از واکنشِ خبرِ تازه، فهم اعلام می‌شود.",
+          "after": "بعد از واکنش به خبر تازه، این جمله می‌آید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "そうですか。わかりました — آه، می‌فهمم؛ فهمیدم.",
+          "after": "جملهٔ درست: «そうですか。わかりました».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "جملهٔ پایانیِ واکنشِ یامادا را کامل کن.",
+          "after": "یامادا بعد از شنیدن توضیح، می‌گوید فهمیده است. جمله را کامل کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e2-order-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "اول واکنش به خبرِ تازه، بعد اعلامِ دریافت.",
+          "after": "اول واکنش به خبر، بعد اعلام فهمیدن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "واکنشِ به خبرِ تازه اول می‌آید، دریافت بعدش.",
+          "after": "اول «آها، این‌طور» بعد «فهمیدم».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "そうですか。わかりました。",
+          "after": "ترتیب درست: «そうですか。わかりました».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "واکنش یامادا به اصلاح سورا را کامل بچین (خط ۱۱)",
+          "after": "دو واکنش یامادا در خط ۱۱ را به ترتیب درست بچین.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-e2-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "رد مؤدب = نه + نفی + هویت درست.",
+          "after": "یک اصلاح مودبانه معمولاً سه بخش دارد: نه + جملهٔ منفی + جواب درست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "با いいえ شروع کن و با かんこくじんです تمام کن.",
+          "after": "با «いいえ» شروع کن و با «かんこくじんです» تمام کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです。",
+          "after": "جملهٔ درست: «いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: ردّ کاملِ فرضِ غلط — «نه، [او] چینی نیست. کره‌ای است.»",
+          "after": "جملهٔ کاملِ اصلاح را بساز: «نه، کیم چینی نیست؛ اهل کرهٔ جنوبی است.»",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l2-engage-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "かこく مورای خیشومی ん را جا انداخته — «کاکوک» باقی می‌ماند.",
+          "after": "در این گزینه صدای بینی‌دارِ «ん» حذف شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "かここ مورای پایانی く را جا انداخته — شنیده‌شده کامل بود.",
+          "after": "در این گزینه بخش پایانیِ «く» حذف شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "شنیده‌شده چهار مورا داشت — یکی از آن‌ها صدای خیشومی بود.",
+          "after": "پس از か، یک صدای بینی‌دارِ مستقل می‌آید؛ آن را حذف نکن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "قاعدهٔ همین درس: ん یک مورای کامل است، وسطِ همین واژه.",
+          "after": "این بخش ۴ مورا دارد: か・ん・こ・く.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "かんこく = kankoku = کره — با مورای خیشومی ん.",
+          "after": "شکل درست «かんこく» است؛ «ん» یک مورا و بخش مستقلی از تلفظ واژه است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "かここ",
+          "after": "かんこ",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده: واژهٔ «کره» را با کدام شکل شنیدی؟",
+          "after": "به این بخش از واژه گوش بده. کدام شکل درست را می‌شنوی؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l2-aud-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "خبرِ ساده آهنگِ پایینی دارد — این جمله بالا تمام شد و か داشت.",
+          "after": "خبر ساده با آهنگ پایانی پایین گفته می‌شود؛ این جمله بالا تمام شد و «か» داشت.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "نفی با では ありません می‌آید — این جمله پرسشِ か داشت.",
+          "after": "جملهٔ منفی در این فصل با «では ありません» ساخته می‌شود؛ این جمله پرسشی بود و «か» داشت.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "آهنگ پایانی بالا + ですか = پرسش.",
+          "after": "آهنگ پایانی بالا + «ですか» = پرسش.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "دربارهٔ کیم و شبیه‌بودن به سورا.",
+          "after": "دربارهٔ کیم و شبیه‌بودن به سورا — با «も».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "キムさんも ちゅうごくじんですか = پرسش با も.",
+          "after": "«キムさんも ちゅうごくじんですか» = پرسش با «も».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "خبر ساده",
+          "after": "خبر ساده (آهنگ پایانی پایین)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "پرسش با も",
+          "after": "پرسش بله/خیر (آهنگ پایانی بالا)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "نفی",
+          "after": "جملهٔ منفی",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده (خط ۹): یامادا چه نوع جمله‌ای گفت؟",
+          "after": "خط ۹ را گوش بده. یامادا چه نوع جمله‌ای گفت؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l2-who-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "یامادا همان کسی است که فرضِ غلط را ساخت — اصلاح از او نیست.",
+          "after": "یامادا حدس را زده بود، نه کسی که آن را اصلاح کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "کیم خودش تازه رسیده و در پایان می‌آید — این اصلاح از کسی دیگر است.",
+          "after": "کیم موضوع این جمله است، اما گویندهٔ آن نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "کسی که همکلاسی‌اش را معرفی می‌کند.",
+          "after": "این جمله یک اصلاح مودبانه دربارهٔ کیم است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "این رد دربارهٔ کیم است — پس خودِ کیم نیست.",
+          "after": "این رد دربارهٔ کیم است — کیم خودش تازه رسیده است؛ جواب درست را کسی دیگر می‌دهد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "سورا فرض یامادا را اصلاح می‌کند.",
+          "after": "گوینده سوراست: او می‌گوید کیم چینی نیست و اهل کرهٔ جنوبی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده: این ردِّ مؤدبانه را چه کسی می‌گوید؟",
+          "after": "خط ۱۰ را گوش بده (یا در مکالمه مرور کن). این ردّ مودبانه را چه کسی می‌گوید؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l2-mp-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "かここじん مورای خیشومی ん را جا انداخته — «کاکوجین» باقی می‌ماند.",
+          "after": "در این گزینه، مورای ん حذف شده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "かんこじん مورای く را جا انداخته — شنیده‌شده کامل بود.",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "شنیده‌شده شش مورا داشت — مورای خیشومی وسطش کامل ادا شد.",
+          "after": "به «ん» و «く» در میانهٔ واژه دقت کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "یک مورای خیشومی در میانه هست.",
+          "after": "«かんこくじん» شش مورا دارد: か・ん・こ・く・じ・ん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "かんこくじん = kankokujin — بدون ん واژهٔ دیگری می‌شود.",
+          "after": "شکل درست «かんこくじん» است؛ یعنی «اهل کرهٔ جنوبی».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "かここじん",
+          "after": "かこくじん",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "かんこくじん (کره‌ای)",
+          "after": "かんこくじん (اهل کرهٔ جنوبی)",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده: کدام ملیت را شنیدی؟ (تفاوت ん خیشومی)",
+          "after": "به واژه گوش بده و شکل درستِ آن را انتخاب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-l2-gist-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "سفارش نوشیدنی نیست — یک آیینِ معرفی کامل شنیدید.",
+          "after": "در این خط سفارشی داده نمی‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "این معرفیِ خودِ کیم است — پرسشی دربارهٔ علی در کار نیست.",
+          "after": "سؤال دربارهٔ علی مربوط به بخش قبلی مکالمه است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "معرفی کاملِ تازه‌وارد است: نام + خاستگاه + یوروشیکو.",
+          "after": "این خط یک معرفی کوتاه کامل است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "はじめまして را که شنیدی، معرفی است.",
+          "after": "در این خط هم «はじめまして» هست و هم «から きました».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "はじめまして、キムです。かんこくから きました。",
+          "after": "کیم خودش را معرفی می‌کند و می‌گوید از کرهٔ جنوبی آمده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "سفارش نوشیدنی داد",
+          "after": "سفارش می‌دهد",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "خودش را کامل معرفی کرد و گفت از کره آمده",
+          "after": "خودش را معرفی می‌کند و می‌گوید از کرهٔ جنوبی آمده است",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "از یامادا دربارهٔ علی پرسید",
+          "after": "دربارهٔ علی سؤال می‌پرسد",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده (خط ۱۲): کیم چه کرد؟",
+          "after": "خط ۱۲ را گوش بده (یا در مکالمه مرور کن). کیم در این خط چه می‌کند؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g5-order-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "مکان + から، بعد فعل.",
+          "after": "اول نام مکان و から را بیاور؛ بعد فعل را قرار بده.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "برعکس فارسی: تکهٔ مکان + «از» اولِ جملهٔ ژاپنی می‌نشیند و فعل همیشه آخر.",
+          "after": "در این ساخت، から پس از نام مکان می‌آید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "かんこくから きました = از کره آمدم.",
+          "after": "«かんこくから きました» یعنی «از کرهٔ جنوبی آمده‌ام».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بچین: «از کره آمدم»",
+          "after": "جملهٔ «از کرهٔ جنوبی آمده‌ام» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-g5-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "chips.1.ja",
+          "before": "きました",
+          "after": "きました。",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa",
+          "before": null,
+          "after": {},
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "دو تکه کافی است.",
+          "after": "فقط دو تکه لازم داری: مکان + از، و فعل.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "اول تکهٔ مکان، بعد فعلِ گذشتهٔ «آمدن».",
+          "after": "اول «イランから»، بعد «きました».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "イランから きました = از ایران آمدم — جملهٔ خودت!",
+          "after": "جملهٔ درست: «イランから きました».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: «از ایران آمده‌ام»",
+          "after": "جملهٔ «از ایران آمده‌ام» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p2-c1-decode-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "پایان واژه く است، نه き — «داایگاکی» نیست.",
+          "after": "پایان واژه «く» است، نه «ki».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "だい واکهٔ کشیده دارد (دای) — digaku آن را کوتاه کرده.",
+          "after": "بخش «だい» کشیده است و نباید کوتاه خوانده شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "موراها را کامل بگو: だいがく (دایگاکو).",
+          "after": "به کشیدگی و موراهای واژه دقت کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "だ+い+が+く.",
+          "after": "تکه‌ها: だ + い + が + く.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "だいがく = daigaku = دانشگاه.",
+          "after": "خوانش درست «daigaku» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گرم‌کردن — واژهٔ «دانشگاه» را بخوان:",
+          "after": "برای شروع، واژه را بخوان و خوانش درستش را انتخاب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p2-c1-decode-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "ん را نیفکن!",
+          "after": "«ん» را حذف نکن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "く را رها نکن.",
+          "after": "«く» را حذف نکن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "موراها را کامل بگو: かんこくじん (کان‌کوکوجین).",
+          "after": "این واژه چند مورا دارد و «ん» هم در آن هست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "か+ん+こ+く+じ+ん.",
+          "after": "تکه‌ها: か + ん + こ + く + じ + ん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "かんこくじん = kankokujin = کره‌ای.",
+          "after": "خوانش درست «kankokujin» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گرم‌کردن — واژهٔ «کره‌ای» را بخوان:",
+          "after": "برای شروع، واژه را بخوان و خوانش درستش را انتخاب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p2-c2-cloze-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "は معنی «هم» ندارد.",
+          "after": "«は» معنی «هم» نمی‌دهد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ね تأکید است، جای موضوع نیست.",
+          "after": "«ね» در این جای جمله قرار نمی‌گیرد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "معنی «هم» با も ساخته می‌شود.",
+          "after": "در این جمله می‌خواهی خودت را به گروه قبلی اضافه کنی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "مثل کیم/سورا — به همان گروه اضافه شدن.",
+          "after": "برای رساندن معنی «هم»، در این الگو از も استفاده می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたしも イランじんです = من هم ایرانی‌ام.",
+          "after": "«わたしも イランじんです» یعنی «من هم ایرانی هستم».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "«من هم ایرانی‌ام» — جای خالی؟",
+          "after": "اگر پیش‌تر گفته شده باشد که شخص دیگری ایرانی است، جملهٔ «من هم ایرانی هستم» را کامل کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p2-c2-guide-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa",
+          "before": null,
+          "after": {},
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "سه تکه: آیینِ آشنایی + موضوع + هویت.",
+          "after": "این یک معرفی کوتاه دو‌بخشی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "فرمولِ آشنایی را اول بگذار.",
+          "after": "اول عبارت شروع آشنایی می‌آید، بعد جملهٔ معرفی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "はじめまして、わたしは せんせいです.",
+          "after": "جملهٔ درست: «はじめまして、わたしは せんせいです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گرم‌کردنِ معرفی — «از آشنایی خوشبختم؛ من استاد هستم.»",
+          "after": "جملهٔ «از آشنایی خوشبختم؛ من استاد هستم» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p2-c2-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "acceptedChipOrder.3",
+          "before": null,
+          "after": "x4",
+          "kind": "added",
+          "editable": true
+        },
+        {
+          "path": "chips.0.ja",
+          "before": "だいがくの せんせいでは",
+          "after": "キムさんは",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chips.1.ja",
+          "before": "ありません",
+          "after": "ちゅうごくじんでは",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chips.2.ja",
+          "before": "がくせいです",
+          "after": "ありません。",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chips.3",
+          "before": null,
+          "after": {
+            "id": "x4",
+            "ja": "かんこくじんです。"
+          },
+          "kind": "added",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "نفی کامل + خبر درست.",
+          "after": "اول جملهٔ منفی را کامل کن؛ سپس اطلاعات درست را بگو.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "اول تکه‌های «نیست»، بعد هویتِ درست.",
+          "after": "پس از ちゅうごくじん، عبارت では ありません می‌آید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "だいがくの せんせいでは ありません。がくせいです.",
+          "after": "«キムさんは ちゅうごくじんでは ありません。かんこくじんです» یعنی «کیم چینی نیست؛ اهل کرهٔ جنوبی است».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بساز: «[او] استاد دانشگاه نیست. دانشجو است.»",
+          "after": "جملهٔ «کیم چینی نیست؛ اهل کرهٔ جنوبی است» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p2-c2-prod-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "دو جمله: هویت + خاستگاه.",
+          "after": "در جملهٔ اول هویت را می‌گویی و در جملهٔ دوم خاستگاه را.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "اول です، بعد きました.",
+          "after": "جملهٔ اول با です و جملهٔ دوم با きました تمام می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたしは イランじんです。イランから きました。",
+          "after": "«わたしは イランじんです。イランから きました» یعنی «من ایرانی هستم. از ایران آمده‌ام».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "معرفی کامل خودت را بساز: «[من] ایرانی‌ام. از ایران آمده‌ام.»",
+          "after": "برای تمرین، این دو جملهٔ نمونه را بساز: «من ایرانی هستم. از ایران آمده‌ام.»",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p2-c3-cloze-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "clozeTokens.0",
+          "before": "やまださん",
+          "after": "キムさん",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.2",
+          "before": "だいがくの",
+          "after": "ちゅうごくじんです",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.3",
+          "before": "せんせい",
+          "after": null,
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.4",
+          "before": null,
+          "after": "。",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.5",
+          "before": "。",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "«هم» لازم است + پرسش لازم است.",
+          "after": "این گزینه هم «هم» را نمی‌رساند و هم سؤال بله/خیر نمی‌سازد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ね تأیید است.",
+          "after": "این گزینه سؤال می‌سازد، اما معنی «هم» را ندارد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "دو تصمیم: افزوده (も) + نوع جمله (پرسش).",
+          "after": "این جمله هم معنی «هم» دارد و هم یک سؤال بله/خیر است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "«هم» + آهنگ بالا.",
+          "after": "برای «هم» از も و برای سؤال از か استفاده کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "やまださんも だいがくの せんせいですか.",
+          "after": "«キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "も + ですか",
+          "after": "も + か",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "は + です",
+          "after": "は + ね",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "も + ですね",
+          "after": "は + か",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "میان は と も و پرسش: «آیا یامادا هم استاد است؟»",
+          "after": "جای خالی‌ها را کامل کن: «آیا کیم هم چینی است؟»",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptJa",
+          "before": "やまださん___ だいがくの せんせい___。",
+          "after": "キムさん___ ちゅうごくじんです___。",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-p2-c3-order-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "آیین معرفی: خوشبختم → خاستگاه → یوروشیکو.",
+          "after": "ترتیب یک معرفی کوتاه را به یاد بیاور.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "خوشبختم → خاستگاه → یوروشیکو.",
+          "after": "اول شروع آشنایی و نام، بعد خاستگاه، بعد جملهٔ پایان معرفی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "はじめまして、キムです。かんこくから きました。よろしく おねがいします。",
+          "after": "ترتیب درست همان خط ۱۲ است: «はじめまして、キムです。かんこくから きました。よろしく おねがいします».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "معرفی کامل کیم را بچین (خط ۱۲)",
+          "after": "جمله‌های معرفی کیم (خط ۱۲) را به ترتیب درست بچین.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-od1-resp-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "〜ご یعنی «زبانِ» — زبانِ آمریکا انگلیسی است؛ این‌جا دنبالِ «آمریکایی» هستی.",
+          "after": "«ご» برای «زبان» می‌آید، نه برای «اهل کشور».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "さん برای اسامی اشخاص است.",
+          "after": "«さん» برای اسم افراد است، نه برای ملیت.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "الگو: نام کشور + じん.",
+          "after": "الگوی ملیت در این فصل «نام کشور + じん» بود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "にほん + じん = にほんじん — همان الگو.",
+          "after": "همان کاری را بکن که با にほん و かんこく دیدی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "アメリカじん = آمریکایی.",
+          "after": "شکل درست «アメリカじん» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "با الگوی 〜じん، «آمریکایی» چطور می‌شود؟",
+          "after": "اگر بخواهی با همان الگوی این فصل بگویی «آمریکایی»، کدام شکل درست است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-od1-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa",
+          "before": null,
+          "after": {},
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "سه چیپ کافی است.",
+          "after": "این همان الگوی آشنای معرفی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "سه تکه: موضوع + ملیت + پایان‌بندی — الگوی هر معرفی این فصل.",
+          "after": "موضوع + ملیت + です.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたしは イランじんです.",
+          "after": "جملهٔ درست: «わたしは イランじんです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "ملیت خودت را بساز: «من ایرانی‌ام»",
+          "after": "جملهٔ «من ایرانی هستم» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-od2-resp-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "پزشک = いしゃ.",
+          "after": "«پزشک» در این ایستگاه با «いしゃ» آمده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "کارمند شرکت = かいしゃいん.",
+          "after": "«کارمند شرکت» با «かいしゃいん» آمده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واژه‌ای خارجی با کاتاکانا — نام یک شغل فنی.",
+          "after": "این واژه شبیه تلفظ انگلیسیِ همان شغل است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "صدای «انجینیر» انگلیسی.",
+          "after": "به صدای «اِن‌جینیا» فکر کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "エンジニア = مهندس.",
+          "after": "«エンジニア» یعنی «مهندس».",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-od2-resp-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "پزشک = いしゃ.",
+          "after": "«پزشک» با «いしゃ» آمده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "استاد دانشگاه = だいがくの せんせい — شغلِ علی.",
+          "after": "«استاد دانشگاه» را در این فصل با «だいがくの せんせい» دیدی.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "かいしゃ (شرکت) + いん (عضو).",
+          "after": "این واژه از دو بخش ساخته شده: «かいしゃ» (شرکت) و «いん» (عضو/کارمند).",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "واژه‌ای مرکب از «شرکت» و «عضو».",
+          "after": "به معنی بخش اول واژه فکر کن: شرکت.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "かいしゃいん = کارمند شرکت.",
+          "after": "«かいしゃいん» یعنی «کارمند شرکت».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "مدیر کافه",
+          "after": "استاد دانشگاه",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-od2-prod-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa",
+          "before": null,
+          "after": {},
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "سه تکه: موضوع + شغل + پایان‌بندی.",
+          "after": "این همان الگوی آشنای معرفی هویت/شغل است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "مثل معرفی یامادا و علی — همان الگوی آشنا.",
+          "after": "موضوع + شغل + です.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "わたしは エンジニアです.",
+          "after": "جملهٔ درست: «わたしは エンジニアです».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "شغل خودت را بگو: «من مهندسم»",
+          "after": "جملهٔ «من مهندس هستم» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-or2-cloze-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "پرسش می‌سازد — این‌جا تأیید می‌خواهی.",
+          "after": "«ですか» سؤال مستقیم می‌سازد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "خبر ساده است — یامادا شنیده‌اش را تأیید می‌کند.",
+          "after": "«です» خبر ساده است؛ اینجا تأیید می‌خواهیم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "یامادا شنیده‌اش را تأیید می‌کند — پایان‌بندیِ تأیید.",
+          "after": "گوینده برداشت خود را از نامی که شنیده، مودبانه تأیید می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "«پس سورا هستید…»",
+          "after": "در اینجا سؤال مستقیم پرسیده نمی‌شود؛ برداشت گوینده تأیید می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "ソラさんですね — تأییدِ شنیده‌ها.",
+          "after": "«ソラさんですね» یعنی «پس شما سورا-سان هستید».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "تمایز: تأیید (خط ۵، جملهٔ اول) با چه چیزی تمام می‌شود؟",
+          "after": "کدام پایان برای جملهٔ «پس شما سورا-سان هستید» مناسب است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-or2-cloze-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "は فقط موضوع را علامت می‌زند — «هم» نمی‌دهد.",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ね تأکید است.",
+          "after": "«ね» نشانهٔ تأیید/هم‌دلی است و بعد از «です» می‌آید، نه به‌جای «は/も» در جایگاه موضوع جمله.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "معنی «هم» با も ساخته می‌شود.",
+          "after": "این سؤال معنی «هم» دارد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "مثل سورا بودن → も.",
+          "after": "یامادا دارد ملیت کیم را با ملیت سورا مقایسه می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "キムさんも ちゅうごくじんですか.",
+          "after": "پاسخ درست «も» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "تمایز は/も: «کیم هم (مثل سورا) چینی است؟»",
+          "after": "جای خالی را کامل کن: «کیم هم چینی است؟»",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-or2-mp-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "مورای آخر («ای») جا افتاده — «سِنسِ» واژهٔ ژاپنی نیست.",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "کشش با «اِ» نوشته شد (せんせえ)؛ در این واژه کشش با «ی» نوشته می‌شود (え+い).",
+          "after": "«せんせえ» کششِ پایانی را با «え+え» می‌نویسد؛ املای درستِ این واژه «え+い» است — همان せんせい.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واکهٔ پایانی بلند بود — شنیده‌شده چهار مورا داشت.",
+          "after": "به کشیدگی آخر واژه توجه کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "せ+ん+せ+い — چهار مورا.",
+          "after": "واژهٔ درست ۴ مورا دارد: せ・ん・せ・い.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "せんせい = sensee = استاد.",
+          "after": "شکل درست «せんせい» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "دریل تمایزی: کدام؟",
+          "after": "به واژه گوش بده و شکل درستِ آن را انتخاب کن.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-kj-jin-shape",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "این معنای 国 است — کانجیِ دیگرِ همین ایستگاه؛ 人 یعنی خودِ آدم.",
+          "after": "«کشور» معنی کانجی 国 است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "یادگیری/درس معنای واژه‌های دیگری از فصل‌های بعد است — 人 با آن‌ها کاری ندارد.",
+          "after": "این معنی به این کانجی مربوط نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "شکلِ خودِ آدم است — دو ضربهٔ جدا از بالا.",
+          "after": "این کانجی در آخر واژه‌های ملیت می‌آید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "به شکل نگاه کن: دو ضربه که از بالا شروع می‌شوند و به پایین باز می‌شوند.",
+          "after": "به شکلش نگاه کن؛ شبیه یک آدم ساده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "人 = انسان/شخص. دو ضربهٔ جدا از بالا؛ همین کانجی آخرِ همهٔ واژه‌های ملیت این فصل می‌نشیند.",
+          "after": "«人» یعنی «انسان/شخص».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "سرزمین، کشور",
+          "after": "کشور",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "یادگیری، درس",
+          "after": "درس",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "انسان، شخص",
+          "after": "انسان / شخص",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "این کانجی چه معنایی دارد؟",
+          "after": "معنی این کانجی چیست؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-kj-jin-reading",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "にん خوانشِ دیگری از همین کانجی است که در شمارش آدم‌ها می‌آید (さんにん = سه نفر) — در واژه‌های ملیت، «جین» می‌شنوی.",
+          "after": "«にん» خوانش دیگری از همین کانجی است، اما در واژه‌های ملیت این فصل این‌طور خوانده نمی‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ひと خوانشی است که وقتی کانجی تنها و بدون پسوند است می‌آید — در にほんじん آخرِ واژه «جین» است.",
+          "after": "«ひと» خوانش دیگری است که اینجا استفاده نشده.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واژهٔ شنیده‌شده با «نی‌هون‌جین» تمام شد — 人 داخل آن «جین» خوانده می‌شود.",
+          "after": "آخر واژهٔ شنیده‌شده را دقت کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "آخر واژه را بشنو: …جین.",
+          "after": "پایان واژه «...جین» است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "در にほんじん (نی‌هون‌جین) کانجی 人 با خوانش «じん» می‌آید — همهٔ ملیت‌های این فصل همین خوانش را دارند.",
+          "after": "در «にほんじん»، کانجی 人 به صورت «じん» خوانده می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده — در این واژه، کانجی 人 چه خوانشی دارد؟",
+          "after": "این واژه را بشنو. کانجی «人» در این واژه چه خوانده می‌شود؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m1-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "آن کار か است.",
+          "after": "سؤال بودن جمله را か نشان می‌دهد؛ も معنی «هم» دارد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "آن کار ではありません است.",
+          "after": "برای منفی‌کردن جمله در این فصل از では ありません استفاده می‌کنیم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "も = هم/نیز.",
+          "after": "به معنی «هم» توجه کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "«کیم هم چینی است؟»",
+          "after": "یامادا می‌خواهد بداند آیا کیم هم مثل سورا چینی است یا نه.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "キムさんも = کیم هم.",
+          "after": "در «キムさんも ちゅうごくじんですか»، واژهٔ «も» معنی «هم» می‌دهد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "کیم را به همان گروهِ سورا اضافه می‌کند",
+          "after": "نشان می‌دهد کیم هم مثل سورا چینی است",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "پرسش را مؤدبانه می‌کند",
+          "after": "جمله را به سؤال تبدیل می‌کند",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "در خط ۹، も چه کاری می‌کند؟",
+          "after": "در خط ۹، «も» چه معنایی به جمله می‌دهد؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m1-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "chunks.0.ja",
+          "before": "سلام و احوال‌پرسی",
+          "after": "سلام و شروع گفتگو",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chunks.1.ja",
+          "before": "معرفی خود (نام و ملیت)",
+          "after": "معرفی نام و ملیت",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chunks.2.ja",
+          "before": "پرسش دربارهٔ شخص سوم",
+          "after": "پرسیدن دربارهٔ یک نفر دیگر",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chunks.3.ja",
+          "before": "اصلاح فرض غلط دربارهٔ کیم",
+          "after": "اصلاح یک حدس نادرست دربارهٔ کیم",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "chunks.4.ja",
+          "before": "ورود و معرفی کیم",
+          "after": "معرفیِ خودِ کیم",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "مسیر داستان: سلام → معرفی → پرسش → اصلاح → ورود کیم.",
+          "after": "ترتیب داستان را از ابتدا تا انتهای مکالمه به یاد بیاور.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "از سلامِ آغاز تا ورودِ کیمِ تازه‌وارد.",
+          "after": "اول سلام می‌شنویم، وسط مکالمه دربارهٔ یک نفر دیگر پرسش می‌شود و در پایان کیم خودش معرفی می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "رویدادها به همین ترتیب رخ می‌دهند و مکالمه با معرفیِ کیم بسته می‌شود.",
+          "after": "ترتیب درست این است: سلام و شروع گفتگو → معرفی نام و ملیت → پرسیدن دربارهٔ یک نفر دیگر → اصلاح حدس نادرست دربارهٔ کیم → معرفی خودِ کیم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "رویدادهای مکالمه را به ترتیب بچین",
+          "after": "اتفاق‌های مکالمه را به ترتیب درست بچین.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m1-3",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "همه کامل معرفی شدند.",
+          "after": "این عبارت به‌تنهایی از خاستگاه و آمدن می‌گوید، نه صرفاً ملیت.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "هیچ تنش‌ای نیست!",
+          "after": "در جملهٔ ژاپنی から مبدأ را نشان می‌دهد؛ معنی «به» نمی‌دهد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "よろしく おねがいします فرمول بستن آشنایی است.",
+          "after": "به から دقت کن؛ این ذره مبدأ حرکت را نشان می‌دهد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "هر دو طرف با هم می‌گویند.",
+          "after": "معنی جمله با «از ... آمدن» ارتباط دارد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "پایان آیین معرفی = تعارف دوطرفه.",
+          "after": "«かんこくから きました» یعنی «از کرهٔ جنوبی آمده‌ام».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "چون معرفی ناقص ماند",
+          "after": "اهل کرهٔ جنوبی هستم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "آیین ژاپنی پایان آشنایی است",
+          "after": "از کرهٔ جنوبی آمده‌ام.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "چون کسی عصبانی شد",
+          "after": "به کرهٔ جنوبی می‌روم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "چرا گفت‌وگو با تعارف دوطرفه (よろしく) تمام شد؟",
+          "after": "در خط ۱۲، عبارت «かんこくから きました» چه معنایی دارد؟",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptJa",
+          "before": null,
+          "after": "かんこくから きました。",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m2-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "کلاس = クラス.",
+          "after": "«کلاس» در این فصل آموزش داده نشده و در این جمله هم به کار نرفته است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "کتاب = ほん.",
+          "after": "«کتاب» معنای «だいがく» نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واژهٔ مرکب است: だい (بزرگ) + がく (علم/مکتب) — جای بزرگِ علم و تحصیل.",
+          "after": "این واژه نام یک نوع مکان آموزشی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "の دو واژه را به هم می‌چسباند: استادِ آن جای بزرگِ درس.",
+          "after": "جایی است که در آن آموزش عالی و دانشگاهی ارائه می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "だいがく = دانشگاه.",
+          "after": "«だいがく» یعنی «دانشگاه».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "در جملهٔ ミキさんは だいがくの せんせいです، واژهٔ だいがく یعنی چه؟",
+          "after": "واژهٔ «だいがく» چه معنایی دارد؟",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptJa",
+          "before": "ミキさんは だいがくの せんせいです",
+          "after": "だいがく",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m2-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "چینی = ちゅうごくじん — همان فرضِ یامادا بود که رد شد.",
+          "after": "«اهل چین» می‌شود ちゅうごくじん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "ژاپنی = にほんじん — خودِ یامادا ژاپنی است، نه کیم.",
+          "after": "«اهل ژاپن» می‌شود にほんじん.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "ملیتِ کیم: かんこくじんです.",
+          "after": "به بخش آغازین واژه گوش بده.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "سورا فرض یامادا را اصلاح می‌کند.",
+          "after": "واژه با «かんこく» آغاز می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "کیم کره‌ای است.",
+          "after": "«かんこくじん» یعنی «اهل کرهٔ جنوبی».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "کره‌ای",
+          "after": "اهل کرهٔ جنوبی",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "چینی",
+          "after": "اهل چین",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "ژاپنی",
+          "after": "اهل ژاپن",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده: کیم چه ملیتی است؟",
+          "after": "این واژه را بشنو. معنی درست کدام است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m3-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "clozeTokens",
+          "before": null,
+          "after": [
+            "ソラさん",
+            "です",
+            null,
+            "。"
+          ],
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "correctOptionId",
+          "before": "c",
+          "after": "a",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "پرسش‌سازی کارِ か است.",
+          "after": null,
+          "kind": "removed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "«هم» دادن کارِ も است.",
+          "after": "با «か» جمله سؤال مستقیم می‌شود؛ این‌جا یامادا در حال تأیید است، نه پرسیدن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": null,
+          "after": "«も» معنی «هم» می‌دهد و جای موضوع جمله را می‌گیرد؛ این‌جا دنبال تأیید هستیم.",
+          "kind": "added",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "ね = تأیید شنیده‌ها.",
+          "after": "«ですね» برداشت گوینده را مودبانه تأیید می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "«پس سورا هستید…»",
+          "after": "یامادا نام سورا را شنیده و آن را به شکل مودبانه تأیید می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "جملهٔ تأیید: ソラさんですね = پس سورا هستید.",
+          "after": "جملهٔ خط ۵ «ソラさんですね» یعنی «پس شما سورا-سان هستید» — «ね» تأیید مودبانه است؛ سؤال مستقیم با «ですか» ساخته می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "پرسش می‌سازد",
+          "after": "ね",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "«هم» می‌دهد",
+          "after": "か",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "شنیده‌شده را تأیید می‌کند",
+          "after": "も",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "در خط ۵، ね چه می‌کند؟",
+          "after": "در خط ۵، جای خالی را کدام پایان‌بندی پر می‌کند؟",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptJa",
+          "before": null,
+          "after": "ソラさんです___。",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m3-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "clozeTokens.0",
+          "before": "わたしは",
+          "after": "キムさんは",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "clozeTokens.1",
+          "before": "がくせい",
+          "after": "ちゅうごくじん",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "مثبت شد — «نیستم» نفی می‌خواهد.",
+          "after": "«です» جمله را مثبت می‌کند («کیم چینی است»)، اما جملهٔ موردنظر منفی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "جمله را پرسشی کردی — این‌جا خبرِ منفی لازم است.",
+          "after": "«ですか» جمله را به سؤال تبدیل می‌کند، اما اینجا به یک جملهٔ خبریِ منفی نیاز داریم.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "نفی مؤدبانه.",
+          "after": "در این جمله، سورا حدس یامادا را به شکل مودبانه رد می‌کند.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "ترجمهٔ فارسی «نیستم» می‌گوید: نفی لازم است.",
+          "after": "به دنبال شکل منفیِ مودبانه‌ای بگرد که بعد از نام ملیت می‌آید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "がくせいでは ありません = دانشجو نیستم.",
+          "after": "«キムさんは ちゅうごくじんでは ありません» یعنی «کیم چینی نیست».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "جای خالی: わたしは がくせい___。(دانشجو نیستم)",
+          "after": "در خط ۱۰، کدام عبارت می‌گوید کیم چینی نیست؟",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptJa",
+          "before": "わたしは がくせい___。",
+          "after": "キムさんは ちゅうごくじん___。",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m3-3",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "feedback.f1Fa",
+          "before": "خاستگاه + から + فعل.",
+          "after": "اول مبدأ را با から مشخص کن و سپس فعل را بیاور.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "مکان اول می‌نشیند؛ فعلِ گذشته آخر.",
+          "after": "«から» بعد از نام مکان می‌آید و きました در پایان قرار می‌گیرد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "かんこくから きました.",
+          "after": "ترتیب درست: «かんこくから きました»؛ یعنی «از کرهٔ جنوبی آمده‌ام».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "بچین: «از کره آمدم»",
+          "after": "جملهٔ «از کرهٔ جنوبی آمده‌ام» را بساز.",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m4-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "あのかた شخصِ سوم را می‌گوید — گوینده از خودش نمی‌پرسد.",
+          "after": "«あのかた» برای اشاره به خودِ گوینده استفاده نمی‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "گوینده خودش صاحب کافه است — این پرسش دربارهٔ شخصِ سوم بود.",
+          "after": "صاحب کافه همان یامادا است؛ این پرسش دربارهٔ یک نفر دیگر مطرح می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "あのかた = شخص سوم.",
+          "after": "واژهٔ «あのかた» برای اشارهٔ محترمانه به یک نفر دیگر استفاده می‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "پرسش دربارهٔ حاضرِ گفت‌وگو نیست.",
+          "after": "میکی می‌خواهد بداند آن شخص سوم کیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "دربارهٔ علی پرسید.",
+          "after": "در خط ۷، میکی دربارهٔ یک نفر دیگر (علی) می‌پرسد: «あのかたは どなたですか».",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "خودِ گوینده",
+          "after": "دربارهٔ خودِ گوینده",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "شخص سومی که کنار پنجره است",
+          "after": "دربارهٔ یک نفر دیگر که آنجا حضور دارد",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "صاحب کافه",
+          "after": "دربارهٔ صاحب کافه",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده (خط ۷، بدون متن): دربارهٔ چه کسی پرسید؟",
+          "after": "اگر خط ۷ را گوش بدهی (یا در مکالمه مرور کنی)، این پرسش دربارهٔ چه کسی است؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m4-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "پرسش دربارهٔ شغل نبود — شغلِ علی مطرح شد، نه کیم.",
+          "after": "در این خط دربارهٔ شغل کیم پرسیده نمی‌شود.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "خاستگاهِ کیم را خودِ کیم در معرفی‌اش می‌گوید — این پرسش با も دربارهٔ هم‌گروهی با سورا بود.",
+          "after": "خاستگاه کیم در خط ۱۲ گفته می‌شود، نه در این پرسش.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "پرسش دربارهٔ ملیتِ کیم با も.",
+          "after": "در این خط، یامادا یک حدس می‌زند و دربارهٔ ملیت کیم سؤال می‌پرسد.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "キムさんも…",
+          "after": "به ساخت «キムさんも ...ですか» توجه کن.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "キムさんも ちゅうごくじんですか.",
+          "after": "جملهٔ خط ۹ این است: «キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟»",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "آیا کیم معلم است؟",
+          "after": "آیا کیم استاد است؟",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "کیم از کجا آمد؟",
+          "after": "کیم از کجا آمده است؟",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "گوش بده (خط ۹): چه پرسشی پرسیده شد؟",
+          "after": "اگر خط ۹ را گوش بدهی (یا در مکالمه مرور کنی)، یامادا چه چیزی می‌پرسد؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m5-1",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.b",
+          "before": "ناراحتی در کار نیست — اصلاح اطلاعات است.",
+          "after": "در این جمله نشانه‌ای از ناراحتی یا دعوا نیست؛ فقط یک اصلاح مودبانه است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "گویندهٔ این رد سوراست — کیم فقط موضوعِ جمله است.",
+          "after": "موضوع جمله کیم است، اما گویندهٔ این جمله سوراست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "いいえ ردِّ اطلاعاتِ غلط است، نه شخص.",
+          "after": "«いいえ» اینجا برای ردّ مودبانهٔ یک حدس نادرست آمده است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "صدا همین‌جا قابل پخش است: لحن آرام است — いいえ یعنی «نه»، ردّ مؤدبانهٔ فرض؛ نه خشم و نه معرفی.",
+          "after": "بعد از «いいえ»، گوینده توضیح می‌دهد که کیم چینی نیست و اهل کرهٔ جنوبی است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "سورا: いいえ、キムさんは ちゅうごくじんでは ありません。",
+          "after": "گوینده سوراست. او می‌گوید: «いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです» یعنی حدس را رد می‌کند و اطلاعات درست را می‌گوید.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.0.label",
+          "before": "سورا — فرض غلط را مؤدبانه رد کرد",
+          "after": "سورا — چون می‌خواهد حدس نادرست دربارهٔ کیم را مودبانه اصلاح کند",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.1.label",
+          "before": "یامادا — از خبر ناراحت شد",
+          "after": "یامادا — چون از جواب ناراحت شده است",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "options.2.label",
+          "before": "کیم — خودش را معرفی کرد",
+          "after": "کیم — چون می‌خواهد خودش را معرفی کند",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "چه کسی با いいえ شروع کرد و چرا؟",
+          "after": "در خط ۱۰، چه کسی جمله را با «いいえ» شروع می‌کند و چرا؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    },
+    {
+      "id": "ex-fm01-gate-m5-2",
+      "op": "revise",
+      "editable": [
+        {
+          "path": "distractorRationaleFa.a",
+          "before": "این معرفیِ خودِ کیم است — واکنشِ یامادا نیست.",
+          "after": "این جمله معرفی خودِ کیم است، نه واکنش یامادا.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "distractorRationaleFa.c",
+          "before": "این معرفیِ خودِ یامادا در آغاز مکالمه بود — واکنش به خبرِ کیم این نیست.",
+          "after": "این جمله معرفی یامادا در آغاز مکالمه است و به خبر تازه مربوط نیست.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f1Fa",
+          "before": "واکنش = دریافت اطلاعات.",
+          "after": "وقتی خبر تازه‌ای می‌شنوی، می‌توانی اول واکنش نشان بدهی و بعد بگویی فهمیده‌ای.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f2HintFa",
+          "before": "دو جملهٔ پشت‌سرهم.",
+          "after": "واکنش یامادا دو جملهٔ کوتاه پشت سر هم است.",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "feedback.f3ExplainFa",
+          "before": "そうですか。わかりました。",
+          "after": "پاسخ درست «そうですか。わかりました» است؛ یعنی «آه، این‌طور است. فهمیدم.»",
+          "kind": "changed",
+          "editable": true
+        },
+        {
+          "path": "promptFa",
+          "before": "یامادا اطلاعات تازه‌ای دربارهٔ کیم گرفت — واکنش او چه بود؟ (خط ۱۱)",
+          "after": "در خط ۱۱، یامادا بعد از شنیدن اطلاعات درست دربارهٔ کیم چه واکنشی نشان می‌دهد؟",
+          "kind": "changed",
+          "editable": true
+        }
+      ],
+      "protected": []
+    }
+  ],
+  "roundTrip": {
+    "payloadEqual": false,
+    "note": "بسته شامل تغییرات صریح است — round-trip فقط برای keep-محض تعریف می‌شود."
+  },
+  "sourceBinding": {
+    "staleSource": false,
+    "manifestGitCommit": "9eb2c7a4ea9ff414c37b96cd8f7a02f5d37cbd5b",
+    "currentGitCommit": "97f58a5cae4586c8e23bba71957345d65e15744b",
+    "manifestSourceDigest": "c563dc540c6e88e26ace7cd8caa905cb118b03786f9a3f581af9ed8e19e090e0",
+    "recomputedSourceDigest": "",
+    "manifestPayloadDigest": "d4fb5b103cb530e916a67551680d26c1d3db52486c618ac60b0dd5a70e1f5ea4",
+    "recomputedPayloadDigest": "d4fb5b103cb530e916a67551680d26c1d3db52486c618ac60b0dd5a70e1f5ea4"
+  }
+}

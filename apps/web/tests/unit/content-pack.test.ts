@@ -214,7 +214,7 @@ describe('Renderer compatibility gates (mission §۸)', () => {
   it('an MCQ with fewer than 3 options is rejected (QUESTION §۲-۳)', async () => {
     const dir = copyPack('bad-mcq');
     const text = readStationFile(dir, 'stn-fm01-01-anchor');
-    const tampered = text.replace(/  - id: c\n    label: در کتابخانه\n/, '');
+    const tampered = text.replace(/  - id: c\n    label: پرسیدن مسیر رفت‌وآمد\n/, '');
     writeStationFile(dir, 'stn-fm01-01-anchor', tampered);
     const report = await validatePack(dir);
     expect(report.errors.some((e) => e.code === 'mcq-options' || e.code === 'renderer-field-missing')).toBe(true);

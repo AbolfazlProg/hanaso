@@ -157,7 +157,7 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
         // B2-REBUILD §D4 (2026-11-27): the prompt now names the [نامت] tile
         // exactly as it renders — the old «چیپ نام» was engine jargon a
         // beginner has never met.
-        expect(screen.getByText('معرفی کامل خودت را بچین — جای [نامت]، نام خودت را بنویس')).toBeTruthy();
+        expect(screen.getByText('معرفی کوتاه خودت را بساز. در جای نام، نام خودت را بگذار.')).toBeTruthy();
       });
       // Before answering the final reply step, no forward action (answered gate).
       expect(forward(), 'a reply step does not forward before a real registration').toBeNull();
@@ -195,7 +195,7 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
       fireEvent.click(finalForward!);
 
       await waitFor(() => {
-        expect(screen.getByText('اولین معرفی ژاپنی‌ات!')).toBeTruthy();
+        expect(screen.getByText('اولین معرفی کوتاه تو')).toBeTruthy();
       });
       fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
 
@@ -241,7 +241,7 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
 
       // step ۲ — the polite-deny template-build (5 chips, two accepted orders).
       await waitFor(() => {
-        expect(screen.getByText('ردّ مؤدبانه + معرفی کامل بساز: نه، ایرانی‌ام. از ایران آمده‌ام.')).toBeTruthy();
+        expect(screen.getByText('مودبانه جواب بده: «نه، من ایرانی هستم. از ایران آمده‌ام.»')).toBeTruthy();
       });
       expect(forward(), 'reply step does not forward before answering').toBeNull();
       for (const chip of ['いいえ、', 'わたしは', 'イランじんです。', 'イランから', 'きました。']) {
@@ -258,13 +258,13 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
       // answered → forward → step ۳ closing narration — advanceable too.
       fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
       await waitFor(() => {
-        expect(screen.getByText('آه، می‌فهمم! فهمیدم.')).toBeTruthy();
+        expect(screen.getByText('آه، این‌طور است. فهمیدم.')).toBeTruthy();
       });
       const f3 = forward();
       expect(f3, 'fm01-18 closing narration step advances to the wrap-up').not.toBeNull();
       fireEvent.click(f3!);
       await waitFor(() => {
-        expect(screen.getByText('کاربرد کامل شد!')).toBeTruthy();
+        expect(screen.getByText('آفرین! این یک جواب کامل و واقعی بود')).toBeTruthy();
       });
     },
   );

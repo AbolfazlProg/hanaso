@@ -32,7 +32,7 @@ station:
     - w-fm01-kimashita
     - s-fm01-kimashita
 titleFa: واژه‌های بخش دوم
-objectiveFa: ۳ واژهٔ تازه (کره‌ای، از، آمد) + بازیافت واژه‌های قبل
+objectiveFa: 'سه واژهٔ تازهٔ بخش دوم را یاد بگیری: اهل کرهٔ جنوبی، از، آمده‌ام/آمد.'
 knowledge:
   taughtHere:
     - voc-kankokujin
@@ -45,7 +45,7 @@ knowledge:
 # ایستگاه ۱۱ — واژه‌های بخش دوم
 
 - نوع: `vocab` · هسته: بله · زمان: ~۴′
-- هدف: ۳ واژهٔ تازه (کره‌ای، از، آمد) + بازیافت واژه‌های قبل
+- هدف: سه واژهٔ تازهٔ بخش دوم را یاد بگیری: اهل کرهٔ جنوبی، از، آمده‌ام/آمد.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-10-reconnect`
 - خطوط مکالمه: `s-first-meeting-01-l9` · `s-first-meeting-01-l10` · `s-first-meeting-01-l12`
 - در این ایستگاه تدریس می‌شود: `voc-kankokujin` · `voc-kara` · `voc-kimashita`
@@ -61,15 +61,15 @@ examples:
     role: reading
     ja: かんこくじん
     reading: kankokujin
-    fa: کره‌ای — واژهٔ تازهٔ همین درس
-    whyFa: شنیدی‌اش در خط ۱۰ از زبان سورا؛ حالا خودت می‌توانی بخوانی‌اش.
+    fa: اهل کرهٔ جنوبی
+    whyFa: این واژه را در خط ۱۰ شنیدی. حالا شکل نوشتهٔ آن را هم می‌بینی.
     lineRef: s-first-meeting-01-l10
   - id: v2-read-2
     role: reading
     ja: かんこくから きました。
     reading: kankoku kara kimashita.
-    fa: از کره آمده‌ام.
-    whyFa: خط ۱۲ کیم — دو واژهٔ تازهٔ همین درس، کنار هم.
+    fa: از کرهٔ جنوبی آمده‌ام.
+    whyFa: این جمله را کیم در خط ۱۲ می‌گوید. دو واژهٔ تازهٔ این ایستگاه داخل آن هست.
     lineRef: s-first-meeting-01-l12
 ```
 
@@ -93,7 +93,7 @@ assessesConcepts:
   - voc-chuugokujin
 lineRef: null
 difficulty: 1
-promptFa: 'بازیافت با خواندن: این واژهٔ واحد قبل؟'
+promptFa: برای مرور، واژه را بخوان و خوانش درستش را انتخاب کن.
 promptJa: ちゅうごくじん
 promptJaReading: chuugokujin
 audio: null
@@ -112,18 +112,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: uu را نیفکن — دو موراست.
-  c: صدای «کو» (ku) ناقص شده — u آن جا افتاده است.
+  b: صدای کشیدهٔ «う» حذف شده است.
+  c: در بخش «ごく» یک «u» جا افتاده است.
 feedback:
-  f1Fa: uu و oo کشیده‌اند.
-  f2HintFa: ちょ+う+ご+く+じ+ん.
-  f3ExplainFa: ちゅうごくじん = chuugokujin = چینی.
+  f1Fa: به کشیدگی اول واژه دقت کن.
+  f2HintFa: 'تکه‌ها: ちゅう + ごく + じん.'
+  f3ExplainFa: خوانش درست «chuugokujin» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-chuugokujin`
 - صوت: —
-- Hint (F2): ちょ+う+ご+く+じ+ん.
+- Hint (F2): تکه‌ها: ちゅう + ごく + じん.
 
 ### سؤال `ex-fm01-v2-dec-2` — kana-decode (خوانش واژهٔ کانایی) · d۱ · practice
 ```yaml ex:ex-fm01-v2-dec-2
@@ -136,7 +136,7 @@ assessesConcepts:
   - voc-nihonjin
 lineRef: null
 difficulty: 1
-promptFa: 'بازیافت با خواندن:'
+promptFa: برای مرور، واژه را بخوان و خوانش درستش را انتخاب کن.
 promptJa: にほんじん
 promptJaReading: nihonjin
 audio: null
@@ -155,18 +155,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: واکهٔ آخر «اِ» نیست.
-  b: ん این‌جا خیشومیِ سبک است — にほん (نی‌هون).
+  b: یک «n» اضافه در وسط واژه آمده است.
+  a: حرف «i» میان «n» و «j» جا افتاده است — «にほんじん» با i نوشته می‌شود.
 feedback:
-  f1Fa: 'موراها را کامل بگو: にほんじん (نی‌هون‌جین).'
-  f2HintFa: に+ほ+ん+じ+ん.
-  f3ExplainFa: にほんじん = nihonjin = ژاپنی.
+  f1Fa: این واژه را مورا‌به‌مورا بخوان.
+  f2HintFa: 'تکه‌ها: に + ほ + ん + じ + ん.'
+  f3ExplainFa: خوانش درست «nihonjin» است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `voc-nihonjin`
 - صوت: —
-- Hint (F2): に+ほ+ん+じ+ん.
+- Hint (F2): تکه‌ها: に + ほ + ん + じ + ん.
 
 ## بلوک 3 · `blk-v2-card-kankokujin` — vocab-card (واژه‌کارت)
 ```yaml blk:blk-v2-card-kankokujin
@@ -212,7 +212,7 @@ targetConcept: voc-kara
 assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: به صدا گوش بده — から چه کار می‌کند؟
+promptFa: این جمله را بشنو. «から» در این جمله چه نقشی دارد؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -221,11 +221,11 @@ audio:
 audioLineRef: null
 options:
   - id: a
-    label: «از» — نشانهٔ خاستگاه
+    label: مبدأ/خاستگاه را نشان می‌دهد («از …»)
   - id: b
-    label: «به» — جهت
+    label: مقصد را نشان می‌دهد («به …»)
   - id: c
-    label: «در» — مکان
+    label: مکانِ بودن را نشان می‌دهد («در …»)
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -233,18 +233,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: «به» جهتِ حرکت را می‌دهد — から خاستگاه را.
-  c: «در» مکان را می‌دهد — から مبدأِ حرکت است.
+  b: «به» معنی から نیست؛ اینجا داریم مبدأ را می‌گوییم.
+  c: から برای مکانِ بودن «در» استفاده نمی‌شود.
 feedback:
-  f1Fa: から = از (خاستگاه).
-  f2HintFa: かんこくから = از کره.
-  f3ExplainFa: 〜から きました = از … آمدم.
+  f1Fa: «から» بعد از نام مکان می‌آید و مبدأ یا خاستگاه را نشان می‌دهد.
+  f2HintFa: جمله یعنی «از کرهٔ جنوبی آمده‌ام».
+  f3ExplainFa: در «かんこくから きました»، واژهٔ «から» یعنی «از» و پس از نام مکان قرار می‌گیرد.
 assessmentRole: practice
 referenceBlockId: blk-v2-card-kara
 ```
 - هدف: `voc-kara`
 - صوت: صوت جمله: かんこくから きました。
-- Hint (F2): かんこくから = از کره.
+- Hint (F2): جمله یعنی «از کرهٔ جنوبی آمده‌ام».
 
 ### سؤال `ex-fm01-v2-aud-1` — audio-meaning (شنیدن → معنی) · d۲ · practice
 ```yaml ex:ex-fm01-v2-aud-1
@@ -256,7 +256,7 @@ targetConcept: voc-kankokujin
 assessesConcepts: null
 lineRef: null
 difficulty: 2
-promptFa: به صدا گوش بده — کدام ملیت؟
+promptFa: این واژه را بشنو. کدام ملیت است؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -265,11 +265,11 @@ audio:
 audioLineRef: null
 options:
   - id: a
-    label: چینی
+    label: اهل چین
   - id: b
-    label: کره‌ای
+    label: اهل کرهٔ جنوبی
   - id: c
-    label: ژاپنی
+    label: اهل ژاپن
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -277,18 +277,18 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: چینی = ちゅうごくじん — «کان‌کوکوجین» را شنیدی (かんこくじん)، نه «چیووگوکو».
-  c: ژاپنی = にほんじん — واژهٔ «کان‌کوکوجین» را شنیدی، نه «نی‌هونجین».
+  a: «اهل چین» می‌شود ちゅうごくじん.
+  c: «اهل ژاپن» می‌شود にほんじん.
 feedback:
-  f1Fa: واژهٔ شنیده‌شده ん خیشومی داشت — مال کشوری جز چین و ژاپن نیست.
-  f2HintFa: موراها را کامل بگو — «کان» آغازین را از دست نده.
-  f3ExplainFa: かんこくじん = کره‌ای (اهل کره).
+  f1Fa: به بخش آغازین واژه گوش بده.
+  f2HintFa: واژه با «かんこく» آغاز می‌شود.
+  f3ExplainFa: «かんこくじん» یعنی «اهل کرهٔ جنوبی».
 assessmentRole: practice
 referenceBlockId: blk-v2-card-kankokujin
 ```
 - هدف: `voc-kankokujin`
 - صوت: صوت مستقل واژه (voc-kankokujin)
-- Hint (F2): موراها را کامل بگو — «کان» آغازین را از دست نده.
+- Hint (F2): واژه با «かんこく» آغاز می‌شود.
 
 ### سؤال `ex-fm01-v2-txt-1` — meaning-select (تشخیص معنی (متن → فارسی)) · d۲ · practice
 ```yaml ex:ex-fm01-v2-txt-1
@@ -300,18 +300,18 @@ targetConcept: voc-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 2
-promptFa: きました یعنی چه؟
+promptFa: معنی «きました» چیست؟
 promptJa: きました
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: می‌آید (اکنون)
+    label: می‌آید (الان/معمولاً)
   - id: b
     label: خواهد آمد
   - id: c
-    label: آمد (گذشتهٔ مؤدبانه)
+    label: آمد / آمده‌ام
 correctOptionId: c
 clozeTokens: null
 chunks: null
@@ -319,25 +319,25 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: حال استعلایی است — شکل きます؛ این گذشته است.
-  b: آینده در این سطح نیست.
+  a: این معنی حال/عادت نیست؛ شکل جمله دربارهٔ آمدنِ انجام‌شده است.
+  b: این معنی آینده نیست.
 feedback:
-  f1Fa: きました = آمد (مؤدبانه، گذشته).
-  f2HintFa: کیم دربارهٔ آمدنِ خودش می‌گوید — かんこくから …
-  f3ExplainFa: かんこくから きました = از کره آمدم.
+  f1Fa: این واژه شکل گذشتهٔ مودبانهٔ «آمدن» است.
+  f2HintFa: در جملهٔ کیم یعنی «از کرهٔ جنوبی آمده‌ام».
+  f3ExplainFa: «きました» یعنی «آمد / آمده‌ام».
 assessmentRole: practice
 referenceBlockId: blk-v2-card-kimashita
 ```
 - هدف: `voc-kimashita`
 - صوت: —
-- Hint (F2): کیم دربارهٔ آمدنِ خودش می‌گوید — かんこくから …
+- Hint (F2): در جملهٔ کیم یعنی «از کرهٔ جنوبی آمده‌ام».
 
 ## بلوک 7 · `blk-v2-wrap` — wrap-up (جمع‌بندی)
 ```yaml blk:blk-v2-wrap
 kind: wrap-up
 id: blk-v2-wrap
-titleFa: ۳ واژهٔ تازه
+titleFa: جمع‌بندی واژه‌های بخش دوم
 itemsFa:
-  - かんこくじん (کره‌ای) · から (از) · きました (آمد)
-  - ۶ کارت مرور تازه ثبت شد.
+  - 'در این ایستگاه سه واژهٔ تازه یاد گرفتی: かんこくじん (اهل کرهٔ جنوبی)، から (از) و きました (آمده‌ام/آمد).'
+  - حالا می‌توانی با این واژه‌ها دربارهٔ ملیت و خاستگاه جمله بسازی.
 ```
