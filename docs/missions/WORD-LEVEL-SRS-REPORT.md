@@ -290,5 +290,9 @@ state=3 | reps=3 | due=2026-11-01T10:10:00.000Z | phase=coverage
 ## ۹) SHA نهایی
 
 - Branch: `feat/word-level-srs-coverage-adaptive`
-- Commit نهایی: پس از ثبت GitHub در همین سند به‌روزرسانی می‌شود.
+- Commitهای مأموریت:
+  - `a3ca600` — هسته‌ی Word-Level (scheduler/store/schema/migration/stats/library)
+  - `04f7e40` — ۱۵ سناریوی اجباری + integration contract
+  - `07e5335` — مستندات طراحی و شواهد
+  - Commit نهایی مستندات: در گزارش گفتگو ثبت می‌شود (SHA همین commit).
 - Production SHA: **N/A — هیچ deploy انجام نشد** (قید مأموریت).
