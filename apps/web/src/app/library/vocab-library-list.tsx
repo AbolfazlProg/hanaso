@@ -4,7 +4,8 @@
  * 2026-12-08: the vocabulary repository surface.
  *
  *  - search (wordId / chapter) + state/facet/due/weak/chapter filters;
- *  - item detail: per-facet state (a readable state, never a fake mastery %),
+ *  - item detail: the word's single FSRS state + each mode's own history
+ *    (a readable state, never a fake mastery %),
  *    next focus, next due, the word's review history;
  *  - THE PREVIEW IS THE REAL RUNNER (owner mission §۷ — «باید همان کامپوننت
  *    واقعی کارت Review را با حالت Preview اجرا کند»): the kana list's
@@ -281,7 +282,7 @@ export function VocabLibraryList({
               </button>
             </div>
 
-            {/* per-facet slices (readable state — never a mastery %) */}
+            {/* per-mode slices (the word's schedule — never a mastery %) */}
             <ul className="mb-4 flex flex-col gap-1.5">
               {open.facets
                 .slice()

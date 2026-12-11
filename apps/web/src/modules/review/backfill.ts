@@ -155,10 +155,10 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
   }
 
   /* ADAPTIVE-SCHEDULER (Issue #251 §۵) — the incremental coverage
-   * migration: every existing card materializes its missing VALID facets
-   * (empty FSRS cards — prefs + the word's own audio gate) so the REMAINING
-   * coverage cycle is servable. Covered facets never re-enter coverage;
-   * existing schedules/dues/history are never touched; idempotent. */
+   * migration: every existing card gets a performance row for each missing
+   * VALID mode (prefs + the word's own audio gate) so the REMAINING coverage
+   * cycle is servable. Covered modes never re-enter coverage; the WORD's
+   * schedule/due and history are never touched; idempotent. */
   try {
     const coverage = await getVocabSrsStore().ensureCoverageFacets(userId, now);
     const added = coverage.materialized.reduce((a, m) => a + m.facets.length, 0);

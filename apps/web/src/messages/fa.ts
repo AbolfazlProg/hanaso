@@ -190,7 +190,7 @@ export const fa = {
       'شمارنده‌ها سه چیز متفاوت‌اند: «نوبت مرور» یک facet سرِ قرار است، «کارت» یک واژه/نویسه با چند facet، و «مرور امروز» تعداد پاسخ‌هایی که امروز ثبت کرده‌ای.',
   },
   /* VOCAB-SRS (2026-12-07 — owner mission «پیاده‌سازی Review واژگان») — the
-   * per-facet vocabulary review runner (/review/vocab). */
+   * word-level vocabulary review runner (/review/vocab). */
   vocabReview: {
     title: 'مرور واژگان',
     leadShort: 'هر کارت یک جنبه از یک واژه را می‌سنجد؛ پاسخ و جزئیات کامل پشت کارت است.',

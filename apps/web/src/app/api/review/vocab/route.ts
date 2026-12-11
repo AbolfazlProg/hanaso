@@ -2,9 +2,10 @@
  * HANASO — POST /api/review/vocab (VOCAB-SRS 2026-12-07).
  *
  * The idempotent vocabulary review submission — one graded retrieval of ONE
- * facet of ONE word card (kana route's exact contract). The four classic
- * Anki buttons land here; the writing facet carries its structured per-
- * character attempt summary (raw strokes never leave the browser).
+ * assessment mode of ONE word card (the word-level law: the four classic Anki
+ * buttons advance the WORD's single FSRS card; the mode is recorded separately).
+ * The writing mode carries its structured per-character attempt summary (raw
+ * strokes never leave the browser).
  */
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
@@ -54,7 +55,6 @@ interface SubmitRow {
   outcome: 'applied' | 'duplicate' | 'unknown_word';
   dueAfter?: string;
   stateAfter?: number;
-  focusAfter?: string | null;
 }
 
 export async function POST(req: Request): Promise<NextResponse> {
@@ -88,7 +88,6 @@ export async function POST(req: Request): Promise<NextResponse> {
           rating: item.rating,
           outcome: result.outcome,
           due_after: result.dueAfter,
-          focus_after: result.focusAfter,
           writing_attempt: item.writingAttempt,
         },
         guard.userId,

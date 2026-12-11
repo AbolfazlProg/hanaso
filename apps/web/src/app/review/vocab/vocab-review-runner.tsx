@@ -12,8 +12,9 @@
  * the session frame and the recorder are the kana reference's OWN components
  * (components/review-card/*) consumed verbatim. Only the CONTENT differs.
  *
- * The six word facets (owner mission §۴), one Review Item per word, ONE
- * facet per turn, each with its own FSRS schedule and history:
+ * The six word modes (owner mission §۴), one Review Item per word, ONE
+ * assessment mode per turn. All six measure the SAME word-level FSRS card
+ * (one schedule, one due date); each mode's real history is recorded apart:
  *
  *  1 recognition — the Japanese word on the front; meaning+reading recalled.
  *    No reading/romaji/furigana/meaning on the front (the LEAK rule).

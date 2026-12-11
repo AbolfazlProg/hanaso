@@ -1,8 +1,8 @@
 /**
  * HANASO — GET /api/review/vocab/queue (VOCAB-SRS 2026-12-07).
  *
- * The vocabulary review queue: per-facet due slices, focus-first within the
- * same due instant (the kana queue route's contract verbatim).
+ * The word-level vocabulary queue: assessment-mode turns of ONE FSRS card per
+ * word (coverage turns may be several per word; the due count is words).
  */
 import { NextResponse } from 'next/server';
 

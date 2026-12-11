@@ -15,8 +15,8 @@ import type { FsrsProfile } from '@/modules/kana-srs/engine';
 /**
  * /review/vocab — VOCAB-SRS on the SHARED card engine (REVIEW-UNIFY).
  *
- * The per-facet queue (recognition / listening / active-recall / contextual /
- * writing / speaking — each scheduled independently for every word) renders
+ * The word-level queue (recognition / listening / active-recall / contextual /
+ * writing / speaking — assessment modes of ONE FSRS card per word) renders
  * here through the SAME Anki loop as /review/kana — the same card engine, the
  * same rating system, the same session frame. Same honesty rules:
  *  - ratings are SCHEDULING data — never a score;

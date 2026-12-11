@@ -3,7 +3,7 @@
  *
  * The speaking-facet opt-in toggle — the writing toggle's exact contract:
  * toggling OFF parks the facet at queue build — never a grade, never a
- * schedule change; the stored facet schedule and history stay untouched.
+ * schedule change; the stored WORD schedule and the mode's history stay untouched.
  */
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
