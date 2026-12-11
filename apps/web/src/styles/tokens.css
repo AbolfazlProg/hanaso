@@ -271,11 +271,17 @@
   [data-session-header] p {
     font-size: 0.65rem;
   }
-  /* The essential answer (term + romaji + pronunciation + meaning) fits the
-     tiny landscape card; the secondary example/note boxes would force an
-     internal scroll. Hide them ONLY on this very short viewport. */
-  [data-review-back] .rounded-lg.border {
+  /* The essential answer (term + meaning) fits the tiny landscape card; the
+     secondary example/note boxes and the romaji/pronunciation aids would force
+     an internal scroll. Hide them ONLY on this very short viewport. */
+  [data-review-back] .rounded-lg.border,
+  [data-review-back] .text-small,
+  [data-review-back] .text-caption {
     display: none;
+  }
+  [data-review-back] {
+    gap: 0.2rem;
+    padding: 0.3rem 0.5rem;
   }
 }
 
