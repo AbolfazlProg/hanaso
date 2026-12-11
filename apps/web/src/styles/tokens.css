@@ -273,6 +273,29 @@
   }
 }
 
+/* CARD-LAYOUT §2b: a laptop/tablet-landscape window (≤800px tall) has no room
+   for a decorative page title above the prefs; drop it and give the card the
+   height. The site nav, prefs and rating row all remain visible. */
+@media (max-height: 800px) {
+  [data-review-page-title] {
+    display: none;
+  }
+}
+
+/* CARD-LAYOUT §2c: narrow phones — three prefs pills do not fit one row at the
+   regular size; compact them so the bar stays ONE row (the old two-row bar ate
+   ~44px of card height). */
+@media (max-width: 480px) {
+  [data-vocab-prefs-bar] {
+    gap: 0.25rem;
+  }
+  [data-vocab-prefs-bar] button {
+    height: 2rem;
+    padding-inline: 0.5rem;
+    font-size: 0.65rem;
+  }
+}
+
 /* CARD-GEOMETRY: the breakpoint ladder — the vertical ratio HOLDS on every
    breakpoint (w = h × 0.72); the height still uses the real remaining space
    so short windows shrink the card instead of overflowing it. */

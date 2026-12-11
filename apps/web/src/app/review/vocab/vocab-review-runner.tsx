@@ -1054,7 +1054,7 @@ export function VocabReviewRunner({
        the card stage grows into the real free space between the page header
        and the rating row (flex-1 + min-h-0), so the vertical card fills what
        is left; the rating row stays pinned under the card in one line. */
-    <section className="flex min-h-0 flex-1 flex-col gap-2" data-vocab-runner>
+    <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-vocab-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
       <SessionHeader
@@ -1066,7 +1066,7 @@ export function VocabReviewRunner({
       />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
-      <div className="flex min-h-0 flex-1 items-center justify-center">
+      <div className="flex min-h-0 items-center justify-center">
         <ReviewCardShell engine={engine} surface="vocab" front={front} back={backContent} />
       </div>
 

@@ -24,16 +24,15 @@ export function useViewportCardHeight(stageRef: React.RefObject<HTMLElement | nu
     const el = stage as HTMLElement;
 
     const measure = () => {
-      /* The stage IS the free vertical space: the page's flex column gives it
-       * everything between the header/prefs/session header and the rating
-       * row. Its own box height is therefore the exact card height. */
-      const h = Math.round(el.getBoundingClientRect().height);
+      /* The stage element itself is the card's content box (its height follows
+       * the card). The FREE space is its parent — the 1fr grid row that holds
+       * the stage. Measure that host, not the card-driven inner stage. */
+      const host = (el.parentElement ?? el) as HTMLElement;
+      const h = Math.round(host.getBoundingClientRect().height);
       if (h <= 0) return; // not laid out yet — the ResizeObserver will retry
       /* Bounded only by usability: a card never collapses below a readable
-       * minimum, and never grows absurdly on a huge monitor. The old 720px
-       * cap was the owner's «too small» complaint on desktop — raise it so a
-       * 1080p window can use the real free space. */
-      setCardH(Math.max(220, Math.min(h, 1200)));
+       * minimum, and never grows absurdly on a huge monitor. */
+      setCardH(Math.max(200, Math.min(h, 1200)));
     };
 
     measure();
@@ -53,7 +52,7 @@ export function useViewportCardHeight(stageRef: React.RefObject<HTMLElement | nu
      * header settles, the bottom nav appears/disappears, or the card itself
      * is remounted — observe the stage, not just the window. */
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => measure()) : null;
-    ro?.observe(el);
+    ro?.observe((el.parentElement ?? el) as HTMLElement);
     const t = window.setTimeout(measure, 300);
     return () => {
       cleanups.forEach((c) => c());
