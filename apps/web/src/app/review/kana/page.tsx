@@ -136,7 +136,7 @@ export default async function KanaReviewPage() {
       {/* KANA-REVIEW-V3 §5 (no-scroll): the page header folds to ONE compact row
           and the vertical padding shrinks — header + card + four buttons must
           fit a normal viewport WITHOUT scrolling. */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-16 pt-3 sm:pt-4 md:pb-6">
+      <main className="mx-auto grid min-h-[calc(100dvh-3.5rem)] w-full max-w-2xl grid-rows-[auto_1fr] gap-y-1 px-4 pb-16 pt-3 sm:pt-4 md:pb-6">
         <header className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h1 className="text-h3 font-black text-indigo">{fa.kanaReview.title}</h1>
           <p className="hidden text-small text-ink-soft sm:block">{fa.kanaReview.leadShort}</p>
