@@ -139,7 +139,7 @@ export default async function VocabReviewPage() {
         reviewDueCount={stats.totalDue}
       />
       <main
-        className="mx-auto grid h-[calc(100dvh-3.5rem)] w-full max-w-2xl grid-rows-[auto_1fr] gap-y-1 px-4 pb-16 pt-3 sm:pt-4 md:pb-6"
+        className="mx-auto grid h-[calc(100dvh-3.625rem)] w-full max-w-2xl grid-rows-[auto_1fr] gap-y-1 px-4 pb-16 pt-3 sm:pt-4 md:pb-6"
         data-review-page
       >
         {/* The page chrome (title + prefs) is ONE auto row; the runner owns the
