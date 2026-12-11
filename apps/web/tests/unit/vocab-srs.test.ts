@@ -1,20 +1,14 @@
 /**
- * VOCAB-SRS unit tests (2026-12-07; ADAPTIVE-SCHEDULER 2026-12-10 Issue #251)
- * — the scheduler + the store contract, the same vitest pattern as the kana
- * suite. Pure + InMemory (no DB).
+ * VOCAB-SRS unit tests (2026-12-11 — WORD-LEVEL SRS) — the scheduler + the
+ * store contract, the same vitest pattern as the kana suite. Pure + InMemory.
  *
  * Acceptance mapping:
- *  - six facets schedule independently; the four buttons move ONLY the
- *    graded facet (test 3);
- *  - ADAPTIVE-SCHEDULER: a word enters review with ALL valid facets
- *    materialized (coverage entry) — no trickle; ensureCoverageFacets is
- *    the incremental, idempotent migration (tests 2-4);
- *  - writing facet parked when disabled; skip is not a grade (tests 5-6);
- *  - one FSRS schedule per word-facet — idempotent submit never double-
- *    applies (tests 7-8);
- *  - the queue bands: coverage tier-major canonical order, focus-free —
- *    the weakness order lives in adaptive-scheduler.test.ts (test 9);
- *  - splitWritingUnits: Japanese-correct units (test 10 — mission §2-۵).
+ *  - ONE FSRS card per word; the six modes are assessment modes, not schedules;
+ *  - the four buttons move the WORD's card and record the graded mode's perf;
+ *  - writing/speaking parked when disabled; skip is not a grade;
+ *  - idempotent submit never double-applies;
+ *  - the coverage queue is the canonical tier-major order;
+ *  - splitWritingUnits: Japanese-correct units (mission §2-۵).
  */
 import { describe, expect, it } from 'vitest';
 
@@ -45,7 +39,6 @@ describe('splitWritingUnits (mission §2-۵ — Japanese-correct)', () => {
   it('keeps yōon (small y-kana) inside ONE unit', () => {
     expect(splitWritingUnits('きゃ')).toEqual(['きゃ']);
     expect(splitWritingUnits('りょ')).toEqual(['りょ']);
-    // two consecutive yōon units stay separate words-units: しゅ + ちゅ + う
     expect(splitWritingUnits('しゅちゅう')).toEqual(['しゅ', 'ちゅ', 'う']);
   });
 
@@ -60,28 +53,24 @@ describe('splitWritingUnits (mission §2-۵ — Japanese-correct)', () => {
   });
 
   it('mixed word: kanji + dakuten kana + yōon + sokuon', () => {
-    // ちゅうごくじん = ちゅ + う + ご + く + じ + ん
     expect(splitWritingUnits('ちゅうごくじん')).toEqual(['ちゅ', 'う', 'ご', 'く', 'じ', 'ん']);
   });
 });
 
-describe('the per-facet scheduler', () => {
-  it('ADAPTIVE-SCHEDULER: creates the card with ALL valid facets materialized (coverage entry)', () => {
+describe('the word-level scheduler', () => {
+  it('creates ONE card with ONE FSRS schedule and the valid mode set', () => {
     const card = createVocabSrsCard('voc-watashi', 'stn-x', NOW);
-    // default (validity unknown at the pure layer): the four reading facets
-    expect(Object.keys(card.facets)).toEqual([...VOCAB_SRS_READING_FACETS]);
-    expect(card.facets.recognition!.state).toBe(0); // New — coverage pending
-    expect(card.focusFacet).toBeNull();
+    expect(card.card.state).toBe(0);
+    expect(card.card.reps).toBe(0);
+    expect(card.validFacets).toEqual([...VOCAB_SRS_READING_FACETS]);
     expect(card.phase).toBe('coverage');
     expect(card.facetStats).toEqual({});
-    // with the FULL valid set: all six ride the card from the start
+    expect(card).not.toHaveProperty('facets');
     const full = createVocabSrsCard('voc-watashi', 'stn-x', NOW, VOCAB_SRS_FACETS);
-    expect(Object.keys(full.facets)).toEqual([...VOCAB_SRS_FACETS]);
+    expect(full.validFacets).toEqual([...VOCAB_SRS_FACETS]);
   });
 
-  it('validVocabSrsFacets: inactive/content-less facets are excluded honestly', () => {
-    // writing and speaking are INDEPENDENT opt-ins (a learner who disabled
-    // handwriting still earns the speaking facet — the mission's law)
+  it('validVocabSrsFacets: inactive/content-less modes are excluded honestly', () => {
     expect(validVocabSrsFacets({ writingEnabled: false, speakingEnabled: true, speakingAudioAvailable: true })).toEqual(
       [...VOCAB_SRS_READING_FACETS, 'speaking'],
     );
@@ -98,60 +87,42 @@ describe('the per-facet scheduler', () => {
     ).toEqual(VOCAB_SRS_READING_FACETS);
   });
 
-  it('a weak answer locks the focus to the graded facet; strength drains it', () => {
-    const card = createVocabSrsCard('voc-san', null, NOW);
-    const weak = applyVocabSrsReview(card, { wordId: 'voc-san', facet: 'recognition', rating: 'again' }, LATER);
-    expect(weak.card.focusFacet).toBe('recognition');
-    expect(weak.card.focusStreak).toBe(1);
-    /* ONE strong answer on the focus releases it (streak 1 - 1 = 0) — the
-     * kana twin's exact drain rule; two weak answers need two strongs. */
-    const good1 = applyVocabSrsReview(weak.card, { wordId: 'voc-san', facet: 'recognition', rating: 'good' }, LATER);
-    expect(good1.card.focusFacet).toBeNull();
-    // and a second weak cycle: streak 2 drains in two strong answers
-    const w2 = applyVocabSrsReview(good1.card, { wordId: 'voc-san', facet: 'recognition', rating: 'hard' }, LATER);
-    expect(w2.card.focusStreak).toBe(1);
-  });
-
-  it('grades move ONLY the graded facet (six independent schedules)', () => {
+  it('a grade moves the WORD card and records the graded mode — never a second schedule', () => {
     const card = createVocabSrsCard('voc-kara', null, NOW, VOCAB_SRS_FACETS);
     const out = applyVocabSrsReview(card, { wordId: 'voc-kara', facet: 'recognition', rating: 'good' }, LATER);
-    expect(out.card.facets.recognition!.reps).toBe(1);
-    expect(out.card.facets.listening!.reps).toBe(0); // untouched — independent
-    expect(out.card.facets.writing!.reps).toBe(0);
-    expect(facetCovered(out.card, 'recognition')).toBe(true);
-    expect(facetCovered(out.card, 'listening')).toBe(false);
-    // the per-facet perf write: covered + lastRating recorded
+    expect(out.card.card.reps).toBe(1);
+    expect(out.card.card.state).toBe(1);
     expect(out.card.facetStats.recognition!.covered).toBe(true);
     expect(out.card.facetStats.recognition!.lastRating).toBe('good');
     expect(out.card.facetStats.listening).toBeUndefined();
-    // phase stays coverage until every valid facet is graded
+    expect(facetCovered(out.card, 'recognition')).toBe(true);
+    expect(facetCovered(out.card, 'listening')).toBe(false);
+    // no per-mode schedule fields anywhere
+    expect(out.card.facetStats.recognition).not.toHaveProperty('due');
+    expect(out.card.facetStats.recognition).not.toHaveProperty('state');
+    // the phase stays coverage until every valid mode is coverage-complete
     expect(out.card.phase).toBe('coverage');
   });
 
-  it('ensureCoverageFacets (§۵ migration): only uncovered VALID facets materialize — idempotent, never a reset', () => {
-    const card = createVocabSrsCard('voc-daigaku', null, NOW); // reading four only
-    // grade recognition twice → covered; its schedule carries AS-IS
+  it('ensureCoverageFacets adds ONLY performance rows for valid modes — idempotent, no reset', () => {
+    const card = createVocabSrsCard('voc-daigaku', null, NOW, VOCAB_SRS_READING_FACETS);
     const c = applyVocabSrsReview(card, { wordId: 'voc-daigaku', facet: 'recognition', rating: 'good' }, LATER).card;
-    const recognitionDue = c.facets.recognition!.due.getTime();
-    // the migration: writing/speaking valid → materialized as empty cards
-    const valid: VocabSrsFacet[] = [...VOCAB_SRS_READING_FACETS, 'writing', 'speaking'];
+    const dueBefore = c.card.due.getTime();
+    const valid: VocabSrsFacet[] = [...VOCAB_SRS_FACETS];
     const first = ensureCoverageFacets(c, LATER, valid);
-    expect(first.added).toEqual(['writing', 'speaking']);
-    expect(first.card.facets.writing!.state).toBe(0);
-    expect(first.card.facets.recognition!.due.getTime()).toBe(recognitionDue); // untouched
-    // idempotent — second run adds nothing
+    expect(first.added).toEqual(['listening', 'active-recall', 'contextual', 'writing', 'speaking']);
+    expect(first.card.facetStats.writing!.covered).toBe(false);
+    expect(first.card.card.due.getTime()).toBe(dueBefore); // the WORD card untouched
     const again = ensureCoverageFacets(first.card, LATER, valid);
     expect(again.added).toEqual([]);
-    // a covered facet NEVER re-enters coverage even if absent from the set
     expect(ensureCoverageFacets(first.card, LATER, ['recognition']).added).toEqual([]);
   });
 
-  it('the coverage queue serves the canonical tier-major order (single word — the six methods in order)', () => {
+  it('the coverage queue serves the canonical tier-major order (single word — six methods in order)', () => {
     const card = createVocabSrsCard('voc-kimashita', null, new Date(NOW.getTime() - 86_400_000), VOCAB_SRS_FACETS);
     const queue = buildVocabSrsQueue([card], NOW, 10);
-    expect(queue.map((e) => e.facet)).toEqual([...VOCAB_SRS_FACETS]); // ۱..۶ in the mission order
+    expect(queue.map((e) => e.facet)).toEqual([...VOCAB_SRS_FACETS]);
     expect(queue.every((e) => e.band === 'coverage')).toBe(true);
-    // ranks ascend in the served order
     expect(queue.map((e) => e.rank)).toEqual([0, 1, 2, 3, 4, 5]);
   });
 });
@@ -181,7 +152,7 @@ describe('the store contract (InMemory twin)', () => {
     const dup = await store.submit('u1', input, LATER);
     expect(dup.outcome).toBe('duplicate');
     const [card] = await store.listCards('u1');
-    expect(card!.facets.recognition!.reps).toBe(1); // ONE write, not two
+    expect(card!.card.reps).toBe(1); // ONE write, not two
   });
 
   it('an unknown word is an honest refusal — never a fake success', async () => {
@@ -199,17 +170,11 @@ describe('the store contract (InMemory twin)', () => {
     expect(out.outcome).toBe('unknown_word');
   });
 
-  it('writing disabled parks the facet at queue build — skip is not a grade', async () => {
+  it('writing disabled parks the mode at queue build — skip is not a grade', async () => {
     const store = new InMemoryVocabSrsStore();
     await store.enroll('u1', ['voc-daigaku'], 'stn-1', new Date(NOW.getTime() - 90_000_000));
-    // the writing facet enters only via a real introduction — the store parks
-    // it when disabled (the original forced-card block was dead code: eslint
-    // flagged it; the honest assertion below stands on its own).
-    void (await store.listCards('u1'));
-    // (the InMemory twin stores by reference — emulate by resetting and re-enrolling with the forced card)
     await store.setWritingEnabled('u1', false, LATER);
     const queue = await store.listDueQueue('u1', NOW, 50);
-    // writing served? the store hides it — the recognition slice still serves
     expect(queue.every((e) => e.facet !== 'writing')).toBe(true);
     expect(queue.some((e) => e.facet === 'recognition')).toBe(true);
   });
@@ -231,6 +196,7 @@ describe('the store contract (InMemory twin)', () => {
             band: 'steps' as const,
             rank: 0,
             weakness: 0,
+            reason: 'adaptive' as const,
           },
           {
             wordId: 'voc-b',
@@ -242,6 +208,7 @@ describe('the store contract (InMemory twin)', () => {
             band: 'steps' as const,
             rank: 1,
             weakness: 0,
+            reason: 'adaptive' as const,
           },
         ]),
       NOW,
@@ -268,24 +235,20 @@ describe('the store contract (InMemory twin)', () => {
   });
 });
 
-describe('REVIEW-UNIFY (2026-12-08) — the six-facet contract', () => {
-  it('speaking coverage is GATED: no valid word audio → the facet never materializes (§۶-2)', async () => {
+describe('REVIEW-UNIFY (2026-12-08) — the six-mode contract', () => {
+  it('speaking coverage is GATED: no valid word audio → the mode never enters the queue (§۶-2)', async () => {
     const store = new InMemoryVocabSrsStore();
-    /* voc-never-existed has no own audio — the store's valid-facet resolver
-     * excludes speaking; voc-watashi HAS its own audio (DD-119) — speaking
-     * materializes. The audio gate is content-side, honest, no fake facet. */
     await store.enroll('u2', ['voc-watashi', 'voc-never-existed'], 'stn-x', NOW);
     const [watashi, never] = await store.listCards('u2');
-    expect(watashi!.facets.speaking).toBeDefined();
-    expect(never!.facets.speaking).toBeUndefined();
-    expect(never!.facets.writing).toBeDefined(); // writing is content-valid
-    // and the queue serves speaking only for the audio word
+    expect(watashi!.validFacets).toContain('speaking');
+    expect(never!.validFacets).not.toContain('speaking');
+    expect(never!.validFacets).toContain('writing'); // writing is content-valid
     const queue = await store.listDueQueue('u2', NOW, 50);
     expect(queue.some((e) => e.wordId === 'voc-watashi' && e.facet === 'speaking')).toBe(true);
     expect(queue.some((e) => e.wordId === 'voc-never-existed' && e.facet === 'speaking')).toBe(false);
   });
 
-  it('the contextual facet ROTATES: cloze ↔ situational alternates by round', async () => {
+  it('the contextual mode ROTATES: cloze ↔ situational alternates by round', async () => {
     const { resolveVocabSrsCardWithContext } = await import('@/modules/vocab-srs/resolve');
     const mkSchedule = (reps: number) =>
       ({
@@ -297,7 +260,6 @@ describe('REVIEW-UNIFY (2026-12-08) — the six-facet contract', () => {
         reps,
         lapses: 0,
       }) as Parameters<typeof resolveVocabSrsCardWithContext>[0]['schedule'];
-    // reps=0 → cloze round; reps=1 → situational round (the honest alternation)
     const cloze = resolveVocabSrsCardWithContext(
       { wordId: 'voc-watashi', facet: 'contextual', dueAt: NOW.toISOString(), isFocus: false, schedule: mkSchedule(0) },
       {},
@@ -308,10 +270,10 @@ describe('REVIEW-UNIFY (2026-12-08) — the six-facet contract', () => {
     ).card;
     expect(cloze.contextualMode).toBe('cloze');
     expect(cloze.cloze?.blanked).toContain('＿＿＿');
-    expect(cloze.cloze?.blanked).not.toContain('わたし'); // the answer never rides the front
+    expect(cloze.cloze?.blanked).not.toContain('わたし');
     expect(situational.contextualMode).toBe('situational');
     expect(situational.situational?.situationFa.trim().length ?? 0).toBeGreaterThan(0);
-    expect(situational.situational?.answerJa).toContain('わたし'); // the answer is ON THE BACK only
+    expect(situational.situational?.answerJa).toContain('わたし');
   });
 
   it('the card carries REAL FSRS intervals (the #237 zeros stub is gone)', async () => {
@@ -330,28 +292,21 @@ describe('REVIEW-UNIFY (2026-12-08) — the six-facet contract', () => {
     expect(iv.again).toBeGreaterThan(0);
     expect(iv.hard).toBeGreaterThan(0);
     expect(iv.good).toBeGreaterThan(0);
-    expect(iv.easy).toBeGreaterThan(iv.again); // the engine spreads the four grades
+    expect(iv.easy).toBeGreaterThan(iv.again);
     expect(new Set([iv.again, iv.hard, iv.good, iv.easy]).size).toBe(4);
-    expect(card.taskFa.length).toBeGreaterThan(0); // the front instruction is served
+    expect(card.taskFa.length).toBeGreaterThan(0);
   });
 
   it('the speaking audio gate refuses unknown words and contentless ids', async () => {
     const { vocabWordAudioAvailable } = await import('@/modules/vocab-srs/resolve');
-    expect(vocabWordAudioAvailable('voc-watashi')).toBe(true); // a pilot word WITH its own audio
+    expect(vocabWordAudioAvailable('voc-watashi')).toBe(true);
     expect(vocabWordAudioAvailable('voc-never-existed')).toBe(false);
   });
 
-  it('speaking disabled parks the facet at queue build — like writing, never a grade', async () => {
+  it('speaking disabled parks the mode at queue build — like writing, never a grade', async () => {
     const { InMemoryVocabSrsStore } = await import('@/modules/vocab-srs/store');
     const store = new InMemoryVocabSrsStore();
     await store.enroll('u9', ['voc-watashi'], 'stn-x', NOW);
-    // force-introduce speaking directly through the scheduler path
-    const cards = await store.listCards('u9');
-    const c = cards[0]!;
-    c.facets = {
-      recognition: { ...c.facets.recognition!, state: 2, due: new Date(NOW.getTime() - 1000) },
-      speaking: { ...c.facets.recognition!, state: 2, due: new Date(NOW.getTime() - 2000) },
-    };
     await store.setSpeakingEnabled('u9', false, NOW);
     const queue = await store.listDueQueue('u9', NOW, 50);
     expect(queue.some((e) => e.facet === 'speaking')).toBe(false);

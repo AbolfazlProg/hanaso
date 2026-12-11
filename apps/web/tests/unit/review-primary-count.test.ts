@@ -82,15 +82,16 @@ describe('R4 — resolveReviewStats exposes PRIMARY cards on every surface', () 
   it('an 8-word enrollment reports 8 cards while the queue may hold 48 method slots', async () => {
     const vocab = getVocabSrsStore();
     await vocab.enroll(USER, WORDS, 'stn-fm01-02-vocab', NOW);
-    const { dueCount } = await vocab.listDueQueueWithCount(USER, NOW, 50);
+    const { dueCount, entries } = await vocab.listDueQueueWithCount(USER, NOW, 50);
     const stats = await resolveReviewStats(USER, NOW);
 
-    expect(dueCount).toBeGreaterThanOrEqual(8 * 4); // the real facet slots
-    expect(stats.vocab.dueTurns).toBe(dueCount); // internal unit stays honest
+    expect(dueCount).toBe(8); // ONE primary review item per word
+    expect(entries.length).toBeGreaterThanOrEqual(8 * 4); // the real assessment turns
+    expect(stats.vocab.dueTurns).toBe(entries.length); // internal unit stays honest
     expect(stats.vocab.dueCards).toBe(8); // THE display unit
     expect(stats.vocab.cardsTotal).toBe(8);
     expect(stats.totalDue).toBe(8); // nav / Home / Hub / Review All
-    expect(stats.totalDueTurns).toBe(dueCount); // the queue's unit, kept separate
+    expect(stats.totalDueTurns).toBe(entries.length); // the queue's unit, kept separate
   });
 
   it('two kana with four dimensions each = 8 turns but 2 primary cards', () => {

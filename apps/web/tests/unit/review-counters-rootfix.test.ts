@@ -26,6 +26,7 @@ import { listChapterCards } from '@/modules/fsrs/integration';
 import { isRetiredKind } from '@/modules/fsrs/review-store';
 import { getFsrsReviewStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { resolveReviewStats } from '@/modules/review/stats';
+import { buildVocabSrsQueue } from '@/modules/vocab-srs/scheduler';
 import { buildReviewAllQueue } from '@/modules/review/all-queue';
 import { resetLegacyWordIdMapForTests } from '@/modules/vocab-srs/store';
 
@@ -104,10 +105,7 @@ describe('§7-2 — migrateLegacyWordCards (the one-time carry + retirement)', (
      * DOUBLE-COUNT (16 phantom rows on top of the real due set), not a
      * pinned facet count. */
     const vocabCards = await vocab.listCards(USER);
-    const realVocabDue = vocabCards.reduce(
-      (a, c) => a + Object.values(c.facets).filter((f) => f.due.getTime() <= NOW.getTime()).length,
-      0,
-    );
+    const realVocabDue = vocabCards.reduce((a, c) => a + buildVocabSrsQueue([c], NOW, 50).length, 0);
     expect(realVocabDue).toBeGreaterThanOrEqual(8 * 4); // at least the reading four per word
     expect(before.vocab.dueTurns).toBe(realVocabDue);
     expect(before.legacy.dueTurns).toBe(16); // the double-count
@@ -163,7 +161,7 @@ describe('§7-2 — migrateLegacyWordCards (the one-time carry + retirement)', (
     expect(cards.length).toBe(1);
     expect(cards[0]!.wordId).toBe('voc-watashi');
     // progress preserved, never reset — the carried recognition due is the legacy one
-    expect(cards[0]!.facets.recognition?.due.getTime()).toBe(due.getTime());
+    expect(cards[0]!.card.due.getTime()).toBe(due.getTime());
 
     // idempotent: a second run is a full no-op (retired rows never re-migrate)
     const again = await vocab.migrateLegacyWordCards(USER, NOW);
