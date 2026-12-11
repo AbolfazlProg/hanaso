@@ -414,33 +414,51 @@ function VocabWritingPad({
  *  - a taught reading renders clean — the furigana is HIDDEN by default and
  *    revealed by tapping the row (mission §۳: «با لمس یا کلیک نمایش داده
  *    شود»). One tap toggles; the state never rides the review. */
-/** BUG-2 (owner 2026-12-10, addendum §3): the GUESS-side furigana strip —
- *  the fronts that SHOW the word (recognition term, speaking prompt) render
- *  the standard form with its reading underneath while ANY prerequisite is
- *  untaught (kanjiReady false); once everything is taught the reading hides
- *  behind the same subtle dashed underline, tap to reveal. The toggle never
- *  flips the card (data-no-flip). */
-function FrontFurigana({ card }: { card: VocabSrsReviewCard }) {
+/** THE FRONT TERM — shown ONCE, with its real ruby furigana attached to the
+ *  kanji (owner 2026-12-10: the old front rendered a plain term plus a second
+ *  word-with-furigana strip underneath — the same duplicate the back had).
+ *  An untaught reading is open by default; a fully-taught word hides the ruby
+ *  and a tiny «نمایش خوانش» button reveals it. The term itself is NOT a
+ *  button, so tapping the word still flips the card. */
+function FrontTerm({
+  card,
+  term,
+  marker,
+  useKanji,
+}: {
+  card: VocabSrsReviewCard;
+  term: string;
+  marker: string;
+  useKanji: boolean;
+}) {
   const [revealed, setRevealed] = useState(false);
-  const furiganaOpen = !card.wordForm.kanjiReady;
-  const tokens: FuriganaToken[] = card.wordForm.segments.map((s) =>
-    s.kind === 'kanji' && (furiganaOpen || (revealed && s.reading))
-      ? { t: 'ruby', base: s.text, rt: s.reading! }
-      : { t: 'plain', v: s.text },
-  );
+  const furiganaOpen = useKanji && !card.wordForm.kanjiReady;
+  const tokens: FuriganaToken[] = useKanji
+    ? card.wordForm.segments.map((s) =>
+        s.kind === 'kanji' && (furiganaOpen || (revealed && s.reading))
+          ? { t: 'ruby', base: s.text, rt: s.reading! }
+          : { t: 'plain', v: s.text },
+      )
+    : [{ t: 'plain', v: term }];
   return (
-    <button
-      type="button"
-      onClick={() => setRevealed((v) => !v)}
-      aria-pressed={revealed}
-      aria-label={fa.vocabReview.furiganaToggleAria}
-      data-vocab-front="reading-hint"
-      data-vocab-reading-reveal
-      data-no-flip
-      className={`mt-1 block${furiganaOpen ? '' : ' decoration-dotted underline underline-offset-4'}`}
-    >
-      <FuriganaText tokens={tokens} className="text-caption font-bold text-ink-soft" />
-    </button>
+    <div className="flex flex-col items-center gap-1">
+      <div data-vocab-front={marker}>
+        <FuriganaText
+          tokens={tokens}
+          className={`${jaTermSizeClass(term)} max-w-full font-black leading-tight break-words text-ink`}
+        />
+      </div>
+      {useKanji && !furiganaOpen && !revealed ? (
+        <button
+          type="button"
+          onClick={() => setRevealed(true)}
+          data-no-flip
+          className="text-micro font-bold text-ink-soft underline underline-offset-4"
+        >
+          {fa.vocabReview.readingShow}
+        </button>
+      ) : null}
+    </div>
   );
 }
 
@@ -796,18 +814,7 @@ export function VocabReviewRunner({
           whole face. The back keeps the small identity strip. */}
 
       {card.facet === 'recognition' ? (
-        <>
-          <JaBlock
-            className={`${jaTermSizeClass(frontTerm)} max-w-full font-black leading-tight break-words`}
-            data-vocab-front="term"
-          >
-            {frontTerm}
-          </JaBlock>
-          {/* BUG-2 (§3): the word is on the card — the reading rides under it
-           * while any kanji/reading is untaught so the learner can GUESS the
-           * word; fully-taught → hidden behind the dashed toggle. */}
-          <FrontFurigana card={card} />
-        </>
+        <FrontTerm card={card} term={frontTerm} marker="term" useKanji={kanjiDisplayEnabled || card.kanaForm === ''} />
       ) : null}
 
       {card.facet === 'listening' ? (
@@ -889,12 +896,12 @@ export function VocabReviewRunner({
 
       {card.facet === 'speaking' ? (
         <div className="flex flex-col items-center gap-3" data-no-flip>
-          <JaBlock
-            className={`${jaTermSizeClass(frontTerm)} max-w-full font-black leading-tight break-words`}
-            data-vocab-front="speaking-term"
-          >
-            {frontTerm}
-          </JaBlock>
+          <FrontTerm
+            card={card}
+            term={frontTerm}
+            marker="speaking-term"
+            useKanji={kanjiDisplayEnabled || card.kanaForm === ''}
+          />
           <p className="text-body font-bold text-ink">{card.meaningFa}</p>
           {/* ROOT-FIX §3 (Issue #247) — every action button on this card is
               ONE uniform size: same height, same min-width, same padding,

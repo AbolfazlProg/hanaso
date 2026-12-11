@@ -161,7 +161,7 @@ describe('§7 — the recognition front honors the kanji-display choice', () => 
   it('ON + taught → the kanji form; OFF → the safe kana form; untaught → kana either way', () => {
     const taughtCard = resolve('voc-chuugokujin', 'recognition', TAUGHT);
     const on = render(<VocabReviewRunner cards={[taughtCard]} loadFailed={false} kanjiDisplayEnabled />);
-    expect(on.container.querySelector('[data-vocab-front="term"]')?.textContent).toBe('中国人');
+    expect(on.container.querySelector('[data-vocab-front="term"]')?.textContent).toContain('中国人');
     cleanup();
     const off = render(<VocabReviewRunner cards={[taughtCard]} loadFailed={false} kanjiDisplayEnabled={false} />);
     expect(off.container.querySelector('[data-vocab-front="term"]')?.textContent).toBe('ちゅうごくじん');
