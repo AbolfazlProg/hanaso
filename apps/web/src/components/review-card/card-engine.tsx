@@ -316,8 +316,12 @@ export function ReviewCardShell({
   /* The width follows the SAME live height (tarot ratio 0.72). The old code
    * only set a maxWidth, so the base --review-card-w token (26–32rem) kept
    * the card narrow even when the measured height was large. Setting the
-   * width itself makes the card grow in BOTH dimensions on a large screen. */
-  const cardW = measuredCardH != null ? Math.round(measuredCardH * 0.72) : null;
+   * width itself makes the card grow in BOTH dimensions on a large screen.
+   * On a very short landscape viewport the 0.72 ratio makes the card too
+   * narrow for the Persian answer (the meaning overflowed a 144px card);
+   * relax to a square there — the only way the essential answer fits. */
+  const ratio = typeof window !== 'undefined' && window.innerHeight <= 560 ? 1 : 0.72;
+  const cardW = measuredCardH != null ? Math.round(measuredCardH * ratio) : null;
   /* The exit transform: pure horizontal slide, NO rotation (§2). V8: the
    * 'out' path leaves RIGHT (+115%) for the next question; the rewind path
    * leaves LEFT (−115%) and the previous card re-enters from the RIGHT. */
