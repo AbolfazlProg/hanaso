@@ -313,6 +313,15 @@ export function ReviewCardShell({
    * the card stays vertical and narrow. */
   const stageRef = useRef<HTMLDivElement | null>(null);
   const measuredCardH = useViewportCardHeight(stageRef);
+  /* The width follows the SAME live height (tarot ratio 0.72). The old code
+   * only set a maxWidth, so the base --review-card-w token (26–32rem) kept
+   * the card narrow even when the measured height was large. Setting the
+   * width itself makes the card grow in BOTH dimensions on a large screen.
+   * On a very short landscape viewport the 0.72 ratio makes the card too
+   * narrow for the Persian answer (the meaning overflowed a 144px card);
+   * relax to a square there — the only way the essential answer fits. */
+  const ratio = typeof window !== 'undefined' && window.innerHeight <= 560 ? 1 : 0.72;
+  const cardW = measuredCardH != null ? Math.round(measuredCardH * ratio) : null;
   /* The exit transform: pure horizontal slide, NO rotation (§2). V8: the
    * 'out' path leaves RIGHT (+115%) for the next question; the rewind path
    * leaves LEFT (−115%) and the previous card re-enters from the RIGHT. */
@@ -361,12 +370,12 @@ export function ReviewCardShell({
             ? { 'data-vocab-card': true }
             : { 'data-legacy-card': true })}
         style={{
-          width: 'min(var(--review-card-w), 100%)',
+          width: cardW != null ? `min(${cardW}px, 100%)` : 'min(var(--review-card-w), 100%)',
           height: 'var(--review-card-h)',
-          /* CARD-LAYOUT §1: with the measured height on the stage, the width
-           * ladder can disagree (a 26rem cap on a tall phone). Derive the
-           * width from the SAME live height when the measure is present: */
-          ...(measuredCardH != null ? { maxWidth: `${Math.round(measuredCardH * 0.72)}px` } : {}),
+          /* CARD-LAYOUT §1: with the measured height on the stage, derive the
+           * width from the SAME live height (w = h × 0.72) so the card grows
+           * in both dimensions and never stops at the old 32rem cap. */
+          ...(cardW != null ? { maxWidth: `${cardW}px` } : {}),
           gridTemplateAreas: '"card"',
           gridTemplateRows: '100%', // the face row IS the box — both faces fill it exactly, content never stretches it
           transformStyle: 'preserve-3d',

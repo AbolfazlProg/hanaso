@@ -138,17 +138,29 @@ export default async function VocabReviewPage() {
         active="review"
         reviewDueCount={stats.totalDue}
       />
-      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-16 pt-4 sm:pt-6">
-        {/* ROOT-FIX §5 (Issue #247) — the session page's header is one compact
-            row: the review session is about THE CARD, not a title block. */}
-        <header className="mb-2">
-          <h1 className="text-h3 font-black text-indigo">{fa.vocabReview.title}</h1>
-        </header>
-        {!loadFailed ? (
-          <div className="mb-4">
-            <VocabPrefsBar writing={writingEnabled} speaking={speakingEnabled} kanjiDisplay={kanjiDisplayEnabled} />
-          </div>
-        ) : null}
+      <main
+        className="mx-auto grid h-[calc(100dvh-3.625rem)] w-full max-w-2xl grid-rows-[auto_1fr] gap-y-1 px-4 pb-16 pt-3 sm:pt-4 md:pb-6"
+        data-review-page
+      >
+        {/* The page chrome (title + prefs) is ONE auto row; the runner owns the
+            1fr row. A grid (not flex) gives the runner a DEFINITE height, so
+            the stage's flex-1 truly fills the free space and the rating row
+            stays on screen — the old flex column let the card's fallback
+            height drive the stage and pushed the rating below the fold. */}
+        <div>
+          {/* ROOT-FIX §5 (Issue #247) — the session page's header is one compact
+              row: the review session is about THE CARD, not a title block. */}
+          <header className="mb-1">
+            <h1 className="text-h3 font-black text-indigo" data-review-page-title>
+              {fa.vocabReview.title}
+            </h1>
+          </header>
+          {!loadFailed ? (
+            <div className="mb-2">
+              <VocabPrefsBar writing={writingEnabled} speaking={speakingEnabled} kanjiDisplay={kanjiDisplayEnabled} />
+            </div>
+          ) : null}
+        </div>
         <VocabReviewRunner
           cards={cards}
           loadFailed={loadFailed}

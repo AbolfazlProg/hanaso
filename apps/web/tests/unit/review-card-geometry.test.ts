@@ -38,10 +38,15 @@ describe('review-card-geometry — the ONE card box', () => {
     );
   });
 
-  it('§2 — the shell consumes ONLY the tokens; no per-surface sizing survives', () => {
+  it('§2 — the shell consumes ONLY the tokens (or the measured height); no per-surface sizing survives', () => {
     const engine = read('components/review-card/card-engine.tsx');
-    expect(engine).toContain("width: 'min(var(--review-card-w), 100%)'");
+    // CARD-LAYOUT: the width derives from the SAME live measured height
+    // (w = h × 0.72) so the card grows in both dimensions; the token stays
+    // the fallback before the first measurement. Height stays the one token.
+    expect(engine).toContain("width: cardW != null ? `min(${cardW}px, 100%)` : 'min(var(--review-card-w), 100%)'");
     expect(engine).toContain("height: 'var(--review-card-h)'");
+    expect(engine).toContain("const ratio = typeof window !== 'undefined' && window.innerHeight <= 560 ? 1 : 0.72");
+    expect(engine).toContain('const cardW = measuredCardH != null ? Math.round(measuredCardH * ratio) : null');
     // the old content-independent-width classes are GONE (they were the drift
     // point between kana 26rem and any other surface's sizing)
     expect(engine).not.toContain('max-w-[26rem]');
