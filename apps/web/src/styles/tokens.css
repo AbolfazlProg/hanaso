@@ -271,6 +271,12 @@
   [data-session-header] p {
     font-size: 0.65rem;
   }
+  /* The essential answer (term + romaji + pronunciation + meaning) fits the
+     tiny landscape card; the secondary example/note boxes would force an
+     internal scroll. Hide them ONLY on this very short viewport. */
+  [data-review-back] .rounded-lg.border {
+    display: none;
+  }
 }
 
 /* CARD-LAYOUT §2b: a laptop/tablet-landscape window (≤800px tall) has no room
