@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { useViewportCardHeight } from '@/components/review-card/use-viewport-card-height';
+import { fa } from '@/messages/fa';
 
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
 
@@ -402,6 +403,7 @@ export function ReviewCardShell({
                   : 'transform 480ms cubic-bezier(.2,.7,.3,1)',
           cursor: 'grab',
         }}
+        title={fa.kanaReview.swipeSkipHint}
         data-flipped={revealed ? 'true' : 'false'}
         data-swap={swap}
         data-dragging={dragPx !== null ? 'true' : 'false'}

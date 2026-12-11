@@ -480,7 +480,6 @@ function BackTerm({ card, onPlayAudio }: { card: VocabSrsReviewCard; onPlayAudio
       ? { t: 'ruby', base: s.text, rt: s.reading! }
       : { t: 'plain', v: s.text },
   );
-  const untaught = card.kanjiInfo.filter((k) => !k.taught);
   return (
     <div className="flex w-full flex-col items-center gap-1" data-vocab-ruby>
       <div className="flex max-w-full items-center justify-center gap-3">
@@ -512,11 +511,6 @@ function BackTerm({ card, onPlayAudio }: { card: VocabSrsReviewCard; onPlayAudio
           </button>
         ) : null}
       </div>
-      {untaught.length > 0 ? (
-        <p className="text-micro text-ink-faint" dir="rtl">
-          {untaught.map((k) => `${k.literal} ${fa.vocabReview.kanjiUntaught}`).join(' · ')}
-        </p>
-      ) : null}
       {!furiganaOpen && !revealTaught ? (
         <p className="text-micro text-ink-faint" dir="rtl">
           {fa.vocabReview.furiganaHiddenHint}
@@ -532,8 +526,6 @@ export function VocabReviewRunner({
   cards,
   loadFailed,
   initialRevealed = false,
-  writingEnabled = true,
-  speakingEnabled = true,
   /** WRITING-UX §7 — the learner's kanji-display choice (vocab prefs): ON →
    *  the recognition/speaking fronts show the personalized display form
    *  (kanji ONLY where the learner really completed the station — the
@@ -550,8 +542,6 @@ export function VocabReviewRunner({
   cards: VocabSrsReviewCard[];
   loadFailed: boolean;
   initialRevealed?: boolean;
-  writingEnabled?: boolean;
-  speakingEnabled?: boolean;
   kanjiDisplayEnabled?: boolean;
   /** R4 (2026-12-10): the PRIMARY card ordinal of each deck entry (one per
    *  word) and the distinct-word total. The counter shows «کارت N از M» over
@@ -787,12 +777,6 @@ export function VocabReviewRunner({
   if (!card) return null;
 
   const writingUnits = card.writingUnits ?? [];
-  const extraBadge = !writingEnabled
-    ? fa.vocabReview.writingToggleOff
-    : !speakingEnabled
-      ? fa.vocabReview.speakingToggleOff
-      : null;
-
   /* R4 (2026-12-10): the counter is over PRIMARY review items — one per word.
    * The deck may hold several method slots of the same word; they all report
    * that word's ordinal. A preview keeps its own 1:1 deck count. */
@@ -1065,13 +1049,7 @@ export function VocabReviewRunner({
     <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-vocab-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
-      <SessionHeader
-        counter={counter}
-        preview={preview}
-        extraBadge={extraBadge}
-        onSkip={() => skip(false)}
-        hidden={embedded}
-      />
+      <SessionHeader counter={counter} preview={preview} hidden={embedded} />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
       <div className="flex min-h-0 items-center justify-center">

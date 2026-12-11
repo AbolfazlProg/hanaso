@@ -6,8 +6,8 @@ import { resolveReviewStats } from '@/modules/review/stats';
 import type { FsrsProfile } from '@/modules/kana-srs/engine';
 import { resolveKanaSrsCard, type KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
+import { ReviewPageShell } from '@/components/review-card/review-page-shell';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
-import { fa } from '@/messages/fa';
 
 /**
  * /review/kana — KANA-SRS (2026-12-05): the NEW kana review surface.
@@ -133,14 +133,7 @@ export default async function KanaReviewPage() {
         active="review"
         reviewDueCount={stats.totalDue}
       />
-      {/* KANA-REVIEW-V3 §5 (no-scroll): the page header folds to ONE compact row
-          and the vertical padding shrinks — header + card + four buttons must
-          fit a normal viewport WITHOUT scrolling. */}
-      <main className="mx-auto grid h-[calc(100dvh-3.625rem)] w-full max-w-2xl grid-rows-[auto_1fr] gap-y-1 px-4 pb-16 pt-3 sm:pt-4 md:pb-6">
-        <header className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h1 className="text-h3 font-black text-indigo">{fa.kanaReview.title}</h1>
-          <p className="hidden text-small text-ink-soft sm:block">{fa.kanaReview.leadShort}</p>
-        </header>
+      <ReviewPageShell>
         <KanaReviewRunner
           cards={cards}
           loadFailed={loadFailed}
@@ -148,7 +141,7 @@ export default async function KanaReviewPage() {
           primaryOrder={primaryOrder}
           primaryTotal={primaryTotal}
         />
-      </main>
+      </ReviewPageShell>
     </>
   );
 }

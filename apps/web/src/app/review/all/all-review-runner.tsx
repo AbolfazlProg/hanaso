@@ -25,6 +25,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
+import { SessionHeader } from '@/components/review-card/session-frame';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
 import { ReviewRunner } from '@/app/review/review-runner';
@@ -131,18 +132,14 @@ export function AllReviewRunner({
 
   return (
     <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-all-runner>
-      {/* ROOT-FIX §5 (Issue #247) — the mixed session shows ONLY the small
-          counter «کارت X از Y» plus a tiny deck tag (functional in a mixed
-          queue). The remaining/total-due chips are gone — those numbers live
-          on the hub and the nav badge (§7: one source, no drift). */}
-      <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
-        <p className="text-caption font-bold text-ink-faint">
-          {fa.vocabReview.counter((primaryOrder?.[index] ?? index + 1) - 1, primaryTotal ?? entries.length)}
-          <span className="ms-2 rounded-full bg-indigo-wash px-2 py-0.5 text-micro font-bold text-indigo-deep">
-            {kindLabel}
-          </span>
-        </p>
-      </div>
+      {/* ROOT-FIX §5 + owner mission 2026-12-11 — the mixed session uses the
+          SAME compact corner counter as every other review surface, plus a
+          tiny deck tag (functional in a mixed queue). No title, no skip
+          button: the card owns the space and skipping is a swipe. */}
+      <SessionHeader
+        counter={fa.vocabReview.counter((primaryOrder?.[index] ?? index + 1) - 1, primaryTotal ?? entries.length)}
+        extraBadge={kindLabel}
+      />
 
       {advanceErr ? (
         <p className="text-center text-caption text-amber-700" role="status">

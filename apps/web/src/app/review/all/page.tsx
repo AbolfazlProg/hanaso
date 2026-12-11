@@ -9,8 +9,8 @@ import { resolveVocabSrsCardWithContext } from '@/modules/vocab-srs/resolve';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { resolveReviewCardWithContext } from '@/modules/fsrs/item-registry';
 import { AllReviewRunner, type AllRunnerEntry } from './all-review-runner';
+import { ReviewPageShell } from '@/components/review-card/review-page-shell';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
-import { fa } from '@/messages/fa';
 
 /**
  * /review/all — ROOT-FIX mission §۶ (2026-12-08): the ONE intelligent cycle
@@ -140,11 +140,7 @@ export default async function ReviewAllPage() {
         active="review"
         reviewDueCount={stats?.totalDue ?? null}
       />
-      <main className="mx-auto grid h-[calc(100dvh-3.625rem)] w-full max-w-2xl grid-rows-[auto_1fr] gap-y-1 px-4 pb-16 pt-3 sm:pt-4 md:pb-6">
-        {/* ROOT-FIX §5 — compact one-row header; the session is about the cards. */}
-        <header className="mb-1">
-          <h1 className="text-h3 font-black text-indigo">{fa.vocabReview.allTitle}</h1>
-        </header>
+      <ReviewPageShell>
         <AllReviewRunner
           entries={entries}
           loadFailed={loadFailed}
@@ -152,7 +148,7 @@ export default async function ReviewAllPage() {
           primaryOrder={primaryOrder}
           primaryTotal={primaryTotal}
         />
-      </main>
+      </ReviewPageShell>
     </>
   );
 }
