@@ -104,9 +104,11 @@ describe('the focused-line teaching view — the grammar lesson shows ONLY its o
       expect(cards.length).toBe(2);
       // the focused lines' translations render (the teaching material)
       expect(
-        screen.getAllByText('از آشنایی‌تان خوشبختم؛ یامادا هستم. ژاپنی‌ام. یوروشیکو اونِگای‌شیماس.').length,
+        screen.getAllByText(
+          'از آشنایی با شما خوشوقتم. من یامادا هستم؛ ژاپنی‌ام. امیدوارم از این به بعد رابطهٔ خوبی با هم داشته باشیم. (یوروشیکو اونِگای‌شیماس)',
+        ).length,
       ).toBeGreaterThan(0);
-      expect(screen.getAllByText('بله، من چینی‌ام.').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('بله، من چینی هستم.').length).toBeGreaterThan(0);
       // the speakers' preserved identity renders
       expect(screen.getAllByText(/یامادا/).length).toBeGreaterThan(0);
       expect(screen.getAllByText(/سورا/).length).toBeGreaterThan(0);
@@ -124,9 +126,13 @@ describe('the focused-line teaching view — the grammar lesson shows ONLY its o
       // NOT the whole-conversation player: the transcript control is gone
       expect(document.querySelector('[aria-label="خطوط مکالمه"]')).toBeNull();
       // and other turns' translations are NOT on the screen
-      expect(screen.queryByText('سلام آقای یامادا.')).toBeNull();
-      expect(screen.queryByText('خانم کیم هم چینی است؟')).toBeNull();
-      expect(screen.queryByText('از کره آمده‌ام. یوروشیکو اونِگای‌شیماس.')).toBeNull();
+      expect(screen.queryByText('سلام، یامادا-سان.')).toBeNull();
+      expect(screen.queryByText('آیا کیم-سان هم چینی است؟')).toBeNull();
+      expect(
+        screen.queryByText(
+          'از کرهٔ جنوبی آمده‌ام. امیدوارم از این به بعد رابطهٔ خوبی با هم داشته باشیم. (یوروشیکو اونِگای‌شیماس)',
+        ),
+      ).toBeNull();
     },
   );
 
@@ -164,6 +170,6 @@ describe('DialogueFocusLines — static markup sanity (the teaching card contrac
       expect(m).toContain(line.reading);
     }
     // a NON-focus line's translation must not appear
-    expect(m).not.toContain('سلام آقای یامادا.');
+    expect(m).not.toContain('سلام، یامادا-سان.');
   });
 });

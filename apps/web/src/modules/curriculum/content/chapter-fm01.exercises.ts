@@ -47,19 +47,19 @@ export const FM01_EXERCISES: Exercise[] = [
      * validity; EQA-13 AU-1). */
     audio: { unit: 'word', wordId: 'voc-watashi' },
     difficulty: 1,
-    promptFa: 'به صدا گوش بده — این واژه چه معنایی دارد؟',
+    promptFa: 'به این واژه گوش بده. معنی آن چیست؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'من', 'شما / تو', 'آن شخص', 2);
+      const { options, correctOptionId } = o3('x', 'من', 'شما / تو', 'آن شخص (با احترام)', 2);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: '«شما / تو» مخاطب را خطاب می‌کند — واژهٔ شنیده‌شده دربارهٔ خودِ گوینده است.',
-      b: '«آن شخص» یعنی あのかた — شخصِ سوم؛ این واژه اول شخص است.',
+      a: 'این معنی برای «من» نیست؛ «わたし» دربارهٔ خودِ گوینده است.',
+      b: '«آن شخص (با احترام)» در این فصل با «あのかた» می‌آید، نه با این واژه.',
     },
     feedback: {
-      f1Fa: 'صدا همین‌جا قابل پخش است — واژهٔ شنیده‌شده دربارهٔ خودِ گوینده است.',
-      f2HintFa: 'واژه‌ای که گوینده با آن به خودش اشاره می‌کند.',
-      f3ExplainFa: 'わたし = من (ضمیر اول شخص).',
+      f1Fa: 'این واژه را وقتی می‌شنوی که کسی دربارهٔ خودش حرف می‌زند.',
+      f2HintFa: 'ضمیری است که گوینده برای اشاره به خودش به کار می‌برد.',
+      f3ExplainFa: '«わたし» یعنی «من».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-v1-card-watashi',
@@ -72,29 +72,19 @@ export const FM01_EXERCISES: Exercise[] = [
     /* AUDIO-UNIT: word-level question → the word's standalone asset. */
     audio: { unit: 'word', wordId: 'voc-nihonjin' },
     difficulty: 1,
-    promptFa: 'به صدا گوش بده — کدام ملیت را شنیدی؟',
+    promptFa: 'به این واژه گوش بده. نام کدام ملیت را می‌شنوی؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'ژاپنی', 'چینی', 'کره‌ای', 1);
+      const { options, correctOptionId } = o3('x', 'ژاپنی', 'چینی', 'اهل کرهٔ جنوبی', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'چینی = ちゅうごくじん — واژهٔ شنیده‌شده با «نی» آغاز می‌شد، نه با «چی».',
-      c: 'کره‌ای = かんこくじん — «نی‌هون‌جین» را شنیدی، نه «کان‌کوکو».',
+      a: '«چینی» می‌شود «ちゅうごくじん» و با صدای «چو» شروع می‌شود.',
+      c: '«اهل کرهٔ جنوبی» می‌شود «かんこくじん» و با صدای «کان» شروع می‌شود.',
     },
     feedback: {
-      /*
-       * UX-AUDIT #138/#139/#140 (data fixes): く was a PERSIAN ک (U+06A9);
-       * the F1 line NAMED the answer («ژاپنی بود») — a leak the retry could
-       * be copied from; and the hint used Latin romaji («ni-ho-n-ji-n»)
-       * against the Persian translit standard. All three fixed here; the
-       * content-contract CI gate keeps every future chapter inside the rules
-       * (Japanese charset, no answer leak in F1/F2, Persian translit).
-       * AUDIO-UNIT 2026-11-23: the «جملهٔ شنیده‌شده» phrasings became the
-       * standalone word — the learner hears にほんじん alone now.
-       */
-      f1Fa: 'ملیتِ گوینده را از صدا تشخیص بده — にほんじん و ちゅうごくじん را قاطی نکن.',
-      f2HintFa: 'نی‌هون‌جین — موراها را کامل بشنو: نی+هون+جین.',
-      f3ExplainFa: 'にほんじん = ژاپنی (اهل ژاپن).',
+      f1Fa: 'به بخش اول واژه گوش کن: «نی‌هون...» را شنیدی.',
+      f2HintFa: 'این واژه ملیت کسی است که اهل «نیهون» (ژاپن) است.',
+      f3ExplainFa: '«にほんじん» یعنی «ژاپنی (اهل ژاپن)».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-v1-card-nihonjin',
@@ -108,22 +98,19 @@ export const FM01_EXERCISES: Exercise[] = [
     /* AUDIO-UNIT: word-level question → the word's standalone asset. */
     audio: { unit: 'word', wordId: 'voc-chuugokujin' },
     difficulty: 2,
-    promptFa: 'به صدا گوش بده — کدام ملیت؟',
+    promptFa: 'به این واژه گوش بده. نام کدام ملیت را می‌شنوی؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'چینی', 'ژاپنی', 'ایرانی', 2);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'ژاپنی = にほんじん — «چیووگوکوجین» را شنیدی، نه «نی‌هونجین».',
-      b: 'ایرانی = イランじん — «چیووگوکوجین» را شنیدی، نه «ایران‌جین».',
+      a: '«ژاپنی» را با «にほんじん» می‌گویند.',
+      b: '«ایرانی» را با «イランじん» می‌گویند.',
     },
     feedback: {
-      /* UX-AUDIT #139 (data): the F1 line named the answer («چینی بود»);
-       * AUDIO-UNIT 2026-11-23: sentence phrasings → the standalone word. */
-      f1Fa: 'به ملیتی که در واژهٔ شنیده‌شده آمده گوش کن — کانای «چ» کشیده را با «جو» قاطی نکن.',
-      /* UX-AUDIT #138 (data): ちゅうごく has ONE long vowel (ちゅう) — not two. */
-      f2HintFa: 'دقت کن: در چیووگوکو فقط واکهٔ «چیوو» کشیده است — ごく کوتاه می‌آید.',
-      f3ExplainFa: 'ちゅうごくじん = چینی (اهل چین).',
+      f1Fa: 'به ابتدای واژه گوش کن: بخش «ちゅう» را با واکهٔ کشیده می‌شنوی.',
+      f2HintFa: 'این واژه شش مورا دارد: ちゅ・う・ご・く・じ・ん.',
+      f3ExplainFa: '«ちゅうごくじん» یعنی «چینی؛ اهل چین».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-v1-card-chuugokujin',
@@ -135,20 +122,20 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'voc-daigaku',
     lineRef: L(8),
     difficulty: 1,
-    promptFa: 'この言葉（ことば）は何（なに）？ — だいがく',
+    promptFa: 'معنی واژهٔ «だいがく» کدام است؟',
     promptJa: 'だいがく',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'دانشگاه', 'مدرسه', 'معلم', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'مدرسه = がっこう — در این فصل نیست؛ جفت اشتباه‌پذیر آینده.',
-      c: 'معلم = せんせい — ربط کار/مکان را قاطی نکن.',
+      b: '«مدرسه» در ژاپنی واژهٔ دیگری است و در این فصل آموزش داده نشده.',
+      c: '«معلم یا استاد» در این فصل با «せんせい» می‌آید.',
     },
     feedback: {
-      f1Fa: 'این واژه محلِ کارِ علیِ استاد است؛ «د» با صدا، «گ» هم.',
-      f2HintFa: 'محل کارِ علیِ استاد — だいがくの せんせい.',
-      f3ExplainFa: 'だいがく = دانشگاه (الگو: だい=بزرگ + がく=مکتب/علم).',
+      f1Fa: 'این واژه نام جایی است که در آن آموزش عالی ارائه می‌شود.',
+      f2HintFa: 'به معنای خود واژه توجه کن؛ «だいがく» نام یک نهاد آموزشی است.',
+      f3ExplainFa: '«だいがく» یعنی «دانشگاه».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-v1-card-daigaku',
@@ -161,23 +148,19 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'voc-iranjin',
     lineRef: L(8),
     difficulty: 1,
-    promptFa: 'کدام واژه در خط ۸ آمده است؟',
-    promptJa: 'イランじん',
+    promptFa: 'در خط ۸، یامادا ملیت علی را با کدام واژه می‌گوید؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'イランじん', 'かんこくじん', 'ちゅうごくじん', 2);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'かんこくじん = کره‌ای — واژهٔ نیمهٔ دوم مکالمه است.',
-      b: 'ちゅうごくじん = چینی — مالِ سورا در نیمهٔ اول مکالمه.',
+      a: '«かんこくじん» یعنی «اهل کرهٔ جنوبی» و در بخش دوم مکالمه دربارهٔ کیم می‌آید.',
+      b: '«ちゅうごくじん» یعنی چینی و دربارهٔ سورا استفاده شده است.',
     },
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۵: this is a TEXT match-in-line question — the
-       * old F1 talked about «صدای پخش‌شده» (leftover from the audio variant);
-       * the hint now points at the line's content. */
-      f1Fa: 'دربارهٔ علی می‌پرسد، نه میکی یا یامادا — واژهٔ ملیتِ علی را انتخاب کن.',
-      f2HintFa: 'یامادا سه جمله دربارهٔ علی می‌گوید؛ ملیت او کدام است؟',
-      f3ExplainFa: 'アリさん です。イランじん です。だいがくの せんせい です。',
+      f1Fa: 'دربارهٔ علی است؛ دنبال ملیتی باش که به ایران مربوط می‌شود.',
+      f2HintFa: 'نام کشور «ایران» را در یکی از گزینه‌ها می‌بینی.',
+      f3ExplainFa: 'می‌شنویم: «アリさんです。イランじんです». پس واژهٔ درست «イランじん» است.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-v1-card-iranjin',
@@ -192,7 +175,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-identity',
     lineRef: L(6),
     difficulty: 1,
-    promptFa: 'کلمات را بچین: «من چینی‌ام»',
+    promptFa: 'جملهٔ «من چینی هستم» را مرتب کن.',
     chunks: [
       { id: 'c1', ja: 'わたしは' },
       { id: 'c2', ja: 'ちゅうごくじん' },
@@ -201,9 +184,9 @@ export const FM01_EXERCISES: Exercise[] = [
     correctOrder: ['c1', 'c2', 'c3'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'ترتیب درست: اول موضوع، بعد هویت — پایان‌بندی مؤدانه در انتها.',
-      f2HintFa: '«من» اول می‌آید و は بعدش؛ پایان‌بندی مؤدانه همیشه آخر است.',
-      f3ExplainFa: 'わたしは ちゅうごくじんです = من چینی‌ام (AはBです).',
+      f1Fa: 'اول بگو دربارهٔ چه کسی حرف می‌زنی، بعد هویت را بگو؛ پایان‌بندی مؤدبانه همیشه آخر جمله می‌آید.',
+      f2HintFa: 'ضمیرِ «من» اول می‌آید و پایان‌بندی مؤدبانه همیشه آخر این جمله می‌نشیند.',
+      f3ExplainFa: 'جملهٔ درست: «わたしは ちゅうごくじんです» یعنی «من چینی هستم».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g1-rule',
@@ -215,25 +198,21 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-identity',
     lineRef: L(8),
     difficulty: 1,
-    promptFa: 'جای خالی را پر کن: «علی استاد دانشگاه است»',
-    promptJa: 'アリさんは だいがくの せんせい ___。',
-    clozeTokens: ['アリさんは', 'だいがくの', 'せんせい', null, '。'],
+    promptFa: 'جای خالی را کامل کن: «علی-سان ایرانی است.»',
+    promptJa: 'アリさんは イランじん ___。',
+    clozeTokens: ['アリさんは', 'イランじん', null, '。'],
     ...(() => {
       const { options, correctOptionId } = o3('x', 'です', 'ですか', 'ですね', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'ですか پرسش می‌سازد — این جمله خبری است.',
-      c: 'ですね = تأیید شنیده‌ها — این‌جا معرفی است نه تأیید.',
+      a: '«ですか» جمله را به سؤال تبدیل می‌کند، اما اینجا جمله خبری است.',
+      c: '«ですね» برای تأیید یا بازگوییِ چیزی است که گوینده آن را فهمیده؛ اینجا فقط هویت علی را بیان می‌کنیم.',
     },
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۴: F1/F2 never carry the key — the wrong-path
-       * hint redirects to the rule without naming です (the engine's «…»
-       * masking stayed the safety net; the authored copy no longer leans on
-       * it — «با … تمام می‌شود» read broken). */
-      f1Fa: 'این جمله معرفیِ خبری است — نه پرسش، نه تأیید؛ پایانهٔ خبری ساده کافی است.',
-      f2HintFa: 'پرسش نیست و چیزی را تأیید هم نمی‌کند — همان پایان‌بندی سادهٔ الگو.',
-      f3ExplainFa: 'AはBです — جملهٔ خبری: アリさんは だいがくの せんせいです。',
+      f1Fa: 'این جمله خبری است؛ نه سؤال است و نه تأیید.',
+      f2HintFa: 'برای گفتن «A، B است»، پایان‌بندی مؤدبانهٔ جملهٔ خبری در جای خالی می‌نشیند.',
+      f3ExplainFa: 'جملهٔ درست: «アリさんは イランじんです»؛ یعنی «علی-سان ایرانی است».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g1-rule',
@@ -245,7 +224,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-identity',
     lineRef: L(3),
     difficulty: 2,
-    promptFa: 'بساز: «من ایرانی‌ام»',
+    promptFa: 'جملهٔ «من ایرانی هستم» را بساز.',
     chips: [
       { id: 'p1', ja: 'わたしは' },
       { id: 'p2', ja: 'イランじん' },
@@ -253,12 +232,13 @@ export const FM01_EXERCISES: Exercise[] = [
     ],
     acceptedChipOrder: ['p1', 'p2', 'p3'],
     feedback: {
-      f1Fa: 'یک چیپ اضافه داری — این جمله خبری است.',
-      f2HintFa: 'سه چیپ کافی است: موضوع + هویت + پایان‌بندی.',
-      f3ExplainFa: 'わたしは イランじんです — الگوی AはBです.',
+      f1Fa: 'ترتیب جمله از الگو: موضوع، بعد هویت، بعد پایان جمله.',
+      f2HintFa: 'اول ضمیر «من»، بعد «ایرانی»؛ پایان‌بندی مؤدبانه هم در آخر می‌آید.',
+      f3ExplainFa: 'جملهٔ درست: «わたしは イランじんです».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g1-rule',
+    distractorRationaleFa: {},
   },
   {
     id: 'ex-fm01-g1-prod-2',
@@ -269,8 +249,6 @@ export const FM01_EXERCISES: Exercise[] = [
     difficulty: 2,
     promptFa: 'بساز: «[نام تو] دانشجو است» — جای نام، چیپ نام را بگذار',
     chips: [
-      /* UX-AUDIT #143: the name slot uses the engine's ___NAME___ convention —
-       * the client renders a Persian-labelled input (never the literal 'NAME'). */
       { id: 'n1', ja: '___NAME___' },
       { id: 'n2', ja: 'は' },
       { id: 'n3', ja: 'がくせい' },
@@ -279,12 +257,9 @@ export const FM01_EXERCISES: Exercise[] = [
     acceptedChipOrder: ['n1', 'n2', 'n3', 'n4'],
     distractorRationaleFa: {},
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۴: same no-key law — the hint points at the
-       * slot structure (نام → علامت موضوع → هویت → پایانه) without naming
-       * the tiles. */
-      f1Fa: 'ترتیب: نام، بعد علامت موضوع، بعد هویت، و پایانهٔ مؤدبانه آخر.',
-      f2HintFa: 'واژهٔ «دانشجو» همان هویتِ توست — الگو را با همان سه جزءِ دیگر کامل کن.',
-      f3ExplainFa: '[نام]さんは がくせいです — معرفی کامل خودت!',
+      f1Fa: 'قطعه‌ها را به ترتیب جملهٔ ژاپنی بچین.',
+      f2HintFa: 'اول چیپِ نام، بعد نشانهٔ موضوع، سپس «دانشجو» و در پایان، پایان‌بندی مؤدبانه.',
+      f3ExplainFa: 'جملهٔ درست: «アリさんは せんせいです»؛ یعنی «علی-سان استاد است».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g1-rule',
@@ -298,7 +273,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'sov-bridge-persian',
     lineRef: L(3),
     difficulty: 1,
-    promptFa: 'کلمات جملهٔ «یامادا ژاپنی است» را به ترتیب ژاپنی بچین',
+    promptFa: 'جملهٔ «یامادا ژاپنی است» را با ترتیب درست ژاپنی بچین.',
     chunks: [
       { id: 's1', ja: 'やまだは' },
       { id: 's2', ja: 'にほんじん' },
@@ -307,11 +282,9 @@ export const FM01_EXERCISES: Exercise[] = [
     correctOrder: ['s1', 's2', 's3'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'ترتیب فارسی و ژاپنی این‌جا یکی است: موضوع اول، فعل آخر.',
-      /* B1-REBUILD 2026-11-26 §۴: no key in F2 — the «همیشه آخر» rule without
-       * naming the tile. */
-      f2HintFa: 'فعل/هویت‌ساز جملهٔ ژاپنی همیشه آخر می‌نشیند — موضوع را اول بگذار.',
-      f3ExplainFa: 'やまだは にほんじんです — مثل فارسی: «یامادا ژاپنی است».',
+      f1Fa: 'اول موضوع می‌آید، بعد هویت؛ پایان‌بندی مؤدبانه همیشه آخر جمله است.',
+      f2HintFa: 'نام «یامادا» با نشانهٔ موضوع اول می‌آید؛ پایان‌بندی مؤدبانه آخر می‌نشیند.',
+      f3ExplainFa: 'جملهٔ درست: «やまだは にほんじんです».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-st-rule',
@@ -328,7 +301,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-qa',
     lineRef: L(5),
     difficulty: 1,
-    promptFa: 'جای خالی: «پس سورا هستید»',
+    promptFa: 'جای خالی را کامل کن: «پس شما سورا-سان هستید.»',
     promptJa: 'ソラさん___。',
     clozeTokens: ['ソラさん', null, '。'],
     ...(() => {
@@ -336,14 +309,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'です خبر ساده است — این‌جا «پس سورا هستید، نه؟» می‌خواهی.',
-      b: 'پرسش نیست — خبرِ شنیده‌ات را تأیید می‌کنی.',
+      a: '«です» فقط خبر ساده می‌دهد؛ اینجا گوینده دارد چیزی را تأیید می‌کند.',
+      b: '«ですか» سؤال مستقیم می‌سازد، اما این جمله تأییدی است.',
     },
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۴: no key in F1/F2 — redirect, don't reveal. */
-      f1Fa: '«پس …» یعنی تأیید شنیده‌ها — پایانهٔ تأکیدی می‌خواهد، نه پرسش و نه خبر ساده.',
-      f2HintFa: 'جدول قاعده: ردیفِ تأیید — همان که «پس اینطور است، نه؟» می‌سازد.',
-      f3ExplainFa: 'ソラさんですね — «پس سورا هستید» (تأیید؛ آهنگ نیمه‌پایین).',
+      f1Fa: 'وقتی چیزی را شنیده‌ای و می‌خواهی برداشتت را مودبانه تأیید کنی، پایان‌بندیِ تأیید در جای خالی می‌نشیند.',
+      f2HintFa: 'معنی جمله «پس شما سورا-سان هستید» است؛ گوینده برداشت خود را تأیید می‌کند.',
+      f3ExplainFa: '«ソラさんですね» یعنی «پس شما سورا-سان هستید». در اینجا ですね نقش تأییدی دارد.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g2-rule',
@@ -355,21 +327,21 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-qa',
     lineRef: L(5),
     difficulty: 2,
-    promptFa: 'جای خالی: «پس سورا هستید، نه؟ — چینی هستید؟»',
-    promptJa: 'ソラさんですね。ちゅうごくじん___か。',
-    clozeTokens: ['ソラさん', 'ですね', '。', 'ちゅうごくじん', null, 'か', '。'],
+    promptFa: 'جای خالی را کامل کن: «پس شما سورا-سان هستید. آیا چینی هستید؟»',
+    promptJa: 'ソラさんですね。ちゅうごくじん___。',
+    clozeTokens: ['ソラさんですね。', 'ちゅうごくじん', null, '。'],
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'です', 'ですか', 'ですね', 0);
+      const { options, correctOptionId } = o3('x', 'ですか', 'です', 'ですね', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'پیش از か دوبار پرسش‌ساز می‌شود — جمله か را دارد؛ です کافی است.',
-      c: 'ね تأییدِ شنیده‌هاست — این‌جا پرسش با か ساخته می‌شود.',
+      a: '«です» فقط جملهٔ خبری می‌سازد و در اینجا نشانهٔ سؤال را ندارد.',
+      c: '«ですね» برداشت یا گفته‌ای را تأیید می‌کند؛ اینجا سؤال مستقیم می‌پرسیم.',
     },
     feedback: {
-      f1Fa: 'خالی در جملهٔ پرسشی است: گزاره + か.',
-      f2HintFa: 'جملهٔ نمایش‌داده با か تمام می‌شود — جای خالی، گزارهٔ پرسش است.',
-      f3ExplainFa: 'ソラさんですね (تأیید) + ちゅうごくじんですか (پرسش).',
+      f1Fa: 'جملهٔ اول برداشت گوینده را تأیید می‌کند؛ جملهٔ دوم یک سؤال است.',
+      f2HintFa: 'برای ساخت سؤال بله/خیر، ذرهٔ پرسش را در پایان جملهٔ دوم بیاور.',
+      f3ExplainFa: 'جملهٔ درست: «ソラさんですね。ちゅうごくじんですか»؛ یعنی «پس شما سورا-سان هستید. آیا چینی هستید؟».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g2-rule',
@@ -381,7 +353,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-qa',
     lineRef: L(7),
     difficulty: 2,
-    promptFa: 'بساز: «[او] استاد است؟» — پرسش مؤدبانه',
+    promptFa: 'با توجه به موضوعی که از قبل معلوم است، سؤال «استاد است؟» را بساز.',
     chips: [
       { id: 'q1', ja: 'せんせい' },
       { id: 'q2', ja: 'です' },
@@ -389,13 +361,13 @@ export const FM01_EXERCISES: Exercise[] = [
     ],
     acceptedChipOrder: ['q1', 'q2', 'q3'],
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۴: no key in F1/F2. */
-      f1Fa: 'پرسش مؤدبانه است — پایانهٔ پرسشی می‌خواهد، نه تأکید.',
-      f2HintFa: 'ترتیب: هویت، بعد پایان‌بندی مؤدبانه، بعد ذرهٔ پرسش.',
-      f3ExplainFa: 'せんせいですか = استاد است؟ (آهنگ پایانی بالا).',
+      f1Fa: 'برای پرسیدن سؤال بله/خیر، か را در پایان جمله می‌آوریم.',
+      f2HintFa: 'ابتدا «استاد»، سپس پایان‌بندی مؤدبانه و در آخر ذرهٔ پرسش.',
+      f3ExplainFa: '«せんせいですか» یعنی «استاد است؟»؛ موضوع جمله از بافت گفتگو معلوم است.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g2-rule',
+    distractorRationaleFa: {},
   },
   {
     id: 'ex-fm01-g2-prod-2',
@@ -404,7 +376,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-qa',
     lineRef: L(5),
     difficulty: 2,
-    promptFa: 'بساز: «خانم کیم هم چینی است؟» (پرسش دربارهٔ کیم — با も)',
+    promptFa: 'بساز: «آیا کیم هم چینی است؟» (پرسش دربارهٔ کیم — با も)',
     chips: [
       { id: 'm1', ja: 'キムさんも' },
       { id: 'm2', ja: 'ちゅうごくじん' },
@@ -414,10 +386,9 @@ export const FM01_EXERCISES: Exercise[] = [
     acceptedChipOrder: ['m1', 'm2', 'm3', 'm4'],
     distractorRationaleFa: {},
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۴: no key in F1/F2. */
-      f1Fa: 'ترتیب: موضوع + «هم» → هویت → پایان‌بندی مؤدبانه → ذرهٔ پرسش.',
-      f2HintFa: '«هم» روی موضوع می‌نشیند — بعد هویت و پرسش.',
-      f3ExplainFa: 'キムさんも ちゅうごくじんですか — پرسش با も.',
+      f1Fa: 'ترتیب: موضوع + «هم» → هویت → پایان‌بندی مودبانه → ذرهٔ پرسش.',
+      f2HintFa: '«も» روی موضوع می‌نشیند — بعد هویت و پرسش.',
+      f3ExplainFa: '«キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟» — پرسش با «も».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g2-rule',
@@ -431,19 +402,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audioLineRef: L(7),
     lineRef: L(7),
     difficulty: 2,
-    promptFa: 'گوش بده: این جمله پرسش است یا تأیید؟ (خط ۷)',
+    promptFa: 'خط ۷ را گوش بده. این جمله سؤال است، خبر است یا تأیید؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'پرسش (ですか)', 'تأیید (ですね)', 'خبر (です)', 2);
+      const { options, correctOptionId } = o3('x', 'سؤال (ですか)', 'تأیید (ですね)', 'خبر ساده (です)', 2);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'تأیید (ですね) با آهنگ نیمه‌پایان می‌آید — این جمله با か و آهنگ بالا تمام شد.',
-      b: 'خبر (です) با آهنگ پایین تمام می‌شود — شنیده‌شده بالا تمام شد.',
+      a: 'تأیید با ですね می‌آید و معمولاً آهنگ آخرش مثل سؤال بالا نمی‌رود.',
+      b: 'خبر ساده با です می‌آید و پایانش پایین‌تر است.',
     },
     feedback: {
-      f1Fa: 'آهنگ پایانی بالا بود → پرسش با か.',
-      f2HintFa: 'به آخر جمله گوش کن: بالا = پرسش، پایین = خبر/تأیید.',
-      f3ExplainFa: 'あのかたは どなたですか — با か و آهنگ بالاتمام می‌شود.',
+      f1Fa: 'به آخر جمله گوش کن: اگر か بشنوی و آهنگ بالا برود، سؤال است.',
+      f2HintFa: 'این جمله دربارهٔ «چه کسی بودن» یک نفر می‌پرسد.',
+      f3ExplainFa: 'پرسشِ «あのかたは どなたですか» شنیده می‌شود — پس سؤال است.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g2-rule',
@@ -459,21 +430,19 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-yoroshiku',
     lineRef: L(13),
     difficulty: 1,
-    promptFa: 'آیین معرفی تمام شد — دو طرف با هم چه می‌گویند؟',
+    promptFa: 'معرفی تمام شده است. در پایان آشنایی معمولاً چه می‌گویید؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'よろしく おねがいします', 'はじめまして', 'こんにちは', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'はじめまして آغاز آیین است — پایانش این نیست.',
-      c: 'こんにちは سلامِ روزانه است — جای آیین آشنایی نیست.',
+      b: '«はじめまして» برای شروع آشنایی است، نه پایان آن.',
+      c: '«こんにちは» فقط سلام روزمره است.',
     },
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۴: no key in F1 — the hint names the STEP of
-       * the ritual, not the phrase. */
-      f1Fa: 'گامِ پایانی آیین — عبارتی که رابطهٔ تازه را جمع می‌بندد، نه سلامِ روزانه و نه آغازگرِ آشنایی.',
-      f2HintFa: 'معنایش: «از رابطهٔمان خوشحال می‌شوم» — بستن آیین.',
-      f3ExplainFa: 'هر دو طرف در پایان با هم می‌گویند よろしく おねがいします.',
+      f1Fa: 'این جمله برای بستنِ مودبانهٔ آشنایی استفاده می‌شود.',
+      f2HintFa: 'همان جمله‌ای که دو نفر در پایان مکالمه با هم گفتند.',
+      f3ExplainFa: 'در پایان آشنایی می‌گوییم «よろしく おねがいします».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-e1-card-yoroshiku',
@@ -485,21 +454,19 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-anokata-donata',
     lineRef: L(7),
     difficulty: 1,
-    promptFa: 'مؤدبانه می‌پرسی یک شخص سوم که نمی‌شناسی کیست — کدام جمله؟',
+    promptFa: 'می‌خواهی با احترام دربارهٔ شخص دیگری بپرسی «ایشان چه کسی هستند؟». کدام جمله مناسب است؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'あのかたは どなたですか', 'せんせいですか', 'わたしです', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'پرسش دربارهٔ شغل است، نه «کیست؟» — و せんせい را از قبل نمی‌دانی.',
-      c: 'جوابِ معرفی خودت است، نه پرسش.',
+      b: 'این جمله یعنی «استاد است؟» و فقط دربارهٔ شغل می‌پرسد.',
+      c: 'این یعنی «من هستم» و جواب است، نه سؤال.',
     },
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۴: no key in F1 — the hint names the ANCHOR
-       * word of the question, never the full phrase. */
-      f1Fa: 'پرسش با واژهٔ مؤدبانهٔ «آن [آقا/خانم]» آغاز می‌شود و با پرسش‌ساز تمام می‌شود — نه معرفی خودت، نه پرسشِ شغل.',
-      f2HintFa: 'معنایش: «آن [آقا/خانم] کیست؟» — با あのかた.',
-      f3ExplainFa: 'میکی همین را دربارهٔ شخصِ سوم می‌پرسد.',
+      f1Fa: 'برای پرسش محترمانه دربارهٔ شخصی دیگر، از عبارت آموخته‌شده استفاده کن.',
+      f2HintFa: 'جمله با «あのかたは» شروع می‌شود.',
+      f3ExplainFa: '«あのかたは どなたですか» یعنی «ایشان چه کسی هستند؟».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-e1-card-anokata',
@@ -511,20 +478,19 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-hajimemashite',
     lineRef: L(3),
     difficulty: 1,
-    promptFa: 'اولین بار کسی را می‌بینی و معرفی می‌شوید — با چه چیزی شروع می‌کنی؟',
+    promptFa: 'اولین بار است کسی را می‌بینی و می‌خواهی خودت را معرفی کنی. با کدام عبارت شروع می‌کنی؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'はじめまして', 'こんにちは', 'よろしく おねがいします', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'こんにちは سلامِ روزانه است — برای هر ساعتی، نه مخصوص اولین دیدار.',
-      c: 'よろしく おねがいします پایان آیین آشنایی است، نه آغاز آن.',
+      b: '«こんにちは» سلام روزمره است، اما جملهٔ ویژهٔ شروع آشنایی نیست.',
+      c: '«よろしく おねがいします» معمولاً در پایان معرفی گفته می‌شود.',
     },
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۴: no key in F1. */
-      f1Fa: 'آغازگرِ آیین آشنایی — عبارتی که فقط در نخستین دیدار گفته می‌شود، نه سلامِ روزانه و نه گامِ پایانی.',
-      f2HintFa: 'ترتیب آیین: اول «از آشنایی خوشبختم»، بعد معرفی، بعد یوروشیکو.',
-      f3ExplainFa: 'はじめまして = از آشنایی‌تان خوشبختم — فقط اولین ملاقات.',
+      f1Fa: 'برای شروع آشناییِ اولین دیدار، یک عبارت ویژه داریم.',
+      f2HintFa: 'ترتیب رایج این است: اول عبارتِ آغازینِ آشنایی، بعد معرفی، بعد فرمول پایانی.',
+      f3ExplainFa: '«はじめまして» یعنی «از آشنایی‌تان خوشبختم» و برای شروع اولین دیدار استفاده می‌شود.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-e1-card-hajimemashite',
@@ -536,20 +502,19 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-yoroshiku',
     lineRef: L(3),
     difficulty: 2,
-    promptFa: 'معرفی‌ات تمام شد — با چه عبارتی می‌بندی؟',
+    promptFa: 'بعد از گفتن اسم و چند جمله دربارهٔ خودت، با کدام عبارت معرفی‌ات را جمع می‌بندی؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'よろしく おねがいします', 'はじめまして', 'そうですか', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'はじめまして آغاز است، نه پایان.',
-      c: 'そうですか واکنش به اطلاعات تازه است — جای آیین معرفی نیست.',
+      a: '«はじめまして» را اول آشنایی می‌گوییم.',
+      c: '«そうですか» واکنش به خبر تازه است، نه جملهٔ پایان معرفی.',
     },
     feedback: {
-      /* B1-REBUILD 2026-11-26 §۴: no key in F1. */
-      f1Fa: 'گامِ پایانی آیین — جمع‌بندِ رابطهٔ تازه؛ آغازگر و واکنش‌ها جای این‌جا نیستند.',
-      f2HintFa: 'هر دو طرف در پایان با هم می‌گویندش.',
-      f3ExplainFa: 'よろしく おねがいします = از رابطه‌مان خوشحالم / بردم را بدار.',
+      f1Fa: 'این عبارت پایان طبیعیِ یک معرفی کوتاه است.',
+      f2HintFa: 'بعد از معرفی، معمولاً همین جمله را می‌گویند.',
+      f3ExplainFa: 'جملهٔ درست «よろしく おねがいします» است.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-e1-card-yoroshiku',
@@ -561,7 +526,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-hajimemashite',
     lineRef: L(3),
     difficulty: 2,
-    promptFa: 'سه گام آیین معرفی را به ترتیب بچین',
+    promptFa: 'سه بخش یک معرفی ساده را به ترتیب درست بچین.',
     chunks: [
       { id: 'd1', ja: 'はじめまして' },
       { id: 'd2', ja: '[نام]です' },
@@ -570,9 +535,9 @@ export const FM01_EXERCISES: Exercise[] = [
     correctOrder: ['d1', 'd2', 'd3'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'ترتیب آیین: خوشبختم → معرفی → یوروشیکو.',
-      f2HintFa: 'اول خوشبختم می‌آید — معرفی وسط است و بستنِ آیین آخر.',
-      f3ExplainFa: 'はじめまして、やまだです。よろしく おねがいします。',
+      f1Fa: 'اول شروع آشنایی، بعد معرفی خودت، بعد پایان مودبانه.',
+      f2HintFa: 'عبارتِ آغازینِ آشنایی همیشه اول می‌آید و فرمولِ پایانیِ معرفی آخر.',
+      f3ExplainFa: 'ترتیب درست: はじめまして → [نام]です → よろしく おねがいします.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-e1-card-hajimemashite',
@@ -595,21 +560,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audio: { unit: 'word', wordId: 'voc-sensee' },
     lineRef: L(8),
     difficulty: 1,
-    promptFa: 'گوش بده: واژهٔ «استاد» را با کدام شکل شنیدی؟',
+    promptFa: 'به واژه گوش بده و شکل درستِ آن را انتخاب کن.',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'せんせい', 'せんせ', 'せんせえ', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'せんせ دو موراست — «سِنسِ» واژهٔ ژاپنی نیست؛ آخرین واکه جا افتاده.',
-      c: 'せんせえ کشش را با «اِ» می‌نویسد — در این واژه کشش با «ی» نوشته می‌شود (え+い).',
+      b: 'صدای آخر کوتاه شده — «せんせ» ناقص است؛ آخرین واکه جا افتاده.',
+      c: '«せんせえ» کشش پایانی را با «え+え» نوشته — در این واژه کشش با «え+い» نوشته می‌شود: せんせい.',
     },
     feedback: {
-      /* B2 §D2 (B1 §۵ law extended to this batch): F1/F2 are keyless and
-       * self-contained — the answer arrives only at F3's reveal. */
-      f1Fa: 'آخرین واکه کشیده بود — شنیده‌شده چهار مورا داشت.',
-      f2HintFa: 'قاعدهٔ همین درس: واکهٔ پایانی این واژه بلند است و با «ای» نوشته می‌شود.',
-      f3ExplainFa: 'せんせい (sensee) = استاد — با واکهٔ پایانی کشیده.',
+      f1Fa: 'به آخر واژه دقت کن؛ یک صدای کشیده می‌شنوی.',
+      f2HintFa: 'این واژه ۴ مورا دارد: せ・ん・せ・い.',
+      f3ExplainFa: 'شکل درست «せんせい» است.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-l1-vl-rule',
@@ -623,25 +586,25 @@ export const FM01_EXERCISES: Exercise[] = [
     audioLineRef: L(3),
     lineRef: L(3),
     difficulty: 2,
-    promptFa: 'گوش بده (خط ۳): یامادا چه می‌کند؟',
+    promptFa: 'خط ۳ را گوش بده (یا در مکالمه مرور کن). یامادا در این بخش چه کار می‌کند؟',
     ...(() => {
       const { options, correctOptionId } = o3(
         'x',
         'خودش را معرفی می‌کند',
-        'سفارش قهوه می‌دهد',
-        'از میکی دربارهٔ علی می‌پرسد',
+        'سفارش غذا می‌دهد',
+        'دربارهٔ علی سؤال می‌پرسد',
         0,
       );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'سفارش قهوه در این مکالمه نیست — آغاز مکالمه آیینِ آشنایی است.',
-      c: 'پرسش دربارهٔ علی بعداً مطرح می‌شود — این خط، معرفیِ خودِ گوینده است.',
+      b: 'در این بخش خبری از سفارش دادن نیست.',
+      c: 'پرسش دربارهٔ علی بعداً در مکالمه می‌آید.',
     },
     feedback: {
-      f1Fa: 'کل آنچه شنیدی یک معرفی کامل است: نام + ملیت + یوروشیکو.',
-      f2HintFa: 'کلمهٔ はじめまして را که شنیدی، یعنی آغاز آشنایی.',
-      f3ExplainFa: 'معرفی کامل یامادا: はじめまして、やまだです…',
+      f1Fa: 'در این خط، یامادا نام و ملیتش را می‌گوید.',
+      f2HintFa: 'عبارت «はじめまして» نشانهٔ شروع معرفی است.',
+      f3ExplainFa: 'یامادا خودش را معرفی می‌کند.',
     },
     assessmentRole: 'practice',
   },
@@ -654,19 +617,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audioLineRef: L(6),
     lineRef: L(6),
     difficulty: 1,
-    promptFa: 'این جمله («بله، من چینی‌ام») را چه کسی می‌گوید؟',
+    promptFa: 'خط ۶ را گوش بده (یا در مکالمه ببین). این جمله را چه کسی می‌گوید؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'سورا', 'یامادا', 'میکی', 2);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'یامادا خودش را ژاپنی معرفی کرده — «من چینی‌ام» از او نیست.',
-      b: 'میکی خودش سؤال می‌پرسد — این جمله پاسخِ «بله» است.',
+      a: 'یامادا در مکالمه خودش را ژاپنی معرفی کرده است.',
+      b: 'میکی سؤال می‌پرسد، اما این جمله یک جواب دربارهٔ خودِ گوینده است.',
     },
     feedback: {
-      f1Fa: 'جمله دربارهٔ خودِ گوینده است — کسی که چینی است.',
-      f2HintFa: 'یامادا ژاپنی است؛ پس «من چینی‌ام» از او نیست.',
-      f3ExplainFa: 'سورا: はい、わたしは ちゅうごくじんです.',
+      f1Fa: 'این جمله یک جواب «بله» است و گوینده دربارهٔ ملیت خودش حرف می‌زند.',
+      f2HintFa: 'جویندهٔ این رد دربارهٔ ملیت خودش حرف می‌زند و چینی بودنش را تأیید می‌کند.',
+      f3ExplainFa: 'گویندهٔ این رد سوراست: «はい、わたしは ちゅうごくじんです».',
     },
     assessmentRole: 'practice',
   },
@@ -685,19 +648,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audio: { unit: 'word', wordId: 'voc-daigaku' },
     lineRef: L(8),
     difficulty: 3,
-    promptFa: 'گوش بده: واژهٔ «دانشگاه» را با کدام شکل شنیدی؟',
+    promptFa: 'به واژه گوش بده و شکل درستِ آن را انتخاب کن.',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'だいがく (دانشگاه)', 'だがく', 'だいが', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'だがく کششِ «آای» آغازین را جا انداخته — شنیده‌شده با واکهٔ بلند شروع شد.',
-      c: 'だいが مورای پایانی «کو» را جا انداخته — شنیده‌شده کامل بود.',
+      b: 'در این گزینه کشیدگی اول واژه حذف شده است.',
+      c: 'در این گزینه بخش پایانی واژه جا افتاده است.',
     },
     feedback: {
-      f1Fa: 'واکهٔ آغازین کشیده بود — «آای» بلند شنیدی.',
-      f2HintFa: 'دو مورا در آغاز: だ+い — واکهٔ اول بلند است.',
-      f3ExplainFa: 'だいがく = daigaku = دانشگاه — با «آای» کشیده در آغاز.',
+      f1Fa: 'به بخش اول واژه گوش کن: «دا-ای...» را می‌شنوی.',
+      f2HintFa: 'این واژه ۴ مورا دارد: だ・い・が・く.',
+      f3ExplainFa: 'شکل درست «だいがく» است.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-l1-vl-rule',
@@ -714,19 +677,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audio: { unit: 'word-form', text: 'ちゅうごく', wordId: 'voc-chuugokujin' },
     lineRef: L(5),
     difficulty: 3,
-    promptFa: 'گوش بده: کدام ملیت؟',
+    promptFa: 'به این بخش از واژه گوش بده. کدام شکل درست را می‌شنوی؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'ちゅうごく (چین)', 'ちゅごく', 'ちゅうご', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'ちゅごく واکهٔ کشیدهٔ «او» را جا انداخته — شنیده‌شده «چیوو» داشت.',
-      c: 'ちゅうご مورای پایانی «کو» را جا انداخته — شنیده‌شده کامل بود.',
+      b: 'در این گزینه، واکهٔ کشیدهٔ «う» پس از ちゅ حذف شده است.',
+      c: 'در این گزینه، بخش «く» حذف شده است.',
     },
     feedback: {
-      f1Fa: 'واکهٔ «او» در میانه کشیده بود — «اوی» بلند شنیدی.',
-      f2HintFa: 'دو مورا در میانه: ちゅ+う — «اوی» بلند.',
-      f3ExplainFa: 'ちゅうごく = chuugoku — طول واکه معنا را عوض می‌کند.',
+      f1Fa: 'به بخش آغازین واژه گوش کن: ちゅう از ちゅ و یک う کشیده ساخته می‌شود.',
+      f2HintFa: 'این بخش ۴ مورا دارد: ちゅ・う・ご・く.',
+      f3ExplainFa: 'شکل درست «ちゅうごく» است؛ بخش «う» پس از ちゅ باعث کشیده‌شدن واکه می‌شود.',
     },
     assessmentRole: 'practice',
   },
@@ -741,21 +704,19 @@ export const FM01_EXERCISES: Exercise[] = [
     /* AUDIO-UNIT: warm-up word recall — the standalone word, not line 6. */
     audio: { unit: 'word', wordId: 'voc-watashi' },
     difficulty: 1,
-    promptFa: 'گرم‌کردن: این واژه چه بود؟',
+    promptFa: 'گرم‌کردن: این واژه را بشنو. معنی‌اش چیست؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'من', 'شما / تو', 'دوست', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: '«شما / تو» مخاطب را خطاب می‌کند — واژهٔ شنیده‌شده خودِ گوینده را می‌گوید.',
-      c: '«دوست» جزو واژه‌های این فصل نیست — واژهٔ شنیده‌شده ضمیر اول شخص است.',
+      a: 'این واژه دربارهٔ خودِ گوینده است، نه مخاطب.',
+      c: '«دوست» در این فصل نیامده و معنی این واژه هم نیست.',
     },
     feedback: {
-      /* B2 §D3 (B1 §۵ law): keyless F1/F2 + the この→این fix (un taugh
-       * Japanese glyph never appears inside Persian feedback copy). */
-      f1Fa: 'این واژه دربارهٔ خودِ گوینده است — ضمیر اول شخص.',
-      f2HintFa: 'جملهٔ کامل: わたしは ちゅうごくじんです.',
-      f3ExplainFa: 'わたし یعنی «من» — جملهٔ کامل: わたしは ちゅうごくじんです.',
+      f1Fa: 'این واژه ضمیر اول‌شخص است.',
+      f2HintFa: 'وقتی کسی می‌خواهد دربارهٔ خودش جمله بسازد، از این واژه استفاده می‌کند.',
+      f3ExplainFa: '«わたし» یعنی «من».',
     },
     assessmentRole: 'practice',
   },
@@ -767,20 +728,19 @@ export const FM01_EXERCISES: Exercise[] = [
     /* AUDIO-UNIT: word-level question → the word's standalone asset. */
     audio: { unit: 'word', wordId: 'voc-iranjin' },
     difficulty: 1,
-    promptFa: 'گرم‌کردن: این ملیت چه بود؟',
+    promptFa: 'گرم‌کردن: این واژه را بشنو. کدام ملیت است؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'ایرانی', 'چینی', 'ژاپنی', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'چینی = ちゅうごくじん — «ایران» را شنیدی، نه «چیووگوکو».',
-      c: 'ژاپنی = にほんじん — واژهٔ شنیده‌شده با «ایران» آغاز می‌شد (イランじん)، نه «نی‌هون».',
+      b: '«چینی» را با «ちゅうごくじん» می‌شنوی.',
+      c: '«ژاپنی» را با «にほんじん» می‌شنوی.',
     },
     feedback: {
-      /* B2 §D3 — keyless F1 (the old «イランじん = ایرانی» named the answer). */
-      f1Fa: 'واژهٔ شنیده‌شده با نام کشورِ خودِ تو آغاز شد — الگوی 〜じん.',
-      f2HintFa: 'صدا دربارهٔ علی است.',
-      f3ExplainFa: 'イランじん = ایرانی (الگوی 〜じん).',
+      f1Fa: 'اول واژه نام یک کشور آشنا را می‌شنوی.',
+      f2HintFa: 'این واژه همان الگوی «نام کشور + じん» است.',
+      f3ExplainFa: '«イランじん» یعنی «ایرانی».',
     },
     assessmentRole: 'practice',
   },
@@ -792,7 +752,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-identity',
     lineRef: L(3),
     difficulty: 2,
-    promptFa: 'بچین: «یامادا ژاپنی است»',
+    promptFa: 'جملهٔ «یامادا ژاپنی است» را بساز.',
     chunks: [
       { id: 'w1', ja: 'やまだは' },
       { id: 'w2', ja: 'にほんじん' },
@@ -801,11 +761,9 @@ export const FM01_EXERCISES: Exercise[] = [
     correctOrder: ['w1', 'w2', 'w3'],
     distractorRationaleFa: {},
     feedback: {
-      /* B2 §D3 — keyless: the slot ROLES are named, never the chunks
-       * themselves (the old «موضوع → هویت → です» half-named the order). */
-      f1Fa: 'ترتیب فارسیِ آن: موضوع، بعد هویت، بعد پایان‌بندی.',
-      f2HintFa: 'با موضوع شروع کن؛ واژهٔ ملیت میانه است؛ پایان‌بندی مؤدب آخر می‌آید.',
-      f3ExplainFa: 'やまだは にほんじんです.',
+      f1Fa: 'ترتیب جملهٔ خبری ساده را یادآوری کن.',
+      f2HintFa: 'اول موضوع، بعد هویت، بعد پایان‌بندی مؤدبانه.',
+      f3ExplainFa: 'جملهٔ درست: «やまだは にほんじんです».',
     },
     assessmentRole: 'practice',
   },
@@ -816,19 +774,21 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-qa',
     lineRef: L(7),
     difficulty: 2,
-    promptFa: 'پرسش مؤدبانه بساز: «آن شخص کیست؟»',
+    promptFa: 'جای خالی را کامل کن: «ایشان چه کسی هستند؟»',
     promptJa: 'あのかたは どなた___。',
     clozeTokens: ['あのかたは', 'どなた', null, '。'],
     ...(() => {
       const { options, correctOptionId } = o3('x', 'ですか', 'です', 'ですね', 2);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { a: 'با です خبری می‌شود نه پرسش.', b: 'ですね تأکید/تأیید است.' },
+    distractorRationaleFa: {
+      a: '«です» جمله را خبری می‌کند، اما این جمله سؤال است.',
+      b: '«ですね» برای تأیید است، نه برای پرسیدن مستقیم.',
+    },
     feedback: {
-      /* B2 §D3 — keyless F1/F2 (the old lines named ですか / か). */
-      f1Fa: 'برای پرسش، عبارت باید پایان‌بندی پرسشی بگیرد.',
-      f2HintFa: 'آهنگ پایانی جمله بالا می‌رود — پرسشی است.',
-      f3ExplainFa: 'あのかたは どなたですか.',
+      f1Fa: 'این جمله یک سؤال مستقیم است.',
+      f2HintFa: 'برای ساخت سؤال مستقیم، ذرهٔ پرسش را در پایان جمله بیاور.',
+      f3ExplainFa: 'جملهٔ درست: «あのかたは どなたですか».',
     },
     assessmentRole: 'practice',
   },
@@ -839,7 +799,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-identity',
     lineRef: L(6),
     difficulty: 2,
-    promptFa: 'بساز: «من چینی‌ام»',
+    promptFa: 'جملهٔ «من چینی هستم» را بساز.',
     chips: [
       { id: 'r1', ja: 'わたしは' },
       { id: 'r2', ja: 'ちゅうごくじん' },
@@ -848,10 +808,9 @@ export const FM01_EXERCISES: Exercise[] = [
     acceptedChipOrder: ['r1', 'r2', 'r3'],
     distractorRationaleFa: {},
     feedback: {
-      /* B2 §D3 — keyless: slots by role, not by chunk text. */
-      f1Fa: 'سه تکه: موضوع، هویت، پایان‌بندی.',
-      f2HintFa: 'با ضمیر «من» شروع کن — جمله دربارهٔ خودِ گوینده است.',
-      f3ExplainFa: 'わたしは ちゅうごくじんです.',
+      f1Fa: 'این جمله همان الگوی سادهٔ معرفی است.',
+      f2HintFa: 'اول «من»، بعد ملیت، بعد پایان‌بندی مؤدبانه.',
+      f3ExplainFa: 'جملهٔ درست: «わたしは ちゅうごくじんです».',
     },
     assessmentRole: 'practice',
   },
@@ -864,19 +823,25 @@ export const FM01_EXERCISES: Exercise[] = [
     audioLineRef: L(8),
     lineRef: L(8),
     difficulty: 2,
-    promptFa: 'گوش بده (خط ۸): یامادا چه چیزهایی دربارهٔ علی می‌گوید؟',
+    promptFa: 'خط ۸ را گوش بده (یا در مکالمه مرور کن). یامادا دربارهٔ علی چه چیزهایی می‌گوید؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'نام + ملیت + شغل', 'فقط نام', 'نام + سن', 1);
+      const { options, correctOptionId } = o3(
+        'x',
+        'نام، ملیت و شغلش را می‌گوید',
+        'فقط نامش را می‌گوید',
+        'نام و سنش را می‌گوید',
+        1,
+      );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'فقط نام نیست — سه جملهٔ پشت‌سرهم دربارهٔ او شنیدید.',
-      c: 'سنی در مکالمه نیست — جملهٔ سوم شغل او را می‌گوید.',
+      a: 'در این خط فقط نام گفته نمی‌شود؛ دو جملهٔ دیگر هم بعدش می‌آید.',
+      c: 'دربارهٔ سن حرفی زده نمی‌شود.',
     },
     feedback: {
-      f1Fa: 'سه جملهٔ پشت‌سرهم: نام، ملیت، شغل.',
-      f2HintFa: 'アリさん です。イランじん です。だいがくの せんせい です。',
-      f3ExplainFa: 'معرفی سه‌بخشی علی: アリさん، イランじん、だいがくの せんせい.',
+      f1Fa: 'یامادا سه جملهٔ کوتاه پشت سر هم می‌گوید.',
+      f2HintFa: 'یکی از جمله‌ها دربارهٔ ملیت است و یکی دربارهٔ شغل.',
+      f3ExplainFa: 'یامادا می‌گوید علی است، ایرانی است و استاد دانشگاه است.',
     },
     assessmentRole: 'practice',
   },
@@ -890,22 +855,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audio: { unit: 'word', wordId: 'voc-sensee' },
     lineRef: L(8),
     difficulty: 3,
-    promptFa: 'کدام را شنیدی؟',
+    promptFa: 'به واژه گوش بده و شکل درستِ آن را انتخاب کن.',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'せんせい', 'せんせ', 'せいせん', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'せんせ کوتاه است — شنیده‌شده چهار مورا داشت.',
-      c: 'せいせん ترتیب موراها را جابه‌جا کرده — شنیده‌شده せ+ん+せ+い بود.',
+      b: '«せんせ» کوتاه است — صدای آخر جا افتاده.',
+      c: 'ترتیب موراها جابه‌جا شده — شنیده‌شده せ+ん+せ+い بود.',
     },
     feedback: {
-      /* B2 §D3 — keyless F1/F2; this stays the batch's single せんせい
-       * discrimination in the consolidation station (engage-1 + this one
-       * = twice total; だいがく/ちゅうごく carry the rest). */
-      f1Fa: 'واکهٔ آخر کشیده بود — شنیده‌شده چهار مورا داشت.',
-      f2HintFa: 'شنیده‌شده را مورا‌به‌مورا بشمار؛ گزینه‌های نادرست کوتاه‌ترند.',
-      f3ExplainFa: 'せんせい (sensee) = استاد.',
+      f1Fa: 'به تعداد موراها و کشیدگی آخر توجه کن.',
+      f2HintFa: 'واژهٔ درست ۴ مورا دارد و با «せ» شروع می‌شود.',
+      f3ExplainFa: 'شکل درست «せんせい» است.',
     },
     assessmentRole: 'practice',
   },
@@ -939,7 +901,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'voc-chuugokujin',
     assessesConcepts: ['voc-chuugokujin'],
     difficulty: 2,
-    promptFa: 'این واژه را کانا‌به‌کانا بخوان:',
+    promptFa: 'این واژه را بخوان. کدام خوانش درست است؟',
     promptJa: 'ちゅうごくじん',
     promptJaReading: 'chuugokujin',
     ...(() => {
@@ -950,13 +912,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'uu را نیفکن — دو موراست.',
-      c: 'صدای «کو» (ku) ناقص شده — u آن جا افتاده است.',
+      a: '«う» کشیده حذف شده و واژه کوتاه شده است.',
+      c: 'در بخش «ごく» یک صدای «u» جا افتاده است.',
     },
     feedback: {
-      f1Fa: 'uu و oo کشیده‌اند.',
-      f2HintFa: 'ちょ+う+ご+く+じ+ん.',
-      f3ExplainFa: 'ちゅうごくじん = chuugokujin = چینی.',
+      f1Fa: 'به بخش کشیدهٔ اول واژه توجه کن.',
+      f2HintFa: 'آن را تکه‌تکه بخوان: ちゅう + ごく + じん.',
+      f3ExplainFa: 'خوانش درست «chuugokujin» است.',
     },
     assessmentRole: 'practice',
   },
@@ -970,7 +932,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'voc-chuugokujin',
     assessesConcepts: ['voc-chuugokujin'],
     difficulty: 1,
-    promptFa: 'بازیافت با خواندن: این واژهٔ واحد قبل؟',
+    promptFa: 'برای مرور، واژه را بخوان و خوانش درستش را انتخاب کن.',
     promptJa: 'ちゅうごくじん',
     promptJaReading: 'chuugokujin',
     ...(() => {
@@ -980,13 +942,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'uu را نیفکن — دو موراست.',
-      c: 'صدای «کو» (ku) ناقص شده — u آن جا افتاده است.',
+      b: 'صدای کشیدهٔ «う» حذف شده است.',
+      c: 'در بخش «ごく» یک «u» جا افتاده است.',
     },
     feedback: {
-      f1Fa: 'uu و oo کشیده‌اند.',
-      f2HintFa: 'ちょ+う+ご+く+じ+ん.',
-      f3ExplainFa: 'ちゅうごくじん = chuugokujin = چینی.',
+      f1Fa: 'به کشیدگی اول واژه دقت کن.',
+      f2HintFa: 'تکه‌ها: ちゅう + ごく + じん.',
+      f3ExplainFa: 'خوانش درست «chuugokujin» است.',
     },
     assessmentRole: 'practice',
   },
@@ -997,18 +959,21 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'voc-nihonjin',
     assessesConcepts: ['voc-nihonjin'],
     difficulty: 1,
-    promptFa: 'بازیافت با خواندن:',
+    promptFa: 'برای مرور، واژه را بخوان و خوانش درستش را انتخاب کن.',
     promptJa: 'にほんじん',
     promptJaReading: 'nihonjin',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'nihonjin', 'nihonjen', 'ninhonjin', 2);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { a: 'واکهٔ آخر «اِ» نیست.', b: 'ん این‌جا خیشومیِ سبک است — にほん (نی‌هون).' },
+    distractorRationaleFa: {
+      b: 'یک «n» اضافه در وسط واژه آمده است.',
+      a: 'حرف «i» میان «n» و «j» جا افتاده است — «にほんじん» با i نوشته می‌شود.',
+    },
     feedback: {
-      f1Fa: 'موراها را کامل بگو: にほんじん (نی‌هون‌جین).',
-      f2HintFa: 'に+ほ+ん+じ+ん.',
-      f3ExplainFa: 'にほんじん = nihonjin = ژاپنی.',
+      f1Fa: 'این واژه را مورا‌به‌مورا بخوان.',
+      f2HintFa: 'تکه‌ها: に + ほ + ん + じ + ん.',
+      f3ExplainFa: 'خوانش درست «nihonjin» است.',
     },
     assessmentRole: 'practice',
   },
@@ -1021,21 +986,19 @@ export const FM01_EXERCISES: Exercise[] = [
     /* AUDIO-UNIT: word-level question → the word's standalone asset. */
     audio: { unit: 'word', wordId: 'voc-kankokujin' },
     difficulty: 2,
-    promptFa: 'به صدا گوش بده — کدام ملیت؟',
+    promptFa: 'این واژه را بشنو. کدام ملیت است؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'کره‌ای', 'چینی', 'ژاپنی', 1);
+      const { options, correctOptionId } = o3('x', 'اهل کرهٔ جنوبی', 'اهل چین', 'اهل ژاپن', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'چینی = ちゅうごくじん — «کان‌کوکوجین» را شنیدی (かんこくじん)، نه «چیووگوکو».',
-      c: 'ژاپنی = にほんじん — واژهٔ «کان‌کوکوجین» را شنیدی، نه «نی‌هونجین».',
+      a: '«اهل چین» می‌شود ちゅうごくじん.',
+      c: '«اهل ژاپن» می‌شود にほんじん.',
     },
     feedback: {
-      /* B2 §D6 — keyless F1 (the old «かんこくじん = کره‌ای» named the
-       * answer; the B1 §۵ law now covers this batch). */
-      f1Fa: 'واژهٔ شنیده‌شده ん خیشومی داشت — مال کشوری جز چین و ژاپن نیست.',
-      f2HintFa: 'موراها را کامل بگو — «کان» آغازین را از دست نده.',
-      f3ExplainFa: 'かんこくじん = کره‌ای (اهل کره).',
+      f1Fa: 'به بخش آغازین واژه گوش بده.',
+      f2HintFa: 'واژه با «かんこく» آغاز می‌شود.',
+      f3ExplainFa: '«かんこくじん» یعنی «اهل کرهٔ جنوبی».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-v2-card-kankokujin',
@@ -1050,19 +1013,25 @@ export const FM01_EXERCISES: Exercise[] = [
      * きました), not Kim's whole 3-sentence line 12. */
     audio: { unit: 'sentence', text: 'かんこくから きました。' },
     difficulty: 1,
-    promptFa: 'به صدا گوش بده — から چه کار می‌کند؟',
+    promptFa: 'این جمله را بشنو. «から» در این جمله چه نقشی دارد؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', '«از» — نشانهٔ خاستگاه', '«به» — جهت', '«در» — مکان', 0);
+      const { options, correctOptionId } = o3(
+        'x',
+        'مبدأ/خاستگاه را نشان می‌دهد («از …»)',
+        'مقصد را نشان می‌دهد («به …»)',
+        'مکانِ بودن را نشان می‌دهد («در …»)',
+        0,
+      );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: '«به» جهتِ حرکت را می‌دهد — から خاستگاه را.',
-      c: '«در» مکان را می‌دهد — から مبدأِ حرکت است.',
+      b: '«به» معنی から نیست؛ اینجا داریم مبدأ را می‌گوییم.',
+      c: 'から برای مکانِ بودن «در» استفاده نمی‌شود.',
     },
     feedback: {
-      f1Fa: 'から = از (خاستگاه).',
-      f2HintFa: 'かんこくから = از کره.',
-      f3ExplainFa: '〜から きました = از … آمدم.',
+      f1Fa: '«から» بعد از نام مکان می‌آید و مبدأ یا خاستگاه را نشان می‌دهد.',
+      f2HintFa: 'جمله یعنی «از کرهٔ جنوبی آمده‌ام».',
+      f3ExplainFa: 'در «かんこくから きました»، واژهٔ «から» یعنی «از» و پس از نام مکان قرار می‌گیرد.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-v2-card-kara',
@@ -1074,17 +1043,20 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'voc-kimashita',
     lineRef: L(12),
     difficulty: 2,
-    promptFa: 'きました یعنی چه؟',
+    promptFa: 'معنی «きました» چیست؟',
     promptJa: 'きました',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'آمد (گذشتهٔ مؤدبانه)', 'می‌آید (اکنون)', 'خواهد آمد', 2);
+      const { options, correctOptionId } = o3('x', 'آمد / آمده‌ام', 'می‌آید (الان/معمولاً)', 'خواهد آمد', 2);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { a: 'حال استعلایی است — شکل きます؛ این گذشته است.', b: 'آینده در این سطح نیست.' },
+    distractorRationaleFa: {
+      a: 'این معنی حال/عادت نیست؛ شکل جمله دربارهٔ آمدنِ انجام‌شده است.',
+      b: 'این معنی آینده نیست.',
+    },
     feedback: {
-      f1Fa: 'きました = آمد (مؤدبانه، گذشته).',
-      f2HintFa: 'کیم دربارهٔ آمدنِ خودش می‌گوید — かんこくから …',
-      f3ExplainFa: 'かんこくから きました = از کره آمدم.',
+      f1Fa: 'این واژه شکل گذشتهٔ مودبانهٔ «آمدن» است.',
+      f2HintFa: 'در جملهٔ کیم یعنی «از کرهٔ جنوبی آمده‌ام».',
+      f3ExplainFa: '«きました» یعنی «آمد / آمده‌ام».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-v2-card-kimashita',
@@ -1098,7 +1070,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-mo',
     lineRef: L(9),
     difficulty: 2,
-    promptFa: 'جای خالی: «کیم هم چینی است؟»',
+    promptFa: 'جای خالی را کامل کن: «کیم هم چینی است؟»',
     promptJa: 'キムさん___ ちゅうごくじんですか。',
     clozeTokens: ['キムさん', null, 'ちゅうごくじんですか', '。'],
     ...(() => {
@@ -1106,13 +1078,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'は = «دربارهٔ» — معنی «هم» نمی‌دهد.',
-      c: 'か فقط پایان پرسش است؛ این‌جا داخل جمله است.',
+      b: '«は» فقط موضوع را نشان می‌دهد و معنی «هم» نمی‌دهد.',
+      c: '«か» در پایان جملهٔ سؤال می‌آید، نه در جای خالی وسط جمله.',
     },
     feedback: {
-      f1Fa: '«هم» با も است.',
-      f2HintFa: 'یامادا فکر می‌کند کیم مثل سورا چینی است.',
-      f3ExplainFa: 'キムさんも ちゅうごくじんですか = کیم هم چینی است؟',
+      f1Fa: 'وقتی می‌خواهی بگویی «هم مثل قبلی»، از も استفاده می‌کنیم.',
+      f2HintFa: 'یامادا می‌خواهد بداند کیم هم مثل سورا چینی است یا نه.',
+      f3ExplainFa: 'جملهٔ درست: «キムさんも ちゅうごくじんですか».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g3-rule',
@@ -1124,22 +1096,21 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-mo',
     lineRef: L(9),
     difficulty: 2,
-    promptFa: 'بساز: «من هم دانشجوام» (がくせい = دانشجو)',
+    promptFa: 'اگر پیش‌تر دربارهٔ استاد بودنِ شخص دیگری صحبت کرده‌ایم، جملهٔ «من هم استاد هستم» را بساز.',
     chips: [
       { id: 'g1', ja: 'わたしも' },
-      { id: 'g2', ja: 'がくせい' },
-      { id: 'g3', ja: 'です' },
+      { id: 'g2', ja: 'せんせい' },
+      { id: 'g3', ja: 'です。' },
     ],
     acceptedChipOrder: ['g1', 'g2', 'g3'],
     feedback: {
-      /* B2 §D7 — keyless F2 (the old «موضوع+も → هویت → です» named the
-       * final chunk; slots by role instead). */
-      f1Fa: 'も جای は را می‌گیرد — با هم نمی‌آیند.',
-      f2HintFa: 'بعد از «موضوع + هم»، هویت می‌آید و جمله با پایان‌بندی مؤدب بسته می‌شود.',
-      f3ExplainFa: 'わたしも がくせいです = من هم دانشجوام.',
+      f1Fa: 'اینجا می‌خواهی خودت را به همان گروه اضافه کنی.',
+      f2HintFa: 'برای رساندن معنی «من هم»، ضمیر را همراه ذرهٔ «هم» در ابتدای جمله بیاور.',
+      f3ExplainFa: '«わたしも せんせいです» یعنی «من هم استاد هستم».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g3-rule',
+    distractorRationaleFa: {},
   },
 
   /* ════════════════════════ GRAMMAR-4 ではありません (stn-fm01-13-grammar-dewa) ════════════════════════ */
@@ -1150,7 +1121,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-dewa-arimasen',
     lineRef: L(10),
     difficulty: 2,
-    promptFa: 'جای خالی: «کیم چینی نیست. کره‌ای است.»',
+    promptFa: 'جای خالی را کامل کن: «کیم چینی نیست؛ اهل کرهٔ جنوبی است.»',
     promptJa: 'キムさんは ちゅうごくじん___。かんこくじんです。',
     clozeTokens: ['キムさんは', 'ちゅうごくじん', null, '。', 'かんこくじんです', '。'],
     ...(() => {
@@ -1160,15 +1131,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'です یعنی «است» — این‌جا نفی لازم است.',
-      b: 'ですか پرسش می‌سازد — این‌جا یک نفیِ خبری لازم است.',
+      a: '«です» جمله را مثبت می‌کند، اما جمله باید منفی باشد.',
+      b: '«ですか» سؤال می‌سازد، نه جملهٔ خبری منفی.',
     },
     feedback: {
-      /* B3 §D (the B1 §۵ law, this batch): F1 is keyless — the answer
-       * arrives only at F3's reveal. */
-      f1Fa: 'ترجمهٔ فارسی «نیست» می‌گوید: پایان‌بندیِ منفیِ مؤدبانه لازم است.',
-      f2HintFa: 'سورا فرض یامادا را رد می‌کند — نه + درست.',
-      f3ExplainFa: 'ちゅうごくじんでは ありません = چینی نیست.',
+      f1Fa: 'جملهٔ اول باید بگوید «چینی نیست».',
+      f2HintFa: 'برای نفی مودبانه، شکل منفیِ پایان‌بندی را به‌جای شکل مثبت در جای خالی بگذار.',
+      f3ExplainFa: 'جملهٔ درست: «キムさんは ちゅうごくじんでは ありません。かんこくじんです».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g4-rule',
@@ -1180,23 +1149,22 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-dewa-arimasen',
     lineRef: L(10),
     difficulty: 3,
-    promptFa: 'بساز: «او استاد نیست. دانشجو است.»',
+    promptFa: 'جملهٔ «ژاپنی نیستم؛ ایرانی هستم» را بساز.',
     chips: [
-      { id: 'n1', ja: 'せんせい' },
+      { id: 'n1', ja: 'にほんじん' },
       { id: 'n2', ja: 'では' },
-      { id: 'n3', ja: 'ありません' },
-      { id: 'n4', ja: 'がくせいです' },
+      { id: 'n3', ja: 'ありません。' },
+      { id: 'n4', ja: 'イランじんです。' },
     ],
     acceptedChipOrder: ['n1', 'n2', 'n3', 'n4'],
     feedback: {
-      f1Fa: 'دو جمله داری: نفی + درست — هرکدام یک پایان‌بندی.',
-      /* B3 §D — keyless: the slot ROLES are named, never the chunks
-       * themselves (the old «…では ありません。…です» spelled the answer). */
-      f2HintFa: 'با تکهٔ نفی‌شده شروع کن؛ دو تکهٔ «نیست» وسط؛ تکهٔ هویتِ درست آخر.',
-      f3ExplainFa: 'せんせいでは ありません。がくせいです.',
+      f1Fa: 'ابتدا بگو ژاپنی نیستی و بعد ملیت درست را بیان کن.',
+      f2HintFa: 'برای نفی مودبانه از شکل منفیِ پایان‌بندی و برای جملهٔ مثبت از شکل مثبتش استفاده کن.',
+      f3ExplainFa: '«にほんじんでは ありません。イランじんです» یعنی «ژاپنی نیستم؛ ایرانی هستم».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g4-rule',
+    distractorRationaleFa: {},
   },
 
   /* ════════════════════════ EXPRESSION-2 (stn-fm01-14-expression) ════════════════════════ */
@@ -1209,7 +1177,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-iie',
     lineRef: L(10),
     difficulty: 1,
-    promptFa: 'سورا ردّ خود را با چه واژه‌ای شروع می‌کند؟',
+    promptFa: 'سورا می‌خواهد حدس یامادا را رد کند. جمله را با واژهٔ درست شروع کن.',
     promptJa: '___、キムさんは ちゅうごくじんでは ありません。',
     clozeTokens: [null, '、キムさんは ちゅうごくじんでは ありません。'],
     ...(() => {
@@ -1217,13 +1185,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'はい فرضِ غلط را تأیید می‌کند — سورا می‌خواهد ردش کند.',
-      c: 'そうですか واکنشِ شنیدنِ خبرِ تازه است — این‌جا خبری تازه نیست؛ ردّ است.',
+      a: '«はい» یعنی تأیید می‌کنی، اما اینجا باید رد کنی.',
+      c: '«そうですか» واکنش به شنیدن خبر تازه است، نه رد کردن یک حدس.',
     },
     feedback: {
-      f1Fa: 'ردِّ مؤدبانه کوتاه است — یک واژه.',
-      f2HintFa: 'اول ردّ کن، بعد جملهٔ درست.',
-      f3ExplainFa: 'いいえ — و بعد جملهٔ درست می‌آید: かんこくじんです.',
+      f1Fa: 'برای رد مودبانهٔ یک حدس نادرست، اول «نه» می‌گویی.',
+      f2HintFa: 'بعد از این واژه، جواب درست هم گفته می‌شود.',
+      f3ExplainFa: 'جواب درست «いいえ» است: «いいえ、キムさんは ちゅうごくじんでは ありません».',
     },
     assessmentRole: 'practice',
   },
@@ -1234,19 +1202,19 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-iie',
     lineRef: L(10),
     difficulty: 2,
-    promptFa: 'کسی ملیتت را اشتباه حدس زد — با چه شروع می‌کنی؟',
+    promptFa: 'کسی دربارهٔ ملیت تو یک حدس اشتباه زده است. اول چه می‌گویی؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'いいえ', 'はい', 'そうですか', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'はい یعنی تأیید حدسِ غلط!',
-      c: 'そうですか برای اطلاعات تازه است — این‌جا باید اصلاح کنی.',
+      a: 'اگر «はい» بگویی، یعنی همان حدس اشتباه را تأیید کرده‌ای.',
+      c: '«そうですか» برای وقتی است که خبر تازه می‌شنوی، نه وقتی می‌خواهی اصلاح کنی.',
     },
     feedback: {
-      f1Fa: 'اول ردّ کن، بعد جملهٔ درست را بگو.',
-      f2HintFa: 'اولین واژهٔ ردِّ مؤدبانه — همان که با آن «نه» می‌گویی.',
-      f3ExplainFa: 'いいえ + نفی + هویتِ درست = ردّ مؤدبانهٔ کامل.',
+      f1Fa: 'اول باید نشان بدهی حدس درست نبوده است.',
+      f2HintFa: 'بعد از این واژه، معمولاً توضیح درست را هم می‌گویی.',
+      f3ExplainFa: 'پاسخ درست «いいえ» است.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-e2-card-iie',
@@ -1258,7 +1226,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-soodesuka',
     lineRef: L(11),
     difficulty: 1,
-    promptFa: 'یامادا به خبرِ تازهٔ سورا چه می‌گوید؟',
+    promptFa: 'یامادا یک خبر تازه شنیده است. واکنش طبیعی او چیست؟',
     promptJa: 'キムさんは かんこくじんです。___。',
     clozeTokens: ['キムさんは かんこくじんです。', null, '。'],
     ...(() => {
@@ -1266,13 +1234,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'いいえ ردّ است — این‌جا چیزی برای ردّکردن نیست؛ خبرِ تازه است.',
-      b: 'はじめまして آغازِ آیینِ آشنایی است — واکنشِ شنیدنِ خبر نیست.',
+      a: '«いいえ» برای رد کردن است، اما اینجا خبری رد نشده.',
+      b: '«はじめまして» برای شروع آشنایی است.',
     },
     feedback: {
-      f1Fa: 'واکنشِ شنیدنِ خبرِ تازه.',
-      f2HintFa: 'یامادا تازه فهمید کیم کره‌ای است.',
-      f3ExplainFa: 'そうですか — آه، می‌فهمم.',
+      f1Fa: 'وقتی خبر تازه‌ای می‌شنوی، این واکنش طبیعی است.',
+      f2HintFa: 'معنی‌اش نزدیک به «آها، این‌طور است» است.',
+      f3ExplainFa: 'جواب درست «そうですか» است.',
     },
     assessmentRole: 'practice',
   },
@@ -1283,19 +1251,19 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-soodesuka',
     lineRef: L(11),
     difficulty: 2,
-    promptFa: 'دوستت خبر تازه‌ای گفت («او کره‌ای است») — واکنش مناسب؟',
+    promptFa: 'دوستت اطلاعات تازه‌ای به تو می‌گوید. کدام واکنش مناسب‌تر است؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'そうですか', 'はじめまして', 'よろしく おねがいします', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'اولین دیدار نیست.',
-      c: 'پایان آیین معرفی است، نه واکنش به خبر.',
+      b: 'این برای اولین دیدار است.',
+      c: 'این جملهٔ پایان معرفی است.',
     },
     feedback: {
-      f1Fa: 'آه، می‌فهمم! — واکنش به اطلاعات نو.',
-      f2HintFa: 'با آهنگ نزولی.',
-      f3ExplainFa: 'そうですか (نزولی) = جالب بود/می‌فهمم.',
+      f1Fa: 'اینجا نه معرفی می‌کنی و نه رد؛ فقط به خبر تازه واکنش می‌دهی.',
+      f2HintFa: 'این عبارت نشان می‌دهد خبر را شنیده‌ای و فهمیده‌ای.',
+      f3ExplainFa: 'پاسخ درست «そうですか» است.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-e2-card-soodesuka',
@@ -1307,7 +1275,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-wakarimashita',
     lineRef: L(11),
     difficulty: 1,
-    promptFa: 'جملهٔ پایانیِ واکنشِ یامادا را کامل کن.',
+    promptFa: 'یامادا بعد از شنیدن توضیح، می‌گوید فهمیده است. جمله را کامل کن.',
     promptJa: 'そうですか。___。',
     clozeTokens: ['そうですか。', null, '。'],
     ...(() => {
@@ -1315,13 +1283,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'いいえ ردّ است — یامادا چیزی را رد نمی‌کند؛ فهمیدنش را اعلام می‌کند.',
-      c: 'はじめまして آیینِ آشنایی است — پایانِ واکنش نیست.',
+      b: '«いいえ» رد کردن است، نه نشان دادن فهمیدن.',
+      c: '«はじめまして» ربطی به فهمیدن خبر ندارد.',
     },
     feedback: {
-      f1Fa: 'اعلامِ فهم — پایانِ واکنش.',
-      f2HintFa: 'بعد از واکنشِ خبرِ تازه، فهم اعلام می‌شود.',
-      f3ExplainFa: 'そうですか。わかりました — آه، می‌فهمم؛ فهمیدم.',
+      f1Fa: 'این واژه یعنی «فهمیدم / متوجه شدم».',
+      f2HintFa: 'بعد از واکنش به خبر تازه، این جمله می‌آید.',
+      f3ExplainFa: 'جملهٔ درست: «そうですか。わかりました».',
     },
     assessmentRole: 'practice',
   },
@@ -1332,7 +1300,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-wakarimashita',
     lineRef: L(11),
     difficulty: 2,
-    promptFa: 'واکنش یامادا به اصلاح سورا را کامل بچین (خط ۱۱)',
+    promptFa: 'دو واکنش یامادا در خط ۱۱ را به ترتیب درست بچین.',
     chunks: [
       { id: 'z1', ja: 'そうですか。' },
       { id: 'z2', ja: 'わかりました。' },
@@ -1340,9 +1308,9 @@ export const FM01_EXERCISES: Exercise[] = [
     correctOrder: ['z1', 'z2'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'اول واکنش به خبرِ تازه، بعد اعلامِ دریافت.',
-      f2HintFa: 'واکنشِ به خبرِ تازه اول می‌آید، دریافت بعدش.',
-      f3ExplainFa: 'そうですか。わかりました。',
+      f1Fa: 'اول واکنش به خبر، بعد اعلام فهمیدن.',
+      f2HintFa: 'اول «آها، این‌طور» بعد «فهمیدم».',
+      f3ExplainFa: 'ترتیب درست: «そうですか。わかりました».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-e2-card-soodesuka',
@@ -1355,7 +1323,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-iie',
     lineRef: L(10),
     difficulty: 3,
-    promptFa: 'بساز: ردّ کاملِ فرضِ غلط — «نه، [او] چینی نیست. کره‌ای است.»',
+    promptFa: 'جملهٔ کاملِ اصلاح را بساز: «نه، کیم چینی نیست؛ اهل کرهٔ جنوبی است.»',
     chips: [
       { id: 'ii1', ja: 'いいえ、' },
       { id: 'ii2', ja: 'キムさんは' },
@@ -1366,9 +1334,9 @@ export const FM01_EXERCISES: Exercise[] = [
     acceptedChipOrder: ['ii1', 'ii2', 'ii3', 'ii4', 'ii5'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'رد مؤدب = نه + نفی + هویت درست.',
-      f2HintFa: 'با いいえ شروع کن و با かんこくじんです تمام کن.',
-      f3ExplainFa: 'いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです。',
+      f1Fa: 'یک اصلاح مودبانه معمولاً سه بخش دارد: نه + جملهٔ منفی + جواب درست.',
+      f2HintFa: 'با «いいえ» شروع کن و با «かんこくじんです» تمام کن.',
+      f3ExplainFa: 'جملهٔ درست: «いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-e2-card-iie',
@@ -1389,20 +1357,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audio: { unit: 'word-form', text: 'かんこく', wordId: 'voc-kankokujin' },
     lineRef: L(10),
     difficulty: 1,
-    promptFa: 'گوش بده: واژهٔ «کره» را با کدام شکل شنیدی؟',
+    promptFa: 'به این بخش از واژه گوش بده. کدام شکل درست را می‌شنوی؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'かんこく', 'かこく', 'かここ', 0);
+      const { options, correctOptionId } = o3('x', 'かんこく', 'かこく', 'かんこ', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'かこく مورای خیشومی ん را جا انداخته — «کاکوک» باقی می‌ماند.',
-      c: 'かここ مورای پایانی く را جا انداخته — شنیده‌شده کامل بود.',
+      b: 'در این گزینه صدای بینی‌دارِ «ん» حذف شده است.',
+      c: 'در این گزینه بخش پایانیِ «く» حذف شده است.',
     },
     feedback: {
-      /* B3 §D (the B1 §۵ law, this batch): F1/F2 are keyless. */
-      f1Fa: 'شنیده‌شده چهار مورا داشت — یکی از آن‌ها صدای خیشومی بود.',
-      f2HintFa: 'قاعدهٔ همین درس: ん یک مورای کامل است، وسطِ همین واژه.',
-      f3ExplainFa: 'かんこく = kankoku = کره — با مورای خیشومی ん.',
+      f1Fa: 'پس از か، یک صدای بینی‌دارِ مستقل می‌آید؛ آن را حذف نکن.',
+      f2HintFa: 'این بخش ۴ مورا دارد: か・ん・こ・く.',
+      f3ExplainFa: 'شکل درست «かんこく» است؛ «ん» یک مورا و بخش مستقلی از تلفظ واژه است.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-l2-nm-rule',
@@ -1419,25 +1386,25 @@ export const FM01_EXERCISES: Exercise[] = [
     /* AUDIO-UNIT: line-level comprehension — the correct unit; the label
      * was renumbered to the REAL line (L12 = Kim's introduction — the old
      * «خط ۱۳» text was off by one). */
-    promptFa: 'گوش بده (خط ۱۲): کیم چه کرد؟',
+    promptFa: 'خط ۱۲ را گوش بده (یا در مکالمه مرور کن). کیم در این خط چه می‌کند؟',
     ...(() => {
       const { options, correctOptionId } = o3(
         'x',
-        'خودش را کامل معرفی کرد و گفت از کره آمده',
-        'سفارش نوشیدنی داد',
-        'از یامادا دربارهٔ علی پرسید',
+        'خودش را معرفی می‌کند و می‌گوید از کرهٔ جنوبی آمده است',
+        'سفارش می‌دهد',
+        'دربارهٔ علی سؤال می‌پرسد',
         1,
       );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'سفارش نوشیدنی نیست — یک آیینِ معرفی کامل شنیدید.',
-      c: 'این معرفیِ خودِ کیم است — پرسشی دربارهٔ علی در کار نیست.',
+      a: 'در این خط سفارشی داده نمی‌شود.',
+      c: 'سؤال دربارهٔ علی مربوط به بخش قبلی مکالمه است.',
     },
     feedback: {
-      f1Fa: 'معرفی کاملِ تازه‌وارد است: نام + خاستگاه + یوروشیکو.',
-      f2HintFa: 'はじめまして را که شنیدی، معرفی است.',
-      f3ExplainFa: 'はじめまして、キムです。かんこくから きました。',
+      f1Fa: 'این خط یک معرفی کوتاه کامل است.',
+      f2HintFa: 'در این خط هم «はじめまして» هست و هم «から きました».',
+      f3ExplainFa: 'کیم خودش را معرفی می‌کند و می‌گوید از کرهٔ جنوبی آمده است.',
     },
     assessmentRole: 'practice',
   },
@@ -1454,19 +1421,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audio: { unit: 'word', wordId: 'voc-kankokujin' },
     lineRef: L(10),
     difficulty: 3,
-    promptFa: 'گوش بده: کدام ملیت را شنیدی؟ (تفاوت ん خیشومی)',
+    promptFa: 'به واژه گوش بده و شکل درستِ آن را انتخاب کن.',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'かんこくじん (کره‌ای)', 'かここじん', 'かんこじん', 1);
+      const { options, correctOptionId } = o3('x', 'かんこくじん (اهل کرهٔ جنوبی)', 'かこくじん', 'かんこじん', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'かここじん مورای خیشومی ん را جا انداخته — «کاکوجین» باقی می‌ماند.',
-      c: 'かんこじん مورای く را جا انداخته — شنیده‌شده کامل بود.',
+      a: 'در این گزینه، مورای ん حذف شده است.',
+      c: 'در این گزینه، علاوه بر ん، مورای く هم حذف شده است.',
     },
     feedback: {
-      f1Fa: 'شنیده‌شده شش مورا داشت — مورای خیشومی وسطش کامل ادا شد.',
-      f2HintFa: 'یک مورای خیشومی در میانه هست.',
-      f3ExplainFa: 'かんこくじん = kankokujin — بدون ん واژهٔ دیگری می‌شود.',
+      f1Fa: 'به «ん» و «く» در میانهٔ واژه دقت کن.',
+      f2HintFa: '«かんこくじん» شش مورا دارد: か・ん・こ・く・じ・ん.',
+      f3ExplainFa: 'شکل درست «かんこくじん» است؛ یعنی «اهل کرهٔ جنوبی».',
     },
     assessmentRole: 'practice',
   },
@@ -1479,19 +1446,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audioLineRef: L(10),
     lineRef: L(10),
     difficulty: 2,
-    promptFa: 'گوش بده: این ردِّ مؤدبانه را چه کسی می‌گوید؟',
+    promptFa: 'خط ۱۰ را گوش بده (یا در مکالمه مرور کن). این ردّ مودبانه را چه کسی می‌گوید؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'سورا', 'یامادا', 'کیم', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'یامادا همان کسی است که فرضِ غلط را ساخت — اصلاح از او نیست.',
-      c: 'کیم خودش تازه رسیده و در پایان می‌آید — این اصلاح از کسی دیگر است.',
+      b: 'یامادا حدس را زده بود، نه کسی که آن را اصلاح کند.',
+      c: 'کیم موضوع این جمله است، اما گویندهٔ آن نیست.',
     },
     feedback: {
-      f1Fa: 'کسی که همکلاسی‌اش را معرفی می‌کند.',
-      f2HintFa: 'این رد دربارهٔ کیم است — پس خودِ کیم نیست.',
-      f3ExplainFa: 'سورا فرض یامادا را اصلاح می‌کند.',
+      f1Fa: 'این جمله یک اصلاح مودبانه دربارهٔ کیم است.',
+      f2HintFa: 'این رد دربارهٔ کیم است — کیم خودش تازه رسیده است؛ جواب درست را کسی دیگر می‌دهد.',
+      f3ExplainFa: 'گوینده سوراست: او می‌گوید کیم چینی نیست و اهل کرهٔ جنوبی است.',
     },
     assessmentRole: 'practice',
   },
@@ -1499,8 +1466,8 @@ export const FM01_EXERCISES: Exercise[] = [
     id: 'ex-fm01-l2-aud-1',
     type: 'audio-meaning',
     targetSkill: 'listening',
-    targetConcept: 'gr-dewa-arimasen',
-    assessesConcepts: ['gr-dewa-arimasen', 'listen-final-intonation'],
+    targetConcept: 'listen-final-intonation',
+    assessesConcepts: ['gr-mo'],
     audioLineRef: L(9),
     lineRef: L(9),
     difficulty: 2,
@@ -1508,19 +1475,25 @@ export const FM01_EXERCISES: Exercise[] = [
      * line unit is the correct unit here; the label was renumbered to the
      * REAL line (L9 = キムさんも ちゅうごくじんですか — the old «خط ۱۰» text
      * pointed at the wrong line). */
-    promptFa: 'گوش بده (خط ۹): یامادا چه نوع جمله‌ای گفت؟',
+    promptFa: 'خط ۹ را گوش بده. یامادا چه نوع جمله‌ای گفت؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'پرسش با も', 'خبر ساده', 'نفی', 1);
+      const { options, correctOptionId } = o3(
+        'x',
+        'پرسش بله/خیر (آهنگ پایانی بالا)',
+        'خبر ساده (آهنگ پایانی پایین)',
+        'جملهٔ منفی',
+        1,
+      );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'خبرِ ساده آهنگِ پایینی دارد — این جمله بالا تمام شد و か داشت.',
-      c: 'نفی با では ありません می‌آید — این جمله پرسشِ か داشت.',
+      a: 'خبر ساده با آهنگ پایانی پایین گفته می‌شود؛ این جمله بالا تمام شد و «か» داشت.',
+      c: 'جملهٔ منفی در این فصل با «では ありません» ساخته می‌شود؛ این جمله پرسشی بود و «か» داشت.',
     },
     feedback: {
-      f1Fa: 'آهنگ پایانی بالا + ですか = پرسش.',
-      f2HintFa: 'دربارهٔ کیم و شبیه‌بودن به سورا.',
-      f3ExplainFa: 'キムさんも ちゅうごくじんですか = پرسش با も.',
+      f1Fa: 'آهنگ پایانی بالا + «ですか» = پرسش.',
+      f2HintFa: 'دربارهٔ کیم و شبیه‌بودن به سورا — با «も».',
+      f3ExplainFa: '«キムさんも ちゅうごくじんですか» = پرسش با «も».',
     },
     assessmentRole: 'practice',
   },
@@ -1533,7 +1506,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-kara-kimashita',
     lineRef: L(12),
     difficulty: 2,
-    promptFa: 'بچین: «از کره آمدم»',
+    promptFa: 'جملهٔ «از کرهٔ جنوبی آمده‌ام» را بساز.',
     chunks: [
       { id: 'k1', ja: 'かんこくから' },
       { id: 'k2', ja: 'きました' },
@@ -1541,9 +1514,9 @@ export const FM01_EXERCISES: Exercise[] = [
     correctOrder: ['k1', 'k2'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'مکان + から، بعد فعل.',
-      f2HintFa: 'برعکس فارسی: تکهٔ مکان + «از» اولِ جملهٔ ژاپنی می‌نشیند و فعل همیشه آخر.',
-      f3ExplainFa: 'かんこくから きました = از کره آمدم.',
+      f1Fa: 'اول نام مکان و から را بیاور؛ بعد فعل را قرار بده.',
+      f2HintFa: 'در این ساخت، から پس از نام مکان می‌آید.',
+      f3ExplainFa: '«かんこくから きました» یعنی «از کرهٔ جنوبی آمده‌ام».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g5-rule',
@@ -1555,19 +1528,20 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-kara-kimashita',
     lineRef: L(12),
     difficulty: 2,
-    promptFa: 'بساز: «از ایران آمده‌ام»',
+    promptFa: 'جملهٔ «از ایران آمده‌ام» را بساز.',
     chips: [
       { id: 'i1', ja: 'イランから' },
-      { id: 'i2', ja: 'きました' },
+      { id: 'i2', ja: 'きました。' },
     ],
     acceptedChipOrder: ['i1', 'i2'],
     feedback: {
-      f1Fa: 'دو تکه کافی است.',
-      f2HintFa: 'اول تکهٔ مکان، بعد فعلِ گذشتهٔ «آمدن».',
-      f3ExplainFa: 'イランから きました = از ایران آمدم — جملهٔ خودت!',
+      f1Fa: 'فقط دو تکه لازم داری: مکان + از، و فعل.',
+      f2HintFa: 'اول نام کشور همراه ذرهٔ «از»، بعد فعلِ آمدن.',
+      f3ExplainFa: 'جملهٔ درست: «イランから きました».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'blk-g5-rule',
+    distractorRationaleFa: {},
   },
 
   /* ════════════════════════ PRACTICE-2 (stn-fm01-17-practice) ════════════════════════ */
@@ -1579,18 +1553,21 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-mo',
     lineRef: L(9),
     difficulty: 2,
-    promptFa: '«من هم ایرانی‌ام» — جای خالی؟',
+    promptFa: 'اگر پیش‌تر گفته شده باشد که شخص دیگری ایرانی است، جملهٔ «من هم ایرانی هستم» را کامل کن.',
     promptJa: 'わたし___ イランじんです。',
     clozeTokens: ['わたし', null, 'イランじんです', '。'],
     ...(() => {
       const { options, correctOptionId } = o3('x', 'も', 'は', 'ね', 1);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { a: 'は معنی «هم» ندارد.', c: 'ね تأکید است، جای موضوع نیست.' },
+    distractorRationaleFa: {
+      a: '«は» معنی «هم» نمی‌دهد.',
+      c: '«ね» در این جای جمله قرار نمی‌گیرد.',
+    },
     feedback: {
-      f1Fa: 'معنی «هم» با も ساخته می‌شود.',
-      f2HintFa: 'مثل کیم/سورا — به همان گروه اضافه شدن.',
-      f3ExplainFa: 'わたしも イランじんです = من هم ایرانی‌ام.',
+      f1Fa: 'در این جمله می‌خواهی خودت را به گروه قبلی اضافه کنی.',
+      f2HintFa: 'برای رساندن معنی «هم»، در این الگو از も استفاده می‌شود.',
+      f3ExplainFa: '«わたしも イランじんです» یعنی «من هم ایرانی هستم».',
     },
     assessmentRole: 'practice',
   },
@@ -1603,7 +1580,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'self-intro-production',
     assessesConcepts: ['gr-desu-identity'],
     difficulty: 2,
-    promptFa: 'گرم‌کردنِ معرفی — «از آشنایی خوشبختم؛ من استاد هستم.»',
+    promptFa: 'جملهٔ «از آشنایی خوشبختم؛ من استاد هستم» را بساز.',
     chips: [
       { id: 'gs1', ja: 'はじめまして、' },
       { id: 'gs2', ja: 'わたしは' },
@@ -1611,11 +1588,12 @@ export const FM01_EXERCISES: Exercise[] = [
     ],
     acceptedChipOrder: ['gs1', 'gs2', 'gs3'],
     feedback: {
-      f1Fa: 'سه تکه: آیینِ آشنایی + موضوع + هویت.',
-      f2HintFa: 'فرمولِ آشنایی را اول بگذار.',
-      f3ExplainFa: 'はじめまして、わたしは せんせいです.',
+      f1Fa: 'این یک معرفی کوتاه دو‌بخشی است.',
+      f2HintFa: 'اول عبارت شروع آشنایی می‌آید، بعد جملهٔ معرفی.',
+      f3ExplainFa: 'جملهٔ درست: «はじめまして、わたしは せんせいです».',
     },
     assessmentRole: 'practice',
+    distractorRationaleFa: {},
   },
   {
     id: 'ex-fm01-p2-c2-prod-1',
@@ -1624,18 +1602,20 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-dewa-arimasen',
     lineRef: L(10),
     difficulty: 3,
-    promptFa: 'بساز: «[او] استاد دانشگاه نیست. دانشجو است.»',
+    promptFa: 'جملهٔ «کیم چینی نیست؛ اهل کرهٔ جنوبی است» را بساز.',
     chips: [
-      { id: 'x1', ja: 'だいがくの せんせいでは' },
-      { id: 'x2', ja: 'ありません' },
-      { id: 'x3', ja: 'がくせいです' },
+      { id: 'x1', ja: 'キムさんは' },
+      { id: 'x2', ja: 'ちゅうごくじんでは' },
+      { id: 'x3', ja: 'ありません。' },
+      { id: 'x4', ja: 'かんこくじんです。' },
     ],
-    acceptedChipOrder: ['x1', 'x2', 'x3'],
+    acceptedChipOrder: ['x1', 'x2', 'x3', 'x4'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'نفی کامل + خبر درست.',
-      f2HintFa: 'اول تکه‌های «نیست»، بعد هویتِ درست.',
-      f3ExplainFa: 'だいがくの せんせいでは ありません。がくせいです.',
+      f1Fa: 'اول جملهٔ منفی را کامل کن؛ سپس اطلاعات درست را بگو.',
+      f2HintFa: 'پس از ちゅうごくじん، عبارت では ありません می‌آید.',
+      f3ExplainFa:
+        '«キムさんは ちゅうごくじんでは ありません。かんこくじんです» یعنی «کیم چینی نیست؛ اهل کرهٔ جنوبی است».',
     },
     assessmentRole: 'practice',
   },
@@ -1648,7 +1628,7 @@ export const FM01_EXERCISES: Exercise[] = [
     assessesConcepts: ['gr-desu-identity', 'gr-kara-kimashita'],
     lineRef: L(12),
     difficulty: 3,
-    promptFa: 'معرفی کامل خودت را بساز: «[من] ایرانی‌ام. از ایران آمده‌ام.»',
+    promptFa: 'برای تمرین، این دو جملهٔ نمونه را بساز: «من ایرانی هستم. از ایران آمده‌ام.»',
     chips: [
       { id: 'si1', ja: 'わたしは' },
       { id: 'si2', ja: 'イランじんです。' },
@@ -1658,9 +1638,9 @@ export const FM01_EXERCISES: Exercise[] = [
     acceptedChipOrder: ['si1', 'si2', 'si3', 'si4'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'دو جمله: هویت + خاستگاه.',
-      f2HintFa: 'اول です، بعد きました.',
-      f3ExplainFa: 'わたしは イランじんです。イランから きました。',
+      f1Fa: 'در جملهٔ اول هویت را می‌گویی و در جملهٔ دوم خاستگاه را.',
+      f2HintFa: 'جملهٔ اول با です و جملهٔ دوم با きました تمام می‌شود.',
+      f3ExplainFa: '«わたしは イランじんです。イランから きました» یعنی «من ایرانی هستم. از ایران آمده‌ام».',
     },
     assessmentRole: 'practice',
   },
@@ -1672,7 +1652,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'voc-daigaku',
     assessesConcepts: ['voc-daigaku'],
     difficulty: 1,
-    promptFa: 'گرم‌کردن — واژهٔ «دانشگاه» را بخوان:',
+    promptFa: 'برای شروع، واژه را بخوان و خوانش درستش را انتخاب کن.',
     promptJa: 'だいがく',
     promptJaReading: 'daigaku',
     ...(() => {
@@ -1680,13 +1660,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'پایان واژه く است، نه き — «داایگاکی» نیست.',
-      b: 'だい واکهٔ کشیده دارد (دای) — digaku آن را کوتاه کرده.',
+      a: 'پایان واژه «く» است، نه «ki».',
+      b: 'بخش «だい» کشیده است و نباید کوتاه خوانده شود.',
     },
     feedback: {
-      f1Fa: 'موراها را کامل بگو: だいがく (دایگاکو).',
-      f2HintFa: 'だ+い+が+く.',
-      f3ExplainFa: 'だいがく = daigaku = دانشگاه.',
+      f1Fa: 'به کشیدگی و موراهای واژه دقت کن.',
+      f2HintFa: 'تکه‌ها: だ + い + が + く.',
+      f3ExplainFa: 'خوانش درست «daigaku» است.',
     },
     assessmentRole: 'practice',
   },
@@ -1697,18 +1677,21 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'voc-kankokujin',
     assessesConcepts: ['voc-kankokujin'],
     difficulty: 2,
-    promptFa: 'گرم‌کردن — واژهٔ «کره‌ای» را بخوان:',
+    promptFa: 'برای شروع، واژه را بخوان و خوانش درستش را انتخاب کن.',
     promptJa: 'かんこくじん',
     promptJaReading: 'kankokujin',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'kankokujin', 'kakokujin', 'kankojin', 0);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { b: 'ん را نیفکن!', c: 'く را رها نکن.' },
+    distractorRationaleFa: {
+      b: '«ん» را حذف نکن.',
+      c: '«く» را حذف نکن.',
+    },
     feedback: {
-      f1Fa: 'موراها را کامل بگو: かんこくじん (کان‌کوکوجین).',
-      f2HintFa: 'か+ん+こ+く+じ+ん.',
-      f3ExplainFa: 'かんこくじん = kankokujin = کره‌ای.',
+      f1Fa: 'این واژه چند مورا دارد و «ん» هم در آن هست.',
+      f2HintFa: 'تکه‌ها: か + ん + こ + く + じ + ん.',
+      f3ExplainFa: 'خوانش درست «kankokujin» است.',
     },
     assessmentRole: 'practice',
   },
@@ -1721,18 +1704,21 @@ export const FM01_EXERCISES: Exercise[] = [
     assessesConcepts: ['gr-desu-qa', 'gr-mo'],
     lineRef: L(9),
     difficulty: 3,
-    promptFa: 'میان は と も و پرسش: «آیا یامادا هم استاد است؟»',
-    promptJa: 'やまださん___ だいがくの せんせい___。',
-    clozeTokens: ['やまださん', null, 'だいがくの', 'せんせい', null, '。'],
+    promptFa: 'جای خالی‌ها را کامل کن: «آیا کیم هم چینی است؟»',
+    promptJa: 'キムさん___ ちゅうごくじんです___。',
+    clozeTokens: ['キムさん', null, 'ちゅうごくじんです', null, '。'],
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'も + ですか', 'は + です', 'も + ですね', 0);
+      const { options, correctOptionId } = o3('x', 'も + か', 'は + ね', 'は + か', 0);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { b: '«هم» لازم است + پرسش لازم است.', c: 'ね تأیید است.' },
+    distractorRationaleFa: {
+      b: 'این گزینه هم «هم» را نمی‌رساند و هم سؤال بله/خیر نمی‌سازد.',
+      c: 'این گزینه سؤال می‌سازد، اما معنی «هم» را ندارد.',
+    },
     feedback: {
-      f1Fa: 'دو تصمیم: افزوده (も) + نوع جمله (پرسش).',
-      f2HintFa: '«هم» + آهنگ بالا.',
-      f3ExplainFa: 'やまださんも だいがくの せんせいですか.',
+      f1Fa: 'این جمله هم معنی «هم» دارد و هم یک سؤال بله/خیر است.',
+      f2HintFa: 'برای «هم» از も و برای سؤال از か استفاده کن.',
+      f3ExplainFa: '«キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟».',
     },
     assessmentRole: 'practice',
   },
@@ -1773,7 +1759,7 @@ export const FM01_EXERCISES: Exercise[] = [
     assessesConcepts: ['gr-kara-kimashita', 'chrk-hajimemashite'],
     lineRef: L(12),
     difficulty: 3,
-    promptFa: 'معرفی کامل کیم را بچین (خط ۱۲)',
+    promptFa: 'جمله‌های معرفی کیم (خط ۱۲) را به ترتیب درست بچین.',
     chunks: [
       { id: 'y1', ja: 'はじめまして、キムです。' },
       { id: 'y2', ja: 'かんこくから きました。' },
@@ -1782,9 +1768,10 @@ export const FM01_EXERCISES: Exercise[] = [
     correctOrder: ['y1', 'y2', 'y3'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'آیین معرفی: خوشبختم → خاستگاه → یوروشیکو.',
-      f2HintFa: 'خوشبختم → خاستگاه → یوروشیکو.',
-      f3ExplainFa: 'はじめまして、キムです。かんこくから きました。よろしく おねがいします。',
+      f1Fa: 'معرفی کوتاه با سلام شروع می‌شود و به فرمول پایانی می‌رسد.',
+      f2HintFa: 'اول شروع آشنایی و نام، بعد خاستگاه، بعد جملهٔ پایان معرفی.',
+      f3ExplainFa:
+        'ترتیب درست همان معرفی کیم است: «はじめまして、キムです。かんこくから きました。よろしく おねがいします».',
     },
     assessmentRole: 'practice',
   },
@@ -1798,19 +1785,19 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'country-pattern',
     lineRef: L(10),
     difficulty: 1,
-    promptFa: 'با الگوی 〜じん، «آمریکایی» چطور می‌شود؟',
+    promptFa: 'اگر بخواهی با همان الگوی این فصل بگویی «آمریکایی»، کدام شکل درست است؟',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'アメリカじん', 'アメリカご', 'アメリカさん', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: '〜ご یعنی «زبانِ» — زبانِ آمریکا انگلیسی است؛ این‌جا دنبالِ «آمریکایی» هستی.',
-      c: 'さん برای اسامی اشخاص است.',
+      b: '«ご» برای «زبان» می‌آید، نه برای «اهل کشور».',
+      c: '«さん» برای اسم افراد است، نه برای ملیت.',
     },
     feedback: {
-      f1Fa: 'الگو: نام کشور + じん.',
-      f2HintFa: 'にほん + じん = にほんじん — همان الگو.',
-      f3ExplainFa: 'アメリカじん = آمریکایی.',
+      f1Fa: 'الگوی ملیت در این فصل «نام کشور + じん» بود.',
+      f2HintFa: 'همان کاری را بکن که با にほん و かんこく دیدی.',
+      f3ExplainFa: 'شکل درست «アメリカじん» است.',
     },
     assessmentRole: 'practice',
   },
@@ -1821,7 +1808,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'country-pattern',
     lineRef: L(8),
     difficulty: 2,
-    promptFa: 'ملیت خودت را بساز: «من ایرانی‌ام»',
+    promptFa: 'جملهٔ «من ایرانی هستم» را بساز.',
     chips: [
       { id: 'cp1', ja: 'わたしは' },
       { id: 'cp2', ja: 'イランじん' },
@@ -1829,11 +1816,12 @@ export const FM01_EXERCISES: Exercise[] = [
     ],
     acceptedChipOrder: ['cp1', 'cp2', 'cp3'],
     feedback: {
-      f1Fa: 'سه چیپ کافی است.',
-      f2HintFa: 'سه تکه: موضوع + ملیت + پایان‌بندی — الگوی هر معرفی این فصل.',
-      f3ExplainFa: 'わたしは イランじんです.',
+      f1Fa: 'این همان الگوی آشنای معرفی است.',
+      f2HintFa: 'موضوع + ملیت + پایان‌بندی مؤدبانه.',
+      f3ExplainFa: 'جملهٔ درست: «わたしは イランじんです».',
     },
     assessmentRole: 'practice',
+    distractorRationaleFa: {},
   },
   // OPT-DEEPDIVE-2 «شغل‌ها» — supplementary words (opt-in only — DD-093)
   {
@@ -1848,11 +1836,14 @@ export const FM01_EXERCISES: Exercise[] = [
       const { options, correctOptionId } = o3('x', 'مهندس', 'پزشک', 'کارمند شرکت', 1);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { a: 'پزشک = いしゃ.', c: 'کارمند شرکت = かいしゃいん.' },
+    distractorRationaleFa: {
+      a: '«پزشک» در این ایستگاه با «いしゃ» آمده است.',
+      c: '«کارمند شرکت» با «かいしゃいん» آمده است.',
+    },
     feedback: {
-      f1Fa: 'واژه‌ای خارجی با کاتاکانا — نام یک شغل فنی.',
-      f2HintFa: 'صدای «انجینیر» انگلیسی.',
-      f3ExplainFa: 'エンジニア = مهندس.',
+      f1Fa: 'این واژه شبیه تلفظ انگلیسیِ همان شغل است.',
+      f2HintFa: 'به صدای «اِن‌جینیا» فکر کن.',
+      f3ExplainFa: '«エンジニア» یعنی «مهندس».',
     },
     assessmentRole: 'practice',
   },
@@ -1865,17 +1856,17 @@ export const FM01_EXERCISES: Exercise[] = [
     difficulty: 1,
     promptFa: '«かいしゃいん» یعنی چه؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'کارمند شرکت', 'پزشک', 'مدیر کافه', 0);
+      const { options, correctOptionId } = o3('x', 'کارمند شرکت', 'پزشک', 'استاد دانشگاه', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'پزشک = いしゃ.',
-      c: 'استاد دانشگاه = だいがくの せんせい — شغلِ علی.',
+      b: '«پزشک» با «いしゃ» آمده است.',
+      c: '«استاد دانشگاه» را در این فصل با «だいがくの せんせい» دیدی.',
     },
     feedback: {
-      f1Fa: 'かいしゃ (شرکت) + いん (عضو).',
-      f2HintFa: 'واژه‌ای مرکب از «شرکت» و «عضو».',
-      f3ExplainFa: 'かいしゃいん = کارمند شرکت.',
+      f1Fa: 'این واژه از دو بخش ساخته شده: «かいしゃ» (شرکت) و «いん» (عضو/کارمند).',
+      f2HintFa: 'به معنی بخش اول واژه فکر کن: شرکت.',
+      f3ExplainFa: '«かいしゃいん» یعنی «کارمند شرکت».',
     },
     assessmentRole: 'practice',
   },
@@ -1886,7 +1877,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'jobs-recognition',
     lineRef: L(8),
     difficulty: 2,
-    promptFa: 'شغل خودت را بگو: «من مهندسم»',
+    promptFa: 'جملهٔ «من مهندس هستم» را بساز.',
     chips: [
       { id: 'jb1', ja: 'わたしは' },
       { id: 'jb2', ja: 'エンジニア' },
@@ -1894,11 +1885,12 @@ export const FM01_EXERCISES: Exercise[] = [
     ],
     acceptedChipOrder: ['jb1', 'jb2', 'jb3'],
     feedback: {
-      f1Fa: 'سه تکه: موضوع + شغل + پایان‌بندی.',
-      f2HintFa: 'مثل معرفی یامادا و علی — همان الگوی آشنا.',
-      f3ExplainFa: 'わたしは エンジニアです.',
+      f1Fa: 'این همان الگوی آشنای معرفی هویت/شغل است.',
+      f2HintFa: 'موضوع + شغل + پایان‌بندی مؤدبانه.',
+      f3ExplainFa: 'جملهٔ درست: «わたしは エンジニアです».',
     },
     assessmentRole: 'practice',
+    distractorRationaleFa: {},
   },
   // OPT-REVIEW-2 «دریل تمایزی»
   {
@@ -1911,19 +1903,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audio: { unit: 'word', wordId: 'voc-sensee' },
     lineRef: L(8),
     difficulty: 3,
-    promptFa: 'دریل تمایزی: کدام؟',
+    promptFa: 'به واژه گوش بده و شکل درستِ آن را انتخاب کن.',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'せんせい', 'せんせ', 'せんせえ', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'مورای آخر («ای») جا افتاده — «سِنسِ» واژهٔ ژاپنی نیست.',
-      c: 'کشش با «اِ» نوشته شد (せんせえ)؛ در این واژه کشش با «ی» نوشته می‌شود (え+い).',
+      c: '«せんせえ» کششِ پایانی را با «え+え» می‌نویسد؛ املای درستِ این واژه «え+い» است — همان せんせい.',
+      a: 'صدای آخر کوتاه است — «せんせ» ناقص است؛ آخرین واکه جا افتاده.',
     },
     feedback: {
-      f1Fa: 'واکهٔ پایانی بلند بود — شنیده‌شده چهار مورا داشت.',
-      f2HintFa: 'せ+ん+せ+い — چهار مورا.',
-      f3ExplainFa: 'せんせい = sensee = استاد.',
+      f1Fa: 'به کشیدگی آخر واژه توجه کن.',
+      f2HintFa: 'واژهٔ درست ۴ مورا دارد: せ・ん・せ・い.',
+      f3ExplainFa: 'شکل درست «せんせい» است.',
     },
     assessmentRole: 'practice',
   },
@@ -1935,7 +1927,7 @@ export const FM01_EXERCISES: Exercise[] = [
     assessesConcepts: ['gr-desu-qa', 'gr-desu-identity'],
     lineRef: L(5),
     difficulty: 2,
-    promptFa: 'تمایز: تأیید (خط ۵، جملهٔ اول) با چه چیزی تمام می‌شود؟',
+    promptFa: 'کدام پایان برای جملهٔ «پس شما سورا-سان هستید» مناسب است؟',
     promptJa: 'ソラさん___。',
     clozeTokens: ['ソラさん', null, '。'],
     ...(() => {
@@ -1943,13 +1935,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'پرسش می‌سازد — این‌جا تأیید می‌خواهی.',
-      b: 'خبر ساده است — یامادا شنیده‌اش را تأیید می‌کند.',
+      a: '«ですか» سؤال مستقیم می‌سازد.',
+      b: '«です» خبر ساده است؛ اینجا تأیید می‌خواهیم.',
     },
     feedback: {
-      f1Fa: 'یامادا شنیده‌اش را تأیید می‌کند — پایان‌بندیِ تأیید.',
-      f2HintFa: '«پس سورا هستید…»',
-      f3ExplainFa: 'ソラさんですね — تأییدِ شنیده‌ها.',
+      f1Fa: 'گوینده برداشت خود را از نامی که شنیده، مودبانه تأیید می‌کند.',
+      f2HintFa: 'در اینجا سؤال مستقیم پرسیده نمی‌شود؛ برداشت گوینده تأیید می‌شود.',
+      f3ExplainFa: '«ソラさんですね» یعنی «پس شما سورا-سان هستید».',
     },
     assessmentRole: 'practice',
   },
@@ -1963,22 +1955,25 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-mo',
     lineRef: L(9),
     difficulty: 2,
-    promptFa: 'در خط ۹، も چه کاری می‌کند؟',
+    promptFa: 'در خط ۹، «も» چه معنایی به جمله می‌دهد؟',
     ...(() => {
       const { options, correctOptionId } = o3(
         'x',
-        'کیم را به همان گروهِ سورا اضافه می‌کند',
-        'پرسش را مؤدبانه می‌کند',
+        'نشان می‌دهد کیم هم مثل سورا چینی است',
+        'جمله را به سؤال تبدیل می‌کند',
         'جمله را منفی می‌کند',
         0,
       );
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { b: 'آن کار か است.', c: 'آن کار ではありません است.' },
+    distractorRationaleFa: {
+      b: 'سؤال بودن جمله را か نشان می‌دهد؛ も معنی «هم» دارد.',
+      c: 'برای منفی‌کردن جمله در این فصل از では ありません استفاده می‌کنیم.',
+    },
     feedback: {
-      f1Fa: 'も = هم/نیز.',
-      f2HintFa: '«کیم هم چینی است؟»',
-      f3ExplainFa: 'キムさんも = کیم هم.',
+      f1Fa: 'به معنی «هم» توجه کن.',
+      f2HintFa: 'یامادا می‌خواهد بداند آیا کیم هم مثل سورا چینی است یا نه.',
+      f3ExplainFa: 'در «キムさんも ちゅうごくじんですか»، واژهٔ «も» معنی «هم» می‌دهد.',
     },
     assessmentRole: 'mastery_M1',
   },
@@ -1990,20 +1985,21 @@ export const FM01_EXERCISES: Exercise[] = [
     assessesConcepts: ['chrk-hajimemashite', 'gr-desu-identity'],
     lineRef: L(3),
     difficulty: 2,
-    promptFa: 'رویدادهای مکالمه را به ترتیب بچین',
+    promptFa: 'اتفاق‌های مکالمه را به ترتیب درست بچین.',
     chunks: [
-      { id: 'e1', ja: 'سلام و احوال‌پرسی' },
-      { id: 'e2', ja: 'معرفی خود (نام و ملیت)' },
-      { id: 'e3', ja: 'پرسش دربارهٔ شخص سوم' },
-      { id: 'e4', ja: 'اصلاح فرض غلط دربارهٔ کیم' },
-      { id: 'e5', ja: 'ورود و معرفی کیم' },
+      { id: 'e1', ja: 'سلام و شروع گفتگو' },
+      { id: 'e2', ja: 'معرفی نام و ملیت' },
+      { id: 'e3', ja: 'پرسیدن دربارهٔ یک نفر دیگر' },
+      { id: 'e4', ja: 'اصلاح یک حدس نادرست دربارهٔ کیم' },
+      { id: 'e5', ja: 'معرفیِ خودِ کیم' },
     ],
     correctOrder: ['e1', 'e2', 'e3', 'e4', 'e5'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'مسیر داستان: سلام → معرفی → پرسش → اصلاح → ورود کیم.',
-      f2HintFa: 'از سلامِ آغاز تا ورودِ کیمِ تازه‌وارد.',
-      f3ExplainFa: 'رویدادها به همین ترتیب رخ می‌دهند و مکالمه با معرفیِ کیم بسته می‌شود.',
+      f1Fa: 'داستان از سلام شروع می‌شود و با معرفی کیم تمام می‌شود.',
+      f2HintFa: 'اول سلام می‌شنویم، وسط مکالمه دربارهٔ یک نفر دیگر پرسش می‌شود و در پایان کیم خودش معرفی می‌کند.',
+      f3ExplainFa:
+        'ترتیب درست این است: سلام و شروع گفتگو → معرفی نام و ملیت → پرسیدن دربارهٔ یک نفر دیگر → اصلاح حدس نادرست دربارهٔ کیم → معرفی خودِ کیم.',
     },
     assessmentRole: 'mastery_M1',
   },
@@ -2014,24 +2010,28 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-kara-kimashita',
     lineRef: L(12),
     difficulty: 2,
-    promptFa: 'چرا گفت‌وگو با تعارف دوطرفه (よろしく) تمام شد؟',
+    promptFa: 'در خط ۱۲، عبارت «かんこくから きました» چه معنایی دارد؟',
     ...(() => {
       const { options, correctOptionId } = o3(
         'x',
-        'آیین ژاپنی پایان آشنایی است',
-        'چون معرفی ناقص ماند',
-        'چون کسی عصبانی شد',
+        'از کرهٔ جنوبی آمده‌ام.',
+        'اهل کرهٔ جنوبی هستم.',
+        'به کرهٔ جنوبی می‌روم.',
         1,
       );
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { a: 'همه کامل معرفی شدند.', c: 'هیچ تنش‌ای نیست!' },
+    distractorRationaleFa: {
+      a: 'این عبارت به‌تنهایی از خاستگاه و آمدن می‌گوید، نه صرفاً ملیت.',
+      c: 'در جملهٔ ژاپنی から مبدأ را نشان می‌دهد؛ معنی «به» نمی‌دهد.',
+    },
     feedback: {
-      f1Fa: 'よろしく おねがいします فرمول بستن آشنایی است.',
-      f2HintFa: 'هر دو طرف با هم می‌گویند.',
-      f3ExplainFa: 'پایان آیین معرفی = تعارف دوطرفه.',
+      f1Fa: 'به から دقت کن؛ این ذره مبدأ حرکت را نشان می‌دهد.',
+      f2HintFa: 'معنی جمله با «از ... آمدن» ارتباط دارد.',
+      f3ExplainFa: '«かんこくから きました» یعنی «از کرهٔ جنوبی آمده‌ام».',
     },
     assessmentRole: 'mastery_M1',
+    promptJa: 'かんこくから きました。',
   },
   // M2 — واژگان کلیدی در جملهٔ نو (20%)
   {
@@ -2041,17 +2041,20 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'voc-daigaku',
     lineRef: L(8),
     difficulty: 2,
-    promptFa: 'در جملهٔ ミキさんは だいがくの せんせいです، واژهٔ だいがく یعنی چه؟',
-    promptJa: 'ミキさんは だいがくの せんせいです',
+    promptFa: 'واژهٔ «だいがく» چه معنایی دارد؟',
+    promptJa: 'だいがく',
     ...(() => {
       const { options, correctOptionId } = o3('x', 'دانشگاه', 'کلاس', 'کتاب', 2);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { a: 'کلاس = クラス.', b: 'کتاب = ほん.' },
+    distractorRationaleFa: {
+      a: '«کلاس» در این فصل آموزش داده نشده و در این جمله هم به کار نرفته است.',
+      b: '«کتاب» معنای «だいがく» نیست.',
+    },
     feedback: {
-      f1Fa: 'واژهٔ مرکب است: だい (بزرگ) + がく (علم/مکتب) — جای بزرگِ علم و تحصیل.',
-      f2HintFa: 'の دو واژه را به هم می‌چسباند: استادِ آن جای بزرگِ درس.',
-      f3ExplainFa: 'だいがく = دانشگاه.',
+      f1Fa: 'این واژه نام یک نوع مکان آموزشی است.',
+      f2HintFa: 'جایی است برای آموزش در سطح عالی.',
+      f3ExplainFa: '«だいがく» یعنی «دانشگاه».',
     },
     assessmentRole: 'mastery_M2',
   },
@@ -2065,19 +2068,19 @@ export const FM01_EXERCISES: Exercise[] = [
     audio: { unit: 'word', wordId: 'voc-kankokujin' },
     lineRef: L(10),
     difficulty: 2,
-    promptFa: 'گوش بده: کیم چه ملیتی است؟',
+    promptFa: 'این واژه را بشنو. معنی درست کدام است؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'کره‌ای', 'چینی', 'ژاپنی', 0);
+      const { options, correctOptionId } = o3('x', 'اهل کرهٔ جنوبی', 'اهل چین', 'اهل ژاپن', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'چینی = ちゅうごくじん — همان فرضِ یامادا بود که رد شد.',
-      c: 'ژاپنی = にほんじん — خودِ یامادا ژاپنی است، نه کیم.',
+      b: '«اهل چین» می‌شود ちゅうごくじん.',
+      c: '«اهل ژاپن» می‌شود にほんじん.',
     },
     feedback: {
-      f1Fa: 'ملیتِ کیم: かんこくじんです.',
-      f2HintFa: 'سورا فرض یامادا را اصلاح می‌کند.',
-      f3ExplainFa: 'کیم کره‌ای است.',
+      f1Fa: 'به بخش آغازین واژه گوش بده.',
+      f2HintFa: 'واژه با «かんこく» آغاز می‌شود.',
+      f3ExplainFa: '«かんこくじん» یعنی «اهل کرهٔ جنوبی».',
     },
     assessmentRole: 'mastery_M2',
   },
@@ -2089,18 +2092,24 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-desu-qa',
     lineRef: L(5),
     difficulty: 2,
-    promptFa: 'در خط ۵، ね چه می‌کند؟',
+    promptFa: 'در خط ۵، جای خالی را کدام پایان‌بندی پر می‌کند؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'شنیده‌شده را تأیید می‌کند', 'پرسش می‌سازد', '«هم» می‌دهد', 2);
+      const { options, correctOptionId } = o3('x', 'ね', 'か', 'も', 0);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { a: 'پرسش‌سازی کارِ か است.', b: '«هم» دادن کارِ も است.' },
+    distractorRationaleFa: {
+      b: 'با «か» جمله سؤال مستقیم می‌شود؛ این‌جا یامادا در حال تأیید است، نه پرسیدن.',
+      c: '«も» معنی «هم» می‌دهد و جای موضوع جمله را می‌گیرد؛ این‌جا دنبال تأیید هستیم.',
+    },
     feedback: {
-      f1Fa: 'ね = تأیید شنیده‌ها.',
-      f2HintFa: '«پس سورا هستید…»',
-      f3ExplainFa: 'جملهٔ تأیید: ソラさんですね = پس سورا هستید.',
+      f1Fa: '«ですね» برداشت گوینده را مودبانه تأیید می‌کند.',
+      f2HintFa: 'یامادا نام سورا را شنیده و آن را به شکل مودبانه تأیید می‌کند.',
+      f3ExplainFa:
+        'جملهٔ تأیید «ソラさんですね» یعنی «پس شما سورا-سان هستید» — «ね» تأیید مودبانه است؛ سؤال مستقیم با «ですか» ساخته می‌شود.',
     },
     assessmentRole: 'mastery_M3',
+    clozeTokens: ['ソラさん', 'です', null, '。'],
+    promptJa: 'ソラさんです___。',
   },
   {
     id: 'ex-fm01-gate-m3-2',
@@ -2109,21 +2118,21 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'gr-dewa-arimasen',
     lineRef: L(10),
     difficulty: 2,
-    promptFa: 'جای خالی: わたしは がくせい___。(دانشجو نیستم)',
-    promptJa: 'わたしは がくせい___。',
-    clozeTokens: ['わたしは', 'がくせい', null, '。'],
+    promptFa: 'در خط ۱۰، کدام عبارت می‌گوید کیم چینی نیست؟',
+    promptJa: 'キムさんは ちゅうごくじん___。',
+    clozeTokens: ['キムさんは', 'ちゅうごくじん', null, '。'],
     ...(() => {
       const { options, correctOptionId } = o3('x', 'では ありません', 'です', 'ですか', 1);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'مثبت شد — «نیستم» نفی می‌خواهد.',
-      c: 'جمله را پرسشی کردی — این‌جا خبرِ منفی لازم است.',
+      a: '«です» جمله را مثبت می‌کند («کیم چینی است»)، اما جملهٔ موردنظر منفی است.',
+      c: '«ですか» جمله را به سؤال تبدیل می‌کند، اما اینجا به یک جملهٔ خبریِ منفی نیاز داریم.',
     },
     feedback: {
-      f1Fa: 'نفی مؤدبانه.',
-      f2HintFa: 'ترجمهٔ فارسی «نیستم» می‌گوید: نفی لازم است.',
-      f3ExplainFa: 'がくせいでは ありません = دانشجو نیستم.',
+      f1Fa: 'در این جمله، سورا حدس یامادا را به شکل مودبانه رد می‌کند.',
+      f2HintFa: 'به دنبال شکل منفیِ مودبانه‌ای بگرد که بعد از نام ملیت می‌آید.',
+      f3ExplainFa: '«キムさんは ちゅうごくじんでは ありません» یعنی «کیم چینی نیست».',
     },
     assessmentRole: 'mastery_M3',
   },
@@ -2134,7 +2143,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'sov-bridge-persian',
     lineRef: L(12),
     difficulty: 2,
-    promptFa: 'بچین: «از کره آمدم»',
+    promptFa: 'جملهٔ «از کرهٔ جنوبی آمده‌ام» را بساز.',
     chunks: [
       { id: 'go1', ja: 'かんこくから' },
       { id: 'go2', ja: 'きました' },
@@ -2142,9 +2151,9 @@ export const FM01_EXERCISES: Exercise[] = [
     correctOrder: ['go1', 'go2'],
     distractorRationaleFa: {},
     feedback: {
-      f1Fa: 'خاستگاه + から + فعل.',
-      f2HintFa: 'مکان اول می‌نشیند؛ فعلِ گذشته آخر.',
-      f3ExplainFa: 'かんこくから きました.',
+      f1Fa: 'اول مبدأ را با から مشخص کن و سپس فعل را بیاور.',
+      f2HintFa: 'ذرهٔ «از» بعد از نام مکان می‌آید و فعلِ آمدن در پایان قرار می‌گیرد.',
+      f3ExplainFa: 'ترتیب درست: «かんこくから きました»؛ یعنی «از کرهٔ جنوبی آمده‌ام».',
     },
     assessmentRole: 'mastery_M3',
   },
@@ -2158,19 +2167,25 @@ export const FM01_EXERCISES: Exercise[] = [
     audioLineRef: L(7),
     lineRef: L(7),
     difficulty: 2,
-    promptFa: 'گوش بده (خط ۷، بدون متن): دربارهٔ چه کسی پرسید؟',
+    promptFa: 'اگر خط ۷ را گوش بدهی (یا در مکالمه مرور کنی)، این پرسش دربارهٔ چه کسی است؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'شخص سومی که کنار پنجره است', 'خودِ گوینده', 'صاحب کافه', 1);
+      const { options, correctOptionId } = o3(
+        'x',
+        'دربارهٔ یک نفر دیگر که آنجا حضور دارد',
+        'دربارهٔ خودِ گوینده',
+        'دربارهٔ صاحب کافه',
+        1,
+      );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'あのかた شخصِ سوم را می‌گوید — گوینده از خودش نمی‌پرسد.',
-      c: 'گوینده خودش صاحب کافه است — این پرسش دربارهٔ شخصِ سوم بود.',
+      a: '«あのかた» برای اشاره به خودِ گوینده استفاده نمی‌شود.',
+      c: 'صاحب کافه همان یامادا است؛ این پرسش دربارهٔ یک نفر دیگر مطرح می‌شود.',
     },
     feedback: {
-      f1Fa: 'あのかた = شخص سوم.',
-      f2HintFa: 'پرسش دربارهٔ حاضرِ گفت‌وگو نیست.',
-      f3ExplainFa: 'دربارهٔ علی پرسید.',
+      f1Fa: 'واژهٔ «あのかた» برای اشارهٔ محترمانه به یک نفر دیگر استفاده می‌شود.',
+      f2HintFa: 'میکی می‌خواهد بداند آن شخص سوم کیست.',
+      f3ExplainFa: 'میکی دربارهٔ یک نفر دیگر (علی) می‌پرسد: «あのかたは どなたですか».',
     },
     assessmentRole: 'mastery_M4',
   },
@@ -2178,26 +2193,32 @@ export const FM01_EXERCISES: Exercise[] = [
     id: 'ex-fm01-gate-m4-2',
     type: 'listen-who-asked',
     targetSkill: 'listening',
-    targetConcept: 'listen-vowel-length',
-    assessesConcepts: ['gr-mo', 'voc-kankokujin'],
+    targetConcept: 'identity-question',
+    assessesConcepts: ['gr-mo', 'voc-chuugokujin'],
     audioLineRef: L(9),
     lineRef: L(9),
     difficulty: 3,
     /* AUDIO-UNIT: line-level «what was asked» — correct unit; label
      * renumbered to the REAL line (L9 — the も question; «خط ۱۰» was wrong). */
-    promptFa: 'گوش بده (خط ۹): چه پرسشی پرسیده شد؟',
+    promptFa: 'اگر خط ۹ را گوش بدهی (یا در مکالمه مرور کنی)، یامادا چه چیزی می‌پرسد؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'آیا کیم هم چینی است؟', 'آیا کیم معلم است؟', 'کیم از کجا آمد؟', 2);
+      const { options, correctOptionId } = o3(
+        'x',
+        'آیا کیم هم چینی است؟',
+        'آیا کیم استاد است؟',
+        'کیم از کجا آمده است؟',
+        2,
+      );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'پرسش دربارهٔ شغل نبود — شغلِ علی مطرح شد، نه کیم.',
-      b: 'خاستگاهِ کیم را خودِ کیم در معرفی‌اش می‌گوید — این پرسش با も دربارهٔ هم‌گروهی با سورا بود.',
+      a: 'در این خط دربارهٔ شغل کیم پرسیده نمی‌شود.',
+      b: 'خاستگاه کیم را خودش در معرفی‌اش می‌گوید؛ این پرسش دربارهٔ ملیت کیم بود.',
     },
     feedback: {
-      f1Fa: 'پرسش دربارهٔ ملیتِ کیم با も.',
-      f2HintFa: 'キムさんも…',
-      f3ExplainFa: 'キムさんも ちゅうごくじんですか.',
+      f1Fa: 'در این خط، یامادا یک حدس می‌زند و دربارهٔ ملیت کیم سؤال می‌پرسد.',
+      f2HintFa: 'به ساخت «キムさんも ...ですか» توجه کن.',
+      f3ExplainFa: 'شنیده‌شده این پرسش است: «キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟».',
     },
     assessmentRole: 'mastery_M4',
   },
@@ -2211,25 +2232,26 @@ export const FM01_EXERCISES: Exercise[] = [
     audioLineRef: L(10),
     lineRef: L(10),
     difficulty: 2,
-    promptFa: 'چه کسی با いいえ شروع کرد و چرا؟',
+    promptFa: 'در خط ۱۰، چه کسی جمله را با «いいえ» شروع می‌کند و چرا؟',
     ...(() => {
       const { options, correctOptionId } = o3(
         'x',
-        'سورا — فرض غلط را مؤدبانه رد کرد',
-        'یامادا — از خبر ناراحت شد',
-        'کیم — خودش را معرفی کرد',
+        'سورا — چون می‌خواهد حدس نادرست دربارهٔ کیم را مودبانه اصلاح کند',
+        'یامادا — چون از جواب ناراحت شده است',
+        'کیم — چون می‌خواهد خودش را معرفی کند',
         0,
       );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'ناراحتی در کار نیست — اصلاح اطلاعات است.',
-      c: 'گویندهٔ این رد سوراست — کیم فقط موضوعِ جمله است.',
+      b: 'در این جمله نشانه‌ای از ناراحتی یا دعوا نیست؛ فقط یک اصلاح مودبانه است.',
+      c: 'موضوع جمله کیم است، اما گویندهٔ این جمله سوراست.',
     },
     feedback: {
-      f1Fa: 'いいえ ردِّ اطلاعاتِ غلط است، نه شخص.',
-      f2HintFa: 'صدا همین‌جا قابل پخش است: لحن آرام است — いいえ یعنی «نه»، ردّ مؤدبانهٔ فرض؛ نه خشم و نه معرفی.',
-      f3ExplainFa: 'سورا: いいえ、キムさんは ちゅうごくじんでは ありません。',
+      f1Fa: '«いいえ» اینجا برای ردّ مودبانهٔ یک حدس نادرست آمده است.',
+      f2HintFa: 'بعد از «いいえ»، گوینده توضیح می‌دهد که کیم چینی نیست و اهل کرهٔ جنوبی است.',
+      f3ExplainFa:
+        'گوینده سوراست. او می‌گوید: «いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです» یعنی حدس را رد می‌کند و اطلاعات درست را می‌گوید.',
     },
     assessmentRole: 'mastery_M5',
   },
@@ -2240,7 +2262,7 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'chrk-wakarimashita',
     lineRef: L(11),
     difficulty: 2,
-    promptFa: 'یامادا اطلاعات تازه‌ای دربارهٔ کیم گرفت — واکنش او چه بود؟ (خط ۱۱)',
+    promptFa: 'در خط ۱۱، یامادا بعد از شنیدن اطلاعات درست دربارهٔ کیم چه واکنشی نشان می‌دهد؟',
     ...(() => {
       const { options, correctOptionId } = o3(
         'x',
@@ -2252,13 +2274,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      a: 'این معرفیِ خودِ کیم است — واکنشِ یامادا نیست.',
-      c: 'این معرفیِ خودِ یامادا در آغاز مکالمه بود — واکنش به خبرِ کیم این نیست.',
+      a: 'این جمله معرفی خودِ کیم است، نه واکنش یامادا.',
+      c: 'این جمله معرفی یامادا در آغاز مکالمه است و به خبر تازه مربوط نیست.',
     },
     feedback: {
-      f1Fa: 'واکنش = دریافت اطلاعات.',
-      f2HintFa: 'دو جملهٔ پشت‌سرهم.',
-      f3ExplainFa: 'そうですか。わかりました。',
+      f1Fa: 'وقتی خبر تازه‌ای می‌شنوی، می‌توانی اول واکنش نشان بدهی و بعد بگویی فهمیده‌ای.',
+      f2HintFa: 'واکنش یامادا دو جملهٔ کوتاه پشت سر هم است.',
+      f3ExplainFa: 'پاسخ درست «そうですか。わかりました» است؛ یعنی «آه، این‌طور است. فهمیدم.»',
     },
     assessmentRole: 'mastery_M5',
   },
@@ -2271,18 +2293,21 @@ export const FM01_EXERCISES: Exercise[] = [
     assessesConcepts: ['gr-mo', 'gr-desu-identity'],
     lineRef: L(9),
     difficulty: 2,
-    promptFa: 'تمایز は/も: «کیم هم (مثل سورا) چینی است؟»',
+    promptFa: 'جای خالی را کامل کن: «کیم هم چینی است؟»',
     promptJa: 'キムさん___ ちゅうごくじんですか。',
     clozeTokens: ['キムさん', null, 'ちゅうごくじんですか', '。'],
     ...(() => {
       const { options, correctOptionId } = o3('x', 'も', 'は', 'ね', 1);
       return { options, correctOptionId };
     })(),
-    distractorRationaleFa: { a: 'は فقط موضوع را علامت می‌زند — «هم» نمی‌دهد.', c: 'ね تأکید است.' },
+    distractorRationaleFa: {
+      c: '«ね» نشانهٔ تأیید/هم‌دلی است و بعد از «です» می‌آید، نه به‌جای «は/も» در جایگاه موضوع جمله.',
+      a: 'با «は» فقط دربارهٔ کیم به‌تنهایی پرسیده می‌شد؛ معنی «هم» را «も» می‌رساند.',
+    },
     feedback: {
-      f1Fa: 'معنی «هم» با も ساخته می‌شود.',
-      f2HintFa: 'مثل سورا بودن → も.',
-      f3ExplainFa: 'キムさんも ちゅうごくじんですか.',
+      f1Fa: 'این سؤال معنی «هم» دارد.',
+      f2HintFa: 'یامادا دارد ملیت کیم را با ملیت سورا مقایسه می‌کند.',
+      f3ExplainFa: 'پاسخ درست «も» است.',
     },
     assessmentRole: 'practice',
   },
@@ -2300,19 +2325,25 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'greet-first-meeting',
     assessesConcepts: ['greet-first-meeting'],
     difficulty: 1,
-    promptFa: 'کل مکالمه را دیدی — این داستان کجا می‌گذرد؟',
+    promptFa: 'این گفتگو در مجموع دربارهٔ چیست؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'در یک کافه', 'در کلاس درس', 'در کتابخانه', 0);
+      const { options, correctOptionId } = o3(
+        'x',
+        'آشنایی و معرفی چند نفر به یکدیگر',
+        'سفارش غذا در کافه',
+        'پرسیدن مسیر رفت‌وآمد',
+        0,
+      );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'کلاس درس نیست — میکی و یامادا در کافه با هم سلام و احوال‌پرسی می‌کنند.',
-      c: 'کتابخانه نیست — داستان در کافهٔ یامادا می‌گذرد.',
+      b: 'با اینکه صحنه در کافه می‌گذرد، موضوع گفتگو سفارش غذا نیست.',
+      c: 'در گفتگو کسی دربارهٔ مسیر یا آدرس سؤال نمی‌کند.',
     },
     feedback: {
-      f1Fa: 'در ابتدای مکالمه، میکی وارد کافهٔ یامادا می‌شود.',
-      f2HintFa: 'سلام آقای یامادا — صاحب کافه.',
-      f3ExplainFa: 'محیطِ داستان: کافه‌ای کوچک نزدیک دانشگاه در توکیو.',
+      f1Fa: 'به گفت‌وگوی آغازین و معرفی افراد توجه کن.',
+      f2HintFa: 'چند نفر به هم سلام می‌کنند و خودشان را معرفی می‌کنند.',
+      f3ExplainFa: 'محور این مکالمه آشنایی و معرفی افراد است. لازم نیست در این مرحله همهٔ واژه‌ها را بفهمی.',
     },
     assessmentRole: 'practice',
   },
@@ -2323,19 +2354,25 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'greet-first-meeting',
     assessesConcepts: ['greet-first-meeting'],
     difficulty: 1,
-    promptFa: 'در مکالمه‌ای که دیدی، سورا اهل کجاست؟',
+    promptFa: 'در بخش نخست مکالمه، شخصیت‌ها بیشتر چه کاری انجام می‌دهند؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'چین', 'کره', 'ژاپن', 0);
+      const { options, correctOptionId } = o3(
+        'x',
+        'به هم سلام می‌کنند و خودشان را معرفی می‌کنند',
+        'برای سفر برنامه‌ریزی می‌کنند',
+        'دربارهٔ تکلیف کلاس صحبت می‌کنند',
+        0,
+      );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'کره خاستگاه کیم است، نه سورا — این دو را جا نگیر.',
-      c: 'سورا ژاپنی نیست — او مهمان تازهٔ کافه است.',
+      b: 'در این بخش صحبتی از برنامه‌ریزی سفر نیست.',
+      c: 'موضوع گفتگو تکلیف یا درس نیست؛ افراد در حال آشنایی‌اند.',
     },
     feedback: {
-      f1Fa: 'سورا در ابتدای مکالمه خودش را معرفی می‌کند — ملیتش بخشی از همان معرفی است.',
-      f2HintFa: 'فرمول مکالمه: نام + ملیت.',
-      f3ExplainFa: 'سورا در همان ابتدا می‌گوید: «من چینی‌ام».',
+      f1Fa: 'به عبارت‌های آغازین گفتگو و معرفی‌های کوتاه توجه کن.',
+      f2HintFa: 'در این بخش چند نفر نام یا اطلاعاتی دربارهٔ خودشان می‌گویند.',
+      f3ExplainFa: 'بخش نخست مکالمه دربارهٔ سلام و احوال‌پرسی و معرفی اولیهٔ افراد است.',
     },
     assessmentRole: 'practice',
   },
@@ -2346,25 +2383,25 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'greet-first-meeting',
     assessesConcepts: ['greet-first-meeting'],
     difficulty: 1,
-    promptFa: 'در پایان این نیمهٔ مکالمه چه اتفاقی افتاد؟',
+    promptFa: 'نزدیک پایان مکالمه چه اتفاقی می‌افتد؟',
     ...(() => {
       const { options, correctOptionId } = o3(
         'x',
-        'مهمان تازه‌ای وارد شد و خودش را معرفی کرد',
-        'کافه تعطیل شد و همه رفتند',
-        'یامادا از میکی معذرت‌خواهی کرد',
+        'یک نفر تازه وارد می‌شود و خودش را معرفی می‌کند',
+        'همه خداحافظی می‌کنند و کافه تعطیل می‌شود',
+        'یامادا از میکی عذرخواهی می‌کند',
         0,
       );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'تعطیلی در کار نیست — مکالمه با ورود کیم گرم‌تر می‌شود.',
-      c: 'معذرت‌خواهی نمی‌بینی — یک آشنایی تازه شروع می‌شود.',
+      b: 'در پایان مکالمه نشانه‌ای از تعطیل شدن کافه یا خداحافظی همه نیست.',
+      c: 'در مکالمه عذرخواهی نمی‌شنویم.',
     },
     feedback: {
-      f1Fa: 'یک صدای تازه در پایان بود.',
-      f2HintFa: 'آداب آشنایی — مثل شروع مکالمه.',
-      f3ExplainFa: 'کیم وارد کافه شد و خودش را معرفی کرد — نیمهٔ دوم فصل دربارهٔ اوست.',
+      f1Fa: 'به بخش پایانی مکالمه گوش بده؛ یک نفر تازه وارد گفتگو می‌شود.',
+      f2HintFa: 'بعد از صحبت‌های سورا و یامادا، صدای معرفی تازه‌ای را می‌شنوی.',
+      f3ExplainFa: 'نزدیک پایان، کیم به گفتگو می‌پیوندد و خودش را معرفی می‌کند.',
     },
     assessmentRole: 'practice',
   },
@@ -2375,19 +2412,19 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'greet-first-meeting',
     assessesConcepts: ['greet-first-meeting'],
     difficulty: 1,
-    promptFa: 'در مکالمه‌ای که دیدی، کیم اهل کجاست؟',
+    promptFa: 'در نیمهٔ دوم مکالمه، چه کسی به جمع اضافه می‌شود؟',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'کره', 'چین', 'ژاپن', 0);
+      const { options, correctOptionId } = o3('x', 'کیم', 'علی', 'یامادا', 0);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'چین خاستگاه سوراست — یامادا دقیقاً همین را اشتباه گرفت.',
-      c: 'کیم ژاپنی نیست — او هم مثل سورا مهمان تازه است.',
+      b: 'علی از قبل در کافه حضور دارد؛ در این بخش شخص تازه‌ای وارد می‌شود.',
+      c: 'یامادا صاحب کافه است و از آغاز مکالمه حضور دارد.',
     },
     feedback: {
-      f1Fa: 'فرضِ یامادا دربارهٔ کیم درست از آب درنیامد.',
-      f2HintFa: 'کشوری غیر از چین — کشوری که یامادا گمانش را نکرد.',
-      f3ExplainFa: 'کیم می‌گوید: «از کره آمده‌ام» — ردّ مؤدبانهٔ فرض یامادا.',
+      f1Fa: 'به آغاز نیمهٔ دوم مکالمه توجه کن.',
+      f2HintFa: 'شخص تازه‌ای می‌آید و بعد خودش را معرفی می‌کند.',
+      f3ExplainFa: 'کیم به جمع اضافه می‌شود و در ادامه خودش را معرفی می‌کند.',
     },
     assessmentRole: 'practice',
   },
@@ -2398,25 +2435,25 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'greet-first-meeting',
     assessesConcepts: ['greet-first-meeting'],
     difficulty: 1,
-    promptFa: 'یامادا در این نیمه ابتدا چه گمانی دربارهٔ کیم داشت؟',
+    promptFa: 'یامادا اول دربارهٔ کیم چه حدسی می‌زند؟',
     ...(() => {
       const { options, correctOptionId } = o3(
         'x',
-        'اینکه او هم مثل سورا چینی است',
-        'اینکه او کره‌ای است',
-        'اینکه او ژاپنی است',
+        'فکر می‌کند کیم هم چینی است',
+        'فکر می‌کند کیم اهل کرهٔ جنوبی است',
+        'فکر می‌کند کیم ژاپنی است',
         0,
       );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'گمان اولیه همین بود که غلط از آب درآمد — پاسخ درست گمانِ غلطِ یاماداست.',
-      c: 'یامادا کیم را ژاپنی نمی‌پندارد — او کیم را به سورا شبیه می‌داند.',
+      b: 'کیم واقعاً اهل کرهٔ جنوبی است، اما حدسِ اولِ یامادا این نبود.',
+      c: 'یامادا دربارهٔ ژاپنی‌بودن کیم حدسی نمی‌زند؛ پرسشِ او دربارهٔ چینی‌بودن بود.',
     },
     feedback: {
-      f1Fa: 'ترجمهٔ فارسی جملهٔ یامادا را دوباره بخوان: «خانم کیم هم چینی است؟»',
-      f2HintFa: 'واژهٔ «هم» — شبیه دانستن به سورا.',
-      f3ExplainFa: 'یامادا با «هم» گمان کرد کیم هم چینی است — و سورا اصلاحش کرد.',
+      f1Fa: 'یامادا ملیت کیم را با ملیت سورا مقایسه می‌کند و یک حدس می‌زند.',
+      f2HintFa: 'بعداً می‌فهمیم این حدس درست نبوده است.',
+      f3ExplainFa: 'یامادا اول فکر می‌کند کیم هم چینی است، اما سورا این حدس را اصلاح می‌کند.',
     },
     assessmentRole: 'practice',
   },
@@ -2427,25 +2464,25 @@ export const FM01_EXERCISES: Exercise[] = [
     targetConcept: 'greet-first-meeting',
     assessesConcepts: ['greet-first-meeting'],
     difficulty: 1,
-    promptFa: 'سورا فرض غلط یامادا را چگونه رد کرد؟',
+    promptFa: 'وقتی حدس یامادا اشتباه است، سورا چه می‌کند؟',
     ...(() => {
       const { options, correctOptionId } = o3(
         'x',
-        'مؤدبانه گفت نه — و گفت کیم کره‌ای است',
-        'سکوت کرد و بحث را عوض کرد',
-        'تأیید کرد که بله، چینی است',
+        'مودبانه می‌گوید «نه» و جواب درست را می‌گوید',
+        'چیزی نمی‌گوید و موضوع را عوض می‌کند',
+        'تأیید می‌کند که حدس درست بوده است',
         0,
       );
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'سکوت نبود — یک ردّ کامل با «نه» دیدی.',
-      c: 'تأیید نبود — پاسخ با «نه» شروع شد.',
+      b: 'سورا سکوت نمی‌کند و جواب را روشن می‌کند.',
+      c: 'او حدس یامادا را تأیید نمی‌کند.',
     },
     feedback: {
-      f1Fa: 'پاسخ سورا با واژهٔ «نه» شروع می‌شود و بعد با اصلاح ادامه پیدا می‌کند.',
-      f2HintFa: 'نه + اصلاح + واقعیت.',
-      f3ExplainFa: 'سورا گفت: «نه، خانم کیم چینی نیست؛ کره‌ای است.»',
+      f1Fa: 'در جواب سورا، هم «نه» هست و هم اطلاعات درست.',
+      f2HintFa: 'این یک اصلاح مودبانه است: ردِ حدس + گفتن جواب درست.',
+      f3ExplainFa: 'سورا مودبانه می‌گوید «نه» و توضیح می‌دهد که کیم اهل کرهٔ جنوبی است.',
     },
     assessmentRole: 'practice',
   },
@@ -2475,24 +2512,23 @@ export const FM01_EXERCISES: Exercise[] = [
     assessesConcepts: ['kj-4eba'],
     lineRef: L(3),
     difficulty: 1,
-    promptFa: 'این کانجی چه معنایی دارد؟',
+    promptFa: 'معنی این کانجی چیست؟',
     /* The glyph is the question vessel (meaning→recognition direction): the
      * learner RETRIEVES the meaning 人's kanji-card taught. Options are
      * PERSIAN meanings — no other kanji shape is on screen (K6). */
     promptJa: '人',
     ...(() => {
-      const { options, correctOptionId } = o3('x', 'انسان، شخص', 'سرزمین، کشور', 'یادگیری، درس', 2);
+      const { options, correctOptionId } = o3('x', 'انسان / شخص', 'کشور', 'درس', 2);
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      /* options after o3(splice at 2): a=سرزمین، کشور b=یادگیری، درس c=انسان، شخص(correct). */
-      a: 'این معنای 国 است — کانجیِ دیگرِ همین ایستگاه؛ 人 یعنی خودِ آدم.',
-      b: 'یادگیری/درس معنای واژه‌های دیگری از فصل‌های بعد است — 人 با آن‌ها کاری ندارد.',
+      a: '«کشور» معنی کانجی 国 است.',
+      b: 'این معنی به این کانجی مربوط نیست.',
     },
     feedback: {
-      f1Fa: 'شکلِ خودِ آدم است — دو ضربهٔ جدا از بالا.',
-      f2HintFa: 'به شکل نگاه کن: دو ضربه که از بالا شروع می‌شوند و به پایین باز می‌شوند.',
-      f3ExplainFa: '人 = انسان/شخص. دو ضربهٔ جدا از بالا؛ همین کانجی آخرِ همهٔ واژه‌های ملیت این فصل می‌نشیند.',
+      f1Fa: 'این کانجی در آخر واژه‌های ملیت می‌آید.',
+      f2HintFa: 'به شکلش نگاه کن؛ شبیه یک آدم ساده است.',
+      f3ExplainFa: '«人» یعنی «انسان/شخص».',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'kcard-jin',
@@ -2505,7 +2541,7 @@ export const FM01_EXERCISES: Exercise[] = [
     assessesConcepts: ['kj-4eba', 'voc-nihonjin'],
     lineRef: L(3),
     difficulty: 2,
-    promptFa: 'گوش بده — در این واژه، کانجی 人 چه خوانشی دارد؟',
+    promptFa: 'این واژه را بشنو. کانجی «人» در این واژه چه خوانده می‌شود؟',
     /* AUDIO-UNIT (word-anchor): the sound is the anchor word's standalone
      * asset (にほんじん) — the learner maps the kanji's reading INSIDE the
      * heard word (D-0006 — readings ride inside anchor words). Options are
@@ -2516,14 +2552,13 @@ export const FM01_EXERCISES: Exercise[] = [
       return { options, correctOptionId };
     })(),
     distractorRationaleFa: {
-      b: 'にん خوانشِ دیگری از همین کانجی است که در شمارش آدم‌ها می‌آید (さんにん = سه نفر) — در واژه‌های ملیت، «جین» می‌شنوی.',
-      c: 'ひと خوانشی است که وقتی کانجی تنها و بدون پسوند است می‌آید — در にほんじん آخرِ واژه «جین» است.',
+      b: '«にん» خوانش دیگری از همین کانجی است، اما در واژه‌های ملیت این فصل این‌طور خوانده نمی‌شود.',
+      c: '«ひと» خوانش دیگری است که اینجا استفاده نشده.',
     },
     feedback: {
-      f1Fa: 'واژهٔ شنیده‌شده با «نی‌هون‌جین» تمام شد — 人 داخل آن «جین» خوانده می‌شود.',
-      f2HintFa: 'آخر واژه را بشنو: …جین.',
-      f3ExplainFa:
-        'در にほんじん (نی‌هون‌جین) کانجی 人 با خوانش «じん» می‌آید — همهٔ ملیت‌های این فصل همین خوانش را دارند.',
+      f1Fa: 'آخر واژهٔ شنیده‌شده را دقت کن.',
+      f2HintFa: 'پایان واژه «...جین» است.',
+      f3ExplainFa: 'در «にほんじん»، کانجی 人 به صورت «じん» خوانده می‌شود.',
     },
     assessmentRole: 'practice',
     referenceBlockId: 'kcard-jin',

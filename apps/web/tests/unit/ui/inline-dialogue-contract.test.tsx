@@ -296,7 +296,7 @@ describe('StationRunner — the anchor station walks the dialogue INLINE', () =>
       // dialogue-comprehension questions ARE the stage (the first gist prompt)
       expect(screen.queryByText(fa.curriculum.dialogueGoToListen)).toBeNull();
       await waitFor(() => {
-        expect(screen.getByText('کل مکالمه را دیدی — این داستان کجا می‌گذرد؟')).toBeTruthy();
+        expect(screen.getByText('این گفتگو در مجموع دربارهٔ چیست؟')).toBeTruthy();
       });
     },
   );

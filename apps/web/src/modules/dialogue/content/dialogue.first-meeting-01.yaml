@@ -46,7 +46,7 @@ meta:
     at: 2026-11-04
 
 dialogue_ref: dlg-first-meeting-01
-scene: کافه‌ای کوچک نزدیک دانشگاه در توکیو، بعدازظهر — میکی دوستش سورا را برای اولین بار به کافهٔ یامادا می‌آورد؛ کیم، همکلاسی کره‌ای سورا، به میز کناری می‌رود و کنار پنجره علی — استاد ایرانی — کتاب ژاپنی می‌خواند
+scene: کافه‌ای کوچک نزدیک دانشگاه در توکیو، بعدازظهر — میکی دوستش سورا را برای نخستین بار به کافهٔ یامادا می‌آورد. علی، استاد ایرانی، کنار پنجره نشسته و کتاب ژاپنی می‌خواند. کمی بعد کیم، هم‌کلاسیِ اهل کرهٔ جنوبیِ سورا، هم می‌رسد.
 characters: [chr-miki, chr-yamada, chr-sora, chr-kim]
 turn_gap_default_ms: 550
 
@@ -58,7 +58,7 @@ lines:
       - { surface: こんにちは, reading: こんにちは, pos: interjection, chunk: chrk-konnichiwa }
       - { surface: 、, reading: 、, pos: punctuation }
       - { surface: やまださん, reading: やまださん, pos: proper-noun }
-    fa: سلام آقای یامادا.
+    fa: سلام، یامادا-سان.
     teaches: [chrk-konnichiwa]
     emotion_tag: happy
     gap_after_ms: 500
@@ -70,7 +70,7 @@ lines:
       - { surface: こんにちは, reading: こんにちは, pos: interjection, chunk: chrk-konnichiwa }
       - { surface: 、, reading: 、, pos: punctuation }
       - { surface: ミキさん, reading: みきさん, pos: proper-noun }
-    fa: سلام خانم میکی.
+    fa: سلام، میکی-سان.
     emotion_tag: happy
     gap_after_ms: 600
 
@@ -91,7 +91,7 @@ lines:
       - { surface: よろしく, reading: よろしく, pos: adverb, chunk: chrk-yoroshiku }
       - { surface: おねがい, reading: おねがい, pos: noun, chunk: chrk-yoroshiku }
       - { surface: します, reading: します, pos: verb-polite, chunk: chrk-yoroshiku }
-    fa: از آشنایی‌تان خوشبختم؛ یامادا هستم. ژاپنی‌ام. یوروشیکو اونِگای‌شیماس.
+    fa: از آشنایی با شما خوشوقتم. من یامادا هستم؛ ژاپنی‌ام. امیدوارم از این به بعد رابطهٔ خوبی با هم داشته باشیم. (یوروشیکو اونِگای‌شیماس)
     teaches: [chrk-hajimemashite, chrk-yoroshiku, voc-watashi, voc-nihonjin, gr-desu-identity]
     emotion_tag: neutral
     gap_after_ms: 650
@@ -108,7 +108,7 @@ lines:
       - { surface: よろしく, reading: よろしく, pos: adverb, chunk: chrk-yoroshiku }
       - { surface: おねがい, reading: おねがい, pos: noun, chunk: chrk-yoroshiku }
       - { surface: します, reading: します, pos: verb-polite, chunk: chrk-yoroshiku }
-    fa: از آشنایی‌تان خوشبختم؛ سورا هستم. یوروشیکو اونِگای‌شیماس.
+    fa: از آشنایی با شما خوشوقتم. من سورا هستم. امیدوارم از این به بعد رابطهٔ خوبی با هم داشته باشیم. (یوروشیکو اونِگای‌شیماس)
     teaches: [gr-desu-identity]
     emotion_tag: neutral
     gap_after_ms: 600
@@ -125,7 +125,7 @@ lines:
       - { surface: です, reading: です, pos: copula }
       - { surface: か, reading: か, pos: particle }
       - { surface: 。, reading: 。, pos: punctuation }
-    fa: پس سورا هستید. چینی هستید؟
+    fa: پس شما سورا-سان هستید. چینی هستید؟
     teaches: [gr-desu-qa, voc-chuugokujin]
     emotion_tag: thinking
     gap_after_ms: 550
@@ -141,7 +141,7 @@ lines:
       - { surface: ちゅうごくじん, reading: ちゅうごくじん, pos: noun }
       - { surface: です, reading: です, pos: copula }
       - { surface: 。, reading: 。, pos: punctuation }
-    fa: بله، من چینی‌ام.
+    fa: بله، من چینی هستم.
     teaches: [gr-desu-identity, voc-chuugokujin]
     emotion_tag: happy
     gap_after_ms: 550
@@ -156,7 +156,7 @@ lines:
       - { surface: です, reading: です, pos: copula }
       - { surface: か, reading: か, pos: particle }
       - { surface: 。, reading: 。, pos: punctuation }
-    fa: آن شخص کیست؟ (مؤدبانه)
+    fa: ایشان چه کسی هستند؟
     teaches: [voc-anokata, chrk-anokata-donata, gr-desu-qa]
     emotion_tag: thinking
     gap_after_ms: 550
@@ -176,7 +176,7 @@ lines:
       - { surface: せんせい, reading: せんせい, pos: noun }
       - { surface: です, reading: です, pos: copula }
       - { surface: 。, reading: 。, pos: punctuation }
-    fa: آقای علی است. ایرانی است. استاد دانشگاه است.
+    fa: ایشان علی-سان هستند؛ ایرانی‌اند و استاد دانشگاه‌اند.
     teaches: [voc-iranjin, voc-daigaku, voc-sensee, gr-desu-identity]
     emotion_tag: neutral
     gap_after_ms: 600
@@ -191,7 +191,7 @@ lines:
       - { surface: です, reading: です, pos: copula }
       - { surface: か, reading: か, pos: particle }
       - { surface: 。, reading: 。, pos: punctuation }
-    fa: خانم کیم هم چینی است؟
+    fa: آیا کیم-سان هم چینی است؟
     teaches: [gr-mo]
     emotion_tag: thinking
     gap_after_ms: 550
@@ -211,7 +211,7 @@ lines:
       - { surface: かんこくじん, reading: かんこくじん, pos: noun }
       - { surface: です, reading: です, pos: copula }
       - { surface: 。, reading: 。, pos: punctuation }
-    fa: نه، خانم کیم چینی نیست. کره‌ای است.
+    fa: نه، کیم-سان چینی نیست؛ اهل کرهٔ جنوبی است.
     teaches: [gr-dewa-arimasen, voc-kankokujin, chrk-iie]
     emotion_tag: neutral
     gap_after_ms: 600
@@ -224,7 +224,7 @@ lines:
       - { surface: 。, reading: 。, pos: punctuation }
       - { surface: わかりました, reading: わかりました, pos: verb-polite, chunk: chrk-wakarimashita }
       - { surface: 。, reading: 。, pos: punctuation }
-    fa: اه، می‌فهمم. فهمیدم.
+    fa: آهان، این‌طور است. متوجه شدم.
     teaches: [chrk-soodesuka, chrk-wakarimashita]
     emotion_tag: neutral
     gap_after_ms: 650
@@ -245,7 +245,7 @@ lines:
       - { surface: よろしく, reading: よろしく, pos: adverb, chunk: chrk-yoroshiku }
       - { surface: おねがい, reading: おねがい, pos: noun, chunk: chrk-yoroshiku }
       - { surface: します, reading: します, pos: verb-polite, chunk: chrk-yoroshiku }
-    fa: از آشنایی‌تان خوشبختم؛ کیم هستم. از کره آمده‌ام. یوروشیکو اونِگای‌شیماس.
+    fa: از آشنایی با شما خوشوقتم؛ من کیم هستم. از کرهٔ جنوبی آمده‌ام. امیدوارم از این به بعد رابطهٔ خوبی با هم داشته باشیم. (یوروشیکو اونِگای‌شیماس)
     teaches: [gr-kara-kimashita, voc-kara, voc-kimashita]
     emotion_tag: happy
     gap_after_ms: 600
@@ -258,7 +258,7 @@ lines:
       - { surface: よろしく, reading: よろしく, pos: adverb, chunk: chrk-yoroshiku }
       - { surface: おねがい, reading: おねがい, pos: noun, chunk: chrk-yoroshiku }
       - { surface: します, reading: します, pos: verb-polite, chunk: chrk-yoroshiku }
-    fa: یوروشیکو اونِگای‌شیماس. (یامادا و سورا با هم)
+    fa: امیدواریم از این به بعد رابطهٔ خوبی با هم داشته باشیم. (سورا و یامادا با هم — یوروشیکو اونِگای‌شیماس)
     teaches: [chrk-yoroshiku]
     emotion_tag: happy
     gap_after_ms: 450
