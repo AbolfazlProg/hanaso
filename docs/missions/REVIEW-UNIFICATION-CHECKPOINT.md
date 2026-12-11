@@ -35,10 +35,20 @@
 - Dry Run هر دو migration روی fixture اجرا شد.
 - مرورگر: vocab، kana، Review All، Settings، Swipe، Flip، Refresh، Responsive.
 
-## CP-4 — انتشار
+## CP-4 — Merge و انتشار Production
 
-- Push شاخه؛ PR #273 mergeable/clean.
-- CI کامل: [run 48784343441](https://github.com/AbolfazlProg/hanaso/actions/runs/48784343441)
-  — verify + integration(PG18) + compose smoke سبز.
-- گام بعد: Merge PR #273 به main، سپس `production-deploy.yml` با SHA دقیق، سپس
-  QA Production (واژگان، کانا، Review All).
+- Merge PR #273 (squash) → main @ `be130c36e92e4b0e7aa40c37170ae20378b9edf2`.
+- CI main: [run 48785703974](https://github.com/AbolfazlProg/hanaso/actions/runs/48785703974)
+  — verify + integration(PG18) + compose smoke + image → GHCR سبز.
+- `production-deploy.yml` dispatch شد اما SSH از GitHub runner به VPS timeout خورد؛
+  با ttyd و مراحل staged deploy استاندارد (backup → pull → migrate → swap → health)
+  مستقر شد.
+- Migrationهای 0016/0017 اعمال؛ data migration واژگان (۱۳۸ ردیف) و کانا (۷۵ ردیف)
+  با backup table اجرا شد؛ revlogها دست‌نخورده.
+- QA Production با `qa_review_2026_1211`: واژگان، کانا، Review All با Flip/Good
+  و revlog واقعی؛ شمارنده‌ها ۸/۵/۱۳.
+
+## CP-5 — گزارش
+
+- گزارش کامل: `docs/missions/REVIEW-UNIFICATION-REPORT.md` (به‌روزرسانی با SHA
+  Production و Migration).
