@@ -45,7 +45,6 @@ interface RevlogRow {
   card_before: Card | null;
 }
 
-
 /** A no-database dry run of the SAME mapping, for local/CI evidence. It
  *  exercises the reporting path without touching any real row. */
 function runFixture(): void {
