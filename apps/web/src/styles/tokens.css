@@ -276,12 +276,18 @@
      an internal scroll. Hide them ONLY on this very short viewport. */
   [data-review-back] .rounded-lg.border,
   [data-review-back] .text-small,
-  [data-review-back] .text-caption {
+  [data-review-back] .text-caption,
+  [data-review-back] .text-micro {
     display: none;
   }
   [data-review-back] {
     gap: 0.2rem;
     padding: 0.3rem 0.5rem;
+  }
+  /* the term stays readable but no longer needs 44px on a 200px card */
+  [data-review-back] .fg {
+    font-size: 1.5rem !important;
+    line-height: 1.1 !important;
   }
 }
 
