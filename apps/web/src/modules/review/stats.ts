@@ -23,7 +23,7 @@
  *  - store outages degrade one category to null without poisoning the others.
  */
 import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
-import { KANA_SRS_DIMENSIONS, type KanaSrsCard } from '@/modules/kana-srs/scheduler';
+import { buildKanaSrsQueueWithCount, KANA_SRS_DIMENSIONS, type KanaSrsCard } from '@/modules/kana-srs/scheduler';
 import { buildVocabSrsQueueWithCount, VOCAB_SRS_FACETS, type VocabSrsCard } from '@/modules/vocab-srs/scheduler';
 
 /** The product's shared review day boundary: 04:00 Asia/Tehran (the legacy
@@ -206,6 +206,26 @@ export function bucketizeVocabWordCards(
   return { dueCards: dueCount, dueTurns: entries.length, overdueTurns, newTurns, learningTurns };
 }
 
+/** The word-level kana counter (owner mission 2026-12-11): ONE due card per
+ *  kana. The queue may carry several assessment turns for a coverage kana;
+ *  `dueCards` counts the kana once, `dueTurns` counts the real turns. */
+export function bucketizeKanaWordCards(
+  cards: KanaSrsCard[],
+  now: Date,
+  dayStart: Date,
+): Pick<ReviewCategoryStats, 'dueCards' | 'dueTurns' | 'overdueTurns' | 'newTurns' | 'learningTurns'> {
+  const { entries, dueCount } = buildKanaSrsQueueWithCount(cards, now, Number.MAX_SAFE_INTEGER);
+  let overdueTurns = 0;
+  let newTurns = 0;
+  let learningTurns = 0;
+  for (const entry of entries) {
+    if (Date.parse(entry.dueAt) < dayStart.getTime()) overdueTurns += 1;
+    if (Number(entry.state) === 0) newTurns += 1;
+    if (Number(entry.state) === 1 || Number(entry.state) === 3) learningTurns += 1;
+  }
+  return { dueCards: dueCount, dueTurns: entries.length, overdueTurns, newTurns, learningTurns };
+}
+
 /** Legacy FSRS rows: one row = one card = one turn (no facet split). */
 function bucketizeLegacy(cards: Array<{ due: Date; state: number }>, now: Date, dayStart: Date) {
   let dueTurns = 0;
@@ -262,17 +282,9 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
 
   // ——— kana: cards + counts + today's revlogs ———
   if (kanaCards) {
-    Object.assign(
-      kana,
-      bucketizeFacetCards(
-        kanaCards.map((c) => ({ dimensions: c.dimensions })),
-        now,
-        dayStart,
-      ),
-      {
-        cardsTotal: kanaCards.length,
-      },
-    );
+    Object.assign(kana, bucketizeKanaWordCards(kanaCards, now, dayStart), {
+      cardsTotal: kanaCards.length,
+    });
   } else {
     kana.dueTurns = null;
   }

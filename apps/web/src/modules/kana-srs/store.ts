@@ -1,19 +1,13 @@
 /**
- * HANASO — KANA-SRS store (2026-12-05): persistence + migration + idempotency.
+ * HANASO — KANA-SRS WORD-LEVEL STORE (owner mission 2026-12-11 «ادغام سیستم
+ * جدید Review»: one card per content item, all review types on one law).
  *
- * The persistence twin of ./scheduler.ts (pure math). Same architecture as the
- * live fsrs review store (modules/fsrs/review-store.ts): Postgres when
- * DATABASE_URL is set, honest in-memory DEV/TEST fallback otherwise; the
- * submit path is idempotent on clientReviewId and serialized per user with a
- * transaction-scoped advisory lock.
- *
- * THE MIGRATION (mission: «مسیر قدیمی مرور کانا را پس از مهاجرت امن به تجربه
- * جدید منتقل یا بازنشسته کن، بدون حذف پیشرفت و اطلاعات ارزشمند کاربران»):
- * `migrateLegacyKanaCards()` carries every legacy `fsrs_cards` row of kind
- * 'kn' into `kana_srs_cards` — the recognition schedule (Card jsonb) is copied
- * AS-IS (progress preserved, never reset), enrolledStation is kept, and the
- * legacy row is retired (kind flipped to 'kn-migrated') so the old queue stops
- * serving it while the historical row + revlogs stay untouched for audit.
+ * ONE row per (userId, kanaId) in kana_srs_cards carries ONE ts-fsrs Card
+ * (the kana's single schedule) plus the per-mode performance bookkeeping. The
+ * four review methods are assessment modes of that one card — never
+ * independent FSRS schedules. Idempotent submit on clientReviewId; a
+ * server-pinned review session (kana_srs_sessions) so refresh resumes the
+ * same card on the same face; per-kana history in kana_srs_revlogs.
  */
 import { and, desc, eq, gte, sql } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
@@ -22,16 +16,22 @@ import { getDbClient } from '@/db/client';
 import { runInTx, usingDbTransactions } from '@/db/transactions';
 import { fsrsCards, kanaSrsCards, kanaSrsRevlogs, kanaSrsSessions } from '../../../db/schema';
 import {
-  createKanaSrsCard,
   applyKanaSrsReview,
-  buildKanaSrsQueue,
-  introducePendingDimensions,
+  buildKanaSrsQueueWithCount,
+  createKanaSrsCard,
+  derivedPhase,
+  ensureCoverageDimensions,
+  normalizeDimensionPerf,
+  kanaSrsPriority,
+  KANA_SRS_DIMENSIONS,
+  type KanaDimensionPerf,
   type KanaSrsCard,
   type KanaSrsDimension,
   type KanaSrsQueueEntry,
-  type KanaSrsReviewOutcome,
 } from './scheduler';
+import type { FsrsProfile } from './engine';
 import type { FsrsRating } from '@/modules/fsrs/integration';
+import { createEmptyCard } from '@/modules/fsrs';
 
 /** Legacy itemId shape: 'kn-rec-<kanaId>' (DD-119 — the old kana card id). */
 export function kanaIdFromLegacyItemId(itemId: string): string | null {
@@ -58,26 +58,22 @@ export interface KanaSrsSubmitResult {
   outcome: KanaSrsSubmitOutcome;
   dueAfter?: string;
   stateAfter?: number;
-  focusAfter?: KanaSrsDimension | null;
-  introduced?: KanaSrsDimension[];
-  /** V9: the graded slice stays in the pinned session (intraday minute step). */
+  phaseAfter?: 'coverage' | 'adaptive';
+  /** True when the kana's next FSRS due is within the intraday window. */
   requeued?: boolean;
 }
 
-/** REVIEW-STABILITY (2026-12-09): ONE scan → the queue AND the true due
- *  count (uncapped) — the page/route pattern that replaced the quadruple
- *  table sweep (queue + explicit second queue + capped countDue + listCards
- *  in stats read the SAME rows four times). `dueCount` counts every due
- *  dimension-slice in the user's table, never capped by `limit`. */
+/** REVIEW-STABILITY: ONE scan → the queue + the TRUE due count. The count is
+ *  PRIMARY review items (distinct kana), never assessment turns. */
 export interface KanaSrsQueueWithCount {
   entries: KanaSrsQueueEntry[];
   dueCount: number;
 }
 
 export interface KanaSrsStore {
-  /** The full due queue (focus cards first within their due instant). */
+  /** The full due queue (word-level bands: steps → coverage → adaptive). */
   listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]>;
-  /** Count of due dimension-slices (badge). */
+  /** Count of due kana review items. */
   countDue(userId: string, now: Date): Promise<number>;
   /** REVIEW-STABILITY: the queue + the REAL uncapped due count in ONE scan. */
   listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<KanaSrsQueueWithCount>;
@@ -93,43 +89,33 @@ export interface KanaSrsStore {
     userId: string,
     input: KanaSrsSubmitInput,
     now: Date,
-    profile?: import('./engine').FsrsProfile | null,
+    profile?: FsrsProfile | null,
   ): Promise<KanaSrsSubmitResult>;
   /** Carry legacy fsrs_cards kn rows into kana_srs_cards (progress preserved). */
   migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }>;
+  /** The incremental coverage migration: ensure every valid mode has a
+   *  performance row + first-served instant. Never touches the FSRS card. */
+  ensureCoverageDimensions(
+    userId: string,
+    now: Date,
+  ): Promise<{ materialized: Array<{ kanaId: string; dimensions: string[] }> }>;
   /** All cards of a learner (tests/analytics only). */
   listCards(userId: string): Promise<KanaSrsCard[]>;
-  /** V9 (library §5): the per-kana review history (read-only, newest first). */
+  /** The per-kana review history (read-only, newest first). */
   listCardHistory(
     userId: string,
     kanaId: string,
   ): Promise<Array<{ dimension: string; rating: string; reviewedAt: Date; dueAfter: Date }>>;
   /* ————— KANA-REVIEW-V6 §7: the server-side review session ————— */
-  /** The user's pinned session, or null when none exists yet. */
   getSession(userId: string): Promise<KanaSrsSession | null>;
-  /** Build (only when absent) the session: queue snapshot + position 0. An
-   *  existing session is returned untouched — refresh NEVER reshuffles. */
   ensureSession(userId: string, buildQueue: () => Promise<KanaSrsQueueEntry[]>, now: Date): Promise<KanaSrsSession>;
-  /** The pointer moves ONLY on an applied rating — duplicates advance nothing. */
   advanceSession(userId: string, now: Date): Promise<KanaSrsSession>;
-  /** V8: the LEFT pull — rewind one card (0 stays 0; reveal resets). */
   backSession(userId: string, now: Date): Promise<KanaSrsSession | null>;
-  /** Persist the reveal flag (survives refresh; reset on advance). */
   markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void>;
-  /** V9: append re-queued intraday slices to the pinned session's tail. */
   extendSession(userId: string, slice: Array<{ kanaId: string; dimension: string }>): Promise<KanaSrsSession | null>;
-  /** Drop the session (queue exhausted → next visit builds a fresh one). */
   clearSession(userId: string): Promise<void>;
   /* ————— ROOT-FIX (owner mission §۴, 2026-12-08) ————— */
-  /** Count revlog rows since `since` (todayReviewed for the unified stats). */
   countReviewsSince(userId: string, since: Date): Promise<number>;
-  /** Merge the pinned session with the scheduler's LIVE due queue: the
-   *  current card survives when still valid, stale entries drop, newly-due
-   *  entries join in REAL scheduler order (never trapped behind a snapshot).
-   *  No session yet ⇒ builds one (ensureSession semantics).
-   *  REVIEW-STABILITY: `precomputed` feeds the merge with entries the caller
-   *  ALREADY scanned (the page's one-scan pattern) — a pure merge over the
-   *  same entries, identical meaning, one table sweep saved. */
   reconcileSession(
     userId: string,
     buildQueue: () => Promise<KanaSrsQueueEntry[]>,
@@ -156,12 +142,8 @@ interface MemCardRow extends KanaSrsCard {
 }
 
 export class InMemoryKanaSrsStore implements KanaSrsStore {
-  // DEV/TEST ONLY — production is fail-closed to Postgres.
   private readonly cards = new Map<string, MemCardRow>();
   private readonly seenReviewIds = new Set<string>();
-  /** Legacy rows (kind 'kn') keyed by itemId — the migration source of truth. */
-  legacyKnRows: { itemId: string; card: Card; enrolledStation: string | null }[] = [];
-  /** V9: in-memory revlog rows (the Pg twin reads the kana_srs_revlogs table). */
   private readonly revlogs: Array<{
     userId: string;
     kanaId: string;
@@ -169,37 +151,34 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     rating: string;
     reviewedAt: Date;
     dueAfter: Date;
+    recorded?: boolean;
   }> = [];
+  private readonly sessions = new Map<string, KanaSrsSession>();
 
   private key(userId: string, kanaId: string): string {
     return `${userId}\u0000${kanaId}`;
   }
 
   async listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]> {
-    const cards: KanaSrsCard[] = [];
+    return (await this.listDueQueueWithCount(userId, now, limit)).entries;
+  }
+
+  async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<KanaSrsQueueWithCount> {
+    const serveable: KanaSrsCard[] = [];
     for (const [k, row] of this.cards) {
-      if (k.startsWith(`${userId}\u0000`)) cards.push(row);
+      if (!k.startsWith(`${userId}\u0000`)) continue;
+      serveable.push({
+        ...row,
+        validDimensions: KANA_SRS_DIMENSIONS,
+        phase: derivedPhase(row, KANA_SRS_DIMENSIONS),
+      });
     }
-    return buildKanaSrsQueue(cards, now, limit);
+    const { entries, dueCount } = buildKanaSrsQueueWithCount(serveable, now, limit);
+    return { entries, dueCount };
   }
 
   async countDue(userId: string, now: Date): Promise<number> {
     return (await this.listDueQueueWithCount(userId, now, 50)).dueCount;
-  }
-
-  /** REVIEW-STABILITY: one pass over the user's rows feeds BOTH the queue
-   *  (buildKanaSrsQueue, capped) and the UNCAPPED due count — the exact same
-   *  filter (`due <= now`), so queue and count can never disagree. */
-  async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<KanaSrsQueueWithCount> {
-    const cards = await this.listCards(userId);
-    let dueCount = 0;
-    for (const row of cards) {
-      for (const dim of ['recognition', 'listening', 'writing', 'speaking'] as const) {
-        const schedule = row.dimensions[dim];
-        if (schedule && schedule.due.getTime() <= now.getTime()) dueCount += 1;
-      }
-    }
-    return { entries: buildKanaSrsQueue(cards, now, limit), dueCount };
   }
 
   async enroll(
@@ -216,17 +195,93 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
         already.push(kanaId);
         continue;
       }
-      this.cards.set(key, { ...createKanaSrsCard(kanaId, station, now) });
+      this.cards.set(key, createKanaSrsCard(kanaId, station, now));
       enrolled.push(kanaId);
     }
     return { enrolled, already };
+  }
+
+  async ensureCoverageDimensions(
+    userId: string,
+    now: Date,
+  ): Promise<{ materialized: Array<{ kanaId: string; dimensions: string[] }> }> {
+    const materialized: Array<{ kanaId: string; dimensions: string[] }> = [];
+    for (const [key, row] of this.cards) {
+      if (!key.startsWith(`${userId}\u0000`)) continue;
+      const { card, added } = ensureCoverageDimensions(row, now, KANA_SRS_DIMENSIONS);
+      if (added.length > 0) {
+        Object.assign(row, card);
+        materialized.push({ kanaId: row.kanaId, dimensions: added });
+      }
+    }
+    return { materialized };
+  }
+
+  async migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }> {
+    const migrated: string[] = [];
+    const skipped: string[] = [];
+    const { getFsrsReviewStore } = await import('@/lib/poc/stores');
+    const { InMemoryFsrsReviewStore } = await import('@/modules/fsrs/review-store');
+    const legacyStore = getFsrsReviewStore();
+    const legacyRows =
+      legacyStore instanceof InMemoryFsrsReviewStore
+        ? (
+            legacyStore as unknown as {
+              cards: Map<string, { kind: string; card: Card; enrollStationSlug: string }>;
+            }
+          ).cards
+        : null;
+    if (!legacyRows) return { migrated, skipped };
+    for (const [key, row] of legacyRows) {
+      if (!key.startsWith(`${userId}\u0000`)) continue;
+      if (row.kind !== 'kn') continue;
+      const itemId = key.slice(userId.length + 1);
+      const kanaId = kanaIdFromLegacyItemId(itemId);
+      if (!kanaId) {
+        skipped.push(itemId);
+        continue;
+      }
+      const k = this.key(userId, kanaId);
+      if (this.cards.has(k)) {
+        skipped.push(kanaId);
+      } else {
+        // The legacy recognition schedule becomes the KANA's single FSRS card
+        // — progress preserved, never reset. The remaining modes enter
+        // coverage through ensureCoverageDimensions.
+        this.cards.set(k, {
+          kanaId,
+          enrolledStation: row.enrollStationSlug,
+          card: row.card,
+          dimensionStats: {
+            recognition: {
+              covered: true,
+              coverageShown: Math.min(2, row.card.reps),
+              timesSeen: row.card.reps,
+              againCount: 0,
+              hardCount: 0,
+              hardStreak: 0,
+              lastRating: null,
+              lastReviewedAt: row.card.last_review ? row.card.last_review.toISOString() : null,
+              lastRatings: [],
+            },
+          },
+          introducedAt: { recognition: now.toISOString() },
+          phase: 'coverage',
+          enrolledAt: now.toISOString(),
+          updatedAt: now.toISOString(),
+        });
+        migrated.push(kanaId);
+      }
+      row.kind = 'kn-migrated';
+    }
+    return { migrated, skipped };
   }
 
   async submit(
     userId: string,
     input: KanaSrsSubmitInput,
     now: Date,
-    profile: import('./engine').FsrsProfile | null = null,
+    profile: FsrsProfile | null = null,
   ): Promise<KanaSrsSubmitResult> {
     if (this.seenReviewIds.has(input.clientReviewId)) {
       return {
@@ -237,7 +292,7 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
       };
     }
     const row = this.cards.get(this.key(userId, input.kanaId));
-    if (!row || !row.dimensions[input.dimension]) {
+    if (!row) {
       return {
         kanaId: input.kanaId,
         dimension: input.dimension,
@@ -247,14 +302,12 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     }
     const outcome = applyKanaSrsReview(
       row,
-      { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating },
+      { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating, validDimensions: KANA_SRS_DIMENSIONS },
       now,
       profile,
     );
-    // gradual entry: after a strong recognition the next dimensions may join
-    const introduced = introducePendingDimensions(outcome.card, now);
-    const finalCard = introduced.card;
-    const finalSchedule = finalCard.dimensions[input.dimension]!;
+    const finalCard = outcome.card;
+    const finalSchedule = finalCard.card;
     Object.assign(row, finalCard, { lastReviewAt: now });
     this.seenReviewIds.add(input.clientReviewId);
     this.revlogs.push({
@@ -264,9 +317,8 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
       rating: input.rating,
       reviewedAt: now,
       dueAfter: finalSchedule.due,
+      recorded: input.recorded,
     });
-    // V9 (mission §1): a minute-step outcome re-enters the pinned session's
-    // tail — the twin of the Pg store's requeue path.
     const requeued = finalSchedule.due.getTime() - now.getTime() <= 45 * 60 * 1000;
     if (requeued) await this.extendSession(userId, [{ kanaId: input.kanaId, dimension: input.dimension }]);
     return {
@@ -276,67 +328,20 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
       outcome: 'applied',
       dueAfter: outcome.dueAfter,
       stateAfter: outcome.stateAfter,
-      focusAfter: outcome.focusAfter,
-      introduced: introduced.introduced,
+      phaseAfter: finalCard.phase,
       requeued,
     };
-  }
-
-  async migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }> {
-    const migrated: string[] = [];
-    const skipped: string[] = [];
-    // pull the legacy rows from the shared in-memory FSRS store (same singleton
-    // family as the Pg twin reading app.fsrs_cards)
-    const { getFsrsReviewStore } = await import('@/lib/poc/stores');
-    const { InMemoryFsrsReviewStore } = await import('@/modules/fsrs/review-store');
-    const legacyStore = getFsrsReviewStore();
-    const legacyRows =
-      legacyStore instanceof InMemoryFsrsReviewStore
-        ? (legacyStore as unknown as { cards: Map<string, { kind: string; card: Card; enrollStationSlug: string }> })
-            .cards
-        : null;
-    if (legacyRows) {
-      for (const [key, row] of legacyRows) {
-        if (!key.startsWith(`${userId}\u0000`)) continue;
-        if (row.kind !== 'kn') continue; // retired rows are 'kn-migrated'
-        const itemId = key.slice(userId.length + 1);
-        this.legacyKnRows.push({ itemId, card: row.card, enrolledStation: row.enrollStationSlug });
-      }
-    }
-    for (const legacy of this.legacyKnRows) {
-      const kanaId = kanaIdFromLegacyItemId(legacy.itemId);
-      if (!kanaId) continue;
-      const key = this.key(userId, kanaId);
-      if (this.cards.has(key)) {
-        skipped.push(kanaId);
-        continue;
-      }
-      this.cards.set(key, {
-        kanaId,
-        enrolledStation: legacy.enrolledStation,
-        dimensions: { recognition: legacy.card },
-        introducedAt: { recognition: now.toISOString() },
-        focusDimension: null,
-        focusStreak: 0,
-        enrolledAt: now.toISOString(),
-        updatedAt: now.toISOString(),
-        kanaMigratedAt: now.toISOString(),
-      });
-      migrated.push(kanaId);
-      // retire the legacy row (history stays; the old queue stops serving it)
-      if (legacyRows) {
-        const row = legacyRows.get(`${userId}\u0000${legacy.itemId}`);
-        if (row) row.kind = 'kn-migrated';
-      }
-    }
-    this.legacyKnRows = this.legacyKnRows.filter((l) => migrated.includes(kanaIdFromLegacyItemId(l.itemId) ?? ''));
-    return { migrated, skipped };
   }
 
   async listCards(userId: string): Promise<KanaSrsCard[]> {
     const out: KanaSrsCard[] = [];
     for (const [k, row] of this.cards) {
-      if (k.startsWith(`${userId}\u0000`)) out.push(row);
+      if (!k.startsWith(`${userId}\u0000`)) continue;
+      out.push({
+        ...row,
+        validDimensions: KANA_SRS_DIMENSIONS,
+        phase: derivedPhase(row, KANA_SRS_DIMENSIONS),
+      });
     }
     return out;
   }
@@ -350,8 +355,6 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
       .sort((a, b) => b.reviewedAt.getTime() - a.reviewedAt.getTime());
   }
 
-  private readonly sessions = new Map<string, KanaSrsSession>();
-
   async getSession(userId: string): Promise<KanaSrsSession | null> {
     return this.sessions.get(userId) ?? null;
   }
@@ -359,13 +362,10 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
   async ensureSession(
     userId: string,
     buildQueue: () => Promise<KanaSrsQueueEntry[]>,
-    _now: Date,
+    now: Date,
   ): Promise<KanaSrsSession> {
-    void _now; // InMemory twin keeps no clock — param kept for interface parity
+    void now;
     const existing = this.sessions.get(userId);
-    /* V10: an exhausted/EMPTY pinned session is not a session — the learner
-     * opened review before any card was due. Rebuild from the live queue so
-     * newly-due cards surface (the stuck-empty-session bug, live 2026-12-07). */
     if (existing && existing.position < existing.queue.length) return existing;
     const entries = await buildQueue();
     const session: KanaSrsSession = {
@@ -378,23 +378,12 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return session;
   }
 
-  /** V9 (mission §1 — the intraday learning cycle): append the re-queued
-   *  slice to the PINNED session's remaining tail. A Learning/Relearning
-   *  card whose new due is minutes away re-enters the SAME session once
-   *  its clock crosses — never left for tomorrow, never a second session.
-   *  Idempotent per (kanaId, dimension) — a slice already ahead of the
-   *  pointer is not duplicated. */
   async extendSession(
     userId: string,
     slice: Array<{ kanaId: string; dimension: string }>,
   ): Promise<KanaSrsSession | null> {
     const session = this.sessions.get(userId);
     if (!session || slice.length === 0) return session ?? null;
-    // V9 fix: dedupe against the slice AFTER the active card (position+1) —
-    // the graded card itself sits AT the pointer and MUST be able to re-enter
-    // the tail (the Anki back-of-queue rule). Without this, a requeue of the
-    // active card is silently swallowed (found live: requeued=true, queue
-    // unchanged).
     const ahead = new Set(session.queue.slice(session.position + 1).map((e) => `${e.kanaId}\u0000${e.dimension}`));
     for (const e of slice) {
       if (ahead.has(`${e.kanaId}\u0000${e.dimension}`)) continue;
@@ -404,11 +393,8 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return session;
   }
 
-  async advanceSession(
-    userId: string,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- signature parity with the Pg twin
-    _now: Date,
-  ): Promise<KanaSrsSession> {
+  async advanceSession(userId: string, now: Date): Promise<KanaSrsSession> {
+    void now;
     const session = this.sessions.get(userId);
     if (!session) throw new Error('kana-srs: advance on a session that does not exist');
     session.position = Math.min(session.position + 1, session.queue.length);
@@ -416,11 +402,8 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return session;
   }
 
-  async backSession(
-    userId: string,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- signature parity with the Pg twin
-    _now: Date,
-  ): Promise<KanaSrsSession | null> {
+  async backSession(userId: string, now: Date): Promise<KanaSrsSession | null> {
+    void now;
     const session = this.sessions.get(userId);
     if (!session) return null;
     session.position = Math.max(session.position - 1, 0);
@@ -428,12 +411,8 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return session;
   }
 
-  async markSessionRevealed(
-    userId: string,
-    revealed: boolean,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- signature parity with the Pg twin
-    _now: Date,
-  ): Promise<void> {
+  async markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void> {
+    void now;
     const session = this.sessions.get(userId);
     if (session) session.revealed = revealed;
   }
@@ -442,8 +421,6 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     this.sessions.delete(userId);
   }
 
-  /* ROOT-FIX (owner mission §۴): the unified counter + the live-merge. */
-
   async countReviewsSince(userId: string, since: Date): Promise<number> {
     return this.revlogs.filter((r) => r.userId === userId && r.reviewedAt.getTime() >= since.getTime()).length;
   }
@@ -451,16 +428,16 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
   async reconcileSession(
     userId: string,
     buildQueue: () => Promise<KanaSrsQueueEntry[]>,
-    _now: Date,
+    now: Date,
     precomputed?: KanaSrsQueueEntry[],
   ): Promise<KanaSrsSession> {
-    void _now; // InMemory twin keeps no clock — param kept for interface parity
     const existing = this.sessions.get(userId);
     if (!existing || existing.position >= existing.queue.length) {
-      return this.ensureSession(userId, buildQueue, _now);
+      return this.ensureSession(userId, buildQueue, now);
     }
     const fresh = precomputed ?? (await buildQueue());
-    const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
+    const { reconcileQueue, assertReconcileInvariants, schedulerPriority } =
+      await import('@/modules/review/session-reconcile');
     const result = reconcileQueue(
       {
         queue: existing.queue.map((e) => `${e.kanaId}\u0000${e.dimension}`),
@@ -472,7 +449,9 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
         dueAt: e.dueAt,
         isFocus: e.isFocus,
         state: e.state,
+        order: kanaSrsPriority(e),
       })),
+      (en) => en.order ?? schedulerPriority(en),
     );
     assertReconcileInvariants(result);
     const byKey = new Map<string, { kanaId: string; dimension: KanaSrsDimension }>(
@@ -489,7 +468,6 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
   reset(): void {
     this.cards.clear();
     this.seenReviewIds.clear();
-    this.legacyKnRows = [];
     this.revlogs.length = 0;
     this.sessions.clear();
   }
@@ -498,62 +476,97 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
 /* ------------------------------------------------------------------ Postgres */
 
 function advisoryKey(userId: string): string {
-  return `126200:${userId}`;
+  return `126301:${userId}`;
 }
 
-function rowToCard(r: {
-  kanaId: string;
-  enrolledStation: string | null;
-  dimensions: KanaSrsCard['dimensions'];
-  introducedAt: Record<string, string>;
-  focusDimension: string | null;
-  focusStreak: number;
-  kanaMigratedAt: Date | null;
-  enrolledAt: Date;
-  updatedAt: Date;
-}): KanaSrsCard {
-  const dims: KanaSrsCard['dimensions'] = {};
-  for (const dim of ['recognition', 'listening', 'writing', 'speaking'] as const) {
-    const c = r.dimensions[dim];
-    if (c) dims[dim] = { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined };
+/** Deserialize a persisted ts-fsrs Card (jsonb dates are strings). */
+function deserializeCard(raw: Card): Card {
+  return {
+    ...raw,
+    due: new Date(raw.due),
+    last_review: raw.last_review ? new Date(raw.last_review) : undefined,
+  };
+}
+
+/** Pre-migration safety net: a row that still carries the old per-dimension
+ *  schedules but no word-level card gets ONE card from its most mature
+ *  dimension (highest reps, then stability, then earliest due). */
+function deriveKanaCardFromLegacyDimensions(dimensions: Partial<Record<KanaSrsDimension, Card>>, now: Date): Card {
+  const present = KANA_SRS_DIMENSIONS.map((dimension) => ({ dimension, card: dimensions[dimension] })).filter(
+    (entry): entry is { dimension: KanaSrsDimension; card: Card } => Boolean(entry.card),
+  );
+  if (present.length === 0) return createEmptyCard(now);
+  present.sort((a, b) => {
+    const ac = deserializeCard(a.card);
+    const bc = deserializeCard(b.card);
+    if (ac.reps !== bc.reps) return bc.reps - ac.reps;
+    if (ac.stability !== bc.stability) return bc.stability - ac.stability;
+    return ac.due.getTime() - bc.due.getTime();
+  });
+  return deserializeCard(present[0]!.card);
+}
+
+function rowToCard(
+  r: {
+    kanaId: string;
+    enrolledStation: string | null;
+    card: Card | null;
+    dimensions: Partial<Record<KanaSrsDimension, Card>> | null;
+    introducedAt: Record<string, string>;
+    dimensionStats: Partial<Record<string, KanaDimensionPerf>> | null;
+    phase: string | null;
+    enrolledAt: Date;
+    updatedAt: Date;
+  },
+  now: Date = new Date(),
+): KanaSrsCard {
+  const legacy = (r.dimensions ?? {}) as Partial<Record<KanaSrsDimension, Card>>;
+  const kanaCard = r.card ? deserializeCard(r.card) : deriveKanaCardFromLegacyDimensions(legacy, now);
+  const dimensionStats: KanaSrsCard['dimensionStats'] = {};
+  for (const dimension of KANA_SRS_DIMENSIONS) {
+    const perf = r.dimensionStats?.[dimension];
+    if (perf) {
+      dimensionStats[dimension] = normalizeDimensionPerf(perf);
+      continue;
+    }
+    const legacyCard = legacy[dimension];
+    if (legacyCard) {
+      dimensionStats[dimension] = normalizeDimensionPerf({
+        covered: legacyCard.reps >= 1,
+        coverageShown: Math.min(2, legacyCard.reps),
+        timesSeen: legacyCard.reps,
+        lastRating: null,
+      });
+    }
   }
   return {
     kanaId: r.kanaId,
     enrolledStation: r.enrolledStation,
-    dimensions: dims,
+    card: kanaCard,
+    dimensionStats,
     introducedAt: { ...r.introducedAt },
-    focusDimension: (r.focusDimension as KanaSrsDimension | null) ?? null,
-    focusStreak: r.focusStreak,
+    phase: derivedPhase({ dimensionStats }, KANA_SRS_DIMENSIONS),
     enrolledAt: r.enrolledAt.toISOString(),
     updatedAt: r.updatedAt.toISOString(),
-    ...(r.kanaMigratedAt ? { kanaMigratedAt: r.kanaMigratedAt.toISOString() } : {}),
+    validDimensions: KANA_SRS_DIMENSIONS,
   };
 }
 
 export class PgKanaSrsStore implements KanaSrsStore {
   async listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]> {
-    const cards = await this.listCards(userId);
-    return buildKanaSrsQueue(cards, now, limit);
+    return (await this.listDueQueueWithCount(userId, now, limit)).entries;
   }
 
   async countDue(userId: string, now: Date): Promise<number> {
     return (await this.listDueQueueWithCount(userId, now, 50)).dueCount;
   }
 
-  /** REVIEW-STABILITY: ONE table read feeds the queue AND the true (uncapped)
-   *  due count — the page/route quadruple sweep collapses to this single scan. */
   async listDueQueueWithCount(userId: string, now: Date, limit: number): Promise<KanaSrsQueueWithCount> {
     const { db } = getDbClient();
     const rows = await db.select().from(kanaSrsCards).where(eq(kanaSrsCards.userId, userId));
-    const cards = rows.map(rowToCard);
-    let dueCount = 0;
-    for (const card of cards) {
-      for (const dim of ['recognition', 'listening', 'writing', 'speaking'] as const) {
-        const c = card.dimensions[dim];
-        if (c && c.due.getTime() <= now.getTime()) dueCount += 1;
-      }
-    }
-    return { entries: buildKanaSrsQueue(cards, now, limit), dueCount };
+    const cards = rows.map((row) => rowToCard(row, now));
+    const { entries, dueCount } = buildKanaSrsQueueWithCount(cards, now, limit);
+    return { entries, dueCount };
   }
 
   async enroll(
@@ -564,19 +577,22 @@ export class PgKanaSrsStore implements KanaSrsStore {
   ): Promise<{ enrolled: string[]; already: string[] }> {
     if (kanaIds.length === 0) return { enrolled: [], already: [] };
     return runInTx(async (tx) => {
-      const fresh = createKanaSrsCard('__fresh__', station, now);
-      const freshDims = fresh.dimensions;
-      const rows = kanaIds.map((kanaId) => ({
-        userId,
-        kanaId,
-        enrolledStation: station,
-        dimensions: freshDims,
-        introducedAt: fresh.introducedAt,
-        focusDimension: null,
-        focusStreak: 0,
-        enrolledAt: now,
-        updatedAt: now,
-      }));
+      const rows = kanaIds.map((kanaId) => {
+        const fresh = createKanaSrsCard(kanaId, station, now);
+        return {
+          userId,
+          kanaId,
+          enrolledStation: station,
+          card: fresh.card,
+          dimensions: {},
+          legacyDimensions: null,
+          introducedAt: fresh.introducedAt,
+          dimensionStats: fresh.dimensionStats,
+          phase: fresh.phase,
+          enrolledAt: now,
+          updatedAt: now,
+        };
+      });
       const inserted = await tx.db
         .insert(kanaSrsCards)
         .values(rows)
@@ -590,11 +606,128 @@ export class PgKanaSrsStore implements KanaSrsStore {
     });
   }
 
+  async ensureCoverageDimensions(
+    userId: string,
+    now: Date,
+  ): Promise<{ materialized: Array<{ kanaId: string; dimensions: string[] }> }> {
+    const { db } = getDbClient();
+    const rows = await db.select().from(kanaSrsCards).where(eq(kanaSrsCards.userId, userId));
+    if (rows.length === 0) return { materialized: [] };
+    const materialized: Array<{ kanaId: string; dimensions: string[] }> = [];
+    const updates: Array<{
+      kanaId: string;
+      dimensionStats: KanaSrsCard['dimensionStats'];
+      introducedAt: Record<string, string>;
+      phase: string;
+    }> = [];
+    for (const row of rows) {
+      const card = rowToCard(row, now);
+      const { card: ensured, added } = ensureCoverageDimensions(card, now, KANA_SRS_DIMENSIONS);
+      if (added.length > 0) {
+        updates.push({
+          kanaId: card.kanaId,
+          dimensionStats: ensured.dimensionStats,
+          introducedAt: ensured.introducedAt,
+          phase: ensured.phase,
+        });
+        materialized.push({ kanaId: card.kanaId, dimensions: added });
+      }
+    }
+    if (updates.length === 0) return { materialized };
+    await runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      for (const u of updates) {
+        await tx.db
+          .update(kanaSrsCards)
+          .set({ dimensionStats: u.dimensionStats, introducedAt: u.introducedAt, phase: u.phase, updatedAt: now })
+          .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, u.kanaId)));
+      }
+    });
+    return { materialized };
+  }
+
+  async migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }> {
+    /* The cheap probe OUTSIDE the tx: in the steady state (no legacy rows
+     * left) this is ONE select. */
+    const { db } = getDbClient();
+    const [probe] = await db
+      .select({ itemId: fsrsCards.itemId })
+      .from(fsrsCards)
+      .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.kind, 'kn')))
+      .limit(1);
+    if (!probe) return { migrated: [], skipped: [] };
+    return runInTx(async (tx) => {
+      const legacy = await tx.db
+        .select({
+          itemId: fsrsCards.itemId,
+          kind: fsrsCards.kind,
+          enrolledStation: fsrsCards.enrolledStation,
+          card: fsrsCards.card,
+        })
+        .from(fsrsCards)
+        .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.kind, 'kn')));
+      const migrated: string[] = [];
+      const skipped: string[] = [];
+      for (const leg of legacy) {
+        const kanaId = kanaIdFromLegacyItemId(leg.itemId);
+        if (!kanaId) {
+          skipped.push(leg.itemId);
+          continue;
+        }
+        const [existing] = await tx.db
+          .select({ kanaId: kanaSrsCards.kanaId })
+          .from(kanaSrsCards)
+          .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, kanaId)))
+          .limit(1);
+        if (existing) {
+          skipped.push(kanaId);
+        } else {
+          await tx.db
+            .insert(kanaSrsCards)
+            .values({
+              userId,
+              kanaId,
+              enrolledStation: leg.enrolledStation,
+              card: leg.card,
+              dimensions: {},
+              legacyDimensions: null,
+              introducedAt: { recognition: now.toISOString() },
+              dimensionStats: {
+                recognition: {
+                  covered: true,
+                  coverageShown: Math.min(2, leg.card.reps),
+                  timesSeen: leg.card.reps,
+                  againCount: 0,
+                  hardCount: 0,
+                  hardStreak: 0,
+                  lastRating: null,
+                  lastReviewedAt: leg.card.last_review ? leg.card.last_review.toISOString() : null,
+                  lastRatings: [],
+                },
+              },
+              phase: 'coverage',
+              kanaMigratedAt: now,
+              enrolledAt: now,
+              updatedAt: now,
+            })
+            .onConflictDoNothing();
+          migrated.push(kanaId);
+        }
+        // retire the legacy row (history + revlogs stay; queue stops serving)
+        await tx.db
+          .update(fsrsCards)
+          .set({ kind: 'kn-migrated', updatedAt: now })
+          .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.itemId, leg.itemId)));
+      }
+      return { migrated, skipped };
+    });
+  }
+
   async submit(
     userId: string,
     input: KanaSrsSubmitInput,
     now: Date,
-    profile: import('./engine').FsrsProfile | null = null,
+    profile: FsrsProfile | null = null,
   ): Promise<KanaSrsSubmitResult> {
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
@@ -626,7 +759,7 @@ export class PgKanaSrsStore implements KanaSrsStore {
         .from(kanaSrsCards)
         .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, input.kanaId)))
         .limit(1);
-      if (!row || !row.dimensions[input.dimension]) {
+      if (!row) {
         return {
           kanaId: input.kanaId,
           dimension: input.dimension,
@@ -634,18 +767,22 @@ export class PgKanaSrsStore implements KanaSrsStore {
           outcome: 'unknown_kana' as const,
         };
       }
-      const card = rowToCard(row);
-      const cardBefore = card.dimensions[input.dimension]!;
+      const card = rowToCard(row, now);
+      const cardBefore = card.card;
 
-      const outcome: KanaSrsReviewOutcome = applyKanaSrsReview(
+      const outcome = applyKanaSrsReview(
         card,
-        { kanaId: input.kanaId, dimension: input.dimension, rating: input.rating },
+        {
+          kanaId: input.kanaId,
+          dimension: input.dimension,
+          rating: input.rating,
+          validDimensions: KANA_SRS_DIMENSIONS,
+        },
         now,
         profile,
       );
-      const introduced = introducePendingDimensions(outcome.card, now);
-      const finalCard = introduced.card;
-      const finalSchedule = finalCard.dimensions[input.dimension]!;
+      const finalCard = outcome.card;
+      const finalSchedule = finalCard.card;
 
       await tx.db.insert(kanaSrsRevlogs).values({
         userId,
@@ -657,32 +794,23 @@ export class PgKanaSrsStore implements KanaSrsStore {
         cardBefore,
         cardAfter: finalSchedule,
         dueAfter: finalSchedule.due,
-        recorded: input.recorded === true,
+        recorded: input.recorded ?? false,
         reviewedAt: now,
       });
 
       await tx.db
         .update(kanaSrsCards)
         .set({
-          dimensions: finalCard.dimensions,
+          card: finalSchedule,
+          dimensionStats: finalCard.dimensionStats,
           introducedAt: finalCard.introducedAt,
-          focusDimension: finalCard.focusDimension,
-          focusStreak: finalCard.focusStreak,
+          phase: finalCard.phase,
           updatedAt: now,
           lastReviewAt: now,
         })
         .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, input.kanaId)));
 
-      /* V9 (mission §1 — the intraday learning cycle): the graded slice's
-       * new due decides whether it re-enters THIS session. A Learning/
-       * Relearning outcome (again / the 1m-10m steps) lands minutes away —
-       * the slice is appended to the pinned session's tail, so the learner
-       * meets it again AFTER the other remaining cards («Again بدون تکرار
-       * آزاردهندهٔ فوری»). A day-scale due (Review state) leaves the queue —
-       * graduation is FSRS's own, never "come back tomorrow". */
-      const finalDue = finalSchedule.due.getTime();
-      const intradayMs = 45 * 60 * 1000; // minute-steps live here; a day-scale due is ≥ hours away
-      const requeued = finalDue - now.getTime() <= intradayMs;
+      const requeued = finalSchedule.due.getTime() - now.getTime() <= 45 * 60 * 1000;
       if (requeued) {
         const [sess] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
         if (sess) {
@@ -705,84 +833,16 @@ export class PgKanaSrsStore implements KanaSrsStore {
         outcome: 'applied' as const,
         dueAfter: outcome.dueAfter,
         stateAfter: outcome.stateAfter,
-        focusAfter: outcome.focusAfter,
-        introduced: introduced.introduced,
-        /** V9: the slice stays in the live session (the UI's counter keeps
-         *  counting it — «کارت‌های دقیقه‌ای تا رسیدن به مرحله روزانه در چرخه
-         *  باقی می‌مانند»). */
+        phaseAfter: finalCard.phase,
         requeued,
       };
-    });
-  }
-
-  async migrateLegacyKanaCards(userId: string, now: Date): Promise<{ migrated: string[]; skipped: string[] }> {
-    /* REVIEW-STABILITY (R4): the migration was an UNCONDITIONAL tx + advisory
-     * lock on EVERY kana queue/page read — in the steady state (no legacy rows
-     * left) it opened BEGIN/COMMIT for nothing on every visit. A cheap probe
-     * OUTSIDE the tx answers «is there anything to carry?»; only a real carry
-     * pays for the transaction. Idempotency and semantics unchanged. */
-    const { db } = getDbClient();
-    const [probe] = await db
-      .select({ itemId: fsrsCards.itemId })
-      .from(fsrsCards)
-      .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.kind, 'kn')))
-      .limit(1);
-    if (!probe) return { migrated: [], skipped: [] };
-    return runInTx(async (tx) => {
-      // legacy kn-rec rows not yet carried over (retired rows are kind 'kn-migrated')
-      const legacy = await tx.db
-        .select({
-          itemId: fsrsCards.itemId,
-          kind: fsrsCards.kind,
-          enrolledStation: fsrsCards.enrolledStation,
-          card: fsrsCards.card,
-        })
-        .from(fsrsCards)
-        .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.kind, 'kn')));
-      const migrated: string[] = [];
-      const skipped: string[] = [];
-      for (const leg of legacy) {
-        const kanaId = kanaIdFromLegacyItemId(leg.itemId);
-        if (!kanaId) continue;
-        const [existing] = await tx.db
-          .select({ kanaId: kanaSrsCards.kanaId })
-          .from(kanaSrsCards)
-          .where(and(eq(kanaSrsCards.userId, userId), eq(kanaSrsCards.kanaId, kanaId)))
-          .limit(1);
-        if (existing) {
-          skipped.push(kanaId);
-        } else {
-          await tx.db
-            .insert(kanaSrsCards)
-            .values({
-              userId,
-              kanaId,
-              enrolledStation: leg.enrolledStation,
-              dimensions: { recognition: leg.card },
-              introducedAt: { recognition: now.toISOString() },
-              focusDimension: null,
-              focusStreak: 0,
-              kanaMigratedAt: now,
-              enrolledAt: now,
-              updatedAt: now,
-            })
-            .onConflictDoNothing();
-          migrated.push(kanaId);
-        }
-        // retire the legacy row (history + revlogs stay; queue stops serving)
-        await tx.db
-          .update(fsrsCards)
-          .set({ kind: 'kn-migrated', updatedAt: now })
-          .where(and(eq(fsrsCards.userId, userId), eq(fsrsCards.itemId, leg.itemId)));
-      }
-      return { migrated, skipped };
     });
   }
 
   async listCards(userId: string): Promise<KanaSrsCard[]> {
     const { db } = getDbClient();
     const rows = await db.select().from(kanaSrsCards).where(eq(kanaSrsCards.userId, userId));
-    return rows.map(rowToCard);
+    return rows.map((row) => rowToCard(row));
   }
 
   async listCardHistory(
@@ -804,7 +864,7 @@ export class PgKanaSrsStore implements KanaSrsStore {
     return rows;
   }
 
-  /* ————— KANA-REVIEW-V6 §7: the server-side review session (Pg) ————— */
+  /* ————— the pinned session (Pg — the kana contract verbatim) ————— */
 
   private rowToSession(r: {
     userId: string;
@@ -832,9 +892,6 @@ export class PgKanaSrsStore implements KanaSrsStore {
     now: Date,
   ): Promise<KanaSrsSession> {
     const existing = await this.getSession(userId);
-    /* V10: a pinned session with no live entries left is rebuilt — the
-     * stuck-empty-session bug (pinned while nothing was due → «no reviews»
-     * forever even as the badge counts the newly-due cards). */
     if (existing && existing.position < existing.queue.length) return existing;
     const entries = await buildQueue();
     const snapshot = entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension }));
@@ -842,7 +899,7 @@ export class PgKanaSrsStore implements KanaSrsStore {
     const [row] = await db
       .insert(kanaSrsSessions)
       .values({ userId, queue: snapshot, position: 0, revealed: false, createdAt: now, updatedAt: now })
-      .onConflictDoUpdate({ target: kanaSrsSessions.userId, set: { updatedAt: now } }) // a concurrent builder lost the race — its row stands
+      .onConflictDoUpdate({ target: kanaSrsSessions.userId, set: { updatedAt: now } })
       .returning();
     return this.rowToSession(row!);
   }
@@ -862,16 +919,12 @@ export class PgKanaSrsStore implements KanaSrsStore {
     });
   }
 
-  /** V8 (owner report #3): the LEFT pull — pulling the card back to the
-   *  PREVIOUS question rewinds the pointer. position 0 stays 0 (no rewind
-   *  before the first card). Revealed resets — the back card lands on its
-   *  question face (its answer was already seen). */
   async backSession(userId: string, now: Date): Promise<KanaSrsSession | null> {
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
       const [row] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
       if (!row) return null;
-      if (row.position === 0) return this.rowToSession(row); // nothing to rewind
+      if (row.position === 0) return this.rowToSession(row);
       const [updated] = await tx.db
         .update(kanaSrsSessions)
         .set({ position: row.position - 1, revealed: false, updatedAt: now })
@@ -886,9 +939,6 @@ export class PgKanaSrsStore implements KanaSrsStore {
     await db.update(kanaSrsSessions).set({ revealed, updatedAt: now }).where(eq(kanaSrsSessions.userId, userId));
   }
 
-  /** V9 (mission §1): append the re-queued intraday slice to the pinned
-   *  session's tail (the Pg twin of the mem store's extendSession). The
-   *  update is a single jsonb write under the user's advisory lock. */
   async extendSession(
     userId: string,
     slice: Array<{ kanaId: string; dimension: string }>,
@@ -898,8 +948,6 @@ export class PgKanaSrsStore implements KanaSrsStore {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
       const [row] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
       if (!row) return null;
-      // V9 fix: dedupe against the slice AFTER the active card (position+1)
-      // — the graded card at the pointer must be able to re-enter the tail.
       const ahead = new Set(
         (row.queue as Array<{ kanaId: string; dimension: string }>)
           .slice(row.position + 1)
@@ -946,11 +994,8 @@ export class PgKanaSrsStore implements KanaSrsStore {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
       const [row] = await tx.db.select().from(kanaSrsSessions).where(eq(kanaSrsSessions.userId, userId)).limit(1);
       if (!row || row.position >= row.queue.length) {
-        // no live session ⇒ build fresh inside this tx (ensureSession semantics)
         const entries = precomputed ?? (await buildQueue());
         const snapshot = entries.map((e) => ({ kanaId: e.kanaId, dimension: e.dimension }));
-        /* E3 (mission §۶ / #262): same re-pin law as the vocab store — the
-         * conflict path writes the fresh queue, never just updatedAt. */
         const [inserted] = await tx.db
           .insert(kanaSrsSessions)
           .values({ userId, queue: snapshot, position: 0, revealed: false, createdAt: now, updatedAt: now })
@@ -962,7 +1007,8 @@ export class PgKanaSrsStore implements KanaSrsStore {
         return this.rowToSession(inserted!);
       }
       const fresh = precomputed ?? (await buildQueue());
-      const { reconcileQueue, assertReconcileInvariants } = await import('@/modules/review/session-reconcile');
+      const { reconcileQueue, assertReconcileInvariants, schedulerPriority } =
+        await import('@/modules/review/session-reconcile');
       const pinnedQueue = row.queue as Array<{ kanaId: string; dimension: string }>;
       const result = reconcileQueue(
         {
@@ -975,7 +1021,9 @@ export class PgKanaSrsStore implements KanaSrsStore {
           dueAt: e.dueAt,
           isFocus: e.isFocus,
           state: e.state,
+          order: kanaSrsPriority(e),
         })),
+        (en) => en.order ?? schedulerPriority(en),
       );
       assertReconcileInvariants(result);
       const byKey = new Map<string, { kanaId: string; dimension: string }>(

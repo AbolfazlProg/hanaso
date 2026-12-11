@@ -96,11 +96,11 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', NOW);
     const stats = await resolveReviewStats(USER, NOW);
     const { entries: vocabEntries } = await getVocabSrsStore().listDueQueueWithCount(USER, NOW, 50);
-    expect(stats.kana.dueTurns).toBe(2);
+    expect(stats.kana.dueTurns).toBe(2 * 4); // two kana × four coverage modes
     expect(stats.vocab.dueTurns).toBe(vocabEntries.length);
     expect(stats.legacy.dueTurns).toBe(0);
     expect(stats.totalDue).toBe(2 + 1); // 2 kana + 1 word = 3 primary cards
-    expect(stats.totalDueTurns).toBe(2 + vocabEntries.length);
+    expect(stats.totalDueTurns).toBe(2 * 4 + vocabEntries.length);
     expect(stats.kanji.enabled).toBe(false);
     expect(stats.kanji.dueTurns).toBeNull();
     expect(stats.grammar.enabled).toBe(false);
@@ -142,8 +142,8 @@ describe('buildReviewAllQueue — the mixed Review-All queue (§۶)', () => {
     // the adaptive scheduler's own order, woven by due-time anchors — the
     // legacy card (earliest due) runs first, the kana card (latest due) last.
     expect(queue[0]!.kind).toBe('legacy');
-    expect(queue[1]!.kind).toBe('kana'); // the kana card is due before the coverage turns
-    expect(queue[queue.length - 1]!.kind).toBe('vocab'); // coverage turns are due NOW
+    expect(queue[1]!.kind).toBe('vocab'); // the vocab coverage turns are due NOW
+    expect(queue[queue.length - 1]!.kind).toBe('kana'); // the kana coverage turns are due NOW too
     // the vocab slice keeps its coverage tier order (recognition → …)
     const vocabSlots = queue.filter((e) => e.kind === 'vocab').map((e) => e.slot);
     expect(vocabSlots[0]).toBe('recognition');

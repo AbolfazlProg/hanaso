@@ -316,8 +316,8 @@ describe('KANA-REVIEW-V6 §7 — the pinned session (refresh = pause)', () => {
     // no focus was ever locked by a rating.
     const cards = await store.listCards(UUID_A);
     expect(cards.length).toBeGreaterThan(0);
-    expect(cards.every((c) => c.focusDimension === null)).toBe(true);
-    expect((await store.listDueQueue(UUID_A, new Date(), 50)).length).toBe(cards.length); // nothing consumed
+    expect(cards.every((c) => c.card.reps === 0 && c.phase === 'coverage')).toBe(true);
+    expect((await store.listDueQueue(UUID_A, new Date(), 50)).length).toBe(cards.length * 4); // nothing consumed
   });
 
   it('§V8 — the LEFT pull rewinds to the previous card (0 stays 0, no grading)', async () => {
@@ -358,6 +358,6 @@ describe('KANA-REVIEW-V6 §7 — the pinned session (refresh = pause)', () => {
     expect(s!.revealed).toBe(false);
     // and still nothing was ever graded
     const cards = await store.listCards(UUID_A);
-    expect((await store.listDueQueue(UUID_A, new Date(), 50)).length).toBe(cards.length);
+    expect((await store.listDueQueue(UUID_A, new Date(), 50)).length).toBe(cards.length * 4);
   });
 });

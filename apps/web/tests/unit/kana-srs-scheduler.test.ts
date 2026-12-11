@@ -1,163 +1,163 @@
 /**
- * KANA-SRS scheduler unit tests (2026-12-05) — the mission §3 behaviors:
- *   ۱. independent per-dimension schedules (a grade on one never moves another)
- *   ۲. again/hard locks the focus on that dimension; good/easy drains it (two to release)
- *   ۳. gradual introduction — listening joins only after recognition stabilizes,
- *      writing after listening, speaking last
- *   ۴. the queue serves due slices focus-first within the same due instant
- *   ۵. no dimension is mastered with ONE good answer (state math is FSRS's own)
+ * KANA-SRS WORD-LEVEL scheduler unit tests (owner mission 2026-12-11).
+ *
+ * The kana engine now shares the vocab engine's law: ONE kana = ONE Review
+ * Item = ONE FSRS Card = ONE primary due date. The four dimensions are
+ * assessment modes of that card, never independent schedules. These tests pin
+ * the same coverage/adaptive contract the vocab tests pin.
  */
 import { describe, expect, it } from 'vitest';
 
 import {
   applyKanaSrsReview,
   buildKanaSrsQueue,
+  buildKanaSrsQueueWithCount,
   createKanaSrsCard,
-  introducePendingDimensions,
+  derivedPhase,
+  dimensionCoverageComplete,
+  ensureCoverageDimensions,
   KANA_SRS_DIMENSIONS,
+  selectAdaptiveDimension,
+  selectionNeed,
+  weaknessOf,
   type KanaSrsCard,
 } from '@/modules/kana-srs/scheduler';
 
 const NOW = new Date('2026-12-05T10:00:00.000Z');
 const LATER = (min: number) => new Date(NOW.getTime() + min * 60_000);
 
-describe('KANA-SRS scheduler — independence (§۱)', () => {
-  it('a grade on recognition never moves listening/writing/speaking', () => {
-    let card = createKanaSrsCard('hira-a', 'stn-kana-h1', NOW);
-    // force-introduce all four dimensions
-    card = {
-      ...card,
-      dimensions: {
-        recognition: card.dimensions.recognition!,
-        listening: card.dimensions.recognition!,
-        writing: card.dimensions.recognition!,
-        speaking: card.dimensions.recognition!,
-      },
-    };
-    const before = { ...card.dimensions };
-    const out = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' }, LATER(1));
-    expect(out.card.dimensions.recognition!.reps).toBe(1);
-    expect(out.card.dimensions.recognition!.due.getTime()).toBeGreaterThan(NOW.getTime());
-    // the OTHER three schedules are byte-identical — untouched
-    expect(out.card.dimensions.listening).toEqual(before.listening);
-    expect(out.card.dimensions.writing).toEqual(before.writing);
-    expect(out.card.dimensions.speaking).toEqual(before.speaking);
+function completedCard(kanaId = 'hira-a'): KanaSrsCard {
+  // 40 days before NOW: a completed card here is overdue at NOW, and the
+  // weakness dates below stay AFTER the completion (FSRS requires delta_t ≥ 0).
+  const past = new Date(NOW.getTime() - 40 * 86_400_000);
+  let card = createKanaSrsCard(kanaId, 'stn-kana-h1', past);
+  for (const dimension of KANA_SRS_DIMENSIONS) {
+    card = applyKanaSrsReview(card, { kanaId, dimension, rating: 'easy' }, past).card;
+  }
+  return card;
+}
+
+function dueNow(card: KanaSrsCard): KanaSrsCard {
+  return { ...card, card: { ...card.card, due: new Date(NOW.getTime() - 1_000) } };
+}
+
+describe('KANA-SRS word-level scheduler', () => {
+  it('one kana = one card = one schedule; the four dimensions are modes, not schedules', () => {
+    const card = createKanaSrsCard('hira-a', 'stn-kana-h1', NOW);
+    expect(card.card.state).toBe(0);
+    expect(card.card.reps).toBe(0);
+    expect(card.validDimensions).toEqual([...KANA_SRS_DIMENSIONS]);
+    expect(card.phase).toBe('coverage');
+    expect(card.dimensionStats).toEqual({});
+    expect(card).not.toHaveProperty('dimensions');
   });
 
-  it('four-button mapping — each rating produces a distinct next-due', () => {
+  it('a grade moves the KANA card and records the graded mode — never a second schedule', () => {
+    const card = createKanaSrsCard('hira-a', null, NOW);
+    const out = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' }, LATER(1));
+    expect(out.card.card.reps).toBe(1);
+    expect(out.card.dimensionStats.recognition!.covered).toBe(true);
+    expect(out.card.dimensionStats.recognition!.lastRating).toBe('good');
+    expect(out.card.dimensionStats.listening).toBeUndefined();
+    expect(out.card.dimensionStats.recognition).not.toHaveProperty('due');
+    expect(out.card.dimensionStats.recognition).not.toHaveProperty('state');
+    expect(out.card.phase).toBe('coverage');
+  });
+
+  it('the four buttons produce distinct next-dates on the SAME card', () => {
     const dues: number[] = [];
     for (const rating of ['again', 'hard', 'good', 'easy'] as const) {
       const card = createKanaSrsCard('hira-a', null, NOW);
       const out = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating }, LATER(1));
       dues.push(new Date(out.dueAfter).getTime());
     }
-    // easy schedules farther than good, farther than hard, farther than again
     expect(dues[3]!).toBeGreaterThan(dues[2]!);
     expect(dues[2]!).toBeGreaterThan(dues[1]!);
     expect(dues[1]!).toBeGreaterThan(dues[0]!);
   });
-});
 
-describe('KANA-SRS scheduler — focus lock-in (§۲/§۳ weakness)', () => {
-  it('again on listening locks the focus there (even when another was focus)', () => {
-    let card = createKanaSrsCard('hira-ka', null, NOW);
-    card = { ...card, dimensions: { ...card.dimensions, listening: card.dimensions.recognition } };
-    const out = applyKanaSrsReview(card, { kanaId: 'hira-ka', dimension: 'listening', rating: 'again' }, LATER(1));
-    expect(out.focusBefore).toBeNull();
-    expect(out.focusAfter).toBe('listening');
-    expect(out.card.focusStreak).toBe(1);
-  });
-
-  it('a second again keeps the focus; TWO good answers release it', () => {
-    let card = createKanaSrsCard('hira-ka', null, NOW);
-    card = { ...card, dimensions: { ...card.dimensions, listening: card.dimensions.recognition } };
-    // again → focus listening, streak 1
-    card = applyKanaSrsReview(card, { kanaId: 'hira-ka', dimension: 'listening', rating: 'again' }, LATER(1)).card;
-    expect(card.focusDimension).toBe('listening');
-    expect(card.focusStreak).toBe(1);
-    // good → drains to 0? no: streak 1 → 0 releases on the FIRST good
-    card = applyKanaSrsReview(card, { kanaId: 'hira-ka', dimension: 'listening', rating: 'good' }, LATER(5)).card;
-    expect(card.focusDimension).toBeNull();
-    expect(card.focusStreak).toBe(0);
-  });
-
-  it('the focus is NOT released by good answers on OTHER dimensions', () => {
-    let card = createKanaSrsCard('hira-ka', null, NOW);
-    card = { ...card, dimensions: { ...card.dimensions, listening: card.dimensions.recognition } };
-    card = applyKanaSrsReview(card, { kanaId: 'hira-ka', dimension: 'listening', rating: 'again' }, LATER(1)).card;
-    // good on recognition — the listening focus stays
-    card = applyKanaSrsReview(card, { kanaId: 'hira-ka', dimension: 'recognition', rating: 'good' }, LATER(2)).card;
-    expect(card.focusDimension).toBe('listening');
-    expect(card.focusStreak).toBe(1);
-  });
-});
-
-describe('KANA-SRS scheduler — gradual introduction (§۳/§۴)', () => {
-  it('nothing joins while recognition is still Learning/New', () => {
-    const card = createKanaSrsCard('hira-a', null, NOW); // recognition state = New
-    const out = introducePendingDimensions(card, LATER(10));
-    expect(out.introduced).toEqual([]);
-    expect(out.card.dimensions.listening).toBeUndefined();
-  });
-
-  it('listening joins once recognition reaches Review state', () => {
-    let card = createKanaSrsCard('hira-a', null, NOW);
-    // drive recognition to Review: good then good (short-term → long-term)
-    card = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' }, LATER(1)).card;
-    const reviewDue = card.dimensions.recognition!.due;
-    card = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' }, reviewDue).card;
-    expect(Number(card.dimensions.recognition!.state)).toBeGreaterThanOrEqual(2); // Review
-    const out = introducePendingDimensions(card, reviewDue);
-    expect(out.introduced).toEqual(['listening']);
-    expect(out.card.dimensions.writing).toBeUndefined(); // writing still parked
-    expect(out.card.dimensions.speaking).toBeUndefined();
-  });
-
-  it('writing joins only after listening stabilizes too', () => {
-    let card = createKanaSrsCard('hira-a', null, NOW);
-    for (const dim of ['recognition', 'listening'] as const) {
-      card = { ...card, dimensions: { ...card.dimensions, [dim]: card.dimensions.recognition } };
-    }
-    // both in Review state
-    const mk = (s: number) => ({ ...card.dimensions.recognition!, state: s as 2 });
-    card = { ...card, dimensions: { recognition: mk(2), listening: mk(2) } };
-    const out = introducePendingDimensions(card, LATER(10));
-    expect(out.introduced).toEqual(['writing']);
-    expect(out.card.dimensions.speaking).toBeUndefined();
-  });
-});
-
-describe('KANA-SRS scheduler — the queue (§۴/§۶)', () => {
-  it('serves due slices focus-first within the same due instant', () => {
-    const cardA = createKanaSrsCard('hira-a', null, NOW); // due NOW (New)
-    const cardB: KanaSrsCard = {
-      ...createKanaSrsCard('hira-i', null, NOW),
-      focusDimension: 'recognition',
-      focusStreak: 2,
-    };
-    const queue = buildKanaSrsQueue([cardA, cardB], LATER(1), 10);
-    expect(queue).toHaveLength(2);
-    expect(queue[0]!.kanaId).toBe('hira-i'); // focus first
-    expect(queue[0]!.isFocus).toBe(true);
-    expect(queue[1]!.kanaId).toBe('hira-a');
-  });
-
-  it('a not-yet-due dimension never appears in the queue', () => {
-    const card = createKanaSrsCard('hira-a', null, NOW); // due = NOW
-    const queue = buildKanaSrsQueue([card], LATER(-1), 10); // one minute BEFORE due
-    expect(queue).toEqual([]);
-  });
-
-  it('one good answer never masters a dimension (state stays short-term)', () => {
+  it('coverage serves the four modes in the canonical order and counts the kana once', () => {
     const card = createKanaSrsCard('hira-a', null, NOW);
-    const out = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' }, LATER(1));
-    expect(out.stateAfter).toBeLessThan(2); // Learning, not Review — not "mastered"
-    expect(out.dueAfter).toBeTruthy();
+    const { entries, dueCount } = buildKanaSrsQueueWithCount([card], NOW, 10);
+    expect(entries.map((e) => e.dimension)).toEqual([...KANA_SRS_DIMENSIONS]);
+    expect(entries.every((e) => e.reason === 'coverage-first')).toBe(true);
+    expect(dueCount).toBe(1); // one kana, not four
   });
-});
 
-describe('KANA-SRS scheduler — registry surface', () => {
-  it('exposes exactly the four mission dimensions', () => {
-    expect([...KANA_SRS_DIMENSIONS]).toEqual(['recognition', 'listening', 'writing', 'speaking']);
+  it('the second round is one weak mode per due occasion, max two', () => {
+    let card = createKanaSrsCard('hira-a', null, NOW);
+    for (const dimension of KANA_SRS_DIMENSIONS) {
+      card = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension, rating: 'hard' }, NOW).card;
+    }
+    // all four need a second encounter, but the kana card is not due yet
+    expect(buildKanaSrsQueue([card], NOW, 10)).toEqual([]);
+    const later = LATER(6);
+    const second = buildKanaSrsQueue([card], later, 10);
+    expect(second).toHaveLength(1);
+    expect(second[0]!.reason).toBe('coverage-second');
+    expect(second[0]!.band).toBe('steps');
+    // serving it with Good completes THAT mode's coverage (max two)
+    const next = applyKanaSrsReview(
+      card,
+      { kanaId: 'hira-a', dimension: second[0]!.dimension, rating: 'good' },
+      later,
+    ).card;
+    expect(next.dimensionStats[second[0]!.dimension]!.coverageShown).toBe(2);
+    expect(next.phase).toBe('coverage'); // three modes still incomplete
+  });
+
+  it('after coverage the Mode Selector favors the weaker mode', () => {
+    let card = completedCard();
+    card = applyKanaSrsReview(
+      card,
+      { kanaId: 'hira-a', dimension: 'listening', rating: 'hard' },
+      new Date(NOW.getTime() - 2 * 86_400_000),
+    ).card;
+    card = applyKanaSrsReview(
+      card,
+      { kanaId: 'hira-a', dimension: 'listening', rating: 'hard' },
+      new Date(NOW.getTime() - 86_400_000),
+    ).card;
+    card = dueNow(card);
+    const queue = buildKanaSrsQueue([card], NOW, 10);
+    expect(queue).toHaveLength(1);
+    expect(queue[0]!.dimension).toBe('listening');
+    expect(queue[0]!.band).toBe('adaptive');
+    expect(selectionNeed(card, 'listening')).toBeGreaterThan(selectionNeed(card, 'recognition'));
+  });
+
+  it('strong modes are not repeated without a reason', () => {
+    let card = dueNow(completedCard());
+    const first = selectAdaptiveDimension(card, KANA_SRS_DIMENSIONS, NOW)!;
+    card = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: first, rating: 'good' }, NOW).card;
+    card = dueNow(card);
+    const second = selectAdaptiveDimension(card, KANA_SRS_DIMENSIONS, NOW)!;
+    expect(second).not.toBe(first);
+  });
+
+  it('ensureCoverageDimensions adds only performance rows — idempotent, no schedule reset', () => {
+    const card = applyKanaSrsReview(
+      createKanaSrsCard('hira-a', null, NOW),
+      { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' },
+      LATER(1),
+    ).card;
+    const dueBefore = card.card.due.getTime();
+    const first = ensureCoverageDimensions(card, LATER(2), KANA_SRS_DIMENSIONS);
+    expect(first.added).toEqual(['listening', 'writing', 'speaking']);
+    expect(first.card.card.due.getTime()).toBe(dueBefore);
+    const again = ensureCoverageDimensions(first.card, LATER(2), KANA_SRS_DIMENSIONS);
+    expect(again.added).toEqual([]);
+  });
+
+  it('dimensionCoverageComplete / derivedPhase agree on the coverage contract', () => {
+    let card = createKanaSrsCard('hira-a', null, NOW);
+    expect(derivedPhase(card)).toBe('coverage');
+    card = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' }, NOW).card;
+    expect(dimensionCoverageComplete(card.dimensionStats.recognition)).toBe(true);
+    for (const dimension of ['listening', 'writing', 'speaking'] as const) {
+      card = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension, rating: 'easy' }, NOW).card;
+    }
+    expect(derivedPhase(card)).toBe('adaptive');
+    expect(weaknessOf(card, 'recognition')).toBe(0);
   });
 });

@@ -123,6 +123,14 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
     outcome.kanaEnrolled = res.enrolled;
     outcome.kanaAlready = res.already.length;
   }
+  /* KANA word-level coverage (owner mission 2026-12-11): every valid mode gets
+   * a performance row so the library/queue see the full mode set. It never
+   * touches the kana's FSRS card; idempotent. */
+  try {
+    await getKanaSrsStore().ensureCoverageDimensions(userId, now);
+  } catch {
+    // best-effort — a failure never blocks the hub
+  }
 
   /* ROOT-FIX §7 (Issue #247) — the one-time legacy w/s retirement. Completing
    * a station used to enroll the SAME words into vocab-srs AND the legacy

@@ -12,8 +12,8 @@ import {
 import { wordReadingOf, resolveWordDisplayForm } from '@/modules/vocab-srs/word-form';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { VOCAB_WORD_SOURCE } from '@/modules/review/coverage';
-import { KANA_SRS_DIMENSIONS } from '@/modules/kana-srs/scheduler';
-import { predictNextFacet, VOCAB_SRS_FACETS, weaknessOf } from '@/modules/vocab-srs/scheduler';
+import { KANA_SRS_DIMENSIONS, predictNextDimension, weaknessOf as kanaWeaknessOf } from '@/modules/kana-srs/scheduler';
+import { predictNextFacet, VOCAB_SRS_FACETS, weaknessOf as vocabWeaknessOf } from '@/modules/vocab-srs/scheduler';
 import { KANA_ITEMS_BY_ID } from '@/modules/curriculum/content/kana-items';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { KanaLibraryList, type LibraryItem } from './kana-library-list';
@@ -64,50 +64,35 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     for (const card of cards) {
       const item = KANA_ITEMS_BY_ID[card.kanaId];
       if (!item) continue; // registry-less rows never render (honest-absent)
+      const nextFocus = predictNextDimension(card, now);
       const facets = [];
-      let nextDueMs: number | null = null;
       for (const dim of KANA_SRS_DIMENSIONS) {
-        const schedule = card.dimensions[dim];
-        // resolve the TEMPLATE preview per introduced facet (pure math)
-        if (schedule) {
-          const preview = resolveKanaSrsCard(
-            {
-              kanaId: card.kanaId,
-              dimension: dim,
-              isFocus: card.focusDimension === dim,
-              dueAt: schedule.due.toISOString(),
-              schedule: {
-                state: Number(schedule.state),
-                stability: schedule.stability,
-                difficulty: schedule.difficulty,
-                due: schedule.due,
-                ...(schedule.last_review ? { last_review: schedule.last_review } : {}),
-                reps: schedule.reps,
-                lapses: schedule.lapses,
-              },
-            },
-            now,
-            null,
-          );
-          if (preview) previews[`${card.kanaId}\u0000${dim}`] = preview;
-          const dueMs = schedule.due.getTime();
-          nextDueMs = nextDueMs === null ? dueMs : Math.min(nextDueMs, dueMs);
-          facets.push({
+        // resolve the TEMPLATE preview with the KANA's single FSRS card
+        const preview = resolveKanaSrsCard(
+          {
+            kanaId: card.kanaId,
             dimension: dim,
-            introduced: true,
-            isFocus: card.focusDimension === dim,
-          });
-        } else {
-          // NOT introduced: still resolve the template so the preview shows
-          // the facet's future shape (mission §5: تمام قالب‌ها قابل پیش‌نمایش)
-          const preview = resolveKanaSrsCard(
-            { kanaId: card.kanaId, dimension: dim, isFocus: false, dueAt: now.toISOString() },
-            now,
-            null,
-          );
-          if (preview) previews[`${card.kanaId}\u0000${dim}`] = preview;
-          facets.push({ dimension: dim, introduced: false });
-        }
+            isFocus: kanaWeaknessOf(card, dim) > 0,
+            dueAt: card.card.due.toISOString(),
+            schedule: {
+              state: Number(card.card.state),
+              stability: card.card.stability,
+              difficulty: card.card.difficulty,
+              due: card.card.due,
+              ...(card.card.last_review ? { last_review: card.card.last_review } : {}),
+              reps: card.card.reps,
+              lapses: card.card.lapses,
+            },
+          },
+          now,
+          null,
+        );
+        if (preview) previews[`${card.kanaId}\u0000${dim}`] = preview;
+        facets.push({
+          dimension: dim,
+          introduced: true,
+          isFocus: kanaWeaknessOf(card, dim) > 0,
+        });
       }
       items.push({
         category: 'kana',
@@ -119,9 +104,9 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         enrolledAt: card.enrolledAt,
         migrated: 'kanaMigratedAt' in card && (card as { kanaMigratedAt?: string }).kanaMigratedAt != null,
         facets,
-        nextFocus: card.focusDimension,
-        nextDueAt: nextDueMs === null ? null : new Date(nextDueMs).toISOString(),
-        reviewCount: KANA_SRS_DIMENSIONS.reduce((n, d) => n + (card.dimensions[d]?.reps ?? 0), 0),
+        nextFocus,
+        nextDueAt: card.card.due.toISOString(),
+        reviewCount: card.card.reps,
       });
     }
   } catch {
@@ -198,7 +183,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
             ? {
                 facet,
                 introduced: true,
-                isFocus: weaknessOf(card, facet) > 0,
+                isFocus: vocabWeaknessOf(card, facet) > 0,
                 stateLabel:
                   wordState === 0
                     ? 'تازه'

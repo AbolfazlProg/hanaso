@@ -120,6 +120,13 @@
       "when": 1800000000000,
       "tag": "0016_word_level_srs",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1800100000000,
+      "tag": "0017_kana_word_level_srs",
+      "breakpoints": true
     }
   ]
 }

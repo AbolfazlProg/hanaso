@@ -22,7 +22,12 @@ import { z } from 'zod';
 import { jsonEnvelope, requireLearner, validationFailed } from '@/lib/api/guard';
 import { getKanaSrsStore } from '@/lib/poc/stores';
 import { fail } from '@/modules/shared';
-import { isKanaSrsDimension, KANA_SRS_DIMENSIONS } from '@/modules/kana-srs/scheduler';
+import {
+  isKanaSrsDimension,
+  predictNextDimension,
+  weaknessOf,
+  KANA_SRS_DIMENSIONS,
+} from '@/modules/kana-srs/scheduler';
 import { KANA_ITEMS_BY_ID } from '@/modules/curriculum/content/kana-items';
 
 export const dynamic = 'force-dynamic';
@@ -97,36 +102,34 @@ export async function GET(req: Request): Promise<NextResponse> {
         reps?: number;
         lapses?: number;
       }
+      const valid = card.validDimensions ?? KANA_SRS_DIMENSIONS;
+      const wordState = Number(card.card.state);
+      const dueToday = card.card.due.getTime() <= now.getTime() || card.phase === 'coverage';
+      const weak = valid.some((dim) => weaknessOf(card, dim) > 0);
+      const nextFocus = predictNextDimension(card, now);
+
       const facets: FacetRow[] = [];
-      let dueToday = false;
-      let weak = false;
       for (const dim of KANA_SRS_DIMENSIONS) {
-        const schedule = card.dimensions[dim];
-        if (!schedule) {
+        if (!valid.includes(dim)) {
           facets.push({ dimension: dim, introduced: false });
           continue;
         }
-        const slice = facetSlice(schedule);
-        const due = schedule.due.getTime() <= now.getTime();
-        if (due) dueToday = true;
-        if (card.focusDimension === dim) weak = true;
+        const perf = card.dimensionStats[dim];
         facets.push({
           dimension: dim,
           introduced: true,
-          isFocus: card.focusDimension === dim,
-          ...slice,
+          isFocus: weaknessOf(card, dim) > 0,
+          stateLabel: STATE_LABEL_FA[wordState] ?? 'نامشخص',
+          state: wordState,
+          dueAt: card.card.due.toISOString(),
+          reps: perf?.timesSeen ?? 0,
+          lapses: card.card.lapses,
         });
       }
-      if (facetFilter && !facets.some((f) => f.dimension === facetFilter && f.introduced)) continue;
-      if (stateFilter !== null && !facets.some((f) => f.state === stateFilter)) continue;
+      if (facetFilter && !valid.includes(facetFilter as (typeof valid)[number])) continue;
+      if (stateFilter !== null && wordState !== stateFilter) continue;
       if (parsed.data.due === 'today' && !dueToday) continue;
       if (parsed.data.focus === 'weak' && !weak) continue;
-
-      const nextFocus: string | null =
-        card.focusDimension ?? KANA_SRS_DIMENSIONS.find((d) => card.dimensions[d]) ?? null;
-      const nextDue = Object.values(card.dimensions)
-        .map((s) => s!.due.getTime())
-        .sort((a, b) => a - b)[0];
 
       items.push({
         category: 'kana',
@@ -139,8 +142,8 @@ export async function GET(req: Request): Promise<NextResponse> {
         migrated: 'kanaMigratedAt' in card && (card as { kanaMigratedAt?: string }).kanaMigratedAt != null,
         facets,
         nextFocus,
-        nextDueAt: nextDue ? new Date(nextDue).toISOString() : null,
-        reviewCount: facets.reduce((n, f) => n + (f.reps ?? 0), 0),
+        nextDueAt: card.card.due.toISOString(),
+        reviewCount: card.card.reps,
       });
     }
 
