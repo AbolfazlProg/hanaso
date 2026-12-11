@@ -107,10 +107,10 @@ Manager، Rating Bar، Reconcile و شمارنده‌ها بدون تغییر ق
 
 ## ۵) Migrationها
 
-| Migration                      | دامنه                                                         | وضعیت                                                           |
-| ------------------------------ | ------------------------------------------------------------- | --------------------------------------------------------------- |
-| `0016_word_level_srs.sql`      | واژگان: `card`، `legacy_facets`                               | Additive؛ Dry Run اجرا شد؛ Apply روی داده‌ی واقعی بعد از Deploy |
-| `0017_kana_word_level_srs.sql` | کانا: `card`، `legacy_dimensions`، `dimension_stats`، `phase` | Additive؛ Dry Run اجرا شد؛ Apply بعد از Deploy                  |
+| Migration                      | دامنه                                                         | وضعیت                             |
+| ------------------------------ | ------------------------------------------------------------- | --------------------------------- |
+| `0016_word_level_srs.sql`      | واژگان: `card`، `legacy_facets`                               | Additive؛ روی Production اعمال شد |
+| `0017_kana_word_level_srs.sql` | کانا: `card`، `legacy_dimensions`، `dimension_stats`، `phase` | Additive؛ روی Production اعمال شد |
 
 اسکریپت‌ها:
 
@@ -118,7 +118,32 @@ Manager، Rating Bar، Reconcile و شمارنده‌ها بدون تغییر ق
 - `apps/web/scripts/migrate-kana-word-level-srs.ts`
 
 هر دو: `--dry-run` پیش‌فرض، `--apply` با backup table و یک تراکنش، idempotent، بدون
-حذف revlog. برای اجرای واقعی روی Production باید ابتدا backup کامل و Dry Run گزارش شود.
+حذف revlog. روی Production اجرا شدند:
+
+- Backup کامل دیتابیس پیش از Deploy: `hanaso-2026-12-11-13-02-38.dump`
+  (۲۶۶۱۵۰ bytes، pg_dump -Fc، PG 18.6).
+- واژگان: Dry Run → ۱۴۶ ردیف، ۱۳۸ نیاز به مهاجرت، ۸ skip؛ Apply → ۱۳۸ ردیف؛
+  backup table `app.vocab_srs_cards_bak_word_level_20261211132512`.
+- کانا: Dry Run → ۸۰ ردیف، ۷۵ نیاز به مهاجرت، ۵ skip؛ Apply → ۷۵ ردیف؛
+  backup table `app.kana_srs_cards_bak_word_level_20261211132532`.
+- تأیید پس از Apply: ۱۴۶/۱۴۶ کارت واژگان و ۸۰/۸۰ کارت کانا `card` غیر-null؛
+  ۳۸۱ revlog واژگان و ۵۱ revlog کانا دست‌نخورده؛ backup tableها ۱۴۶ و ۸۰ ردیف.
+
+## ۶) وضعیت Production
+
+- **SHA:** `be130c36e92e4b0e7aa40c37170ae20378b9edf2`
+- **نسخه:** `main` (image built from main by GHCR)
+- **Deploy:** `production-deploy.yml` از GitHub Actions به‌دلیل timeout در اتصال SSH
+  runner به VPS متوقف شد (گیت شبکه، نه کد). سپس با دسترسی ttyd و همان مراحل
+  استاندارد staged deploy (backup → pull → migrate → web/worker swap → health gate)
+  مستقر شد؛ هیچ عملیات مخرب Docker/Volume انجام نشد.
+- **Health:** `/api/health` → commit `be130c3…`؛ `/api/ready` → database ok
+  (server 18.6)؛ هر چهار کانتینر healthy.
+- **QA Production:** حساب `qa_review_2026_1211`؛ تکمیل ایستگاه واژگان و کانا؛
+  Flip + Good در `/review/vocab`، `/review/kana` و `/review/all` با revlog و
+  `dueAfter` واقعی؛ Refresh و شمارنده‌های primary.
+- **CI main:** [run 48785703974](https://github.com/AbolfazlProg/hanaso/actions/runs/48785703974)
+  — verify + integration(PG18) + compose smoke + image → GHCR سبز.
 
 ## ۶) وضعیت Production
 
@@ -129,8 +154,10 @@ Manager، Rating Bar، Reconcile و شمارنده‌ها بدون تغییر ق
 
 ## ۷) باقی‌مانده
 
-- Migration `--apply` روی داده‌ی واقعی (واژگان و کانا) هنوز اجرا نشده؛ باید با
-  backup و Dry Run توسط مالک تأیید و اجرا شود.
+- نسخه‌ی Production در health با برچسب `main` است (image از main ساخته شد)؛
+  برچسب معنایی نسخه در این مسیر دستی اعمال نشد.
+- اتصال SSH از GitHub Actions به VPS هنوز timeout می‌خورد؛ برای Deployهای بعدی
+  باید مسیر SSH/فایروال بررسی شود یا همان مسیر ttyd/staged ادامه یابد.
 - مرور کانجی/گرامر هنوز محصول نیست؛ زیرساخت برای افزودن آن‌ها آماده است.
 - `pnpm verify` محلی در مرحله‌ی smoke قدیمی بدون DATABASE_URL شکست می‌خورد
   (ناسازگاری پیش‌وجود)؛ قرارداد DB-less CI جداگانه سبز است.
