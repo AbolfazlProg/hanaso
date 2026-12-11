@@ -2,8 +2,8 @@
  * HANASO — GET /api/review/vocab/library (ROOT-FIX mission §۳ج, 2026-12-08).
  *
  * The Review Library's READ-ONLY vocabulary feed — the kana library route's
- * contract carried to words: the learner's real vocab cards with per-facet
- * state, next focus, next due; filters (q / state / facet / due / focus /
+ * contract carried to words: the learner's real vocab cards with the WORD's
+ * single FSRS state, the per-mode history/next focus, next due; filters (q / state / facet / due / focus /
  * chapter) re-query server-side. A pure GET: no session, no FSRS write, no
  * queue touch (mission: «پیش‌نمایش نباید وضعیت FSRS، تاریخچهٔ مرور یا صف
  * کاربر را تغییر دهد»).
@@ -14,7 +14,7 @@ import { z } from 'zod';
 import { jsonEnvelope, requireLearner, validationFailed } from '@/lib/api/guard';
 import { getVocabSrsStore } from '@/lib/poc/stores';
 import { fail } from '@/modules/shared';
-import { isVocabSrsFacet, VOCAB_SRS_FACETS } from '@/modules/vocab-srs/scheduler';
+import { isVocabSrsFacet, predictNextFacet, VOCAB_SRS_FACETS, weaknessOf } from '@/modules/vocab-srs/scheduler';
 import { vocabWordAudioAvailable, vocabWordContent } from '@/modules/vocab-srs/resolve';
 import { wordReadingOf, resolveWordDisplayForm } from '@/modules/vocab-srs/word-form';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
@@ -78,6 +78,12 @@ export async function GET(req: Request): Promise<NextResponse> {
       if (parsed.data.chapter && source.chapter !== parsed.data.chapter) continue;
       if (q && ![card.wordId.toLowerCase(), source.chapter].some((s) => s.includes(q))) continue;
 
+      const valid = card.validFacets ?? VOCAB_SRS_FACETS;
+      const wordState = Number(card.card.state);
+      const dueToday = card.card.due.getTime() <= now.getTime() || card.phase === 'coverage';
+      const weak = valid.some((facet) => weaknessOf(card, facet) > 0);
+      const nextFocus = predictNextFacet(card, now);
+
       interface FacetRow {
         facet: string;
         introduced: boolean;
@@ -89,37 +95,28 @@ export async function GET(req: Request): Promise<NextResponse> {
         lapses?: number;
       }
       const facets: FacetRow[] = [];
-      let dueToday = false;
-      let weak = false;
       for (const facet of VOCAB_SRS_FACETS) {
-        const schedule = card.facets[facet];
-        if (!schedule || (facet === 'writing' && !writing)) {
+        if (!valid.includes(facet)) {
+          // inactive (pref off) or content-less (no own audio): honest absent
           facets.push({ facet, introduced: false });
           continue;
         }
-        const due = schedule.due.getTime() <= now.getTime();
-        if (due) dueToday = true;
-        if (card.focusFacet === facet) weak = true;
+        const perf = card.facetStats[facet];
         facets.push({
           facet,
           introduced: true,
-          isFocus: card.focusFacet === facet,
-          stateLabel: STATE_LABEL_FA[Number(schedule.state)] ?? 'نامشخص',
-          state: Number(schedule.state),
-          dueAt: schedule.due.toISOString(),
-          reps: schedule.reps,
-          lapses: schedule.lapses,
+          isFocus: weaknessOf(card, facet) > 0,
+          stateLabel: STATE_LABEL_FA[wordState] ?? 'نامشخص',
+          state: wordState,
+          dueAt: card.card.due.toISOString(),
+          reps: perf?.timesSeen ?? 0,
+          lapses: card.card.lapses,
         });
       }
-      if (facetFilter && !facets.some((f) => f.facet === facetFilter && f.introduced)) continue;
-      if (stateFilter !== null && !facets.some((f) => f.state === stateFilter)) continue;
+      if (facetFilter && !valid.includes(facetFilter as (typeof valid)[number])) continue;
+      if (stateFilter !== null && wordState !== stateFilter) continue;
       if (parsed.data.due === 'today' && !dueToday) continue;
       if (parsed.data.focus === 'weak' && !weak) continue;
-
-      const nextDue = Object.values(card.facets)
-        .filter((s): s is NonNullable<typeof s> => Boolean(s))
-        .map((s) => s.due.getTime())
-        .sort((a, b) => a - b)[0];
 
       /* REVIEW-STABILITY §3/§4: the learner-personalized title (the central
        * word-form resolver) + the HONEST facet producibility — a tab that
@@ -147,9 +144,9 @@ export async function GET(req: Request): Promise<NextResponse> {
         enrolledStation: card.enrolledStation,
         enrolledAt: card.enrolledAt,
         facets,
-        nextFocus: card.focusFacet,
-        nextDueAt: nextDue === undefined ? null : new Date(nextDue).toISOString(),
-        reviewCount: VOCAB_SRS_FACETS.reduce((n, f) => n + (card.facets[f]?.reps ?? 0), 0),
+        nextFocus,
+        nextDueAt: card.card.due.toISOString(),
+        reviewCount: card.card.reps,
       });
     }
 

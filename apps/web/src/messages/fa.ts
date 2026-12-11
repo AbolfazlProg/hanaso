@@ -190,7 +190,7 @@ export const fa = {
       'شمارنده‌ها سه چیز متفاوت‌اند: «نوبت مرور» یک facet سرِ قرار است، «کارت» یک واژه/نویسه با چند facet، و «مرور امروز» تعداد پاسخ‌هایی که امروز ثبت کرده‌ای.',
   },
   /* VOCAB-SRS (2026-12-07 — owner mission «پیاده‌سازی Review واژگان») — the
-   * per-facet vocabulary review runner (/review/vocab). */
+   * word-level vocabulary review runner (/review/vocab). */
   vocabReview: {
     title: 'مرور واژگان',
     leadShort: 'هر کارت یک جنبه از یک واژه را می‌سنجد؛ پاسخ و جزئیات کامل پشت کارت است.',
@@ -220,6 +220,7 @@ export const fa = {
     remainingChip: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} نوبت در صف امروز`,
     skip: 'رد کردن',
     skipHint: 'رد کردن هیچ پاسخی ثبت نمی‌کند و وضعیت یادگیری را تغییر نمی‌دهد.',
+    swipeSkipHint: 'برای رد کردن، کارت را به راست بکشید؛ هیچ پاسخی ثبت نمی‌شود.',
     playSound: 'پخش صدا',
     playWord: (w: string) => `پخش صدای ${w}`,
     listenPrompt: 'صدا را گوش کن و واژه‌اش را به یاد بیاور.',
@@ -306,6 +307,7 @@ export const fa = {
     hintA11y: 'توضیح کوتاه این گزینه',
     skip: 'رد کردن',
     skipHint: 'رد کردن هیچ پاسخی ثبت نمی‌کند و وضعیت یادگیری را تغییر نمی‌دهد.',
+    swipeSkipHint: 'برای رد کردن، کارت را به راست بکشید؛ هیچ پاسخی ثبت نمی‌شود.',
     audioMissing: 'فایل مستقل این مورا موجود نیست.',
     recordUnsupported: 'ضبط صدا در این مرورگر در دسترس نیست — بدون ضبط هم می‌توانی رتبه بدهی.',
     pronunciationSection: 'راهنمای تلفظ',
@@ -924,6 +926,9 @@ export const fa = {
     reviewTitle: 'مرور روزانه',
     reviewBody: 'کارت‌های سرِ قرارِ امروز و زمان‌بندی FSRS از همین‌جا دنبال می‌شود.',
     reviewCta: 'رفتن به مرور',
+    vocabReviewTitle: 'تنظیمات مرور واژگان',
+    vocabReviewBody:
+      'روش‌های سنجش اختیاری (نوشتن و گفتاری) و نمایش کانجی در کارت‌های تشخیص و گفتاری. خاموش‌کردن هیچ‌وقت حذف پیشرفت نیست.',
     learnerIdTitle: 'شناسهٔ این دستگاه',
     learnerIdHint: 'پیشرفت شما با همین شناسهٔ محلی روی این مرورگر نگه داشته می‌شود — بدون حساب کاربری.',
     exitPreview: 'خروج از حالت پیش‌نمایش مالک',

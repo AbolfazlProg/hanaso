@@ -7,16 +7,15 @@ import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { resolveVocabSrsCardWithContext, type VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
-import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
-import { fa } from '@/messages/fa';
+import { ReviewPageShell } from '@/components/review-card/review-page-shell';
 import type { FsrsProfile } from '@/modules/kana-srs/engine';
 
 /**
  * /review/vocab — VOCAB-SRS on the SHARED card engine (REVIEW-UNIFY).
  *
- * The per-facet queue (recognition / listening / active-recall / contextual /
- * writing / speaking — each scheduled independently for every word) renders
+ * The word-level queue (recognition / listening / active-recall / contextual /
+ * writing / speaking — assessment modes of ONE FSRS card per word) renders
  * here through the SAME Anki loop as /review/kana — the same card engine, the
  * same rating system, the same session frame. Same honesty rules:
  *  - ratings are SCHEDULING data — never a score;
@@ -51,8 +50,6 @@ export default async function VocabReviewPage() {
   let cards: VocabSrsReviewCard[] = [];
   let loadFailed = false;
   let sessionRevealed = false;
-  let writingEnabled = true;
-  let speakingEnabled = true;
   let kanjiDisplayEnabled = true;
   let profile: FsrsProfile | null = null;
   /* R4 (2026-12-10): the session counter counts PRIMARY review items (one per
@@ -74,12 +71,7 @@ export default async function VocabReviewPage() {
      * count and BOTH preferences come from ONE listDueQueueWithCount read —
      * the same pure merge fed with the SAME entries. */
     await backfillReviewEnrollments(learnerId, now).catch(() => undefined);
-    const {
-      entries,
-      writingEnabled: writing,
-      speakingEnabled: speaking,
-      kanjiDisplayEnabled: kanjiDisplay,
-    } = await store.listDueQueueWithCount(learnerId, now, 50);
+    const { entries, kanjiDisplayEnabled: kanjiDisplay } = await store.listDueQueueWithCount(learnerId, now, 50);
     const session = await store.reconcileSession(
       learnerId,
       () => store.listDueQueue(learnerId, now, 50),
@@ -101,8 +93,6 @@ export default async function VocabReviewPage() {
         .catch(() => null),
       loadVocabLearnerKanji(learnerId),
     ]);
-    writingEnabled = writing;
-    speakingEnabled = speaking;
     kanjiDisplayEnabled = kanjiDisplay;
     profile = profileRow;
     // The pinned session's order is the deck (1:1 with the runner's pointer).
@@ -138,40 +128,16 @@ export default async function VocabReviewPage() {
         active="review"
         reviewDueCount={stats.totalDue}
       />
-      <main
-        className="mx-auto grid h-[calc(100dvh-3.625rem)] w-full max-w-2xl grid-rows-[auto_1fr] gap-y-1 px-4 pb-16 pt-3 sm:pt-4 md:pb-6"
-        data-review-page
-      >
-        {/* The page chrome (title + prefs) is ONE auto row; the runner owns the
-            1fr row. A grid (not flex) gives the runner a DEFINITE height, so
-            the stage's flex-1 truly fills the free space and the rating row
-            stays on screen — the old flex column let the card's fallback
-            height drive the stage and pushed the rating below the fold. */}
-        <div>
-          {/* ROOT-FIX §5 (Issue #247) — the session page's header is one compact
-              row: the review session is about THE CARD, not a title block. */}
-          <header className="mb-1">
-            <h1 className="text-h3 font-black text-indigo" data-review-page-title>
-              {fa.vocabReview.title}
-            </h1>
-          </header>
-          {!loadFailed ? (
-            <div className="mb-2">
-              <VocabPrefsBar writing={writingEnabled} speaking={speakingEnabled} kanjiDisplay={kanjiDisplayEnabled} />
-            </div>
-          ) : null}
-        </div>
+      <ReviewPageShell>
         <VocabReviewRunner
           cards={cards}
           loadFailed={loadFailed}
           initialRevealed={sessionRevealed}
-          writingEnabled={writingEnabled}
-          speakingEnabled={speakingEnabled}
           kanjiDisplayEnabled={kanjiDisplayEnabled}
           primaryOrder={primaryOrder}
           primaryTotal={primaryTotal}
         />
-      </main>
+      </ReviewPageShell>
     </>
   );
 }

@@ -3,6 +3,8 @@ import { ArrowLeft, CircleCheck, Repeat2, ShieldCheck } from 'lucide-react';
 import { SiteNav, resolveReviewDueCount, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
 import { LearnerSettingsForm } from './settings-form';
+import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
+import { getVocabSrsStore } from '@/lib/poc/stores';
 import { hasPreviewAccess } from '@/lib/preview';
 import { resolveLearnerId } from '@/lib/learner/server';
 
@@ -30,6 +32,15 @@ export default async function SettingsPage() {
   } catch {
     previewActive = false;
   }
+  /* The vocab review options moved here from /review/vocab (owner mission
+     2026-12-11): the session page is about the card; the opt-in/out choices
+     stay fully functional in Settings. */
+  const vocabStore = getVocabSrsStore();
+  const [vocabWriting, vocabSpeaking, vocabKanjiDisplay] = await Promise.all([
+    vocabStore.writingEnabled(learnerId).catch(() => true),
+    vocabStore.speakingEnabled(learnerId).catch(() => true),
+    vocabStore.kanjiDisplayEnabled(learnerId).catch(() => true),
+  ]);
 
   return (
     <>
@@ -51,6 +62,16 @@ export default async function SettingsPage() {
         <section className="flex flex-col gap-3 rounded-md border-2 border-indigo bg-card p-5" data-settings-profile>
           <h2 className="text-h3 font-bold text-indigo">{fa.settings.profileTitle}</h2>
           <LearnerSettingsForm />
+        </section>
+
+        {/* ---- the vocab review options (moved from /review/vocab) ---- */}
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5"
+          data-settings-vocab-review
+        >
+          <h2 className="text-h3 font-bold text-ink">{fa.settings.vocabReviewTitle}</h2>
+          <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.settings.vocabReviewBody}</p>
+          <VocabPrefsBar writing={vocabWriting} speaking={vocabSpeaking} kanjiDisplay={vocabKanjiDisplay} />
         </section>
 
         {/* ---- the review shortcut (#135: the surface is always reachable) ---- */}

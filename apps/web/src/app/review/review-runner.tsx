@@ -429,7 +429,7 @@ export function ReviewRunner({
     <section className="flex min-h-[calc(100dvh-10.5rem)] flex-col gap-3" data-legacy-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
-      <SessionHeader counter={counter} onSkip={() => skip(false)} hidden={embedded} />
+      <SessionHeader counter={counter} hidden={embedded} />
 
       {/* ============ THE FLASHCARD — the SHARED card shell ============ */}
       <div className="flex min-h-0 flex-1 items-center justify-center">

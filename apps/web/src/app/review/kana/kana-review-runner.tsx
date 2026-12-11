@@ -426,7 +426,7 @@ export function KanaReviewRunner({
     <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-kana-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
-      <SessionHeader counter={counter} preview={preview} onSkip={() => skip(false)} hidden={embedded} />
+      <SessionHeader counter={counter} preview={preview} hidden={embedded} />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
       <div className="flex min-h-0 items-center justify-center">

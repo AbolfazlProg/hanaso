@@ -47,7 +47,6 @@ interface SubmitRow {
   outcome: 'applied' | 'duplicate' | 'unknown_kana';
   dueAfter?: string;
   stateAfter?: number;
-  focusAfter?: string | null;
   introduced?: string[];
 }
 
@@ -80,7 +79,6 @@ export async function POST(req: Request): Promise<NextResponse> {
           rating: item.rating,
           outcome: result.outcome,
           due_after: result.dueAfter,
-          focus_after: result.focusAfter,
           recorded: item.recorded === true,
         },
         guard.userId,

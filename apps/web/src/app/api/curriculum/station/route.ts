@@ -795,7 +795,7 @@ async function handleStationPost(req: Request): Promise<Response> {
   /*
    * VOCAB-SRS (2026-12-07 — owner mission «پیاده‌سازی Review واژگان»): the
    * words the completed station REALLY taught (vocab-card blocks) enroll their
-   * per-facet cards at the same moment the kana cards do. Admission rule =
+   * word-level review cards at the same moment the kana cards do. Admission rule =
    * the mission's §5: only words taught by a vocab-card in THIS station — a
    * word merely seen in the dialogue enrolls NOTHING. Idempotent: completing
    * again never resets schedules (onConflictDoNothing on (user, word)).

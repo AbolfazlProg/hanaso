@@ -54,7 +54,7 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
 
   async ensureSession(userId: string, now: Date): Promise<ReviewAllSession> {
     const existing = this.sessions.get(userId);
-    const fresh = await buildReviewAllQueue(userId, now, 50);
+    const fresh = await buildReviewAllQueue(userId, now, 200);
     if (!existing || existing.position >= existing.queue.length) {
       const session: ReviewAllSession = { userId, queue: fresh.map(toRef), position: 0, revealed: false };
       this.sessions.set(userId, session);
@@ -133,7 +133,7 @@ export class PgReviewAllSessionStore implements ReviewAllSessionStore {
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
       const [row] = await tx.db.select().from(reviewAllSessions).where(eq(reviewAllSessions.userId, userId)).limit(1);
-      const fresh = await buildReviewAllQueue(userId, now, 50);
+      const fresh = await buildReviewAllQueue(userId, now, 200);
       if (!row || row.position >= row.queue.length) {
         const [inserted] = await tx.db
           .insert(reviewAllSessions)

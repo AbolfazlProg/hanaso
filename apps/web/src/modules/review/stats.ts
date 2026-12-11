@@ -23,8 +23,8 @@
  *  - store outages degrade one category to null without poisoning the others.
  */
 import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
-import { KANA_SRS_DIMENSIONS, type KanaSrsCard } from '@/modules/kana-srs/scheduler';
-import { VOCAB_SRS_FACETS, type VocabSrsCard } from '@/modules/vocab-srs/scheduler';
+import { buildKanaSrsQueueWithCount, KANA_SRS_DIMENSIONS, type KanaSrsCard } from '@/modules/kana-srs/scheduler';
+import { buildVocabSrsQueueWithCount, VOCAB_SRS_FACETS, type VocabSrsCard } from '@/modules/vocab-srs/scheduler';
 
 /** The product's shared review day boundary: 04:00 Asia/Tehran (the legacy
  *  queue's documented rendering rule, now THE boundary for every counter). */
@@ -186,6 +186,46 @@ export function bucketizeFacetCards<
   return { dueCards, dueTurns, overdueTurns, newTurns, learningTurns };
 }
 
+/** The word-level vocab counter (owner mission 2026-12-11): ONE due card per
+ *  word. The queue may carry several assessment turns for a coverage word;
+ *  `dueCards` counts the word once, `dueTurns` counts the real turns. */
+export function bucketizeVocabWordCards(
+  cards: VocabSrsCard[],
+  now: Date,
+  dayStart: Date,
+): Pick<ReviewCategoryStats, 'dueCards' | 'dueTurns' | 'overdueTurns' | 'newTurns' | 'learningTurns'> {
+  const { entries, dueCount } = buildVocabSrsQueueWithCount(cards, now, Number.MAX_SAFE_INTEGER);
+  let overdueTurns = 0;
+  let newTurns = 0;
+  let learningTurns = 0;
+  for (const entry of entries) {
+    if (Date.parse(entry.dueAt) < dayStart.getTime()) overdueTurns += 1;
+    if (Number(entry.state) === 0) newTurns += 1;
+    if (Number(entry.state) === 1 || Number(entry.state) === 3) learningTurns += 1;
+  }
+  return { dueCards: dueCount, dueTurns: entries.length, overdueTurns, newTurns, learningTurns };
+}
+
+/** The word-level kana counter (owner mission 2026-12-11): ONE due card per
+ *  kana. The queue may carry several assessment turns for a coverage kana;
+ *  `dueCards` counts the kana once, `dueTurns` counts the real turns. */
+export function bucketizeKanaWordCards(
+  cards: KanaSrsCard[],
+  now: Date,
+  dayStart: Date,
+): Pick<ReviewCategoryStats, 'dueCards' | 'dueTurns' | 'overdueTurns' | 'newTurns' | 'learningTurns'> {
+  const { entries, dueCount } = buildKanaSrsQueueWithCount(cards, now, Number.MAX_SAFE_INTEGER);
+  let overdueTurns = 0;
+  let newTurns = 0;
+  let learningTurns = 0;
+  for (const entry of entries) {
+    if (Date.parse(entry.dueAt) < dayStart.getTime()) overdueTurns += 1;
+    if (Number(entry.state) === 0) newTurns += 1;
+    if (Number(entry.state) === 1 || Number(entry.state) === 3) learningTurns += 1;
+  }
+  return { dueCards: dueCount, dueTurns: entries.length, overdueTurns, newTurns, learningTurns };
+}
+
 /** Legacy FSRS rows: one row = one card = one turn (no facet split). */
 function bucketizeLegacy(cards: Array<{ due: Date; state: number }>, now: Date, dayStart: Date) {
   let dueTurns = 0;
@@ -229,74 +269,35 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   // ——— every category reads IN PARALLEL (REVIEW-STABILITY R2): the TTFB is
   //  the SLOWEST branch, not the sum of sequential round-trips. The output
   //  is bit-identical to the sequential version (same reads, same buckets). ———
-  const [
-    kanaCards,
-    kanaReviewed,
-    vocabCards,
-    writingOn,
-    speakingOn,
-    vocabReviewed,
-    legacyCards,
-    legacyReviewed,
-    sessionRemaining,
-  ] = await Promise.all([
-    safe(() => getKanaSrsStore().listCards(learnerId)) as Promise<KanaSrsCard[] | null>,
-    safe(() => getKanaSrsStore().countReviewsSince(learnerId, dayStart)),
-    safe(() => getVocabSrsStore().listCards(learnerId)) as Promise<VocabSrsCard[] | null>,
-    safe(() => getVocabSrsStore().writingEnabled(learnerId)),
-    safe(() => getVocabSrsStore().speakingEnabled(learnerId)),
-    safe(() => getVocabSrsStore().countReviewsSince(learnerId, dayStart)),
-    safe(() => getFsrsReviewStore().listCards(learnerId)) as Promise<Array<{ due: Date; state: number }> | null>,
-    safe(() => getFsrsReviewStore().countReviewsSince(learnerId, dayStart)),
-    safe(() => sumSessionRemaining(learnerId)),
-  ]);
+  const [kanaCards, kanaReviewed, vocabCards, vocabReviewed, legacyCards, legacyReviewed, sessionRemaining] =
+    await Promise.all([
+      safe(() => getKanaSrsStore().listCards(learnerId)) as Promise<KanaSrsCard[] | null>,
+      safe(() => getKanaSrsStore().countReviewsSince(learnerId, dayStart)),
+      safe(() => getVocabSrsStore().listCards(learnerId)) as Promise<VocabSrsCard[] | null>,
+      safe(() => getVocabSrsStore().countReviewsSince(learnerId, dayStart)),
+      safe(() => getFsrsReviewStore().listCards(learnerId)) as Promise<Array<{ due: Date; state: number }> | null>,
+      safe(() => getFsrsReviewStore().countReviewsSince(learnerId, dayStart)),
+      safe(() => sumSessionRemaining(learnerId)),
+    ]);
 
   // ——— kana: cards + counts + today's revlogs ———
   if (kanaCards) {
-    Object.assign(
-      kana,
-      bucketizeFacetCards(
-        kanaCards.map((c) => ({ dimensions: c.dimensions })),
-        now,
-        dayStart,
-      ),
-      {
-        cardsTotal: kanaCards.length,
-      },
-    );
+    Object.assign(kana, bucketizeKanaWordCards(kanaCards, now, dayStart), {
+      cardsTotal: kanaCards.length,
+    });
   } else {
     kana.dueTurns = null;
   }
   kana.todayReviewed = kanaReviewed;
 
-  // ——— vocab: the writing opt-out filters the writing facet at the queue, the
-  // stats mirror that (a parked facet is honestly not a servable turn) ———
-  // ADAPTIVE-SCHEDULER (Issue #251 §۶-11): the speaking opt-out parks its facet
-  // at the queue too — the stats MUST apply the same filter or the shared
-  // counter drifts from the servable set (the mission's one-source law).
+  // ——— vocab: ONE due card per word (the word-level law). The cards arrive
+  // from the store with their valid mode set already resolved (prefs + the
+  // word's own audio), so a parked mode is honestly absent from the queue and
+  // from every counter — the same source the session reads. ———
   if (vocabCards) {
-    const filtered =
-      writingOn === false || speakingOn === false
-        ? vocabCards.map((c) => ({
-            ...c,
-            facets: {
-              ...c.facets,
-              writing: writingOn === false ? undefined : c.facets.writing,
-              speaking: speakingOn === false ? undefined : c.facets.speaking,
-            },
-          }))
-        : vocabCards;
-    Object.assign(
-      vocab,
-      bucketizeFacetCards(
-        filtered.map((c) => ({ facets: c.facets })),
-        now,
-        dayStart,
-      ),
-      {
-        cardsTotal: vocabCards.length,
-      },
-    );
+    Object.assign(vocab, bucketizeVocabWordCards(vocabCards, now, dayStart), {
+      cardsTotal: vocabCards.length,
+    });
   } else {
     vocab.dueTurns = null;
   }
@@ -340,12 +341,13 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   };
 }
 
-/** Remaining (queue.length − position) across every live review session —
- *  category sessions AND the Review All session (each store reports only its
- *  own; a missing session counts as 0). */
+/** Remaining review items across every live review session — category
+ *  sessions AND the Review All session. A vocab word is ONE item even when its
+ *  coverage queue carries several assessment turns (mission §۶: counters are
+ *  PRIMARY review items, not methods). */
 async function sumSessionRemaining(learnerId: string): Promise<number> {
   const { getReviewAllSessionStore } = await import('@/lib/poc/stores');
-  const parts: Array<{ queue: unknown[]; position: number } | null> = await Promise.all([
+  const [kanaSession, vocabSession, allSession] = await Promise.all([
     getKanaSrsStore()
       .getSession(learnerId)
       .catch(() => null),
@@ -357,8 +359,25 @@ async function sumSessionRemaining(learnerId: string): Promise<number> {
       .catch(() => null),
   ]);
   let sum = 0;
-  for (const s of parts) {
-    if (s && Array.isArray(s.queue)) sum += Math.max(s.queue.length - s.position, 0);
+  if (kanaSession && Array.isArray(kanaSession.queue)) {
+    sum += Math.max(kanaSession.queue.length - kanaSession.position, 0);
+  }
+  if (vocabSession && Array.isArray(vocabSession.queue)) {
+    const remainingWords = new Set(vocabSession.queue.slice(vocabSession.position).map((entry) => entry.wordId));
+    sum += remainingWords.size;
+  }
+  if (allSession && Array.isArray(allSession.queue)) {
+    const remaining = allSession.queue.slice(allSession.position) as Array<{
+      kind: string;
+      id: string;
+      slot?: string | null;
+    }>;
+    const keys = new Set(
+      remaining.map((entry) =>
+        entry.kind === 'vocab' ? `vocab:${entry.id}` : `${entry.kind}:${entry.id}:${entry.slot ?? ''}`,
+      ),
+    );
+    sum += keys.size;
   }
   return sum;
 }

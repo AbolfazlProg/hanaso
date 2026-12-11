@@ -175,7 +175,7 @@ export function getFsrsProfileStore(): FsrsProfileStore {
 
 /** KANA-SRS store (2026-12-05 — modules/kana-srs/store.ts): the per-dimension kana review system. */
 
-/** VOCAB-SRS (2026-12-07): the per-facet vocabulary review store. */
+/** VOCAB-SRS (2026-12-11): the word-level vocabulary review store. */
 export function getVocabSrsStore(): VocabSrsStore {
   assertStoreBackend();
   singletons.vocabSrsStore ??= usingPostgresStores() ? createVocabSrsStore() : new InMemoryVocabSrsStore();

@@ -1,20 +1,23 @@
 /**
- * ADAPTIVE REVIEW SCHEDULER (Issue #251) — the mission's §۶ MANDATORY
- * twelve scenarios, one dedicated `it` each, numbered س۱..س۱۲ exactly as
- * the owner wrote them. Pure scheduler + the InMemory store twin (no DB).
+ * WORD-LEVEL SRS (owner mission 2026-12-11) — the mission's §۷ MANDATORY
+ * fifteen scenarios, one dedicated `it` each, numbered ۱..۱۵ exactly as the
+ * owner wrote them. Pure scheduler + the InMemory store twin (no DB).
  *
- *   ۱  six valid facets → the initial 1..6 order (tier-major coverage)
- *   ۲  inactive/audio-less facets never enter Coverage (no fake card)
- *   ۳  refresh & logout/login mid-Coverage keeps the order (state ≠ session)
- *   ۴  Again → Relearning, handled sooner per real FSRS steps
- *   ۵  Hard registers (facetStats) and earns adaptive priority
- *   ۶  Good/Easy never unjustly drop history/schedules
- *   ۷  after Coverage ends the selection is truly adaptive (weakness band)
- *   ۸  a listening weakness gets more review in THAT skill
- *   ۹  multiple words → no consecutive same-word repeats (except Relearning)
- *   ۱۰ Review All and the category review share EXACTLY one logic
- *   ۱۱ counters = the real count of eligible+due facets (uncapped)
- *   ۱۲ no card/facet is lost forever on session exit
+ *   ۱  one new word, six active modes → ONE review item / ONE primary card
+ *   ۲  each mode shown once, in the canonical Coverage order
+ *   ۳  the second round follows the Coverage rules only (never blanket)
+ *   ۴  inactive modes never enter Coverage
+ *   ۵  Again in one mode updates BOTH the main FSRS and that mode's weakness
+ *   ۶  Hard records that mode's weakness, with NO independent SRS
+ *   ۷  Good/Easy advance the main FSRS and record the mode history
+ *   ۸  after Coverage the Mode Selector favors the weaker mode
+ *   ۹  strong modes are not repeated without a reason
+ *   ۱۰ exit / refresh / re-login preserve Coverage + Adaptive state
+ *   ۱۱ six modes never become six cards or six independent sessions
+ *   ۱۲ Again + minute-level Relearning stay in the day's cycle (never early)
+ *   ۱۳ Review All and the category review share EXACTLY one logic
+ *   ۱۴ migration loses no review log and no FSRS history
+ *   ۱۵ counters = the real eligible PRIMARY review items
  */
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -22,287 +25,376 @@ import {
   applyVocabSrsReview,
   buildVocabSrsQueue,
   createVocabSrsCard,
+  selectAdaptiveFacet,
+  selectionNeed,
   VOCAB_SRS_FACETS,
   weaknessOf,
+  type VocabSrsCard,
 } from '@/modules/vocab-srs/scheduler';
 import { InMemoryVocabSrsStore } from '@/modules/vocab-srs/store';
 import { buildReviewAllQueue } from '@/modules/review/all-queue';
+import { bucketizeVocabWordCards, resolveReviewStats } from '@/modules/review/stats';
 import { getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { migrateWordToWordLevel } from '@/modules/vocab-srs/word-level-migration';
 
 const NOW = new Date('2026-12-07T10:00:00.000Z');
-const USER = 'u-adapt';
-/** 40 days before NOW — grading here leaves every FSRS due in the past. */
+const USER = 'u-word-level';
+/** 40 days before NOW — a card completed here is overdue at NOW. */
 const PAST = new Date(NOW.getTime() - 40 * 86_400_000);
-const FAR = new Date(NOW.getTime() + 40 * 86_400_000);
 
-/** voc-watashi has real independent audio (DD-119) → all six facets valid;
+/** voc-watashi has real independent audio (DD-119) → all six modes valid;
  *  voc-never-existed has none → speaking honestly excluded. */
 const WORD = 'voc-watashi';
 
-describe('ADAPTIVE-SCHEDULER — Issue #251 §۶: the twelve mandatory scenarios', () => {
+function completedCard(wordId = WORD): VocabSrsCard {
+  let card = createVocabSrsCard(wordId, 'stn-x', PAST, VOCAB_SRS_FACETS);
+  for (const facet of VOCAB_SRS_FACETS) {
+    card = applyVocabSrsReview(card, { wordId, facet, rating: 'easy' }, PAST).card;
+  }
+  return card;
+}
+
+function dueNow(card: VocabSrsCard): VocabSrsCard {
+  return { ...card, card: { ...card.card, due: new Date(NOW.getTime() - 1_000) } };
+}
+
+describe('WORD-LEVEL SRS — Issue: the fifteen mandatory scenarios', () => {
   let store: InMemoryVocabSrsStore;
 
   beforeEach(() => {
     store = new InMemoryVocabSrsStore();
   });
 
-  /* ---------------------------------------------------------- س۱ */
+  /* ---------------------------------------------------------- ۱ */
 
-  it('س۱ — six valid facets → the initial order is exactly ۱..۶ (recognition → speaking, all coverage band)', async () => {
-    await store.enroll(USER, [WORD], 'stn-fm01-02-vocab', NOW);
+  it('۱ — a new word with six active modes is ONE review item with ONE primary card', async () => {
+    await store.enroll(USER, [WORD], 'stn-x', NOW);
+    const cards = await store.listCards(USER);
+    expect(cards).toHaveLength(1);
+    const card = cards[0]!;
+    expect(card.card).toBeDefined(); // the ONE FSRS schedule
+    expect(card.card.state).toBe(0);
+    expect(card.validFacets).toEqual([...VOCAB_SRS_FACETS]);
+    expect(card.facetStats).toEqual({}); // no per-mode schedules
     const { entries, dueCount } = await store.listDueQueueWithCount(USER, NOW, 50);
-    expect(entries.map((e) => e.facet)).toEqual([...VOCAB_SRS_FACETS]); // the §۴ order
-    expect(entries.every((e) => e.band === 'coverage')).toBe(true);
-    expect(dueCount).toBe(6);
+    expect(entries).toHaveLength(6); // six assessment turns…
+    expect(dueCount).toBe(1); // …but ONE review item
   });
 
-  /* ---------------------------------------------------------- س۲ */
+  /* ---------------------------------------------------------- ۲ */
 
-  it('س۲ — inactive (writing pref off) and audio-less (speaking) facets NEVER enter Coverage — no fake card, no fake count', async () => {
+  it('۲ — every valid mode is shown once, in the canonical Coverage order', async () => {
+    await store.enroll(USER, [WORD], 'stn-x', NOW);
+    const { entries } = await store.listDueQueueWithCount(USER, NOW, 50);
+    expect(entries.map((e) => e.facet)).toEqual([...VOCAB_SRS_FACETS]);
+    expect(entries.every((e) => e.reason === 'coverage-first')).toBe(true);
+  });
+
+  /* ---------------------------------------------------------- ۳ */
+
+  it('۳ — the second Coverage round is per-rule, never blanket: one weak mode per due occasion, max two', async () => {
+    await store.enroll(USER, [WORD], 'stn-x', NOW);
+    // First round: six Hard grades (each mode is coverage-incomplete).
+    for (const facet of VOCAB_SRS_FACETS) {
+      await store.submit(USER, { wordId: WORD, facet, rating: 'hard', clientReviewId: `h-${facet}` }, NOW);
+    }
+    // All six need a second encounter, but the word's FSRS card is not due
+    // yet (Learning step ≈ 5.5 min) — no second-round turn is invented.
+    expect((await store.listDueQueueWithCount(USER, NOW, 50)).entries).toHaveLength(0);
+    // When the real FSRS step arrives: exactly ONE second-round turn.
+    const later = new Date(NOW.getTime() + 6 * 60_000);
+    const second = await store.listDueQueueWithCount(USER, later, 50);
+    expect(second.entries).toHaveLength(1);
+    expect(second.entries[0]!.reason).toBe('coverage-second');
+    expect(second.entries[0]!.band).toBe('steps');
+    expect(second.dueCount).toBe(1);
+    // Serving it with Good completes THAT mode's coverage (max two); the
+    // other five still wait for their own due occasion — never a blanket.
+    await store.submit(
+      USER,
+      { wordId: WORD, facet: second.entries[0]!.facet, rating: 'good', clientReviewId: 'second-good' },
+      later,
+    );
+    const card = (await store.listCards(USER))[0]!;
+    expect(card.facetStats[second.entries[0]!.facet]!.coverageShown).toBe(2);
+    expect(card.phase).toBe('coverage'); // five modes still incomplete
+    const remaining = await store.listDueQueueWithCount(USER, new Date(later.getTime() + 86_400_000), 50);
+    expect(remaining.entries).toHaveLength(1); // one per due occasion
+  });
+
+  /* ---------------------------------------------------------- ۴ */
+
+  it('۴ — inactive / content-less modes never enter Coverage', async () => {
     await store.setWritingEnabled(USER, false, NOW);
     await store.enroll(USER, [WORD, 'voc-never-existed'], 'stn-x', NOW);
     const cards = await store.listCards(USER);
     const watashi = cards.find((c) => c.wordId === WORD)!;
     const noAudio = cards.find((c) => c.wordId === 'voc-never-existed')!;
-    expect(watashi.facets.writing).toBeUndefined(); // pref off → not materialized
-    expect(watashi.facets.speaking).toBeDefined(); // audio word → valid
-    expect(noAudio.facets.speaking).toBeUndefined(); // no audio → honest exclusion
+    expect(watashi.validFacets).not.toContain('writing'); // pref off
+    expect(noAudio.validFacets).not.toContain('speaking'); // no own audio
     const { entries, dueCount } = await store.listDueQueueWithCount(USER, NOW, 50);
-    const facets = entries.map((e) => `${e.wordId}:${e.facet}`);
-    expect(facets).not.toContain(`${WORD}:writing`);
-    expect(facets).not.toContain('voc-never-existed:speaking');
-    expect(dueCount).toBe(5 + 4); // watashi minus writing; the audio-less word minus speaking AND writing
+    expect(entries.some((e) => e.wordId === WORD && e.facet === 'writing')).toBe(false);
+    expect(entries.some((e) => e.wordId === 'voc-never-existed' && e.facet === 'speaking')).toBe(false);
+    expect(dueCount).toBe(2); // two words, not the sum of methods
   });
 
-  /* ---------------------------------------------------------- س۳ */
+  /* ---------------------------------------------------------- ۵ */
 
-  it('س۳ — refresh and logout/login mid-Coverage: the remaining order is rebuilt deterministically from the persistent card state', async () => {
-    await store.enroll(USER, [WORD], 'stn-x', NOW);
-    // serve the first two coverage facets (a real Good submit)
-    for (const facet of [VOCAB_SRS_FACETS[0], VOCAB_SRS_FACETS[1]]) {
-      await store.submit(USER, { wordId: WORD, facet, rating: 'good', clientReviewId: `cr-${facet}` }, NOW);
-    }
-    // a page refresh / logout+login = a FRESH queue build over the same rows
-    const first = await store.listDueQueue(USER, NOW, 50);
-    const second = await store.listDueQueue(USER, NOW, 50);
-    expect(second.map((e) => e.facet)).toEqual(first.map((e) => e.facet)); // pure rebuild
-    expect(first.map((e) => e.facet)).toEqual(VOCAB_SRS_FACETS.slice(2)); // the two served left coverage
-    // the pinned session: clear (logout) then re-ensure (login) → same order
-    await store.ensureSession(USER, () => store.listDueQueue(USER, NOW, 50), NOW);
-    await store.clearSession(USER);
-    const session = await store.ensureSession(USER, () => store.listDueQueue(USER, NOW, 50), NOW);
-    expect(session.queue.map((q) => q.facet)).toEqual(VOCAB_SRS_FACETS.slice(2));
-  });
-
-  /* ---------------------------------------------------------- س۴ */
-
-  it('س۴ — Again → Relearning served EARLIER (steps band, minute-level due) while the untouched coverage cycle waits behind', async () => {
+  it("۵ — Again in one mode updates the main FSRS state AND that mode's weakness", async () => {
     await store.enroll(USER, [WORD], 'stn-x', NOW);
     const out = await store.submit(
       USER,
-      { wordId: WORD, facet: 'recognition', rating: 'again', clientReviewId: 'cr-again' },
+      { wordId: WORD, facet: 'listening', rating: 'again', clientReviewId: 'again-1' },
       NOW,
     );
-    expect(out.stateAfter).toBe(1); // learning/relearning state — real FSRS steps
-    expect(out.requeued).toBe(true); // due ≤ 45min → rides the SAME session
-    const later = new Date(NOW.getTime() + 2 * 60_000);
-    const queue = await store.listDueQueue(USER, later, 50);
-    expect(queue[0]!.band).toBe('steps');
-    expect(queue[0]!.wordId).toBe(WORD);
-    expect(queue[0]!.facet).toBe('recognition');
-    // the ungraded coverage facets still follow, in the canonical order
-    expect(queue.slice(1).map((e) => e.facet)).toEqual(VOCAB_SRS_FACETS.slice(1));
-    // and the FSRS due really is minute-level (Learning Steps), not days
-    expect(new Date(queue[0]!.dueAt).getTime()).toBeLessThanOrEqual(later.getTime() + 60 * 60_000);
-  });
-
-  /* ---------------------------------------------------------- س۵ */
-
-  it('س۵ — Hard registers on the facet (hardCount/hardStreak/lastRating) and earns MORE attention in the adaptive cycle', () => {
-    let card = createVocabSrsCard(WORD, null, PAST, VOCAB_SRS_FACETS);
-    card = applyVocabSrsReview(card, { wordId: WORD, facet: 'listening', rating: 'hard' }, PAST).card;
-    card = applyVocabSrsReview(
-      card,
-      { wordId: WORD, facet: 'listening', rating: 'hard' },
-      new Date(PAST.getTime() + 86_400_000),
-    ).card;
-    const perf = card.facetStats.listening!;
-    expect(perf.hardCount).toBeGreaterThan(0);
-    expect(perf.hardStreak).toBeGreaterThanOrEqual(1);
-    expect(perf.lastRating).toBe('hard');
+    expect(out.stateAfter).toBe(1); // the WORD's FSRS card went to Learning
+    expect(out.requeued).toBe(true);
+    const card = (await store.listCards(USER))[0]!;
+    expect(card.card.reps).toBe(1);
+    expect(card.card.state).toBe(1);
+    expect(card.facetStats.listening!.againCount).toBeGreaterThan(0);
+    expect(card.facetStats.listening!.covered).toBe(true);
     expect(weaknessOf(card, 'listening')).toBeGreaterThan(0);
-    // vs a strong facet graded Good — zero weakness, no synthetic score
-    const strong = applyVocabSrsReview(card, { wordId: WORD, facet: 'recognition', rating: 'good' }, PAST).card;
-    expect(weaknessOf(strong, 'recognition')).toBe(0);
   });
 
-  /* ---------------------------------------------------------- س۶ */
+  /* ---------------------------------------------------------- ۶ */
 
-  it('س۶ — Good/Easy advance the schedule but NEVER drop history or facets: revlog rows persist, all six facets stay, weakness stays honest', async () => {
+  it("۶ — Hard records that mode's weakness with NO independent SRS", async () => {
     await store.enroll(USER, [WORD], 'stn-x', NOW);
-    await store.submit(USER, { wordId: WORD, facet: 'recognition', rating: 'good', clientReviewId: 'cr-g' }, NOW);
-    await store.submit(USER, { wordId: WORD, facet: 'listening', rating: 'easy', clientReviewId: 'cr-e' }, NOW);
+    await store.submit(USER, { wordId: WORD, facet: 'listening', rating: 'hard', clientReviewId: 'hard-1' }, NOW);
+    const card = (await store.listCards(USER))[0]!;
+    expect(card.facetStats.listening!.hardCount).toBeGreaterThan(0);
+    expect(card.facetStats.listening!.hardStreak).toBe(1);
+    expect(card.facetStats.listening!.lastRating).toBe('hard');
+    expect(weaknessOf(card, 'listening')).toBeGreaterThan(0);
+    // The perf row is bookkeeping only — it carries no FSRS schedule fields.
+    expect(card.facetStats.listening).not.toHaveProperty('due');
+    expect(card.facetStats.listening).not.toHaveProperty('state');
+    expect(card.card.reps).toBe(1); // ONE schedule advanced
+  });
+
+  /* ---------------------------------------------------------- ۷ */
+
+  it('۷ — Good/Easy advance the main FSRS schedule and record the mode history', async () => {
+    await store.enroll(USER, [WORD], 'stn-x', NOW);
+    await store.submit(USER, { wordId: WORD, facet: 'recognition', rating: 'good', clientReviewId: 'g-1' }, NOW);
+    await store.submit(USER, { wordId: WORD, facet: 'listening', rating: 'easy', clientReviewId: 'e-1' }, NOW);
+    const card = (await store.listCards(USER))[0]!;
+    expect(card.card.due.getTime()).toBeGreaterThan(NOW.getTime());
+    expect(card.facetStats.recognition!.lastRating).toBe('good');
+    expect(card.facetStats.listening!.lastRating).toBe('easy');
+    expect(card.facetStats.recognition!.timesSeen).toBe(1);
     const history = await store.listCardHistory(USER, WORD);
-    expect(history.map((r) => r.rating)).toEqual(['good', 'easy']); // nothing removed from history
-    const card = (await store.listCards(USER)).find((c) => c.wordId === WORD)!;
-    for (const facet of VOCAB_SRS_FACETS) {
-      expect(card.facets[facet]).toBeDefined(); // the schedule survives — nothing dropped
-    }
-    const graded = card.facets['recognition']!;
-    expect(graded.due.getTime()).toBeGreaterThan(NOW.getTime()); // FSRS moved it forward
-    expect(card.facetStats.recognition!.covered).toBe(true);
-    expect(weaknessOf(card, 'recognition')).toBe(0); // strength ≠ priority
-    // not due now (honest absence), but the facet is NOT deleted — it returns
-    const { entries } = await store.listDueQueueWithCount(USER, NOW, 50);
-    expect(entries.some((e) => e.facet === 'recognition')).toBe(false);
-    const far = FAR;
-    const returned = await store.listDueQueueWithCount(USER, far, 50);
-    expect(returned.entries.some((e) => e.facet === 'recognition')).toBe(true); // back at its FSRS due
+    expect(history.map((h) => h.rating).sort()).toEqual(['easy', 'good']);
   });
 
-  /* ---------------------------------------------------------- س۷ */
+  /* ---------------------------------------------------------- ۸ */
 
-  it('س۷ — after the last facet is covered the phase flips to adaptive: every due facet lands in the weakness-ordered adaptive band', () => {
-    let card = createVocabSrsCard(WORD, null, PAST, VOCAB_SRS_FACETS);
-    for (const facet of VOCAB_SRS_FACETS) {
-      card = applyVocabSrsReview(card, { wordId: WORD, facet, rating: 'easy' }, PAST).card;
-    }
-    expect(card.phase).toBe('adaptive'); // phase derived from covered×valid
-    const queue = buildVocabSrsQueue([card], NOW, 50);
-    expect(queue.length).toBe(6);
-    expect(queue.every((e) => e.band === 'adaptive')).toBe(true);
-  });
-
-  /* ---------------------------------------------------------- س۸ */
-
-  it('س۸ — a LISTENING weakness gets more review in that skill: the weak listening facet ranks FIRST, the strong ones wait behind (never the reverse)', () => {
-    let card = createVocabSrsCard(WORD, null, PAST, VOCAB_SRS_FACETS);
-    for (const facet of VOCAB_SRS_FACETS) {
-      card = applyVocabSrsReview(card, { wordId: WORD, facet, rating: 'easy' }, PAST).card; // covered, calm
-    }
-    // the listening weakness (two hard grades — review state stays, the
-    // weakness counters accumulate: the ADAPTIVE band ordering signal)
-    card = applyVocabSrsReview(card, { wordId: WORD, facet: 'listening', rating: 'hard' }, PAST).card;
+  it('۸ — after Coverage the Mode Selector favors the weaker mode over the strong ones', () => {
+    let card = completedCard();
+    // The weakness is RECENT (yesterday / two days ago) — the mission's
+    // recency rule: recent weakness outranks old, corrected weakness.
     card = applyVocabSrsReview(
       card,
       { wordId: WORD, facet: 'listening', rating: 'hard' },
-      new Date(PAST.getTime() + 86_400_000),
+      new Date(NOW.getTime() - 2 * 86_400_000),
     ).card;
+    card = applyVocabSrsReview(
+      card,
+      { wordId: WORD, facet: 'listening', rating: 'hard' },
+      new Date(NOW.getTime() - 86_400_000),
+    ).card;
+    card = dueNow(card);
     const queue = buildVocabSrsQueue([card], NOW, 50);
-    expect(queue[0]!.facet).toBe('listening'); // the weak skill first
+    expect(queue).toHaveLength(1);
+    expect(queue[0]!.facet).toBe('listening');
     expect(queue[0]!.band).toBe('adaptive');
-    // the strong skills still get their FSRS turn — just after, never before
-    expect(queue[queue.length - 1]!.weakness).toBe(0);
-    // and an OLD corrected weakness decays away (recent > old)
-    let old = createVocabSrsCard(WORD, null, PAST, VOCAB_SRS_FACETS);
-    old = applyVocabSrsReview(old, { wordId: WORD, facet: 'listening', rating: 'hard' }, PAST).card;
-    old = applyVocabSrsReview(
-      old,
-      { wordId: WORD, facet: 'listening', rating: 'good' },
-      new Date(PAST.getTime() + 2 * 86_400_000),
-    ).card; // corrected 38 days ago — decayed away
-    expect(weaknessOf(old, 'listening')).toBeLessThan(weaknessOf(card, 'listening'));
+    expect(selectionNeed(card, 'listening')).toBeGreaterThan(selectionNeed(card, 'recognition'));
+    // Over several simulated occasions the weak mode is chosen more often
+    // than the strong recognition mode.
+    let listening = 0;
+    let recognition = 0;
+    for (let i = 0; i < 6; i += 1) {
+      const facet = selectAdaptiveFacet(card, VOCAB_SRS_FACETS, NOW);
+      if (facet === 'listening') listening += 1;
+      if (facet === 'recognition') recognition += 1;
+      card = applyVocabSrsReview(card, { wordId: WORD, facet: facet!, rating: 'good' }, NOW).card;
+      card = dueNow(card);
+    }
+    expect(listening).toBeGreaterThan(recognition);
   });
 
-  /* ---------------------------------------------------------- س۹ */
+  /* ---------------------------------------------------------- ۹ */
 
-  it('س۹ — several words in the queue: no two consecutive same-word cards (tier-major interleave) — EXCEPT a due Relearning repeat', () => {
-    const a = createVocabSrsCard('voc-a', null, PAST, VOCAB_SRS_FACETS);
-    const b = createVocabSrsCard('voc-b', null, PAST, VOCAB_SRS_FACETS);
-    const queue = buildVocabSrsQueue([a, b], NOW, 50);
-    // tier-major: ALL of tier k (across words) before tier k+1 → interleave
-    expect(queue.map((e) => e.facet)).toEqual(
-      VOCAB_SRS_FACETS.flatMap((f) => [f, f]), // each tier serves BOTH words
+  it('۹ — strong modes are not repeated without a reason (rotation after a strong answer)', () => {
+    let card = dueNow(completedCard());
+    const first = selectAdaptiveFacet(card, VOCAB_SRS_FACETS, NOW)!;
+    card = applyVocabSrsReview(card, { wordId: WORD, facet: first, rating: 'good' }, NOW).card;
+    card = dueNow(card);
+    const second = selectAdaptiveFacet(card, VOCAB_SRS_FACETS, NOW)!;
+    expect(second).not.toBe(first); // the just-served strong mode rests
+    // and a mode never wins three occasions in a row while another has need
+    let previous: string | null = null;
+    let beforePrevious: string | null = null;
+    for (let i = 0; i < 10; i += 1) {
+      const facet = selectAdaptiveFacet(card, VOCAB_SRS_FACETS, NOW)!;
+      expect(facet === previous && facet === beforePrevious).toBe(false); // no 3-in-a-row
+      card = applyVocabSrsReview(card, { wordId: WORD, facet, rating: 'good' }, NOW).card;
+      card = dueNow(card);
+      beforePrevious = previous;
+      previous = facet;
+    }
+  });
+
+  /* ---------------------------------------------------------- ۱۰ */
+
+  it('۱۰ — exit / refresh / re-login preserve both Coverage and Adaptive state', async () => {
+    await store.enroll(USER, [WORD], 'stn-x', NOW);
+    // two real Good answers, then a page refresh / logout+login
+    for (const facet of [VOCAB_SRS_FACETS[0], VOCAB_SRS_FACETS[1]]) {
+      await store.submit(USER, { wordId: WORD, facet, rating: 'good', clientReviewId: `r-${facet}` }, NOW);
+    }
+    const first = await store.listDueQueue(USER, NOW, 50);
+    const second = await store.listDueQueue(USER, NOW, 50);
+    expect(second.map((e) => e.facet)).toEqual(first.map((e) => e.facet)); // pure rebuild
+    await store.ensureSession(USER, () => store.listDueQueue(USER, NOW, 50), NOW);
+    await store.clearSession(USER);
+    const session = await store.ensureSession(USER, () => store.listDueQueue(USER, NOW, 50), NOW);
+    expect(session.queue.map((q) => q.facet)).toEqual(first.map((e) => e.facet));
+    // Adaptive state (a weakness recorded on a completed card) also survives.
+    let card = dueNow(completedCard());
+    card = applyVocabSrsReview(card, { wordId: WORD, facet: 'writing', rating: 'again' }, NOW).card;
+    card = dueNow(card);
+    const before = selectAdaptiveFacet(card, VOCAB_SRS_FACETS, NOW);
+    const after = selectAdaptiveFacet({ ...card }, VOCAB_SRS_FACETS, NOW);
+    expect(after).toBe(before);
+  });
+
+  /* ---------------------------------------------------------- ۱۱ */
+
+  it('۱۱ — six modes never become six cards or six independent sessions', async () => {
+    await store.enroll(USER, [WORD], 'stn-x', NOW);
+    const { entries, dueCount } = await store.listDueQueueWithCount(USER, NOW, 50);
+    expect(entries).toHaveLength(6); // assessment turns
+    expect(dueCount).toBe(1); // ONE review item
+    expect(await store.listCards(USER)).toHaveLength(1); // ONE row/card
+    for (const entry of entries) {
+      await store.submit(
+        USER,
+        { wordId: WORD, facet: entry.facet, rating: 'good', clientReviewId: `all-${entry.facet}` },
+        NOW,
+      );
+    }
+    const cards = await store.listCards(USER);
+    expect(cards).toHaveLength(1);
+    expect(cards[0]!.card.reps).toBe(6); // six retrievals advanced ONE card
+    expect(cards[0]!.facetStats && Object.keys(cards[0]!.facetStats)).toHaveLength(6);
+    expect(cards[0]).not.toHaveProperty('facets');
+  });
+
+  /* ---------------------------------------------------------- ۱۲ */
+
+  it('۱۲ — Again / minute-level Relearning stay in the day cycle, never served early', async () => {
+    await store.enroll(USER, [WORD], 'stn-x', NOW);
+    const out = await store.submit(
+      USER,
+      { wordId: WORD, facet: 'recognition', rating: 'again', clientReviewId: 'relearn-1' },
+      NOW,
     );
-    expect(queue.slice(0, 2).map((e) => e.wordId)).toEqual(['voc-a', 'voc-b']); // recognition tier = both words
-    for (let i = 1; i < queue.length; i += 1) {
-      expect(queue[i]!.wordId).not.toBe(queue[i - 1]!.wordId); // never back-to-back
-    }
-    // the documented exception: a minute-level Relearning repeat rides the
-    // steps band with a REAL reason (its due is now) — same word adjacent
-    // there is the FSRS learning step, not an arbitrary streak.
-    let relearn = a;
-    relearn = applyVocabSrsReview(relearn, { wordId: 'voc-a', facet: 'recognition', rating: 'again' }, PAST).card;
-    relearn = applyVocabSrsReview(relearn, { wordId: 'voc-a', facet: 'listening', rating: 'again' }, PAST).card;
-    const stepped = buildVocabSrsQueue([relearn, b], NOW, 50);
-    expect(stepped[0]!.band).toBe('steps');
-    expect(stepped[0]!.wordId).toBe('voc-a');
-    expect(stepped[1]!.band).toBe('steps'); // its own step pair, adjacent — with cause
-    expect(stepped[1]!.wordId).toBe('voc-a');
-    // while the coverage band behind them stays interleaved: a same-word
-    // adjacency is legal ONLY in the exhausted tail (no other word left)
-    const coveragePart = stepped.filter((e) => e.band === 'coverage');
-    for (let i = 1; i < coveragePart.length; i += 1) {
-      if (coveragePart[i]!.wordId === coveragePart[i - 1]!.wordId) {
-        // the band had another word it could have interleave — must not happen
-        expect(coveragePart.slice(i).every((e) => e.wordId === coveragePart[i]!.wordId)).toBe(true);
-      }
-    }
+    expect(out.stateAfter).toBe(1);
+    expect(out.requeued).toBe(true);
+    // NOT due yet: the same mode must not repeat immediately.
+    const nowQueue = await store.listDueQueue(USER, NOW, 50);
+    expect(nowQueue.some((e) => e.facet === 'recognition')).toBe(false);
+    // When the real minute step arrives, it re-enters the day's queue.
+    const later = new Date(NOW.getTime() + 2 * 60_000);
+    const laterQueue = await store.listDueQueue(USER, later, 50);
+    const step = laterQueue.find((e) => e.wordId === WORD && e.facet === 'recognition');
+    expect(step).toBeDefined();
+    expect(step!.band).toBe('steps');
+    expect(new Date(step!.dueAt).getTime()).toBeLessThanOrEqual(later.getTime());
   });
 
-  /* ---------------------------------------------------------- س۱۰ */
+  /* ---------------------------------------------------------- ۱۳ */
 
-  it('س۱۰ — Review All and the category review run EXACTLY one logic: the vocab slice rides the same listDueQueue order, band for band', async () => {
+  it('۱۳ — Review All and the category review run EXACTLY one logic', async () => {
     for (const s of [getKanaSrsStore(), getVocabSrsStore()]) {
       (s as unknown as { reset?: () => void }).reset?.();
     }
-    const user = 'u-all-one-logic';
-    await getKanaSrsStore().enroll(user, ['hira-a'], null, new Date(NOW.getTime() - 60_000));
-    await getVocabSrsStore().enroll(user, [WORD, 'voc-daigaku'], 'stn-x', new Date(NOW.getTime() - 120_000));
-    // the category session (its own review page) reads THIS order:
+    const user = 'u-word-level-all';
+    await getVocabSrsStore().enroll(user, [WORD, 'voc-daigaku'], 'stn-x', NOW);
     const category = await getVocabSrsStore().listDueQueue(user, NOW, 50);
-    // Review All reads the SAME store call and weaves the vocab slice in order
     const all = await buildReviewAllQueue(user, NOW, 50);
     const vocabSlice = all.filter((e) => e.kind === 'vocab');
     expect(vocabSlice.length).toBe(category.length);
-    expect(vocabSlice.map((e) => `${e.id}:${e.slot}`)).toEqual(category.map((e) => `${e.wordId}:${e.facet}`)); // one scheduler, one order — coverage tier-major included
-    expect(all.some((e) => e.kind === 'kana')).toBe(true); // woven with the other categories
+    expect(vocabSlice.map((e) => `${e.id}:${e.slot}`)).toEqual(category.map((e) => `${e.wordId}:${e.facet}`));
   });
 
-  /* ---------------------------------------------------------- س۱۱ */
+  /* ---------------------------------------------------------- ۱۴ */
 
-  it('س۱۱ — the counter equals the REAL eligible+due facet count: uncapped, pref-audio-honest, queue-capped never counter-capped', async () => {
-    await store.enroll(USER, [WORD, 'voc-never-existed'], 'stn-x', NOW);
-    const full = await store.listDueQueueWithCount(USER, NOW, 50);
-    expect(full.dueCount).toBe(11); // 6 (audio word) + 5 (audio-less word)
-    expect(full.entries.length).toBe(11);
-    const capped = await store.listDueQueueWithCount(USER, NOW, 3);
-    expect(capped.entries.length).toBe(3); // the deck is capped…
-    expect(capped.dueCount).toBe(11); // …the counter never is
-    // turning writing off shrinks BOTH the queue and the counter honestly
-    await store.setWritingEnabled(USER, false, NOW);
-    const off = await store.listDueQueueWithCount(USER, NOW, 50);
-    expect(off.dueCount).toBe(9);
-    expect(off.entries.length).toBe(9);
+  it('۱۴ — migration preserves every review log and the real FSRS history', () => {
+    const now = new Date('2026-12-07T10:00:00.000Z');
+    const t1 = new Date('2026-10-01T10:00:00.000Z');
+    const t2 = new Date('2026-10-15T10:00:00.000Z');
+    const t3 = new Date('2026-11-01T10:00:00.000Z');
+    const facets = {
+      recognition: {
+        ...createVocabSrsCard(WORD, null, t1).card,
+        reps: 2,
+        stability: 5,
+        difficulty: 5,
+        due: new Date('2026-11-20T10:00:00.000Z'),
+      },
+      listening: {
+        ...createVocabSrsCard(WORD, null, t1).card,
+        reps: 1,
+        stability: 2,
+        difficulty: 6,
+        due: new Date('2026-11-10T10:00:00.000Z'),
+      },
+    };
+    const revlogs = [
+      { facet: 'recognition', rating: 'good' as const, reviewedAt: t1 },
+      { facet: 'recognition', rating: 'good' as const, reviewedAt: t2 },
+      { facet: 'listening', rating: 'again' as const, reviewedAt: t3 },
+    ];
+    const result = migrateWordToWordLevel({ wordId: WORD, facets, revlogs, now });
+    expect(result.strategy).toBe('replay-revlogs');
+    expect(result.revlogCount).toBe(3); // no log lost
+    expect(result.card.reps).toBe(3); // the real history drove the ONE card
+    expect(result.facetStats.recognition!.timesSeen).toBe(2);
+    expect(result.facetStats.listening!.timesSeen).toBe(1);
+    expect(result.facetStats.listening!.againCount).toBeGreaterThan(0);
+    expect(result.sourceFacets).toEqual(['recognition', 'listening']);
+    // deterministic: the same input maps to the same card
+    const again = migrateWordToWordLevel({ wordId: WORD, facets, revlogs, now });
+    expect(again.card.due.toISOString()).toBe(result.card.due.toISOString());
+    // no-revlog fallback preserves the most mature facet's due exactly
+    const fallback = migrateWordToWordLevel({ wordId: WORD, facets, revlogs: [], now });
+    expect(fallback.strategy).toBe('primary-facet');
+    expect(fallback.card.due.toISOString()).toBe('2026-11-20T10:00:00.000Z');
+    expect(fallback.card.reps).toBe(2);
   });
 
-  /* ---------------------------------------------------------- س۱۲ */
+  /* ---------------------------------------------------------- ۱۵ */
 
-  it('س۱۲ — exiting the session loses NOTHING: every unserved due facet returns in the fresh session, and graded facets come back at their FSRS due', async () => {
-    await store.enroll(USER, [WORD, 'voc-daigaku'], 'stn-x', NOW);
-    const session = await store.ensureSession(USER, () => store.listDueQueue(USER, NOW, 50), NOW);
-    expect(session.queue.length).toBe(12);
-    // serve two, then leave mid-session (logout / tab closed)
-    await store.submit(USER, { wordId: WORD, facet: 'recognition', rating: 'good', clientReviewId: 'c1' }, NOW);
-    await store.advanceSession(USER, NOW);
-    await store.submit(
-      USER,
-      { wordId: 'voc-daigaku', facet: 'recognition', rating: 'good', clientReviewId: 'c2' },
-      NOW,
-    );
-    await store.advanceSession(USER, NOW);
-    await store.clearSession(USER);
-    // a FRESH session rebuilds: the 10 unserved facets are all still there
-    const rebuilt = await store.ensureSession(USER, () => store.listDueQueue(USER, NOW, 50), NOW);
-    expect(rebuilt.queue.length).toBe(10);
-    const served = new Set(['voc-watashi:recognition', 'voc-daigaku:recognition']);
-    expect(rebuilt.queue.some((q) => served.has(`${q.wordId}:${q.facet}`))).toBe(false);
-    expect(rebuilt.queue.every((q) => !served.has(`${q.wordId}:${q.facet}`))).toBe(true);
-    // the two graded facets are NOT lost either — their FSRS due returns them
-    const far = FAR;
-    const future = await store.listDueQueueWithCount(USER, far, 50);
-    for (const ref of served) {
-      expect(future.entries.some((e) => `${e.wordId}:${e.facet}` === ref)).toBe(true);
+  it('۱۵ — counters show the real eligible PRIMARY review items (never the method count)', async () => {
+    for (const s of [getKanaSrsStore(), getVocabSrsStore()]) {
+      (s as unknown as { reset?: () => void }).reset?.();
     }
+    const user = 'u-word-level-counters';
+    const vocab = getVocabSrsStore();
+    await vocab.enroll(user, [WORD, 'voc-daigaku'], 'stn-x', NOW);
+    const { entries, dueCount } = await vocab.listDueQueueWithCount(user, NOW, 50);
+    expect(entries).toHaveLength(12); // two words × six assessment turns
+    expect(dueCount).toBe(2); // TWO review items
+    const cards = await vocab.listCards(user);
+    const bucket = bucketizeVocabWordCards(cards, NOW, new Date(NOW.getTime() - 86_400_000));
+    expect(bucket.dueCards).toBe(2);
+    expect(bucket.dueTurns).toBe(12);
+    const stats = await resolveReviewStats(user, NOW);
+    expect(stats.totalDue).toBe(2);
+    expect(stats.vocab.dueCards).toBe(2);
+    expect(stats.sessionRemaining).toBe(0);
   });
 });

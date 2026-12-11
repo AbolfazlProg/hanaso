@@ -4,7 +4,7 @@
  * The writing-facet opt-in toggle (mission §2: «کاربر بتواند این Facet را
  * فعال یا غیرفعال کند… Skip کردن آن نباید به‌عنوان Again یا شکست ثبت شود»).
  * Toggling OFF parks the facet at queue build — never a grade, never a
- * schedule change; the stored facet schedule and history stay untouched.
+ * schedule change; the stored WORD schedule and the mode's history stay untouched.
  */
 import { NextResponse } from 'next/server';
 import { z } from 'zod';

@@ -14,12 +14,10 @@ import { applyKanaSrsReview, createKanaSrsCard } from '@/modules/kana-srs/schedu
 const NOW = new Date('2026-12-05T10:00:00.000Z');
 const LATER = (min: number) => new Date(NOW.getTime() + min * 60_000);
 
-/** A stored-row-shaped schedule (what buildKanaSrsQueue now carries). */
-function rowSchedule(
-  card: ReturnType<typeof createKanaSrsCard>,
-  dim: 'recognition' | 'listening' | 'writing' | 'speaking',
-) {
-  const c = card.dimensions[dim] ?? createEmptyCard(NOW);
+/** A stored-row-shaped schedule (what buildKanaSrsQueue now carries):
+ *  the KANA's ONE word-level FSRS card — every dimension shares it. */
+function rowSchedule(card: ReturnType<typeof createKanaSrsCard>) {
+  const c = card.card;
   return {
     state: Number(c.state),
     stability: c.stability,
@@ -34,7 +32,7 @@ function rowSchedule(
 describe('previewKanaSrsIntervals — the button promise IS the submit result', () => {
   it('each rating preview equals what applyKanaSrsReview lands for the same rating', () => {
     const card = createKanaSrsCard('hira-a', null, NOW);
-    const preview = previewKanaSrsIntervals(rowSchedule(card, 'recognition'), LATER(1));
+    const preview = previewKanaSrsIntervals(rowSchedule(card), LATER(1));
     expect(preview).not.toBeNull();
     for (const rating of ['again', 'hard', 'good', 'easy'] as const) {
       const out = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating }, LATER(1));
@@ -45,7 +43,7 @@ describe('previewKanaSrsIntervals — the button promise IS the submit result', 
 
   it('ordering holds: again < hard < good < easy (ms)', () => {
     const card = createKanaSrsCard('hira-ka', null, NOW);
-    const p = previewKanaSrsIntervals(rowSchedule(card, 'recognition'), LATER(2))!;
+    const p = previewKanaSrsIntervals(rowSchedule(card), LATER(2))!;
     expect(p.again).toBeLessThan(p.hard);
     expect(p.hard).toBeLessThan(p.good);
     expect(p.good).toBeLessThan(p.easy);
@@ -57,7 +55,7 @@ describe('previewKanaSrsIntervals — the button promise IS the submit result', 
     for (const r of ['good', 'good', 'good'] as const) {
       card = applyKanaSrsReview(card, { kanaId: 'hira-ki', dimension: 'recognition', rating: r }, LATER(10)).card;
     }
-    const p = previewKanaSrsIntervals(rowSchedule(card, 'recognition'), LATER(1000));
+    const p = previewKanaSrsIntervals(rowSchedule(card), LATER(1000));
     expect(p).not.toBeNull();
     expect(p!.easy).toBeGreaterThan(p!.again);
   });
@@ -76,7 +74,7 @@ describe('resolveKanaSrsCard — previewIntervalsMs rides the DTO (V3)', () => {
         dimension: 'recognition',
         isFocus: false,
         dueAt: NOW.toISOString(),
-        schedule: rowSchedule(card, 'recognition'),
+        schedule: rowSchedule(card),
       },
       LATER(1),
     );

@@ -359,16 +359,15 @@ export const learningEvents = app.table(
 
 /* -------------------------------------------------- kana_srs_cards (KANA-SRS 2026-12-05) */
 /**
- * The NEW kana review system (mission «بازسازی سیستم مرور HANASO — فقط Kana»):
- * ONE logical card per character with FOUR independent FSRS schedules —
- * recognition / listening / writing / speaking each carry their own ts-fsrs
- * Card (same jsonb shape as fsrs_cards.card), so a grade on one dimension
- * never moves another dimension's date. `dimensions` holds only the dimensions
- * already introduced (the gradual-entry policy parks the rest — mission §3).
- *
- * Migration honesty (mission: «بدون حذف پیشرفت و اطلاعات ارزشمند کاربران»):
- * a legacy `fsrs_cards` kn-rec row for the same (user, kana) is carried over
- * on first touch — the recognition schedule is preserved, never reset.
+ * The NEW kana review system (mission «بازسازی سیستم مرور HANASO — فقط Kana»,
+ * word-level redesign 2026-12-11): ONE logical card per character with ONE
+ * ts-fsrs Card. The four review dimensions (recognition / listening / writing /
+ * speaking) are ASSESSMENT MODES of that single card — never independent
+ * schedules. The word-level law from the vocab engine is now shared: FSRS
+ * decides WHEN the kana is reviewed; the Mode Selector decides WHICH method
+ * measures it. `dimension_stats` carries each mode's real history for the
+ * adaptive selector. The old `dimensions` map is retained read-only for the
+ * migration/rollback window; new code never reads it as a schedule source.
  */
 export const kanaSrsCards = app.table(
   'kana_srs_cards',
@@ -378,19 +377,36 @@ export const kanaSrsCards = app.table(
     kanaId: text('kana_id').notNull(),
     /** The station whose completion enrolled this card (traceability). */
     enrolledStation: text('enrolled_station'),
-    /** Per-dimension ts-fsrs Card — absent dimensions are NOT yet introduced. */
+    /** THE word-level ts-fsrs Card — the single schedule/due date. */
+    card: jsonb('card').$type<import('ts-fsrs').Card>(),
+    /** DEPRECATED (pre-word-level per-dimension schedules) — audit/rollback
+     *  only; new writes leave it `{}`. */
     dimensions: jsonb('dimensions')
       .$type<Partial<Record<'recognition' | 'listening' | 'writing' | 'speaking', import('ts-fsrs').Card>>>()
       .notNull()
       .default(sql`'{}'::jsonb`),
-    /** Introduction instant per dimension (ISO strings — analytics/gradual entry). */
+    /** The exact pre-migration per-dimension map, archived by the migration. */
+    legacyDimensions:
+      jsonb('legacy_dimensions').$type<
+        Partial<Record<'recognition' | 'listening' | 'writing' | 'speaking', import('ts-fsrs').Card>>
+      >(),
+    /** First-served instant per mode (ISO strings — coverage observability). */
     introducedAt: jsonb('introduced_at')
       .$type<Record<string, string>>()
       .notNull()
       .default(sql`'{}'::jsonb`),
-    /** The dimension currently flagged as the card's focus (weakness lock-in). */
+    /** DEPRECATED focus lock (pre-word-level). Kept nullable for rollback. */
     focusDimension: text('focus_dimension'),
+    /** DEPRECATED focus streak. Kept for rollback. */
     focusStreak: integer('focus_streak').notNull().default(0),
+    /** Per-mode performance bookkeeping — coverage progress + real weak-rating
+     *  counts (decayed on write) for the Adaptive Mode Selector. */
+    dimensionStats: jsonb('dimension_stats')
+      .$type<Partial<Record<string, import('../../src/modules/kana-srs/scheduler').KanaDimensionPerf>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** 'coverage' until every valid mode is coverage-complete, then 'adaptive'. */
+    phase: text('phase').notNull().default('coverage'),
     /** Legacy fsrs_cards kn-rec row carried over at this instant (audit). */
     kanaMigratedAt: timestamp('kana_migrated_at', { withTimezone: true }),
     enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
@@ -471,11 +487,17 @@ export const fsrsProfiles = app.table(
 
 /* ---------------------------------------------- vocab_srs_cards (VOCAB-SRS 2026-12-07) */
 /**
- * The vocabulary review system (owner mission 2026-12-07 «پیاده‌سازی Review
- * واژگان»): ONE logical card per word with FIVE independent FSRS facets —
- * recognition (visual) / listening / active-recall / contextual / writing —
- * same ts-fsrs Card jsonb shape as kana_srs_cards.dimensions. The writing
- * facet serves only while the learner's vocab_writing_prefs row is enabled.
+ * The vocabulary review system (owner mission 2026-12-11 «Word-Level SRS با
+ * Coverage و Adaptive Mode Selection»): ONE logical card per word with ONE
+ * ts-fsrs Card — the word's single FSRS schedule and single due date. The six
+ * review methods (recognition / listening / active-recall / contextual /
+ * writing / speaking) are ASSESSMENT MODES of that card, never independent
+ * schedules; their real performance history lives in `facet_stats` and feeds
+ * the Adaptive Mode Selector.
+ *
+ * `facets` (the pre-word-level per-facet schedules) is retained as a read-only
+ * audit column for the migration/rollback window; new code never reads it as a
+ * schedule source. `legacy_facets` archives the exact pre-migration map.
  */
 export const vocabSrsCards = app.table(
   'vocab_srs_cards',
@@ -485,7 +507,11 @@ export const vocabSrsCards = app.table(
     wordId: text('word_id').notNull(),
     /** The station whose completion enrolled this card (traceability). */
     enrolledStation: text('enrolled_station'),
-    /** Per-facet ts-fsrs Card — absent facets are NOT yet introduced. */
+    /** THE word-level ts-fsrs Card — the single schedule/due date. */
+    card: jsonb('card').$type<import('ts-fsrs').Card>(),
+    /** DEPRECATED (pre-word-level per-facet schedules) — audit/rollback only.
+     *  New writes leave it `{}`; the word-level migration archives the exact
+     *  map into `legacy_facets` before deriving the single card. */
     facets: jsonb('facets')
       .$type<
         Partial<
@@ -497,25 +523,36 @@ export const vocabSrsCards = app.table(
       >()
       .notNull()
       .default(sql`'{}'::jsonb`),
-    /** Introduction instant per facet (ISO strings — gradual entry). */
+    /** The exact pre-migration per-facet map, archived by the word-level
+     *  migration (null on fresh rows). Never used for scheduling. */
+    legacyFacets:
+      jsonb('legacy_facets').$type<
+        Partial<
+          Record<
+            'recognition' | 'listening' | 'active-recall' | 'contextual' | 'writing' | 'speaking',
+            import('ts-fsrs').Card
+          >
+        >
+      >(),
+    /** First-served instant per mode (ISO strings — coverage observability). */
     introducedAt: jsonb('introduced_at')
       .$type<Record<string, string>>()
       .notNull()
       .default(sql`'{}'::jsonb`),
-    /** The facet currently flagged as the card's focus (weakness lock-in). */
+    /** DEPRECATED focus lock (pre-word-level). Kept nullable for rollback. */
     focusFacet: text('focus_facet'),
+    /** DEPRECATED focus streak. Kept for rollback. */
     focusStreak: integer('focus_streak').notNull().default(0),
-    /** ADAPTIVE-SCHEDULER (Issue #251): per-facet performance bookkeeping —
-     *  coverage progress + real weak-rating counts (decayed on write) for the
-     *  adaptive selection priority. Pure derived-from-reviews data; never a
-     *  synthetic mastery score. */
+    /** Per-mode performance bookkeeping — coverage progress + real weak-rating
+     *  counts (decayed on write) for the Adaptive Mode Selector. Pure
+     *  derived-from-reviews data; never a synthetic mastery score. */
     facetStats: jsonb('facet_stats')
       .$type<Partial<Record<string, VocabFacetPerf>>>()
       .notNull()
       .default(sql`'{}'::jsonb`),
-    /** ADAPTIVE-SCHEDULER: the card's life-cycle phase ('coverage' until every
-     *  valid facet is graded at least once, then 'adaptive'). Denormalized
-     *  observability copy — the queue derives the phase from the data itself. */
+    /** The card's life-cycle phase ('coverage' until every valid mode is
+     *  coverage-complete, then 'adaptive'). Denormalized observability copy —
+     *  the queue derives the phase from the mode data itself. */
     phase: text('phase').notNull().default('coverage'),
     enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),

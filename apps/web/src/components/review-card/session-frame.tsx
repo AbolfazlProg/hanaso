@@ -1,43 +1,45 @@
 'use client';
 /**
  * THE SHARED SESSION FRAME (review-unify) — the kana reference's session
- * furniture, verbatim: the header row (counter + preview badge + due chip +
- * skip), the unanswered-skip toast (shown → fade → unmount), the done screen,
- * the empty-queue note and the load-failure alert. ONE session interaction
- * for every review surface (mission §2 — «یک Session Interaction مشترک»).
+ * furniture, verbatim: the compact corner counter (plus preview badge / tiny
+ * deck tag), the unanswered-skip toast (shown → fade → unmount), the done
+ * screen, the empty-queue note and the load-failure alert. ONE session
+ * interaction for every review surface (mission §2 — «یک Session Interaction
+ * مشترک»). Skipping is a swipe/drag gesture on the card itself (owner mission
+ * 2026-12-11): no separate «رد کردن» button competes with the four ratings.
  */
 import Link from 'next/link';
 import { ArrowRight, SkipForward } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 
-/** The session header — ROOT-FIX §5 (Issue #247): ONLY the small, low-key
- * counter «کارت X از Y» rides the session page (plus the tiny skip control
- * and the honest pref notices). The due chip, the facet chrome and the long
- * gesture/keyboard instructions are gone — the CARD owns the space. Hidden in
- * Review-All embedded mode (the unified runner owns the counter). */
+/** The session header — ROOT-FIX §5 (Issue #247) + owner mission 2026-12-11:
+ * ONLY the small, low-key counter «کارت X از Y» rides the session page, in the
+ * corner (plus the preview badge and a tiny deck tag). The old «رد کردن»
+ * button is gone — skipping is the card's swipe/drag gesture. The due chip,
+ * the facet chrome and the long gesture/keyboard instructions are gone — the
+ * CARD owns the space. Hidden in Review-All embedded mode (the unified
+ * runner owns the counter). */
 export function SessionHeader({
   counter,
   preview = false,
   extraBadge,
-  onSkip,
   hidden = false,
 }: {
   /** e.g. «کارت ۳ از ۵» / «پیش‌نمایش ۱ از ۱». */
   counter: string;
   preview?: boolean;
-  /** Runner-specific chip (e.g. «جنبهٔ نوشتن غیرفعال است») — functional, tiny. */
+  /** Runner-specific chip (e.g. «واژگان») — functional, tiny. */
   extraBadge?: string | null;
-  onSkip: () => void;
   hidden?: boolean;
 }) {
   return (
     <div
-      className={hidden ? 'hidden' : 'flex flex-wrap items-center justify-between gap-2'}
+      className={hidden ? 'hidden' : 'flex flex-wrap items-center justify-end gap-2'}
       aria-live="polite"
       data-session-header
     >
-      <p className="text-caption font-bold text-ink-faint">
+      <p className="text-micro font-bold text-ink-faint">
         {counter}
         {preview ? (
           <span
@@ -53,16 +55,6 @@ export function SessionHeader({
           </span>
         ) : null}
       </p>
-      <button
-        type="button"
-        onClick={onSkip}
-        className="flex items-center gap-1.5 rounded-full border border-ink-faint/50 px-2.5 py-1 text-micro font-bold text-ink-faint transition-colors hover:bg-indigo-wash"
-        title={fa.kanaReview.skipHint}
-        data-session-skip
-      >
-        <SkipForward aria-hidden className="size-3" />
-        {fa.kanaReview.skip}
-      </button>
     </div>
   );
 }
@@ -76,12 +68,12 @@ export function SkipNote({ note, notePhase }: { note: string | null; notePhase: 
       role="status"
       data-skip-note
       aria-live="polite"
-      className={`mx-auto flex w-fit items-center gap-2 rounded-xl border-2 border-indigo/40 bg-indigo-wash px-4 py-2 shadow-card transition-opacity duration-700 ${
+      className={`mx-auto flex w-fit items-center gap-1.5 rounded-lg border border-indigo/30 bg-indigo-wash/70 px-3 py-1 transition-opacity duration-700 ${
         notePhase === 'fading' ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      <SkipForward aria-hidden className="size-4 text-indigo-deep" />
-      <p className="text-small font-bold text-indigo-deep">{note}</p>
+      <SkipForward aria-hidden className="size-3 text-indigo-deep" />
+      <p className="text-micro font-bold text-indigo-deep">{note}</p>
     </div>
   );
 }

@@ -255,18 +255,18 @@
     display: none;
   }
   [data-review-page] {
-    padding-top: 0.5rem;
+    padding-block-start: 0.5rem;
   }
   [data-vocab-prefs-bar] {
     gap: 0.25rem;
   }
   [data-vocab-prefs-bar] button {
-    height: 2rem;
+    block-size: 2rem;
     padding-inline: 0.5rem;
     font-size: 0.65rem;
   }
   [data-anki-buttons] button {
-    min-height: 2.25rem;
+    min-block-size: 2.25rem;
   }
   [data-session-header] p {
     font-size: 0.65rem;
@@ -308,7 +308,7 @@
     gap: 0.25rem;
   }
   [data-vocab-prefs-bar] button {
-    height: 2rem;
+    block-size: 2rem;
     padding-inline: 0.5rem;
     font-size: 0.65rem;
   }

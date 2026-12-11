@@ -88,15 +88,17 @@ describe('KANA-REVIEW-V9', () => {
     await enrollAll(store, ['hira-o']);
     await store.ensureSession(UUID_A, () => store.listDueQueue(UUID_A, now, 50), now);
     const slice = [{ kanaId: 'hira-o', dimension: 'recognition' }];
+    // the coverage queue carries all four modes of the kana; the tail copy
+    // adds exactly ONE entry (4 + 1), and a second call adds nothing.
     const a = await store.extendSession(UUID_A, slice);
-    expect(a!.queue.length).toBe(2); // the active card + ONE tail copy
+    expect(a!.queue.length).toBe(5);
     const b = await store.extendSession(UUID_A, slice);
-    expect(b!.queue.length).toBe(2); // idempotent — no third copy
-    // a NON-active card never duplicates either
+    expect(b!.queue.length).toBe(5); // idempotent — no duplicate tail copy
+    // a slice already present in the coverage queue never duplicates either
     const c = await store.extendSession(UUID_A, [{ kanaId: 'hira-o', dimension: 'listening' }]);
-    expect(c!.queue.length).toBe(3);
+    expect(c!.queue.length).toBe(5);
     const d = await store.extendSession(UUID_A, [{ kanaId: 'hira-o', dimension: 'listening' }]);
-    expect(d!.queue.length).toBe(3);
+    expect(d!.queue.length).toBe(5);
   });
 
   it('§B — the learner profile drives the engine (desired retention loosens intervals)', () => {
@@ -178,26 +180,33 @@ describe('KANA-REVIEW-V9', () => {
     expect(history[0]!.rating).toBe('easy');
   });
 
-  it('§5 — the queue sort is due-time first (focus only breaks ties)', () => {
+  it('§5 — in the adaptive band the queue sort is due-time first', () => {
     const now = new Date();
-    const a = createKanaSrsCard('hira-na', null, now);
-    const b = createKanaSrsCard('hira-ni', null, now);
-    // b's dimension due EARLIER than a's
-    b.dimensions.recognition!.due = new Date(now.getTime() - 5_000);
+    const completed = (kanaId: string) => {
+      let card = createKanaSrsCard(kanaId, null, now);
+      for (const dimension of KANA_SRS_DIMENSIONS) {
+        card = applyKanaSrsReview(card, { kanaId, dimension, rating: 'easy' }, now).card;
+      }
+      return card;
+    };
+    const a = completed('hira-na');
+    const b = completed('hira-ni');
+    a.card.due = new Date(now.getTime() - 10_000);
+    b.card.due = new Date(now.getTime() - 5_000);
     const queue = buildKanaSrsQueue([a, b], now, 50);
-    expect(queue[0]!.kanaId).toBe('hira-ni'); // earliest due leads
+    expect(queue[0]!.kanaId).toBe('hira-na'); // earliest due leads
+    expect(queue[0]!.band).toBe('adaptive');
   });
 
-  it('§A — every dimension of one kana is an independent schedule', () => {
+  it('§A — one kana has ONE schedule; the dimension is recorded, not a second schedule', () => {
     const card = createKanaSrsCard('hira-ha', null, new Date());
     const now = new Date();
-    // introduce listening/writing/speaking manually (gradual entry stub)
-    for (const dim of KANA_SRS_DIMENSIONS) {
-      if (!card.dimensions[dim]) card.dimensions[dim] = createEmptyCard(now);
-    }
     const out = applyKanaSrsReview(card, { kanaId: 'hira-ha', dimension: 'listening', rating: 'again' }, now);
-    expect(out.card.dimensions.listening!.state).toBe(1); // the graded one moved
-    expect(out.card.dimensions.recognition!.state).toBe(0); // untouched
-    expect(out.card.dimensions.writing!.state).toBe(0);
+    expect(out.card.card.reps).toBe(1);
+    expect(out.card.card.state).toBe(1); // the graded retrieval moved the ONE card
+    expect(out.card.dimensionStats.listening!.lastRating).toBe('again');
+    expect(out.card.dimensionStats.recognition).toBeUndefined();
+    expect(out.card.dimensionStats.listening).not.toHaveProperty('state');
+    expect(out.card).not.toHaveProperty('dimensions');
   });
 });

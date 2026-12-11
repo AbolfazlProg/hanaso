@@ -54,31 +54,22 @@ describe('review-queue-single-scan — listDueQueueWithCount', () => {
   it('§3 — the vocab prefs ride the SAME scan: a parked writing facet leaves queue AND count', async () => {
     const store = getVocabSrsStore();
     await store.enroll(USER, ['voc-watashi', 'voc-iranjin'], 'stn-probe', NOW);
-    // grow the word to its writing facet: each STRONG recognition answer
-    // introduces the next facet (the scheduler's gradual-entry policy)
-    let now = new Date(NOW.getTime());
-    for (let i = 0; i < 4; i += 1) {
-      now = new Date(now.getTime() + 60_000);
-      const res = await store.submit(
-        USER,
-        { wordId: 'voc-watashi', facet: 'recognition', rating: 'good', clientReviewId: `scan-grow-${i}` },
-        now,
-      );
-      expect(res.outcome).toBe('applied');
-    }
+    const now = new Date(NOW.getTime());
     const withWriting = await store.listDueQueueWithCount(USER, now, 50);
     expect(withWriting.writingEnabled).toBe(true);
     const writingDueBefore = withWriting.entries.filter((e) => e.facet === 'writing').length;
-    expect(withWriting.dueCount).toBeGreaterThanOrEqual(writingDueBefore);
+    expect(writingDueBefore).toBeGreaterThan(0);
+    expect(withWriting.dueCount).toBe(2); // two PRIMARY words
 
     // park writing (the honest opt-out) — the SAME scan reports the pref AND
-    // applies it to the queue and the count in one pass
+    // applies it to the queue in one pass; the PRIMARY word count is unchanged
+    // (a parked method removes a turn, never a review item).
     await store.setWritingEnabled(USER, false, now);
     const parked = await store.listDueQueueWithCount(USER, now, 50);
     expect(parked.writingEnabled).toBe(false);
     expect(parked.entries.some((e) => e.facet === 'writing')).toBe(false);
-    // the parked slice is honestly not a servable turn
-    expect(parked.dueCount).toBe(withWriting.dueCount - writingDueBefore);
+    expect(parked.entries.length).toBe(withWriting.entries.length - writingDueBefore);
+    expect(parked.dueCount).toBe(2); // still two words
     // and countDue agrees with the scan (no divergent counter anywhere)
     expect(await store.countDue(USER, now)).toBe(parked.dueCount);
   });

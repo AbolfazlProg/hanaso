@@ -108,8 +108,9 @@ describe('vocab backfill (mission §۲ — ورود خودکار و Backfill)', 
     expect(cards).toHaveLength(8);
     // the graded facet's schedule SURVIVED the backfill (never reset)
     const watashi = cards.find((c) => c.wordId === 'voc-watashi')!;
-    expect(watashi.facets.recognition!.reps).toBe(1);
-    expect(watashi.facets.recognition!.state).toBeGreaterThanOrEqual(1);
+    expect(watashi.card.reps).toBe(1);
+    expect(watashi.card.state).toBeGreaterThanOrEqual(1);
+    expect(watashi.facetStats.recognition!.timesSeen).toBe(1);
   });
 
   it('the live completion and the backfill agree — enroll is the same idempotent path', async () => {
