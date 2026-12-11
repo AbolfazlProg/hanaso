@@ -45,9 +45,7 @@ describe('review-card-geometry — the ONE card box', () => {
     // the fallback before the first measurement. Height stays the one token.
     expect(engine).toContain("width: cardW != null ? `min(${cardW}px, 100%)` : 'min(var(--review-card-w), 100%)'");
     expect(engine).toContain("height: 'var(--review-card-h)'");
-    expect(engine).toContain(
-      "const ratio = typeof window !== 'undefined' && window.innerHeight <= 560 ? 1 : 0.72",
-    );
+    expect(engine).toContain("const ratio = typeof window !== 'undefined' && window.innerHeight <= 560 ? 1 : 0.72");
     expect(engine).toContain('const cardW = measuredCardH != null ? Math.round(measuredCardH * ratio) : null');
     // the old content-independent-width classes are GONE (they were the drift
     // point between kana 26rem and any other surface's sizing)
