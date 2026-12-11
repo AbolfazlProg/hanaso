@@ -131,13 +131,13 @@ Manager، Rating Bar، Reconcile و شمارنده‌ها بدون تغییر ق
 
 ## ۶) وضعیت Production
 
-- **SHA:** `be130c36e92e4b0e7aa40c37170ae20378b9edf2`
+- **SHA:** `f609039ffe49448fb2bc89fe31172cee8f15b1ec` (main tip؛ کد همان be130c36 است — f609039 فقط مستندات است)
 - **نسخه:** `main` (image built from main by GHCR)
 - **Deploy:** `production-deploy.yml` از GitHub Actions به‌دلیل timeout در اتصال SSH
   runner به VPS متوقف شد (گیت شبکه، نه کد). سپس با دسترسی ttyd و همان مراحل
   استاندارد staged deploy (backup → pull → migrate → web/worker swap → health gate)
   مستقر شد؛ هیچ عملیات مخرب Docker/Volume انجام نشد.
-- **Health:** `/api/health` → commit `be130c3…`؛ `/api/ready` → database ok
+- **Health:** `/api/health` → commit `f60903…`؛ `/api/ready` → database ok
   (server 18.6)؛ هر چهار کانتینر healthy.
 - **QA Production:** حساب `qa_review_2026_1211`؛ تکمیل ایستگاه واژگان و کانا؛
   Flip + Good در `/review/vocab`، `/review/kana` و `/review/all` با revlog و
