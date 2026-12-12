@@ -2,7 +2,7 @@
 schemaVersion: 1
 doc: reference-knowledge-map
 chapter: first-meeting-01
-registryDigest: ede12b8d
+registryDigest: f31709f9
 ---
 
 # نقشهٔ دانش هر ایستگاه — «چه چیزی در کجا تدریس می‌شود»

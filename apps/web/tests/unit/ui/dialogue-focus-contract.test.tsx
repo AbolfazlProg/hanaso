@@ -99,15 +99,15 @@ describe('the focused-line teaching view — the grammar lesson shows ONLY its o
       await waitFor(() => {
         expect(document.querySelectorAll('[data-dialogue-focus-view]').length).toBeGreaterThan(0);
       });
-      // exactly the TWO focused line cards (line 3 + line 6), no others
+      // exactly the THREE focused line cards (line 3 + line 6 + line 8), no others
       const cards = document.querySelectorAll('[data-dialogue-focus-line]');
       expect(cards.length).toBe(3);
       // the focused lines' translations render (the teaching material)
       expect(
-        screen.getAllByText('از آشنایی‌تان خوشبختم؛ یامادا هستم. ژاپنی‌ام. یوروشیکو اونِگای‌شیماس.').length,
+        screen.getAllByText('از آشنایی با شما خوشوقتم. من یامادا هستم؛ ژاپنی‌ام. امیدوارم از این به بعد رابطهٔ خوبی با هم داشته باشیم. (یوروشیکو اونِگای‌شیماس)').length,
       ).toBeGreaterThan(0);
-      expect(screen.getAllByText('بله، من چینی‌ام.').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('آقای علی است. ایرانی است. استاد دانشگاه است.').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('بله، من چینی هستم.').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('ایشان علی-سان هستند؛ ایرانی‌اند و استاد دانشگاه‌اند.').length).toBeGreaterThan(0);
       // the speakers' preserved identity renders
       expect(screen.getAllByText(/یامادا/).length).toBeGreaterThan(0);
       expect(screen.getAllByText(/سورا/).length).toBeGreaterThan(0);

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * CONTENT-STUDIO S3 — generate the standard Markdown authoring pack for chapter
  * `first-meeting-01` from the extracted snapshot (the REAL content, zero guessing).

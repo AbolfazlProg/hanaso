@@ -1,11 +1,11 @@
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: 94987687df9235f3a11fba5fa92ccd968b28bec2
-sourceDigest: e4905d2755b9b83c617bd4052417212180e5b4c119d9df1727ddb0094376563d
-registryDigest: ede12b8d
+gitCommit: f460aa5f94473d173d65e9ce9f2db1053aa78746
+sourceDigest: 4a49d28f1390b689d04687059c56fa5eee53b34a971f1fd648f6c5a4ba1af19e
+registryDigest: f31709f9
 payloadDigest: 536936278a03e653a4210e57eb2f185ef3b35cfe63c324cb23aa0e1fcabf393a
-exportedAt: 2026-12-12T09:20:29.256Z
+exportedAt: 2026-12-12T10:42:46.855Z
 contract: HANASO-CONTENT-PACK/1.0
 chapterTitleFa: "فصل ۰۲ — اولین آشنایی و معرفی خود"
 canDoFa: "در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی."

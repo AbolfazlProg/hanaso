@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * CONTENT-STUDIO S4 — pack validator + round-trip importer (dry-run).
  *
