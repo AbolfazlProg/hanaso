@@ -54,6 +54,8 @@ const answerSchema = z.discriminatedUnion('kind', [
     chipOrder: z.array(z.string().min(1)).min(1),
     nameValue: z.string().optional(),
   }),
+  /* HANASO-PEDAGOGICAL-STANDARD §3.7 — a real free-production attempt. */
+  z.object({ kind: z.literal('text'), text: z.string().min(1).max(4000) }),
 ]);
 
 const bodySchema = z.discriminatedUnion('action', [

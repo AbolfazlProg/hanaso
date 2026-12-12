@@ -12,6 +12,8 @@ import { afterEach } from 'vitest';
 import * as React from 'react';
 import { OpenProductionExercise } from '@/components/curriculum/open-production-exercise';
 import type { ClientExercise } from '@/modules/curriculum/grading';
+import { gradeExerciseAnswer } from '@/modules/curriculum/grading';
+import { getChapter } from '@/modules/curriculum/content';
 
 const ex: ClientExercise = {
   id: 'ex-fm01-i11-open',
@@ -28,6 +30,17 @@ const ex: ClientExercise = {
 afterEach(() => cleanup());
 
 describe('OpenProductionExercise — the real free-production renderer', () => {
+  it('the grading route accepts a real text attempt and returns the self-check', () => {
+    const ex = getChapter('first-meeting-01')!.exercises['ex-fm01-i24-open']!;
+    const ok = gradeExerciseAnswer(ex, { kind: 'text', text: 'いいえ、わたしは イランじんです。' });
+    expect(ok.correct).toBe(true);
+    expect(ok.selfCheck?.modelAnswerJa).toContain('イランじん');
+    expect(ok.selfCheck?.checklistFa.length).toBeGreaterThan(0);
+    const empty = gradeExerciseAnswer(ex, { kind: 'text', text: '   ' });
+    expect(empty.correct).toBe(false);
+    expect(empty.level).toBe(1);
+  });
+
   it('renders the situation + an empty answer box; empty attempt is disabled', () => {
     render(
       <OpenProductionExercise
