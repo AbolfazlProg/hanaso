@@ -58,7 +58,7 @@ beforeAll(async () => {
   resetStoresForTests();
 
   const store = getStationProgressStore();
-  for (const slug of ['stn-fm01-02-vocab', 'stn-fm01-11-vocab2']) {
+  for (const slug of ['stn-fm01-02-vocab', 'stn-fm01-nationality', 'stn-fm01-11-vocab2']) {
     await store.upsert(LEARNER_A, slug, completed(slug));
     await store.upsert(LEARNER_B, slug, completed(slug));
   }

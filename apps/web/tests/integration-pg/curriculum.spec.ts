@@ -165,6 +165,6 @@ describe('island walk through the Postgres stores', () => {
       POC_DEFAULT_USER_ID,
       getChapter('first-meeting-01')!.stations.map((s) => s.slug),
     );
-    expect(before.filter((s) => s.status === 'completed')).toHaveLength(19);
+    expect(before.filter((s) => s.status === 'completed')).toHaveLength(26);
   });
 });
