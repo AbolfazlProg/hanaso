@@ -1,0 +1,43 @@
+name: VPS Build Cleanup (manual)
+
+# Manual-only maintenance: the 2GB/1-core VPS can wedge on a local Next build.
+# This workflow only stops a stuck build and prunes BUILD CACHE / dangling images
+# (never volumes, never running containers). It exists so the standard
+# Production Deploy workflow can run its disk preflight. No app data is touched.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vps-build-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: SSH cleanup (build cache only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SSHPASS: ${{ secrets.VPS_PASSWORD }}
+    steps:
+      - name: Install SSH tooling
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq sshpass openssh-client >/dev/null
+      - name: Stop stuck build + prune build cache (no volumes)
+        run: |
+          set -euo pipefail
+          export SSHPASS
+          sshpass -e ssh -p "${{ secrets.VPS_SSH_PORT }}" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/tmp/gh_known_hosts -o ConnectTimeout=25 \
+            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" 'bash -s' <<'REMOTE'
+          set -u
+          echo "== before =="; df -h / | tail -1; free -m | head -2
+          pkill -9 -f 'next build' 2>/dev/null || true
+          pkill -9 -f 'docker build' 2>/dev/null || true
+          pkill -9 -f 'pnpm --filter web build' 2>/dev/null || true
+          sleep 2
+          docker builder prune -f 2>&1 | tail -2
+          docker image prune -f 2>&1 | tail -2
+          echo "== after =="; df -h / | tail -1; free -m | head -2
+          echo CLEANUP-DONE
+          REMOTE
