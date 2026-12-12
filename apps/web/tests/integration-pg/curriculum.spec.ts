@@ -42,7 +42,7 @@ afterAll(async () => {
 });
 
 describe('curriculum seed (content rows)', () => {
-  it('seeds L2 + the chapter unit + all 23 station lesson rows idempotently', async () => {
+  it('seeds L2 + the chapter unit + all 30 station lesson rows idempotently', async () => {
     const { rows: levelRows } = await pool!.query("select code from content.levels where code = 'L2'");
     expect(levelRows).toHaveLength(1);
 
@@ -60,7 +60,7 @@ describe('curriculum seed (content rows)', () => {
     // L2 window moved [35,75]→[40,95] with the same honest-budget justification.
     // AUDIO-UNIT/KANJI 2026-11-23 §۲: the dedicated kanji station (+7′) raises
     // the honest sum to 98 (87′ core + 11′ optional); window [40,95]→[40,105].
-    expect(unit.est_minutes).toBe(98);
+    expect(unit.est_minutes).toBe(110);
 
     const { rows: stationRows } = await pool!.query(
       'select slug, type, core, "order" from content.lessons where unit_id = $1 order by "order"',
@@ -71,11 +71,12 @@ describe('curriculum seed (content rows)', () => {
     // AUDIO-UNIT/KANJI 2026-11-23 §۲: +stn-fm01-23-kanji (core) → 19 core +
     // 4 optional = 23 rows; kanji sits last by order (23) so the pinned
     // head/position-9 rows above are unchanged.
-    expect(stationRows).toHaveLength(23);
-    expect(stationRows.filter((r: { core: boolean }) => r.core)).toHaveLength(19);
-    expect(stationRows[22]).toMatchObject({ slug: 'stn-fm01-23-kanji', type: 'kanji' });
+    expect(stationRows).toHaveLength(30);
+    expect(stationRows.filter((r: { core: boolean }) => r.core)).toHaveLength(26);
+    expect(stationRows[24]).toMatchObject({ slug: 'stn-fm01-23-kanji', type: 'kanji' });
+    expect(stationRows[25]).toMatchObject({ slug: 'stn-fm01-kanji-kuni', type: 'kanji' });
     expect(stationRows[0]).toMatchObject({ slug: 'stn-fm01-01-anchor', type: 'anchor' });
-    expect(stationRows[9]).toMatchObject({ slug: 'stn-fm01-10-reconnect', type: 'anchor' });
+    expect(stationRows[9]).toMatchObject({ slug: 'stn-fm01-08-practice', type: 'practice' });
   });
 
   it('deterministic station ids match the repository resolver (FK target)', async () => {
@@ -111,7 +112,7 @@ describe('island walk through the Postgres stores', () => {
       POC_DEFAULT_USER_ID,
       chapter.stations.map((s) => s.slug),
     );
-    expect(states).toHaveLength(19);
+    expect(states).toHaveLength(26);
     expect(states.every((s) => s.status === 'completed')).toBe(true);
 
     const journey = resolveJourney(
@@ -120,7 +121,7 @@ describe('island walk through the Postgres stores', () => {
       states,
       (await chapterStore.get(POC_DEFAULT_USER_ID, chapter.slug)) ?? null,
     );
-    expect(journey.coreCompleted).toBe(19);
+    expect(journey.coreCompleted).toBe(26);
     expect(nextStation(journey)).toBeNull(); // nothing left to unlock
 
     // the station route's aggregate logic: all core done → stations_complete

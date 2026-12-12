@@ -62,8 +62,9 @@ beforeAll(async () => {
     await store.upsert(LEARNER_A, slug, completed(slug));
     await store.upsert(LEARNER_B, slug, completed(slug));
   }
-  // only LEARNER-A completed the DEDICATED kanji station
+  // only LEARNER-A completed the two DEDICATED kanji stations
   await store.upsert(LEARNER_A, 'stn-fm01-23-kanji', completed('stn-fm01-23-kanji'));
+  await store.upsert(LEARNER_A, 'stn-fm01-kanji-kuni', completed('stn-fm01-kanji-kuni'));
 });
 
 afterAll(async () => {
@@ -75,6 +76,7 @@ describe('/api/curriculum/learner-ja — the two-learner furigana truth', () => 
     const view = await getLearnerJa(LEARNER_B);
     expect(view.completedStations).toContain('stn-fm01-02-vocab');
     expect(view.completedStations).not.toContain('stn-fm01-23-kanji');
+    expect(view.completedStations).not.toContain('stn-fm01-kanji-kuni');
     const taught = view.kanji.filter((k) => k.taught).map((k) => k.literal);
     expect(taught).toEqual([]);
   });
@@ -82,6 +84,7 @@ describe('/api/curriculum/learner-ja — the two-learner furigana truth', () => 
   it('LEARNER-A (kanji station completed): 人 and 国 taught with their carrier readings', async () => {
     const view = await getLearnerJa(LEARNER_A);
     expect(view.completedStations).toContain('stn-fm01-23-kanji');
+    expect(view.completedStations).toContain('stn-fm01-kanji-kuni');
     const taught = view.kanji
       .filter((k) => k.taught)
       .map((k) => k.literal)
@@ -92,10 +95,11 @@ describe('/api/curriculum/learner-ja — the two-learner furigana truth', () => 
     expect(jin.readings).toEqual(['じん']);
     expect(jin.meaningFa).toContain('انسان');
     expect(jin.strokeCount).toBe(2);
-    expect(jin.taughtStationTitleFa).toContain('人 و 国');
+    expect(jin.taughtStationTitleFa).toContain('کانجی 人');
 
     const kuni = view.kanji.find((k) => k.literal === '国')!;
     expect(kuni.readings.sort()).toEqual(['こく', 'ごく']); // かんこくじん + ちゅうごくじん rendaku
+    expect(kuni.taughtStationTitleFa).toContain('کانجی 国');
   });
 
   it('the two views DIFFER exactly at the kanji the station teaches (the ruby law flips)', async () => {
