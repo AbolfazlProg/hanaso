@@ -7,8 +7,8 @@
  */
 import type { Chapter } from '../types';
 import { FM01_EXPRESSIONS, FM01_GRAMMAR, FM01_WORDS } from './chapter-fm01.items';
-import { FM01_EXERCISES } from './chapter-fm01.exercises';
-import { FM01_STATIONS } from './chapter-fm01.stations';
+import { FM01_V3_EXERCISES as FM01_EXERCISES } from './chapter-fm01.v3.exercises';
+import { FM01_V3_STATIONS as FM01_STATIONS } from './chapter-fm01.v3.stations';
 import { CHAPTER_KANA_FOUNDATION } from './chapter-kana01';
 import { CHAPTER_KANA_EXPANSION } from './chapter-kana-expansion';
 import type { KanjiItem } from '../types';
@@ -38,11 +38,11 @@ const FM01_KANJI: KanjiItem[] = [
 export const CHAPTER_FIRST_MEETING: Chapter = {
   slug: 'first-meeting-01',
   levelCode: 'L2',
-  titleFa: 'فصل ۰۲ — اولین مکالمه: معرفی خود و دیگران',
+  titleFa: 'فصل ۰۲ — اولین آشنایی و معرفی خود',
   canDoFa:
-    'در پایان این فصل می‌توانی خودت را معرفی کنی (نام، ملیت و این‌که از کجا آمده‌ای)، دربارهٔ دیگران سؤال بپرسی، حدس نادرست را مودبانه اصلاح کنی و مکالمهٔ ۱۳ خطی این فصل را بفهمی.',
+    'در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی.',
   summaryFa:
-    'میکی دوستش سورا را به کافهٔ یامادا می‌آورد؛ کنار پنجره علی کتاب می‌خواند و کمی بعد کیم — همکلاسی کره‌ای سورا — وارد می‌شود. یک مکالمه، دو بخش داستانی، و در پایان دروازهٔ فهم.',
+    'میکی دوستش سورا را به کافهٔ یامادا می‌آورد؛ کنار پنجره علی کتاب می‌خواند و کمی بعد کیم — همکلاسی کره‌ای سورا — وارد می‌شود. یک مکالمه، دو بخش داستانی، و در پایان مأموریت گفت‌وگوی تازه.',
   dialogueSlug: 'first-meeting-01',
   orderInLevel: 1,
   /* JOURNEY-FIX 2026-11-23 §۵ (honest station timing): the per-station
@@ -57,7 +57,7 @@ export const CHAPTER_FIRST_MEETING: Chapter = {
    * kanji-cards with retrieval, the writing practice, the exit) makes the
    * honest sum 98′ (= 87′ core + 11′ optional); the window moves to [40,105]
    * on the same honest-budget rule. */
-  estMinutes: 98,
+  estMinutes: 110,
   estLoad: 'medium',
   bandArc: 'cafe-intro',
   sceneFa:
@@ -71,7 +71,7 @@ export const CHAPTER_FIRST_MEETING: Chapter = {
   mastery: {
     weights: { M1: 0.3, M2: 0.2, M3: 0.2, M4: 0.2, M5: 0.1 },
     weakPointMap: {
-      M1: ['stn-fm01-10-reconnect', 'stn-fm01-12-grammar-mo'],
+      M1: ['stn-fm01-06-expression', 'stn-fm01-reactions'],
       M2: ['stn-fm01-02-vocab', 'stn-fm01-11-vocab2'],
       M3: [
         'stn-fm01-03-grammar-desu',
@@ -83,61 +83,70 @@ export const CHAPTER_FIRST_MEETING: Chapter = {
       M5: ['stn-fm01-14-expression'],
     },
   },
-  // T-79 (DD-123): the two story units of the 05B map — one anchor dialogue,
-  // two narrative halves, one comprehension gate at the end.
-  /* JOURNEY-FIX 2026-11-23 §۵ (beginner-friendly section naming): the unit
-  // titles are Persian-first with the Japanese name as a labelled gloss — the
-  // old «واحد ۱ — 最初のあいさつ (نوبت‌های ۱–۸)» asked an absolute beginner to
-  // parse a bare Japanese title plus a turn-range. «واحد» (military/academic
-  // register) became «بخش» (matching the UI shell's own vocabulary), and
-  // «نوبت» (turn) became «خط» (line) — the exact term the dialogue player
-  // itself uses, so one concept carries ONE name across every surface. The
-  // real line range is 1–13 (13 lines — the old «۹–۱۴»/«۱۴ نوبتی» data lied). */
+  /* HANASO-PEDAGOGICAL-STANDARD v1.0.0 §4.3 / redesign v3 §12 — the 30-station
+   * map is grouped into four learner-facing missions plus a separate optional
+   * group. A learner only ever sees the current mission and the next station;
+   * the 30 stations never render as 30 equal cards. */
   units: [
     {
-      slug: 'unit-02-1-saijo-no-aisatsu',
-      titleFa: 'بخش ۱ — سلام و آشنایی (最初のあいさつ)',
-      summaryFa: 'خط‌های ۱ تا ۸ مکالمه: ۸ واژهٔ هویت + は+です + پرسش/تأیید + آیین آشنایی',
+      slug: 'mission-1-first-meeting',
+      titleFa: 'مأموریت ۱ — اولین آشنایی',
+      summaryFa: 'سلام، واژگان پایه، معرفی خود، جملهٔ خبری و سؤال — ایستگاه‌های ۱ تا ۱۱',
       stationSlugs: [
         'stn-fm01-01-anchor',
         'stn-fm01-02-vocab',
+        'stn-fm01-nationality',
         'stn-fm01-03-grammar-desu',
         'stn-fm01-04-structure',
-        'stn-fm01-05-grammar-qa',
         'stn-fm01-06-expression',
+        'stn-fm01-05-grammar-qa',
+        'stn-fm01-desune',
         'stn-fm01-07-listen',
         'stn-fm01-08-practice',
         'stn-fm01-09-integrate',
       ],
     },
     {
-      slug: 'unit-02-2-kimu-san-no-shookai',
-      titleFa: 'بخش ۲ — ورود کیم و معرفی (キムさんの紹介)',
-      summaryFa: 'خط‌های ۹ تا ۱۳ مکالمه: も + نفی مؤدبانه + خاستگاه + واکنش‌ها — و دروازهٔ فهم فصل',
+      slug: 'mission-2-know-and-correct',
+      titleFa: 'مأموریت ۲ — شناخت و اصلاح',
+      summaryFa: 'فهم نیمهٔ دوم مکالمه، پرسیدن دربارهٔ افراد، «هم»، نفی و واکنش طبیعی — ایستگاه‌های ۱۲ تا ۱۸',
       stationSlugs: [
         'stn-fm01-10-reconnect',
-        'stn-fm01-11-vocab2',
+        'stn-fm01-asking-person',
         'stn-fm01-12-grammar-mo',
+        'stn-fm01-11-vocab2',
         'stn-fm01-13-grammar-dewa',
         'stn-fm01-14-expression',
-        'stn-fm01-15-listen',
-        'stn-fm01-16-grammar-kara',
-        'stn-fm01-17-practice',
-        'stn-fm01-18-integrate',
-        // TASK-HANASO-21 (OBS-004): the optionals join their natural unit
-        // (kana01's pattern — an optional lives in a real island, never
-        // the __rest__ group).
-        'stn-fm01-opt-countries',
-        'stn-fm01-opt-review-desu',
-        'stn-fm01-opt-jobs',
-        'stn-fm01-opt-drill',
-        // AUDIO-UNIT/KANJI 2026-11-23 §۲ — the dedicated kanji station closes
-        // unit 02-2: every anchor word is already taught by stn-02/stn-11 and
-        // the learner has USED the nationalities through both grammar arcs.
-        'stn-fm01-23-kanji',
+        'stn-fm01-reactions',
       ],
     },
+    {
+      slug: 'mission-3-nationality-origin',
+      titleFa: 'مأموریت ۳ — ملیت و خاستگاه',
+      summaryFa: 'شنیدن ん، گفتن مبدأ، تفکیک ملیت/خاستگاه و کاربرد مستقل — ایستگاه‌های ۱۹ تا ۲۴',
+      stationSlugs: [
+        'stn-fm01-15-listen',
+        'stn-fm01-origin-words',
+        'stn-fm01-16-grammar-kara',
+        'stn-fm01-nationality-vs-origin',
+        'stn-fm01-17-practice',
+        'stn-fm01-18-integrate',
+      ],
+    },
+    {
+      slug: 'mission-4-kanji',
+      titleFa: 'مأموریت ۴ — خواندن کانجی',
+      summaryFa: 'شناخت و نوشتن 人 و 国 — ایستگاه‌های ۲۵ و ۲۶',
+      stationSlugs: ['stn-fm01-23-kanji', 'stn-fm01-kanji-kuni'],
+    },
+    {
+      slug: 'optional-practice',
+      titleFa: 'تمرین بیشتر (اختیاری)',
+      summaryFa: 'گسترش کشور و ملیت، شغل‌ها، مرور は/です و تمرین تمایزها — ایستگاه‌های ۲۷ تا ۳۰',
+      stationSlugs: ['stn-fm01-opt-countries', 'stn-fm01-opt-jobs', 'stn-fm01-opt-review-desu', 'stn-fm01-opt-drill'],
+    },
   ],
+  pedagogicalStandard: { id: 'HANASO-PEDAGOGICAL-STANDARD', version: '1.0.0' },
   // DD-117/120 (OQ-053): the kana gate G1 unlocks this chapter — a first conversation
   // is undecodable without the writing foundation the kana chapter builds.
   prerequisiteChapterSlug: 'kana-foundation-01',

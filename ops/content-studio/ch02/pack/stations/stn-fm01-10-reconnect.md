@@ -3,11 +3,11 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-2-kimu-san-no-shookai
+unit: mission-2-know-and-correct
 station:
   slug: stn-fm01-10-reconnect
   type: anchor
-  order: 10
+  order: 12
   core: true
   prerequisites:
     - stn-fm01-09-integrate
@@ -19,7 +19,7 @@ station:
     - s-first-meeting-01-l13
   objectiveCode: greet-first-meeting
   teachesConcepts: null
-  estMinutes: 3
+  estMinutes: 2
   estLoad: light
   completion:
     kind: task_completed
@@ -27,18 +27,18 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems: []
-titleFa: بازگشت به مکالمه — کیم وارد می‌شود
-objectiveFa: نیمهٔ دوم مکالمه (خط ۹ تا ۱۳) را دوباره بشنو و برای بخش دوم آماده شو.
+titleFa: بازگشت به نیمهٔ دوم مکالمه
+objectiveFa: تغییر کلی موقعیت در نیمهٔ دوم را متوجه شو.
 knowledge:
   taughtHere: []
   cumulativeBeforeCount: 311
   cumulativeCount: 288
 ---
 
-# ایستگاه ۱۰ — بازگشت به مکالمه — کیم وارد می‌شود
+# ایستگاه ۱۲ — بازگشت به نیمهٔ دوم مکالمه
 
-- نوع: `anchor` · هسته: بله · زمان: ~۳′
-- هدف: نیمهٔ دوم مکالمه (خط ۹ تا ۱۳) را دوباره بشنو و برای بخش دوم آماده شو.
+- نوع: `anchor` · هسته: بله · زمان: ~۲′
+- هدف: تغییر کلی موقعیت در نیمهٔ دوم را متوجه شو.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-09-integrate`
 - خطوط مکالمه: `s-first-meeting-01-l9` · `s-first-meeting-01-l10` · `s-first-meeting-01-l11` · `s-first-meeting-01-l12` · `s-first-meeting-01-l13`
 - در این ایستگاه تدریس می‌شود: —
@@ -50,7 +50,7 @@ knowledge:
 kind: scene
 id: blk-a2-scene
 titleFa: مهمان تازه
-bodyFa: حالا به نیمهٔ دوم مکالمه برمی‌گردیم. کیم وارد می‌شود. یامادا یک حدس می‌زند، اما حدسش درست نیست. مثل قبل، فقط با گوش دنبال کن؛ جزئیات را بعداً یاد می‌گیریم.
+bodyFa: مهمان تازه‌ای به جمع اضافه شده. گوش بده ببین گفت‌وگو چگونه ادامه پیدا می‌کند؛ لازم نیست ترتیب جمله‌ها را حفظ کنی.
 ```
 
 ## بلوک 2 · `blk-a2-dialogue` — dialogue-player (پخش مکالمه)
@@ -63,6 +63,7 @@ focusLineRefs:
   - s-first-meeting-01-l11
   - s-first-meeting-01-l12
   - s-first-meeting-01-l13
+lineTeaching: true
 ```
 → خطوط مکالمه در `reference/dialogue.md` — مواجهه، نه سؤال.
 
@@ -71,34 +72,33 @@ focusLineRefs:
 kind: exercise
 id: blk-a2-check
 exerciseIds:
-  - ex-fm01-a2-gist-1
-  - ex-fm01-a2-gist-2
-  - ex-fm01-a2-gist-3
+  - ex-fm01-a2-kim
+  - ex-fm01-a2-guess
+  - ex-fm01-a2-reject
 ```
 
-### سؤال `ex-fm01-a2-gist-1` — gist-select (جست مکالمه) · d۱ · practice
-```yaml ex:ex-fm01-a2-gist-1
+### سؤال `ex-fm01-a2-kim` — gist-select (جست مکالمه) · d۱ · practice
+```yaml ex:ex-fm01-a2-kim
 op: keep
-id: ex-fm01-a2-gist-1
+id: ex-fm01-a2-kim
 type: gist-select
 targetSkill: listening
 targetConcept: greet-first-meeting
-assessesConcepts:
-  - greet-first-meeting
+assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: در نیمهٔ دوم مکالمه، چه کسی به جمع اضافه می‌شود؟
+promptFa: گوش بده — کیم در این خط چه می‌گوید؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: کیم
+    label: از کره آمده است
   - id: b
-    label: علی
+    label: چینی است
   - id: c
-    label: یامادا
+    label: استاد دانشگاه است
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -106,42 +106,42 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: علی از قبل در کافه حضور دارد؛ در این بخش شخص تازه‌ای وارد می‌شود.
-  c: یامادا صاحب کافه است و از آغاز مکالمه حضور دارد.
+  b: چینی بودن در این خط گفته نمی‌شود؛ کیم می‌گوید از کره آمده.
+  c: استاد دانشگاه بودن دربارهٔ علی است، نه کیم.
+production: null
 feedback:
-  f1Fa: به آغاز نیمهٔ دوم مکالمه توجه کن.
-  f2HintFa: شخص تازه‌ای می‌آید و بعد خودش را معرفی می‌کند.
-  f3ExplainFa: کیم به جمع اضافه می‌شود و در ادامه خودش را معرفی می‌کند.
+  f1Fa: به から きました در جمله دقت کن.
+  f2HintFa: کیم دربارهٔ خاستگاه خودش حرف می‌زند.
+  f3ExplainFa: かんこくから きました = از کره آمده‌ام.
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-a2-dialogue
 ```
 - هدف: `greet-first-meeting`
 - صوت: —
-- Hint (F2): شخص تازه‌ای می‌آید و بعد خودش را معرفی می‌کند.
+- Hint (F2): کیم دربارهٔ خاستگاه خودش حرف می‌زند.
 
-### سؤال `ex-fm01-a2-gist-2` — gist-select (جست مکالمه) · d۱ · practice
-```yaml ex:ex-fm01-a2-gist-2
+### سؤال `ex-fm01-a2-guess` — gist-select (جست مکالمه) · d۱ · practice
+```yaml ex:ex-fm01-a2-guess
 op: keep
-id: ex-fm01-a2-gist-2
+id: ex-fm01-a2-guess
 type: gist-select
 targetSkill: listening
 targetConcept: greet-first-meeting
-assessesConcepts:
-  - greet-first-meeting
+assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: یامادا اول دربارهٔ کیم چه حدسی می‌زند؟
+promptFa: گوش بده — یامادا دربارهٔ کیم چه حدسی می‌زند؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: فکر می‌کند کیم هم چینی است
+    label: چینی است
   - id: b
-    label: فکر می‌کند کیم اهل کرهٔ جنوبی است
+    label: کره‌ای است
   - id: c
-    label: فکر می‌کند کیم ژاپنی است
+    label: ژاپنی است
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -149,42 +149,42 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: کیم واقعاً اهل کرهٔ جنوبی است، اما حدسِ اولِ یامادا این نبود.
-  c: یامادا دربارهٔ ژاپنی‌بودن کیم حدسی نمی‌زند؛ پرسشِ او دربارهٔ چینی‌بودن بود.
+  b: کره‌ای بودن را کیم خودش می‌گوید، نه یامادا.
+  c: ژاپنی بودن در این حدس نیست.
+production: null
 feedback:
-  f1Fa: یامادا ملیت کیم را با ملیت سورا مقایسه می‌کند و یک حدس می‌زند.
-  f2HintFa: بعداً می‌فهمیم این حدس درست نبوده است.
-  f3ExplainFa: یامادا اول فکر می‌کند کیم هم چینی است، اما سورا این حدس را اصلاح می‌کند.
+  f1Fa: به も و ちゅうごくじん در جمله دقت کن.
+  f2HintFa: یامادا می‌پرسد آیا کیم هم در همان دستهٔ سوراست.
+  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟ — حدس یامادا این است که او چینی است.
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-a2-dialogue
 ```
 - هدف: `greet-first-meeting`
 - صوت: —
-- Hint (F2): بعداً می‌فهمیم این حدس درست نبوده است.
+- Hint (F2): یامادا می‌پرسد آیا کیم هم در همان دستهٔ سوراست.
 
-### سؤال `ex-fm01-a2-gist-3` — gist-select (جست مکالمه) · d۱ · practice
-```yaml ex:ex-fm01-a2-gist-3
+### سؤال `ex-fm01-a2-reject` — gist-select (جست مکالمه) · d۱ · practice
+```yaml ex:ex-fm01-a2-reject
 op: keep
-id: ex-fm01-a2-gist-3
+id: ex-fm01-a2-reject
 type: gist-select
 targetSkill: listening
 targetConcept: greet-first-meeting
-assessesConcepts:
-  - greet-first-meeting
+assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: وقتی حدس یامادا اشتباه است، سورا چه می‌کند؟
+promptFa: گوش بده — سورا چگونه حدس یامادا را رد می‌کند؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: مودبانه می‌گوید «نه» و جواب درست را می‌گوید
+    label: با いいえ و گفتن ملیت درست
   - id: b
-    label: چیزی نمی‌گوید و موضوع را عوض می‌کند
+    label: با はい و تأیید حدس
   - id: c
-    label: تأیید می‌کند که حدس درست بوده است
+    label: با よろしく おねがいします
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -192,15 +192,26 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: سورا سکوت نمی‌کند و جواب را روشن می‌کند.
-  c: او حدس یامادا را تأیید نمی‌کند.
+  b: はیي تأیید است؛ سورا حدس را رد می‌کند.
+  c: よろしく おねがいします فرمول پایان معرفی است، نه رد حدس.
+production: null
 feedback:
-  f1Fa: در جواب سورا، هم «نه» هست و هم اطلاعات درست.
-  f2HintFa: 'این یک اصلاح مودبانه است: ردِ حدس + گفتن جواب درست.'
-  f3ExplainFa: سورا مودبانه می‌گوید «نه» و توضیح می‌دهد که کیم اهل کرهٔ جنوبی است.
+  f1Fa: به آغاز جمله و ملیتی که بعدش می‌آید دقت کن.
+  f2HintFa: سورا حدس را رد می‌کند و ملیت درست را می‌گوید.
+  f3ExplainFa: いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです — رد مؤدبانه و اصلاح اطلاعات.
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-a2-dialogue
 ```
 - هدف: `greet-first-meeting`
 - صوت: —
-- Hint (F2): این یک اصلاح مودبانه است: ردِ حدس + گفتن جواب درست.
+- Hint (F2): سورا حدس را رد می‌کند و ملیت درست را می‌گوید.
+
+## بلوک 4 · `blk-a2-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-a2-wrap
+kind: wrap-up
+id: blk-a2-wrap
+titleFa: چه اتفاقی افتاد؟
+itemsFa:
+  - یامادا دربارهٔ ملیت کیم حدس می‌زند؛ سورا حدس را رد می‌کند و کیم از خاستگاهش می‌گوید.
+  - جزئیات گرامر این بخش را در ایستگاه‌های بعدی یاد می‌گیری.
+```

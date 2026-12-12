@@ -3,19 +3,21 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-2-kimu-san-no-shookai
+unit: optional-practice
 station:
   slug: stn-fm01-opt-jobs
   type: deepdive
-  order: 21
+  order: 28
   core: false
   prerequisites:
-    - stn-fm01-13-grammar-dewa
+    - stn-fm01-02-vocab
+    - stn-fm01-kanji-kuni
   lineRefs:
     - s-first-meeting-01-l8
   objectiveCode: jobs-recognition
-  teachesConcepts: null
-  estMinutes: 3
+  teachesConcepts:
+    - jobs-recognition
+  estMinutes: 4
   estLoad: light
   completion:
     kind: task_completed
@@ -23,144 +25,89 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems: []
-titleFa: شغل‌ها (اختیاری)
-objectiveFa: چند واژهٔ شغلیِ رایج را فقط برای آشنایی بشناسی.
+titleFa: شغل‌ها و معرفی نقش (اختیاری)
+objectiveFa: چند واژهٔ شغلی را برای شناخت بیشتر ببین.
 knowledge:
   taughtHere:
     - jobs-recognition
-  cumulativeBeforeCount: 324
+  cumulativeBeforeCount: 332
   cumulativeCount: 289
 ---
 
-# ایستگاه ۲۱ — شغل‌ها (اختیاری)
+# ایستگاه ۲۸ — شغل‌ها و معرفی نقش (اختیاری)
 
-- نوع: `deepdive` · هسته: اختیاری · زمان: ~۳′
-- هدف: چند واژهٔ شغلیِ رایج را فقط برای آشنایی بشناسی.
-- پیش‌نیازها (محافظت‌شده): `stn-fm01-13-grammar-dewa`
+- نوع: `deepdive` · هسته: اختیاری · زمان: ~۴′
+- هدف: چند واژهٔ شغلی را برای شناخت بیشتر ببین.
+- پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab` · `stn-fm01-kanji-kuni`
 - خطوط مکالمه: `s-first-meeting-01-l8`
 - در این ایستگاه تدریس می‌شود: `jobs-recognition`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `blk-od2-jobs` — example-set (مجموعهٔ مثال (پلکان fading))
-```yaml blk:blk-od2-jobs
+## بلوک 1 · `blk-od28-scene` — scene (کارت صحنه)
+```yaml blk:blk-od28-scene
+kind: scene
+id: blk-od28-scene
+titleFa: چهار نقش شغلی
+bodyFa: この واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، かいしゃいん = کارمند شرکت、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه.
+```
+
+## بلوک 2 · `blk-od28-examples` — example-set (مجموعهٔ مثال (پلکان fading))
+```yaml blk:blk-od28-examples
 kind: example-set
-id: blk-od2-jobs
+id: blk-od28-examples
 examples:
-  - id: od2-ex-1
-    role: varied
-    ja: がくせい
-    reading: gakusee
-    fa: دانشجو
-    whyFa: یک نمونهٔ رایج برای معرفی خود. (این واژه فقط برای آشنایی در این ایستگاه اختیاری آمده است.)
-  - id: od2-ex-2
-    role: varied
+  - id: od28-ex1
+    role: anchor
     ja: エンジニア
-    reading: enjinia
+    reading: エンジニア
     fa: مهندس
-    whyFa: یک واژهٔ وام‌گرفته‌شده که با کاتاکانا نوشته می‌شود.
-  - id: od2-ex-3
-    role: varied
-    ja: いしゃ
-    reading: isha
-    fa: پزشک
-    whyFa: یک شغل رایج دیگر.
-  - id: od2-ex-4
+  - id: od28-ex2
     role: varied
     ja: かいしゃいん
-    reading: kaishain
+    reading: かいしゃいん
     fa: کارمند شرکت
-    whyFa: واژه‌ای مرکب برای کسی که در شرکت کار می‌کند.
-  - id: od2-ex-5
+  - id: od28-ex3
     role: varied
-    ja: だいがくの せんせい
-    reading: daigaku no sensei
-    fa: استاد دانشگاه
-    whyFa: این ترکیب را در مکالمه (دربارهٔ علی) دیدی.
-    lineRef: s-first-meeting-01-l8
-  - id: od2-ex-6
-    role: faded
-    ja: わたしは ___です。
-    reading: watashi wa … desu.
-    fa: من ... هستم.
-    whyFa: اگر دوست داری، با یکی از همین واژه‌ها یک جملهٔ تمرینی بساز.
-    selfExplainFa: 'مثلاً: エンジニアです یا せんせいです.'
+    ja: がくせい
+    reading: がくせい
+    fa: دانشجو
 ```
 
-## بلوک 2 · `blk-od2-drill` — exercise (تمرین)
-```yaml blk:blk-od2-drill
+## بلوک 3 · `blk-od28-drill` — exercise (تمرین)
+```yaml blk:blk-od28-drill
 kind: exercise
-id: blk-od2-drill
+id: blk-od28-drill
 exerciseIds:
-  - ex-fm01-od2-resp-1
-  - ex-fm01-od2-resp-2
-  - ex-fm01-od2-prod-1
+  - ex-fm01-od28-engineer
+  - ex-fm01-od28-office
+  - ex-fm01-od28-gakusee
+  - ex-fm01-od28-prod
 ```
 
-### سؤال `ex-fm01-od2-resp-1` — response-select (پاسخ موقعیتی) · d۱ · practice
-```yaml ex:ex-fm01-od2-resp-1
+### سؤال `ex-fm01-od28-engineer` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
+```yaml ex:ex-fm01-od28-engineer
 op: keep
-id: ex-fm01-od2-resp-1
-type: response-select
+id: ex-fm01-od28-engineer
+type: meaning-select
 targetSkill: vocab
 targetConcept: jobs-recognition
-assessesConcepts: null
-lineRef: s-first-meeting-01-l8
+assessesConcepts:
+  - jobs-recognition
+lineRef: null
 difficulty: 1
-promptFa: «エンジニア» یعنی چه؟
-promptJa: null
+promptFa: この واژه چه معنایی دارد؟
+promptJa: エンジニア
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: پزشک
-  - id: b
     label: مهندس
-  - id: c
-    label: کارمند شرکت
-correctOptionId: b
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  a: «پزشک» در این ایستگاه با «いしゃ» آمده است.
-  c: «کارمند شرکت» با «かいしゃいん» آمده است.
-feedback:
-  f1Fa: این واژه شبیه تلفظ انگلیسیِ همان شغل است.
-  f2HintFa: به صدای «اِن‌جینیا» فکر کن.
-  f3ExplainFa: «エンジニア» یعنی «مهندس».
-assessmentRole: practice
-referenceBlockId: null
-```
-- هدف: `jobs-recognition`
-- صوت: —
-- Hint (F2): به صدای «اِن‌جینیا» فکر کن.
-
-### سؤال `ex-fm01-od2-resp-2` — response-select (پاسخ موقعیتی) · d۱ · practice
-```yaml ex:ex-fm01-od2-resp-2
-op: keep
-id: ex-fm01-od2-resp-2
-type: response-select
-targetSkill: vocab
-targetConcept: jobs-recognition
-assessesConcepts: null
-lineRef: s-first-meeting-01-l8
-difficulty: 1
-promptFa: «かいしゃいん» یعنی چه؟
-promptJa: null
-promptJaReading: null
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: کارمند شرکت
   - id: b
-    label: پزشک
+    label: معلم
   - id: c
-    label: استاد دانشگاه
+    label: دانشجو
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -168,30 +115,120 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: «پزشک» با «いしゃ» آمده است.
-  c: «استاد دانشگاه» را در این فصل با «だいがくの せんせい» دیدی.
+  b: معلم = せんせい.
+  c: دانشجو = がくせい.
+production: null
 feedback:
-  f1Fa: 'این واژه از دو بخش ساخته شده: «かいしゃ» (شرکت) و «いん» (عضو/کارمند).'
-  f2HintFa: 'به معنی بخش اول واژه فکر کن: شرکت.'
-  f3ExplainFa: «かいしゃいん» یعنی «کارمند شرکت».
+  f1Fa: این واژه یک شغل است.
+  f2HintFa: این واژه یک شغل فنی است.
+  f3ExplainFa: エンジニア = مهندس (واژهٔ خارجی کاتاکانا).
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-od28-scene
 ```
 - هدف: `jobs-recognition`
 - صوت: —
-- Hint (F2): به معنی بخش اول واژه فکر کن: شرکت.
+- Hint (F2): این واژه یک شغل فنی است.
 
-### سؤال `ex-fm01-od2-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
-```yaml ex:ex-fm01-od2-prod-1
+### سؤال `ex-fm01-od28-office` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
+```yaml ex:ex-fm01-od28-office
 op: keep
-id: ex-fm01-od2-prod-1
+id: ex-fm01-od28-office
+type: meaning-select
+targetSkill: vocab
+targetConcept: jobs-recognition
+assessesConcepts:
+  - jobs-recognition
+lineRef: null
+difficulty: 1
+promptFa: この واژه چه معنایی دارد؟
+promptJa: かいしゃいん
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: دانشجو
+  - id: b
+    label: کارمند شرکت
+  - id: c
+    label: استاد
+correctOptionId: b
+clozeTokens: null
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  a: دانشجو = がくせい.
+  c: استاد = せんせい.
+production: null
+feedback:
+  f1Fa: این واژه یک شغل است.
+  f2HintFa: این واژه یک شغل اداری است.
+  f3ExplainFa: かいしゃいん = کارمند شرکت.
+assessmentRole: practice
+referenceBlockId: blk-od28-scene
+```
+- هدف: `jobs-recognition`
+- صوت: —
+- Hint (F2): این واژه یک شغل اداری است.
+
+### سؤال `ex-fm01-od28-gakusee` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
+```yaml ex:ex-fm01-od28-gakusee
+op: keep
+id: ex-fm01-od28-gakusee
+type: meaning-select
+targetSkill: vocab
+targetConcept: jobs-recognition
+assessesConcepts:
+  - jobs-recognition
+lineRef: null
+difficulty: 1
+promptFa: この واژه چه معنایی دارد؟
+promptJa: がくせい
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: مهندس
+  - id: b
+    label: معلم
+  - id: c
+    label: دانشجو
+correctOptionId: c
+clozeTokens: null
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  a: مهندس = エンジニア.
+  b: معلم = せんせい.
+production: null
+feedback:
+  f1Fa: این واژه یک نقش آموزشی است.
+  f2HintFa: این واژه برای نقش آموزشی استفاده می‌شود.
+  f3ExplainFa: がくせい = دانشجو.
+assessmentRole: practice
+referenceBlockId: blk-od28-scene
+```
+- هدف: `jobs-recognition`
+- صوت: —
+- Hint (F2): این واژه برای نقش آموزشی استفاده می‌شود.
+
+### سؤال `ex-fm01-od28-prod` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
+```yaml ex:ex-fm01-od28-prod
+op: keep
+id: ex-fm01-od28-prod
 type: produce-template
 targetSkill: production
 targetConcept: jobs-recognition
-assessesConcepts: null
-lineRef: s-first-meeting-01-l8
+assessesConcepts:
+  - jobs-recognition
+lineRef: null
 difficulty: 2
-promptFa: جملهٔ «من مهندس هستم» را بساز.
+promptFa: جملهٔ «من مهندسم» را با قطعات بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -202,34 +239,35 @@ clozeTokens: null
 chunks: null
 correctOrder: null
 chips:
-  - id: jb1
+  - id: j1
     ja: わたしは
-  - id: jb2
+  - id: j2
     ja: エンジニア
-  - id: jb3
+  - id: j3
     ja: です
 acceptedChipOrder:
-  - jb1
-  - jb2
-  - jb3
-distractorRationaleFa: {}
+  - j1
+  - j2
+  - j3
+distractorRationaleFa: null
+production: null
 feedback:
-  f1Fa: این همان الگوی آشنای معرفی هویت/شغل است.
-  f2HintFa: موضوع + شغل + پایان‌بندی مؤدبانه.
-  f3ExplainFa: 'جملهٔ درست: «わたしは エンジニアです».'
+  f1Fa: موضوع + شغل + پایان‌بندی.
+  f2HintFa: 'سه بخش را به ترتیب بچین: موضوع، شغل، پایان‌بندی.'
+  f3ExplainFa: わたしは エンジニアです = من مهندسم.
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-od28-scene
 ```
 - هدف: `jobs-recognition`
 - صوت: —
-- Hint (F2): موضوع + شغل + پایان‌بندی مؤدبانه.
+- Hint (F2): سه بخش را به ترتیب بچین: موضوع، شغل، پایان‌بندی.
 
-## بلوک 3 · `blk-od2-wrap` — wrap-up (جمع‌بندی)
-```yaml blk:blk-od2-wrap
+## بلوک 4 · `blk-od28-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-od28-wrap
 kind: wrap-up
-id: blk-od2-wrap
-titleFa: جمع‌بندی
+id: blk-od28-wrap
+titleFa: شغل‌ها
 itemsFa:
-  - 'در این ایستگاه اختیاری چند شغل رایج را برای آشنایی دیدی: がくせい، エンジニア، いしゃ، かいしゃいん، だいがくの せんせい.'
-  - 'برای گفتن شغل، همان الگوی ساده را می‌توانی استفاده کنی: わたしは 〜です.'
+  - エンジニア = مهندس · かいしゃいん = کارمند شرکت · がくせい = دانشجو.
+  - この واژه‌ها پیش‌نیاز مسیر اصلی نیستند.
 ```

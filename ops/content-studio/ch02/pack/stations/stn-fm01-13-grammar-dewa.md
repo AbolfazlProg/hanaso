@@ -3,19 +3,20 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-2-kimu-san-no-shookai
+unit: mission-2-know-and-correct
 station:
   slug: stn-fm01-13-grammar-dewa
   type: grammar
-  order: 13
+  order: 16
   core: true
   prerequisites:
     - stn-fm01-12-grammar-mo
+    - stn-fm01-11-vocab2
   lineRefs:
     - s-first-meeting-01-l10
-  objectiveCode: identity-statement
+  objectiveCode: gr-dewa-arimasen
   teachesConcepts: null
-  estMinutes: 5
+  estMinutes: 4
   estLoad: medium
   completion:
     kind: task_completed
@@ -24,180 +25,176 @@ station:
   introducesGlyphs: null
   fsrsItems:
     - gr-fm01-dewa-arimasen
-    - s-line-fm01-l10
-titleFa: «نیست» — では ありません
-objectiveFa: یک حدس نادرست را مودبانه رد کنی و جواب درست را بگویی.
+titleFa: منفی مؤدبانه با ではありません
+objectiveFa: یک هویت را به شکل مؤدبانه رد کن.
 knowledge:
   taughtHere:
     - gr-dewa-arimasen
-  cumulativeBeforeCount: 315
+  cumulativeBeforeCount: 317
   cumulativeCount: 289
 ---
 
-# ایستگاه ۱۳ — «نیست» — では ありません
+# ایستگاه ۱۶ — منفی مؤدبانه با ではありません
 
-- نوع: `grammar` · هسته: بله · زمان: ~۵′
-- هدف: یک حدس نادرست را مودبانه رد کنی و جواب درست را بگویی.
-- پیش‌نیازها (محافظت‌شده): `stn-fm01-12-grammar-mo`
+- نوع: `grammar` · هسته: بله · زمان: ~۴′
+- هدف: یک هویت را به شکل مؤدبانه رد کن.
+- پیش‌نیازها (محافظت‌شده): `stn-fm01-12-grammar-mo` · `stn-fm01-11-vocab2`
 - خطوط مکالمه: `s-first-meeting-01-l10`
 - در این ایستگاه تدریس می‌شود: `gr-dewa-arimasen`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `blk-g4-dialogue` — dialogue-player (پخش مکالمه)
-```yaml blk:blk-g4-dialogue
+## بلوک 1 · `blk-g16-dialogue` — dialogue-player (پخش مکالمه)
+```yaml blk:blk-g16-dialogue
 kind: dialogue-player
-id: blk-g4-dialogue
+id: blk-g16-dialogue
 focusLineRefs:
   - s-first-meeting-01-l10
+lineTeaching: true
 ```
 → خطوط مکالمه در `reference/dialogue.md` — مواجهه، نه سؤال.
 
-## بلوک 2 · `blk-g4-discovery` — guided-discovery (کشف هدایت‌شده)
-```yaml blk:blk-g4-discovery
-kind: guided-discovery
-id: blk-g4-discovery
-displayLineRef: s-first-meeting-01-l10
-highlightSurfaces:
-  - では
-  - ありません
-questionFa: سورا چطور می‌گوید «کیم چینی نیست»؟
-options:
-  - id: a
-    label: با では ありません
-  - id: b
-    label: با か
-  - id: c
-    label: با も
-correctOptionId: a
-assessesConcepts:
-  - gr-desu-qa
-  - gr-mo
-explainFa: '«キムさんは ちゅうごくじんでは ありません» یعنی «کیم-سان چینی نیست». سورا در جملهٔ بعدی اطلاعات درست را می‌گوید: «かんこくじんです»؛ یعنی «اهل کرهٔ جنوبی است».'
-```
-
-## بلوک 3 · `blk-g4-rule` — rule-card (کارت قاعده)
-```yaml blk:blk-g4-rule
+## بلوک 2 · `blk-g16-rule` — rule-card (کارت قاعده)
+```yaml blk:blk-g16-rule
 kind: rule-card
-id: blk-g4-rule
-patternJa: AはBでは ありません
-titleFa: 'نفی مودبانه: «A، B نیست»'
-bodyFa: 'برای منفی‌کردن جملهٔ هویتیِ مودبانه، در این فصل به‌جای です از では ありません استفاده می‌کنیم: «AはBです» یعنی «A، B است» و «AはBでは ありません» یعنی «A، B نیست». اگر لازم باشد، می‌توانی پس از رد کردن اطلاعات نادرست، شکل درست آن را هم بیان کنی.'
+id: blk-g16-rule
+patternJa: A は B では ありません
+titleFa: منفی مؤدبانه
+bodyFa: برای منفی‌کردن این جمله، ではありません را به‌جای です می‌آوریم. じゃありません در این فصل آموزش داده نمی‌شود.
 structureTable:
   headers:
-    - جملهٔ مثبت
-    - جملهٔ منفی
+    - مثبت
+    - منفی
   rows:
-    - - かんこくじんです (اهل کرهٔ جنوبی است)
-      - ちゅうごくじんでは ありません (چینی نیست)
-    - - せんせいです (استاد است)
-      - せんせいでは ありません (استاد نیست)
-persianBridgeFa: 'در فارسی هم می‌توانیم بگوییم: «چینی نیست؛ اهل کرهٔ جنوبی است». در این پاسخ، ابتدا حدس نادرست را رد می‌کنیم و سپس اطلاعات درست را می‌گوییم.'
+    - - ちゅうごくじんです
+      - ちゅうごくじんでは ありません
+  dir: rtl
 ```
 
 جدول ساختار (dir=rtl):
 
-| جملهٔ مثبت | جملهٔ منفی |
+| مثبت | منفی |
 | --- | --- |
-| かんこくじんです (اهل کرهٔ جنوبی است) | ちゅうごくじんでは ありません (چینی نیست) |
-| せんせいです (استاد است) | せんせいでは ありません (استاد نیست) |
+| ちゅうごくじんです | ちゅうごくじんでは ありません |
 
 
-## بلوک 4 · `blk-g4-examples` — example-set (مجموعهٔ مثال (پلکان fading))
-```yaml blk:blk-g4-examples
-kind: example-set
-id: blk-g4-examples
-examples:
-  - id: g4-ex-1
-    role: anchor
-    ja: キムさんは ちゅうごくじんでは ありません。かんこくじんです。
-    reading: kim-san wa chuugokujin dewa arimasen. kankokujin desu.
-    fa: کیم-سان چینی نیست؛ اهل کرهٔ جنوبی است.
-    whyFa: 'این جمله از خط ۱۰ مکالمه است: ابتدا حدس نادرست رد می‌شود و سپس ملیت درست گفته می‌شود.'
-    lineRef: s-first-meeting-01-l10
-  - id: g4-ex-2
-    role: near
-    ja: わたしは せんせいでは ありません。がくせいです。
-    reading: watashi wa sensee dewa arimasen. gakusee desu.
-    fa: من استاد نیستم. دانشجوام.
-    whyFa: همان قاب دربارهٔ خودت (がくせい = دانشجو).
-  - id: g4-ex-3
-    role: faded
-    ja: わたしは ___。イランじんです。
-    reading: watashi wa … . iranjin desu.
-    fa: من ... نیستم؛ ایرانی هستم.
-    whyFa: جای خالی را با یک ملیتِ دیگر از واژه‌های این فصل پر کن.
-    selfExplainFa: مثلاً می‌توانی «にほんじんでは ありません» را قرار بدهی و جمله را کامل بخوان.
-```
-
-## بلوک 5 · `blk-g4-drill` — exercise (تمرین)
-```yaml blk:blk-g4-drill
+## بلوک 3 · `blk-g16-drill` — exercise (تمرین)
+```yaml blk:blk-g16-drill
 kind: exercise
-id: blk-g4-drill
+id: blk-g16-drill
 exerciseIds:
-  - ex-fm01-g4-cloze-1
-  - ex-fm01-g4-prod-1
+  - ex-fm01-g16-cloze
+  - ex-fm01-g16-meaning
+  - ex-fm01-g16-response
+  - ex-fm01-g16-prod
 ```
 
-### سؤال `ex-fm01-g4-cloze-1` — cloze (جای‌خالی الگو) · d۲ · practice
-```yaml ex:ex-fm01-g4-cloze-1
+### سؤال `ex-fm01-g16-cloze` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-g16-cloze
 op: keep
-id: ex-fm01-g4-cloze-1
+id: ex-fm01-g16-cloze
 type: cloze
 targetSkill: grammar
 targetConcept: gr-dewa-arimasen
-assessesConcepts: null
+assessesConcepts:
+  - gr-dewa-arimasen
 lineRef: s-first-meeting-01-l10
-difficulty: 2
-promptFa: 'جای خالی را کامل کن: «کیم چینی نیست؛ اهل کرهٔ جنوبی است.»'
-promptJa: キムさんは ちゅうごくじん___。かんこくじんです。
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «کیم چینی نیست»'
+promptJa: キムさんは ちゅうごくじん___ ありません。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: です
+    label: では
   - id: b
-    label: ですか
+    label: も
   - id: c
-    label: では ありません
-correctOptionId: c
+    label: か
+correctOptionId: a
 clozeTokens:
-  - キムさんは
-  - ちゅうごくじん
+  - キムさんは ちゅうごくじん
   - null
-  - 。
-  - かんこくじんです
-  - 。
+  - ' ありません。'
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «です» جمله را مثبت می‌کند، اما جمله باید منفی باشد.
-  b: «ですか» سؤال می‌سازد، نه جملهٔ خبری منفی.
+  b: も معنی «هم» می‌دهد، نه منفی.
+  c: か سؤال می‌سازد، نه منفی.
+production: null
 feedback:
-  f1Fa: جملهٔ اول باید بگوید «چینی نیست».
-  f2HintFa: برای نفی مودبانه، شکل منفیِ پایان‌بندی را به‌جای شکل مثبت در جای خالی بگذار.
-  f3ExplainFa: 'جملهٔ درست: «キムさんは ちゅうごくじんでは ありません。かんこくじんです».'
+  f1Fa: برای منفی‌کردن این جمله، ترکیب منفی را به‌جای پایان‌بندی مثبت بیاور.
+  f2HintFa: بخش اول ترکیب منفی را انتخاب کن.
+  f3ExplainFa: ちゅうごくじんでは ありません = چینی نیست.
 assessmentRole: practice
-referenceBlockId: blk-g4-rule
+referenceBlockId: blk-g16-rule
 ```
 - هدف: `gr-dewa-arimasen`
 - صوت: —
-- Hint (F2): برای نفی مودبانه، شکل منفیِ پایان‌بندی را به‌جای شکل مثبت در جای خالی بگذار.
+- Hint (F2): بخش اول ترکیب منفی را انتخاب کن.
 
-### سؤال `ex-fm01-g4-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۳ · practice
-```yaml ex:ex-fm01-g4-prod-1
+### سؤال `ex-fm01-g16-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-g16-meaning
 op: keep
-id: ex-fm01-g4-prod-1
+id: ex-fm01-g16-meaning
+type: cloze
+targetSkill: grammar
+targetConcept: gr-dewa-arimasen
+assessesConcepts:
+  - gr-dewa-arimasen
+lineRef: s-first-meeting-01-l10
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «چینی نیست»'
+promptJa: ちゅうごくじん___ ありません。
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: では
+  - id: b
+    label: も
+  - id: c
+    label: か
+correctOptionId: a
+clozeTokens:
+  - ちゅうごくじん
+  - null
+  - ' ありません。'
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: も معنی «هم» می‌دهد، نه منفی.
+  c: か سؤال می‌سازد، نه منفی.
+production: null
+feedback:
+  f1Fa: جمله منفی است.
+  f2HintFa: بخش اول ترکیب منفی.
+  f3ExplainFa: ちゅうごくじんでは ありません = چینی نیست.
+assessmentRole: practice
+referenceBlockId: blk-g16-rule
+```
+- هدف: `gr-dewa-arimasen`
+- صوت: —
+- Hint (F2): بخش اول ترکیب منفی.
+
+### سؤال `ex-fm01-g16-response` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
+```yaml ex:ex-fm01-g16-response
+op: keep
+id: ex-fm01-g16-response
 type: produce-template
 targetSkill: production
 targetConcept: gr-dewa-arimasen
-assessesConcepts: null
+assessesConcepts:
+  - gr-dewa-arimasen
 lineRef: s-first-meeting-01-l10
-difficulty: 3
-promptFa: جملهٔ «ژاپنی نیستم؛ ایرانی هستم» را بساز.
+difficulty: 2
+promptFa: جملهٔ «سورا چینی نیست» را با قطعات بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -209,26 +206,85 @@ chunks: null
 correctOrder: null
 chips:
   - id: n1
-    ja: にほんじん
+    ja: ソラさんは
   - id: n2
-    ja: では
+    ja: ちゅうごくじん
   - id: n3
-    ja: ありません。
+    ja: では
   - id: n4
-    ja: イランじんです。
+    ja: ありません
 acceptedChipOrder:
   - n1
   - n2
   - n3
   - n4
-distractorRationaleFa: {}
+distractorRationaleFa: null
+production: null
 feedback:
-  f1Fa: ابتدا بگو ژاپنی نیستی و بعد ملیت درست را بیان کن.
-  f2HintFa: برای نفی مودبانه از شکل منفیِ پایان‌بندی و برای جملهٔ مثبت از شکل مثبتش استفاده کن.
-  f3ExplainFa: «にほんじんでは ありません。イランじんです» یعنی «ژاپنی نیستم؛ ایرانی هستم».
+  f1Fa: موضوع، ملیت، بخش اول منفی، بخش دوم منفی.
+  f2HintFa: ترتیب را از موضوع شروع کن و با بخش دوم منفی تمام کن.
+  f3ExplainFa: ソラさんは ちゅうごくじんでは ありません = سورا چینی نیست.
 assessmentRole: practice
-referenceBlockId: blk-g4-rule
+referenceBlockId: blk-g16-rule
 ```
 - هدف: `gr-dewa-arimasen`
 - صوت: —
-- Hint (F2): برای نفی مودبانه از شکل منفیِ پایان‌بندی و برای جملهٔ مثبت از شکل مثبتش استفاده کن.
+- Hint (F2): ترتیب را از موضوع شروع کن و با بخش دوم منفی تمام کن.
+
+### سؤال `ex-fm01-g16-prod` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
+```yaml ex:ex-fm01-g16-prod
+op: keep
+id: ex-fm01-g16-prod
+type: produce-template
+targetSkill: production
+targetConcept: gr-dewa-arimasen
+assessesConcepts:
+  - gr-dewa-arimasen
+lineRef: s-first-meeting-01-l10
+difficulty: 2
+promptFa: جملهٔ «کیم چینی نیست» را با قطعات بساز.
+promptJa: null
+promptJaReading: null
+audio: null
+audioLineRef: null
+options: null
+correctOptionId: null
+clozeTokens: null
+chunks: null
+correctOrder: null
+chips:
+  - id: n1
+    ja: キムさんは
+  - id: n2
+    ja: ちゅうごくじん
+  - id: n3
+    ja: では
+  - id: n4
+    ja: ありません
+acceptedChipOrder:
+  - n1
+  - n2
+  - n3
+  - n4
+distractorRationaleFa: null
+production: null
+feedback:
+  f1Fa: 'ترتیب: موضوع، ملیت، بخش اول منفی، بخش دوم منفی.'
+  f2HintFa: ترتیب را از موضوع شروع کن و با بخش دوم منفی تمام کن.
+  f3ExplainFa: キムさんは ちゅうごくじんでは ありません = کیم چینی نیست.
+assessmentRole: practice
+referenceBlockId: blk-g16-rule
+```
+- هدف: `gr-dewa-arimasen`
+- صوت: —
+- Hint (F2): ترتیب را از موضوع شروع کن و با بخش دوم منفی تمام کن.
+
+## بلوک 4 · `blk-g16-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-g16-wrap
+kind: wrap-up
+id: blk-g16-wrap
+titleFa: نیست، مؤدبانه
+itemsFa:
+  - A は B です → A は B では ありません.
+  - この فصل فقط では ありません را آموزش می‌دهد؛ じゃありません بعداً.
+```

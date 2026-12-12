@@ -151,7 +151,7 @@ describe('InlineDialoguePlayer — the dialogue section renders INLINE (no page 
       <InlineDialoguePlayer
         chapterSlug="first-meeting-01"
         stationSlug="stn-fm01-01-anchor"
-        scene={{ titleFa: 'کافه، بعدازظهر', bodyFa: 'میکی دوستش سورا را برای اولین بار به کافه می‌آورد.' }}
+        scene={{ titleFa: 'یک آشنایی تازه', bodyFa: 'میکی دوستش سورا را برای اولین بار به کافه می‌آورد.' }}
         block={strippedBlock}
         bundle={{
           dialogueSlug: 'first-meeting-01',
@@ -162,7 +162,7 @@ describe('InlineDialoguePlayer — the dialogue section renders INLINE (no page 
       />,
     );
     // the scene intro + the section identity
-    expect(m).toContain('کافه، بعدازظهر');
+    expect(m).toContain('یک آشنایی تازه');
     expect(m).toContain(fa.curriculum.dialogueSectionTitle);
     expect(m).toContain(fa.curriculum.dialogueInlineNote);
     // the multi-speaker player itself is inline
@@ -188,7 +188,7 @@ describe('InlineDialoguePlayer — the dialogue section renders INLINE (no page 
       <InlineDialoguePlayer
         chapterSlug="first-meeting-01"
         stationSlug="stn-fm01-01-anchor"
-        scene={{ titleFa: 'کافه، بعدازظهر', bodyFa: 'میکی دوستش سورا را برای اولین بار به کافهٔ یامادا می‌آورد.' }}
+        scene={{ titleFa: 'یک آشنایی تازه', bodyFa: 'میکی دوستش سورا را برای اولین بار به کافهٔ یامادا می‌آورد.' }}
         block={strippedBlock}
         bundle={{
           dialogueSlug: 'first-meeting-01',
@@ -207,11 +207,9 @@ describe('InlineDialoguePlayer — the dialogue section renders INLINE (no page 
 
 /* ------------------------------------------- 2 — the walk: the grouped first section */
 
-describe('StationRunner — the anchor station walks the dialogue INLINE', () => {
+describe('StationRunner — the v3 anchor shows the FIRST HALF as focused teaching cards', () => {
   const chapter = getChapter('first-meeting-01') as Chapter;
   const station = chapter.stations.find((s) => s.slug === 'stn-fm01-01-anchor')!;
-  // the comprehension-check block's gist exercises (the simple dialogue-comprehension
-  // questions that follow the dialogue — the subtitle-free check stage)
   const checkBlock = station.blocks.find((b) => b.kind === 'exercise') as { exerciseIds: string[] };
   const clientExercises: Record<string, ReturnType<typeof toClientExercise>> = {};
   for (const id of checkBlock.exerciseIds) {
@@ -236,7 +234,7 @@ describe('StationRunner — the anchor station walks the dialogue INLINE', () =>
         chapterSlug="first-meeting-01"
         station={toClientStation(station)}
         chapter={{ words: chapter.words, expressions: chapter.expressions }}
-        mapHref="/learn/first-meeting-01/journey?s=unit-02-1-saijo-no-aisatsu"
+        mapHref="/learn/first-meeting-01/journey?s=mission-1-first-meeting"
         clientExercises={clientExercises}
         dialogue={{ lines: [], speakers: {} }}
         dialogueScene={{
@@ -247,168 +245,123 @@ describe('StationRunner — the anchor station walks the dialogue INLINE', () =>
         }}
         audioByLine={{}}
         audioAvailable={false}
-        /* B2-REBUILD §E1: the first-listen treatment (subtitle OFF + pinned)
-         * is now a SERVER-COMPUTED prop — true ONLY for the chapter's FIRST
-         * anchor (stn-fm01-01-anchor here); the unit-2 reconnect anchor is a
-         * teaching replay → subtitle ON. The page passes exactly this value
-         * for station 01, so the walk below pins the real wiring. */
         dialogueFirstListen
       />,
     );
   }
 
-  it(
-    'lesson start: the conversation is ON SCREEN as the first real section — no dialogue-opening button',
-    { timeout: 30000 },
-    async () => {
-      renderAnchor();
-      // the player + its transcript render immediately (the grouped [scene → dialogue] step)
-      await waitFor(() => {
-        expect(screen.getByLabelText('خطوط مکالمه')).toBeTruthy();
-      });
-      // the legacy hop block (a link + its copy) is GONE
-      expect(screen.queryByText(fa.curriculum.dialogueGoToListen)).toBeNull();
-      // the character stage is present — the visual anchor of the section
-      expect(document.querySelectorAll('[data-hnsp-scene-order]').length).toBeGreaterThan(0);
-      // JOURNEY-FIX 2026-11-23 §۴: the anchor's FIRST listen starts text-free —
-      // the Persian subtitle is OFF (the toggle remains available mid-playback)
-      expect(screen.getByRole('button', { name: /زیرنویس فارسی: خاموش/ })).toBeTruthy();
-    },
-  );
-
-  it(
-    'after the dialogue section the walk continues in the SAME lesson — the embedded dialogue block is skipped',
-    { timeout: 30000 },
-    async () => {
-      renderAnchor();
-      await waitFor(() => {
-        expect(screen.getByLabelText('خطوط مکالمه')).toBeTruthy();
-      });
-      const forward = screen.queryByRole('button', { name: /^ادامه$/ });
-      expect(forward).toBeTruthy();
-      fireEvent.click(forward!);
-      // lands on the comprehension-check block (the gist exercise session) —
-      // step 2, NOT the now-embedded dialogue block (old step 1)
-      await waitFor(() => {
-        expect(screen.queryByLabelText('خطوط مکالمه')).toBeNull();
-      });
-      // the check stage: the transcript (subtitles) are GONE — the simple
-      // dialogue-comprehension questions ARE the stage (the first gist prompt)
-      expect(screen.queryByText(fa.curriculum.dialogueGoToListen)).toBeNull();
-      await waitFor(() => {
-        expect(screen.getByText('این گفتگو در مجموع دربارهٔ چیست؟')).toBeTruthy();
-      });
-    },
-  );
-
-  it(
-    'LESSON-UX PART1: «مرحلهٔ قبل» from the block AFTER the pair returns to the grouped scene step — the conversation is NOT rendered twice',
-    { timeout: 30000 },
-    async () => {
-      // owner report «اولین درس فصل اول مکالمه را دو بار نشان می‌دهد»: the old
-      // plain step-1 back-navigation parked the walk on the EMBEDDED dialogue
-      // block, re-rendering a second standalone player right under the first
-      // listen. Back-navigation is pair-aware now — from the gist check the
-      // learner returns to the ONE grouped section (scene + player).
-      renderAnchor();
-      await waitFor(() => {
-        expect(screen.getByLabelText('خطوط مکالمه')).toBeTruthy();
-      });
-      fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
-      await waitFor(() => {
-        expect(screen.queryByLabelText('خطوط مکالمه')).toBeNull();
-      });
-      fireEvent.click(screen.getByRole('button', { name: fa.curriculum.prevBlock }));
-      await waitFor(() => {
-        expect(screen.getByLabelText('خطوط مکالمه')).toBeTruthy();
-      });
-      // exactly ONE transcript on the page — never two players stacked
-      expect(screen.queryAllByLabelText('خطوط مکالمه')).toHaveLength(1);
-      // and the scene intro of the grouped pair is back (the pair head, not a
-      // bare duplicated player)
-      await waitFor(() => {
-        expect(screen.getByText('کافه، بعدازظهر')).toBeTruthy();
-      });
-    },
-  );
-
-  it(
-    'LESSON-UX PART1: the progress rail counts the PARKABLE sections — the embedded dialogue half gets no segment of its own',
-    { timeout: 30000 },
-    async () => {
-      // stn-fm01-01-anchor authors [scene, dialogue-player, exercise]: the
-      // learner walks TWO sections, and the counter says ۱ / ۲ → ۲ / ۲ — never
-      // a phantom «۲ / ۳» step for the embedded conversation.
-      renderAnchor();
-      await waitFor(() => {
-        expect(screen.getByLabelText('خطوط مکالمه')).toBeTruthy();
-      });
-      expect(document.body.textContent).toContain('۱ / ۲');
-      fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
-      await waitFor(() => {
-        expect(screen.queryByLabelText('خطوط مکالمه')).toBeNull();
-      });
-      expect(document.body.textContent).toContain('۲ / ۲');
-    },
-  );
-
-  it('LESSON-UX PART1: the in-player finish CTA is GONE from the product walk — «ادامه» is the one forward action', async () => {
-    // owner order 2026-11-26 «دکمه‌ای که زیرش دکمهٔ ادامه هست بی‌فایده است»:
-    // the player itself renders NO «پایان مشاهده» CTA (and no watch-gate
-    // caption) — only the walk’s own «ادامه» below the section.
+  it('lesson start opens on the scene step (the focused dialogue is the next parkable step)', async () => {
     renderAnchor();
     await waitFor(() => {
-      expect(screen.getByLabelText('خطوط مکالمه')).toBeTruthy();
+      expect(screen.getByText('یک آشنایی تازه')).toBeTruthy();
+    });
+    expect(document.querySelector('[data-dialogue-focus-line]')).toBeNull();
+    expect(document.body.textContent).toContain('۱ / ۴');
+  });
+
+  it('the next step shows only the FIRST HALF (L1–L8) as focused teaching cards', async () => {
+    renderAnchor();
+    await waitFor(() => {
+      expect(screen.getByText('یک آشنایی تازه')).toBeTruthy();
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
+    await waitFor(() => {
+      expect(document.querySelectorAll('[data-dialogue-focus-line]').length).toBe(8);
+    });
+    expect(document.querySelector('[aria-label="خطوط مکالمه"]')).toBeNull();
+    expect(document.body.textContent).toContain('۲ / ۴');
+  });
+
+  it('the next step continues to the gist check — the focused lines are gone', async () => {
+    renderAnchor();
+    await waitFor(() => {
+      expect(screen.getByText('یک آشنایی تازه')).toBeTruthy();
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
+    await waitFor(() => {
+      expect(document.querySelectorAll('[data-dialogue-focus-line]').length).toBe(8);
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
+    await waitFor(() => {
+      expect(document.querySelector('[data-dialogue-focus-line]')).toBeNull();
+    });
+    await waitFor(() => {
+      expect(screen.getByText('بعد از دیدن این بخش، هدف اصلی گفت‌وگو چه بود؟')).toBeTruthy();
+    });
+    expect(document.body.textContent).toContain('۳ / ۴');
+  });
+
+  it('«مرحلهٔ قبل» returns to the focused dialogue step without duplicating it', async () => {
+    renderAnchor();
+    await waitFor(() => {
+      expect(screen.getByText('یک آشنایی تازه')).toBeTruthy();
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
+    await waitFor(() => {
+      expect(document.querySelectorAll('[data-dialogue-focus-line]').length).toBe(8);
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
+    await waitFor(() => {
+      expect(document.querySelector('[data-dialogue-focus-line]')).toBeNull();
+    });
+    fireEvent.click(screen.getByRole('button', { name: fa.curriculum.prevBlock }));
+    await waitFor(() => {
+      expect(document.querySelectorAll('[data-dialogue-focus-line]').length).toBe(8);
+    });
+    expect(document.querySelectorAll('[data-dialogue-focus-line]')).toHaveLength(8);
+    fireEvent.click(screen.getByRole('button', { name: fa.curriculum.prevBlock }));
+    await waitFor(() => {
+      expect(document.querySelector('[data-dialogue-focus-line]')).toBeNull();
+    });
+    expect(screen.getByText('یک آشنایی تازه')).toBeTruthy();
+  });
+
+  it('no in-player finish CTA — «ادامه» is the one forward action on the dialogue step', async () => {
+    renderAnchor();
+    await waitFor(() => {
+      expect(screen.getByText('یک آشنایی تازه')).toBeTruthy();
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
+    await waitFor(() => {
+      expect(document.querySelectorAll('[data-dialogue-focus-line]').length).toBe(8);
     });
     expect(screen.queryByRole('button', { name: 'پایان مشاهده' })).toBeNull();
     expect(screen.queryByText('برای فعال‌شدن این دکمه، مکالمه را تا خط آخر ببین.')).toBeNull();
     expect(screen.queryByRole('button', { name: /^ادامه$/ })).toBeTruthy();
   });
 
-  it(
-    'B2 §E1: the unit-2 RECONNECT anchor is a teaching replay — WITHOUT the first-listen prop the subtitle stays ON',
-    { timeout: 30000 },
-    async () => {
-      /* B2-REBUILD §E1 (2026-11-27): the «شکاف دانستن» pinned-off subtitle
-       * belongs to the chapter's FIRST anchor ONLY. The old heuristic
-       * (`station.type === 'anchor'`) wrongly caught stn-fm01-10-reconnect —
-       * the unit-2 teaching replay whose gist checks need the subtitle ON.
-       * The prop is absent here exactly as the page computes it for station
-       * 10 (isChapterFirstAnchor=false): the runner's safe default must be
-       * the REPLAY treatment, never the pinned-off first listen. */
-      const reconnect = chapter.stations.find((s) => s.slug === 'stn-fm01-10-reconnect')!;
-      const reconnectCheck = reconnect.blocks.find((b) => b.kind === 'exercise') as { exerciseIds: string[] };
-      const reconnectExercises: Record<string, ReturnType<typeof toClientExercise>> = {};
-      for (const id of reconnectCheck.exerciseIds) {
-        const ex = chapter.exercises[id];
-        if (ex) reconnectExercises[id] = toClientExercise(ex);
-      }
-      render(
-        <StationRunner
-          chapterSlug="first-meeting-01"
-          station={toClientStation(reconnect)}
-          chapter={{ words: chapter.words, expressions: chapter.expressions }}
-          mapHref="/learn/first-meeting-01/journey"
-          clientExercises={reconnectExercises}
-          dialogue={{ lines: [], speakers: {} }}
-          dialogueScene={{
-            dialogueSlug: 'first-meeting-01',
-            dialogue: fixture.dialogue,
-            characters: fixture.characters,
-            audio: fixture.audio,
-          }}
-          audioByLine={{}}
-          audioAvailable={false}
-        />,
-      );
-      await waitFor(() => {
-        expect(screen.getByLabelText('خطوط مکالمه')).toBeTruthy();
-      });
-      // the teaching-replay contract: the Persian subtitle is ON from the start
-      expect(screen.getByRole('button', { name: /زیرنویس فارسی: روشن/ })).toBeTruthy();
-      expect(screen.queryByRole('button', { name: /زیرنویس فارسی: خاموش/ })).toBeNull();
-    },
-  );
+  it('the reconnect anchor shows the SECOND HALF (L9–L13) as focused teaching cards', async () => {
+    const reconnect = chapter.stations.find((s) => s.slug === 'stn-fm01-10-reconnect')!;
+    const reconnectCheck = reconnect.blocks.find((b) => b.kind === 'exercise') as { exerciseIds: string[] };
+    const reconnectExercises: Record<string, ReturnType<typeof toClientExercise>> = {};
+    for (const id of reconnectCheck.exerciseIds) {
+      const ex = chapter.exercises[id];
+      if (ex) reconnectExercises[id] = toClientExercise(ex);
+    }
+    render(
+      <StationRunner
+        chapterSlug="first-meeting-01"
+        station={toClientStation(reconnect)}
+        chapter={{ words: chapter.words, expressions: chapter.expressions }}
+        mapHref="/learn/first-meeting-01/journey"
+        clientExercises={reconnectExercises}
+        dialogue={{ lines: [], speakers: {} }}
+        dialogueScene={{
+          dialogueSlug: 'first-meeting-01',
+          dialogue: fixture.dialogue,
+          characters: fixture.characters,
+          audio: fixture.audio,
+        }}
+        audioByLine={{}}
+        audioAvailable={false}
+        initialBlockId="blk-a2-dialogue"
+      />,
+    );
+    await waitFor(() => {
+      expect(document.querySelectorAll('[data-dialogue-focus-line]').length).toBe(5);
+    });
+    expect(document.querySelector('[aria-label="خطوط مکالمه"]')).toBeNull();
+  });
 });
 
 /* ---------------------------------------------------------- 1 — the chapter catalog */

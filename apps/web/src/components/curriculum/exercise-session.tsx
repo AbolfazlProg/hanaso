@@ -39,6 +39,7 @@ import { JaBlock } from '@/components/patterns/ja-block';
 import { SmartJaText, SmartMixedFaJaText } from '@/components/patterns/smart-ja-text';
 import { getCachedAudio, preloadAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { LineAudioButton } from './line-audio-button';
+import { OpenProductionExercise } from './open-production-exercise';
 
 export interface ExerciseSessionProps {
   chapterSlug: string;
@@ -89,6 +90,8 @@ interface GradeResponse {
     /** TASK-HANASO-20 (BUG-007): the authored rationale for the learner's own
      *  wrong pick — why *this* choice is wrong (level 1+ of the ladder). */
     distractorRationaleFa?: string;
+    /** HANASO-PEDAGOGICAL-STANDARD §3.7 — the open-production self-check. */
+    selfCheck?: { modelAnswerJa: string; modelAnswerFa: string; checklistFa: string[] };
   };
 }
 
@@ -599,7 +602,9 @@ export function ExerciseSession({
         // On a WRONG answer the sound plays only when the reveal itself appears
         // (F3 — the moment the correct answer is shown), never before, and the
         // question stays put (retry / return-to-teaching are the choices).
-        if (outcome.correct && outcome.correctAudio) {
+        if (outcome.correct && ex!.type === 'open-production') {
+          // The self-check is the point — never auto-advance past it.
+        } else if (outcome.correct && outcome.correctAudio) {
           startOutcomeAudio(outcome.correctAudio, true);
         } else if (outcome.correct) {
           scheduleAutoNext(attemptNo === 1);
@@ -744,6 +749,20 @@ export function ExerciseSession({
   }, [index, listenPrompt?.opus]);
 
   if (!ex) return null;
+
+  if (ex.type === 'open-production') {
+    return (
+      <OpenProductionExercise
+        key={ex.id}
+        ex={ex}
+        feedback={feedback}
+        busy={busy}
+        onAttempt={(text) => void grade({ kind: 'text', text })}
+        onRetry={() => setFeedback(null)}
+        onContinue={() => advance()}
+      />
+    );
+  }
 
   const canCheck =
     ex.options || ex.clozeTokens

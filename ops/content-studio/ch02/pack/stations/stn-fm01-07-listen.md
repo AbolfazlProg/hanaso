@@ -3,114 +3,108 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-1-saijo-no-aisatsu
+unit: mission-1-first-meeting
 station:
   slug: stn-fm01-07-listen
   type: listen
-  order: 7
+  order: 9
   core: true
   prerequisites:
     - stn-fm01-02-vocab
-    - stn-fm01-05-grammar-qa
+    - stn-fm01-nationality
   lineRefs:
-    - s-first-meeting-01-l3
     - s-first-meeting-01-l5
-    - s-first-meeting-01-l6
-    - s-first-meeting-01-l7
     - s-first-meeting-01-l8
-  objectiveCode: listen-vowel-length
+  objectiveCode: listen-mora-rhythm
   teachesConcepts:
-    - listen-final-intonation
+    - listen-mora-rhythm
   estMinutes: 4
-  estLoad: light
+  estLoad: medium
   completion:
     kind: task_completed
   mastery:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems: []
-titleFa: گوش دادن ۱ — صدای کشیده و آهنگ جمله
-objectiveFa: تفاوت صدای کوتاه و کشیده را بشنوی و بفهمی آهنگ آخر جمله چه کمکی به فهم سؤال می‌کند.
+titleFa: شنیدن کشش واکه‌ها و ضرب‌آهنگ
+objectiveFa: موراهای اصلی چند واژهٔ فصل را با دقت بشنو.
 knowledge:
   taughtHere:
-    - listen-vowel-length
-  cumulativeBeforeCount: 309
+    - listen-mora-rhythm
+  cumulativeBeforeCount: 308
   cumulativeCount: 289
 ---
 
-# ایستگاه ۷ — گوش دادن ۱ — صدای کشیده و آهنگ جمله
+# ایستگاه ۹ — شنیدن کشش واکه‌ها و ضرب‌آهنگ
 
 - نوع: `listen` · هسته: بله · زمان: ~۴′
-- هدف: تفاوت صدای کوتاه و کشیده را بشنوی و بفهمی آهنگ آخر جمله چه کمکی به فهم سؤال می‌کند.
-- پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab` · `stn-fm01-05-grammar-qa`
-- خطوط مکالمه: `s-first-meeting-01-l3` · `s-first-meeting-01-l5` · `s-first-meeting-01-l6` · `s-first-meeting-01-l7` · `s-first-meeting-01-l8`
-- در این ایستگاه تدریس می‌شود: `listen-vowel-length`
+- هدف: موراهای اصلی چند واژهٔ فصل را با دقت بشنو.
+- پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab` · `stn-fm01-nationality`
+- خطوط مکالمه: `s-first-meeting-01-l5` · `s-first-meeting-01-l8`
+- در این ایستگاه تدریس می‌شود: `listen-mora-rhythm`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `blk-l1-task` — listening-task (تکلیف شنیداری)
-```yaml blk:blk-l1-task
-kind: listening-task
-id: blk-l1-task
-taskId: listen-1
-titleFa: تمرین شنیداری — صداهای کشیده
-bodyFa: در این ایستگاه بیشتر با گوش تمرین می‌کنی. اول یاد می‌گیری کشیده‌بودن یک صدا چقدر مهم است، بعد با چند سؤال کوتاه، شنیدنت را محک می‌زنی. هر جا صدا هست، قبل از دیدن جواب گوش بده.
+## بلوک 1 · `blk-l9-dialogue` — dialogue-player (پخش مکالمه)
+```yaml blk:blk-l9-dialogue
+kind: dialogue-player
+id: blk-l9-dialogue
+focusLineRefs:
+  - s-first-meeting-01-l5
+  - s-first-meeting-01-l8
+lineTeaching: true
+```
+→ خطوط مکالمه در `reference/dialogue.md` — مواجهه، نه سؤال.
+
+## بلوک 2 · `blk-l9-rule` — rule-step (اسلاید تک‌مفهوم)
+```yaml blk:blk-l9-rule
+kind: rule-step
+id: blk-l9-rule
+role: explain
+titleFa: واحد ریتم
+bodyFa: در ژاپنی فقط تعداد حروف را نمی‌شماریم؛ ضرب‌آهنگ واژه هم مهم است. یک مورا تقریباً یک واحد ریتمی در گفتار است.
 ```
 
-## بلوک 2 · `blk-l1-vl-rule` — rule-card (کارت قاعده)
-```yaml blk:blk-l1-vl-rule
-kind: rule-card
-id: blk-l1-vl-rule
-patternJa: せんせい ↔ せんせ
-titleFa: کشیده بگویم یا کوتاه؟ فرق دارد
-bodyFa: 'در ژاپنی، کوتاه یا کشیده بودن واکه بخشی از تلفظ واژه است؛ اگر درست ادا نشود، شکل واژه از حالت درستش خارج می‌شود یا با واژهٔ دیگری اشتباه گرفته می‌شود. «せんせい» (استاد) چهار مورا دارد: せ・ん・せ・い و واکهٔ پایانی‌اش کشیده است؛ کوتاهش کنی («せんせ») واژه ناقص می‌شود. همین‌طور «ちゅうごく» (چین): بخش «ちゅう» کشیده است — «ちゅごく» نادرست است.'
-structureTable:
-  headers:
-    - صورت معیار
-    - صورت ناقص برای مقایسه
-    - نکتهٔ شنیداری
-  rows:
-    - - せんせい — استاد (۴ مورا)
-      - せんせ — واکهٔ پایانی حذف شده
-      - پایان واژه کشیده ادا می‌شود.
-    - - ちゅうごく — چین (۴ مورا)
-      - ちゅごく — واکهٔ う حذف شده
-      - 'بخش ちゅう دو مورا دارد: ちゅ + う.'
-listenWords:
-  - せんせい
-  - ちゅうごく
-listenNoteFa: صورت‌های معیار را می‌توانی گوش بدهی. شکل‌های ناقص فقط برای مقایسه‌اند و در این تمرین به‌عنوان واژهٔ درست به کار نمی‌روند.
-persianBridgeFa: 'مثل فارسی: «آب» و «اب» فرق دارند — کوتاه یا کشیده بودن صدا در ژاپنی هم معنای واژه را عوض می‌کند. اما کشیدگی ژاپنی را با کشیدن دلخواهِ یک صدای فارسی جایگزین نکن؛ به تعداد موراها و مدت واقعی هر بخش گوش بده.'
+## بلوک 3 · `blk-l9-examples` — example-set (مجموعهٔ مثال (پلکان fading))
+```yaml blk:blk-l9-examples
+kind: example-set
+id: blk-l9-examples
+examples:
+  - id: l9-ex1
+    role: anchor
+    ja: ちゅうごく
+    reading: ちゅ・う・ご・く
+    fa: چین — چهار مورا
+  - id: l9-ex2
+    role: varied
+    ja: せんせい
+    reading: せ・ん・せ・い
+    fa: استاد — چهار مورا
 ```
 
-جدول ساختار (dir=rtl):
-
-| صورت معیار | صورت ناقص برای مقایسه | نکتهٔ شنیداری |
-| --- | --- | --- |
-| せんせい — استاد (۴ مورا) | せんせ — واکهٔ پایانی حذف شده | پایان واژه کشیده ادا می‌شود. |
-| ちゅうごく — چین (۴ مورا) | ちゅごく — واکهٔ う حذف شده | بخش ちゅう دو مورا دارد: ちゅ + う. |
-
-
-## بلوک 3 · `blk-l1-engage-1` — exercise (تمرین)
-```yaml blk:blk-l1-engage-1
+## بلوک 4 · `blk-l9-drill` — exercise (تمرین)
+```yaml blk:blk-l9-drill
 kind: exercise
-id: blk-l1-engage-1
+id: blk-l9-drill
 exerciseIds:
-  - ex-fm01-l1-engage-1
+  - ex-fm01-l9-sensee
+  - ex-fm01-l9-meaning
+  - ex-fm01-l9-mora
+  - ex-fm01-l9-chuugoku
 ```
 
-### سؤال `ex-fm01-l1-engage-1` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۱ · practice
-```yaml ex:ex-fm01-l1-engage-1
+### سؤال `ex-fm01-l9-sensee` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۱ · practice
+```yaml ex:ex-fm01-l9-sensee
 op: keep
-id: ex-fm01-l1-engage-1
+id: ex-fm01-l9-sensee
 type: listen-minimal-pair
 targetSkill: listening
 targetConcept: voc-sensee
 assessesConcepts:
-  - listen-vowel-length
+  - listen-mora-rhythm
 lineRef: s-first-meeting-01-l8
 difficulty: 1
-promptFa: به واژه گوش بده و شکل درستِ آن را انتخاب کن.
+promptFa: 'گوش بده: واژهٔ «استاد» را با کدام شکل شنیدی؟'
 promptJa: null
 promptJaReading: null
 audio:
@@ -131,150 +125,89 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: صدای آخر کوتاه شده — «せんせ» ناقص است؛ آخرین واکه جا افتاده.
-  c: '«せんせえ» کشش پایانی را با «え+え» نوشته — در این واژه کشش با «え+い» نوشته می‌شود: せんせい.'
+  b: せんせ دو موراست؛ آخرین واکه جا افتاده.
+  c: せんせえ کشش را با «اِ» می‌نویسد؛ در این واژه با «ای» نوشته می‌شود.
+production: null
 feedback:
-  f1Fa: به آخر واژه دقت کن؛ یک صدای کشیده می‌شنوی.
-  f2HintFa: 'این واژه ۴ مورا دارد: せ・ん・せ・い.'
-  f3ExplainFa: شکل درست «せんせい» است.
+  f1Fa: آخرین واکه کشیده بود — شنیده‌شده چهار مورا داشت.
+  f2HintFa: واکهٔ پایانی این واژه بلند است و با «ای» نوشته می‌شود.
+  f3ExplainFa: せんせい = استاد — با واکهٔ پایانی کشیده.
 assessmentRole: practice
-referenceBlockId: blk-l1-vl-rule
+referenceBlockId: blk-l9-rule
 ```
-- هدف: `voc-sensee` + `listen-vowel-length`
+- هدف: `voc-sensee` + `listen-mora-rhythm`
 - صوت: صوت مستقل واژه (voc-sensee)
-- Hint (F2): این واژه ۴ مورا دارد: せ・ん・せ・い.
+- Hint (F2): واکهٔ پایانی این واژه بلند است و با «ای» نوشته می‌شود.
 
-## بلوک 4 · `blk-l1-drill-1` — exercise (تمرین)
-```yaml blk:blk-l1-drill-1
-kind: exercise
-id: blk-l1-drill-1
-exerciseIds:
-  - ex-fm01-l1-who-1
-  - ex-fm01-l1-gist-1
-```
-
-### سؤال `ex-fm01-l1-who-1` — speaker-identify (چه کسی گفت (صوت)) · d۱ · practice
-```yaml ex:ex-fm01-l1-who-1
+### سؤال `ex-fm01-l9-meaning` — audio-meaning (شنیدن → معنی) · d۱ · practice
+```yaml ex:ex-fm01-l9-meaning
 op: keep
-id: ex-fm01-l1-who-1
-type: speaker-identify
-targetSkill: listening
-targetConcept: identity-vocab-core
+id: ex-fm01-l9-meaning
+type: audio-meaning
+targetSkill: vocab
+targetConcept: voc-sensee
 assessesConcepts:
-  - voc-chuugokujin
-lineRef: s-first-meeting-01-l6
+  - listen-mora-rhythm
+lineRef: null
 difficulty: 1
-promptFa: خط ۶ را گوش بده (یا در مکالمه ببین). این جمله را چه کسی می‌گوید؟
-promptJa: null
-promptJaReading: null
-audio: null
-audioLineRef: s-first-meeting-01-l6
-options:
-  - id: a
-    label: یامادا
-  - id: b
-    label: میکی
-  - id: c
-    label: سورا
-correctOptionId: c
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  a: یامادا در مکالمه خودش را ژاپنی معرفی کرده است.
-  b: میکی سؤال می‌پرسد، اما این جمله یک جواب دربارهٔ خودِ گوینده است.
-feedback:
-  f1Fa: این جمله یک جواب «بله» است و گوینده دربارهٔ ملیت خودش حرف می‌زند.
-  f2HintFa: جویندهٔ این رد دربارهٔ ملیت خودش حرف می‌زند و چینی بودنش را تأیید می‌کند.
-  f3ExplainFa: 'گویندهٔ این رد سوراست: «はい、わたしは ちゅうごくじんです».'
-assessmentRole: practice
-referenceBlockId: null
-```
-- هدف: `identity-vocab-core` + `voc-chuugokujin`
-- صوت: —
-- Hint (F2): جویندهٔ این رد دربارهٔ ملیت خودش حرف می‌زند و چینی بودنش را تأیید می‌کند.
-
-### سؤال `ex-fm01-l1-gist-1` — gist-select (جست مکالمه) · d۲ · practice
-```yaml ex:ex-fm01-l1-gist-1
-op: keep
-id: ex-fm01-l1-gist-1
-type: gist-select
-targetSkill: listening
-targetConcept: identity-vocab-core
-assessesConcepts:
-  - gr-desu-identity
-  - voc-nihonjin
-  - voc-chuugokujin
-lineRef: s-first-meeting-01-l3
-difficulty: 2
-promptFa: خط ۳ را گوش بده (یا در مکالمه مرور کن). یامادا در این بخش چه کار می‌کند؟
-promptJa: null
-promptJaReading: null
-audio: null
-audioLineRef: s-first-meeting-01-l3
-options:
-  - id: a
-    label: خودش را معرفی می‌کند
-  - id: b
-    label: سفارش غذا می‌دهد
-  - id: c
-    label: دربارهٔ علی سؤال می‌پرسد
-correctOptionId: a
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  b: در این بخش خبری از سفارش دادن نیست.
-  c: پرسش دربارهٔ علی بعداً در مکالمه می‌آید.
-feedback:
-  f1Fa: در این خط، یامادا نام و ملیتش را می‌گوید.
-  f2HintFa: عبارت «はじめまして» نشانهٔ شروع معرفی است.
-  f3ExplainFa: یامادا خودش را معرفی می‌کند.
-assessmentRole: practice
-referenceBlockId: null
-```
-- هدف: `identity-vocab-core` + `gr-desu-identity` · `voc-nihonjin` · `voc-chuugokujin`
-- صوت: —
-- Hint (F2): عبارت «はじめまして» نشانهٔ شروع معرفی است.
-
-## بلوک 5 · `blk-l1-drill-2` — exercise (تمرین)
-```yaml blk:blk-l1-drill-2
-kind: exercise
-id: blk-l1-drill-2
-exerciseIds:
-  - ex-fm01-l1-mp-1
-  - ex-fm01-l1-mp-2
-```
-
-### سؤال `ex-fm01-l1-mp-1` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
-```yaml ex:ex-fm01-l1-mp-1
-op: keep
-id: ex-fm01-l1-mp-1
-type: listen-minimal-pair
-targetSkill: listening
-targetConcept: voc-daigaku
-assessesConcepts:
-  - listen-vowel-length
-lineRef: s-first-meeting-01-l8
-difficulty: 3
-promptFa: به واژه گوش بده و شکل درستِ آن را انتخاب کن.
+promptFa: به صدا گوش بده — این واژه چه معنایی دارد؟
 promptJa: null
 promptJaReading: null
 audio:
   unit: word
-  wordId: voc-daigaku
+  wordId: voc-sensee
 audioLineRef: null
 options:
   - id: a
-    label: だいがく (دانشگاه)
+    label: دانشگاه
   - id: b
-    label: だがく
+    label: استاد / معلم
   - id: c
-    label: だいが
+    label: پسوند احترام
+correctOptionId: b
+clozeTokens: null
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  a: دانشگاه = だいがく؛ این واژه شغل است.
+  c: さん پسوند خطاب است.
+production: null
+feedback:
+  f1Fa: واژهٔ شنیده‌شده شغل علی است.
+  f2HintFa: 'واکهٔ پایانی کشیده است: sensee.'
+  f3ExplainFa: せんせい = استاد / معلم.
+assessmentRole: practice
+referenceBlockId: blk-l9-rule
+```
+- هدف: `voc-sensee` + `listen-mora-rhythm`
+- صوت: صوت مستقل واژه (voc-sensee)
+- Hint (F2): واکهٔ پایانی کشیده است: sensee.
+
+### سؤال `ex-fm01-l9-mora` — cloze (جای‌خالی الگو) · d۲ · practice
+```yaml ex:ex-fm01-l9-mora
+op: keep
+id: ex-fm01-l9-mora
+type: cloze
+targetSkill: listening
+targetConcept: listen-mora-rhythm
+assessesConcepts:
+  - listen-mora-rhythm
+lineRef: null
+difficulty: 2
+promptFa: ちゅうごく چند مورا دارد؟
+promptJa: null
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: چهار مورا
+  - id: b
+    label: سه مورا
+  - id: c
+    label: پنج مورا
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -282,31 +215,32 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: در این گزینه کشیدگی اول واژه حذف شده است.
-  c: در این گزینه بخش پایانی واژه جا افتاده است.
+  b: سه مورا یعنی یکی از اجزا جا افتاده؛ «اوی» دو موراست.
+  c: پنج مورا یکی بیشتر از واقعیت است.
+production: null
 feedback:
-  f1Fa: 'به بخش اول واژه گوش کن: «دا-ای...» را می‌شنوی.'
-  f2HintFa: 'این واژه ۴ مورا دارد: だ・い・が・く.'
-  f3ExplainFa: شکل درست «だいがく» است.
+  f1Fa: واکهٔ «اوی» دو مورا می‌شمارد.
+  f2HintFa: چیو + او + گو + کو.
+  f3ExplainFa: ちゅうごく = ちゅ・う・ご・く — چهار مورا.
 assessmentRole: practice
-referenceBlockId: blk-l1-vl-rule
+referenceBlockId: blk-l9-rule
 ```
-- هدف: `voc-daigaku` + `listen-vowel-length`
-- صوت: صوت مستقل واژه (voc-daigaku)
-- Hint (F2): این واژه ۴ مورا دارد: だ・い・が・く.
+- هدف: `listen-mora-rhythm`
+- صوت: —
+- Hint (F2): چیو + او + گو + کو.
 
-### سؤال `ex-fm01-l1-mp-2` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
-```yaml ex:ex-fm01-l1-mp-2
+### سؤال `ex-fm01-l9-chuugoku` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
+```yaml ex:ex-fm01-l9-chuugoku
 op: keep
-id: ex-fm01-l1-mp-2
+id: ex-fm01-l9-chuugoku
 type: listen-minimal-pair
 targetSkill: listening
 targetConcept: voc-chuugokujin
 assessesConcepts:
-  - listen-vowel-length
+  - listen-mora-rhythm
 lineRef: s-first-meeting-01-l5
 difficulty: 3
-promptFa: به این بخش از واژه گوش بده. کدام شکل درست را می‌شنوی؟
+promptFa: 'گوش بده: کدام شکل را شنیدی؟'
 promptJa: null
 promptJaReading: null
 audio:
@@ -316,7 +250,7 @@ audio:
 audioLineRef: null
 options:
   - id: a
-    label: ちゅうごく (چین)
+    label: ちゅうごく
   - id: b
     label: ちゅごく
   - id: c
@@ -328,15 +262,26 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: در این گزینه، واکهٔ کشیدهٔ «う» پس از ちゅ حذف شده است.
-  c: در این گزینه، بخش «く» حذف شده است.
+  b: ちゅごく واکهٔ کشیدهٔ «او» را جا انداخته — «چیوو» شنیدی.
+  c: ちゅうご مورای پایانی «کو» را جا انداخته — شنیده‌شده کامل بود.
+production: null
 feedback:
-  f1Fa: 'به بخش آغازین واژه گوش کن: ちゅう از ちゅ و یک う کشیده ساخته می‌شود.'
-  f2HintFa: 'این بخش ۴ مورا دارد: ちゅ・う・ご・く.'
-  f3ExplainFa: شکل درست «ちゅうごく» است؛ بخش «う» پس از ちゅ باعث کشیده‌شدن واکه می‌شود.
+  f1Fa: واکهٔ «او» در میانه کشیده بود — «اوی» بلند شنیدی.
+  f2HintFa: 'دو مورا در میانه: ちゅ+う — «اوی» بلند.'
+  f3ExplainFa: ちゅうごく = chuugoku — طول واکه معنا را عوض می‌کند.
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-l9-rule
 ```
-- هدف: `voc-chuugokujin` + `listen-vowel-length`
+- هدف: `voc-chuugokujin` + `listen-mora-rhythm`
 - صوت: صوت مستقل فرمِ ちゅうごく (خانوادهٔ voc-chuugokujin)
-- Hint (F2): این بخش ۴ مورا دارد: ちゅ・う・ご・く.
+- Hint (F2): دو مورا در میانه: ちゅ+う — «اوی» بلند.
+
+## بلوک 5 · `blk-l9-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-l9-wrap
+kind: wrap-up
+id: blk-l9-wrap
+titleFa: مورا، نه تعداد حروف
+itemsFa:
+  - ちゅうごく = ちゅ・う・ご・く — چهار مورا.
+  - せんせい = せ・ん・せ・い — چهار مورا؛ واکهٔ پایانی کشیده است.
+```

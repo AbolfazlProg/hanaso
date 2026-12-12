@@ -41,7 +41,7 @@ describe('example-word audio — Addendum-4 §7 (content validator)', () => {
     const words = [
       ...new Set([
         ...uniqueExampleWords('chapter-kana01.stations.ts'),
-        ...uniqueExampleWords('chapter-fm01.stations.ts'),
+        ...uniqueExampleWords('chapter-fm01.v3.stations.ts'),
       ]),
     ];
     expect(words.length, 'the example corpus shrank — the extractor broke').toBeGreaterThan(90);

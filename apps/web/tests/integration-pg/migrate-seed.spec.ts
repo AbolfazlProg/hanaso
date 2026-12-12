@@ -66,7 +66,7 @@ describe('seed (idempotent, deterministic ids)', () => {
     expect(await counts('content.characters')).toBe(4);
     expect(await counts('content.dialogues')).toBe(4); // + kana-expansion-01 (Issue #146)
     expect(await counts('content.dialogue_lines')).toBe(29); // + the expansion anchor's 3 lines
-    expect(await counts('content.lessons')).toBe(82); // 1 anchor B_lesson + 81 stations (38+20+23)
+    expect(await counts('content.lessons')).toBe(89); // 1 anchor B_lesson + 88 stations (38+20+30)
   });
 
   it('uses deterministic uuidv5 ids — re-seeding updates the same rows', async () => {

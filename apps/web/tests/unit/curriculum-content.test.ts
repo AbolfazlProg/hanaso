@@ -192,55 +192,61 @@ describe('chapter first-meeting-01 vs L2 policy', () => {
     expect(violations).toEqual([]);
   });
 
-  it('carries the 05B blueprint numbers: 19 core stations (18 + the dedicated kanji station) + 4 optional, 11 words, 5 clusters, 13 lines, 8 expressions', () => {
+  it('carries the v3 blueprint numbers: 26 core stations + 4 optional, 11 words, 5 clusters, 13 lines, 8 expressions', () => {
     // TASK-LEARNING-06 (05B — KB section 19): two story units · the 13-turn
     // source-faithful anchor (TASK-LEARNING-07 audit fix: 12 single-speaker turns +
     // 1 JOINT final turn) · gate = the assessment page (never a walk station).
     // AUDIO-UNIT/KANJI 2026-11-23 §۲: +1 core = the dedicated kanji station
     // (stn-fm01-23-kanji, 人/国) — the kanji-pilot plan's P1-green position.
-    expect(chapter.stations.filter((s) => s.core)).toHaveLength(19);
+    expect(chapter.stations.filter((s) => s.core)).toHaveLength(26);
     expect(chapter.stations.filter((s) => !s.core)).toHaveLength(4);
     expect(chapter.words).toHaveLength(11);
     expect(chapter.grammar).toHaveLength(5);
     expect(dialogue.lines).toHaveLength(13);
     expect(chapter.expressions).toHaveLength(8);
     expect(chapter.kanji).toHaveLength(2);
-    expect(chapter.units?.length).toBe(2);
+    expect(chapter.units?.length).toBe(5);
     expect(chapter.prerequisiteChapterSlug).toBe('kana-foundation-01');
   });
 
   it('walks stations in the authored topological order (never hardcoded in UI)', () => {
     const ordered = orderedStations(chapter).map((s) => s.slug);
     expect(ordered).toEqual([
-      // unit 02-1 «最初のあいさつ»
+      // mission 1 — اولین آشنایی
       'stn-fm01-01-anchor',
       'stn-fm01-02-vocab',
+      'stn-fm01-nationality',
       'stn-fm01-03-grammar-desu',
       'stn-fm01-04-structure',
-      'stn-fm01-05-grammar-qa',
       'stn-fm01-06-expression',
+      'stn-fm01-05-grammar-qa',
+      'stn-fm01-desune',
       'stn-fm01-07-listen',
       'stn-fm01-08-practice',
       'stn-fm01-09-integrate',
-      // unit 02-2 «キムさんの紹介»
+      // mission 2 — شناخت و اصلاح
       'stn-fm01-10-reconnect',
-      'stn-fm01-11-vocab2',
+      'stn-fm01-asking-person',
       'stn-fm01-12-grammar-mo',
+      'stn-fm01-11-vocab2',
       'stn-fm01-13-grammar-dewa',
       'stn-fm01-14-expression',
+      'stn-fm01-reactions',
+      // mission 3 — ملیت و خاستگاه
       'stn-fm01-15-listen',
+      'stn-fm01-origin-words',
       'stn-fm01-16-grammar-kara',
+      'stn-fm01-nationality-vs-origin',
       'stn-fm01-17-practice',
       'stn-fm01-18-integrate',
+      // mission 4 — خواندن کانجی
+      'stn-fm01-23-kanji',
+      'stn-fm01-kanji-kuni',
       // optional branches (never prerequisites)
       'stn-fm01-opt-countries',
-      'stn-fm01-opt-review-desu',
       'stn-fm01-opt-jobs',
+      'stn-fm01-opt-review-desu',
       'stn-fm01-opt-drill',
-      // AUDIO-UNIT/KANJI 2026-11-23 §۲ — the dedicated kanji station closes the
-      // core path (after the optionals in order 23; prereqs = the two vocab
-      // stations whose words carry 人/国).
-      'stn-fm01-23-kanji',
     ]);
     // prerequisites always precede
     const byslug = new Map(chapter.stations.map((s) => [s.slug, s]));
@@ -289,7 +295,7 @@ describe('journey resolution', () => {
   it('starts with only the anchor available (everything else locked)', () => {
     const journey = resolveJourney(chapter, level, [], null);
     expect(journey.coreCompleted).toBe(0);
-    expect(journey.coreTotal).toBe(19); // 18 core + the dedicated kanji station (AUDIO-UNIT/KANJI)
+    expect(journey.coreTotal).toBe(26); // redesign v3: 26 core stations
     const availabilities = journey.nodes.map((n) => `${n.station.slug}:${n.availability}`);
     expect(availabilities[0]).toBe('stn-fm01-01-anchor:available');
     expect(availabilities.filter((a) => a.endsWith(':available'))).toHaveLength(1);
@@ -297,7 +303,7 @@ describe('journey resolution', () => {
   });
 
   it('unlocks the next core station as each one completes (data-driven order)', () => {
-    const done = ['stn-fm01-01-anchor', 'stn-fm01-02-vocab', 'stn-fm01-03-grammar-desu'].map((slug) => ({
+    const done = ['stn-fm01-01-anchor', 'stn-fm01-02-vocab', 'stn-fm01-nationality'].map((slug) => ({
       stationSlug: slug,
       status: 'completed' as const,
       bestScore: 1,
@@ -310,7 +316,7 @@ describe('journey resolution', () => {
       remediationCount: 0,
     });
     expect(journey.coreCompleted).toBe(3);
-    expect(nextStation(journey)?.slug).toBe('stn-fm01-04-structure');
+    expect(nextStation(journey)?.slug).toBe('stn-fm01-03-grammar-desu');
     // optional countries branch (off vocab-1) is available too but never blocks
     const review = journey.nodes.find((n) => n.station.slug === 'stn-fm01-opt-countries')!;
     expect(review.availability).toBe('available');
@@ -327,7 +333,7 @@ describe('journey resolution', () => {
       attemptCount: 3,
     }));
     const journey = resolveJourney(chapter, level, done, null);
-    expect(journey.coreCompleted).toBe(19); // 18 + the dedicated kanji station (AUDIO-UNIT/KANJI)
+    expect(journey.coreCompleted).toBe(26); // redesign v3
     // TASK-LEARNING-06 (05B): the gate is the ASSESSMENT PAGE — no mastery walk station.
     expect(masteryStation(chapter)).toBeNull();
   });
@@ -343,7 +349,7 @@ describe('journey resolution', () => {
         attemptCount: 6,
       }));
     const journey = resolveJourney(chapter, level, done, null);
-    expect(journey.coreCompleted).toBe(19); // 18 + the dedicated kanji station (AUDIO-UNIT/KANJI)
+    expect(journey.coreCompleted).toBe(26); // redesign v3
   });
 });
 
@@ -363,7 +369,7 @@ describe('grading (server-side answer key)', () => {
   });
 
   it('grades all three interaction shapes + ladder levels', () => {
-    const select = chapter.exercises['ex-fm01-v1-p2-txt-1']!;
+    const select = chapter.exercises['ex-fm01-v2-daigaku-meaning']!;
     expect(gradeExerciseAnswer(select, { kind: 'option', optionId: select.correctOptionId! }).correct).toBe(true);
     const wrongId = select.options!.find((o) => o.id !== select.correctOptionId)!.id;
     const wrong1 = gradeExerciseAnswer(select, { kind: 'option', optionId: wrongId }, 1);
@@ -373,12 +379,12 @@ describe('grading (server-side answer key)', () => {
     expect(wrong3.level).toBe(3);
     expect(wrong3.reveal).toBeTruthy();
 
-    const order = chapter.exercises['ex-fm01-g1-order-1']!;
-    expect(gradeExerciseAnswer(order, { kind: 'order', orderedIds: ['c1', 'c2', 'c3'] }).correct).toBe(true);
-    expect(gradeExerciseAnswer(order, { kind: 'order', orderedIds: ['c2', 'c1', 'c3'] }).correct).toBe(false);
+    const order = chapter.exercises['ex-fm01-g4-order']!;
+    expect(gradeExerciseAnswer(order, { kind: 'order', orderedIds: ['g1', 'g2', 'g3'] }).correct).toBe(true);
+    expect(gradeExerciseAnswer(order, { kind: 'order', orderedIds: ['g2', 'g1', 'g3'] }).correct).toBe(false);
 
-    const build = chapter.exercises['ex-fm01-g1-prod-1']!;
-    expect(gradeExerciseAnswer(build, { kind: 'build', chipOrder: ['p1', 'p2', 'p3'] }).correct).toBe(true);
+    const build = chapter.exercises['ex-fm01-g4-prod']!;
+    expect(gradeExerciseAnswer(build, { kind: 'build', chipOrder: ['s1', 's2', 's3'] }).correct).toBe(true);
 
     // TASK-LEARNING-06 (#106): the F2 ladder eliminates one wrong option (never the key)
     const wrong2 = gradeExerciseAnswer(select, { kind: 'option', optionId: wrongId }, 2);
@@ -623,13 +629,25 @@ describe('LESSON-UX PART1 — the chapter-opening intro law (every anchor reassu
         anchorIntroLawSatisfied(first.bodyFa),
         `${chapter.slug}/${first.id}: the opening scene must embed BOTH law markers (reassurance + chapter-end promise)`,
       ).toBe(true);
-      // slide 2 = the conversation itself (the full dialogue-player, no teaching subset)
-      const second = blocks[1] as { kind: string; lineTeaching?: boolean; id: string };
+      // slide 2 = the conversation itself. The v3 chapter-02 anchor is the
+      // FIRST HALF (L1–L8) by design — the second half is taught at
+      // stn-fm01-10-reconnect. Every other chapter's anchor is the full dialogue.
+      const second = blocks[1] as {
+        kind: string;
+        lineTeaching?: boolean;
+        id: string;
+        focusLineRefs?: string[];
+      };
       expect(second.kind, `${chapter.slug}: the second block must be the conversation`).toBe('dialogue-player');
-      expect(
-        second.lineTeaching,
-        `${chapter.slug}/${second.id}: the opening dialogue is the FULL conversation`,
-      ).not.toBe(true);
+      if (chapter.slug === 'first-meeting-01') {
+        expect(second.lineTeaching, `${chapter.slug}/${second.id}: v3 anchor is the first half`).toBe(true);
+        expect(new Set(second.focusLineRefs ?? []).size).toBe(8);
+      } else {
+        expect(
+          second.lineTeaching,
+          `${chapter.slug}/${second.id}: the opening dialogue is the FULL conversation`,
+        ).not.toBe(true);
+      }
     }
   });
 

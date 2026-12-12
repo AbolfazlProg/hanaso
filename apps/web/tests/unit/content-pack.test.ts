@@ -81,7 +81,7 @@ describe('CONTENT-PACK coverage vs the real chapter (mission §۸)', () => {
     }
   });
 
-  it('every bundled exercise (97 = 85 practice + 12 mastery) exists in the pack with a full payload', () => {
+  it('every bundled exercise exists in the pack with a full payload', () => {
     const pack = loadPack(PACK_DIR);
     const all = new Map<string, Record<string, unknown>>();
     for (const [, s] of pack.stations) for (const e of s.exercises) all.set(e.id, e.payload);
@@ -127,7 +127,7 @@ describe('round-trip: the keep-only pack imports as a NO-OP (mission §۷/§۸)'
     expect(report.errors).toEqual([]);
     expect(report.diffs).toEqual([]);
     expect(report.structureChanged).toEqual([]);
-    expect(report.counts.exercises).toBe(97);
+    expect(report.counts.exercises).toBe(Object.keys(getChapter('first-meeting-01')!.exercises).length);
   });
 
   it('the keep-only pack payload is BYTE-IDENTICAL to the live chapter payload (apply = zero change)', async () => {
@@ -155,7 +155,7 @@ describe('round-trip: the keep-only pack imports as a NO-OP (mission §۷/§۸)'
 describe('tamper detection (mission §۸ — «تشخیص محتوای دست‌کاری‌شده»)', () => {
   it('an UNDECLARED content edit under op:keep is blocked', async () => {
     const dir = copyPack('tamper-content');
-    mutateExerciseBlock(dir, 'stn-fm01-02-vocab', 'ex-fm01-v1-p2-txt-1', (d) => {
+    mutateExerciseBlock(dir, 'stn-fm01-02-vocab', 'ex-fm01-v2-daigaku-meaning', (d) => {
       d.promptFa = 'متن سؤال دست‌کاری‌شده';
     });
     const report = await validatePack(dir);
@@ -191,8 +191,8 @@ describe('tamper detection (mission §۸ — «تشخیص محتوای دست‌
     const text = readStationFile(dir, 'stn-fm01-01-anchor');
     // drop one exercise yaml block from the file
     const dropped = text.replace(
-      /```yaml ex:ex-fm01-a1-gist-3[\s\S]*?```/,
-      '```yaml ex:ex-fm01-a1-gist-3 REMOVED\n{}\n```',
+      /```yaml ex:ex-fm01-a1-place[\s\S]*?```/,
+      '```yaml ex:ex-fm01-a1-place REMOVED\n{}\n```',
     );
     writeStationFile(dir, 'stn-fm01-01-anchor', dropped);
     const report = await validatePack(dir);
@@ -214,7 +214,7 @@ describe('Renderer compatibility gates (mission §۸)', () => {
   it('an MCQ with fewer than 3 options is rejected (QUESTION §۲-۳)', async () => {
     const dir = copyPack('bad-mcq');
     const text = readStationFile(dir, 'stn-fm01-01-anchor');
-    const tampered = text.replace(/  - id: c\n    label: پرسیدن مسیر رفت‌وآمد\n/, '');
+    const tampered = text.replace(/  - id: c\n    label: [^\n]+\n/, '');
     writeStationFile(dir, 'stn-fm01-01-anchor', tampered);
     const report = await validatePack(dir);
     expect(report.errors.some((e) => e.code === 'mcq-options' || e.code === 'renderer-field-missing')).toBe(true);
@@ -236,7 +236,7 @@ describe('prereq-violation detection through the REAL EQA runner (mission §۶/�
     // stn-fm01-03-grammar-desu (order 3) comes BEFORE stn-fm01-11-vocab2 (teaches かんこくじん).
     // EQA-8 R3 deliberately EXEMPTS promptJa (the vessel) — the comprehension-bearing
     // answer material (chunks/clozeTokens) is exactly where an untaught word is a violation.
-    mutateExerciseBlock(dir, 'stn-fm01-03-grammar-desu', 'ex-fm01-g1-order-1', (d) => {
+    mutateExerciseBlock(dir, 'stn-fm01-03-grammar-desu', 'ex-fm01-g4-order', (d) => {
       d.op = 'revise';
       const chunks = d.chunks as { id: string; ja: string }[];
       chunks[1]!.ja = 'かんこくじん';
@@ -267,6 +267,6 @@ describe('pack hygiene', () => {
     expect(m.payloadDigest).toMatch(/^[0-9a-f]{64}$/);
     expect(m.sourceDigest).toMatch(/^[0-9a-f]{64}$/);
     expect(m.gitCommit).toMatch(/^[0-9a-f]{40}$/);
-    expect(counts.stations).toBe(23);
+    expect(counts.stations).toBe(30);
   });
 });

@@ -3,7 +3,7 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-1-saijo-no-aisatsu
+unit: mission-1-first-meeting
 station:
   slug: stn-fm01-02-vocab
   type: vocab
@@ -14,13 +14,10 @@ station:
   lineRefs:
     - s-first-meeting-01-l1
     - s-first-meeting-01-l3
-    - s-first-meeting-01-l5
-    - s-first-meeting-01-l6
-    - s-first-meeting-01-l7
     - s-first-meeting-01-l8
   objectiveCode: identity-vocab-core
   teachesConcepts: null
-  estMinutes: 9
+  estMinutes: 4
   estLoad: medium
   completion:
     kind: task_completed
@@ -32,89 +29,69 @@ station:
     - s-fm01-watashi
     - w-fm01-san
     - s-fm01-san
-    - w-fm01-nihonjin
-    - s-fm01-nihonjin
-    - w-fm01-chuugokujin
-    - s-fm01-chuugokujin
     - w-fm01-daigaku
     - s-fm01-daigaku
     - w-fm01-sensee
     - s-fm01-sensee
-    - w-fm01-anokata
-    - s-fm01-anokata
-    - w-fm01-iranjin
-    - s-fm01-iranjin
-titleFa: واژه‌های هویت
-objectiveFa: '۸ واژهٔ مهم برای معرفی آدم‌ها را بشناس: من، さん، سه ملیت، دانشگاه، استاد و «آن شخص (با احترام)».'
+titleFa: واژه‌های معرفی و نقش افراد
+objectiveFa: به خودت اشاره کن، فردی را محترمانه خطاب کن و دو نقش آشنا را تشخیص بده.
 knowledge:
   taughtHere:
     - identity-vocab-core
-    - voc-anokata
-    - voc-chuugokujin
     - voc-daigaku
-    - voc-iranjin
-    - voc-nihonjin
     - voc-san
     - voc-sensee
     - voc-watashi
   cumulativeBeforeCount: 289
-  cumulativeCount: 297
+  cumulativeCount: 293
 ---
 
-# ایستگاه ۲ — واژه‌های هویت
+# ایستگاه ۲ — واژه‌های معرفی و نقش افراد
 
-- نوع: `vocab` · هسته: بله · زمان: ~۹′
-- هدف: ۸ واژهٔ مهم برای معرفی آدم‌ها را بشناس: من، さん، سه ملیت، دانشگاه، استاد و «آن شخص (با احترام)».
+- نوع: `vocab` · هسته: بله · زمان: ~۴′
+- هدف: به خودت اشاره کن، فردی را محترمانه خطاب کن و دو نقش آشنا را تشخیص بده.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-01-anchor`
-- خطوط مکالمه: `s-first-meeting-01-l1` · `s-first-meeting-01-l3` · `s-first-meeting-01-l5` · `s-first-meeting-01-l6` · `s-first-meeting-01-l7` · `s-first-meeting-01-l8`
-- در این ایستگاه تدریس می‌شود: `identity-vocab-core` · `voc-anokata` · `voc-chuugokujin` · `voc-daigaku` · `voc-iranjin` · `voc-nihonjin` · `voc-san` · `voc-sensee` · `voc-watashi`
+- خطوط مکالمه: `s-first-meeting-01-l1` · `s-first-meeting-01-l3` · `s-first-meeting-01-l8`
+- در این ایستگاه تدریس می‌شود: `identity-vocab-core` · `voc-daigaku` · `voc-san` · `voc-sensee` · `voc-watashi`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `blk-v1-card-watashi` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v1-card-watashi
+## بلوک 1 · `blk-v2-card-watashi` — vocab-card (واژه‌کارت)
+```yaml blk:blk-v2-card-watashi
 kind: vocab-card
-id: blk-v1-card-watashi
+id: blk-v2-card-watashi
 wordId: voc-watashi
 ```
 → محتوای کامل در `reference/vocabulary.md`
 
-## بلوک 2 · `blk-v1-card-san` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v1-card-san
+## بلوک 2 · `blk-v2-card-san` — vocab-card (واژه‌کارت)
+```yaml blk:blk-v2-card-san
 kind: vocab-card
-id: blk-v1-card-san
+id: blk-v2-card-san
 wordId: voc-san
 ```
 → محتوای کامل در `reference/vocabulary.md`
 
-## بلوک 3 · `blk-v1-card-nihonjin` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v1-card-nihonjin
-kind: vocab-card
-id: blk-v1-card-nihonjin
-wordId: voc-nihonjin
-```
-→ محتوای کامل در `reference/vocabulary.md`
-
-## بلوک 4 · `blk-v1-ret-1` — exercise (تمرین)
-```yaml blk:blk-v1-ret-1
+## بلوک 3 · `blk-v2-ret-1` — exercise (تمرین)
+```yaml blk:blk-v2-ret-1
 kind: exercise
-id: blk-v1-ret-1
+id: blk-v2-ret-1
 exerciseIds:
-  - ex-fm01-v1-p1-aud-1
-  - ex-fm01-v1-p1-aud-2
+  - ex-fm01-v2-aud-watashi
+  - ex-fm01-v2-san-use
 ```
 
-### سؤال `ex-fm01-v1-p1-aud-1` — audio-meaning (شنیدن → معنی) · d۱ · practice
-```yaml ex:ex-fm01-v1-p1-aud-1
+### سؤال `ex-fm01-v2-aud-watashi` — audio-meaning (شنیدن → معنی) · d۱ · practice
+```yaml ex:ex-fm01-v2-aud-watashi
 op: keep
-id: ex-fm01-v1-p1-aud-1
+id: ex-fm01-v2-aud-watashi
 type: audio-meaning
 targetSkill: vocab
 targetConcept: voc-watashi
 assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: به این واژه گوش بده. معنی آن چیست؟
+promptFa: به صدا گوش بده — این واژه چه معنایی دارد؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -125,7 +102,7 @@ options:
   - id: a
     label: شما / تو
   - id: b
-    label: آن شخص (با احترام)
+    label: آن شخص
   - id: c
     label: من
 correctOptionId: c
@@ -135,118 +112,42 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: این معنی برای «من» نیست؛ «わたし» دربارهٔ خودِ گوینده است.
-  b: «آن شخص (با احترام)» در این فصل با «あのかた» می‌آید، نه با این واژه.
+  a: «شما / تو» مخاطب را خطاب می‌کند؛ این واژه اول‌شخص است.
+  b: «آن شخص» یعنی あのかた — شخص سوم، نه خودِ گوینده.
+production: null
 feedback:
-  f1Fa: این واژه را وقتی می‌شنوی که کسی دربارهٔ خودش حرف می‌زند.
-  f2HintFa: ضمیری است که گوینده برای اشاره به خودش به کار می‌برد.
-  f3ExplainFa: «わたし» یعنی «من».
+  f1Fa: واژهٔ شنیده‌شده دربارهٔ خودِ گوینده است، نه طرف مقابل.
+  f2HintFa: ضمیر اول‌شخص ژاپنی را از صدا تشخیص بده.
+  f3ExplainFa: わたし = من. وقتی کسی دربارهٔ خودش حرف می‌زند، از わたし استفاده می‌کند.
 assessmentRole: practice
-referenceBlockId: blk-v1-card-watashi
+referenceBlockId: blk-v2-card-watashi
 ```
 - هدف: `voc-watashi`
 - صوت: صوت مستقل واژه (voc-watashi)
-- Hint (F2): ضمیری است که گوینده برای اشاره به خودش به کار می‌برد.
+- Hint (F2): ضمیر اول‌شخص ژاپنی را از صدا تشخیص بده.
 
-### سؤال `ex-fm01-v1-p1-aud-2` — audio-meaning (شنیدن → معنی) · d۱ · practice
-```yaml ex:ex-fm01-v1-p1-aud-2
+### سؤال `ex-fm01-v2-san-use` — response-select (پاسخ موقعیتی) · d۱ · practice
+```yaml ex:ex-fm01-v2-san-use
 op: keep
-id: ex-fm01-v1-p1-aud-2
-type: audio-meaning
+id: ex-fm01-v2-san-use
+type: response-select
 targetSkill: vocab
-targetConcept: voc-nihonjin
+targetConcept: voc-san
 assessesConcepts: null
 lineRef: null
 difficulty: 1
-promptFa: به این واژه گوش بده. نام کدام ملیت را می‌شنوی؟
+promptFa: برای خطاب محترمانه به سورا، کدام شکل مناسب است؟
 promptJa: null
-promptJaReading: null
-audio:
-  unit: word
-  wordId: voc-nihonjin
-audioLineRef: null
-options:
-  - id: a
-    label: چینی
-  - id: b
-    label: ژاپنی
-  - id: c
-    label: اهل کرهٔ جنوبی
-correctOptionId: b
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  a: «چینی» می‌شود «ちゅうごくじん» و با صدای «چو» شروع می‌شود.
-  c: «اهل کرهٔ جنوبی» می‌شود «かんこくじん» و با صدای «کان» شروع می‌شود.
-feedback:
-  f1Fa: 'به بخش اول واژه گوش کن: «نی‌هون...» را شنیدی.'
-  f2HintFa: این واژه ملیت کسی است که اهل «نیهون» (ژاپن) است.
-  f3ExplainFa: «にほんじん» یعنی «ژاپنی (اهل ژاپن)».
-assessmentRole: practice
-referenceBlockId: blk-v1-card-nihonjin
-```
-- هدف: `voc-nihonjin`
-- صوت: صوت مستقل واژه (voc-nihonjin)
-- Hint (F2): این واژه ملیت کسی است که اهل «نیهون» (ژاپن) است.
-
-## بلوک 5 · `blk-v1-card-chuugokujin` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v1-card-chuugokujin
-kind: vocab-card
-id: blk-v1-card-chuugokujin
-wordId: voc-chuugokujin
-```
-→ محتوای کامل در `reference/vocabulary.md`
-
-## بلوک 6 · `blk-v1-card-daigaku` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v1-card-daigaku
-kind: vocab-card
-id: blk-v1-card-daigaku
-wordId: voc-daigaku
-```
-→ محتوای کامل در `reference/vocabulary.md`
-
-## بلوک 7 · `blk-v1-card-sensee` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v1-card-sensee
-kind: vocab-card
-id: blk-v1-card-sensee
-wordId: voc-sensee
-```
-→ محتوای کامل در `reference/vocabulary.md`
-
-## بلوک 8 · `blk-v1-ret-2` — exercise (تمرین)
-```yaml blk:blk-v1-ret-2
-kind: exercise
-id: blk-v1-ret-2
-exerciseIds:
-  - ex-fm01-v1-p2-txt-1
-  - ex-fm01-v1-p2-aud-1
-```
-
-### سؤال `ex-fm01-v1-p2-txt-1` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
-```yaml ex:ex-fm01-v1-p2-txt-1
-op: keep
-id: ex-fm01-v1-p2-txt-1
-type: meaning-select
-targetSkill: vocab
-targetConcept: voc-daigaku
-assessesConcepts: null
-lineRef: s-first-meeting-01-l8
-difficulty: 1
-promptFa: معنی واژهٔ «だいがく» کدام است؟
-promptJa: だいがく
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: دانشگاه
+    label: ソラさん
   - id: b
-    label: مدرسه
+    label: わたしソラ
   - id: c
-    label: معلم
+    label: ソラじん
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -254,109 +155,160 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: «مدرسه» در ژاپنی واژهٔ دیگری است و در این فصل آموزش داده نشده.
-  c: «معلم یا استاد» در این فصل با «せんせい» می‌آید.
+  b: わたし «من» است و قبل از نام نمی‌آید؛ این ترکیب معنی ندارد.
+  c: じん برای ملیت است، نه خطاب محترمانه به یک نفر.
+production: null
 feedback:
-  f1Fa: این واژه نام جایی است که در آن آموزش عالی ارائه می‌شود.
-  f2HintFa: به معنای خود واژه توجه کن؛ «だいがく» نام یک نهاد آموزشی است.
-  f3ExplainFa: «だいがく» یعنی «دانشگاه».
+  f1Fa: پسند محترمانه بعد از نام طرف مقابل می‌آید.
+  f2HintFa: さん را بعد از نام بگذار، نه قبل از آن و نه به‌جای ملیت.
+  f3ExplainFa: ソラさん = «سورا» با پسوند محترمانهٔ さん. این پسوند به‌تنهایی جنسیت فرد را مشخص نمی‌کند.
 assessmentRole: practice
-referenceBlockId: blk-v1-card-daigaku
+referenceBlockId: blk-v2-card-san
 ```
-- هدف: `voc-daigaku`
+- هدف: `voc-san`
 - صوت: —
-- Hint (F2): به معنای خود واژه توجه کن؛ «だいがく» نام یک نهاد آموزشی است.
+- Hint (F2): さん را بعد از نام بگذار، نه قبل از آن و نه به‌جای ملیت.
 
-### سؤال `ex-fm01-v1-p2-aud-1` — audio-meaning (شنیدن → معنی) · d۲ · practice
-```yaml ex:ex-fm01-v1-p2-aud-1
-op: keep
-id: ex-fm01-v1-p2-aud-1
-type: audio-meaning
-targetSkill: vocab
-targetConcept: voc-chuugokujin
-assessesConcepts: null
-lineRef: null
-difficulty: 2
-promptFa: به این واژه گوش بده. نام کدام ملیت را می‌شنوی؟
-promptJa: null
-promptJaReading: null
-audio:
-  unit: word
-  wordId: voc-chuugokujin
-audioLineRef: null
-options:
-  - id: a
-    label: ژاپنی
-  - id: b
-    label: ایرانی
-  - id: c
-    label: چینی
-correctOptionId: c
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  a: «ژاپنی» را با «にほんじん» می‌گویند.
-  b: «ایرانی» را با «イランじん» می‌گویند.
-feedback:
-  f1Fa: 'به ابتدای واژه گوش کن: بخش «ちゅう» را با واکهٔ کشیده می‌شنوی.'
-  f2HintFa: 'این واژه شش مورا دارد: ちゅ・う・ご・く・じ・ん.'
-  f3ExplainFa: «ちゅうごくじん» یعنی «چینی؛ اهل چین».
-assessmentRole: practice
-referenceBlockId: blk-v1-card-chuugokujin
-```
-- هدف: `voc-chuugokujin`
-- صوت: صوت مستقل واژه (voc-chuugokujin)
-- Hint (F2): این واژه شش مورا دارد: ちゅ・う・ご・く・じ・ん.
-
-## بلوک 9 · `blk-v1-card-anokata` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v1-card-anokata
+## بلوک 4 · `blk-v2-card-daigaku` — vocab-card (واژه‌کارت)
+```yaml blk:blk-v2-card-daigaku
 kind: vocab-card
-id: blk-v1-card-anokata
-wordId: voc-anokata
+id: blk-v2-card-daigaku
+wordId: voc-daigaku
 ```
 → محتوای کامل در `reference/vocabulary.md`
 
-## بلوک 10 · `blk-v1-card-iranjin` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v1-card-iranjin
+## بلوک 5 · `blk-v2-card-sensee` — vocab-card (واژه‌کارت)
+```yaml blk:blk-v2-card-sensee
 kind: vocab-card
-id: blk-v1-card-iranjin
-wordId: voc-iranjin
+id: blk-v2-card-sensee
+wordId: voc-sensee
 ```
 → محتوای کامل در `reference/vocabulary.md`
 
-## بلوک 11 · `blk-v1-ret-3` — exercise (تمرین)
-```yaml blk:blk-v1-ret-3
+## بلوک 6 · `blk-v2-ret-2` — exercise (تمرین)
+```yaml blk:blk-v2-ret-2
 kind: exercise
-id: blk-v1-ret-3
+id: blk-v2-ret-2
 exerciseIds:
-  - ex-fm01-v1-p3-match-1
+  - ex-fm01-v2-daigaku-meaning
+  - ex-fm01-v2-sensee-cloze
+  - ex-fm01-v2-sensee-aud
 ```
 
-### سؤال `ex-fm01-v1-p3-match-1` — match-in-line (کدام واژه در این خط است) · d۱ · practice
-```yaml ex:ex-fm01-v1-p3-match-1
+### سؤال `ex-fm01-v2-daigaku-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-v2-daigaku-meaning
 op: keep
-id: ex-fm01-v1-p3-match-1
-type: match-in-line
+id: ex-fm01-v2-daigaku-meaning
+type: cloze
 targetSkill: vocab
-targetConcept: voc-iranjin
+targetConcept: voc-daigaku
 assessesConcepts: null
 lineRef: s-first-meeting-01-l8
 difficulty: 1
-promptFa: در خط ۸، یامادا ملیت علی را با کدام واژه می‌گوید؟
-promptJa: null
+promptFa: 'جای خالی را پر کن: «استاد دانشگاه»'
+promptJa: ___の せんせい
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: かんこくじん
+    label: だいがく
   - id: b
-    label: ちゅうごくじん
+    label: せんせい
   - id: c
-    label: イランじん
+    label: さん
+correctOptionId: a
+clozeTokens:
+  - null
+  - の せんせい
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: せんせい شغل است، نه مکان.
+  c: さん پسوند خطاب است، نه مکان.
+production: null
+feedback:
+  f1Fa: بخش اول ترکیب، مکان کارِ علی است.
+  f2HintFa: واژهٔ اول ترکیب، همان مکان کارِ علی است؛ به دو بخش ترکیب دقت کن.
+  f3ExplainFa: だいがく = دانشگاه.
+assessmentRole: practice
+referenceBlockId: blk-v2-card-daigaku
+```
+- هدف: `voc-daigaku`
+- صوت: —
+- Hint (F2): واژهٔ اول ترکیب، همان مکان کارِ علی است؛ به دو بخش ترکیب دقت کن.
+
+### سؤال `ex-fm01-v2-sensee-cloze` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-v2-sensee-cloze
+op: keep
+id: ex-fm01-v2-sensee-cloze
+type: cloze
+targetSkill: vocab
+targetConcept: voc-sensee
+assessesConcepts: null
+lineRef: s-first-meeting-01-l8
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «استاد دانشگاه»'
+promptJa: だいがくの___
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: せんせい
+  - id: b
+    label: だいがく
+  - id: c
+    label: さん
+correctOptionId: a
+clozeTokens:
+  - だいがくの
+  - null
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: だいがく «دانشگاه» است؛ تکرارش معنی «استاد» را نمی‌دهد.
+  c: さん پسوند خطاب است، نه شغل.
+production: null
+feedback:
+  f1Fa: کلمهٔ دوم ترکیب، شغلِ علی است.
+  f2HintFa: شغلِ علی در همین خط — به بخش دوم ترکیب دقت کن.
+  f3ExplainFa: だいがくの せんせい = استاد دانشگاه. の این‌جا دو اسم را به هم می‌چسباند.
+assessmentRole: practice
+referenceBlockId: blk-v2-card-sensee
+```
+- هدف: `voc-sensee`
+- صوت: —
+- Hint (F2): شغلِ علی در همین خط — به بخش دوم ترکیب دقت کن.
+
+### سؤال `ex-fm01-v2-sensee-aud` — audio-meaning (شنیدن → معنی) · d۱ · practice
+```yaml ex:ex-fm01-v2-sensee-aud
+op: keep
+id: ex-fm01-v2-sensee-aud
+type: audio-meaning
+targetSkill: vocab
+targetConcept: voc-sensee
+assessesConcepts: null
+lineRef: null
+difficulty: 1
+promptFa: به صدا گوش بده — این واژه چه معنایی دارد؟
+promptJa: null
+promptJaReading: null
+audio:
+  unit: word
+  wordId: voc-sensee
+audioLineRef: null
+options:
+  - id: a
+    label: دانشگاه
+  - id: b
+    label: پسوند احترام
+  - id: c
+    label: استاد / معلم
 correctOptionId: c
 clozeTokens: null
 chunks: null
@@ -364,25 +316,27 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «かんこくじん» یعنی «اهل کرهٔ جنوبی» و در بخش دوم مکالمه دربارهٔ کیم می‌آید.
-  b: «ちゅうごくじん» یعنی چینی و دربارهٔ سورا استفاده شده است.
+  a: دانشگاه = だいがく؛ این واژه شغل است.
+  b: さん پسوند خطاب است و به‌تنهایی معنی شغل ندارد.
+production: null
 feedback:
-  f1Fa: دربارهٔ علی است؛ دنبال ملیتی باش که به ایران مربوط می‌شود.
-  f2HintFa: نام کشور «ایران» را در یکی از گزینه‌ها می‌بینی.
-  f3ExplainFa: 'می‌شنویم: «アリさんです。イランじんです». پس واژهٔ درست «イランじん» است.'
+  f1Fa: واژهٔ شنیده‌شده شغل علی است.
+  f2HintFa: 'واکهٔ پایانی کشیده است: sensee.'
+  f3ExplainFa: せんせい = استاد / معلم.
 assessmentRole: practice
-referenceBlockId: blk-v1-card-iranjin
+referenceBlockId: blk-v2-card-sensee
 ```
-- هدف: `voc-iranjin`
-- صوت: —
-- Hint (F2): نام کشور «ایران» را در یکی از گزینه‌ها می‌بینی.
+- هدف: `voc-sensee`
+- صوت: صوت مستقل واژه (voc-sensee)
+- Hint (F2): واکهٔ پایانی کشیده است: sensee.
 
-## بلوک 12 · `blk-v1-wrap` — wrap-up (جمع‌بندی)
-```yaml blk:blk-v1-wrap
+## بلوک 7 · `blk-v2-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-v2-wrap
 kind: wrap-up
-id: blk-v1-wrap
-titleFa: جمع‌بندی این ایستگاه
+id: blk-v2-wrap
+titleFa: چهار واژه برای معرفی
 itemsFa:
-  - 'در این ایستگاه ۸ واژهٔ مهم را یاد گرفتی: わたし، 〜さん، にほんじん، ちゅうごくじん، だいがく، せんせい، あのかた و イランじん.'
-  - برای این واژه‌ها کارت مرور هم ثبت شده است تا در مرورهای بعدی دوباره تمرینشان کنی.
+  - わたし = من · 〜さん = پسوند محترمانهٔ نام · だいがく = دانشگاه · せんせい = استاد
+  - さん بعد از نام طرف مقابل می‌آید؛ برای نام خودت از さん استفاده نمی‌کنیم.
+  - «大学の先生» را در این مرحله یک ترکیب آماده با معنی «استاد دانشگاه» بدان؛ の هدف این ایستگاه نیست.
 ```

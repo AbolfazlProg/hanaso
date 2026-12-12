@@ -118,6 +118,7 @@ function renderStation() {
       dialogue={{ lines: [], speakers: {} }}
       audioByLine={{}}
       audioAvailable={false}
+      initialBlockId="blk-i11-greeting"
     />,
   );
 }
@@ -127,14 +128,14 @@ const forward = () => screen.queryByRole('button', { name: /^ادامه$/ });
 
 describe('StationRunner — ISSUE #147: narration-only scene steps are advanceable', () => {
   it(
-    'walks stn-fm01-09-integrate: narration steps advance, name reply grades, wrap-up + completion reached',
+    'walks stn-fm01-09-integrate: narration step advances, the greeting choice grades',
     { timeout: 30000 },
     async () => {
       renderStation();
 
-      // The scene block is on screen — step ۱ narration (こんにちは！) is visible.
+      // The scene block is on screen — step ۱ narration (こんにちは。) is visible.
       await waitFor(() => {
-        expect(screen.getByText('سلام!')).toBeTruthy();
+        expect(screen.getByText('سلام.')).toBeTruthy();
       });
 
       // THE BUG PIN: step 1 has NO userReply — nothing to answer — so the
@@ -144,130 +145,78 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
       expect(firstForward, 'a narration-only step renders its forward action').not.toBeNull();
       fireEvent.click(firstForward!);
 
-      // Step ۲ narration visible, still advanceable (no reply on this step either).
+      // Step ۲ — the greeting choice reply (the v3 scaffold).
       await waitFor(() => {
-        expect(screen.getByText('از آشنایی‌تان خوشبختم؛ میکی هستم.')).toBeTruthy();
+        expect(screen.getByText('برای پاسخ به سلام، کدام عبارت مناسب است؟')).toBeTruthy();
       });
-      const secondForward = forward();
-      expect(secondForward, 'the second narration step advances too').not.toBeNull();
-      fireEvent.click(secondForward!);
-
-      // Step ۳ — the name reply (the #143 surface): chips + name input.
-      await waitFor(() => {
-        // B2-REBUILD §D4 (2026-11-27): the prompt now names the [نامت] tile
-        // exactly as it renders — the old «چیپ نام» was engine jargon a
-        // beginner has never met.
-        expect(screen.getByText('معرفی کوتاه خودت را بساز. در جای نام، نام خودت را بگذار.')).toBeTruthy();
-      });
-      // Before answering the final reply step, no forward action (answered gate).
       expect(forward(), 'a reply step does not forward before a real registration').toBeNull();
-
-      // Build the accepted order ic1 → ic2(name chip) → ic3 → ic4.
-      // B1-REBUILD 2026-11-26 §۲: the unplaced name tile now renders the
-      // Persian label «[نامت]» (fa.curriculum.nameChipLabel) — the internal
-      // ___NAME___ convention never crosses to the learner.
-      fireEvent.click(screen.getByRole('button', { name: 'はじめまして、' }));
-      fireEvent.click(screen.getByRole('button', { name: '[نامت]' }));
-      const nameInput = screen.getByPlaceholderText('نامت را بنویس') as HTMLInputElement;
-      fireEvent.change(nameInput, { target: { value: 'آرش' } });
-      fireEvent.click(screen.getByRole('button', { name: 'です。' }));
-      fireEvent.click(screen.getByRole('button', { name: 'よろしく おねがいします。' }));
-
+      fireEvent.click(screen.getByRole('radio', { name: 'こんにちは' }));
       const check = screen.getByRole('button', { name: 'بررسی پاسخ' }) as HTMLButtonElement;
-      expect(check.disabled, 'check enables once every chip is placed').toBe(false);
+      expect(check.disabled, 'check enables once an option is selected').toBe(false);
       fireEvent.click(check);
 
-      // A REAL registration happened with the ordered chips + the typed name.
       await waitFor(() => {
         expect(screen.getByText('درست!')).toBeTruthy();
       });
       expect(gradeCalls).toHaveLength(1);
-      expect(gradeCalls[0]).toMatchObject({
-        blockId: 'blk-i1-scene',
-        stepIndex: 2,
-        chipOrder: ['ic1', 'ic2', 'ic3', 'ic4'],
-        nameValue: 'آرش',
-      });
+      expect(gradeCalls[0]).toMatchObject({ blockId: 'blk-i11-greeting', stepIndex: 1 });
 
-      // Answered final step → the forward action closes the scene → wrap-up.
+      // Answered final step → the forward action closes the scene.
       const finalForward = forward();
-      expect(finalForward, 'the answered final step forwards to the wrap-up').not.toBeNull();
+      expect(finalForward, 'the answered final step forwards out of the scene').not.toBeNull();
       fireEvent.click(finalForward!);
-
+      // The scene block is done; the station continues to the open-production
+      // block (its own renderer is covered by the open-production tests).
       await waitFor(() => {
-        expect(screen.getByText('اولین معرفی کوتاه تو')).toBeTruthy();
-      });
-      fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
-
-      // The station completes — the completion panel, then the ONE map CTA.
-      await waitFor(
-        () => {
-          expect(screen.getByText('این ایستگاه را با موفقیت پشت سر گذشتی!')).toBeTruthy();
-        },
-        { timeout: 10000 },
-      );
-      const cta = screen.getByRole('button', { name: 'پایان درس و بازگشت به مسیر' });
-      fireEvent.click(cta);
-      // TASK-HANASO-17 §۷: the destination is the map SECTION of this station.
-      expect(pushMock).toHaveBeenCalledWith('/learn/first-meeting-01/journey?s=unit-02-1-saijo-no-aisatsu');
-    },
-  );
-
-  it(
-    'walks stn-fm01-18-integrate: narration → 5-chip polite-deny reply → closing narration → wrap-up',
-    { timeout: 30000 },
-    async () => {
-      const fm18 = chapter.stations.find((s) => s.slug === 'stn-fm01-18-integrate')!;
-      render(
-        <StationRunner
-          chapterSlug="first-meeting-01"
-          station={toClientStation(fm18)}
-          chapter={{ words: chapter.words, expressions: chapter.expressions }}
-          mapHref="/learn/first-meeting-01/journey?s=unit-02-2-kimu-san-no-shookai"
-          clientExercises={{}}
-          dialogue={{ lines: [], speakers: {} }}
-          audioByLine={{}}
-          audioAvailable={false}
-        />,
-      );
-
-      // step ۱ narration (こんにちは！) — forward available on the BROKEN build? NO.
-      await waitFor(() => {
-        expect(screen.getByText('سلام!')).toBeTruthy();
-      });
-      const f1 = forward();
-      expect(f1, 'fm01-18 step ۱ (narration) is advanceable').not.toBeNull();
-      fireEvent.click(f1!);
-
-      // step ۲ — the polite-deny template-build (5 chips, two accepted orders).
-      await waitFor(() => {
-        expect(screen.getByText('مودبانه جواب بده: «نه، من ایرانی هستم. از ایران آمده‌ام.»')).toBeTruthy();
-      });
-      expect(forward(), 'reply step does not forward before answering').toBeNull();
-      for (const chip of ['いいえ、', 'わたしは', 'イランじんです。', 'イランから', 'きました。']) {
-        fireEvent.click(screen.getByRole('button', { name: chip }));
-      }
-      const check2 = screen.getByRole('button', { name: 'بررسی پاسخ' }) as HTMLButtonElement;
-      expect(check2.disabled).toBe(false);
-      fireEvent.click(check2);
-      await waitFor(() => {
-        expect(gradeCalls).toHaveLength(1);
-      });
-      expect(gradeCalls[0]).toMatchObject({ blockId: 'blk-i2-scene', stepIndex: 1 });
-
-      // answered → forward → step ۳ closing narration — advanceable too.
-      fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
-      await waitFor(() => {
-        expect(screen.getByText('آه، این‌طور است. فهمیدم.')).toBeTruthy();
-      });
-      const f3 = forward();
-      expect(f3, 'fm01-18 closing narration step advances to the wrap-up').not.toBeNull();
-      fireEvent.click(f3!);
-      await waitFor(() => {
-        expect(screen.getByText('آفرین! این یک جواب کامل و واقعی بود')).toBeTruthy();
+        expect(screen.queryByText('برای پاسخ به سلام، کدام عبارت مناسب است؟')).toBeNull();
       });
     },
   );
+
+  it('walks stn-fm01-18-integrate: narration → polite-deny choice → scene closes', { timeout: 30000 }, async () => {
+    const fm18 = chapter.stations.find((s) => s.slug === 'stn-fm01-18-integrate')!;
+    render(
+      <StationRunner
+        chapterSlug="first-meeting-01"
+        station={toClientStation(fm18)}
+        chapter={{ words: chapter.words, expressions: chapter.expressions }}
+        mapHref="/learn/first-meeting-01/journey?s=mission-3-nationality-origin"
+        clientExercises={{}}
+        dialogue={{ lines: [], speakers: {} }}
+        audioByLine={{}}
+        audioAvailable={false}
+        initialBlockId="blk-i24-correction"
+      />,
+    );
+
+    // step ۱ narration (ちゅうごくじんですか。) — forward available.
+    await waitFor(() => {
+      expect(screen.getByText('چینی هستی؟')).toBeTruthy();
+    });
+    const f1 = forward();
+    expect(f1, 'fm01-18 step ۱ (narration) is advanceable').not.toBeNull();
+    fireEvent.click(f1!);
+
+    // step ۲ — the polite-deny choice (v3 scaffold).
+    await waitFor(() => {
+      expect(screen.getByText('برای رد مؤدبانهٔ این حدس، با چه واژه‌ای شروع می‌کنی؟')).toBeTruthy();
+    });
+    expect(forward(), 'reply step does not forward before answering').toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: 'いいえ' }));
+    const check2 = screen.getByRole('button', { name: 'بررسی پاسخ' }) as HTMLButtonElement;
+    expect(check2.disabled).toBe(false);
+    fireEvent.click(check2);
+    await waitFor(() => {
+      expect(gradeCalls).toHaveLength(1);
+    });
+    expect(gradeCalls[0]).toMatchObject({ blockId: 'blk-i24-correction', stepIndex: 1 });
+
+    // answered → forward closes the scene
+    fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
+    await waitFor(() => {
+      expect(screen.queryByText('برای رد مؤدبانهٔ این حدس، با چه واژه‌ای شروع می‌کنی؟')).toBeNull();
+    });
+  });
 
   it(
     'walks stn-kana-k13 scene (chapter 1 — the m2 prerequisite): narration → name-script choice',

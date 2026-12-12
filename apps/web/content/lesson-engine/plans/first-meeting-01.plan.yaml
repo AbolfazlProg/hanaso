@@ -4,9 +4,9 @@ phaseStatus: extracted
 source:
   artifact: chapter-first-meeting-01
   lesson: 1
-titleFa: "فصل ۰۲ — اولین مکالمه: わたしは学生です"
-canDoFa: در پایان این فصل می‌توانی خودت را کامل معرفی کنی (نام، ملیت، خاستگاه)، هویت دیگران را بپرسی و تأیید کنی، فرض
-  غلط را مؤدبانه رد کنی — و کل مکالمهٔ ۱۴ نوبتی را بفهمی.
+titleFa: فصل ۰۲ — اولین آشنایی و معرفی خود
+canDoFa: در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت
+  بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی.
 level: H1
 prerequisiteChapterSlug: kana-foundation-01
 dialogue:
@@ -111,7 +111,7 @@ vocabulary:
     surface: 日本人
     reading: にほんじん
     meaningFa: ژاپنی (اهل ژاپن)
-    teachStationId: stn-fm01-02-vocab
+    teachStationId: stn-fm01-nationality
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -120,7 +120,7 @@ vocabulary:
     surface: 中国人
     reading: ちゅうごくじん
     meaningFa: چینی (اهل چین)
-    teachStationId: stn-fm01-02-vocab
+    teachStationId: stn-fm01-nationality
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -146,8 +146,8 @@ vocabulary:
   - id: voc-anokata
     surface: あの方
     reading: あのかた
-    meaningFa: آن شخص (اشارهٔ مؤدبانه به نفر سوم)
-    teachStationId: stn-fm01-02-vocab
+    meaningFa: آن شخص / آن فرد (اشارهٔ محترمانه به نفر سوم)
+    teachStationId: stn-fm01-asking-person
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -156,7 +156,7 @@ vocabulary:
     surface: イラン人
     reading: イランじん
     meaningFa: ایرانی (اهل ایران) — خودِ تویی!
-    teachStationId: stn-fm01-02-vocab
+    teachStationId: stn-fm01-nationality
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -174,7 +174,7 @@ vocabulary:
     surface: 〜から
     reading: 〜から
     meaningFa: از (نشانهٔ خاستگاه)
-    teachStationId: stn-fm01-11-vocab2
+    teachStationId: stn-fm01-origin-words
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -183,7 +183,7 @@ vocabulary:
     surface: 来ました
     reading: きました
     meaningFa: آمد (شکل مؤدبانهٔ گذشتهٔ «آمدن»)
-    teachStationId: stn-fm01-11-vocab2
+    teachStationId: stn-fm01-origin-words
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -200,7 +200,7 @@ grammar:
   - id: gr-desu-qa
     patternJa: ですか / ですね
     functionFa: پرسش و تأیید هویت
-    teachStationId: stn-fm01-05-grammar-qa
+    teachStationId: stn-fm01-desune
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -256,12 +256,12 @@ expressions:
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
-      locator: s-first-meeting-01-l9
+      locator: s-first-meeting-01-l3
   - id: chrk-anokata-donata
     ja: あのかたは どなたですか
     reading: あのかたは どなたですか
     functionFa: «آن [آقا/خانم] کیست؟» — پرسش مؤدبانه دربارهٔ شخص سوم
-    teachStationId: stn-fm01-06-expression
+    teachStationId: stn-fm01-asking-person
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -288,7 +288,7 @@ expressions:
     ja: そうですか
     reading: そうですか
     functionFa: «آه، می‌فهمم» — واکنش به اطلاعات نو
-    teachStationId: stn-fm01-14-expression
+    teachStationId: stn-fm01-reactions
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -297,16 +297,14 @@ expressions:
     ja: わかりました
     reading: わかりました
     functionFa: «فهمیدم / باشه» — دریافت اطلاعات
-    teachStationId: stn-fm01-14-expression
+    teachStationId: stn-fm01-reactions
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
       locator: s-first-meeting-01-l11
 kanji:
-  # AUDIO-UNIT/KANJI 2026-11-23 §۲ — the two kanji the chapter's dedicated
-  # station (order 23) actually teaches (the kanji-pilot plan's declarations,
-  # now in the chapter's OWN plan — the plan and the shipped chapter stay in
-  # sync: G2-PLAN fidelity).
+  # HANASO-PEDAGOGICAL-STANDARD v1.0.0 / redesign v3 — one dedicated kanji
+  # station per kanji (人 → stn-fm01-23-kanji, 国 → stn-fm01-kanji-kuni).
   - character: 人
     anchorWordIds:
       - voc-nihonjin
@@ -322,7 +320,7 @@ kanji:
     anchorWordIds:
       - voc-chuugokujin
       - voc-kankokujin
-    teachStationId: stn-fm01-23-kanji
+    teachStationId: stn-fm01-kanji-kuni
     sourceRef:
       artifact: chapter-first-meeting-01
       lesson: 1
@@ -331,174 +329,232 @@ stations:
   - id: stn-fm01-01-anchor
     domain: anchor
     type: teaching
-    objectiveFa: کل مکالمهٔ ۱۳ نوبتی را یک‌بار بشنو و حس «شکاف دانستن» را تجربه کن
+    objectiveFa: با گوش‌دادن به نیمهٔ اول مکالمه، بفهم چند نفر در موقعیت آشنایی با هم حرف می‌زنند.
     order: 1
     prerequisites: []
   - id: stn-fm01-02-vocab
     domain: vocab
     type: teaching
-    objectiveFa: "۸ واژهٔ هویت را با صدا بشناس: من، پسوند さん، سه ملیت، دانشگاه، استاد، آن شخص"
+    objectiveFa: به خودت اشاره کن، فردی را محترمانه خطاب کن و دو نقش آشنا را تشخیص بده.
     order: 2
     prerequisites:
       - stn-fm01-01-anchor
-  - id: stn-fm01-03-grammar-desu
-    domain: grammar
+  - id: stn-fm01-nationality
+    domain: vocab
     type: teaching
-    objectiveFa: "جملهٔ هویت را بفهم و بساز: わたしは にほんじんです"
+    objectiveFa: سه ملیت آموزش‌داده‌شده را تشخیص بده و الگوی «نام کشور + じん» را بفهم.
     order: 3
     prerequisites:
       - stn-fm01-02-vocab
+  - id: stn-fm01-03-grammar-desu
+    domain: grammar
+    type: teaching
+    objectiveFa: یک جملهٔ سادهٔ خبری برای معرفی هویت بساز.
+    order: 4
+    prerequisites:
+      - stn-fm01-nationality
   - id: stn-fm01-04-structure
     domain: grammar
     type: teaching
-    objectiveFa: بفهم چرا سورا در نوبت ۴ «من» را نمی‌گوید — و چرا ترتیب برای تو غریبه نیست
-    order: 4
-    prerequisites:
-      - stn-fm01-03-grammar-desu
-  - id: stn-fm01-05-grammar-qa
-    domain: grammar
-    type: teaching
-    objectiveFa: هویت را بپرس (ですか) و شنیده‌ات را تأیید کن (ですね)
+    objectiveFa: بفهم حذف موضوع ممکن است، اما اجباری نیست.
     order: 5
     prerequisites:
       - stn-fm01-03-grammar-desu
   - id: stn-fm01-06-expression
     domain: vocab
     type: teaching
-    objectiveFa: فرمول‌های آشنایی را در جای درست به‌کار ببر
+    objectiveFa: دو فرمول مهم اولین دیدار را در موقعیت مناسب به‌کار ببر.
     order: 6
     prerequisites:
-      - stn-fm01-02-vocab
+      - stn-fm01-03-grammar-desu
+  - id: stn-fm01-05-grammar-qa
+    domain: grammar
+    type: teaching
+    objectiveFa: یک جملهٔ خبری ساده را به سؤال بله/خیر تبدیل کن.
+    order: 7
+    prerequisites:
+      - stn-fm01-03-grammar-desu
+      - stn-fm01-06-expression
+  - id: stn-fm01-desune
+    domain: grammar
+    type: teaching
+    objectiveFa: ですね را از سؤال مستقیم ですか تشخیص بده.
+    order: 8
+    prerequisites:
+      - stn-fm01-05-grammar-qa
   - id: stn-fm01-07-listen
     domain: listening
     type: teaching
-    objectiveFa: "بدون متن دنبال کن: جیست، چه‌کسی، و تفاوت‌های صدایی"
-    order: 7
+    objectiveFa: موراهای اصلی چند واژهٔ فصل را با دقت بشنو.
+    order: 9
     prerequisites:
       - stn-fm01-02-vocab
-      - stn-fm01-05-grammar-qa
+      - stn-fm01-nationality
   - id: stn-fm01-08-practice
     domain: practice
     type: practice
-    objectiveFa: همهٔ آموخته‌های نوبت‌های ۱–۸ را بازیابی کن
-    order: 8
+    objectiveFa: واژگان و دو الگوی خبری/پرسشی را در جمله‌های تازه ترکیب کن.
+    order: 10
     prerequisites:
-      - stn-fm01-02-vocab
       - stn-fm01-03-grammar-desu
       - stn-fm01-05-grammar-qa
-      - stn-fm01-06-expression
+      - stn-fm01-desune
       - stn-fm01-07-listen
   - id: stn-fm01-09-integrate
     domain: transfer
     type: teaching
-    objectiveFa: خودت را در موقعیت واقعی معرفی کن
-    order: 9
+    objectiveFa: یک معرفی کوتاه و شخصی بساز؛ نه بازسازی متن میکی.
+    order: 11
     prerequisites:
+      - stn-fm01-06-expression
       - stn-fm01-08-practice
   - id: stn-fm01-10-reconnect
     domain: anchor
     type: teaching
-    objectiveFa: همان مکالمه را با تمرکز نوبت‌های ۹–۱۴ دوباره بشنو
-    order: 10
+    objectiveFa: تغییر کلی موقعیت در نیمهٔ دوم را متوجه شو.
+    order: 12
     prerequisites:
       - stn-fm01-09-integrate
-  - id: stn-fm01-11-vocab2
+  - id: stn-fm01-asking-person
     domain: vocab
     type: teaching
-    objectiveFa: ۳ واژهٔ تازه (کره‌ای، از، آمد) + بازیافت واژه‌های قبل
-    order: 11
+    objectiveFa: پرسش محترمانه دربارهٔ هویت یک شخص را بفهم و به‌کار ببر.
+    order: 13
     prerequisites:
+      - stn-fm01-05-grammar-qa
       - stn-fm01-10-reconnect
   - id: stn-fm01-12-grammar-mo
     domain: grammar
     type: teaching
-    objectiveFa: "با も بگو «او هم مثل قبلی است»: キムさんも ちゅうごくじんですか"
-    order: 12
+    objectiveFa: بگو فرد دیگری نیز در همان دسته قرار می‌گیرد.
+    order: 14
     prerequisites:
-      - stn-fm01-11-vocab2
+      - stn-fm01-10-reconnect
+  - id: stn-fm01-11-vocab2
+    domain: vocab
+    type: teaching
+    objectiveFa: واژهٔ ملیت کره‌ای را بشناس و ん را در واژه مشاهده کن.
+    order: 15
+    prerequisites:
+      - stn-fm01-nationality
+      - stn-fm01-12-grammar-mo
   - id: stn-fm01-13-grammar-dewa
     domain: grammar
     type: teaching
-    objectiveFa: "فرض غلط را مؤدبانه رد کن: ちゅうごくじんでは ありません"
-    order: 13
+    objectiveFa: یک هویت را به شکل مؤدبانه رد کن.
+    order: 16
     prerequisites:
       - stn-fm01-12-grammar-mo
+      - stn-fm01-11-vocab2
   - id: stn-fm01-14-expression
     domain: vocab
     type: teaching
-    objectiveFa: سه واکنش گفتاری را در جای درست به‌کار ببر
-    order: 14
+    objectiveFa: یک حدس نادرست را رد کن و اطلاعات درست را بگویی.
+    order: 17
     prerequisites:
       - stn-fm01-13-grammar-dewa
+  - id: stn-fm01-reactions
+    domain: vocab
+    type: teaching
+    objectiveFa: دو واکنش متفاوت را از نظر کارکرد تشخیص بده.
+    order: 18
+    prerequisites:
+      - stn-fm01-10-reconnect
+      - stn-fm01-14-expression
   - id: stn-fm01-15-listen
     domain: listening
     type: teaching
-    objectiveFa: かんこく را از かこく تمیز بده و ردّ مؤدبانه را بشناس
-    order: 15
+    objectiveFa: صدای ん را به‌عنوان یک واحد ریتمی کامل تشخیص بده.
+    order: 19
     prerequisites:
       - stn-fm01-11-vocab2
-      - stn-fm01-14-expression
+  - id: stn-fm01-origin-words
+    domain: vocab
+    type: teaching
+    objectiveFa: دو جزء الگوی خاستگاه را بشناس.
+    order: 20
+    prerequisites:
+      - stn-fm01-13-grammar-dewa
   - id: stn-fm01-16-grammar-kara
     domain: grammar
     type: teaching
-    objectiveFa: "بگو از کجا آمده‌ای: かんこくから きました / イランから きました"
-    order: 16
+    objectiveFa: بتوانی بگویی از کجا آمده‌ای.
+    order: 21
     prerequisites:
-      - stn-fm01-11-vocab2
+      - stn-fm01-reactions
+      - stn-fm01-origin-words
+  - id: stn-fm01-nationality-vs-origin
+    domain: grammar
+    type: teaching
+    objectiveFa: بدانی ملیت و محل آمدن دو پرسش متفاوت‌اند.
+    order: 22
+    prerequisites:
+      - stn-fm01-nationality
+      - stn-fm01-16-grammar-kara
   - id: stn-fm01-17-practice
     domain: practice
     type: practice
-    objectiveFa: "الگوهای هر دو واحد را کنار هم بازیابی کن: は/も · ですか/ではありません · خاستگاه"
-    order: 17
+    objectiveFa: مفاهیم بخش دوم را در چند موقعیت متفاوت به‌کار ببر.
+    order: 23
     prerequisites:
-      - stn-fm01-16-grammar-kara
-      - stn-fm01-15-listen
+      - stn-fm01-nationality-vs-origin
   - id: stn-fm01-18-integrate
     domain: transfer
     type: teaching
-    objectiveFa: وقتی میکی حدس می‌زند چینی هستی، مؤدبانه اصلاح کن و خودت را کامل معرفی کن
-    order: 18
+    objectiveFa: به یک حدس اشتباه پاسخ بده، اطلاعات درست بده و گفت‌وگو را ادامه بده.
+    order: 24
     prerequisites:
       - stn-fm01-17-practice
-  - id: stn-fm01-opt-countries
-    domain: grammar
-    type: teaching
-    objectiveFa: الگوی 〜じん را با کشورهای بیشتر تمرین کن — پیش‌نمایش 〜ご
-    order: 19
-    prerequisites:
-      - stn-fm01-02-vocab
-  - id: stn-fm01-opt-review-desu
-    domain: review
-    type: review
-    objectiveFa: ۴ بافت تازه با جای‌خالی — الگو را خودت کامل کن
-    order: 20
-    prerequisites:
-      - stn-fm01-03-grammar-desu
-  - id: stn-fm01-opt-jobs
-    domain: grammar
-    type: teaching
-    objectiveFa: ۸ واژهٔ شغل را بشناس تا شغل خودت را بگویی — فقط با انتخاب صریح تو کارت می‌شود
-    order: 21
-    prerequisites:
-      - stn-fm01-13-grammar-dewa
-  - id: stn-fm01-opt-drill
-    domain: review
-    type: review
-    objectiveFa: "جفت‌های مرگبار فصل را جدا کن: ですか/ですね · は/も · طول واکه"
-    order: 22
-    prerequisites:
-      - stn-fm01-17-practice
-  # AUDIO-UNIT/KANJI 2026-11-23 §۲ — the DEDICATED kanji station (the shipped
-  # stn-fm01-23-kanji): placed after both anchor-word vocab stations; the
-  # kanji-pilot P1-green position.
   - id: stn-fm01-23-kanji
     domain: kanji
     type: teaching
-    objectiveFa: دو کانجیِ نهفته در واژه‌های ملیتی که یاد گرفتی (日本人، 中国人، イラン人، 韓国人) را بشناس — شکل، معنا، اجزا، خوانش درون واژه و ترتیب نوشتن
-    order: 23
+    objectiveFa: معنی 人 و خوانش آن را در واژه‌های ملیت همین فصل بشناس.
+    order: 25
+    prerequisites:
+      - stn-fm01-nationality
+      - stn-fm01-18-integrate
+  - id: stn-fm01-kanji-kuni
+    domain: kanji
+    type: teaching
+    objectiveFa: معنی 国 و خوانش آن را در واژه‌های همین فصل تشخیص بده.
+    order: 26
+    prerequisites:
+      - stn-fm01-23-kanji
+  - id: stn-fm01-opt-countries
+    domain: grammar
+    type: teaching
+    objectiveFa: الگوی «نام کشور + じん» را روی چند نمونهٔ تازه ببین.
+    order: 27
+    prerequisites:
+      - stn-fm01-nationality
+  - id: stn-fm01-opt-jobs
+    domain: grammar
+    type: teaching
+    objectiveFa: چند واژهٔ شغلی را برای شناخت بیشتر ببین.
+    order: 28
     prerequisites:
       - stn-fm01-02-vocab
-      - stn-fm01-11-vocab2
+      - stn-fm01-kanji-kuni
+  - id: stn-fm01-opt-review-desu
+    domain: review
+    type: review
+    objectiveFa: سه تمرین کوتاه برای تشخیص موضوع، ساخت جمله و حذف اختیاری موضوع.
+    order: 29
+    prerequisites:
+      - stn-fm01-03-grammar-desu
+      - stn-fm01-04-structure
+      - stn-fm01-05-grammar-qa
+  - id: stn-fm01-opt-drill
+    domain: review
+    type: review
+    objectiveFa: چند تمایز دشوار این فصل را در چهار سؤال کوتاه تمرین کن.
+    order: 30
+    prerequisites:
+      - stn-fm01-05-grammar-qa
+      - stn-fm01-desune
+      - stn-fm01-12-grammar-mo
+      - stn-fm01-13-grammar-dewa
+      - stn-fm01-nationality-vs-origin
 notes:
   - کانجی 日 فقط ۱ واژهٔ anchor در این فصل دارد — تدریس اختصاصی به فصل بعدی موکول شود (قاعدهٔ ≥۲ anchor).
   - کانجی 本 فقط ۱ واژهٔ anchor در این فصل دارد — تدریس اختصاصی به فصل بعدی موکول شود (قاعدهٔ ≥۲ anchor).

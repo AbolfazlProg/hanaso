@@ -3,21 +3,27 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-2-kimu-san-no-shookai
+unit: optional-practice
 station:
   slug: stn-fm01-opt-drill
   type: review
-  order: 22
+  order: 30
   core: false
   prerequisites:
-    - stn-fm01-17-practice
+    - stn-fm01-05-grammar-qa
+    - stn-fm01-desune
+    - stn-fm01-12-grammar-mo
+    - stn-fm01-13-grammar-dewa
+    - stn-fm01-nationality-vs-origin
   lineRefs:
     - s-first-meeting-01-l5
-    - s-first-meeting-01-l8
+    - s-first-meeting-01-l7
     - s-first-meeting-01-l9
-  objectiveCode: identity-question
-  teachesConcepts: null
-  estMinutes: 3
+    - s-first-meeting-01-l10
+  objectiveCode: drill-discrimination
+  teachesConcepts:
+    - drill-discrimination
+  estMinutes: 4
   estLoad: light
   completion:
     kind: task_completed
@@ -25,154 +31,204 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems: []
-titleFa: تمرین تمایزها (اختیاری)
-objectiveFa: 'چند جفتِ شبیه‌به‌هم را از هم جدا کنی: ですか/ですね، は/も، و صداهای کشیده.'
+titleFa: تمرین تمایزهای دشوار (اختیاری)
+objectiveFa: چند تمایز دشوار این فصل را در چهار سؤال کوتاه تمرین کن.
 knowledge:
-  taughtHere: []
-  cumulativeBeforeCount: 325
-  cumulativeCount: 288
+  taughtHere:
+    - drill-discrimination
+  cumulativeBeforeCount: 334
+  cumulativeCount: 289
 ---
 
-# ایستگاه ۲۲ — تمرین تمایزها (اختیاری)
+# ایستگاه ۳۰ — تمرین تمایزهای دشوار (اختیاری)
 
-- نوع: `review` · هسته: اختیاری · زمان: ~۳′
-- هدف: چند جفتِ شبیه‌به‌هم را از هم جدا کنی: ですか/ですね، は/も، و صداهای کشیده.
-- پیش‌نیازها (محافظت‌شده): `stn-fm01-17-practice`
-- خطوط مکالمه: `s-first-meeting-01-l5` · `s-first-meeting-01-l8` · `s-first-meeting-01-l9`
-- در این ایستگاه تدریس می‌شود: —
+- نوع: `review` · هسته: اختیاری · زمان: ~۴′
+- هدف: چند تمایز دشوار این فصل را در چهار سؤال کوتاه تمرین کن.
+- پیش‌نیازها (محافظت‌شده): `stn-fm01-05-grammar-qa` · `stn-fm01-desune` · `stn-fm01-12-grammar-mo` · `stn-fm01-13-grammar-dewa` · `stn-fm01-nationality-vs-origin`
+- خطوط مکالمه: `s-first-meeting-01-l5` · `s-first-meeting-01-l7` · `s-first-meeting-01-l9` · `s-first-meeting-01-l10`
+- در این ایستگاه تدریس می‌شود: `drill-discrimination`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `blk-or2-drill` — exercise (تمرین)
-```yaml blk:blk-or2-drill
-kind: exercise
-id: blk-or2-drill
-exerciseIds:
-  - ex-fm01-or2-cloze-1
-  - ex-fm01-or2-cloze-2
-  - ex-fm01-or2-mp-1
+## بلوک 1 · `blk-or30-scene` — scene (کارت صحنه)
+```yaml blk:blk-or30-scene
+kind: scene
+id: blk-or30-scene
+titleFa: چهار تمایز
+bodyFa: ですکا در برابر ですね، は در برابر も، ملیت در برابر خاستگاه، و صدای ん — هر سؤال فقط یک مهارت را می‌سنجد.
 ```
 
-### سؤال `ex-fm01-or2-cloze-1` — cloze (جای‌خالی الگو) · d۲ · practice
-```yaml ex:ex-fm01-or2-cloze-1
+## بلوک 2 · `blk-or30-drill` — exercise (تمرین)
+```yaml blk:blk-or30-drill
+kind: exercise
+id: blk-or30-drill
+exerciseIds:
+  - ex-fm01-or30-desuka
+  - ex-fm01-or30-ha-mo
+  - ex-fm01-or30-origin
+  - ex-fm01-or30-n
+```
+
+### سؤال `ex-fm01-or30-desuka` — response-select (پاسخ موقعیتی) · d۳ · practice
+```yaml ex:ex-fm01-or30-desuka
 op: keep
-id: ex-fm01-or2-cloze-1
-type: cloze
+id: ex-fm01-or30-desuka
+type: response-select
 targetSkill: grammar
 targetConcept: gr-desu-qa
 assessesConcepts:
   - gr-desu-qa
-  - gr-desu-identity
-lineRef: s-first-meeting-01-l5
-difficulty: 2
-promptFa: کدام پایان برای جملهٔ «پس شما سورا-سان هستید» مناسب است؟
-promptJa: ソラさん___。
+lineRef: null
+difficulty: 3
+promptFa: می‌خواهی چیزی را که فهمیده‌ای تأیید کنی، نه سؤال مستقیم بپرسی. کدام پایان مناسب است؟
+promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: ですか
-  - id: b
-    label: です
-  - id: c
     label: ですね
-correctOptionId: c
-clozeTokens:
-  - ソラさん
-  - null
-  - 。
+  - id: b
+    label: ですか
+  - id: c
+    label: です
+correctOptionId: a
+clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «ですか» سؤال مستقیم می‌سازد.
-  b: «です» خبر ساده است؛ اینجا تأیید می‌خواهیم.
+  b: ですか سؤال مستقیم است، نه تأیید.
+  c: です جملهٔ خبری است و تأیید نمی‌سازد.
+production: null
 feedback:
-  f1Fa: گوینده برداشت خود را از نامی که شنیده، مودبانه تأیید می‌کند.
-  f2HintFa: در اینجا سؤال مستقیم پرسیده نمی‌شود؛ برداشت گوینده تأیید می‌شود.
-  f3ExplainFa: «ソラさんですね» یعنی «پس شما سورا-سان هستید».
+  f1Fa: تأیید با ね ساخته می‌شود.
+  f2HintFa: سؤال مستقیم با か ساخته می‌شود.
+  f3ExplainFa: ですね تأیید می‌کند؛ ですか سؤال می‌سازد.
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-or30-scene
 ```
-- هدف: `gr-desu-qa` + `gr-desu-identity`
+- هدف: `gr-desu-qa`
 - صوت: —
-- Hint (F2): در اینجا سؤال مستقیم پرسیده نمی‌شود؛ برداشت گوینده تأیید می‌شود.
+- Hint (F2): سؤال مستقیم با か ساخته می‌شود.
 
-### سؤال `ex-fm01-or2-cloze-2` — cloze (جای‌خالی الگو) · d۲ · practice
-```yaml ex:ex-fm01-or2-cloze-2
+### سؤال `ex-fm01-or30-ha-mo` — cloze (جای‌خالی الگو) · d۳ · practice
+```yaml ex:ex-fm01-or30-ha-mo
 op: keep
-id: ex-fm01-or2-cloze-2
+id: ex-fm01-or30-ha-mo
 type: cloze
 targetSkill: grammar
 targetConcept: gr-mo
 assessesConcepts:
   - gr-mo
-  - gr-desu-identity
-lineRef: s-first-meeting-01-l9
-difficulty: 2
-promptFa: 'جای خالی را کامل کن: «کیم هم چینی است؟»'
+lineRef: null
+difficulty: 3
+promptFa: 'جای خالی را پر کن: «کیم هم چینی است؟»'
 promptJa: キムさん___ ちゅうごくじんですか。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: は
-  - id: b
     label: も
+  - id: b
+    label: は
   - id: c
-    label: ね
-correctOptionId: b
+    label: か
+correctOptionId: a
 clozeTokens:
   - キムさん
   - null
-  - ちゅうごくじんですか
-  - 。
+  - ' ちゅうごくじんですか。'
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  c: «ね» نشانهٔ تأیید/هم‌دلی است و بعد از «です» می‌آید، نه به‌جای «は/も» در جایگاه موضوع جمله.
-  a: با «は» فقط دربارهٔ کیم به‌تنهایی پرسیده می‌شد؛ معنی «هم» را «も» می‌رساند.
+  b: は معنی «هم» نمی‌دهد.
+  c: か سؤال می‌سازد و در این جایگاه نمی‌نشیند.
+production: null
 feedback:
-  f1Fa: این سؤال معنی «هم» دارد.
-  f2HintFa: یامادا دارد ملیت کیم را با ملیت سورا مقایسه می‌کند.
-  f3ExplainFa: پاسخ درست «も» است.
+  f1Fa: برای معنی «هم» از も استفاده کن.
+  f2HintFa: は موضوع را مشخص می‌کند، نه «هم».
+  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-or30-scene
 ```
-- هدف: `gr-mo` + `gr-desu-identity`
+- هدف: `gr-mo`
 - صوت: —
-- Hint (F2): یامادا دارد ملیت کیم را با ملیت سورا مقایسه می‌کند.
+- Hint (F2): は موضوع را مشخص می‌کند، نه «هم».
 
-### سؤال `ex-fm01-or2-mp-1` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
-```yaml ex:ex-fm01-or2-mp-1
+### سؤال `ex-fm01-or30-origin` — response-select (پاسخ موقعیتی) · d۳ · practice
+```yaml ex:ex-fm01-or30-origin
 op: keep
-id: ex-fm01-or2-mp-1
+id: ex-fm01-or30-origin
+type: response-select
+targetSkill: grammar
+targetConcept: nationality-vs-origin
+assessesConcepts:
+  - nationality-vs-origin
+lineRef: null
+difficulty: 3
+promptFa: کدام جمله دربارهٔ خاستگاه است، نه ملیت؟
+promptJa: null
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: かんこくから きました。
+  - id: b
+    label: かんこくじんです。
+  - id: c
+    label: ちゅうごくじんですか。
+correctOptionId: a
+clozeTokens: null
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: この جمله دربارهٔ ملیت است.
+  c: この جمله سؤال دربارهٔ ملیت است، نه خاستگاه.
+production: null
+feedback:
+  f1Fa: به から きました دقت کن.
+  f2HintFa: خاستگاه با から きました گفته می‌شود.
+  f3ExplainFa: かんこくから きました = از کره آمده‌ام — خاستگاه.
+assessmentRole: practice
+referenceBlockId: blk-or30-scene
+```
+- هدف: `nationality-vs-origin`
+- صوت: —
+- Hint (F2): خاستگاه با から きました گفته می‌شود.
+
+### سؤال `ex-fm01-or30-n` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
+```yaml ex:ex-fm01-or30-n
+op: keep
+id: ex-fm01-or30-n
 type: listen-minimal-pair
 targetSkill: listening
-targetConcept: voc-sensee
+targetConcept: voc-kankokujin
 assessesConcepts:
-  - listen-vowel-length
-lineRef: s-first-meeting-01-l8
+  - listen-mora-n
+lineRef: null
 difficulty: 3
-promptFa: به واژه گوش بده و شکل درستِ آن را انتخاب کن.
+promptFa: 'گوش بده: کدام شکل کامل را شنیدی؟'
 promptJa: null
 promptJaReading: null
 audio:
   unit: word
-  wordId: voc-sensee
+  wordId: voc-kankokujin
 audioLineRef: null
 options:
   - id: a
-    label: せんせ
+    label: かここじん
   - id: b
-    label: せんせい
+    label: かんこくじん
   - id: c
-    label: せんせえ
+    label: かんこじん
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -180,15 +236,25 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  c: «せんせえ» کششِ پایانی را با «え+え» می‌نویسد؛ املای درستِ این واژه «え+い» است — همان せんせい.
-  a: صدای آخر کوتاه است — «せんせ» ناقص است؛ آخرین واکه جا افتاده.
+  a: かここじん مورای ん را جا انداخته.
+  c: かんこじん مورای く را جا انداخته.
+production: null
 feedback:
-  f1Fa: به کشیدگی آخر واژه توجه کن.
-  f2HintFa: 'واژهٔ درست ۴ مورا دارد: せ・ん・せ・い.'
-  f3ExplainFa: شکل درست «せんせい» است.
+  f1Fa: شنیده‌شده شش مورا داشت؛ مورای ん و く کامل بودند.
+  f2HintFa: شکل ناقصی که ん یا く را حذف کرده انتخاب نکن.
+  f3ExplainFa: かんこくじん = کره‌ای — کامل.
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-or30-scene
 ```
-- هدف: `voc-sensee` + `listen-vowel-length`
-- صوت: صوت مستقل واژه (voc-sensee)
-- Hint (F2): واژهٔ درست ۴ مورا دارد: せ・ん・せ・い.
+- هدف: `voc-kankokujin` + `listen-mora-n`
+- صوت: صوت مستقل واژه (voc-kankokujin)
+- Hint (F2): شکل ناقصی که ん یا く را حذف کرده انتخاب نکن.
+
+## بلوک 3 · `blk-or30-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-or30-wrap
+kind: wrap-up
+id: blk-or30-wrap
+titleFa: تمایزها
+itemsFa:
+  - تمایزها را با باکت و ساختار تشخیص بده، نه فقط با آهنگ صدا.
+```

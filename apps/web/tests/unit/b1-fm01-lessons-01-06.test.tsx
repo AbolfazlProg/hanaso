@@ -80,8 +80,8 @@ function renderSession(ex: Exercise): void {
 }
 
 describe('B1 §۲ — the unplaced name tile renders «[نامت]», never ___NAME___', () => {
-  it('exercise-session: the produce-template chip surface (real ex-fm01-g1-prod-2)', () => {
-    const ex = exById.get('ex-fm01-g1-prod-2')!;
+  it('exercise-session: the produce-template chip surface (real ex-fm01-p10-prod-name)', () => {
+    const ex = exById.get('ex-fm01-p10-prod-name')!;
     expect(ex.chips?.some((c) => c.ja === '___NAME___')).toBe(true);
     renderSession(ex);
     // the Persian-labelled tile is reachable…
@@ -97,7 +97,7 @@ describe('B1 §۲ — the unplaced name tile renders «[نامت]», never ___NA
 describe('B1 §۳ — the AはBです slot table is authored LTR (the Japanese order)', () => {
   it('stn-fm01-03 rule card: dir=ltr on the pattern-slot table', () => {
     const stn3 = bySlug.get('stn-fm01-03-grammar-desu')!;
-    const rule = stn3.blocks.find((b) => b.id === 'blk-g1-rule');
+    const rule = stn3.blocks.find((b) => b.id === 'blk-g4-rule');
     expect(rule && 'structureTable' in rule && rule.structureTable).toBeTruthy();
     const table = (rule as { structureTable: { headers: string[]; dir?: 'ltr' | 'rtl' } }).structureTable;
     // the columns are the pattern's SLOTS — Japanese reads left-to-right.
@@ -107,7 +107,7 @@ describe('B1 §۳ — the AはBです slot table is authored LTR (the Japanese o
 
   it('stn-fm01-04 comparison table stays RTL (Persian headers — the default)', () => {
     const stn4 = bySlug.get('stn-fm01-04-structure')!;
-    const rule = stn4.blocks.find((b) => b.id === 'blk-st-rule');
+    const rule = stn4.blocks.find((b) => b.id === 'blk-st5-rule');
     const table = (rule as { structureTable?: { headers: string[]; dir?: 'ltr' | 'rtl' } }).structureTable;
     expect(table?.dir).toBeUndefined();
   });

@@ -10,6 +10,15 @@
 معماری: Modular Monolith تک-استقرار (Next.js 16 App Router). این ریپو **فقط کد محصول، تست، زیرساخت و مستندات مهندسی** است؛
 پژوهش/طراحی/تصمیم‌ها در مرکز دانش مستقل نگهداری می‌شوند: `japanese-learning-kb` (متغیر محیطی یا clone هم‌سطح `KB_PATH`، پیش‌فرض `../japanese-learning-kb`).
 
+## ۱-بیس. استاندارد آموزشی (الزامی)
+
+مرجع رسمی و تک‌نسخه‌ای طراحی آموزشی: `docs/pedagogy/HANASO-PEDAGOGICAL-STANDARD.md`
+(شناسهٔ `HANASO-PEDAGOGICAL-STANDARD`، نسخهٔ ۱.۰.۰) و قالب‌های `docs/pedagogy/templates/`.
+هر تغییر محتوای آموزشی باید با این استاندارد و فرایند `docs/pedagogy/CONTENT-AUTHORING-WORKFLOW.md`
+سازگار باشد. فصل‌های L2+ نسخهٔ استاندارد را در `chapter.pedagogicalStandard` ثبت می‌کنند؛
+Validatorهای `STANDARD-VERSION`، `FSRS-UNIQUE` و `UNIT-COVERAGE` این را می‌بندند.
+استاندارد جایگزین Schema فنی نیست؛ محتوای نهایی با Exporter/Validator رسمی تولید می‌شود.
+
 ## ۲. ترتیب مطالعهٔ اجباری
 
 ۱) همین فایل → ۲) `README.md` + `PROJECT_STATUS.md` این ریپو → ۳) در KB به‌ترتیب: `START-HERE.md` →

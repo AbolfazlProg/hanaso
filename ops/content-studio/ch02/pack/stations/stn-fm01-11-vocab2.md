@@ -3,21 +3,20 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-2-kimu-san-no-shookai
+unit: mission-2-know-and-correct
 station:
   slug: stn-fm01-11-vocab2
   type: vocab
-  order: 11
+  order: 15
   core: true
   prerequisites:
-    - stn-fm01-10-reconnect
+    - stn-fm01-nationality
+    - stn-fm01-12-grammar-mo
   lineRefs:
-    - s-first-meeting-01-l9
     - s-first-meeting-01-l10
-    - s-first-meeting-01-l12
-  objectiveCode: identity-vocab-core
+  objectiveCode: kankokujin-word
   teachesConcepts: null
-  estMinutes: 4
+  estMinutes: 3
   estLoad: light
   completion:
     kind: task_completed
@@ -27,236 +26,73 @@ station:
   fsrsItems:
     - w-fm01-kankokujin
     - s-fm01-kankokujin
-    - w-fm01-kara
-    - s-fm01-kara
-    - w-fm01-kimashita
-    - s-fm01-kimashita
-titleFa: واژه‌های بخش دوم
-objectiveFa: 'سه واژهٔ تازهٔ بخش دوم را یاد بگیری: اهل کرهٔ جنوبی، از، آمده‌ام/آمد.'
+titleFa: واژهٔ «اهل کره»
+objectiveFa: واژهٔ ملیت کره‌ای را بشناس و ん را در واژه مشاهده کن.
 knowledge:
   taughtHere:
+    - kankokujin-word
     - voc-kankokujin
-    - voc-kara
-    - voc-kimashita
-  cumulativeBeforeCount: 311
-  cumulativeCount: 291
+  cumulativeBeforeCount: 315
+  cumulativeCount: 290
 ---
 
-# ایستگاه ۱۱ — واژه‌های بخش دوم
+# ایستگاه ۱۵ — واژهٔ «اهل کره»
 
-- نوع: `vocab` · هسته: بله · زمان: ~۴′
-- هدف: سه واژهٔ تازهٔ بخش دوم را یاد بگیری: اهل کرهٔ جنوبی، از، آمده‌ام/آمد.
-- پیش‌نیازها (محافظت‌شده): `stn-fm01-10-reconnect`
-- خطوط مکالمه: `s-first-meeting-01-l9` · `s-first-meeting-01-l10` · `s-first-meeting-01-l12`
-- در این ایستگاه تدریس می‌شود: `voc-kankokujin` · `voc-kara` · `voc-kimashita`
+- نوع: `vocab` · هسته: بله · زمان: ~۳′
+- هدف: واژهٔ ملیت کره‌ای را بشناس و ん را در واژه مشاهده کن.
+- پیش‌نیازها (محافظت‌شده): `stn-fm01-nationality` · `stn-fm01-12-grammar-mo`
+- خطوط مکالمه: `s-first-meeting-01-l10`
+- در این ایستگاه تدریس می‌شود: `kankokujin-word` · `voc-kankokujin`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `blk-v2-reading` — example-set (مجموعهٔ مثال (پلکان fading))
-```yaml blk:blk-v2-reading
-kind: example-set
-id: blk-v2-reading
-examples:
-  - id: v2-read-1
-    role: reading
-    ja: かんこくじん
-    reading: kankokujin
-    fa: اهل کرهٔ جنوبی
-    whyFa: این واژه را در خط ۱۰ شنیدی. حالا شکل نوشتهٔ آن را هم می‌بینی.
-    lineRef: s-first-meeting-01-l10
-  - id: v2-read-2
-    role: reading
-    ja: かんこくから きました。
-    reading: kankoku kara kimashita.
-    fa: از کرهٔ جنوبی آمده‌ام.
-    whyFa: این جمله را کیم در خط ۱۲ می‌گوید. دو واژهٔ تازهٔ این ایستگاه داخل آن هست.
-    lineRef: s-first-meeting-01-l12
+## بلوک 1 · `blk-v15-scene` — scene (کارت صحنه)
+```yaml blk:blk-v15-scene
+kind: scene
+id: blk-v15-scene
+titleFa: کره در مکالمه
+bodyFa: کیم خودش را معرفی می‌کند و می‌گوید از کره آمده. این‌جا فقط واژهٔ «کره‌ای» را می‌شناسی؛ صدای ん را بعداً در ایستگاه شنیداری تمرین می‌کنی.
 ```
 
-## بلوک 2 · `blk-v2-recycle` — exercise (تمرین)
-```yaml blk:blk-v2-recycle
-kind: exercise
-id: blk-v2-recycle
-exerciseIds:
-  - ex-fm01-v2-dec-1
-  - ex-fm01-v2-dec-2
+## بلوک 2 · `blk-v15-dialogue` — dialogue-player (پخش مکالمه)
+```yaml blk:blk-v15-dialogue
+kind: dialogue-player
+id: blk-v15-dialogue
+focusLineRefs:
+  - s-first-meeting-01-l10
+lineTeaching: true
 ```
+→ خطوط مکالمه در `reference/dialogue.md` — مواجهه، نه سؤال.
 
-### سؤال `ex-fm01-v2-dec-1` — kana-decode (خوانش واژهٔ کانایی) · d۱ · practice
-```yaml ex:ex-fm01-v2-dec-1
-op: keep
-id: ex-fm01-v2-dec-1
-type: kana-decode
-targetSkill: vocab
-targetConcept: voc-chuugokujin
-assessesConcepts:
-  - voc-chuugokujin
-lineRef: null
-difficulty: 1
-promptFa: برای مرور، واژه را بخوان و خوانش درستش را انتخاب کن.
-promptJa: ちゅうごくじん
-promptJaReading: chuugokujin
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: chuugokujin
-  - id: b
-    label: chugokujin
-  - id: c
-    label: chuugokjin
-correctOptionId: a
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  b: صدای کشیدهٔ «う» حذف شده است.
-  c: در بخش «ごく» یک «u» جا افتاده است.
-feedback:
-  f1Fa: به کشیدگی اول واژه دقت کن.
-  f2HintFa: 'تکه‌ها: ちゅう + ごく + じん.'
-  f3ExplainFa: خوانش درست «chuugokujin» است.
-assessmentRole: practice
-referenceBlockId: null
-```
-- هدف: `voc-chuugokujin`
-- صوت: —
-- Hint (F2): تکه‌ها: ちゅう + ごく + じん.
-
-### سؤال `ex-fm01-v2-dec-2` — kana-decode (خوانش واژهٔ کانایی) · d۱ · practice
-```yaml ex:ex-fm01-v2-dec-2
-op: keep
-id: ex-fm01-v2-dec-2
-type: kana-decode
-targetSkill: vocab
-targetConcept: voc-nihonjin
-assessesConcepts:
-  - voc-nihonjin
-lineRef: null
-difficulty: 1
-promptFa: برای مرور، واژه را بخوان و خوانش درستش را انتخاب کن.
-promptJa: にほんじん
-promptJaReading: nihonjin
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: nihonjen
-  - id: b
-    label: ninhonjin
-  - id: c
-    label: nihonjin
-correctOptionId: c
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  b: یک «n» اضافه در وسط واژه آمده است.
-  a: حرف «i» میان «n» و «j» جا افتاده است — «にほんじん» با i نوشته می‌شود.
-feedback:
-  f1Fa: این واژه را مورا‌به‌مورا بخوان.
-  f2HintFa: 'تکه‌ها: に + ほ + ん + じ + ん.'
-  f3ExplainFa: خوانش درست «nihonjin» است.
-assessmentRole: practice
-referenceBlockId: null
-```
-- هدف: `voc-nihonjin`
-- صوت: —
-- Hint (F2): تکه‌ها: に + ほ + ん + じ + ん.
-
-## بلوک 3 · `blk-v2-card-kankokujin` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v2-card-kankokujin
+## بلوک 3 · `blk-v15-card-kankokujin` — vocab-card (واژه‌کارت)
+```yaml blk:blk-v15-card-kankokujin
 kind: vocab-card
-id: blk-v2-card-kankokujin
+id: blk-v15-card-kankokujin
 wordId: voc-kankokujin
 ```
 → محتوای کامل در `reference/vocabulary.md`
 
-## بلوک 4 · `blk-v2-card-kara` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v2-card-kara
-kind: vocab-card
-id: blk-v2-card-kara
-wordId: voc-kara
-```
-→ محتوای کامل در `reference/vocabulary.md`
-
-## بلوک 5 · `blk-v2-card-kimashita` — vocab-card (واژه‌کارت)
-```yaml blk:blk-v2-card-kimashita
-kind: vocab-card
-id: blk-v2-card-kimashita
-wordId: voc-kimashita
-```
-→ محتوای کامل در `reference/vocabulary.md`
-
-## بلوک 6 · `blk-v2-drill` — exercise (تمرین)
-```yaml blk:blk-v2-drill
+## بلوک 4 · `blk-v15-drill-1` — exercise (تمرین)
+```yaml blk:blk-v15-drill-1
 kind: exercise
-id: blk-v2-drill
+id: blk-v15-drill-1
 exerciseIds:
-  - ex-fm01-v2-aud-2
-  - ex-fm01-v2-aud-1
-  - ex-fm01-v2-txt-1
+  - ex-fm01-v15-aud
+  - ex-fm01-v15-meaning
+  - ex-fm01-v15-cloze
 ```
 
-### سؤال `ex-fm01-v2-aud-2` — audio-meaning (شنیدن → معنی) · d۱ · practice
-```yaml ex:ex-fm01-v2-aud-2
+### سؤال `ex-fm01-v15-aud` — audio-meaning (شنیدن → معنی) · d۱ · practice
+```yaml ex:ex-fm01-v15-aud
 op: keep
-id: ex-fm01-v2-aud-2
-type: audio-meaning
-targetSkill: vocab
-targetConcept: voc-kara
-assessesConcepts: null
-lineRef: null
-difficulty: 1
-promptFa: این جمله را بشنو. «から» در این جمله چه نقشی دارد؟
-promptJa: null
-promptJaReading: null
-audio:
-  unit: sentence
-  text: かんこくから きました。
-audioLineRef: null
-options:
-  - id: a
-    label: مبدأ/خاستگاه را نشان می‌دهد («از …»)
-  - id: b
-    label: مقصد را نشان می‌دهد («به …»)
-  - id: c
-    label: مکانِ بودن را نشان می‌دهد («در …»)
-correctOptionId: a
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  b: «به» معنی から نیست؛ اینجا داریم مبدأ را می‌گوییم.
-  c: から برای مکانِ بودن «در» استفاده نمی‌شود.
-feedback:
-  f1Fa: «から» بعد از نام مکان می‌آید و مبدأ یا خاستگاه را نشان می‌دهد.
-  f2HintFa: جمله یعنی «از کرهٔ جنوبی آمده‌ام».
-  f3ExplainFa: در «かんこくから きました»، واژهٔ «から» یعنی «از» و پس از نام مکان قرار می‌گیرد.
-assessmentRole: practice
-referenceBlockId: blk-v2-card-kara
-```
-- هدف: `voc-kara`
-- صوت: صوت جمله: かんこくから きました。
-- Hint (F2): جمله یعنی «از کرهٔ جنوبی آمده‌ام».
-
-### سؤال `ex-fm01-v2-aud-1` — audio-meaning (شنیدن → معنی) · d۲ · practice
-```yaml ex:ex-fm01-v2-aud-1
-op: keep
-id: ex-fm01-v2-aud-1
+id: ex-fm01-v15-aud
 type: audio-meaning
 targetSkill: vocab
 targetConcept: voc-kankokujin
 assessesConcepts: null
-lineRef: null
-difficulty: 2
-promptFa: این واژه را بشنو. کدام ملیت است؟
+lineRef: s-first-meeting-01-l10
+difficulty: 1
+promptFa: به صدا گوش بده — کدام ملیت را شنیدی؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -265,11 +101,11 @@ audio:
 audioLineRef: null
 options:
   - id: a
-    label: اهل چین
+    label: چینی
   - id: b
-    label: اهل کرهٔ جنوبی
+    label: کره‌ای
   - id: c
-    label: اهل ژاپن
+    label: ژاپنی
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -277,41 +113,42 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «اهل چین» می‌شود ちゅうごくじん.
-  c: «اهل ژاپن» می‌شود にほんじん.
+  a: چینی = ちゅうごくじん؛ این واژه با «کان» آغاز می‌شود.
+  c: ژاپنی = にほんじん؛ این واژه با «نی» آغاز نمی‌شود.
+production: null
 feedback:
-  f1Fa: به بخش آغازین واژه گوش بده.
-  f2HintFa: واژه با «かんこく» آغاز می‌شود.
-  f3ExplainFa: «かんこくじん» یعنی «اهل کرهٔ جنوبی».
+  f1Fa: به صدای ん در میانهٔ واژه دقت کن.
+  f2HintFa: 'کشور، کره است: kankoku.'
+  f3ExplainFa: かんこくじん = کره‌ای (اهل کره).
 assessmentRole: practice
-referenceBlockId: blk-v2-card-kankokujin
+referenceBlockId: blk-v15-card-kankokujin
 ```
 - هدف: `voc-kankokujin`
 - صوت: صوت مستقل واژه (voc-kankokujin)
-- Hint (F2): واژه با «かんこく» آغاز می‌شود.
+- Hint (F2): کشور، کره است: kankoku.
 
-### سؤال `ex-fm01-v2-txt-1` — meaning-select (تشخیص معنی (متن → فارسی)) · d۲ · practice
-```yaml ex:ex-fm01-v2-txt-1
+### سؤال `ex-fm01-v15-meaning` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
+```yaml ex:ex-fm01-v15-meaning
 op: keep
-id: ex-fm01-v2-txt-1
+id: ex-fm01-v15-meaning
 type: meaning-select
 targetSkill: vocab
-targetConcept: voc-kimashita
+targetConcept: voc-kankokujin
 assessesConcepts: null
-lineRef: s-first-meeting-01-l12
-difficulty: 2
-promptFa: معنی «きました» چیست؟
-promptJa: きました
+lineRef: s-first-meeting-01-l10
+difficulty: 1
+promptFa: この واژه چه معنایی دارد؟
+promptJa: かんこくじん
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: می‌آید (الان/معمولاً)
+    label: چینی / اهل چین
   - id: b
-    label: خواهد آمد
+    label: ایرانی / اهل ایران
   - id: c
-    label: آمد / آمده‌ام
+    label: کره‌ای / اهل کره
 correctOptionId: c
 clozeTokens: null
 chunks: null
@@ -319,25 +156,158 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: این معنی حال/عادت نیست؛ شکل جمله دربارهٔ آمدنِ انجام‌شده است.
-  b: این معنی آینده نیست.
+  a: چینی = ちゅうごくじん.
+  b: ایرانی = イランじん.
+production: null
 feedback:
-  f1Fa: این واژه شکل گذشتهٔ مودبانهٔ «آمدن» است.
-  f2HintFa: در جملهٔ کیم یعنی «از کرهٔ جنوبی آمده‌ام».
-  f3ExplainFa: «きました» یعنی «آمد / آمده‌ام».
+  f1Fa: به بخش かんこく دقت کن.
+  f2HintFa: کشور، کره است.
+  f3ExplainFa: かんこくじん = کره‌ای (اهل کره).
 assessmentRole: practice
-referenceBlockId: blk-v2-card-kimashita
+referenceBlockId: blk-v15-card-kankokujin
 ```
-- هدف: `voc-kimashita`
+- هدف: `voc-kankokujin`
 - صوت: —
-- Hint (F2): در جملهٔ کیم یعنی «از کرهٔ جنوبی آمده‌ام».
+- Hint (F2): کشور، کره است.
 
-## بلوک 7 · `blk-v2-wrap` — wrap-up (جمع‌بندی)
-```yaml blk:blk-v2-wrap
+### سؤال `ex-fm01-v15-cloze` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-v15-cloze
+op: keep
+id: ex-fm01-v15-cloze
+type: cloze
+targetSkill: grammar
+targetConcept: country-pattern
+assessesConcepts:
+  - country-pattern
+  - voc-kankokujin
+lineRef: s-first-meeting-01-l10
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «کره‌ای»'
+promptJa: かんこく___
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: じん
+  - id: b
+    label: さん
+  - id: c
+    label: です
+correctOptionId: a
+clozeTokens:
+  - かんこく
+  - null
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: さん پسوند خطاب است، نه بخش ملیت.
+  c: です پایان جمله است، نه بخش واژه.
+production: null
+feedback:
+  f1Fa: بخش دوم واژهٔ ملیت را انتخاب کن.
+  f2HintFa: نام کشور + بخش ملیت.
+  f3ExplainFa: かんこくじん = کره‌ای.
+assessmentRole: practice
+referenceBlockId: blk-v15-card-kankokujin
+```
+- هدف: `country-pattern` + `voc-kankokujin`
+- صوت: —
+- Hint (F2): نام کشور + بخش ملیت.
+
+## بلوک 5 · `blk-v15-rule` — rule-step (اسلاید تک‌مفهوم)
+```yaml blk:blk-v15-rule
+kind: rule-step
+id: blk-v15-rule
+role: explain
+titleFa: بخش‌بندی واژه
+bodyFa: かんこく + じん = ملیت. بخش اول کشور است و بخش دوم «اهل».
+miniTable:
+  headers:
+    - かんこく
+    - +
+    - じん
+    - =
+  rows:
+    - - کره
+      - +
+      - اهل
+      - کره‌ای
+  dir: rtl
+```
+
+## بلوک 6 · `blk-v15-examples` — example-set (مجموعهٔ مثال (پلکان fading))
+```yaml blk:blk-v15-examples
+kind: example-set
+id: blk-v15-examples
+examples:
+  - id: v15-ex1
+    role: reading
+    ja: かんこくじん
+    reading: かんこくじん
+    fa: کره‌ای — با ん کامل
+```
+
+## بلوک 7 · `blk-v15-drill-2` — exercise (تمرین)
+```yaml blk:blk-v15-drill-2
+kind: exercise
+id: blk-v15-drill-2
+exerciseIds:
+  - ex-fm01-v15-reading
+```
+
+### سؤال `ex-fm01-v15-reading` — kana-decode (خوانش واژهٔ کانایی) · d۱ · practice
+```yaml ex:ex-fm01-v15-reading
+op: keep
+id: ex-fm01-v15-reading
+type: kana-decode
+targetSkill: vocab
+targetConcept: voc-kankokujin
+assessesConcepts:
+  - voc-kankokujin
+lineRef: s-first-meeting-01-l10
+difficulty: 1
+promptFa: 'この واژه را کانا‌به‌کانا بخوان:'
+promptJa: かんこくじん
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: kankokujin
+  - id: b
+    label: kankoku
+  - id: c
+    label: kokujin
+correctOptionId: a
+clozeTokens: null
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: kankoku فقط «کره» است، بدون じん.
+  c: kokujin دو مورای آغازین و ん را جا انداخته.
+production: null
+feedback:
+  f1Fa: 'واژه را مورا‌به‌مورا بخوان: کان-کو-کو-جین.'
+  f2HintFa: 'توجه: ん یک مورای کامل است و く بعدش می‌آید.'
+  f3ExplainFa: かんこくじん = kankokujin = کره‌ای.
+assessmentRole: practice
+referenceBlockId: blk-v15-card-kankokujin
+```
+- هدف: `voc-kankokujin`
+- صوت: —
+- Hint (F2): توجه: ん یک مورای کامل است و く بعدش می‌آید.
+
+## بلوک 8 · `blk-v15-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-v15-wrap
 kind: wrap-up
-id: blk-v2-wrap
-titleFa: جمع‌بندی واژه‌های بخش دوم
+id: blk-v15-wrap
+titleFa: かんこくじん
 itemsFa:
-  - 'در این ایستگاه سه واژهٔ تازه یاد گرفتی: かんこくじん (اهل کرهٔ جنوبی)، から (از) و きました (آمده‌ام/آمد).'
-  - حالا می‌توانی با این واژه‌ها دربارهٔ ملیت و خاستگاه جمله بسازی.
+  - かんこくじん = کره‌ای / اهل کره.
+  - この واژه را با ちゅうごくじん (چینی) قاطی نکن؛ آغاز و میانهٔ واژه فرق دارد.
 ```

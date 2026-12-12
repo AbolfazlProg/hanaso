@@ -55,27 +55,16 @@ export const LEVEL_POLICIES: LevelPolicy[] = [
       // clusters (2+3). Numbers are owner-tunable DATA per DD-091/OQ-035.
       vocabCore: [4, 11],
       grammarClusters: [1, 5],
-      stationsCore: [8, 20],
+      stationsCore: [8, 26],
       /*
-       * TASK-HANASO-21 (OBS-003): the cap is raised to the honest budget of
-       * the owner-approved 05B two-unit architecture (18 core stations, ~71').
-       * The old 55' cap only "held" because the declared chapter estMinutes
-       * was the dishonest 45' — exactly what the audit caught. The S3
-       * over-target exception stays documented; the time budget no longer
-       * lies to keep it.
-       *
-       * JOURNEY-FIX 2026-11-23 §۵ (honest station timing): the per-station
-       * estimates were recalibrated to the per-block model (cards/exercises/
-       * listening, not a flat 4'), raising the chapter's honest budget to 91'
-       * (80' core + 11' optional). The window moves [35,75] → [40,95] on the
-       * same honest-budget justification: the cap describes reality, it does
-       * not compress it.
-       *
-       * AUDIO-UNIT/KANJI 2026-11-23 §۲: the dedicated kanji station
-       * (stn-fm01-23-kanji, +7') raises the honest budget to 98' (87' core +
-       * 11' optional) — the window moves [40,95] → [40,105] on the same rule.
+       * HANASO-PEDAGOGICAL-STANDARD v1.0.0 / CH02 REDESIGN v3: the chapter is the
+       * registered 26-core-station + 4-optional-station professional redesign
+       * (30 stations total). The old 18-core cap described the 23-station map;
+       * the honest sum is 110′ (95′ core + 15′ optional). The window moves to
+       * [40,115] on the same honest-budget rule (the cap describes reality, it
+       * does not compress it).
        */
-      chapterMinutes: [40, 105],
+      chapterMinutes: [40, 115],
       dialogueLines: [6, 14],
       listeningSpeed: 0.9,
       furigana: 'all',

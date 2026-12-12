@@ -16,7 +16,9 @@ import { computeMastery, type MasteryResult } from '@/modules/mastery';
 export type ExerciseAnswerPayload =
   | { kind: 'option'; optionId: string }
   | { kind: 'order'; orderedIds: string[] }
-  | { kind: 'build'; chipOrder: string[]; nameValue?: string };
+  | { kind: 'build'; chipOrder: string[]; nameValue?: string }
+  /** HANASO-PEDAGOGICAL-STANDARD §3.7 — a real free-production attempt. */
+  | { kind: 'text'; text: string };
 
 export interface GradeOutcome {
   correct: boolean;
@@ -64,12 +66,30 @@ export interface GradeOutcome {
    * (it would leak which options are wrong).
    */
   distractorRationaleFa?: string;
+  /**
+   * HANASO-PEDAGOGICAL-STANDARD §3.7 — the open-production self-check material,
+   * returned ONLY after a real attempt: the model answer + the authored
+   * checklist. Nothing here is an automatic correctness verdict.
+   */
+  selfCheck?: { modelAnswerJa: string; modelAnswerFa: string; checklistFa: string[] };
 }
 
 /** Grade one answer at a given attempt number (1-based) against the ladder. */
 export function gradeExerciseAnswer(ex: Exercise, answer: ExerciseAnswerPayload, attemptNo = 1): GradeOutcome {
   const correct = isCorrect(ex, answer);
   if (correct) {
+    if (ex.type === 'open-production') {
+      return {
+        correct: true,
+        level: 0,
+        feedbackFa: 'تلاشت ثبت شد — حالا با نمونهٔ پاسخ مقایسه کن و چک‌لیست را بررسی کن.',
+        selfCheck: {
+          modelAnswerJa: ex.production?.modelAnswerJa ?? '',
+          modelAnswerFa: ex.production?.modelAnswerFa ?? '',
+          checklistFa: ex.production?.checklistFa ?? [],
+        },
+      };
+    }
     return { correct: true, level: 0, feedbackFa: 'درست!' };
   }
   const level = attemptNo <= 1 ? 1 : attemptNo === 2 ? 2 : 3;
@@ -146,6 +166,7 @@ function correctKeyTexts(ex: Exercise): string[] {
       if (chip) texts.push(chip.ja);
     }
   }
+  if (ex.production?.modelAnswerJa) texts.push(ex.production.modelAnswerJa);
   return texts.filter((t) => t && t !== '___NAME___' && t !== '[نام]です');
 }
 
@@ -199,6 +220,10 @@ function isCorrect(ex: Exercise, answer: ExerciseAnswerPayload): boolean {
       return answer.kind === 'order' && arraysEqual(answer.orderedIds, ex.correctOrder ?? []);
     case 'produce-template':
       return answer.kind === 'build' && arraysEqual(answer.chipOrder, ex.acceptedChipOrder ?? []);
+    case 'open-production':
+      // No automatic Japanese grammar scoring: a real attempt (non-empty text) is
+      // accepted as a completed attempt, never claimed as a correct sentence.
+      return answer.kind === 'text' && answer.text.trim().length > 0;
   }
 }
 
@@ -217,6 +242,8 @@ function revealText(ex: Exercise): string {
         .sort((a, b) => (ex.acceptedChipOrder?.indexOf(a.id) ?? 0) - (ex.acceptedChipOrder?.indexOf(b.id) ?? 0))
         .map((c) => c.ja)
         .join(' ');
+    case 'open-production':
+      return ex.production?.modelAnswerJa ?? '';
     default: {
       const correct = ex.options?.find((o) => o.id === ex.correctOptionId);
       return correct?.label ?? '';
@@ -385,6 +412,13 @@ export interface ClientExercise {
   chips?: { id: string; ja: string }[];
   lineRef?: string;
   /**
+   * HANASO-PEDAGOGICAL-STANDARD §3.7 — the free-production task's LEARNER-FACING
+   * material: the situation, the self-check checklist and the pre-attempt nudge.
+   * The model answer NEVER crosses to the client before the attempt (it rides
+   * the grade response's `selfCheck` field only after a real attempt).
+   */
+  production?: { scenarioFa: string; checklistFa: string[]; hintFa: string };
+  /**
    * TASK-LEARNING-08 Addendum-5 §3 — the QUESTION's own sound (committed
    * asset): attached ONLY where hearing it is part of the prompt, never the
    * answer key:
@@ -448,5 +482,8 @@ export function toClientExercise(ex: Exercise): ClientExercise {
     chunks: ex.chunks ? shuffleSeeded(ex.chunks, `${ex.id}:chunks`) : undefined,
     chips: ex.chips,
     lineRef: ex.lineRef,
+    production: ex.production
+      ? { scenarioFa: ex.production.scenarioFa, checklistFa: ex.production.checklistFa, hintFa: ex.production.hintFa }
+      : undefined,
   };
 }

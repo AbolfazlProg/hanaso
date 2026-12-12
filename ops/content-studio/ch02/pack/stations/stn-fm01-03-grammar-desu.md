@@ -3,19 +3,19 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-1-saijo-no-aisatsu
+unit: mission-1-first-meeting
 station:
   slug: stn-fm01-03-grammar-desu
   type: grammar
-  order: 3
+  order: 4
   core: true
   prerequisites:
-    - stn-fm01-02-vocab
+    - stn-fm01-nationality
   lineRefs:
     - s-first-meeting-01-l3
     - s-first-meeting-01-l6
     - s-first-meeting-01-l8
-  objectiveCode: identity-statement
+  objectiveCode: gr-desu-identity
   teachesConcepts: null
   estMinutes: 5
   estLoad: medium
@@ -26,46 +26,45 @@ station:
   introducesGlyphs: null
   fsrsItems:
     - gr-fm01-desu-identity
-titleFa: جملهٔ سادهٔ «X هست Y» — AはBです
-objectiveFa: با الگوی «AはBです» یک جملهٔ ساده دربارهٔ خودت یا دیگران بساز.
+titleFa: جملهٔ خبری — AはBです
+objectiveFa: یک جملهٔ سادهٔ خبری برای معرفی هویت بساز.
 knowledge:
   taughtHere:
     - gr-desu-identity
-    - identity-statement
   cumulativeBeforeCount: 298
-  cumulativeCount: 290
+  cumulativeCount: 289
 ---
 
-# ایستگاه ۳ — جملهٔ سادهٔ «X هست Y» — AはBです
+# ایستگاه ۴ — جملهٔ خبری — AはBです
 
 - نوع: `grammar` · هسته: بله · زمان: ~۵′
-- هدف: با الگوی «AはBです» یک جملهٔ ساده دربارهٔ خودت یا دیگران بساز.
-- پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab`
+- هدف: یک جملهٔ سادهٔ خبری برای معرفی هویت بساز.
+- پیش‌نیازها (محافظت‌شده): `stn-fm01-nationality`
 - خطوط مکالمه: `s-first-meeting-01-l3` · `s-first-meeting-01-l6` · `s-first-meeting-01-l8`
-- در این ایستگاه تدریس می‌شود: `gr-desu-identity` · `identity-statement`
+- در این ایستگاه تدریس می‌شود: `gr-desu-identity`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `blk-g1-dialogue` — dialogue-player (پخش مکالمه)
-```yaml blk:blk-g1-dialogue
+## بلوک 1 · `blk-g4-dialogue` — dialogue-player (پخش مکالمه)
+```yaml blk:blk-g4-dialogue
 kind: dialogue-player
-id: blk-g1-dialogue
-lineTeaching: true
+id: blk-g4-dialogue
 focusLineRefs:
   - s-first-meeting-01-l3
   - s-first-meeting-01-l6
+  - s-first-meeting-01-l8
+lineTeaching: true
 ```
 → خطوط مکالمه در `reference/dialogue.md` — مواجهه، نه سؤال.
 
-## بلوک 2 · `blk-g1-rule` — rule-card (کارت قاعده)
-```yaml blk:blk-g1-rule
+## بلوک 2 · `blk-g4-rule` — rule-card (کارت قاعده)
+```yaml blk:blk-g4-rule
 kind: rule-card
-id: blk-g1-rule
-patternJa: AはBです
-titleFa: 'جملهٔ هویت: «A، B است»'
-bodyFa: 'با این الگو دربارهٔ یک شخص یا چیز حرف می‌زنی: اول موضوع را می‌آوری، بعد は را می‌گذاری، سپس هویت یا نقش را می‌گویی و در پایان です می‌آید. は در این کاربرد «وا» خوانده می‌شود و موضوع جمله را نشان می‌دهد؛ آن را همیشه معادل دقیق فاعل فارسی ندان.'
+id: blk-g4-rule
+patternJa: A は B です
+titleFa: دربارهٔ A، اطلاعات B را می‌دهم
+bodyFa: は موضوع جمله را مشخص می‌کند و です جمله را مؤدبانه و خبری می‌کند. در این نقش، は «وا» خوانده می‌شود.
 structureTable:
-  dir: ltr
   headers:
     - A (موضوع)
     - は
@@ -74,82 +73,62 @@ structureTable:
   rows:
     - - わたし
       - は
-      - にほんじん
-      - です
-    - - ソラさん
-      - は
-      - ちゅうごくじん
-      - です
-    - - アリさん
-      - は
       - イランじん
       - です
-persianBridgeFa: 'در این الگوی ساده، ترتیب ژاپنی برای فارسی‌زبان‌ها نسبتاً آشناست: موضوع، سپس اطلاعاتی که دربارهٔ آن می‌دهیم و در پایان です. توجه کن که این شباهت را نباید به همهٔ ساخت‌های ژاپنی تعمیم داد. عبارت «だいがくの せんせい» در خط ۸ به معنی «استاد دانشگاه» است؛ ذرهٔ の در این فصل به‌طور مستقل آموزش داده نمی‌شود.'
+  dir: ltr
 ```
 
 جدول ساختار (dir=ltr):
 
 | A (موضوع) | は | B (هویت) | です |
 | --- | --- | --- | --- |
-| わたし | は | にほんじん | です |
-| ソラさん | は | ちゅうごくじん | です |
-| アリさん | は | イランじん | です |
+| わたし | は | イランじん | です |
 
 
-## بلوک 3 · `blk-g1-examples` — example-set (مجموعهٔ مثال (پلکان fading))
-```yaml blk:blk-g1-examples
-kind: example-set
-id: blk-g1-examples
-examples:
-  - id: g1-ex-1
-    role: anchor
-    ja: わたしは にほんじんです。
-    reading: watashi wa nihonjin desu
-    fa: من ژاپنی هستم.
-    whyFa: این جمله از خود مکالمه (خط ۳) آمده و نمونهٔ کامل همین الگو است.
-    lineRef: s-first-meeting-01-l3
-  - id: g1-ex-2
-    role: near
-    ja: ソラさんは ちゅうごくじんです。
-    reading: sora-san wa chuugokujin desu
-    fa: سورا-سان چینی است.
-    whyFa: ساخت جمله همان است؛ فقط موضوع و ملیت تغییر کرده‌اند.
-    lineRef: s-first-meeting-01-l6
-  - id: g1-ex-3
-    role: varied
-    ja: アリさんは だいがくの せんせいです。
-    reading: ari-san wa daigaku no sensee desu
-    fa: علی استاد دانشگاه است.
-    whyFa: 'بافت تازه: شغل با ترکیب の.'
-    lineRef: s-first-meeting-01-l8
-  - id: g1-ex-4
-    role: faded
-    ja: ___は イランじんです。
-    reading: … wa iranjin desu
-    fa: ... ایرانی است/هستم.
-    whyFa: حالا نوبت توست؛ جای خالی را با یک نام پر کن.
-    selfExplainFa: جای خالی را با نام دلخواه پر کن و جمله را یک‌بار بلند بخوان.
+## بلوک 3 · `blk-g4-structured` — structured-input (ورودی ساختاریافته)
+```yaml blk:blk-g4-structured
+kind: structured-input
+id: blk-g4-structured
+questionFa: در جملهٔ «わたしは イランじんです» کدام بخش موضوع جمله را مشخص می‌کند؟
+lineRef: s-first-meeting-01-l3
+options:
+  - id: a
+    label: わたし
+  - id: b
+    label: は
+  - id: c
+    label: です
+correctOptionId: b
+explainFa: は موضوع جمله را مشخص می‌کند و در این نقش «وا» خوانده می‌شود.
+assessesConcepts:
+  - gr-desu-identity
 ```
 
-## بلوک 4 · `blk-g1-engage-1` — exercise (تمرین)
-```yaml blk:blk-g1-engage-1
+## بلوک 4 · `blk-g4-drill` — exercise (تمرین)
+```yaml blk:blk-g4-drill
 kind: exercise
-id: blk-g1-engage-1
+id: blk-g4-drill
 exerciseIds:
-  - ex-fm01-g1-order-1
+  - ex-fm01-g4-order
+  - ex-fm01-g4-cloze-ha
+  - ex-fm01-g4-cloze-desu
+  - ex-fm01-g4-meaning
+  - ex-fm01-g4-ha-role
+  - ex-fm01-g4-prod
 ```
 
-### سؤال `ex-fm01-g1-order-1` — word-order (چیدن قطعه‌ها به ترتیب) · d۱ · practice
-```yaml ex:ex-fm01-g1-order-1
+### سؤال `ex-fm01-g4-order` — word-order (چیدن قطعه‌ها به ترتیب) · d۱ · practice
+```yaml ex:ex-fm01-g4-order
 op: keep
-id: ex-fm01-g1-order-1
+id: ex-fm01-g4-order
 type: word-order
 targetSkill: grammar
 targetConcept: gr-desu-identity
-assessesConcepts: null
-lineRef: s-first-meeting-01-l6
+assessesConcepts:
+  - gr-desu-identity
+lineRef: s-first-meeting-01-l3
 difficulty: 1
-promptFa: جملهٔ «من چینی هستم» را مرتب کن.
+promptFa: قطعات را برای ساختن «من ایرانی‌ام» مرتب کن.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -158,87 +137,104 @@ options: null
 correctOptionId: null
 clozeTokens: null
 chunks:
-  - id: c1
+  - id: g1
     ja: わたしは
-  - id: c2
-    ja: ちゅうごくじん
-  - id: c3
+  - id: g2
+    ja: イランじん
+  - id: g3
     ja: です
 correctOrder:
-  - c1
-  - c2
-  - c3
+  - g1
+  - g2
+  - g3
 chips: null
 acceptedChipOrder: null
-distractorRationaleFa: {}
+distractorRationaleFa: null
+production: null
 feedback:
-  f1Fa: اول بگو دربارهٔ چه کسی حرف می‌زنی، بعد هویت را بگو؛ پایان‌بندی مؤدبانه همیشه آخر جمله می‌آید.
-  f2HintFa: ضمیرِ «من» اول می‌آید و پایان‌بندی مؤدبانه همیشه آخر این جمله می‌نشیند.
-  f3ExplainFa: 'جملهٔ درست: «わたしは ちゅうごくじんです» یعنی «من چینی هستم».'
+  f1Fa: اول موضوع، بعد اطلاعات، آخر پایان‌بندی مؤدبانه.
+  f2HintFa: موضوع اول می‌آید؛ پایان‌بندی مؤدبانه همیشه آخر است.
+  f3ExplainFa: わたしは イランじんです = من ایرانی‌ام (AはBです).
 assessmentRole: practice
-referenceBlockId: blk-g1-rule
+referenceBlockId: blk-g4-rule
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): ضمیرِ «من» اول می‌آید و پایان‌بندی مؤدبانه همیشه آخر این جمله می‌نشیند.
+- Hint (F2): موضوع اول می‌آید؛ پایان‌بندی مؤدبانه همیشه آخر است.
 
-## بلوک 5 · `blk-g1-input` — structured-input (ورودی ساختاریافته)
-```yaml blk:blk-g1-input
-kind: structured-input
-id: blk-g1-input
-questionFa: طبق خط ۸، شغل علی-سان چیست؟
-lineRef: s-first-meeting-01-l8
-assessesConcepts:
-  - gr-desu-identity
-  - voc-sensee
-  - voc-daigaku
-options:
-  - id: a
-    label: استاد دانشگاه
-  - id: b
-    label: دانشجوی دانشگاه
-  - id: c
-    label: مدیر دانشگاه
-correctOptionId: a
-explainFa: «だいがく» یعنی «دانشگاه» و «せんせい» یعنی «معلم یا استاد». عبارت «だいがくの せんせい» در این مکالمه یعنی «استاد دانشگاه». ذرهٔ の در این فصل به‌صورت مستقل آموزش داده نمی‌شود.
-```
-
-## بلوک 6 · `blk-g1-drill` — exercise (تمرین)
-```yaml blk:blk-g1-drill
-kind: exercise
-id: blk-g1-drill
-exerciseIds:
-  - ex-fm01-g1-cloze-1
-  - ex-fm01-g1-prod-1
-  - ex-fm01-g1-prod-2
-```
-
-### سؤال `ex-fm01-g1-cloze-1` — cloze (جای‌خالی الگو) · d۱ · practice
-```yaml ex:ex-fm01-g1-cloze-1
+### سؤال `ex-fm01-g4-cloze-ha` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-g4-cloze-ha
 op: keep
-id: ex-fm01-g1-cloze-1
+id: ex-fm01-g4-cloze-ha
 type: cloze
 targetSkill: grammar
 targetConcept: gr-desu-identity
-assessesConcepts: null
-lineRef: s-first-meeting-01-l8
+assessesConcepts:
+  - gr-desu-identity
+lineRef: s-first-meeting-01-l3
 difficulty: 1
-promptFa: 'جای خالی را کامل کن: «علی-سان ایرانی است.»'
-promptJa: アリさんは イランじん ___。
+promptFa: 'جای خالی را پر کن: «من ایرانی‌ام»'
+promptJa: わたし___イランじんです。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: ですか
+    label: は
+  - id: b
+    label: さん
+  - id: c
+    label: です
+correctOptionId: a
+clozeTokens:
+  - わたし
+  - null
+  - イランじんです。
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: さん پسوند نام است و بعد از わたし نمی‌آید.
+  c: です پایان جمله است، نه نشانهٔ موضوع.
+production: null
+feedback:
+  f1Fa: بعد از わたし، نشانه‌ای می‌آید که موضوع جمله را مشخص می‌کند.
+  f2HintFa: همان نشانه‌ای که «وا» خوانده می‌شود.
+  f3ExplainFa: わたしは = «دربارهٔ من…». は موضوع جمله را مشخص می‌کند و در این نقش «وا» خوانده می‌شود.
+assessmentRole: practice
+referenceBlockId: blk-g4-rule
+```
+- هدف: `gr-desu-identity`
+- صوت: —
+- Hint (F2): همان نشانه‌ای که «وا» خوانده می‌شود.
+
+### سؤال `ex-fm01-g4-cloze-desu` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-g4-cloze-desu
+op: keep
+id: ex-fm01-g4-cloze-desu
+type: cloze
+targetSkill: grammar
+targetConcept: gr-desu-identity
+assessesConcepts:
+  - gr-desu-identity
+lineRef: s-first-meeting-01-l8
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «علی استاد است»'
+promptJa: アリさんは せんせい___。
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: は
   - id: b
     label: です
   - id: c
-    label: ですね
+    label: じん
 correctOptionId: b
 clozeTokens:
-  - アリさんは
-  - イランじん
+  - アリさんは せんせい
   - null
   - 。
 chunks: null
@@ -246,73 +242,123 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «ですか» جمله را به سؤال تبدیل می‌کند، اما اینجا جمله خبری است.
-  c: «ですね» برای تأیید یا بازگوییِ چیزی است که گوینده آن را فهمیده؛ اینجا فقط هویت علی را بیان می‌کنیم.
+  a: は بعد از موضوع می‌آید، نه در پایان جمله.
+  c: じん بخش واژهٔ ملیت است، نه پایان جمله.
+production: null
 feedback:
-  f1Fa: این جمله خبری است؛ نه سؤال است و نه تأیید.
-  f2HintFa: برای گفتن «A، B است»، پایان‌بندی مؤدبانهٔ جملهٔ خبری در جای خالی می‌نشیند.
-  f3ExplainFa: 'جملهٔ درست: «アリさんは イランじんです»؛ یعنی «علی-سان ایرانی است».'
+  f1Fa: جمله خبری و مؤدبانه است؛ به پایان‌بندی نیاز دارد.
+  f2HintFa: همان بخشی که در جملهٔ خبری قبلی هم آخر آمد؛ به پایان جمله دقت کن.
+  f3ExplainFa: アリさんは せんせいです = علی استاد است.
 assessmentRole: practice
-referenceBlockId: blk-g1-rule
+referenceBlockId: blk-g4-rule
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): برای گفتن «A، B است»، پایان‌بندی مؤدبانهٔ جملهٔ خبری در جای خالی می‌نشیند.
+- Hint (F2): همان بخشی که در جملهٔ خبری قبلی هم آخر آمد؛ به پایان جمله دقت کن.
 
-### سؤال `ex-fm01-g1-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
-```yaml ex:ex-fm01-g1-prod-1
+### سؤال `ex-fm01-g4-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-g4-meaning
 op: keep
-id: ex-fm01-g1-prod-1
-type: produce-template
-targetSkill: production
+id: ex-fm01-g4-meaning
+type: cloze
+targetSkill: grammar
 targetConcept: gr-desu-identity
-assessesConcepts: null
+assessesConcepts:
+  - gr-desu-identity
+lineRef: s-first-meeting-01-l6
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «سورا چینی است»'
+promptJa: ソラさんは ちゅうごくじん___。
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: です
+  - id: b
+    label: ですか
+  - id: c
+    label: ですね
+correctOptionId: a
+clozeTokens:
+  - ソラさんは ちゅうごくじん
+  - null
+  - 。
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: ですか سؤال می‌سازد؛ این جمله خبری است.
+  c: ですね تأیید می‌سازد، نه خبر.
+production: null
+feedback:
+  f1Fa: جمله خبری است، نه سؤال و نه تأیید.
+  f2HintFa: همان پایان‌بندی سادهٔ الگو.
+  f3ExplainFa: ソラさんは ちゅうごくじんです = سورا چینی است.
+assessmentRole: practice
+referenceBlockId: blk-g4-rule
+```
+- هدف: `gr-desu-identity`
+- صوت: —
+- Hint (F2): همان پایان‌بندی سادهٔ الگو.
+
+### سؤال `ex-fm01-g4-ha-role` — response-select (پاسخ موقعیتی) · d۱ · practice
+```yaml ex:ex-fm01-g4-ha-role
+op: keep
+id: ex-fm01-g4-ha-role
+type: response-select
+targetSkill: grammar
+targetConcept: gr-desu-identity
+assessesConcepts:
+  - gr-desu-identity
 lineRef: s-first-meeting-01-l3
-difficulty: 2
-promptFa: جملهٔ «من ایرانی هستم» را بساز.
+difficulty: 1
+promptFa: は در این جمله چه کار می‌کند؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
-options: null
-correctOptionId: null
+options:
+  - id: a
+    label: موضوع جمله را مشخص می‌کند
+  - id: b
+    label: جمله را سؤال می‌کند
+  - id: c
+    label: جمله را منفی می‌کند
+correctOptionId: a
 clozeTokens: null
 chunks: null
 correctOrder: null
-chips:
-  - id: p1
-    ja: わたしは
-  - id: p2
-    ja: イランじん
-  - id: p3
-    ja: です
-acceptedChipOrder:
-  - p1
-  - p2
-  - p3
-distractorRationaleFa: {}
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: سؤال با ですか ساخته می‌شود، نه با は.
+  c: منفی با では ありません ساخته می‌شود، نه با は.
+production: null
 feedback:
-  f1Fa: 'ترتیب جمله از الگو: موضوع، بعد هویت، بعد پایان جمله.'
-  f2HintFa: اول ضمیر «من»، بعد «ایرانی»؛ پایان‌بندی مؤدبانه هم در آخر می‌آید.
-  f3ExplainFa: 'جملهٔ درست: «わたしは イランじんです».'
+  f1Fa: به جایگاه は بعد از わたし نگاه کن.
+  f2HintFa: は می‌گوید جمله دربارهٔ چه کسی است.
+  f3ExplainFa: は موضوع جمله را مشخص می‌کند و در این نقش «وا» خوانده می‌شود. سؤال با か و منفی با では ありません ساخته می‌شود.
 assessmentRole: practice
-referenceBlockId: blk-g1-rule
+referenceBlockId: blk-g4-rule
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): اول ضمیر «من»، بعد «ایرانی»؛ پایان‌بندی مؤدبانه هم در آخر می‌آید.
+- Hint (F2): は می‌گوید جمله دربارهٔ چه کسی است.
 
-### سؤال `ex-fm01-g1-prod-2` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
-```yaml ex:ex-fm01-g1-prod-2
+### سؤال `ex-fm01-g4-prod` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
+```yaml ex:ex-fm01-g4-prod
 op: keep
-id: ex-fm01-g1-prod-2
+id: ex-fm01-g4-prod
 type: produce-template
 targetSkill: production
 targetConcept: gr-desu-identity
-assessesConcepts: null
-lineRef: s-first-meeting-01-l8
+assessesConcepts:
+  - gr-desu-identity
+lineRef: s-first-meeting-01-l6
 difficulty: 2
-promptFa: 'بساز: «[نام تو] دانشجو است» — جای نام، چیپ نام را بگذار'
+promptFa: جملهٔ «سورا چینی است» را با قطعات بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -323,27 +369,35 @@ clozeTokens: null
 chunks: null
 correctOrder: null
 chips:
-  - id: n1
-    ja: ___NAME___
-  - id: n2
-    ja: は
-  - id: n3
-    ja: がくせい
-  - id: n4
+  - id: s1
+    ja: ソラさんは
+  - id: s2
+    ja: ちゅうごくじん
+  - id: s3
     ja: です
 acceptedChipOrder:
-  - n1
-  - n2
-  - n3
-  - n4
-distractorRationaleFa: {}
+  - s1
+  - s2
+  - s3
+distractorRationaleFa: null
+production: null
 feedback:
-  f1Fa: قطعه‌ها را به ترتیب جملهٔ ژاپنی بچین.
-  f2HintFa: اول چیپِ نام، بعد نشانهٔ موضوع، سپس «دانشجو» و در پایان، پایان‌بندی مؤدبانه.
-  f3ExplainFa: 'جملهٔ درست: «アリさんは せんせいです»؛ یعنی «علی-سان استاد است».'
+  f1Fa: 'ترتیب: نام و پسوند محترمانه، بعد نشانهٔ موضوع، بعد ملیت، آخر پایان‌بندی.'
+  f2HintFa: نام و پسوند محترمانه اول می‌آید؛ پایان‌بندی آخر.
+  f3ExplainFa: ソラさんは ちゅうごくじんです = سورا چینی است.
 assessmentRole: practice
-referenceBlockId: blk-g1-rule
+referenceBlockId: blk-g4-rule
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): اول چیپِ نام، بعد نشانهٔ موضوع، سپس «دانشجو» و در پایان، پایان‌بندی مؤدبانه.
+- Hint (F2): نام و پسوند محترمانه اول می‌آید؛ پایان‌بندی آخر.
+
+## بلوک 5 · `blk-g4-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-g4-wrap
+kind: wrap-up
+id: blk-g4-wrap
+titleFa: یک الگو، بی‌نهایت جمله
+itemsFa:
+  - A は B です = «A هست B». نام و اطلاعات را عوض کن، ساختار ثابت می‌ماند.
+  - は در نقش نشانهٔ موضوع «وا» خوانده می‌شود.
+```

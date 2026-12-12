@@ -1,20 +1,20 @@
 /**
- * HANASO — the REAL kanji station regression tests (AUDIO-UNIT/KANJI
+ * HANASO — the REAL kanji stations regression tests (AUDIO-UNIT/KANJI
  * 2026-11-23 §۲/§۳ — the permanent CI battery for the chapter-02 dedicated
- * kanji station: 人 kj-4eba / 国 kj-56fd).
+ * kanji stations: 人 kj-4eba / 国 kj-56fd — redesign v3: ONE kanji per station).
  *
  * Each expectation maps to a mission rule («کانجی فقط پس از یادگیری واژه‌های
  * حاملش، در یک ایستگاه مستقل و با آموزش اصولی معرفی شود» — and the engine
  * must guarantee it, not the authoring agent's diligence):
  *   - the kanji lives in the N5 reference (K5);
- *   - the station is DEDICATED (type kanji) and carries kanji-cards (K1/K4);
- *   - every anchor word is TAUGHT BEFORE the station (order 2/11 < 23);
+ *   - the station is DEDICATED (type kanji) and carries ONE kanji-card (K1/K4);
+ *   - every anchor word is TAUGHT BEFORE the station;
  *   - the kanji is taught ONLY by its dedicated card (presence in dialogue
  *     or examples is NOT teaching — the registry reflects that);
  *   - no kanji assessment precedes its dedicated teaching (R5 over the registry);
  *   - the deck honors the kanji station contract (C-type-structure) and the
  *     packet→d1-engage rule with kanji-cards as cards;
- *   - writing-practice carries stroke data for both kanji (KanjiVG files).
+ *   - writing-practice carries ONE kanji and only the station's target (K7).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
@@ -31,23 +31,41 @@ function fm01() {
   return getChapter('first-meeting-01')!;
 }
 
-const STATION_SLUG = 'stn-fm01-23-kanji';
+const KANJI_STATIONS = [
+  {
+    slug: 'stn-fm01-23-kanji',
+    order: 25,
+    kanjiId: 'kj-4eba',
+    literal: '人',
+    cardId: 'blk-kj25-card-hito',
+    writingId: 'blk-kj25-writing',
+    fsrs: ['kj-rec-kj-4eba', 'kj-wri-kj-4eba'],
+  },
+  {
+    slug: 'stn-fm01-kanji-kuni',
+    order: 26,
+    kanjiId: 'kj-56fd',
+    literal: '国',
+    cardId: 'blk-kj26-card-kuni',
+    writingId: 'blk-kj26-writing',
+    fsrs: ['kj-rec-kj-56fd', 'kj-wri-kj-56fd'],
+  },
+] as const;
 
-describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', () => {
-  it('exists, is DEDICATED (type kanji), is core, and is placed AFTER both anchor-word vocab stations', () => {
+describe('KANJI §۲ — the two dedicated stations of chapter 02 (the real v3 path)', () => {
+  it('exists, is DEDICATED (type kanji), is core, and carries ONE kanji-card each', () => {
     const chapter = fm01();
-    const station = chapter.stations.find((s) => s.slug === STATION_SLUG);
-    expect(station, 'the dedicated kanji station must exist in the real chapter').toBeTruthy();
-    expect(station!.type).toBe('kanji');
-    expect(station!.core).toBe(true);
-    expect(station!.order).toBe(23); // the kanji-pilot plan's P1-green position
-    expect(station!.prerequisites).toContain('stn-fm01-02-vocab');
-    expect(station!.prerequisites).toContain('stn-fm01-11-vocab2');
-    // every anchor word's TEACHING station sits strictly before the kanji station
-    const vocab1 = chapter.stations.find((s) => s.slug === 'stn-fm01-02-vocab')!;
-    const vocab2 = chapter.stations.find((s) => s.slug === 'stn-fm01-11-vocab2')!;
-    expect(vocab1.order).toBeLessThan(station!.order);
-    expect(vocab2.order).toBeLessThan(station!.order);
+    for (const spec of KANJI_STATIONS) {
+      const station = chapter.stations.find((s) => s.slug === spec.slug);
+      expect(station, `${spec.slug} must exist`).toBeTruthy();
+      expect(station!.type).toBe('kanji');
+      expect(station!.core).toBe(true);
+      expect(station!.order).toBe(spec.order);
+      const cards = station!.blocks.filter((b) => b.kind === 'kanji-card');
+      expect(cards).toHaveLength(1);
+      expect((cards[0] as { kanjiId: string }).kanjiId).toBe(spec.kanjiId);
+      expect(cards[0]!.id).toBe(spec.cardId);
+    }
   });
 
   it('declares its kanji in chapter.kanji (kj-4eba 人 / kj-56fd 国) with anchor words', () => {
@@ -67,7 +85,6 @@ describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', (
       const ref = KANJI_ITEMS_BY_ID.get(k.kanjiId);
       expect(ref, `${k.kanjiId} in the N5 reference (K5)`).toBeTruthy();
       expect(ref!.literal.length).toBe(1);
-      // ≥2 anchors (D-0006); every anchor is a chapter word CARRYING the kanji
       expect(k.anchorWordIds.length).toBeGreaterThanOrEqual(2);
       for (const wid of k.anchorWordIds) {
         const w = chapter.words.find((x) => x.id === wid);
@@ -84,56 +101,57 @@ describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', (
     expect(findings, findings.map((f) => f.messageFa).join('\n')).toEqual([]);
   });
 
-  it('the registry marks the kanji taught ONLY at the dedicated station (in-dialogue presence ≠ teaching)', () => {
+  it('the registry marks each kanji taught ONLY at its dedicated station', () => {
     const chapter = fm01();
     const registry = buildKnowledgeRegistry([chapter]);
-    for (const kanjiId of ['kj-4eba', 'kj-56fd']) {
-      const entry = registry.byId.get(kanjiId);
-      expect(entry, `${kanjiId} registered`).toBeTruthy();
+    for (const spec of KANJI_STATIONS) {
+      const entry = registry.byId.get(spec.kanjiId);
+      expect(entry, `${spec.kanjiId} registered`).toBeTruthy();
       expect(entry!.kind).toBe('kanji');
-      expect(entry!.firstTaught.stationSlug).toBe(STATION_SLUG);
-      expect(entry!.firstTaught.blockId).toBe(kanjiId === 'kj-4eba' ? 'kcard-jin' : 'kcard-kuni');
+      expect(entry!.firstTaught.stationSlug).toBe(spec.slug);
+      expect(entry!.firstTaught.blockId).toBe(spec.cardId);
     }
   });
 
   it('no kanji assessment precedes its dedicated teaching (R5: teach-before-assess in deck order)', () => {
     const chapter = fm01();
-    const station = chapter.stations.find((s) => s.slug === STATION_SLUG)!;
-    const kanjiCardIndex = (cardId: string) => station.blocks.findIndex((b) => b.id === cardId);
-    for (const block of station.blocks) {
-      if (block.kind !== 'exercise') continue;
-      const blockIdx = station.blocks.indexOf(block);
-      for (const id of block.exerciseIds) {
-        const ex = chapter.exercises[id]!;
-        const assessed = [ex.targetConcept, ...(ex.assessesConcepts ?? [])].filter((c) => c.startsWith('kj-'));
-        for (const c of assessed) {
-          const cardId = c === 'kj-4eba' ? 'kcard-jin' : c === 'kj-56fd' ? 'kcard-kuni' : null;
-          expect(cardId, `kanji concept ${c} must have its card in this station`).not.toBeNull();
-          expect(kanjiCardIndex(cardId!), `${ex.id} assesses ${c} AFTER its kanji-card`).toBeLessThan(blockIdx);
+    for (const spec of KANJI_STATIONS) {
+      const station = chapter.stations.find((s) => s.slug === spec.slug)!;
+      const cardIndex = station.blocks.findIndex((b) => b.id === spec.cardId);
+      for (const block of station.blocks) {
+        if (block.kind !== 'exercise') continue;
+        const blockIdx = station.blocks.indexOf(block);
+        for (const id of block.exerciseIds) {
+          const ex = chapter.exercises[id]!;
+          const assessed = [ex.targetConcept, ...(ex.assessesConcepts ?? [])].filter((c) => c.startsWith('kj-'));
+          for (const c of assessed) {
+            expect(c, `${ex.id} assesses the station's own kanji`).toBe(spec.kanjiId);
+            expect(cardIndex, `${ex.id} assesses ${c} AFTER its kanji-card`).toBeLessThan(blockIdx);
+          }
         }
       }
     }
   });
 
-  it('the station satisfies the kanji type contract (kanji-card present) and the packet→d1-engage rule', () => {
+  it('each station satisfies the kanji type contract and the packet→d1-engage rule', () => {
     const chapter = fm01();
-    const station = chapter.stations.find((s) => s.slug === STATION_SLUG)!;
-    expect(station.blocks.some((b) => b.kind === 'kanji-card')).toBe(true);
-    // every maximal kanji-card run is followed by an exercise block with a difficulty-1 item
-    const blocks = station.blocks;
-    for (let i = 0; i < blocks.length; i += 1) {
-      if (blocks[i]!.kind !== 'kanji-card') continue;
-      const next = blocks[i + 1];
-      expect(next?.kind, 'the card packet is followed by an exercise block').toBe('exercise');
-      const firstId = (next as { exerciseIds: string[] }).exerciseIds[0]!;
-      expect(chapter.exercises[firstId]!.difficulty, `${firstId} is the immediate d1 engage`).toBe(1);
+    for (const spec of KANJI_STATIONS) {
+      const station = chapter.stations.find((s) => s.slug === spec.slug)!;
+      expect(station.blocks.some((b) => b.kind === 'kanji-card')).toBe(true);
+      const blocks = station.blocks;
+      for (let i = 0; i < blocks.length; i += 1) {
+        if (blocks[i]!.kind !== 'kanji-card') continue;
+        const next = blocks[i + 1];
+        expect(next?.kind, 'the card packet is followed by an exercise block').toBe('exercise');
+        const firstId = (next as { exerciseIds: string[] }).exerciseIds[0]!;
+        expect(chapter.exercises[firstId]!.difficulty, `${firstId} is the immediate d1 engage`).toBe(1);
+      }
+      expect(station.blocks.at(-1)!.kind).toBe('wrap-up');
+      const writing = station.blocks.find((b) => b.kind === 'writing-practice') as
+        { kind: 'writing-practice'; characters: string[] } | undefined;
+      expect(writing, 'the stroke-order writing practice block').toBeTruthy();
+      expect(writing!.characters).toEqual([spec.literal]);
     }
-    // the station ends with the wrap-up and includes the writing practice (K5)
-    expect(station.blocks.at(-1)!.kind).toBe('wrap-up');
-    const writing = station.blocks.find((b) => b.kind === 'writing-practice') as
-      { kind: 'writing-practice'; characters: string[] } | undefined;
-    expect(writing, 'the stroke-order writing practice block').toBeTruthy();
-    expect(writing!.characters).toEqual(['人', '国']);
   });
 
   it('the KanjiVG stroke data is committed for both kanji (writing-data files)', () => {
@@ -148,22 +166,30 @@ describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', (
     }
   });
 
-  it('the kanji station enrolls kj-rec/kj-wri cards in the Memory Station (all-type FSRS)', () => {
+  it('each station enrolls only its own kj-rec/kj-wri cards (no duplicate FSRS identity)', () => {
     const chapter = fm01();
-    const station = chapter.stations.find((s) => s.slug === STATION_SLUG)!;
-    expect(station.fsrsItems).toEqual(['kj-rec-kj-4eba', 'kj-wri-kj-4eba', 'kj-rec-kj-56fd', 'kj-wri-kj-56fd']);
-    // the chapter declaration mirrors the station enrollment exactly
+    const all: string[] = [];
+    for (const spec of KANJI_STATIONS) {
+      const station = chapter.stations.find((s) => s.slug === spec.slug)!;
+      expect(station.fsrsItems).toEqual(spec.fsrs);
+      all.push(...station.fsrsItems);
+    }
+    expect(new Set(all).size).toBe(all.length);
     for (const k of chapter.kanji ?? []) {
+      const station = chapter.stations.find(
+        (s) => s.fsrsItems.includes(k.fsrs.rec) || s.fsrsItems.includes(k.fsrs.wri),
+      )!;
       expect(station.fsrsItems).toContain(k.fsrs.rec);
       expect(station.fsrsItems).toContain(k.fsrs.wri);
     }
   });
 
-  it("the walk order keeps the station AFTER every anchor word's teaching station", () => {
+  it("the walk order keeps every kanji station AFTER its anchor words' teaching stations", () => {
     const chapter = fm01();
     const ordered = stationsInWalkOrder(chapter);
-    const stationPos = ordered.findIndex((s) => s.slug === STATION_SLUG);
-    for (const k of chapter.kanji ?? []) {
+    for (const spec of KANJI_STATIONS) {
+      const stationPos = ordered.findIndex((s) => s.slug === spec.slug);
+      const k = chapter.kanji!.find((x) => x.kanjiId === spec.kanjiId)!;
       for (const wid of k.anchorWordIds) {
         const registry = buildKnowledgeRegistry([chapter]);
         const taughtAt = registry.taughtAt.get(wid);
@@ -176,45 +202,46 @@ describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', (
     }
   });
 
-  /* ── K6 (SMART-RUBY §۳ 2026-11-23 — mission «محدودکردن سؤال‌های ایستگاه کانجی
-   * به کانجی هدف»): a kanji-station question may only involve the station's
-   * own target kanji — no other kanji (taught or not) in prompts, options,
-   * distractors, cloze context, hints, feedback or rationales. Permanent
-   * battery: the real station is pinned clean AND the engine rule itself is
-   * mutation-tested (an out-of-target kanji MUST produce a violation). */
+  /* ── K6: a kanji-station question may only involve the station's own target
+   * kanji. Permanent battery: each real station is pinned clean AND the engine
+   * rule itself is mutation-tested (an out-of-target kanji MUST produce a violation). */
   describe('K6 — kanji-station question scope (only the target kanji)', () => {
-    it('the REAL station is clean: no kanji outside {人, 国} in any assess surface', () => {
+    it('each REAL station is clean: only its own target kanji in any assess surface', () => {
       const chapter = fm01();
-      const station = chapter.stations.find((s) => s.slug === STATION_SLUG)!;
-      const targets = new Set(
-        station.blocks
-          .filter((b) => b.kind === 'kanji-card')
-          .map((b) => KANJI_ITEMS_BY_ID.get((b as { kanjiId: string }).kanjiId)?.literal),
-      );
-      expect([...targets].sort()).toEqual(['人', '国']);
-      const surfaces = collectChapterSurfaces(chapter).filter(
-        (s) => s.stationSlug === STATION_SLUG && s.role === 'assess',
-      );
-      expect(surfaces.length).toBeGreaterThan(0);
-      for (const surface of surfaces) {
-        for (const literal of kanjiInSurface(surface.text)) {
-          expect(
-            targets.has(literal),
-            `${surface.exerciseId ?? surface.blockId} · ${surface.field}: «${literal}»`,
-          ).toBe(true);
+      for (const spec of KANJI_STATIONS) {
+        const station = chapter.stations.find((s) => s.slug === spec.slug)!;
+        const targets = new Set(
+          station.blocks
+            .filter((b) => b.kind === 'kanji-card')
+            .map((b) => KANJI_ITEMS_BY_ID.get((b as { kanjiId: string }).kanjiId)?.literal),
+        );
+        expect([...targets]).toEqual([spec.literal]);
+        const surfaces = collectChapterSurfaces(chapter).filter(
+          (s) => s.stationSlug === spec.slug && s.role === 'assess',
+        );
+        expect(surfaces.length).toBeGreaterThan(0);
+        for (const surface of surfaces) {
+          for (const literal of kanjiInSurface(surface.text)) {
+            expect(
+              targets.has(literal),
+              `${surface.exerciseId ?? surface.blockId} · ${surface.field}: «${literal}»`,
+            ).toBe(true);
+          }
         }
       }
     });
 
-    it('the retired offenders are gone: no 入/八/大/中/日/学/韓 in any kanji-station question', () => {
+    it('the retired offenders are gone: no 入/八/大/中/日/学/韓/本 in any kanji-station question', () => {
       const chapter = fm01();
-      const surfaces = collectChapterSurfaces(chapter).filter(
-        (s) => s.stationSlug === STATION_SLUG && s.role === 'assess',
-      );
       const offenders = new Set(['入', '八', '大', '中', '日', '学', '韓', '本']);
-      for (const surface of surfaces) {
-        for (const literal of kanjiInSurface(surface.text)) {
-          expect(offenders.has(literal), `retired distractor «${literal}» back in ${surface.field}`).toBe(false);
+      for (const spec of KANJI_STATIONS) {
+        const surfaces = collectChapterSurfaces(chapter).filter(
+          (s) => s.stationSlug === spec.slug && s.role === 'assess',
+        );
+        for (const surface of surfaces) {
+          for (const literal of kanjiInSurface(surface.text)) {
+            expect(offenders.has(literal), `retired distractor «${literal}» back in ${surface.field}`).toBe(false);
+          }
         }
       }
     });
@@ -223,10 +250,10 @@ describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', (
       const chapter = fm01();
       const registry = buildKnowledgeRegistry([chapter]);
       const poisoned = JSON.parse(JSON.stringify(chapter)) as typeof chapter;
-      const ex = poisoned.exercises['ex-fm01-kj-kuni-cloze']!;
+      const ex = poisoned.exercises['ex-fm01-kj26-cloze']!;
       ex.options = [
-        { id: 'a', label: '人' },
-        { id: 'b', label: '大学' },
+        { id: 'a', label: '大学' },
+        { id: 'b', label: '人' },
         { id: 'c', label: '国' },
       ];
       ex.correctOptionId = 'c';
@@ -234,7 +261,6 @@ describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', (
       const k6 = findings.filter((f) => f.rule === 'kanji-exercise-outside-target');
       expect(k6.length).toBeGreaterThanOrEqual(1);
       expect(k6[0]!.messageFa).toContain('«大»');
-      // and the clean real chapter stays clean
       expect(gateEqa12(chapter, registry).filter((f) => f.rule === 'kanji-exercise-outside-target')).toEqual([]);
     });
 
@@ -246,39 +272,29 @@ describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', (
     });
   });
 
-  /* ── KANJI-WRITE-FIX 2026-11-23 §۱ (owner order «هر کانجی اسلاید مخصوص خودش
-   * را دارد، از موتور»): the transport ENGINE splits every kanji writing deck
-   * into ONE SLIDE PER KANJI — the authored multi-kanji block is legal
-   * authoring form, and the walk can never regress into several kanji sharing
-   * one slide. §۳ (K7): the writing deck may only carry the station's own
-   * target kanji, and kanji writing lives only in a dedicated kanji station. */
-  describe('KANJI-WRITE-FIX §۱ — the engine splits the deck into one slide per kanji', () => {
-    it('toClientStation expands the REAL deck: wp-kanji-jin-kuni@人 then @国, each with ONE kanji', () => {
+  /* ── KANJI-WRITE-FIX §۱: the engine splits every MULTI-kanji writing deck into
+   * one slide per kanji. The v3 stations author ONE kanji each, so each deck
+   * passes through as a single slide with its own characters. */
+  describe('KANJI-WRITE-FIX §۱ — one kanji per writing slide', () => {
+    it('toClientStation keeps each v3 one-kanji deck as a single slide', () => {
       const chapter = fm01();
-      const station = chapter.stations.find((s) => s.slug === STATION_SLUG)!;
-      const client = toClientStation(station);
-      const decks = client.blocks.filter((b) => b.kind === 'writing-practice');
-      expect(decks.map((b) => b.id)).toEqual(['wp-kanji-jin-kuni@人', 'wp-kanji-jin-kuni@国']);
-      expect(decks.map((b) => (b as { characters: string[] }).characters)).toEqual([['人'], ['国']]);
-      // every OTHER authored block keeps its identity (id + count − split offset)
-      const authoredIds = station.blocks.map((b) => b.id);
-      const clientIds = client.blocks.map((b) => b.id);
-      expect(clientIds.length).toBe(authoredIds.length + 1); // 1 deck → 2 slides
-      for (const id of authoredIds) {
-        if (id === 'wp-kanji-jin-kuni') {
-          expect(clientIds).not.toContain(id); // the shared slide is gone
-          continue;
-        }
-        expect(clientIds).toContain(id);
+      for (const spec of KANJI_STATIONS) {
+        const station = chapter.stations.find((s) => s.slug === spec.slug)!;
+        const client = toClientStation(station);
+        const decks = client.blocks.filter((b) => b.kind === 'writing-practice');
+        expect(decks.map((b) => b.id)).toEqual([spec.writingId]);
+        expect(decks.map((b) => (b as { characters: string[] }).characters)).toEqual([[spec.literal]]);
       }
     });
 
-    it('stripStationAnswerMaterial applies the same per-kanji-slide law', () => {
+    it('stripStationAnswerMaterial applies the same single-slide law', () => {
       const chapter = fm01();
-      const station = chapter.stations.find((s) => s.slug === STATION_SLUG)!;
-      const stripped = stripStationAnswerMaterial(station);
-      const decks = stripped.blocks.filter((b) => b.kind === 'writing-practice');
-      expect(decks.map((b) => b.id)).toEqual(['wp-kanji-jin-kuni@人', 'wp-kanji-jin-kuni@国']);
+      for (const spec of KANJI_STATIONS) {
+        const station = chapter.stations.find((s) => s.slug === spec.slug)!;
+        const stripped = stripStationAnswerMaterial(station);
+        const decks = stripped.blocks.filter((b) => b.kind === 'writing-practice');
+        expect(decks.map((b) => (b as { characters: string[] }).characters)).toEqual([[spec.literal]]);
+      }
     });
 
     it('a KANA deck passes through UNCHANGED (one drill block — the owner reference)', () => {
@@ -293,7 +309,7 @@ describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', (
   });
 
   describe('K7 — the kanji-station WRITING scope (engine guard for future kanji stations)', () => {
-    it('the REAL station is clean (K7 finds nothing)', () => {
+    it('the REAL stations are clean (K7 finds nothing)', () => {
       const chapter = fm01();
       const registry = buildKnowledgeRegistry([chapter]);
       const findings = gateEqa12(chapter, registry);
@@ -304,12 +320,12 @@ describe('KANJI §۲ — the dedicated station of chapter 02 (the real path)', (
       const chapter = fm01();
       const registry = buildKnowledgeRegistry([chapter]);
       const poisoned = JSON.parse(JSON.stringify(chapter)) as typeof chapter;
-      const station = poisoned.stations.find((s) => s.slug === STATION_SLUG)!;
+      const station = poisoned.stations.find((s) => s.slug === 'stn-fm01-kanji-kuni')!;
       const deck = station.blocks.find((b) => b.kind === 'writing-practice') as {
         kind: 'writing-practice';
         characters: string[];
       };
-      deck.characters = ['人', '国', '本']; // 本 — off-target for this station
+      deck.characters = ['国', '本']; // 本 — off-target for this station
       const findings = gateEqa12(poisoned, registry);
       const k7 = findings.filter((f) => f.rule === 'kanji-writing-outside-target');
       expect(k7.length).toBeGreaterThanOrEqual(1);

@@ -3,26 +3,24 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-2-kimu-san-no-shookai
+unit: mission-4-kanji
 station:
   slug: stn-fm01-23-kanji
   type: kanji
-  order: 23
+  order: 25
   core: true
   prerequisites:
-    - stn-fm01-02-vocab
-    - stn-fm01-11-vocab2
+    - stn-fm01-nationality
+    - stn-fm01-18-integrate
   lineRefs:
     - s-first-meeting-01-l3
     - s-first-meeting-01-l5
     - s-first-meeting-01-l8
     - s-first-meeting-01-l10
-  objectiveCode: OBJ-FM01-KANJI-JIN-KUNI
-  teachesConcepts:
-    - kanji-jin-in-nationalities
-    - kanji-kuni-in-countries
-  estMinutes: 7
-  estLoad: light
+  objectiveCode: kj-4eba
+  teachesConcepts: null
+  estMinutes: 4
+  estLoad: medium
   completion:
     kind: task_completed
   mastery:
@@ -31,116 +29,96 @@ station:
   fsrsItems:
     - kj-rec-kj-4eba
     - kj-wri-kj-4eba
-    - kj-rec-kj-56fd
-    - kj-wri-kj-56fd
-titleFa: کانجی‌های 人 و 国
-objectiveFa: 'دو کانجی رایج در واژه‌های ملیت و کشور را بشناسی: 人 و 国.'
+titleFa: کانجی 人 — انسان / شخص
+objectiveFa: معنی 人 و خوانش آن را در واژه‌های ملیت همین فصل بشناس.
 knowledge:
   taughtHere:
-    - OBJ-FM01-KANJI-JIN-KUNI
-    - kanji-jin-in-nationalities
-    - kanji-kuni-in-countries
     - kj-4eba
-    - kj-56fd
-  cumulativeBeforeCount: 325
-  cumulativeCount: 293
+  cumulativeBeforeCount: 330
+  cumulativeCount: 289
 ---
 
-# ایستگاه ۲۳ — کانجی‌های 人 و 国
+# ایستگاه ۲۵ — کانجی 人 — انسان / شخص
 
-- نوع: `kanji` · هسته: بله · زمان: ~۷′
-- هدف: دو کانجی رایج در واژه‌های ملیت و کشور را بشناسی: 人 و 国.
-- پیش‌نیازها (محافظت‌شده): `stn-fm01-02-vocab` · `stn-fm01-11-vocab2`
+- نوع: `kanji` · هسته: بله · زمان: ~۴′
+- هدف: معنی 人 و خوانش آن را در واژه‌های ملیت همین فصل بشناس.
+- پیش‌نیازها (محافظت‌شده): `stn-fm01-nationality` · `stn-fm01-18-integrate`
 - خطوط مکالمه: `s-first-meeting-01-l3` · `s-first-meeting-01-l5` · `s-first-meeting-01-l8` · `s-first-meeting-01-l10`
-- در این ایستگاه تدریس می‌شود: `OBJ-FM01-KANJI-JIN-KUNI` · `kanji-jin-in-nationalities` · `kanji-kuni-in-countries` · `kj-4eba` · `kj-56fd`
+- در این ایستگاه تدریس می‌شود: `kj-4eba`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `sc-kanji-intro` — scene (کارت صحنه)
-```yaml blk:sc-kanji-intro
-kind: scene
-id: sc-kanji-intro
-titleFa: دو کانجی که تا حالا دیده‌ای
-bodyFa: 'چهار واژهٔ ملیت این فصل — 日本人 (にほんじん)، 中国人 (ちゅうごくじん)، イラン人 (イランじん) و 韓国人 (かんこくじん) — همه از دو کانجی مشترک ساخته شده‌اند: 人 (انسان) و 国 (کشور). تا حالا صدایشان را شنیدی و معنی‌شان را یاد گرفتی؛ حالا خودِ شکل‌ها را جدا می‌کنیم.'
-```
-
-## بلوک 2 · `kcard-jin` — kanji-card (کارت کانجی)
-```yaml blk:kcard-jin
+## بلوک 1 · `blk-kj25-card-hito` — kanji-card (کارت کانجی)
+```yaml blk:blk-kj25-card-hito
 kind: kanji-card
-id: kcard-jin
+id: blk-kj25-card-hito
 kanjiId: kj-4eba
 anchorWordIds:
   - voc-nihonjin
   - voc-chuugokujin
   - voc-iranjin
   - voc-kankokujin
-noteFa: '人 یعنی «انسان/شخص». کانجی تصویری است: دو ضربه که از بالا شروع می‌شوند و به پایین باز می‌شوند — مثل دو پای آدمی که راه می‌رود (K1+K2 ادغام‌شده: کانجی ساده، جزء مستقل ندارد). این کانجی آخرِ همهٔ ملیت‌های این فصل می‌نشیند و «بودنِ آدمِ آن سرزمین» را می‌سازد: 日本人 = ژاپنی، 中国人 = چینی، イラン人 = ایرانی، 韓国人 = کره‌ای. با 入 (ورود) قاطی‌اش نکن — ضربه‌های 入 پایین‌تر همدیگر را قطع می‌کنند؛ دو پای 人 هیچ‌وقت همدیگر را قطع نمی‌کنند.'
+noteFa: در واژه‌های ملیت این فصل، 人 به‌صورت じん خوانده می‌شود.
 ```
 → حقایق کانجی در `reference/kanji.md`
 
-## بلوک 3 · `blk-ex-kanji-jin-shape` — exercise (تمرین)
-```yaml blk:blk-ex-kanji-jin-shape
+## بلوک 2 · `blk-kj25-ret-1` — exercise (تمرین)
+```yaml blk:blk-kj25-ret-1
 kind: exercise
-id: blk-ex-kanji-jin-shape
+id: blk-kj25-ret-1
 exerciseIds:
-  - ex-fm01-kj-jin-shape
+  - ex-fm01-kj25-shape
+  - ex-fm01-kj25-reading
 ```
 
-### سؤال `ex-fm01-kj-jin-shape` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
-```yaml ex:ex-fm01-kj-jin-shape
+### سؤال `ex-fm01-kj25-shape` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
+```yaml ex:ex-fm01-kj25-shape
 op: keep
-id: ex-fm01-kj-jin-shape
+id: ex-fm01-kj25-shape
 type: meaning-select
 targetSkill: vocab
 targetConcept: kj-4eba
 assessesConcepts:
   - kj-4eba
-lineRef: s-first-meeting-01-l3
+lineRef: null
 difficulty: 1
-promptFa: معنی این کانجی چیست؟
+promptFa: این کانجی چه معنایی دارد؟
 promptJa: 人
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: کشور
-  - id: b
-    label: درس
-  - id: c
     label: انسان / شخص
-correctOptionId: c
+  - id: b
+    label: کشور
+  - id: c
+    label: دانشگاه
+correctOptionId: a
 clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «کشور» معنی کانجی 国 است.
-  b: این معنی به این کانجی مربوط نیست.
+  b: کشور = こく؛ این کانجی انسان است.
+  c: دانشگاه = だいがく؛ ربطی به 人 ندارد.
+production: null
 feedback:
-  f1Fa: این کانجی در آخر واژه‌های ملیت می‌آید.
-  f2HintFa: به شکلش نگاه کن؛ شبیه یک آدم ساده است.
-  f3ExplainFa: «人» یعنی «انسان/شخص».
+  f1Fa: این کانجی در واژه‌های ملیت این فصل هم دیده می‌شود.
+  f2HintFa: در にほんじん و ちゅうごくじن، بخش آخر همین کانجی است.
+  f3ExplainFa: 人 = انسان / شخص. در واژه‌های ملیت این فصل، じん خوانده می‌شود.
 assessmentRole: practice
-referenceBlockId: kcard-jin
+referenceBlockId: blk-kj25-card-hito
 ```
 - هدف: `kj-4eba`
 - صوت: —
-- Hint (F2): به شکلش نگاه کن؛ شبیه یک آدم ساده است.
+- Hint (F2): در にほんじん و ちゅうごくじن، بخش آخر همین کانجی است.
 
-## بلوک 4 · `blk-ex-kanji-jin-reading` — exercise (تمرین)
-```yaml blk:blk-ex-kanji-jin-reading
-kind: exercise
-id: blk-ex-kanji-jin-reading
-exerciseIds:
-  - ex-fm01-kj-jin-reading
-```
-
-### سؤال `ex-fm01-kj-jin-reading` — audio-meaning (شنیدن → معنی) · d۲ · practice
-```yaml ex:ex-fm01-kj-jin-reading
+### سؤال `ex-fm01-kj25-reading` — audio-meaning (شنیدن → معنی) · d۲ · practice
+```yaml ex:ex-fm01-kj25-reading
 op: keep
-id: ex-fm01-kj-jin-reading
+id: ex-fm01-kj25-reading
 type: audio-meaning
 targetSkill: vocab
 targetConcept: kj-4eba
@@ -149,7 +127,7 @@ assessesConcepts:
   - voc-nihonjin
 lineRef: s-first-meeting-01-l3
 difficulty: 2
-promptFa: این واژه را بشنو. کانجی «人» در این واژه چه خوانده می‌شود؟
+promptFa: گوش بده — در این واژه، کانجی 人 چه خوانشی دارد؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -170,187 +148,118 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: «にん» خوانش دیگری از همین کانجی است، اما در واژه‌های ملیت این فصل این‌طور خوانده نمی‌شود.
-  c: «ひと» خوانش دیگری است که اینجا استفاده نشده.
+  b: にん خوانش دیگری است که در این واژه‌های ملیت به کار نمی‌رود.
+  c: ひと خوانش مستقلِ 人 است، نه خوانش آن در این ترکیب.
+production: null
 feedback:
-  f1Fa: آخر واژهٔ شنیده‌شده را دقت کن.
-  f2HintFa: پایان واژه «...جین» است.
-  f3ExplainFa: در «にほんじん»، کانجی 人 به صورت «じん» خوانده می‌شود.
+  f1Fa: به بخش آخر واژهٔ شنیده‌شده دقت کن.
+  f2HintFa: در واژه‌های ملیت این فصل، خوانش مشترک را یاد گرفته‌ای.
+  f3ExplainFa: にほんじん = ژاپنی؛ 人 این‌جا じん خوانده می‌شود. این خوانش را به همهٔ واژه‌ها تعمیم نده.
 assessmentRole: practice
-referenceBlockId: kcard-jin
+referenceBlockId: blk-kj25-card-hito
 ```
 - هدف: `kj-4eba` + `voc-nihonjin`
 - صوت: صوت مستقل واژه (voc-nihonjin)
-- Hint (F2): پایان واژه «...جین» است.
+- Hint (F2): در واژه‌های ملیت این فصل، خوانش مشترک را یاد گرفته‌ای.
 
-## بلوک 5 · `kcard-kuni` — kanji-card (کارت کانجی)
-```yaml blk:kcard-kuni
-kind: kanji-card
-id: kcard-kuni
-kanjiId: kj-56fd
-anchorWordIds:
-  - voc-chuugokujin
-  - voc-kankokujin
-noteFa: '国 یعنی «کشور». کانجی ترکیبی است: یک قاب چهارگوش (囗 — مرز یک سرزمین) و داخلش 玉 (گنج/گوهر): «سرزمینی که چیزهای گران‌بها دارد». 中国 (ちゅうごく) یعنی چین — «سرزمین میانه» — و 韓国 (かんこく) یعنی کره؛ 国 در هر دو «کشور» را می‌سازد. در واژه‌های این فصل با خوانش «کُوک» می‌آید: ちゅうごく、かんこく.'
+## بلوک 3 · `blk-kj25-examples` — example-set (مجموعهٔ مثال (پلکان fading))
+```yaml blk:blk-kj25-examples
+kind: example-set
+id: blk-kj25-examples
+examples:
+  - id: kj25-ex1
+    role: anchor
+    ja: にほんじん
+    reading: にほんじん
+    fa: ژاپنی — 人 در این واژه じん است.
+    lineRef: s-first-meeting-01-l3
+  - id: kj25-ex2
+    role: varied
+    ja: かんこくじん
+    reading: かんこくじん
+    fa: کره‌ای — 人 در این واژه هم じん است.
+    lineRef: s-first-meeting-01-l10
 ```
-→ حقایق کانجی در `reference/kanji.md`
 
-## بلوک 6 · `blk-ex-kanji-kuni-cloze` — exercise (تمرین)
-```yaml blk:blk-ex-kanji-kuni-cloze
+## بلوک 4 · `blk-kj25-ret-2` — exercise (تمرین)
+```yaml blk:blk-kj25-ret-2
 kind: exercise
-id: blk-ex-kanji-kuni-cloze
+id: blk-kj25-ret-2
 exerciseIds:
-  - ex-fm01-kj-kuni-cloze
+  - ex-fm01-kj25-cloze
+  - ex-fm01-kj25-find
 ```
 
-### سؤال `ex-fm01-kj-kuni-cloze` — cloze (جای‌خالی الگو) · d۱ · practice
-```yaml ex:ex-fm01-kj-kuni-cloze
+### سؤال `ex-fm01-kj25-cloze` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-kj25-cloze
 op: keep
-id: ex-fm01-kj-kuni-cloze
+id: ex-fm01-kj25-cloze
 type: cloze
 targetSkill: vocab
-targetConcept: voc-kankokujin
+targetConcept: kj-4eba
 assessesConcepts:
   - kj-4eba
-  - kj-56fd
-  - voc-kankokujin
-lineRef: s-first-meeting-01-l12
+  - voc-nihonjin
+lineRef: s-first-meeting-01-l3
 difficulty: 1
-promptFa: 'عبارت کیم را با کانجی درست کامل کن (خط ۱۲): «از کره آمدم»'
-promptJa: かんこく___ きました。
+promptFa: 'جای خالی را پر کن: «ژاپنی»'
+promptJa: にほん___
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: 人
+    label: じん
   - id: b
-    label: 国
+    label: さん
   - id: c
-    label: ひと
+    label: です
 correctOptionId: a
 clozeTokens:
-  - かんこく
+  - にほん
   - null
-  - ' きました。'
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: 国 سرِ واژه‌های سرزمین می‌نشیند (かんこく، ちゅうごく) — دنبالهٔ واژه «اهلِ آن سرزمین» یعنی 人 است؛ 国 دوباره آخرِ واژه نمی‌نشیند.
-  c: ひと خوانشِ تنها-خواندنِ این کانجی است — در واژه‌های ملیت، دنباله با じん خوانده می‌شود و شکل نوشتاری‌اش 人 است.
+  b: さん پسوند خطاب است، نه بخش واژهٔ ملیت.
+  c: です پایان جمله است، نه بخش واژه.
+production: null
 feedback:
-  f1Fa: かんこく = کره؛ آخرش «انسانِ آن سرزمین» می‌نشیند — 人.
-  f2HintFa: 'واژهٔ شنیده‌شدهٔ مکالمه: かんこくじん.'
-  f3ExplainFa: かんこくじん (کره‌ای) = かんこく + 人 — دنبالهٔ هر ملیت همین کانجی است.
+  f1Fa: بخش آخر واژهٔ ملیت، همان کانجی هدف است.
+  f2HintFa: خوانش کانجی در این واژه را از خوانش‌های ملیت انتخاب کن.
+  f3ExplainFa: にほんじん = ژاپنی — 人 به‌صورت じん.
 assessmentRole: practice
-referenceBlockId: kcard-kuni
+referenceBlockId: blk-kj25-card-hito
 ```
-- هدف: `voc-kankokujin` + `kj-4eba` · `kj-56fd`
+- هدف: `kj-4eba` + `voc-nihonjin`
 - صوت: —
-- Hint (F2): واژهٔ شنیده‌شدهٔ مکالمه: かんこくじん.
+- Hint (F2): خوانش کانجی در این واژه را از خوانش‌های ملیت انتخاب کن.
 
-## بلوک 7 · `wp-kanji-jin-kuni` — writing-practice (تمرین نوشتن)
-```yaml blk:wp-kanji-jin-kuni
-kind: writing-practice
-id: wp-kanji-jin-kuni
-characters:
-  - 人
-  - 国
-initialMode: guided
-instructionsFa: 'اول ببین کانجی چگونه نوشته می‌شود. بعد خودت تمرین کن: یک بار با راهنما و یک بار بدون راهنما.'
-```
-
-## بلوک 8 · `blk-ex-kanji-kuni-reading` — exercise (تمرین)
-```yaml blk:blk-ex-kanji-kuni-reading
-kind: exercise
-id: blk-ex-kanji-kuni-reading
-exerciseIds:
-  - ex-fm01-kj-kuni-reading
-```
-
-### سؤال `ex-fm01-kj-kuni-reading` — cloze (جای‌خالی الگو) · d۲ · practice
-```yaml ex:ex-fm01-kj-kuni-reading
+### سؤال `ex-fm01-kj25-find` — response-select (پاسخ موقعیتی) · d۱ · practice
+```yaml ex:ex-fm01-kj25-find
 op: keep
-id: ex-fm01-kj-kuni-reading
-type: cloze
+id: ex-fm01-kj25-find
+type: response-select
 targetSkill: vocab
-targetConcept: kj-56fd
-assessesConcepts:
-  - kj-56fd
-  - voc-kankokujin
-lineRef: s-first-meeting-01-l10
-difficulty: 2
-promptFa: 'خوانش کانجی 国 را در این واژه کامل کن (خط ۱۰): «کره‌ای»'
-promptJa: かん___じん
-promptJaReading: null
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: こく
-  - id: b
-    label: くに
-  - id: c
-    label: ごく
-correctOptionId: a
-clozeTokens:
-  - かん
-  - null
-  - じん
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  b: くに خوانشِ تنها-خواندنِ 国 است — وقتی کانجی بی‌هیچ واژه‌ای تنها می‌آید؛ داخل واژه‌های سرزمین با «کُوک» می‌آید.
-  c: 'ごく همان خوانشِ وسطِ ちゅうごくじん (چینی) است — در かんこくじん سرِ واژه بدون تغییر می‌آید: かん-こく-じん.'
-feedback:
-  f1Fa: 'واژهٔ شنیده‌شده سه بخش دارد: かん + خوانشِ درون‌واژه‌ایِ 国 + じん.'
-  f2HintFa: 'وسط واژه را بشنو: …کُوک…'
-  f3ExplainFa: かんこくじん = かん + こく + じん — 国 در سرِ واژه‌های سرزمین با こく می‌آید؛ در ちゅうごく خوانش به ごく تغییر می‌کند.
-assessmentRole: practice
-referenceBlockId: kcard-kuni
-```
-- هدف: `kj-56fd` + `voc-kankokujin`
-- صوت: —
-- Hint (F2): وسط واژه را بشنو: …کُوک…
-
-## بلوک 9 · `blk-ex-kanji-exit` — exercise (تمرین)
-```yaml blk:blk-ex-kanji-exit
-kind: exercise
-id: blk-ex-kanji-exit
-exerciseIds:
-  - ex-fm01-kj-exit
-```
-
-### سؤال `ex-fm01-kj-exit` — audio-meaning (شنیدن → معنی) · d۲ · practice
-```yaml ex:ex-fm01-kj-exit
-op: keep
-id: ex-fm01-kj-exit
-type: audio-meaning
-targetSkill: vocab
-targetConcept: voc-chuugokujin
+targetConcept: kj-4eba
 assessesConcepts:
   - kj-4eba
-  - voc-chuugokujin
-lineRef: s-first-meeting-01-l6
-difficulty: 2
-promptFa: گوش بده — این واژه با کدام کانجی تمام می‌شود؟
+lineRef: null
+difficulty: 1
+promptFa: در کدام واژه کانجی 人 هست؟
 promptJa: null
 promptJaReading: null
-audio:
-  unit: word
-  wordId: voc-chuugokujin
+audio: null
 audioLineRef: null
 options:
   - id: a
-    label: 人
+    label: にほんじん
   - id: b
-    label: 国
+    label: だいがく
   - id: c
-    label: ひと
+    label: ソラさん
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -358,26 +267,36 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: 国 سرِ واژه‌های سرزمین می‌نشیند (かんこく، ちゅうごく) — دنبالهٔ واژه‌های ملیت نیست.
-  c: ひと خوانشِ تنها-خواندن است، نه شکلِ نوشتاری — دنبالهٔ ملیت‌ها کانجی 人 است.
+  b: だいがく کانجی دیگری دارد، نه 人.
+  c: さん پسوند کانایی است و کانجی 人 ندارد.
+production: null
 feedback:
-  f1Fa: شنیده‌شده ちゅうごくじん (چینی) بود — همهٔ ملیت‌ها با 人 تمام می‌شوند.
-  f2HintFa: 'آخرِ واژه را بشنو: …جین.'
-  f3ExplainFa: ちゅうごくじん = سرزمینِ چین + 人 (انسانِ آن سرزمین) — دنبالهٔ همهٔ ملیت‌های این فصل همین کانجی است.
+  f1Fa: به شکل آخر واژه‌های ملیت نگاه کن.
+  f2HintFa: کانجی 人 در واژه‌های ملیت دیده می‌شود.
+  f3ExplainFa: にほんじن حاوی 人 است؛ だいがく و さん این کانجی را ندارند.
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-kj25-card-hito
 ```
-- هدف: `voc-chuugokujin` + `kj-4eba`
-- صوت: صوت مستقل واژه (voc-chuugokujin)
-- Hint (F2): آخرِ واژه را بشنو: …جین.
+- هدف: `kj-4eba`
+- صوت: —
+- Hint (F2): کانجی 人 در واژه‌های ملیت دیده می‌شود.
 
-## بلوک 10 · `wrapup-kanji` — wrap-up (جمع‌بندی)
-```yaml blk:wrapup-kanji
+## بلوک 5 · `blk-kj25-writing` — writing-practice (تمرین نوشتن)
+```yaml blk:blk-kj25-writing
+kind: writing-practice
+id: blk-kj25-writing
+characters:
+  - 人
+initialMode: guided
+instructionsFa: کانجی 人 را با راهنمای ترتیب خط تمرین کن.
+```
+
+## بلوک 6 · `blk-kj25-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-kj25-wrap
 kind: wrap-up
-id: wrapup-kanji
-titleFa: جمع‌بندی کانجی
+id: blk-kj25-wrap
+titleFa: 人 در واژه‌های ملیت
 itemsFa:
-  - 人 = انسان/شخص — دو ضربهٔ جدا از بالا؛ آخرِ هر ملیت (日本人، 中国人、イラン人، 韓国人) با خوانش «جین»
-  - 国 = کشور — قاب مرز + گوهر داخل؛ در ちゅうごく (چین) و かんこく (کره) با خوانش «کُوک»
-  - هر دو کانجی حالا وارد مرور روزانهٔ حافظه‌ات می‌شوند — هم به شکلِ تشخیص (دیدن و یادآوری) هم به شکل نوشتن (kj-rec / kj-wri).
+  - 人 = انسان / شخص.
+  - در にほんじん، ちゅうごくじん، イランじん و かんこくじん، 人 به‌صورت じん خوانده می‌شود.
 ```

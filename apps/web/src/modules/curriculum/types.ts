@@ -126,6 +126,11 @@ export type ExerciseType =
   | 'listen-minimal-pair' // Q14 — minimal pair (vowel length / intonation)
   | 'listen-who-asked' // Q15 — audio-only: what/whom was asked about
   | 'produce-template' // Q10 semi-free — build from chips (L2 no-IME pattern)
+  /** HANASO-PEDAGOGICAL-STANDARD §3.7 — a REAL free-production task: the learner
+   *  writes their own answer (text) in a fresh situation, then compares it with
+   *  a model answer and self-checks a short checklist. No automatic Japanese
+   *  grammar scoring is claimed — the attempt is recorded, not corrected. */
+  | 'open-production'
   | 'gist-select' // listening gist (LISTEN station)
   /** TASK-LEARNING-06 (S-K1): kana glyph shown → pick its sound/romaji. Option-based. */
   | 'kana-recognition'
@@ -295,6 +300,21 @@ export interface Exercise {
   };
   /** practice | mastery_M1..M5 (non-overlapping pools — QUESTION §۵-۱). */
   assessmentRole: 'practice' | `mastery_${'M1' | 'M2' | 'M3' | 'M4' | 'M5'}`;
+  /**
+   * HANASO-PEDAGOGICAL-STANDARD §3.7 — the free-production task's authored
+   * material. The model answer and checklist are revealed ONLY after a real
+   * attempt (the grading route returns them; `toClientExercise` strips them).
+   * Required on `open-production` exercises.
+   */
+  production?: {
+    scenarioFa: string;
+    modelAnswerJa: string;
+    modelAnswerFa: string;
+    /** Self-assessment checklist (message delivered / target structure / intelligibility). */
+    checklistFa: string[];
+    /** An optional nudge shown before the attempt (never a ready-made answer). */
+    hintFa: string;
+  };
   /**
    * TASK-LEARNING-06 (Issue #106 — feedback ladder step F4): the teaching block
    * this exercise returns to when the learner exhausts the ladder (wrong at F3).
@@ -897,6 +917,12 @@ export interface Chapter {
    * Soft lock: enforced at the journey/page layer, never destroys stored progress.
    */
   prerequisiteChapterSlug?: string;
+  /**
+   * HANASO-PEDAGOGICAL-STANDARD v1.0.0 — the version of the pedagogical standard
+   * this chapter was designed and validated against. Required for every L2+
+   * chapter (the L1 kana chapters predate the standard and are exempt).
+   */
+  pedagogicalStandard?: { id: string; version: string };
 }
 
 /** A story/island sub-unit of a chapter (T-79 — grouping only, never a walk gate). */

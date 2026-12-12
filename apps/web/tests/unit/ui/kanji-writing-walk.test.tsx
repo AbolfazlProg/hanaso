@@ -5,17 +5,10 @@
  * شکل نهایی سالم» — all three fixes AT THE ENGINE/WALK LEVEL, over the REAL
  * chapter content and the REAL StationRunner).
  *
- * Pins the owner's three complaints:
- * ۱  one slide PER KANJI — the transport splits wp-kanji-jin-kuni into
- *    wp-kanji-jin-kuni@人 and wp-kanji-jin-kuni@国 (each its own slide, staged)
- * ۲  NO «ادامه» skip — the forward button is never offered on a kanji
- *    writing slide; completing the free-writing stage advances the walk
- *    automatically (the same #117 §8 gate as the kana cards)
- * ۳  the intro teaching pass AUTO-PLAYS on entry (the kanji starts writing
- *    itself the moment the slide appears) and rests on the finished glyph.
- *
- * Drives the REAL KanjiVG stroke data of 人 (2 strokes) and 国 (8 strokes) —
- * the exact files production serves.
+ * Redesign v3: chapter 02 now has TWO dedicated kanji stations, one kanji each
+ * (stn-fm01-23-kanji → 人, stn-fm01-kanji-kuni → 国). Each authored writing
+ * deck carries exactly ONE kanji, so the transport keeps one slide; the walk
+ * still auto-plays the stroke demo, offers no skip, and advances honestly.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
@@ -39,45 +32,29 @@ const JIN_DATA = JSON.parse(JIN) as { medians: number[][][] };
 const KUNI_DATA = JSON.parse(KUNI) as { medians: number[][][] };
 
 const chapter = getChapter('first-meeting-01') as Chapter;
-const station = chapter.stations.find((s) => s.slug === 'stn-fm01-23-kanji')!;
 
-/* the split walk (§۱ — the engine expands the deck into per-kanji slides) */
-const clientStation = toClientStation(station);
-const writingSlides = clientStation.blocks.filter((b) => b.kind === 'writing-practice');
+const SPECS = [
+  {
+    slug: 'stn-fm01-23-kanji',
+    literal: '人',
+    writingId: 'blk-kj25-writing',
+    kanjiId: 'kj-4eba',
+    data: JIN_DATA,
+  },
+  {
+    slug: 'stn-fm01-kanji-kuni',
+    literal: '国',
+    writingId: 'blk-kj26-writing',
+    kanjiId: 'kj-56fd',
+    data: KUNI_DATA,
+  },
+] as const;
 
 const clientExercises = Object.fromEntries(
   Object.values(chapter.exercises)
     .filter((ex) => ex.assessmentRole === 'practice')
     .map((ex) => [ex.id, toClientExercise(ex)]),
 );
-
-/* the kanji card data — the same resolution the station page performs */
-const kanjiDataByKanjiId: Record<string, KanjiCardData | undefined> = {};
-for (const block of station.blocks) {
-  if (block.kind !== 'kanji-card') continue;
-  const ref = KANJI_ITEMS_BY_ID.get(block.kanjiId);
-  if (!ref) continue;
-  kanjiDataByKanjiId[block.kanjiId] = {
-    kanjiId: block.kanjiId,
-    literal: ref.literal,
-    meaningFa: ref.meaningFa,
-    strokeCount: ref.strokeCount,
-    anchors: block.anchorWordIds.flatMap((wid) => {
-      const w = chapter.words.find((x) => x.id === wid);
-      if (!w) return [];
-      return [
-        {
-          wordId: w.id,
-          term: w.term,
-          termFurigana: w.termFurigana,
-          readingKana: w.readingKana,
-          meaningFa: w.meaningFa,
-          audio: null,
-        },
-      ];
-    }),
-  };
-}
 
 const pushMock = vi.fn();
 vi.mock('next/navigation', () => ({
@@ -145,7 +122,41 @@ function drawAll(svg: Element, medians: number[][][]) {
   }
 }
 
-function renderWalkAt(blockId: string) {
+/** The kanji card data — the same resolution the station page performs. */
+function kanjiDataFor(slug: string): Record<string, KanjiCardData | undefined> {
+  const station = chapter.stations.find((s) => s.slug === slug)!;
+  const out: Record<string, KanjiCardData | undefined> = {};
+  for (const block of station.blocks) {
+    if (block.kind !== 'kanji-card') continue;
+    const ref = KANJI_ITEMS_BY_ID.get(block.kanjiId);
+    if (!ref) continue;
+    out[block.kanjiId] = {
+      kanjiId: block.kanjiId,
+      literal: ref.literal,
+      meaningFa: ref.meaningFa,
+      strokeCount: ref.strokeCount,
+      anchors: block.anchorWordIds.flatMap((wid) => {
+        const w = chapter.words.find((x) => x.id === wid);
+        if (!w) return [];
+        return [
+          {
+            wordId: w.id,
+            term: w.term,
+            termFurigana: w.termFurigana,
+            readingKana: w.readingKana,
+            meaningFa: w.meaningFa,
+            audio: null,
+          },
+        ];
+      }),
+    };
+  }
+  return out;
+}
+
+function renderWalkAt(slug: string, blockId: string) {
+  const station = chapter.stations.find((s) => s.slug === slug)!;
+  const clientStation = toClientStation(station);
   return render(
     <StationRunner
       chapterSlug={chapter.slug}
@@ -155,7 +166,7 @@ function renderWalkAt(blockId: string) {
       dialogue={{ lines: [], speakers: {} }}
       audioByLine={{}}
       audioAvailable={false}
-      kanjiDataByKanjiId={kanjiDataByKanjiId}
+      kanjiDataByKanjiId={kanjiDataFor(slug)}
       initialBlockId={blockId}
     />,
   );
@@ -172,108 +183,61 @@ async function untilTrue(pred: () => boolean, rounds = 24, stepMs = 5000): Promi
   return pred();
 }
 
-describe('KANJI-WRITE-FIX — the real kanji-station walk (engine level)', () => {
-  it('§۱ the engine splits the deck: TWO writing slides, one kanji each, deterministic ids', () => {
-    expect(writingSlides.map((b) => b.id)).toEqual(['wp-kanji-jin-kuni@人', 'wp-kanji-jin-kuni@国']);
-    expect(writingSlides.map((b) => (b as { characters: string[] }).characters)).toEqual([['人'], ['国']]);
+describe('KANJI-WRITE-FIX — the two dedicated kanji stations (engine level)', () => {
+  it('§۱ each v3 station carries ONE writing slide with its own kanji', () => {
+    for (const spec of SPECS) {
+      const station = chapter.stations.find((s) => s.slug === spec.slug)!;
+      const client = toClientStation(station);
+      const decks = client.blocks.filter((b) => b.kind === 'writing-practice');
+      expect(decks.map((b) => b.id)).toEqual([spec.writingId]);
+      expect(decks.map((b) => (b as { characters: string[] }).characters)).toEqual([[spec.literal]]);
+    }
   });
 
-  it(
-    '§۲+§۳ no «ادامه» on a kanji writing slide; intro auto-plays; writing advances the walk to the NEXT kanji slide',
-    { timeout: 60000 },
-    async () => {
-      vi.useFakeTimers();
-      const { container } = renderWalkAt('wp-kanji-jin-kuni@人');
+  for (const spec of SPECS) {
+    it(
+      `§۲+§۳ ${spec.literal}: no skip, intro auto-plays, writing completes and the walk advances`,
+      { timeout: 90000 },
+      async () => {
+        vi.useFakeTimers();
+        const { container } = renderWalkAt(spec.slug, spec.writingId);
 
-      // the walk opened AT the 人 writing slide (the deep link)
-      expect(container.querySelector('[data-kanji-writing-block]')).toBeTruthy();
-      expect(container.querySelector('[data-kj-active="人"]')).toBeTruthy();
+        expect(container.querySelector('[data-kanji-writing-block]')).toBeTruthy();
+        expect(container.querySelector(`[data-kj-active="${spec.literal}"]`)).toBeTruthy();
 
-      // §۲ — the forward button is NEVER offered on this slide (the gate)
-      expect(container.querySelector('[data-kanji-writing-block]')!.textContent).not.toContain(
-        fa.curriculum.continueBlock,
-      );
-      const forward = [...container.querySelectorAll('button')].find(
-        (b) => b.textContent?.trim() === fa.curriculum.continueBlock,
-      );
-      expect(forward, 'the «ادامه» skip button must not exist on a kanji writing slide').toBeUndefined();
+        // §۲ — the forward button is NEVER offered on this slide (the gate)
+        const forward = [...container.querySelectorAll('button')].find(
+          (b) => b.textContent?.trim() === fa.curriculum.continueBlock,
+        );
+        expect(forward, 'the «ادامه» skip button must not exist on a kanji writing slide').toBeUndefined();
 
-      // §۳ — the intro teaching pass AUTO-PLAYS on entry (no click yet):
-      // the stroke narration panel appears while the pass runs, then the
-      // finished glyph rests (the ready beat).
-      const narrated = await untilTrue(() => Boolean(container.querySelector('[data-stroke-info]')));
-      expect(narrated, 'the intro pass narrates its strokes (it is actually running)').toBe(true);
-      const reachedReady = await untilTrue(() => Boolean(container.querySelector('[data-kj-stage="ready"]')));
-      expect(reachedReady, 'intro auto-flowed to ready (the demo played itself)').toBe(true);
+        // §۳ — the intro teaching pass AUTO-PLAYS on entry (no click yet)
+        const narrated = await untilTrue(() => Boolean(container.querySelector('[data-stroke-info]')));
+        expect(narrated, 'the intro pass narrates its strokes').toBe(true);
+        const reachedReady = await untilTrue(() => Boolean(container.querySelector('[data-kj-stage="ready"]')));
+        expect(reachedReady, 'intro auto-flowed to ready').toBe(true);
 
-      // the ONE confirm CTA starts guided practice (the owner's «شروع نوشتن» flow)
-      const cta = container.querySelector('[data-ready-cta]');
-      expect(cta).toBeTruthy();
-      await act(async () => {
-        fireEvent.click(cta!);
-      });
-      await untilTrue(() => Boolean(container.querySelector('[data-kj-stage="guided"]')));
-      expect(container.querySelector('[data-kj-stage="guided"]')).toBeTruthy();
+        // the ONE confirm CTA starts guided practice
+        const cta = container.querySelector('[data-ready-cta]');
+        expect(cta).toBeTruthy();
+        await act(async () => {
+          fireEvent.click(cta!);
+        });
+        await untilTrue(() => Boolean(container.querySelector('[data-kj-stage="guided"]')));
 
-      // guided: trace 人's two strokes (real KanjiVG medians) → free
-      let svg = container.querySelector('svg[role="img"]');
-      expect(svg, 'canvas present in guided').not.toBeNull();
-      drawAll(svg!, JIN_DATA.medians);
-      await untilTrue(() => Boolean(container.querySelector('[data-kj-stage="free"]')));
-      expect(container.querySelector('[data-kj-stage="free"]'), 'guided → free beat').toBeTruthy();
+        let svg = container.querySelector('svg[role="img"]');
+        expect(svg, 'canvas present in guided').not.toBeNull();
+        drawAll(svg!, spec.data.medians);
+        await untilTrue(() => Boolean(container.querySelector('[data-kj-stage="free"]')));
 
-      // free: write 人 from memory → done → the WALK advances to 国's OWN slide
-      svg = container.querySelector('svg[role="img"]');
-      drawAll(svg!, JIN_DATA.medians);
-      const reachedKuni = await untilTrue(() => Boolean(container.querySelector('[data-kj-active="国"]')), 24, 5000);
-      expect(reachedKuni, 'completing the free write advanced the walk to the 国 slide').toBe(true);
+        svg = container.querySelector('svg[role="img"]');
+        drawAll(svg!, spec.data.medians);
+        await untilTrue(() => Boolean(container.querySelector('[data-kanji-writing-done]')), 24, 5000);
 
-      // the 国 slide is its OWN slide: a FRESH mount (keyed per block — no
-      // state leak from 人's completed slide: the canvas is present, the
-      // completion panel is gone, the stage is its own fresh intro)
-      const kuniStage = container.querySelector('[data-kj-stage]')?.getAttribute('data-kj-stage');
-      expect(['intro', 'ready']).toContain(kuniStage!);
-      expect(container.querySelector('[data-kj-stage="done"]'), 'no stage leak from 人 into 国').toBeNull();
-      expect(
-        container.querySelector('[data-kanji-writing-done]'),
-        'the 国 slide is a FRESH card — never 人’s completion panel',
-      ).toBeNull();
-      expect(container.querySelector('svg[role="img"]'), 'the 国 slide has its own canvas').not.toBeNull();
-
-      // §۲ holds on the 国 slide too — the skip button stays gone
-      const forward2 = [...container.querySelectorAll('button')].find(
-        (b) => b.textContent?.trim() === fa.curriculum.continueBlock,
-      );
-      expect(forward2, 'the «ادامه» skip button must not exist on the 国 slide either').toBeUndefined();
-    },
-  );
-
-  it(
-    '§۲ the LAST writing slide completes the station path honestly (writing 国 advances toward the exercises)',
-    { timeout: 90000 },
-    async () => {
-      vi.useFakeTimers();
-      const { container } = renderWalkAt('wp-kanji-jin-kuni@国');
-      expect(container.querySelector('[data-kj-active="国"]')).toBeTruthy();
-
-      // intro auto-plays → ready → CTA → guided → free → done
-      await untilTrue(() => Boolean(container.querySelector('[data-kj-stage="ready"]')));
-      const cta = container.querySelector('[data-ready-cta]');
-      await act(async () => {
-        fireEvent.click(cta!);
-      });
-      await untilTrue(() => Boolean(container.querySelector('[data-kj-stage="guided"]')));
-      let svg = container.querySelector('svg[role="img"]');
-      drawAll(svg!, KUNI_DATA.medians);
-      await untilTrue(() => Boolean(container.querySelector('[data-kj-stage="free"]')));
-      svg = container.querySelector('svg[role="img"]');
-      drawAll(svg!, KUNI_DATA.medians);
-      await untilTrue(() => Boolean(container.querySelector('[data-kanji-writing-done]')), 24, 5000);
-
-      // the walk left the writing slide (the next block — the reading exercise —
-      // renders; the writing block is gone)
-      await untilTrue(() => !container.querySelector('[data-kanji-writing-block]'), 24, 5000);
-      expect(container.querySelector('[data-kanji-writing-block]'), 'the walk moved past the 国 slide').toBeNull();
-    },
-  );
+        // the walk left the writing slide (the next block renders)
+        await untilTrue(() => !container.querySelector('[data-kanji-writing-block]'), 24, 5000);
+        expect(container.querySelector('[data-kanji-writing-block]')).toBeNull();
+      },
+    );
+  }
 });

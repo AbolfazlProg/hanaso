@@ -3,18 +3,17 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-2-kimu-san-no-shookai
+unit: mission-2-know-and-correct
 station:
   slug: stn-fm01-14-expression
   type: expression
-  order: 14
+  order: 17
   core: true
   prerequisites:
     - stn-fm01-13-grammar-dewa
   lineRefs:
     - s-first-meeting-01-l10
-    - s-first-meeting-01-l11
-  objectiveCode: react-new-info
+  objectiveCode: chrk-iie
   teachesConcepts: null
   estMinutes: 3
   estLoad: light
@@ -25,351 +24,102 @@ station:
   introducesGlyphs: null
   fsrsItems:
     - chrk-fm01-iie
-    - chrk-fm01-soodesuka
-    - chrk-fm01-wakarimashita
-titleFa: واکنش‌های طبیعی در گفتگو
-objectiveFa: در موقعیت مناسب بگویی «نه»، «آها، این‌طور» و «فهمیدم».
+titleFa: رد و اصلاح مؤدبانه با いいえ
+objectiveFa: یک حدس نادرست را رد کن و اطلاعات درست را بگویی.
 knowledge:
   taughtHere:
     - chrk-iie
-    - chrk-soodesuka
-    - chrk-wakarimashita
-    - react-new-info
-  cumulativeBeforeCount: 316
-  cumulativeCount: 292
+  cumulativeBeforeCount: 318
+  cumulativeCount: 289
 ---
 
-# ایستگاه ۱۴ — واکنش‌های طبیعی در گفتگو
+# ایستگاه ۱۷ — رد و اصلاح مؤدبانه با いいえ
 
 - نوع: `expression` · هسته: بله · زمان: ~۳′
-- هدف: در موقعیت مناسب بگویی «نه»، «آها، این‌طور» و «فهمیدم».
+- هدف: یک حدس نادرست را رد کن و اطلاعات درست را بگویی.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-13-grammar-dewa`
-- خطوط مکالمه: `s-first-meeting-01-l10` · `s-first-meeting-01-l11`
-- در این ایستگاه تدریس می‌شود: `chrk-iie` · `chrk-soodesuka` · `chrk-wakarimashita` · `react-new-info`
+- خطوط مکالمه: `s-first-meeting-01-l10`
+- در این ایستگاه تدریس می‌شود: `chrk-iie`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `blk-e2-card-iie` — expression-card (کارت عبارت)
-```yaml blk:blk-e2-card-iie
+## بلوک 1 · `blk-e17-card-iie` — expression-card (کارت عبارت)
+```yaml blk:blk-e17-card-iie
 kind: expression-card
-id: blk-e2-card-iie
+id: blk-e17-card-iie
 expressionId: chrk-iie
 ```
 → محتوای کامل در `reference/expressions.md`
 
-## بلوک 2 · `blk-e2-ret-1` — exercise (تمرین)
-```yaml blk:blk-e2-ret-1
+## بلوک 2 · `blk-e17-ret-1` — exercise (تمرین)
+```yaml blk:blk-e17-ret-1
 kind: exercise
-id: blk-e2-ret-1
+id: blk-e17-ret-1
 exerciseIds:
-  - ex-fm01-e2-engage-1
-  - ex-fm01-e2-resp-1
+  - ex-fm01-e17-cloze
+  - ex-fm01-e17-response
 ```
 
-### سؤال `ex-fm01-e2-engage-1` — cloze (جای‌خالی الگو) · d۱ · practice
-```yaml ex:ex-fm01-e2-engage-1
+### سؤال `ex-fm01-e17-cloze` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-e17-cloze
 op: keep
-id: ex-fm01-e2-engage-1
+id: ex-fm01-e17-cloze
 type: cloze
 targetSkill: expression
-targetConcept: chrk-iie
-assessesConcepts: null
+targetConcept: gr-dewa-arimasen
+assessesConcepts:
+  - chrk-iie
+  - gr-dewa-arimasen
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: سورا می‌خواهد حدس یامادا را رد کند. جمله را با واژهٔ درست شروع کن.
-promptJa: ___、キムさんは ちゅうごくじんでは ありません。
+promptFa: 'جای خالی را پر کن: «نه، چینی نیست»'
+promptJa: いいえ、ちゅうごくじん___ ありません。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: はい
+    label: では
   - id: b
-    label: いいえ
+    label: も
   - id: c
-    label: そうですか
-correctOptionId: b
-clozeTokens:
-  - null
-  - 、キムさんは ちゅうごくじんでは ありません。
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  a: «はい» یعنی تأیید می‌کنی، اما اینجا باید رد کنی.
-  c: «そうですか» واکنش به شنیدن خبر تازه است، نه رد کردن یک حدس.
-feedback:
-  f1Fa: برای رد مودبانهٔ یک حدس نادرست، اول «نه» می‌گویی.
-  f2HintFa: بعد از این واژه، جواب درست هم گفته می‌شود.
-  f3ExplainFa: 'جواب درست «いいえ» است: «いいえ、キムさんは ちゅうごくじんでは ありません».'
-assessmentRole: practice
-referenceBlockId: null
-```
-- هدف: `chrk-iie`
-- صوت: —
-- Hint (F2): بعد از این واژه، جواب درست هم گفته می‌شود.
-
-### سؤال `ex-fm01-e2-resp-1` — response-select (پاسخ موقعیتی) · d۲ · practice
-```yaml ex:ex-fm01-e2-resp-1
-op: keep
-id: ex-fm01-e2-resp-1
-type: response-select
-targetSkill: expression
-targetConcept: chrk-iie
-assessesConcepts: null
-lineRef: s-first-meeting-01-l10
-difficulty: 2
-promptFa: کسی دربارهٔ ملیت تو یک حدس اشتباه زده است. اول چه می‌گویی؟
-promptJa: null
-promptJaReading: null
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: はい
-  - id: b
-    label: いいえ
-  - id: c
-    label: そうですか
-correctOptionId: b
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  a: اگر «はい» بگویی، یعنی همان حدس اشتباه را تأیید کرده‌ای.
-  c: «そうですか» برای وقتی است که خبر تازه می‌شنوی، نه وقتی می‌خواهی اصلاح کنی.
-feedback:
-  f1Fa: اول باید نشان بدهی حدس درست نبوده است.
-  f2HintFa: بعد از این واژه، معمولاً توضیح درست را هم می‌گویی.
-  f3ExplainFa: پاسخ درست «いいえ» است.
-assessmentRole: practice
-referenceBlockId: blk-e2-card-iie
-```
-- هدف: `chrk-iie`
-- صوت: —
-- Hint (F2): بعد از این واژه، معمولاً توضیح درست را هم می‌گویی.
-
-## بلوک 3 · `blk-e2-card-soodesuka` — expression-card (کارت عبارت)
-```yaml blk:blk-e2-card-soodesuka
-kind: expression-card
-id: blk-e2-card-soodesuka
-expressionId: chrk-soodesuka
-```
-→ محتوای کامل در `reference/expressions.md`
-
-## بلوک 4 · `blk-e2-ret-2` — exercise (تمرین)
-```yaml blk:blk-e2-ret-2
-kind: exercise
-id: blk-e2-ret-2
-exerciseIds:
-  - ex-fm01-e2-engage-2
-  - ex-fm01-e2-resp-2
-```
-
-### سؤال `ex-fm01-e2-engage-2` — cloze (جای‌خالی الگو) · d۱ · practice
-```yaml ex:ex-fm01-e2-engage-2
-op: keep
-id: ex-fm01-e2-engage-2
-type: cloze
-targetSkill: expression
-targetConcept: chrk-soodesuka
-assessesConcepts: null
-lineRef: s-first-meeting-01-l11
-difficulty: 1
-promptFa: یامادا یک خبر تازه شنیده است. واکنش طبیعی او چیست؟
-promptJa: キムさんは かんこくじんです。___。
-promptJaReading: null
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: いいえ
-  - id: b
-    label: はじめまして
-  - id: c
-    label: そうですか
-correctOptionId: c
-clozeTokens:
-  - キムさんは かんこくじんです。
-  - null
-  - 。
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  a: «いいえ» برای رد کردن است، اما اینجا خبری رد نشده.
-  b: «はじめまして» برای شروع آشنایی است.
-feedback:
-  f1Fa: وقتی خبر تازه‌ای می‌شنوی، این واکنش طبیعی است.
-  f2HintFa: معنی‌اش نزدیک به «آها، این‌طور است» است.
-  f3ExplainFa: جواب درست «そうですか» است.
-assessmentRole: practice
-referenceBlockId: null
-```
-- هدف: `chrk-soodesuka`
-- صوت: —
-- Hint (F2): معنی‌اش نزدیک به «آها، این‌طور است» است.
-
-### سؤال `ex-fm01-e2-resp-2` — response-select (پاسخ موقعیتی) · d۲ · practice
-```yaml ex:ex-fm01-e2-resp-2
-op: keep
-id: ex-fm01-e2-resp-2
-type: response-select
-targetSkill: expression
-targetConcept: chrk-soodesuka
-assessesConcepts: null
-lineRef: s-first-meeting-01-l11
-difficulty: 2
-promptFa: دوستت اطلاعات تازه‌ای به تو می‌گوید. کدام واکنش مناسب‌تر است؟
-promptJa: null
-promptJaReading: null
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: そうですか
-  - id: b
-    label: はじめまして
-  - id: c
-    label: よろしく おねがいします
-correctOptionId: a
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  b: این برای اولین دیدار است.
-  c: این جملهٔ پایان معرفی است.
-feedback:
-  f1Fa: اینجا نه معرفی می‌کنی و نه رد؛ فقط به خبر تازه واکنش می‌دهی.
-  f2HintFa: این عبارت نشان می‌دهد خبر را شنیده‌ای و فهمیده‌ای.
-  f3ExplainFa: پاسخ درست «そうですか» است.
-assessmentRole: practice
-referenceBlockId: blk-e2-card-soodesuka
-```
-- هدف: `chrk-soodesuka`
-- صوت: —
-- Hint (F2): این عبارت نشان می‌دهد خبر را شنیده‌ای و فهمیده‌ای.
-
-## بلوک 5 · `blk-e2-card-wakarimashita` — expression-card (کارت عبارت)
-```yaml blk:blk-e2-card-wakarimashita
-kind: expression-card
-id: blk-e2-card-wakarimashita
-expressionId: chrk-wakarimashita
-```
-→ محتوای کامل در `reference/expressions.md`
-
-## بلوک 6 · `blk-e2-ret-3` — exercise (تمرین)
-```yaml blk:blk-e2-ret-3
-kind: exercise
-id: blk-e2-ret-3
-exerciseIds:
-  - ex-fm01-e2-engage-3
-  - ex-fm01-e2-order-1
-  - ex-fm01-e2-prod-1
-```
-
-### سؤال `ex-fm01-e2-engage-3` — cloze (جای‌خالی الگو) · d۱ · practice
-```yaml ex:ex-fm01-e2-engage-3
-op: keep
-id: ex-fm01-e2-engage-3
-type: cloze
-targetSkill: expression
-targetConcept: chrk-wakarimashita
-assessesConcepts: null
-lineRef: s-first-meeting-01-l11
-difficulty: 1
-promptFa: یامادا بعد از شنیدن توضیح، می‌گوید فهمیده است. جمله را کامل کن.
-promptJa: そうですか。___。
-promptJaReading: null
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: わかりました
-  - id: b
-    label: いいえ
-  - id: c
-    label: はじめまして
+    label: ね
 correctOptionId: a
 clozeTokens:
-  - そうですか。
+  - いいえ、ちゅうごくじん
   - null
-  - 。
+  - ' ありません。'
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: «いいえ» رد کردن است، نه نشان دادن فهمیدن.
-  c: «はじめまして» ربطی به فهمیدن خبر ندارد.
+  b: も معنی «هم» می‌دهد، نه منفی.
+  c: ね تأیید می‌سازد، نه منفی.
+production: null
 feedback:
-  f1Fa: این واژه یعنی «فهمیدم / متوجه شدم».
-  f2HintFa: بعد از واکنش به خبر تازه، این جمله می‌آید.
-  f3ExplainFa: 'جملهٔ درست: «そうですか。わかりました».'
+  f1Fa: بعد از واژهٔ رد، جملهٔ منفی با ترکیب منفی می‌آید.
+  f2HintFa: بخش اول ترکیب منفی را انتخاب کن.
+  f3ExplainFa: いいえ、ちゅうごくじんでは ありません = نه، چینی نیست.
 assessmentRole: practice
-referenceBlockId: null
+referenceBlockId: blk-e17-card-iie
 ```
-- هدف: `chrk-wakarimashita`
+- هدف: `gr-dewa-arimasen` + `chrk-iie`
 - صوت: —
-- Hint (F2): بعد از واکنش به خبر تازه، این جمله می‌آید.
+- Hint (F2): بخش اول ترکیب منفی را انتخاب کن.
 
-### سؤال `ex-fm01-e2-order-1` — dialogue-order (ترتیب یک ردیف مکالمه) · d۲ · practice
-```yaml ex:ex-fm01-e2-order-1
+### سؤال `ex-fm01-e17-response` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
+```yaml ex:ex-fm01-e17-response
 op: keep
-id: ex-fm01-e2-order-1
-type: dialogue-order
-targetSkill: expression
-targetConcept: chrk-wakarimashita
-assessesConcepts: null
-lineRef: s-first-meeting-01-l11
-difficulty: 2
-promptFa: دو واکنش یامادا در خط ۱۱ را به ترتیب درست بچین.
-promptJa: null
-promptJaReading: null
-audio: null
-audioLineRef: null
-options: null
-correctOptionId: null
-clozeTokens: null
-chunks:
-  - id: z1
-    ja: そうですか。
-  - id: z2
-    ja: わかりました。
-correctOrder:
-  - z1
-  - z2
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa: {}
-feedback:
-  f1Fa: اول واکنش به خبر، بعد اعلام فهمیدن.
-  f2HintFa: اول «آها، این‌طور» بعد «فهمیدم».
-  f3ExplainFa: 'ترتیب درست: «そうですか。わかりました».'
-assessmentRole: practice
-referenceBlockId: blk-e2-card-soodesuka
-```
-- هدف: `chrk-wakarimashita`
-- صوت: —
-- Hint (F2): اول «آها، این‌طور» بعد «فهمیدم».
-
-### سؤال `ex-fm01-e2-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۳ · practice
-```yaml ex:ex-fm01-e2-prod-1
-op: keep
-id: ex-fm01-e2-prod-1
+id: ex-fm01-e17-response
 type: produce-template
 targetSkill: production
 targetConcept: chrk-iie
-assessesConcepts: null
+assessesConcepts:
+  - chrk-iie
 lineRef: s-first-meeting-01-l10
-difficulty: 3
-promptFa: 'جملهٔ کاملِ اصلاح را بساز: «نه، کیم چینی نیست؛ اهل کرهٔ جنوبی است.»'
+difficulty: 2
+promptFa: پاسخ «نه، ایرانی‌ام» را با قطعات بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -380,30 +130,135 @@ clozeTokens: null
 chunks: null
 correctOrder: null
 chips:
-  - id: ii1
-    ja: いいえ、
-  - id: ii2
-    ja: キムさんは
-  - id: ii3
-    ja: ちゅうごくじんでは
-  - id: ii4
-    ja: ありません。
-  - id: ii5
-    ja: かんこくじんです。
+  - id: i1
+    ja: いいえ
+  - id: i2
+    ja: イランじん
+  - id: i3
+    ja: です
 acceptedChipOrder:
-  - ii1
-  - ii2
-  - ii3
-  - ii4
-  - ii5
-distractorRationaleFa: {}
+  - i1
+  - i2
+  - i3
+distractorRationaleFa: null
+production: null
 feedback:
-  f1Fa: 'یک اصلاح مودبانه معمولاً سه بخش دارد: نه + جملهٔ منفی + جواب درست.'
-  f2HintFa: با «いいえ» شروع کن و با «かんこくじんです» تمام کن.
-  f3ExplainFa: 'جملهٔ درست: «いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです».'
+  f1Fa: اول واژهٔ رد، بعد ملیت درست، آخر پایان‌بندی.
+  f2HintFa: 'ترتیب: واژهٔ رد، ملیت، پایان‌بندی.'
+  f3ExplainFa: いいえ、イランじんです = نه، ایرانی‌ام.
 assessmentRole: practice
-referenceBlockId: blk-e2-card-iie
+referenceBlockId: blk-e17-card-iie
 ```
 - هدف: `chrk-iie`
 - صوت: —
-- Hint (F2): با «いいえ» شروع کن و با «かんこくじんです» تمام کن.
+- Hint (F2): ترتیب: واژهٔ رد، ملیت، پایان‌بندی.
+
+## بلوک 3 · `blk-e17-ret-2` — exercise (تمرین)
+```yaml blk:blk-e17-ret-2
+kind: exercise
+id: blk-e17-ret-2
+exerciseIds:
+  - ex-fm01-e17-meaning
+  - ex-fm01-e17-prod
+```
+
+### سؤال `ex-fm01-e17-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-e17-meaning
+op: keep
+id: ex-fm01-e17-meaning
+type: cloze
+targetSkill: expression
+targetConcept: chrk-iie
+assessesConcepts: null
+lineRef: s-first-meeting-01-l10
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «نه، کره‌ای‌ام»'
+promptJa: ___、かんこくじんです。
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: いいえ
+  - id: b
+    label: はい
+  - id: c
+    label: こんにちは
+correctOptionId: a
+clozeTokens:
+  - null
+  - 、かんこくじんです。
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: はい = بله.
+  c: こんにちは = سلام.
+production: null
+feedback:
+  f1Fa: این واژه برای رد است.
+  f2HintFa: برعکس はい.
+  f3ExplainFa: いいえ = نه — رد مؤدبانهٔ یک حدس یا اطلاعات نادرست.
+assessmentRole: practice
+referenceBlockId: blk-e17-card-iie
+```
+- هدف: `chrk-iie`
+- صوت: —
+- Hint (F2): برعکس はい.
+
+### سؤال `ex-fm01-e17-prod` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
+```yaml ex:ex-fm01-e17-prod
+op: keep
+id: ex-fm01-e17-prod
+type: produce-template
+targetSkill: production
+targetConcept: chrk-iie
+assessesConcepts:
+  - chrk-iie
+  - gr-dewa-arimasen
+lineRef: s-first-meeting-01-l10
+difficulty: 2
+promptFa: پاسخ «نه، کره‌ای است» را با قطعات بساز.
+promptJa: null
+promptJaReading: null
+audio: null
+audioLineRef: null
+options: null
+correctOptionId: null
+clozeTokens: null
+chunks: null
+correctOrder: null
+chips:
+  - id: i1
+    ja: いいえ
+  - id: i2
+    ja: かんこくじん
+  - id: i3
+    ja: です
+acceptedChipOrder:
+  - i1
+  - i2
+  - i3
+distractorRationaleFa: null
+production: null
+feedback:
+  f1Fa: اول واژهٔ رد، بعد ملیت درست، آخر پایان‌بندی.
+  f2HintFa: 'ترتیب: واژهٔ رد، ملیت، پایان‌بندی.'
+  f3ExplainFa: いいえ、かんこくじんです = نه، کره‌ای است.
+assessmentRole: practice
+referenceBlockId: blk-e17-card-iie
+```
+- هدف: `chrk-iie` + `gr-dewa-arimasen`
+- صوت: —
+- Hint (F2): ترتیب: واژهٔ رد، ملیت، پایان‌بندی.
+
+## بلوک 4 · `blk-e17-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-e17-wrap
+kind: wrap-up
+id: blk-e17-wrap
+titleFa: نه، و بعد اطلاعات درست
+itemsFa:
+  - いいえ = نه؛ رد مؤدبانهٔ یک حدس نادرست.
+  - بعد از いいえ، اطلاعات درست را بگو؛ رد به‌تنهایی کافی نیست.
+```

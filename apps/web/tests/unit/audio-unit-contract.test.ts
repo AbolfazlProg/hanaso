@@ -89,7 +89,7 @@ describe('AUDIO-UNIT §۱ — the committed registry is structurally complete', 
 describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real chapter)', () => {
   it('AU-1: a word-meaning question bound to the DIALOGUE LINE is rejected (the original bug)', () => {
     const chapter = cloneChapter(fm01());
-    const ex = chapter.exercises['ex-fm01-v1-p1-aud-1']!;
+    const ex = chapter.exercises['ex-fm01-v2-aud-watashi']!;
     const mutated: Exercise = { ...ex, audio: undefined, audioLineRef: 's-first-meeting-01-l3' };
     chapter.exercises[ex.id] = mutated;
     const findings = gateEqa13(chapter, { wordAudioEntries: committedEntries() });
@@ -98,7 +98,7 @@ describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real ch
 
   it('AU-1: NO binding at all on a word-target listening question is rejected (missing word audio)', () => {
     const chapter = cloneChapter(fm01());
-    const ex = chapter.exercises['ex-fm01-v2-aud-1']!;
+    const ex = chapter.exercises['ex-fm01-v15-aud']!;
     const mutated: Exercise = { ...ex, audio: undefined, audioLineRef: undefined };
     chapter.exercises[ex.id] = mutated;
     const findings = gateEqa13(chapter, { wordAudioEntries: committedEntries() });
@@ -107,7 +107,7 @@ describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real ch
 
   it('AU-2: a word binding pointing at a DIFFERENT word than the assessed one is rejected', () => {
     const chapter = cloneChapter(fm01());
-    const ex = chapter.exercises['ex-fm01-v1-p1-aud-1']!; // assesses voc-watashi
+    const ex = chapter.exercises['ex-fm01-v2-aud-watashi']!; // assesses voc-watashi
     const mutated: Exercise = { ...ex, audio: { unit: 'word', wordId: 'voc-nihonjin' }, audioLineRef: undefined };
     chapter.exercises[ex.id] = mutated;
     const findings = gateEqa13(chapter, { wordAudioEntries: committedEntries() });
@@ -116,7 +116,7 @@ describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real ch
 
   it('AU-2: a word-form whose text is UNRELATED to the target word is rejected (نامرتبط)', () => {
     const chapter = cloneChapter(fm01());
-    const ex = chapter.exercises['ex-fm01-l1-mp-2']!; // target voc-chuugokujin
+    const ex = chapter.exercises['ex-fm01-l9-chuugoku']!; // target voc-chuugokujin
     const mutated: Exercise = {
       ...ex,
       audio: { unit: 'word-form', text: 'だいがく', wordId: 'voc-chuugokujin' }, // unrelated form
@@ -132,7 +132,7 @@ describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real ch
     const entries = { ...committedEntries()! };
     delete entries['wa-fm01-watashi'];
     const findings = gateEqa13(chapter, { wordAudioEntries: entries });
-    expect(findings.some((f) => f.rule === 'audio-asset-missing' && f.subject === 'ex-fm01-v1-p1-aud-1')).toBe(true);
+    expect(findings.some((f) => f.rule === 'audio-asset-missing' && f.subject === 'ex-fm01-v2-aud-watashi')).toBe(true);
   });
 
   it('AU-3: a committed asset WITHOUT asr-verified validation is rejected (unverified file)', () => {
@@ -140,7 +140,7 @@ describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real ch
     const entries = { ...committedEntries()! };
     entries['wa-fm01-sensee'] = { ...entries['wa-fm01-sensee']!, validation: { status: 'pending-asr' } };
     const findings = gateEqa13(chapter, { wordAudioEntries: entries });
-    expect(findings.some((f) => f.rule === 'audio-asset-unverified' && f.subject === 'ex-fm01-l1-engage-1')).toBe(true);
+    expect(findings.some((f) => f.rule === 'audio-asset-unverified' && f.subject === 'ex-fm01-l9-sensee')).toBe(true);
   });
 
   it("AU-4: a registry row whose TEXT does not match the word's reading is rejected (registry↔content mismatch)", () => {
@@ -148,9 +148,9 @@ describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real ch
     const entries = { ...committedEntries()! };
     entries['wa-fm01-nihonjin'] = { ...entries['wa-fm01-nihonjin']!, text: 'にほん' };
     const findings = gateEqa13(chapter, { wordAudioEntries: entries });
-    expect(findings.some((f) => f.rule === 'audio-registry-text-mismatch' && f.subject === 'ex-fm01-v1-p1-aud-2')).toBe(
-      true,
-    );
+    expect(
+      findings.some((f) => f.rule === 'audio-registry-text-mismatch' && f.subject === 'ex-fm01-nat-aud-nihonjin'),
+    ).toBe(true);
   });
 
   it('AU-4: a registry row whose audioType disagrees with the binding unit is rejected', () => {
@@ -158,14 +158,14 @@ describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real ch
     const entries = { ...committedEntries()! };
     entries['wa-fm01-sensee'] = { ...entries['wa-fm01-sensee']!, audioType: 'sentence' };
     const findings = gateEqa13(chapter, { wordAudioEntries: entries });
-    expect(findings.some((f) => f.rule === 'audio-registry-type-mismatch' && f.subject === 'ex-fm01-l1-engage-1')).toBe(
+    expect(findings.some((f) => f.rule === 'audio-registry-type-mismatch' && f.subject === 'ex-fm01-l9-sensee')).toBe(
       true,
     );
   });
 
   it('AU-5: a dual binding (structured audio + legacy audioLineRef) is rejected', () => {
     const chapter = cloneChapter(fm01());
-    const ex = chapter.exercises['ex-fm01-v1-p1-aud-1']!;
+    const ex = chapter.exercises['ex-fm01-v2-aud-watashi']!;
     const mutated: Exercise = { ...ex, audioLineRef: 's-first-meeting-01-l3' } as Exercise;
     chapter.exercises[ex.id] = mutated;
     const findings = gateEqa13(chapter, { wordAudioEntries: committedEntries() });
@@ -175,7 +175,7 @@ describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real ch
 
 describe('AUDIO-UNIT §۱ — the pure contract helpers', () => {
   it('the legacy audioLineRef resolves as a line binding (one resolver, no forks)', () => {
-    const ex = fm01().exercises['ex-fm01-l1-gist-1']!;
+    const ex = fm01().exercises['ex-fm01-p10-gist']!;
     const binding = resolveExerciseAudioBinding(ex);
     expect(binding?.unit).toBe('line');
   });
@@ -183,10 +183,10 @@ describe('AUDIO-UNIT §۱ — the pure contract helpers', () => {
   it('a word-target audio-meaning REQUIRES the word unit; a grammar/listening target is unconstrained', () => {
     const chapter = fm01();
     const wordsById = new Map(chapter.words.map((w) => [w.id, w]));
-    expect(requiredAudioUnit(chapter.exercises['ex-fm01-v1-p1-aud-1']!, wordsById)).toBe('word');
-    expect(requiredAudioUnit(chapter.exercises['ex-fm01-l1-mp-2']!, wordsById)).toBe('word');
-    expect(requiredAudioUnit(chapter.exercises['ex-fm01-l2-aud-1']!, wordsById)).toBeNull(); // grammar target
-    expect(requiredAudioUnit(chapter.exercises['ex-fm01-l1-gist-1']!, wordsById)).toBeNull(); // gist
+    expect(requiredAudioUnit(chapter.exercises['ex-fm01-v2-aud-watashi']!, wordsById)).toBe('word');
+    expect(requiredAudioUnit(chapter.exercises['ex-fm01-l9-chuugoku']!, wordsById)).toBe('word');
+    expect(requiredAudioUnit(chapter.exercises['ex-fm01-g8-aud']!, wordsById)).toBeNull(); // grammar target
+    expect(requiredAudioUnit(chapter.exercises['ex-fm01-p10-gist']!, wordsById)).toBeNull(); // gist
   });
 
   it('spokenTextOfBinding strips the 〜 notation marker (さん is spoken, not 〜さん)', () => {
@@ -216,7 +216,7 @@ describe('AUDIO-UNIT §۱ — the pure contract helpers', () => {
 
   it('the client payload drops audioLineRef when the word binding owns the unit (ONE sound per question)', () => {
     // The station page performs this exact transform; asserted at the transport level:
-    const ex = fm01().exercises['ex-fm01-v1-p1-aud-1']!;
+    const ex = fm01().exercises['ex-fm01-v2-aud-watashi']!;
     const ce = toClientExercise(ex);
     expect(ex.audio?.unit).toBe('word');
     expect(ex.audioLineRef).toBeUndefined(); // the authored data itself carries ONE binding

@@ -386,6 +386,7 @@ function payloadToExercise(payload: Record<string, any>): Exercise {
     'chips',
     'acceptedChipOrder',
     'distractorRationaleFa',
+    'production',
     'referenceBlockId',
   ] as const) {
     if ((ex as any)[k] === null) delete (ex as any)[k];

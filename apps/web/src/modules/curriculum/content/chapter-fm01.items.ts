@@ -111,8 +111,8 @@ export const FM01_WORDS: VocabItem[] = [
     termFurigana: 'あの方[あのかた]',
     readingKana: 'あのかた',
     romaji: 'anokata',
-    meaningFa: 'آن شخص؛ ایشان (با لحنی محترمانه)',
-    noteFa: '«あの» به کسی اشاره می‌کند که از گوینده و مخاطب دورتر است؛ «かた» صورت محترمانهٔ «شخص» است.',
+    meaningFa: 'آن شخص / آن فرد (اشارهٔ محترمانه به نفر سوم)',
+    noteFa: 'همان «آن شخص» اما مؤدبانه؛ از این عبارت نمی‌توان جنسیت فرد را تعیین کرد.',
     lineRef: L(7),
     fsrs: { w: 'w-fm01-anokata', s: 's-fm01-anokata' },
     surfaceInLine: 'あのかた',
@@ -186,9 +186,8 @@ export const FM01_GRAMMAR: GrammarCluster[] = [
   {
     id: 'gr-desu-qa',
     pattern: 'ですか / ですね',
-    titleFa:
-      'با ですか سؤال مستقیم می‌سازیم؛ ですね برای تأیید یا بازگوییِ مودبانهٔ چیزی به کار می‌رود که گوینده تازه فهمیده یا انتظار دارد مخاطب هم آن را تأیید کند.',
-    lineRefs: [L(5), L(7)],
+    titleFa: 'پرسش و تأیید هویت',
+    lineRefs: [L(5)],
     fsrs: { gr: 'gr-fm01-desu-qa' },
   },
   /* ---- TASK-LEARNING-06 (05B — unit 02-2 clusters) ---- */

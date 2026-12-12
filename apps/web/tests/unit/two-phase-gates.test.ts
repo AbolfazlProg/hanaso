@@ -31,11 +31,6 @@ import { curriculumPlanSchema, type CurriculumPlan } from '@/modules/lesson-engi
 import { gateP1ValidatePlan } from '@/modules/lesson-engine/plan-validate';
 import { computeChapterLifecycle, gateP2PublishReadiness } from '@/modules/lesson-engine/lifecycle';
 import type { Chapter } from '@/modules/curriculum/types';
-import {
-  KANJI_PILOT_EXERCISES,
-  KANJI_PILOT_KANJI_ITEMS,
-  KANJI_PILOT_STATION,
-} from '../../content/lesson-engine/specimens/station-kanji-hito.specimen';
 
 const PLANS_DIR = path.resolve(__dirname, '../../content/lesson-engine/plans');
 
@@ -48,13 +43,10 @@ function loadPlan(file: string): CurriculumPlan {
 const GREEN = { compileHard: 0, validatorHard: 0, eqaUnwaived: 0 };
 
 function chapterWithKanjiPilot(): Chapter {
-  const base = structuredClone(getChapter('first-meeting-01')!);
-  return {
-    ...base,
-    kanji: KANJI_PILOT_KANJI_ITEMS,
-    stations: [...base.stations.filter((s) => s.slug !== KANJI_PILOT_STATION.slug), KANJI_PILOT_STATION],
-    exercises: { ...base.exercises, ...Object.fromEntries(KANJI_PILOT_EXERCISES.map((e) => [e.id, e])) },
-  };
+  // v3: the real chapter now carries TWO dedicated kanji stations (人 + 国).
+  // The legacy single-station pilot is no longer appended; the real plan is
+  // the accepted phase-1 map for this proof.
+  return structuredClone(getChapter('first-meeting-01')!);
 }
 
 /* ================================================================ PHASE 1 */
@@ -141,15 +133,15 @@ describe('Gate P2 — publish readiness (the real chapter + the specimen)', () =
     expect(gate2.findings.filter((f) => f.rule === 'G2-PUBLISH').length).toBe(1);
   });
 
-  it('the specimen-wrapped chapter + the kanji-pilot plan PASSES Gate P2 (the designed station, validated)', () => {
-    const plan = loadPlan('first-meeting-01-kanji-pilot.plan.yaml');
+  it('the real chapter + the v3 plan PASSES Gate P2 (the designed kanji stations, validated)', () => {
+    const plan = loadPlan('first-meeting-01.plan.yaml');
     const chapter = chapterWithKanjiPilot();
     const gate2 = gateP2PublishReadiness(chapter, { plan, validation: GREEN, publishPermission: false });
     console.log(`P2 specimen: HARD ${gate2.hardCount} | SOFT ${gate2.softCount}`);
     expect(gate2.passed, gate2.findings.map((f) => `${f.rule} ${f.location}: ${f.message}`).join('\n')).toBe(true);
     const lifecycle = computeChapterLifecycle(chapter, { plan, validation: GREEN, publishPermission: false });
     expect(lifecycle.phase).toBe('validated'); // publishable ONLY with the owner flag
-    const st = lifecycle.stations.find((s) => s.stationId === KANJI_PILOT_STATION.slug)!;
+    const st = lifecycle.stations.find((s) => s.stationId === 'stn-fm01-23-kanji')!;
     expect(st.extractionDone).toBe(true);
     expect(st.prereqsValidated).toBe(true);
     expect(st.authoringDone).toBe(true);

@@ -3,20 +3,19 @@ schemaVersion: 1
 doc: station
 pack: HANASO-CONTENT-PACK/1.0
 chapter: first-meeting-01
-unit: unit-02-2-kimu-san-no-shookai
+unit: mission-2-know-and-correct
 station:
   slug: stn-fm01-12-grammar-mo
   type: grammar
-  order: 12
+  order: 14
   core: true
   prerequisites:
-    - stn-fm01-11-vocab2
+    - stn-fm01-10-reconnect
   lineRefs:
-    - s-first-meeting-01-l6
     - s-first-meeting-01-l9
-  objectiveCode: identity-question
+  objectiveCode: gr-mo
   teachesConcepts: null
-  estMinutes: 5
+  estMinutes: 4
   estLoad: medium
   completion:
     kind: task_completed
@@ -25,8 +24,8 @@ station:
   introducesGlyphs: null
   fsrsItems:
     - gr-fm01-mo
-titleFa: «هم» — も
-objectiveFa: با も بگویی «این هم مثل قبلی است».
+titleFa: افزودن معنی «هم» با も
+objectiveFa: بگو فرد دیگری نیز در همان دسته قرار می‌گیرد.
 knowledge:
   taughtHere:
     - gr-mo
@@ -34,118 +33,74 @@ knowledge:
   cumulativeCount: 289
 ---
 
-# ایستگاه ۱۲ — «هم» — も
+# ایستگاه ۱۴ — افزودن معنی «هم» با も
 
-- نوع: `grammar` · هسته: بله · زمان: ~۵′
-- هدف: با も بگویی «این هم مثل قبلی است».
-- پیش‌نیازها (محافظت‌شده): `stn-fm01-11-vocab2`
-- خطوط مکالمه: `s-first-meeting-01-l6` · `s-first-meeting-01-l9`
+- نوع: `grammar` · هسته: بله · زمان: ~۴′
+- هدف: بگو فرد دیگری نیز در همان دسته قرار می‌گیرد.
+- پیش‌نیازها (محافظت‌شده): `stn-fm01-10-reconnect`
+- خطوط مکالمه: `s-first-meeting-01-l9`
 - در این ایستگاه تدریس می‌شود: `gr-mo`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
-## بلوک 1 · `blk-g3-dialogue` — dialogue-player (پخش مکالمه)
-```yaml blk:blk-g3-dialogue
+## بلوک 1 · `blk-g14-dialogue` — dialogue-player (پخش مکالمه)
+```yaml blk:blk-g14-dialogue
 kind: dialogue-player
-id: blk-g3-dialogue
-lineTeaching: true
+id: blk-g14-dialogue
 focusLineRefs:
   - s-first-meeting-01-l9
+lineTeaching: true
 ```
 → خطوط مکالمه در `reference/dialogue.md` — مواجهه، نه سؤال.
 
-## بلوک 2 · `blk-g3-discovery` — guided-discovery (کشف هدایت‌شده)
-```yaml blk:blk-g3-discovery
-kind: guided-discovery
-id: blk-g3-discovery
-displayLineRef: s-first-meeting-01-l9
-highlightSurfaces:
-  - キムさんも
-compareLineRef: s-first-meeting-01-l6
-questionFa: خط ۶ و خط ۹ را مقایسه کن. «も» چه معنایی اضافه کرده است؟
-options:
-  - id: a
-    label: نشان می‌دهد این نفر هم مثل قبلی‌ها در همان دسته است
-  - id: b
-    label: جمله را مودبانه‌تر کرده است
-  - id: c
-    label: جمله را منفی کرده است
-correctOptionId: a
-assessesConcepts:
-  - gr-desu-identity
-  - gr-desu-qa
-explainFa: در خط ۶، سورا می‌گوید «من چینی هستم». در خط ۹، یامادا می‌پرسد «キムさんも ちゅうごくじんですか»؛ یعنی «آیا کیم هم چینی است؟». پس も معنی «هم/نیز» می‌دهد و در این الگوی ساده به‌جای は می‌آید.
-```
-
-## بلوک 3 · `blk-g3-rule` — rule-card (کارت قاعده)
-```yaml blk:blk-g3-rule
+## بلوک 2 · `blk-g14-rule` — rule-card (کارت قاعده)
+```yaml blk:blk-g14-rule
 kind: rule-card
-id: blk-g3-rule
-patternJa: AもBです
-titleFa: وقتی کسی/چیزی «هم» مثل قبلی است
-bodyFa: وقتی می‌خواهی بگویی «A هم B است»، در این الگوی ساده به‌جای は از も استفاده می‌کنی. も نشان می‌دهد A نیز به همان گروه یا دسته‌ای تعلق دارد که پیش‌تر درباره‌اش صحبت شده است. در این ساخت، は و も را پشت سر هم نمی‌آوریم؛ یکی را متناسب با معنی جمله انتخاب می‌کنیم.
+id: blk-g14-rule
+patternJa: A も B です
+titleFa: «هم» در همان دسته
+bodyFa: در این ساختار، も در جایگاهی می‌آید که در جملهٔ ساده は داشتیم و معنی «هم» می‌دهد. معنی جمله را از باخت هم بررسی کن.
 structureTable:
   headers:
-    - با は
-    - با も
+    - بدون «هم»
+    - با «هم»
   rows:
-    - - キムさんは ちゅうごくじんですか (آیا کیم چینی است؟)
-      - キムさんも ちゅうごくじんですか (آیا کیم هم چینی است؟)
+    - - キムさんは ちゅうごくじんですか
+      - キムさんも ちゅうごくじんですか
+  dir: rtl
 ```
 
 جدول ساختار (dir=rtl):
 
-| با は | با も |
+| بدون «هم» | با «هم» |
 | --- | --- |
-| キムさんは ちゅうごくじんですか (آیا کیم چینی است؟) | キムさんも ちゅうごくじんですか (آیا کیم هم چینی است؟) |
+| キムさんは ちゅうごくじんですか | キムさんも ちゅうごくじんですか |
 
 
-## بلوک 4 · `blk-g3-examples` — example-set (مجموعهٔ مثال (پلکان fading))
-```yaml blk:blk-g3-examples
-kind: example-set
-id: blk-g3-examples
-examples:
-  - id: g3-ex-1
-    role: anchor
-    ja: キムさんも ちゅうごくじんですか。
-    reading: kim-san mo chuugokujin desu ka.
-    fa: آیا کیم-سان هم چینی است؟
-    whyFa: این جمله از خط ۹ مکالمه است. یامادا حدس می‌زند کیم نیز مانند سورا چینی باشد.
-    lineRef: s-first-meeting-01-l9
-  - id: g3-ex-2
-    role: near
-    ja: わたしも がくせいです。
-    reading: watashi mo gakusee desu.
-    fa: من هم دانشجوام. (がくせい = دانشجو)
-    whyFa: همان قاب دربارهٔ خودت.
-  - id: g3-ex-3
-    role: varied
-    ja: アリさんも せんせいですか。
-    reading: ari-san mo sensei desu ka.
-    fa: آیا علی-سان هم استاد است؟
-    whyFa: این سؤال وقتی طبیعی است که پیش‌تر دربارهٔ استاد بودنِ شخص دیگری صحبت شده باشد؛ در این صورت می‌پرسیم علی-سان هم استاد است یا نه.
-```
-
-## بلوک 5 · `blk-g3-drill` — exercise (تمرین)
-```yaml blk:blk-g3-drill
+## بلوک 3 · `blk-g14-drill` — exercise (تمرین)
+```yaml blk:blk-g14-drill
 kind: exercise
-id: blk-g3-drill
+id: blk-g14-drill
 exerciseIds:
-  - ex-fm01-g3-cloze-1
-  - ex-fm01-g3-prod-1
+  - ex-fm01-g14-cloze
+  - ex-fm01-g14-cloze-2
+  - ex-fm01-g14-meaning
+  - ex-fm01-g14-response
+  - ex-fm01-g14-prod
 ```
 
-### سؤال `ex-fm01-g3-cloze-1` — cloze (جای‌خالی الگو) · d۲ · practice
-```yaml ex:ex-fm01-g3-cloze-1
+### سؤال `ex-fm01-g14-cloze` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-g14-cloze
 op: keep
-id: ex-fm01-g3-cloze-1
+id: ex-fm01-g14-cloze
 type: cloze
 targetSkill: grammar
 targetConcept: gr-mo
-assessesConcepts: null
+assessesConcepts:
+  - gr-mo
 lineRef: s-first-meeting-01-l9
-difficulty: 2
-promptFa: 'جای خالی را کامل کن: «کیم هم چینی است؟»'
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «کیم هم چینی است؟»'
 promptJa: キムさん___ ちゅうごくじんですか。
 promptJaReading: null
 audio: null
@@ -161,37 +116,183 @@ correctOptionId: a
 clozeTokens:
   - キムさん
   - null
-  - ちゅうごくじんですか
-  - 。
+  - ' ちゅうごくじんですか。'
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: «は» فقط موضوع را نشان می‌دهد و معنی «هم» نمی‌دهد.
-  c: «か» در پایان جملهٔ سؤال می‌آید، نه در جای خالی وسط جمله.
+  b: は موضوع جمله را مشخص می‌کند، نه معنی «هم».
+  c: か سؤال می‌سازد و در جایگاه も نمی‌نشیند.
+production: null
 feedback:
-  f1Fa: وقتی می‌خواهی بگویی «هم مثل قبلی»، از も استفاده می‌کنیم.
-  f2HintFa: یامادا می‌خواهد بداند کیم هم مثل سورا چینی است یا نه.
-  f3ExplainFa: 'جملهٔ درست: «キムさんも ちゅうごくじんですか».'
+  f1Fa: این جمله می‌گوید «کیم هم» در همان دسته است.
+  f2HintFa: نشانه‌ای که معنی «هم» می‌دهد را انتخاب کن.
+  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟ — も معنی «هم» می‌دهد.
 assessmentRole: practice
-referenceBlockId: blk-g3-rule
+referenceBlockId: blk-g14-rule
 ```
 - هدف: `gr-mo`
 - صوت: —
-- Hint (F2): یامادا می‌خواهد بداند کیم هم مثل سورا چینی است یا نه.
+- Hint (F2): نشانه‌ای که معنی «هم» می‌دهد را انتخاب کن.
 
-### سؤال `ex-fm01-g3-prod-1` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
-```yaml ex:ex-fm01-g3-prod-1
+### سؤال `ex-fm01-g14-cloze-2` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-g14-cloze-2
 op: keep
-id: ex-fm01-g3-prod-1
+id: ex-fm01-g14-cloze-2
+type: cloze
+targetSkill: grammar
+targetConcept: gr-mo
+assessesConcepts:
+  - gr-mo
+lineRef: s-first-meeting-01-l9
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «سورا هم چینی است»'
+promptJa: ソラさん___ ちゅうごくじんです。
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: も
+  - id: b
+    label: は
+  - id: c
+    label: か
+correctOptionId: a
+clozeTokens:
+  - ソラさん
+  - null
+  - ' ちゅうごくじんです。'
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: は معنی «هم» نمی‌دهد.
+  c: か سؤال می‌سازد، نه «هم».
+production: null
+feedback:
+  f1Fa: این جمله خبری است و می‌گوید «سورا هم».
+  f2HintFa: همان نشانهٔ «هم».
+  f3ExplainFa: ソラさんも ちゅうごくじんです = سورا هم چینی است.
+assessmentRole: practice
+referenceBlockId: blk-g14-rule
+```
+- هدف: `gr-mo`
+- صوت: —
+- Hint (F2): همان نشانهٔ «هم».
+
+### سؤال `ex-fm01-g14-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+```yaml ex:ex-fm01-g14-meaning
+op: keep
+id: ex-fm01-g14-meaning
+type: cloze
+targetSkill: grammar
+targetConcept: gr-mo
+assessesConcepts:
+  - gr-mo
+lineRef: s-first-meeting-01-l9
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «کیم هم چینی است؟»'
+promptJa: キムさん___ ちゅうごくじんですか。
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: も
+  - id: b
+    label: は
+  - id: c
+    label: か
+correctOptionId: a
+clozeTokens:
+  - キムさん
+  - null
+  - ' ちゅうごくじんですか。'
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: は موضوع را مشخص می‌کند، نه «هم».
+  c: か سؤال می‌سازد و در جایگاه も نمی‌نشیند.
+production: null
+feedback:
+  f1Fa: این جمله می‌گوید «کیم هم» در همان دسته است.
+  f2HintFa: نشانه‌ای که معنی «هم» می‌دهد.
+  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟
+assessmentRole: practice
+referenceBlockId: blk-g14-rule
+```
+- هدف: `gr-mo`
+- صوت: —
+- Hint (F2): نشانه‌ای که معنی «هم» می‌دهد.
+
+### سؤال `ex-fm01-g14-response` — word-order (چیدن قطعه‌ها به ترتیب) · d۱ · practice
+```yaml ex:ex-fm01-g14-response
+op: keep
+id: ex-fm01-g14-response
+type: word-order
+targetSkill: grammar
+targetConcept: gr-mo
+assessesConcepts:
+  - gr-mo
+lineRef: s-first-meeting-01-l9
+difficulty: 1
+promptFa: قطعات «کیم هم چینی است؟» را به ترتیب ژاپنی مرتب کن.
+promptJa: null
+promptJaReading: null
+audio: null
+audioLineRef: null
+options: null
+correctOptionId: null
+clozeTokens: null
+chunks:
+  - id: m1
+    ja: キムさん
+  - id: m2
+    ja: も
+  - id: m3
+    ja: ちゅうごくじん
+  - id: m4
+    ja: です
+  - id: m5
+    ja: か
+correctOrder:
+  - m1
+  - m2
+  - m3
+  - m4
+  - m5
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa: null
+production: null
+feedback:
+  f1Fa: بعد از نام، نشانهٔ «هم»؛ بعد ملیت؛ آخر نشانهٔ پرسش.
+  f2HintFa: 'ترتیب: نام، نشانهٔ «هم»، ملیت، پایان‌بندی، پرسش.'
+  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟
+assessmentRole: practice
+referenceBlockId: blk-g14-rule
+```
+- هدف: `gr-mo`
+- صوت: —
+- Hint (F2): ترتیب: نام، نشانهٔ «هم»، ملیت، پایان‌بندی، پرسش.
+
+### سؤال `ex-fm01-g14-prod` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
+```yaml ex:ex-fm01-g14-prod
+op: keep
+id: ex-fm01-g14-prod
 type: produce-template
 targetSkill: production
 targetConcept: gr-mo
-assessesConcepts: null
+assessesConcepts:
+  - gr-mo
 lineRef: s-first-meeting-01-l9
 difficulty: 2
-promptFa: اگر پیش‌تر دربارهٔ استاد بودنِ شخص دیگری صحبت کرده‌ایم، جملهٔ «من هم استاد هستم» را بساز.
+promptFa: جملهٔ «کیم هم چینی است؟» را با قطعات بساز.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -202,24 +303,41 @@ clozeTokens: null
 chunks: null
 correctOrder: null
 chips:
-  - id: g1
-    ja: わたしも
-  - id: g2
-    ja: せんせい
-  - id: g3
-    ja: です。
+  - id: m1
+    ja: キムさん
+  - id: m2
+    ja: も
+  - id: m3
+    ja: ちゅうごくじん
+  - id: m4
+    ja: です
+  - id: m5
+    ja: か
 acceptedChipOrder:
-  - g1
-  - g2
-  - g3
-distractorRationaleFa: {}
+  - m1
+  - m2
+  - m3
+  - m4
+  - m5
+distractorRationaleFa: null
+production: null
 feedback:
-  f1Fa: اینجا می‌خواهی خودت را به همان گروه اضافه کنی.
-  f2HintFa: برای رساندن معنی «من هم»، ضمیر را همراه ذرهٔ «هم» در ابتدای جمله بیاور.
-  f3ExplainFa: «わたしも せんせいです» یعنی «من هم استاد هستم».
+  f1Fa: بعد از نام، نشانهٔ «هم»؛ بعد ملیت؛ آخر نشانهٔ پرسش.
+  f2HintFa: 'ترتیب: نام، نشانهٔ «هم»، ملیت، پایان‌بندی، پرسش.'
+  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟
 assessmentRole: practice
-referenceBlockId: blk-g3-rule
+referenceBlockId: blk-g14-rule
 ```
 - هدف: `gr-mo`
 - صوت: —
-- Hint (F2): برای رساندن معنی «من هم»، ضمیر را همراه ذرهٔ «هم» در ابتدای جمله بیاور.
+- Hint (F2): ترتیب: نام، نشانهٔ «هم»، ملیت، پایان‌بندی، پرسش.
+
+## بلوک 4 · `blk-g14-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-g14-wrap
+kind: wrap-up
+id: blk-g14-wrap
+titleFa: も، نه は
+itemsFa:
+  - も معنی «هم» می‌دهد و در جایگاه は می‌نشیند.
+  - این جمله سؤال است؛ هنوز نمی‌گوید کیم واقعاً چینی است.
+```

@@ -9,32 +9,32 @@ chapter: first-meeting-01
 > این ۱۲ سؤال بانک دروازهٔ فصل‌اند (صفحهٔ سنجش پایانی — هرگز ایستگاه گام نیستند، DD-048). وزن‌ها و نقشهٔ ضعف محافظت‌شده‌اند؛ متن/گزینه/بازخورد قابل بازطراحی با همان قواعد بسته.
 
 - وزن سنجه‌ها: {"M1":0.3,"M2":0.2,"M3":0.2,"M4":0.2,"M5":0.1}
-- نقشهٔ بازگشت ضعف: {"M1":["stn-fm01-10-reconnect","stn-fm01-12-grammar-mo"],"M2":["stn-fm01-02-vocab","stn-fm01-11-vocab2"],"M3":["stn-fm01-03-grammar-desu","stn-fm01-05-grammar-qa","stn-fm01-13-grammar-dewa","stn-fm01-16-grammar-kara"],"M4":["stn-fm01-07-listen","stn-fm01-15-listen"],"M5":["stn-fm01-14-expression"]}
+- نقشهٔ بازگشت ضعف: {"M1":["stn-fm01-06-expression","stn-fm01-reactions"],"M2":["stn-fm01-02-vocab","stn-fm01-11-vocab2"],"M3":["stn-fm01-03-grammar-desu","stn-fm01-05-grammar-qa","stn-fm01-13-grammar-dewa","stn-fm01-16-grammar-kara"],"M4":["stn-fm01-07-listen","stn-fm01-15-listen"],"M5":["stn-fm01-14-expression"]}
 
 ## سنجهٔ M1 — 3 سؤال
 
-### سؤال `ex-fm01-gate-m1-1` — meaning-select (تشخیص معنی (متن → فارسی)) · d۲
-```yaml ex:ex-fm01-gate-m1-1
+### سؤال `ex-fm01-v3-m1-1` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱
+```yaml ex:ex-fm01-v3-m1-1
 op: keep
-id: ex-fm01-gate-m1-1
+id: ex-fm01-v3-m1-1
 type: meaning-select
 targetSkill: grammar
 targetConcept: gr-mo
 assessesConcepts: null
 lineRef: s-first-meeting-01-l9
-difficulty: 2
-promptFa: در خط ۹، «も» چه معنایی به جمله می‌دهد؟
-promptJa: null
+difficulty: 1
+promptFa: この جمله چه می‌گوید؟
+promptJa: キムさんも ちゅうごくじんですか。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: نشان می‌دهد کیم هم مثل سورا چینی است
+    label: کیم هم چینی است؟
   - id: b
-    label: جمله را به سؤال تبدیل می‌کند
+    label: کیم چینی نیست.
   - id: c
-    label: جمله را منفی می‌کند
+    label: کیم ژاپنی است.
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -42,86 +42,121 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: سؤال بودن جمله را か نشان می‌دهد؛ も معنی «هم» دارد.
-  c: برای منفی‌کردن جمله در این فصل از では ありません استفاده می‌کنیم.
+  b: منفی با ではありません ساخته می‌شود؛ این جمله سؤال است.
+  c: ژاپنی = にほんじん؛ در جمله نیامده.
+production: null
 feedback:
-  f1Fa: به معنی «هم» توجه کن.
-  f2HintFa: یامادا می‌خواهد بداند آیا کیم هم مثل سورا چینی است یا نه.
-  f3ExplainFa: در «キムさんも ちゅうごくじんですか»، واژهٔ «も» معنی «هم» می‌دهد.
+  f1Fa: به も بعد از نام دقت کن.
+  f2HintFa: جمله سؤال است و دربارهٔ «هم» می‌پرسد.
+  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟
 assessmentRole: mastery_M1
 referenceBlockId: null
 ```
 
-### سؤال `ex-fm01-gate-m1-2` — dialogue-order (ترتیب یک ردیف مکالمه) · d۲
-```yaml ex:ex-fm01-gate-m1-2
+### سؤال `ex-fm01-v3-m1-2` — response-select (پاسخ موقعیتی) · d۱
+```yaml ex:ex-fm01-v3-m1-2
 op: keep
-id: ex-fm01-gate-m1-2
-type: dialogue-order
-targetSkill: listening
-targetConcept: greet-first-meeting
-assessesConcepts:
-  - chrk-hajimemashite
-  - gr-desu-identity
-lineRef: s-first-meeting-01-l3
-difficulty: 2
-promptFa: اتفاق‌های مکالمه را به ترتیب درست بچین.
+id: ex-fm01-v3-m1-2
+type: response-select
+targetSkill: expression
+targetConcept: chrk-hajimemashite
+assessesConcepts: null
+lineRef: null
+difficulty: 1
+promptFa: برای اولین دیدار، کدام عبارت شروع مناسبی است؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
-options: null
-correctOptionId: null
+options:
+  - id: a
+    label: はじめまして
+  - id: b
+    label: よろしく おねがいします
+  - id: c
+    label: こんにちは
+correctOptionId: a
 clozeTokens: null
-chunks:
-  - id: e1
-    ja: سلام و شروع گفتگو
-  - id: e2
-    ja: معرفی نام و ملیت
-  - id: e3
-    ja: پرسیدن دربارهٔ یک نفر دیگر
-  - id: e4
-    ja: اصلاح یک حدس نادرست دربارهٔ کیم
-  - id: e5
-    ja: معرفیِ خودِ کیم
-correctOrder:
-  - e1
-  - e2
-  - e3
-  - e4
-  - e5
+chunks: null
+correctOrder: null
 chips: null
 acceptedChipOrder: null
-distractorRationaleFa: {}
+distractorRationaleFa:
+  b: よろしく おねがいします پایان معرفی است.
+  c: こんにちは سلام روزمره است.
+production: null
 feedback:
-  f1Fa: داستان از سلام شروع می‌شود و با معرفی کیم تمام می‌شود.
-  f2HintFa: اول سلام می‌شنویم، وسط مکالمه دربارهٔ یک نفر دیگر پرسش می‌شود و در پایان کیم خودش معرفی می‌کند.
-  f3ExplainFa: 'ترتیب درست این است: سلام و شروع گفتگو → معرفی نام و ملیت → پرسیدن دربارهٔ یک نفر دیگر → اصلاح حدس نادرست دربارهٔ کیم → معرفی خودِ کیم.'
+  f1Fa: این عبارت مخصوص اولین دیدار است.
+  f2HintFa: در آغاز معرفی می‌آید، نه پایان آن.
+  f3ExplainFa: はじめまして = «از آشنایی‌تان خوشحالم» — آغازگر اولین دیدار.
 assessmentRole: mastery_M1
 referenceBlockId: null
 ```
 
-### سؤال `ex-fm01-gate-m1-3` — meaning-select (تشخیص معنی (متن → فارسی)) · d۲
-```yaml ex:ex-fm01-gate-m1-3
+### سؤال `ex-fm01-v3-m1-3` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱
+```yaml ex:ex-fm01-v3-m1-3
 op: keep
-id: ex-fm01-gate-m1-3
+id: ex-fm01-v3-m1-3
 type: meaning-select
 targetSkill: grammar
 targetConcept: gr-kara-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
-difficulty: 2
-promptFa: در خط ۱۲، عبارت «かんこくから きました» چه معنایی دارد؟
+difficulty: 1
+promptFa: この جمله چه می‌گوید؟
 promptJa: かんこくから きました。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: اهل کرهٔ جنوبی هستم.
+    label: از کره آمده‌ام.
   - id: b
-    label: از کرهٔ جنوبی آمده‌ام.
+    label: به کره می‌روم.
   - id: c
-    label: به کرهٔ جنوبی می‌روم.
+    label: در کره هستم.
+correctOptionId: a
+clozeTokens: null
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: «به کره می‌روم» با へ いきます ساخته می‌شود.
+  c: «در کره هستم» با に います ساخته می‌شود.
+production: null
+feedback:
+  f1Fa: から مبدأ را نشان می‌دهد و きました «آمد».
+  f2HintFa: جمله دربارهٔ آمدن از یک مکان است.
+  f3ExplainFa: かんこくから きました = از کره آمده‌ام.
+assessmentRole: mastery_M1
+referenceBlockId: null
+```
+
+## سنجهٔ M2 — 2 سؤال
+
+### سؤال `ex-fm01-v3-m2-1` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱
+```yaml ex:ex-fm01-v3-m2-1
+op: keep
+id: ex-fm01-v3-m2-1
+type: meaning-select
+targetSkill: vocab
+targetConcept: voc-daigaku
+assessesConcepts: null
+lineRef: s-first-meeting-01-l8
+difficulty: 1
+promptFa: この واژه چه معنایی دارد؟
+promptJa: だいがく
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: معلم
+  - id: b
+    label: دانشگاه
+  - id: c
+    label: پسوند احترام
 correctOptionId: b
 clozeTokens: null
 chunks: null
@@ -129,68 +164,28 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: این عبارت به‌تنهایی از خاستگاه و آمدن می‌گوید، نه صرفاً ملیت.
-  c: در جملهٔ ژاپنی から مبدأ را نشان می‌دهد؛ معنی «به» نمی‌دهد.
+  a: معلم = せんせい.
+  c: پسوند احترام = さん.
+production: null
 feedback:
-  f1Fa: به から دقت کن؛ این ذره مبدأ حرکت را نشان می‌دهد.
-  f2HintFa: معنی جمله با «از ... آمدن» ارتباط دارد.
-  f3ExplainFa: «かんこくから きました» یعنی «از کرهٔ جنوبی آمده‌ام».
-assessmentRole: mastery_M1
-referenceBlockId: null
-```
-
-## سنجهٔ M2 — 2 سؤال
-
-### سؤال `ex-fm01-gate-m2-1` — meaning-select (تشخیص معنی (متن → فارسی)) · d۲
-```yaml ex:ex-fm01-gate-m2-1
-op: keep
-id: ex-fm01-gate-m2-1
-type: meaning-select
-targetSkill: vocab
-targetConcept: voc-daigaku
-assessesConcepts: null
-lineRef: s-first-meeting-01-l8
-difficulty: 2
-promptFa: واژهٔ «だいがく» چه معنایی دارد؟
-promptJa: だいがく
-promptJaReading: null
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: کلاس
-  - id: b
-    label: کتاب
-  - id: c
-    label: دانشگاه
-correctOptionId: c
-clozeTokens: null
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  a: «کلاس» در این فصل آموزش داده نشده و در این جمله هم به کار نرفته است.
-  b: «کتاب» معنای «だいがく» نیست.
-feedback:
-  f1Fa: این واژه نام یک نوع مکان آموزشی است.
-  f2HintFa: جایی است برای آموزش در سطح عالی.
-  f3ExplainFa: «だいがく» یعنی «دانشگاه».
+  f1Fa: این واژه مکان کارِ علیِ استاد است.
+  f2HintFa: 'محل کارِ علیِ استاد: だいがくの せんせい.'
+  f3ExplainFa: だいがく = دانشگاه.
 assessmentRole: mastery_M2
 referenceBlockId: null
 ```
 
-### سؤال `ex-fm01-gate-m2-2` — audio-meaning (شنیدن → معنی) · d۲
-```yaml ex:ex-fm01-gate-m2-2
+### سؤال `ex-fm01-v3-m2-2` — audio-meaning (شنیدن → معنی) · d۱
+```yaml ex:ex-fm01-v3-m2-2
 op: keep
-id: ex-fm01-gate-m2-2
+id: ex-fm01-v3-m2-2
 type: audio-meaning
 targetSkill: vocab
 targetConcept: voc-kankokujin
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
-difficulty: 2
-promptFa: این واژه را بشنو. معنی درست کدام است؟
+difficulty: 1
+promptFa: گوش بده — این واژه چه معنایی دارد؟
 promptJa: null
 promptJaReading: null
 audio:
@@ -199,85 +194,43 @@ audio:
 audioLineRef: null
 options:
   - id: a
-    label: اهل کرهٔ جنوبی
+    label: چینی
   - id: b
-    label: اهل چین
+    label: کره‌ای
   - id: c
-    label: اهل ژاپن
-correctOptionId: a
+    label: ژاپنی
+correctOptionId: b
 clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: «اهل چین» می‌شود ちゅうごくじん.
-  c: «اهل ژاپن» می‌شود にほんじん.
+  a: چینی = ちゅうごくじん.
+  c: ژاپنی = にほんじん.
+production: null
 feedback:
-  f1Fa: به بخش آغازین واژه گوش بده.
-  f2HintFa: واژه با «かんこく» آغاز می‌شود.
-  f3ExplainFa: «かんこくじん» یعنی «اهل کرهٔ جنوبی».
+  f1Fa: به صدای ん در میانهٔ واژه دقت کن.
+  f2HintFa: کشور، کره است.
+  f3ExplainFa: かんこくじん = کره‌ای.
 assessmentRole: mastery_M2
 referenceBlockId: null
 ```
 
 ## سنجهٔ M3 — 3 سؤال
 
-### سؤال `ex-fm01-gate-m3-1` — cloze (جای‌خالی الگو) · d۲
-```yaml ex:ex-fm01-gate-m3-1
+### سؤال `ex-fm01-v3-m3-1` — cloze (جای‌خالی الگو) · d۱
+```yaml ex:ex-fm01-v3-m3-1
 op: keep
-id: ex-fm01-gate-m3-1
+id: ex-fm01-v3-m3-1
 type: cloze
 targetSkill: grammar
 targetConcept: gr-desu-qa
 assessesConcepts: null
-lineRef: s-first-meeting-01-l5
-difficulty: 2
-promptFa: در خط ۵، جای خالی را کدام پایان‌بندی پر می‌کند؟
-promptJa: ソラさんです___。
-promptJaReading: null
-audio: null
-audioLineRef: null
-options:
-  - id: a
-    label: ね
-  - id: b
-    label: か
-  - id: c
-    label: も
-correctOptionId: a
-clozeTokens:
-  - ソラさん
-  - です
-  - null
-  - 。
-chunks: null
-correctOrder: null
-chips: null
-acceptedChipOrder: null
-distractorRationaleFa:
-  b: با «か» جمله سؤال مستقیم می‌شود؛ این‌جا یامادا در حال تأیید است، نه پرسیدن.
-  c: «も» معنی «هم» می‌دهد و جای موضوع جمله را می‌گیرد؛ این‌جا دنبال تأیید هستیم.
-feedback:
-  f1Fa: «ですね» برداشت گوینده را مودبانه تأیید می‌کند.
-  f2HintFa: یامادا نام سورا را شنیده و آن را به شکل مودبانه تأیید می‌کند.
-  f3ExplainFa: جملهٔ تأیید «ソラさんですね» یعنی «پس شما سورا-سان هستید» — «ね» تأیید مودبانه است؛ سؤال مستقیم با «ですか» ساخته می‌شود.
-assessmentRole: mastery_M3
-referenceBlockId: null
-```
-
-### سؤال `ex-fm01-gate-m3-2` — cloze (جای‌خالی الگو) · d۲
-```yaml ex:ex-fm01-gate-m3-2
-op: keep
-id: ex-fm01-gate-m3-2
-type: cloze
-targetSkill: grammar
-targetConcept: gr-dewa-arimasen
-assessesConcepts: null
-lineRef: s-first-meeting-01-l10
-difficulty: 2
-promptFa: در خط ۱۰، کدام عبارت می‌گوید کیم چینی نیست؟
-promptJa: キムさんは ちゅうごくじん___。
+lineRef: s-first-meeting-01-l7
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «چینی است؟»'
+promptJa: ちゅうごくじん___か。
 promptJaReading: null
 audio: null
 audioLineRef: null
@@ -285,41 +238,84 @@ options:
   - id: a
     label: です
   - id: b
-    label: では ありません
+    label: ね
   - id: c
-    label: ですか
-correctOptionId: b
+    label: は
+correctOptionId: a
 clozeTokens:
-  - キムさんは
   - ちゅうごくじん
   - null
-  - 。
+  - か。
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «です» جمله را مثبت می‌کند («کیم چینی است»)، اما جملهٔ موردنظر منفی است.
-  c: «ですか» جمله را به سؤال تبدیل می‌کند، اما اینجا به یک جملهٔ خبریِ منفی نیاز داریم.
+  b: ね تأیید می‌سازد، نه سؤال.
+  c: は نشانهٔ موضوع است.
+production: null
 feedback:
-  f1Fa: در این جمله، سورا حدس یامادا را به شکل مودبانه رد می‌کند.
-  f2HintFa: به دنبال شکل منفیِ مودبانه‌ای بگرد که بعد از نام ملیت می‌آید.
-  f3ExplainFa: «キムさんは ちゅうごくじんでは ありません» یعنی «کیم چینی نیست».
+  f1Fa: برای سؤال، نشانهٔ پرسش بعد از پایان‌بندی مؤدبانه می‌آید.
+  f2HintFa: همان پایان‌بندی مؤدبانه.
+  f3ExplainFa: ちゅうごくじんですか = چینی است؟
 assessmentRole: mastery_M3
 referenceBlockId: null
 ```
 
-### سؤال `ex-fm01-gate-m3-3` — word-order (چیدن قطعه‌ها به ترتیب) · d۲
-```yaml ex:ex-fm01-gate-m3-3
+### سؤال `ex-fm01-v3-m3-2` — cloze (جای‌خالی الگو) · d۱
+```yaml ex:ex-fm01-v3-m3-2
 op: keep
-id: ex-fm01-gate-m3-3
+id: ex-fm01-v3-m3-2
+type: cloze
+targetSkill: grammar
+targetConcept: gr-dewa-arimasen
+assessesConcepts: null
+lineRef: s-first-meeting-01-l10
+difficulty: 1
+promptFa: 'جای خالی را پر کن: «کیم چینی نیست»'
+promptJa: キムさんは ちゅうごくじん___ ありません。
+promptJaReading: null
+audio: null
+audioLineRef: null
+options:
+  - id: a
+    label: では
+  - id: b
+    label: も
+  - id: c
+    label: か
+correctOptionId: a
+clozeTokens:
+  - キムさんは ちゅうごくじん
+  - null
+  - ' ありません。'
+chunks: null
+correctOrder: null
+chips: null
+acceptedChipOrder: null
+distractorRationaleFa:
+  b: も معنی «هم» می‌دهد، نه منفی.
+  c: か سؤال می‌سازد، نه منفی.
+production: null
+feedback:
+  f1Fa: جمله منفی است.
+  f2HintFa: بخش اول ترکیب منفی را انتخاب کن.
+  f3ExplainFa: キムさんは ちゅうごくじんでは ありません = کیم چینی نیست.
+assessmentRole: mastery_M3
+referenceBlockId: null
+```
+
+### سؤال `ex-fm01-v3-m3-3` — word-order (چیدن قطعه‌ها به ترتیب) · d۱
+```yaml ex:ex-fm01-v3-m3-3
+op: keep
+id: ex-fm01-v3-m3-3
 type: word-order
-targetSkill: structure
-targetConcept: sov-bridge-persian
+targetSkill: grammar
+targetConcept: gr-kara-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
-difficulty: 2
-promptFa: جملهٔ «از کرهٔ جنوبی آمده‌ام» را بساز.
+difficulty: 1
+promptFa: قطعات «از کره آمده‌ام» را به ترتیب ژاپنی مرتب کن.
 promptJa: null
 promptJaReading: null
 audio: null
@@ -328,80 +324,83 @@ options: null
 correctOptionId: null
 clozeTokens: null
 chunks:
-  - id: go1
-    ja: かんこくから
-  - id: go2
+  - id: w1
+    ja: かんこく
+  - id: w2
+    ja: から
+  - id: w3
     ja: きました
 correctOrder:
-  - go1
-  - go2
+  - w1
+  - w2
+  - w3
 chips: null
 acceptedChipOrder: null
-distractorRationaleFa: {}
+distractorRationaleFa: null
+production: null
 feedback:
-  f1Fa: اول مبدأ را با から مشخص کن و سپس فعل را بیاور.
-  f2HintFa: ذرهٔ «از» بعد از نام مکان می‌آید و فعلِ آمدن در پایان قرار می‌گیرد.
-  f3ExplainFa: 'ترتیب درست: «かんこくから きました»؛ یعنی «از کرهٔ جنوبی آمده‌ام».'
+  f1Fa: اول مکان، بعد نشانهٔ مبدأ، آخر فعل.
+  f2HintFa: مکان، نشانهٔ مبدأ، فعل.
+  f3ExplainFa: かんこくから きました = از کره آمده‌ام.
 assessmentRole: mastery_M3
 referenceBlockId: null
 ```
 
 ## سنجهٔ M4 — 2 سؤال
 
-### سؤال `ex-fm01-gate-m4-1` — gist-select (جست مکالمه) · d۲
-```yaml ex:ex-fm01-gate-m4-1
+### سؤال `ex-fm01-v3-m4-1` — gist-select (جست مکالمه) · d۱
+```yaml ex:ex-fm01-v3-m4-1
 op: keep
-id: ex-fm01-gate-m4-1
+id: ex-fm01-v3-m4-1
 type: gist-select
 targetSkill: listening
 targetConcept: identity-vocab-core
-assessesConcepts:
-  - gr-desu-qa
-  - voc-anokata
+assessesConcepts: null
 lineRef: s-first-meeting-01-l7
-difficulty: 2
-promptFa: اگر خط ۷ را گوش بدهی (یا در مکالمه مرور کنی)، این پرسش دربارهٔ چه کسی است؟
+difficulty: 1
+promptFa: گوش بده — دربارهٔ چه کسی پرسیده می‌شود؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: s-first-meeting-01-l7
 options:
   - id: a
-    label: دربارهٔ خودِ گوینده
+    label: دربارهٔ یک شخص سوم
   - id: b
-    label: دربارهٔ یک نفر دیگر که آنجا حضور دارد
+    label: دربارهٔ گوینده
   - id: c
-    label: دربارهٔ صاحب کافه
-correctOptionId: b
+    label: دربارهٔ ملیت کیم
+correctOptionId: a
 clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: «あのかた» برای اشاره به خودِ گوینده استفاده نمی‌شود.
-  c: صاحب کافه همان یامادا است؛ این پرسش دربارهٔ یک نفر دیگر مطرح می‌شود.
+  b: پرسش دربارهٔ خود گوینده نیست.
+  c: پرسش دربارهٔ هویت است، نه ملیت کیم.
+production: null
 feedback:
-  f1Fa: واژهٔ «あのかた» برای اشارهٔ محترمانه به یک نفر دیگر استفاده می‌شود.
-  f2HintFa: میکی می‌خواهد بداند آن شخص سوم کیست.
-  f3ExplainFa: 'میکی دربارهٔ یک نفر دیگر (علی) می‌پرسد: «あのかたは どなたですか».'
+  f1Fa: به あのかた در جمله دقت کن.
+  f2HintFa: پرسش دربارهٔ شخصی است که حاضر نیست یا گوینده نمی‌شناسد.
+  f3ExplainFa: あのかたは どなたですか = آن شخص کیست؟ — پرسش دربارهٔ شخص سوم.
 assessmentRole: mastery_M4
 referenceBlockId: null
 ```
 
-### سؤال `ex-fm01-gate-m4-2` — listen-who-asked (شنیداری خالص: چه/از چه کسی پرسید) · d۳
-```yaml ex:ex-fm01-gate-m4-2
+### سؤال `ex-fm01-v3-m4-2` — listen-who-asked (شنیداری خالص: چه/از چه کسی پرسید) · d۱
+```yaml ex:ex-fm01-v3-m4-2
 op: keep
-id: ex-fm01-gate-m4-2
+id: ex-fm01-v3-m4-2
 type: listen-who-asked
 targetSkill: listening
-targetConcept: identity-question
+targetConcept: asking-about-person
 assessesConcepts:
   - gr-mo
-  - voc-chuugokujin
+  - voc-kankokujin
 lineRef: s-first-meeting-01-l9
-difficulty: 3
-promptFa: اگر خط ۹ را گوش بدهی (یا در مکالمه مرور کنی)، یامادا چه چیزی می‌پرسد؟
+difficulty: 1
+promptFa: گوش بده — چه پرسشی پرسیده شد؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -410,7 +409,7 @@ options:
   - id: a
     label: آیا کیم استاد است؟
   - id: b
-    label: کیم از کجا آمده است؟
+    label: کیم از کجا آمد؟
   - id: c
     label: آیا کیم هم چینی است؟
 correctOptionId: c
@@ -420,42 +419,41 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: در این خط دربارهٔ شغل کیم پرسیده نمی‌شود.
-  b: خاستگاه کیم را خودش در معرفی‌اش می‌گوید؛ این پرسش دربارهٔ ملیت کیم بود.
+  a: پرسش دربارهٔ شغل نیست.
+  b: پرسش دربارهٔ خاستگاه نیست.
+production: null
 feedback:
-  f1Fa: در این خط، یامادا یک حدس می‌زند و دربارهٔ ملیت کیم سؤال می‌پرسد.
-  f2HintFa: به ساخت «キムさんも ...ですか» توجه کن.
-  f3ExplainFa: 'شنیده‌شده این پرسش است: «キムさんも ちゅうごくじんですか» یعنی «آیا کیم هم چینی است؟».'
+  f1Fa: به も و ちゅうごくじん در جمله دقت کن.
+  f2HintFa: پرسش دربارهٔ «هم» در همان دسته است.
+  f3ExplainFa: キムさんも ちゅうごくじんですか = آیا کیم هم چینی است؟
 assessmentRole: mastery_M4
 referenceBlockId: null
 ```
 
 ## سنجهٔ M5 — 2 سؤال
 
-### سؤال `ex-fm01-gate-m5-1` — speaker-identify (چه کسی گفت (صوت)) · d۲
-```yaml ex:ex-fm01-gate-m5-1
+### سؤال `ex-fm01-v3-m5-1` — speaker-identify (چه کسی گفت (صوت)) · d۱
+```yaml ex:ex-fm01-v3-m5-1
 op: keep
-id: ex-fm01-gate-m5-1
+id: ex-fm01-v3-m5-1
 type: speaker-identify
 targetSkill: listening
 targetConcept: identity-vocab-core
-assessesConcepts:
-  - chrk-iie
-  - gr-dewa-arimasen
+assessesConcepts: null
 lineRef: s-first-meeting-01-l10
-difficulty: 2
-promptFa: در خط ۱۰، چه کسی جمله را با «いいえ» شروع می‌کند و چرا؟
+difficulty: 1
+promptFa: گوش بده — این ردّ مؤدبانه را چه کسی می‌گوید؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: s-first-meeting-01-l10
 options:
   - id: a
-    label: سورا — چون می‌خواهد حدس نادرست دربارهٔ کیم را مودبانه اصلاح کند
+    label: سورا
   - id: b
-    label: یامادا — چون از جواب ناراحت شده است
+    label: یامادا
   - id: c
-    label: کیم — چون می‌خواهد خودش را معرفی کند
+    label: میکی
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -463,51 +461,53 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: در این جمله نشانه‌ای از ناراحتی یا دعوا نیست؛ فقط یک اصلاح مودبانه است.
-  c: موضوع جمله کیم است، اما گویندهٔ این جمله سوراست.
+  b: یامادا پرسش را مطرح کرد، نه این ردّ را.
+  c: میکی این جمله را نمی‌گوید.
+production: null
 feedback:
-  f1Fa: «いいえ» اینجا برای ردّ مودبانهٔ یک حدس نادرست آمده است.
-  f2HintFa: بعد از «いいえ»، گوینده توضیح می‌دهد که کیم چینی نیست و اهل کرهٔ جنوبی است.
-  f3ExplainFa: 'گوینده سوراست. او می‌گوید: «いいえ、キムさんは ちゅうごくじんでは ありません。かんこくじんです» یعنی حدس را رد می‌کند و اطلاعات درست را می‌گوید.'
+  f1Fa: این جمله پاسخ به حدس یامادا دربارهٔ کیم است.
+  f2HintFa: گوینده، nationalité کیم را اصلاح می‌کند.
+  f3ExplainFa: 'سورا این جمله را می‌گوید: いいえ、キムさんは ちゅうごくじんでは ありません。'
 assessmentRole: mastery_M5
 referenceBlockId: null
 ```
 
-### سؤال `ex-fm01-gate-m5-2` — response-select (پاسخ موقعیتی) · d۲
-```yaml ex:ex-fm01-gate-m5-2
+### سؤال `ex-fm01-v3-m5-2` — response-select (پاسخ موقعیتی) · d۱
+```yaml ex:ex-fm01-v3-m5-2
 op: keep
-id: ex-fm01-gate-m5-2
+id: ex-fm01-v3-m5-2
 type: response-select
 targetSkill: expression
 targetConcept: chrk-wakarimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l11
-difficulty: 2
-promptFa: در خط ۱۱، یامادا بعد از شنیدن اطلاعات درست دربارهٔ کیم چه واکنشی نشان می‌دهد؟
+difficulty: 1
+promptFa: یامادا اطلاعات تازه‌ای دربارهٔ کیم گرفت — واکنش او چه بود؟
 promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: はじめまして。キムです。
+    label: わかりました。
   - id: b
-    label: そうですか。わかりました。
+    label: はじめまして。
   - id: c
-    label: わたしは にほんじんです。
-correctOptionId: b
+    label: いいえ。
+correctOptionId: a
 clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: این جمله معرفی خودِ کیم است، نه واکنش یامادا.
-  c: این جمله معرفی یامادا در آغاز مکالمه است و به خبر تازه مربوط نیست.
+  b: はじめまして آغاز آشنایی است.
+  c: いいえ رد است، نه واکنش به اطلاعات.
+production: null
 feedback:
-  f1Fa: وقتی خبر تازه‌ای می‌شنوی، می‌توانی اول واکنش نشان بدهی و بعد بگویی فهمیده‌ای.
-  f2HintFa: واکنش یامادا دو جملهٔ کوتاه پشت سر هم است.
-  f3ExplainFa: پاسخ درست «そうですか。わかりました» است؛ یعنی «آه، این‌طور است. فهمیدم.»
+  f1Fa: واکنش، اعلام فهمیدن اطلاعات تازه است.
+  f2HintFa: واژه‌ای که «متوجه شدم» می‌رساند.
+  f3ExplainFa: わかりました = متوجه شدم / فهمیدم.
 assessmentRole: mastery_M5
 referenceBlockId: null
 ```
