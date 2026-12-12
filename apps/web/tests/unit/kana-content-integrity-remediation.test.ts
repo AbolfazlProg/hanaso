@@ -25,11 +25,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { KANA_EXERCISES } from '@/modules/curriculum/content/chapter-kana01.exercises';
-import { PRACTICE_EXERCISES_KANA } from '@/modules/curriculum/content/chapter-kana01.practice.exercises';
+import { KXP_EXERCISES, KXP_MASTERY_EXERCISES } from '@/modules/curriculum/content/chapter-kana-expansion.exercises';
 import type { Exercise } from '@/modules/curriculum/types';
 
 /** All 586 chapter-1 exercises (walk + practice + gate bank). */
-const ALL: Exercise[] = [...KANA_EXERCISES, ...Object.values(PRACTICE_EXERCISES_KANA)];
+/* 2026-12 rebuild: the old practice bank was folded into the chapter banks —
+ * the guard now runs over every shipped kana exercise (both chapters). */
+const ALL: Exercise[] = [...KANA_EXERCISES, ...KXP_EXERCISES, ...KXP_MASTERY_EXERCISES];
 
 const PERSIAN_DIACRITICS = /[\u064B-\u0650\u0670\u0640]/g; // ّ (shadda, \u0651) is phonemic — NOT stripped
 const ZWNJ = /\u200c/g;

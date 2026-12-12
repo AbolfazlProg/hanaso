@@ -17,15 +17,65 @@ import { KANA_TEACHING } from '@/modules/curriculum/content/kana-teaching';
 import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
 import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 
-/** Unit → station slug (H1 → stn-kana-h1; the walk ids the registry uses). */
+/**
+ * Registry unit → the NEW walk station that teaches that unit's glyphs (the
+ * 2026-12 rebuild slugs; one station per unit — machine-derived from the
+ * shipped kana-card blocks). Base units live in kana-foundation-01, the
+ * voiced/compact units in kana-expansion-01.
+ */
+const UNIT_STATION: Record<string, string> = {
+  H1: 'stn-kana-02-hira-vowels',
+  H2: 'stn-kana-03-hira-ka',
+  H3: 'stn-kana-04-hira-sa',
+  H7: 'stn-kana-08-hira-n',
+  H8: 'stn-kana-07-hira-na',
+  H9: 'stn-kana-06-hira-ta',
+  H10: 'stn-kana-11-hira-ma',
+  H11: 'stn-kana-13-hira-ra',
+  H12: 'stn-kana-10-hira-ha',
+  H14: 'stn-kana-12-hira-ya',
+  H15: 'stn-kana-14-hira-wa',
+  K1: 'stn-kana-18-kata-vowels',
+  K2: 'stn-kana-21-kata-ta',
+  K3: 'stn-kana-26-kata-ra',
+  K4: 'stn-kana-20-kata-sa',
+  K5: 'stn-kana-23-kata-ha',
+  K6: 'stn-kana-22-kata-na',
+  K7: 'stn-kana-19-kata-ka',
+  K9: 'stn-kana-24-kata-ma',
+  K10: 'stn-kana-25-kata-ya',
+  K11: 'stn-kana-22-kata-na',
+  K12: 'stn-kana-27-kata-wa',
+  HD1: 'stn-kxp-03-hira-ga',
+  HD2: 'stn-kxp-04-hira-za',
+  HD3: 'stn-kxp-05-hira-da',
+  HD4: 'stn-kxp-06-hira-ba',
+  HP1: 'stn-kxp-07-hira-pa',
+  HY1: 'stn-kxp-09-yoon-ks',
+  HY2: 'stn-kxp-10-yoon-tn',
+  HY3: 'stn-kxp-11-yoon-hm',
+  HY4: 'stn-kxp-12-yoon-r',
+  KD1: 'stn-kxp-14-kata-ga',
+  KD2: 'stn-kxp-15-kata-za',
+  KD3: 'stn-kxp-16-kata-da',
+  KD4: 'stn-kxp-17-kata-ba',
+  KP1: 'stn-kxp-18-kata-pa',
+  KY1: 'stn-kxp-19-yoon-kya-sha',
+  KY2: 'stn-kxp-20-yoon-shu-cho',
+  KY3: 'stn-kxp-21-yoon-nya',
+  KY4: 'stn-kxp-22-yoon-hya',
+  KY5: 'stn-kxp-23-yoon-mya-rya',
+};
+
+/** Unit → station slug (the walk ids the registry uses). */
 export function stationOfUnit(unit: string): string {
-  return `stn-kana-${unit.toLowerCase()}`;
+  return UNIT_STATION[unit] ?? `stn-kana-${unit.toLowerCase()}`;
 }
 
 /** Reverse map (station slug → unit). */
 export function unitOfStation(stationSlug: string): string | null {
-  const m = /^stn-kana-([a-z0-9]+)$/.exec(stationSlug);
-  return m ? m[1]!.toUpperCase() : null;
+  for (const [unit, slug] of Object.entries(UNIT_STATION)) if (slug === stationSlug) return unit;
+  return null;
 }
 
 /** The glyph set a station's unit introduces (empty for rule stations). */
@@ -38,18 +88,20 @@ export function glyphsIntroducedByStation(stationSlug: string): KanaItem[] {
 /**
  * The special rule characters that unlock with their rule station — they are
  * NOT registry glyphs (no card of their own), but words containing them are
- * decodable once the rule is taught.
+ * decodable once the rule is taught. 2026-12 rebuild: yōon smalls unlock with
+ * the expansion chapter's yōon-rule station (a learner who finished chapter 01
+ * alone has NOT unlocked yōon words); sokuon/chōonpu stay in chapter 01.
  */
 const RULE_CHAR_STATIONS: Record<string, string> = {
-  ゃ: 'stn-kana-h6',
-  ゅ: 'stn-kana-h6',
-  ょ: 'stn-kana-h6',
-  っ: 'stn-kana-h13',
-  ー: 'stn-kana-k8',
-  // katakana small yoon shares the h6 rule but only appears in katakana words
-  ャ: 'stn-kana-h6',
-  ュ: 'stn-kana-h6',
-  ョ: 'stn-kana-h6',
+  ゃ: 'stn-kxp-09-yoon-ks',
+  ゅ: 'stn-kxp-09-yoon-ks',
+  ょ: 'stn-kxp-09-yoon-ks',
+  っ: 'stn-kana-16-sokuon',
+  ー: 'stn-kana-28-choonpu',
+  // katakana small yoon shares the yōon rule but only appears in katakana words
+  ャ: 'stn-kxp-09-yoon-ks',
+  ュ: 'stn-kxp-09-yoon-ks',
+  ョ: 'stn-kxp-09-yoon-ks',
 };
 
 export interface TaughtScope {

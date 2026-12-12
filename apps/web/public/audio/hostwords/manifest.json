@@ -1,5 +1,5 @@
 {
-  "generatedBy": "voicevox:latest (VPS engine) — TASK-LEARNING-08 Addendum-5 §4: speaker 90 (VOICEVOX:ぞん子 ノーマル), speedScale 1.0, offline pre-generation. A/B + word-ASR evidence: ops/checkpoints/TASK-LEARNING-08/OWNER_FEEDBACK_CHECKLIST.md §A5-4 (/root/a5-voice-ab/). Mastering: HPF70 + shelf+2.5dB@2.5k + gate(-40dB,r2:1) + loudness-match (RMS→−17dBFS, peak≤−1.5dBFS); opus 64k / m4a 128k. Credit: VOICEVOX:ぞん子 (VOICEVOX character terms) | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\" | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\" | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\" | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\"",
+  "generatedBy": "voicevox:latest (VPS engine) — TASK-LEARNING-08 Addendum-5 §4: speaker 90 (VOICEVOX:ぞん子 ノーマル), speedScale 1.0, offline pre-generation. A/B + word-ASR evidence: ops/checkpoints/TASK-LEARNING-08/OWNER_FEEDBACK_CHECKLIST.md §A5-4 (/root/a5-voice-ab/). Mastering: HPF70 + shelf+2.5dB@2.5k + gate(-40dB,r2:1) + loudness-match (RMS→−17dBFS, peak≤−1.5dBFS); opus 64k / m4a 128k. Credit: VOICEVOX:ぞん子 (VOICEVOX character terms) | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\" | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\" | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\" | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\" | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\" | batch-2 (Issue #146 audio completion): voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER (never on the VPS/production — owner constraint 2026-11-21), same voice speaker 90 (VOICEVOX:ぞん子 ノーマル), same mastering chain; entries carry \"batch\":\"runner-voicevox-0.26.2\"",
   "format": "voicevox-opus-m4a",
   "entries": {
     "あう": {
@@ -3151,6 +3151,118 @@
       "bytesM4a": 17907,
       "durationMs": 1159,
       "hash": "8e79f9cc3c69234c",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "きっさてん": {
+      "file": "w-8755c0574f02cb0a",
+      "bytes": 9379,
+      "bytesM4a": 13845,
+      "durationMs": 913,
+      "hash": "4a6cd5975e74d3e0",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "たかい": {
+      "file": "w-3b4cc3f02fb1ac6d",
+      "bytes": 7995,
+      "bytesM4a": 11317,
+      "durationMs": 753,
+      "hash": "27263d53aabcd5f4",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "カサ": {
+      "file": "w-5c6f370a1723221f",
+      "bytes": 6577,
+      "bytesM4a": 9933,
+      "durationMs": 636,
+      "hash": "343a1b69d10fd32b",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "カメラ": {
+      "file": "w-fb6e4872b7202b8d",
+      "bytes": 7604,
+      "bytesM4a": 10990,
+      "durationMs": 721,
+      "hash": "616fc11ba183e506",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "スシ": {
+      "file": "w-6318701e58966b76",
+      "bytes": 7194,
+      "bytesM4a": 11623,
+      "durationMs": 743,
+      "hash": "22cf34d07eaf1776",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "タナカ": {
+      "file": "w-44bda9a7c5589660",
+      "bytes": 7852,
+      "bytesM4a": 11010,
+      "durationMs": 732,
+      "hash": "6562847bac3b3f32",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "ナシ": {
+      "file": "w-c583e4e1794c86b1",
+      "bytes": 6814,
+      "bytesM4a": 10506,
+      "durationMs": 679,
+      "hash": "7cd20dac2aa2a549",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "ニク": {
+      "file": "w-d2426ce47138a101",
+      "bytes": 7340,
+      "bytesM4a": 10356,
+      "durationMs": 679,
+      "hash": "024c5a2e1f539e3e",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "ハチ": {
+      "file": "w-69f43fca47fb94dc",
+      "bytes": 7491,
+      "bytesM4a": 10595,
+      "durationMs": 711,
+      "hash": "2c6628665321bda0",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "ヒト": {
+      "file": "w-95c81f1f2a9ddf0f",
+      "bytes": 6438,
+      "bytesM4a": 9110,
+      "durationMs": 615,
+      "hash": "24706b3dc8c26926",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "ミルク": {
+      "file": "w-ad3aa4bf97f2aa1a",
+      "bytes": 8138,
+      "bytesM4a": 11705,
+      "durationMs": 743,
+      "hash": "d411f65a115afed2",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "レモン": {
+      "file": "w-c26fc8c71604d6b0",
+      "bytes": 7314,
+      "bytesM4a": 10495,
+      "durationMs": 711,
+      "hash": "7c3562055888a13c",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "ワイン": {
+      "file": "w-176987c87c65be49",
+      "bytes": 8135,
+      "bytesM4a": 11804,
+      "durationMs": 796,
+      "hash": "70374ecbb1bf9eaf",
+      "batch": "runner-voicevox-0.26.2"
+    },
+    "テキスト": {
+      "file": "w-eab6741c0f596830",
+      "bytes": 8639,
+      "bytesM4a": 13559,
+      "durationMs": 860,
+      "hash": "a5f9692e93ebc885",
       "batch": "runner-voicevox-0.26.2"
     }
   }

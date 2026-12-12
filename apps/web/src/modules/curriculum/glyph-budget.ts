@@ -19,17 +19,24 @@ import { KANA_ITEMS } from './content/kana-items';
 /** Rule-derived marks, each taught by exactly one rule unit (station slug). */
 export type RuleMark = 'dakuten' | 'handakuten' | 'yoon-small' | 'sokuon' | 'choonpu' | 'foreign-small';
 
-/** The station that teaches each mark (rule units of the kana chapter). */
+/**
+ * The station that teaches each mark (rule units of the kana chapters).
+ *
+ * THE 2026-12 REBUILD: the marks moved to their honest teaching units —
+ * sokuon/chōonpu stay in kana-foundation-01 (base-script rules), while
+ * dakuten/handakuten/yōon/foreign-small are RULES OWNED BY kana-expansion-01
+ * (the boundary contract: chapter 01 never uses them). The validator inherits
+ * prerequisite-chapter marks at order 0, so expansion stations may use
+ * sokuon/chōonpu from the first station while their own marks unlock at their
+ * teaching station order.
+ */
 export const RULE_MARK_STATION: Record<RuleMark, string> = {
-  dakuten: 'stn-kana-h5',
-  handakuten: 'stn-kana-h15',
-  'yoon-small': 'stn-kana-h6',
-  sokuon: 'stn-kana-h13',
-  choonpu: 'stn-kana-k8',
-  /* TASK-HANASO-20: taught by stn-kana-k12-foreign (the real foreign-combination
-     station — BUG-005 remediation). Before that station existed these were a
-     registered wave-2 violation. */
-  'foreign-small': 'stn-kana-k12-foreign',
+  dakuten: 'stn-kxp-02-dakuten-rule',
+  handakuten: 'stn-kxp-07-hira-pa',
+  'yoon-small': 'stn-kxp-09-yoon-ks',
+  sokuon: 'stn-kana-16-sokuon',
+  choonpu: 'stn-kana-28-choonpu',
+  'foreign-small': 'stn-kxp-24-foreign',
 };
 
 /** Precomposed dakuten forms → base glyph (both scripts). */

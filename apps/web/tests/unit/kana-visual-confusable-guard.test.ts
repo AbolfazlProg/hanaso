@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { KANA_EXERCISES } from '@/modules/curriculum/content/chapter-kana01.exercises';
-import { PRACTICE_EXERCISES_KANA } from '@/modules/curriculum/content/chapter-kana01.practice.exercises';
+import { KXP_EXERCISES, KXP_MASTERY_EXERCISES } from '@/modules/curriculum/content/chapter-kana-expansion.exercises';
 import type { Exercise } from '@/modules/curriculum/types';
 
 /**
@@ -68,7 +68,7 @@ function isDiscriminationPrompt(promptFa: string): boolean {
 describe('PRODUCTION-REMEDIATION guards — visually confusable options (incident §2.1)', () => {
   it('no MEANING question has two options that look the same when small kana are folded to full size', () => {
     const violations: string[] = [];
-    for (const ex of [...KANA_EXERCISES, ...Object.values(PRACTICE_EXERCISES_KANA)] as Exercise[]) {
+    for (const ex of [...KANA_EXERCISES, ...KXP_EXERCISES, ...KXP_MASTERY_EXERCISES] as Exercise[]) {
       if (!ex.options || ex.options.length < 2) continue;
       if (isDiscriminationPrompt(ex.promptFa)) continue;
       const folded = new Map<string, string>(); // folded label → option id
@@ -88,7 +88,7 @@ describe('PRODUCTION-REMEDIATION guards — visually confusable options (inciden
 
   it('the three production defect exercises now use visually distinct, real-word distractors', () => {
     const byId = new Map(
-      ([...KANA_EXERCISES, ...Object.values(PRACTICE_EXERCISES_KANA)] as Exercise[]).map((e) => [e.id, e]),
+      ([...KANA_EXERCISES, ...KXP_EXERCISES, ...KXP_MASTERY_EXERCISES] as Exercise[]).map((e) => [e.id, e]),
     );
     const h6a3 = byId.get('ex-kana-h6-asm-3');
     const h6a4 = byId.get('ex-kana-h6-asm-4');
