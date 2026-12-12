@@ -43,12 +43,19 @@ function fm01StationWords(slug: string): string[] {
 describe('vocab backfill (mission §۲ — ورود خودکار و Backfill)', () => {
   beforeEach(resetStores);
 
-  it('chapter-2 content reality: 02-vocab teaches 8 words, 11-vocab2 teaches 3 (11 total)', () => {
+  it('chapter-2 content reality: 02-vocab teaches 4 words, 11-vocab2 teaches 1 (11 across all vocab stations)', () => {
     const v1 = fm01StationWords('stn-fm01-02-vocab');
     const v2 = fm01StationWords('stn-fm01-11-vocab2');
-    expect(v1).toHaveLength(8);
-    expect(v2).toHaveLength(3);
-    expect(new Set([...v1, ...v2]).size).toBe(11);
+    const all = [
+      ...fm01StationWords('stn-fm01-02-vocab'),
+      ...fm01StationWords('stn-fm01-nationality'),
+      ...fm01StationWords('stn-fm01-11-vocab2'),
+      ...fm01StationWords('stn-fm01-asking-person'),
+      ...fm01StationWords('stn-fm01-origin-words'),
+    ];
+    expect(v1).toHaveLength(4);
+    expect(v2).toHaveLength(1);
+    expect(new Set(all).size).toBe(11);
     expect(v1).toContain('voc-watashi');
     expect(v2).toContain('voc-kankokujin');
   });
@@ -65,7 +72,7 @@ describe('vocab backfill (mission §۲ — ورود خودکار و Backfill)', 
     const store = getVocabSrsStore();
     const cards = await store.listCards(USER);
     expect(cards.map((c) => c.wordId).sort()).toEqual(fm01StationWords('stn-fm01-02-vocab').sort());
-    expect(outcome.vocabEnrolled).toHaveLength(8);
+    expect(outcome.vocabEnrolled).toHaveLength(4);
     expect(outcome.completedWithCards).toBe(1);
   });
 
@@ -91,7 +98,7 @@ describe('vocab backfill (mission §۲ — ورود خودکار و Backfill)', 
       attemptCount: 1,
     });
     const first = await backfillReviewEnrollments(USER, NOW);
-    expect(first.vocabEnrolled).toHaveLength(8);
+    expect(first.vocabEnrolled).toHaveLength(4);
 
     // the learner then grades a facet (a real schedule exists)
     const store = getVocabSrsStore();
@@ -103,9 +110,9 @@ describe('vocab backfill (mission §۲ — ورود خودکار و Backfill)', 
 
     const second = await backfillReviewEnrollments(USER, NOW);
     expect(second.vocabEnrolled).toEqual([]);
-    expect(second.vocabAlready).toBe(8);
+    expect(second.vocabAlready).toBe(4);
     const cards = await store.listCards(USER);
-    expect(cards).toHaveLength(8);
+    expect(cards).toHaveLength(4);
     // the graded facet's schedule SURVIVED the backfill (never reset)
     const watashi = cards.find((c) => c.wordId === 'voc-watashi')!;
     expect(watashi.card.reps).toBe(1);
@@ -128,8 +135,8 @@ describe('vocab backfill (mission §۲ — ورود خودکار و Backfill)', 
     // …then the backfill runs (e.g. first hub visit after deploy)
     const outcome = await backfillReviewEnrollments(USER, NOW);
     expect(outcome.vocabEnrolled).toEqual([]);
-    expect(outcome.vocabAlready).toBe(8);
-    expect((await store.listCards(USER)).length).toBe(8);
+    expect(outcome.vocabAlready).toBe(4);
+    expect((await store.listCards(USER)).length).toBe(4);
   });
 
   it('stations the current content no longer knows are skipped, honestly', async () => {

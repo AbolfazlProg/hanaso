@@ -64,7 +64,7 @@ describe('the kanji teaching contract over the REAL course + specimen', () => {
     expect(shipped.map((e) => e.id).sort()).toEqual(['kj-4eba', 'kj-56fd']);
     for (const e of shipped) {
       expect(e.firstTaught.chapterSlug).toBe('first-meeting-01');
-      expect(e.firstTaught.stationSlug).toBe('stn-fm01-23-kanji');
+      expect(e.firstTaught.stationSlug).toBe(e.id === 'kj-4eba' ? 'stn-fm01-23-kanji' : 'stn-fm01-kanji-kuni');
     }
   });
 

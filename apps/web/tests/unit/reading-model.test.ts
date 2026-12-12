@@ -32,10 +32,11 @@ for (const chapter of CHAPTERS) {
 
 /** The chapter-02 kanji station — the one that teaches 人 and 国. */
 const KANJI_STATION = 'stn-fm01-23-kanji';
+const KANJI_KUNI_STATION = 'stn-fm01-kanji-kuni';
 /** A learner who completed everything the anchor words ride on but NOT the kanji station. */
-const LEARNER_BEFORE: ReadonlySet<string> = new Set(['stn-fm01-02-vocab', 'stn-fm01-11-vocab2']);
+const LEARNER_BEFORE: ReadonlySet<string> = new Set(['stn-fm01-02-vocab', 'stn-fm01-nationality', 'stn-fm01-11-vocab2']);
 /** A learner who ALSO completed the dedicated kanji station. */
-const LEARNER_AFTER = new Set([...LEARNER_BEFORE, KANJI_STATION]);
+const LEARNER_AFTER = new Set([...LEARNER_BEFORE, KANJI_STATION, KANJI_KUNI_STATION]);
 
 const VIEW_BEFORE = buildLearnerJaView({
   chapters: CHAPTERS,
@@ -150,7 +151,7 @@ describe('Smart Ruby §۲ — the per-learner law (two learners, different progr
     const after = kanjiInspect('国', MODEL, VIEW_AFTER);
     expect(after.taught).toBe(true);
     expect(after.readings.sort()).toEqual(['こく', 'ごく']);
-    expect(after.taughtStationTitleFa).toContain('人 و 国');
+    expect(after.taughtStationTitleFa).toContain('کانجی 国');
 
     // 韓 rides in the taught word 韓国人 but is not a reference kanji and is
     // never TAUGHT as a kanji — the popover is honest about it
@@ -166,6 +167,7 @@ describe('Smart Ruby §۲ — the per-learner law (two learners, different progr
     expect(taughtBefore).toEqual([]);
     expect(taughtAfter.sort()).toEqual(['人', '国']);
     expect(VIEW_AFTER.completedStations).toContain(KANJI_STATION);
+    expect(VIEW_AFTER.completedStations).toContain(KANJI_KUNI_STATION);
     expect(VIEW_BEFORE.completedStations).not.toContain(KANJI_STATION);
   });
 });

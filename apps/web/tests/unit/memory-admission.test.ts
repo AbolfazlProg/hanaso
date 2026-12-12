@@ -177,7 +177,7 @@ describe('the mission rejection cases (memory admission)', () => {
     // the word met the learner FIRST in the anchor dialogue — recorded as exposure…
     expect(fm.exposureAt?.length).toBeGreaterThan(0);
     // …but its TEACHING point is the vocab station's card, and that is the enrollment home:
-    expect(fm.firstTaught.stationSlug).toBe('stn-fm01-02-vocab');
+    expect(fm.firstTaught.stationSlug).toBe('stn-fm01-nationality');
     const card = cardsOf(chapters[2]!).find((c) => c.contentRef === 'voc-nihonjin' && c.kind === 'w')!;
     expect(card.enrollStationSlug).toBe(fm.firstTaught.stationSlug);
     // and the kanji (whose 人 glyph appears in the SAME dialogue lines) does NOT

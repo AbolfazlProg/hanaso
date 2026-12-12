@@ -114,7 +114,7 @@ describe('EQA gates over the REAL bundled chapters (the CI gate)', () => {
     }
   });
 
-  it('ALL TWENTY-THREE chapter-02 stations are CLEAN of every ENGINE-REFORM finding (B1–B4 — no waivers)', () => {
+  it('ALL THIRTY chapter-02 stations are CLEAN of every ENGINE-REFORM finding (redesign v3 — no waivers)', () => {
     /* ENGINE-REFORM §2 + B4-REBUILD 2026-11-28 — the whole of first-meeting-01
      * (the REAL chapter 02) now proves BOTH owner fixes end-to-end in the
      * content itself: no graded question before its teaching (EQA-8 R5b/R6)
@@ -123,7 +123,7 @@ describe('EQA gates over the REAL bundled chapters (the CI gate)', () => {
      * the optional branch (19–23) the same standard — every previous fm01
      * waiver is GONE because the stations were really rebuilt. */
     const fm = result.chapters.find((c) => c.chapter.slug === 'first-meeting-01')!;
-    expect(fm.chapter.stations.length).toBe(23);
+    expect(fm.chapter.stations.length).toBe(30);
     for (const st of fm.chapter.stations) {
       /* ERRORS are the machine-gated layer. (EQA-9 warnings stay by design:
        * the kanji station's single-glyph distractor rationales are deliberate
@@ -138,9 +138,10 @@ describe('EQA gates over the REAL bundled chapters (the CI gate)', () => {
     const anchor = fm.chapter.stations.find((s) => s.slug === 'stn-fm01-01-anchor')!;
     const player = anchor.blocks.find((b) => b.kind === 'dialogue-player');
     expect(player && 'prediction' in player ? player.prediction : undefined).toBeUndefined();
-    // the anchor's focus now covers the WHOLE 13-turn dialogue (incl. the joint L13)
+    // the v3 anchor deliberately covers only the FIRST HALF (L1–L8): the second
+    // half is taught at stn-fm01-10-reconnect. The dialogue is not a memorization task.
     if (player && 'focusLineRefs' in player) {
-      expect(new Set(player.focusLineRefs).size).toBe(13);
+      expect(new Set(player.focusLineRefs).size).toBe(8);
     }
   });
 
@@ -164,38 +165,38 @@ describe('EQA-1 (prerequisite) — mutations MUST be rejected', () => {
   it('rejects a target concept taught AFTER the host station (assessed ⊄ taught)', () => {
     const ch = cloneChapter();
     // v1-03 lives in the vocab station (order 2); ですか is taught at order 5.
-    ch.exercises['ex-fm01-v1-p2-txt-1']!.targetConcept = 'gr-desu-qa';
+    ch.exercises['ex-fm01-v2-daigaku-meaning']!.targetConcept = 'gr-desu-qa';
     const findings = gateEqa1(ch);
-    expect(findings.some((f) => f.subject === 'ex-fm01-v1-p2-txt-1' && f.severity === 'error')).toBe(true);
+    expect(findings.some((f) => f.subject === 'ex-fm01-v2-daigaku-meaning' && f.severity === 'error')).toBe(true);
   });
 
   it('rejects a declared assessesConcepts entry that is taught later (the の-class layer)', () => {
     const ch = cloneChapter();
-    ch.exercises['ex-fm01-v1-p2-txt-1']!.assessesConcepts = ['gr-desu-identity'];
+    ch.exercises['ex-fm01-v2-daigaku-meaning']!.assessesConcepts = ['gr-desu-identity'];
     const findings = gateEqa1(ch);
     expect(
       findings.some(
         (f) =>
-          f.subject === 'ex-fm01-v1-p2-txt-1' && f.severity === 'error' && f.messageFa.includes('gr-desu-identity'),
+          f.subject === 'ex-fm01-v2-daigaku-meaning' && f.severity === 'error' && f.messageFa.includes('gr-desu-identity'),
       ),
     ).toBe(true);
   });
 
   it('rejects a concept that is never taught anywhere in the chapter', () => {
     const ch = cloneChapter();
-    ch.exercises['ex-fm01-v1-p2-txt-1']!.targetConcept = 'voc-daigaku';
+    ch.exercises['ex-fm01-v2-daigaku-meaning']!.targetConcept = 'voc-daigaku';
     // (bank consistency: the mutated item keeps its block reference)
     // remove the teaching: drop the vocab card + the word is now untaught
     for (const s of ch.stations)
       s.blocks = s.blocks.filter((b) => !(b.kind === 'vocab-card' && b.wordId === 'voc-daigaku'));
     const findings = gateEqa1(ch);
-    expect(findings.some((f) => f.subject === 'ex-fm01-v1-p2-txt-1' && f.rule === 'assessed-not-taught')).toBe(true);
+    expect(findings.some((f) => f.subject === 'ex-fm01-v2-daigaku-meaning' && f.rule === 'assessed-not-taught')).toBe(true);
   });
 
   it('warns (not errors) on an unregistered concept reference — human EQA-9 review', () => {
     const ch = cloneChapter();
-    ch.exercises['ex-fm01-v1-p2-txt-1']!.targetConcept = 'listen-something-new';
-    const findings = gateEqa1(ch).filter((f) => f.subject === 'ex-fm01-v1-p2-txt-1');
+    ch.exercises['ex-fm01-v2-daigaku-meaning']!.targetConcept = 'listen-something-new';
+    const findings = gateEqa1(ch).filter((f) => f.subject === 'ex-fm01-v2-daigaku-meaning');
     expect(findings).toHaveLength(1);
     expect(findings[0]!.severity).toBe('warning');
   });
@@ -257,11 +258,11 @@ describe('EQA-3 (recall-first composition) — mutations MUST be rejected', () =
     const ch = cloneChapter();
     // Convert five recall items to the weakest recognition type (TASK-LEARNING-06 ids).
     for (const id of [
-      'ex-fm01-g1-order-1',
-      'ex-fm01-g1-cloze-1',
-      'ex-fm01-p1-c2-prod-1',
-      'ex-fm01-p1-c3-decode-1',
-      'ex-fm01-e2-order-1',
+      'ex-fm01-g4-order',
+      'ex-fm01-g4-cloze-desu',
+      'ex-fm01-g4-prod',
+      'ex-fm01-g8-prod',
+      'ex-fm01-g21-order',
     ]) {
       const ex = ch.exercises[id]!;
       ex.type = 'meaning-select';
@@ -278,44 +279,15 @@ describe('EQA-3 (recall-first composition) — mutations MUST be rejected', () =
 
   it('rejects a meaning-select share above the 30% MCQ cap', () => {
     const ch = cloneChapter();
-    for (const id of [
-      'ex-fm01-v1-p1-aud-1',
-      'ex-fm01-v1-p1-aud-2',
-      'ex-fm01-l1-gist-1',
-      'ex-fm01-l2-gist-1',
-      'ex-fm01-p1-c2-gist-1',
-      'ex-fm01-p2-c1-decode-1',
-      'ex-fm01-p2-c1-decode-2',
-      'ex-fm01-e1-resp-1',
-      'ex-fm01-e2-resp-1',
-      'ex-fm01-v2-aud-1',
-      'ex-fm01-g1-order-1',
-      'ex-fm01-g1-cloze-1',
-      'ex-fm01-g1-prod-1',
-      'ex-fm01-g3-cloze-1',
-      'ex-fm01-g3-prod-1',
-      'ex-fm01-g4-cloze-1',
-      'ex-fm01-g5-order-1',
-      'ex-fm01-p2-c3-cloze-1',
-      'ex-fm01-p2-c3-order-1',
-      'ex-fm01-e2-prod-1',
-      // ENGINE-REFORM 2026-11-22 §2 — the four NEW pool items (the pool grew;
-      // the mutation must still push the meaning-select share past the cap).
-      'ex-fm01-g2-engage-1',
-      'ex-fm01-e1-engage-yoroshiku',
-      'ex-fm01-e1-engage-anokata',
-      'ex-fm01-l1-engage-1',
-    ]) {
-      const ex = ch.exercises[id]!;
-      if (ex.type !== 'meaning-select') {
-        ex.type = 'meaning-select';
-        ex.options = ex.options ?? [
-          { id: 'a', label: 'x' },
-          { id: 'b', label: 'y' },
-          { id: 'c', label: 'z' },
-        ];
-        ex.correctOptionId = ex.correctOptionId ?? 'a';
-      }
+    for (const ex of Object.values(ch.exercises)) {
+      if (ex.assessmentRole !== 'practice') continue;
+      ex.type = 'meaning-select';
+      ex.options = ex.options ?? [
+        { id: 'a', label: 'x' },
+        { id: 'b', label: 'y' },
+        { id: 'c', label: 'z' },
+      ];
+      ex.correctOptionId = ex.correctOptionId ?? 'a';
     }
     const findings = gateEqa3(ch);
     expect(findings.some((f) => f.rule === 'meaning-select-cap' && f.severity === 'error')).toBe(true);
@@ -337,7 +309,7 @@ describe('EQA-4 (served position balance) — mutations MUST be rejected', () =>
     const ch = cloneChapter();
     // Duplicate one exercise many times: identical id → identical deterministic
     // shuffle → every served position is the same → gross-bias rule fires.
-    const seed = ch.exercises['ex-fm01-v1-p2-txt-1']!;
+    const seed = ch.exercises['ex-fm01-v2-daigaku-meaning']!;
     const bank: Chapter['exercises'] = {};
     for (let i = 0; i < 24; i++) bank[seed.id] = seed; // same key on purpose
     ch.exercises = bank;
@@ -365,17 +337,12 @@ describe('EQA-4 (served position balance) — mutations MUST be rejected', () =>
 describe('EQA-5 (objective coverage) — mutations MUST be rejected', () => {
   it('rejects an objective whose stations lost every practice opportunity', () => {
     const ch = cloneChapter();
-    /*
-     * TASK-HANASO-21 (OBS-001): the anchors now carry their own comprehension
-     * checks, so the objective 'greet-first-meeting' has THREE stations with
-     * practice (01-anchor, 06-expression, 10-reconnect). The mutation must
-     * strip EVERY one of them before the objective truly loses its last
-     * practice opportunity.
-     */
-    for (const stn of ch.stations.filter((s) => s.objectiveCode === 'greet-first-meeting')) {
+    // gr-mo is taught at stn-fm01-12-grammar-mo; strip its exercise blocks so
+    // the objective loses its only practice opportunity.
+    for (const stn of ch.stations.filter((s) => s.objectiveCode === 'gr-mo')) {
       stn.blocks = stn.blocks.filter((b) => b.kind !== 'exercise');
     }
-    const findings = gateEqa5(ch).filter((f) => f.subject === 'greet-first-meeting');
+    const findings = gateEqa5(ch).filter((f) => f.subject === 'gr-mo');
     expect(findings.some((f) => f.rule === 'no-practice' && f.severity === 'error')).toBe(true);
   });
 
@@ -660,7 +627,7 @@ describe('EQA-8 (course-wide prerequisites) — mutations MUST be rejected', () 
         const fm = chapters.find((c) => c.slug === 'first-meeting-01')!;
         // 韓国人 (voc-kankokujin) is taught at stn-fm01-11-vocab2 (order 11); the
         // word-order chunks of an early exercise smuggle it in at order 3.
-        const ex = fm.exercises['ex-fm01-g1-order-1']!;
+        const ex = fm.exercises['ex-fm01-g4-order']!;
         ex.chunks![0]!.ja = 'かんこくじん';
         return fm;
       },
@@ -680,7 +647,7 @@ describe('EQA-8 (course-wide prerequisites) — mutations MUST be rejected', () 
     withCourseMutation(
       (chapters) => {
         const fm = chapters.find((c) => c.slug === 'first-meeting-01')!;
-        const ex = fm.exercises['ex-fm01-g1-cloze-1']!;
+        const ex = fm.exercises['ex-fm01-g4-cloze-desu']!;
         ex.clozeTokens![0] = '本日はninger';
         return fm;
       },
@@ -843,7 +810,7 @@ describe('EQA-8 (course-wide prerequisites) — mutations MUST be rejected', () 
     expect(findings.some((f) => f.rule === 'registry-integrity' && f.severity === 'warning')).toBe(false);
     expect(findings.some((f) => f.rule === 'registry-unique-ids')).toBe(false);
     // the grammar taught-points are the REAL teaching stations, not the anchor
-    expect(registry.taughtAt.get('gr-desu-qa')?.stationSlug).toBe('stn-fm01-05-grammar-qa');
+    expect(registry.taughtAt.get('gr-desu-qa')?.stationSlug).toBe('stn-fm01-desune');
     expect(registry.taughtAt.get('gr-desu-identity')?.stationSlug).toBe('stn-fm01-03-grammar-desu');
   });
 
@@ -927,13 +894,20 @@ describe('EQA-10 (station teaching contracts) — mutations MUST be rejected', (
     withCourseMutation(
       (chapters) => {
         const fm = chapters.find((c) => c.slug === 'first-meeting-01')!;
-        // stn-13's drill is [cloze-1 (d2, gr-dewa-arimasen), prod-1 (d3, same
+        // stn-15-listen's drill is [engage (d1, listen-mora-n), mp (d3, same
         // concept)] in ONE block. The pre-B4 position formula gave both items
-        // the SAME position, so the d2 round could never be "earlier" than the
-        // d3 — the debt was a false positive kept alive by a waiver. The B4
-        // counter makes deck order total; assert the real course stays clean:
+        // the SAME position, so the d1 round could never be "earlier" than the
+        // d3. The B4 counter makes deck order total; assert the real course
+        // stays clean. The mutation pins both items to the SAME concept
+        // (listen-mora-n) so the only guided round is the one beside it.
+        const mp = fm.exercises['ex-fm01-l19-mp']!;
+        mp.targetConcept = 'listen-mora-n';
+        mp.assessesConcepts = ['listen-mora-n'];
+        const eng = fm.exercises['ex-fm01-l19-engage']!;
+        eng.targetConcept = 'listen-mora-n';
+        eng.assessesConcepts = ['listen-mora-n'];
         const findings = gateEqa10(fm, buildCourseAssessmentEvents(chapters));
-        expect(findings.some((f) => f.subject === 'stn-fm01-13-grammar-dewa' && f.rule === 'C-guided-first')).toBe(
+        expect(findings.some((f) => f.subject === 'stn-fm01-15-listen' && f.rule === 'C-guided-first')).toBe(
           false,
         );
         return fm;
@@ -941,11 +915,11 @@ describe('EQA-10 (station teaching contracts) — mutations MUST be rejected', (
       (_chapters, fm) => {
         // …and the order still MATTERS: swap the pair so the d3 item comes
         // first — the finding MUST fire (the same-block blindness is gone).
-        const stn = fm.stations.find((s) => s.slug === 'stn-fm01-13-grammar-dewa')!;
-        const drill = stn.blocks.find((b) => b.id === 'blk-g4-drill') as { kind: string; exerciseIds: string[] };
-        drill.exerciseIds = ['ex-fm01-g4-prod-1', 'ex-fm01-g4-cloze-1'];
+        const stn = fm.stations.find((s) => s.slug === 'stn-fm01-15-listen')!;
+        const drill = stn.blocks.find((b) => b.id === 'blk-l19-drill') as { kind: string; exerciseIds: string[] };
+        drill.exerciseIds = ['ex-fm01-l19-mp', 'ex-fm01-l19-engage'];
         const findings = gateEqa10(fm, buildCourseAssessmentEvents([fm]));
-        expect(findings.some((f) => f.subject === 'stn-fm01-13-grammar-dewa' && f.rule === 'C-guided-first')).toBe(
+        expect(findings.some((f) => f.subject === 'stn-fm01-15-listen' && f.rule === 'C-guided-first')).toBe(
           true,
         );
       },

@@ -4,6 +4,16 @@
 > `docs/lesson-engine/REQUIREMENTS.md` (قواعد فریم‌ورک)، `docs/lesson-engine/TWO-PHASE-PIPELINE.md` (معماری دومرحله‌ای — KANJI-TWO-PHASE §۴) و دو سند اصلی
 > `HANASO_TEACHING_FRAMEWORK.md` + `HANASO_STAGED_TEACHING_IMPLEMENTATION.md` در مخزن teaching-framework.
 
+## مرحلهٔ −۱ — استاندارد آموزشی (الزامی برای هر فصل)
+
+پیش از شروع هر فصل تازه یا بازطراحی، این زنجیره خوانده و رعایت می‌شود:
+
+1. `docs/pedagogy/HANASO-PEDAGOGICAL-STANDARD.md` (نسخهٔ ۱.۰.۰ — مرجع canonical)
+2. قالب تخصصی نوع درس از `docs/pedagogy/templates/`
+3. فرایند هشت‌گامی `docs/pedagogy/CONTENT-AUTHORING-WORKFLOW.md`
+
+هر فصل باید `chapter.pedagogicalStandard` را ثبت کند. تغییر ترتیب/پیش‌نیاز/واگذاری بدون Gate P1 مجدد ممنوع است.
+
 ## مرحلهٔ ۰ — تفکیک دو فاز (الزامی از ۲۰۲۶-۱۱-۲۲)
 
 **ایجنت استخراج (فاز ۱) و ایجنت تألیف (فاز ۲) کارهای متفاوتی انجام می‌دهند و اشتباه گرفتنشان ممنوع است:**

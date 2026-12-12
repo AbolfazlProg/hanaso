@@ -72,7 +72,12 @@ function hostWords() {
 
 function exampleWords() {
   const set = new Set();
-  for (const file of ['chapter-kana01.stations.ts', 'chapter-kana-expansion.stations.ts', 'chapter-fm01.stations.ts']) {
+  for (const file of [
+    'chapter-kana01.stations.ts',
+    'chapter-kana-expansion.stations.ts',
+    'chapter-fm01.stations.ts',
+    'chapter-fm01.v3.stations.ts',
+  ]) {
     const src = readFileSync(path.join(WEB, 'src', 'modules', 'curriculum', 'content', file), 'utf8');
     for (const m of src.matchAll(/role:\s*'(?:anchor|near|varied|faded|reading)',\s*\n\s*ja:\s*'([^']+)'/g)) {
       const ja = m[1];
@@ -103,7 +108,12 @@ function contrastAndExerciseWords() {
   // DO need a hostword clip for their contrast play button.
   const basicKana = new Set(kanaEntries().map((k) => k.text));
   const stationsDir = path.join(WEB, 'src', 'modules', 'curriculum', 'content');
-  for (const file of ['chapter-kana01.stations.ts', 'chapter-kana-expansion.stations.ts', 'chapter-fm01.stations.ts']) {
+  for (const file of [
+    'chapter-kana01.stations.ts',
+    'chapter-kana-expansion.stations.ts',
+    'chapter-fm01.stations.ts',
+    'chapter-fm01.v3.stations.ts',
+  ]) {
     const src = readFileSync(path.join(stationsDir, file), 'utf8');
     for (const m of src.matchAll(/\bja:\s*'([^']+)'/g)) {
       const ja = m[1];

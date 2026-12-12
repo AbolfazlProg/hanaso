@@ -22,7 +22,7 @@ import type { Exercise } from '@/modules/curriculum/types';
 export interface E2eQuestion {
   id: string;
   type: string;
-  answerKind: 'option' | 'order' | 'build';
+  answerKind: 'option' | 'order' | 'build' | 'text';
   /** option kind: the correct option's LABEL (matched on screen by text). */
   correctLabel?: string;
   /** option kind: the raw correctOptionId (API submissions — the mastery gate). */
@@ -33,6 +33,8 @@ export interface E2eQuestion {
   acceptedChipOrderJa?: string[];
   /** every option label (option kind) — for the on-screen fingerprint. */
   optionLabels?: string[];
+  /** open-production: a real non-empty attempt (the task records an attempt; no auto-grade). */
+  attemptText?: string;
 }
 
 export interface E2eBlock {
@@ -80,6 +82,14 @@ function keyForExercise(ex: Exercise): E2eQuestion {
       acceptedChipOrderJa: ex.acceptedChipOrder.map((id) => byId.get(id) ?? ''),
     };
   }
+  if (ex.type === 'open-production' && ex.production?.modelAnswerJa) {
+    return {
+      id: ex.id,
+      type: ex.type,
+      answerKind: 'text',
+      attemptText: ex.production.modelAnswerJa,
+    };
+  }
   throw new Error(`${ex.id} (${ex.type}): no machine-resolvable correct answer for the E2E walker`);
 }
 
@@ -112,7 +122,7 @@ test('E2E answer key integrity — every practice exercise in both chapters is w
     }
   }
   // sanity: the real curriculum shape
-  expect(stations).toHaveLength(81); // 38 kana foundation (TASK-HANASO-22/27) + 20 kana expansion (Issue #146) + 23 fm01 (18+4 optional+1 dedicated kanji station — AUDIO-UNIT/KANJI 2026-11-23)
+  expect(stations).toHaveLength(88); // 38 kana foundation + 20 kana expansion + 30 fm01 (26 core + 4 optional — redesign v3)
   expect(exerciseCount).toBeGreaterThan(300);
 
   if (process.env.H21_E2E_DUMP) {

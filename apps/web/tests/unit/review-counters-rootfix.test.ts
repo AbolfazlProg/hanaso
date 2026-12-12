@@ -55,14 +55,14 @@ function resetStores() {
 }
 
 describe('§7-1 — the trap, documented: the legacy w/s pair per word', () => {
-  it('stn-fm01-02-vocab carries 8 w + 8 s legacy descriptors (the pre-fix double-enrollment source)', () => {
+  it('stn-fm01-02-vocab carries 4 w + 4 s legacy descriptors (the pre-fix double-enrollment source)', () => {
     const stationCards = listChapterCards(CHAPTER_FIRST_MEETING).filter((c) => c.enrollStationSlug === STATION);
     const w = stationCards.filter((c) => c.kind === 'w');
     const s = stationCards.filter((c) => c.kind === 's');
-    expect(w.length).toBe(8);
-    expect(s.length).toBe(8);
-    // 8 vocab-srs + 16 legacy = 24 due turns — the owner's exact number
-    expect(WORD_IDS.length + w.length + s.length).toBe(24);
+    expect(w.length).toBe(4);
+    expect(s.length).toBe(4);
+    // 8 vocab-srs + 8 legacy = 16 due turns
+    expect(WORD_IDS.length + w.length + s.length).toBe(16);
   });
 
   it("the station route's filter law — word w/s items never enroll into the legacy deck again", () => {

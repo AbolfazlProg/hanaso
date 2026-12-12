@@ -11,7 +11,7 @@
  *  - the ANCHOR lesson (full focus coverage) keeps the whole-conversation
  *    player — the conversation experience is untouched.
  */
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
@@ -92,7 +92,7 @@ function renderStation(slug: string) {
 
 describe('the focused-line teaching view — the grammar lesson shows ONLY its own dialogue lines', () => {
   it(
-    'stn-fm01-03 (focus L3+L6, lineTeaching) renders the focused view with exactly those two lines',
+    'stn-fm01-03 (focus L3+L6+L8, lineTeaching) renders the focused view with exactly those three lines',
     { timeout: 30000 },
     async () => {
       renderStation('stn-fm01-03-grammar-desu');
@@ -101,12 +101,13 @@ describe('the focused-line teaching view — the grammar lesson shows ONLY its o
       });
       // exactly the TWO focused line cards (line 3 + line 6), no others
       const cards = document.querySelectorAll('[data-dialogue-focus-line]');
-      expect(cards.length).toBe(2);
+      expect(cards.length).toBe(3);
       // the focused lines' translations render (the teaching material)
       expect(
         screen.getAllByText('از آشنایی‌تان خوشبختم؛ یامادا هستم. ژاپنی‌ام. یوروشیکو اونِگای‌شیماس.').length,
       ).toBeGreaterThan(0);
       expect(screen.getAllByText('بله، من چینی‌ام.').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('آقای علی است. ایرانی است. استاد دانشگاه است.').length).toBeGreaterThan(0);
       // the speakers' preserved identity renders
       expect(screen.getAllByText(/یامادا/).length).toBeGreaterThan(0);
       expect(screen.getAllByText(/سورا/).length).toBeGreaterThan(0);
@@ -131,15 +132,19 @@ describe('the focused-line teaching view — the grammar lesson shows ONLY its o
   );
 
   it(
-    'the ANCHOR lesson keeps the whole-conversation player (the conversation experience — regression guard)',
+    'the v3 ANCHOR shows the FIRST HALF as a focused view (L1–L8 — no whole-conversation player)',
     { timeout: 30000 },
     async () => {
       renderStation('stn-fm01-01-anchor');
       await waitFor(() => {
-        expect(document.querySelector('[aria-label="خطوط مکالمه"]')).not.toBeNull();
+        expect(screen.getByText('یک آشنایی تازه')).toBeTruthy();
       });
-      // the focused-line view must NOT render for the anchor
-      expect(document.querySelector('[data-dialogue-focus-view]')).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
+      await waitFor(() => {
+        expect(document.querySelectorAll('[data-dialogue-focus-line]').length).toBe(8);
+      });
+      // the whole-conversation player is NOT used by the v3 anchor
+      expect(document.querySelector('[aria-label="خطوط مکالمه"]')).toBeNull();
     },
   );
 });

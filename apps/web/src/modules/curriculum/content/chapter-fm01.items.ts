@@ -102,11 +102,11 @@ export const FM01_WORDS: VocabItem[] = [
   {
     id: 'voc-anokata',
     term: 'あの方',
-    termFurigana: 'あの方[かた]',
+    termFurigana: 'あの方[あのかた]',
     readingKana: 'あのかた',
     romaji: 'anokata',
-    meaningFa: 'آن شخص (اشارهٔ مؤدبانه به نفر سوم)',
-    noteFa: 'همان «آن آقا/آن خانم» اما مؤدبانه؛ برای اشاره به حاضرِ جمع از こちら استفاده کن.',
+    meaningFa: 'آن شخص / آن فرد (اشارهٔ محترمانه به نفر سوم)',
+    noteFa: 'همان «آن شخص» اما مؤدبانه؛ از این عبارت نمی‌توان جنسیت فرد را تعیین کرد.',
     lineRef: L(7),
     fsrs: { w: 'w-fm01-anokata', s: 's-fm01-anokata' },
     surfaceInLine: 'あのかた',
@@ -178,7 +178,7 @@ export const FM01_GRAMMAR: GrammarCluster[] = [
     id: 'gr-desu-qa',
     pattern: 'ですか / ですね',
     titleFa: 'پرسش و تأیید هویت',
-    lineRefs: [L(5), L(7)],
+    lineRefs: [L(5)],
     fsrs: { gr: 'gr-fm01-desu-qa' },
   },
   /* ---- TASK-LEARNING-06 (05B — unit 02-2 clusters) ---- */
@@ -234,7 +234,7 @@ export const FM01_EXPRESSIONS: ExpressionItem[] = [
     formalityFa: 'مؤدب',
     replyFa: 'همان عبارت — در خط ۹ هر دو با هم می‌گویند',
     taarofNoteFa: 'مثل «قربون شما» فرمول است، نه جملهٔ معنادار — ترجمه‌اش نکن، جایگاهش را یاد بگیر.',
-    lineRef: L(9),
+    lineRef: L(3),
     fsrs: { chrk: 'chrk-fm01-yoroshiku' },
   },
   {

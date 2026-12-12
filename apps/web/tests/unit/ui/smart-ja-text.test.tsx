@@ -41,7 +41,7 @@ const VIEW_BEFORE = buildLearnerJaView({
 const VIEW_AFTER = buildLearnerJaView({
   chapters: CHAPTERS,
   taughtAt: REGISTRY.taughtAt,
-  completedStationSlugs: new Set(['stn-fm01-02-vocab', 'stn-fm01-11-vocab2', 'stn-fm01-23-kanji']),
+  completedStationSlugs: new Set(['stn-fm01-02-vocab', 'stn-fm01-nationality', 'stn-fm01-11-vocab2', 'stn-fm01-23-kanji', 'stn-fm01-kanji-kuni']),
   stationTitleBySlug: TITLES,
   model: MODEL,
 });
@@ -118,7 +118,7 @@ describe('SmartJaText — the two-learner furigana law', () => {
     expect(popover.textContent).toContain('ごく');
     expect(popover.textContent).toContain('کشور');
     expect(popover.textContent).toContain('۸ ضربه');
-    expect(popover.textContent).toContain('کانجی‌های 人 و 国');
+    expect(popover.textContent).toContain('کانجی 国 — کشور');
   });
 
   it('tap-to-inspect on a hidden ruby group shows the reading it hides (learner affordance)', async () => {

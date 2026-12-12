@@ -100,6 +100,11 @@ const RULES = {
    * drift since; this pins the declared number to reality forever.
    */
   estMinutes: 'EST-MINUTES (HANASO-21 — declared chapter estMinutes equals the sum of station estMinutes)',
+  standardVersion:
+    'STANDARD-VERSION (HANASO-PEDAGOGICAL-STANDARD — every L2+ chapter records the standard version it was built against)',
+  fsrsUnique:
+    'FSRS-UNIQUE (HANASO-PEDAGOGICAL-STANDARD §6.3 — one review identity per concept; no fsrsItem reused across stations)',
+  unitCoverage: 'UNIT-COVERAGE (HANASO-PEDAGOGICAL-STANDARD §4.3 — every station belongs to exactly one mission/unit)',
 } as const;
 
 /** Validate one chapter against its level policy. Returns [] when shippable. */
@@ -285,6 +290,65 @@ export function validateChapter(chapter: Chapter, level: LevelPolicy): ContentVi
     }
   }
 
+  /* ---- HANASO-PEDAGOGICAL-STANDARD v1.0.0 ---- */
+  if (chapter.levelCode !== 'L1' && !chapter.pedagogicalStandard) {
+    v.push({
+      rule: RULES.standardVersion,
+      message: `${chapter.slug}: L2+ chapter must record pedagogicalStandard { id, version }`,
+    });
+  } else if (chapter.pedagogicalStandard && !/^\d+\.\d+\.\d+$/.test(chapter.pedagogicalStandard.version)) {
+    v.push({
+      rule: RULES.standardVersion,
+      message: `${chapter.slug}: pedagogicalStandard.version must be semver (got ${chapter.pedagogicalStandard.version})`,
+    });
+  }
+
+  /* ---- FSRS identity uniqueness across the whole chapter ---- */
+  const fsrsSeen = new Map<string, string>();
+  for (const station of chapter.stations) {
+    for (const id of station.fsrsItems) {
+      const owner = fsrsSeen.get(id);
+      if (owner && owner !== station.slug) {
+        v.push({
+          rule: RULES.fsrsUnique,
+          message: `${chapter.slug}: fsrsItem ${id} enrolled by both ${owner} and ${station.slug} — one review identity per concept`,
+        });
+      }
+      fsrsSeen.set(id, station.slug);
+    }
+  }
+
+  /* ---- every station belongs to exactly one mission/unit ---- */
+  if (chapter.units && chapter.units.length > 0) {
+    const seen = new Map<string, string>();
+    for (const unit of chapter.units) {
+      for (const slug of unit.stationSlugs) {
+        if (!chapter.stations.some((s) => s.slug === slug)) {
+          v.push({
+            rule: RULES.unitCoverage,
+            message: `${chapter.slug}: unit ${unit.slug} lists unknown station ${slug}`,
+          });
+        }
+        const owner = seen.get(slug);
+        if (owner) {
+          v.push({
+            rule: RULES.unitCoverage,
+            message: `${chapter.slug}: station ${slug} belongs to both ${owner} and ${unit.slug}`,
+          });
+        }
+        seen.set(slug, unit.slug);
+      }
+    }
+    for (const station of chapter.stations) {
+      if (!seen.has(station.slug)) {
+        v.push({
+          rule: RULES.unitCoverage,
+          message: `${chapter.slug}: station ${station.slug} belongs to no mission/unit`,
+        });
+      }
+    }
+  }
+
   /* ---- TASK-HANASO-21 (OBS-003) — the honest chapter time budget ---- */
   const estSum = chapter.stations.reduce((acc, st) => acc + st.estMinutes, 0);
   if (estSum !== chapter.estMinutes) {
@@ -348,6 +412,21 @@ function validateExercise(
   if (ex.type === 'produce-template') {
     if (!ex.acceptedChipOrder?.length || ex.acceptedChipOrder.length !== (ex.chips?.length ?? 0)) {
       v.push({ rule: RULES.answerShape, message: `${slug}/${ex.id}: acceptedChipOrder must match chips` });
+    }
+  }
+  if (ex.type === 'open-production') {
+    const p = ex.production;
+    if (
+      !p?.scenarioFa?.trim() ||
+      !p.modelAnswerJa?.trim() ||
+      !p.modelAnswerFa?.trim() ||
+      !p.checklistFa?.length ||
+      !p.hintFa?.trim()
+    ) {
+      v.push({
+        rule: RULES.answerShape,
+        message: `${slug}/${ex.id}: open-production needs scenarioFa, modelAnswerJa/Fa, checklistFa and hintFa`,
+      });
     }
   }
   if (!ex.feedback?.f1Fa || !ex.feedback?.f2HintFa || !ex.feedback?.f3ExplainFa) {
