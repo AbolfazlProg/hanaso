@@ -177,7 +177,9 @@ describe('EQA-1 (prerequisite) — mutations MUST be rejected', () => {
     expect(
       findings.some(
         (f) =>
-          f.subject === 'ex-fm01-v2-daigaku-meaning' && f.severity === 'error' && f.messageFa.includes('gr-desu-identity'),
+          f.subject === 'ex-fm01-v2-daigaku-meaning' &&
+          f.severity === 'error' &&
+          f.messageFa.includes('gr-desu-identity'),
       ),
     ).toBe(true);
   });
@@ -190,7 +192,9 @@ describe('EQA-1 (prerequisite) — mutations MUST be rejected', () => {
     for (const s of ch.stations)
       s.blocks = s.blocks.filter((b) => !(b.kind === 'vocab-card' && b.wordId === 'voc-daigaku'));
     const findings = gateEqa1(ch);
-    expect(findings.some((f) => f.subject === 'ex-fm01-v2-daigaku-meaning' && f.rule === 'assessed-not-taught')).toBe(true);
+    expect(findings.some((f) => f.subject === 'ex-fm01-v2-daigaku-meaning' && f.rule === 'assessed-not-taught')).toBe(
+      true,
+    );
   });
 
   it('warns (not errors) on an unregistered concept reference — human EQA-9 review', () => {
@@ -907,9 +911,7 @@ describe('EQA-10 (station teaching contracts) — mutations MUST be rejected', (
         eng.targetConcept = 'listen-mora-n';
         eng.assessesConcepts = ['listen-mora-n'];
         const findings = gateEqa10(fm, buildCourseAssessmentEvents(chapters));
-        expect(findings.some((f) => f.subject === 'stn-fm01-15-listen' && f.rule === 'C-guided-first')).toBe(
-          false,
-        );
+        expect(findings.some((f) => f.subject === 'stn-fm01-15-listen' && f.rule === 'C-guided-first')).toBe(false);
         return fm;
       },
       (_chapters, fm) => {
@@ -919,9 +921,7 @@ describe('EQA-10 (station teaching contracts) — mutations MUST be rejected', (
         const drill = stn.blocks.find((b) => b.id === 'blk-l19-drill') as { kind: string; exerciseIds: string[] };
         drill.exerciseIds = ['ex-fm01-l19-mp', 'ex-fm01-l19-engage'];
         const findings = gateEqa10(fm, buildCourseAssessmentEvents([fm]));
-        expect(findings.some((f) => f.subject === 'stn-fm01-15-listen' && f.rule === 'C-guided-first')).toBe(
-          true,
-        );
+        expect(findings.some((f) => f.subject === 'stn-fm01-15-listen' && f.rule === 'C-guided-first')).toBe(true);
       },
     );
   });

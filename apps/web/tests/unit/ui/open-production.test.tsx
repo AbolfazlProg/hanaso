@@ -30,7 +30,14 @@ afterEach(() => cleanup());
 describe('OpenProductionExercise — the real free-production renderer', () => {
   it('renders the situation + an empty answer box; empty attempt is disabled', () => {
     render(
-      <OpenProductionExercise ex={ex} feedback={null} busy={false} onAttempt={vi.fn()} onRetry={vi.fn()} onContinue={vi.fn()} />,
+      <OpenProductionExercise
+        ex={ex}
+        feedback={null}
+        busy={false}
+        onAttempt={vi.fn()}
+        onRetry={vi.fn()}
+        onContinue={vi.fn()}
+      />,
     );
     expect(screen.getByText(/در کافه با فردی تازه آشنا شده‌ای/)).toBeTruthy();
     expect((screen.getByRole('button', { name: 'ثبت تلاش' }) as HTMLButtonElement).disabled).toBe(true);
@@ -41,7 +48,14 @@ describe('OpenProductionExercise — the real free-production renderer', () => {
   it('submits the typed attempt and, once accepted, shows the model answer + checklist', async () => {
     const onAttempt = vi.fn();
     const { rerender } = render(
-      <OpenProductionExercise ex={ex} feedback={null} busy={false} onAttempt={onAttempt} onRetry={vi.fn()} onContinue={vi.fn()} />,
+      <OpenProductionExercise
+        ex={ex}
+        feedback={null}
+        busy={false}
+        onAttempt={onAttempt}
+        onRetry={vi.fn()}
+        onContinue={vi.fn()}
+      />,
     );
     fireEvent.change(screen.getByPlaceholderText('اینجا بنویس…'), {
       target: { value: 'はじめまして。アリです。' },

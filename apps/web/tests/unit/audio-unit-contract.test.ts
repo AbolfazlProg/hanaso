@@ -148,9 +148,9 @@ describe('AUDIO-UNIT §۳ — the permanent rejections (mutations on the real ch
     const entries = { ...committedEntries()! };
     entries['wa-fm01-nihonjin'] = { ...entries['wa-fm01-nihonjin']!, text: 'にほん' };
     const findings = gateEqa13(chapter, { wordAudioEntries: entries });
-    expect(findings.some((f) => f.rule === 'audio-registry-text-mismatch' && f.subject === 'ex-fm01-nat-aud-nihonjin')).toBe(
-      true,
-    );
+    expect(
+      findings.some((f) => f.rule === 'audio-registry-text-mismatch' && f.subject === 'ex-fm01-nat-aud-nihonjin'),
+    ).toBe(true);
   });
 
   it('AU-4: a registry row whose audioType disagrees with the binding unit is rejected', () => {

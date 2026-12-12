@@ -6,13 +6,13 @@
 
 ```yaml
 slide:
-  purpose: "<این اسلاید فقط چه کاری انجام می‌دهد؟>"
-  learnerFacingTextFa: "<متن کوتاه و طبیعی (معمولاً ۱۵–۳۵ واژه)>"
-  japaneseExample: "<فقط زبان آموزش‌داده‌شده>"
-  reading: "<خوانش معتبر در صورت نیاز>"
-  naturalTranslationFa: "<ترجمهٔ روان>"
-  visualFocus: "<یک جزء که باید برجسته شود>"
-  interactionAfterSlide: "<اگر لازم است؛ وگرنه null>"
+  purpose: '<این اسلاید فقط چه کاری انجام می‌دهد؟>'
+  learnerFacingTextFa: '<متن کوتاه و طبیعی (معمولاً ۱۵–۳۵ واژه)>'
+  japaneseExample: '<فقط زبان آموزش‌داده‌شده>'
+  reading: '<خوانش معتبر در صورت نیاز>'
+  naturalTranslationFa: '<ترجمهٔ روان>'
+  visualFocus: '<یک جزء که باید برجسته شود>'
+  interactionAfterSlide: '<اگر لازم است؛ وگرنه null>'
   newKnowledge: []
 ```
 

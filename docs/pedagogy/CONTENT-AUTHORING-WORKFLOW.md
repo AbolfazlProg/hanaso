@@ -83,14 +83,14 @@
 
 ## ۳. Gateهای پذیرش فصل
 
-| Gate | ابزار | معیار |
-|---|---|---|
-| Gate P1 | `validate-plan` | صفر خطای HARD؛ نقشهٔ پذیرفته‌شده |
+| Gate    | ابزار             | معیار                                       |
+| ------- | ----------------- | ------------------------------------------- |
+| Gate P1 | `validate-plan`   | صفر خطای HARD؛ نقشهٔ پذیرفته‌شده            |
 | Gate P2 | `lifecycle-gates` | وفاداری به نقشه؛ دک کامل؛ Validator/EQA سبز |
-| Export | `generate-pack` | Digest رسمی؛ بدون دست‌کاری |
-| Import | `validate-pack` | IMPORT-READY + payloadEqual |
-| Runtime | تست/مرورگر | ۲۳/۳۰ ایستگاه، Renderer، صوت، پیش‌نیاز |
-| انسانی | آزمون مبتدی | بدون کمک مدرس؛ انتقال به موقعیت تازه |
+| Export  | `generate-pack`   | Digest رسمی؛ بدون دست‌کاری                  |
+| Import  | `validate-pack`   | IMPORT-READY + payloadEqual                 |
+| Runtime | تست/مرورگر        | ۲۳/۳۰ ایستگاه، Renderer، صوت، پیش‌نیاز      |
+| انسانی  | آزمون مبتدی       | بدون کمک مدرس؛ انتقال به موقعیت تازه        |
 
 ## ۴. مستندسازی فصل
 

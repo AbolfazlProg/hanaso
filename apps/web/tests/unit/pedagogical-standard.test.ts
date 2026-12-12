@@ -29,8 +29,8 @@ describe('HANASO-PEDAGOGICAL-STANDARD — machine gates', () => {
   it('STANDARD-VERSION rejects an L2+ chapter with no standard record', () => {
     const ch = structuredClone(fm());
     delete ch.pedagogicalStandard;
-    const findings = validateChapter(ch, LEVELS_BY_CODE[ch.levelCode]!).filter(
-      (v) => v.rule.startsWith('STANDARD-VERSION'),
+    const findings = validateChapter(ch, LEVELS_BY_CODE[ch.levelCode]!).filter((v) =>
+      v.rule.startsWith('STANDARD-VERSION'),
     );
     expect(findings.length).toBe(1);
   });
@@ -40,9 +40,7 @@ describe('HANASO-PEDAGOGICAL-STANDARD — machine gates', () => {
     const first = ch.stations.find((s) => s.fsrsItems.length > 0)!;
     const second = ch.stations.find((s) => s.slug !== first.slug && s.fsrsItems.length > 0)!;
     second.fsrsItems.push(first.fsrsItems[0]!);
-    const findings = validateChapter(ch, LEVELS_BY_CODE[ch.levelCode]!).filter((v) =>
-      v.rule.startsWith('FSRS-UNIQUE'),
-    );
+    const findings = validateChapter(ch, LEVELS_BY_CODE[ch.levelCode]!).filter((v) => v.rule.startsWith('FSRS-UNIQUE'));
     expect(findings.length).toBeGreaterThan(0);
   });
 

@@ -6,21 +6,21 @@
 
 ```yaml
 assessment:
-  id: "<official-exercise-id>"
-  renderer: "<supported-renderer>"
+  id: '<official-exercise-id>'
+  renderer: '<supported-renderer>'
   assesses: []
   prerequisites: []
-  promptFa: "<دستورالعمل روشن>"
-  stimulus: "<متن/صوت/تصویری که واقعاً موجود است>"
-  correctResponse: "<پاسخ یا مجموعهٔ پاسخ‌های پذیرفتنی>"
+  promptFa: '<دستورالعمل روشن>'
+  stimulus: '<متن/صوت/تصویری که واقعاً موجود است>'
+  correctResponse: '<پاسخ یا مجموعهٔ پاسخ‌های پذیرفتنی>'
   distractors:
-    - option: "<گزینهٔ غلط محتمل>"
-      misconceptionFa: "<چرا یک مبتدی آن را انتخاب می‌کند>"
+    - option: '<گزینهٔ غلط محتمل>'
+      misconceptionFa: '<چرا یک مبتدی آن را انتخاب می‌کند>'
   feedback:
-    f1Fa: "<سرنخ بدون لو دادن پاسخ>"
-    f2HintFa: "<راهنمایی مشخص‌تر بدون پاسخ کامل>"
-    f3ExplainFa: "<پاسخ و دلیل>"
-  evidenceType: "recognition|discrimination|retrieval|guided-production|independent-production|listening"
+    f1Fa: '<سرنخ بدون لو دادن پاسخ>'
+    f2HintFa: '<راهنمایی مشخص‌تر بدون پاسخ کامل>'
+    f3ExplainFa: '<پاسخ و دلیل>'
+  evidenceType: 'recognition|discrimination|retrieval|guided-production|independent-production|listening'
 ```
 
 ## ۲. چک‌لیست

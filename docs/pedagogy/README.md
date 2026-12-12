@@ -4,24 +4,24 @@
 
 ## نسخهٔ معتبر
 
-| مورد | مقدار |
-|---|---|
-| شناسه | `HANASO-PEDAGOGICAL-STANDARD` |
-| نسخه | `1.0.0` |
+| مورد     | مقدار                                                                |
+| -------- | -------------------------------------------------------------------- |
+| شناسه    | `HANASO-PEDAGOGICAL-STANDARD`                                        |
+| نسخه     | `1.0.0`                                                              |
 | سند اصلی | [`HANASO-PEDAGOGICAL-STANDARD.md`](./HANASO-PEDAGOGICAL-STANDARD.md) |
-| وضعیت | معتبر — مرجع تک‌نسخه‌ای |
+| وضعیت    | معتبر — مرجع تک‌نسخه‌ای                                              |
 
 **قاعده:** هیچ سند دیگری نسخهٔ موازی یا متناقضی از این استاندارد نیست. مستندات دیگر (راهنمای نویسنده، Content Studio، QA، Issueها) فقط به این فایل ارجاع می‌دهند. اگر استاندارد تغییر کند، نسخهٔ جدید در همین پوشه با شمارهٔ جدید و دلیل ثبت می‌شود.
 
 ## قالب‌های قابل استفادهٔ مجدد
 
-| قالب | کاربرد |
-|---|---|
-| [`templates/chapter-blueprint.md`](./templates/chapter-blueprint.md) | شناسنامهٔ فصل، Can-do، Not-goals، نقشهٔ دانش |
-| [`templates/station-map.md`](./templates/station-map.md) | نقشهٔ ایستگاه‌ها، ترتیب، پیش‌نیاز، نوع، زمان |
-| [`templates/slide-blueprint.md`](./templates/slide-blueprint.md) | قالب یک اسلاید (یک هدف در هر اسلاید) |
+| قالب                                                                   | کاربرد                                                     |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [`templates/chapter-blueprint.md`](./templates/chapter-blueprint.md)   | شناسنامهٔ فصل، Can-do، Not-goals، نقشهٔ دانش               |
+| [`templates/station-map.md`](./templates/station-map.md)               | نقشهٔ ایستگاه‌ها، ترتیب، پیش‌نیاز، نوع، زمان               |
+| [`templates/slide-blueprint.md`](./templates/slide-blueprint.md)       | قالب یک اسلاید (یک هدف در هر اسلاید)                       |
 | [`templates/question-blueprint.md`](./templates/question-blueprint.md) | قالب یک سؤال، گزینه‌ها، Hint/Feedback و `assessesConcepts` |
-| [`templates/coverage-matrix.md`](./templates/coverage-matrix.md) | ماتریس پوشش آموزش/تمرین/بازیابی/انتقال/ارزیابی |
+| [`templates/coverage-matrix.md`](./templates/coverage-matrix.md)       | ماتریس پوشش آموزش/تمرین/بازیابی/انتقال/ارزیابی             |
 
 ## فرایند تولید فصل
 

@@ -104,7 +104,9 @@ describe('the focused-line teaching view — the grammar lesson shows ONLY its o
       expect(cards.length).toBe(3);
       // the focused lines' translations render (the teaching material)
       expect(
-        screen.getAllByText('از آشنایی با شما خوشوقتم. من یامادا هستم؛ ژاپنی‌ام. امیدوارم از این به بعد رابطهٔ خوبی با هم داشته باشیم. (یوروشیکو اونِگای‌شیماس)').length,
+        screen.getAllByText(
+          'از آشنایی با شما خوشوقتم. من یامادا هستم؛ ژاپنی‌ام. امیدوارم از این به بعد رابطهٔ خوبی با هم داشته باشیم. (یوروشیکو اونِگای‌شیماس)',
+        ).length,
       ).toBeGreaterThan(0);
       expect(screen.getAllByText('بله، من چینی هستم.').length).toBeGreaterThan(0);
       expect(screen.getAllByText('ایشان علی-سان هستند؛ ایرانی‌اند و استاد دانشگاه‌اند.').length).toBeGreaterThan(0);

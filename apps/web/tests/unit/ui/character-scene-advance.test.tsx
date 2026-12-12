@@ -173,54 +173,50 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
     },
   );
 
-  it(
-    'walks stn-fm01-18-integrate: narration → polite-deny choice → scene closes',
-    { timeout: 30000 },
-    async () => {
-      const fm18 = chapter.stations.find((s) => s.slug === 'stn-fm01-18-integrate')!;
-      render(
-        <StationRunner
-          chapterSlug="first-meeting-01"
-          station={toClientStation(fm18)}
-          chapter={{ words: chapter.words, expressions: chapter.expressions }}
-          mapHref="/learn/first-meeting-01/journey?s=mission-3-nationality-origin"
-          clientExercises={{}}
-          dialogue={{ lines: [], speakers: {} }}
-          audioByLine={{}}
-          audioAvailable={false}
-          initialBlockId="blk-i24-correction"
-        />,
-      );
+  it('walks stn-fm01-18-integrate: narration → polite-deny choice → scene closes', { timeout: 30000 }, async () => {
+    const fm18 = chapter.stations.find((s) => s.slug === 'stn-fm01-18-integrate')!;
+    render(
+      <StationRunner
+        chapterSlug="first-meeting-01"
+        station={toClientStation(fm18)}
+        chapter={{ words: chapter.words, expressions: chapter.expressions }}
+        mapHref="/learn/first-meeting-01/journey?s=mission-3-nationality-origin"
+        clientExercises={{}}
+        dialogue={{ lines: [], speakers: {} }}
+        audioByLine={{}}
+        audioAvailable={false}
+        initialBlockId="blk-i24-correction"
+      />,
+    );
 
-      // step ۱ narration (ちゅうごくじんですか。) — forward available.
-      await waitFor(() => {
-        expect(screen.getByText('چینی هستی؟')).toBeTruthy();
-      });
-      const f1 = forward();
-      expect(f1, 'fm01-18 step ۱ (narration) is advanceable').not.toBeNull();
-      fireEvent.click(f1!);
+    // step ۱ narration (ちゅうごくじんですか。) — forward available.
+    await waitFor(() => {
+      expect(screen.getByText('چینی هستی؟')).toBeTruthy();
+    });
+    const f1 = forward();
+    expect(f1, 'fm01-18 step ۱ (narration) is advanceable').not.toBeNull();
+    fireEvent.click(f1!);
 
-      // step ۲ — the polite-deny choice (v3 scaffold).
-      await waitFor(() => {
-        expect(screen.getByText('برای رد مؤدبانهٔ این حدس، با چه واژه‌ای شروع می‌کنی؟')).toBeTruthy();
-      });
-      expect(forward(), 'reply step does not forward before answering').toBeNull();
-      fireEvent.click(screen.getByRole('radio', { name: 'いいえ' }));
-      const check2 = screen.getByRole('button', { name: 'بررسی پاسخ' }) as HTMLButtonElement;
-      expect(check2.disabled).toBe(false);
-      fireEvent.click(check2);
-      await waitFor(() => {
-        expect(gradeCalls).toHaveLength(1);
-      });
-      expect(gradeCalls[0]).toMatchObject({ blockId: 'blk-i24-correction', stepIndex: 1 });
+    // step ۲ — the polite-deny choice (v3 scaffold).
+    await waitFor(() => {
+      expect(screen.getByText('برای رد مؤدبانهٔ این حدس، با چه واژه‌ای شروع می‌کنی؟')).toBeTruthy();
+    });
+    expect(forward(), 'reply step does not forward before answering').toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: 'いいえ' }));
+    const check2 = screen.getByRole('button', { name: 'بررسی پاسخ' }) as HTMLButtonElement;
+    expect(check2.disabled).toBe(false);
+    fireEvent.click(check2);
+    await waitFor(() => {
+      expect(gradeCalls).toHaveLength(1);
+    });
+    expect(gradeCalls[0]).toMatchObject({ blockId: 'blk-i24-correction', stepIndex: 1 });
 
-      // answered → forward closes the scene
-      fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
-      await waitFor(() => {
-        expect(screen.queryByText('برای رد مؤدبانهٔ این حدس، با چه واژه‌ای شروع می‌کنی؟')).toBeNull();
-      });
-    },
-  );
+    // answered → forward closes the scene
+    fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
+    await waitFor(() => {
+      expect(screen.queryByText('برای رد مؤدبانهٔ این حدس، با چه واژه‌ای شروع می‌کنی؟')).toBeNull();
+    });
+  });
 
   it(
     'walks stn-kana-k13 scene (chapter 1 — the m2 prerequisite): narration → name-script choice',

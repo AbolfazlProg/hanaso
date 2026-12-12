@@ -34,7 +34,11 @@ for (const chapter of CHAPTERS) {
 const KANJI_STATION = 'stn-fm01-23-kanji';
 const KANJI_KUNI_STATION = 'stn-fm01-kanji-kuni';
 /** A learner who completed everything the anchor words ride on but NOT the kanji station. */
-const LEARNER_BEFORE: ReadonlySet<string> = new Set(['stn-fm01-02-vocab', 'stn-fm01-nationality', 'stn-fm01-11-vocab2']);
+const LEARNER_BEFORE: ReadonlySet<string> = new Set([
+  'stn-fm01-02-vocab',
+  'stn-fm01-nationality',
+  'stn-fm01-11-vocab2',
+]);
 /** A learner who ALSO completed the dedicated kanji station. */
 const LEARNER_AFTER = new Set([...LEARNER_BEFORE, KANJI_STATION, KANJI_KUNI_STATION]);
 

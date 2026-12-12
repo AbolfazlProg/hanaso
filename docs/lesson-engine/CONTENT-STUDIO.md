@@ -45,13 +45,13 @@ corepack pnpm exec tsx scripts/content-studio/validate-pack.ts \
 
 ```yaml
 type: open-production
-promptFa: "..."
+promptFa: '...'
 production:
-  scenarioFa: "..."
-  modelAnswerJa: "..."
-  modelAnswerFa: "..."
-  checklistFa: ["...", "..."]
-  hintFa: "..."
+  scenarioFa: '...'
+  modelAnswerJa: '...'
+  modelAnswerFa: '...'
+  checklistFa: ['...', '...']
+  hintFa: '...'
 ```
 
 قرارداد:
@@ -62,13 +62,13 @@ production:
 
 ## ۵. Gateهای پذیرش
 
-| Gate | معیار |
-|---|---|
-| Export | بدون خطا؛ snapshot از محتوای واقعی |
+| Gate            | معیار                                              |
+| --------------- | -------------------------------------------------- |
+| Export          | بدون خطا؛ snapshot از محتوای واقعی                 |
 | `validate-pack` | `IMPORT-READY`، صفر خطا/هشدار، `payloadEqual=true` |
-| EQA | صفر خطای بدون معافیت |
-| Runtime | تست‌های Renderer/مرورگر سبز |
-| انسانی | بازبینی ژاپنی/فارسی و آزمون زبان‌آموز مبتدی |
+| EQA             | صفر خطای بدون معافیت                               |
+| Runtime         | تست‌های Renderer/مرورگر سبز                        |
+| انسانی          | بازبینی ژاپنی/فارسی و آزمون زبان‌آموز مبتدی        |
 
 ## ۶. محدودیت‌ها
 

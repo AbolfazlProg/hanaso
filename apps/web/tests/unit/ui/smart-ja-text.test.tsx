@@ -41,7 +41,13 @@ const VIEW_BEFORE = buildLearnerJaView({
 const VIEW_AFTER = buildLearnerJaView({
   chapters: CHAPTERS,
   taughtAt: REGISTRY.taughtAt,
-  completedStationSlugs: new Set(['stn-fm01-02-vocab', 'stn-fm01-nationality', 'stn-fm01-11-vocab2', 'stn-fm01-23-kanji', 'stn-fm01-kanji-kuni']),
+  completedStationSlugs: new Set([
+    'stn-fm01-02-vocab',
+    'stn-fm01-nationality',
+    'stn-fm01-11-vocab2',
+    'stn-fm01-23-kanji',
+    'stn-fm01-kanji-kuni',
+  ]),
   stationTitleBySlug: TITLES,
   model: MODEL,
 });

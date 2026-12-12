@@ -176,8 +176,8 @@ describe('KANJI §۲ — the two dedicated stations of chapter 02 (the real v3 p
     }
     expect(new Set(all).size).toBe(all.length);
     for (const k of chapter.kanji ?? []) {
-      const station = chapter.stations.find((s) =>
-        s.fsrsItems.includes(k.fsrs.rec) || s.fsrsItems.includes(k.fsrs.wri),
+      const station = chapter.stations.find(
+        (s) => s.fsrsItems.includes(k.fsrs.rec) || s.fsrsItems.includes(k.fsrs.wri),
       )!;
       expect(station.fsrsItems).toContain(k.fsrs.rec);
       expect(station.fsrsItems).toContain(k.fsrs.wri);
