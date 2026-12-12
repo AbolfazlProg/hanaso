@@ -507,7 +507,9 @@ describe('EQA report output is actionable', () => {
     // debt stays visible in every CI log (never silently accepted).
     const text = renderConsole(result);
     expect(text).toContain('PASS');
-    expect(text).toMatch(/معاف‌شده: [1-9]/);
+    // 2026-12 rebuild: the kana debt register is retired — a pass now shows
+    // ZERO waived findings (the 54 kana waivers were fixed by the rebuild)
+    expect(text).toMatch(/معاف‌شده: 0/);
     expect(text).toContain('EQA'); // the gate registry is still rendered for reviewers
     /* ENGINE-REFORM §۴: the registry-integrity SECTION is GONE — the honest
      * registry now has zero course findings (the old warnings were the
@@ -608,8 +610,9 @@ describe('EQA-8 (course-wide prerequisites) — mutations MUST be rejected', () 
     withCourseMutation(
       (chapters) => {
         const kana01 = chapters.find((c) => c.slug === 'kana-foundation-01')!;
-        // h1 (order 1) — the dakuten mark is taught by h5 (order 5).
-        const h1 = kana01.stations.find((s) => s.slug === 'stn-kana-h1')!;
+        // the vowels station (order 2) — the dakuten mark belongs to the
+        // expansion chapter (kxp-02); inside ch01 it is never taught.
+        const h1 = kana01.stations.find((s) => s.slug === 'stn-kana-02-hira-vowels')!;
         const block = h1.blocks.find((b) => b.kind === 'exercise') as { exerciseIds: string[] } | undefined;
         const ex = kana01.exercises[block!.exerciseIds[0]!]!;
         ex.options![0]!.label = 'が';
@@ -619,7 +622,9 @@ describe('EQA-8 (course-wide prerequisites) — mutations MUST be rejected', () 
         const registry = buildKnowledgeRegistry(chapters);
         const findings = gateEqa8(kana01, registry);
         expect(
-          findings.some((f) => f.subject === 'stn-kana-h1' && f.rule === 'mark-untaught' && f.severity === 'error'),
+          findings.some(
+            (f) => f.subject === 'stn-kana-02-hira-vowels' && f.rule === 'mark-untaught' && f.severity === 'error',
+          ),
         ).toBe(true);
       },
     );
@@ -683,7 +688,7 @@ describe('EQA-8 (course-wide prerequisites) — mutations MUST be rejected', () 
         const findings = gateEqa8(kxp, registry);
         expect(
           findings.some(
-            (f) => f.subject === 'stn-kana-hd1' && f.rule === 'assess-before-teach' && f.severity === 'error',
+            (f) => f.subject === 'stn-kxp-03-hira-ga' && f.rule === 'assess-before-teach' && f.severity === 'error',
           ),
         ).toBe(true);
       },
@@ -853,7 +858,7 @@ describe('EQA-10 (station teaching contracts) — mutations MUST be rejected', (
       },
       (chapters, kxp) => {
         const findings = gateEqa10(kxp, buildCourseAssessmentEvents(chapters));
-        expect(findings.some((f) => f.subject === 'stn-kana-hd1' && f.rule === 'C-first-engage')).toBe(true);
+        expect(findings.some((f) => f.subject === 'stn-kxp-03-hira-ga' && f.rule === 'C-first-engage')).toBe(true);
       },
     );
   });
@@ -862,13 +867,15 @@ describe('EQA-10 (station teaching contracts) — mutations MUST be rejected', (
     withCourseMutation(
       (chapters) => {
         const kxp = chapters.find((c) => c.slug === 'kana-expansion-01')!;
-        const hd1 = kxp.stations.find((s) => s.slug === 'stn-kana-hd1')!;
+        const hd1 = kxp.stations.find((s) => s.slug === 'stn-kxp-03-hira-ga')!;
         hd1.blocks = hd1.blocks.filter((b) => b.kind !== 'example-set');
         return kxp;
       },
       (chapters, kxp) => {
         const findings = gateEqa10(kxp, buildCourseAssessmentEvents(chapters));
-        expect(findings.some((f) => f.subject === 'stn-kana-hd1' && f.rule === 'C-worked-before-decode')).toBe(true);
+        expect(findings.some((f) => f.subject === 'stn-kxp-03-hira-ga' && f.rule === 'C-worked-before-decode')).toBe(
+          true,
+        );
       },
     );
   });
@@ -887,7 +894,9 @@ describe('EQA-10 (station teaching contracts) — mutations MUST be rejected', (
         expect(
           findings.some(
             (f) =>
-              f.subject === 'stn-kana-hd1' && f.rule === 'C-guided-first' && f.messageFa.includes('ex-kxp-hd1-dec-1'),
+              f.subject === 'stn-kxp-03-hira-ga' &&
+              f.rule === 'C-guided-first' &&
+              f.messageFa.includes('ex-kxp-hd1-dec-1'),
           ),
         ).toBe(true);
       },
@@ -930,13 +939,13 @@ describe('EQA-10 (station teaching contracts) — mutations MUST be rejected', (
     withCourseMutation(
       (chapters) => {
         const kxp = chapters.find((c) => c.slug === 'kana-expansion-01')!;
-        const hd1 = kxp.stations.find((s) => s.slug === 'stn-kana-hd1')!;
+        const hd1 = kxp.stations.find((s) => s.slug === 'stn-kxp-03-hira-ga')!;
         hd1.type = 'vocab'; // a vocab station without a single vocab-card
         return kxp;
       },
       (chapters, kxp) => {
         const findings = gateEqa10(kxp, buildCourseAssessmentEvents(chapters));
-        expect(findings.some((f) => f.subject === 'stn-kana-hd1' && f.rule === 'C-type-structure')).toBe(true);
+        expect(findings.some((f) => f.subject === 'stn-kxp-03-hira-ga' && f.rule === 'C-type-structure')).toBe(true);
       },
     );
   });

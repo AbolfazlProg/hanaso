@@ -60,8 +60,8 @@ describe('P2-A — kana-listening never leaks its answer glyph (#203 finding 1)'
 describe('P2-B — the reading-sheet stations (#200)', () => {
   const chapter = getChapter('kana-foundation-01')!;
   const stationBySlug = (slug: string): Station => chapter.stations.find((s) => s.slug === slug)!;
-  const m1 = stationBySlug('stn-kana-m1-reading');
-  const m2 = stationBySlug('stn-kana-m2-realworld');
+  const m1 = stationBySlug('stn-kana-17-hira-reading');
+  const m2 = stationBySlug('stn-kana-30-reading');
 
   const hostManifest = JSON.parse(readFileSync(join(web, 'public', 'audio', 'hostwords', 'manifest.json'), 'utf8')) as {
     entries: Record<string, { file?: string }>;

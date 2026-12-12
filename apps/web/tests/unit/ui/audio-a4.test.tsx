@@ -3,10 +3,12 @@
  * HANASO — Addendum-4 unit tests (TASK-LEARNING-08 #117 addendum 4).
  *
  * §7 — the CONTENT VALIDATOR for example-word audio: every example word the
- * learner can see in the example-set blocks (kana chapter + first-conversation
- * chapter) must have a committed, independent audio asset in the per-word
- * registry; a missing one must be VISIBLE in the validator output (named by
- * word) and the UI must never render a dead play control for it.
+ * learner can see in the example-set blocks (the kana chapters + the
+ * first-conversation chapter) must have a committed, independent audio asset
+ * in the per-word registry; a missing one must be VISIBLE in the validator
+ * output (named by word) and the UI must never render a dead play control for
+ * it. The 2026-12 rebuild split the kana content across two chapters — the
+ * sweep covers BOTH stations files.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -41,10 +43,14 @@ describe('example-word audio — Addendum-4 §7 (content validator)', () => {
     const words = [
       ...new Set([
         ...uniqueExampleWords('chapter-kana01.stations.ts'),
+        ...uniqueExampleWords('chapter-kana-expansion.stations.ts'),
         ...uniqueExampleWords('chapter-fm01.v3.stations.ts'),
       ]),
     ];
-    expect(words.length, 'the example corpus shrank — the extractor broke').toBeGreaterThan(90);
+    // the real corpus is 116 unique words (2026-12 rebuild: 83 ch01 + 28 kxp +
+    // 7 fm, deduped); the floor sits just under it so a broken extractor or a
+    // shrunk corpus fails loudly.
+    expect(words.length, 'the example corpus shrank — the extractor broke').toBeGreaterThan(112);
     const missing = words.filter((w) => !manifest.entries[w]);
     expect(
       missing,

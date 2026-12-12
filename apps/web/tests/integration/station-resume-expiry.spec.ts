@@ -23,7 +23,7 @@ import { RESUME_TTL_MS } from '@/modules/curriculum/resume-policy';
 
 const BASE = 'http://localhost/api/curriculum/station';
 const CH = 'kana-foundation-01';
-const STN = 'stn-kana-h1';
+const STN = 'stn-kana-02-hira-vowels'; // the あ row lesson (old h1 in the pre-rebuild pack)
 const L1 = '11111111-2222-3333-4444-555555555555';
 
 function post(body: unknown, learner: string = L1): Request {
@@ -59,7 +59,7 @@ async function bodyOf(res: Response) {
 async function plantRow(
   ageMs: number,
   status = 'in_progress',
-  currentBlock: string | null = 'blk-stn-kana-h1-card-hira-a',
+  currentBlock: string | null = 'blk-stn-kana-02-hira-vowels-card-hira-a',
 ) {
   const store = getStationProgressStore();
   // UX-AUDIT #137: the entry gate holds — plant the chain the walk already earned
@@ -89,7 +89,7 @@ describe('POST /api/curriculum/station — the 7-day resume clock (§۸)', () =>
         action: 'enter',
         chapterSlug: CH,
         stationSlug: STN,
-        currentBlockId: 'blk-stn-kana-h1-card-hira-a',
+        currentBlockId: 'blk-stn-kana-02-hira-vowels-card-hira-a',
         stepIndex: 1,
       }),
     );
@@ -106,7 +106,7 @@ describe('POST /api/curriculum/station — the 7-day resume clock (§۸)', () =>
         action: 'progress',
         chapterSlug: CH,
         stationSlug: STN,
-        currentBlockId: 'blk-stn-kana-h1-card-hira-a',
+        currentBlockId: 'blk-stn-kana-02-hira-vowels-card-hira-a',
         stepIndex: 2,
       }),
     );
@@ -152,7 +152,7 @@ describe('POST enter — expired anchor handling (server-authoritative §10)', (
         action: 'enter',
         chapterSlug: CH,
         stationSlug: STN,
-        currentBlockId: 'blk-stn-kana-h1-card-hira-a',
+        currentBlockId: 'blk-stn-kana-02-hira-vowels-card-hira-a',
         stepIndex: 1,
       }),
     );
@@ -169,13 +169,13 @@ describe('POST enter — expired anchor handling (server-authoritative §10)', (
         action: 'enter',
         chapterSlug: CH,
         stationSlug: STN,
-        currentBlockId: 'blk-stn-kana-h1-card-hira-a',
+        currentBlockId: 'blk-stn-kana-02-hira-vowels-card-hira-a',
         stepIndex: 1,
       }),
     );
     const json = await bodyOf(res);
     expect(json.data?.resumeExpired).toBeUndefined();
-    expect(json.data?.state?.currentBlock).toBe('blk-stn-kana-h1-card-hira-a');
+    expect(json.data?.state?.currentBlock).toBe('blk-stn-kana-02-hira-vowels-card-hira-a');
   });
 
   it('GET computes the same expiry server-side (multi-device truth)', async () => {
@@ -200,18 +200,19 @@ describe('POST enter — expired anchor handling (server-authoritative §10)', (
 });
 
 describe('complete — the terminal write (idempotent + meaningful)', () => {
-  // stn-kana-h0 completes on the 'viewed' criterion (score null is valid).
-  const STN0 = 'stn-kana-h0';
+  // 01-orientation completes on the 'viewed' criterion (score null is valid).
+  const STN0 = 'stn-kana-01-orientation';
   it('completion clears the anchor, moves the clock, and a repeat is already:true', async () => {
-    await plantRow(1000, 'in_progress', 'blk-stn-kana-h0-scene');
-    // re-point the planted row at the h0 station (plantRow keys STN) — plant directly:
+    await plantRow(1000, 'in_progress', 'blk-stn-kana-01-orientation-scene');
+    // re-point the planted row at the orientation station (plantRow keys
+    // STN) — plant directly:
     const store = getStationProgressStore();
     await store.upsert(L1, STN0, {
       stationSlug: STN0,
       status: 'in_progress',
       bestScore: null,
       attemptCount: 1,
-      currentBlock: 'blk-stn-kana-h0-scene',
+      currentBlock: 'blk-stn-kana-01-orientation-scene',
       lastActivityAt: new Date(Date.now() - 1000).toISOString(),
     });
     const first = await postStation(

@@ -671,7 +671,8 @@ describe('LESSON-UX PART1 — the chapter-opening intro law (every anchor reassu
     expect(scene.bodyFa).not.toContain('قرارمان ساده است');
     // …and the post-dialogue scripts scene carries the glyph payoff (line ۲
     // named them — this slide names what the learner just heard)
-    const scripts = h0.blocks.find((b) => b.id === 'blk-stn-kana-01-orientation-scripts') as { bodyFa: string } | undefined;
+    const scripts = h0.blocks.find((b) => b.id === 'blk-stn-kana-01-orientation-scripts') as
+      { bodyFa: string } | undefined;
     expect(scripts, 'the three-scripts scene slide must exist after the dialogue').toBeTruthy();
     expect(scripts!.bodyFa).toContain('ひらがな');
     expect(scripts!.bodyFa).toContain('カタカナ');

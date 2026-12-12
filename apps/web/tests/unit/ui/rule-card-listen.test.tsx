@@ -23,7 +23,10 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn(), back: vi.fn(), forward: vi.fn() }),
 }));
 
-const chapter = getChapter('kana-foundation-01')!;
+/* The rule cards with a listening column now live across BOTH kana chapters
+ * (the 2026-12 rebuild moved the yōon rule into the expansion chapter); the
+ * fixture card below is the yōon reference card of the expansion chapter. */
+const kanaChapters = [getChapter('kana-foundation-01')!, getChapter('kana-expansion-01')!];
 
 /* the audio cache is stubbed: one fake element per URL (play resolves) */
 vi.mock('@/modules/audio/client-cache', () => {
@@ -39,7 +42,7 @@ vi.mock('@/modules/audio/client-cache', () => {
 });
 
 function cardStation(cardId: string): Station {
-  const src = chapter.stations.find((s) => s.slug === 'stn-kana-h6')!;
+  const src = kanaChapters[1]!.stations.find((s) => s.slug === 'stn-kxp-09-yoon-ks')!;
   const cardBlock = src.blocks.find((b) => b.id === cardId)!;
   const station: Station = {
     ...src,
@@ -56,7 +59,7 @@ function renderRunner(station: Station, audioByWord: Record<string, { opus: stri
     React.createElement(
       StationRunner as never,
       {
-        chapterSlug: 'kana-foundation-01',
+        chapterSlug: 'kana-expansion-01',
         station,
         chapter: { words: [], expressions: [] },
         clientExercises: [],
@@ -86,16 +89,18 @@ describe('BUG-008 — the rule-card listening column has real audio', () => {
     const { loadKanaAudioAssets } = await import('@/modules/audio/kana-audio');
     void loadKanaAudioAssets;
     const offenders: string[] = [];
-    for (const st of chapter.stations) {
-      for (const b of st.blocks) {
-        if (b.kind !== 'rule-card' || !b.listenWords) continue;
-        if (b.listenWords.length > (b.structureTable?.rows.length ?? 0)) {
-          offenders.push(`${st.slug}/${b.id}: listenWords longer than structureTable rows`);
+    for (const chapter of kanaChapters) {
+      for (const st of chapter.stations) {
+        for (const b of st.blocks) {
+          if (b.kind !== 'rule-card' || !b.listenWords) continue;
+          if (b.listenWords.length > (b.structureTable?.rows.length ?? 0)) {
+            offenders.push(`${st.slug}/${b.id}: listenWords longer than structureTable rows`);
+          }
+          b.listenWords.forEach((w, i) => {
+            if (w === null) return; // honest pending row — allowed
+            if (!hostWordAudioUrls(w)) offenders.push(`${st.slug}/${b.id} row ${i}: «${w}» has no committed asset`);
+          });
         }
-        b.listenWords.forEach((w, i) => {
-          if (w === null) return; // honest pending row — allowed
-          if (!hostWordAudioUrls(w)) offenders.push(`${st.slug}/${b.id} row ${i}: «${w}» has no committed asset`);
-        });
       }
     }
     expect(offenders).toEqual([]);
@@ -107,7 +112,7 @@ describe('BUG-008 — the rule-card listening column has real audio', () => {
       きょう: { opus: '/audio/hostwords/kyou.opus', m4a: '/audio/hostwords/kyou.m4a' },
       // row 0 (きゃ/きや) has no listenWord → hidden by content
     };
-    renderRunner(cardStation('blk-stn-kana-h6-rule-yoon'), audioByWord);
+    renderRunner(cardStation('blk-stn-kxp-09-yoon-ks-rule-yoon'), audioByWord);
     await waitFor(() => {
       expect(document.querySelector('[data-rule-card-listen]')).toBeDefined();
     });
@@ -125,7 +130,7 @@ describe('BUG-008 — the rule-card listening column has real audio', () => {
       いしゃ: { opus: '/audio/hostwords/isha.opus', m4a: '/audio/hostwords/isha.m4a' },
       きょう: { opus: '/audio/hostwords/kyou.opus', m4a: '/audio/hostwords/kyou.m4a' },
     };
-    renderRunner(cardStation('blk-stn-kana-h6-rule-yoon'), audioByWord);
+    renderRunner(cardStation('blk-stn-kxp-09-yoon-ks-rule-yoon'), audioByWord);
     await waitFor(() => {
       expect(document.querySelector('[data-rule-card-listen-chip="いしゃ"]')).toBeDefined();
     });

@@ -73,8 +73,8 @@ export async function GET(req: Request) {
   });
   /** Focused targets: every completed kana station that introduced glyphs. */
   const focusTargets = ['kana-foundation-01', 'kana-expansion-01'].flatMap((chapterSlug) =>
-    loadChapterBundle(chapterSlug).chapter.stations
-      .filter((s) => completed.has(s.slug) && glyphsIntroducedByStation(s.slug).length > 0)
+    loadChapterBundle(chapterSlug)
+      .chapter.stations.filter((s) => completed.has(s.slug) && glyphsIntroducedByStation(s.slug).length > 0)
       .map((s) => ({
         stationSlug: s.slug,
         titleFa: s.titleFa,

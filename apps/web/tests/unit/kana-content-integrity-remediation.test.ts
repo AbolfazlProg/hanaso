@@ -95,6 +95,15 @@ describe('REMEDIATION-02 content-integrity guards — single-answer (RP-01)', ()
   });
 });
 
+/** hiragana↔katakana transliteration of one word (the course teaches the
+ * same word in both scripts — that is ONE word, not a reading collision). */
+const KATA_TO_HIRA: Record<string, string> = {};
+for (let c = 0x30a1; c <= 0x30f6; c += 2) KATA_TO_HIRA[String.fromCharCode(c)] = String.fromCharCode(c - 0x60);
+const sameWord = (a: string, b: string): boolean => {
+  const f = (w: string) => [...w].map((ch) => KATA_TO_HIRA[ch] ?? ch).join('');
+  return f(a) === f(b);
+};
+
 describe('REMEDIATION-02 content-integrity guards — reading uniqueness (RP-02)', () => {
   it('each Persian reading string maps to exactly one Japanese word (no collisions like きょう/きゅう)', () => {
     const byReading = new Map<string, Set<string>>();
@@ -106,7 +115,7 @@ describe('REMEDIATION-02 content-integrity guards — reading uniqueness (RP-02)
       byReading.get(reading)!.add(ex.promptJa);
     }
     const collisions = [...byReading.entries()]
-      .filter(([, words]) => words.size > 1)
+      .filter(([, words]) => [...words].some((w, i, ws) => ws.some((o, j) => j !== i && !sameWord(w, o))))
       .map(([reading, words]) => `«${reading}» → ${[...words].join(' / ')}`);
     expect(collisions).toEqual([]);
   });

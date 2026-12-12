@@ -52,11 +52,11 @@ function kanaReviewReq(id: string, body: unknown): Request {
 }
 const asJson = async (res: Response): Promise<Record<string, unknown>> => (await res.json()) as Record<string, unknown>;
 
-const h1 = chapter.stations.find((s) => s.slug === 'stn-kana-h1')!;
-const h2 = chapter.stations.find((s) => s.slug === 'stn-kana-h2')!;
+const h1 = chapter.stations.find((s) => s.slug === 'stn-kana-02-hira-vowels')!;
+const h2 = chapter.stations.find((s) => s.slug === 'stn-kana-03-hira-ka')!;
 
 /** Complete the prerequisite + the station itself (one server-graded answer). */
-async function completeStation(id: string, station: Station, prereq = 'stn-kana-h0'): Promise<void> {
+async function completeStation(id: string, station: Station, prereq = 'stn-kana-01-orientation'): Promise<void> {
   await stationPost(
     stationReq(id, { action: 'complete', chapterSlug: chapter.slug, stationSlug: prereq, score: null }),
   );
@@ -125,7 +125,7 @@ afterEach(() => {
 });
 
 describe('KANA-SRS — the mission criteria through the real API', () => {
-  it('① auto-enrollment — completing h1 enrolls ONLY its five kana (untaught never enter)', async () => {
+  it('① auto-enrollment — completing the vowels station enrolls ONLY its five kana (untaught never enter)', async () => {
     await completeStation(UUID_A, h1);
     const queue = await queueOf(UUID_A);
     const ids = new Set(queue.map((e) => e.kanaId));
@@ -260,7 +260,7 @@ describe('KANA-SRS — the mission criteria through the real API', () => {
   it('⑧ persistence + per-user — B never sees A; the legacy kn-rec carry keeps progress', async () => {
     await completeStation(UUID_A, h1);
     await completeStation(UUID_B, h1);
-    await completeStation(UUID_B, h2, 'stn-kana-h1');
+    await completeStation(UUID_B, h2, 'stn-kana-02-hira-vowels');
     const qa = await queueOf(UUID_A);
     const qb = await queueOf(UUID_B);
     expect(qa.every((e) => ['hira-a', 'hira-i', 'hira-u', 'hira-e', 'hira-o'].includes(e.kanaId))).toBe(true);
@@ -289,7 +289,7 @@ describe('KANA-SRS — the mission criteria through the real API', () => {
     const legacy = getFsrsReviewStore();
     await legacy.enroll(
       UUID_A,
-      [{ itemId: 'kn-rec-hira-a', kind: 'kn', wave: 1, enrollStationSlug: 'stn-kana-h1' }],
+      [{ itemId: 'kn-rec-hira-a', kind: 'kn', wave: 1, enrollStationSlug: 'stn-kana-02-hira-vowels' }],
       new Date(),
     );
     await legacy.submit(

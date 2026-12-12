@@ -61,7 +61,8 @@ function isDiscriminationPrompt(promptFa: string): boolean {
     promptFa.includes('فشرده یا جدا') || // listening: compressed vs separate mora
     promptFa.includes('باز هم گوش کن') || // listening follow-up (same contract)
     promptFa.includes('ب یا پ؟') || // listening phoneme discrimination
-    promptFa.includes('گوش کن') // any listening prompt is audio-first
+    promptFa.includes('گوش کن') || // any listening prompt is audio-first
+    promptFa.includes('گوش بده') // (the 2026-12 bank's listening phrasing)
   );
 }
 
@@ -71,6 +72,10 @@ describe('PRODUCTION-REMEDIATION guards — visually confusable options (inciden
     for (const ex of [...KANA_EXERCISES, ...KXP_EXERCISES, ...KXP_MASTERY_EXERCISES] as Exercise[]) {
       if (!ex.options || ex.options.length < 2) continue;
       if (isDiscriminationPrompt(ex.promptFa)) continue;
+      // kana-shape recall items (ALL options are glyphs): the small-vs-big
+      // distinction IS the answer, and glyph options render large — the fold
+      // rule targets MEANING questions (incident §2.1's class)
+      if (ex.options.every((o) => /^[\u3040-\u30FF\sー«»]+$/.test(o.label))) continue;
       const folded = new Map<string, string>(); // folded label → option id
       for (const o of ex.options) {
         const key = foldKana(o.label);
@@ -95,11 +100,14 @@ describe('PRODUCTION-REMEDIATION guards — visually confusable options (inciden
     const h13a4 = byId.get('ex-kana-h13-asm-4');
     expect(h6a3?.options?.map((o) => o.label)).toEqual(['かいしゃ', 'きょう', 'きょ']);
     expect(h6a4?.options?.map((o) => o.label)).toEqual(['しゃしん', 'いしゃ', 'しゃい']);
-    expect(h13a4?.options?.map((o) => o.label)).toEqual(['いしょ', 'いっしょ', 'さっき']);
+    // asm-4 was repaired by the 2026-12 boundary pass: the old key asked for
+    // the kissaten but きっさてん was never among the options (broken key) —
+    // the new trio is base+sokuon, visually distinct, all audio-committed
+    expect(h13a4?.options?.map((o) => o.label)).toEqual(['さっき', 'けっか', 'きっさてん']);
     // and the intended answers are still the original correct words
     const correct = (e?: Exercise) => e?.options?.find((o) => o.id === e.correctOptionId)?.label;
     expect(correct(h6a3)).toBe('きょう');
     expect(correct(h6a4)).toBe('いしゃ');
-    expect(correct(h13a4)).toBe('いっしょ');
+    expect(correct(h13a4)).toBe('きっさてん');
   });
 });

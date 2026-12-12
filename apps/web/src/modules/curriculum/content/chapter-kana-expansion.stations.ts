@@ -28,35 +28,146 @@ export const KXP_STATIONS: Station[] = [
     estLoad: 'light',
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
-    teachesConcepts: ['hira-a', 'hira-i', 'hira-u', 'hira-e', 'hira-o', 'hira-ka', 'hira-ki', 'hira-ku', 'hira-ke', 'hira-ko', 'hira-sa', 'hira-shi', 'hira-su', 'hira-se', 'hira-so', 'hira-ta', 'hira-chi', 'hira-tsu', 'hira-te', 'hira-to', 'hira-na', 'hira-ni', 'hira-nu', 'hira-ne', 'hira-no', 'hira-ha', 'hira-hi', 'hira-fu', 'hira-he', 'hira-ho', 'hira-ma', 'hira-mi', 'hira-mu', 'hira-me', 'hira-mo', 'hira-ya', 'hira-yu', 'hira-yo', 'hira-ra', 'hira-ri', 'hira-ru', 'hira-re', 'hira-ro', 'hira-wa', 'hira-wo', 'hira-n', 'kata-a', 'kata-i', 'kata-u', 'kata-e', 'kata-o', 'kata-ka', 'kata-ki', 'kata-ku', 'kata-ke', 'kata-ko', 'kata-sa', 'kata-shi', 'kata-su', 'kata-se', 'kata-so', 'kata-ta', 'kata-chi', 'kata-tsu', 'kata-te', 'kata-to', 'kata-na', 'kata-ni', 'kata-nu', 'kata-ne', 'kata-no', 'kata-ha', 'kata-hi', 'kata-fu', 'kata-he', 'kata-ho', 'kata-ma', 'kata-mi', 'kata-mu', 'kata-me', 'kata-mo', 'kata-ya', 'kata-yu', 'kata-yo', 'kata-ra', 'kata-ri', 'kata-ru', 'kata-re', 'kata-ro', 'kata-wa', 'kata-wo', 'kata-n', 'kana-orientation', 'kana-realworld-reading', 'kana-sokuon'],
+    teachesConcepts: [
+      'hira-a',
+      'hira-i',
+      'hira-u',
+      'hira-e',
+      'hira-o',
+      'hira-ka',
+      'hira-ki',
+      'hira-ku',
+      'hira-ke',
+      'hira-ko',
+      'hira-sa',
+      'hira-shi',
+      'hira-su',
+      'hira-se',
+      'hira-so',
+      'hira-ta',
+      'hira-chi',
+      'hira-tsu',
+      'hira-te',
+      'hira-to',
+      'hira-na',
+      'hira-ni',
+      'hira-nu',
+      'hira-ne',
+      'hira-no',
+      'hira-ha',
+      'hira-hi',
+      'hira-fu',
+      'hira-he',
+      'hira-ho',
+      'hira-ma',
+      'hira-mi',
+      'hira-mu',
+      'hira-me',
+      'hira-mo',
+      'hira-ya',
+      'hira-yu',
+      'hira-yo',
+      'hira-ra',
+      'hira-ri',
+      'hira-ru',
+      'hira-re',
+      'hira-ro',
+      'hira-wa',
+      'hira-wo',
+      'hira-n',
+      'kata-a',
+      'kata-i',
+      'kata-u',
+      'kata-e',
+      'kata-o',
+      'kata-ka',
+      'kata-ki',
+      'kata-ku',
+      'kata-ke',
+      'kata-ko',
+      'kata-sa',
+      'kata-shi',
+      'kata-su',
+      'kata-se',
+      'kata-so',
+      'kata-ta',
+      'kata-chi',
+      'kata-tsu',
+      'kata-te',
+      'kata-to',
+      'kata-na',
+      'kata-ni',
+      'kata-nu',
+      'kata-ne',
+      'kata-no',
+      'kata-ha',
+      'kata-hi',
+      'kata-fu',
+      'kata-he',
+      'kata-ho',
+      'kata-ma',
+      'kata-mi',
+      'kata-mu',
+      'kata-me',
+      'kata-mo',
+      'kata-ya',
+      'kata-yu',
+      'kata-yo',
+      'kata-ra',
+      'kata-ri',
+      'kata-ru',
+      'kata-re',
+      'kata-ro',
+      'kata-wa',
+      'kata-wo',
+      'kata-n',
+      'kana-orientation',
+      'kana-realworld-reading',
+      'kana-sokuon',
+    ],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kxp-01-scene',
         titleFa: 'سنجش آمادگی — بانک پایه',
-        bodyFa: 'پیش از شروعِ بسطِ کانا، یک سنجش کوتاه از بانک پایه: ده نشانه را از روی شکل می‌خوانی، پنج نشانه را از حافظه می‌نویسی و چهار صدا را می‌شناسی. این ایستگاه نمرهٔ قبولی ندارد؛ فقط نقشهٔ خالی‌هایت را نشان می‌دهد — هر جا گیر کردی، همان‌جا در فصل ۰۱ دوباره مرورش کن.',
-        },
-        {
-          kind: 'exercise',
+        bodyFa:
+          'پیش از شروعِ بسطِ کانا، یک سنجش کوتاه از بانک پایه: ده نشانه را از روی شکل می‌خوانی، پنج نشانه را از حافظه می‌نویسی و چهار صدا را می‌شناسی. این ایستگاه نمرهٔ قبولی ندارد؛ فقط نقشهٔ خالی‌هایت را نشان می‌دهد — هر جا گیر کردی، همان‌جا در فصل ۰۱ دوباره مرورش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-01-rec',
-        exerciseIds: ['ex-kxp-01-rec-1', 'ex-kxp-01-rec-2', 'ex-kxp-01-rec-3', 'ex-kxp-01-rec-4', 'ex-kxp-01-rec-5', 'ex-kxp-01-rec-6', 'ex-kxp-01-rec-7', 'ex-kxp-01-rec-8', 'ex-kxp-01-rec-9', 'ex-kxp-01-rec-10'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kxp-01-rec-1',
+          'ex-kxp-01-rec-2',
+          'ex-kxp-01-rec-3',
+          'ex-kxp-01-rec-4',
+          'ex-kxp-01-rec-5',
+          'ex-kxp-01-rec-6',
+          'ex-kxp-01-rec-7',
+          'ex-kxp-01-rec-8',
+          'ex-kxp-01-rec-9',
+          'ex-kxp-01-rec-10',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-01-rcl',
         exerciseIds: ['ex-kxp-01-rcl-1', 'ex-kxp-01-rcl-2', 'ex-kxp-01-rcl-3', 'ex-kxp-01-rcl-4', 'ex-kxp-01-rcl-5'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-01-lis',
         exerciseIds: ['ex-kxp-01-lis-1', 'ex-kxp-01-lis-2', 'ex-kxp-01-lis-3', 'ex-kxp-01-lis-4'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-01-wrapup',
         titleFa: 'جمع‌بندی آمادگی',
-        itemsFa: ['اگر در همین نمونهٔ کوچک جایی گیر کردی، جای خالی‌ات را پیدا کرده‌ای — همان ردیف را در فصل ۰۱ دوباره مرور کن.', 'از این‌جا به بعد همهٔ درس‌ها روی همین بانک پایه ساخته می‌شوند؛ تسلطِ همین ۹۲ نشانه، کلِ مسیر را سبک می‌کند.'],
-        },
+        itemsFa: [
+          'اگر در همین نمونهٔ کوچک جایی گیر کردی، جای خالی‌ات را پیدا کرده‌ای — همان ردیف را در فصل ۰۱ دوباره مرور کن.',
+          'از این‌جا به بعد همهٔ درس‌ها روی همین بانک پایه ساخته می‌شوند؛ تسلطِ همین ۹۲ نشانه، کلِ مسیر را سبک می‌کند.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -76,169 +187,179 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['kana-dakuten'],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-02-dakuten-rule-warmup',
         exerciseIds: ['ex-kana-h5-warm-1', 'ex-kana-h5-warm-2', 'ex-kana-h5-warm-3'],
-        },
-        {
-          kind: 'rule-prereq',
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-02-dakuten-rule-prereq',
         titleFa: 'پیش از شروع: صامت‌های بی‌واک',
         items: [
-      {
-        glyph: 'か',
-        readingFa: 'کا',
-        noteFa: 'دست روی گلویت بگو: «کا» — گلو نمی‌لرزد (بی‌واک).',
+          {
+            glyph: 'か',
+            readingFa: 'کا',
+            noteFa: 'دست روی گلویت بگو: «کا» — گلو نمی‌لرزد (بی‌واک).',
+          },
+          {
+            glyph: 'さ',
+            readingFa: 'سا',
+            noteFa: '«سا» هم بی‌واک است — مثل س/ک فارسی.',
+          },
+        ],
       },
       {
-        glyph: 'さ',
-        readingFa: 'سا',
-        noteFa: '«سا» هم بی‌واک است — مثل س/ک فارسی.',
-      },
-    ],
-        },
-        {
-          kind: 'rule-step',
+        kind: 'rule-step',
         id: 'blk-stn-kxp-02-dakuten-rule-step-gakusei',
         role: 'notice',
-        bodyFa: 'این واژه «گاکوسِی» خوانده می‌شود — دانش‌آموز. گلیف اول か نیست: دو خطِ کوچک ゛ بالایش آن را واک‌دار کرده.',
+        bodyFa:
+          'این واژه «گاکوسِی» خوانده می‌شود — دانش‌آموز. گلیف اول か نیست: دو خطِ کوچک ゛ بالایش آن را واک‌دار کرده.',
         word: {
-      ja: 'がくせい',
-      readingFa: 'گاکوسِی',
-      fa: 'دانش‌آموز',
-      highlight: ['が'],
-      beats: 4,
-    },
+          ja: 'がくせい',
+          readingFa: 'گاکوسِی',
+          fa: 'دانش‌آموز',
+          highlight: ['が'],
+          beats: 4,
         },
-        {
-          kind: 'rule-contrast',
+      },
+      {
+        kind: 'rule-contrast',
         id: 'blk-stn-kxp-02-dakuten-rule-contrast-koko',
         titleFa: 'فرق این دو واژه فقط یک ゛ است',
         a: {
-      ja: 'ここ',
-      readingFa: 'کوکو',
-      fa: 'اینجا',
-      highlight: [],
-      beats: 2,
-    },
+          ja: 'ここ',
+          readingFa: 'کوکو',
+          fa: 'اینجا',
+          highlight: [],
+          beats: 2,
+        },
         b: {
-      ja: 'ごご',
-      readingFa: 'گوگو',
-      fa: 'بعدازظهر',
-      highlight: ['ごご'],
-      beats: 2,
-    },
+          ja: 'ごご',
+          readingFa: 'گوگو',
+          fa: 'بعدازظهر',
+          highlight: ['ごご'],
+          beats: 2,
+        },
         ask: {
-      questionFa: 'هر دو دو ضربه دارند — گوش بده و نگاه کن: فرقشان چیست؟',
-      options: [
-        {
-          id: 'a',
-          label: 'یکی ゛ (دو خط کوچک) دارد',
+          questionFa: 'هر دو دو ضربه دارند — گوش بده و نگاه کن: فرقشان چیست؟',
+          options: [
+            {
+              id: 'a',
+              label: 'یکی ゛ (دو خط کوچک) دارد',
+            },
+            {
+              id: 'b',
+              label: 'یکی کشیده‌تر است',
+            },
+          ],
+          correctOptionId: 'a',
+          revealFa:
+            'فقط ゛: ここ (اینجا) در برابر ごご (بعدازظهر). ゛ «ک» را «گ» می‌کند — معنا عوض می‌شود، طول‌ها یکی است.',
         },
-        {
-          id: 'b',
-          label: 'یکی کشیده‌تر است',
-        },
-      ],
-      correctOptionId: 'a',
-      revealFa: 'فقط ゛: ここ (اینجا) در برابر ごご (بعدازظهر). ゛ «ک» را «گ» می‌کند — معنا عوض می‌شود، طول‌ها یکی است.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-02-dakuten-rule-step-concept',
         role: 'explain',
         titleFa: 'داکوتن ゛',
-        bodyFa: 'داکوتن ゛ دو خط کوچک است که بالای بعضی کاناها نوشته می‌شود و صدای همخوان را تغییر می‌دهد. برای نمونه، か با صدای /ka/ به が با صدای /ga/ تبدیل می‌شود. در این جفت، /k/ بی‌واک است و /g/ واک‌دار؛ یعنی در تولید /g/ تارهای صوتی می‌لرزند. پس با صدای متفاوتی روبه‌رو هستیم، نه فقط شکل دیگری از همان صدا.',
+        bodyFa:
+          'داکوتن ゛ دو خط کوچک است که بالای بعضی کاناها نوشته می‌شود و صدای همخوان را تغییر می‌دهد. برای نمونه، か با صدای /ka/ به が با صدای /ga/ تبدیل می‌شود. در این جفت، /k/ بی‌واک است و /g/ واک‌دار؛ یعنی در تولید /g/ تارهای صوتی می‌لرزند. پس با صدای متفاوتی روبه‌رو هستیم، نه فقط شکل دیگری از همان صدا.',
         miniTable: {
-      headers: ['شکل پایه', 'با داکوتن', 'تغییر همخوان'],
-      rows: [
-        ['か — /ka/', 'が — /ga/', '/k/ بی‌واک → /g/ واک‌دار'],
-        ['さ — /sa/', 'ざ — /za/', '/s/ بی‌واک → /z/ واک‌دار'],
-        ['し — /shi/', 'じ — /ji/', 'همخوان آغازین به صدای /j/ ژاپنی تغییر می‌کند.'],
-      ],
-    },
+          headers: ['شکل پایه', 'با داکوتن', 'تغییر همخوان'],
+          rows: [
+            ['か — /ka/', 'が — /ga/', '/k/ بی‌واک → /g/ واک‌دار'],
+            ['さ — /sa/', 'ざ — /za/', '/s/ بی‌واک → /z/ واک‌دار'],
+            ['し — /shi/', 'じ — /ji/', 'همخوان آغازین به صدای /j/ ژاپنی تغییر می‌کند.'],
+          ],
         },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-02-dakuten-rule-step-kazoku',
         role: 'notice',
         bodyFa: 'این‌بار فقط یک گلیف واک‌دار شده: そ → ぞ. اگر ゛ را نبینی، «کاسوکو» می‌خوانی — واژه‌ای که وجود ندارد.',
         word: {
-      ja: 'かぞく',
-      readingFa: 'کازوکُ',
-      fa: 'خانواده',
-      highlight: ['ぞ'],
-      beats: 3,
-    },
+          ja: 'かぞく',
+          readingFa: 'کازوکُ',
+          fa: 'خانواده',
+          highlight: ['ぞ'],
+          beats: 3,
+        },
         ask: {
-      questionFa: 'در かぞく، کانای か با ゛ چه صدایی پیدا می‌کند؟',
-      options: [
-        {
-          id: 'a',
-          label: '«کا» — بی‌تغییر',
+          questionFa: 'در かぞく، کانای か با ゛ چه صدایی پیدا می‌کند؟',
+          options: [
+            {
+              id: 'a',
+              label: '«کا» — بی‌تغییر',
+            },
+            {
+              id: 'b',
+              label: '«گا» — واک‌دار',
+            },
+            {
+              id: 'c',
+              label: '«ها»',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa: 'دو خط ゛ صامتِ «ک» را واک‌دار می‌کند: か→が. پس かぞکُ «کازوکُ» خوانده می‌شود — خانواده.',
         },
-        {
-          id: 'b',
-          label: '«گا» — واک‌دار',
-        },
-        {
-          id: 'c',
-          label: '«ها»',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'دو خط ゛ صامتِ «ک» را واک‌دار می‌کند: か→が. پس かぞکُ «کازوکُ» خوانده می‌شود — خانواده.',
-    },
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-02-dakuten-rule-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-h5-apply-0',
-        role: 'varied',
-        ja: 'かぞく',
-        reading: 'کازوکُ',
-        fa: 'خانواده',
-        whyFa: 'واک‌دار در پایان واژه: か+゛ = が؛ こ+゛ = ご.',
+          {
+            id: 'ex-stn-kana-h5-apply-0',
+            role: 'varied',
+            ja: 'かぞく',
+            reading: 'کازوکُ',
+            fa: 'خانواده',
+            whyFa: 'واک‌دار در پایان واژه: か+゛ = が؛ こ+゛ = ご.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-02-demo',
         exerciseIds: ['ex-kxp-02-disc-1', 'ex-kxp-02-disc-2'],
-        },
-        {
-          kind: 'rule-card',
+      },
+      {
+        kind: 'rule-card',
         id: 'blk-stn-kxp-02-dakuten-rule-rule-dakuten',
         patternJa: 'か→が · さ→ざ',
         titleFa: 'کارت مرجع: داکوتن ゛',
-        bodyFa: 'داکوتن (゛) دو خط کوچک است که روی بعضی کاناها نوشته می‌شود. این نشانه در خانواده‌های مشخص، همخوان را به صورت واک‌دارِ آن تبدیل می‌کند. در این ایستگاه فقط جفت か→が را یاد می‌گیری: /k/ بی‌واک به /g/ واک‌دار تبدیل می‌شود.',
+        bodyFa:
+          'داکوتن (゛) دو خط کوچک است که روی بعضی کاناها نوشته می‌شود. این نشانه در خانواده‌های مشخص، همخوان را به صورت واک‌دارِ آن تبدیل می‌کند. در این ایستگاه فقط جفت か→が را یاد می‌گیری: /k/ بی‌واک به /g/ واک‌دار تبدیل می‌شود.',
         structureTable: {
-      headers: ['بی‌واک', 'با ゛ (واک‌دار)', 'جفت فارسی'],
-      rows: [
-        ['か (کا)', 'が (گا)', 'ک / گ'],
-        ['さ (سا)', 'ざ (زا)', 'س / ز'],
-        ['ここ (کوکو — اینجا)', 'ごご (گوگو — بعدازظهر)', 'جفت کمینه‌ای واقعی!'],
-      ],
-    },
-        persianBridgeFa: 'برای حس‌کردن تفاوت واک‌داری، دستت را روی گلو بگذار و /k/ و /g/ را پشت سر هم بگو. هنگام /g/ باید لرزش تارهای صوتی را حس کنی. تلفظ ژاپنی را با صوت الگو بگیر.',
-        honestyLabelFa: 'در این ایستگاه فقط الگوی K→G آموزش داده می‌شود؛ شکل‌های دیگر داکوتن در ایستگاه‌های جداگانه تمرین می‌شوند.',
+          headers: ['بی‌واک', 'با ゛ (واک‌دار)', 'جفت فارسی'],
+          rows: [
+            ['か (کا)', 'が (گا)', 'ک / گ'],
+            ['さ (سا)', 'ざ (زا)', 'س / ز'],
+            ['ここ (کوکو — اینجا)', 'ごご (گوگو — بعدازظهر)', 'جفت کمینه‌ای واقعی!'],
+          ],
         },
-        {
-          kind: 'exercise',
+        persianBridgeFa:
+          'برای حس‌کردن تفاوت واک‌داری، دستت را روی گلو بگذار و /k/ و /g/ را پشت سر هم بگو. هنگام /g/ باید لرزش تارهای صوتی را حس کنی. تلفظ ژاپنی را با صوت الگو بگیر.',
+        honestyLabelFa:
+          'در این ایستگاه فقط الگوی K→G آموزش داده می‌شود؛ شکل‌های دیگر داکوتن در ایستگاه‌های جداگانه تمرین می‌شوند.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-02-dakuten-rule-routed',
         exerciseIds: ['ex-kana-h5-lis-1'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-02-dakuten-rule-wrapup',
         titleFa: 'قاعدهٔ داکوتن — جمع‌بندی',
-        itemsFa: ['داکوتن ゛ همخوان بعضی کاناها را به جفت واک‌دار آن تبدیل می‌کند.', 'در نمونهٔ این ایستگاه، か با صدای /ka/ به が با صدای /ga/ تبدیل می‌شود.', 'داکوتن بخشی از نوشتار است؛ هنگام خواندن نباید آن را جداگانه تلفظ کنی.'],
-        },
+        itemsFa: [
+          'داکوتن ゛ همخوان بعضی کاناها را به جفت واک‌دار آن تبدیل می‌کند.',
+          'در نمونهٔ این ایستگاه، か با صدای /ka/ به が با صدای /ga/ تبدیل می‌شود.',
+          'داکوتن بخشی از نوشتار است؛ هنگام خواندن نباید آن را جداگانه تلفظ کنی.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -258,126 +379,142 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['hd1-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-03-hira-ga-prereq',
         titleFa: 'یادآوری: شکل پایه و شکل داکوتن‌دار',
         items: [
-      {
-        glyph: 'か',
-        readingFa: 'کا',
-        noteFa: 'شکل پایه؛ همخوان /k/ بی‌واک است.',
+          {
+            glyph: 'か',
+            readingFa: 'کا',
+            noteFa: 'شکل پایه؛ همخوان /k/ بی‌واک است.',
+          },
+          {
+            glyph: 'が',
+            readingFa: 'گا',
+            noteFa: 'همان ردیف با داکوتن؛ همخوان /g/ واک‌دار است.',
+          },
+        ],
       },
       {
-        glyph: 'が',
-        readingFa: 'گا',
-        noteFa: 'همان ردیف با داکوتن؛ همخوان /g/ واک‌دار است.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-03-hira-ga-card-hira-ga',
         kanaId: 'hira-ga',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-03-hira-ga-card-hira-gi',
         kanaId: 'hira-gi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-03-hira-ga-card-hira-gu',
         kanaId: 'hira-gu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-03-hira-ga-quiz-1',
         exerciseIds: ['ex-kxp-hd1-rec-1', 'ex-kxp-hd1-rec-2', 'ex-kxp-hd1-rec-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-03-hira-ga-card-hira-ge',
         kanaId: 'hira-ge',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-03-hira-ga-card-hira-go',
         kanaId: 'hira-go',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-03-hira-ga-quiz-2',
         exerciseIds: ['ex-kxp-hd1-rec-4', 'ex-kxp-hd1-rec-5'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-03-hira-ga-rcl',
         exerciseIds: ['ex-kxp-hd1-rcl-1', 'ex-kxp-hd1-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-03-hira-ga-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-hd1-apply-0',
-        role: 'reading',
-        ja: 'かいぎ',
-        reading: 'کایگی',
-        fa: 'جلسه',
-        whyFa: 'در پایان بخش دوم واژه، き با داکوتن به ぎ تبدیل شده است: /ki/ → /gi/.',
+          {
+            id: 'ex-stn-kana-hd1-apply-0',
+            role: 'reading',
+            ja: 'かいぎ',
+            reading: 'کایگی',
+            fa: 'جلسه',
+            whyFa: 'در پایان بخش دوم واژه، き با داکوتن به ぎ تبدیل شده است: /ki/ → /gi/.',
+          },
+          {
+            id: 'ex-stn-kana-hd1-apply-1',
+            role: 'reading',
+            ja: 'おんがく',
+            reading: 'اُنگاکو',
+            fa: 'موسیقی',
+            whyFa: 'در おんがく، داکوتن روی か قرار گرفته و صدای /ka/ را به /ga/ تغییر داده است.',
+          },
+        ],
       },
       {
-        id: 'ex-stn-kana-hd1-apply-1',
-        role: 'reading',
-        ja: 'おんがく',
-        reading: 'اُنگاکو',
-        fa: 'موسیقی',
-        whyFa: 'در おんがく، داکوتن روی か قرار گرفته و صدای /ka/ را به /ga/ تغییر داده است.',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kxp-03-hira-ga-dec',
         exerciseIds: ['ex-kxp-hd1-dec-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-03-hira-ga-lis',
         exerciseIds: ['ex-kxp-hd1-lis-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-03-hira-ga-indep',
         exerciseIds: ['ex-kxp-hd1-dec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-03-hira-ga-routed-1',
-        exerciseIds: ['ex-kana-h5-asm-1', 'ex-kana-h5-asm-3', 'ex-kana-h5-asm-4', 'ex-kana-h5-dec-1', 'ex-kana-h5-dec-3'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h5-asm-1',
+          'ex-kana-h5-asm-3',
+          'ex-kana-h5-asm-4',
+          'ex-kana-h5-dec-1',
+          'ex-kana-h5-dec-3',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-03-hira-ga-routed-2',
-        exerciseIds: ['ex-kana-h5-dec-4', 'ex-kana-h5-lis-2', 'ex-kana-p1-dec-koko', 'ex-kana-p1-msg-gogo', 'ex-kana-p1-rcl-ga'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h5-dec-4',
+          'ex-kana-h5-lis-2',
+          'ex-kana-p1-dec-koko',
+          'ex-kana-p1-msg-gogo',
+          'ex-kana-p1-rcl-ga',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-03-hira-ga-routed-3',
         exerciseIds: ['ex-kana-p4-rl-gogo', 'ex-kana-p4-dec-gakkou', 'ex-kana-p4-rl-gakkou'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-03-hira-ga-wrapup',
         titleFa: 'جمع‌بندی — ردیف が — داکوتنِ ردیفِ کا',
-        itemsFa: ['داکوتن ゛ همخوان بعضی کاناها را به جفت واک‌دار آن تبدیل می‌کند.', 'در این ایستگاه، پنج شکل ردیف K را با داکوتن خواندی: が・ぎ・ぐ・げ・ご.', 'در واژه‌هایی مثل かいぎ و おんがく، جای داکوتن را پیدا کن و تفاوت صدای همخوان را بشنو.'],
-        },
+        itemsFa: [
+          'داکوتن ゛ همخوان بعضی کاناها را به جفت واک‌دار آن تبدیل می‌کند.',
+          'در این ایستگاه، پنج شکل ردیف K را با داکوتن خواندی: が・ぎ・ぐ・げ・ご.',
+          'در واژه‌هایی مثل かいぎ و おんがく، جای داکوتن را پیدا کن و تفاوت صدای همخوان را بشنو.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-hira-ga', 'kn-rec-hira-gi', 'kn-rec-hira-gu', 'kn-rec-hira-ge', 'kn-rec-hira-go'],
   },
@@ -397,122 +534,132 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['hd2-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-04-hira-za-prereq',
         titleFa: 'یادآوری: قاعدهٔ داکوتن ゛ (فصل ۰۱)',
         items: [
-      {
-        glyph: 'さ',
-        readingFa: 'سا',
-        noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          {
+            glyph: 'さ',
+            readingFa: 'سا',
+            noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          },
+          {
+            glyph: 'ざ',
+            readingFa: 'زا',
+            noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'ざ',
-        readingFa: 'زا',
-        noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-04-hira-za-card-hira-za',
         kanaId: 'hira-za',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-04-hira-za-card-hira-ji',
         kanaId: 'hira-ji',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-04-hira-za-card-hira-zu',
         kanaId: 'hira-zu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-04-hira-za-quiz-1',
         exerciseIds: ['ex-kxp-hd2-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-04-hira-za-card-hira-ze',
         kanaId: 'hira-ze',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-04-hira-za-card-hira-zo',
         kanaId: 'hira-zo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-04-hira-za-quiz-2',
         exerciseIds: ['ex-kxp-hd2-rec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-04-hira-za-rcl',
         exerciseIds: ['ex-kxp-hd2-rcl-1', 'ex-kxp-hd2-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-04-hira-za-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-hd2-apply-0',
-        role: 'reading',
-        ja: 'ざっし',
-        reading: 'زَشّی',
-        fa: 'مجله',
-        whyFa: 'ざ آغاز می‌کند؛ っ ضربه را قطع می‌کند و し را می‌رساند.',
+          {
+            id: 'ex-stn-kana-hd2-apply-0',
+            role: 'reading',
+            ja: 'ざっし',
+            reading: 'زَشّی',
+            fa: 'مجله',
+            whyFa: 'ざ آغاز می‌کند؛ っ ضربه را قطع می‌کند و し را می‌رساند.',
+          },
+          {
+            id: 'ex-stn-kana-hd2-apply-1',
+            role: 'reading',
+            ja: 'かぜ',
+            reading: 'کازه',
+            fa: 'باد',
+            whyFa: 'خوانشِ واک‌دار در پایان واژه: か+ぜ — سه ضربه.',
+            pronFa: '«ز» در «کازه» همان لرزش گلوست که در «زا» تکیه داشتی؛ دو خطِ ゛ را در پایان واژه گم نکن.',
+          },
+        ],
       },
       {
-        id: 'ex-stn-kana-hd2-apply-1',
-        role: 'reading',
-        ja: 'かぜ',
-        reading: 'کازه',
-        fa: 'باد',
-        whyFa: 'خوانشِ واک‌دار در پایان واژه: か+ぜ — سه ضربه.',
-        pronFa: '«ز» در «کازه» همان لرزش گلوست که در «زا» تکیه داشتی؛ دو خطِ ゛ را در پایان واژه گم نکن.',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kxp-04-hira-za-dec',
         exerciseIds: ['ex-kxp-hd2-dec-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-04-hira-za-lis',
         exerciseIds: ['ex-kxp-hd2-lis-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-04-hira-za-indep',
         exerciseIds: ['ex-kxp-hd2-dec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-04-hira-za-routed-1',
-        exerciseIds: ['ex-kana-h5-asm-2', 'ex-kana-h5-clo-1', 'ex-kana-h5-dec-2', 'ex-kana-h5-ind-1', 'ex-kana-m1-word-mizu'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h5-asm-2',
+          'ex-kana-h5-clo-1',
+          'ex-kana-h5-dec-2',
+          'ex-kana-h5-ind-1',
+          'ex-kana-m1-word-mizu',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-04-hira-za-routed-2',
         exerciseIds: ['ex-kana-m1-word-neko', 'ex-kana-p1-rec-se', 'ex-kana-p3-dec-mizu', 'ex-kana-p4-msg-neko'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-04-hira-za-wrapup',
         titleFa: 'جمع‌بندی — ردیف ざ — داکوتنِ さ行',
-        itemsFa: ['س→ز و ش→ج — جفت‌های آشنای فارسی با علامت ゛.', 'هر پنج کارتِ ردیف ざ را همان‌جا با خواندنِ ساده و بعد فراخوانیِ کوتاه تثبیت کردی.', 'سه واژهٔ واقعی خواندی — ざっし (مجله)، かぜ (باد) و تازه: しずか (ساکت).'],
-        },
+        itemsFa: [
+          'س→ز و ش→ج — جفت‌های آشنای فارسی با علامت ゛.',
+          'هر پنج کارتِ ردیف ざ را همان‌جا با خواندنِ ساده و بعد فراخوانیِ کوتاه تثبیت کردی.',
+          'سه واژهٔ واقعی خواندی — ざっし (مجله)، かぜ (باد) و تازه: しずか (ساکت).',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-hira-za', 'kn-rec-hira-ji', 'kn-rec-hira-zu', 'kn-rec-hira-ze', 'kn-rec-hira-zo'],
   },
@@ -532,98 +679,107 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['hd3-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-05-hira-da-prereq',
         titleFa: 'یادآوری: قاعدهٔ داکوتن ゛ (فصل ۰۱)',
         items: [
-      {
-        glyph: 'た',
-        readingFa: 'تا',
-        noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          {
+            glyph: 'た',
+            readingFa: 'تا',
+            noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          },
+          {
+            glyph: 'だ',
+            readingFa: 'دا',
+            noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'だ',
-        readingFa: 'دا',
-        noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-05-hira-da-card-hira-da',
         kanaId: 'hira-da',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-05-hira-da-card-hira-di',
         kanaId: 'hira-di',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-05-hira-da-card-hira-du',
         kanaId: 'hira-du',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-05-hira-da-quiz-1',
         exerciseIds: ['ex-kxp-hd3-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-05-hira-da-card-hira-de',
         kanaId: 'hira-de',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-05-hira-da-card-hira-do',
         kanaId: 'hira-do',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-05-hira-da-quiz-2',
         exerciseIds: ['ex-kxp-hd3-rcl-1', 'ex-kxp-hd3-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-05-hira-da-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-hd3-apply-0',
-        role: 'reading',
-        ja: 'どあ',
-        reading: 'دُوا',
-        fa: 'در',
-        whyFa: 'دویِ واک‌دار: と+゛ = ど.',
+          {
+            id: 'ex-stn-kana-hd3-apply-0',
+            role: 'reading',
+            ja: 'どあ',
+            reading: 'دُوا',
+            fa: 'در',
+            whyFa: 'دویِ واک‌دار: と+゛ = ど.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-05-hira-da-dec',
         exerciseIds: ['ex-kxp-hd3-dec-1', 'ex-kxp-hd3-dec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-05-hira-da-lis',
         exerciseIds: ['ex-kxp-hd3-lis-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-05-hira-da-routed',
-        exerciseIds: ['ex-kana-m1-word-inu', 'ex-kana-m1-word-tomodachi', 'ex-kana-p2-dec-anata', 'ex-kana-p3-dec-tomodachi'],
-        },
-        {
-          kind: 'wrap-up',
+        exerciseIds: [
+          'ex-kana-m1-word-inu',
+          'ex-kana-m1-word-tomodachi',
+          'ex-kana-p2-dec-anata',
+          'ex-kana-p3-dec-tomodachi',
+        ],
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-05-hira-da-wrapup',
         titleFa: 'جمع‌بندی — ردیف だ — داکوتنِ た行',
-        itemsFa: ['ردیف واک‌دارِ «دا» را تمام کردی؛ املای کمیاب آن را هم شناختی.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی どあ را خواندی — دویِ واک‌دار: と+゛ = ど.'],
-        },
+        itemsFa: [
+          'ردیف واک‌دارِ «دا» را تمام کردی؛ املای کمیاب آن را هم شناختی.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی どあ را خواندی — دویِ واک‌دار: と+゛ = ど.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-hira-da', 'kn-rec-hira-di', 'kn-rec-hira-du', 'kn-rec-hira-de', 'kn-rec-hira-do'],
   },
@@ -643,139 +799,150 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['hd4-row'],
     blocks: [
-        {
-          kind: 'rule-step',
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-06-hira-ba-step-dakuten-ha',
         role: 'explain',
         titleFa: 'داکوتن ردیف は — همان قاعدهٔ آشنا',
-        bodyFa: 'ردیف は هم مثل か و さ با ゛ واک‌دار می‌شود: は→ば، ひ→び، ふ→ぶ. قاعدهٔ جدیدی نیست — فقط سه صدای تازه با همان ゛.',
+        bodyFa:
+          'ردیف は هم مثل か و さ با ゛ واک‌دار می‌شود: は→ば، ひ→び، ふ→ぶ. قاعدهٔ جدیدی نیست — فقط سه صدای تازه با همان ゛.',
         miniTable: {
-      headers: ['بی‌واک', 'با ゛', 'واژه'],
-      rows: [
-        ['は (ها)', 'ば (با)', 'かばん — کیف'],
-        ['ひ (هی)', 'び (بی)', 'بعداً با یُوئون!'],
-        ['ふ (فو)', 'ぶ (بو)', 'しんぶん — روزنامه'],
-      ],
-    },
+          headers: ['بی‌واک', 'با ゛', 'واژه'],
+          rows: [
+            ['は (ها)', 'ば (با)', 'かばん — کیف'],
+            ['ひ (هی)', 'び (بی)', 'بعداً با یُوئون!'],
+            ['ふ (فو)', 'ぶ (بو)', 'しんぶん — روزنامه'],
+          ],
         },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-06-hira-ba-step-dakuten-ask',
         role: 'explain',
         titleFa: 'یک تمرین کوچک با ゛',
         bodyFa: 'حالا خودت امتحان کن: しんぶん (روزنامه) را با ば واک‌دار بخوان.',
         ask: {
-      questionFa: '«ぶ» چه صدایی دارد؟',
-      options: [
-        {
-          id: 'a',
-          label: 'بو',
+          questionFa: '«ぶ» چه صدایی دارد؟',
+          options: [
+            {
+              id: 'a',
+              label: 'بو',
+            },
+            {
+              id: 'b',
+              label: 'پو',
+            },
+            {
+              id: 'c',
+              label: 'فو',
+            },
+          ],
+          correctOptionId: 'a',
+          revealFa: 'درست! ふ + ゛ = ぶ. «پو» مال ゜ (هان‌داکوتن) است که بعداً می‌آید؛ «فو» خودِ ふ بدون ゛ است.',
         },
-        {
-          id: 'b',
-          label: 'پو',
-        },
-        {
-          id: 'c',
-          label: 'فو',
-        },
-      ],
-      correctOptionId: 'a',
-      revealFa: 'درست! ふ + ゛ = ぶ. «پو» مال ゜ (هان‌داکوتن) است که بعداً می‌آید؛ «فو» خودِ ふ بدون ゛ است.',
-    },
-        },
-        {
-          kind: 'rule-prereq',
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-06-hira-ba-prereq',
         titleFa: 'یادآوری: قاعدهٔ داکوتن ゛ (فصل ۰۱)',
         items: [
-      {
-        glyph: 'は',
-        readingFa: 'ها',
-        noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          {
+            glyph: 'は',
+            readingFa: 'ها',
+            noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          },
+          {
+            glyph: 'ば',
+            readingFa: 'با',
+            noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'ば',
-        readingFa: 'با',
-        noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-06-hira-ba-card-hira-ba',
         kanaId: 'hira-ba',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-06-hira-ba-card-hira-bi',
         kanaId: 'hira-bi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-06-hira-ba-card-hira-bu',
         kanaId: 'hira-bu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-06-hira-ba-quiz-1',
         exerciseIds: ['ex-kxp-hd4-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-06-hira-ba-card-hira-be',
         kanaId: 'hira-be',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-06-hira-ba-card-hira-bo',
         kanaId: 'hira-bo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-06-hira-ba-quiz-2',
         exerciseIds: ['ex-kxp-hd4-rcl-1', 'ex-kxp-hd4-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-06-hira-ba-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-hd4-apply-0',
-        role: 'reading',
-        ja: 'ぼうし',
-        reading: 'بووشی',
-        fa: 'کلاه',
-        whyFa: 'بویِ واک‌دار با کشش: ほ+゛+う = ぼう.',
+          {
+            id: 'ex-stn-kana-hd4-apply-0',
+            role: 'reading',
+            ja: 'ぼうし',
+            reading: 'بووشی',
+            fa: 'کلاه',
+            whyFa: 'بویِ واک‌دار با کشش: ほ+゛+う = ぼう.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-06-hira-ba-dec',
         exerciseIds: ['ex-kxp-hd4-dec-1', 'ex-kxp-hd4-dec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-06-hira-ba-lis',
         exerciseIds: ['ex-kxp-hd4-lis-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-06-hira-ba-routed',
-        exerciseIds: ['ex-kana-p4-rec-fu2', 'ex-kana-p3-dec-kaban', 'ex-kana-p3-dec-shinbun', 'ex-kana-p3-lis-ba', 'ex-kana-p4-rec-bo'],
-        },
-        {
-          kind: 'wrap-up',
+        exerciseIds: [
+          'ex-kana-p4-rec-fu2',
+          'ex-kana-p3-dec-kaban',
+          'ex-kana-p3-dec-shinbun',
+          'ex-kana-p3-lis-ba',
+          'ex-kana-p4-rec-bo',
+        ],
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-06-hira-ba-wrapup',
         titleFa: 'جمع‌بندی — ردیف ば — داکوتنِ は行',
-        itemsFa: ['ردیف واک‌دارِ «با» را خواندی — با جفت‌های کمینه‌اش تمرینش کردی.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی ぼうし را خواندی — بویِ واک‌دار با کشش: ほ+゛+う = ぼう.'],
-        },
+        itemsFa: [
+          'ردیف واک‌دارِ «با» را خواندی — با جفت‌های کمینه‌اش تمرینش کردی.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی ぼうし را خواندی — بویِ واک‌دار با کشش: ほ+゛+う = ぼう.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-hira-ba', 'kn-rec-hira-bi', 'kn-rec-hira-bu', 'kn-rec-hira-be', 'kn-rec-hira-bo'],
   },
@@ -795,202 +962,212 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['hp1-row', 'kana-handakuten'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-07-hira-pa-prereq',
         titleFa: 'یادآوری: قاعدهٔ هان‌داکوتن ゜ (فصل ۰۱)',
         items: [
-      {
-        glyph: 'は',
-        readingFa: 'ها',
-        noteFa: 'بی‌واک — بدون دایره.',
+          {
+            glyph: 'は',
+            readingFa: 'ها',
+            noteFa: 'بی‌واک — بدون دایره.',
+          },
+          {
+            glyph: 'ぱ',
+            readingFa: 'پا',
+            noteFa: 'با ゜ «پ» می‌شود — دایره، نه دو خط.',
+          },
+        ],
       },
       {
-        glyph: 'ぱ',
-        readingFa: 'پا',
-        noteFa: 'با ゜ «پ» می‌شود — دایره، نه دو خط.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-07-hira-pa-card-hira-pa',
         kanaId: 'hira-pa',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-07-hira-pa-card-hira-pi',
         kanaId: 'hira-pi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-07-hira-pa-card-hira-pu',
         kanaId: 'hira-pu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-07-hira-pa-quiz-1',
         exerciseIds: ['ex-kxp-hp1-rec-1'],
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-07-hira-pa-step-sanpo',
         role: 'notice',
         bodyFa: '«پیاده‌روی»: سامپو. ぽ = ほ+゜ — دایرهٔ کوچک بالای گلیف، نه دو خطِ ゛.',
         word: {
-      ja: 'さんぽ',
-      readingFa: 'سامپو',
-      fa: 'پیاده‌روی',
-      highlight: ['ぽ'],
-      beats: 3,
-    },
+          ja: 'さんぽ',
+          readingFa: 'سامپو',
+          fa: 'پیاده‌روی',
+          highlight: ['ぽ'],
+          beats: 3,
         },
-        {
-          kind: 'rule-contrast',
+      },
+      {
+        kind: 'rule-contrast',
         id: 'blk-stn-kxp-07-hira-pa-contrast-ba-pa',
         titleFa: 'دو خط در برابر دایره',
         a: {
-      ja: 'ば',
-      readingFa: 'با',
-      fa: 'با ゛ (دو خط) — صدای «ب»',
-      highlight: [],
-      beats: 1,
-    },
+          ja: 'ば',
+          readingFa: 'با',
+          fa: 'با ゛ (دو خط) — صدای «ب»',
+          highlight: [],
+          beats: 1,
+        },
         b: {
-      ja: 'ぱ',
-      readingFa: 'پا',
-      fa: 'با ゜ (دایره) — صدای «پ»',
-      highlight: [],
-      beats: 1,
-    },
+          ja: 'ぱ',
+          readingFa: 'پا',
+          fa: 'با ゜ (دایره) — صدای «پ»',
+          highlight: [],
+          beats: 1,
+        },
         ask: {
-      questionFa: 'کدام «پ» است؟',
-      options: [
-        {
-          id: 'a',
-          label: 'ば',
+          questionFa: 'کدام «پ» است؟',
+          options: [
+            {
+              id: 'a',
+              label: 'ば',
+            },
+            {
+              id: 'b',
+              label: 'ぱ',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa: 'دایره ゜ = پ؛ دو خط ゛ = ب. فقط ردیف は این دایره را می‌گیرد.',
         },
-        {
-          id: 'b',
-          label: 'ぱ',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'دایره ゜ = پ؛ دو خط ゛ = ب. فقط ردیف は این دایره را می‌گیرد.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-07-hira-pa-step-concept',
         role: 'explain',
         titleFa: 'هان‌داکوتن ゜',
-        bodyFa: 'ردیف は سه حالت دارد: بی‌علامت (هـ)، دو خط ゛ (ب)، دایرهٔ ゜ (پ) — مثل ه/ب/پ فارسی. دایره فقط برای همین ردیف است: «か゜» نداریم.',
+        bodyFa:
+          'ردیف は سه حالت دارد: بی‌علامت (هـ)، دو خط ゛ (ب)، دایرهٔ ゜ (پ) — مثل ه/ب/پ فارسی. دایره فقط برای همین ردیف است: «か゜» نداریم.',
         miniTable: {
-      headers: ['شکل', 'علامت', 'صدا', 'مثال'],
-      rows: [
-        ['は', 'بی‌علامت', 'هـ', 'ほん (کتاب)'],
-        ['ば', '゛ دو خط', 'ب', '—'],
-        ['ぱ', '゜ دایره', 'پ', 'さんぽ (پیاده‌روی)'],
-      ],
-    },
+          headers: ['شکل', 'علامت', 'صدا', 'مثال'],
+          rows: [
+            ['は', 'بی‌علامت', 'هـ', 'ほん (کتاب)'],
+            ['ば', '゛ دو خط', 'ب', '—'],
+            ['ぱ', '゜ دایره', 'پ', 'さんぽ (پیاده‌روی)'],
+          ],
         },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-07-hira-pa-card-hira-pe',
         kanaId: 'hira-pe',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-07-hira-pa-card-hira-po',
         kanaId: 'hira-po',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-07-hira-pa-quiz-2',
         exerciseIds: ['ex-kxp-hp1-rec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-07-hira-pa-rcl',
         exerciseIds: ['ex-kxp-hp1-rcl-1', 'ex-kxp-hp1-rcl-2'],
-        },
-        {
-          kind: 'rule-card',
+      },
+      {
+        kind: 'rule-card',
         id: 'blk-stn-kxp-07-hira-pa-rule-handakuten',
         patternJa: 'は → ば (゛) → ぱ (゜)',
         titleFa: 'کارت مرجع: هان‌داکوتن ゜',
-        bodyFa: 'ردیف 「は» سه حالت دارد: بی‌علامت (هـ)، با دو خطِ ゛ (ب)، و با دایرهٔ کوچک ゜ (پ) — دقیقاً مثل ه/ب/پ فارسی. خط رایجِ خطا: ゛ و ゜ را قاطی کردن.',
+        bodyFa:
+          'ردیف 「は» سه حالت دارد: بی‌علامت (هـ)، با دو خطِ ゛ (ب)، و با دایرهٔ کوچک ゜ (پ) — دقیقاً مثل ه/ب/پ فارسی. خط رایجِ خطا: ゛ و ゜ را قاطی کردن.',
         structureTable: {
-      headers: ['شکل', 'علامت', 'صدا', 'مثال'],
-      rows: [
-        ['は', 'بی‌علامت', 'هـ', 'ほん (کتاب)'],
-        ['ば', '゛ دو خط', 'ب', '—'],
-        ['ぱ', '゜ دایره', 'پ', 'ぱん (نان)، さんぽ (پیاده‌روی)'],
-      ],
-    },
+          headers: ['شکل', 'علامت', 'صدا', 'مثال'],
+          rows: [
+            ['は', 'بی‌علامت', 'هـ', 'ほん (کتاب)'],
+            ['ば', '゛ دو خط', 'ب', '—'],
+            ['ぱ', '゜ دایره', 'پ', 'ぱん (نان)، さんぽ (پیاده‌روی)'],
+          ],
+        },
         persianBridgeFa: 'سه‌گانهٔ ه/ب/پ را از فارسی می‌دانی — فقط یاد بگیر کدام علامت کدام است: دو خط = ب، دایره = پ.',
         honestyLabelFa: '—',
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-07-hira-pa-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-hp1-apply-0',
-        role: 'reading',
-        ja: 'ぱん',
-        reading: 'پان',
-        fa: 'نان',
-        whyFa: 'ぱ با ゜ آغاز می‌کند — «پ»، نه «ه» و نه «ب».',
+          {
+            id: 'ex-stn-kana-hp1-apply-0',
+            role: 'reading',
+            ja: 'ぱん',
+            reading: 'پان',
+            fa: 'نان',
+            whyFa: 'ぱ با ゜ آغاز می‌کند — «پ»، نه «ه» و نه «ب».',
+          },
+          {
+            id: 'ex-stn-kana-hp1-apply-1',
+            role: 'reading',
+            ja: 'えんぴつ',
+            reading: 'اِمپیتسو',
+            fa: 'مداد',
+            whyFa: 'در میان واژه: え+ん+ぴ+つ — چهار ضربه.',
+            pronFa: 'به دایرهٔ ゜ روی ぴ دقت کن — اگر دو خطِ ゛ بود «بِ» می‌شد (えんびつ را در ردیف ば خواندی).',
+          },
+        ],
       },
       {
-        id: 'ex-stn-kana-hp1-apply-1',
-        role: 'reading',
-        ja: 'えんぴつ',
-        reading: 'اِمپیتسو',
-        fa: 'مداد',
-        whyFa: 'در میان واژه: え+ん+ぴ+つ — چهار ضربه.',
-        pronFa: 'به دایرهٔ ゜ روی ぴ دقت کن — اگر دو خطِ ゛ بود «بِ» می‌شد (えんびつ را در ردیف ば خواندی).',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kxp-07-hira-pa-dec',
         exerciseIds: ['ex-kxp-hp1-dec-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-07-hira-pa-lis',
         exerciseIds: ['ex-kxp-hp1-lis-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-07-hira-pa-indep',
         exerciseIds: ['ex-kxp-hp1-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-07-hira-pa-wrapup',
         titleFa: 'جمع‌بندی — ردیف ぱ — هان‌داکوتن (゜)',
-        itemsFa: ['دایرهٔ کوچک ゜ صدای ه را به پ می‌رساند — سه‌گانهٔ は/ば/ぱ.', 'هر پنج کارتِ ردیف ぱ را همان‌جا با خواندنِ ساده و بعد فراخوانیِ کوتاه تثبیت کردی.', 'سه واژهٔ واقعی خواندی — ぱん (نان)،ぱんだ (پاندا) و تازه: てんぽう (آب‌وهوا).'],
-        },
-        {
-          kind: 'exercise',
+        itemsFa: [
+          'دایرهٔ کوچک ゜ صدای ه را به پ می‌رساند — سه‌گانهٔ は/ば/ぱ.',
+          'هر پنج کارتِ ردیف ぱ را همان‌جا با خواندنِ ساده و بعد فراخوانیِ کوتاه تثبیت کردی.',
+          'سه واژهٔ واقعی خواندی — ぱん (نان)،ぱんだ (پاندا) و تازه: てんぽう (آب‌وهوا).',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-07-hira-pa-routed',
         exerciseIds: ['ex-kana-h15-asm-1', 'ex-kana-p4-dec-enpitsu', 'ex-kana-p4-rec-po'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-07-hira-pa-h15-wrapup',
         titleFa: 'ردیف わ + قاعدهٔ هان‌داکوتن — جمع‌بندی',
-        itemsFa: ['「わ» و «を» را خواندی؛ «を» در متن‌های امروز فقط نقش دستوری دارد.', 'پایان‌واکه‌ها را می‌شناسی و از ردیف‌های آینده باخبری — مسیر ادامه دارد.', 'حالا هر ۴۶ نشانهٔ پایهٔ هیراگانا + ん را بلدی — آمادهٔ دو قاعدهٔ نگارشی آخر هستی.'],
-        },
+        itemsFa: [
+          '「わ» و «を» را خواندی؛ «を» در متن‌های امروز فقط نقش دستوری دارد.',
+          'پایان‌واکه‌ها را می‌شناسی و از ردیف‌های آینده باخبری — مسیر ادامه دارد.',
+          'حالا هر ۴۶ نشانهٔ پایهٔ هیراگانا + ん را بلدی — آمادهٔ دو قاعدهٔ نگارشی آخر هستی.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-hira-pa', 'kn-rec-hira-pi', 'kn-rec-hira-pu', 'kn-rec-hira-pe', 'kn-rec-hira-po'],
   },
@@ -1009,33 +1186,49 @@ export const KXP_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kxp-08-scene',
         titleFa: 'مرور واک‌دارها',
-        bodyFa: 'حالا هر چهار ردیفِ واک‌دارِ هیراگانا (が..ぼ) و پ‌دارهای ぱ را بلدی. این مرور فقط یک کار دارد: جفت‌های «پایه در برابر نشانه‌دار» را در شنیدن و خواندن واژهٔ واقعی از هم جدا کنی — این ظریف‌ترین نقطهٔ خط خواندن فارسی‌زبان‌هاست.',
-        },
-        {
-          kind: 'exercise',
+        bodyFa:
+          'حالا هر چهار ردیفِ واک‌دارِ هیراگانا (が..ぼ) و پ‌دارهای ぱ را بلدی. این مرور فقط یک کار دارد: جفت‌های «پایه در برابر نشانه‌دار» را در شنیدن و خواندن واژهٔ واقعی از هم جدا کنی — این ظریف‌ترین نقطهٔ خط خواندن فارسی‌زبان‌هاست.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-08-disc',
-        exerciseIds: ['ex-kxp-08-disc-1', 'ex-kxp-08-disc-2', 'ex-kxp-08-disc-3', 'ex-kxp-08-disc-4', 'ex-kxp-08-disc-5'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kxp-08-disc-1',
+          'ex-kxp-08-disc-2',
+          'ex-kxp-08-disc-3',
+          'ex-kxp-08-disc-4',
+          'ex-kxp-08-disc-5',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-08-review-voiced-routed-1',
-        exerciseIds: ['ex-kana-h15-asm-2', 'ex-kana-h15-clo-1', 'ex-kana-h15-lis-1', 'ex-kana-h15-lis-2', 'ex-kana-p1-lis-ga'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h15-asm-2',
+          'ex-kana-h15-clo-1',
+          'ex-kana-h15-lis-1',
+          'ex-kana-h15-lis-2',
+          'ex-kana-p1-lis-ga',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-08-review-voiced-routed-2',
         exerciseIds: ['ex-kana-p1-rec-go', 'ex-kana-p2-lis-da', 'ex-kana-p4-lis-pa'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-08-wrapup',
         titleFa: 'جمع‌بندی واک‌دارها',
-        itemsFa: ['دو خطِ ゛ و یک دایرهٔ ゜ تنها تفاوت‌های دیداری‌اند — صدای پایه را واک‌دار یا پ‌دار می‌کنند.', 'در خواندن، اشتباه گرفتن か/が یا は/ば معنی واژه را عوض می‌کند؛ قبل از خواندن، نگاهِ اول به نشانه‌های بالای کانا باشد.'],
-        },
+        itemsFa: [
+          'دو خطِ ゛ و یک دایرهٔ ゜ تنها تفاوت‌های دیداری‌اند — صدای پایه را واک‌دار یا پ‌دار می‌کنند.',
+          'در خواندن، اشتباه گرفتن か/が یا は/ば معنی واژه را عوض می‌کند؛ قبل از خواندن، نگاهِ اول به نشانه‌های بالای کانا باشد.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -1055,288 +1248,315 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['hy1-row', 'kana-yoon'],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-09-yoon-ks-warmup',
         exerciseIds: ['ex-kana-h6-warm-1', 'ex-kana-h6-warm-2', 'ex-kana-h6-warm-3'],
-        },
-        {
-          kind: 'rule-prereq',
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-09-yoon-ks-prereq',
         titleFa: 'یادآوری ردیف や و دوقلوهای کوچکش',
         items: [
-      {
-        glyph: 'や',
-        readingFa: 'یا',
-        noteFa: 'یادت هست؟ مستقل — یک ضربهٔ خودش.',
+          {
+            glyph: 'や',
+            readingFa: 'یا',
+            noteFa: 'یادت هست؟ مستقل — یک ضربهٔ خودش.',
+          },
+          {
+            glyph: 'ゆ',
+            readingFa: 'یو',
+            noteFa: 'مستقل — یک ضربهٔ خودش.',
+          },
+          {
+            glyph: 'よ',
+            readingFa: 'یُ',
+            noteFa: 'مستقل — یک ضربهٔ خودش.',
+          },
+          {
+            glyph: 'ゃ',
+            readingFa: 'دوقلوی کوچک や',
+            noteFa: 'همان شکل، ولی کوچک — به کانای قبل می‌چسبد.',
+          },
+          {
+            glyph: 'ゅ',
+            readingFa: 'دوقلوی کوچک ゆ',
+            noteFa: 'همان شکل، ولی کوچک — چسبیده.',
+          },
+          {
+            glyph: 'ょ',
+            readingFa: 'دوقلوی کوچک よ',
+            noteFa: 'همان شکل، ولی کوچک — چسبیده.',
+          },
+        ],
       },
       {
-        glyph: 'ゆ',
-        readingFa: 'یو',
-        noteFa: 'مستقل — یک ضربهٔ خودش.',
-      },
-      {
-        glyph: 'よ',
-        readingFa: 'یُ',
-        noteFa: 'مستقل — یک ضربهٔ خودش.',
-      },
-      {
-        glyph: 'ゃ',
-        readingFa: 'دوقلوی کوچک や',
-        noteFa: 'همان شکل، ولی کوچک — به کانای قبل می‌چسبد.',
-      },
-      {
-        glyph: 'ゅ',
-        readingFa: 'دوقلوی کوچک ゆ',
-        noteFa: 'همان شکل، ولی کوچک — چسبیده.',
-      },
-      {
-        glyph: 'ょ',
-        readingFa: 'دوقلوی کوچک よ',
-        noteFa: 'همان شکل، ولی کوچک — چسبیده.',
-      },
-    ],
-        },
-        {
-          kind: 'rule-step',
+        kind: 'rule-step',
         id: 'blk-stn-kxp-09-yoon-ks-step-kyou',
         role: 'notice',
-        bodyFa: '«امروز»: «کیُو». ょ کوچک به き چسبیده و با آن «یک ضربه» شده است — نوشتنِ این واژه را بعدها می‌آموزی؛ الان فقط اندازه را ببین. （آنچه می‌شنوی «کیُ» است: き+ょ. جفت دیگری هم هست — き+ゅ — که «کیو» خوانده می‌شود؛ در تمرین‌ها هر دو را می‌بینی.)',
+        bodyFa:
+          '«امروز»: «کیُو». ょ کوچک به き چسبیده و با آن «یک ضربه» شده است — نوشتنِ این واژه را بعدها می‌آموزی؛ الان فقط اندازه را ببین. （آنچه می‌شنوی «کیُ» است: き+ょ. جفت دیگری هم هست — き+ゅ — که «کیو» خوانده می‌شود؛ در تمرین‌ها هر دو را می‌بینی.)',
         word: {
-      ja: 'きょう',
-      readingFa: 'کیُو',
-      fa: 'امروز',
-      highlight: ['ょ'],
-      beats: 2,
-    },
+          ja: 'きょう',
+          readingFa: 'کیُو',
+          fa: 'امروز',
+          highlight: ['ょ'],
+          beats: 2,
         },
-        {
-          kind: 'rule-contrast',
+      },
+      {
+        kind: 'rule-contrast',
         id: 'blk-stn-kxp-09-yoon-ks-contrast-kyou',
         titleFa: 'کوچک = فشرده، بزرگ = جدا',
         a: {
-      ja: 'きょう',
-      readingFa: 'کیُو',
-      fa: 'امروز (۲ ضربه)',
-      highlight: ['ょ'],
-      beats: 2,
-    },
+          ja: 'きょう',
+          readingFa: 'کیُو',
+          fa: 'امروز (۲ ضربه)',
+          highlight: ['ょ'],
+          beats: 2,
+        },
         b: {
-      ja: 'きよう',
-      readingFa: 'کی‌یُو',
-      fa: 'این شکل واژه نیست — よ بزرگ جدا مانده (۳ ضربه)',
-      highlight: ['よ'],
-      beats: 3,
-    },
+          ja: 'きよう',
+          readingFa: 'کی‌یُو',
+          fa: 'این شکل واژه نیست — よ بزرگ جدا مانده (۳ ضربه)',
+          highlight: ['よ'],
+          beats: 3,
+        },
         ask: {
-      questionFa: 'کدام دو ضربه است؟',
-      options: [
-        {
-          id: 'a',
-          label: 'きょう (با ょ کوچک)',
+          questionFa: 'کدام دو ضربه است؟',
+          options: [
+            {
+              id: 'a',
+              label: 'きょう (با ょ کوچک)',
+            },
+            {
+              id: 'b',
+              label: 'きよう (با よ بزرگ)',
+            },
+          ],
+          correctOptionId: 'a',
+          revealFa: '«کیُو» دو ضربه است (کیُ — اُو)؛ «کی‌یُو» سه ضربه (کی — یُ — اُو). اندازهٔ ゃゅょ همان فشردگی است.',
         },
-        {
-          id: 'b',
-          label: 'きよう (با よ بزرگ)',
-        },
-      ],
-      correctOptionId: 'a',
-      revealFa: '«کیُو» دو ضربه است (کیُ — اُو)؛ «کی‌یُو» سه ضربه (کی — یُ — اُو). اندازهٔ ゃゅょ همان فشردگی است.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-09-yoon-ks-step-concept',
         role: 'explain',
         titleFa: 'یُوئون — کوچک یعنی فشرده',
-        bodyFa: 'کانای کوچک ゃゅょ صدای مستقل ندارد — به کانای قبل می‌چسبد و با آن یک مورا می‌شود. اندازه در ژاپنی معنا دارد؛ مثل فرق «کیــا» و «کی‌یا» در تلفظ فارسی.',
+        bodyFa:
+          'کانای کوچک ゃゅょ صدای مستقل ندارد — به کانای قبل می‌چسبد و با آن یک مورا می‌شود. اندازه در ژاپنی معنا دارد؛ مثل فرق «کیــا» و «کی‌یا» در تلفظ فارسی.',
         miniTable: {
-      headers: ['فشرده (۱ مورا)', 'جدا (۲ مورا)', 'شنیدن'],
-      rows: [
-        ['きゃ = کیا', 'きや = کی‌یا', 'فشرده: یک ضربه'],
-        ['しゃ = شا', 'しや = شی‌یا', 'فشرده: یک ضربه'],
-      ],
-    },
+          headers: ['فشرده (۱ مورا)', 'جدا (۲ مورا)', 'شنیدن'],
+          rows: [
+            ['きゃ = کیا', 'きや = کی‌یا', 'فشرده: یک ضربه'],
+            ['しゃ = شا', 'しや = شی‌یا', 'فشرده: یک ضربه'],
+          ],
         },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-09-yoon-ks-predict-kaisha',
         role: 'notice',
         bodyFa: 'این واژه «شرکت» است. حدس بزن و جواب را ببین.',
         word: {
-      ja: 'かいしゃ',
-      readingFa: 'کایشا',
-      fa: 'شرکت',
-      highlight: ['しゃ'],
-      beats: 3,
-    },
+          ja: 'かいしゃ',
+          readingFa: 'کایشا',
+          fa: 'شرکت',
+          highlight: ['しゃ'],
+          beats: 3,
+        },
         ask: {
-      questionFa: '«しゃ» چند ضربه است؟',
-      options: [
-        {
-          id: 'a',
-          label: 'یک ضربه (فشرده)',
+          questionFa: '«しゃ» چند ضربه است؟',
+          options: [
+            {
+              id: 'a',
+              label: 'یک ضربه (فشرده)',
+            },
+            {
+              id: 'b',
+              label: 'دو ضربه (شی — یا)',
+            },
+          ],
+          correctOptionId: 'a',
+          revealFa: 'یک ضربه — «کایشا»: کا — اِی — شا. اگر «شی‌یا» بخوانی سه ضربهٔ جدا می‌شود.',
         },
-        {
-          id: 'b',
-          label: 'دو ضربه (شی — یا)',
-        },
-      ],
-      correctOptionId: 'a',
-      revealFa: 'یک ضربه — «کایشا»: کا — اِی — شا. اگر «شی‌یا» بخوانی سه ضربهٔ جدا می‌شود.',
-    },
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-09-yoon-ks-card-hira-kya',
         kanaId: 'hira-kya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-09-yoon-ks-card-hira-kyu',
         kanaId: 'hira-kyu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-09-yoon-ks-card-hira-kyo',
         kanaId: 'hira-kyo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-09-yoon-ks-quiz-1',
         exerciseIds: ['ex-kxp-hy1-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-09-yoon-ks-card-hira-sha',
         kanaId: 'hira-sha',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-09-yoon-ks-card-hira-shu',
         kanaId: 'hira-shu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-09-yoon-ks-card-hira-sho',
         kanaId: 'hira-sho',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-09-yoon-ks-quiz-2',
         exerciseIds: ['ex-kxp-hy1-rec-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-09-yoon-ks-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-h6-apply-0',
-        role: 'varied',
-        ja: 'いしゃ',
-        reading: 'ایشا',
-        fa: 'پزشک',
-        whyFa: 'همان しゃ فشرده — با 「いしや» (ای-شی-یا) اشتباه نشود.',
+          {
+            id: 'ex-stn-kana-h6-apply-0',
+            role: 'varied',
+            ja: 'いしゃ',
+            reading: 'ایشا',
+            fa: 'پزشک',
+            whyFa: 'همان しゃ فشرده — با 「いしや» (ای-شی-یا) اشتباه نشود.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'rule-step',
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-09-yoon-ks-step-byouin',
         role: 'notice',
         titleFa: 'جفت معروفِ کوچک/بزرگ',
-        bodyFa: 'یک جفت معروف که حالا می‌توانی کامل بخوانی: びょういん (بیمارستان) در برابر びよういん (آرایشگاه!) — یک نویسهٔ کوچک/بزرگ، دو جهان.',
+        bodyFa:
+          'یک جفت معروف که حالا می‌توانی کامل بخوانی: びょういん (بیمارستان) در برابر びよういん (آرایشگاه!) — یک نویسهٔ کوچک/بزرگ، دو جهان.',
         word: {
-      ja: 'びょういん',
-      readingFa: 'بیُوین',
-      fa: 'بیمارستان',
-      highlight: ['ょ'],
-      beats: 4,
-    },
+          ja: 'びょういん',
+          readingFa: 'بیُوین',
+          fa: 'بیمارستان',
+          highlight: ['ょ'],
+          beats: 4,
+        },
         miniTable: {
-      headers: ['شکل', 'صدا', 'واژه'],
-      rows: [
-        ['は+゛ = ば', 'ب', 'かばん — کیف'],
-        ['ひ+゛ = び', 'ب', 'びょういん — بیمارستان'],
-        ['ふ+゛ = ぶ', 'ب', 'しんぶん — روزنامه'],
-      ],
-    },
+          headers: ['شکل', 'صدا', 'واژه'],
+          rows: [
+            ['は+゛ = ば', 'ب', 'かばん — کیف'],
+            ['ひ+゛ = び', 'ب', 'びょういん — بیمارستان'],
+            ['ふ+゛ = ぶ', 'ب', 'しんぶん — روزنامه'],
+          ],
+        },
         ask: {
-      questionFa: '「びよういん» (با よ بزرگ) چه معنایی دارد؟',
-      options: [
-        {
-          id: 'a',
-          label: 'بیمارستان',
+          questionFa: '「びよういん» (با よ بزرگ) چه معنایی دارد؟',
+          options: [
+            {
+              id: 'a',
+              label: 'بیمارستان',
+            },
+            {
+              id: 'b',
+              label: 'آرایشگاه',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa:
+            'آرایشگاه! 「びょういん» (ょ کوچک) بیمارستان است و 「びよういん» (よ بزرگ) آرایشگاه — اندازهٔ یک نویسه معنا را عوض می‌کند.',
         },
-        {
-          id: 'b',
-          label: 'آرایشگاه',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'آرایشگاه! 「びょういん» (ょ کوچک) بیمارستان است و 「びよういん» (よ بزرگ) آرایشگاه — اندازهٔ یک نویسه معنا را عوض می‌کند.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kxp-09-yoon-ks-step-shashin',
         role: 'notice',
         titleFa: 'خواندن با یُوئون: しゃしん',
         bodyFa: 'حالا یک واژهٔ واقعی با ゃ: しゃしん (عکس). «しゃ» فشردهٔ «ش» + «یا» است — یک ضربه.',
         word: {
-      ja: 'しゃしん',
-      readingFa: 'شاشین',
-      fa: 'عکس',
-      highlight: ['しゃ'],
-      beats: 2,
-    },
+          ja: 'しゃしん',
+          readingFa: 'شاشین',
+          fa: 'عکس',
+          highlight: ['しゃ'],
+          beats: 2,
         },
-        {
-          kind: 'rule-card',
+      },
+      {
+        kind: 'rule-card',
         id: 'blk-stn-kxp-09-yoon-ks-rule-yoon',
         patternJa: 'きゃ (۱ مورا) ≠ きや (۲ مورا)',
         titleFa: 'کارت مرجع: یُوئون ゃゅょ',
-        bodyFa: 'ゃゅょ کوچک = فشرده با کانای قبل (یک مورا)؛ やゆよ بزرگ = مورای مستقل. کوچک/بزرگ را دیدی و شنیدی: اندازه معنا می‌سازد.',
+        bodyFa:
+          'ゃゅょ کوچک = فشرده با کانای قبل (یک مورا)؛ やゆよ بزرگ = مورای مستقل. کوچک/بزرگ را دیدی و شنیدی: اندازه معنا می‌سازد.',
         structureTable: {
-      headers: ['فشرده (۱ مورا)', 'جدا (۲ مورا)', 'شنیدن'],
-      rows: [
-        ['きゃ = کیا', 'きや = کی‌یا', 'فشرده: یک ضربه'],
-        ['しゃ = شا', 'しや = شی‌یا', 'فشرده: یک ضربه'],
-        ['きょう (امروز) = کیُو', 'きよう = کی‌یُو', 'معنا فقط در فشرده است'],
-      ],
-    },
-        listenWords: [
-      null,
-      'いしゃ',
-      'きょう',
-    ],
+          headers: ['فشرده (۱ مورا)', 'جدا (۲ مورا)', 'شنیدن'],
+          rows: [
+            ['きゃ = کیا', 'きや = کی‌یا', 'فشرده: یک ضربه'],
+            ['しゃ = شا', 'しや = شی‌یا', 'فشرده: یک ضربه'],
+            ['きょう (امروز) = کیُو', 'きよう = کی‌یُو', 'معنا فقط در فشرده است'],
+          ],
+        },
+        listenWords: [null, 'いしゃ', 'きょう'],
         listenNoteFa: 'صوتِ فرم‌های جدا (きよう و مانند آن) هنوز تولید نشده — فعلاً شکل فشرده را بشنو.',
-        persianBridgeFa: 'اسم «کیّا» را یک‌تکه می‌گویی؛ اما اگر وسطش مکث کنی «کی‌یا» می‌شود — دو تکهٔ جدا. ゃゅょ کوچک = یک‌تکه؛ やゆよ بزرگ = دوتکه.',
+        persianBridgeFa:
+          'اسم «کیّا» را یک‌تکه می‌گویی؛ اما اگر وسطش مکث کنی «کی‌یا» می‌شود — دو تکهٔ جدا. ゃゅょ کوچک = یک‌تکه؛ やゆよ بزرگ = دوتکه.',
         honestyLabelFa: 'ردیف ひ و は را در ایستگاه‌های پیش از این دیده‌ای؛ びょういん همین‌جا کامل خواندنی است.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-09-yoon-ks-routed-1',
-        exerciseIds: ['ex-kana-h6-asm-1', 'ex-kana-h6-asm-2', 'ex-kana-h6-asm-3', 'ex-kana-h6-asm-4', 'ex-kana-h6-clo-1'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h6-asm-1',
+          'ex-kana-h6-asm-2',
+          'ex-kana-h6-asm-3',
+          'ex-kana-h6-asm-4',
+          'ex-kana-h6-clo-1',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-09-yoon-ks-routed-2',
-        exerciseIds: ['ex-kana-h6-dec-1', 'ex-kana-h6-dec-2', 'ex-kana-h6-dec-3', 'ex-kana-h6-dec-4', 'ex-kana-h6-lis-1'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h6-dec-1',
+          'ex-kana-h6-dec-2',
+          'ex-kana-h6-dec-3',
+          'ex-kana-h6-dec-4',
+          'ex-kana-h6-lis-1',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-09-yoon-ks-routed-3',
-        exerciseIds: ['ex-kana-h6-lis-2', 'ex-kana-h6-prd-1', 'ex-kana-p4-dec-shashin', 'ex-kana-p4-rec-yo-small', 'ex-kana-p4-rl-kyou'],
-        },
+        exerciseIds: [
+          'ex-kana-h6-lis-2',
+          'ex-kana-h6-prd-1',
+          'ex-kana-p4-dec-shashin',
+          'ex-kana-p4-rec-yo-small',
+          'ex-kana-p4-rl-kyou',
+        ],
+      },
     ],
-    fsrsItems: ['kn-rec-hira-kya', 'kn-rec-hira-kyu', 'kn-rec-hira-kyo', 'kn-rec-hira-sha', 'kn-rec-hira-shu', 'kn-rec-hira-sho'],
+    fsrsItems: [
+      'kn-rec-hira-kya',
+      'kn-rec-hira-kyu',
+      'kn-rec-hira-kyo',
+      'kn-rec-hira-sha',
+      'kn-rec-hira-shu',
+      'kn-rec-hira-sho',
+    ],
   },
   {
     slug: 'stn-kxp-10-yoon-tn',
@@ -1354,101 +1574,112 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['hy2-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-10-yoon-tn-prereq',
         titleFa: 'یادآوری: یُوئون — کانای کوچک (فصل ۰۱)',
         items: [
-      {
-        glyph: 'ちや',
-        readingFa: 'چی + یا',
-        noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          {
+            glyph: 'ちや',
+            readingFa: 'چی + یا',
+            noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          },
+          {
+            glyph: 'ちゃ',
+            readingFa: 'چا',
+            noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'ちゃ',
-        readingFa: 'چا',
-        noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-10-yoon-tn-card-hira-cha',
         kanaId: 'hira-cha',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-10-yoon-tn-card-hira-chu',
         kanaId: 'hira-chu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-10-yoon-tn-card-hira-cho',
         kanaId: 'hira-cho',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-10-yoon-tn-quiz-1',
         exerciseIds: ['ex-kxp-hy2-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-10-yoon-tn-card-hira-nya',
         kanaId: 'hira-nya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-10-yoon-tn-card-hira-nyu',
         kanaId: 'hira-nyu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-10-yoon-tn-card-hira-nyo',
         kanaId: 'hira-nyo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-10-yoon-tn-quiz-2',
         exerciseIds: ['ex-kxp-hy2-rcl-1', 'ex-kxp-hy2-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-10-yoon-tn-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-hy2-apply-0',
-        role: 'reading',
-        ja: 'ちょっと',
-        reading: 'چُت‌تُ',
-        fa: 'کمی',
-        whyFa: 'ちょ فشرده + سوکوئون: دو ضربهٔ «چُ».',
+          {
+            id: 'ex-stn-kana-hy2-apply-0',
+            role: 'reading',
+            ja: 'ちょっと',
+            reading: 'چُت‌تُ',
+            fa: 'کمی',
+            whyFa: 'ちょ فشرده + سوکوئون: دو ضربهٔ «چُ».',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-10-yoon-tn-dec',
         exerciseIds: ['ex-kxp-hy2-dec-1', 'ex-kxp-hy2-dec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-10-yoon-tn-lis',
         exerciseIds: ['ex-kxp-hy2-lis-1'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-10-yoon-tn-wrapup',
         titleFa: 'جمع‌بندی — یُوئون ۲ — ちゃ行 و にゃ行',
-        itemsFa: ['چا و نیا فشرده — اندازهٔ ゃ معنا می‌سازد.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی ちょっと را خواندی — ちょ فشرده + سوکوئون: دو ضربهٔ «چُ».'],
-        },
+        itemsFa: [
+          'چا و نیا فشرده — اندازهٔ ゃ معنا می‌سازد.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی ちょっと را خواندی — ちょ فشرده + سوکوئون: دو ضربهٔ «چُ».',
+        ],
+      },
     ],
-    fsrsItems: ['kn-rec-hira-cha', 'kn-rec-hira-chu', 'kn-rec-hira-cho', 'kn-rec-hira-nya', 'kn-rec-hira-nyu', 'kn-rec-hira-nyo'],
+    fsrsItems: [
+      'kn-rec-hira-cha',
+      'kn-rec-hira-chu',
+      'kn-rec-hira-cho',
+      'kn-rec-hira-nya',
+      'kn-rec-hira-nyu',
+      'kn-rec-hira-nyo',
+    ],
   },
   {
     slug: 'stn-kxp-11-yoon-hm',
@@ -1466,96 +1697,107 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['hy3-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-11-yoon-hm-prereq',
         titleFa: 'یادآوری: یُوئون — کانای کوچک (فصل ۰۱)',
         items: [
-      {
-        glyph: 'ひや',
-        readingFa: 'هی + یا',
-        noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          {
+            glyph: 'ひや',
+            readingFa: 'هی + یا',
+            noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          },
+          {
+            glyph: 'ひゃ',
+            readingFa: 'هیا',
+            noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'ひゃ',
-        readingFa: 'هیا',
-        noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-11-yoon-hm-card-hira-hya',
         kanaId: 'hira-hya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-11-yoon-hm-card-hira-hyu',
         kanaId: 'hira-hyu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-11-yoon-hm-card-hira-hyo',
         kanaId: 'hira-hyo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-11-yoon-hm-quiz-1',
         exerciseIds: ['ex-kxp-hy3-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-11-yoon-hm-card-hira-mya',
         kanaId: 'hira-mya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-11-yoon-hm-card-hira-myu',
         kanaId: 'hira-myu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-11-yoon-hm-card-hira-myo',
         kanaId: 'hira-myo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-11-yoon-hm-quiz-2',
         exerciseIds: ['ex-kxp-hy3-rcl-1', 'ex-kxp-hy3-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-11-yoon-hm-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-hy3-apply-0',
-        role: 'reading',
-        ja: 'びょういん',
-        reading: 'بیُوین',
-        fa: 'بیمارستان',
-        whyFa: 'ょ کوچک — با よ بزرگ «آرایشگاه» می‌شود!',
+          {
+            id: 'ex-stn-kana-hy3-apply-0',
+            role: 'reading',
+            ja: 'びょういん',
+            reading: 'بیُوین',
+            fa: 'بیمارستان',
+            whyFa: 'ょ کوچک — با よ بزرگ «آرایشگاه» می‌شود!',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-11-yoon-hm-dec',
         exerciseIds: ['ex-kxp-hy3-dec-1', 'ex-kxp-hy3-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-11-yoon-hm-wrapup',
         titleFa: 'جمع‌بندی — یُوئون ۳ — ひゃ行 و みゃ行',
-        itemsFa: ['هیا و میا فشرده — جفتِ بیمارستان/آرایشگاه را کامل می‌بینی.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی びょういん را خواندی — ょ کوچک — با よ بزرگ «آرایشگاه» می‌شود!'],
-        },
+        itemsFa: [
+          'هیا و میا فشرده — جفتِ بیمارستان/آرایشگاه را کامل می‌بینی.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی びょういん را خواندی — ょ کوچک — با よ بزرگ «آرایشگاه» می‌شود!',
+        ],
+      },
     ],
-    fsrsItems: ['kn-rec-hira-hya', 'kn-rec-hira-hyu', 'kn-rec-hira-hyo', 'kn-rec-hira-mya', 'kn-rec-hira-myu', 'kn-rec-hira-myo'],
+    fsrsItems: [
+      'kn-rec-hira-hya',
+      'kn-rec-hira-hyu',
+      'kn-rec-hira-hyo',
+      'kn-rec-hira-mya',
+      'kn-rec-hira-myu',
+      'kn-rec-hira-myo',
+    ],
   },
   {
     slug: 'stn-kxp-12-yoon-r',
@@ -1573,76 +1815,80 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['hy4-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-12-yoon-r-prereq',
         titleFa: 'یادآوری: یُوئون — کانای کوچک (فصل ۰۱)',
         items: [
-      {
-        glyph: 'りや',
-        readingFa: 'ری + یا',
-        noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          {
+            glyph: 'りや',
+            readingFa: 'ری + یا',
+            noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          },
+          {
+            glyph: 'りゃ',
+            readingFa: 'ریا',
+            noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'りゃ',
-        readingFa: 'ریا',
-        noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-12-yoon-r-card-hira-rya',
         kanaId: 'hira-rya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-12-yoon-r-card-hira-ryu',
         kanaId: 'hira-ryu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-12-yoon-r-quiz-1',
         exerciseIds: ['ex-kxp-hy4-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-12-yoon-r-card-hira-ryo',
         kanaId: 'hira-ryo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-12-yoon-r-quiz-2',
         exerciseIds: ['ex-kxp-hy4-rcl-1', 'ex-kxp-hy4-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-12-yoon-r-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-hy4-apply-0',
-        role: 'reading',
-        ja: 'りょかん',
-        reading: 'ریُوکان',
-        fa: 'هتل سنتی',
-        whyFa: 'りょ فشرده — یک مورا.',
+          {
+            id: 'ex-stn-kana-hy4-apply-0',
+            role: 'reading',
+            ja: 'りょかん',
+            reading: 'ریُوکان',
+            fa: 'هتل سنتی',
+            whyFa: 'りょ فشرده — یک مورا.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-12-yoon-r-dec',
         exerciseIds: ['ex-kxp-hy4-dec-1', 'ex-kxp-hy4-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-12-yoon-r-wrapup',
         titleFa: 'جمع‌بندی — یُوئون ۴ — りゃ行',
-        itemsFa: ['ریا، ریو، ریُ — آخرین بستهٔ یُوئون هیراگانا.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی りょかん را خواندی — りょ فشرده — یک مورا.'],
-        },
+        itemsFa: [
+          'ریا، ریو، ریُ — آخرین بستهٔ یُوئون هیراگانا.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی りょかん را خواندی — りょ فشرده — یک مورا.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-hira-rya', 'kn-rec-hira-ryu', 'kn-rec-hira-ryo'],
   },
@@ -1661,28 +1907,32 @@ export const KXP_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kxp-12-scene',
         titleFa: 'مرور یُوئون',
-        bodyFa: 'کانای کوچک ゃ/ゅ/ょ قلبِ یُوئون است: به کانای قبلی می‌چسبد و یک مورای تازه می‌سازد. کانای بزرگ や/ゆ/よ مستقل‌اند و خودشان یک مورا دارند. در این مرور تفاوتِ «فشرده و دو-مورایی» را در نوشتار و صدا تمرین می‌کنی.',
-        },
-        {
-          kind: 'exercise',
+        bodyFa:
+          'کانای کوچک ゃ/ゅ/ょ قلبِ یُوئون است: به کانای قبلی می‌چسبد و یک مورای تازه می‌سازد. کانای بزرگ や/ゆ/よ مستقل‌اند و خودشان یک مورا دارند. در این مرور تفاوتِ «فشرده و دو-مورایی» را در نوشتار و صدا تمرین می‌کنی.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-12-dec',
         exerciseIds: ['ex-kxp-12-dec-1', 'ex-kxp-12-dec-2', 'ex-kxp-12-dec-3'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-12-lis',
         exerciseIds: ['ex-kxp-12-lis-1', 'ex-kxp-12-lis-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-12-wrapup',
         titleFa: 'جمع‌بندی یُوئون',
-        itemsFa: ['きゃ یک مورا است؛ きや دو مورا — اندازهٔ کانای دوم، کل معنا را عوض می‌کند.', 'در شنیدن، مورا را بشمار: فشرده‌ها تند و یک‌ضرب‌اند.'],
-        },
+        itemsFa: [
+          'きゃ یک مورا است؛ きや دو مورا — اندازهٔ کانای دوم، کل معنا را عوض می‌کند.',
+          'در شنیدن، مورا را بشمار: فشرده‌ها تند و یک‌ضرب‌اند.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -1702,112 +1952,116 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['kd1-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-14-kata-ga-prereq',
         titleFa: 'یادآوری: قاعدهٔ داکوتن ゛ (فصل ۰۱)',
         items: [
-      {
-        glyph: 'カ',
-        readingFa: 'کا',
-        noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          {
+            glyph: 'カ',
+            readingFa: 'کا',
+            noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          },
+          {
+            glyph: 'ガ',
+            readingFa: 'گا',
+            noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'ガ',
-        readingFa: 'گا',
-        noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-14-kata-ga-card-kata-ga',
         kanaId: 'kata-ga',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-14-kata-ga-card-kata-gi',
         kanaId: 'kata-gi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-14-kata-ga-card-kata-gu',
         kanaId: 'kata-gu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-14-kata-ga-quiz-1',
         exerciseIds: ['ex-kxp-kd1-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-14-kata-ga-card-kata-ge',
         kanaId: 'kata-ge',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-14-kata-ga-card-kata-go',
         kanaId: 'kata-go',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-14-kata-ga-quiz-2',
         exerciseIds: ['ex-kxp-kd1-rec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-14-kata-ga-rcl',
         exerciseIds: ['ex-kxp-kd1-rcl-1', 'ex-kxp-kd1-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-14-kata-ga-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-kd1-apply-0',
-        role: 'reading',
-        ja: 'グラス',
-        reading: 'گوراسُ',
-        fa: 'لیوان',
-        whyFa: 'グ واک‌دار آغاز می‌کند — وام‌واژه، پس کاتاکانا.',
+          {
+            id: 'ex-stn-kana-kd1-apply-0',
+            role: 'reading',
+            ja: 'グラス',
+            reading: 'گوراسُ',
+            fa: 'لیوان',
+            whyFa: 'グ واک‌دار آغاز می‌کند — وام‌واژه، پس کاتاکانا.',
+          },
+          {
+            id: 'ex-stn-kana-kd1-apply-1',
+            role: 'reading',
+            ja: 'ゲーム',
+            reading: 'گه‌مُ',
+            fa: 'بازی',
+            whyFa: 'ゲ + کششِ ー — صدای «گه» دراز می‌شود.',
+            pronFa: 'در «گه‌مُ» صدای «گه» را کمی دراز بکش؛ همان لرزش گلوست که در «گا» تکیه داشتی.',
+          },
+        ],
       },
       {
-        id: 'ex-stn-kana-kd1-apply-1',
-        role: 'reading',
-        ja: 'ゲーム',
-        reading: 'گه‌مُ',
-        fa: 'بازی',
-        whyFa: 'ゲ + کششِ ー — صدای «گه» دراز می‌شود.',
-        pronFa: 'در «گه‌مُ» صدای «گه» را کمی دراز بکش؛ همان لرزش گلوست که در «گا» تکیه داشتی.',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kxp-14-kata-ga-dec',
         exerciseIds: ['ex-kxp-kd1-dec-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-14-kata-ga-lis',
         exerciseIds: ['ex-kxp-kd1-lis-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-14-kata-ga-indep',
         exerciseIds: ['ex-kxp-kd1-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-14-kata-ga-wrapup',
         titleFa: 'جمع‌بندی — ردیف ガ — داکوتنِ カ行',
-        itemsFa: ['همان ゛ کاتاکانایی — وام‌واژه‌ها با گِ واک‌دار.', 'چهار کارتِ ギ・グ・ゲ・ゴ را همان‌جا با خواندنِ ساده تثبیت کردی و بعد فراخوانی گرفتی.', 'سه واژهٔ واقعی خواندی — グラス (لیوان)،ゴルフ (گلف) و تازه: グループ (گروه).'],
-        },
+        itemsFa: [
+          'همان ゛ کاتاکانایی — وام‌واژه‌ها با گِ واک‌دار.',
+          'چهار کارتِ ギ・グ・ゲ・ゴ را همان‌جا با خواندنِ ساده تثبیت کردی و بعد فراخوانی گرفتی.',
+          'سه واژهٔ واقعی خواندی — グラス (لیوان)،ゴルフ (گلف) و تازه: グループ (گروه).',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-ga', 'kn-rec-kata-gi', 'kn-rec-kata-gu', 'kn-rec-kata-ge', 'kn-rec-kata-go'],
   },
@@ -1827,88 +2081,92 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['kd2-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-15-kata-za-prereq',
         titleFa: 'یادآوری: قاعدهٔ داکوتن ゛ (فصل ۰۱)',
         items: [
-      {
-        glyph: 'サ',
-        readingFa: 'سا',
-        noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          {
+            glyph: 'サ',
+            readingFa: 'سا',
+            noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          },
+          {
+            glyph: 'ザ',
+            readingFa: 'زا',
+            noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'ザ',
-        readingFa: 'زا',
-        noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-15-kata-za-card-kata-za',
         kanaId: 'kata-za',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-15-kata-za-card-kata-ji',
         kanaId: 'kata-ji',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-15-kata-za-card-kata-zu',
         kanaId: 'kata-zu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-15-kata-za-quiz-1',
         exerciseIds: ['ex-kxp-kd2-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-15-kata-za-card-kata-ze',
         kanaId: 'kata-ze',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-15-kata-za-card-kata-zo',
         kanaId: 'kata-zo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-15-kata-za-quiz-2',
         exerciseIds: ['ex-kxp-kd2-rcl-1', 'ex-kxp-kd2-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-15-kata-za-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-kd2-apply-0',
-        role: 'reading',
-        ja: 'ゼロ',
-        reading: 'زه‌رو',
-        fa: 'صفر',
-        whyFa: 'زه‌یِ واک‌دار.',
+          {
+            id: 'ex-stn-kana-kd2-apply-0',
+            role: 'reading',
+            ja: 'ゼロ',
+            reading: 'زه‌رو',
+            fa: 'صفر',
+            whyFa: 'زه‌یِ واک‌دار.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-15-kata-za-dec',
         exerciseIds: ['ex-kxp-kd2-dec-1', 'ex-kxp-kd2-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-15-kata-za-wrapup',
         titleFa: 'جمع‌بندی — ردیف ザ — داکوتنِ サ行',
-        itemsFa: ['ザ، ジ، ズ، ゼ، ゾ — و تمایزِ معروف ジ/シ/ツ.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی ゼロ را خواندی — زه‌یِ واک‌دار.'],
-        },
+        itemsFa: [
+          'ザ، ジ، ズ، ゼ، ゾ — و تمایزِ معروف ジ/シ/ツ.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی ゼロ را خواندی — زه‌یِ واک‌دار.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-za', 'kn-rec-kata-ji', 'kn-rec-kata-zu', 'kn-rec-kata-ze', 'kn-rec-kata-zo'],
   },
@@ -1928,93 +2186,97 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['kd3-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-16-kata-da-prereq',
         titleFa: 'یادآوری: قاعدهٔ داکوتن ゛ (فصل ۰۱)',
         items: [
-      {
-        glyph: 'タ',
-        readingFa: 'تا',
-        noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          {
+            glyph: 'タ',
+            readingFa: 'تا',
+            noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          },
+          {
+            glyph: 'ダ',
+            readingFa: 'دا',
+            noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'ダ',
-        readingFa: 'دا',
-        noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-16-kata-da-card-kata-da',
         kanaId: 'kata-da',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-16-kata-da-card-kata-di',
         kanaId: 'kata-di',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-16-kata-da-card-kata-du',
         kanaId: 'kata-du',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-16-kata-da-quiz-1',
         exerciseIds: ['ex-kxp-kd3-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-16-kata-da-card-kata-de',
         kanaId: 'kata-de',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-16-kata-da-card-kata-do',
         kanaId: 'kata-do',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-16-kata-da-quiz-2',
         exerciseIds: ['ex-kxp-kd3-rcl-1', 'ex-kxp-kd3-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-16-kata-da-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-kd3-apply-0',
-        role: 'reading',
-        ja: 'ドア',
-        reading: 'دُوا',
-        fa: 'در',
-        whyFa: 'ده‌یِ واک‌دار + کششِ ー.',
+          {
+            id: 'ex-stn-kana-kd3-apply-0',
+            role: 'reading',
+            ja: 'ドア',
+            reading: 'دُوا',
+            fa: 'در',
+            whyFa: 'ده‌یِ واک‌دار + کششِ ー.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-16-kata-da-dec',
         exerciseIds: ['ex-kxp-kd3-dec-1', 'ex-kxp-kd3-dec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-16-kata-da-lis',
         exerciseIds: ['ex-kxp-kd3-lis-1'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-16-kata-da-wrapup',
         titleFa: 'جمع‌بندی — ردیف ダ — داکوتنِ タ行',
-        itemsFa: ['ダ، デ، ド در وام‌واژه‌ها؛ ヂ و ヅ نادرند.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی デパート را خواندی — ده‌یِ واک‌دار + کششِ ー.'],
-        },
+        itemsFa: [
+          'ダ، デ، ド در وام‌واژه‌ها؛ ヂ و ヅ نادرند.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی デパート را خواندی — ده‌یِ واک‌دار + کششِ ー.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-da', 'kn-rec-kata-di', 'kn-rec-kata-du', 'kn-rec-kata-de', 'kn-rec-kata-do'],
   },
@@ -2034,93 +2296,97 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['kd4-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-17-kata-ba-prereq',
         titleFa: 'یادآوری: قاعدهٔ داکوتن ゛ (فصل ۰۱)',
         items: [
-      {
-        glyph: 'ハ',
-        readingFa: 'ها',
-        noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          {
+            glyph: 'ハ',
+            readingFa: 'ها',
+            noteFa: 'بی‌واک — گلو نمی‌لرزد.',
+          },
+          {
+            glyph: 'バ',
+            readingFa: 'با',
+            noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'バ',
-        readingFa: 'با',
-        noteFa: 'با ゛ واک‌دار — گلو لرزان. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-17-kata-ba-card-kata-ba',
         kanaId: 'kata-ba',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-17-kata-ba-card-kata-bi',
         kanaId: 'kata-bi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-17-kata-ba-card-kata-bu',
         kanaId: 'kata-bu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-17-kata-ba-quiz-1',
         exerciseIds: ['ex-kxp-kd4-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-17-kata-ba-card-kata-be',
         kanaId: 'kata-be',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-17-kata-ba-card-kata-bo',
         kanaId: 'kata-bo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-17-kata-ba-quiz-2',
         exerciseIds: ['ex-kxp-kd4-rcl-1', 'ex-kxp-kd4-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-17-kata-ba-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-kd4-apply-0',
-        role: 'reading',
-        ja: 'ブドウ',
-        reading: 'بودُو',
-        fa: 'انگور',
-        whyFa: 'بویِ واک‌دارِ کاتاکانا.',
+          {
+            id: 'ex-stn-kana-kd4-apply-0',
+            role: 'reading',
+            ja: 'ブドウ',
+            reading: 'بودُو',
+            fa: 'انگور',
+            whyFa: 'بویِ واک‌دارِ کاتاکانا.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-17-kata-ba-dec',
         exerciseIds: ['ex-kxp-kd4-dec-1', 'ex-kxp-kd4-dec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-17-kata-ba-lis',
         exerciseIds: ['ex-kxp-kd4-lis-1'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-17-kata-ba-wrapup',
         titleFa: 'جمع‌بندی — ردیف バ — داکوتنِ ハ行',
-        itemsFa: ['ハ→バ — وام‌واژه‌ها با بِ واک‌دار.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی ブドウ را خواندی — بویِ واک‌دارِ کاتاکانا.'],
-        },
+        itemsFa: [
+          'ハ→バ — وام‌واژه‌ها با بِ واک‌دار.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی ブドウ را خواندی — بویِ واک‌دارِ کاتاکانا.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-ba', 'kn-rec-kata-bi', 'kn-rec-kata-bu', 'kn-rec-kata-be', 'kn-rec-kata-bo'],
   },
@@ -2140,88 +2406,92 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['kp1-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-18-kata-pa-prereq',
         titleFa: 'یادآوری: قاعدهٔ هان‌داکوتن ゜ (فصل ۰۱)',
         items: [
-      {
-        glyph: 'ハ',
-        readingFa: 'ها',
-        noteFa: 'بی‌واک — بدون دایره.',
+          {
+            glyph: 'ハ',
+            readingFa: 'ها',
+            noteFa: 'بی‌واک — بدون دایره.',
+          },
+          {
+            glyph: 'パ',
+            readingFa: 'پا',
+            noteFa: 'با ゜ «پ» می‌شود — دایره، نه دو خط.',
+          },
+        ],
       },
       {
-        glyph: 'パ',
-        readingFa: 'پا',
-        noteFa: 'با ゜ «پ» می‌شود — دایره، نه دو خط.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-18-kata-pa-card-kata-pa',
         kanaId: 'kata-pa',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-18-kata-pa-card-kata-pi',
         kanaId: 'kata-pi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-18-kata-pa-card-kata-pu',
         kanaId: 'kata-pu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-18-kata-pa-quiz-1',
         exerciseIds: ['ex-kxp-kp1-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-18-kata-pa-card-kata-pe',
         kanaId: 'kata-pe',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-18-kata-pa-card-kata-po',
         kanaId: 'kata-po',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-18-kata-pa-quiz-2',
         exerciseIds: ['ex-kxp-kp1-rcl-1', 'ex-kxp-kp1-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-18-kata-pa-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-kp1-apply-0',
-        role: 'reading',
-        ja: 'ポスト',
-        reading: 'پوستُ',
-        fa: 'صندوق پست',
-        whyFa: 'پویِ دایره‌دار.',
+          {
+            id: 'ex-stn-kana-kp1-apply-0',
+            role: 'reading',
+            ja: 'ポスト',
+            reading: 'پوستُ',
+            fa: 'صندوق پست',
+            whyFa: 'پویِ دایره‌دار.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-18-kata-pa-dec',
         exerciseIds: ['ex-kxp-kp1-dec-1', 'ex-kxp-kp1-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-18-kata-pa-wrapup',
         titleFa: 'جمع‌بندی — ردیف パ — هان‌داکوتن کاتاکانا (゜)',
-        itemsFa: ['دایرهٔ ゜ در وام‌واژه‌ها: パン، ピアノ، プール.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی ポスト را خواندی — پویِ دایره‌دار.'],
-        },
+        itemsFa: [
+          'دایرهٔ ゜ در وام‌واژه‌ها: パン، ピアノ، プール.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی ポスト را خواندی — پویِ دایره‌دار.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-pa', 'kn-rec-kata-pi', 'kn-rec-kata-pu', 'kn-rec-kata-pe', 'kn-rec-kata-po'],
   },
@@ -2241,106 +2511,110 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['ky1-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-19-yoon-kya-sha-prereq',
         titleFa: 'یادآوری: یُوئون — کانای کوچک (فصل ۰۱)',
         items: [
-      {
-        glyph: 'キヤ',
-        readingFa: 'کی + یا',
-        noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          {
+            glyph: 'キヤ',
+            readingFa: 'کی + یا',
+            noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          },
+          {
+            glyph: 'キャ',
+            readingFa: 'کیا',
+            noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'キャ',
-        readingFa: 'کیا',
-        noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-19-yoon-kya-sha-card-kata-kya',
         kanaId: 'kata-kya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-19-yoon-kya-sha-card-kata-kyu',
         kanaId: 'kata-kyu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-19-yoon-kya-sha-quiz-1',
         exerciseIds: ['ex-kxp-ky1-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-19-yoon-kya-sha-card-kata-kyo',
         kanaId: 'kata-kyo',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-19-yoon-kya-sha-card-kata-sha',
         kanaId: 'kata-sha',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-19-yoon-kya-sha-quiz-2',
         exerciseIds: ['ex-kxp-ky1-rec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-19-yoon-kya-sha-rcl',
         exerciseIds: ['ex-kxp-ky1-rcl-1', 'ex-kxp-ky1-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-19-yoon-kya-sha-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-ky1-apply-0',
-        role: 'reading',
-        ja: 'キャンプ',
-        reading: 'کیان‌پُ',
-        fa: 'کمپ',
-        whyFa: 'キャ فشرده آغاز می‌کند — یک ضربه، نه دو.',
+          {
+            id: 'ex-stn-kana-ky1-apply-0',
+            role: 'reading',
+            ja: 'キャンプ',
+            reading: 'کیان‌پُ',
+            fa: 'کمپ',
+            whyFa: 'キャ فشرده آغاز می‌کند — یک ضربه، نه دو.',
+          },
+          {
+            id: 'ex-stn-kana-ky1-apply-1',
+            role: 'reading',
+            ja: 'シャツ',
+            reading: 'شاتسُ',
+            fa: 'پیراهن',
+            whyFa: 'همان فشرده در آغاز واژهٔ دوم: シャ+ツ — دو ضربه.',
+            pronFa: 'در «شاتسُ» صدای «شا» را با یک ضربه بگو؛ ャ کوچک روی シ را تنگ نگه دار.',
+          },
+        ],
       },
       {
-        id: 'ex-stn-kana-ky1-apply-1',
-        role: 'reading',
-        ja: 'シャツ',
-        reading: 'شاتسُ',
-        fa: 'پیراهن',
-        whyFa: 'همان فشرده در آغاز واژهٔ دوم: シャ+ツ — دو ضربه.',
-        pronFa: 'در «شاتسُ» صدای «شا» را با یک ضربه بگو؛ ャ کوچک روی シ را تنگ نگه دار.',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kxp-19-yoon-kya-sha-dec',
         exerciseIds: ['ex-kxp-ky1-dec-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-19-yoon-kya-sha-lis',
         exerciseIds: ['ex-kxp-ky1-lis-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-19-yoon-kya-sha-indep',
         exerciseIds: ['ex-kxp-ky1-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-19-yoon-kya-sha-wrapup',
         titleFa: 'جمع‌بندی — یُوئون کاتاکانا ۱ — キャ行 و シャ行',
-        itemsFa: ['ャ کوچک در وام‌واژه‌ها: キャンプ،シャツ.', 'هر بستهٔ کارت را همان‌جا با خواندنِ ساده تثبیت کردی و بعد فراخوانی گرفتی.', 'سه واژهٔ واقعی خواندی — キャンプ (کمپ)،シャワー (دوش) و تازه: キャンセル (لغو).'],
-        },
+        itemsFa: [
+          'ャ کوچک در وام‌واژه‌ها: キャンプ،シャツ.',
+          'هر بستهٔ کارت را همان‌جا با خواندنِ ساده تثبیت کردی و بعد فراخوانی گرفتی.',
+          'سه واژهٔ واقعی خواندی — キャンプ (کمپ)،シャワー (دوش) و تازه: キャンセル (لغو).',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-kya', 'kn-rec-kata-kyu', 'kn-rec-kata-kyo', 'kn-rec-kata-sha'],
   },
@@ -2360,76 +2634,80 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['ky2-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-20-yoon-shu-cho-prereq',
         titleFa: 'یادآوری: یُوئون — کانای کوچک (فصل ۰۱)',
         items: [
-      {
-        glyph: 'シユ',
-        readingFa: 'شی + یو',
-        noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          {
+            glyph: 'シユ',
+            readingFa: 'شی + یو',
+            noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          },
+          {
+            glyph: 'シュ',
+            readingFa: 'شو',
+            noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'シュ',
-        readingFa: 'شو',
-        noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-20-yoon-shu-cho-card-kata-shu',
         kanaId: 'kata-shu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-20-yoon-shu-cho-card-kata-sho',
         kanaId: 'kata-sho',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-20-yoon-shu-cho-quiz-1',
         exerciseIds: ['ex-kxp-ky2-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-20-yoon-shu-cho-card-kata-cha',
         kanaId: 'kata-cha',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-20-yoon-shu-cho-quiz-2',
         exerciseIds: ['ex-kxp-ky2-rcl-1', 'ex-kxp-ky2-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-20-yoon-shu-cho-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-ky2-apply-0',
-        role: 'reading',
-        ja: 'シャワー',
-        reading: 'شاوا',
-        fa: 'دوش',
-        whyFa: 'シャ فشرده + کششِ ー.',
+          {
+            id: 'ex-stn-kana-ky2-apply-0',
+            role: 'reading',
+            ja: 'シャワー',
+            reading: 'شاوا',
+            fa: 'دوش',
+            whyFa: 'シャ فشرده + کششِ ー.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-20-yoon-shu-cho-dec',
         exerciseIds: ['ex-kxp-ky2-dec-1', 'ex-kxp-ky2-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-20-yoon-shu-cho-wrapup',
         titleFa: 'جمع‌بندی — یُوئون کاتاکانا ۲ — チャ行 و ショ',
-        itemsFa: ['چا و شُ فشرده در وام‌واژه‌ها: チャイ، ショット.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی シャワー را خواندی — シャ فشرده + کششِ ー.'],
-        },
+        itemsFa: [
+          'چا و شُ فشرده در وام‌واژه‌ها: チャイ، ショット.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی シャワー را خواندی — シャ فشرده + کششِ ー.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-shu', 'kn-rec-kata-sho', 'kn-rec-kata-cha'],
   },
@@ -2449,76 +2727,80 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['ky3-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-21-yoon-nya-prereq',
         titleFa: 'یادآوری: یُوئون — کانای کوچک (فصل ۰۱)',
         items: [
-      {
-        glyph: 'チユ',
-        readingFa: 'چی + یو',
-        noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          {
+            glyph: 'チユ',
+            readingFa: 'چی + یو',
+            noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          },
+          {
+            glyph: 'チュ',
+            readingFa: 'چو',
+            noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'チュ',
-        readingFa: 'چو',
-        noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-21-yoon-nya-card-kata-chu',
         kanaId: 'kata-chu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-21-yoon-nya-card-kata-cho',
         kanaId: 'kata-cho',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-21-yoon-nya-quiz-1',
         exerciseIds: ['ex-kxp-ky3-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-21-yoon-nya-card-kata-nya',
         kanaId: 'kata-nya',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-21-yoon-nya-quiz-2',
         exerciseIds: ['ex-kxp-ky3-rcl-1', 'ex-kxp-ky3-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-21-yoon-nya-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-ky3-apply-0',
-        role: 'reading',
-        ja: 'ニャー',
-        reading: 'نیاا',
-        fa: 'میو',
-        whyFa: 'ニャ فشرده + کششِ ー.',
+          {
+            id: 'ex-stn-kana-ky3-apply-0',
+            role: 'reading',
+            ja: 'ニャー',
+            reading: 'نیاا',
+            fa: 'میو',
+            whyFa: 'ニャ فشرده + کششِ ー.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-21-yoon-nya-dec',
         exerciseIds: ['ex-kxp-ky3-dec-1', 'ex-kxp-ky3-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-21-yoon-nya-wrapup',
         titleFa: 'جمع‌بندی — یُوئون کاتاکانا ۳ — チュ و ニャ',
-        itemsFa: ['چو و نیا فشرده: チューリップ، ニャー.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی ニャー را خواندی — ニャ فشرده + کششِ ー.'],
-        },
+        itemsFa: [
+          'چو و نیا فشرده: チューリップ، ニャー.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی ニャー را خواندی — ニャ فشرده + کششِ ー.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-chu', 'kn-rec-kata-cho', 'kn-rec-kata-nya'],
   },
@@ -2538,88 +2820,92 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['ky4-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-22-yoon-hya-prereq',
         titleFa: 'یادآوری: یُوئون — کانای کوچک (فصل ۰۱)',
         items: [
-      {
-        glyph: 'ニユ',
-        readingFa: 'نی + یو',
-        noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          {
+            glyph: 'ニユ',
+            readingFa: 'نی + یو',
+            noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          },
+          {
+            glyph: 'ニュ',
+            readingFa: 'نیو',
+            noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'ニュ',
-        readingFa: 'نیو',
-        noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-22-yoon-hya-card-kata-nyu',
         kanaId: 'kata-nyu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-22-yoon-hya-card-kata-nyo',
         kanaId: 'kata-nyo',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-22-yoon-hya-card-kata-hya',
         kanaId: 'kata-hya',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-22-yoon-hya-quiz-1',
         exerciseIds: ['ex-kxp-ky4-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-22-yoon-hya-card-kata-hyu',
         kanaId: 'kata-hyu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-22-yoon-hya-card-kata-hyo',
         kanaId: 'kata-hyo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-22-yoon-hya-quiz-2',
         exerciseIds: ['ex-kxp-ky4-rcl-1', 'ex-kxp-ky4-rcl-2'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-22-yoon-hya-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-ky4-apply-0',
-        role: 'reading',
-        ja: 'ミュージック',
-        reading: 'میوو‌جی‌ک‌کُ',
-        fa: 'موسیقی',
-        whyFa: 'ミュ فشرده + دو سوکوئون.',
+          {
+            id: 'ex-stn-kana-ky4-apply-0',
+            role: 'reading',
+            ja: 'ミュージック',
+            reading: 'میوو‌جی‌ک‌کُ',
+            fa: 'موسیقی',
+            whyFa: 'ミュ فشرده + دو سوکوئون.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-22-yoon-hya-dec',
         exerciseIds: ['ex-kxp-ky4-dec-1', 'ex-kxp-ky4-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-22-yoon-hya-wrapup',
         titleFa: 'جمع‌بندی — یُوئون کاتاکانا ۴ — ニュ・ヒャ行',
-        itemsFa: ['نیو و هیا/هیو/هیُ — بستهٔ پنجم.', 'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.', 'واژه‌ی ミュージック را خواندی — ミュ فشرده + دو سوکوئون.'],
-        },
+        itemsFa: [
+          'نیو و هیا/هیو/هیُ — بستهٔ پنجم.',
+          'کارت‌های تازه در بانک کانای تو نشستند — تمرین خودکارِ بعدی آن‌ها را می‌پرسد.',
+          'واژه‌ی ミュージック را خواندی — ミュ فشرده + دو سوکوئون.',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-nyu', 'kn-rec-kata-nyo', 'kn-rec-kata-hya', 'kn-rec-kata-hyu', 'kn-rec-kata-hyo'],
   },
@@ -2639,120 +2925,131 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['ky5-row'],
     blocks: [
-        {
-          kind: 'rule-prereq',
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-23-yoon-mya-rya-prereq',
         titleFa: 'یادآوری: یُوئون — کانای کوچک (فصل ۰۱)',
         items: [
-      {
-        glyph: 'ミヤ',
-        readingFa: 'می + یا',
-        noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          {
+            glyph: 'ミヤ',
+            readingFa: 'می + یا',
+            noteFa: '۲ مورا — کانای بزرگ جدا می‌آید.',
+          },
+          {
+            glyph: 'ミャ',
+            readingFa: 'میا',
+            noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
+          },
+        ],
       },
       {
-        glyph: 'ミャ',
-        readingFa: 'میا',
-        noteFa: 'کانای کوچک فشرده — یک مورا. کارتِ تازه‌ی این ایستگاه.',
-      },
-    ],
-        },
-        {
-          kind: 'kana-card',
+        kind: 'kana-card',
         id: 'blk-stn-kxp-23-yoon-mya-rya-card-kata-mya',
         kanaId: 'kata-mya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-23-yoon-mya-rya-card-kata-myu',
         kanaId: 'kata-myu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-23-yoon-mya-rya-card-kata-myo',
         kanaId: 'kata-myo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-23-yoon-mya-rya-quiz-1',
         exerciseIds: ['ex-kxp-ky5-rec-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-23-yoon-mya-rya-card-kata-rya',
         kanaId: 'kata-rya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-23-yoon-mya-rya-card-kata-ryu',
         kanaId: 'kata-ryu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kxp-23-yoon-mya-rya-card-kata-ryo',
         kanaId: 'kata-ryo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-23-yoon-mya-rya-quiz-2',
         exerciseIds: ['ex-kxp-ky5-rec-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-23-yoon-mya-rya-rcl',
         exerciseIds: ['ex-kxp-ky5-rcl-1', 'ex-kxp-ky5-rcl-2', 'ex-kxp-ky5-rcl-3', 'ex-kxp-ky5-rcl-4'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-23-yoon-mya-rya-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-ky5-apply-0',
-        role: 'reading',
-        ja: 'ミャンマー',
-        reading: 'میان‌ما',
-        fa: 'میانمار',
-        whyFa: 'ミャ فشرده آغاز می‌کند + کششِ ー در پایان.',
+          {
+            id: 'ex-stn-kana-ky5-apply-0',
+            role: 'reading',
+            ja: 'ミャンマー',
+            reading: 'میان‌ما',
+            fa: 'میانمار',
+            whyFa: 'ミャ فشرده آغاز می‌کند + کششِ ー در پایان.',
+          },
+          {
+            id: 'ex-stn-kana-ky5-apply-1',
+            role: 'reading',
+            ja: 'リュック',
+            reading: 'ریووک‌کُ',
+            fa: 'کوله‌پشتی',
+            whyFa: 'リュ فشرده + っ که ضربه را قطع می‌کند.',
+            pronFa: 'در «ریووک‌کُ» صدای «ریو» را با یک ضربه بگو؛ ュ کوچک روی リ را تنگ نگه دار.',
+          },
+        ],
       },
       {
-        id: 'ex-stn-kana-ky5-apply-1',
-        role: 'reading',
-        ja: 'リュック',
-        reading: 'ریووک‌کُ',
-        fa: 'کوله‌پشتی',
-        whyFa: 'リュ فشرده + っ که ضربه را قطع می‌کند.',
-        pronFa: 'در «ریووک‌کُ» صدای «ریو» را با یک ضربه بگو؛ ュ کوچک روی リ را تنگ نگه دار.',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kxp-23-yoon-mya-rya-dec',
         exerciseIds: ['ex-kxp-ky5-dec-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-23-yoon-mya-rya-lis',
         exerciseIds: ['ex-kxp-ky5-lis-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-23-yoon-mya-rya-indep',
         exerciseIds: ['ex-kxp-ky5-dec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-23-yoon-mya-rya-wrapup',
         titleFa: 'جمع‌بندی — یُوئون کاتاکانا ۵ — بستهٔ پایانی',
-        itemsFa: ['میا، میو، میُ، ریا، ریو، ریُ — بستهٔ کاملِ یُوئون.', 'هر شش کارت را همان‌جا با خواندنِ ساده تثبیت کردی و بعد فراخوانی گرفتی.', 'سه واژهٔ واقعی خواندی — ミャンマー (میانمار)،リャド (ریاض) و تازه: ミュージアム (موزه).'],
-        },
+        itemsFa: [
+          'میا، میو، میُ، ریا، ریو، ریُ — بستهٔ کاملِ یُوئون.',
+          'هر شش کارت را همان‌جا با خواندنِ ساده تثبیت کردی و بعد فراخوانی گرفتی.',
+          'سه واژهٔ واقعی خواندی — ミャンマー (میانمار)،リャド (ریاض) و تازه: ミュージアム (موزه).',
+        ],
+      },
     ],
-    fsrsItems: ['kn-rec-kata-mya', 'kn-rec-kata-myu', 'kn-rec-kata-myo', 'kn-rec-kata-rya', 'kn-rec-kata-ryu', 'kn-rec-kata-ryo'],
+    fsrsItems: [
+      'kn-rec-kata-mya',
+      'kn-rec-kata-myu',
+      'kn-rec-kata-myo',
+      'kn-rec-kata-rya',
+      'kn-rec-kata-ryu',
+      'kn-rec-kata-ryo',
+    ],
   },
   {
     slug: 'stn-kxp-24-foreign',
@@ -2769,171 +3066,177 @@ export const KXP_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-kf-warmup',
-        exerciseIds: ['ex-kana-kf-warm-1', 'ex-kana-kf-warm-2'],
-        },
-        {
-          kind: 'rule-prereq',
+        exerciseIds: ['ex-kana-kf-warm-2', 'ex-kana-kf-warm-1'],
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kana-kf-prereq',
         titleFa: 'پیش از شروع: صداهایی که کانا ندارد',
         items: [
-      {
-        glyph: 'ァ',
-        readingFa: 'آی کوچک',
-        noteFa: 'مصوت کوچک — به صدای قبل می‌چسبد؛ مثل ゃ کوچک، ولی برای صداهای بیرونی.',
+          {
+            glyph: 'ァ',
+            readingFa: 'آی کوچک',
+            noteFa: 'مصوت کوچک — به صدای قبل می‌چسبد؛ مثل ゃ کوچک، ولی برای صداهای بیرونی.',
+          },
+          {
+            glyph: 'ィ',
+            readingFa: 'ای کوچک',
+            noteFa: 'همان قاعده با مصوت i.',
+          },
+          {
+            glyph: 'ヴ',
+            readingFa: 'وُ (vu)',
+            noteFa: 'ウ+゛ — نزدیک‌ترین صدای ژاپنی به «v».',
+          },
+        ],
       },
       {
-        glyph: 'ィ',
-        readingFa: 'ای کوچک',
-        noteFa: 'همان قاعده با مصوت i.',
-      },
-      {
-        glyph: 'ヴ',
-        readingFa: 'وُ (vu)',
-        noteFa: 'ウ+゛ — نزدیک‌ترین صدای ژاپنی به «v».',
-      },
-    ],
-        },
-        {
-          kind: 'rule-step',
+        kind: 'rule-step',
         id: 'blk-stn-kana-kf-step-fa',
         role: 'notice',
         bodyFa: '«فایل»: ژاپنی «ف»ی جدا ندارد — フ + アِ کوچک آن را می‌سازد: ファ.',
         word: {
-      ja: 'ファイル',
-      readingFa: 'فایل',
-      fa: 'فایل',
-      highlight: ['ァ'],
-      beats: 3,
-    },
+          ja: 'ファイル',
+          readingFa: 'فایل',
+          fa: 'فایل',
+          highlight: ['ァ'],
+          beats: 3,
         },
-        {
-          kind: 'rule-contrast',
+      },
+      {
+        kind: 'rule-contrast',
         id: 'blk-stn-kana-kf-contrast-fa',
         titleFa: 'کوچک = چسبیده، بزرگ = جدا',
         a: {
-      ja: 'ファイル',
-      readingFa: 'فایل',
-      fa: 'با ァ کوچک — یک ضربهٔ «فا»',
-      highlight: ['ァ'],
-      beats: 3,
-    },
+          ja: 'ファイル',
+          readingFa: 'فایل',
+          fa: 'با ァ کوچک — یک ضربهٔ «فا»',
+          highlight: ['ァ'],
+          beats: 3,
+        },
         b: {
-      ja: 'フアイル',
-      readingFa: 'فُو-آ-ی-رُ',
-      fa: 'این شکل واژه نیست — ア بزرگ جدا مانده (۴ ضربه)',
-      highlight: ['ア'],
-      beats: 4,
-    },
+          ja: 'フアイル',
+          readingFa: 'فُو-آ-ی-رُ',
+          fa: 'این شکل واژه نیست — ア بزرگ جدا مانده (۴ ضربه)',
+          highlight: ['ア'],
+          beats: 4,
+        },
         ask: {
-      questionFa: 'کدام «فایل» است؟',
-      options: [
-        {
-          id: 'a',
-          label: 'ファイル (با ァ کوچک)',
+          questionFa: 'کدام «فایل» است؟',
+          options: [
+            {
+              id: 'a',
+              label: 'ファイル (با ァ کوچک)',
+            },
+            {
+              id: 'b',
+              label: 'フアイル (با ア بزرگ)',
+            },
+          ],
+          correctOptionId: 'a',
+          revealFa: '「ファ» یک ضربه است؛ 「フア» دو ضربهٔ جدا — همان قاعدهٔ یُوئون، این‌بار برای صداهای بیرونی.',
         },
-        {
-          id: 'b',
-          label: 'フアイル (با ア بزرگ)',
-        },
-      ],
-      correctOptionId: 'a',
-      revealFa: '「ファ» یک ضربه است؛ 「フア» دو ضربهٔ جدا — همان قاعدهٔ یُوئون، این‌بار برای صداهای بیرونی.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-kf-step-ti',
         role: 'notice',
         bodyFa: '«تیشّو»: «تی» در خط کانا نیست — テ + ィ کوچک آن را می‌سازد.',
         word: {
-      ja: 'ティッシュ',
-      readingFa: 'تیشّو',
-      fa: 'دستمال کاغذی',
-      highlight: ['ィ'],
-      beats: 3,
-    },
+          ja: 'ティッシュ',
+          readingFa: 'تیشّو',
+          fa: 'دستمال کاغذی',
+          highlight: ['ィ'],
+          beats: 3,
+        },
         ask: {
-      questionFa: 'به همین قاعده: نوشتنِ «تی» در کلمهٔ «تیشو» چه چیزی لازم دارد؟',
-      options: [
-        {
-          id: 'a',
-          label: 'ای کوچک ィ بعد از テ',
+          questionFa: 'به همین قاعده: نوشتنِ «تی» در کلمهٔ «تیشو» چه چیزی لازم دارد؟',
+          options: [
+            {
+              id: 'a',
+              label: 'ای کوچک ィ بعد از テ',
+            },
+            {
+              id: 'b',
+              label: 'هیچ — همان テと テسوتو',
+            },
+          ],
+          correctOptionId: 'a',
+          revealFa: 'درست — ティ = テ + ィ کوچک؛ صدای «تی» فشرده می‌شود.',
         },
-        {
-          id: 'b',
-          label: 'هیچ — همان テと テسوتو',
-        },
-      ],
-      correctOptionId: 'a',
-      revealFa: 'درست — ティ = テ + ィ کوچک؛ صدای «تی» فشرده می‌شود.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-kf-step-vu',
         role: 'notice',
         bodyFa: '«ویولین»: ヴ (ウ+゛) + アِ کوچک = ヴァ — نزدیک‌ترین ساختنی به «va».',
         word: {
-      ja: 'ヴァイオリン',
-      readingFa: 'وایولین',
-      fa: 'ویولین',
-      highlight: ['ヴ'],
-      beats: 5,
-    },
+          ja: 'ヴァイオリン',
+          readingFa: 'وایولین',
+          fa: 'ویولین',
+          highlight: ['ヴ'],
+          beats: 5,
         },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kxp-24-model',
         examples: [
-      {
-        id: 'rd-stn-kxp-24-0',
-        role: 'reading',
-        ja: 'ファイル',
-        reading: 'فایل',
-        fa: 'فایل',
-        pronFa: 'ファ یک مورا است: «فا».',
+          {
+            id: 'rd-stn-kxp-24-0',
+            role: 'reading',
+            ja: 'ファイル',
+            reading: 'فایل',
+            fa: 'فایل',
+            pronFa: 'ファ یک مورا است: «فا».',
+          },
+          {
+            id: 'rd-stn-kxp-24-1',
+            role: 'reading',
+            ja: 'ティッシュ',
+            reading: 'تیشّو',
+            fa: 'دستمال کاغذی',
+            pronFa: 'ティ یک مورا است: «تی».',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kxp-24-1',
-        role: 'reading',
-        ja: 'ティッシュ',
-        reading: 'تیشّو',
-        fa: 'دستمال کاغذی',
-        pronFa: 'ティ یک مورا است: «تی».',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kana-kf-guided',
         exerciseIds: ['ex-kana-kf-dec-1', 'ex-kana-kf-lis-1'],
-        },
-        {
-          kind: 'rule-card',
+      },
+      {
+        kind: 'rule-card',
         id: 'blk-stn-kana-kf-rule-foreign',
         patternJa: 'ファ (۱ مورا) ≠ フア (۲ مورا)',
         titleFa: 'کارت مرجع: ترکیب خارجی',
-        bodyFa: 'صداهایی که کانا ندارد (f / ti / v) با مصوتِ کوچک ساخته می‌شوند: ファ・ティ・ヴァ. اندازهٔ کوچک همان فشردگی یُوئون است — این‌بار برای صداهای بیرونی.',
+        bodyFa:
+          'صداهایی که کانا ندارد (f / ti / v) با مصوتِ کوچک ساخته می‌شوند: ファ・ティ・ヴァ. اندازهٔ کوچک همان فشردگی یُوئون است — این‌بار برای صداهای بیرونی.',
         structureTable: {
-      headers: ['ترکیب', 'خوانش', 'واژه'],
-      rows: [
-        ['ファ', 'فا', 'ファイル (فایل)'],
-        ['ティ', 'تی', 'ティッシュ (دستمال کاغذی)'],
-        ['ヴァ', 'وا', 'ヴァイオリン (ویولین)'],
-      ],
-    },
-        persianBridgeFa: 'مثل فارسی که صداهای بیرونی را با همان حروف می‌نویسد، ژاپنی هم صدای بیرونی را با مصوتِ کوچک به کانای قبل می‌چسباند.',
-        honestyLabelFa: 'ヴ کم‌رواج است — معادل رایج‌تر バイオリン (با «ب») است.',
+          headers: ['ترکیب', 'خوانش', 'واژه'],
+          rows: [
+            ['ファ', 'فا', 'ファイル (فایل)'],
+            ['ティ', 'تی', 'ティッシュ (دستمال کاغذی)'],
+            ['ヴァ', 'وا', 'ヴァイオリン (ویولین)'],
+          ],
         },
-        {
-          kind: 'wrap-up',
+        persianBridgeFa:
+          'مثل فارسی که صداهای بیرونی را با همان حروف می‌نویسد، ژاپنی هم صدای بیرونی را با مصوتِ کوچک به کانای قبل می‌چسباند.',
+        honestyLabelFa: 'ヴ کم‌رواج است — معادل رایج‌تر バイオリン (با «ب») است.',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-kf-wrapup',
         titleFa: 'ترکیب خارجی — جمع‌بندی',
-        itemsFa: ['قاعدهٔ تازه: صدای بیرونی = مصوتِ کوچک (ァ ィ ゥ ェ ォ) + ヴ.', 'ファ ≠ フア — کوچک یعنی چسبیده، همانند یُوئون.', 'واژه‌های تازهٔ خواندنی: ファイル، ティッシュ، ヴァイオリン.'],
-        },
+        itemsFa: [
+          'قاعدهٔ تازه: صدای بیرونی = مصوتِ کوچک (ァ ィ ゥ ェ ォ) + ヴ.',
+          'ファ ≠ フア — کوچک یعنی چسبیده، همانند یُوئون.',
+          'واژه‌های تازهٔ خواندنی: ファイル، ティッシュ، ヴァイオリン.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -2953,193 +3256,206 @@ export const KXP_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['kx1-row'],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kxp-25-reading-scene',
         titleFa: 'تابلوهای محلهٔ ژاپنی',
-        bodyFa: 'نظام کامل کانا را داری: هر دو خط + داکوتن + هان‌داکوتن + یُوئون. این‌جا هیچ چیز تازه‌ای آموزش داده نمی‌شود — فقط می‌خوانی: تابلوها و واژه‌های واقعی محله؛ همان کاری که هر روزِ ژاپنِ زندگی می‌کند.',
-        },
-        {
-          kind: 'realworld-board',
+        bodyFa:
+          'نظام کامل کانا را داری: هر دو خط + داکوتن + هان‌داکوتن + یُوئون. این‌جا هیچ چیز تازه‌ای آموزش داده نمی‌شود — فقط می‌خوانی: تابلوها و واژه‌های واقعی محله؛ همان کاری که هر روزِ ژاپنِ زندگی می‌کند.',
+      },
+      {
+        kind: 'realworld-board',
         id: 'blk-stn-kxp-25-reading-board',
         titleFa: 'تابلوی محله',
         captionFa: 'واژه‌های واقعی با نشانه‌های واک‌دار و کاناهای کوچک — همه را حالا می‌توانی بخوانی.',
         showGloss: false,
         panels: [
-      {
-        titleFa: 'تابلوی فروشگاه',
-        leadJa: 'ダンス・ショップ',
-        items: [
           {
-            ja: 'デパート',
-            sideJa: '',
+            titleFa: 'تابلوی فروشگاه',
+            leadJa: 'ダンス・ショップ',
+            items: [
+              {
+                ja: 'デパート',
+                sideJa: '',
+              },
+              {
+                ja: 'ジム',
+                sideJa: '',
+              },
+            ],
           },
           {
-            ja: 'ジム',
-            sideJa: '',
+            titleFa: 'تابلوی کافه',
+            leadJa: 'きょうの ケーキ',
+            items: [
+              {
+                ja: 'ちゃいろ',
+                sideJa: '',
+              },
+              {
+                ja: 'ぱんだ',
+                sideJa: '',
+              },
+              {
+                ja: 'りゅう',
+                sideJa: '',
+              },
+              {
+                ja: 'シュークリーム',
+                sideJa: '',
+              },
+            ],
+          },
+          {
+            titleFa: 'تابلوهای آموزش و اطرافِ خیابان',
+            leadJa: 'にほんごの べんきょう',
+            items: [
+              {
+                ja: 'だいがく',
+                sideJa: '',
+              },
+              {
+                ja: 'じてんしゃ',
+                sideJa: '',
+              },
+            ],
           },
         ],
       },
       {
-        titleFa: 'تابلوی کافه',
-        leadJa: 'きょうの ケーキ',
-        items: [
-          {
-            ja: 'ちゃいろ',
-            sideJa: '',
-          },
-          {
-            ja: 'ぱんだ',
-            sideJa: '',
-          },
-          {
-            ja: 'りゅう',
-            sideJa: '',
-          },
-          {
-            ja: 'シュークリーム',
-            sideJa: '',
-          },
-        ],
-      },
-      {
-        titleFa: 'تابلوهای آموزش و اطرافِ خیابان',
-        leadJa: 'にほんごの べんきょう',
-        items: [
-          {
-            ja: 'だいがく',
-            sideJa: '',
-          },
-          {
-            ja: 'じてんしゃ',
-            sideJa: '',
-          },
-        ],
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kxp-25-reading-read-guided',
         exerciseIds: ['ex-kxp-kx1-dec-2', 'ex-kxp-kx1-dec-5', 'ex-kxp-kx1-dec-3'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-25-reading-read-independent',
         exerciseIds: ['ex-kxp-kx1-dec-1', 'ex-kxp-kx1-dec-4', 'ex-kxp-kx1-dec-6'],
-        },
-        {
-          kind: 'realworld-board',
+      },
+      {
+        kind: 'realworld-board',
         id: 'blk-stn-kxp-19-board2',
         titleFa: 'واژه‌های نشانه‌دار — منو و برچسب',
-        captionFa: 'این بار همهٔ واژه‌ها نشانه‌های فصل پلاس را دارند: ゛、 ゜ و کانای کوچک. اول رمزگشایی کن، بعد برای خوانش بزن.',
+        captionFa:
+          'این بار همهٔ واژه‌ها نشانه‌های فصل پلاس را دارند: ゛、 ゜ و کانای کوچک. اول رمزگشایی کن، بعد برای خوانش بزن.',
         showGloss: false,
         panels: [
-      {
-        titleFa: 'برچسب‌های فروشگاه',
-        leadJa: 'デジタルコーナー',
-        items: [
           {
-            ja: 'ドア',
-            readingFa: 'دُوا',
-            sideJa: 'オート',
+            titleFa: 'برچسب‌های فروشگاه',
+            leadJa: 'デジタルコーナー',
+            items: [
+              {
+                ja: 'ドア',
+                readingFa: 'دُوا',
+                sideJa: 'オート',
+              },
+              {
+                ja: 'パソコン',
+                readingFa: 'پاسُکُن',
+                sideJa: 'セール',
+              },
+              {
+                ja: 'テスト',
+                readingFa: 'تِسوتو',
+              },
+              {
+                ja: 'ラジオ',
+                readingFa: 'راجیو',
+              },
+            ],
           },
           {
-            ja: 'パソコン',
-            readingFa: 'پاسُکُن',
-            sideJa: 'セール',
-          },
-          {
-            ja: 'テスト',
-            readingFa: 'تِسوتو',
-          },
-          {
-            ja: 'ラジオ',
-            readingFa: 'راجیو',
+            titleFa: 'ویترین کافه',
+            leadJa: 'メニュー',
+            items: [
+              {
+                ja: 'サンドイッチ',
+                readingFa: 'سان‌دُیچّی',
+                sideJa: '５２０',
+              },
+              {
+                ja: 'ジュース',
+                readingFa: 'جووسِه',
+                sideJa: '３００',
+              },
+              {
+                ja: 'ボールペン',
+                readingFa: 'بوورُپِن',
+              },
+            ],
           },
         ],
       },
       {
-        titleFa: 'ویترین کافه',
-        leadJa: 'メニュー',
-        items: [
-          {
-            ja: 'サンドイッチ',
-            readingFa: 'سان‌دُیچّی',
-            sideJa: '５２０',
-          },
-          {
-            ja: 'ジュース',
-            readingFa: 'جووسِه',
-            sideJa: '３００',
-          },
-          {
-            ja: 'ボールペン',
-            readingFa: 'بوورُپِن',
-          },
-        ],
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kxp-19-decode',
         exerciseIds: ['ex-kxp-19-dec-1', 'ex-kxp-19-dec-2', 'ex-kxp-19-dec-3'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-25-reading-routed-1',
-        exerciseIds: ['ex-kana-k8-asm-2', 'ex-kana-k8-dec-2', 'ex-kana-k8-dec-3', 'ex-kana-k8-dec-4', 'ex-kana-k8-lis-2'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k8-asm-2',
+          'ex-kana-k8-dec-2',
+          'ex-kana-k8-dec-3',
+          'ex-kana-k8-dec-4',
+          'ex-kana-k8-lis-2',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-25-reading-routed-2',
-        exerciseIds: ['ex-kana-m2-word-door', 'ex-kana-m2-word-radio', 'ex-kana-m2-word-test', 'ex-kana-m2-word-pasokon'],
-        },
-        {
-          kind: 'word-wall',
+        exerciseIds: [
+          'ex-kana-m2-word-door',
+          'ex-kana-m2-word-radio',
+          'ex-kana-m2-word-test',
+          'ex-kana-m2-word-pasokon',
+        ],
+      },
+      {
+        kind: 'word-wall',
         id: 'blk-stn-kxp-19-wordwall',
         titleFa: 'واژه‌های نشانه‌دارِ امروز',
         bodyFa: 'هفت واژهٔ واقعی با همهٔ قواعد این فصل — از این پس تابلوی هر مغازه‌ای یک متنِ خواندنی است.',
         hintFa: 'کارت را بزن تا خوانش فارسی و معنی را ببینی.',
         words: [
-      {
-        ja: 'ドア',
-        readingFa: 'دُوا',
-        meaningFa: 'در',
+          {
+            ja: 'ドア',
+            readingFa: 'دُوا',
+            meaningFa: 'در',
+          },
+          {
+            ja: 'パソコン',
+            readingFa: 'پاسُکُن',
+            meaningFa: 'رایانهٔ شخصی',
+          },
+          {
+            ja: 'テスト',
+            readingFa: 'تِسوتو',
+            meaningFa: 'آزمون',
+          },
+          {
+            ja: 'ラジオ',
+            readingFa: 'راجیو',
+            meaningFa: 'رادیو',
+          },
+          {
+            ja: 'サンドイッチ',
+            readingFa: 'سان‌دُیچّی',
+            meaningFa: 'ساندویچ',
+          },
+          {
+            ja: 'ジュース',
+            readingFa: 'جووسِه',
+            meaningFa: 'آبمیوه',
+          },
+          {
+            ja: 'ボールペン',
+            readingFa: 'بوورُپِن',
+            meaningFa: 'خودکار',
+          },
+        ],
       },
-      {
-        ja: 'パソコン',
-        readingFa: 'پاسُکُن',
-        meaningFa: 'رایانهٔ شخصی',
-      },
-      {
-        ja: 'テスト',
-        readingFa: 'تِسوتو',
-        meaningFa: 'آزمون',
-      },
-      {
-        ja: 'ラジオ',
-        readingFa: 'راجیو',
-        meaningFa: 'رادیو',
-      },
-      {
-        ja: 'サンドイッチ',
-        readingFa: 'سان‌دُیچّی',
-        meaningFa: 'ساندویچ',
-      },
-      {
-        ja: 'ジュース',
-        readingFa: 'جووسِه',
-        meaningFa: 'آبمیوه',
-      },
-      {
-        ja: 'ボールペン',
-        readingFa: 'بوورُپِن',
-        meaningFa: 'خودکار',
-      },
-    ],
-        },
     ],
     fsrsItems: [],
   },
@@ -3158,28 +3474,33 @@ export const KXP_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-26-final-task-read-independent',
         exerciseIds: ['ex-kxp-kx1-dec-1', 'ex-kxp-kx1-dec-4', 'ex-kxp-kx1-dec-6'],
-        },
-        {
-          kind: 'scene',
+      },
+      {
+        kind: 'scene',
         id: 'blk-stn-kxp-20-scene',
         titleFa: 'مأموریت پایانی',
-        bodyFa: 'آخرین قدمِ فصل بسط: یک متن واقعیِ تازه — بی‌راهنما، بی‌گزینهٔ آسان. مثل همیشه کانا‌به‌کانا از چپ، موراها را بشمار، نشانه‌های ゛゜ و کاناهای کوچک را در راهِ خواندنت به کار بگیر. بعد از تلاش خودت، توضیح می‌بینی که کدام قاعده در هر واژه کار کرده است.',
-        },
-        {
-          kind: 'exercise',
+        bodyFa:
+          'آخرین قدمِ فصل بسط: یک متن واقعیِ تازه — بی‌راهنما، بی‌گزینهٔ آسان. مثل همیشه کانا‌به‌کانا از چپ، موراها را بشمار، نشانه‌های ゛゜ و کاناهای کوچک را در راهِ خواندنت به کار بگیر. بعد از تلاش خودت، توضیح می‌بینی که کدام قاعده در هر واژه کار کرده است.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-20-decode',
         exerciseIds: ['ex-kxp-20-dec-1', 'ex-kxp-20-dec-2', 'ex-kxp-20-dec-3'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-26-final-task-wrapup',
         titleFa: 'جمع‌بندی — نظام کاملِ کانا',
-        itemsFa: ['تکمیل شد: ۱۸۴ کانای نظامِ نوشتاری ژاپنی — پایه، داکوتن، هان‌داکوتن و یُوئون.', 'اول با راهنمایی خواندی (きょう، ぱんだ، じてんしゃ) و بعد مستقل (だいがく، シュークリーム، にほんごの べんきょう) — هر سه تابلوی محله.', 'از حالا هر نوشتهٔ ژاپنی‌ای که این نشانه‌ها را دارد، برایت خواندنی است.'],
-        },
+        itemsFa: [
+          'تکمیل شد: ۱۸۴ کانای نظامِ نوشتاری ژاپنی — پایه، داکوتن، هان‌داکوتن و یُوئون.',
+          'اول با راهنمایی خواندی (きょう، ぱんだ، じてんしゃ) و بعد مستقل (だいがく، シュークリーム، にほんごの べんきょう) — هر سه تابلوی محله.',
+          'از حالا هر نوشتهٔ ژاپنی‌ای که این نشانه‌ها را دارد، برایت خواندنی است.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -3198,45 +3519,49 @@ export const KXP_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kxp-21-scene',
         titleFa: 'املاهای کم‌کاربرد',
-        bodyFa: 'چند املا در ژاپنیِ امروز کمیاب‌اند اما هنوز در واژه‌های مشخص زنده‌اند: ぢ/づ (که در تلفظ با じ/ず یکی‌اند و انتخابشان تابع املای واژه است) و ヲ (که فقط در متون قدیمی یا تأکیدی دیده می‌شود). این‌ها صدای تازه‌ای ندارند — فقط شکل نوشتاریِ آشناترند.',
-        },
-        {
-          kind: 'rule-prereq',
+        bodyFa:
+          'چند املا در ژاپنیِ امروز کمیاب‌اند اما هنوز در واژه‌های مشخص زنده‌اند: ぢ/づ (که در تلفظ با じ/ず یکی‌اند و انتخابشان تابع املای واژه است) و ヲ (که فقط در متون قدیمی یا تأکیدی دیده می‌شود). این‌ها صدای تازه‌ای ندارند — فقط شکل نوشتاریِ آشناترند.',
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kxp-21-prereq',
         titleFa: 'سه املا در یک نگاه',
         items: [
-      {
-        glyph: 'ぢ',
-        readingFa: '«جی» — هم‌صدا با じ',
-        noteFa: 'در واژه‌هایی مثل ちぢむ (کوچک شدن).',
+          {
+            glyph: 'ぢ',
+            readingFa: '«جی» — هم‌صدا با じ',
+            noteFa: 'در واژه‌هایی مثل ちぢむ (کوچک شدن).',
+          },
+          {
+            glyph: 'づ',
+            readingFa: '«زُ» — هم‌صدا با ず',
+            noteFa: 'در واژه‌هایی مثل つづく (ادامه یافتن).',
+          },
+          {
+            glyph: 'ヲ',
+            readingFa: '«اُ» — مثل を',
+            noteFa: 'امروز تقریباً فقط در متن‌های مؤدبانه/قدیمی یا شعر.',
+          },
+        ],
       },
       {
-        glyph: 'づ',
-        readingFa: '«زُ» — هم‌صدا با ず',
-        noteFa: 'در واژه‌هایی مثل つづく (ادامه یافتن).',
-      },
-      {
-        glyph: 'ヲ',
-        readingFa: '«اُ» — مثل を',
-        noteFa: 'امروز تقریباً فقط در متن‌های مؤدبانه/قدیمی یا شعر.',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kxp-21-rec',
         exerciseIds: ['ex-kxp-21-rec-1', 'ex-kxp-21-rec-2'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-21-wrapup',
         titleFa: 'جمع‌بندی املاها',
-        itemsFa: ['ぢ/づ با じ/ず هم‌صدایند؛ فرقشان املاست، نه آوا — در واژه به یاد بسپار، نه جدا.', 'ヲ خویشاوند قدیمیِ を است؛ در متن امروزین به‌ندرت می‌بینی‌اش.'],
-        },
+        itemsFa: [
+          'ぢ/づ با じ/ず هم‌صدایند؛ فرقشان املاست، نه آوا — در واژه به یاد بسپار، نه جدا.',
+          'ヲ خویشاوند قدیمیِ を است؛ در متن امروزین به‌ندرت می‌بینی‌اش.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -3255,28 +3580,52 @@ export const KXP_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kxp-27-scene',
         titleFa: 'بانک مرور تکمیلی',
-        bodyFa: 'یک ایستگاه تمرینی آزاد: هر بار که می‌آیی، نمونه‌ای از بانکِ بسط را می‌بینی — واک‌دار، پ‌دار و فشرده، با هم. لازم نیست یک‌جا همه را جواب بدهی؛ این بانک برای تازه‌کردنِ حافظه است، نه امتحان.',
-        },
-        {
-          kind: 'exercise',
+        bodyFa:
+          'یک ایستگاه تمرینی آزاد: هر بار که می‌آیی، نمونه‌ای از بانکِ بسط را می‌بینی — واک‌دار، پ‌دار و فشرده، با هم. لازم نیست یک‌جا همه را جواب بدهی؛ این بانک برای تازه‌کردنِ حافظه است، نه امتحان.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-27-bank-rec',
-        exerciseIds: ['ex-kxp-27-rec-1', 'ex-kxp-27-rec-2', 'ex-kxp-27-rec-3', 'ex-kxp-27-rec-4', 'ex-kxp-27-rec-5', 'ex-kxp-27-rec-6', 'ex-kxp-27-rec-7', 'ex-kxp-27-rec-8', 'ex-kxp-27-rec-9', 'ex-kxp-27-rec-10', 'ex-kxp-27-rec-11', 'ex-kxp-27-rec-12'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kxp-27-rec-1',
+          'ex-kxp-27-rec-2',
+          'ex-kxp-27-rec-3',
+          'ex-kxp-27-rec-4',
+          'ex-kxp-27-rec-5',
+          'ex-kxp-27-rec-6',
+          'ex-kxp-27-rec-7',
+          'ex-kxp-27-rec-8',
+          'ex-kxp-27-rec-9',
+          'ex-kxp-27-rec-10',
+          'ex-kxp-27-rec-11',
+          'ex-kxp-27-rec-12',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kxp-27-bank-lis',
-        exerciseIds: ['ex-kxp-27-lis-1', 'ex-kxp-27-lis-2', 'ex-kxp-27-lis-3', 'ex-kxp-27-lis-4', 'ex-kxp-27-lis-5', 'ex-kxp-27-lis-6'],
-        },
-        {
-          kind: 'wrap-up',
+        exerciseIds: [
+          'ex-kxp-27-lis-1',
+          'ex-kxp-27-lis-2',
+          'ex-kxp-27-lis-3',
+          'ex-kxp-27-lis-4',
+          'ex-kxp-27-lis-5',
+          'ex-kxp-27-lis-6',
+        ],
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kxp-27-wrapup',
         titleFa: 'جمع‌بندی دریل',
-        itemsFa: ['نظام کامل کانا حالا مالِ توست: ۴۶+۴۶ پایه، ۲۵ واک‌دار/پ‌دار در هر خط و بسته‌های فشردهٔ یُوئون.', 'چند وقت یک‌بار به این بانک سر بزن — خواندن تازه، بهترین مرور است.'],
-        },
+        itemsFa: [
+          'نظام کامل کانا حالا مالِ توست: ۴۶+۴۶ پایه، ۲۵ واک‌دار/پ‌دار در هر خط و بسته‌های فشردهٔ یُوئون.',
+          'چند وقت یک‌بار به این بانک سر بزن — خواندن تازه، بهترین مرور است.',
+        ],
+      },
     ],
     fsrsItems: [],
   },

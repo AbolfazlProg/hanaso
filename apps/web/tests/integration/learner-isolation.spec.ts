@@ -74,16 +74,16 @@ describe('TASK-HANASO-20 — learner data isolation (onboarding recovery)', () =
   it("Scenario A: a cookie-less GET sees NO ONE's data — not even legacy poc-user rows", async () => {
     // legacy shared-account rows, as the live DB carries them (BUG-001 setup)
     const store = getStationProgressStore();
-    await store.upsert('poc-user', 'stn-kana-h0', {
-      stationSlug: 'stn-kana-h0',
+    await store.upsert('poc-user', 'stn-kana-01-orientation', {
+      stationSlug: 'stn-kana-01-orientation',
       status: 'completed',
       bestScore: 1,
       attemptCount: 1,
       currentBlock: null,
       lastActivityAt: new Date().toISOString(),
     });
-    await store.upsert('poc-user', 'stn-kana-h1', {
-      stationSlug: 'stn-kana-h1',
+    await store.upsert('poc-user', 'stn-kana-02-hira-vowels', {
+      stationSlug: 'stn-kana-02-hira-vowels',
       status: 'completed',
       bestScore: 1,
       attemptCount: 1,
@@ -91,65 +91,98 @@ describe('TASK-HANASO-20 — learner data isolation (onboarding recovery)', () =
       lastActivityAt: new Date().toISOString(),
     });
 
-    const res = await getStation(get('stn-kana-h1', null));
+    const res = await getStation(get('stn-kana-02-hira-vowels', null));
     expect(res.status).toBe(200);
     const json = (await res.json()) as { data?: { state?: StateShape | null } };
     expect(json.data?.state ?? null).toBeNull(); // empty honest state — no leak
   });
 
   it('Scenario A: a cookie-less WRITE is rejected 401 — never a silent shared-store write', async () => {
-    const res = await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h0' }, null));
+    const res = await postStation(
+      post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-01-orientation' }, null),
+    );
     expect(res.status).toBe(401);
     const err = await errorOf(res);
     expect(err.code).toBe('learner/no_identity');
     // nothing was written anywhere
-    expect(await getStationProgressStore().get('poc-user', 'stn-kana-h0')).toBeNull();
-    expect(await getStationProgressStore().get('guest', 'stn-kana-h0')).toBeNull();
+    expect(await getStationProgressStore().get('poc-user', 'stn-kana-01-orientation')).toBeNull();
+    expect(await getStationProgressStore().get('guest', 'stn-kana-01-orientation')).toBeNull();
   });
 
   it('Scenario B/C: two QA learners are completely independent (no cross-visibility)', async () => {
-    // QA A walks h0 + h1 in order
-    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h0' }, QA_A));
+    // QA A walks 01-orientation + the あ row lesson in order
+    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-01-orientation' }, QA_A));
+    /* TASK-29 M1: the あ row lesson carries exercise blocks — one honest
+     * server-graded answer before completing (the completion guard requires it). */
+    const aFirst = firstExerciseOf('stn-kana-02-hira-vowels')!;
+    const aGraded = await postStation(
+      post(
+        {
+          action: 'grade',
+          chapterSlug: CH,
+          stationSlug: 'stn-kana-02-hira-vowels',
+          exerciseId: aFirst.exerciseId,
+          attemptNo: 1,
+          answer: { kind: 'option', optionId: aFirst.correctOptionId },
+        },
+        QA_A,
+      ),
+    );
+    expect(aGraded.status).toBe(200);
     await postStation(
-      post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h1', score: 1, taskCompleted: true }, QA_A),
+      post(
+        { action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-02-hira-vowels', score: 1, taskCompleted: true },
+        QA_A,
+      ),
     );
 
     // QA B sees NONE of A's progress
-    const bH0 = await stateOf(await getStation(get('stn-kana-h0', QA_B)));
-    const bH1 = await stateOf(await getStation(get('stn-kana-h1', QA_B)));
+    const bH0 = await stateOf(await getStation(get('stn-kana-01-orientation', QA_B)));
+    const bH1 = await stateOf(await getStation(get('stn-kana-02-hira-vowels', QA_B)));
     expect(bH0.status ?? null).toBeNull();
     expect(bH1.status ?? null).toBeNull();
 
     // A's completions do NOT satisfy B's prerequisites
-    const res = await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h2' }, QA_B));
+    const res = await postStation(
+      post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-03-hira-ka' }, QA_B),
+    );
     expect(res.status).toBe(409);
     const err = await errorOf(res);
     expect(err.code).toBe('station/prerequisites_not_met');
   });
 
   it('BUG-004: the 409 explains itself — Persian message + ordered prerequisite list', async () => {
-    // QA B jumps straight to h6 (deep in the chain) like the audit's direct-URL entry
-    const res = await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h6' }, QA_B));
+    // QA B jumps straight to the yōon rule lesson (deep in the chain, like the
+    // audit's direct-URL entry). The 2026-12 rebuild moved the yōon rule OUT
+    // of the foundation chapter into kana-expansion-01 (stn-kxp-09-yoon-ks) —
+    // it now sits after ALL of ch01 (which includes the や row), and its
+    // honest first unmet prerequisite is the expansion's voiced review.
+    const res = await postStation(
+      post({ action: 'complete', chapterSlug: 'kana-expansion-01', stationSlug: 'stn-kxp-09-yoon-ks' }, QA_B),
+    );
     expect(res.status).toBe(409);
     const err = await errorOf(res);
     expect(err.code).toBe('station/prerequisites_not_met');
     expect(err.message ?? '').toContain('برای ثبت این درس');
     const details = err.details as { prerequisites?: { slug: string; titleFa: string }[] } | undefined;
-    expect(details?.prerequisites?.[0]?.slug).toBe('stn-kana-h14'); // TASK-26R: h6 (yōon) now depends on the や row — the pedagogy-correct chain
-    expect(details?.prerequisites?.[0]?.titleFa ?? '').not.toBe('stn-kana-h5'); // a real Persian title
+    expect(details?.prerequisites?.[0]?.slug).toBe('stn-kxp-08-review-voiced'); // the honest chain — the voiced review precedes the yōon rule
+    expect(details?.prerequisites?.[0]?.titleFa ?? '').not.toBe('stn-kxp-08-review-voiced'); // a real Persian title
     // ordered by walk order so the client links to the FIRST unmet lesson
   });
 
   it('the recovery path: walking the prerequisites in order unlocks the rejected completion', async () => {
-    // QA B starts honestly from the FIRST lesson and walks the chain up to h2
-    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h0' }, QA_B));
-    const rejected = await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h2' }, QA_B));
-    expect(rejected.status).toBe(409); // h1 still missing
-    /* TASK-29 M1: h1/h2 carry exercise blocks — one honest server-graded answer
-     * each before completing (the completion guard requires it).
+    // QA B starts honestly from the FIRST lesson and walks the chain up to the か row
+    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-01-orientation' }, QA_B));
+    const rejected = await postStation(
+      post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-03-hira-ka' }, QA_B),
+    );
+    expect(rejected.status).toBe(409); // the あ row lesson is still missing
+    /* TASK-29 M1: the row lessons carry exercise blocks — one honest
+     * server-graded answer each before completing (the completion guard
+     * requires it).
      * UX-AUDIT #137: the ENTRY gate holds too — each station is graded only
      * AFTER its prerequisite completed, so grade/complete interleave here. */
-    for (const slug of ['stn-kana-h1', 'stn-kana-h2']) {
+    for (const slug of ['stn-kana-02-hira-vowels', 'stn-kana-03-hira-ka']) {
       const first = firstExerciseOf(slug)!;
       const graded = await postStation(
         post(
@@ -170,7 +203,10 @@ describe('TASK-HANASO-20 — learner data isolation (onboarding recovery)', () =
       );
     }
     const ok = await postStation(
-      post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h2', score: 1, taskCompleted: true }, QA_B),
+      post(
+        { action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-03-hira-ka', score: 1, taskCompleted: true },
+        QA_B,
+      ),
     );
     expect(ok.status).toBe(200);
     const state = await stateOf(ok);
@@ -178,9 +214,9 @@ describe('TASK-HANASO-20 — learner data isolation (onboarding recovery)', () =
   });
 
   it("Scenario D (identity switch): the same endpoint returns each caller's own data only", async () => {
-    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h0' }, QA_A));
-    const forA = await stateOf(await getStation(get('stn-kana-h0', QA_A)));
-    const forB = await stateOf(await getStation(get('stn-kana-h0', QA_B)));
+    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-01-orientation' }, QA_A));
+    const forA = await stateOf(await getStation(get('stn-kana-01-orientation', QA_A)));
+    const forB = await stateOf(await getStation(get('stn-kana-01-orientation', QA_B)));
     expect(forA.status).toBe('completed');
     expect(forB.status ?? null).toBeNull();
   });

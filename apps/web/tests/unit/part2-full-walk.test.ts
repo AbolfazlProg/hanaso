@@ -1,11 +1,11 @@
 /**
- * PART2-FULLWALK — the 38-node chapter dependency check over the REAL API:
+ * PART2-FULLWALK — the 32-node chapter dependency check over the REAL API:
  * every station (in journey order) is entered → its exercises graded (one
  * server-graded answer minimum) → completed. The linear unlock must hold for
- * all 36 core stations; the two optionals complete too. This is the same
- * walk the Part-1 evaluation reproduced (559 answers) — compressed to the
- * contract that matters: the chain unlocks END-TO-END, no station completes
- * out of order, and the chapter flips to stations_complete.
+ * all 30 core stations; the two optionals complete too. This is the same
+ * walk the Part-1 evaluation reproduced (compressed to the contract that
+ * matters: the chain unlocks END-TO-END, no station completes out of order,
+ * and the chapter flips to stations_complete.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -40,11 +40,11 @@ const exercisesOf = (st: Station): Exercise[] =>
 beforeEach(() => resetStoresForTests());
 afterEach(() => resetStoresForTests());
 
-describe('PART2 — the 38-node walk (journey order, server-enforced chain)', () => {
+describe('PART2 — the 32-node walk (journey order, server-enforced chain)', () => {
   it('completes the whole chapter in walk order — every node, no out-of-order completion', async () => {
     const { orderedStations } = await import('@/modules/curriculum/journey');
     const slugs = orderedStations(chapter).map((st) => st.slug);
-    expect(slugs.length).toBe(38); // the full journey — 36 core + 2 optional
+    expect(slugs.length).toBe(32); // the full journey — 30 core + 2 optional
 
     const completed: string[] = [];
     for (const slug of slugs) {
@@ -77,7 +77,7 @@ describe('PART2 — the 38-node walk (journey order, server-enforced chain)', ()
       expect(cj.ok, `complete ${slug} (all previous: ${completed.length})`).toBe(true);
       completed.push(slug);
     }
-    expect(completed.length).toBe(38);
+    expect(completed.length).toBe(32);
 
     // the chapter aggregate flipped — the gate is open (the journey core path complete)
     const { LEVELS_BY_CODE } = await import('@/modules/curriculum/content/levels');
@@ -88,8 +88,8 @@ describe('PART2 — the 38-node walk (journey order, server-enforced chain)', ()
       chapter.stations.map((st) => st.slug),
     );
     const journey2 = rj(chapter, LEVELS_BY_CODE[chapter.levelCode]!, states, null);
-    expect(corePathComplete(journey2), 'core path complete after the 38-node walk').toBe(true);
-    expect(journey2.coreTotal).toBeGreaterThanOrEqual(36);
+    expect(corePathComplete(journey2), 'core path complete after the 32-node walk').toBe(true);
+    expect(journey2.coreTotal).toBeGreaterThanOrEqual(30);
   });
 
   it('refuses an OUT-OF-ORDER completion (the chain stays honest)', async () => {
@@ -97,7 +97,7 @@ describe('PART2 — the 38-node walk (journey order, server-enforced chain)', ()
       post({
         action: 'complete',
         chapterSlug: chapter.slug,
-        stationSlug: 'stn-kana-k13',
+        stationSlug: 'stn-kana-29-loanwords', // deep in the katakana section
         score: null,
         taskCompleted: true,
       }),

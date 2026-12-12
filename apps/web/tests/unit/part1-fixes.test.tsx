@@ -6,11 +6,15 @@
  * FIX-1  station-API 500s (h11/h12/p3/m1): atomic attempt counter, bounded
  *        transient retry, structured 503 contract, no pass-without-registration.
  * FIX-2  くに Persian transliteration «کونی» → «کوونی» (vulgar collision).
- * FIX-3  h7 さ/せ stroke claims (was «یک ضربه»; KanjiVG data = 3 strokes each).
- * FIX-4  h7 teaches ん BEFORE its first exercise (card is block #0).
+ * FIX-3  さ/せ stroke claims (was «یک ضربه»; KanjiVG data = 3 strokes each) —
+ *        the prereq slide of the ん station (stn-kana-08-hira-n).
+ * FIX-4  the ん station (stn-kana-08-hira-n) teaches ん BEFORE its first
+ *        exercise (card is block #0).
  * FIX-5  answer leak: a decode question's Persian reading never crosses
- *        pre-answer; the reading card attaches to the grade outcome at reveal.
- * FIX-6  wrap-up word counts = DISTINCT first-time words, cumulative chain honest.
+ *        pre-answer; the reading card attaches to the grade outcome at reveal
+ *        (the くに decode lives in stn-kana-09-review-tn).
+ * FIX-6  wrap-up word counts = DISTINCT first-time words, cumulative chain honest
+ *        (the 2026-12 rebuild re-computed every wrap-up count string).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
@@ -54,7 +58,9 @@ const stationBySlug = (slug: string): Station => chapter.stations.find((s) => s.
 
 describe('PART1 FIX-2 — くに is never transliterated «کونی»', () => {
   it('the h8 example-set card and the practice decode carry «کوونی»', () => {
-    const h8 = stationBySlug('stn-kana-h8');
+    // the な-row station (the old h8) ships the くに reading example; the
+    // decode lives in the t/n/ん review's bank (the old p2 bank lives on)
+    const h8 = stationBySlug('stn-kana-07-hira-na');
     const kuni = h8.blocks.flatMap((b) => (b.kind === 'example-set' ? b.examples : [])).find((e) => e.ja === 'くに');
     expect(kuni, 'h8 reading example くに').toBeDefined();
     expect(kuni!.reading).toBe('کوونی');
@@ -86,7 +92,7 @@ describe('PART1 FIX-2 — くに is never transliterated «کونی»', () => {
 
 /* ------------------------------------------------------------------ FIX-3 */
 
-describe('PART1 FIX-3 — h7 states the TRUE stroke facts for さ/せ (KanjiVG data)', () => {
+describe('PART1 FIX-3 — the ん station states the TRUE stroke facts for さ/せ (KanjiVG data)', () => {
   const writingData = (glyph: string): number => {
     const p = join(process.cwd(), 'public/writing-data', `${glyph}.json`);
     return (JSON.parse(readFileSync(p, 'utf-8')) as { strokes: unknown[] }).strokes.length;
@@ -99,9 +105,9 @@ describe('PART1 FIX-3 — h7 states the TRUE stroke facts for さ/せ (KanjiVG d
     expect(writingData('ん')).toBe(1);
   });
 
-  it('the h7 prereq slide teaches «مورا» for reading and «۳ ضربهٔ قلم» for writing', () => {
-    const h7 = stationBySlug('stn-kana-h7');
-    const prereq = h7.blocks.find((b) => b.id === 'blk-stn-kana-h7-prereq') as
+  it('the ん station prereq slide teaches «مورا» for reading and «۳ ضربهٔ قلم» for writing', () => {
+    const h7 = stationBySlug('stn-kana-08-hira-n');
+    const prereq = h7.blocks.find((b) => b.id === 'blk-stn-kana-08-hira-n-prereq') as
       { titleFa: string; items: { glyph: string; noteFa: string }[] } | undefined;
     expect(prereq).toBeDefined();
     expect(prereq!.titleFa).toContain('مورا');
@@ -117,9 +123,9 @@ describe('PART1 FIX-3 — h7 states the TRUE stroke facts for さ/せ (KanjiVG d
 
 /* ------------------------------------------------------------------ FIX-4 */
 
-describe('PART1 FIX-4 — h7 teaches ん before ANY exercise (teach-first)', () => {
-  it('the FIRST h7 block is the ん kana-card; writing + quizzes come after', () => {
-    const h7 = stationBySlug('stn-kana-h7');
+describe('PART1 FIX-4 — the ん station teaches ん before ANY exercise (teach-first)', () => {
+  it('the FIRST ん-station block is the ん kana-card; writing + quizzes come after', () => {
+    const h7 = stationBySlug('stn-kana-08-hira-n');
     const kinds = h7.blocks.map((b) => b.kind);
     expect(h7.blocks[0]!.kind).toBe('kana-card');
     expect((h7.blocks[0] as { kanaId: string }).kanaId).toBe('hira-n');
@@ -136,10 +142,11 @@ describe('PART1 FIX-4 — h7 teaches ん before ANY exercise (teach-first)', () 
 describe('PART1 FIX-5 — the decode answer reading never leaks, teaches at reveal', () => {
   it('SERVER: a revealed kana-decode outcome carries correctReading with the authored reading', async () => {
     resetStoresForTests();
-    // p2 carries the くに decode; complete its prerequisites honestly first.
-    // UX-AUDIT #137: the entry gate holds — plant the chain the walk earned.
-    await plantPrereqChain(QA_UUID, 'stn-kana-p2');
-    const p2 = stationBySlug('stn-kana-p2');
+    // the t/n/ん review carries the くに decode; complete its prerequisites
+    // honestly first. UX-AUDIT #137: the entry gate holds — plant the chain
+    // the walk earned.
+    await plantPrereqChain(QA_UUID, 'stn-kana-09-review-tn');
+    const p2 = stationBySlug('stn-kana-09-review-tn');
     const store = getStationProgressStore();
     const dec = chapter.exercises['ex-kana-p2-dec-kuni'] as Exercise;
     const wrong = dec.options!.find((o) => o.id !== dec.correctOptionId)!.id;
@@ -208,7 +215,7 @@ describe('PART1 FIX-5 — the decode answer reading never leaks, teaches at reve
     render(
       <ExerciseSession
         chapterSlug="kana-foundation-01"
-        stationSlug="stn-kana-p2"
+        stationSlug="stn-kana-09-review-tn"
         exercises={[clientEx]}
         audioByLine={{}}
         audioAvailable={false}
@@ -308,19 +315,35 @@ describe('PART1 FIX-6 — wrap-up word counts are DISTINCT first-time words', ()
   });
 
   it('the four evaluation-named stations carry the corrected numbers', () => {
-    expect(parseCounts(stationBySlug('stn-kana-h8'))).toEqual({ isNew: 8, cum: 32 });
-    expect(parseCounts(stationBySlug('stn-kana-h12'))).toEqual({ isNew: 8, cum: 60 });
-    expect(parseCounts(stationBySlug('stn-kana-k11'))).toEqual({ isNew: 5, cum: 117 });
-    expect(parseCounts(stationBySlug('stn-kana-k12'))).toEqual({ isNew: 1, cum: 118 });
+    // recomputed from the 2026-12 rebuild stations (the evaluation's h8/h12/
+    // k11/k12 → the な-row, は-row, ナ-row and ワ-row stations)
+    expect(parseCounts(stationBySlug('stn-kana-07-hira-na'))).toEqual({ isNew: 8, cum: 34 });
+    expect(parseCounts(stationBySlug('stn-kana-10-hira-ha'))).toEqual({ isNew: 7, cum: 44 });
+    expect(parseCounts(stationBySlug('stn-kana-22-kata-na'))).toEqual({ isNew: 10, cum: 96 });
+    expect(parseCounts(stationBySlug('stn-kana-27-kata-wa'))).toEqual({ isNew: 4, cum: 115 });
   });
 
-  it('the cumulative chain is honest: k11 counts 5 distinct words (was 9), matching the evaluation ground truth', () => {
-    const k11Words = ['デザイナー', 'エンジニア', 'インドネシア', 'ノート', 'カタカナ'];
+  it('the cumulative chain is honest: the ナ-row station counts 10 distinct words, matching the recomputed ground truth', () => {
+    // the ナ-row station (the old k11) newly ships its five katakana
+    // hostwords (デザイナー…ノート — kept from the old ground truth), the
+    // ン hostword インド, and its five-word reading vessel (ニク…ネコ)
+    const k11Words = [
+      'デザイナー',
+      'エンジニア',
+      'インドネシア',
+      'ノート',
+      'インド',
+      'ニク',
+      'タナカ',
+      'ネクタイ',
+      'カタカナ',
+      'ネコ',
+    ];
     const truth = recompute();
     // the k11 distinct set is exactly the evaluation's list
     const seen = new Set<string>();
     const ordered = [...chapter.stations].sort((a, b) => a.order - b.order);
-    const k11 = ordered.find((s) => s.slug === 'stn-kana-k11')!;
+    const k11 = ordered.find((s) => s.slug === 'stn-kana-22-kata-na')!;
     const k11Idx = ordered.indexOf(k11);
     for (const s of ordered.slice(0, k11Idx)) {
       for (const b of s.blocks) {
@@ -333,7 +356,7 @@ describe('PART1 FIX-6 — wrap-up word counts are DISTINCT first-time words', ()
     }
     const k11New = k11Words.filter((w) => !seen.has(w));
     expect(k11New.sort()).toEqual([...k11Words].sort());
-    expect(truth.get('stn-kana-k11')!.isNew).toBe(5);
+    expect(truth.get('stn-kana-22-kata-na')!.isNew).toBe(10);
   });
 });
 
@@ -350,13 +373,13 @@ describe('PART1 FIX-1 — the station API never raw-500s and never registers sil
   it('a store failure becomes a STRUCTURED 503 with retryable:true (never a raw 500)', async () => {
     const store = getStationProgressStore();
     // UX-AUDIT #137: the entry gate passes — the failure under test is the store write
-    await plantPrereqChain(QA_UUID, 'stn-kana-h1');
+    await plantPrereqChain(QA_UUID, 'stn-kana-02-hira-vowels');
     const spy = vi.spyOn(store, 'incrementAttempts').mockRejectedValueOnce(new Error('db pool exhausted'));
     const res = await stationPost(
       post({
         action: 'grade',
         chapterSlug: 'kana-foundation-01',
-        stationSlug: 'stn-kana-h1',
+        stationSlug: 'stn-kana-02-hira-vowels',
         exerciseId: 'ex-kana-h1-rec-hira-a',
         attemptNo: 1,
         answer: { kind: 'option', optionId: 'a' },
@@ -370,20 +393,19 @@ describe('PART1 FIX-1 — the station API never raw-500s and never registers sil
   });
 
   it('the completion guard still rejects a station with exercises but ZERO server-graded answers', async () => {
-    // h1's prerequisite h0 must be completed for the honest walk order.
-    const store = getStationProgressStore();
-    await store.upsert(QA_UUID, 'stn-kana-h0', {
-      stationSlug: 'stn-kana-h0',
-      status: 'in_progress',
-      bestScore: null,
-      attemptCount: 0,
-    });
+    // the orientation station (viewed, no exercise blocks, no prerequisites)
+    // completes first — the honest walk order before the vowels station.
     const h0res = await stationPost(
-      post({ action: 'complete', chapterSlug: 'kana-foundation-01', stationSlug: 'stn-kana-h0', score: null }),
+      post({
+        action: 'complete',
+        chapterSlug: 'kana-foundation-01',
+        stationSlug: 'stn-kana-01-orientation',
+        score: null,
+      }),
     );
     expect(h0res.status).toBe(200);
     const res = await stationPost(
-      post({ action: 'complete', chapterSlug: 'kana-foundation-01', stationSlug: 'stn-kana-h1', score: 1 }),
+      post({ action: 'complete', chapterSlug: 'kana-foundation-01', stationSlug: 'stn-kana-02-hira-vowels', score: 1 }),
     );
     expect(res.status).toBe(409);
     const body = (await res.json()) as { error?: { code?: string } };
@@ -409,7 +431,7 @@ describe('PART1 FIX-1 — the station API never raw-500s and never registers sil
     render(
       <ExerciseSession
         chapterSlug="kana-foundation-01"
-        stationSlug="stn-kana-p2"
+        stationSlug="stn-kana-09-review-tn"
         exercises={[clientEx]}
         audioByLine={{}}
         audioAvailable={false}
@@ -467,7 +489,7 @@ describe('PART1 FIX-1 — the station API never raw-500s and never registers sil
     render(
       <ExerciseSession
         chapterSlug="kana-foundation-01"
-        stationSlug="stn-kana-p2"
+        stationSlug="stn-kana-09-review-tn"
         exercises={[clientEx]}
         audioByLine={{}}
         audioAvailable={false}

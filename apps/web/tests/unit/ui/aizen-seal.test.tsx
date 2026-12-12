@@ -34,8 +34,8 @@ vi.mock('next/navigation', () => ({
 }));
 
 const chapter = getChapter('kana-foundation-01') as Chapter;
-/** h0 — completion kind `viewed`: scene → dialogue-player → wrap-up. */
-const STATION = chapter.stations.find((s) => s.slug === 'stn-kana-h0')!;
+/** 01-orientation — completion kind `viewed`: scene → dialogue-player → scene → wrap-up. */
+const STATION = chapter.stations.find((s) => s.slug === 'stn-kana-01-orientation')!;
 
 function renderStation(opts?: { replayMode?: boolean }) {
   return render(
@@ -54,7 +54,7 @@ function renderStation(opts?: { replayMode?: boolean }) {
   );
 }
 
-/** Walk h0 (viewed) with the plain forward button until the completion panel. */
+/** Walk the orientation station (viewed) with the plain forward button until the completion panel. */
 async function walkToCompletion() {
   for (let guard = 0; guard < 12; guard += 1) {
     if (screen.queryByText('این ایستگاه را با موفقیت پشت سر گذشتی!')) return;

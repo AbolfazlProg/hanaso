@@ -6,10 +6,10 @@
  * with no reconciliation against server-graded answers — a tampered client
  * could complete an exercise station without answering anything.
  *
- * After: stations that carry exercise blocks (all kana lessons + the 4 practice
- * stations) also require attemptCount > 0 — the counter the `grade` action
- * (and only it) increments. Stations WITHOUT exercise blocks (pure
- * teaching/dialogue — chapter 2 style) are unaffected.
+ * After: stations that carry exercise blocks (all kana lessons + the in-walk
+ * practice/review stations) also require attemptCount > 0 — the counter the
+ * `grade` action (and only it) increments. Stations WITHOUT exercise blocks
+ * (pure teaching/dialogue — chapter 2 style) are unaffected.
  *
  * Same direct route-handler harness as h25-hint-action.spec.ts.
  */
@@ -33,15 +33,18 @@ function post(body: unknown): Request {
 }
 
 const ch1 = getChapter('kana-foundation-01')!;
-/** h1 has 5 exercise blocks + task_completed criterion — the guard's target. */
-const h1 = ch1.stations.find((s) => s.slug === 'stn-kana-h1')!;
+/** The あ row lesson (stn-kana-02-hira-vowels) has 4 exercise blocks + a
+ * task_completed criterion — the guard's target. */
+const h1 = ch1.stations.find((s) => s.slug === 'stn-kana-02-hira-vowels')!;
 const h1ExerciseBlock = h1.blocks.find((b) => b.kind === 'exercise') as { exerciseIds: string[] };
 const h1FirstExercise = ch1.exercises[h1ExerciseBlock.exerciseIds[0]!]!;
 
-/** A pure-teaching station of chapter 1 (h0 — viewed criterion, no exercises). */
-const h0 = ch1.stations.find((s) => s.slug === 'stn-kana-h0')!;
+/** A pure-teaching station of chapter 1 (01-orientation — viewed criterion,
+ * no exercises). */
+const h0 = ch1.stations.find((s) => s.slug === 'stn-kana-01-orientation')!;
 
-/** Complete h0 (h1's prerequisite) for the QA learner — the honest walk order. */
+/** Complete 01-orientation (the あ row lesson's prerequisite) for the QA
+ * learner — the honest walk order. */
 async function completeH0(): Promise<void> {
   const store = getStationProgressStore();
   await store.upsert(QA_UUID, h0.slug, {
@@ -58,7 +61,7 @@ async function completeH0(): Promise<void> {
 
 describe('TASK-HANASO-29 M1 — completion needs a server-witnessed graded answer', () => {
   it('NEGATIVE: complete an exercise station with ZERO graded answers → 409 no_graded_answers', async () => {
-    await completeH0(); // satisfy h1's prerequisite first (honest walk order)
+    await completeH0(); // satisfy the あ row lesson's prerequisite first (honest walk order)
     const store = getStationProgressStore();
     await store.upsert(QA_UUID, h1.slug, {
       stationSlug: h1.slug,
@@ -84,7 +87,7 @@ describe('TASK-HANASO-29 M1 — completion needs a server-witnessed graded answe
   });
 
   it('POSITIVE: one real grade round-trip unlocks the completion (honest walk passes)', async () => {
-    await completeH0(); // satisfy h1's prerequisite first (honest walk order)
+    await completeH0(); // satisfy the あ row lesson's prerequisite first (honest walk order)
     const store = getStationProgressStore();
     await store.upsert(QA_UUID, h1.slug, {
       stationSlug: h1.slug,
@@ -118,7 +121,7 @@ describe('TASK-HANASO-29 M1 — completion needs a server-witnessed graded answe
     expect(json.data?.state?.status).toBe('completed');
   });
 
-  it('UNAFFECTED: exercise-free stations (h0, viewed criterion) complete without any grade', async () => {
+  it('UNAFFECTED: exercise-free stations (01-orientation, viewed criterion) complete without any grade', async () => {
     const store = getStationProgressStore();
     await store.upsert(QA_UUID, h0.slug, {
       stationSlug: h0.slug,

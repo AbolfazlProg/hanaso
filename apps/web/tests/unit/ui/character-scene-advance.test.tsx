@@ -219,11 +219,11 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
   });
 
   it(
-    'walks stn-kana-k13 scene (chapter 1 — the m2 prerequisite): narration → name-script choice',
+    'walks stn-kana-30-reading scene (chapter 1 — the combined reading milestone): narration → name-script choice',
     { timeout: 45000 },
     async () => {
       const kana = getChapter('kana-foundation-01') as Chapter;
-      const k13 = kana.stations.find((s) => s.slug === 'stn-kana-k13')!;
+      const k13 = kana.stations.find((s) => s.slug === 'stn-kana-30-reading')!;
       // the page resolves exerciseIds → chapter.exercises → toClientExercise,
       // keyed by EXERCISE id (the runner reads clientExercises[exerciseId])
       const clientExercises: Record<string, ClientExercise> = {};
@@ -247,14 +247,16 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
         />,
       );
 
-      /* k13 is a 9-block station (scene → rule-prereq → contrast → rule →
-       * drill → rule → character-scene → name-katakana → wrap-up). Walk it
-       * generically: forward actions when present, answer any radiogroup
-       * (drill + the scene's own choice reply) — the mocked grade always
-       * registers correct. The walk is pinned the moment the name-katakana
-       * capstone renders: on the broken build the walk could never get past
-       * the miki scene's narration step (block 7), so this text was
-       * unreachable in the whole chapter-1 completion path. */
+      /* The 2026-12 rebuild moved the miki character-scene + the name-katakana
+       * capstone into the combined reading milestone (stn-kana-30-reading — a
+       * 9-block station: rule-step → character-scene → name-katakana → scene →
+       * realworld-board → exercises → word-wall → wrap-up). Walk it generically:
+       * forward actions when present, answer any radiogroup (the scene's own
+       * choice reply) — the mocked grade always registers correct. The walk is
+       * pinned the moment the name-katakana capstone renders: on the broken
+       * build the walk could never get past the miki scene's narration step
+       * (block 1), so this text was unreachable in the whole chapter-1
+       * completion path. */
       const capstone = () => screen.queryByText('نامِ خودت را به کاتاکانا بساز');
       /** Wait until a forward action, an answerable radiogroup, or the
        *  capstone appears — the dialogue-player/async blocks need real ticks. */
@@ -299,9 +301,9 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
           await act(async () => {});
         }
       }
-      expect(capstone(), 'k13 walk passed the miki character-scene to the capstone').not.toBeNull();
+      expect(capstone(), 'the reading-milestone walk passed the miki character-scene to the capstone').not.toBeNull();
       // the miki scene reply really registered with the server grading
-      const sceneGrade = gradeCalls.find((g) => g.blockId === 'blk-stn-kana-k13-scene-miki');
+      const sceneGrade = gradeCalls.find((g) => g.blockId === 'blk-stn-kana-30-reading-scene-miki');
       expect(sceneGrade, 'the name-script choice was graded').toBeTruthy();
       expect(sceneGrade!.stepIndex).toBe(1);
     },

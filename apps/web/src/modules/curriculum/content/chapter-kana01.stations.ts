@@ -31,29 +31,34 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'viewed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kana-01-orientation-scene',
         titleFa: 'خوش‌آمد و سه خط ژاپنی',
-        bodyFa: 'مکالمهٔ کوتاهی که در اسلاید بعد می‌بینی و می‌شنوی را لازم نیست الان بفهمی — کاملاً طبیعی است که هیچ‌کلمه‌اش را بلد نیستی! قرارمان این است: تا پایان این فصل قدم‌به‌قدم می‌آموزی و آخرش خودت می‌توانی همین مکالمه را بخوانی و بفهمی.',
-        },
-        {
-          kind: 'dialogue-player',
+        bodyFa:
+          'مکالمهٔ کوتاهی که در اسلاید بعد می‌بینی و می‌شنوی را لازم نیست الان بفهمی — کاملاً طبیعی است که هیچ‌کلمه‌اش را بلد نیستی! قرارمان این است: تا پایان این فصل قدم‌به‌قدم می‌آموزی و آخرش خودت می‌توانی همین مکالمه را بخوانی و بفهمی.',
+      },
+      {
+        kind: 'dialogue-player',
         id: 'blk-stn-kana-01-orientation-dialogue',
         focusLineRefs: ['s-kana-welcome-01-l1', 's-kana-welcome-01-l2', 's-kana-welcome-01-l3'],
-        },
-        {
-          kind: 'scene',
+      },
+      {
+        kind: 'scene',
         id: 'blk-stn-kana-01-orientation-scripts',
         titleFa: 'سه خط ژاپنی',
-        bodyFa: 'سه خطی که در همین مکالمه شنیدی، سه خط نوشتار ژاپنی‌اند: ひらがな (هیراگانا — خط بومی)، カタカナ (کاتاکانا — خط وام‌واژه‌ها) و かんじ (کانجی — نویسه‌های برگرفته از چینی). در این فصل دو خط اول را می‌آموزی؛ کانجی هم به‌مرور به دیدت می‌آید.',
-        },
-        {
-          kind: 'wrap-up',
+        bodyFa:
+          'سه خطی که در همین مکالمه شنیدی، سه خط نوشتار ژاپنی‌اند: ひらがな (هیراگانا — خط بومی)، カタカナ (کاتاکانا — خط وام‌واژه‌ها) و かんじ (کانجی — نویسه‌های برگرفته از چینی). در این فصل دو خط اول را می‌آموزی؛ کانجی هم به‌مرور به دیدت می‌آید.',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-01-orientation-wrapup',
         titleFa: 'خوش‌آمد و سه خط ژاپنی — جمع‌بندی',
-        itemsFa: ['در این فصل هر دو خط کانای ژاپنی را می‌آموزی: هیراگانا (خط بومی) و کاتاکانا (خط وام‌واژه‌ها).', 'قرارمان ساده است: هر بار چند صدا، چند شکل، و واژه‌های واقعی‌ای که از همان لحظه می‌توانی بخوانی.'],
-        },
+        itemsFa: [
+          'در این فصل هر دو خط کانای ژاپنی را می‌آموزی: هیراگانا (خط بومی) و کاتاکانا (خط وام‌واژه‌ها).',
+          'قرارمان ساده است: هر بار چند صدا، چند شکل، و واژه‌های واقعی‌ای که از همان لحظه می‌توانی بخوانی.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -72,123 +77,144 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'kana-card',
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-02-hira-vowels-card-hira-a',
         kanaId: 'hira-a',
         showRomaji: true,
         confusableNoteFa: 'با «お» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-02-hira-vowels-card-hira-i',
         kanaId: 'hira-i',
         showRomaji: true,
         confusableNoteFa: 'دو خطِ موازیِ مورب دارد — با کاناهای تک‌خط قاطی نکن؛ جفتش را بعداً در ردیف «را» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-02-hira-vowels-card-hira-u',
         kanaId: 'hira-u',
         showRomaji: true,
         confusableNoteFa: 'این شکل «اُ» است — دُم کوتاهش رو به راست است؛ کانای مشابه را بعداً در ردیف «را» می‌بینی.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-02-hira-vowels-retrieval-1',
         exerciseIds: ['ex-kana-h1-rec-hira-a', 'ex-kana-h1-rec-hira-i', 'ex-kana-h1-rec-hira-u'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-02-hira-vowels-card-hira-e',
         kanaId: 'hira-e',
         showRomaji: true,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-02-hira-vowels-card-hira-o',
         kanaId: 'hira-o',
         showRomaji: true,
         confusableNoteFa: 'با «あ» اشتباه نشود.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-02-hira-vowels-retrieval-2',
         exerciseIds: ['ex-kana-h1-rec-hira-e', 'ex-kana-h1-rec-hira-o'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-02-hira-vowels-writing',
         characters: ['あ', 'い', 'う', 'え', 'お'],
         initialMode: 'guided',
-        focusPairs: [
-      ['あ', 'お'],
-    ],
-        instructionsFa: 'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        focusPairs: [['あ', 'お']],
+        instructionsFa:
+          'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-02-hira-vowels-recall',
-        exerciseIds: ['ex-kana-h1-rcl-hira-a', 'ex-kana-h1-rcl-hira-i', 'ex-kana-h1-rcl-hira-u', 'ex-kana-h1-rcl-hira-e', 'ex-kana-h1-rcl-hira-o'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h1-rcl-hira-a',
+          'ex-kana-h1-rcl-hira-i',
+          'ex-kana-h1-rcl-hira-u',
+          'ex-kana-h1-rcl-hira-e',
+          'ex-kana-h1-rcl-hira-o',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-02-hira-vowels-listening',
-        exerciseIds: ['ex-kana-h1-lis-hira-a', 'ex-kana-h1-lis-hira-i', 'ex-kana-h1-lis-hira-u', 'ex-kana-h1-lis-hira-e', 'ex-kana-h1-lis-hira-o'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-h1-lis-hira-a',
+          'ex-kana-h1-lis-hira-i',
+          'ex-kana-h1-lis-hira-u',
+          'ex-kana-h1-lis-hira-e',
+          'ex-kana-h1-lis-hira-o',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-02-hira-vowels-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-02-hira-vowels-0',
-        role: 'reading',
-        ja: 'え',
-        reading: 'اِ',
-        fa: 'نقاشی',
+          {
+            id: 'rd-stn-kana-02-hira-vowels-0',
+            role: 'reading',
+            ja: 'え',
+            reading: 'اِ',
+            fa: 'نقاشی',
+          },
+          {
+            id: 'rd-stn-kana-02-hira-vowels-1',
+            role: 'reading',
+            ja: 'うえ',
+            reading: 'اوِه',
+            pronFa: '«اُو»ی ژاپنی با لب‌های گردِ شل — مثل «اُو»ی بی‌فشار، نه «او»ی کشیدهٔ فارسی (u).',
+            fa: 'بالا / رو',
+          },
+          {
+            id: 'rd-stn-kana-02-hira-vowels-2',
+            role: 'reading',
+            ja: 'あう',
+            reading: 'آو',
+            pronFa: 'دو واکهٔ جدا پشت هم — «آ» و بعد «اُو»، هر دو کامل و پیوسته؛ وسطش نشکن (a-u).',
+            fa: 'ملاقات کردن',
+          },
+          {
+            id: 'rd-stn-kana-02-hira-vowels-3',
+            role: 'reading',
+            ja: 'いえ',
+            reading: 'ایه',
+            pronFa: '«اِ»ی آخر دهان کمی بازتر از «ای» فارسی است — نزدیک «ایِـ» کوتاه و باز (e).',
+            fa: 'خانه',
+          },
+          {
+            id: 'rd-stn-kana-02-hira-vowels-4',
+            role: 'reading',
+            ja: 'あおい',
+            reading: 'آؤی',
+            pronFa: 'سه واکهٔ پشت هم (a-o-i) — هر کدام یک ضرب، به هم نچسبند.',
+            fa: 'آبی',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-02-hira-vowels-1',
-        role: 'reading',
-        ja: 'うえ',
-        reading: 'اوِه',
-        pronFa: '«اُو»ی ژاپنی با لب‌های گردِ شل — مثل «اُو»ی بی‌فشار، نه «او»ی کشیدهٔ فارسی (u).',
-        fa: 'بالا / رو',
-      },
-      {
-        id: 'rd-stn-kana-02-hira-vowels-2',
-        role: 'reading',
-        ja: 'あう',
-        reading: 'آو',
-        pronFa: 'دو واکهٔ جدا پشت هم — «آ» و بعد «اُو»، هر دو کامل و پیوسته؛ وسطش نشکن (a-u).',
-        fa: 'ملاقات کردن',
-      },
-      {
-        id: 'rd-stn-kana-02-hira-vowels-3',
-        role: 'reading',
-        ja: 'いえ',
-        reading: 'ایه',
-        pronFa: '«اِ»ی آخر دهان کمی بازتر از «ای» فارسی است — نزدیک «ایِـ» کوتاه و باز (e).',
-        fa: 'خانه',
-      },
-      {
-        id: 'rd-stn-kana-02-hira-vowels-4',
-        role: 'reading',
-        ja: 'あおい',
-        reading: 'آؤی',
-        pronFa: 'سه واکهٔ پشت هم (a-o-i) — هر کدام یک ضرب، به هم نچسبند.',
-        fa: 'آبی',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-02-hira-vowels-wrapup',
         titleFa: 'ردیف あ — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: あ(آ)، い(ای)، う(او)، え(اِ)، お(اُ)', '5 واژهٔ واقعی تازه خواندنی شد — مجموع 5 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: あ(آ)، い(ای)، う(او)، え(اِ)، お(اُ)',
+          '5 واژهٔ واقعی تازه خواندنی شد — مجموع 5 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-hira-a-o', 'kn-rec-hira-a', 'kn-rec-hira-i', 'kn-rec-hira-u', 'kn-rec-hira-e', 'kn-rec-hira-o'],
+    fsrsItems: [
+      'kn-disc-hira-a-o',
+      'kn-rec-hira-a',
+      'kn-rec-hira-i',
+      'kn-rec-hira-u',
+      'kn-rec-hira-e',
+      'kn-rec-hira-o',
+    ],
   },
   {
     slug: 'stn-kana-03-hira-ka',
@@ -205,120 +231,134 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-03-hira-ka-warmup',
         exerciseIds: ['ex-kana-h2-warm-1', 'ex-kana-h2-warm-2', 'ex-kana-h2-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-03-hira-ka-card-hira-ka',
         kanaId: 'hira-ka',
         showRomaji: true,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-03-hira-ka-card-hira-ki',
         kanaId: 'hira-ki',
         showRomaji: true,
         confusableNoteFa: 'خط افقیِ دومش با خط عمودی قطع می‌شود؛ جفت نزدیکش را فردا در ردیف «سا» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-03-hira-ka-card-hira-ku',
         kanaId: 'hira-ku',
         showRomaji: true,
         confusableNoteFa: 'یک قوسِ رو به پایین است؛ کانای قوسیِ دیگری را بعداً در ردیف «ها» می‌بینی.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-03-hira-ka-retrieval-1',
         exerciseIds: ['ex-kana-h2-rec-hira-ka', 'ex-kana-h2-rec-hira-ki', 'ex-kana-h2-rec-hira-ku'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-03-hira-ka-card-hira-ke',
         kanaId: 'hira-ke',
         showRomaji: true,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-03-hira-ka-card-hira-ko',
         kanaId: 'hira-ko',
         showRomaji: true,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-03-hira-ka-retrieval-2',
         exerciseIds: ['ex-kana-h2-rec-hira-ke', 'ex-kana-h2-rec-hira-ko'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-03-hira-ka-writing',
         characters: ['か', 'き', 'く', 'け', 'こ'],
         initialMode: 'guided',
-        focusPairs: [
-      ['け', 'き'],
-    ],
-        instructionsFa: 'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        focusPairs: [['け', 'き']],
+        instructionsFa:
+          'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-03-hira-ka-recall',
-        exerciseIds: ['ex-kana-h2-rcl-hira-ka', 'ex-kana-h2-rcl-hira-ki', 'ex-kana-h2-rcl-hira-ku', 'ex-kana-h2-rcl-hira-ke', 'ex-kana-h2-rcl-hira-ko'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h2-rcl-hira-ka',
+          'ex-kana-h2-rcl-hira-ki',
+          'ex-kana-h2-rcl-hira-ku',
+          'ex-kana-h2-rcl-hira-ke',
+          'ex-kana-h2-rcl-hira-ko',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-03-hira-ka-listening',
-        exerciseIds: ['ex-kana-h2-lis-hira-ka', 'ex-kana-h2-lis-hira-ki', 'ex-kana-h2-lis-hira-ku', 'ex-kana-h2-lis-hira-ke', 'ex-kana-h2-lis-hira-ko'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-h2-lis-hira-ka',
+          'ex-kana-h2-lis-hira-ki',
+          'ex-kana-h2-lis-hira-ku',
+          'ex-kana-h2-lis-hira-ke',
+          'ex-kana-h2-lis-hira-ko',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-03-hira-ka-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-03-hira-ka-0',
-        role: 'reading',
-        ja: 'いく',
-        reading: 'ایکو',
-        fa: 'رفتن',
+          {
+            id: 'rd-stn-kana-03-hira-ka-0',
+            role: 'reading',
+            ja: 'いく',
+            reading: 'ایکو',
+            fa: 'رفتن',
+          },
+          {
+            id: 'rd-stn-kana-03-hira-ka-1',
+            role: 'reading',
+            ja: 'ここ',
+            reading: 'کوکو',
+            fa: 'اینجا',
+          },
+          {
+            id: 'rd-stn-kana-03-hira-ka-2',
+            role: 'reading',
+            ja: 'かう',
+            reading: 'کاو',
+            fa: 'خریدن',
+          },
+          {
+            id: 'rd-stn-kana-03-hira-ka-3',
+            role: 'reading',
+            ja: 'かく',
+            reading: 'کاکو',
+            fa: 'نوشتن',
+          },
+          {
+            id: 'rd-stn-kana-03-hira-ka-4',
+            role: 'reading',
+            ja: 'おく',
+            reading: 'اُکو',
+            fa: 'داخل / عقب',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-03-hira-ka-1',
-        role: 'reading',
-        ja: 'ここ',
-        reading: 'کوکو',
-        fa: 'اینجا',
-      },
-      {
-        id: 'rd-stn-kana-03-hira-ka-2',
-        role: 'reading',
-        ja: 'かう',
-        reading: 'کاو',
-        fa: 'خریدن',
-      },
-      {
-        id: 'rd-stn-kana-03-hira-ka-3',
-        role: 'reading',
-        ja: 'かく',
-        reading: 'کاکو',
-        fa: 'نوشتن',
-      },
-      {
-        id: 'rd-stn-kana-03-hira-ka-4',
-        role: 'reading',
-        ja: 'おく',
-        reading: 'اُکو',
-        fa: 'داخل / عقب',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-03-hira-ka-wrapup',
         titleFa: 'ردیف か — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: か(کا)، き(کی)، く(کو)، け(که)، こ(کُ)', '8 واژهٔ واقعی تازه خواندنی شد — مجموع 13 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: か(کا)، き(کی)، く(کو)، け(که)، こ(کُ)',
+          '8 واژهٔ واقعی تازه خواندنی شد — مجموع 13 واژه از جزوهٔ N5',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-hira-ka', 'kn-rec-hira-ki', 'kn-rec-hira-ku', 'kn-rec-hira-ke', 'kn-rec-hira-ko'],
   },
@@ -337,123 +377,146 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-04-hira-sa-warmup',
         exerciseIds: ['ex-kana-h3-warm-1', 'ex-kana-h3-warm-2', 'ex-kana-h3-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-04-hira-sa-card-hira-sa',
         kanaId: 'hira-sa',
         showRomaji: true,
-        confusableNoteFa: 'خطِ افقیِ اولش با عمودی قطع می‌شود (با «き» اشتباه نشود)؛ جفتِ دیگرش را بعداً در ردیف «تا» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+        confusableNoteFa:
+          'خطِ افقیِ اولش با عمودی قطع می‌شود (با «き» اشتباه نشود)؛ جفتِ دیگرش را بعداً در ردیف «تا» می‌بینی.',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-04-hira-sa-card-hira-shi',
         kanaId: 'hira-shi',
         showRomaji: true,
-        confusableNoteFa: 'این «شی» است: یک خطِ تقریباً عمودی + قوسِ کوتاه؛ کانای قوسیِ دیگری را بعداً در ردیف «تا» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+        confusableNoteFa:
+          'این «شی» است: یک خطِ تقریباً عمودی + قوسِ کوتاه؛ کانای قوسیِ دیگری را بعداً در ردیف «تا» می‌بینی.',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-04-hira-sa-card-hira-su',
         kanaId: 'hira-su',
         showRomaji: true,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-04-hira-sa-retrieval-1',
-        exerciseIds: ['ex-kana-h3-rec-hira-sa', 'ex-kana-h3-rec-hira-shi', 'ex-kana-h3-rec-hira-su'],
-        },
-        {
-          kind: 'kana-card',
+        exerciseIds: ['ex-kana-h3-rec-hira-su', 'ex-kana-h3-rec-hira-sa', 'ex-kana-h3-rec-hira-shi'],
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-04-hira-sa-card-hira-se',
         kanaId: 'hira-se',
         showRomaji: true,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-04-hira-sa-card-hira-so',
         kanaId: 'hira-so',
         showRomaji: true,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-04-hira-sa-retrieval-2',
         exerciseIds: ['ex-kana-h3-rec-hira-se', 'ex-kana-h3-rec-hira-so'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-04-hira-sa-writing',
         characters: ['さ', 'し', 'す', 'せ', 'そ'],
         initialMode: 'guided',
-        focusPairs: [
-      ['さ', 'き'],
-    ],
-        instructionsFa: 'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        focusPairs: [['さ', 'き']],
+        instructionsFa:
+          'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-04-hira-sa-recall',
-        exerciseIds: ['ex-kana-h3-rcl-hira-sa', 'ex-kana-h3-rcl-hira-shi', 'ex-kana-h3-rcl-hira-su', 'ex-kana-h3-rcl-hira-se', 'ex-kana-h3-rcl-hira-so'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h3-rcl-hira-sa',
+          'ex-kana-h3-rcl-hira-shi',
+          'ex-kana-h3-rcl-hira-su',
+          'ex-kana-h3-rcl-hira-se',
+          'ex-kana-h3-rcl-hira-so',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-04-hira-sa-listening',
-        exerciseIds: ['ex-kana-h3-lis-hira-sa', 'ex-kana-h3-lis-hira-shi', 'ex-kana-h3-lis-hira-su', 'ex-kana-h3-lis-hira-se', 'ex-kana-h3-lis-hira-so'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-h3-lis-hira-sa',
+          'ex-kana-h3-lis-hira-shi',
+          'ex-kana-h3-lis-hira-su',
+          'ex-kana-h3-lis-hira-se',
+          'ex-kana-h3-lis-hira-so',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-04-hira-sa-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-04-hira-sa-0',
-        role: 'reading',
-        ja: 'かさ',
-        reading: 'کاسا',
-        fa: 'چتر',
+          {
+            id: 'rd-stn-kana-04-hira-sa-0',
+            role: 'reading',
+            ja: 'かさ',
+            reading: 'کاسا',
+            fa: 'چتر',
+          },
+          {
+            id: 'rd-stn-kana-04-hira-sa-1',
+            role: 'reading',
+            ja: 'いす',
+            reading: 'ایسو',
+            fa: 'صندلی',
+          },
+          {
+            id: 'rd-stn-kana-04-hira-sa-2',
+            role: 'reading',
+            ja: 'そこ',
+            reading: 'سُکو',
+            fa: 'آنجا',
+          },
+          {
+            id: 'rd-stn-kana-04-hira-sa-3',
+            role: 'reading',
+            ja: 'あさ',
+            reading: 'اَسا',
+            fa: 'صبح',
+          },
+          {
+            id: 'rd-stn-kana-04-hira-sa-4',
+            role: 'reading',
+            ja: 'すし',
+            reading: 'سوشی',
+            pronFa: '«اُو»ی «سو» خیلی کوتاه و بی‌رنگ است، لب‌ها به‌سختی گرد می‌شوند: نزدیک «سـِش» (su).',
+            fa: 'سوشی',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-04-hira-sa-1',
-        role: 'reading',
-        ja: 'いす',
-        reading: 'ایسو',
-        fa: 'صندلی',
-      },
-      {
-        id: 'rd-stn-kana-04-hira-sa-2',
-        role: 'reading',
-        ja: 'そこ',
-        reading: 'سُکو',
-        fa: 'آنجا',
-      },
-      {
-        id: 'rd-stn-kana-04-hira-sa-3',
-        role: 'reading',
-        ja: 'あさ',
-        reading: 'اَسا',
-        fa: 'صبح',
-      },
-      {
-        id: 'rd-stn-kana-04-hira-sa-4',
-        role: 'reading',
-        ja: 'すし',
-        reading: 'سوشی',
-        pronFa: '«اُو»ی «سو» خیلی کوتاه و بی‌رنگ است، لب‌ها به‌سختی گرد می‌شوند: نزدیک «سـِش» (su).',
-        fa: 'سوشی',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-04-hira-sa-wrapup',
         titleFa: 'ردیف さ — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: さ(سا)، し(شی)، す(سو)، せ(سه)، そ(سُ)', '6 واژهٔ واقعی تازه خواندنی شد — مجموع 19 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: さ(سا)، し(شی)، す(سو)، せ(سه)، そ(سُ)',
+          '6 واژهٔ واقعی تازه خواندنی شد — مجموع 19 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-hira-ki-sa', 'kn-rec-hira-sa', 'kn-rec-hira-shi', 'kn-rec-hira-su', 'kn-rec-hira-se', 'kn-rec-hira-so'],
+    fsrsItems: [
+      'kn-disc-hira-ki-sa',
+      'kn-rec-hira-sa',
+      'kn-rec-hira-shi',
+      'kn-rec-hira-su',
+      'kn-rec-hira-se',
+      'kn-rec-hira-so',
+    ],
   },
   {
     slug: 'stn-kana-05-review-aks',
@@ -470,43 +533,48 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kana-05-review-aks-scene',
         titleFa: 'مرور ۱ — سه ردیف نخست',
-        bodyFa: 'تا اینجا سه ردیف نخست هیراگانا (あ، か، さ) را آموخته‌ای — پانزده نشانهٔ نخست مسیر. این ایستگاه آموزش تازه‌ای ندارد؛ فقط با تمرین، آموخته‌هایت را از حافظهٔ فعال بیرون می‌کشی: شکل‌ها را می‌شناسی، صداها را از هم جدا می‌کنی و واژه‌های واقعی می‌خوانی. جایی گیر کردی، سرنخ‌ها قدم‌به‌قدم کمک می‌کنند.',
-        },
-        {
-          kind: 'exercise',
+        bodyFa:
+          'تا اینجا سه ردیف نخست هیراگانا (あ، か، さ) را آموخته‌ای — پانزده نشانهٔ نخست مسیر. این ایستگاه آموزش تازه‌ای ندارد؛ فقط با تمرین، آموخته‌هایت را از حافظهٔ فعال بیرون می‌کشی: شکل‌ها را می‌شناسی، صداها را از هم جدا می‌کنی و واژه‌های واقعی می‌خوانی. جایی گیر کردی، سرنخ‌ها قدم‌به‌قدم کمک می‌کنند.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-05-review-aks-rec',
         exerciseIds: ['ex-kana-p1-rec-sa', 'ex-kana-p1-rec-o', 'ex-kana-p1-rec-ki'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-05-review-aks-lis',
         exerciseIds: ['ex-kana-p1-lis-ko', 'ex-kana-p1-lis-shi'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-05-review-aks-rcl',
         exerciseIds: ['ex-kana-p1-rcl-a', 'ex-kana-p1-rcl-shi'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-05-review-aks-dec',
         exerciseIds: ['ex-kana-p1-dec-asa', 'ex-kana-p1-dec-sushi'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-05-review-aks-mixed',
         exerciseIds: ['ex-kana-p1-lis-so', 'ex-kana-p1-dec-kasa'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-05-review-aks-wrapup',
         titleFa: 'تمرین ۱ — جمع‌بندی',
-        itemsFa: ['پانزده کانای سه ردیف اول را از روی شکل و صدا می‌شناسی', 'جفت‌های شبیه あ/お و き/さ را با نشانهٔ تمایزشان جدا می‌کنی', 'واژه‌های واقعی را کانا‌به‌کانا و بی‌عجله می‌خوانی'],
-        },
+        itemsFa: [
+          'پانزده کانای سه ردیف اول را از روی شکل و صدا می‌شناسی',
+          'جفت‌های شبیه あ/お و き/さ را با نشانهٔ تمایزشان جدا می‌کنی',
+          'واژه‌های واقعی را کانا‌به‌کانا و بی‌عجله می‌خوانی',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -525,117 +593,139 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-06-hira-ta-warmup',
         exerciseIds: ['ex-kana-h4-warm-1', 'ex-kana-h4-warm-2', 'ex-kana-h4-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-06-hira-ta-card-hira-ta',
         kanaId: 'hira-ta',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-06-hira-ta-card-hira-chi',
         kanaId: 'hira-chi',
         showRomaji: false,
         confusableNoteFa: 'با «さ» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-06-hira-ta-card-hira-tsu',
         kanaId: 'hira-tsu',
         showRomaji: false,
         confusableNoteFa: 'با «し» اشتباه نشود.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-06-hira-ta-retrieval-1',
         exerciseIds: ['ex-kana-h9-rec-hira-ta', 'ex-kana-h9-rec-hira-chi', 'ex-kana-h9-rec-hira-tsu'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-06-hira-ta-card-hira-te',
         kanaId: 'hira-te',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-06-hira-ta-card-hira-to',
         kanaId: 'hira-to',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-06-hira-ta-retrieval-2',
         exerciseIds: ['ex-kana-h9-rec-hira-te', 'ex-kana-h9-rec-hira-to'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-06-hira-ta-writing',
         characters: ['た', 'ち', 'つ', 'て', 'と'],
         initialMode: 'guided',
-        focusPairs: [
-      ['つ', 'し'],
-    ],
-        instructionsFa: 'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        focusPairs: [['つ', 'し']],
+        instructionsFa:
+          'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-06-hira-ta-recall',
-        exerciseIds: ['ex-kana-h9-rcl-hira-ta', 'ex-kana-h9-rcl-hira-chi', 'ex-kana-h9-rcl-hira-tsu', 'ex-kana-h9-rcl-hira-te', 'ex-kana-h9-rcl-hira-to'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h9-rcl-hira-ta',
+          'ex-kana-h9-rcl-hira-chi',
+          'ex-kana-h9-rcl-hira-tsu',
+          'ex-kana-h9-rcl-hira-te',
+          'ex-kana-h9-rcl-hira-to',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-06-hira-ta-listening',
-        exerciseIds: ['ex-kana-h9-lis-hira-ta', 'ex-kana-h9-lis-hira-chi', 'ex-kana-h9-lis-hira-tsu', 'ex-kana-h9-lis-hira-te', 'ex-kana-h9-lis-hira-to'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-h9-lis-hira-ta',
+          'ex-kana-h9-lis-hira-chi',
+          'ex-kana-h9-lis-hira-tsu',
+          'ex-kana-h9-lis-hira-te',
+          'ex-kana-h9-lis-hira-to',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-06-hira-ta-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-06-hira-ta-0',
-        role: 'reading',
-        ja: 'けさ',
-        reading: 'کِه‌سا',
-        fa: 'امروز صبح',
-        pronFa: 'کِ — سا؛ دو مورا.',
+          {
+            id: 'rd-stn-kana-06-hira-ta-0',
+            role: 'reading',
+            ja: 'けさ',
+            reading: 'کِه‌سا',
+            fa: 'امروز صبح',
+            pronFa: 'کِ — سا؛ دو مورا.',
+          },
+          {
+            id: 'rd-stn-kana-06-hira-ta-1',
+            role: 'reading',
+            ja: 'たかい',
+            reading: 'تاکای',
+            fa: 'بالا / بلند',
+            pronFa: 'تا — کای؛ صفت حال.',
+          },
+          {
+            id: 'rd-stn-kana-06-hira-ta-2',
+            role: 'reading',
+            ja: 'あつい',
+            reading: 'آتسویی',
+            fa: 'گرم / داغ',
+          },
+          {
+            id: 'rd-stn-kana-06-hira-ta-3',
+            role: 'reading',
+            ja: 'あした',
+            reading: 'آشیتا',
+            fa: 'فردا',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-06-hira-ta-1',
-        role: 'reading',
-        ja: 'たかい',
-        reading: 'تاکای',
-        fa: 'بالا / بلند',
-        pronFa: 'تا — کای؛ صفت حال.',
-      },
-      {
-        id: 'rd-stn-kana-06-hira-ta-2',
-        role: 'reading',
-        ja: 'あつい',
-        reading: 'آتسویی',
-        fa: 'گرم / داغ',
-      },
-      {
-        id: 'rd-stn-kana-06-hira-ta-3',
-        role: 'reading',
-        ja: 'あした',
-        reading: 'آشیتا',
-        fa: 'فردا',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-06-hira-ta-wrapup',
         titleFa: 'ردیف た — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: た(تا)، ち(چی)، つ(تسو)، て(ته)، と(تُ)', '7 واژهٔ واقعی تازه خواندنی شد — مجموع 26 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: た(تا)، ち(چی)، つ(تسو)، て(ته)، と(تُ)',
+          '7 واژهٔ واقعی تازه خواندنی شد — مجموع 26 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-hira-shi-tsu', 'kn-disc-hira-sa-chi', 'kn-rec-hira-ta', 'kn-rec-hira-chi', 'kn-rec-hira-tsu', 'kn-rec-hira-te', 'kn-rec-hira-to'],
+    fsrsItems: [
+      'kn-disc-hira-shi-tsu',
+      'kn-disc-hira-sa-chi',
+      'kn-rec-hira-ta',
+      'kn-rec-hira-chi',
+      'kn-rec-hira-tsu',
+      'kn-rec-hira-te',
+      'kn-rec-hira-to',
+    ],
   },
   {
     slug: 'stn-kana-07-hira-na',
@@ -652,119 +742,136 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-07-hira-na-warmup',
         exerciseIds: ['ex-kana-h10-warm-1', 'ex-kana-h10-warm-2', 'ex-kana-h10-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-07-hira-na-card-hira-na',
         kanaId: 'hira-na',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-07-hira-na-card-hira-ni',
         kanaId: 'hira-ni',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-07-hira-na-card-hira-nu',
         kanaId: 'hira-nu',
         showRomaji: false,
         confusableNoteFa: 'حلقهٔ کوچک دارد و دُمش رو به پایین است؛ جفتش را بعداً در ردیف «ما» می‌بینی.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-07-hira-na-retrieval-1',
         exerciseIds: ['ex-kana-h8-rec-hira-na', 'ex-kana-h8-rec-hira-ni', 'ex-kana-h8-rec-hira-nu'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-07-hira-na-card-hira-ne',
         kanaId: 'hira-ne',
         showRomaji: false,
-        confusableNoteFa: 'حلقهٔ کوچک + دُمِ بلندِ رو به پایین؛ دو کانای مشابه را بعداً در ردیف‌های «را» و «وا» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+        confusableNoteFa:
+          'حلقهٔ کوچک + دُمِ بلندِ رو به پایین؛ دو کانای مشابه را بعداً در ردیف‌های «را» و «وا» می‌بینی.',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-07-hira-na-card-hira-no',
         kanaId: 'hira-no',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-07-hira-na-retrieval-2',
-        exerciseIds: ['ex-kana-h8-rec-hira-ne', 'ex-kana-h8-rec-hira-no'],
-        },
-        {
-          kind: 'writing-practice',
+        exerciseIds: ['ex-kana-h8-rec-hira-no', 'ex-kana-h8-rec-hira-ne'],
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-07-hira-na-writing',
         characters: ['な', 'に', 'ぬ', 'ね', 'の'],
         initialMode: 'guided',
         focusPairs: [],
-        instructionsFa: 'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        instructionsFa:
+          'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-07-hira-na-recall',
-        exerciseIds: ['ex-kana-h8-rcl-hira-na', 'ex-kana-h8-rcl-hira-ni', 'ex-kana-h8-rcl-hira-nu', 'ex-kana-h8-rcl-hira-ne', 'ex-kana-h8-rcl-hira-no'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h8-rcl-hira-na',
+          'ex-kana-h8-rcl-hira-ni',
+          'ex-kana-h8-rcl-hira-nu',
+          'ex-kana-h8-rcl-hira-ne',
+          'ex-kana-h8-rcl-hira-no',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-07-hira-na-listening',
-        exerciseIds: ['ex-kana-h8-lis-hira-na', 'ex-kana-h8-lis-hira-ni', 'ex-kana-h8-lis-hira-nu', 'ex-kana-h8-lis-hira-ne', 'ex-kana-h8-lis-hira-no'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-h8-lis-hira-na',
+          'ex-kana-h8-lis-hira-ni',
+          'ex-kana-h8-lis-hira-nu',
+          'ex-kana-h8-lis-hira-ne',
+          'ex-kana-h8-lis-hira-no',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-07-hira-na-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-07-hira-na-0',
-        role: 'reading',
-        ja: 'くに',
-        reading: 'کوونی',
-        fa: 'کشور',
+          {
+            id: 'rd-stn-kana-07-hira-na-0',
+            role: 'reading',
+            ja: 'くに',
+            reading: 'کوونی',
+            fa: 'کشور',
+          },
+          {
+            id: 'rd-stn-kana-07-hira-na-1',
+            role: 'reading',
+            ja: 'この',
+            reading: 'کُنو',
+            fa: 'این (قبل از اسم)',
+          },
+          {
+            id: 'rd-stn-kana-07-hira-na-2',
+            role: 'reading',
+            ja: 'その',
+            reading: 'سُنو',
+            fa: 'آن (قبل از اسم)',
+          },
+          {
+            id: 'rd-stn-kana-07-hira-na-3',
+            role: 'reading',
+            ja: 'あの',
+            reading: 'آنو',
+            fa: 'آن (اشاره از راه دور)',
+          },
+          {
+            id: 'rd-stn-kana-07-hira-na-4',
+            role: 'reading',
+            ja: 'あなた',
+            reading: 'آناتا',
+            fa: 'شما / تو',
+            pronFa: 'آ — نا — تا؛ سه مورا.',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-07-hira-na-1',
-        role: 'reading',
-        ja: 'この',
-        reading: 'کُنو',
-        fa: 'این (قبل از اسم)',
-      },
-      {
-        id: 'rd-stn-kana-07-hira-na-2',
-        role: 'reading',
-        ja: 'その',
-        reading: 'سُنو',
-        fa: 'آن (قبل از اسم)',
-      },
-      {
-        id: 'rd-stn-kana-07-hira-na-3',
-        role: 'reading',
-        ja: 'あの',
-        reading: 'آنو',
-        fa: 'آن (اشاره از راه دور)',
-      },
-      {
-        id: 'rd-stn-kana-07-hira-na-4',
-        role: 'reading',
-        ja: 'あなた',
-        reading: 'آناتا',
-        fa: 'شما / تو',
-        pronFa: 'آ — نا — تا؛ سه مورا.',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-07-hira-na-wrapup',
         titleFa: 'ردیف な — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: な(نا)، に(نی)، ぬ(نو)، ね(نه)، の(نُ)', '8 واژهٔ واقعی تازه خواندنی شد — مجموع 34 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: な(نا)، に(نی)، ぬ(نو)، ね(نه)، の(نُ)',
+          '8 واژهٔ واقعی تازه خواندنی شد — مجموع 34 واژه از جزوهٔ N5',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-hira-na', 'kn-rec-hira-ni', 'kn-rec-hira-nu', 'kn-rec-hira-ne', 'kn-rec-hira-no'],
   },
@@ -783,179 +890,185 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'kana-card',
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-08-hira-n-card-hira-n',
         kanaId: 'hira-n',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-08-hira-n-retrieval-1',
         exerciseIds: ['ex-kana-h7-rec-hira-n'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-08-hira-n-writing',
         characters: ['ん'],
         initialMode: 'guided',
         focusPairs: [],
         instructionsFa: 'این نویسهٔ ویژهٔ پایان هیراگانا فقط یک ضربهٔ قلم دارد — از حافظه هم بنویسش.',
-        },
-        {
-          kind: 'rule-prereq',
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kana-08-hira-n-prereq',
         titleFa: 'پیش از شروع: هر کانا در خواندن یک موراست — ولی در نوشتن چند «ضربهٔ قلم» دارد؟',
         items: [
-      {
-        glyph: 'さ',
-        readingFa: 'سا',
-        noteFa: 'در خواندن یک مورا؛ در نوشتن ۳ ضربهٔ قلم (با ترتیب: افقی، بلندِ خمیده، پایینِ خمیده).',
+          {
+            glyph: 'さ',
+            readingFa: 'سا',
+            noteFa: 'در خواندن یک مورا؛ در نوشتن ۳ ضربهٔ قلم (با ترتیب: افقی، بلندِ خمیده، پایینِ خمیده).',
+          },
+          {
+            glyph: 'せ',
+            readingFa: 'سِ',
+            noteFa: 'در خواندن یک مورا؛ در نوشتن ۳ ضربهٔ قلم (با ترتیب: افقی، عمودی، افقیِ کشیدهٔ خمیده).',
+          },
+        ],
       },
       {
-        glyph: 'せ',
-        readingFa: 'سِ',
-        noteFa: 'در خواندن یک مورا؛ در نوشتن ۳ ضربهٔ قلم (با ترتیب: افقی، عمودی، افقیِ کشیدهٔ خمیده).',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kana-08-hira-n-warmup',
         exerciseIds: ['ex-kana-h7-warm-1', 'ex-kana-h7-warm-2', 'ex-kana-h7-warm-3'],
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-08-hira-n-step-sensei',
         role: 'notice',
         bodyFa: '«معلم»: سِن — سِ — ای. ん خودش یک ضربهٔ کامل است، هم‌عرضِ هر کانا — نه یک «ن»ی سبکِ آخر واژه.',
         word: {
-      ja: 'せんせい',
-      readingFa: 'سِنسِی',
-      fa: 'معلم / استاد',
-      highlight: ['ん'],
-      beats: 4,
-    },
+          ja: 'せんせい',
+          readingFa: 'سِنسِی',
+          fa: 'معلم / استاد',
+          highlight: ['ん'],
+          beats: 4,
         },
-        {
-          kind: 'rule-contrast',
+      },
+      {
+        kind: 'rule-contrast',
         id: 'blk-stn-kana-08-hira-n-contrast-san',
         titleFa: 'همهٔ ضربه‌ها را بشمار',
         a: {
-      ja: 'さん',
-      readingFa: 'سان',
-      fa: 'عدد ۳ / پسوند محترمانه',
-      highlight: ['ん'],
-      beats: 2,
-    },
+          ja: 'さん',
+          readingFa: 'سان',
+          fa: 'عدد ۳ / پسوند محترمانه',
+          highlight: ['ん'],
+          beats: 2,
+        },
         b: {
-      ja: 'せんせい',
-      readingFa: 'سِنسِی',
-      fa: 'معلم',
-      highlight: ['ん'],
-      beats: 4,
-    },
+          ja: 'せんせい',
+          readingFa: 'سِنسِی',
+          fa: 'معلم',
+          highlight: ['ん'],
+          beats: 4,
+        },
         ask: {
-      questionFa: '«سِنسِی» چند ضربه دارد؟',
-      options: [
-        {
-          id: 'a',
-          label: 'سه ضربه',
+          questionFa: '«سِنسِی» چند ضربه دارد؟',
+          options: [
+            {
+              id: 'a',
+              label: 'سه ضربه',
+            },
+            {
+              id: 'b',
+              label: 'چهار ضربه',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa: 'چهار: سِ — ن — سِ — ای. اگر ん را نشماری «سِنسِ» می‌ماند — واژه‌ای که وجود ندارد.',
         },
-        {
-          id: 'b',
-          label: 'چهار ضربه',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'چهار: سِ — ن — سِ — ای. اگر ん را نشماری «سِنسِ» می‌ماند — واژه‌ای که وجود ندارد.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-08-hira-n-step-concept',
         role: 'explain',
         titleFa: 'ん — یک مورای کامل',
-        bodyFa: '「ん」 صامتِ ساکتِ آخر نیست؛ یک ضربهٔ کامل است. نکتهٔ گوش: آوای ん با حرف بعدی کمی عوض می‌شود (مثل هم‌جذب فارسی) — اما در شمارش همیشه یک موراست.',
+        bodyFa:
+          '「ん」 صامتِ ساکتِ آخر نیست؛ یک ضربهٔ کامل است. نکتهٔ گوش: آوای ん با حرف بعدی کمی عوض می‌شود (مثل هم‌جذب فارسی) — اما در شمارش همیشه یک موراست.',
         miniTable: {
-      headers: ['واژه', 'موراها', 'خوانش'],
-      rows: [
-        ['さん (عدد ۳)', 'さ+ん = ۲', 'سان'],
-        ['せんせい (معلم)', 'せ+ん+せ+い = ۴', 'سِنسِی'],
-      ],
-    },
+          headers: ['واژه', 'موراها', 'خوانش'],
+          rows: [
+            ['さん (عدد ۳)', 'さ+ん = ۲', 'سان'],
+            ['せんせい (معلم)', 'せ+ん+せ+い = ۴', 'سِنسِی'],
+          ],
         },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-08-hira-n-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-08-hira-n-0',
-        role: 'reading',
-        ja: 'さん',
-        reading: 'سان',
-        fa: 'پسوند محترمانه پس از نام',
+          {
+            id: 'rd-stn-kana-08-hira-n-0',
+            role: 'reading',
+            ja: 'さん',
+            reading: 'سان',
+            fa: 'پسوند محترمانه پس از نام',
+          },
+          {
+            id: 'rd-stn-kana-08-hira-n-1',
+            role: 'reading',
+            ja: 'せんせい',
+            reading: 'سِنسِی',
+            pronFa: '«اِی» آخر کشیده است و خمِ «ی» ندارد — «سِنسِیی» با «اِی» بلند (ē).',
+            fa: 'معلم / استاد',
+          },
+          {
+            id: 'rd-stn-kana-08-hira-n-2',
+            role: 'reading',
+            ja: 'かんこく',
+            reading: 'کانکوکو',
+            fa: 'کره',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-08-hira-n-1',
-        role: 'reading',
-        ja: 'せんせい',
-        reading: 'سِنسِی',
-        pronFa: '«اِی» آخر کشیده است و خمِ «ی» ندارد — «سِنسِیی» با «اِی» بلند (ē).',
-        fa: 'معلم / استاد',
-      },
-      {
-        id: 'rd-stn-kana-08-hira-n-2',
-        role: 'reading',
-        ja: 'かんこく',
-        reading: 'کانکوکو',
-        fa: 'کره',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kana-08-hira-n-guided',
         exerciseIds: ['ex-kana-h7-nas-1', 'ex-kana-h7-nas-2'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-08-hira-n-independent',
         exerciseIds: ['ex-kana-h7-lis-1', 'ex-kana-h7-asm-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-08-hira-n-recall',
         exerciseIds: ['ex-kana-h7-rcl-hira-n'],
-        },
-        {
-          kind: 'rule-card',
+      },
+      {
+        kind: 'rule-card',
         id: 'blk-stn-kana-08-hira-n-rule-nasal',
         patternJa: 'せんせい = せ·ん·せ·い (۴ مورا)',
         titleFa: 'کارت مرجع: ん مورایی',
-        bodyFa: '「ん» یک ضربهٔ کامل است، هم‌عرضِ هر کانا. اگر آن را «ن»ی سبک بخوانی و نشماری، 「せんせい» را «سِنسِ» می‌خوانی — و این واژه وجود ندارد.',
+        bodyFa:
+          '「ん» یک ضربهٔ کامل است، هم‌عرضِ هر کانا. اگر آن را «ن»ی سبک بخوانی و نشماری، 「せんせい» را «سِنسِ» می‌خوانی — و این واژه وجود ندارد.',
         structureTable: {
-      headers: ['واژه', 'موراها', 'خوانش'],
-      rows: [
-        ['さん (عدد ۳)', 'さ+ん = ۲', 'سان'],
-        ['せんせい (معلم)', 'せ+ん+せ+い = ۴', 'سِنسِی'],
-        ['せんせ (نادرست)', 'واژهٔ ژاپنی نیست — مورای آخر حذف شده', '—'],
-      ],
-    },
-        persianBridgeFa: 'با انگشت بشمار: سِ-ن-سِ-ی. چهار ضربه. اگر سه ضربه می‌شماریم، 「ん」 یا 「い» را جا انداخته‌ایم.',
-        honestyLabelFa: 'تغییر آوای 「ん» بر اساس صامت بعد (m/n/ŋ) آگاهی‌بخش است — در سطح N5 ارزیابی نمی‌شود.',
+          headers: ['واژه', 'موراها', 'خوانش'],
+          rows: [
+            ['さん (عدد ۳)', 'さ+ん = ۲', 'سان'],
+            ['せんせい (معلم)', 'せ+ん+せ+い = ۴', 'سِنسِی'],
+            ['せんせ (نادرست)', 'واژهٔ ژاپنی نیست — مورای آخر حذف شده', '—'],
+          ],
         },
-        {
-          kind: 'exercise',
+        persianBridgeFa:
+          'با انگشت بشمار: سِ-ن-سِ-ی. چهار ضربه. اگر سه ضربه می‌شماریم، 「ん」 یا 「い» را جا انداخته‌ایم.',
+        honestyLabelFa: 'تغییر آوای 「ん» بر اساس صامت بعد (m/n/ŋ) آگاهی‌بخش است — در سطح N5 ارزیابی نمی‌شود.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-08-hira-n-listening',
         exerciseIds: ['ex-kana-h7-lis-hira-n'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-08-hira-n-wrapup',
         titleFa: 'ん — جمع‌بندی',
-        itemsFa: ['1 کانای جدید: ん(ن) — یک مورای کامل، نه «ن»ی سبک.', 'شمارش ضربه را تمرین کردی: さん (۲)، せんせい (۴).'],
-        },
+        itemsFa: [
+          '1 کانای جدید: ん(ن) — یک مورای کامل، نه «ن»ی سبک.',
+          'شمارش ضربه را تمرین کردی: さん (۲)، せんせい (۴).',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-hira-n'],
   },
@@ -974,48 +1087,53 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kana-09-review-tn-scene',
         titleFa: 'تمرین ۲ — ん و ردیف‌های ن/ت',
-        bodyFa: 'در این بخش سنگین‌ترین بار گلیفی مسیر را خواندی: ん و ردیف‌های な و た — یازده کانای تازه با چند جفت شبیه چالشی (さ/ち، し/つ، た/な، ん/そ). این تمرین قبل از رفتن سراغ ردیف‌های بعدی، آن‌ها را در حافظهٔ تازه جا می‌اندازد: هم از شکل، هم از صدا، هم در واژه‌های واقعی با ん.',
-        },
-        {
-          kind: 'exercise',
+        bodyFa:
+          'در این بخش سنگین‌ترین بار گلیفی مسیر را خواندی: ん و ردیف‌های な و た — یازده کانای تازه با چند جفت شبیه چالشی (さ/ち، し/つ، た/な، ん/そ). این تمرین قبل از رفتن سراغ ردیف‌های بعدی، آن‌ها را در حافظهٔ تازه جا می‌اندازد: هم از شکل، هم از صدا، هم در واژه‌های واقعی با ん.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-09-review-tn-rec',
         exerciseIds: ['ex-kana-p2-rec-na', 'ex-kana-p2-rec-nu', 'ex-kana-p2-rec-chi', 'ex-kana-p2-rec-to'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-09-review-tn-lis',
         exerciseIds: ['ex-kana-p2-lis-ni', 'ex-kana-p2-lis-tsu'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-09-review-tn-rcl',
         exerciseIds: ['ex-kana-p2-rcl-tsu', 'ex-kana-p2-rec-ta', 'ex-kana-p2-rec-n'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-09-review-tn-dec',
         exerciseIds: ['ex-kana-p2-dec-kuni', 'ex-kana-p2-dec-sono', 'ex-kana-p2-dec-ashita'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-09-review-tn-word',
         exerciseIds: ['ex-kana-p2-dec-sensei', 'ex-kana-p2-dec-san'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-09-review-tn-mixed',
         exerciseIds: ['ex-kana-p2-lis-to', 'ex-kana-p2-dec-atsui'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-09-review-tn-wrapup',
         titleFa: 'تمرین ۲ — جمع‌بندی',
-        itemsFa: ['صدای ん را به‌عنوان یک ضربهٔ کامل می‌شناسی و در واژه می‌خوانی', 'جفت‌های さ/ち و し/つ و た/な را با نشانهٔ تمایزشان جدا می‌کنی', 'شش ردیف نخست هیراگانا را در واژه‌های واقعی روان می‌خوانی'],
-        },
+        itemsFa: [
+          'صدای ん را به‌عنوان یک ضربهٔ کامل می‌شناسی و در واژه می‌خوانی',
+          'جفت‌های さ/ち و し/つ و た/な را با نشانهٔ تمایزشان جدا می‌کنی',
+          'شش ردیف نخست هیراگانا را در واژه‌های واقعی روان می‌خوانی',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -1034,129 +1152,157 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-10-hira-ha-warmup',
-        exerciseIds: ['ex-stn-kana-10-hira-ha-warm-1', 'ex-stn-kana-10-hira-ha-warm-2', 'ex-stn-kana-10-hira-ha-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+        exerciseIds: [
+          'ex-stn-kana-10-hira-ha-warm-1',
+          'ex-stn-kana-10-hira-ha-warm-2',
+          'ex-stn-kana-10-hira-ha-warm-3',
+        ],
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-10-hira-ha-card-hira-ha',
         kanaId: 'hira-ha',
         showRomaji: false,
         confusableNoteFa: 'با «ほ» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-10-hira-ha-card-hira-hi',
         kanaId: 'hira-hi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-10-hira-ha-card-hira-fu',
         kanaId: 'hira-fu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-10-hira-ha-retrieval-1',
-        exerciseIds: ['ex-kana-h12-rec-hira-ha', 'ex-kana-h12-rec-hira-hi', 'ex-kana-h12-rec-hira-fu'],
-        },
-        {
-          kind: 'kana-card',
+        exerciseIds: ['ex-kana-h12-rec-hira-hi', 'ex-kana-h12-rec-hira-fu', 'ex-kana-h12-rec-hira-ha'],
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-10-hira-ha-card-hira-he',
         kanaId: 'hira-he',
         showRomaji: false,
         confusableNoteFa: 'با «く» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-10-hira-ha-card-hira-ho',
         kanaId: 'hira-ho',
         showRomaji: false,
         confusableNoteFa: 'با «は» اشتباه نشود.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-10-hira-ha-retrieval-2',
         exerciseIds: ['ex-kana-h12-rec-hira-he', 'ex-kana-h12-rec-hira-ho'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-10-hira-ha-writing',
         characters: ['は', 'ひ', 'ふ', 'へ', 'ほ'],
         initialMode: 'guided',
         focusPairs: [
-      ['は', 'ほ'],
-      ['へ', 'く'],
-    ],
-        instructionsFa: 'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+          ['は', 'ほ'],
+          ['へ', 'く'],
+        ],
+        instructionsFa:
+          'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-10-hira-ha-recall',
-        exerciseIds: ['ex-kana-h12-rcl-hira-ha', 'ex-kana-h12-rcl-hira-hi', 'ex-kana-h12-rcl-hira-fu', 'ex-kana-h12-rcl-hira-he', 'ex-kana-h12-rcl-hira-ho'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h12-rcl-hira-ha',
+          'ex-kana-h12-rcl-hira-hi',
+          'ex-kana-h12-rcl-hira-fu',
+          'ex-kana-h12-rcl-hira-he',
+          'ex-kana-h12-rcl-hira-ho',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-10-hira-ha-listening',
-        exerciseIds: ['ex-kana-h12-lis-hira-ha', 'ex-kana-h12-lis-hira-hi', 'ex-kana-h12-lis-hira-fu', 'ex-kana-h12-lis-hira-he', 'ex-kana-h12-lis-hira-ho'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-h12-lis-hira-ha',
+          'ex-kana-h12-lis-hira-hi',
+          'ex-kana-h12-lis-hira-fu',
+          'ex-kana-h12-lis-hira-he',
+          'ex-kana-h12-lis-hira-ho',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-10-hira-ha-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-10-hira-ha-0',
-        role: 'reading',
-        ja: 'にほん',
-        reading: 'نیهُن',
-        pronFa: '«هِـ» نرم و جلویی است و «ن»ِ آخر نرم و بینی — «نیهُون» (nihon).',
-        fa: 'ژاپن',
+          {
+            id: 'rd-stn-kana-10-hira-ha-0',
+            role: 'reading',
+            ja: 'にほん',
+            reading: 'نیهُن',
+            pronFa: '«هِـ» نرم و جلویی است و «ن»ِ آخر نرم و بینی — «نیهُون» (nihon).',
+            fa: 'ژاپن',
+          },
+          {
+            id: 'rd-stn-kana-10-hira-ha-1',
+            role: 'reading',
+            ja: 'ほん',
+            reading: 'هُن',
+            pronFa: '«ن»ِ آخر نرم و بینی است — دهان کمی باز می‌ماند؛ «ن»ی کامل و چسبیده نیست (n).',
+            fa: 'کتاب',
+          },
+          {
+            id: 'rd-stn-kana-10-hira-ha-2',
+            role: 'reading',
+            ja: 'たいへん',
+            reading: 'تای‌هِن',
+            fa: 'سخت / طاقت‌فرسا',
+            pronFa: 'تای — هِن؛ صفت حال.',
+          },
+          {
+            id: 'rd-stn-kana-10-hira-ha-3',
+            role: 'reading',
+            ja: 'くうき',
+            reading: 'کووکی',
+            fa: 'هوا',
+            pronFa: 'کوو — کی؛ کششِ او.',
+          },
+          {
+            id: 'rd-stn-kana-10-hira-ha-4',
+            role: 'reading',
+            ja: 'ひと',
+            reading: 'هیتو',
+            pronFa: '«هیـ» با زبان نزدیک سقف دهان و کمی «یی» در آن — از «هِـ»ی فارسی نرم‌تر و جلوتر (hi).',
+            fa: 'انسان / آدم',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-10-hira-ha-1',
-        role: 'reading',
-        ja: 'ほん',
-        reading: 'هُن',
-        pronFa: '«ن»ِ آخر نرم و بینی است — دهان کمی باز می‌ماند؛ «ن»ی کامل و چسبیده نیست (n).',
-        fa: 'کتاب',
-      },
-      {
-        id: 'rd-stn-kana-10-hira-ha-2',
-        role: 'reading',
-        ja: 'たいへん',
-        reading: 'تای‌هِن',
-        fa: 'سخت / طاقت‌فرسا',
-        pronFa: 'تای — هِن؛ صفت حال.',
-      },
-      {
-        id: 'rd-stn-kana-10-hira-ha-3',
-        role: 'reading',
-        ja: 'くうき',
-        reading: 'کووکی',
-        fa: 'هوا',
-        pronFa: 'کوو — کی؛ کششِ او.',
-      },
-      {
-        id: 'rd-stn-kana-10-hira-ha-4',
-        role: 'reading',
-        ja: 'ひと',
-        reading: 'هیتو',
-        pronFa: '«هیـ» با زبان نزدیک سقف دهان و کمی «یی» در آن — از «هِـ»ی فارسی نرم‌تر و جلوتر (hi).',
-        fa: 'انسان / آدم',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-10-hira-ha-wrapup',
         titleFa: 'ردیف は — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: は(ها)، ひ(هی)، ふ(فو)، へ(هه)، ほ(هُ)', '7 واژهٔ واقعی تازه خواندنی شد — مجموع 44 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: は(ها)، ひ(هی)، ふ(فو)، へ(هه)، ほ(هُ)',
+          '7 واژهٔ واقعی تازه خواندنی شد — مجموع 44 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-hira-ha-ho', 'kn-disc-hira-ku-he', 'kn-rec-hira-ha', 'kn-rec-hira-hi', 'kn-rec-hira-fu', 'kn-rec-hira-he', 'kn-rec-hira-ho'],
+    fsrsItems: [
+      'kn-disc-hira-ha-ho',
+      'kn-disc-hira-ku-he',
+      'kn-rec-hira-ha',
+      'kn-rec-hira-hi',
+      'kn-rec-hira-fu',
+      'kn-rec-hira-he',
+      'kn-rec-hira-ho',
+    ],
   },
   {
     slug: 'stn-kana-11-hira-ma',
@@ -1173,118 +1319,141 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-11-hira-ma-warmup',
         exerciseIds: ['ex-kana-h14-warm-1', 'ex-kana-h14-warm-2', 'ex-kana-h14-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-11-hira-ma-card-hira-ma',
         kanaId: 'hira-ma',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-11-hira-ma-card-hira-mi',
         kanaId: 'hira-mi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-11-hira-ma-card-hira-mu',
         kanaId: 'hira-mu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-11-hira-ma-retrieval-1',
         exerciseIds: ['ex-kana-h10-rec-hira-ma', 'ex-kana-h10-rec-hira-mi', 'ex-kana-h10-rec-hira-mu'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-11-hira-ma-card-hira-me',
         kanaId: 'hira-me',
         showRomaji: false,
         confusableNoteFa: 'با «ぬ» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-11-hira-ma-card-hira-mo',
         kanaId: 'hira-mo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-11-hira-ma-retrieval-2',
-        exerciseIds: ['ex-kana-h10-rec-hira-me', 'ex-kana-h10-rec-hira-mo'],
-        },
-        {
-          kind: 'writing-practice',
+        exerciseIds: ['ex-kana-h10-rec-hira-mo', 'ex-kana-h10-rec-hira-me'],
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-11-hira-ma-writing',
         characters: ['ま', 'み', 'む', 'め', 'も'],
         initialMode: 'guided',
         focusPairs: [
-      ['め', 'ぬ'],
-      ['ま', 'ぬ'],
-    ],
-        instructionsFa: 'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+          ['め', 'ぬ'],
+          ['ま', 'ぬ'],
+        ],
+        instructionsFa:
+          'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-11-hira-ma-recall',
-        exerciseIds: ['ex-kana-h10-rcl-hira-ma', 'ex-kana-h10-rcl-hira-mi', 'ex-kana-h10-rcl-hira-mu', 'ex-kana-h10-rcl-hira-me', 'ex-kana-h10-rcl-hira-mo'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h10-rcl-hira-ma',
+          'ex-kana-h10-rcl-hira-mi',
+          'ex-kana-h10-rcl-hira-mu',
+          'ex-kana-h10-rcl-hira-me',
+          'ex-kana-h10-rcl-hira-mo',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-11-hira-ma-listening',
-        exerciseIds: ['ex-kana-h10-lis-hira-ma', 'ex-kana-h10-lis-hira-mi', 'ex-kana-h10-lis-hira-mu', 'ex-kana-h10-lis-hira-me', 'ex-kana-h10-lis-hira-mo'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-h10-lis-hira-ma',
+          'ex-kana-h10-lis-hira-mi',
+          'ex-kana-h10-lis-hira-mu',
+          'ex-kana-h10-lis-hira-me',
+          'ex-kana-h10-lis-hira-mo',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-11-hira-ma-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-11-hira-ma-0',
-        role: 'reading',
-        ja: 'なまえ',
-        reading: 'نامائه',
-        fa: 'نام',
+          {
+            id: 'rd-stn-kana-11-hira-ma-0',
+            role: 'reading',
+            ja: 'なまえ',
+            reading: 'نامائه',
+            fa: 'نام',
+          },
+          {
+            id: 'rd-stn-kana-11-hira-ma-1',
+            role: 'reading',
+            ja: 'あなた',
+            reading: 'آناتا',
+            fa: 'شما / تو',
+            pronFa: 'آ — نا — تا؛ سه مورا.',
+          },
+          {
+            id: 'rd-stn-kana-11-hira-ma-2',
+            role: 'reading',
+            ja: 'さむい',
+            reading: 'سامویی',
+            fa: 'سرد (هوا)',
+            pronFa: 'سا — مو — ای؛ صفت حال.',
+          },
+          {
+            id: 'rd-stn-kana-11-hira-ma-3',
+            role: 'reading',
+            ja: 'つま',
+            reading: 'تسوما',
+            pronFa: '«تسو» — «تس» یک ضرب و «اُو»ی آخر بی‌رنگ (tsu).',
+            fa: 'همسر (زن از نظر مرد)',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-11-hira-ma-1',
-        role: 'reading',
-        ja: 'あなた',
-        reading: 'آناتا',
-        fa: 'شما / تو',
-        pronFa: 'آ — نا — تا؛ سه مورا.',
-      },
-      {
-        id: 'rd-stn-kana-11-hira-ma-2',
-        role: 'reading',
-        ja: 'さむい',
-        reading: 'سامویی',
-        fa: 'سرد (هوا)',
-        pronFa: 'سا — مو — ای؛ صفت حال.',
-      },
-      {
-        id: 'rd-stn-kana-11-hira-ma-3',
-        role: 'reading',
-        ja: 'つま',
-        reading: 'تسوما',
-        pronFa: '«تسو» — «تس» یک ضرب و «اُو»ی آخر بی‌رنگ (tsu).',
-        fa: 'همسر (زن از نظر مرد)',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-11-hira-ma-wrapup',
         titleFa: 'ردیف ま — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: ま(ما)، み(می)، む(مو)، め(مه)، も(مُ)', '6 واژهٔ واقعی تازه خواندنی شد — مجموع 50 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: ま(ما)، み(می)، む(مو)، め(مه)، も(مُ)',
+          '6 واژهٔ واقعی تازه خواندنی شد — مجموع 50 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-hira-nu-me', 'kn-rec-hira-ma', 'kn-rec-hira-mi', 'kn-rec-hira-mu', 'kn-rec-hira-me', 'kn-rec-hira-mo'],
+    fsrsItems: [
+      'kn-disc-hira-nu-me',
+      'kn-rec-hira-ma',
+      'kn-rec-hira-mi',
+      'kn-rec-hira-mu',
+      'kn-rec-hira-me',
+      'kn-rec-hira-mo',
+    ],
   },
   {
     slug: 'stn-kana-12-hira-ya',
@@ -1301,80 +1470,80 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-12-hira-ya-warmup',
         exerciseIds: ['ex-kana-h11-warm-1', 'ex-kana-h11-warm-2', 'ex-kana-h11-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-12-hira-ya-card-hira-ya',
         kanaId: 'hira-ya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-12-hira-ya-card-hira-yu',
         kanaId: 'hira-yu',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-12-hira-ya-card-hira-yo',
         kanaId: 'hira-yo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-12-hira-ya-retrieval-1',
         exerciseIds: ['ex-kana-h14-rec-hira-ya', 'ex-kana-h14-rec-hira-yu', 'ex-kana-h14-rec-hira-yo'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-12-hira-ya-writing',
         characters: ['や', 'ゆ', 'よ'],
         initialMode: 'guided',
         focusPairs: [],
         instructionsFa: 'این سه نویسهٔ ساده را از حافظه بنویس — شکل‌شان را قبلاً در کارت‌ها دیدی.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-12-hira-ya-recall',
         exerciseIds: ['ex-kana-h14-rcl-hira-ya', 'ex-kana-h14-rcl-hira-yu', 'ex-kana-h14-rcl-hira-yo'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-12-hira-ya-listening',
         exerciseIds: ['ex-kana-h14-lis-hira-ya', 'ex-kana-h14-lis-hira-yu', 'ex-kana-h14-lis-hira-yo'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-12-hira-ya-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-12-hira-ya-0',
-        role: 'reading',
-        ja: 'へや',
-        reading: 'هِیا',
-        pronFa: '«هِیا» — «یـ»ی کوچک با «هِ» یکی می‌شود و یک هجا می‌سازد (hya).',
-        fa: 'اتاق',
+          {
+            id: 'rd-stn-kana-12-hira-ya-0',
+            role: 'reading',
+            ja: 'へや',
+            reading: 'هِیا',
+            pronFa: '«هِیا» — «یـ»ی کوچک با «هِ» یکی می‌شود و یک هجا می‌سازد (hya).',
+            fa: 'اتاق',
+          },
+          {
+            id: 'rd-stn-kana-12-hira-ya-3',
+            role: 'reading',
+            ja: 'やすみ',
+            reading: 'یاسومی',
+            pronFa: 'سه ضربهٔ روشن: یا — سُ — می.',
+            fa: 'استراحت / تعطیلات',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-12-hira-ya-3',
-        role: 'reading',
-        ja: 'やすみ',
-        reading: 'یاسومی',
-        pronFa: 'سه ضربهٔ روشن: یا — سُ — می.',
-        fa: 'استراحت / تعطیلات',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-12-hira-ya-wrapup',
         titleFa: 'ردیف や — جمع‌بندی',
         itemsFa: ['3 کانای جدید: や(یا)، ゆ(یو)، よ(یُ)', '5 واژهٔ واقعی تازه خواندنی شد — مجموع 55 واژه از جزوهٔ N5'],
-        },
+      },
     ],
     fsrsItems: ['kn-rec-hira-ya', 'kn-rec-hira-yu', 'kn-rec-hira-yo'],
   },
@@ -1393,127 +1562,153 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-13-hira-ra-warmup',
         exerciseIds: ['ex-kana-h15-warm-1', 'ex-kana-h15-warm-2', 'ex-kana-h15-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-13-hira-ra-card-hira-ra',
         kanaId: 'hira-ra',
         showRomaji: false,
         confusableNoteFa: 'با «う» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-13-hira-ra-card-hira-ri',
         kanaId: 'hira-ri',
         showRomaji: false,
         confusableNoteFa: 'با «い» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-13-hira-ra-card-hira-ru',
         kanaId: 'hira-ru',
         showRomaji: false,
         confusableNoteFa: 'با «ろ» اشتباه نشود.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-13-hira-ra-retrieval-1',
         exerciseIds: ['ex-kana-h11-rec-hira-ra', 'ex-kana-h11-rec-hira-ri', 'ex-kana-h11-rec-hira-ru'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-13-hira-ra-card-hira-re',
         kanaId: 'hira-re',
         showRomaji: false,
-        confusableNoteFa: 'دُمِ بلند و صاف دارد (با «ね» تفاوتش: حلقهٔ کوچک‌تر)؛ کانای دیگر را بعداً در ردیف «وا» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+        confusableNoteFa:
+          'دُمِ بلند و صاف دارد (با «ね» تفاوتش: حلقهٔ کوچک‌تر)؛ کانای دیگر را بعداً در ردیف «وا» می‌بینی.',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-13-hira-ra-card-hira-ro',
         kanaId: 'hira-ro',
         showRomaji: false,
         confusableNoteFa: 'با «る» اشتباه نشود.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-13-hira-ra-retrieval-2',
         exerciseIds: ['ex-kana-h11-rec-hira-re', 'ex-kana-h11-rec-hira-ro'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-13-hira-ra-writing',
         characters: ['ら', 'り', 'る', 'れ', 'ろ'],
         initialMode: 'guided',
         focusPairs: [
-      ['る', 'ろ'],
-      ['り', 'い'],
-    ],
-        instructionsFa: 'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+          ['る', 'ろ'],
+          ['り', 'い'],
+        ],
+        instructionsFa:
+          'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-13-hira-ra-recall',
-        exerciseIds: ['ex-kana-h11-rcl-hira-ra', 'ex-kana-h11-rcl-hira-ri', 'ex-kana-h11-rcl-hira-ru', 'ex-kana-h11-rcl-hira-re', 'ex-kana-h11-rcl-hira-ro'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h11-rcl-hira-ra',
+          'ex-kana-h11-rcl-hira-ri',
+          'ex-kana-h11-rcl-hira-ru',
+          'ex-kana-h11-rcl-hira-re',
+          'ex-kana-h11-rcl-hira-ro',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-13-hira-ra-listening',
-        exerciseIds: ['ex-kana-h11-lis-hira-ra', 'ex-kana-h11-lis-hira-ri', 'ex-kana-h11-lis-hira-ru', 'ex-kana-h11-lis-hira-re', 'ex-kana-h11-lis-hira-ro'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-h11-lis-hira-ra',
+          'ex-kana-h11-lis-hira-ri',
+          'ex-kana-h11-lis-hira-ru',
+          'ex-kana-h11-lis-hira-re',
+          'ex-kana-h11-lis-hira-ro',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-13-hira-ra-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-13-hira-ra-0',
-        role: 'reading',
-        ja: 'から',
-        reading: 'کارا',
-        fa: 'از (خاستگاه)',
+          {
+            id: 'rd-stn-kana-13-hira-ra-0',
+            role: 'reading',
+            ja: 'から',
+            reading: 'کارا',
+            fa: 'از (خاستگاه)',
+          },
+          {
+            id: 'rd-stn-kana-13-hira-ra-1',
+            role: 'reading',
+            ja: 'くる',
+            reading: 'کورو',
+            fa: 'آمدن',
+          },
+          {
+            id: 'rd-stn-kana-13-hira-ra-2',
+            role: 'reading',
+            ja: 'くるま',
+            reading: 'کوروما',
+            pronFa: '«رُو» تک‌ضرب و سبک — نوک زبان یک بار پشت دندان‌ها می‌زند (ru).',
+            fa: 'ماشین',
+          },
+          {
+            id: 'rd-stn-kana-13-hira-ra-3',
+            role: 'reading',
+            ja: 'これ',
+            reading: 'کُره',
+            fa: 'این (چیز)',
+          },
+          {
+            id: 'rd-stn-kana-13-hira-ra-4',
+            role: 'reading',
+            ja: 'それ',
+            reading: 'سُره',
+            fa: 'آن (چیز)',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-13-hira-ra-1',
-        role: 'reading',
-        ja: 'くる',
-        reading: 'کورو',
-        fa: 'آمدن',
-      },
-      {
-        id: 'rd-stn-kana-13-hira-ra-2',
-        role: 'reading',
-        ja: 'くるま',
-        reading: 'کوروما',
-        pronFa: '«رُو» تک‌ضرب و سبک — نوک زبان یک بار پشت دندان‌ها می‌زند (ru).',
-        fa: 'ماشین',
-      },
-      {
-        id: 'rd-stn-kana-13-hira-ra-3',
-        role: 'reading',
-        ja: 'これ',
-        reading: 'کُره',
-        fa: 'این (چیز)',
-      },
-      {
-        id: 'rd-stn-kana-13-hira-ra-4',
-        role: 'reading',
-        ja: 'それ',
-        reading: 'سُره',
-        fa: 'آن (چیز)',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-13-hira-ra-wrapup',
         titleFa: 'ردیف ら — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: ら(را)، り(ری)، る(رو)، れ(ره)، ろ(رُ)', '7 واژهٔ واقعی تازه خواندنی شد — مجموع 62 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: ら(را)، り(ری)، る(رو)، れ(ره)، ろ(رُ)',
+          '7 واژهٔ واقعی تازه خواندنی شد — مجموع 62 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-hira-ru-ro', 'kn-disc-hira-i-ri', 'kn-disc-hira-u-ra', 'kn-rec-hira-ra', 'kn-rec-hira-ri', 'kn-rec-hira-ru', 'kn-rec-hira-re', 'kn-rec-hira-ro'],
+    fsrsItems: [
+      'kn-disc-hira-ru-ro',
+      'kn-disc-hira-i-ri',
+      'kn-disc-hira-u-ra',
+      'kn-rec-hira-ra',
+      'kn-rec-hira-ri',
+      'kn-rec-hira-ru',
+      'kn-rec-hira-re',
+      'kn-rec-hira-ro',
+    ],
   },
   {
     slug: 'stn-kana-14-hira-wa',
@@ -1530,114 +1725,117 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-14-hira-wa-warmup',
         exerciseIds: ['ex-kana-h12-warm-1', 'ex-kana-h12-warm-2', 'ex-kana-h12-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-14-hira-wa-card-hira-wa',
         kanaId: 'hira-wa',
         showRomaji: false,
         confusableNoteFa: 'با «ね» و «れ» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-14-hira-wa-card-hira-wo',
         kanaId: 'hira-wo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-14-hira-wa-retrieval-1',
-        exerciseIds: ['ex-kana-h15-rec-hira-wa', 'ex-kana-h15-rec-hira-wo'],
-        },
-        {
-          kind: 'rule-prereq',
+        exerciseIds: ['ex-kana-h15-rec-hira-wo', 'ex-kana-h15-rec-hira-wa'],
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kana-14-hira-wa-prereq',
         titleFa: 'پیش از شروع: آخرین ردیف هیراگانا',
         items: [
-      {
-        glyph: 'わ',
-        readingFa: 'وا',
-        noteFa: 'آخرین ردیف اصلی — بی‌علامت = «و».',
+          {
+            glyph: 'わ',
+            readingFa: 'وا',
+            noteFa: 'آخرین ردیف اصلی — بی‌علامت = «و».',
+          },
+          {
+            glyph: 'を',
+            readingFa: 'اُ',
+            noteFa: 'فقط به‌عنوان ذره استفاده می‌شود؛ پس از آن فعل می‌آید.',
+          },
+          {
+            word: 'わたし',
+            readingFa: 'واتاشی',
+            noteFa: '«من» — پرکاربردترین わ؛ در همین صفحه می‌خوانی‌اش.',
+          },
+        ],
       },
       {
-        glyph: 'を',
-        readingFa: 'اُ',
-        noteFa: 'فقط به‌عنوان ذره استفاده می‌شود؛ پس از آن فعل می‌آید.',
-      },
-      {
-        word: 'わたし',
-        readingFa: 'واتاشی',
-        noteFa: '«من» — پرکاربردترین わ؛ در همین صفحه می‌خوانی‌اش.',
-      },
-    ],
-        },
-        {
-          kind: 'writing-practice',
+        kind: 'writing-practice',
         id: 'blk-stn-kana-14-hira-wa-writing',
         characters: ['わ', 'を'],
         initialMode: 'guided',
-        focusPairs: [
-      ['わ', 'れ'],
-    ],
-        instructionsFa: 'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        focusPairs: [['わ', 'れ']],
+        instructionsFa:
+          'کاناهای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-14-hira-wa-recall',
         exerciseIds: ['ex-kana-h15-rcl-hira-wa', 'ex-kana-h15-rcl-hira-wo'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-14-hira-wa-listening',
         exerciseIds: ['ex-kana-h15-lis-hira-wa', 'ex-kana-h15-lis-hira-wo'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-14-hira-wa-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-14-hira-wa-0',
-        role: 'reading',
-        ja: 'わたし',
-        reading: 'واتاشی',
-        fa: 'من',
+          {
+            id: 'rd-stn-kana-14-hira-wa-0',
+            role: 'reading',
+            ja: 'わたし',
+            reading: 'واتاشی',
+            fa: 'من',
+          },
+          {
+            id: 'rd-stn-kana-14-hira-wa-1',
+            role: 'reading',
+            ja: 'めいし',
+            reading: 'مِیشی',
+            fa: 'کارتِ نام',
+            pronFa: 'مِی — شی؛ めい = مِی.',
+          },
+          {
+            id: 'rd-stn-kana-14-hira-wa-2',
+            role: 'reading',
+            ja: 'くに',
+            reading: 'کوونی',
+            fa: 'کشور',
+            pronFa: 'کوو — نی؛ کششِ او.',
+          },
+          {
+            id: 'rd-stn-kana-14-hira-wa-3',
+            role: 'reading',
+            ja: 'すし',
+            reading: 'سوشی',
+            fa: 'سوشی',
+            pronFa: 'سو — شی؛ دو مورا.',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-14-hira-wa-1',
-        role: 'reading',
-        ja: 'めいし',
-        reading: 'مِیشی',
-        fa: 'کارتِ نام',
-        pronFa: 'مِی — شی؛ めい = مِی.',
-      },
-      {
-        id: 'rd-stn-kana-14-hira-wa-2',
-        role: 'reading',
-        ja: 'くに',
-        reading: 'کوونی',
-        fa: 'کشور',
-        pronFa: 'کوو — نی؛ کششِ او.',
-      },
-      {
-        id: 'rd-stn-kana-14-hira-wa-3',
-        role: 'reading',
-        ja: 'すし',
-        reading: 'سوشی',
-        fa: 'سوشی',
-        pronFa: 'سو — شی؛ دو مورا.',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-14-hira-wa-wrapup',
         titleFa: 'ردیف わ + قاعدهٔ هان‌داکوتن — جمع‌بندی',
-        itemsFa: ['「わ» و «を» را خواندی؛ «を» در متن‌های امروز فقط نقش دستوری دارد.', 'پایان‌واکه‌ها را می‌شناسی و از ردیف‌های آینده باخبری — مسیر ادامه دارد.', 'حالا هر ۴۶ نشانهٔ پایهٔ هیراگانا + ん را بلدی — آمادهٔ دو قاعدهٔ نگارشی آخر هستی.'],
-        },
+        itemsFa: [
+          '「わ» و «を» را خواندی؛ «を» در متن‌های امروز فقط نقش دستوری دارد.',
+          'پایان‌واکه‌ها را می‌شناسی و از ردیف‌های آینده باخبری — مسیر ادامه دارد.',
+          'حالا هر ۴۶ نشانهٔ پایهٔ هیراگانا + ん را بلدی — آمادهٔ دو قاعدهٔ نگارشی آخر هستی.',
+        ],
+      },
     ],
     fsrsItems: ['kn-disc-hira-ne-re-wa', 'kn-rec-hira-wa', 'kn-rec-hira-wo'],
   },
@@ -1656,211 +1854,225 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-15-long-vowel-warmup',
-        exerciseIds: ['ex-stn-kana-15-long-vowel-warm-1', 'ex-stn-kana-15-long-vowel-warm-2', 'ex-stn-kana-15-long-vowel-warm-3'],
-        },
-        {
-          kind: 'rule-prereq',
+        exerciseIds: [
+          'ex-stn-kana-15-long-vowel-warm-1',
+          'ex-stn-kana-15-long-vowel-warm-2',
+          'ex-stn-kana-15-long-vowel-warm-3',
+        ],
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kana-15-long-vowel-prereq',
         titleFa: 'پیش از شروع: مصوت‌هایی که می‌کِشیم',
         items: [
-      {
-        glyph: 'あ',
-        readingFa: 'اَ',
-        noteFa: 'مصوت «ا»',
+          {
+            glyph: 'あ',
+            readingFa: 'اَ',
+            noteFa: 'مصوت «ا»',
+          },
+          {
+            glyph: 'い',
+            readingFa: 'ای',
+            noteFa: 'مصوت «ای»',
+          },
+          {
+            glyph: 'う',
+            readingFa: 'اُ',
+            noteFa: 'مصوت «اُ»',
+          },
+        ],
       },
       {
-        glyph: 'い',
-        readingFa: 'ای',
-        noteFa: 'مصوت «ای»',
-      },
-      {
-        glyph: 'う',
-        readingFa: 'اُ',
-        noteFa: 'مصوت «اُ»',
-      },
-    ],
-        },
-        {
-          kind: 'rule-step',
+        kind: 'rule-step',
         id: 'blk-stn-kana-15-long-vowel-step-ie',
         role: 'notice',
         bodyFa: 'این واژه دو ضربه دارد: ای — هِ. صدا را پخش کن و با انگشت همراه بزن.',
         word: {
-      ja: 'いえ',
-      readingFa: 'ایه',
-      fa: 'خانه',
-      highlight: [],
-      beats: 2,
-    },
+          ja: 'いえ',
+          readingFa: 'ایه',
+          fa: 'خانه',
+          highlight: [],
+          beats: 2,
         },
-        {
-          kind: 'rule-contrast',
+      },
+      {
+        kind: 'rule-contrast',
         id: 'blk-stn-kana-15-long-vowel-contrast-ie',
         titleFa: 'دو ضربه در برابر سه ضربه',
         a: {
-      ja: 'いえ',
-      readingFa: 'ایه',
-      fa: 'خانه',
-      highlight: [],
-      beats: 2,
-    },
+          ja: 'いえ',
+          readingFa: 'ایه',
+          fa: 'خانه',
+          highlight: [],
+          beats: 2,
+        },
         b: {
-      ja: 'いいえ',
-      readingFa: 'اییه',
-      fa: 'نه',
-      highlight: ['いい'],
-      beats: 3,
-    },
+          ja: 'いいえ',
+          readingFa: 'اییه',
+          fa: 'نه',
+          highlight: ['いい'],
+          beats: 3,
+        },
         ask: {
-      questionFa: 'هر دو را پشت‌سرهم گوش بده — کدام سه ضربه بود؟',
-      options: [
-        {
-          id: 'a',
-          label: 'いえ',
+          questionFa: 'هر دو را پشت‌سرهم گوش بده — کدام سه ضربه بود؟',
+          options: [
+            {
+              id: 'a',
+              label: 'いえ',
+            },
+            {
+              id: 'b',
+              label: 'いいえ',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa:
+            'واژهٔ دوم سه ضربه داشت: ای — ای — هِ. آیِ اول دوبار تکرار شد و «ایه» (خانه) را به «اییه» (نه) تبدیل کرد.',
         },
-        {
-          id: 'b',
-          label: 'いいえ',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'واژهٔ دوم سه ضربه داشت: ای — ای — هِ. آیِ اول دوبار تکرار شد و «ایه» (خانه) را به «اییه» (نه) تبدیل کرد.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-15-long-vowel-step-concept',
         role: 'explain',
         titleFa: 'مصوتِ کشیده',
-        bodyFa: 'مصوتِ بلند دقیقاً دو برابرِ کوتاه است — دو ضربهٔ مساوی، نه صدای بلندتر و نه مؤکدتر. در فارسی بکشیدن مصوت حالِ جمله را عوض می‌کند («مادر!» التماس‌آمیز می‌شود)؛ در ژاپنی کشیدن مصوت خودِ واژه را عوض می‌کند.',
-        },
-        {
-          kind: 'rule-step',
+        bodyFa:
+          'مصوتِ بلند دقیقاً دو برابرِ کوتاه است — دو ضربهٔ مساوی، نه صدای بلندتر و نه مؤکدتر. در فارسی بکشیدن مصوت حالِ جمله را عوض می‌کند («مادر!» التماس‌آمیز می‌شود)؛ در ژاپنی کشیدن مصوت خودِ واژه را عوض می‌کند.',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-15-long-vowel-predict-ookii',
         role: 'notice',
         bodyFa: 'این واژه را ببین — «بزرگ». حدس بزن و بعد جواب را ببین.',
         word: {
-      ja: 'おおきい',
-      readingFa: 'اووکیی',
-      fa: 'بزرگ',
-      highlight: ['おお'],
-      beats: 4,
-    },
+          ja: 'おおきい',
+          readingFa: 'اووکیی',
+          fa: 'بزرگ',
+          highlight: ['おお'],
+          beats: 4,
+        },
         ask: {
-      questionFa: 'حدس بزن: مصوتِ اولِ این واژه کوتاه است یا کشیده؟',
-      options: [
-        {
-          id: 'a',
-          label: 'کوتاه (یک ضربه)',
+          questionFa: 'حدس بزن: مصوتِ اولِ این واژه کوتاه است یا کشیده؟',
+          options: [
+            {
+              id: 'a',
+              label: 'کوتاه (یک ضربه)',
+            },
+            {
+              id: 'b',
+              label: 'کشیده (دو ضربه)',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa:
+            'کشیده — お+お یعنی یک اُوی دوضربه. چهار ضربه: اُو — کی — ای. اگر کوتاه بخوانی «اُکیی» می‌شود که واژه نیست.',
         },
-        {
-          id: 'b',
-          label: 'کشیده (دو ضربه)',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'کشیده — お+お یعنی یک اُوی دوضربه. چهار ضربه: اُو — کی — ای. اگر کوتاه بخوانی «اُکیی» می‌شود که واژه نیست.',
-    },
-        },
-        {
-          kind: 'rule-contrast',
+      },
+      {
+        kind: 'rule-contrast',
         id: 'blk-stn-kana-15-long-vowel-contrast-ee',
         titleFa: 'یک ضربه در برابر دو',
         a: {
-      ja: 'え',
-      readingFa: 'اِ',
-      fa: 'نقاشی',
-      highlight: [],
-      beats: 1,
-    },
-        b: {
-      ja: 'ええ',
-      readingFa: 'اِی',
-      fa: 'بله',
-      highlight: ['ええ'],
-      beats: 2,
-    },
+          ja: 'え',
+          readingFa: 'اِ',
+          fa: 'نقاشی',
+          highlight: [],
+          beats: 1,
         },
-        {
-          kind: 'rule-step',
+        b: {
+          ja: 'ええ',
+          readingFa: 'اِی',
+          fa: 'بله',
+          highlight: ['ええ'],
+          beats: 2,
+        },
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-15-long-vowel-step-patterns',
         role: 'explain',
         titleFa: 'الگوهای نوشتاریِ کشش',
-        bodyFa: 'کشش را با تکرار همان مصوت می‌نویسند. سه الگوی اصلی را ببین — بعداً همین‌ها را در واژه‌های واقعی می‌خوانی.',
+        bodyFa:
+          'کشش را با تکرار همان مصوت می‌نویسند. سه الگوی اصلی را ببین — بعداً همین‌ها را در واژه‌های واقعی می‌خوانی.',
         miniTable: {
-      headers: ['الگو', 'مثال', 'شنیدن'],
-      rows: [
-        ['い段 + い', 'いいえ (نه)', 'ای — ای — هِ'],
-        ['え段 + え', 'ええ (بله)', 'اِ — اِی'],
-        ['う段 + う', 'く+う → «کوو»', 'کشیدن مصوت اُ'],
-      ],
-    },
+          headers: ['الگو', 'مثال', 'شنیدن'],
+          rows: [
+            ['い段 + い', 'いいえ (نه)', 'ای — ای — هِ'],
+            ['え段 + え', 'ええ (بله)', 'اِ — اِی'],
+            ['う段 + う', 'く+う → «کوو»', 'کشیدن مصوت اُ'],
+          ],
         },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-15-long-vowel-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-h4-apply-0',
-        role: 'varied',
-        ja: 'おおさか',
-        reading: 'اووساکا',
-        fa: 'اوساکا (نام شهر)',
-        whyFa: 'الگوی همان‌مصوت: お+お در ابتدای واژه.',
+          {
+            id: 'ex-stn-kana-h4-apply-0',
+            role: 'varied',
+            ja: 'おおさか',
+            reading: 'اووساکا',
+            fa: 'اوساکا (نام شهر)',
+            whyFa: 'الگوی همان‌مصوت: お+お در ابتدای واژه.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-15-long-vowel-guided',
         exerciseIds: ['ex-kana-h4-clo-1', 'ex-kana-h4-dec-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-15-long-vowel-apply-read',
         exerciseIds: ['ex-kana-h4-dec-2', 'ex-kana-h4-dec-3', 'ex-kana-h4-dec-4'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-15-long-vowel-independent',
         exerciseIds: ['ex-kana-h4-lis-1', 'ex-kana-h4-lis-2', 'ex-kana-h4-ind-1'],
-        },
-        {
-          kind: 'rule-card',
+      },
+      {
+        kind: 'rule-card',
         id: 'blk-stn-kana-15-long-vowel-rule-longvowel',
         patternJa: 'あ段+あ · い段+い · う段+う',
         titleFa: 'کارت مرجع: مصوتِ کشیده',
-        bodyFa: 'مصوتِ بلند = همان مصوت، دو برابر — با تکرار همان کانا نوشته می‌شود. همان «ضربه‌هایی» که با انگشت می‌شمردی، نام فنی‌اش مورا است: هر ضربه = یک مورا. جفت‌های واقعی که شنیدی: いえ/いいえ، え/ええ — کشش معنا را عوض می‌کند.',
+        bodyFa:
+          'مصوتِ بلند = همان مصوت، دو برابر — با تکرار همان کانا نوشته می‌شود. همان «ضربه‌هایی» که با انگشت می‌شمردی، نام فنی‌اش مورا است: هر ضربه = یک مورا. جفت‌های واقعی که شنیدی: いえ/いいえ، え/ええ — کشش معنا را عوض می‌کند.',
         structureTable: {
-      headers: ['واژهٔ کوتاه', 'واژهٔ بلند', 'تفاوت'],
-      rows: [
-        ['いえ (خانه) — ۲ مورا', 'いいえ (نه) — ۳ مورا', 'آیِ اول دوبار: い+い'],
-        ['え (نقاشی) — ۱ مورا', 'ええ (بله) — ۲ مورا', 'اِی دوبار: え+え'],
-        ['—', 'こうこう (دبیرستان) — ۴ مورا', 'دو کشش: こ+う و こ+う'],
-      ],
-    },
-        persianBridgeFa: 'با انگشت ضربه بشمار: «ایه» دو ضربه، «اییه» سه ضربه. اگر کشش را نمی‌شنوی، دو بار پخش کن و هم‌زمان بشمار.',
-        honestyLabelFa: 'الگوی نوشتاری بر پایهٔ واج‌شناسی استاندارد ژاپنی؛ شمارش ضربه = مدل آموزشی ساده‌شدهٔ مورا.',
+          headers: ['واژهٔ کوتاه', 'واژهٔ بلند', 'تفاوت'],
+          rows: [
+            ['いえ (خانه) — ۲ مورا', 'いいえ (نه) — ۳ مورا', 'آیِ اول دوبار: い+い'],
+            ['え (نقاشی) — ۱ مورا', 'ええ (بله) — ۲ مورا', 'اِی دوبار: え+え'],
+            ['—', 'こうこう (دبیرستان) — ۴ مورا', 'دو کشش: こ+う و こ+う'],
+          ],
         },
-        {
-          kind: 'exercise',
+        persianBridgeFa:
+          'با انگشت ضربه بشمار: «ایه» دو ضربه، «اییه» سه ضربه. اگر کشش را نمی‌شنوی، دو بار پخش کن و هم‌زمان بشمار.',
+        honestyLabelFa: 'الگوی نوشتاری بر پایهٔ واج‌شناسی استاندارد ژاپنی؛ شمارش ضربه = مدل آموزشی ساده‌شدهٔ مورا.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-15-long-vowel-assessment',
         exerciseIds: ['ex-kana-h4-asm-1', 'ex-kana-h4-asm-2', 'ex-kana-h4-asm-3', 'ex-kana-h4-asm-4'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-15-lv-decode',
         exerciseIds: ['ex-kana-p1-dec-iie', 'ex-kana-p1-dec-ookii'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-15-long-vowel-wrapup',
         titleFa: 'قاعدهٔ طول مصوت — جمع‌بندی',
-        itemsFa: ['قاعدهٔ تازه: مصوتِ کشیده = دو برابرِ همان مصوت، نه «کمی بلندتر».', 'جفت‌های واقعی را شنیدی و دیدی: いえ/いいえ، え/ええ — طول واکه معنا را عوض می‌کند.', 'واژه‌های تازهٔ خواندنی: おおきい، おおさか — کشش را در نوشتارشان دیدی.'],
-        },
+        itemsFa: [
+          'قاعدهٔ تازه: مصوتِ کشیده = دو برابرِ همان مصوت، نه «کمی بلندتر».',
+          'جفت‌های واقعی را شنیدی و دیدی: いえ/いいえ، え/ええ — طول واکه معنا را عوض می‌کند.',
+          'واژه‌های تازهٔ خواندنی: おおきい، おおさか — کشش را در نوشتارشان دیدی.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -1880,175 +2092,186 @@ export const KANA_STATIONS: Station[] = [
     introducesGlyphs: [],
     teachesConcepts: ['kana-sokuon'],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-16-sokuon-warmup',
         exerciseIds: ['ex-stn-kana-16-sokuon-warm-1', 'ex-stn-kana-16-sokuon-warm-2', 'ex-stn-kana-16-sokuon-warm-3'],
-        },
-        {
-          kind: 'rule-prereq',
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kana-16-sokuon-prereq',
         titleFa: 'پیش‌نیازهای این قاعده',
         items: [
-      {
-        word: 'きて',
-        readingFa: 'کیته',
-        noteFa: 'هر نشانه یک مورا دارد: き + て.',
+          {
+            word: 'きて',
+            readingFa: 'کیته',
+            noteFa: 'هر نشانه یک مورا دارد: き + て.',
+          },
+          {
+            word: 'すし',
+            readingFa: 'سوشی',
+            noteFa: 'این واژه هم دو مورا دارد: す + し. حالا می‌بینیم っ کوچک چه تغییری ایجاد می‌کند.',
+          },
+        ],
       },
       {
-        word: 'すし',
-        readingFa: 'سوشی',
-        noteFa: 'این واژه هم دو مورا دارد: す + し. حالا می‌بینیم っ کوچک چه تغییری ایجاد می‌کند.',
-      },
-    ],
-        },
-        {
-          kind: 'rule-step',
+        kind: 'rule-step',
         id: 'blk-stn-kana-16-sokuon-step-gakkou',
         role: 'notice',
-        bodyFa: 'به واژهٔ «きって» (تمبر) نگاه کن. پیش از て یک っ کوچک آمده است. っ صدای جداگانه‌ای ندارد؛ هنگام خواندن، برای لحظه‌ای صامت بعدی را نگه می‌داریم و سپس آن را مشدد ادا می‌کنیم.',
+        bodyFa:
+          'به واژهٔ «きって» (تمبر) نگاه کن. پیش از て یک っ کوچک آمده است. っ صدای جداگانه‌ای ندارد؛ هنگام خواندن، برای لحظه‌ای صامت بعدی را نگه می‌داریم و سپس آن را مشدد ادا می‌کنیم.',
         word: {
-      ja: 'きって',
-      readingFa: 'کیتّه',
-      fa: 'تمبر',
-      highlight: ['っ'],
-      beats: 3,
-    },
+          ja: 'きって',
+          readingFa: 'کیتّه',
+          fa: 'تمبر',
+          highlight: ['っ'],
+          beats: 3,
         },
-        {
-          kind: 'rule-contrast',
+      },
+      {
+        kind: 'rule-contrast',
         id: 'blk-stn-kana-16-sokuon-contrast-gakkou',
         titleFa: 'یک نشانهٔ کوچک، تفاوت در خواندن',
         a: {
-      ja: 'さき',
-      readingFa: 'ساکی',
-      fa: 'پیش؛ جلو؛ نوک',
-      highlight: [],
-      beats: 2,
-    },
+          ja: 'さき',
+          readingFa: 'ساکی',
+          fa: 'پیش؛ جلو؛ نوک',
+          highlight: [],
+          beats: 2,
+        },
         b: {
-      ja: 'さっき',
-      readingFa: 'سَکّی',
-      fa: 'همین چند لحظه پیش',
-      highlight: ['っ'],
-      beats: 3,
-    },
+          ja: 'さっき',
+          readingFa: 'سَکّی',
+          fa: 'همین چند لحظه پیش',
+          highlight: ['っ'],
+          beats: 3,
+        },
         ask: {
-      questionFa: 'کدام واژه یک مورا بیشتر دارد و در وسط آن بست کوتاهی شنیده می‌شود؟',
-      options: [
-        {
-          id: 'a',
-          label: 'さき',
+          questionFa: 'کدام واژه یک مورا بیشتر دارد و در وسط آن بست کوتاهی شنیده می‌شود؟',
+          options: [
+            {
+              id: 'a',
+              label: 'さき',
+            },
+            {
+              id: 'b',
+              label: 'さっき',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa:
+            'در さっき یک っ کوچک بین さ و き آمده است؛ بنابراین یک مورا بیشتر داریم و صدای k مشدد می‌شود. さき بدون っ است و معنی دیگری دارد.',
         },
-        {
-          id: 'b',
-          label: 'さっき',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'در さっき یک っ کوچک بین さ و き آمده است؛ بنابراین یک مورا بیشتر داریم و صدای k مشدد می‌شود. さき بدون っ است و معنی دیگری دارد.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-16-sokuon-step-concept',
         role: 'explain',
         titleFa: 'سوکوئون っ: بست کوتاه و تشدید همخوان بعدی',
-        bodyFa: 'نشانهٔ کوچک っ خودش خوانده نمی‌شود و صدای مستقلی ندارد. وجود آن یعنی پیش از همخوان بعدی، یک بست کوتاه ایجاد می‌کنیم و آن همخوان را مشدد ادا می‌کنیم. این نشانه در شمارش مورا یک واحد کامل است؛ پس きって سه مورا دارد: き + っ + て.',
+        bodyFa:
+          'نشانهٔ کوچک っ خودش خوانده نمی‌شود و صدای مستقلی ندارد. وجود آن یعنی پیش از همخوان بعدی، یک بست کوتاه ایجاد می‌کنیم و آن همخوان را مشدد ادا می‌کنیم. این نشانه در شمارش مورا یک واحد کامل است؛ پس きって سه مورا دارد: き + っ + て.',
         miniTable: {
-      headers: ['با っ', 'بدون っ', 'تفاوت'],
-      rows: [
-        ['きって (تمبر) — ۳ مورا', 'きて (صورت فعلی «بیا») — ۲ مورا', 'با っ، همخوان t مشدد می‌شود.'],
-        ['さっき (همین چند لحظه پیش) — ۳ مورا', 'さき (پیش؛ نوک) — ۲ مورا', 'با っ، همخوان k مشدد می‌شود.'],
-      ],
-    },
+          headers: ['با っ', 'بدون っ', 'تفاوت'],
+          rows: [
+            ['きって (تمبر) — ۳ مورا', 'きて (صورت فعلی «بیا») — ۲ مورا', 'با っ، همخوان t مشدد می‌شود.'],
+            ['さっき (همین چند لحظه پیش) — ۳ مورا', 'さき (پیش؛ نوک) — ۲ مورا', 'با っ، همخوان k مشدد می‌شود.'],
+          ],
         },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-16-sokuon-step-zasshi',
         role: 'notice',
-        bodyFa: 'در «きっさてん» (قهوه‌خانه)، っ بین き و さ قرار می‌گیرد و صدای s در آغاز さ را مشدد می‌کند. واژه پنج مورا دارد: き — っ — さ — て — ん.',
+        bodyFa:
+          'در «きっさてん» (قهوه‌خانه)، っ بین き و さ قرار می‌گیرد و صدای s در آغاز さ را مشدد می‌کند. واژه پنج مورا دارد: き — っ — さ — て — ん.',
         word: {
-      ja: 'きっさてん',
-      readingFa: 'کیسّاتِن',
-      fa: 'قهوه‌خانه',
-      highlight: ['っ'],
-      beats: 5,
-    },
+          ja: 'きっさてん',
+          readingFa: 'کیسّاتِن',
+          fa: 'قهوه‌خانه',
+          highlight: ['っ'],
+          beats: 5,
         },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-16-sokuon-guided',
-        exerciseIds: ['ex-kana-h13-prd-1', 'ex-kana-h13-clo-1'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: ['ex-kana-h13-clo-1', 'ex-kana-h13-prd-1'],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-16-sokuon-apply',
         examples: [
-      {
-        id: 'ex-stn-kana-h13-apply-0',
-        role: 'varied',
-        ja: 'けっか',
-        reading: 'کِکّا',
-        fa: 'نتیجه',
-        whyFa: 'سه مورا دارد: け + っ + か. っ باعث تشدید k می‌شود.',
+          {
+            id: 'ex-stn-kana-h13-apply-0',
+            role: 'varied',
+            ja: 'けっか',
+            reading: 'کِکّا',
+            fa: 'نتیجه',
+            whyFa: 'سه مورا دارد: け + っ + か. っ باعث تشدید k می‌شود.',
+          },
+          {
+            id: 'ex-stn-kana-h13-apply-1',
+            role: 'varied',
+            ja: 'さっき',
+            reading: 'سَکّی',
+            fa: 'همین چند لحظه پیش',
+            whyFa: 'سه مورا دارد: さ + っ + き. っ باعث تشدید k می‌شود.',
+          },
+          {
+            id: 'ex-stn-kana-h13-apply-2',
+            role: 'varied',
+            ja: 'きっさてん',
+            reading: 'کیسّاتِن',
+            fa: 'قهوه‌خانه',
+            whyFa: 'پنج مورا دارد: き + っ + さ + て + ん. っ پیش از さ می‌ایستد و s را مشدد می‌کند.',
+          },
+        ],
       },
       {
-        id: 'ex-stn-kana-h13-apply-1',
-        role: 'varied',
-        ja: 'さっき',
-        reading: 'سَکّی',
-        fa: 'همین چند لحظه پیش',
-        whyFa: 'سه مورا دارد: さ + っ + き. っ باعث تشدید k می‌شود.',
-      },
-      {
-        id: 'ex-stn-kana-h13-apply-2',
-        role: 'varied',
-        ja: 'きっさてん',
-        reading: 'کیسّاتِن',
-        fa: 'قهوه‌خانه',
-        whyFa: 'پنج مورا دارد: き + っ + さ + て + ん. っ پیش از さ می‌ایستد و s را مشدد می‌کند.',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kana-16-sokuon-apply-read',
         exerciseIds: ['ex-kana-h13-dec-1', 'ex-kana-h13-dec-2', 'ex-kana-h13-dec-3', 'ex-kana-h13-dec-4'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-16-sokuon-independent',
         exerciseIds: ['ex-kana-h13-lis-1', 'ex-kana-h13-lis-2'],
-        },
-        {
-          kind: 'rule-card',
+      },
+      {
+        kind: 'rule-card',
         id: 'blk-stn-kana-16-sokuon-rule-sokuon',
         patternJa: 'きって = き·っ·て (۳ مورا)',
         titleFa: 'کارت مرجع: سوکوئون っ',
-        bodyFa: 'نشانهٔ کوچک っ پیش از همخوان بعدی یک بست کوتاه ایجاد می‌کند و آن همخوان را مشدد می‌کند. خودش «تسو» خوانده نمی‌شود، اما در شمارش مورا یک واحد کامل است.',
+        bodyFa:
+          'نشانهٔ کوچک っ پیش از همخوان بعدی یک بست کوتاه ایجاد می‌کند و آن همخوان را مشدد می‌کند. خودش «تسو» خوانده نمی‌شود، اما در شمارش مورا یک واحد کامل است.',
         structureTable: {
-      headers: ['با っ', 'بدون っ', 'تفاوت'],
-      rows: [
-        ['きって (تمبر) — ۳ مورا', 'きて (صورت فعلی «بیا») — ۲ مورا', 'تشدید t'],
-        ['さっき (همین چند لحظه پیش) — ۳ مورا', 'さき (پیش؛ نوک) — ۲ مورا', 'تشدید k'],
-        ['きっさてん (قهوه‌خانه) — ۵ مورا', 'きさてん (شکل نادرست برای این واژه)', 'تشدید s'],
-      ],
-    },
-        persianBridgeFa: 'برای تمرین، واژه را آهسته بخوان: き…っ…て. در جایگاه っ لحظه‌ای همخوان بعدی را نگه دار؛ سپس آن را مشدد ادا کن. این بست نباید به واکهٔ اضافی تبدیل شود.',
-        honestyLabelFa: 'っ یک مورا است، اما واکه یا هجای مستقل ندارد. «تشدید» توصیفی تقریبی از اثر شنیداری آن است.',
+          headers: ['با っ', 'بدون っ', 'تفاوت'],
+          rows: [
+            ['きって (تمبر) — ۳ مورا', 'きて (صورت فعلی «بیا») — ۲ مورا', 'تشدید t'],
+            ['さっき (همین چند لحظه پیش) — ۳ مورا', 'さき (پیش؛ نوک) — ۲ مورا', 'تشدید k'],
+            ['きっさてん (قهوه‌خانه) — ۵ مورا', 'きさてん (شکل نادرست برای این واژه)', 'تشدید s'],
+          ],
         },
-        {
-          kind: 'exercise',
+        persianBridgeFa:
+          'برای تمرین، واژه را آهسته بخوان: き…っ…て. در جایگاه っ لحظه‌ای همخوان بعدی را نگه دار؛ سپس آن را مشدد ادا کن. این بست نباید به واکهٔ اضافی تبدیل شود.',
+        honestyLabelFa: 'っ یک مورا است، اما واکه یا هجای مستقل ندارد. «تشدید» توصیفی تقریبی از اثر شنیداری آن است.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-16-sokuon-assessment',
         exerciseIds: ['ex-kana-h13-asm-1', 'ex-kana-h13-asm-2', 'ex-kana-h13-asm-3', 'ex-kana-h13-asm-4'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-16-sokuon-wrapup',
         titleFa: 'سوکوئون: جمع‌بندی',
-        itemsFa: ['っ کوچک خودش صدای مستقلی ندارد و «تسو» خوانده نمی‌شود.', 'っ یک مورا به شمار می‌آید و همخوان بعد از آن را مشدد می‌کند.', 'در きって سه مورا می‌شنویم: き + っ + て.', 'جای っ مهم است؛ حذف یا بزرگ‌نوشتن آن می‌تواند خوانش و معنی واژه را عوض کند.'],
-        },
+        itemsFa: [
+          'っ کوچک خودش صدای مستقلی ندارد و «تسو» خوانده نمی‌شود.',
+          'っ یک مورا به شمار می‌آید و همخوان بعد از آن را مشدد می‌کند.',
+          'در きって سه مورا می‌شنویم: き + っ + て.',
+          'جای っ مهم است؛ حذف یا بزرگ‌نوشتن آن می‌تواند خوانش و معنی واژه را عوض کند.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -2067,184 +2290,247 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kana-17-hira-reading-scene',
         titleFa: 'خواندن کاربردی هیراگانا',
-        bodyFa: 'همهٔ هیراگانا را بلدی: ۴۶ نشانه + ん و قاعده‌های کشش و っ. حالا وقت استفادهٔ واقعی است: واژه‌ها را می‌خوانی، جفت‌های شبیه را از هم جدا می‌کنی، پیام کوتاه و تابلوی واقعی را رمزگشایی می‌کنی — فقط با چیزی که تا اینجا آموخته‌ای.',
-        },
-        {
-          kind: 'realworld-board',
+        bodyFa:
+          'همهٔ هیراگانا را بلدی: ۴۶ نشانه + ん و قاعده‌های کشش و っ. حالا وقت استفادهٔ واقعی است: واژه‌ها را می‌خوانی، جفت‌های شبیه را از هم جدا می‌کنی، پیام کوتاه و تابلوی واقعی را رمزگشایی می‌کنی — فقط با چیزی که تا اینجا آموخته‌ای.',
+      },
+      {
+        kind: 'realworld-board',
         id: 'blk-stn-kana-17-hira-reading-postcard',
         titleFa: 'پست‌کارتِ میکی از توکیو',
-        captionFa: 'یک پست‌کارت به دستت رسیده: عکس‌های سفر با نوشته‌های کوتاهِ هیراگانایی زیرشان — همان واژه‌هایی که در این بخش خواندی.',
+        captionFa:
+          'یک پست‌کارت به دستت رسیده: عکس‌های سفر با نوشته‌های کوتاهِ هیراگانایی زیرشان — همان واژه‌هایی که در این بخش خواندی.',
         showGloss: false,
         panels: [
-      {
-        titleFa: 'روی کارت — سلامِ میکی',
-        leadJa: 'こんにちは！',
-        items: [
           {
-            ja: 'わたし',
-            readingFa: 'واتاشی',
-            glossFa: 'من',
+            titleFa: 'روی کارت — سلامِ میکی',
+            leadJa: 'こんにちは！',
+            items: [
+              {
+                ja: 'わたし',
+                readingFa: 'واتاشی',
+                glossFa: 'من',
+              },
+              {
+                ja: 'ねこ',
+                readingFa: 'نِکو',
+                glossFa: 'گربه',
+              },
+            ],
           },
           {
-            ja: 'ねこ',
-            readingFa: 'نِکو',
-            glossFa: 'گربه',
+            titleFa: 'عکس‌های سفر — نوشتهٔ زیر عکس‌ها',
+            leadJa: 'おおきい！',
+            items: [
+              {
+                ja: 'くるま',
+                readingFa: 'کوروما',
+                glossFa: 'ماشین',
+              },
+              {
+                ja: 'ほん',
+                readingFa: 'هُون',
+                glossFa: 'کتاب',
+              },
+              {
+                ja: 'えき',
+                readingFa: 'اِکی',
+                glossFa: 'ایستگاه',
+              },
+            ],
+          },
+          {
+            titleFa: 'شام امروز',
+            leadJa: 'すし',
+            items: [
+              {
+                ja: 'すし',
+                readingFa: 'سوشی',
+                glossFa: 'سوشی',
+              },
+              {
+                ja: 'いぬ',
+                readingFa: 'اینو',
+                glossFa: 'سگ',
+              },
+            ],
           },
         ],
       },
       {
-        titleFa: 'عکس‌های سفر — نوشتهٔ زیر عکس‌ها',
-        leadJa: 'おおきい！',
-        items: [
-          {
-            ja: 'くるま',
-            readingFa: 'کوروما',
-            glossFa: 'ماشین',
-          },
-          {
-            ja: 'ほん',
-            readingFa: 'هُون',
-            glossFa: 'کتاب',
-          },
-          {
-            ja: 'えき',
-            readingFa: 'اِکی',
-            glossFa: 'ایستگاه',
-          },
-        ],
-      },
-      {
-        titleFa: 'شام امروز',
-        leadJa: 'すし',
-        items: [
-          {
-            ja: 'すし',
-            readingFa: 'سوشی',
-            glossFa: 'سوشی',
-          },
-          {
-            ja: 'いぬ',
-            readingFa: 'اینو',
-            glossFa: 'سگ',
-          },
-        ],
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-read',
         exerciseIds: ['ex-kana-m1-word-sushi', 'ex-kana-m1-word-eki'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-rec',
         exerciseIds: ['ex-kana-p3-rec-me', 'ex-kana-p3-rec-ho', 'ex-kana-p3-rec-ru', 'ex-kana-p3-rec-he'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-lis',
         exerciseIds: ['ex-kana-p3-lis-ne', 'ex-kana-p3-lis-mi'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-pairs',
         exerciseIds: ['ex-kana-p3-rec-re', 'ex-kana-p3-rcl-ro', 'ex-kana-p3-rec-ha'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-dec',
         exerciseIds: ['ex-kana-p3-dec-neko', 'ex-kana-p3-dec-kuruma'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-word',
         exerciseIds: ['ex-kana-p3-dec-hon'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-mixed',
         exerciseIds: ['ex-kana-p3-rec-fu'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-p4-rec',
-        exerciseIds: ['ex-kana-p4-rec-wa', 'ex-kana-p4-rec-wo'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: ['ex-kana-p4-rec-wo', 'ex-kana-p4-rec-wa'],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-p4-lis',
-        exerciseIds: ['ex-kana-p4-lis-wa', 'ex-kana-p4-lis-yu'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: ['ex-kana-p4-lis-yu', 'ex-kana-p4-lis-wa'],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-p4-pairs',
         exerciseIds: ['ex-kana-p4-rec-ne', 'ex-kana-p4-rcl-ho'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-p4-word',
         exerciseIds: ['ex-kana-p4-dec-watashi'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-17-hira-reading-rec2',
-        exerciseIds: ['ex-kana-p3-rec2-a', 'ex-kana-p3-rec2-i', 'ex-kana-p3-rcl2-i', 'ex-kana-p3-rec2-u', 'ex-kana-p3-rcl2-u', 'ex-kana-p3-rec2-e', 'ex-kana-p3-rcl2-e', 'ex-kana-p3-rcl2-o', 'ex-kana-p3-rec2-ka', 'ex-kana-p3-rcl2-ka', 'ex-kana-p3-rcl2-ki', 'ex-kana-p3-rec2-ku', 'ex-kana-p3-rcl2-ku', 'ex-kana-p3-rec2-ke', 'ex-kana-p3-rcl2-ke', 'ex-kana-p3-rec2-ko', 'ex-kana-p3-rcl2-sa', 'ex-kana-p3-rec2-su', 'ex-kana-p3-rcl2-su', 'ex-kana-p3-rec2-se', 'ex-kana-p3-rcl2-se', 'ex-kana-p3-rec2-so', 'ex-kana-p3-rcl2-ta', 'ex-kana-p3-rcl2-chi', 'ex-kana-p3-rec2-te', 'ex-kana-p3-rcl2-te', 'ex-kana-p3-rcl2-na', 'ex-kana-p3-rec2-ni', 'ex-kana-p3-rec2-no', 'ex-kana-p3-rcl2-no', 'ex-kana-p3-rcl2-n', 'ex-kana-p3-rcl2-ha', 'ex-kana-p3-rec2-hi', 'ex-kana-p3-rcl2-hi', 'ex-kana-p3-rcl2-fu', 'ex-kana-p3-rec2-ma', 'ex-kana-p3-rcl2-ma', 'ex-kana-p3-rec2-mi', 'ex-kana-p3-rec2-mu', 'ex-kana-p3-rcl2-mu', 'ex-kana-p3-rcl2-me', 'ex-kana-p3-rec2-mo', 'ex-kana-p3-rcl2-mo', 'ex-kana-p3-rec2-ya', 'ex-kana-p3-rcl2-ya', 'ex-kana-p3-rec2-yu', 'ex-kana-p3-rec2-yo', 'ex-kana-p3-rcl2-yo', 'ex-kana-p3-rec2-ra', 'ex-kana-p3-rcl2-ra', 'ex-kana-p3-rec2-ri', 'ex-kana-p3-rcl2-ri', 'ex-kana-p3-rcl2-ru', 'ex-kana-p3-rcl2-re', 'ex-kana-p3-rec2-ro', 'ex-kana-p3-rcl2-wo'],
-        },
-        {
-          kind: 'word-wall',
+        exerciseIds: [
+          'ex-kana-p3-rec2-a',
+          'ex-kana-p3-rec2-i',
+          'ex-kana-p3-rcl2-i',
+          'ex-kana-p3-rec2-u',
+          'ex-kana-p3-rcl2-u',
+          'ex-kana-p3-rec2-e',
+          'ex-kana-p3-rcl2-e',
+          'ex-kana-p3-rcl2-o',
+          'ex-kana-p3-rec2-ka',
+          'ex-kana-p3-rcl2-ka',
+          'ex-kana-p3-rcl2-ki',
+          'ex-kana-p3-rec2-ku',
+          'ex-kana-p3-rcl2-ku',
+          'ex-kana-p3-rec2-ke',
+          'ex-kana-p3-rcl2-ke',
+          'ex-kana-p3-rec2-ko',
+          'ex-kana-p3-rcl2-sa',
+          'ex-kana-p3-rec2-su',
+          'ex-kana-p3-rcl2-su',
+          'ex-kana-p3-rec2-se',
+          'ex-kana-p3-rcl2-se',
+          'ex-kana-p3-rec2-so',
+          'ex-kana-p3-rcl2-ta',
+          'ex-kana-p3-rcl2-chi',
+          'ex-kana-p3-rec2-te',
+          'ex-kana-p3-rcl2-te',
+          'ex-kana-p3-rcl2-na',
+          'ex-kana-p3-rec2-ni',
+          'ex-kana-p3-rec2-no',
+          'ex-kana-p3-rcl2-no',
+          'ex-kana-p3-rcl2-n',
+          'ex-kana-p3-rcl2-ha',
+          'ex-kana-p3-rec2-hi',
+          'ex-kana-p3-rcl2-hi',
+          'ex-kana-p3-rcl2-fu',
+          'ex-kana-p3-rec2-ma',
+          'ex-kana-p3-rcl2-ma',
+          'ex-kana-p3-rec2-mi',
+          'ex-kana-p3-rec2-mu',
+          'ex-kana-p3-rcl2-mu',
+          'ex-kana-p3-rcl2-me',
+          'ex-kana-p3-rec2-mo',
+          'ex-kana-p3-rcl2-mo',
+          'ex-kana-p3-rec2-ya',
+          'ex-kana-p3-rcl2-ya',
+          'ex-kana-p3-rec2-yu',
+          'ex-kana-p3-rec2-yo',
+          'ex-kana-p3-rcl2-yo',
+          'ex-kana-p3-rec2-ra',
+          'ex-kana-p3-rcl2-ra',
+          'ex-kana-p3-rec2-ri',
+          'ex-kana-p3-rcl2-ri',
+          'ex-kana-p3-rcl2-ru',
+          'ex-kana-p3-rcl2-re',
+          'ex-kana-p3-rec2-ro',
+          'ex-kana-p3-rcl2-wo',
+        ],
+      },
+      {
+        kind: 'word-wall',
         id: 'blk-stn-kana-17-hira-reading-wordwall',
         titleFa: 'کارت‌های واژهٔ تو — چیزی که از امروز مال خودت است',
         bodyFa: 'هفت واژهٔ واقعی را همین‌جا رمزگشایی کردی؛ حالا هر کدام یک کارتِ کامل است: خواندنش، معنایش و صدایش.',
         hintFa: 'هر واژه را یک بار دیگر بلند بخوان و صدایش را بشنو.',
         words: [
-      {
-        ja: 'わたし',
-        readingFa: 'واتاشی',
-        meaningFa: 'من',
+          {
+            ja: 'わたし',
+            readingFa: 'واتاشی',
+            meaningFa: 'من',
+          },
+          {
+            ja: 'ねこ',
+            readingFa: 'نِکو',
+            meaningFa: 'گربه',
+          },
+          {
+            ja: 'くるま',
+            readingFa: 'کوروما',
+            meaningFa: 'ماشین',
+          },
+          {
+            ja: 'ほん',
+            readingFa: 'هُون',
+            meaningFa: 'کتاب',
+          },
+          {
+            ja: 'えき',
+            readingFa: 'اِکی',
+            meaningFa: 'ایستگاه',
+          },
+          {
+            ja: 'すし',
+            readingFa: 'سوشی',
+            meaningFa: 'سوشی',
+          },
+          {
+            ja: 'いぬ',
+            readingFa: 'اینو',
+            meaningFa: 'سگ',
+          },
+        ],
       },
       {
-        ja: 'ねこ',
-        readingFa: 'نِکو',
-        meaningFa: 'گربه',
-      },
-      {
-        ja: 'くるま',
-        readingFa: 'کوروما',
-        meaningFa: 'ماشین',
-      },
-      {
-        ja: 'ほん',
-        readingFa: 'هُون',
-        meaningFa: 'کتاب',
-      },
-      {
-        ja: 'えき',
-        readingFa: 'اِکی',
-        meaningFa: 'ایستگاه',
-      },
-      {
-        ja: 'すし',
-        readingFa: 'سوشی',
-        meaningFa: 'سوشی',
-      },
-      {
-        ja: 'いぬ',
-        readingFa: 'اینو',
-        meaningFa: 'سگ',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-17-hira-reading-wrapup',
         titleFa: 'ایستگاه واقعی — جمع‌بندی',
-        itemsFa: ['هدف این ایستگاه همین بود و همان شد: خواندی — همهٔ صداهای پایه + قواعد کشش، داکوتن، یوئون و سوکوئون', 'شش واژهٔ واقعیِ هیراگانایی را بدون هیچ واژهٔ جدید رمزگشایی کردی و حالا کارت‌های خودت هستند', 'برای بخش کاتاکانا (خط وام‌واژه‌ها) آماده‌ای — همان مسیر، با شکل‌های تازه'],
-        },
+        itemsFa: [
+          'هدف این ایستگاه همین بود و همان شد: خواندی — همهٔ صداهای پایه + قواعد کشش، داکوتن، یوئون و سوکوئون',
+          'شش واژهٔ واقعیِ هیراگانایی را بدون هیچ واژهٔ جدید رمزگشایی کردی و حالا کارت‌های خودت هستند',
+          'برای بخش کاتاکانا (خط وام‌واژه‌ها) آماده‌ای — همان مسیر، با شکل‌های تازه',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -2263,76 +2549,89 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-18-kata-vowels-warmup',
         exerciseIds: ['ex-kana-k1-warm-1', 'ex-kana-k1-warm-2'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-18-kata-vowels-card-kata-a',
         kanaId: 'kata-a',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-18-kata-vowels-card-kata-i',
         kanaId: 'kata-i',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-18-kata-vowels-card-kata-u',
         kanaId: 'kata-u',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-18-kata-vowels-retrieval-1',
         exerciseIds: ['ex-kana-k1-rec-kata-a', 'ex-kana-k1-rec-kata-i', 'ex-kana-k1-rec-kata-u'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-18-kata-vowels-card-kata-e',
         kanaId: 'kata-e',
         showRomaji: false,
         confusableNoteFa: 'یک خطِ افقیِ کوتاه روی نیم‌قوس؛ جفتش را بعداً در ردیف کاتاکانای «یا» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-18-kata-vowels-card-kata-o',
         kanaId: 'kata-o',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-18-kata-vowels-retrieval-2',
-        exerciseIds: ['ex-kana-k1-rec-kata-e', 'ex-kana-k1-rec-kata-o'],
-        },
-        {
-          kind: 'writing-practice',
+        exerciseIds: ['ex-kana-k1-rec-kata-o', 'ex-kana-k1-rec-kata-e'],
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-18-kata-vowels-writing',
         characters: ['ア', 'イ', 'ウ', 'エ', 'オ'],
         initialMode: 'guided',
         focusPairs: [],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-18-kata-vowels-recall',
-        exerciseIds: ['ex-kana-k1-rcl-kata-a', 'ex-kana-k1-rcl-kata-i', 'ex-kana-k1-rcl-kata-u', 'ex-kana-k1-rcl-kata-e', 'ex-kana-k1-rcl-kata-o'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k1-rcl-kata-a',
+          'ex-kana-k1-rcl-kata-i',
+          'ex-kana-k1-rcl-kata-u',
+          'ex-kana-k1-rcl-kata-e',
+          'ex-kana-k1-rcl-kata-o',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-18-kata-vowels-listening',
-        exerciseIds: ['ex-kana-k1-lis-kata-a', 'ex-kana-k1-lis-kata-i', 'ex-kana-k1-lis-kata-u', 'ex-kana-k1-lis-kata-e', 'ex-kana-k1-lis-kata-o'],
-        },
-        {
-          kind: 'wrap-up',
+        exerciseIds: [
+          'ex-kana-k1-lis-kata-a',
+          'ex-kana-k1-lis-kata-i',
+          'ex-kana-k1-lis-kata-u',
+          'ex-kana-k1-lis-kata-e',
+          'ex-kana-k1-lis-kata-o',
+        ],
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-18-kata-vowels-wrapup',
         titleFa: 'ردیف ア + طرحوارهٔ قرینه‌گری — جمع‌بندی',
         itemsFa: ['5 کانای جدید: ア(آ)، イ(ای)، ウ(او)، エ(اِ)، オ(اُ)'],
-        },
+      },
     ],
     fsrsItems: ['kn-rec-kata-a', 'kn-rec-kata-i', 'kn-rec-kata-u', 'kn-rec-kata-e', 'kn-rec-kata-o'],
   },
@@ -2351,86 +2650,107 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-19-kata-ka-warmup',
         exerciseIds: ['ex-kana-k2-warm-1', 'ex-kana-k2-warm-2', 'ex-kana-k2-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-19-kata-ka-card-kata-ka',
         kanaId: 'kata-ka',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-19-kata-ka-card-kata-ki',
         kanaId: 'kata-ki',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-19-kata-ka-card-kata-ku',
         kanaId: 'kata-ku',
         showRomaji: false,
         confusableNoteFa: 'با «ケ» اشتباه نشود.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-19-kata-ka-retrieval-1',
         exerciseIds: ['ex-kana-k7-rec-kata-ka', 'ex-kana-k7-rec-kata-ki', 'ex-kana-k7-rec-kata-ku'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-19-kata-ka-card-kata-ke',
         kanaId: 'kata-ke',
         showRomaji: false,
         confusableNoteFa: 'با «ク» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-19-kata-ka-card-kata-ko',
         kanaId: 'kata-ko',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-19-kata-ka-retrieval-2',
-        exerciseIds: ['ex-kana-k7-rec-kata-ke', 'ex-kana-k7-rec-kata-ko'],
-        },
-        {
-          kind: 'writing-practice',
+        exerciseIds: ['ex-kana-k7-rec-kata-ko', 'ex-kana-k7-rec-kata-ke'],
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-19-kata-ka-writing',
         characters: ['カ', 'キ', 'ク', 'ケ', 'コ'],
         initialMode: 'guided',
-        focusPairs: [
-      ['ケ', 'ク'],
-    ],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        focusPairs: [['ケ', 'ク']],
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-19-kata-ka-recall',
-        exerciseIds: ['ex-kana-k7-rcl-kata-ka', 'ex-kana-k7-rcl-kata-ki', 'ex-kana-k7-rcl-kata-ku', 'ex-kana-k7-rcl-kata-ke', 'ex-kana-k7-rcl-kata-ko'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k7-rcl-kata-ka',
+          'ex-kana-k7-rcl-kata-ki',
+          'ex-kana-k7-rcl-kata-ku',
+          'ex-kana-k7-rcl-kata-ke',
+          'ex-kana-k7-rcl-kata-ko',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-19-kata-ka-listening',
-        exerciseIds: ['ex-kana-k7-lis-kata-ka', 'ex-kana-k7-lis-kata-ki', 'ex-kana-k7-lis-kata-ku', 'ex-kana-k7-lis-kata-ke', 'ex-kana-k7-lis-kata-ko'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-k7-lis-kata-ka',
+          'ex-kana-k7-lis-kata-ki',
+          'ex-kana-k7-lis-kata-ku',
+          'ex-kana-k7-lis-kata-ke',
+          'ex-kana-k7-lis-kata-ko',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-19-kata-ka-reading',
         examples: [],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-19-kata-ka-wrapup',
         titleFa: 'ردیف カ — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: カ(کا)، キ(کی)، ク(کو)، ケ(که)، コ(کُ)', '4 واژهٔ واقعی تازه خواندنی شد — مجموع 76 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: カ(کا)، キ(کی)، ク(کو)، ケ(که)، コ(کُ)',
+          '4 واژهٔ واقعی تازه خواندنی شد — مجموع 76 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-kata-ku-ke', 'kn-rec-kata-ka', 'kn-rec-kata-ki', 'kn-rec-kata-ku', 'kn-rec-kata-ke', 'kn-rec-kata-ko'],
+    fsrsItems: [
+      'kn-disc-kata-ku-ke',
+      'kn-rec-kata-ka',
+      'kn-rec-kata-ki',
+      'kn-rec-kata-ku',
+      'kn-rec-kata-ke',
+      'kn-rec-kata-ko',
+    ],
   },
   {
     slug: 'stn-kana-20-kata-sa',
@@ -2447,99 +2767,115 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-20-kata-sa-warmup',
         exerciseIds: ['ex-kana-k8-warm-1', 'ex-kana-k8-warm-2', 'ex-kana-k8-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-20-kata-sa-card-kata-sa',
         kanaId: 'kata-sa',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-20-kata-sa-card-kata-shi',
         kanaId: 'kata-shi',
         showRomaji: false,
         confusableNoteFa: 'با «ツ» اشتباه نشود — جفتش را بعداً در ردیف «تا» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-20-kata-sa-card-kata-su',
         kanaId: 'kata-su',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-20-kata-sa-retrieval-1',
-        exerciseIds: ['ex-kana-k4-rec-kata-sa', 'ex-kana-k4-rec-kata-shi', 'ex-kana-k4-rec-kata-su'],
-        },
-        {
-          kind: 'kana-card',
+        exerciseIds: ['ex-kana-k4-rec-kata-sa', 'ex-kana-k4-rec-kata-su', 'ex-kana-k4-rec-kata-shi'],
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-20-kata-sa-card-kata-se',
         kanaId: 'kata-se',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-20-kata-sa-card-kata-so',
         kanaId: 'kata-so',
         showRomaji: false,
         confusableNoteFa: 'این «سُ» است: یک خطِ موربِ بلند + یک نقطه؛ کانای تک‌خطِ «ن» را بعداً می‌بینی.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-20-kata-sa-retrieval-2',
         exerciseIds: ['ex-kana-k4-rec-kata-se', 'ex-kana-k4-rec-kata-so'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-20-kata-sa-writing',
         characters: ['サ', 'シ', 'ス', 'セ', 'ソ'],
         initialMode: 'guided',
         focusPairs: [],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-20-kata-sa-recall',
-        exerciseIds: ['ex-kana-k4-rcl-kata-sa', 'ex-kana-k4-rcl-kata-shi', 'ex-kana-k4-rcl-kata-su', 'ex-kana-k4-rcl-kata-se', 'ex-kana-k4-rcl-kata-so'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k4-rcl-kata-sa',
+          'ex-kana-k4-rcl-kata-shi',
+          'ex-kana-k4-rcl-kata-su',
+          'ex-kana-k4-rcl-kata-se',
+          'ex-kana-k4-rcl-kata-so',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-20-kata-sa-listening',
-        exerciseIds: ['ex-kana-k4-lis-kata-sa', 'ex-kana-k4-lis-kata-shi', 'ex-kana-k4-lis-kata-su', 'ex-kana-k4-lis-kata-se', 'ex-kana-k4-lis-kata-so'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-k4-lis-kata-sa',
+          'ex-kana-k4-lis-kata-shi',
+          'ex-kana-k4-lis-kata-su',
+          'ex-kana-k4-lis-kata-se',
+          'ex-kana-k4-lis-kata-so',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-20-kata-sa-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-20-kata-sa-1',
-        role: 'reading',
-        ja: 'スシ',
-        reading: 'سوشی',
-        fa: 'سوشی (کاتاکانایی)',
-        pronFa: 'سو — شی؛ دو مورا.',
+          {
+            id: 'rd-stn-kana-20-kata-sa-1',
+            role: 'reading',
+            ja: 'スシ',
+            reading: 'سوشی',
+            fa: 'سوشی (کاتاکانایی)',
+            pronFa: 'سو — شی؛ دو مورا.',
+          },
+          {
+            id: 'rd-stn-kana-20-kata-sa-2',
+            role: 'reading',
+            ja: 'カサ',
+            reading: 'کاسا',
+            fa: 'چتر',
+            pronFa: 'کا — سا؛ دو مورا.',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-20-kata-sa-2',
-        role: 'reading',
-        ja: 'カサ',
-        reading: 'کاسا',
-        fa: 'چتر',
-        pronFa: 'کا — سا؛ دو مورا.',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-20-kata-sa-wrapup',
         titleFa: 'ردیف サ — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: サ(سا)، シ(شی)، ス(سو)، セ(سه)، ソ(سُ)', '6 واژهٔ واقعی تازه خواندنی شد — مجموع 82 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: サ(سا)، シ(شی)، ス(سو)، セ(سه)، ソ(سُ)',
+          '6 واژهٔ واقعی تازه خواندنی شد — مجموع 82 واژه از جزوهٔ N5',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-sa', 'kn-rec-kata-shi', 'kn-rec-kata-su', 'kn-rec-kata-se', 'kn-rec-kata-so'],
   },
@@ -2558,106 +2894,131 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-21-kata-ta-warmup',
         exerciseIds: ['ex-kana-k5-warm-1', 'ex-kana-k5-warm-2', 'ex-kana-k5-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-21-kata-ta-card-kata-ta',
         kanaId: 'kata-ta',
         showRomaji: false,
-        confusableNoteFa: 'این «تا» است: خطِ مورب + خطِ افقیِ کوتاهِ روی آن؛ کانای ساده‌ترِ دیگری را بعداً در ردیف کاتاکانای «نا» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+        confusableNoteFa:
+          'این «تا» است: خطِ مورب + خطِ افقیِ کوتاهِ روی آن؛ کانای ساده‌ترِ دیگری را بعداً در ردیف کاتاکانای «نا» می‌بینی.',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-21-kata-ta-card-kata-chi',
         kanaId: 'kata-chi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-21-kata-ta-card-kata-tsu',
         kanaId: 'kata-tsu',
         showRomaji: false,
-        confusableNoteFa: 'سه ضربه‌اش از چپ‌بالا به راستِ پایین می‌روند؛ جفت قرینه‌اش را بعداً در ردیف کاتاکانای «شی» می‌بینی.',
-        },
-        {
-          kind: 'exercise',
+        confusableNoteFa:
+          'سه ضربه‌اش از چپ‌بالا به راستِ پایین می‌روند؛ جفت قرینه‌اش را بعداً در ردیف کاتاکانای «شی» می‌بینی.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-21-kata-ta-retrieval-1',
-        exerciseIds: ['ex-kana-k2-rec-kata-ta', 'ex-kana-k2-rec-kata-chi', 'ex-kana-k2-rec-kata-tsu'],
-        },
-        {
-          kind: 'kana-card',
+        exerciseIds: ['ex-kana-k2-rec-kata-chi', 'ex-kana-k2-rec-kata-ta', 'ex-kana-k2-rec-kata-tsu'],
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-21-kata-ta-card-kata-te',
         kanaId: 'kata-te',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-21-kata-ta-card-kata-to',
         kanaId: 'kata-to',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-21-kata-ta-retrieval-2',
         exerciseIds: ['ex-kana-k2-rec-kata-te', 'ex-kana-k2-rec-kata-to'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-21-kata-ta-writing',
         characters: ['タ', 'チ', 'ツ', 'テ', 'ト'],
         initialMode: 'guided',
         focusPairs: [],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-21-kata-ta-recall',
-        exerciseIds: ['ex-kana-k2-rcl-kata-ta', 'ex-kana-k2-rcl-kata-chi', 'ex-kana-k2-rcl-kata-tsu', 'ex-kana-k2-rcl-kata-te', 'ex-kana-k2-rcl-kata-to'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k2-rcl-kata-ta',
+          'ex-kana-k2-rcl-kata-chi',
+          'ex-kana-k2-rcl-kata-tsu',
+          'ex-kana-k2-rcl-kata-te',
+          'ex-kana-k2-rcl-kata-to',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-21-kata-ta-listening',
-        exerciseIds: ['ex-kana-k2-lis-kata-ta', 'ex-kana-k2-lis-kata-chi', 'ex-kana-k2-lis-kata-tsu', 'ex-kana-k2-lis-kata-te', 'ex-kana-k2-lis-kata-to'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-k2-lis-kata-ta',
+          'ex-kana-k2-lis-kata-chi',
+          'ex-kana-k2-lis-kata-tsu',
+          'ex-kana-k2-lis-kata-te',
+          'ex-kana-k2-lis-kata-to',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-21-kata-ta-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-21-kata-ta-0',
-        role: 'reading',
-        ja: 'テスト',
-        reading: 'تِسوتو',
-        fa: 'آزمون',
+          {
+            id: 'rd-stn-kana-21-kata-ta-0',
+            role: 'reading',
+            ja: 'テスト',
+            reading: 'تِسوتو',
+            fa: 'آزمون',
+          },
+          {
+            id: 'rd-stn-kana-21-kata-ta-1',
+            role: 'reading',
+            ja: 'テキスト',
+            reading: 'تِکیسوتو',
+            fa: 'متن درس',
+          },
+          {
+            id: 'rd-stn-kana-21-kata-ta-2',
+            role: 'reading',
+            ja: 'タイ',
+            reading: 'تای',
+            fa: 'تایلند',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-21-kata-ta-1',
-        role: 'reading',
-        ja: 'テキスト',
-        reading: 'تِکیسوتو',
-        fa: 'متن درس',
-      },
-      {
-        id: 'rd-stn-kana-21-kata-ta-2',
-        role: 'reading',
-        ja: 'タイ',
-        reading: 'تای',
-        fa: 'تایلند',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-21-kata-ta-wrapup',
         titleFa: 'ردیف タ — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: タ(تا)، チ(چی)، ツ(تسو)، テ(ته)، ト(تُ)', '4 واژهٔ واقعی تازه خواندنی شد — مجموع 86 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: タ(تا)، チ(چی)، ツ(تسو)، テ(ته)، ト(تُ)',
+          '4 واژهٔ واقعی تازه خواندنی شد — مجموع 86 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-kata-shi-tsu', 'kn-rec-kata-ta', 'kn-rec-kata-chi', 'kn-rec-kata-tsu', 'kn-rec-kata-te', 'kn-rec-kata-to'],
+    fsrsItems: [
+      'kn-disc-kata-shi-tsu',
+      'kn-rec-kata-ta',
+      'kn-rec-kata-chi',
+      'kn-rec-kata-tsu',
+      'kn-rec-kata-te',
+      'kn-rec-kata-to',
+    ],
   },
   {
     slug: 'stn-kana-22-kata-na',
@@ -2674,161 +3035,189 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: ['フ', 'ハ', 'レ', 'ラ'],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-22-kata-na-warmup',
-        exerciseIds: ['ex-stn-kana-22-kata-na-warm-1', 'ex-stn-kana-22-kata-na-warm-2', 'ex-stn-kana-22-kata-na-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+        exerciseIds: [
+          'ex-stn-kana-22-kata-na-warm-1',
+          'ex-stn-kana-22-kata-na-warm-2',
+          'ex-stn-kana-22-kata-na-warm-3',
+        ],
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-22-kata-na-card-kata-na',
         kanaId: 'kata-na',
         showRomaji: false,
         confusableNoteFa: 'با «タ» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-22-kata-na-card-kata-ni',
         kanaId: 'kata-ni',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-22-kata-na-card-kata-nu',
         kanaId: 'kata-nu',
         showRomaji: false,
         confusableNoteFa: 'شبیه «メ» است — آن را بعداً در ردیف «ما» می‌بینی.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-22-kata-na-retrieval-1',
-        exerciseIds: ['ex-kana-k11-rec-kata-na', 'ex-kana-k11-rec-kata-ni', 'ex-kana-k11-rec-kata-nu'],
-        },
-        {
-          kind: 'kana-card',
+        exerciseIds: ['ex-kana-k11-rec-kata-ni', 'ex-kana-k11-rec-kata-na', 'ex-kana-k11-rec-kata-nu'],
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-22-kata-na-card-kata-ne',
         kanaId: 'kata-ne',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-22-kata-na-card-kata-no',
         kanaId: 'kata-no',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-22-kata-na-retrieval-2',
         exerciseIds: ['ex-kana-k11-rec-kata-ne', 'ex-kana-k11-rec-kata-no'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-22-kata-na-card-kata-n',
         kanaId: 'kata-n',
         showRomaji: false,
         confusableNoteFa: 'با «ソ» اشتباه نشود.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-22-kata-na-k6-retrieval-1',
         exerciseIds: ['ex-kana-k6-rec-kata-n'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-22-kata-na-writing',
         characters: ['ナ', 'ニ', 'ヌ', 'ネ', 'ノ'],
         initialMode: 'guided',
         focusPairs: [],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-22-kata-na-recall',
-        exerciseIds: ['ex-kana-k11-rcl-kata-na', 'ex-kana-k11-rcl-kata-ni', 'ex-kana-k11-rcl-kata-nu', 'ex-kana-k11-rcl-kata-ne', 'ex-kana-k11-rcl-kata-no'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k11-rcl-kata-na',
+          'ex-kana-k11-rcl-kata-ni',
+          'ex-kana-k11-rcl-kata-nu',
+          'ex-kana-k11-rcl-kata-ne',
+          'ex-kana-k11-rcl-kata-no',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-22-kata-na-listening',
-        exerciseIds: ['ex-kana-k11-lis-kata-na', 'ex-kana-k11-lis-kata-ni', 'ex-kana-k11-lis-kata-nu', 'ex-kana-k11-lis-kata-ne', 'ex-kana-k11-lis-kata-no'],
-        },
-        {
-          kind: 'wrap-up',
+        exerciseIds: [
+          'ex-kana-k11-lis-kata-na',
+          'ex-kana-k11-lis-kata-ni',
+          'ex-kana-k11-lis-kata-nu',
+          'ex-kana-k11-lis-kata-ne',
+          'ex-kana-k11-lis-kata-no',
+        ],
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-22-kata-na-wrapup',
         titleFa: 'ردیف ナ — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: ナ(نا)، ニ(نی)، ヌ(نو)، ネ(نه)، ノ(نُ)', '10 واژهٔ واقعی تازه خواندنی شد — مجموع 96 واژه از جزوهٔ N5'],
-        },
-        {
-          kind: 'writing-practice',
+        itemsFa: [
+          '5 کانای جدید: ナ(نا)، ニ(نی)، ヌ(نو)، ネ(نه)، ノ(نُ)',
+          '10 واژهٔ واقعی تازه خواندنی شد — مجموع 96 واژه از جزوهٔ N5',
+        ],
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-22-kata-na-k6-writing',
         characters: ['ン'],
         initialMode: 'guided',
-        focusPairs: [
-      ['ソ', 'ン'],
-    ],
+        focusPairs: [['ソ', 'ン']],
         instructionsFa: '«ン» را از حافظه بنویس و با «ソ» که پیش‌تر دیدی مقایسه کن — تفاوت در جهت ضربه است.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-22-kata-na-k6-recall',
         exerciseIds: ['ex-kana-k6-rcl-kata-n'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-22-kata-na-k6-listening',
         exerciseIds: ['ex-kana-k6-lis-kata-n'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-22-kata-na-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-22-kata-na-0',
-        role: 'reading',
-        ja: 'ニク',
-        reading: 'نیکو',
-        fa: 'گوشت',
-        pronFa: 'نی — کو؛ دو مورا.',
+          {
+            id: 'rd-stn-kana-22-kata-na-0',
+            role: 'reading',
+            ja: 'ニク',
+            reading: 'نیکو',
+            fa: 'گوشت',
+            pronFa: 'نی — کو؛ دو مورا.',
+          },
+          {
+            id: 'rd-stn-kana-22-kata-na-1',
+            role: 'reading',
+            ja: 'タナカ',
+            reading: 'تاناکا',
+            fa: 'تاناکا (نام خانوادگی)',
+            pronFa: 'تا — نا — کا؛ سه مورا.',
+          },
+          {
+            id: 'rd-stn-kana-22-kata-na-2',
+            role: 'reading',
+            ja: 'ネクタイ',
+            reading: 'نِکوتای',
+            fa: 'کراوات',
+            pronFa: 'نِ — کو — تای؛ سه مورا.',
+          },
+          {
+            id: 'rd-stn-kana-22-kata-na-3',
+            role: 'reading',
+            ja: 'カタカナ',
+            reading: 'کاتاکانا',
+            fa: 'خطِ کاتاکانا',
+            pronFa: 'کا — تا — کا — نا؛ چهار مورا.',
+          },
+          {
+            id: 'rd-stn-kana-22-kata-na-4',
+            role: 'reading',
+            ja: 'ネコ',
+            reading: 'نِکو',
+            fa: 'گربه (کاتاکانایی)',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-22-kata-na-1',
-        role: 'reading',
-        ja: 'タナカ',
-        reading: 'تاناکا',
-        fa: 'تاناکا (نام خانوادگی)',
-        pronFa: 'تا — نا — کا؛ سه مورا.',
-      },
-      {
-        id: 'rd-stn-kana-22-kata-na-2',
-        role: 'reading',
-        ja: 'フランス',
-        reading: 'فورانسو',
-        fa: 'فرانسه',
-      },
-      {
-        id: 'rd-stn-kana-22-kata-na-3',
-        role: 'reading',
-        ja: 'カタカナ',
-        reading: 'کاتاکانا',
-        fa: 'خطِ کاتاکانا',
-        pronFa: 'کا — تا — کا — نا؛ چهار مورا.',
-      },
-      {
-        id: 'rd-stn-kana-22-kata-na-4',
-        role: 'reading',
-        ja: 'ネコ',
-        reading: 'نِکو',
-        fa: 'گربه (کاتاکانایی)',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-22-kata-na-k6-wrapup',
         titleFa: 'ン — جمع‌بندی',
         itemsFa: ['1 کانای جدید: ン(ن)', '3 واژهٔ واقعی تازه خواندنی شد — مجموع 100 واژه از جزوهٔ N5.'],
-        },
+      },
     ],
-    fsrsItems: ['kn-disc-kata-so-n', 'kn-disc-kata-ta-na', 'kn-rec-kata-na', 'kn-rec-kata-ni', 'kn-rec-kata-nu', 'kn-rec-kata-ne', 'kn-rec-kata-no', 'kn-rec-kata-n'],
+    fsrsItems: [
+      'kn-disc-kata-so-n',
+      'kn-disc-kata-ta-na',
+      'kn-rec-kata-na',
+      'kn-rec-kata-ni',
+      'kn-rec-kata-nu',
+      'kn-rec-kata-ne',
+      'kn-rec-kata-no',
+      'kn-rec-kata-n',
+    ],
   },
   {
     slug: 'stn-kana-23-kata-ha',
@@ -2845,123 +3234,146 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: ['ル'],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-23-kata-ha-warmup',
         exerciseIds: ['ex-kana-k7-warm-1'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-23-kata-ha-card-kata-ha',
         kanaId: 'kata-ha',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-23-kata-ha-card-kata-hi',
         kanaId: 'kata-hi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-23-kata-ha-card-kata-fu',
         kanaId: 'kata-fu',
         showRomaji: false,
         confusableNoteFa: 'دو خطِ موربِ رو به پایین + یک خطِ افقیِ کوتاه؛ کانای دوخطیِ «وا» را بعداً می‌بینی.',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-23-kata-ha-retrieval-1',
         exerciseIds: ['ex-kana-k5-rec-kata-ha', 'ex-kana-k5-rec-kata-hi', 'ex-kana-k5-rec-kata-fu'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-23-kata-ha-card-kata-he',
         kanaId: 'kata-he',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-23-kata-ha-card-kata-ho',
         kanaId: 'kata-ho',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-23-kata-ha-retrieval-2',
         exerciseIds: ['ex-kana-k5-rec-kata-he', 'ex-kana-k5-rec-kata-ho'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-23-kata-ha-writing',
         characters: ['ハ', 'ヒ', 'フ', 'ヘ', 'ホ'],
         initialMode: 'guided',
         focusPairs: [],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-23-kata-ha-recall',
-        exerciseIds: ['ex-kana-k5-rcl-kata-ha', 'ex-kana-k5-rcl-kata-hi', 'ex-kana-k5-rcl-kata-fu', 'ex-kana-k5-rcl-kata-he', 'ex-kana-k5-rcl-kata-ho'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k5-rcl-kata-ha',
+          'ex-kana-k5-rcl-kata-hi',
+          'ex-kana-k5-rcl-kata-fu',
+          'ex-kana-k5-rcl-kata-he',
+          'ex-kana-k5-rcl-kata-ho',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-23-kata-ha-listening',
-        exerciseIds: ['ex-kana-k5-lis-kata-ha', 'ex-kana-k5-lis-kata-hi', 'ex-kana-k5-lis-kata-fu', 'ex-kana-k5-lis-kata-he', 'ex-kana-k5-lis-kata-ho'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-k5-lis-kata-ha',
+          'ex-kana-k5-lis-kata-hi',
+          'ex-kana-k5-lis-kata-fu',
+          'ex-kana-k5-lis-kata-he',
+          'ex-kana-k5-lis-kata-ho',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-23-kata-ha-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-23-kata-ha-0',
-        role: 'reading',
-        ja: 'ハチ',
-        reading: 'هاچی',
-        fa: 'هشت',
-        pronFa: 'ها — چی؛ دو مورا.',
+          {
+            id: 'rd-stn-kana-23-kata-ha-0',
+            role: 'reading',
+            ja: 'ハチ',
+            reading: 'هاچی',
+            fa: 'هشت',
+            pronFa: 'ها — چی؛ دو مورا.',
+          },
+          {
+            id: 'rd-stn-kana-23-kata-ha-1',
+            role: 'reading',
+            ja: 'テスト',
+            reading: 'تِسوتو',
+            fa: 'آزمون',
+            pronFa: 'تِ — سو — تو؛ سه مورا.',
+          },
+          {
+            id: 'rd-stn-kana-23-kata-ha-2',
+            role: 'reading',
+            ja: 'ハンカチ',
+            reading: 'هانکاچی',
+            fa: 'رقبتن / دستمال گردن',
+          },
+          {
+            id: 'rd-stn-kana-23-kata-ha-3',
+            role: 'reading',
+            ja: 'ヒト',
+            reading: 'هیتو',
+            fa: 'انسان / آدم',
+            pronFa: 'هی — تو؛ دو مورا.',
+          },
+          {
+            id: 'rd-stn-kana-23-kata-ha-4',
+            role: 'reading',
+            ja: 'ナシ',
+            reading: 'ناشی',
+            fa: 'گلابی',
+            pronFa: 'نا — شی؛ دو مورا.',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-23-kata-ha-1',
-        role: 'reading',
-        ja: 'テスト',
-        reading: 'تِسوتو',
-        fa: 'آزمون',
-        pronFa: 'تِ — سو — تو؛ سه مورا.',
-      },
-      {
-        id: 'rd-stn-kana-23-kata-ha-2',
-        role: 'reading',
-        ja: 'ハンカチ',
-        reading: 'هانکاچی',
-        fa: 'رقبتن / دستمال گردن',
-      },
-      {
-        id: 'rd-stn-kana-23-kata-ha-3',
-        role: 'reading',
-        ja: 'ヒト',
-        reading: 'هیتو',
-        fa: 'انسان / آدم',
-        pronFa: 'هی — تو؛ دو مورا.',
-      },
-      {
-        id: 'rd-stn-kana-23-kata-ha-4',
-        role: 'reading',
-        ja: 'ナシ',
-        reading: 'ناشی',
-        fa: 'گلابی',
-        pronFa: 'نا — شی؛ دو مورا.',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-23-kata-ha-wrapup',
         titleFa: 'ردیف ハ — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: ハ(ها)، ヒ(هی)، フ(فو)، ヘ(هه)، ホ(هُ)', '6 واژهٔ واقعی تازه خواندنی شد — مجموع 102 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: ハ(ها)، ヒ(هی)، フ(فو)، ヘ(هه)، ホ(هُ)',
+          '7 واژهٔ واقعی تازه خواندنی شد — مجموع 103 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-kata-wa-fu', 'kn-rec-kata-ha', 'kn-rec-kata-hi', 'kn-rec-kata-fu', 'kn-rec-kata-he', 'kn-rec-kata-ho'],
+    fsrsItems: [
+      'kn-disc-kata-wa-fu',
+      'kn-rec-kata-ha',
+      'kn-rec-kata-hi',
+      'kn-rec-kata-fu',
+      'kn-rec-kata-he',
+      'kn-rec-kata-ho',
+    ],
   },
   {
     slug: 'stn-kana-24-kata-ma',
@@ -2978,91 +3390,114 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-24-kata-ma-warmup',
         exerciseIds: ['ex-kana-k6-warm-1', 'ex-kana-k6-warm-2', 'ex-kana-k6-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-24-kata-ma-card-kata-ma',
         kanaId: 'kata-ma',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-24-kata-ma-card-kata-mi',
         kanaId: 'kata-mi',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-24-kata-ma-card-kata-mu',
         kanaId: 'kata-mu',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-24-kata-ma-retrieval-1',
         exerciseIds: ['ex-kana-k9-rec-kata-ma', 'ex-kana-k9-rec-kata-mi', 'ex-kana-k9-rec-kata-mu'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-24-kata-ma-card-kata-me',
         kanaId: 'kata-me',
         showRomaji: false,
         confusableNoteFa: 'دو خطِ مورب موازی + یک نقطه؛ جفتش را بعداً در ردیف کاتاکانای «نا» می‌بینی.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-24-kata-ma-card-kata-mo',
         kanaId: 'kata-mo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-24-kata-ma-retrieval-2',
-        exerciseIds: ['ex-kana-k9-rec-kata-me', 'ex-kana-k9-rec-kata-mo'],
-        },
-        {
-          kind: 'writing-practice',
+        exerciseIds: ['ex-kana-k9-rec-kata-mo', 'ex-kana-k9-rec-kata-me'],
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-24-kata-ma-writing',
         characters: ['マ', 'ミ', 'ム', 'メ', 'モ'],
         initialMode: 'guided',
         focusPairs: [],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-24-kata-ma-recall',
-        exerciseIds: ['ex-kana-k9-rcl-kata-ma', 'ex-kana-k9-rcl-kata-mi', 'ex-kana-k9-rcl-kata-mu', 'ex-kana-k9-rcl-kata-me', 'ex-kana-k9-rcl-kata-mo'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k9-rcl-kata-ma',
+          'ex-kana-k9-rcl-kata-mi',
+          'ex-kana-k9-rcl-kata-mu',
+          'ex-kana-k9-rcl-kata-me',
+          'ex-kana-k9-rcl-kata-mo',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-24-kata-ma-listening',
-        exerciseIds: ['ex-kana-k9-lis-kata-ma', 'ex-kana-k9-lis-kata-mi', 'ex-kana-k9-lis-kata-mu', 'ex-kana-k9-lis-kata-me', 'ex-kana-k9-lis-kata-mo'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-k9-lis-kata-ma',
+          'ex-kana-k9-lis-kata-mi',
+          'ex-kana-k9-lis-kata-mu',
+          'ex-kana-k9-lis-kata-me',
+          'ex-kana-k9-lis-kata-mo',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-24-kata-ma-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-24-kata-ma-0',
-        role: 'reading',
-        ja: 'ミス',
-        reading: 'میسو',
-        fa: 'خطا / اشتباه',
+          {
+            id: 'rd-stn-kana-24-kata-ma-0',
+            role: 'reading',
+            ja: 'ミス',
+            reading: 'میسو',
+            fa: 'خطا / اشتباه',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-24-kata-ma-wrapup',
         titleFa: 'ردیف マ — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: マ(ما)، ミ(می)، ム(مو)، メ(مه)، モ(مُ)', '3 واژهٔ واقعی تازه خواندنی شد — مجموع 105 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: マ(ما)، ミ(می)، ム(مو)، メ(مه)، モ(مُ)',
+          '3 واژهٔ واقعی تازه خواندنی شد — مجموع 106 واژه از جزوهٔ N5',
+        ],
+      },
     ],
-    fsrsItems: ['kn-disc-kata-nu-me', 'kn-rec-kata-ma', 'kn-rec-kata-mi', 'kn-rec-kata-mu', 'kn-rec-kata-me', 'kn-rec-kata-mo'],
+    fsrsItems: [
+      'kn-disc-kata-nu-me',
+      'kn-rec-kata-ma',
+      'kn-rec-kata-mi',
+      'kn-rec-kata-mu',
+      'kn-rec-kata-me',
+      'kn-rec-kata-mo',
+    ],
   },
   {
     slug: 'stn-kana-25-kata-ya',
@@ -3079,66 +3514,65 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-25-kata-ya-warmup',
         exerciseIds: ['ex-kana-k10-warm-1', 'ex-kana-k10-warm-2', 'ex-kana-k10-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-25-kata-ya-card-kata-ya',
         kanaId: 'kata-ya',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-25-kata-ya-card-kata-yu',
         kanaId: 'kata-yu',
         showRomaji: false,
         confusableNoteFa: 'با «エ» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-25-kata-ya-card-kata-yo',
         kanaId: 'kata-yo',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-25-kata-ya-retrieval-1',
-        exerciseIds: ['ex-kana-k10-rec-kata-ya', 'ex-kana-k10-rec-kata-yu', 'ex-kana-k10-rec-kata-yo'],
-        },
-        {
-          kind: 'writing-practice',
+        exerciseIds: ['ex-kana-k10-rec-kata-ya', 'ex-kana-k10-rec-kata-yo', 'ex-kana-k10-rec-kata-yu'],
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-25-kata-ya-writing',
         characters: ['ヤ', 'ユ', 'ヨ'],
         initialMode: 'guided',
-        focusPairs: [
-      ['ヨ', 'フ'],
-    ],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        focusPairs: [['ヨ', 'フ']],
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-25-kata-ya-recall',
         exerciseIds: ['ex-kana-k10-rcl-kata-ya', 'ex-kana-k10-rcl-kata-yu', 'ex-kana-k10-rcl-kata-yo'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-25-kata-ya-listening',
         exerciseIds: ['ex-kana-k10-lis-kata-ya', 'ex-kana-k10-lis-kata-yu', 'ex-kana-k10-lis-kata-yo'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-25-kata-ya-reading',
         examples: [],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-25-kata-ya-wrapup',
         titleFa: 'ردیف ヤ — جمع‌بندی',
-        itemsFa: ['3 کانای جدید: ヤ(یا)، ユ(یو)، ヨ(یُ)', '1 واژهٔ واقعی تازه خواندنی شد — مجموع 106 واژه از جزوهٔ N5'],
-        },
+        itemsFa: ['3 کانای جدید: ヤ(یا)، ユ(یو)، ヨ(یُ)', '1 واژهٔ واقعی تازه خواندنی شد — مجموع 107 واژه از جزوهٔ N5'],
+      },
     ],
     fsrsItems: ['kn-disc-kata-yu-e', 'kn-rec-kata-ya', 'kn-rec-kata-yu', 'kn-rec-kata-yo'],
   },
@@ -3157,102 +3591,118 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-26-kata-ra-warmup',
         exerciseIds: ['ex-kana-k11-warm-1', 'ex-kana-k11-warm-2', 'ex-kana-k11-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-26-kata-ra-card-kata-ra',
         kanaId: 'kata-ra',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-26-kata-ra-card-kata-ri',
         kanaId: 'kata-ri',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-26-kata-ra-card-kata-ru',
         kanaId: 'kata-ru',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-26-kata-ra-retrieval-1',
         exerciseIds: ['ex-kana-k3-rec-kata-ra', 'ex-kana-k3-rec-kata-ri', 'ex-kana-k3-rec-kata-ru'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-26-kata-ra-card-kata-re',
         kanaId: 'kata-re',
         showRomaji: false,
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-26-kata-ra-card-kata-ro',
         kanaId: 'kata-ro',
         showRomaji: false,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-26-kata-ra-retrieval-2',
         exerciseIds: ['ex-kana-k3-rec-kata-re', 'ex-kana-k3-rec-kata-ro'],
-        },
-        {
-          kind: 'writing-practice',
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-26-kata-ra-writing',
         characters: ['ラ', 'リ', 'ル', 'レ', 'ロ'],
         initialMode: 'guided',
         focusPairs: [],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-26-kata-ra-recall',
-        exerciseIds: ['ex-kana-k3-rcl-kata-ra', 'ex-kana-k3-rcl-kata-ri', 'ex-kana-k3-rcl-kata-ru', 'ex-kana-k3-rcl-kata-re', 'ex-kana-k3-rcl-kata-ro'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k3-rcl-kata-ra',
+          'ex-kana-k3-rcl-kata-ri',
+          'ex-kana-k3-rcl-kata-ru',
+          'ex-kana-k3-rcl-kata-re',
+          'ex-kana-k3-rcl-kata-ro',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-26-kata-ra-listening',
-        exerciseIds: ['ex-kana-k3-lis-kata-ra', 'ex-kana-k3-lis-kata-ri', 'ex-kana-k3-lis-kata-ru', 'ex-kana-k3-lis-kata-re', 'ex-kana-k3-lis-kata-ro'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-k3-lis-kata-ra',
+          'ex-kana-k3-lis-kata-ri',
+          'ex-kana-k3-lis-kata-ru',
+          'ex-kana-k3-lis-kata-re',
+          'ex-kana-k3-lis-kata-ro',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-26-kata-ra-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-26-kata-ra-0',
-        role: 'reading',
-        ja: 'トイレ',
-        reading: 'تُایرِه',
-        fa: 'دستشویی',
+          {
+            id: 'rd-stn-kana-26-kata-ra-0',
+            role: 'reading',
+            ja: 'トイレ',
+            reading: 'تُایرِه',
+            fa: 'دستشویی',
+          },
+          {
+            id: 'rd-stn-kana-26-kata-ra-1',
+            role: 'reading',
+            ja: 'イタリア',
+            reading: 'ایتالیا',
+            fa: 'ایتالیا',
+          },
+          {
+            id: 'rd-stn-kana-26-kata-ra-2',
+            role: 'reading',
+            ja: 'リヨン',
+            reading: 'ریُیُون',
+            fa: 'لیون (شهر فرانسه)',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-26-kata-ra-1',
-        role: 'reading',
-        ja: 'イタリア',
-        reading: 'ایتالیا',
-        fa: 'ایتالیا',
-      },
-      {
-        id: 'rd-stn-kana-26-kata-ra-2',
-        role: 'reading',
-        ja: 'リヨン',
-        reading: 'ریُیُون',
-        fa: 'لیون (شهر فرانسه)',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-26-kata-ra-wrapup',
         titleFa: 'ردیف ラ — جمع‌بندی',
-        itemsFa: ['5 کانای جدید: ラ(را)، リ(ری)، ル(رو)، レ(ره)، ロ(رُ)', '4 واژهٔ واقعی تازه خواندنی شد — مجموع 110 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '5 کانای جدید: ラ(را)، リ(ری)، ル(رو)، レ(ره)، ロ(رُ)',
+          '4 واژهٔ واقعی تازه خواندنی شد — مجموع 111 واژه از جزوهٔ N5',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-ra', 'kn-rec-kata-ri', 'kn-rec-kata-ru', 'kn-rec-kata-re', 'kn-rec-kata-ro'],
   },
@@ -3271,85 +3721,88 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-27-kata-wa-warmup',
         exerciseIds: ['ex-kana-k4-warm-1', 'ex-kana-k4-warm-2', 'ex-kana-k4-warm-3'],
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-27-kata-wa-card-kata-wa',
         kanaId: 'kata-wa',
         showRomaji: true,
         confusableNoteFa: 'با «フ» اشتباه نشود.',
-        },
-        {
-          kind: 'kana-card',
+      },
+      {
+        kind: 'kana-card',
         id: 'blk-stn-kana-27-kata-wa-card-kata-wo',
         kanaId: 'kata-wo',
         showRomaji: true,
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-27-kata-wa-retrieval-1',
-        exerciseIds: ['ex-kana-k12-rec-kata-wa', 'ex-kana-k12-rec-kata-wo'],
-        },
-        {
-          kind: 'writing-practice',
+        exerciseIds: ['ex-kana-k12-rec-kata-wo', 'ex-kana-k12-rec-kata-wa'],
+      },
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-27-kata-wa-writing',
         characters: ['ワ', 'ヲ'],
         initialMode: 'guided',
-        focusPairs: [
-      ['ヲ', 'ソ'],
-    ],
-        instructionsFa: 'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
-        },
-        {
-          kind: 'exercise',
+        focusPairs: [['ヲ', 'ソ']],
+        instructionsFa:
+          'شکل کاتاکانای این ردیف را با دست بنویس: اول «نمایش ترتیب» را ببین، بعد در «روی الگو» بکش و در پایان با «از حافظه» امتحانش کن.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-27-kata-wa-recall',
         exerciseIds: ['ex-kana-k12-rcl-kata-wa', 'ex-kana-k12-rcl-kata-wo'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-27-kata-wa-listening',
         exerciseIds: ['ex-kana-k12-lis-kata-wa', 'ex-kana-k12-lis-kata-wo'],
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-27-kata-wa-reading',
         examples: [
-      {
-        id: 'rd-stn-kana-27-kata-wa-0',
-        role: 'reading',
-        ja: 'ワイン',
-        reading: 'وایین',
-        fa: 'شراب (واژهٔ وام‌داده)',
-        pronFa: 'وا — ای — ن؛ سه مورا.',
+          {
+            id: 'rd-stn-kana-27-kata-wa-0',
+            role: 'reading',
+            ja: 'ワイン',
+            reading: 'وایین',
+            fa: 'شراب (واژهٔ وام‌داده)',
+            pronFa: 'وا — ای — ن؛ سه مورا.',
+          },
+          {
+            id: 'rd-stn-kana-27-kata-wa-1',
+            role: 'reading',
+            ja: 'レモン',
+            reading: 'ره‌مون',
+            fa: 'لیمو',
+            pronFa: 'ره — مو — ن؛ سه مورا.',
+          },
+          {
+            id: 'rd-stn-kana-27-kata-wa-2',
+            role: 'reading',
+            ja: 'ミルク',
+            reading: 'میروکو',
+            fa: 'شیر',
+            pronFa: 'می — رو — کو؛ سه مورا.',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-27-kata-wa-1',
-        role: 'reading',
-        ja: 'レモン',
-        reading: 'ره‌مون',
-        fa: 'لیمو',
-        pronFa: 'ره — مو — ن؛ سه مورا.',
-      },
-      {
-        id: 'rd-stn-kana-27-kata-wa-2',
-        role: 'reading',
-        ja: 'ミルク',
-        reading: 'میروکو',
-        fa: 'شیر',
-        pronFa: 'می — رو — کو؛ سه مورا.',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-27-kata-wa-wrapup',
         titleFa: 'ردیف ワ/ヲ — جمع‌بندی',
-        itemsFa: ['2 کانای جدید: ワ(وا)، ヲ(اُ)', 'ترکیب‌های ویژهٔ وام‌واژه‌ها را در فصل بسطِ کانا می‌آموزی.', '4 واژهٔ واقعی تازه خواندنی شد — مجموع 114 واژه از جزوهٔ N5'],
-        },
+        itemsFa: [
+          '2 کانای جدید: ワ(وا)، ヲ(اُ)',
+          'ترکیب‌های ویژهٔ وام‌واژه‌ها را در فصل بسطِ کانا می‌آموزی.',
+          '4 واژهٔ واقعی تازه خواندنی شد — مجموع 115 واژه از جزوهٔ N5',
+        ],
+      },
     ],
     fsrsItems: ['kn-rec-kata-wa', 'kn-rec-kata-wo'],
   },
@@ -3368,177 +3821,180 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-kf-warmup',
-        exerciseIds: ['ex-kana-kf-warm-1', 'ex-kana-kf-warm-2'],
-        },
-        {
-          kind: 'rule-prereq',
+        exerciseIds: ['ex-kana-kf-warm-2', 'ex-kana-kf-warm-1'],
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kana-28-choonpu-prereq',
         titleFa: 'پیش از شروع: کشش در هیراگانا',
         items: [
-      {
-        word: 'こうこう',
-        readingFa: 'کووکوو',
-        noteFa: 'در هیراگانا کشش را با تکرار مصوت نوشتیم: こ+う. کاتاکانا راه کوتاه‌تری دارد.',
+          {
+            word: 'こうこう',
+            readingFa: 'کووکوو',
+            noteFa: 'در هیراگانا کشش را با تکرار مصوت نوشتیم: こ+う. کاتاکانا راه کوتاه‌تری دارد.',
+          },
+        ],
       },
-    ],
-        },
-        {
-          kind: 'rule-step',
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-28-choonpu-step-kohi',
         role: 'notice',
         bodyFa: '«قهوه»: کوو — هیی. هر خطِ افقی ー یعنی: مصوتِ قبلی، یک ضربهٔ دیگر.',
         word: {
-      ja: 'コーヒー',
-      readingFa: 'کووهیی',
-      fa: 'قهوه',
-      highlight: ['ー'],
-      beats: 4,
-    },
+          ja: 'コーヒー',
+          readingFa: 'کووهیی',
+          fa: 'قهوه',
+          highlight: ['ー'],
+          beats: 4,
         },
-        {
-          kind: 'rule-contrast',
+      },
+      {
+        kind: 'rule-contrast',
         id: 'blk-stn-kana-28-choonpu-contrast-kohi',
         titleFa: 'با ー و بدون ー',
         a: {
-      ja: 'コヒー',
-      readingFa: 'کوهی',
-      fa: 'این شکل واژه نیست — کششِ اول حذف شده',
-      highlight: [],
-      beats: 3,
-    },
+          ja: 'コヒー',
+          readingFa: 'کوهی',
+          fa: 'این شکل واژه نیست — کششِ اول حذف شده',
+          highlight: [],
+          beats: 3,
+        },
         b: {
-      ja: 'コーヒー',
-      readingFa: 'کووهیی',
-      fa: 'قهوه',
-      highlight: ['ー'],
-      beats: 4,
-    },
+          ja: 'コーヒー',
+          readingFa: 'کووهیی',
+          fa: 'قهوه',
+          highlight: ['ー'],
+          beats: 4,
+        },
         ask: {
-      questionFa: 'کدام «قهوه» است؟',
-      options: [
-        {
-          id: 'a',
-          label: 'コヒー',
+          questionFa: 'کدام «قهوه» است؟',
+          options: [
+            {
+              id: 'a',
+              label: 'コヒー',
+            },
+            {
+              id: 'b',
+              label: 'コーヒー',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa: 'دو ー: بعد از コ و بعد از ヒ — «کووهیی»، چهار ضربه.',
         },
-        {
-          id: 'b',
-          label: 'コーヒー',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'دو ー: بعد از コ و بعد از ヒ — «کووهیی»، چهار ضربه.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-28-choonpu-step-concept',
         role: 'explain',
         titleFa: 'کوچوئون‌پو ー',
-        bodyFa: 'ー خطی است که مصوتِ قبل را تکرار می‌کند — یک مورا. فقط در کاتاکانا است؛ در هیراگانا چنین خطی نداریم (آنجا الگوهای تکرار مصوت را می‌نویسیم).',
+        bodyFa:
+          'ー خطی است که مصوتِ قبل را تکرار می‌کند — یک مورا. فقط در کاتاکانا است؛ در هیراگانا چنین خطی نداریم (آنجا الگوهای تکرار مصوت را می‌نویسیم).',
         miniTable: {
-      headers: ['با ー (درست)', 'بدون ー (نادرست)', 'شنیدن'],
-      rows: [
-        ['コーヒー (قهوه) — ۴ مورا', 'コヒー (واژه نیست)', 'کوو — هیی'],
-        ['カレー (کاری) — ۳ مورا', 'カレ (واژه نیست)', 'کا — رِه'],
-      ],
-    },
+          headers: ['با ー (درست)', 'بدون ー (نادرست)', 'شنیدن'],
+          rows: [
+            ['コーヒー (قهوه) — ۴ مورا', 'コヒー (واژه نیست)', 'کوو — هیی'],
+            ['カレー (کاری) — ۳ مورا', 'カレ (واژه نیست)', 'کا — رِه'],
+          ],
         },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-28-choonpu-predict-taxi',
         role: 'notice',
         bodyFa: 'این واژه «تاکسی» است. حدس بزن و جواب را ببین.',
         word: {
-      ja: 'タクシー',
-      readingFa: 'تاکوشیی',
-      fa: 'تاکسی',
-      highlight: ['ー'],
-      beats: 4,
-    },
+          ja: 'タクシー',
+          readingFa: 'تاکوشیی',
+          fa: 'تاکسی',
+          highlight: ['ー'],
+          beats: 4,
+        },
         ask: {
-      questionFa: '「تاکسی» با چند ー نوشته می‌شود؟',
-      options: [
-        {
-          id: 'a',
-          label: 'بدون ー',
+          questionFa: '「تاکسی» با چند ー نوشته می‌شود؟',
+          options: [
+            {
+              id: 'a',
+              label: 'بدون ー',
+            },
+            {
+              id: 'b',
+              label: 'با یک ー (آخر)',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa: 'タ・ク・シ・ー — کشش فقط آخر: «تاکوشیی». صدای «شی» خودش بلند می‌شود.',
         },
-        {
-          id: 'b',
-          label: 'با یک ー (آخر)',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'タ・ク・シ・ー — کشش فقط آخر: «تاکوشیی». صدای «شی» خودش بلند می‌شود.',
-    },
-        },
-        {
-          kind: 'example-set',
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-28-model',
         examples: [
-      {
-        id: 'rd-stn-kana-28-0',
-        role: 'reading',
-        ja: 'コーヒー',
-        reading: 'کووهیی',
-        fa: 'قهوه',
-        pronFa: 'کو — هيی؛ هر ー یک مورا اضافه می‌کند.',
+          {
+            id: 'rd-stn-kana-28-0',
+            role: 'reading',
+            ja: 'コーヒー',
+            reading: 'کووهیی',
+            fa: 'قهوه',
+            pronFa: 'کو — هيی؛ هر ー یک مورا اضافه می‌کند.',
+          },
+          {
+            id: 'rd-stn-kana-28-1',
+            role: 'reading',
+            ja: 'タクシー',
+            reading: 'تاکوشیی',
+            fa: 'تاکسی',
+            pronFa: 'تا — کُ — شیی؛ آخر کشیده است.',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-28-1',
-        role: 'reading',
-        ja: 'タクシー',
-        reading: 'تاکوشیی',
-        fa: 'تاکسی',
-        pronFa: 'تا — کُ — شیی؛ آخر کشیده است.',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kana-28-choonpu-guided',
         exerciseIds: ['ex-kana-k8-clo-1', 'ex-kana-k8-dec-1'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-28-choonpu-independent',
         exerciseIds: ['ex-kana-k8-lis-1'],
-        },
-        {
-          kind: 'rule-card',
+      },
+      {
+        kind: 'rule-card',
         id: 'blk-stn-kana-28-choonpu-rule-choonpu',
         patternJa: 'コーヒー = コ·ー·ヒ·ー (۴ مورا)',
         titleFa: 'کارت مرجع: کوچوئون‌پو ー',
-        bodyFa: 'ー = تکرار مصوتِ قبل (یک مورا) — فقط در کاتاکانا. در هیراگانا چنین خطی نداریم؛ آنجا با الگوهای تکرار مصوت می‌نویسیم.',
+        bodyFa:
+          'ー = تکرار مصوتِ قبل (یک مورا) — فقط در کاتاکانا. در هیراگانا چنین خطی نداریم؛ آنجا با الگوهای تکرار مصوت می‌نویسیم.',
         structureTable: {
-      headers: ['با ー (درست)', 'بدون ー (نادرست)', 'شنیدن'],
-      rows: [
-        ['コーヒー (قهوه) — ۴ مورا', 'コヒー (نادرست)', 'کوو — هیی'],
-        ['カレー (کاری) — ۳ مورا', 'カレ (نادرست)', 'کا — رِه'],
-        ['タクシー (تاکسی) — ۴ مورا', 'タクシ (نادرست)', 'تا — کُو — شیی'],
-      ],
-    },
-        listenWords: [
-      'コーヒー',
-      null,
-      'タクシー',
-    ],
-        persianBridgeFa: 'مثل کشیدنِ «آ» در خط فارسی: خودِ خط صدا ندارد، فقط مصوتِ قبل را کش می‌دهد. فرقش: در ژاپنی این کشش واجی است.',
-        honestyLabelFa: 'در برخی وام‌واژه‌ها (تلفظ‌های فرانسوی‌گونه) ー رفتار متفاوت دارد — خارج از دامنهٔ N5.',
+          headers: ['با ー (درست)', 'بدون ー (نادرست)', 'شنیدن'],
+          rows: [
+            ['コーヒー (قهوه) — ۴ مورا', 'コヒー (نادرست)', 'کوو — هیی'],
+            ['カレー (کاری) — ۳ مورا', 'カレ (نادرست)', 'کا — رِه'],
+            ['タクシー (تاکسی) — ۴ مورا', 'タクシ (نادرست)', 'تا — کُو — شیی'],
+          ],
         },
-        {
-          kind: 'exercise',
+        listenWords: ['コーヒー', null, 'タクシー'],
+        persianBridgeFa:
+          'مثل کشیدنِ «آ» در خط فارسی: خودِ خط صدا ندارد، فقط مصوتِ قبل را کش می‌دهد. فرقش: در ژاپنی این کشش واجی است.',
+        honestyLabelFa: 'در برخی وام‌واژه‌ها (تلفظ‌های فرانسوی‌گونه) ー رفتار متفاوت دارد — خارج از دامنهٔ N5.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-28-choonpu-assessment',
         exerciseIds: ['ex-kana-k8-asm-1', 'ex-kana-k8-asm-3'],
-        },
-        {
-          kind: 'wrap-up',
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-28-choonpu-wrapup',
         titleFa: 'قاعدهٔ کوچوئون‌پو — جمع‌بندی',
-        itemsFa: ['قاعدهٔ تازه: ー = تکرار مصوت قبل (یک مورا) — فقط در کاتاکانا.', 'خط کشیده فقط در کاتاکانا به کار می‌رود؛ هیراگانا کشش را با تکرار واکه می‌نویسد.', 'واژه‌های ارزیابی تازه بودند: ケーキ، コーラ — قاعده را به وام‌واژهٔ جدید منتقل کردی.'],
-        },
+        itemsFa: [
+          'قاعدهٔ تازه: ー = تکرار مصوت قبل (یک مورا) — فقط در کاتاکانا.',
+          'خط کشیده فقط در کاتاکانا به کار می‌رود؛ هیراگانا کشش را با تکرار واکه می‌نویسد.',
+          'واژه‌های ارزیابی تازه بودند: ケーキ، コーラ — قاعده را به وام‌واژهٔ جدید منتقل کردی.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -3557,248 +4013,263 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'scene',
+      {
+        kind: 'scene',
         id: 'blk-stn-kana-29-loanwords-scene',
         titleFa: 'آشتی دو خط + نامِ خودت',
-        bodyFa: 'حالا هر دو خط را بلدی. هیراگانا برای واژه‌های بومی و دستور زبان، کاتاکانا برای وام‌واژه‌ها و نام‌های خارجی — از جمله نام خودت!',
-        },
-        {
-          kind: 'rule-prereq',
+        bodyFa:
+          'حالا هر دو خط را بلدی. هیراگانا برای واژه‌های بومی و دستور زبان، کاتاکانا برای وام‌واژه‌ها و نام‌های خارجی — از جمله نام خودت!',
+      },
+      {
+        kind: 'rule-prereq',
         id: 'blk-stn-kana-29-loanwords-prereq',
         titleFa: 'دو خط، یک زبان',
         items: [
-      {
-        word: 'ねこ',
-        readingFa: 'نِکو',
-        noteFa: 'گربه — واژهٔ بومی → هیراگانا.',
+          {
+            word: 'ねこ',
+            readingFa: 'نِکو',
+            noteFa: 'گربه — واژهٔ بومی → هیراگانا.',
+          },
+          {
+            word: 'コーヒー',
+            readingFa: 'کووهیی',
+            noteFa: 'قهوه — وام‌واژه → کاتاکانا.',
+          },
+        ],
       },
       {
-        word: 'コーヒー',
-        readingFa: 'کووهیی',
-        noteFa: 'قهوه — وام‌واژه → کاتاکانا.',
-      },
-    ],
-        },
-        {
-          kind: 'rule-contrast',
+        kind: 'rule-contrast',
         id: 'blk-stn-kana-29-loanwords-contrast-neko',
         titleFa: 'یک واژه، دو خط',
         a: {
-      ja: 'ねこ',
-      readingFa: 'نِکو',
-      fa: 'گربه — صورت اصلیِ واژهٔ بومی: هیراگانا',
-      highlight: [],
-      beats: 2,
-    },
+          ja: 'ねこ',
+          readingFa: 'نِکو',
+          fa: 'گربه — صورت اصلیِ واژهٔ بومی: هیراگانا',
+          highlight: [],
+          beats: 2,
+        },
         b: {
-      ja: 'ネコ',
-      readingFa: 'نِکو',
-      fa: 'همان «گربه» — با کاتاکانا (تأکید/سبک نمایشی)',
-      highlight: [],
-      beats: 2,
-    },
+          ja: 'ネコ',
+          readingFa: 'نِکو',
+          fa: 'همان «گربه» — با کاتاکانا (تأکید/سبک نمایشی)',
+          highlight: [],
+          beats: 2,
+        },
         ask: {
-      questionFa: 'وام‌واژه‌ها (مثل قهوه، تاکسی) با کدام خط نوشته می‌شوند؟',
-      options: [
-        {
-          id: 'a',
-          label: 'هیراگانا',
+          questionFa: 'وام‌واژه‌ها (مثل قهوه، تاکسی) با کدام خط نوشته می‌شوند؟',
+          options: [
+            {
+              id: 'a',
+              label: 'هیراگانا',
+            },
+            {
+              id: 'b',
+              label: 'کاتاکانا',
+            },
+          ],
+          correctOptionId: 'b',
+          revealFa:
+            'کاتاکانا — وام‌واژه‌ها، نام‌های خارجی و روی‌نوشت‌های آهنگین. نام خودت هم با کاتاکانا نوشته می‌شود.',
         },
-        {
-          id: 'b',
-          label: 'کاتاکانا',
-        },
-      ],
-      correctOptionId: 'b',
-      revealFa: 'کاتاکانا — وام‌واژه‌ها، نام‌های خارجی و روی‌نوشت‌های آهنگین. نام خودت هم با کاتاکانا نوشته می‌شود.',
-    },
-        },
-        {
-          kind: 'rule-step',
+      },
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-29-loanwords-step-script-rule',
         role: 'explain',
         titleFa: 'قاعدهٔ انتخاب خط',
-        bodyFa: 'واژه‌های بومی و پایانندهای دستوری → هیراگانا؛ وام‌واژه‌ها، نام‌های خارجی و تأکید → کاتاکانا. همین قاعده را در تمرین‌های بعدی روی واژه‌های واقعی پیاده می‌کنی.',
-        },
-        {
-          kind: 'exercise',
+        bodyFa:
+          'واژه‌های بومی و پایانندهای دستوری → هیراگانا؛ وام‌واژه‌ها، نام‌های خارجی و تأکید → کاتاکانا. همین قاعده را در تمرین‌های بعدی روی واژه‌های واقعی پیاده می‌کنی.',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-29-loanwords-script-drill',
-        exerciseIds: ['ex-kana-k13-disc-1', 'ex-kana-k13-disc-2', 'ex-kana-k13-disc-3', 'ex-kana-k13-disc-4', 'ex-kana-k13-disc-5', 'ex-kana-k13-disc-6'],
-        },
-        {
-          kind: 'example-set',
+        exerciseIds: [
+          'ex-kana-k13-disc-1',
+          'ex-kana-k13-disc-2',
+          'ex-kana-k13-disc-3',
+          'ex-kana-k13-disc-4',
+          'ex-kana-k13-disc-5',
+          'ex-kana-k13-disc-6',
+        ],
+      },
+      {
+        kind: 'example-set',
         id: 'blk-stn-kana-29-apply',
         examples: [
-      {
-        id: 'rd-stn-kana-29-0',
-        role: 'reading',
-        ja: 'コーヒー',
-        reading: 'کووهیی',
-        fa: 'قهوه',
-        pronFa: 'دو خط کشیده دارد — «کوو» و «هیی» هر دو بلندند.',
+          {
+            id: 'rd-stn-kana-29-0',
+            role: 'reading',
+            ja: 'コーヒー',
+            reading: 'کووهیی',
+            fa: 'قهوه',
+            pronFa: 'دو خط کشیده دارد — «کوو» و «هیی» هر دو بلندند.',
+          },
+          {
+            id: 'rd-stn-kana-29-1',
+            role: 'reading',
+            ja: 'タクシー',
+            reading: 'تاکوشیی',
+            fa: 'تاکسی',
+            pronFa: 'وام‌واژه‌ای است که صدای «سی» را با خط کشیده می‌نویسد.',
+          },
+          {
+            id: 'rd-stn-kana-29-2',
+            role: 'reading',
+            ja: 'セール',
+            reading: 'سِیرُ',
+            fa: 'حراج',
+            pronFa: 'سِ — رو؛ ー بعد از «سِ» می‌ایستد.',
+          },
+          {
+            id: 'rd-stn-kana-29-3',
+            role: 'reading',
+            ja: 'トイレ',
+            reading: 'تُایرِه',
+            fa: 'دستشویی',
+          },
+          {
+            id: 'rd-stn-kana-29-4',
+            role: 'reading',
+            ja: 'ノート',
+            reading: 'نووتو',
+            fa: 'دفترچه',
+            pronFa: 'ー یعنی اُوی کشیده — نوو، نه نو.',
+          },
+          {
+            id: 'rd-stn-kana-29-5',
+            role: 'reading',
+            ja: 'ホテル',
+            reading: 'هُوتِرو',
+            fa: 'هتل',
+            pronFa: 'هُو — تِ — رو؛ سه مورا با دو کشش.',
+          },
+          {
+            id: 'rd-stn-kana-29-6',
+            role: 'reading',
+            ja: 'ケーキ',
+            reading: 'کِیکی',
+            fa: 'کیک',
+            pronFa: 'کِی — کی؛ کششِ エ بعد از ک.',
+          },
+          {
+            id: 'rd-stn-kana-29-7',
+            role: 'reading',
+            ja: 'エアコン',
+            reading: 'اِاکُن',
+            fa: 'کولر',
+            pronFa: 'اِ — آ — کُن؛ سه مورا.',
+          },
+          {
+            id: 'rd-stn-kana-29-8',
+            role: 'reading',
+            ja: 'カラオケ',
+            reading: 'کارائوکه',
+            fa: 'دستگاه آوازخوانی',
+            pronFa: 'کارا — او — که؛ چهار مورا.',
+          },
+          {
+            id: 'rd-stn-kana-29-9',
+            role: 'reading',
+            ja: 'アメリカ',
+            reading: 'امِریکا',
+            fa: 'آمریکا',
+            pronFa: 'آ — مِ — رِ — کا؛ چهار مورا.',
+          },
+          {
+            id: 'rd-stn-kana-29-10',
+            role: 'reading',
+            ja: 'ラーメン',
+            reading: 'رامِن',
+            fa: 'رامن (نودل)',
+            pronFa: 'را — مِن؛ کشش بعد از «را».',
+          },
+          {
+            id: 'rd-stn-kana-29-11',
+            role: 'reading',
+            ja: 'コーラ',
+            reading: 'کوورا',
+            fa: 'نوشابهٔ کولا',
+            pronFa: 'کوو — را؛ کششِ او.',
+          },
+          {
+            id: 'rd-stn-kana-29-12',
+            role: 'reading',
+            ja: 'サラリーマン',
+            reading: 'ساراریمان',
+            fa: 'کارمند حقوق‌بگیر',
+            pronFa: 'سا — را — ری — مان؛ چهار مورا.',
+          },
+          {
+            id: 'rd-stn-kana-29-13',
+            role: 'reading',
+            ja: 'メーカー',
+            reading: 'مِیکا',
+            fa: 'تولیدکننده',
+            pronFa: 'مِی — کا؛ دو کشش.',
+          },
+          {
+            id: 'rd-stn-kana-29-14',
+            role: 'reading',
+            ja: 'イタリア',
+            reading: 'ایتالیا',
+            fa: 'ایتالیا',
+            pronFa: 'ای — تا — ری — آ؛ چهار مورا.',
+          },
+          {
+            id: 'rd-stn-kana-29-15',
+            role: 'reading',
+            ja: 'スキー',
+            reading: 'سوکیی',
+            fa: 'اسکی',
+            pronFa: 'سو — کیی؛ کششِ ای.',
+          },
+        ],
       },
       {
-        id: 'rd-stn-kana-29-1',
-        role: 'reading',
-        ja: 'タクシー',
-        reading: 'تاکوشیی',
-        fa: 'تاکسی',
-        pronFa: 'وام‌واژه‌ای است که صدای «سی» را با خط کشیده می‌نویسد.',
-      },
-      {
-        id: 'rd-stn-kana-29-2',
-        role: 'reading',
-        ja: 'セール',
-        reading: 'سِیرُ',
-        fa: 'حراج',
-        pronFa: 'سِ — رو؛ ー بعد از «سِ» می‌ایستد.',
-      },
-      {
-        id: 'rd-stn-kana-29-3',
-        role: 'reading',
-        ja: 'トイレ',
-        reading: 'تُایرِه',
-        fa: 'دستشویی',
-      },
-      {
-        id: 'rd-stn-kana-29-4',
-        role: 'reading',
-        ja: 'ノート',
-        reading: 'نووتو',
-        fa: 'دفترچه',
-        pronFa: 'ー یعنی اُوی کشیده — نوو، نه نو.',
-      },
-      {
-        id: 'rd-stn-kana-29-5',
-        role: 'reading',
-        ja: 'ホテル',
-        reading: 'هُوتِرو',
-        fa: 'هتل',
-        pronFa: 'هُو — تِ — رو؛ سه مورا با دو کشش.',
-      },
-      {
-        id: 'rd-stn-kana-29-6',
-        role: 'reading',
-        ja: 'ケーキ',
-        reading: 'کِیکی',
-        fa: 'کیک',
-        pronFa: 'کِی — کی؛ کششِ エ بعد از ک.',
-      },
-      {
-        id: 'rd-stn-kana-29-7',
-        role: 'reading',
-        ja: 'エアコン',
-        reading: 'اِاکُن',
-        fa: 'کولر',
-        pronFa: 'اِ — آ — کُن؛ سه مورا.',
-      },
-      {
-        id: 'rd-stn-kana-29-8',
-        role: 'reading',
-        ja: 'カラオケ',
-        reading: 'کارائوکه',
-        fa: 'دستگاه آوازخوانی',
-        pronFa: 'کارا — او — که؛ چهار مورا.',
-      },
-      {
-        id: 'rd-stn-kana-29-9',
-        role: 'reading',
-        ja: 'アメリカ',
-        reading: 'امِریکا',
-        fa: 'آمریکا',
-        pronFa: 'آ — مِ — رِ — کا؛ چهار مورا.',
-      },
-      {
-        id: 'rd-stn-kana-29-10',
-        role: 'reading',
-        ja: 'ラーメン',
-        reading: 'رامِن',
-        fa: 'رامن (نودل)',
-        pronFa: 'را — مِن؛ کشش بعد از «را».',
-      },
-      {
-        id: 'rd-stn-kana-29-11',
-        role: 'reading',
-        ja: 'コーラ',
-        reading: 'کوورا',
-        fa: 'نوشابهٔ کولا',
-        pronFa: 'کوو — را؛ کششِ او.',
-      },
-      {
-        id: 'rd-stn-kana-29-12',
-        role: 'reading',
-        ja: 'サラリーマン',
-        reading: 'ساراریمان',
-        fa: 'کارمند حقوق‌بگیر',
-        pronFa: 'سا — را — ری — مان؛ چهار مورا.',
-      },
-      {
-        id: 'rd-stn-kana-29-13',
-        role: 'reading',
-        ja: 'メーカー',
-        reading: 'مِیکا',
-        fa: 'تولیدکننده',
-        pronFa: 'مِی — کا؛ دو کشش.',
-      },
-      {
-        id: 'rd-stn-kana-29-14',
-        role: 'reading',
-        ja: 'イタリア',
-        reading: 'ایتالیا',
-        fa: 'ایتالیا',
-        pronFa: 'ای — تا — ری — آ؛ چهار مورا.',
-      },
-      {
-        id: 'rd-stn-kana-29-15',
-        role: 'reading',
-        ja: 'スキー',
-        reading: 'سوکیی',
-        fa: 'اسکی',
-        pronFa: 'سو — کیی؛ کششِ ای.',
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kana-29-decode',
         exerciseIds: ['ex-kana-29-dec-1', 'ex-kana-29-dec-2', 'ex-kana-29-dec-3', 'ex-kana-29-dec-4'],
-        },
-        {
-          kind: 'word-wall',
+      },
+      {
+        kind: 'word-wall',
         id: 'blk-stn-kana-29-wordwall',
         titleFa: 'واژه‌هایی که از الان مالِ خودتند',
-        bodyFa: 'این چهار واژه را همین امروز می‌خوانی — کاتاکانا از این پس برای تو فقط یک خط نیست، درِ ورود به هزاران وام‌واژهٔ روزمره است.',
+        bodyFa:
+          'این چهار واژه را همین امروز می‌خوانی — کاتاکانا از این پس برای تو فقط یک خط نیست، درِ ورود به هزاران وام‌واژهٔ روزمره است.',
         hintFa: 'روی هر کارت بزن: خوانش فارسی و معنی را می‌بینی؛ دکمهٔ صوت، تلفظ واقعی را پخش می‌کند.',
         words: [
-      {
-        ja: 'コーヒー',
-        readingFa: 'کووهیی',
-        meaningFa: 'قهوه',
+          {
+            ja: 'コーヒー',
+            readingFa: 'کووهیی',
+            meaningFa: 'قهوه',
+          },
+          {
+            ja: 'タクシー',
+            readingFa: 'تاکوشیی',
+            meaningFa: 'تاکسی',
+          },
+          {
+            ja: 'ノート',
+            readingFa: 'نووتو',
+            meaningFa: 'دفترچه',
+          },
+          {
+            ja: 'トイレ',
+            readingFa: 'تُایرِه',
+            meaningFa: 'دستشویی',
+          },
+        ],
       },
       {
-        ja: 'タクシー',
-        readingFa: 'تاکوشیی',
-        meaningFa: 'تاکسی',
-      },
-      {
-        ja: 'ノート',
-        readingFa: 'نووتو',
-        meaningFa: 'دفترچه',
-      },
-      {
-        ja: 'トイレ',
-        readingFa: 'تُایرِه',
-        meaningFa: 'دستشویی',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-29-wrapup',
         titleFa: 'وام‌واژه‌ها — جمع‌بندی',
-        itemsFa: ['وام‌واژه‌های سادهٔ کاتاکانا را کانا‌به‌کانا از چپ می‌خوانی؛ خط کشیدهٔ ー یعنی همان واکهٔ قبلی یک مورا بلندتر.', 'کلمه‌هایی مثل コーヒー و タクシー و カメラ و トイレ از الان بخشی از واژگان خواندنیِ توئی.', 'ترکیب‌های ویژهٔ خارجی هنوز نیامده‌اند — در فصل بسطِ کانا منتظرت‌اند.'],
-        },
+        itemsFa: [
+          'وام‌واژه‌های سادهٔ کاتاکانا را کانا‌به‌کانا از چپ می‌خوانی؛ خط کشیدهٔ ー یعنی همان واکهٔ قبلی یک مورا بلندتر.',
+          'کلمه‌هایی مثل コーヒー و タクシー و カメラ و トイレ از الان بخشی از واژگان خواندنیِ توئی.',
+          'ترکیب‌های ویژهٔ خارجی هنوز نیامده‌اند — در فصل بسطِ کانا منتظرت‌اند.',
+        ],
+      },
     ],
     fsrsItems: [],
   },
@@ -3806,7 +4277,8 @@ export const KANA_STATIONS: Station[] = [
     slug: 'stn-kana-30-reading',
     type: 'practice',
     titleFa: 'مأموریت خواندن دو خط',
-    objectiveFa: 'در پایان این ایستگاه بتوانی بخوانی: منو، تابلو و نام‌ها را با هر دو خط، و نام خودت را به ژاپنی بنویسی',
+    objectiveFa:
+      'در پایان این ایستگاه بتوانی بخوانی: منو، تابلو و نام‌ها را با هر دو خط، و نام خودت را به ژاپنی بنویسی',
     core: true,
     order: 30,
     prerequisites: ['stn-kana-29-loanwords'],
@@ -3817,202 +4289,205 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'rule-step',
+      {
+        kind: 'rule-step',
         id: 'blk-stn-kana-30-reading-step-onamae',
         role: 'notice',
         titleFa: 'واژهٔ تازه: おなまえ — «نام»',
-        bodyFa: 'おなまえ را کانا به کانا بخوان: お+な+ま+え — «اُ-نا-ما-اِ». «اُ»ی اول مؤدبانه است (نشانهٔ احترام، مثل «ـِ محترم») و «なまえ» یعنی نام. は در آخر جمله ذرهٔ موضوع است و «وا» خوانده می‌شود — همان خوانشی که در ردیف は دیدی. پس おなまえは؟ یعنی «نامت چیست؟» — همین لحظه میکی همین را می‌پرسد.',
+        bodyFa:
+          'おなまえ را کانا به کانا بخوان: お+な+ま+え — «اُ-نا-ما-اِ». «اُ»ی اول مؤدبانه است (نشانهٔ احترام، مثل «ـِ محترم») و «なまえ» یعنی نام. は در آخر جمله ذرهٔ موضوع است و «وا» خوانده می‌شود — همان خوانشی که در ردیف は دیدی. پس おなまえは؟ یعنی «نامت چیست؟» — همین لحظه میکی همین را می‌پرسد.',
         word: {
-      ja: 'おなまえ',
-      readingFa: 'اُنامائِ',
-      fa: 'نام (با احترام)',
-      highlight: ['お'],
-      beats: 4,
-    },
+          ja: 'おなまえ',
+          readingFa: 'اُنامائِ',
+          fa: 'نام (با احترام)',
+          highlight: ['お'],
+          beats: 4,
         },
-        {
-          kind: 'character-scene',
+      },
+      {
+        kind: 'character-scene',
         id: 'blk-stn-kana-30-reading-scene-miki',
         steps: [
-      {
-        speaker: 'میکی',
-        ja: 'こんにちは！',
-        reading: 'کُنیچیوا',
-        fa: 'سلام!',
+          {
+            speaker: 'میکی',
+            ja: 'こんにちは！',
+            reading: 'کُنیچیوا',
+            fa: 'سلام!',
+          },
+          {
+            speaker: 'میکی',
+            ja: 'おなまえは؟',
+            reading: 'اُنامائوا',
+            fa: 'اسمت چیست؟',
+            userReply: {
+              kind: 'choice',
+              promptFa: 'نام تو در ژاپنی با کدام خط نوشته می‌شود؟',
+              options: [
+                {
+                  id: 'a',
+                  label: 'کاتاکانا — مثل アリ',
+                },
+                {
+                  id: 'b',
+                  label: 'هیراگانا',
+                },
+                {
+                  id: 'c',
+                  label: 'کانجی',
+                },
+              ],
+              correctOptionId: 'a',
+            },
+          },
+        ],
       },
       {
-        speaker: 'میکی',
-        ja: 'おなまえは؟',
-        reading: 'اُنامائوا',
-        fa: 'اسمت چیست؟',
-        userReply: {
-          kind: 'choice',
-          promptFa: 'نام تو در ژاپنی با کدام خط نوشته می‌شود؟',
-          options: [
-            {
-              id: 'a',
-              label: 'کاتاکانا — مثل アリ',
-            },
-            {
-              id: 'b',
-              label: 'هیراگانا',
-            },
-            {
-              id: 'c',
-              label: 'کانجی',
-            },
-          ],
-          correctOptionId: 'a',
-        },
-      },
-    ],
-        },
-        {
-          kind: 'name-katakana',
+        kind: 'name-katakana',
         id: 'blk-stn-kana-30-reading-name',
         titleFa: 'نامِ خودت را به کاتاکانا بساز',
-        bodyFa: 'نامت را فارسی یا فینگلیش بنویس؛ سیستم آوانگاری را تشخیص می‌دهد و کاتاکانای پیشنهادی را مورا به مورا نشان می‌دهد — و چون نوشتار فارسی واکه‌های کوتاه را نمی‌نویسد، املای لاتین/فینگلیش پیشنهادِ دقیق‌تری می‌دهد (مثلاً «Maryam» از «مریم»). پیشنهاد را می‌توانی اصلاح کنی؛ بعد کارت‌های لازم را — به‌همراه چند کارت اضافهٔ تله — می‌چینی و نامت را می‌سازی. حروف تکراری، کارتِ تکراری می‌خواهند؛ و اگر ساختِ تو با پیشنهادِ سیستم فرق داشت، مقصر کسی نیست — نام‌ها یک املای درستِ یگانه ندارند.',
+        bodyFa:
+          'نامت را فارسی یا فینگلیش بنویس؛ سیستم آوانگاری را تشخیص می‌دهد و کاتاکانای پیشنهادی را مورا به مورا نشان می‌دهد — و چون نوشتار فارسی واکه‌های کوتاه را نمی‌نویسد، املای لاتین/فینگلیش پیشنهادِ دقیق‌تری می‌دهد (مثلاً «Maryam» از «مریم»). پیشنهاد را می‌توانی اصلاح کنی؛ بعد کارت‌های لازم را — به‌همراه چند کارت اضافهٔ تله — می‌چینی و نامت را می‌سازی. حروف تکراری، کارتِ تکراری می‌خواهند؛ و اگر ساختِ تو با پیشنهادِ سیستم فرق داشت، مقصر کسی نیست — نام‌ها یک املای درستِ یگانه ندارند.',
         extrasCount: 4,
-        },
-        {
-          kind: 'scene',
+      },
+      {
+        kind: 'scene',
         id: 'blk-stn-kana-30-reading-scene',
         titleFa: 'مأموریت خواندن دو خط',
-        bodyFa: 'کافهٔ یامادا، یک هفتهٔ بعد از شروع فصل. منوی تازه آویزان شده و تابلوهای محله هم عوض شده‌اند. همه‌چیز که می‌بینی از دو خط کانا ساخته شده — هیراگانا برای متن‌های بومی، کاتاکانا برای واژه‌های بیرونی. امروز همه را می‌خوانی و آخرش هم نامِ خودت را به ژاپنی می‌نویسی.',
-        },
-        {
-          kind: 'realworld-board',
+        bodyFa:
+          'کافهٔ یامادا، یک هفتهٔ بعد از شروع فصل. منوی تازه آویزان شده و تابلوهای محله هم عوض شده‌اند. همه‌چیز که می‌بینی از دو خط کانا ساخته شده — هیراگانا برای متن‌های بومی، کاتاکانا برای واژه‌های بیرونی. امروز همه را می‌خوانی و آخرش هم نامِ خودت را به ژاپنی می‌نویسی.',
+      },
+      {
+        kind: 'realworld-board',
         id: 'blk-stn-kana-30-reading-board',
         titleFa: 'تابلوی محله — کافه و فروشگاه',
         captionFa: 'روی هر واژه بزن تا خوانش فارسی‌اش را ببینی؛ معنی‌ها از اول کنارشان نوشته شده‌اند.',
         showGloss: true,
         panels: [
-      {
-        titleFa: 'منوی تازهٔ کافه',
-        items: [
           {
-            ja: 'コーヒー',
-            readingFa: 'کووهیی',
-            glossFa: 'قهوه',
-            sideJa: '４５０',
+            titleFa: 'منوی تازهٔ کافه',
+            items: [
+              {
+                ja: 'コーヒー',
+                readingFa: 'کووهیی',
+                glossFa: 'قهوه',
+                sideJa: '４５０',
+              },
+              {
+                ja: 'ケーキ',
+                readingFa: 'کِیکی',
+                glossFa: 'کیک',
+              },
+              {
+                ja: 'ミルク',
+                readingFa: 'میروکو',
+                glossFa: 'شیر',
+              },
+            ],
           },
           {
-            ja: 'ケーキ',
-            readingFa: 'کِیکی',
-            glossFa: 'کیک',
+            titleFa: 'تابلوی فروشگاه روبه‌رو',
+            leadJa: 'セール',
+            items: [
+              {
+                ja: 'カメラ',
+                readingFa: 'کامِرا',
+                glossFa: 'دوربین',
+              },
+              {
+                ja: 'エアコン',
+                readingFa: 'اِاکُن',
+                glossFa: 'کولر',
+              },
+              {
+                ja: 'ハンカチ',
+                readingFa: 'هانکاچی',
+                glossFa: 'رقبتن',
+              },
+            ],
           },
           {
-            ja: 'ミルク',
-            readingFa: 'میروکو',
-            glossFa: 'شیر',
+            titleFa: 'تابلوهای خیابان',
+            items: [
+              {
+                ja: 'カラオケ',
+                readingFa: 'کارائوکه',
+                glossFa: 'کارتا / آواز',
+              },
+              {
+                ja: 'ノート',
+                readingFa: 'نووتو',
+                glossFa: 'دفترچه',
+              },
+              {
+                ja: 'トイレ',
+                readingFa: 'تُایرِه',
+                glossFa: 'سرویس بهداشتی',
+                sideJa: 'オート',
+              },
+            ],
           },
         ],
       },
       {
-        titleFa: 'تابلوی فروشگاه روبه‌رو',
-        leadJa: 'セール',
-        items: [
-          {
-            ja: 'カメラ',
-            readingFa: 'کامِرا',
-            glossFa: 'دوربین',
-          },
-          {
-            ja: 'エアコン',
-            readingFa: 'اِاکُن',
-            glossFa: 'کولر',
-          },
-          {
-            ja: 'ハンカチ',
-            readingFa: 'هانکاچی',
-            glossFa: 'رقبتن',
-          },
-        ],
-      },
-      {
-        titleFa: 'تابلوهای خیابان',
-        items: [
-          {
-            ja: 'カラオケ',
-            readingFa: 'کارائوکه',
-            glossFa: 'کارتا / آواز',
-          },
-          {
-            ja: 'ノート',
-            readingFa: 'نووتو',
-            glossFa: 'دفترچه',
-          },
-          {
-            ja: 'トイレ',
-            readingFa: 'تُایرِه',
-            glossFa: 'سرویس بهداشتی',
-            sideJa: 'オート',
-          },
-        ],
-      },
-    ],
-        },
-        {
-          kind: 'exercise',
+        kind: 'exercise',
         id: 'blk-stn-kana-30-reading-decode',
         exerciseIds: ['ex-kana-30-dec-1', 'ex-kana-30-dec-2', 'ex-kana-30-dec-3'],
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-30-reading-routed',
         exerciseIds: ['ex-kana-m2-menu-coffee', 'ex-kana-m2-menu-pc', 'ex-kana-m2-menu-sand'],
-        },
-        {
-          kind: 'word-wall',
+      },
+      {
+        kind: 'word-wall',
         id: 'blk-stn-kana-30-reading-wordwall',
         titleFa: 'دیواژهٔ امروز',
         bodyFa: 'هفت واژهٔ تازه از تابلوهای امروز — همه با کانای پایه و خط کشیده.',
         hintFa: 'کارت را بزن: خوانش فارسی و معنی؛ دکمهٔ صوت هم تلفظ واقعی را پخش می‌کند.',
         words: [
-      {
-        ja: 'コーヒー',
-        readingFa: 'کووهیی',
-        meaningFa: 'قهوه',
+          {
+            ja: 'コーヒー',
+            readingFa: 'کووهیی',
+            meaningFa: 'قهوه',
+          },
+          {
+            ja: 'ケーキ',
+            readingFa: 'کِیکی',
+            meaningFa: 'کیک',
+          },
+          {
+            ja: 'ミルク',
+            readingFa: 'میروکو',
+            meaningFa: 'شیر',
+          },
+          {
+            ja: 'エアコン',
+            readingFa: 'اِاکُن',
+            meaningFa: 'کولر',
+          },
+          {
+            ja: 'カメラ',
+            readingFa: 'کامِرا',
+            meaningFa: 'دوربین',
+          },
+          {
+            ja: 'カラオケ',
+            readingFa: 'کارائوکه',
+            meaningFa: 'کارائوکه',
+          },
+          {
+            ja: 'ノート',
+            readingFa: 'نووتو',
+            meaningFa: 'دفترچه',
+          },
+        ],
       },
       {
-        ja: 'ケーキ',
-        readingFa: 'کِیکی',
-        meaningFa: 'کیک',
-      },
-      {
-        ja: 'ミルク',
-        readingFa: 'میروکو',
-        meaningFa: 'شیر',
-      },
-      {
-        ja: 'エアコン',
-        readingFa: 'اِاکُن',
-        meaningFa: 'کولر',
-      },
-      {
-        ja: 'カメラ',
-        readingFa: 'کامِرا',
-        meaningFa: 'دوربین',
-      },
-      {
-        ja: 'カラオケ',
-        readingFa: 'کارائوکه',
-        meaningFa: 'کارائوکه',
-      },
-      {
-        ja: 'ノート',
-        readingFa: 'نووتو',
-        meaningFa: 'دفترچه',
-      },
-    ],
-        },
-        {
-          kind: 'wrap-up',
+        kind: 'wrap-up',
         id: 'blk-stn-kana-30-reading-wrapup',
         titleFa: 'آشتی دو خط + نامِ خودت — جمع‌بندی',
         itemsFa: [],
-        },
+      },
     ],
     fsrsItems: [],
   },
@@ -4031,17 +4506,30 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'exercise',
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-31-pairs-drill',
-        exerciseIds: ['ex-kana-optrev-rec-1', 'ex-kana-optrev-rec-2', 'ex-kana-optrev-rec-3', 'ex-kana-optrev-rec-4', 'ex-kana-optrev-rec-5', 'ex-kana-optrev-rec-6', 'ex-kana-optrev-rec-7', 'ex-kana-optrev-rec-8', 'ex-kana-optrev-rec-9', 'ex-kana-optrev-rec-10', 'ex-kana-optrev-rec-11', 'ex-kana-optrev-rec-12'],
-        },
-        {
-          kind: 'wrap-up',
+        exerciseIds: [
+          'ex-kana-optrev-rec-4',
+          'ex-kana-optrev-rec-6',
+          'ex-kana-optrev-rec-9',
+          'ex-kana-optrev-rec-10',
+          'ex-kana-optrev-rec-1',
+          'ex-kana-optrev-rec-2',
+          'ex-kana-optrev-rec-3',
+          'ex-kana-optrev-rec-5',
+          'ex-kana-optrev-rec-7',
+          'ex-kana-optrev-rec-8',
+          'ex-kana-optrev-rec-11',
+          'ex-kana-optrev-rec-12',
+        ],
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-31-pairs-wrapup',
         titleFa: 'مرور ایستگاه‌های فاز ۱ (اختیاری) — جمع‌بندی',
         itemsFa: [],
-        },
+      },
     ],
     fsrsItems: [],
   },
@@ -4060,84 +4548,155 @@ export const KANA_STATIONS: Station[] = [
     completion: { kind: 'task_completed' },
     introducesGlyphs: [],
     blocks: [
-        {
-          kind: 'writing-practice',
+      {
+        kind: 'writing-practice',
         id: 'blk-stn-kana-32-drill-writing',
         characters: ['さ', 'き', 'シ', 'ツ', 'ソ', 'ン', 'め', 'ぬ'],
         initialMode: 'free',
         focusPairs: [
-      ['さ', 'き'],
-      ['シ', 'ツ'],
-      ['ソ', 'ン'],
-      ['め', 'ぬ'],
-    ],
+          ['さ', 'き'],
+          ['シ', 'ツ'],
+          ['ソ', 'ン'],
+          ['め', 'ぬ'],
+        ],
         instructionsFa: 'جفت‌های شبیهٔ کانا را بدون دیدن الگو از حافظه بنویس — تمرینِ تشخیص دقیق جزئیات است.',
-        },
-        {
-          kind: 'drill-menu',
+      },
+      {
+        kind: 'drill-menu',
         id: 'blk-stn-kana-32-drill-menu',
         titleFa: 'دریل آزاد کانا — چه تمرینی می‌خواهی؟',
-        bodyFa: 'چهار چهرهٔ تمرین، خودت انتخاب می‌کنی: هیراگانای خالص، کاتاکانای خالص، ترکیب دو خط، یا همان جفت‌های شبیه‌ای که همه‌جا تله می‌گذارند. بعد از هر چهره می‌توانی به چهرهٔ بعدی بروی یا همین‌جا تمامش کنی — این ایستگاه اختیاری است و دروازهٔ فصل را قفل نمی‌کند.',
+        bodyFa:
+          'چهار چهرهٔ تمرین، خودت انتخاب می‌کنی: هیراگانای خالص، کاتاکانای خالص، ترکیب دو خط، یا همان جفت‌های شبیه‌ای که همه‌جا تله می‌گذارند. بعد از هر چهره می‌توانی به چهرهٔ بعدی بروی یا همین‌جا تمامش کنی — این ایستگاه اختیاری است و دروازهٔ فصل را قفل نمی‌کند.',
         options: [
-      {
-        id: 'hira',
-        labelFa: 'هیراگانا',
-        bodyFa: 'بازشناسی خالصِ هیراگانا در سراسر ردیف‌ها — از あ تا ん.',
-        targetBlockId: 'blk-stn-kana-32-drill-hira',
-      },
-      {
-        id: 'kata',
-        labelFa: 'کاتاکانا',
-        bodyFa: 'بازشناسی خالصِ کاتاکانا — وام‌واژه‌ها و شکل‌های گوشه‌دار.',
-        targetBlockId: 'blk-stn-kana-32-drill-kata',
-      },
-      {
-        id: 'mixed',
-        labelFa: 'ترکیب دو خط',
-        bodyFa: 'یک کانا می‌آید، تو می‌گویی کدام خط — همین تشخیصِ درست است که می‌سازد.',
-        targetBlockId: 'blk-stn-kana-32-drill-mixed',
-      },
-      {
-        id: 'pairs',
-        labelFa: 'جفت‌های شبیه',
-        bodyFa: 'シ/ツ، る/ろ، ソ/ン، さ/き… — تله‌های معروف، یک‌جا.',
-        targetBlockId: 'blk-stn-kana-32-drill-pairs',
-      },
-    ],
+          {
+            id: 'hira',
+            labelFa: 'هیراگانا',
+            bodyFa: 'بازشناسی خالصِ هیراگانا در سراسر ردیف‌ها — از あ تا ん.',
+            targetBlockId: 'blk-stn-kana-32-drill-hira',
+          },
+          {
+            id: 'kata',
+            labelFa: 'کاتاکانا',
+            bodyFa: 'بازشناسی خالصِ کاتاکانا — وام‌واژه‌ها و شکل‌های گوشه‌دار.',
+            targetBlockId: 'blk-stn-kana-32-drill-kata',
+          },
+          {
+            id: 'mixed',
+            labelFa: 'ترکیب دو خط',
+            bodyFa: 'یک کانا می‌آید، تو می‌گویی کدام خط — همین تشخیصِ درست است که می‌سازد.',
+            targetBlockId: 'blk-stn-kana-32-drill-mixed',
+          },
+          {
+            id: 'pairs',
+            labelFa: 'جفت‌های شبیه',
+            bodyFa: 'シ/ツ، る/ろ، ソ/ン، さ/き… — تله‌های معروف، یک‌جا.',
+            targetBlockId: 'blk-stn-kana-32-drill-pairs',
+          },
+        ],
         finishLabelFa: 'کافی است — جمع‌بندی',
         finishTargetBlockId: 'blk-stn-kana-32-drill-wrapup',
-        },
-        {
-          kind: 'exercise',
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-32-drill-hira',
-        exerciseIds: ['ex-kana-optdrill-rec-1', 'ex-kana-optdrill-rec-2', 'ex-kana-optdrill-rec-3', 'ex-kana-optdrill-rec-4', 'ex-kana-optdrill-rec-5', 'ex-kana-optdrill-rec-6', 'ex-kana-optdrill-rec-7', 'ex-kana-optdrill-rec-8', 'ex-kana-optdrill-rec-9', 'ex-kana-optdrill-rec-10'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-optdrill-rec-1',
+          'ex-kana-optdrill-rec-2',
+          'ex-kana-optdrill-rec-3',
+          'ex-kana-optdrill-rec-4',
+          'ex-kana-optdrill-rec-5',
+          'ex-kana-optdrill-rec-6',
+          'ex-kana-optdrill-rec-7',
+          'ex-kana-optdrill-rec-8',
+          'ex-kana-optdrill-rec-9',
+          'ex-kana-optdrill-rec-10',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-32-drill-kata',
-        exerciseIds: ['ex-kana-k1-rec-kata-a', 'ex-kana-k7-rec-kata-ka', 'ex-kana-k4-rec-kata-sa', 'ex-kana-k2-rec-kata-ta', 'ex-kana-k11-rec-kata-na', 'ex-kana-k5-rec-kata-ha', 'ex-kana-k9-rec-kata-ma', 'ex-kana-k10-rec-kata-ya', 'ex-kana-k3-rec-kata-ra', 'ex-kana-k12-rec-kata-wa'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k1-rec-kata-a',
+          'ex-kana-k7-rec-kata-ka',
+          'ex-kana-k4-rec-kata-sa',
+          'ex-kana-k5-rec-kata-ha',
+          'ex-kana-k9-rec-kata-ma',
+          'ex-kana-k10-rec-kata-ya',
+          'ex-kana-k3-rec-kata-ra',
+          'ex-kana-k2-rec-kata-ta',
+          'ex-kana-k11-rec-kata-na',
+          'ex-kana-k12-rec-kata-wa',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-32-drill-mixed',
-        exerciseIds: ['ex-kana-k13-disc-1', 'ex-kana-k13-disc-2', 'ex-kana-k13-disc-3', 'ex-kana-k13-disc-4', 'ex-kana-k13-disc-5', 'ex-kana-k13-disc-6', 'ex-kana-optdrill-rec-1', 'ex-kana-optdrill-rec-4', 'ex-kana-k1-rec-kata-a', 'ex-kana-k12-rec-kata-wo'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-k1-rec-kata-a',
+          'ex-kana-k12-rec-kata-wo',
+          'ex-kana-optdrill-rec-1',
+          'ex-kana-optdrill-rec-4',
+          'ex-kana-k13-disc-1',
+          'ex-kana-k13-disc-2',
+          'ex-kana-k13-disc-3',
+          'ex-kana-k13-disc-4',
+          'ex-kana-k13-disc-5',
+          'ex-kana-k13-disc-6',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-32-drill-pairs',
-        exerciseIds: ['ex-kana-h11-rec-hira-ru', 'ex-kana-h11-rec-hira-ro', 'ex-kana-k4-rec-kata-shi', 'ex-kana-k2-rec-kata-tsu', 'ex-kana-k4-rec-kata-so', 'ex-kana-k6-rec-kata-n', 'ex-kana-h3-rec-hira-sa', 'ex-kana-h2-rec-hira-ki', 'ex-kana-h8-rec-hira-nu', 'ex-kana-h10-rec-hira-me', 'ex-kana-k12-rec-kata-wa', 'ex-kana-k5-rec-kata-fu'],
-        },
-        {
-          kind: 'exercise',
+        exerciseIds: [
+          'ex-kana-h11-rec-hira-ru',
+          'ex-kana-h11-rec-hira-ro',
+          'ex-kana-k4-rec-kata-shi',
+          'ex-kana-k2-rec-kata-tsu',
+          'ex-kana-k4-rec-kata-so',
+          'ex-kana-k6-rec-kata-n',
+          'ex-kana-h3-rec-hira-sa',
+          'ex-kana-h2-rec-hira-ki',
+          'ex-kana-h8-rec-hira-nu',
+          'ex-kana-h10-rec-hira-me',
+          'ex-kana-k12-rec-kata-wa',
+          'ex-kana-k5-rec-kata-fu',
+        ],
+      },
+      {
+        kind: 'exercise',
         id: 'blk-stn-kana-32-bank',
-        exerciseIds: ['ex-kana-p4-rec-tsu', 'ex-kana-p4-lis-chi', 'ex-kana-p4-dec-sushi', 'ex-kana-p4-rec-n', 'ex-kana-p4-rec-ke', 'ex-kana-p4-lis-ke', 'ex-kana-p4-rec-no', 'ex-kana-p4-lis-no', 'ex-kana-p4-rec-te', 'ex-kana-p4-rec-mu', 'ex-kana-p4-rec-mo', 'ex-kana-p4-lis-ra', 'ex-kana-p4-rec-ri', 'ex-kana-p4-rec-ro2', 'ex-kana-p4-rec-hi', 'ex-kana-p4-rec-ya', 'ex-kana-p4-rec-yu', 'ex-kana-p4-lis-wo2', 'ex-kana-p4-rcl-te', 'ex-kana-p4-rcl-mu', 'ex-kana-p4-rcl-ra', 'ex-kana-p4-rcl-ri', 'ex-kana-p4-rcl-hi'],
-        },
-        {
-          kind: 'wrap-up',
+        exerciseIds: [
+          'ex-kana-p4-rec-tsu',
+          'ex-kana-p4-lis-chi',
+          'ex-kana-p4-dec-sushi',
+          'ex-kana-p4-rec-n',
+          'ex-kana-p4-rec-ke',
+          'ex-kana-p4-lis-ke',
+          'ex-kana-p4-rec-no',
+          'ex-kana-p4-lis-no',
+          'ex-kana-p4-rec-te',
+          'ex-kana-p4-rec-mu',
+          'ex-kana-p4-rec-mo',
+          'ex-kana-p4-lis-ra',
+          'ex-kana-p4-rec-ri',
+          'ex-kana-p4-rec-ro2',
+          'ex-kana-p4-rec-hi',
+          'ex-kana-p4-rec-ya',
+          'ex-kana-p4-rec-yu',
+          'ex-kana-p4-lis-wo2',
+          'ex-kana-p4-rcl-te',
+          'ex-kana-p4-rcl-mu',
+          'ex-kana-p4-rcl-ra',
+          'ex-kana-p4-rcl-ri',
+          'ex-kana-p4-rcl-hi',
+        ],
+      },
+      {
+        kind: 'wrap-up',
         id: 'blk-stn-kana-32-drill-wrapup',
         titleFa: 'دریل آزاد کانا (اختیاری) — جمع‌بندی',
         itemsFa: [],
-        },
+      },
     ],
     fsrsItems: [],
   },

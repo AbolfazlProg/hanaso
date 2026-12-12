@@ -183,11 +183,11 @@ describe('resolveSections — one section at a time, derived from availability',
     // honestly enterable, so the section itself is not "allLocked".
     const sectionB = sections.sections[1]!;
     expect(sectionB.rows.filter((r) => r.node.station.core).every((r) => r.action === 'locked')).toBe(true);
-    expect(sectionB.rows.find((r) => r.node.station.slug === 'stn-kana-opt-drill')!.action).toBe('start');
+    expect(sectionB.rows.find((r) => r.node.station.slug === 'stn-kana-32-drill')!.action).toBe('start');
   });
 
   it('the default active section always holds the next actionable station', () => {
-    // complete exactly the core stations of island 1 (H0..H6 minus optional)
+    // complete exactly the core stations of section A (the hiragana half)
     const island1 = chapter.units![0]!;
     const island1Core = island1.stationSlugs
       .map((slug) => chapter.stations.find((s) => s.slug === slug)!)
@@ -236,8 +236,8 @@ describe('resolveSections — one section at a time, derived from availability',
   });
 
   it('an in-progress station keeps its section active with a continue CTA', () => {
-    const h0 = chapter.stations.find((s) => s.slug === 'stn-kana-h0')!;
-    const h1 = chapter.stations.find((s) => s.slug === 'stn-kana-h1')!;
+    const h0 = chapter.stations.find((s) => s.slug === 'stn-kana-01-orientation')!;
+    const h1 = chapter.stations.find((s) => s.slug === 'stn-kana-02-hira-vowels')!;
     const sections = resolveSections(
       journeyOf(chapter, [stationState(h0.slug, 'completed'), stationState(h1.slug, 'in_progress')]),
     );

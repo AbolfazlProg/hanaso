@@ -27,7 +27,11 @@ vi.mock('@/modules/audio/client-cache', () => ({
   reportPlaybackError: vi.fn(),
 }));
 
-const chapter = getChapter('kana-foundation-01')!;
+/* The yōon decode exercises (the BUG-007 audit site) moved into the expansion
+ * chapter with the 2026-12 rebuild — the copy-paste guards now sweep BOTH
+ * kana chapters (the old single kana chapter was split in two). */
+const kanaChapters = [getChapter('kana-foundation-01')!, getChapter('kana-expansion-01')!];
+const chapter = kanaChapters[1]!;
 const dec1 = chapter.exercises['ex-kana-h6-dec-1'] as Exercise; // typed interface (not a union)
 
 describe('BUG-007 — the picked distractor carries its OWN rationale', () => {
@@ -52,10 +56,12 @@ describe('BUG-007 — the generic copy-paste template is gone chapter-wide', () 
     const genericF1 = 'همین نیست — واکه‌های بلند را بررسی کن.';
     const genericRat = 'طول واکه یا صدا‌بندی را بازبینی کن.';
     const offenders: string[] = [];
-    for (const ex of Object.values(chapter.exercises)) {
-      if (ex.feedback?.f1Fa === genericF1) offenders.push(`${ex.id}/f1`);
-      for (const rat of Object.values(ex.distractorRationaleFa ?? {})) {
-        if (rat === genericRat) offenders.push(`${ex.id}/rationale`);
+    for (const chapter of kanaChapters) {
+      for (const ex of Object.values(chapter.exercises)) {
+        if (ex.feedback?.f1Fa === genericF1) offenders.push(`${ex.id}/f1`);
+        for (const rat of Object.values(ex.distractorRationaleFa ?? {})) {
+          if (rat === genericRat) offenders.push(`${ex.id}/rationale`);
+        }
       }
     }
     expect(offenders).toEqual([]);
@@ -76,18 +82,20 @@ describe('BUG-007 — the generic copy-paste template is gone chapter-wide', () 
       }
     }
     const dupes: string[] = [];
-    for (const st of chapter.stations) {
-      const seen = new Map<string, string>();
-      for (const b of st.blocks) {
-        if (b.kind !== 'exercise') continue;
-        for (const id of b.exerciseIds) {
-          const ex = chapter.exercises[id];
-          if (ex?.type !== 'kana-decode') continue; // decode scope only (see note above)
-          const f1 = ex?.feedback?.f1Fa?.trim();
-          if (!f1) continue;
-          const prev = seen.get(f1);
-          if (prev) dupes.push(`${st.slug}: ${prev} == ${id}`);
-          else seen.set(f1, id);
+    for (const chapter of kanaChapters) {
+      for (const st of chapter.stations) {
+        const seen = new Map<string, string>();
+        for (const b of st.blocks) {
+          if (b.kind !== 'exercise') continue;
+          for (const id of b.exerciseIds) {
+            const ex = chapter.exercises[id];
+            if (ex?.type !== 'kana-decode') continue; // decode scope only (see note above)
+            const f1 = ex?.feedback?.f1Fa?.trim();
+            if (!f1) continue;
+            const prev = seen.get(f1);
+            if (prev) dupes.push(`${st.slug}: ${prev} == ${id}`);
+            else seen.set(f1, id);
+          }
         }
       }
     }
@@ -120,8 +128,8 @@ describe('BUG-007 — the rationale renders in the feedback panel', () => {
     const clientEx = toClientExercise(dec1);
     render(
       <ExerciseSession
-        chapterSlug="kana-foundation-01"
-        stationSlug="stn-kana-h6"
+        chapterSlug="kana-expansion-01"
+        stationSlug="stn-kxp-09-yoon-ks"
         exercises={[clientEx]}
         audioByLine={{}}
         audioAvailable={false}

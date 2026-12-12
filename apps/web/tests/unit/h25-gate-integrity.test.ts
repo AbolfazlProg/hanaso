@@ -143,7 +143,7 @@ test('Round-1 B2 — M1+M2 one-miss-each remediates (0.89 < 0.9) WITH remediatio
   expect(res.outcome).toBe('remediate');
   expect(res.weakMeasures).toEqual([]); // both at the floor — the known edge
   expect(res.remediationStations.length).toBeGreaterThan(0); // NEVER empty on remediate
-  expect(res.remediationStations).toContain('stn-kana-opt-r-h9'); // M1+M2 weakPointMap
+  expect(res.remediationStations).toContain('stn-kana-31-pairs'); // M1+M2 weakPointMap (2026-12 rebuild)
 });
 
 test('audio honesty — every kana-listening gate item has a committed kn-* asset (opus+m4a)', () => {

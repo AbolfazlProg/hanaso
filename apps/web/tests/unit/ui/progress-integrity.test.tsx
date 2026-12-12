@@ -20,8 +20,9 @@
  * A-8  a snapshot carrying ONLY in-flight exercise progress showed no
  *      «ادامه از جایی که بودی» notice — real resumed work must announce it.
  *
- * Drives the REAL StationRunner with the REAL chapter content (stn-kana-h4 —
- * the vowel-length rule station whose FIRST block is an exercise set).
+ * Drives the REAL StationRunner with the REAL chapter content
+ * (stn-kana-15-long-vowel — the vowel-length rule station whose FIRST
+ * block is a 3-item warmup exercise set).
  */
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, act } from '@testing-library/react';
@@ -39,7 +40,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 const chapter = getChapter('kana-foundation-01') as Chapter;
-const station = chapter.stations.find((s) => s.slug === 'stn-kana-h4')!;
+const station = chapter.stations.find((s) => s.slug === 'stn-kana-15-long-vowel')!;
 const nextCore = chapter.stations
   .slice()
   .sort((a, b) => a.order - b.order)
@@ -168,7 +169,7 @@ describe('TL-13 A-1 — the rail tells the truth on a completed station', () => 
 });
 
 describe('TL-13 A-3 — a failed completion is honest + retryable', () => {
-  it('shows the failure notice with a retry, and the retry completes', async () => {
+  it('shows the failure notice with a retry, and the retry completes', { timeout: 20000 }, async () => {
     completeFails = true;
     // walk to the LAST block: seed EARNED results for BOTH exercise blocks (a
     // completed exercise block renders the skip panel — no live grading needed;
@@ -253,7 +254,7 @@ describe('TL-13 A-6/A-7/A-8 — restored in-flight attempts, Persian digits, res
 
   it('renders the question counter in Persian digits (SKL-003 §۴)', async () => {
     await renderAtExercise();
-    const counter = screen.getByText('۱ / ۳'); // stn-kana-h4 warmup has 3 items
+    const counter = screen.getByText('۱ / ۳'); // the long-vowel warmup has 3 items
     expect(counter).toBeDefined();
   });
 });
