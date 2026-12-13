@@ -49,8 +49,8 @@
 >
 > ```bash
 > git -C /opt/hanaso-src fetch origin
-> git -C /opt/hanaso-src worktree add --detach /tmp/hanaso-apply <SHA-کامل>
-> HANASO_TARGET_SHA=<SHA-کامل> HANASO_TARGET_VERSION=<نسخه> \
+> git -C /opt/hanaso-src worktree add --detach /tmp/hanaso-apply <SHA-کامیت-پایپ‌لاین>
+> HANASO_TARGET_SHA=<SHA-کامل-رلیز> HANASO_TARGET_VERSION=<نسخه> \
 >   bash /tmp/hanaso-apply/infra/deploy/apply-release.sh
 > ```
 >
