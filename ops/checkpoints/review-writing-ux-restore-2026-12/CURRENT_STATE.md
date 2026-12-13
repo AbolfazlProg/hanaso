@@ -3,7 +3,7 @@
 > Single source of truth for the four-bug /review/all mission: (1) the writing
 > exercise layout, (2) unwanted scroll while writing, (3) the lost swipe/card
 > animation, (4) the leaking stroke guide. Read this file first, then
-> CHECKPOINT_LOG.md, and resume from `## Next step`.
+> CHECKPOINT_LOG.md and FINAL-REPORT.fa.md.
 
 ## Mission (short)
 
@@ -11,49 +11,52 @@ Fix the four issues at the root, prove each one in a real browser (mobile /
 tablet / desktop), then ship through the SSH-free GitHub → GHCR → VPS pull
 pipeline. Production domain: hanaso.ir. No other review redesign.
 
-## Status
+## DEPLOYED — mission complete
 
-- CP-1 (2026-12-13) — ALL FOUR FIXES IMPLEMENTED and dev-browser-verified:
-  1. §1 layout: `expandWritingUnits` splits a yōon unit (りゃ/きゃ) into one
-     unit per code point — every character gets its own square canvas, its own
-     slot and its own commit (never two glyphs on one canvas). The writing
-     canvas box is now a measured SQUARE (`SquareCanvasBox`, ResizeObserver,
-     min(w,h)) — the old height-driven SVG in a non-square wrapper letterboxed
-     the glyph and desynced the pointer→1024 mapping from the guide.
-  2. §2 scroll: the feedback row and the control row RESERVE their height, so
-     a judged stroke can never reflow the layout under the pen (the canvas
-     used to resize mid-attempt when feedback text appeared). touch-action:
-     none + pointer capture stay scoped to the canvas itself.
-  3. §3 swipe: the owner's carousel contract is implemented in the shared
-     card engine — thrown LEFT = the NEXT card (exits LEFT, enters from the
-     RIGHT); thrown RIGHT = the PREVIOUS card (exits RIGHT, re-enters from the
-     LEFT); the exit always follows the finger. `AllReviewRunner` now plays
-     the SAME exit/enter animation (SWAP_MS 240 out / SWAP_IN_MS 200 in,
-     translateX ±115%, the stage fade) around the embedded card — the
-     blink-swap is gone. kana/vocab/legacy runners gained `onBack` so a RIGHT
-     throw rewinds the ONE session. Drawing on the canvas never starts a
-     swipe (data-no-flip owns the gesture — verified in DOM and unit test).
-  4. §4 guide: the automatic hint escalation after 2 misses is REMOVED — the
-     dashed guide appears only on an explicit «راهنمای ضربه» press.
-- Dev-browser evidence (see CHECKPOINT_LOG CP-1): the りゃ card renders TWO
-  slots (り then ゃ, each on its own canvas); the mobile vocab canvas is a true
-  306×306 square (was 316×336); a bad stroke no longer resizes the canvas;
-  LEFT drag → next card (out −115% → in +115%), RIGHT drag → previous card
-  (back-out +115% → back-in −115%), the rated advance animates after the
-  submit; drawing a wide horizontal stroke never drags/flips/swipes the card
-  and the page never scrolls.
-- Tests: `tests/unit/writing-ux-restore.test.tsx` (15 tests — expansion, square
-  box, reserved feedback, no auto-escalation, engine directions, drawing never
-  swipes, the unified swap animation + POST bodies, remount on card change,
-  flip/rating intact). Full suite 1629/1629 green; tsc + eslint clean.
+Production serves **1.1.0-hanaso36-r01 @ 764a0a9ffbf65b583ec5ad72922bfb80645f824d**
+(release `v1.1.0-hanaso36-r01`, digest
+`sha256:1a9a284b7207e6972af5f3e58dc5a4fa6fae8f241e04a79365cb56bfc93224c5`).
+PR #295 merged (squash) to main; CI green (format/lint/typecheck/test/
+integration PG18/build/audit/smoke + compose smoke + image → GHCR). Applied on
+the VPS via the admin terminal (NO SSH) with `apply-release.sh`: .env +
+pg_dump backups taken, digest-gated pull, migrate, staged swap; tier-1 +
+tier-2a green; `hanaso-web`/`hanaso-worker` healthy; the previous image
+(53ee480…, hanaso35-r01) retained for rollback. Note: the first apply attempt
+hit a full docker disk (95%); two stale images + build cache were pruned
+SSH-free (976M → 3.0G free) and the identical canonical command then applied
+cleanly. The public front line learn.kotodama.ir (87.107.129.210) is an
+independent outage; the app tier is verified through hanaso.ir directly.
+
+## All four fixes — verified on https://hanaso.ir/review/all (live QA)
+
+1. **§1 layout** — the りゃ writing card now reads «حرف ۱ از ۲» and renders り
+   (2 strokes) on its own canvas, then ゃ (3 strokes) on a brand-new canvas;
+   2 slots; the word completed («نویسه تکمیل شد», final りゃ) and the rating
+   POST carried `writingAttempt` = [り, ゃ]. The mobile writing canvas is a
+   measured 306×306 SQUARE (was 316×336 letterboxed).
+2. **§2 scroll** — a deliberately wrong stroke: the canvas box 306×306
+   before/mid/after, the page and the face never scrolled (the feedback and
+   control rows reserve their height).
+3. **§3 swipe** — LEFT throw: `out translateX(-115%)` → `in translateX(115%)`
+   → idle, the card advanced; RIGHT throw: `back-out translateX(115%)` →
+   `back-in translateX(-115%)` → idle, the previous card returned; again/
+   hard/good/easy each POSTed and advanced; refresh resumed the same card.
+4. **§4 guide** — 0 dashed guides before any request, STILL 0 after two
+   deliberate misses, 1 after the explicit «راهنمای ضربه» press, 0 after the
+   1400ms window, 0 after flip + tap-back.
+
+Evidence: `download/prod4-rya-split.png` (desktop), `prod4-vocab-writing-mobile.png`
+(mobile), `prod4-card-tablet.png` (tablet), plus the dev-suite screenshots
+`qa3-*.png`. Unit regression: `tests/unit/writing-ux-restore.test.tsx` (15);
+full suite 1629/1629.
 
 ## Next step
 
-1. Commit + push CP-1.
-2. Full browser QA matrix (desktop 1280×900, tablet 820×1180, mobile 390×844):
-   the 11 required scenarios + screenshots into download/.
-3. tsc/eslint/vitest/build → PR → CI → GHCR SHA image → VPS pull-apply via the
-   admin terminal (NO SSH) → re-verify all four on https://hanaso.ir/review/all.
+Nothing pending for this mission. Follow-ups (out of scope, recorded):
+the learn.kotodama.ir front line is down (independent incident — restore it,
+then re-dispatch `production-verify.yml`); VPS root disk is tight (~2G free of
+19G); the mobile page chrome (rating row squeeze, nav avatar overlap) is a
+separate pre-existing issue.
 
 ## Guardrails
 

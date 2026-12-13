@@ -109,3 +109,41 @@ stricter tsc), production build green (NODE_OPTIONS bounded heap).
 
 - NEXT: PR → CI → GHCR SHA image → VPS pull-apply via the admin terminal
   (NO SSH) → re-verify all four on https://hanaso.ir/review/all.
+
+## CP-3 · 2026-12-13 ~17:45 — deployed + verified on hanaso.ir
+
+- PR #295 (branch fix/review-writing-ux-restore) merged to main by squash:
+  `764a0a9ffbf65b583ec5ad72922bfb80645f824d`. CI green (main check +
+  compose smoke + image → GHCR).
+- `production-deploy.yml` dispatched for 764a0a9… @ `1.1.0-hanaso36-r01`;
+  run 49138230736 success; release `v1.1.0-hanaso36-r01` published with
+  manifest.json (digest
+  `sha256:1a9a284b7207e6972af5f3e58dc5a4fa6fae8f241e04a79365cb56bfc93224c5`,
+  `apply_sql: []`). Dispatch #1 hit a transient GitHub 403 in the tag-check
+  step; the retry (the workflow's own remediation) succeeded.
+- Applied on the VPS via the admin terminal (NO SSH). Attempt 1 hit a FULL
+  docker disk (95% root): the pull failed with "no space left" and the
+  applier changed nothing (the old release kept serving). Two stale images +
+  build cache pruned SSH-free (976M → 3.0G free); attempt 2 — the identical
+  canonical command, detached with a persistent log — applied cleanly:
+  backups (.env 20261213-172532 + pg_dump hanaso-2026-12-13-17-25-36),
+  digest verified, migrate, staged swap, tier-1 OK, tier-2a OK, tier-2b
+  DOWN (learn.kotodama.ir front line — independent incident, non-fatal).
+- Live QA on https://hanaso.ir/review/all (fresh account qa4x_1797183031,
+  seeded 8 kana incl. hira-rya + 4 vocab via the station API):
+  - §1: the りゃ card = «حرف ۱ از ۲», り then ゃ each on its own canvas, 2
+    slots, completed with writingAttempt [り, ゃ]; the mobile canvas 306×306
+    square; the だ card square on tablet/desktop too.
+  - §2: a wrong stroke → the canvas box unchanged before/mid/after, no page
+    or face scroll (scrollY 0, faceScroll 0).
+  - §3: LEFT throw → out(−115%) → in(+115%) → idle, card advanced; RIGHT
+    throw → back-out(+115%) → back-in(−115%) → idle, the previous card
+    returned; again/hard/good/easy all POSTed and advanced; refresh resumed
+    the same card with no duplicate.
+  - §4: 0 guides before request, 0 after two misses, 1 on the explicit
+    button, 0 after the window, 0 after flip+back.
+- Health: https://hanaso.ir/api/health → version 1.1.0-hanaso36-r01, commit
+  764a0a9…, production. learn.kotodama.ir (87.107.129.210) remains down —
+  independent front-line incident; no public verdict claimed for it.
+- Rollback safety: the previous image (53ee480…, hanaso35-r01) retained;
+  pre-apply DB dumps in the hanaso-backups volume.
