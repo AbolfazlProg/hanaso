@@ -52,3 +52,38 @@ decision, incident. After any session interruption, resume from the last entry.
   - unit: 145 files, 1594 tests passed
   - prettier --check / tsc --noEmit / eslint: clean
 - CURRENT_STATE.md written; committing + pushing this checkpoint now.
+
+## CP-4 · 2026-12-13 ~08:30 — 0019 progress-reset SQL written + proven
+
+- CP-3 verified on GitHub Actions: ALL THREE CHECKS GREEN (compose smoke incl.
+  pgbouncer + backup drill; format/lint/typecheck/test/integration-PG18/
+  build/audit/smoke; GHCR image skipped as designed on branch builds).
+- `ops/sql/0019_kana_rebuild_progress_reset.sql` — the REAL reset (was an empty
+  placeholder since a9ad177). Scope = strictly the two rebuilt chapters, old
+  AND new ids (unit ids are uuidv5 of the unchanged chapter slugs):
+  station_progress (unit-join), chapter_progress (2 units),
+  dialogue_mastery_attempts (kana-welcome-01 + kana-expansion-01 dialogues),
+  lesson_progress, practice_sessions skill='kana', learning_object_states
+  skill='kana', the whole kana SRS bank (cards/revlogs/sessions — the kana
+  bank IS these chapters), fsrs kn-% cards + revlogs, vocab_srs rows
+  enrolled from stn-kana-%/stn-kxp-%, review_all sessions with kana queue
+  entries, + prune of the stale pre-rebuild content.lessons of the two
+  units. Accumulating audit backups (CREATE IF NOT EXISTS + INSERT ON
+  CONFLICT DO NOTHING) → re-run-safe; verification SELECT at the end.
+  Found + fixed during testing: jsonb containment (`queue @> '[{"kind":
+  "kana"}]'`) instead of a text LIKE — jsonb renders `"kind": "kana"` with
+  spaces, a LIKE would silently match NOTHING.
+- `ops/sql/0019_kana_rebuild_progress_reset_rollback.sql` — restores from the
+  audit tables in FK order (lessons first).
+- Derivation + proof scripts (committed for re-verification):
+  - `apps/web/scripts/kana-rebuild-derive-ids.ts` — the 60 station/unit/
+    dialogue uuidv5 ids straight from db/ids.ts + listChapters().
+  - `apps/web/scripts/kana-rebuild-0019-itest.ts` — the honest integration
+    test: fresh DB (91 lessons) + synthetic PRE-REBUILD state (old-slug
+    lessons, old station_progress, kana SRS, kn- fsrs, kana-enrolled vocab,
+    review_all queue with kana entries) + CONTROLS that must survive
+    (fm01 station/chapter progress, vocab practice, w- fsrs card, fm01 vocab
+    card). Result on real PG 18.7: **35/35 PASS** — reset works, controls
+    untouched, re-run idempotent, rollback restores (95 lessons back).
+- NEXT (CP-5): UNLOCK_ALL_MODE check + the two-chapter access QA on a real
+  built app, then merge PR #286 → production pipeline.
