@@ -147,7 +147,7 @@ for a in d.get("assets", []):
         break
 ')"
 [ -n "$ASSET_URL" ] || die "Release $RELEASE_TAG has no manifest.json asset — nothing changed"
-curl -fsS --max-time 30 "$ASSET_URL" -o "$MAN_FILE" \
+curl -fsSL --max-time 30 "$ASSET_URL" -o "$MAN_FILE" \
   || die "manifest.json download failed — nothing changed"
 if ! HANASO_MAN_FILE="$MAN_FILE" HANASO_WANT_SHA="$TARGET_SHA" HANASO_WANT_VER="$TARGET_VERSION" \
   python3 -c '
