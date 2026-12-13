@@ -1,7 +1,7 @@
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: f460aa5f94473d173d65e9ce9f2db1053aa78746
+gitCommit: 73d57ab0b16f568e5b22ef771e93c58dc54b4e4e
 sourceDigest: 4a49d28f1390b689d04687059c56fa5eee53b34a971f1fd648f6c5a4ba1af19e
 registryDigest: f31709f9
 payloadDigest: 536936278a03e653a4210e57eb2f185ef3b35cfe63c324cb23aa0e1fcabf393a
@@ -86,7 +86,7 @@ editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌
 
 خطوط: `s-first-meeting-01-l1` · `s-first-meeting-01-l2` · `s-first-meeting-01-l3` · `s-first-meeting-01-l4` · `s-first-meeting-01-l5` · `s-first-meeting-01-l6` · `s-first-meeting-01-l7` · `s-first-meeting-01-l8` · `s-first-meeting-01-l9` · `s-first-meeting-01-l10` · `s-first-meeting-01-l11` · `s-first-meeting-01-l12` · `s-first-meeting-01-l13`
 
-## نگاشت انواع سؤال به Renderer (۱۷ نوع پشتیبانی‌شده)
+## نگاشت انواع سؤال به Renderer (۱۸ نوع پشتیبانی‌شده)
 
 - `meaning-select` — تشخیص معنی (متن → فارسی)
 - `audio-meaning` — شنیدن → معنی

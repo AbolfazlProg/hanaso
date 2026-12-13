@@ -13,6 +13,13 @@
  *   7. tamper detection (payload digest mismatch) + stale-source detection (source digest
  *      recomputed from the live module).
  *
+ * CH01PLUS PASS (2026-12-14): the baseline chapter is selected from the PACK
+ * being validated (README front matter `chapter:`, or the `فصل:` slug in the
+ * combined-file HEADER) — `kana-expansion-01` validates against the bundled
+ * CHAPTER_KANA_EXPANSION (same import as extract-chapter.ts); any other/missing
+ * slug stays on the original ch02 pipeline (CHAPTER_FIRST_MEETING) — unchanged
+ * default behavior. CLI interface is identical.
+ *
  * Run:  cd apps/web && npx tsx scripts/content-studio/validate-pack.mts <packDir|combined.md> [--report out.json]
  */
 import { createHash } from 'node:crypto';
@@ -21,6 +28,7 @@ import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 
 import { CHAPTERS, CHAPTER_FIRST_MEETING, LEVELS_BY_CODE, LEVEL_POLICIES } from '../../src/modules/curriculum/content';
+import { CHAPTER_KANA_EXPANSION } from '../../src/modules/curriculum/content/chapter-kana-expansion';
 import { EQA_WAIVERS } from '../../src/modules/curriculum/content/eqa-waivers';
 import { runEqa } from '../../src/modules/curriculum/eqa/run';
 import type { Chapter, Exercise, Station, TeachingBlock } from '../../src/modules/curriculum/types';
@@ -54,6 +62,9 @@ export interface PackExerciseRecord {
 export interface LoadedPack {
   origin: string;
   manifest: Record<string, any>;
+  /** Chapter slug declared by the pack (README front matter `chapter:`, or the
+   *  combined-file HEADER `فصل:` line) — drives the baseline selection in validatePack. */
+  chapterSlug: string | null;
   stations: Map<
     string,
     {
@@ -140,6 +151,15 @@ export function loadPack(origin: string): LoadedPack {
   const manifestFm = parseFrontMatter(files['manifest.md'] ?? '');
   if (!manifestFm) throw new Error('manifest.md missing or has no front matter');
 
+  /* CH01PLUS: the pack declares its chapter in the README front matter
+   * (`chapter: <slug>`); the combined single file repeats it in the HEADER
+   * section (`فصل: `<slug>``). Both formats expose README.md, so try that first. */
+  const readmeFm = parseFrontMatter(files['README.md'] ?? '');
+  const readmeChapter = readmeFm?.fm?.chapter;
+  const headerChapter = /فصل: `([a-z0-9-]+)`/.exec(files['HEADER'] ?? '')?.[1] ?? null;
+  const chapterSlug =
+    typeof readmeChapter === 'string' && readmeChapter.trim() !== '' ? readmeChapter.trim() : headerChapter;
+
   const stations = new Map<
     string,
     {
@@ -169,7 +189,7 @@ export function loadPack(origin: string): LoadedPack {
       }
     }
   }
-  return { origin, manifest: manifestFm.fm, stations, masteryExercises, combinedMarkers };
+  return { origin, manifest: manifestFm.fm, chapterSlug, stations, masteryExercises, combinedMarkers };
 }
 
 /* ================================================================= schema validation */
@@ -552,7 +572,13 @@ export async function validatePack(origin: string): Promise<ValidationReport> {
   const structureChanged: { where: string; message: string }[] = [];
   const diffs: ValidationReport['diffs'] = [];
 
-  const baseline: Chapter = CHAPTER_FIRST_MEETING;
+  /* CH01PLUS: the baseline (the LIVE bundled chapter this pack is validated
+   * against) is selected from the pack itself — README front matter `chapter:`
+   * (combined HEADER as fallback). Only kana-expansion-01 is wired to its own
+   * module (same import as extract-chapter.ts); everything else keeps the
+   * original ch02 default, byte-identical to the previous behavior. */
+  const baseline: Chapter =
+    pack.chapterSlug === 'kana-expansion-01' ? CHAPTER_KANA_EXPANSION : CHAPTER_FIRST_MEETING;
   const unitMap = unitMapOf(baseline);
 
   /* ---- source binding ---- */

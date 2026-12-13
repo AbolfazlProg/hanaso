@@ -1,6 +1,9 @@
 /**
  * CONTENT-STUDIO S3 — generate the standard Markdown authoring pack for chapter
  * `first-meeting-01` from the extracted snapshot (the REAL content, zero guessing).
+ * CH01PLUS PASS (2026-12-14): `--chapter kana-expansion-01` generates the same
+ * pack for the kana-expansion chapter (studio dir `ch01plus`, snapshot from
+ * extract-chapter.ts); the default remains the byte-stable ch02 pack.
  *
  * Output layout (ops/content-studio/ch02/pack/):
  *   README.md                        ← instructions for the external author model
@@ -10,7 +13,7 @@
  *   HANASO-CHAPTER-02-CONTENT-PACK.md ← the ONE-file combined pack (split by markers)
  *   (payload copy: ops/content-studio/ch02/export/pack-payload.json)
  *
- * Run: cd apps/web && npx tsx scripts/content-studio/generate-pack.mts
+ * Run: cd apps/web && npx tsx scripts/content-studio/generate-pack.ts [--chapter kana-expansion-01]
  */
 import { execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -19,14 +22,57 @@ import path from 'node:path';
 import { RENDERER_EXERCISE_TYPES, buildChapterPayload, exercisePayload, payloadDigest, toYaml, unitMapOf } from './lib';
 
 const REPO_ROOT = path.resolve(process.cwd(), '..', '..');
-const SNAPSHOT = path.join(REPO_ROOT, 'ops', 'content-studio', 'ch02', 'export', 'chapter-snapshot.json');
-const PACK_DIR = path.join(REPO_ROOT, 'ops', 'content-studio', 'ch02', 'pack');
-const PAYLOAD_OUT = path.join(REPO_ROOT, 'ops', 'content-studio', 'ch02', 'export', 'pack-payload.json');
+
+/* -- the chapter selection: default = the original ch02 pipeline (byte-stable
+ * output for first-meeting-01), `--chapter kana-expansion-01` = the CH01PLUS
+ * studio dir. Only these two are wired; anything else fails loudly. */
+const chapterArg =
+  process.argv.find((a) => a.startsWith('--chapter='))?.slice('--chapter='.length) ??
+  (process.argv.includes('--chapter') ? process.argv[process.argv.indexOf('--chapter') + 1] : undefined);
+const STUDIO: string =
+  chapterArg === 'kana-expansion-01' || chapterArg === 'kxp'
+    ? 'ch01plus'
+    : chapterArg === undefined || chapterArg === 'first-meeting-01'
+      ? 'ch02'
+      : (() => {
+          throw new Error(`unknown --chapter '${chapterArg}' (supported: first-meeting-01, kana-expansion-01)`);
+        })();
+
+const SNAPSHOT = path.join(REPO_ROOT, 'ops', 'content-studio', STUDIO, 'export', 'chapter-snapshot.json');
+const PACK_DIR = path.join(REPO_ROOT, 'ops', 'content-studio', STUDIO, 'pack');
+const PAYLOAD_OUT = path.join(REPO_ROOT, 'ops', 'content-studio', STUDIO, 'export', 'pack-payload.json');
 
 type Snapshot = typeof import('./extract-chapter.ts') extends never ? never : any;
 const snap: Snapshot = JSON.parse(readFileSync(SNAPSHOT, 'utf8'));
 
 const chapter = snap.chapter;
+
+/* per-chapter authoring-pack profile — ch02 = the original fm01 pack (byte-identical
+ * when run without args), ch01plus = the kana-expansion (kxp) pack. */
+const PROFILE =
+  STUDIO === 'ch01plus'
+    ? {
+        packTitle: 'HANASO — CHAPTER 01+ CONTENT PACK (single-file bundle)',
+        combinedFile: 'HANASO-CHAPTER-01-PLUS-CONTENT-PACK.md',
+        readmeTitle:
+          '# دستورالعمل مدل نویسنده — فصل ۰۱+ «بسطِ نوشتار: داکوتن، هان‌داکوتن و یُوئون» (kana-expansion-01)',
+        readmeIntro:
+          'مأموریت تو **بازطراحی محتوای آموزشی** این فصل است: توضیحات فارسیِ قواعد داکوتن، هان‌داکوتن و یُوئون، متن کارت‌های صحنه و مثال‌ها، Hintها و بازخوردها — نه ویرایش ادبی سطحی.',
+        protectedIds:
+          '`stn-*`، `blk-*`، `ex-*`، `kn-*` (کانا)، `s-kana-expansion-01-l*`، شناسه‌های FSRS (`kn-rec-*` و مشابه) و شناسهٔ گزینه‌ها (`options[].id`).',
+        stationFilesGlob: '`stations/stn-kxp-*.md`',
+      }
+    : {
+        packTitle: 'HANASO — CHAPTER 02 CONTENT PACK (single-file bundle)',
+        combinedFile: 'HANASO-CHAPTER-02-CONTENT-PACK.md',
+        readmeTitle: '# دستورالعمل مدل نویسنده — فصل ۰۲ «اولین مکالمه» (first-meeting-01)',
+        readmeIntro:
+          'مأموریت تو **بازطراحی محتوای آموزشی** این فصل است: توضیحات فارسی، منطق سؤال‌ها، Hintها، بازخوردها، مثال‌ها و متن‌های آموزشی — نه ویرایش ادبی سطحی.',
+        protectedIds:
+          '`stn-*`، `blk-*`، `ex-*`، `voc-*`، `gr-*`، `chrk-*`، `kj-*`، `s-first-meeting-01-l*`، شناسه‌های FSRS (`w-*`، `s-*`، `gr-*`، `chrk-*`) و شناسهٔ گزینه‌ها (`options[].id`) و قطعه‌ها (`chunks[].id`).',
+        stationFilesGlob: '`stations/stn-fm01-*.md`',
+      };
+
 const gitCommit = String(execSync('git rev-parse HEAD', { cwd: REPO_ROOT }))
   .toString()
   .trim();
@@ -102,17 +148,17 @@ const readme = `---
 schemaVersion: 1
 doc: README
 pack: HANASO-CONTENT-PACK/1.0
-chapter: first-meeting-01
+chapter: ${chapter.slug}
 audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آموزشی فارسی و منطق سؤال‌ها)
 ---
 
-# دستورالعمل مدل نویسنده — فصل ۰۲ «اولین مکالمه» (first-meeting-01)
+${PROFILE.readmeTitle}
 
-تو مدل نویسندهٔ فارسیِ متخصص آموزش ژاپنی هستی. مأموریت تو **بازطراحی محتوای آموزشی** این فصل است: توضیحات فارسی، منطق سؤال‌ها، Hintها، بازخوردها، مثال‌ها و متن‌های آموزشی — نه ویرایش ادبی سطحی. تو به کد، GitHub، دیتابیس یا Production دسترسی نداری؛ فقط همین بسته را می‌بینی و نسخهٔ بازنویسی‌شدهٔ همین بسته را تحویل می‌دهی.
+تو مدل نویسندهٔ فارسیِ متخصص آموزش ژاپنی هستی. ${PROFILE.readmeIntro} تو به کد، GitHub، دیتابیس یا Production دسترسی نداری؛ فقط همین بسته را می‌بینی و نسخهٔ بازنویسی‌شدهٔ همین بسته را تحویل می‌دهی.
 
 ## ۱) آنچه محافظت‌شده است — هرگز تغییر نده
 
-- **شناسه‌های سیستمی**: \`stn-*\`، \`blk-*\`، \`ex-*\`، \`voc-*\`، \`gr-*\`، \`chrk-*\`، \`kj-*\`، \`s-first-meeting-01-l*\`، شناسه‌های FSRS (\`w-*\`، \`s-*\`، \`gr-*\`، \`chrk-*\`) و شناسهٔ گزینه‌ها (\`options[].id\`) و قطعه‌ها (\`chunks[].id\`).
+- **شناسه‌های سیستمی**: ${PROFILE.protectedIds}
 - **روابط Knowledge Registry و پیش‌نیازها**: \`targetConcept\`، \`assessesConcepts\`، \`lineRef\`، \`audio\`، \`wordId\`، \`expressionId\`، \`kanjiId\`، \`anchorWordIds\`، \`prerequisites\`، \`lineRefs\`، \`teaches\`.
 - **ساختار آموزشی**: ترتیب ایستگاه‌ها (\`order\`)، ترتیب و نوع بلوک‌ها در هر ایستگاه، نوع ایستگاه، \`fsrsItems\`، بانک تسلط (\`mastery\`)، \`assessmentRole\`.
 - اگر سؤال کاملاً تازه‌ای طراحی می‌کنی، آن را \`op: replace\` برای همان شناسه بگذار (محتوای همان جایگاه عوض می‌شود، شناسه و ارجاعات ثابت می‌ماند). سؤالِ اضافهٔ تازه با \`op: add\` و \`id: new-<نام-پیشنهادی>\` — شناسهٔ واقعی را سیستم در زمان اعمال می‌سازد. حذف فقط با \`op: delete\` و دلیل در \`deleteReasonFa\`.
@@ -132,7 +178,7 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 
 1. **مکالمه‌محوری** — فصل با مکالمهٔ طبیعی ژاپنی شروع می‌شود (ایستگاه لنگر). مواجههٔ اول «آموزش» نیست؛ هیچ سؤالی نباید قبل از تدریس واقعیِ آن مطلب، آن را پیش‌فرض بگیرد.
 2. **آموزش مرحله‌ای** — هر ایستگاه یک هدف؛ قطعات کوچک؛ بلافاصله بعد از هر قطعه یک فعالیت آسانِ مرتبط؛ دشواری به‌تدریج بالا؛ مثال قبل از کاربرد مستقل؛ تمرین هدایت‌شده قبل از مستقل.
-3. **بازطراحی سؤال ضعیف** — هدف سنجشِ هر سؤال را ارزیابی کن؛ اگر سؤال فقط «حفظ خلاصهٔ مکالمه» را می‌سنجد، بازطراحی‌اش کن تا «استفادهٔ واقعی از زبان» را بسنجد. از تکرار مکانیکی یک قالب بپرهیز. فقط انواع سؤالِ همین بسته (۱۷ نوع Renderer) را به‌کار ببر — قابلیت اجرایی جدید اختراع نکن.
+3. **بازطراحی سؤال ضعیف** — هدف سنجشِ هر سؤال را ارزیابی کن؛ اگر سؤال فقط «حفظ خلاصهٔ مکالمه» را می‌سنجد، بازطراحی‌اش کن تا «استفادهٔ واقعی از زبان» را بسنجد. از تکرار مکانیکی یک قالب بپرهیز. فقط انواع سؤالِ همین بسته (${faNum(RENDERER_EXERCISE_TYPES.length)} نوع Renderer) را به‌کار ببر — قابلیت اجرایی جدید اختراع نکن.
 4. **فارسی طبیعی مبتدی‌پسند** — بدون ترجمهٔ تحت‌اللفظی و اصطلاح مصنوعی؛ اصطلاحات آموزشی یکدست؛ Romaji و تلفظ فارسی جایگزین آموزش خواندن ژاپنی نمی‌شوند.
 5. **محدودهٔ واقعی فصل** — واژگان/گرامر/کانجی فقط با شناسه‌های واقعی Registry ارجاع شوند. \`A は B です\`، شکل منفی (\`では ありません\`)، \`も\` و \`〜から きました\` فقط در جایگاهی که بسته مشخص کرده می‌آیند. \`でした\` یا هر گرامر بیرون از محدوده ممنوع. هر مطلبِ نامطمئن فقط در \`proposed_new_content\` گزارش شود، نه در سؤال‌ها.
 6. **صادق‌گویی صوت** — اگر صوت مستقل وجود ندارد، صادقانه گزارش کن؛ صدای جمله را جای صوت مستقل واژه نگذار.
@@ -140,7 +186,7 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 ## ۴) فرمت تحویل
 
 - **بهترین حالت**: همان فایل‌های همین بسته را با همان نام‌ها برگردان (فقط محتوای قابل ویرایش تغییر کرده، \`op\`ها صریح).
-- **یا**: فایل تجمیعی \`HANASO-CHAPTER-02-CONTENT-PACK.md\` را با همان نشانه‌های تقسیم (\`<!-- ==== SECTION: <path> ==== -->\`) برگردان — سیستم آن را به فایل‌ها می‌شکافد.
+- **یا**: فایل تجمیعی \`${PROFILE.combinedFile}\` را با همان نشانه‌های تقسیم (\`<!-- ==== SECTION: <path> ==== -->\`) برگردان — سیستم آن را به فایل‌ها می‌شکافد.
 - YAMLها باید معتبر بمانند؛ بلوک‌های \`yaml ex:...\` را حذف یا ادغام نکن.
 - در انتهای فایل تجمیعیِ برگشتی، یک بخش \`proposed_new_content\` اضافه کن و هر مطلبِ نو (واژه/گرامر/کانجی/مثال خارج از محدوده) را فقط همان‌جا بنویس.
 - هیچ درصد، امتیاز یا رتبه‌بندی ساختگی اضافه نکن؛ ناوبری و رفتار درس را تغییر نده.
@@ -208,11 +254,11 @@ ${u.summaryFa}
 - وزن‌ها: ${JSON.stringify(chapter.mastery.weights)}
 - نقشهٔ ضعف: ${JSON.stringify(chapter.mastery.weakPointMap)}
 
-## مکالمهٔ لنگر — ۱۳ خط (متن کامل در \`reference/dialogue.md\`)
+## مکالمهٔ لنگر — ${faNum(snap.dialogue.lines.length)} خط (متن کامل در \`reference/dialogue.md\`)
 
 خطوط: ${snap.dialogue.lines.map((l: any) => `\`${l.id}\``).join(' · ')}
 
-## نگاشت انواع سؤال به Renderer (۱۷ نوع پشتیبانی‌شده)
+## نگاشت انواع سؤال به Renderer (${faNum(RENDERER_EXERCISE_TYPES.length)} نوع پشتیبانی‌شده)
 
 ${RENDERER_EXERCISE_TYPES.map((t) => `- \`${t}\` — ${faType[t] ?? ''}`).join('\n')}
 
@@ -220,9 +266,9 @@ ${RENDERER_EXERCISE_TYPES.map((t) => `- \`${t}\` — ${faType[t] ?? ''}`).join('
 
 - \`README.md\` — دستورالعمل مدل نویسنده
 - \`manifest.md\` — همین فایل
-- \`stations/stn-fm01-*.md\` — ${snap.stations.length} فایل ایستگاه
+- ${PROFILE.stationFilesGlob} — ${snap.stations.length} فایل ایستگاه
 - \`reference/{vocabulary,grammar,expressions,kanji,dialogue,audio,knowledge-map,mastery-bank}.md\`
-- \`HANASO-CHAPTER-02-CONTENT-PACK.md\` — فایل تجمیعی (همین بسته در یک فایل)
+- \`${PROFILE.combinedFile}\` — فایل تجمیعی (همین بسته در یک فایل)
 `;
 writeFileSync(path.join(PACK_DIR, 'manifest.md'), manifest, 'utf8');
 
@@ -244,10 +290,10 @@ writeFileSync(
   `---
 schemaVersion: 1
 doc: reference-vocabulary
-chapter: first-meeting-01
+chapter: ${chapter.slug}
 ---
 
-# مرجع واژگان فصل (۱۱ واژه — شناسه‌ها محافظت‌شده)
+# مرجع واژگان فصل (${faNum(snap.words.length)} واژه — شناسه‌ها محافظت‌شده)
 
 ${vocabTable}
 `,
@@ -259,10 +305,10 @@ writeFileSync(
   `---
 schemaVersion: 1
 doc: reference-grammar
-chapter: first-meeting-01
+chapter: ${chapter.slug}
 ---
 
-# مرجع گرامر فصل (۵ خوشه — محدودهٔ واقعی فصل)
+# مرجع گرامر فصل (${faNum(snap.grammar.length)} خوشه — محدودهٔ واقعی فصل)
 
 ${snap.grammar
   .map(
@@ -273,7 +319,7 @@ ${snap.grammar
   )
   .join('\n\n')}
 
-> محدوده: فقط همین ۵ الگو در این فصل تدریس می‌شوند. \`でした\` و هر الگوی دیگر ممنوع است مگر در \`proposed_new_content\`.
+> محدوده: فقط همین ${faNum(snap.grammar.length)} الگو در این فصل تدریس می‌شوند. \`でした\` و هر الگوی دیگر ممنوع است مگر در \`proposed_new_content\`.
 `,
   'utf8',
 );
@@ -283,10 +329,10 @@ writeFileSync(
   `---
 schemaVersion: 1
 doc: reference-expressions
-chapter: first-meeting-01
+chapter: ${chapter.slug}
 ---
 
-# مرجع عبارت‌های کاربردی (۸ عبارت)
+# مرجع عبارت‌های کاربردی (${faNum(snap.expressions.length)} عبارت)
 
 ${snap.expressions
   .map(
@@ -301,17 +347,7 @@ ${e.taarofNoteFa ? `- نکتهٔ تعارف: ${e.taarofNoteFa}` : ''}
   'utf8',
 );
 
-writeFileSync(
-  path.join(PACK_DIR, 'reference', 'kanji.md'),
-  `---
-schemaVersion: 1
-doc: reference-kanji
-chapter: first-meeting-01
----
-
-# مرجع کانجی فصل (۲ کانجی اختصاصی — از مرجع N5)
-
-${snap.kanji
+const kanjiTable = snap.kanji
   .map(
     (k: any) => `### \`${k.kanjiId}\` — ${k.reference.character}
 - معنی: ${k.reference.meaningFa ?? JSON.stringify(k.reference.meaningsFa ?? k.reference.meaning)}
@@ -321,9 +357,22 @@ ${snap.kanji
 - ایستگاه تدریس: \`stn-fm01-23-kanji\`
 - یادداشت کارت: ${k.reference.noteFa ?? k.noteFa ?? '—'}`,
   )
-  .join('\n\n')}
+  .join('\n\n');
+const kanjiScopeNote =
+  '> بقیهٔ کانجی‌های واژه‌های این فصل (日/本/中/大/学/先/生/来) فقط ۱ واژهٔ لنگر دارند → طبق قاعدهٔ ≥۲ لنگر، تدریس اختصاصی ندارند و کانجیِ آن‌ها فقط با Furigana روی کارت واژه دیده می‌شود.';
+const kanjiBody = snap.kanji.length === 0 ? 'این فصل کانجی اختصاصی ندارد.' : `${kanjiTable}\n\n${kanjiScopeNote}`;
 
-> بقیهٔ کانجی‌های واژه‌های این فصل (日/本/中/大/学/先/生/来) فقط ۱ واژهٔ لنگر دارند → طبق قاعدهٔ ≥۲ لنگر، تدریس اختصاصی ندارند و کانجیِ آن‌ها فقط با Furigana روی کارت واژه دیده می‌شود.
+writeFileSync(
+  path.join(PACK_DIR, 'reference', 'kanji.md'),
+  `---
+schemaVersion: 1
+doc: reference-kanji
+chapter: ${chapter.slug}
+---
+
+# مرجع کانجی فصل (${faNum(snap.kanji.length)} کانجی اختصاصی — از مرجع N5)
+
+${kanjiBody}
 `,
   'utf8',
 );
@@ -347,7 +396,7 @@ writeFileSync(
   `---
 schemaVersion: 1
 doc: reference-dialogue
-chapter: first-meeting-01
+chapter: ${chapter.slug}
 scene: ${JSON.stringify(snap.dialogue.scene)}
 ---
 
@@ -360,13 +409,17 @@ ${dlgLines}
   'utf8',
 );
 
-const wordAudioRows = Object.entries(snap.audio.words as Record<string, any>)
-  .filter(([k]) => k.startsWith('wa-fm01'))
+/* chapter-driven word audio: keep only entries whose id is the independent audio of one
+ * of THIS chapter's words (snap.words[].wordAudio) — the identical list to the old
+ * wa-fm01 prefix filter for ch02; empty for chapters without words (kxp). */
+const chapterWordAudioIds = new Set(snap.words.map((w: any) => w.wordAudio).filter(Boolean));
+const wordAudioRowList = Object.entries(snap.audio.words as Record<string, any>)
+  .filter(([k]) => chapterWordAudioIds.has(k))
   .map(
     ([k, v]) =>
       `| \`${k}\` | ${v.text} | \`${v.targetId}\` | ${v.audioType} | ${v.voice.name} | ${v.validation?.status ?? '?'} | \`${v.path.opus}\` |`,
-  )
-  .join('\n');
+  );
+const wordAudioRows = wordAudioRowList.join('\n');
 const hostAudioIds = Object.keys(snap.audio.hostwords as Record<string, unknown>);
 const dlgAudioRows = Object.entries(snap.audio.dialogueLines as Record<string, any>)
   .map(([k, v]) => `| \`${k}\` | ${v.text ?? ''} | ${v.voice?.name ?? ''} | ${v.validation?.status ?? '?'} |`)
@@ -377,12 +430,12 @@ writeFileSync(
   `---
 schemaVersion: 1
 doc: reference-audio
-chapter: first-meeting-01
+chapter: ${chapter.slug}
 ---
 
 # مرجع صوت (صادقانه — صوت واقعیِ commit‌شده فقط این‌هاست)
 
-## صوت مستقل واژه‌ها (${wordAudioRows.split('\n').length} از ۱۱ واژه)
+## صوت مستقل واژه‌ها (${wordAudioRowList.length} از ${faNum(snap.words.length)} واژه)
 
 | شناسه | متن spoken | واژه | واحد | صدا | اعتبارسنجی | مسیر |
 | ----- | ---------- | ---- | ---- | --- | ---------- | ---- |
@@ -417,7 +470,7 @@ writeFileSync(
   `---
 schemaVersion: 1
 doc: reference-knowledge-map
-chapter: first-meeting-01
+chapter: ${chapter.slug}
 registryDigest: ${snap.registry.digest}
 ---
 
@@ -427,7 +480,7 @@ registryDigest: ${snap.registry.digest}
 
 ${kmRows.join('\n\n')}
 
-> فهرست کامل شناسه‌های دانشِ هر ایستگاه (ماشین‌خوان) در \`ops/content-studio/ch02/export/chapter-snapshot.json\` → \`registry.perStationKnowledge\`.
+> فهرست کامل شناسه‌های دانشِ هر ایستگاه (ماشین‌خوان) در \`ops/content-studio/${STUDIO}/export/chapter-snapshot.json\` → \`registry.perStationKnowledge\`.
 `,
   'utf8',
 );
@@ -446,12 +499,12 @@ writeFileSync(
   `---
 schemaVersion: 1
 doc: reference-mastery-bank
-chapter: first-meeting-01
+chapter: ${chapter.slug}
 ---
 
 # بانک تسلط فصل — دروازهٔ فهم (M1..M5) — محافظت‌شده در ساختار، بازنویسی‌پذیر در محتوا
 
-> این ۱۲ سؤال بانک دروازهٔ فصل‌اند (صفحهٔ سنجش پایانی — هرگز ایستگاه گام نیستند، DD-048). وزن‌ها و نقشهٔ ضعف محافظت‌شده‌اند؛ متن/گزینه/بازخورد قابل بازطراحی با همان قواعد بسته.
+> این ${faNum(masteryExercises.length)} سؤال بانک دروازهٔ فصل‌اند (صفحهٔ سنجش پایانی — هرگز ایستگاه گام نیستند، DD-048). وزن‌ها و نقشهٔ ضعف محافظت‌شده‌اند؛ متن/گزینه/بازخورد قابل بازطراحی با همان قواعد بسته.
 
 - وزن سنجه‌ها: ${JSON.stringify(chapter.mastery.weights)}
 - نقشهٔ بازگشت ضعف: ${JSON.stringify(chapter.mastery.weakPointMap)}
@@ -631,17 +684,17 @@ for (const sp of stationPayloads) {
   combinedParts.push(readFileSync(path.join(PACK_DIR, 'stations', `${(sp.station as any).slug}.md`), 'utf8'));
   combinedParts.push(SECTION_END);
 }
-const combined = `# HANASO — CHAPTER 02 CONTENT PACK (single-file bundle)
+const combined = `# ${PROFILE.packTitle}
 
 ${SECTION_BEGIN('HEADER')}
-- بسته: HANASO-CONTENT-PACK/1.0 · فصل: \`first-meeting-01\`
+- بسته: HANASO-CONTENT-PACK/1.0 · فصل: \`${chapter.slug}\`
 - gitCommit: \`${gitCommit}\` · sourceDigest: \`${snap.meta.sourceDigest}\` · registryDigest: \`${snap.registry.digest}\` · payloadDigest: \`${payloadHash}\`
-- این فایل = کل بسته در یک فایل (README + manifest + reference + ۲۳ ایستگاه). نشانه‌های \`SECTION\` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
+- این فایل = کل بسته در یک فایل (README + manifest + reference + ${faNum(stationPayloads.length)} ایستگاه). نشانه‌های \`SECTION\` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
 ${SECTION_END}
 
 ${combinedParts.join('\n\n')}
 `;
-writeFileSync(path.join(PACK_DIR, 'HANASO-CHAPTER-02-CONTENT-PACK.md'), combined, 'utf8');
+writeFileSync(path.join(PACK_DIR, PROFILE.combinedFile), combined, 'utf8');
 
 /* payload copy for the validator */
 writeFileSync(PAYLOAD_OUT, JSON.stringify(packPayload, null, 2), 'utf8');
