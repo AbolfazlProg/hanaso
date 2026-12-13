@@ -29,11 +29,23 @@
  * The embedded runner remounts (key=refKey) exactly at the content-swap
  * moment, so no stale writing/guide state can survive a card change.
  *
+ * DIRECTION-PASS (2026-12-14, owner mission §۲/§۳): the swap motion now moves
+ * ONLY the card. The animated element is the embedded shell's card stage
+ * (`[data-review-stage]`, driven by the `data-all-swap` attribute through the
+ * stylesheet — see the REVIEW SWAP block in src/styles/globals.css); the
+ * outer wrapper (`data-all-swap-stage`) is a STATIC container, so the rating
+ * buttons and every evaluation control stay exactly where they are while the
+ * card flies out and the next one slides in. The 'in' phases park the card
+ * instantly OFF-SCREEN at the entry edge (transition: none) and the opacity
+ * crossfade is gone — both directions read unambiguously, with the same
+ * durations, easing and rhythm as before.
+ *
  * A refresh re-lands on the server's pinned position (page passes
  * initialIndex) — an unanswered card is never consumed, and a re-serve of an
  * already-graded card is impossible: entries behind the pointer stay behind.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
@@ -255,22 +267,25 @@ export function AllReviewRunner({
               ? 'عبارت'
               : fa.vocabReview.kindLegacy;
 
-  /* The unified deck transition — the SAME motion the card engine defines:
-   * a pure horizontal slide (±115%, the thrown edge) with the stage fade. */
-  const swapTransform =
-    swap === 'out'
-      ? 'translateX(-115%)'
-      : swap === 'in'
-        ? 'translateX(115%)'
-        : swap === 'back-out'
-          ? 'translateX(115%)'
-          : swap === 'back-in'
-            ? 'translateX(-115%)'
-            : 'translateX(0)';
-  const swapOpacity = swap === 'idle' ? 1 : 0.001;
+  /* The unified deck transition state — DIRECTION-PASS: the swap state is
+   * applied via the stylesheet (`data-all-swap` on the section → transform
+   * on the card stage ONLY, see the REVIEW SWAP block in globals.css). The
+   * wrapper below stays static; the rating row never moves. */
 
   return (
-    <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-all-runner data-all-swap={swap}>
+    <section
+      className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2"
+      data-all-runner
+      data-all-swap={swap}
+      style={
+        {
+          /* the swap durations live here so the stylesheet and the JS timers
+           * can never drift apart (see the REVIEW SWAP block in globals.css) */
+          '--swap-ms': `${SWAP_MS}ms`,
+          '--swap-in-ms': `${SWAP_IN_MS}ms`,
+        } as CSSProperties
+      }
+    >
       {/* ROOT-FIX §5 + owner mission 2026-12-11 — the mixed session uses the
           SAME compact corner counter as every other review surface, plus a
           tiny deck tag (functional in a mixed queue). No title, no skip
@@ -286,17 +301,13 @@ export function AllReviewRunner({
         </p>
       ) : null}
 
-      {/* the card — rendered by its OWN surface's runner in embedded mode,
-          wrapped in the unified swap animation (§3). */}
-      <div
-        className="min-h-0"
-        style={{
-          transform: swapTransform,
-          opacity: swapOpacity,
-          transition: `transform ${swap === 'in' || swap === 'back-in' ? SWAP_IN_MS : SWAP_MS}ms cubic-bezier(.2,.7,.3,1), opacity ${SWAP_MS}ms ease-out`,
-        }}
-        data-all-swap-stage
-      >
+      {/* the card — rendered by its OWN surface's runner in embedded mode.
+       * DIRECTION-PASS: this wrapper is a STATIC container. The swap motion is
+       * applied by the stylesheet to the embedded shell's card stage ONLY
+       * (`[data-all-swap] [data-review-stage]` — see the REVIEW SWAP block in
+       * globals.css), so the rating buttons and every other control below the
+       * card NEVER move or animate with the card. */}
+      <div className="min-h-0" data-all-swap-stage>
         {entry.kind === 'kana' && entry.kanaCard ? (
           <KanaReviewRunner
             key={entry.refKey}

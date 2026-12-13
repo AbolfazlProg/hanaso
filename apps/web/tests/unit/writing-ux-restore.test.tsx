@@ -14,12 +14,19 @@
  *       enters from the LEFT). The unified runner plays the SAME exit/enter
  *       animation the card engine defines — no more blink-swap.
  *       Drawing on the writing canvas NEVER starts a card swipe.
+ *       DIRECTION-PASS (2026-12-14, owner mission §۲/§۳): the 'in' phases PARK
+ *       the card instantly off-screen at the entry edge (no crossfade — the
+ *       exit and the entry are fully opaque, so the direction reads), and the
+ *       unified runner applies the motion to the CARD STAGE ONLY — the rating
+ *       buttons and evaluation controls never move with the card.
  *  §4 — the stroke guide is hidden by default and appears ONLY on an explicit
  *       «راهنمای ضربه» press — no automatic escalation on misses.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { WritingReviewStepper, expandWritingUnits } from '@/components/review-card/writing-stepper';
 import { ReviewCardShell, useCardEngine, SWAP_MS, SWAP_IN_MS } from '@/components/review-card/card-engine';
@@ -355,15 +362,49 @@ describe('the card engine — the owner carousel contract (§3)', () => {
       });
       expect(card.getAttribute('data-swap')).toBe('out');
       expect(card.style.transform).toContain('translateX(-115%)'); // exits LEFT
+      expect(card.style.transition).not.toContain('none'); // the exit animates
       act(() => {
         vi.advanceTimersByTime(SWAP_MS);
       });
       expect(card.getAttribute('data-swap')).toBe('in');
-      expect(card.style.transform).toContain('translateX(115%)'); // enters from the RIGHT
+      expect(card.style.transform).toContain('translateX(115%)'); // parked at the RIGHT entry edge
+      expect(card.style.transition).toBe('none'); // DIRECTION-PASS: the off-screen park is instant
       act(() => {
         vi.advanceTimersByTime(SWAP_IN_MS);
       });
       expect(card.getAttribute('data-swap')).toBe('idle');
+      expect(card.style.transform).toContain('translateX(0)'); // the entry slide ends centered
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('retreat is the exact mirror: exit RIGHT (+115%), re-enter from the LEFT (−115%)', () => {
+    vi.useFakeTimers();
+    try {
+      let engineApi: ReturnType<typeof useCardEngine<{ id: string }>> | null = null;
+      function Harness() {
+        engineApi = useCardEngine<{ id: string }>({ deck: [{ id: 'a' }, { id: 'b' }] });
+        return <ReviewCardShell engine={engineApi!} surface="kana" front={<span>f</span>} back={<span>b</span>} />;
+      }
+      const { container } = render(<Harness />);
+      const card = container.querySelector('[data-review-card]') as HTMLElement;
+      act(() => {
+        engineApi!.retreat(() => {}); // the engine rewind (the runner clamps at index 0)
+      });
+      expect(card.getAttribute('data-swap')).toBe('back-out');
+      expect(card.style.transform).toContain('translateX(115%)'); // exits RIGHT
+      act(() => {
+        vi.advanceTimersByTime(SWAP_MS);
+      });
+      expect(card.getAttribute('data-swap')).toBe('back-in');
+      expect(card.style.transform).toContain('translateX(-115%)'); // parked at the LEFT entry edge
+      expect(card.style.transition).toBe('none'); // the off-screen park is instant
+      act(() => {
+        vi.advanceTimersByTime(SWAP_IN_MS);
+      });
+      expect(card.getAttribute('data-swap')).toBe('idle');
+      expect(card.style.transform).toContain('translateX(0)');
     } finally {
       vi.useRealTimers();
     }
@@ -445,7 +486,10 @@ describe('AllReviewRunner — the restored card swap animation (§3)', () => {
 
     fireEvent.click(runner()); // the embedded card was rated/skipped
     expect(container.querySelector('[data-all-runner]')!.getAttribute('data-all-swap')).toBe('out');
-    expect(stage.style.transform).toContain('translateX(-115%)'); // exits LEFT
+    // DIRECTION-PASS (§۳): the WRAPPER is a static container — the rating row
+    // and every control inside it stay put; the motion is applied by the
+    // stylesheet to the embedded shell's card stage only.
+    expect(stage.getAttribute('style')).toBe(null);
     expect(runner().getAttribute('data-card')).toBe('one'); // content NOT swapped yet
     // a second advance during the transition is absorbed — no double step
     fireEvent.click(runner());
@@ -454,8 +498,8 @@ describe('AllReviewRunner — the restored card swap animation (§3)', () => {
       vi.advanceTimersByTime(SWAP_MS);
     });
     expect(container.querySelector('[data-all-runner]')!.getAttribute('data-all-swap')).toBe('in');
-    expect(stage.style.transform).toContain('translateX(115%)'); // enters from the RIGHT
     expect(runner().getAttribute('data-card')).toBe('two'); // swapped exactly here
+    expect(stage.getAttribute('style')).toBe(null); // the wrapper NEVER moves (§۳)
 
     act(() => {
       vi.advanceTimersByTime(SWAP_IN_MS);
@@ -491,12 +535,11 @@ describe('AllReviewRunner — the restored card swap animation (§3)', () => {
 
     fireEvent.contextMenu(runner()); // the embedded runner's onBack (the RIGHT throw)
     expect(container.querySelector('[data-all-runner]')!.getAttribute('data-all-swap')).toBe('back-out');
-    expect(stage.style.transform).toContain('translateX(115%)'); // exits RIGHT
+    expect(stage.getAttribute('style')).toBe(null); // static wrapper — controls fixed (§۳)
     act(() => {
       vi.advanceTimersByTime(SWAP_MS);
     });
     expect(container.querySelector('[data-all-runner]')!.getAttribute('data-all-swap')).toBe('back-in');
-    expect(stage.style.transform).toContain('translateX(-115%)'); // re-enters from the LEFT
     expect(runner().getAttribute('data-card')).toBe('one');
     act(() => {
       vi.advanceTimersByTime(SWAP_IN_MS);
@@ -575,5 +618,41 @@ describe('flip and the four ratings stay intact (§3 guard)', () => {
     expect(card.getAttribute('data-flipped')).toBe('true'); // reveal works
     const ratings: Rating[] = ['again', 'hard', 'good', 'easy'];
     expect(ratings).toHaveLength(4); // the four-button contract this build ships
+  });
+});
+
+/* ------------------- DIRECTION-PASS (2026-12-14) — the stylesheet contract */
+
+describe('REVIEW SWAP stylesheet — direction standard + fixed controls (§۲/§۳)', () => {
+  const css = readFileSync(join(import.meta.dirname, '../../src/styles/globals.css'), 'utf8');
+
+  it('the motion targets the CARD STAGE only — nothing else in the runner can move', () => {
+    // every swap rule is scoped to [data-review-stage]; no rule animates the
+    // wrapper or the rating row directly
+    expect(css).toContain("[data-all-swap='out'] [data-review-stage]");
+    expect(css).toContain("[data-all-swap='back-out'] [data-review-stage]");
+    expect(css).toContain("[data-all-swap='in'] [data-review-stage]");
+    expect(css).toContain("[data-all-swap='back-in'] [data-review-stage]");
+    expect(css).toContain("[data-all-swap='idle'] [data-review-stage]");
+  });
+
+  it('LEFT throw = next: exit LEFT, enter from the RIGHT; RIGHT throw = the mirror', () => {
+    // exit follows the finger: 'out' leaves LEFT, 'back-out' leaves RIGHT
+    expect(css).toMatch(/\[data-all-swap='out'\] \[data-review-stage\]\s*\{\s*transform:\s*translateX\(-115%\)/);
+    expect(css).toMatch(/\[data-all-swap='back-out'\] \[data-review-stage\]\s*\{\s*transform:\s*translateX\(115%\)/);
+    // the entry parks at the OPPOSITE edge, instantly (off-screen), then 'idle'
+    // slides it home: in from the RIGHT after a left throw, from the LEFT after a rewind
+    expect(css).toMatch(/\[data-all-swap='in'\] \[data-review-stage\]\s*\{\s*transform:\s*translateX\(115%\)/);
+    expect(css).toMatch(/\[data-all-swap='back-in'\] \[data-review-stage\]\s*\{\s*transform:\s*translateX\(-115%\)/);
+    expect(css).toMatch(/\[data-all-swap='idle'\] \[data-review-stage\]\s*\{\s*transform:\s*translateX\(0\)/);
+    // the park is INSTANT (no transition) and there is NO opacity crossfade —
+    // both directions read unambiguously
+    expect(css).toMatch(/\[data-all-swap='in'\] \[data-review-stage\][^}]*transition:\s*none/);
+    expect(css).toMatch(/\[data-all-swap='back-in'\] \[data-review-stage\][^}]*transition:\s*none/);
+    expect(css).not.toMatch(/\[data-all-swap[^\]]*\] \[data-review-stage\][^}]*opacity/);
+  });
+
+  it('reduced motion is honored — the swap jumps without sliding', () => {
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\[data-all-swap\] \[data-review-stage\]/);
   });
 });

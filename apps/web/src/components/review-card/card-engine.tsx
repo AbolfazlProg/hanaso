@@ -16,7 +16,7 @@
  * visual/kinetic lives here.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import { useViewportCardHeight } from '@/components/review-card/use-viewport-card-height';
 import { fa } from '@/messages/fa';
@@ -55,7 +55,11 @@ export const FLIP_MS = 480;
  * motion legible but brisk (the flip stays 480 — different gesture).
  * WRITING-UX-RESTORE §3 (2026-12-13): the owner's carousel contract — drag LEFT
  * = the NEXT card (exits LEFT, enters from the RIGHT); drag RIGHT = the PREVIOUS
- * card (exits RIGHT, enters from the LEFT). The exit always follows the finger. */
+ * card (exits RIGHT, enters from the LEFT). The exit always follows the finger.
+ * DIRECTION-PASS (2026-12-14): the 'in' phase is now an instant OFF-SCREEN park
+ * at the entry edge (transition: none) and the opacity crossfade is GONE — the
+ * exit and the entry are both fully opaque, so the carousel direction reads
+ * unambiguously. Timings and easing are untouched. */
 export const SWAP_MS = 240;
 export const SWAP_IN_MS = 200;
 
@@ -345,7 +349,6 @@ export function ReviewCardShell({
           : swap === 'back-in'
             ? 'translateX(-115%)'
             : 'translateX(0)';
-  const swapOpacity = swap === 'idle' ? 1 : 0.001;
 
   return (
     <div
@@ -358,11 +361,12 @@ export function ReviewCardShell({
           ? { 'data-vocab-stage': true }
           : { 'data-legacy-stage': true })}
       data-surface={surface}
-      style={{
-        opacity: swapOpacity,
-        transition: `opacity ${SWAP_MS}ms ease-out`,
-        ...(measuredCardH != null ? { '--review-card-h': `${measuredCardH}px` } : {}),
-      }}
+      style={
+        /* DIRECTION-PASS: NO stage opacity crossfade — the card leaves and
+         * arrives fully opaque; the 'in' park below jumps between two
+         * off-screen edges, so nothing needs to be hidden mid-swap. */
+        measuredCardH != null ? ({ '--review-card-h': `${measuredCardH}px` } as CSSProperties) : undefined
+      }
     >
       <article
         ref={engine.cardBodyRef as React.RefObject<HTMLElement>}
@@ -400,15 +404,19 @@ export function ReviewCardShell({
           // throw threshold, the spring-back transition eases it home.
           transform: `translateX(${dragPx ?? 0}px) ${swapTransform} ${revealed ? 'rotateY(180deg)' : 'rotateY(0deg)'}`,
           /* V10: the duration follows the gesture — the flip (in-place
-           * turn) keeps its 480; the swap out/in run their own shorter
-           * windows so the visual never lags the JS lock. */
+           * turn) keeps its 480; the swap out runs its own shorter window
+           * so the visual never lags the JS lock.
+           * DIRECTION-PASS: 'in'/'back-in' PARK at the entry edge with NO
+           * transition — the jump between the two off-screen edges is
+           * instant and invisible; the entry slide then plays on the
+           * 'idle' transition. */
           transition:
             dragPx !== null
               ? 'none'
               : swap === 'out' || swap === 'back-out'
                 ? `transform ${SWAP_MS}ms cubic-bezier(.2,.7,.3,1)`
                 : swap === 'in' || swap === 'back-in'
-                  ? `transform ${SWAP_IN_MS}ms cubic-bezier(.2,.7,.3,1)`
+                  ? 'none'
                   : 'transform 480ms cubic-bezier(.2,.7,.3,1)',
           cursor: 'grab',
         }}
