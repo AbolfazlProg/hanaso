@@ -120,3 +120,30 @@
   no page errors.
 - NEXT: commit + push CP-5, final full verification (tsc/eslint/tests/build),
   PR → CI → GHCR → VPS pull-apply → public QA.
+
+## CP-6 · 2026-12-13 ~15:10 — deployed + production QA
+
+- PR #291 (branch fix/writing-review-three-bugs) merged to main by squash:
+  `53ee48032d88cbe5ed7e11dbcd5b2b8f00b2abb8`. CI green: format/lint/typecheck/
+  test/integration PG18/build/audit/smoke + compose smoke + image → GHCR.
+- `production-deploy.yml` dispatched for 53ee480… @ `1.1.0-hanaso35-r01`:
+  run 49118548610 success; release `v1.1.0-hanaso35-r01` published with
+  `manifest.json` (digest
+  `sha256:da6a2a4076b340c7fa442021c3115a49b1710ea6ebe5ebe9f3e6b681700a8d39`,
+  `apply_sql: []`).
+- Applied on the VPS via the admin terminal (NO SSH) with the canonical
+  worktree + `apply-release.sh`; `.env` snapshot 20261213-140420 and pg_dump
+  hanaso-2026-12-13-14-04-24.dump; web+worker on
+  `ghcr.io/abolfazlprog/hanaso:53ee480…`, healthy; local SNI health reports
+  version 1.1.0-hanaso35-r01 @ 53ee480….
+- Production QA on hanaso.ir: health 200 + target version; review hub
+  «۵ کانا · ۴ واژگان» (9); `/review/all` 1/9, `/review/vocab` 1/4,
+  `/review/kana` 1/5; rating a vocab card advanced the shared session and left
+  kana untouched; compound りゃ/ヒャ side by side, no overlap at desktop and
+  mobile; end-to-end writing of だいがく committed the last char く exactly
+  once and the Good rating carried a 4-row writingAttempt.
+- Public verdict: hanaso.ir healthy; learn.kotodama.ir front line
+  (87.107.129.210) still down — independent incident. `production-verify.yml`
+  polls that route, hung, and was cancelled; no public QA success claimed for
+  learn.kotodama.ir.
+- Follow-ups recorded in CURRENT_STATE.md.
