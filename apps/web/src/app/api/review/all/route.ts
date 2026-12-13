@@ -1,11 +1,18 @@
 /**
- * HANASO — POST /api/review/all (ROOT-FIX mission §۶, 2026-12-08).
+ * HANASO — POST /api/review/all (ROOT-FIX mission §۶, 2026-12-08; REVIEW-WRITING
+ * §3, 2026-12-13).
  *
- * The Review-All pinned session control: advance / back / reveal / clear.
- * The MIXED session's pointer moves ONLY on an applied rating (the runner
- * posts `advance` right after a successful per-category submit — a failed or
- * duplicate submit never advances); `reveal` persists the flip across
- * refreshes; `clear` drops the session (the runner's exit path).
+ * The ONE pinned review session control — Review All AND its filtered views
+ * (Vocabulary / Kana / Kanji / Grammar / Phrases) all drive THIS session:
+ *  - `advance` — Review All moves one slot;
+ *  - `advanceTo` — a filtered view rates an entry that may sit several slots
+ *    ahead of the master pointer (the non-matching cards in between stay due
+ *    and are served later by Review All — never skipped or lost);
+ *  - `back` — with `filter`, the previous card OF THAT CATEGORY;
+ *  - `reveal` — persists the flip across refreshes;
+ *  - `clear` — drops the session.
+ * The pointer moves ONLY on an applied rating; a failed or duplicate submit
+ * never advances.
  */
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
@@ -17,8 +24,12 @@ import { fail } from '@/modules/shared';
 export const dynamic = 'force-dynamic';
 
 const actionSchema = z.object({
-  action: z.enum(['advance', 'back', 'reveal', 'clear']),
+  action: z.enum(['advance', 'advanceTo', 'back', 'reveal', 'clear']),
+  /** The ABSOLUTE queue index of the entry that was just rated. */
+  index: z.number().int().min(0).optional(),
   revealed: z.boolean().optional(),
+  /** `back` in a filtered view steps to the previous card OF THAT CATEGORY. */
+  filter: z.enum(['kana', 'vocab', 'kanji', 'grammar', 'phrases', 'all']).optional(),
 });
 
 export async function POST(req: Request): Promise<NextResponse> {
@@ -38,8 +49,18 @@ export async function POST(req: Request): Promise<NextResponse> {
         const session = await store.advanceSession(guard.userId, now);
         return jsonEnvelope({ ok: true, data: { session } }, 200);
       }
+      case 'advanceTo': {
+        if (parsed.data.index === undefined) {
+          return jsonEnvelope(
+            fail({ code: 'review-all/missing-index', message: 'شاخص کارت ارسال نشده است.' }) as never,
+            400,
+          );
+        }
+        const session = await store.advanceToSession(guard.userId, parsed.data.index, now);
+        return jsonEnvelope({ ok: true, data: { session } }, 200);
+      }
       case 'back': {
-        const session = await store.backSession(guard.userId, now);
+        const session = await store.backSession(guard.userId, now, parsed.data.filter ?? 'all');
         return jsonEnvelope({ ok: true, data: { session } }, 200);
       }
       case 'reveal': {

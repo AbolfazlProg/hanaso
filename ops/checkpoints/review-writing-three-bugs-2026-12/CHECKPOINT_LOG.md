@@ -53,3 +53,32 @@
   `tests/unit/writing/writing-data.test.ts` (small kana lower-right, smaller).
 - Full unit suite: 1606/1606 green.
 - NEXT: commit CP-2, then bug 3 (unified review).
+
+## CP-3 · 2026-12-13 ~12:40 — bug 3 fixed: one queue, one session, one writing surface
+
+- Root cause: Review All merged kana-srs + vocab-srs + legacy; `/review/vocab`
+  and `/review/kana` read their OWN stores/sessions and ignored legacy `kn`
+  (kana) / `kj-*`+`chrk` (kanji) / `gr` (grammar) cards. Counters used three
+  different definitions. The owner's 8/14/0 was exactly 8 vocab-srs due + 6
+  legacy due (chrk 1 + gr 1 + kj-rec 2 + kj-wri 2) = 14, with kana-srs empty
+  (0 honest). User 01a26f06 had 5 kana-srs + 6 legacy `kn` duplicates → the
+  kana filter ignored the duplicates; now the unified queue dedupes them to 5.
+- Fix: `modules/review/unified-queue.ts` is the ONE queue builder with canonical
+  categories and cross-store dedupe; `all-store` now uses it and gained
+  `advanceToSession` / filtered `backSession`; `session-view.ts` is the ONE
+  loader every view reads (slice from the master pointer, pure category filter,
+  absolute indices, one counter); `/review/all|vocab|kana|kanji|grammar|phrases`
+  render the SAME `ReviewSessionPage`; the API `advanceTo` moves the master
+  pointer past a filtered card without consuming other-category cards;
+  `resolveReviewStats` counts from the same snapshot; the hub shows the real
+  breakdown and all five category doors are live.
+- Writing unification: `components/review-card/writing-stepper.tsx` is the ONE
+  writing surface; `VocabWritingPad` is a thin wrapper; the kana writing front
+  now uses the same stepper (one unit, the kana's romaji as the prompt) and the
+  committed result rides the kana grade (`writingAttempt` in `/api/review/kana`).
+- Regression: `review-unified-queue.test.ts` (6), `kana-write-front.test.tsx`
+  (1), `review-stats-all-queue` / `review-counters-rootfix` updated to the new
+  contract (the 24 phantom legacy rows are gone by construction).
+- Verification: tsc clean, eslint clean, 1613/1613 green, build green with
+  NODE_OPTIONS=--max-old-space-size=3072 (sandbox OOM at 3.9 GB without it).
+- NEXT: commit + push CP-3, browser QA, PR → CI → GHCR → VPS pull-apply → QA.

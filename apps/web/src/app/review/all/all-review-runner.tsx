@@ -33,6 +33,7 @@ import type { KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
 import type { ResolvedReviewCard } from '@/modules/fsrs/item-registry';
 import type { ReviewAllKind } from '@/modules/review/all-queue';
+import type { ReviewCategory } from '@/modules/review/unified-queue';
 
 /** One resolved mixed entry (the page resolves the ref → real card). */
 export interface AllRunnerEntry {
@@ -52,6 +53,9 @@ export function AllReviewRunner({
   initialIndex = 0,
   primaryOrder,
   primaryTotal,
+  absoluteIndices,
+  filter = 'all',
+  initialRevealed = false,
 }: {
   entries: AllRunnerEntry[];
   loadFailed: boolean;
@@ -62,6 +66,15 @@ export function AllReviewRunner({
    *  «کارت N از M» over PRIMARY items, never over method slots. */
   primaryOrder?: number[];
   primaryTotal?: number;
+  /** REVIEW-WRITING §3: each entry's ABSOLUTE index in the ONE session queue.
+   *  A filtered view rates an entry several slots ahead of the master pointer;
+   *  `advanceTo` moves the master pointer past it without consuming the
+   *  other-category cards in between. */
+  absoluteIndices?: number[];
+  /** The category predicate this view applies (pure — no own scheduler). */
+  filter?: ReviewCategory | 'all';
+  /** The pinned reveal state for the FIRST (current) card only. */
+  initialRevealed?: boolean;
 }) {
   const [index, setIndex] = useState(initialIndex);
   const [advanceErr, setAdvanceErr] = useState(false);
@@ -69,12 +82,15 @@ export function AllReviewRunner({
   const entry = entries[index];
 
   const advance = useCallback(async () => {
-    // 1) the server pointer follows (best-effort — reconcile repairs drift)
+    // 1) the server pointer follows (best-effort — reconcile repairs drift).
+    //    A filtered view moves PAST the rated entry's absolute index so the
+    //    other-category cards in between stay due (never consumed by the filter).
     try {
+      const absolute = absoluteIndices?.[index];
       await fetch('/api/review/all', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ action: 'advance' }),
+        body: JSON.stringify(absolute === undefined ? { action: 'advance' } : { action: 'advanceTo', index: absolute }),
       });
       setAdvanceErr(false);
     } catch {
@@ -82,7 +98,7 @@ export function AllReviewRunner({
     }
     // 2) the local step (the counter reads the merged queue)
     setIndex((i) => i + 1);
-  }, []);
+  }, [absoluteIndices, index]);
 
   const done = entries.length === 0 || index >= entries.length;
 
@@ -130,6 +146,20 @@ export function AllReviewRunner({
         ? fa.vocabReview.kindVocab
         : fa.vocabReview.kindLegacy;
 
+  /** The view's filter badge — the ONLY difference between the three views. */
+  const categoryLabel = (c: ReviewCategory | 'all'): string =>
+    c === 'kana'
+      ? fa.vocabReview.kindKana
+      : c === 'vocab'
+        ? fa.vocabReview.kindVocab
+        : c === 'kanji'
+          ? 'کانجی'
+          : c === 'grammar'
+            ? 'گرامر'
+            : c === 'phrases'
+              ? 'عبارت'
+              : fa.vocabReview.kindLegacy;
+
   return (
     <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-all-runner>
       {/* ROOT-FIX §5 + owner mission 2026-12-11 — the mixed session uses the
@@ -138,7 +168,7 @@ export function AllReviewRunner({
           button: the card owns the space and skipping is a swipe. */}
       <SessionHeader
         counter={fa.vocabReview.counter((primaryOrder?.[index] ?? index + 1) - 1, primaryTotal ?? entries.length)}
-        extraBadge={kindLabel}
+        extraBadge={filter === 'all' ? kindLabel : categoryLabel(filter)}
       />
 
       {advanceErr ? (
@@ -154,6 +184,7 @@ export function AllReviewRunner({
           cards={[entry.kanaCard]}
           loadFailed={false}
           embedded
+          initialRevealed={index === 0 ? initialRevealed : false}
           onAdvance={() => void advance()}
         />
       ) : null}
@@ -164,6 +195,7 @@ export function AllReviewRunner({
           loadFailed={false}
           kanjiDisplayEnabled={entry.vocabKanjiDisplay ?? true}
           embedded
+          initialRevealed={index === 0 ? initialRevealed : false}
           onAdvance={() => void advance()}
         />
       ) : null}
@@ -173,6 +205,7 @@ export function AllReviewRunner({
           cards={[entry.legacyCard]}
           loadFailed={false}
           embedded
+          initialRevealed={index === 0 ? initialRevealed : false}
           onAdvance={() => void advance()}
         />
       ) : null}

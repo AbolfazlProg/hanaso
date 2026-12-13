@@ -421,10 +421,7 @@ export function KanaCard({
   const currentPart = partOfStroke(offsets, currentStrokeIndex);
   const currentLocal = currentStrokeIndex - (offsets[currentPart] ?? 0);
   const strokeInfo: StrokeInfoFa | null = useMemo(
-    () =>
-      partsData
-        ? strokeInfoFaAt(partsData[currentPart]!, currentLocal, currentStrokeIndex, totalStrokes)
-        : null,
+    () => (partsData ? strokeInfoFaAt(partsData[currentPart]!, currentLocal, currentStrokeIndex, totalStrokes) : null),
     [partsData, currentPart, currentLocal, currentStrokeIndex, totalStrokes],
   );
 

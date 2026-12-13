@@ -14,7 +14,8 @@ import { eq, sql } from 'drizzle-orm';
 import { getDbClient } from '@/db/client';
 import { runInTx, usingDbTransactions } from '@/db/transactions';
 import { reviewAllSessions } from '../../../db/schema';
-import { buildReviewAllQueue, reviewAllRefKey, type ReviewAllQueueEntry, type ReviewAllQueueRef } from './all-queue';
+import { buildUnifiedReviewQueue, categoryOfRef, type ReviewCategory, type UnifiedReviewEntry } from './unified-queue';
+import { reviewAllRefKey, type ReviewAllQueueRef } from './all-queue';
 import { assertReconcileInvariants, reconcileQueue } from './session-reconcile';
 
 export interface ReviewAllSession {
@@ -28,8 +29,16 @@ export interface ReviewAllSessionStore {
   getSession(userId: string): Promise<ReviewAllSession | null>;
   /** Build when absent; RECONCILE when present (the §۴ live-merge). */
   ensureSession(userId: string, now: Date): Promise<ReviewAllSession>;
+  /** Advance ONE slot (the Review All view). */
   advanceSession(userId: string, now: Date): Promise<ReviewAllSession>;
-  backSession(userId: string, now: Date): Promise<ReviewAllSession | null>;
+  /** REVIEW-WRITING §3: advance PAST an absolute queue index — a filtered
+   *  view (Vocabulary/Kana) rates an entry that may sit several slots ahead of
+   *  the master pointer; the non-matching cards in between stay due and are
+   *  served later by Review All. */
+  advanceToSession(userId: string, index: number, now: Date): Promise<ReviewAllSession>;
+  /** Step back to the previous card; with `filter`, to the previous card OF
+   *  THAT CATEGORY (a filtered view must never land on another category). */
+  backSession(userId: string, now: Date, filter?: ReviewCategory | 'all'): Promise<ReviewAllSession | null>;
   markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void>;
   clearSession(userId: string): Promise<void>;
 }
@@ -54,7 +63,7 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
 
   async ensureSession(userId: string, now: Date): Promise<ReviewAllSession> {
     const existing = this.sessions.get(userId);
-    const fresh = await buildReviewAllQueue(userId, now, 200);
+    const fresh = await buildUnifiedReviewQueue(userId, now, 200);
     if (!existing || existing.position >= existing.queue.length) {
       const session: ReviewAllSession = { userId, queue: fresh.map(toRef), position: 0, revealed: false };
       this.sessions.set(userId, session);
@@ -82,7 +91,8 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
     return existing;
   }
 
-  async advanceSession(userId: string): Promise<ReviewAllSession> {
+  async advanceSession(userId: string, _now?: Date): Promise<ReviewAllSession> {
+    void _now;
     const session = this.sessions.get(userId);
     if (!session) throw new Error('review-all: advance on a session that does not exist');
     session.position = Math.min(session.position + 1, session.queue.length);
@@ -90,10 +100,25 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
     return session;
   }
 
-  async backSession(userId: string): Promise<ReviewAllSession | null> {
+  async advanceToSession(userId: string, index: number, _now?: Date): Promise<ReviewAllSession> {
+    void _now;
+    const session = this.sessions.get(userId);
+    if (!session) throw new Error('review-all: advanceTo on a session that does not exist');
+    session.position = Math.min(Math.max(index + 1, 0), session.queue.length);
+    session.revealed = false;
+    return session;
+  }
+
+  async backSession(
+    userId: string,
+    _now?: Date,
+    filter: ReviewCategory | 'all' = 'all',
+  ): Promise<ReviewAllSession | null> {
     const session = this.sessions.get(userId);
     if (!session) return null;
-    session.position = Math.max(session.position - 1, 0);
+    let next = session.position - 1;
+    while (next >= 0 && filter !== 'all' && categoryOfRef(session.queue[next]!) !== filter) next -= 1;
+    session.position = Math.max(next, 0);
     session.revealed = false;
     return session;
   }
@@ -112,7 +137,7 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
   }
 }
 
-function toRef(e: ReviewAllQueueEntry): ReviewAllQueueRef {
+function toRef(e: UnifiedReviewEntry): ReviewAllQueueRef {
   return { kind: e.kind, id: e.id, slot: e.slot };
 }
 
@@ -133,7 +158,7 @@ export class PgReviewAllSessionStore implements ReviewAllSessionStore {
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
       const [row] = await tx.db.select().from(reviewAllSessions).where(eq(reviewAllSessions.userId, userId)).limit(1);
-      const fresh = await buildReviewAllQueue(userId, now, 200);
+      const fresh = await buildUnifiedReviewQueue(userId, now, 200);
       if (!row || row.position >= row.queue.length) {
         const [inserted] = await tx.db
           .insert(reviewAllSessions)
@@ -191,15 +216,36 @@ export class PgReviewAllSessionStore implements ReviewAllSessionStore {
     });
   }
 
-  async backSession(userId: string, now: Date): Promise<ReviewAllSession | null> {
+  async advanceToSession(userId: string, index: number, now: Date): Promise<ReviewAllSession> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(reviewAllSessions).where(eq(reviewAllSessions.userId, userId)).limit(1);
+      if (!row) throw new Error('review-all: advanceTo on a session that does not exist');
+      const nextPosition = Math.min(Math.max(index + 1, 0), row.queue.length);
+      const [updated] = await tx.db
+        .update(reviewAllSessions)
+        .set({ position: nextPosition, revealed: false, updatedAt: now })
+        .where(eq(reviewAllSessions.userId, userId))
+        .returning();
+      return rowToSession(updated!);
+    });
+  }
+
+  async backSession(
+    userId: string,
+    now: Date,
+    filter: ReviewCategory | 'all' = 'all',
+  ): Promise<ReviewAllSession | null> {
     return runInTx(async (tx) => {
       await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
       const [row] = await tx.db.select().from(reviewAllSessions).where(eq(reviewAllSessions.userId, userId)).limit(1);
       if (!row) return null;
-      if (row.position === 0) return rowToSession(row);
+      let next = row.position - 1;
+      while (next >= 0 && filter !== 'all' && categoryOfRef(row.queue[next]!) !== filter) next -= 1;
+      if (next < 0) return rowToSession(row);
       const [updated] = await tx.db
         .update(reviewAllSessions)
-        .set({ position: row.position - 1, revealed: false, updatedAt: now })
+        .set({ position: next, revealed: false, updatedAt: now })
         .where(eq(reviewAllSessions.userId, userId))
         .returning();
       return rowToSession(updated!);

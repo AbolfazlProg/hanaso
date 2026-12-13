@@ -177,7 +177,10 @@ describe('writing state machine — the commit contract (bug 2, 2026-12-13)', ()
     const card = resolve('voc-daigaku', 'writing');
     expect(card.writingUnits?.length).toBe(4);
     const fetchMock = vi.fn(
-      async () => new Response(JSON.stringify({ ok: true, data: { results: [{ dueAfter: NOW.toISOString() }] } }), { status: 200 }),
+      async (_url: string, _init?: RequestInit) =>
+        new Response(JSON.stringify({ ok: true, data: { results: [{ dueAfter: NOW.toISOString() }] } }), {
+          status: 200,
+        }),
     );
     vi.stubGlobal('fetch', fetchMock);
     const { container } = render(<VocabReviewRunner cards={[card]} loadFailed={false} />);
@@ -195,7 +198,8 @@ describe('writing state machine — the commit contract (bug 2, 2026-12-13)', ()
     await act(async () => {
       vi.advanceTimersByTime(50);
     });
-    const call = fetchMock.mock.calls.find((c) => String(c[0]) === '/api/review/vocab');
+    const call = fetchMock.mock.calls.find((c) => String(c[0]) === '/api/review/vocab') as
+      [string, RequestInit] | undefined;
     expect(call).toBeTruthy();
     const body = JSON.parse(String(call![1]?.body)) as {
       reviews: Array<{ writingAttempt?: Array<{ character: string }> }>;

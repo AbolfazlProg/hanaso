@@ -86,11 +86,7 @@ function WritingCanvasControl(props: Record<string, unknown>) {
   return React.createElement(
     'div',
     { 'data-testid': 'canvas', 'data-char': character, 'data-mode': mode, 'data-mount': mountId },
-    React.createElement(
-      'button',
-      { type: 'button', 'data-complete': character, onClick: complete },
-      'complete',
-    ),
+    React.createElement('button', { type: 'button', 'data-complete': character, onClick: complete }, 'complete'),
     React.createElement(
       'button',
       { type: 'button', 'data-intro': character, onClick: () => (props.onIntroDone as (() => void) | undefined)?.() },
@@ -156,7 +152,9 @@ describe('KanaWritingCanvas — りゃ is two independent glyphs', () => {
     expect(canvases[0]!.getAttribute('data-mode')).toBe('reference');
     expect(canvases[1]!.getAttribute('data-char')).toBe('ゃ');
     expect(canvases[1]!.getAttribute('data-mode')).toBe('guided');
-    expect(container.querySelector('[data-kana-writing-part="1"]')?.getAttribute('data-kana-writing-active')).toBe('true');
+    expect(container.querySelector('[data-kana-writing-part="1"]')?.getAttribute('data-kana-writing-active')).toBe(
+      'true',
+    );
     // complete the small kana
     fireEvent.click(container.querySelector('[data-complete="ゃ"]') as HTMLButtonElement);
     expect(onAttemptComplete).toHaveBeenCalledTimes(1);

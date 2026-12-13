@@ -78,6 +78,7 @@ export function ReviewRunner({
   cards,
   loadFailed,
   embedded = false,
+  initialRevealed = false,
   onAdvance,
 }: {
   cards: ReviewCard[];
@@ -86,6 +87,8 @@ export function ReviewRunner({
    *  session decides the next card (onAdvance), never this runner. */
   loadFailed: boolean;
   embedded?: boolean;
+  /** REVIEW-WRITING §3: the pinned face for the current card (refresh). */
+  initialRevealed?: boolean;
   onAdvance?: (outcome: 'rated' | 'skipped') => void;
 }) {
   const onAdvanceRef = useRef(onAdvance);
@@ -108,6 +111,7 @@ export function ReviewRunner({
   const engine = useCardEngine<ReviewCard>({
     deck,
     done,
+    initialRevealed,
     gestureForward: () => skipRef.current?.(true), // RIGHT pull → skip (no rating)
     gestureBackward: () => backRef.current?.(), // LEFT pull → the previous card
   });

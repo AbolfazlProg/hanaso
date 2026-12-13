@@ -10,34 +10,46 @@
 Fix three production bugs at the root, with regression tests, then ship through
 the SSH-free GitHub → GHCR → VPS pull pipeline. No broad educational redesign.
 
-## Status
+## Status — all three FIXED in the working tree (CP-3)
 
-- CP-1 (2026-12-13) — bug 2 FIXED in the working tree: `VocabWritingPad` is an
-  explicit state machine; commit runs in the canvas event (never inside a state
-  updater), publishes results BEFORE reset, locks one commit per unit, and the
-  canvas remounts per unit (epoch + index + char key). Regression suite:
-  `apps/web/tests/unit/vocab-write-state-machine.test.tsx` (5 tests green).
-- Bug 1 — root cause pinned: `scripts/build-kana-writing-data.mjs` concatenates
-  the two vendored glyphs at FULL SIZE in the same 1024 box (no scale/offset),
-  and `KanaCard` renders the compound on ONE canvas. Fix pending.
-- Bug 3 — root cause pinned: Review All merges kana-srs + vocab-srs + legacy
-  FSRS; `/review/vocab` and `/review/kana` read their OWN stores/sessions and
-  ignore legacy `kn` (kana) / `kj-*`+`chrk` (kanji) / `gr` (grammar) cards.
-  Production evidence for the owner's 8/14/0: 8 vocab-srs due cards + 6 legacy
-  due cards (1 chrk + 1 gr + 2 kj-rec + 2 kj-wri) = 14; kana-srs has no cards
-  for that learner (0 is honest). Fix pending.
+- CP-1 (2026-12-13) — bug 2 FIXED: `WritingReviewStepper` is an explicit state
+  machine; commit runs in the canvas event (never inside a state updater),
+  publishes results BEFORE reset, locks one commit per unit, remounts the canvas
+  per unit. Regression: `vocab-write-state-machine.test.tsx` (5 tests).
+- CP-2 (2026-12-13) — bug 1 FIXED: the writing-data builder ships every code
+  point (small kana included) and composes compounds with the base in place and
+  the small kana scaled to 0.40 at the lower right; `KanaWritingCanvas` renders
+  one canvas per code point in an LTR island (base standard, small kana
+  smaller, separate boxes, base first, no small-kana preview, one global attempt
+  state, per-part narration with global stroke numbers). Regression:
+  `kana-writing-composite.test.tsx` (6) + compound-layout data test.
+- CP-3 (2026-12-13) — bug 3 FIXED: `buildUnifiedReviewQueue` is the ONE queue
+  (kana-srs + vocab-srs + legacy, de-duplicated: legacy `kn` whose kana already
+  has a kana-srs card is dropped; legacy `w`/`s` whose word is in vocab-srs is
+  dropped); every entry carries its canonical category
+  (kn→kana, w/s→vocab, kj-*→kanji, gr→grammar, chrk/s-line→phrases).
+  `/review/all`, `/review/vocab`, `/review/kana`, `/review/kanji`,
+  `/review/grammar`, `/review/phrases` all render the SAME `ReviewSessionPage`
+  with a pure category filter over the SAME `review_all_sessions` session;
+  `advanceTo` moves the master pointer past a filtered card without consuming
+  the other-category cards; `resolveReviewStats` counts from the same unified
+  snapshot; the hub shows the real per-category breakdown (8 vocab + 4 kanji +
+  1 grammar + 1 phrase = 14 for the owner; kana 0 honest) and all category doors
+  are live. The kana writing front now uses the SAME `WritingReviewStepper` as
+  vocab (one writing behavior; only the prompt content differs).
+- Verification: tsc clean, eslint clean, 1613/1613 unit tests green,
+  production build green (NODE_OPTIONS=--max-old-space-size=3072; the sandbox
+  OOMed at 3.9 GB without the bound). Production breakdown confirmed from the
+  DB: vocab_due=8, kana_due=0, legacy due = chrk 1 + gr 1 + kj-rec 2 + kj-wri 2
+  = 6 → 14 total. User 01a26f06: 5 kana-srs + 6 legacy `kn` → 5 after dedupe.
 
 ## Next step
 
-1. Bug 1: fix the writing-data builder (small-kana assets + correctly placed
-   compounds), add a per-glyph composite `KanaWritingCanvas`, adapt `KanaCard`
-   progress/stroke-info to per-glyph units, add tests for りゃ/ヒャ and all
-   chapter-1-Plus writing stations.
-2. Bug 3: one unified review queue/session/counters; `/review/vocab` and
-   `/review/kana` become filters of the same session; legacy `kn` → kana,
-   `kj-*`/`chrk` → kanji, `gr` → grammar; hub breakdown; regression tests.
-3. QA: lint, typecheck, full test suite, build, browser QA (dev + production).
-4. Deploy via GitHub Actions → GHCR → VPS pull (NO SSH), verify on hanaso.ir.
+1. Commit + push CP-3; open a PR to main.
+2. Browser QA on the dev server (desktop/tablet/mobile) for りゃ/ヒャ and the
+   three review views; then CI → GHCR → VPS pull-apply (NO SSH) → public QA on
+   hanaso.ir (front line permitting).
+3. Update this file / CHECKPOINT_LOG after deploy and production QA.
 
 ## Guardrails
 

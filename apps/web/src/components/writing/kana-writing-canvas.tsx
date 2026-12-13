@@ -22,11 +22,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { WritingCanvas, type WritingMode } from './writing-canvas';
-import {
-  createAttemptState,
-  type StrokeJudgement,
-  type WritingAttemptState,
-} from '@/modules/writing/engine';
+import { createAttemptState, type StrokeJudgement, type WritingAttemptState } from '@/modules/writing/engine';
 import { loadWritingCharData, writingAvailability, type WritingCharData } from '@/modules/writing';
 
 export interface KanaWritingCanvasProps {
@@ -55,11 +51,7 @@ function offsetsOf(parts: WritingCharData[]): number[] {
 }
 
 /** Merge the parts' attempt states into ONE global state (offsets applied). */
-function mergeStates(
-  parts: string[],
-  states: WritingAttemptState[],
-  offsets: number[],
-): WritingAttemptState {
+function mergeStates(parts: string[], states: WritingAttemptState[], offsets: number[]): WritingAttemptState {
   const completed: number[] = [];
   const history: Array<{ strokeIndex: number; judge: WritingAttemptState['history'][number]['judge'] }> = [];
   let expectedIndex = 0;
@@ -132,7 +124,6 @@ export function KanaWritingCanvas({
   onAttemptCompleteRef.current = onAttemptComplete;
 
   const offsets = useMemo(() => (partsData ? offsetsOf(partsData) : [0]), [partsData]);
-  const totalStrokes = offsets[offsets.length - 1] ?? 0;
 
   // ---------------------------------------------------------------- data load
   useEffect(() => {
@@ -175,7 +166,6 @@ export function KanaWritingCanvas({
     introDoneRef.current = new Set();
     partStatesRef.current = parts.map(() => createAttemptState(glyph));
     // glyph/parts identity is the card identity; mode/restart is the stage reset
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [glyph, mode, restartSignal]);
 
   // ---------------------------------------------------------- replay sequence
@@ -331,9 +321,7 @@ export function KanaWritingCanvas({
                 data-kana-writing-placeholder={i}
                 aria-hidden
               >
-                <span className="text-caption font-bold text-ink-faint">
-                  {faDigit(i + 1)}
-                </span>
+                <span className="text-caption font-bold text-ink-faint">{faDigit(i + 1)}</span>
               </div>
             )}
           </div>

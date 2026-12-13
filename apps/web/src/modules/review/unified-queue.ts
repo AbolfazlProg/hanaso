@@ -1,0 +1,209 @@
+/**
+ * HANASO — UNIFIED REVIEW QUEUE (REVIEW-WRITING §3, owner mission 2026-12-13).
+ *
+ * THE ARCHITECTURAL LAW: Review All, Vocabulary and Kana are NOT three review
+ * systems. They are THREE VIEWS of ONE queue. This module is the ONE source
+ * of truth every surface reads:
+ *
+ *   buildUnifiedReviewQueue(learnerId, now)
+ *     → the mixed, scheduler-ordered queue across every ACTIVE store
+ *       (kana-srs + vocab-srs + the legacy FSRS cards)
+ *     → every entry carries its canonical CATEGORY (kana / vocab / kanji /
+ *       grammar / phrases) derived from its store and kind
+ *     → cross-store duplicates are removed (a legacy `kn` card whose kana
+ *       already lives in kana-srs is the SAME primary card; a legacy `w`/`s`
+ *       word already in vocab-srs is the SAME word)
+ *
+ * `Review All` = the whole queue. `Vocabulary` = the queue filtered by
+ * `category === 'vocab'`. `Kana` = filtered by `'kana'`. The filters carry NO
+ * scheduler, NO session and NO counting logic of their own — they are pure
+ * predicates over the same entries.
+ *
+ * The legacy `kn`/`w`/`s` cards are classified by their real content kind, not
+ * by the store they happen to live in — the production 8/14/0 split was exactly
+ * this: 8 vocab-srs cards + 6 legacy cards (chrk/gr/kj-*) = 14, while
+ * `/review/kana` ignored the legacy kana rows and showed 0. One queue fixes the
+ * split and makes every counter agree by construction.
+ */
+import { buildReviewAllQueue, reviewAllRefKey, type ReviewAllQueueEntry, type ReviewAllQueueRef } from './all-queue';
+
+/** The canonical review categories. `legacy` is the honest bucket for an
+ *  unknown kind — never silently merged into a real category. */
+export type ReviewCategory = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'phrases' | 'legacy';
+
+/** The categories the hub exposes as filter doors (legacy has no door). */
+export const REVIEW_CATEGORY_DOORS = ['kana', 'vocab', 'kanji', 'grammar', 'phrases'] as const;
+export type ReviewDoorCategory = (typeof REVIEW_CATEGORY_DOORS)[number];
+
+/** The one mixed entry every surface renders. `category` is derived, never
+ *  stored twice — the ref stays the persistable {kind,id,slot} shape. */
+export interface UnifiedReviewEntry extends ReviewAllQueueEntry {
+  category: ReviewCategory;
+}
+
+/** Classify one legacy FSRS card kind into its canonical category. */
+export function categoryOfLegacyKind(kind: string | null | undefined): ReviewCategory {
+  switch (kind) {
+    case 'kn':
+    case 'kn-disc':
+      return 'kana';
+    case 'w':
+    case 's':
+    case 'w-p':
+      return 'vocab';
+    case 'kj-rec':
+    case 'kj-wri':
+      return 'kanji';
+    case 'gr':
+      return 'grammar';
+    case 's-line':
+    case 'chrk':
+      return 'phrases';
+    default:
+      return 'legacy';
+  }
+}
+
+/** Classify a persistable queue ref (kana-srs / vocab-srs / legacy). */
+export function categoryOfRef(ref: ReviewAllQueueRef): ReviewCategory {
+  if (ref.kind === 'kana') return 'kana';
+  if (ref.kind === 'vocab') return 'vocab';
+  return categoryOfLegacyKind(ref.slot ?? '');
+}
+
+/** The logical primary key — one per kana / word / legacy card. */
+export function primaryKeyOfRef(ref: ReviewAllQueueRef): string {
+  if (ref.kind === 'legacy') return `legacy\u0000${ref.id}`;
+  return `${ref.kind}\u0000${ref.id}`;
+}
+
+/** Parse the kana id out of a legacy `kn` item id (kn-rec-hira-a → hira-a). */
+function legacyKanaId(itemId: string): string | null {
+  const m = itemId.match(/(?:hira|kata)-[a-z]+/);
+  return m ? m[0] : null;
+}
+
+/** The word stem of a legacy `w`/`s` item id (w-fm01-anokata → anokata). */
+function legacyWordStem(itemId: string): string | null {
+  const parts = itemId.split('-');
+  return parts.length > 0 ? parts[parts.length - 1]! : null;
+}
+
+/**
+ * Remove cross-store duplicates: one primary card exactly once.
+ *  - a legacy `kn` whose kana already has a live kana-srs card → drop the
+ *    legacy row (the kana-srs engine owns that card);
+ *  - a legacy `w`/`s` whose word already has a live vocab-srs card → drop it;
+ *  - then the ordinary kind+id+slot dedupe (one slot never served twice).
+ * Order is preserved (the scheduler's order is never re-sorted).
+ */
+export function dedupeUnifiedEntries(entries: ReviewAllQueueEntry[]): ReviewAllQueueEntry[] {
+  const kanaIds = new Set(entries.filter((e) => e.kind === 'kana').map((e) => e.id));
+  const wordStems = new Set(entries.filter((e) => e.kind === 'vocab').map((e) => e.id.replace(/^voc-/, '')));
+  const seen = new Set<string>();
+  const out: ReviewAllQueueEntry[] = [];
+  for (const e of entries) {
+    if (e.kind === 'legacy') {
+      const category = categoryOfLegacyKind(e.slot ?? '');
+      if (category === 'kana') {
+        const kanaId = legacyKanaId(e.id);
+        if (kanaId && kanaIds.has(kanaId)) continue;
+      }
+      if (category === 'vocab') {
+        const stem = legacyWordStem(e.id);
+        if (stem && wordStems.has(stem)) continue;
+      }
+    }
+    const key = reviewAllRefKey(e);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(e);
+  }
+  return out;
+}
+
+/**
+ * THE unified queue — one build, one category per entry. Every surface (the
+ * Review All session, the Vocabulary/Kana filtered views, the hub counters and
+ * the nav badge) reads THIS; no surface may build its own queue.
+ */
+export async function buildUnifiedReviewQueue(
+  learnerId: string,
+  now: Date,
+  limit = 200,
+): Promise<UnifiedReviewEntry[]> {
+  const raw = await buildReviewAllQueue(learnerId, now, limit);
+  return dedupeUnifiedEntries(raw).map((e) => ({ ...e, category: categoryOfRef(e) }));
+}
+
+/** A pure filter — no scheduler, no session, no counting logic. */
+export function filterReviewEntries(
+  entries: UnifiedReviewEntry[],
+  category: ReviewCategory | 'all',
+): UnifiedReviewEntry[] {
+  return category === 'all' ? entries : entries.filter((e) => e.category === category);
+}
+
+export interface CategoryCounts {
+  /** PRIMARY review items (one per kana / word / legacy card) — the display number. */
+  dueCards: number;
+  /** Real assessment turns (a coverage word can carry several). */
+  dueTurns: number;
+  overdueTurns: number;
+  newTurns: number;
+  learningTurns: number;
+}
+
+/** Count the unified queue per category — the ONE counter definition. */
+export function countByCategory(
+  entries: UnifiedReviewEntry[],
+  now: Date,
+  dayStart: Date,
+): Record<ReviewCategory, CategoryCounts> & { total: CategoryCounts } {
+  const empty = (): CategoryCounts => ({
+    dueCards: 0,
+    dueTurns: 0,
+    overdueTurns: 0,
+    newTurns: 0,
+    learningTurns: 0,
+  });
+  const out = {
+    kana: empty(),
+    vocab: empty(),
+    kanji: empty(),
+    grammar: empty(),
+    phrases: empty(),
+    legacy: empty(),
+    total: empty(),
+  };
+  const primarySeen = new Map<ReviewCategory, Set<string>>();
+  for (const c of Object.keys(out) as ReviewCategory[]) primarySeen.set(c, new Set<string>());
+  for (const e of entries) {
+    const bucket = out[e.category]!;
+    bucket.dueTurns += 1;
+    out.total.dueTurns += 1;
+    if (Date.parse(e.dueAt) < dayStart.getTime()) {
+      bucket.overdueTurns += 1;
+      out.total.overdueTurns += 1;
+    }
+    if (Number(e.state) === 0) {
+      bucket.newTurns += 1;
+      out.total.newTurns += 1;
+    }
+    if (Number(e.state) === 1 || Number(e.state) === 3) {
+      bucket.learningTurns += 1;
+      out.total.learningTurns += 1;
+    }
+    const key = primaryKeyOfRef(e);
+    if (!primarySeen.get(e.category)!.has(key)) {
+      primarySeen.get(e.category)!.add(key);
+      bucket.dueCards += 1;
+      out.total.dueCards += 1;
+    }
+  }
+  void now;
+  return out;
+}
+
+/** Re-exported so callers import the ref key from one module. */
+export { reviewAllRefKey };

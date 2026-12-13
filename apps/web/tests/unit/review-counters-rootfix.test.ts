@@ -81,7 +81,7 @@ describe('§7-1 — the trap, documented: the legacy w/s pair per word', () => {
 describe('§7-2 — migrateLegacyWordCards (the one-time carry + retirement)', () => {
   beforeEach(resetStores);
 
-  it('reproduces the 24, then closes it: migrate → 8 everywhere', async () => {
+  it('the unified queue closes the 24; migration retires the legacy rows', async () => {
     const legacy = getFsrsReviewStore();
     const vocab = getVocabSrsStore();
 
@@ -108,13 +108,13 @@ describe('§7-2 — migrateLegacyWordCards (the one-time carry + retirement)', (
     const realVocabDue = vocabCards.reduce((a, c) => a + buildVocabSrsQueue([c], NOW, 50).length, 0);
     expect(realVocabDue).toBeGreaterThanOrEqual(8 * 4); // at least the reading four per word
     expect(before.vocab.dueTurns).toBe(realVocabDue);
-    expect(before.legacy.dueTurns).toBe(16); // the double-count
-    /* R4 (2026-12-10): `totalDue` counts PRIMARY review items — 8 words + 16
-     * legacy cards = the owner's exact «۲۴». The method slots are a separate
-     * internal number (`totalDueTurns`): the 16 phantom legacy rows still sit
-     * on top of the 8 words, which is exactly the double-count being fixed. */
-    expect(before.totalDue).toBe(WORD_IDS.length + 16); // ← 8 + 16 = 24
-    expect(before.totalDueTurns).toBe(realVocabDue + 16);
+    /* REVIEW-WRITING §3 (2026-12-13): the ONE unified queue de-dupes the
+     * legacy w/s rows against the live vocab-srs words — the phantom 16 never
+     * reach any counter, even before the migration retires them. The owner's
+     * «۲۴» is gone by construction; the primary count is the 8 words. */
+    expect(before.legacy.dueTurns).toBe(0);
+    expect(before.totalDue).toBe(WORD_IDS.length); // ← 8 primary words, not 24
+    expect(before.totalDueTurns).toBe(realVocabDue);
 
     // the fix runs (backfillReviewEnrollments does exactly this call)
     const outcome = await vocab.migrateLegacyWordCards(USER, NOW);
