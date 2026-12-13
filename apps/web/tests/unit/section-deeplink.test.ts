@@ -23,12 +23,12 @@ function journeyWith(states: StationState[]) {
 
 describe('sectionOfStation (§۷ — the map deep-link target)', () => {
   it('maps a station to its ChapterUnit slug (data-driven grouping)', () => {
-    expect(sectionOfStation(chapter, 'stn-kana-h0')).toBe('section-a-hiragana');
+    expect(sectionOfStation(chapter, 'stn-kana-01-orientation')).toBe('section-a-hiragana');
   });
 
   it('returns null when the chapter declares no units (implicit section → no ?s=)', () => {
     const fake = { ...chapter, units: undefined } as Chapter;
-    expect(sectionOfStation(fake, 'stn-kana-h0')).toBeNull();
+    expect(sectionOfStation(fake, 'stn-kana-01-orientation')).toBeNull();
   });
 
   it('returns null for an unknown station (honest fallback)', () => {
@@ -38,15 +38,15 @@ describe('sectionOfStation (§۷ — the map deep-link target)', () => {
 
 describe('journey sections → replay hrefs (§۶ — completed lessons always reviewable)', () => {
   it('a completed station row gets ?mode=review; fresh rows link the normal walk', () => {
-    // h0 completed, h1 in progress, h2+ untouched
+    // orientation completed, vowels in progress, ka+ untouched
     const states: StationState[] = [
-      { stationSlug: 'stn-kana-h0', status: 'completed', bestScore: null, attemptCount: 1 },
+      { stationSlug: 'stn-kana-01-orientation', status: 'completed', bestScore: null, attemptCount: 1 },
       {
-        stationSlug: 'stn-kana-h1',
+        stationSlug: 'stn-kana-02-hira-vowels',
         status: 'in_progress',
         bestScore: null,
         attemptCount: 0,
-        currentBlock: 'blk-stn-kana-h1-card-hira-a',
+        currentBlock: 'blk-stn-kana-02-hira-vowels-card-hira-a',
       },
     ];
     const journey = journeyWith(states);
@@ -55,12 +55,12 @@ describe('journey sections → replay hrefs (§۶ — completed lessons always r
     const rowOf = (slug: string) => sections.flatMap((s) => s.rows).find((r) => r.node.station.slug === slug)!;
 
     // completed → replay from the top
-    const done = rowOf('stn-kana-h0');
+    const done = rowOf('stn-kana-01-orientation');
     expect(done.action).toBe('review');
     expect(done.node.availability).toBe('completed');
 
     // in progress → continue (no replay param)
-    const mid = rowOf('stn-kana-h1');
+    const mid = rowOf('stn-kana-02-hira-vowels');
     expect(mid.action).toBe('continue');
 
     // locked stays locked (never a replay entry — prereqs still gate)

@@ -17,8 +17,9 @@
  * 6. «مرور دوبارهٔ این ایستگاه» restarts the LOCAL walk without touching the
  *    server record (the API stays idempotent — `already: true`).
  *
- * Drives the REAL StationRunner with the REAL chapter content (stn-kana-h0 —
- * the anchor station: scene → dialogue-player → wrap-up, completion 'viewed').
+ * Drives the REAL StationRunner with the REAL chapter content
+ * (stn-kana-01-orientation — the anchor station: scene → dialogue-player →
+ * scene → wrap-up, completion 'viewed').
  *
  * TASK-HANASO-17 §۷ (2026-11-12) — the CTA contract changed on the owner's
  * order: the completion CTA now ALWAYS returns to the map SECTION of this
@@ -45,7 +46,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 const chapter = getChapter('kana-foundation-01') as Chapter;
-const station = chapter.stations.find((s) => s.slug === 'stn-kana-h0')!;
+const station = chapter.stations.find((s) => s.slug === 'stn-kana-01-orientation')!;
 /** The same server-side resolution the station page performs for the CTA. */
 const nextCore =
   chapter.stations
@@ -78,7 +79,9 @@ beforeEach(() => {
         completeCalls += 1;
         serverWalkState = { status: 'completed', currentBlock: null };
         return new Response(
-          JSON.stringify({ data: { stationSlug: 'stn-kana-h0', state: { status: 'completed' }, already: false } }),
+          JSON.stringify({
+            data: { stationSlug: 'stn-kana-01-orientation', state: { status: 'completed' }, already: false },
+          }),
           { status: 200, headers: { 'content-type': 'application/json' } },
         );
       }
@@ -98,8 +101,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-/** The map deep-link the station page computes for stn-kana-h0 (§۷ — ?s=). */
-const MAP_HREF = '/learn/kana-foundation-01/journey?s=island-1-hira-voice';
+/** The map deep-link the station page computes for the orientation station
+ * (§۷ — ?s= is its map SECTION, section-a-hiragana). */
+const MAP_HREF = '/learn/kana-foundation-01/journey?s=section-a-hiragana';
 
 function renderStation(opts?: { nextCoreStation?: { slug: string; titleFa: string } | null }) {
   return render(
@@ -251,7 +255,9 @@ describe('StationRunner — TASK-LEARNING-10 §6 station completion flow', () =>
    * first fix. */
 
   function walkSnapshotKey() {
-    return Object.keys(window.localStorage).find((k) => k.startsWith('hanaso.walk.v1.') && k.endsWith('.stn-kana-h0'));
+    return Object.keys(window.localStorage).find(
+      (k) => k.startsWith('hanaso.walk.v1.') && k.endsWith('.stn-kana-01-orientation'),
+    );
   }
 
   it(
@@ -294,7 +300,7 @@ describe('StationRunner — TASK-LEARNING-10 §6 station completion flow', () =>
       // planted before the fix (same shape the persist effect used to write)
       saveWalkSnapshot({
         chapterSlug: 'kana-foundation-01',
-        stationSlug: 'stn-kana-h0',
+        stationSlug: 'stn-kana-01-orientation',
         stepIndex: 0,
         blockResults: {},
         exerciseProgress: {},
@@ -324,9 +330,9 @@ describe('StationRunner — TASK-LEARNING-10 §6 station completion flow', () =>
       // a review the user deliberately left in flight: step 1 with a result
       saveWalkSnapshot({
         chapterSlug: 'kana-foundation-01',
-        stationSlug: 'stn-kana-h0',
+        stationSlug: 'stn-kana-01-orientation',
         stepIndex: 1,
-        blockResults: { 'blk-stn-kana-h0-scene': 1 },
+        blockResults: { 'blk-stn-kana-01-orientation-scene': 1 },
         exerciseProgress: {},
         kanaCardStages: {},
         sessionScore: null,

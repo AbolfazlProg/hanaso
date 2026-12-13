@@ -25,13 +25,17 @@ const exercisesFile = readFileSync(
   join(process.cwd(), 'src/modules/curriculum/content/chapter-kana01.exercises.ts'),
   'utf8',
 );
-const practiceFile = readFileSync(
-  join(process.cwd(), 'src/modules/curriculum/content/chapter-kana01.practice.exercises.ts'),
+const kxpStationsFile = readFileSync(
+  join(process.cwd(), 'src/modules/curriculum/content/chapter-kana-expansion.stations.ts'),
+  'utf8',
+);
+const kxpExercisesFile = readFileSync(
+  join(process.cwd(), 'src/modules/curriculum/content/chapter-kana-expansion.exercises.ts'),
   'utf8',
 );
 
 test('banned drift strings never return to any content surface', () => {
-  const surfaces = [stationsFile, exercisesFile, practiceFile];
+  const surfaces = [stationsFile, exercisesFile, kxpStationsFile, kxpExercisesFile];
   for (const banned of BANNED_TRANSLIT_STRINGS) {
     for (const [i, s] of surfaces.entries()) {
       expect(s.includes(banned), `file #${i} contains banned translit string: ${banned}`).toBe(false);
@@ -79,14 +83,16 @@ test('y-row singletons — every よ/ヨ recognition item keys «یُ», every �
 test('compound family — きょう renders «کیُو», きゅう renders «کیوو», きよう renders «کی‌یُو»', () => {
   // Part-2 الف fix #3: the compounds follow the singleton standard (yo=«یُ»,
   // yu=«یو») — きょう = کیُ + و (long-u), きゅう = کیو + و.
-  expect(stationsFile).toContain("readingFa: 'کیُو'");
-  expect(stationsFile).toContain("'きよう = کی‌یُو'");
-  expect(exercisesFile).toContain("promptJaReading: 'کیوو', // Part-2 الف"); // きゅう
-  expect(exercisesFile).toContain("promptJaReading: 'کیُو', // Part-2 الف"); // きょう
+  // 2026-12 rebuild: the yōon compound family lives in kana-expansion-01
+  expect(kxpStationsFile).toContain("readingFa: 'کیُو'");
+  expect(kxpStationsFile).toContain("'きよう = کی‌یُو'");
+  expect(kxpExercisesFile).toContain("promptJaReading: 'کیوو', // Part-2 الف"); // きゅう
+  expect(kxpExercisesFile).toContain("promptJaReading: 'کیُو', // Part-2 الف"); // きょう
   // the famous h6 minimal pair decodes distinctly
-  expect(stationsFile).toContain("readingFa: 'بیُوین'"); // びょういん (hospital)
+  expect(kxpStationsFile).toContain("readingFa: 'بیُوین'"); // びょういん (hospital)
   // きゅ must NEVER render with the yo-damma anymore (the reversed outlier)
-  expect(practiceFile).not.toContain('«کیُو» است');
+  expect(kxpExercisesFile).not.toContain('«کیُو» است');
+  expect(exercisesFile).not.toContain('«کیُو» است');
 });
 
 test('the standard module exports the locked tables (single source of truth)', () => {

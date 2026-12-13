@@ -59,19 +59,28 @@ describe('chapter kana-foundation-01 vs L1 policy (TASK-LEARNING-06)', () => {
     expect(violations).toEqual([]);
   });
 
-  it('carries the TASK-HANASO-22 + TASK-HANASO-27 structure: 38 stations (36 core + 2 optional), 2 sections, zero vocab/grammar', () => {
-    expect(chapter.stations).toHaveLength(38);
-    expect(chapter.stations.filter((s) => s.core)).toHaveLength(36);
+  it('carries the 2026-12 rebuilt structure: 32 stations (30 core + 2 optional), 2 sections, zero vocab/grammar', () => {
+    expect(chapter.stations).toHaveLength(32);
+    expect(chapter.stations.filter((s) => s.core)).toHaveLength(30);
     expect(chapter.stations.filter((s) => !s.core)).toHaveLength(2);
     expect(chapter.units?.map((u) => u.slug)).toEqual(['section-a-hiragana', 'section-b-katakana']);
     /* the two real-world milestones: type practice, core, task_completed,
-     * each preceded only by its honest prerequisite (h15 / k13). */
-    const m1 = chapter.stations.find((s) => s.slug === 'stn-kana-m1-reading')!;
-    const m2 = chapter.stations.find((s) => s.slug === 'stn-kana-m2-realworld')!;
+     * each honest to its own walk position — hira-reading closes section A,
+     * the katakana reading (the m2 real-menu experience) closes the core
+     * of section B, before the two optional stations. */
+    const m1 = chapter.stations.find((s) => s.slug === 'stn-kana-17-hira-reading')!;
+    const m2 = chapter.stations.find((s) => s.slug === 'stn-kana-30-reading')!;
     expect(m1.type).toBe('practice');
+    expect(m1.core).toBe(true);
     expect(m1.completion.kind).toBe('task_completed');
-    expect(m1.prerequisites).toEqual(['stn-kana-p4']); // TASK-27: the final practice station gates the reading milestone
-    expect(m2.prerequisites).toEqual(['stn-kana-k13']);
+    expect(m1.prerequisites).toEqual(['stn-kana-16-sokuon']); // the final rule gates the reading milestone
+    expect(m2.completion.kind).toBe('task_completed');
+    expect(m2.prerequisites).toEqual(['stn-kana-29-loanwords']);
+    // the optional stations trail the core (pairs + cumulative drill)
+    const pairs = chapter.stations.find((s) => s.slug === 'stn-kana-31-pairs')!;
+    const drill = chapter.stations.find((s) => s.slug === 'stn-kana-32-drill')!;
+    expect(pairs.core).toBe(false);
+    expect(drill.core).toBe(false);
     // L1 = the kana band: words are reading vessels, never FSRS vocab (DD-119).
     expect(chapter.words).toHaveLength(0);
     expect(chapter.grammar).toHaveLength(0);
@@ -116,11 +125,12 @@ describe('chapter kana-foundation-01 vs L1 policy (TASK-LEARNING-06)', () => {
     const journey = resolveJourney(chapter, level, [], null);
     expect(journey.unitGroups?.length).toBe(2);
     const grouped = journey.unitGroups!.flatMap((g) => g.nodes.map((n) => n.station.slug));
-    expect(new Set(grouped).size).toBe(38);
+    expect(new Set(grouped).size).toBe(32);
     /* section A = hiragana + the reading milestone; section B = katakana + the
-     * loanword milestone (TASK-HANASO-22 two-section split). */
-    expect(journey.unitGroups![0]!.nodes.some((n) => n.station.slug === 'stn-kana-m1-reading')).toBe(true);
-    expect(journey.unitGroups![1]!.nodes.some((n) => n.station.slug === 'stn-kana-m2-realworld')).toBe(true);
+     * loanword milestone + the two optional stations (the 2026-12 rebuild
+     * two-section split). */
+    expect(journey.unitGroups![0]!.nodes.some((n) => n.station.slug === 'stn-kana-17-hira-reading')).toBe(true);
+    expect(journey.unitGroups![1]!.nodes.some((n) => n.station.slug === 'stn-kana-30-reading')).toBe(true);
   });
 });
 
@@ -175,9 +185,9 @@ describe('chapter kana-expansion-01 vs L1 policy (Issue #146 — the bank comple
     const journey = resolveJourney(chapter, level, [], null);
     expect(journey.unitGroups?.length).toBe(2);
     const grouped = journey.unitGroups!.flatMap((g) => g.nodes.map((n) => n.station.slug));
-    expect(new Set(grouped).size).toBe(20);
-    expect(journey.unitGroups![0]!.nodes.some((n) => n.station.slug === 'stn-kana-hd1')).toBe(true);
-    expect(journey.unitGroups![1]!.nodes.some((n) => n.station.slug === 'stn-kana-kx1')).toBe(true);
+    expect(new Set(grouped).size).toBe(28);
+    expect(journey.unitGroups![0]!.nodes.some((n) => n.station.slug === 'stn-kxp-03-hira-ga')).toBe(true);
+    expect(journey.unitGroups![1]!.nodes.some((n) => n.station.slug === 'stn-kxp-25-reading')).toBe(true);
   });
 });
 
@@ -655,13 +665,14 @@ describe('LESSON-UX PART1 — the chapter-opening intro law (every anchor reassu
     // owner order 2026-11-26 «اسلاید اول فقط این»: the three-scripts teaching
     // moved to a post-dialogue scene slide; the pre-listen slide carries
     // nothing but the reassurance.
-    const h0 = getChapter('kana-foundation-01')!.stations.find((s) => s.slug === 'stn-kana-h0')!;
+    const h0 = getChapter('kana-foundation-01')!.stations.find((s) => s.slug === 'stn-kana-01-orientation')!;
     const scene = h0.blocks[0] as { bodyFa: string };
     expect(scene.bodyFa).not.toContain('هیراگانا (خط بومی)');
     expect(scene.bodyFa).not.toContain('قرارمان ساده است');
     // …and the post-dialogue scripts scene carries the glyph payoff (line ۲
     // named them — this slide names what the learner just heard)
-    const scripts = h0.blocks.find((b) => b.id === 'blk-stn-kana-h0-scripts') as { bodyFa: string } | undefined;
+    const scripts = h0.blocks.find((b) => b.id === 'blk-stn-kana-01-orientation-scripts') as
+      { bodyFa: string } | undefined;
     expect(scripts, 'the three-scripts scene slide must exist after the dialogue').toBeTruthy();
     expect(scripts!.bodyFa).toContain('ひらがな');
     expect(scripts!.bodyFa).toContain('カタカナ');

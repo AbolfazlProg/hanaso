@@ -25,7 +25,8 @@ import { plantPrereqChain } from '../helpers/walk-chain';
 
 const BASE = 'http://localhost/api/curriculum/station';
 const CH = 'kana-foundation-01';
-const STN = 'stn-kana-h1';
+const STN = 'stn-kana-02-hira-vowels'; // the あ row lesson (old h1 in the pre-rebuild pack)
+const STN_NEXT = 'stn-kana-03-hira-ka'; // the か row lesson (old h2)
 const L1 = '11111111-2222-3333-4444-555555555555';
 const L2 = '99999999-8888-7777-6666-555555555555';
 
@@ -66,14 +67,14 @@ describe('POST /api/curriculum/station — walk position actions (WP-5)', () => 
         action: 'enter',
         chapterSlug: CH,
         stationSlug: STN,
-        currentBlockId: 'blk-stn-kana-h1-card-hira-a',
+        currentBlockId: 'blk-stn-kana-02-hira-vowels-card-hira-a',
         stepIndex: 0,
       }),
     );
     expect(res.status).toBe(200);
     const state = await stateOf(res);
     expect(state.status).toBe('in_progress');
-    expect(state.currentBlock).toBe('blk-stn-kana-h1-card-hira-a');
+    expect(state.currentBlock).toBe('blk-stn-kana-02-hira-vowels-card-hira-a');
   });
 
   it('progress moves the anchor without touching status or score', async () => {
@@ -83,7 +84,7 @@ describe('POST /api/curriculum/station — walk position actions (WP-5)', () => 
         action: 'enter',
         chapterSlug: CH,
         stationSlug: STN,
-        currentBlockId: 'blk-stn-kana-h1-card-hira-a',
+        currentBlockId: 'blk-stn-kana-02-hira-vowels-card-hira-a',
         stepIndex: 0,
       }),
     );
@@ -92,14 +93,14 @@ describe('POST /api/curriculum/station — walk position actions (WP-5)', () => 
         action: 'progress',
         chapterSlug: CH,
         stationSlug: STN,
-        currentBlockId: 'blk-stn-kana-h1-retrieval-1',
+        currentBlockId: 'blk-stn-kana-02-hira-vowels-retrieval-1',
         stepIndex: 3,
       }),
     );
     expect(res.status).toBe(200);
     const state = await stateOf(res);
     expect(state.status).toBe('in_progress');
-    expect(state.currentBlock).toBe('blk-stn-kana-h1-retrieval-1');
+    expect(state.currentBlock).toBe('blk-stn-kana-02-hira-vowels-retrieval-1');
     expect(state.bestScore ?? null).toBeNull();
   });
 
@@ -110,7 +111,7 @@ describe('POST /api/curriculum/station — walk position actions (WP-5)', () => 
         action: 'progress',
         chapterSlug: CH,
         stationSlug: STN,
-        currentBlockId: 'blk-stn-kana-h1-card-hira-a',
+        currentBlockId: 'blk-stn-kana-02-hira-vowels-card-hira-a',
         stepIndex: 1,
       }),
     );
@@ -127,15 +128,16 @@ describe('POST /api/curriculum/station — walk position actions (WP-5)', () => 
     const state = await stateOf(res);
     // the unknown id is never stored; the merge semantics keep the last valid
     // anchor (a mid-walk sync with stale content must not drop the resume).
-    expect(state.currentBlock).toBe('blk-stn-kana-h1-card-hira-a');
+    expect(state.currentBlock).toBe('blk-stn-kana-02-hira-vowels-card-hira-a');
   });
 
   it('learner cookies isolate progress stores (#109 — no shared poc-user)', async () => {
-    // L1 walks h1 (in_progress must SURVIVE — never plant h1 itself);
-    // L2 walks h2 (its prereq h1 IS planted completed for L2 only)
+    // L1 walks 02-hira-vowels (in_progress must SURVIVE — never plant it
+    // itself); L2 walks 03-hira-ka (its prereq 02-hira-vowels IS planted
+    // completed for L2 only)
     await plantPrereqChain(L1, STN);
     await plantPrereqChain(L2, STN);
-    await plantPrereqChain(L2, 'stn-kana-h2');
+    await plantPrereqChain(L2, STN_NEXT);
     await postStation(
       post(
         {
@@ -154,8 +156,8 @@ describe('POST /api/curriculum/station — walk position actions (WP-5)', () => 
         {
           action: 'enter',
           chapterSlug: CH,
-          stationSlug: 'stn-kana-h2',
-          currentBlockId: 'blk-stn-kana-h2-card-hira-ka',
+          stationSlug: STN_NEXT,
+          currentBlockId: 'blk-stn-kana-03-hira-ka-card-hira-ka',
           stepIndex: 0,
         },
         L2,
@@ -166,26 +168,27 @@ describe('POST /api/curriculum/station — walk position actions (WP-5)', () => 
     expect(s1.status).toBe('in_progress');
     expect(s2.status).not.toBe('in_progress'); // learner 2 never walked this station
 
-    const s2h2 = await stateOf(await getStation(get('stn-kana-h2', L2)));
+    const s2h2 = await stateOf(await getStation(get(STN_NEXT, L2)));
     expect(s2h2.status).toBe('in_progress');
-    const s1h2 = await stateOf(await getStation(get('stn-kana-h2', L1)));
+    const s1h2 = await stateOf(await getStation(get(STN_NEXT, L1)));
     expect(s1h2.status).not.toBe('in_progress');
   });
 
   it('complete clears the anchor and flips the state to completed', async () => {
-    // prerequisites: walk H0 (viewed completion) then H1 with a passing score
-    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h0' }));
+    // prerequisites: walk 01-orientation (viewed completion) then the あ row
+    // lesson with a passing score
+    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-01-orientation' }));
     await postStation(
       post({
         action: 'progress',
         chapterSlug: CH,
         stationSlug: STN,
-        currentBlockId: 'blk-stn-kana-h1-card-hira-a',
+        currentBlockId: 'blk-stn-kana-02-hira-vowels-card-hira-a',
         stepIndex: 0,
       }),
     );
-    /* TASK-29 M1: h1 carries exercise blocks — one honest server-graded answer
-     * before completing (the completion guard requires it). */
+    /* TASK-29 M1: the あ row lesson carries exercise blocks — one honest
+     * server-graded answer before completing (the completion guard requires it). */
     const first = firstExerciseOf(STN)!;
     const graded = await postStation(
       post({
@@ -211,13 +214,13 @@ describe('POST /api/curriculum/station — walk position actions (WP-5)', () => 
   });
 
   it('re-entering a completed station keeps it completed (revisit is a review)', async () => {
-    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-h0' }));
+    await postStation(post({ action: 'complete', chapterSlug: CH, stationSlug: 'stn-kana-01-orientation' }));
     const res = await postStation(
       post({
         action: 'enter',
         chapterSlug: CH,
-        stationSlug: 'stn-kana-h0',
-        currentBlockId: 'blk-stn-kana-h0-scene',
+        stationSlug: 'stn-kana-01-orientation',
+        currentBlockId: 'blk-stn-kana-01-orientation-scene',
         stepIndex: 0,
       }),
     );
@@ -232,14 +235,14 @@ describe('station store state after walk actions (WP-5)', () => {
       post({
         action: 'enter',
         chapterSlug: CH,
-        stationSlug: 'stn-kana-h2',
-        currentBlockId: 'blk-stn-kana-h2-card-hira-ka',
+        stationSlug: STN_NEXT,
+        currentBlockId: 'blk-stn-kana-03-hira-ka-card-hira-ka',
         stepIndex: 0,
       }),
     );
-    const stored = await getStationProgressStore().get(L1, 'stn-kana-h2');
+    const stored = await getStationProgressStore().get(L1, STN_NEXT);
     expect(stored?.status).toBe('in_progress');
-    expect(stored?.currentBlock).toBe('blk-stn-kana-h2-card-hira-ka');
+    expect(stored?.currentBlock).toBe('blk-stn-kana-03-hira-ka-card-hira-ka');
   });
 });
 

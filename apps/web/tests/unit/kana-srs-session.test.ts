@@ -27,7 +27,7 @@ const UUID_A = 'aaaa1111-2222-4333-8444-555555555555';
 const cookieFor = (id: string) => `${LEARNER_COOKIE_NAME}=${signSessionTokenSync(id)}`;
 const BASE = 'http://localhost/api';
 
-const h1 = chapter.stations.find((s) => s.slug === 'stn-kana-h1')!;
+const h1 = chapter.stations.find((s) => s.slug === 'stn-kana-02-hira-vowels')!;
 
 const asJson = async (res: Response): Promise<Record<string, unknown>> => (await res.json()) as Record<string, unknown>;
 
@@ -81,10 +81,15 @@ function stationReq(id: string, body: unknown): Request {
   });
 }
 
-/** Enroll h1's five kana for the learner (one graded completion). */
+/** Enroll the vowels station's five kana for the learner (one graded completion). */
 async function enrollH1(id: string): Promise<void> {
   await stationPost(
-    stationReq(id, { action: 'complete', chapterSlug: chapter.slug, stationSlug: 'stn-kana-h0', score: null }),
+    stationReq(id, {
+      action: 'complete',
+      chapterSlug: chapter.slug,
+      stationSlug: 'stn-kana-01-orientation',
+      score: null,
+    }),
   );
   const exBlock = h1.blocks.find((b) => b.kind === 'exercise') as { exerciseIds: string[] } | undefined;
   if (exBlock) {

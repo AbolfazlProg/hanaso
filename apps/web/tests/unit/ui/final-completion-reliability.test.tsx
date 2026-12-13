@@ -11,17 +11,18 @@
  * Root cause (TASK-HANASO-21): ExerciseSession's auto-next timer captured a
  * STALE `advance` closure (pre-increment `firstTryCorrect`), so the final
  * onSessionDone reported the last correct answer as NOT first-try-correct.
- * On stations where (N-1)/N < threshold (stn-kana-k8: 2/3=0.667 < 0.7,
- * stn-kana-k12-foreign: 1/2=0.5 < 0.7) a PERFECT walk scored below the gate →
- * 409 station/completion_not_met → the generic retry re-submitted the SAME
- * stale score forever → a dead end the learner could never pass.
+ * On stations where (N-1)/N < threshold (the 2026-12 rebuild's chōonpu station
+ * stn-kana-28-choonpu: assessment deck N=2, 1/2=0.5 < 0.7) a PERFECT walk
+ * scored below the gate → 409 station/completion_not_met → the generic retry
+ * re-submitted the SAME stale score forever → a dead end the learner could
+ * never pass.
  *
  * This file pins the whole chain:
  * R1 — component: the last correct answer (no audio) counts in onSessionDone.
  * R2 — component: the last correct answer (audio path) counts too (regression).
  * R3 — component: the last correct answer (audio play-failure fallback).
- * R4 — runner: a PERFECT walk of the trap station (stn-kana-k8 assessment)
- *      completes (200) — never 409, never the failure panel.
+ * R4 — runner: a PERFECT walk of the trap station (stn-kana-28-choonpu
+ *      assessment) completes (200) — never 409, never the failure panel.
  * R5 — API: criterion 409 is STRUCTURED (Persian + details.kind='criterion').
  * R6 — runner: an honest below-threshold walk gets the criterion panel with a
  *      ONE-CLICK redo of the final exercise (no full re-walk, progress kept).
@@ -252,8 +253,8 @@ describe('R1..R3 — the last correct answer always counts (stale-closure regres
 
 /* ---------------------------------------------------------------- R4..R7 */
 
-const STATION = chapter.stations.find((s) => s.slug === 'stn-kana-k8')!;
-const MAP_HREF = '/learn/kana-foundation-01/journey?s=island-3-kata-voice';
+const STATION = chapter.stations.find((s) => s.slug === 'stn-kana-28-choonpu')!;
+const MAP_HREF = '/learn/kana-foundation-01/journey?s=section-b-katakana';
 
 /** Exactly what the station page assembles (client-safe, answer-stripped). */
 function k8ClientExercises(): Record<string, ClientExercise> {
@@ -351,13 +352,12 @@ function renderK8(rejectComplete: 'never' | 'criterion' | 'criterion-once' = 'ne
   saveWalkSnapshot({
     chapterSlug: 'kana-foundation-01',
     stationSlug: STATION.slug,
-    stepIndex: 11, // blk-stn-kana-k8-assessment — the LAST exercise block
+    stepIndex: 10, // blk-stn-kana-28-choonpu-assessment — the LAST exercise block
     blockResults: {
-      'blk-stn-kana-k8-warmup': 1,
-      'blk-stn-kana-k8-guided': 1,
-      'blk-stn-kana-k8-apply-read': 1,
-      'blk-stn-kana-k8-independent': 1,
-      'blk-stn-kana-k8-rule-choonpu': 1,
+      'blk-stn-kana-kf-warmup': 1,
+      'blk-stn-kana-28-choonpu-guided': 1,
+      'blk-stn-kana-28-choonpu-independent': 1,
+      'blk-stn-kana-28-choonpu-rule-choonpu': 1,
     },
     exerciseProgress: {},
     kanaCardStages: {},
@@ -379,8 +379,9 @@ function renderK8(rejectComplete: 'never' | 'criterion' | 'criterion-once' = 'ne
   return { completeCalls, ...utils };
 }
 
-/** The assessment block's correct-option labels (ex-kana-k8-asm-1..3). */
-const ASM_CORRECT = [/کِیکی/, /ボールペン/, /کوورا/];
+/** The assessment block's correct-option labels (ex-kana-k8-asm-1 and asm-3
+ *  — the 2026-12 rebuild ships a two-item assessment deck). */
+const ASM_CORRECT = [/کِیکی/, /کوورا/];
 
 async function answerFirstTryCorrectAll() {
   for (const label of ASM_CORRECT) {
@@ -393,7 +394,7 @@ async function answerFirstTryCorrectAll() {
   }
 }
 
-/** Q1 wrong twice then correct (attempt 3 — not first-try); Q2/Q3 first-try → 2/3. */
+/** Q1 wrong twice then correct (attempt 3 — not first-try); Q2 first-try → 1/2. */
 async function answerQ1WrongThenRest() {
   const first = ASM_CORRECT[0]!;
   // attempts 1 + 2: a wrong option, then the retry button (ladder up)
@@ -429,7 +430,7 @@ async function answerQ1WrongThenRest() {
   }
 }
 
-describe('R4..R7 — StationRunner final-completion reliability (stn-kana-k8 trap)', () => {
+describe('R4..R7 — StationRunner final-completion reliability (stn-kana-28-choonpu trap)', () => {
   beforeEach(() => {
     FakeAudio.failPlayback = false;
     FakeAudio.endAfterMs = null;
@@ -462,7 +463,7 @@ describe('R4..R7 — StationRunner final-completion reliability (stn-kana-k8 tra
     { timeout: 40000 },
     async () => {
       const { completeCalls } = renderK8('criterion');
-      await answerQ1WrongThenRest(); // first-try score 2/3 = 0.667 < 0.7 (honest miss)
+      await answerQ1WrongThenRest(); // first-try score 1/2 = 0.5 < 0.7 (honest miss)
       fireEvent.click(await screen.findByRole('button', { name: 'ادامه' }));
       await waitFor(
         () => {
@@ -470,7 +471,7 @@ describe('R4..R7 — StationRunner final-completion reliability (stn-kana-k8 tra
         },
         { timeout: 4000 },
       );
-      expect(completeCalls[0]!.score).toBeCloseTo(2 / 3, 5);
+      expect(completeCalls[0]!.score).toBeCloseTo(1 / 2, 5);
       // the redo action exists (no dead retry loop)
       expect(screen.getByTestId('redo-final-exercise')).toBeTruthy();
     },

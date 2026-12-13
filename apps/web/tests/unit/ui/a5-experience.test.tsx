@@ -297,10 +297,10 @@ describe('Addendum-5 §3 — audio presence in kana questions', () => {
 /* ------------------------------------------------------------------ §6 */
 
 describe('Addendum-5 §6 — example card readability + pronunciation guides', () => {
-  /** Render the REAL stn-kana-h1 example-set block (walk snapshot seeded to it). */
+  /** Render the REAL stn-kana-02-hira-vowels example-set block (walk snapshot seeded to it). */
   function renderExampleBlock() {
     const chapter = getChapter('kana-foundation-01') as Chapter;
-    const station = chapter.stations.find((s) => s.slug === 'stn-kana-h1') as Station;
+    const station = chapter.stations.find((s) => s.slug === 'stn-kana-02-hira-vowels') as Station;
     const clientExercises: Record<string, ClientExercise> = {};
     for (const block of station.blocks) {
       if (block.kind !== 'exercise') continue;
@@ -312,13 +312,13 @@ describe('Addendum-5 §6 — example card readability + pronunciation guides', (
     // seed the walk snapshot straight to the example-set block (its index is
     // found dynamically — the Addendum-5 listening blocks shifted the order)
     const exampleStep = station.blocks.findIndex((b) => b.kind === 'example-set');
-    expect(exampleStep, 'h1 has an example-set block').toBeGreaterThan(0);
+    expect(exampleStep, 'the vowels station has an example-set block').toBeGreaterThan(0);
     window.localStorage.setItem(
-      'hanaso.walk.v1.11111111-1111-4111-8111-111111111111.kana-foundation-01.stn-kana-h1',
+      'hanaso.walk.v1.11111111-1111-4111-8111-111111111111.kana-foundation-01.stn-kana-02-hira-vowels',
       JSON.stringify({
         v: 1,
         chapterSlug: 'kana-foundation-01',
-        stationSlug: 'stn-kana-h1',
+        stationSlug: 'stn-kana-02-hira-vowels',
         stepIndex: exampleStep,
         blockResults: {},
         exerciseProgress: {},

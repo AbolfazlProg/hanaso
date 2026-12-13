@@ -62,7 +62,7 @@ describe('Knowledge Registry — derivation integrity', () => {
     // (a) a teaching card removed → the item is no longer taught → digest moves.
     const mutated = structuredClone(COURSE);
     const kxp = mutated.find((c) => c.slug === 'kana-expansion-01')!;
-    const hd1 = kxp.stations.find((s) => s.slug === 'stn-kana-hd1')!;
+    const hd1 = kxp.stations.find((s) => s.slug === 'stn-kxp-03-hira-ga')!;
     hd1.blocks = hd1.blocks.filter((b) => !(b.kind === 'kana-card' && b.kanaId === 'hira-ga'));
     const registryMutated = buildKnowledgeRegistry(mutated);
     const registryReal = buildKnowledgeRegistry(COURSE);
@@ -75,8 +75,8 @@ describe('Knowledge Registry — derivation integrity', () => {
   it('AUTO-REGISTERS a new teaching item with its exact location (the automatic §۳ contract)', () => {
     const mutated = structuredClone(COURSE);
     const kxp = mutated.find((c) => c.slug === 'kana-expansion-01')!;
-    const kx1 = kxp.stations.find((s) => s.slug === 'stn-kana-kx1')!;
-    // add a NEW vocab teaching card into kx1's deck (content registration)
+    const kx1 = kxp.stations.find((s) => s.slug === 'stn-kxp-25-reading')!;
+    // add a NEW vocab teaching card into the reading station's deck (content registration)
     kx1.blocks.unshift({
       kind: 'vocab-card',
       id: 'blk-test-new-card',
@@ -84,10 +84,11 @@ describe('Knowledge Registry — derivation integrity', () => {
     } as never);
     const registry = buildKnowledgeRegistry(mutated);
     const watashi = registry.byId.get('voc-watashi')!;
-    // the FIRST defining home wins (fm01 taught it earlier in course order)
+    // kana-expansion-01 declares no words of its own — the registry keeps fm01's
+    // vocab-card as the single defining home (anti-duplication: first home wins)
     expect(watashi.firstTaught.chapterSlug).toBe('first-meeting-01');
-    // and the card still counts as a REFERENCE: kx1's cumulative set now has it
-    expect(taughtSetAt(registry, 'kana-expansion-01', 'stn-kana-kx1').has('voc-watashi')).toBe(true);
+    // and the card still counts as a REFERENCE: the reading station's cumulative set now has it
+    expect(taughtSetAt(registry, 'kana-expansion-01', 'stn-kxp-25-reading').has('voc-watashi')).toBe(true);
   });
 });
 
@@ -95,12 +96,16 @@ describe('Knowledge Registry — chapter-chain inheritance', () => {
   const registry = buildKnowledgeRegistry(COURSE);
 
   it('kana-expansion-01 enters with the FULL kana-foundation knowledge (chain)', () => {
-    const before = registry.cumulativeBeforeStation.get('kana-expansion-01/stn-kana-hd1')!;
-    expect(before.has('hira-ka')).toBe(true); // base glyph from chapter 1
-    expect(before.has('mark-dakuten')).toBe(true); // the rule mark from chapter 1
+    const before = registry.cumulativeBeforeStation.get('kana-expansion-01/stn-kxp-01-readiness')!;
+    expect(before.has('hira-ka')).toBe(true); // base hiragana glyph from chapter 1
+    expect(before.has('kata-wa')).toBe(true); // chapter 1's katakana half — the FULL base set
+    expect(before.has('mark-sokuon')).toBe(true); // chapter 1's own rule marks ride the chain
+    expect(before.has('mark-choonpu')).toBe(true);
+    expect(before.has('mark-dakuten')).toBe(false); // the dakuten RULE moved INTO this chapter (2026-12 rebuild) — not entry knowledge
     expect(before.has('hira-ga')).toBe(false); // this chapter's own teaching is NOT entry knowledge
-    const after = taughtSetAt(registry, 'kana-expansion-01', 'stn-kana-hd1');
+    const after = taughtSetAt(registry, 'kana-expansion-01', 'stn-kxp-03-hira-ga');
     expect(after.has('hira-ga')).toBe(true); // the station's own teaching folds in
+    expect(after.has('mark-dakuten')).toBe(true); // the rule station (stn-kxp-02) precedes the ga station
   });
 
   it('first-meeting-01 inherits its DECLARED chain (kana-foundation), not the sibling', () => {
@@ -108,12 +113,19 @@ describe('Knowledge Registry — chapter-chain inheritance', () => {
     // knowledge of its FIRST station is chapter 1's full set.
     const before = taughtSetAt(registry, 'first-meeting-01', 'stn-fm01-01-anchor');
     expect(before.has('hira-a')).toBe(true);
-    expect(before.has('mark-yoon-small')).toBe(true);
+    expect(before.has('kata-a')).toBe(true); // chapter 1's katakana half rides the chain too
+    expect(before.has('mark-sokuon')).toBe(true); // chapter 1's own rule marks ride the chain
+    // the 2026-12 rebuild moved the yōon rule into kana-expansion-01 — the
+    // sibling chapter is NOT in fm01's declared chain, so its mark never leaks
+    // in (a learner who finished kana-foundation-01 alone has not unlocked yōon).
+    expect(before.has('mark-yoon-small')).toBe(false);
   });
 
   it('isTaughtAtOrBefore answers the question the engine asks everywhere', () => {
-    expect(isTaughtAtOrBefore(registry, 'hira-ga', 'kana-expansion-01', 'stn-kana-hd1')).toBe(true);
-    expect(isTaughtAtOrBefore(registry, 'hira-ga', 'kana-foundation-01', 'stn-kana-h15')).toBe(false);
+    expect(isTaughtAtOrBefore(registry, 'hira-ga', 'kana-expansion-01', 'stn-kxp-03-hira-ga')).toBe(true);
+    // the boundary contract: ch01 teaches NO derived glyph — not even at its
+    // very last (optional) station
+    expect(isTaughtAtOrBefore(registry, 'hira-ga', 'kana-foundation-01', 'stn-kana-32-drill')).toBe(false);
     expect(taughtAtPoint(registry, 'voc-daigaku')?.stationSlug).toBe('stn-fm01-02-vocab');
   });
 });
@@ -146,7 +158,7 @@ describe('Knowledge Registry — fast, precise search', () => {
     expect(words.length).toBeGreaterThan(5);
     expect(new Set(words.map((w) => w.entry.kind))).toEqual(new Set(['word']));
     const taughtByHd1 = searchKnowledge(registry, {
-      taughtBy: { chapterSlug: 'kana-expansion-01', stationSlug: 'stn-kana-hd1' },
+      taughtBy: { chapterSlug: 'kana-expansion-01', stationSlug: 'stn-kxp-03-hira-ga' },
     });
     expect(taughtByHd1.map((e) => e.entry.id)).toContain('hira-ga');
   });
@@ -182,14 +194,27 @@ function miniStation(partial: Partial<Station> & Pick<Station, 'slug' | 'type' |
 
 describe('Knowledge Registry — the gates over a SYNTHETIC course (no real content bias)', () => {
   it('registers synthetic teaching and REJECTS synthetic violations (the engine, not the data)', () => {
+    /* 2026-12 rebuild note: the synthetic teaching is a synthetic WORD (a
+     * derived glyph like が now legitimately trips R2 mark-untaught when the
+     * synthetic chapter chains only on kana-foundation-01 — the dakuten rule
+     * moved into kana-expansion-01, so the mark is NOT entry knowledge). A
+     * base-glyph word keeps this test about the ENGINE (registration + gate
+     * order), with no real-content bias. */
+    const synWord = {
+      id: 'voc-syn-sushi',
+      term: 'すし',
+      readingKana: 'すし',
+      romaji: 'sushi',
+      meaningFa: 'سوشی',
+      lineRef: 's-syn-1',
+      fsrs: { w: 'w-syn-sushi', s: 's-syn-sushi' },
+      surfaceInLine: 'すし',
+    };
     const stationA = miniStation({
       slug: 'stn-syn-a',
-      type: 'kana',
+      type: 'vocab',
       order: 1,
-      blocks: [
-        { kind: 'kana-card', id: 'b1', kanaId: 'hira-ka', showRomaji: false },
-        { kind: 'kana-card', id: 'b2', kanaId: 'hira-ga', showRomaji: false },
-      ],
+      blocks: [{ kind: 'vocab-card', id: 'b1', wordId: 'voc-syn-sushi' }],
     });
     const stationB = miniStation({
       slug: 'stn-syn-b',
@@ -207,23 +232,23 @@ describe('Knowledge Registry — the gates over a SYNTHETIC course (no real cont
       ...structuredClone(COURSE[0]!),
       slug: 'synthetic-01',
       prerequisiteChapterSlug: 'kana-foundation-01',
-      words: [],
+      words: [synWord],
       grammar: [],
       expressions: [],
       stations: [stationA, stationB],
       exercises: {
         'ex-syn-1': {
           id: 'ex-syn-1',
-          type: 'kana-recognition',
+          type: 'meaning-select',
           targetSkill: 'vocab',
-          targetConcept: 'hira-ga',
+          targetConcept: 'voc-syn-sushi',
           difficulty: 1,
-          promptFa: '؟',
-          promptJa: 'が',
+          promptFa: 'معنی این واژه چیست؟',
+          promptJa: 'すし',
           options: [
-            { id: 'a', label: '«گو»' },
-            { id: 'b', label: '«み»' },
-            { id: 'c', label: '«تو»' },
+            { id: 'a', label: 'سوشی' },
+            { id: 'b', label: 'کتاب' },
+            { id: 'c', label: 'خانواده' },
           ],
           correctOptionId: 'a',
           feedback: { f1Fa: 'x', f2HintFa: 'y', f3ExplainFa: 'z' },
@@ -234,7 +259,7 @@ describe('Knowledge Registry — the gates over a SYNTHETIC course (no real cont
     };
     const registry = buildKnowledgeRegistry([COURSE[0]!, chapter]); // chain resolves through chapter 1
     // the synthetic teaching registered automatically
-    expect(registry.byId.get('hira-ga')?.firstTaught.stationSlug).toBe('stn-syn-a');
+    expect(registry.byId.get('voc-syn-sushi')?.firstTaught.stationSlug).toBe('stn-syn-a');
     // the teaching card PRECEDES the exercise → clean
     expect(gateEqa8(chapter, registry).filter((f) => f.subject === 'stn-syn-b')).toEqual([]);
     // move the exercise BEFORE the teaching (block order violation) → rejected

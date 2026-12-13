@@ -1,14 +1,17 @@
 /**
  * PART2-REALWORLD — the ط/د content contracts:
  *
- *   m2 — the REAL menu/signboard board leads the station; every ASSESSED word
- *        appears on the board first (the glossed clue closes the
- *        untaught-vocabulary-guess hole — パソコン class).
- *   m1 — the friend's POSTCARD (the «پیام دوستت» promise) leads; bare board
+ *   the final reading station (stn-kana-30-reading, the old m2) — the REAL
+ *        menu/signboard board leads the station; every ASSESSED word appears
+ *        on the board first (the glossed clue closes the
+ *        untaught-vocabulary-guess hole — the パソコン class of bug).
+ *   the hiragana reading milestone (stn-kana-17-hira-reading, the old m1) —
+ *        the friend's POSTCARD (the «پیام دوستت» promise) leads; bare board
  *        (no glosses — the gloss would answer the decode exercises); every
  *        line is taught corpus (hostwords or already-seen real words).
- *   h0 — the wrap-up stays in the walk (the NOTE-BUG1 fix: the dialogue CTA
- *        anchors the walk at it instead of completing the station).
+ *   01-orientation (the old h0) — the wrap-up stays in the walk (the
+ *        NOTE-BUG1 fix: the dialogue CTA anchors the walk at it instead of
+ *        completing the station).
  *   G1 — the last core station's completion CTA carries the gate wiring.
  */
 import { describe, expect, it } from 'vitest';
@@ -41,8 +44,8 @@ const glyphsDecodable = (word: string) =>
     return [...base].some((b) => KANA_ITEMS.some((k) => k.glyph === b) || DECOR.includes(b));
   });
 
-describe('PART2 د — the m2 real menu/signboard experience', () => {
-  const m2 = stationBySlug('stn-kana-m2-realworld');
+describe('PART2 د — the final reading station (stn-kana-30-reading) real menu/signboard board', () => {
+  const m2 = stationBySlug('stn-kana-30-reading');
 
   it('a glossed board LEADS the station before any exercise', () => {
     const boards = boardsOf(m2);
@@ -62,7 +65,7 @@ describe('PART2 د — the m2 real menu/signboard experience', () => {
     }
   });
 
-  it('the assessed menu words are glyph-decodable (all katakana taught ≤ k12)', () => {
+  it('the assessed menu words are glyph-decodable (all katakana taught inside ch01)', () => {
     for (const word of assessedWords(m2)) {
       expect(glyphsDecodable(word), `${word} fully decodable`).toBe(true);
     }
@@ -77,8 +80,8 @@ describe('PART2 د — the m2 real menu/signboard experience', () => {
   });
 });
 
-describe("PART2 ط — the m1 friend's postcard", () => {
-  const m1 = stationBySlug('stn-kana-m1-reading');
+describe("PART2 ط — the hiragana reading milestone (stn-kana-17-hira-reading) friend's postcard", () => {
+  const m1 = stationBySlug('stn-kana-17-hira-reading');
 
   it('a BARE board (decode challenge — glosses would leak the answers)', () => {
     const boards = boardsOf(m1);
@@ -102,9 +105,9 @@ describe("PART2 ط — the m1 friend's postcard", () => {
   });
 });
 
-describe('PART2 ط — h0 wrap-up and the G1 gate in the execution path', () => {
-  it('h0 keeps its wrap-up block in the walk (NOTE-BUG1: step 3/3 renders)', () => {
-    const h0 = stationBySlug('stn-kana-h0');
+describe('PART2 ط — the 01-orientation wrap-up and the G1 gate in the execution path', () => {
+  it('01-orientation keeps its wrap-up block in the walk (NOTE-BUG1: step 3/3 renders)', () => {
+    const h0 = stationBySlug('stn-kana-01-orientation');
     expect(h0.blocks[h0.blocks.length - 1]!.kind).toBe('wrap-up');
     const dialogue = h0.blocks.find((b) => b.kind === 'dialogue-player');
     expect(dialogue).toBeDefined();
@@ -124,17 +127,17 @@ describe('PART2 ط — h0 wrap-up and the G1 gate in the execution path', () => 
     expect(fallback).toBeGreaterThan(earlyReturn);
   });
 
-  it('the last core station is m2 — the gate CTA wires to the assessment route', () => {
+  it('the last core station is the final reading station — the gate CTA wires to the assessment route', () => {
     const core = chapter.stations.filter((s) => s.core).sort((a, b) => a.order - b.order);
-    expect(core[core.length - 1]!.slug).toBe('stn-kana-m2-realworld');
+    expect(core[core.length - 1]!.slug).toBe('stn-kana-30-reading');
     const src = readFileSync(join(process.cwd(), 'src/components/curriculum/station-runner.tsx'), 'utf8');
     expect(src).toContain('gateOpen');
     expect(src).toContain('/assessment');
   });
 });
 
-describe('PART2 ز — the optional drill with a real mode choice', () => {
-  const drill = stationBySlug('stn-kana-m1-reading') && stationBySlug('stn-kana-opt-drill');
+describe('PART2 ز — the optional drill (stn-kana-32-drill) with a real mode choice', () => {
+  const drill = stationBySlug('stn-kana-30-reading') && stationBySlug('stn-kana-32-drill');
 
   it('the drill opens with a REAL four-mode picker', () => {
     const menu = drill.blocks.find((b) => b.kind === 'drill-menu');
@@ -146,7 +149,7 @@ describe('PART2 ز — the optional drill with a real mode choice', () => {
     for (const opt of menu!.options) {
       expect(blockIds.has(opt.targetBlockId), `${opt.id} targets ${opt.targetBlockId}`).toBe(true);
     }
-    expect(menu!.finishTargetBlockId).toBe('blk-stn-kana-opt-drill-wrapup');
+    expect(menu!.finishTargetBlockId).toBe('blk-stn-kana-32-drill-wrapup');
   });
 
   it('the four pools are real, distinct, and Hiragana/Katakana-pure where named', () => {
@@ -154,10 +157,10 @@ describe('PART2 ز — the optional drill with a real mode choice', () => {
       const b = drill.blocks.find((x) => x.id === blockId) as { exerciseIds: string[] };
       return b.exerciseIds.map((id) => chapter.exercises[id]!);
     };
-    const hira = poolOf('blk-stn-kana-opt-drill-hira');
-    const kata = poolOf('blk-stn-kana-opt-drill-kata');
-    const mixed = poolOf('blk-stn-kana-opt-drill-mixed');
-    const pairs = poolOf('blk-stn-kana-opt-drill-pairs');
+    const hira = poolOf('blk-stn-kana-32-drill-hira');
+    const kata = poolOf('blk-stn-kana-32-drill-kata');
+    const mixed = poolOf('blk-stn-kana-32-drill-mixed');
+    const pairs = poolOf('blk-stn-kana-32-drill-pairs');
     expect(hira.length).toBeGreaterThanOrEqual(10);
     expect(kata.length).toBeGreaterThanOrEqual(10);
     expect(mixed.length).toBeGreaterThanOrEqual(10);
@@ -179,7 +182,7 @@ describe('PART2 ز — the optional drill with a real mode choice', () => {
   it('the station stays OPTIONAL (the choice never gates the chapter)', () => {
     expect(drill.core).toBe(false);
     // the drill lives in section B's unit list (its optional branch, per the data)
-    const inUnits = chapter.units?.some((u) => u.stationSlugs.includes('stn-kana-opt-drill'));
-    expect(inUnits, 'opt-drill is listed in a unit').toBe(true);
+    const inUnits = chapter.units?.some((u) => u.stationSlugs.includes('stn-kana-32-drill'));
+    expect(inUnits, 'the drill station is listed in a unit').toBe(true);
   });
 });

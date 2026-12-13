@@ -87,10 +87,10 @@ function drawStroke(svg: Element, median: number[][]) {
   });
 }
 
-/** Render the REAL stn-kana-h1 station (あ/い/う row) with real chapter content. */
+/** Render the REAL stn-kana-02-hira-vowels station (あ/い/う row) with real chapter content. */
 function renderStation() {
   const chapter = getChapter('kana-foundation-01') as Chapter;
-  const station = chapter.stations.find((s) => s.slug === 'stn-kana-h1')!;
+  const station = chapter.stations.find((s) => s.slug === 'stn-kana-02-hira-vowels')!;
   // the page resolves exerciseIds → chapter.exercises → toClientExercise
   const clientExercises: Record<string, ClientExercise> = {};
   for (const block of station.blocks) {
@@ -107,8 +107,8 @@ function renderStation() {
       chapter={{ words: chapter.words, expressions: chapter.expressions }}
       clientExercises={clientExercises}
       dialogue={{
-        // stn-kana-h1 has no dialogue-dependent blocks before the kana cards —
-        // an empty dialogue is honest for this walk
+        // stn-kana-02-hira-vowels has no dialogue-dependent blocks before the
+        // kana cards — an empty dialogue is honest for this walk
         lines: [],
         speakers: {},
       }}

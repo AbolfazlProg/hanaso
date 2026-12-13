@@ -108,7 +108,7 @@ test('contract — every katakana-target item keeping its hiragana twin is scrip
       ).toBe(true);
     }
   }
-  expect(checked).toBeGreaterThanOrEqual(59); // the remediated family
+  expect(checked).toBeGreaterThanOrEqual(51); // the remediated family (2026-12 rebuild)
 });
 
 test('negative fixture — a mutated script-AGNOSTIC twin item FAILS the census (regression guard)', () => {

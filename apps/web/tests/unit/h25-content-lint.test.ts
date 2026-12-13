@@ -409,7 +409,7 @@ test('CL-13 — teaching-order discipline: no learner-visible text NEEDS a not-y
 
 test('CL-13 fixtures — catches a future-glyph dependency (negative); promise-marked preview passes (positive)', () => {
   const { taughtAt, stationIdx } = buildTeachingIndex(ch1);
-  const loc = { slug: ch1.stations[1]!.slug, idx: 2 }; // stn-kana-h1 — station #2
+  const loc = { slug: ch1.stations[1]!.slug, idx: 2 }; // stn-kana-02-hira-vowels — station #2
   // negative: a confusable note at h1 that NEEDS り (taught at #12) without a promise
   const badText = 'با «り» اشتباه نشود.';
   let bad = false;
@@ -424,7 +424,7 @@ test('CL-13 fixtures — catches a future-glyph dependency (negative); promise-m
   if (!PROMISE_RE.test(okText)) ok = false;
   expect(ok).toBe(true);
   // and stationIdx really places h1 second (sanity of the fixture)
-  expect(stationIdx.get('stn-kana-h1')).toBe(2);
+  expect(stationIdx.get('stn-kana-02-hira-vowels')).toBe(2);
 });
 
 /* ------------------------------- CL-14 (TASK-HANASO-26R PHASE 3) -----------
@@ -495,8 +495,11 @@ test('CL-14 — structural rule-order: every rule station comes AFTER the statio
   });
   expect(findings, JSON.stringify(findings, null, 1)).toEqual([]);
 
-  // 2) the Yōon station specifically must come AFTER the や row station
-  const yoonIdx = ch1.stations.findIndex((s) => s.slug === RULE_MARK_STATION['yoon-small']);
+  // 2) the Yōon rule moved to kana-expansion-01 (the 2026-12 boundary
+  // contract) — the や row is taught inside the PREREQUISITE chapter, and the
+  // rule deck opens the expansion's own yōon section AFTER its base rows
+  const kxp = getChapter('kana-expansion-01')!;
+  const yoonIdx = kxp.stations.findIndex((s) => s.slug === RULE_MARK_STATION['yoon-small']);
   const yaIdx = ch1.stations.findIndex((s) =>
     s.blocks.some(
       (b) =>
@@ -505,16 +508,23 @@ test('CL-14 — structural rule-order: every rule station comes AFTER the statio
     ),
   );
   expect(yaIdx).toBeGreaterThan(-1);
-  expect(yoonIdx, 'Yōon rule station must come AFTER the や row station').toBeGreaterThan(yaIdx);
+  expect(yoonIdx, 'the yōon rule deck exists in the expansion chapter').toBeGreaterThan(-1);
+  expect(kxp.prerequisiteChapterSlug).toBe('kana-foundation-01');
+  expect(
+    ch1.stations.some((s) => s.slug === RULE_MARK_STATION['yoon-small']),
+    'the foundation chapter itself stays yōon-free',
+  ).toBe(false);
 });
 
 test('CL-14 negative fixture — a station order with yōon BEFORE the や row FAILS the gate', () => {
-  // Build a mutated chapter: move the yoon station right after h5 (the v26
-  // defect) and prove the gate catches it.
+  // 2026-12: the yōon rule deck lives in the expansion chapter — re-create
+  // the v26 defect by cloning it into the foundation chapter BEFORE the や
+  // row (the な row is station #7 of 12 in section A).
+  const kxp = getChapter('kana-expansion-01')!;
+  const yoonSrc = kxp.stations.find((s) => s.slug === RULE_MARK_STATION['yoon-small'])!;
+  const yoon = JSON.parse(JSON.stringify(yoonSrc)) as (typeof ch1.stations)[number];
   const mutated: Chapter = { ...ch1, stations: [...ch1.stations] };
-  const yoonIdx = mutated.stations.findIndex((s) => s.slug === RULE_MARK_STATION['yoon-small']);
-  const [yoon] = mutated.stations.splice(yoonIdx, 1) as [(typeof ch1.stations)[number]];
-  const insertAfter = mutated.stations.findIndex((s) => s.slug === 'stn-kana-h5') + 1;
+  const insertAfter = mutated.stations.findIndex((s) => s.slug === 'stn-kana-07-hira-na') + 1;
   mutated.stations.splice(insertAfter, 0, yoon);
   // recompute the same structural check against the mutated order
   const findings: string[] = [];
@@ -535,8 +545,9 @@ test('CL-14 negative fixture — a station order with yōon BEFORE the や row F
   expect(findings.some((f) => f.includes(RULE_MARK_STATION['yoon-small']))).toBe(true);
 });
 
-test('CL-14 positive fixture — yōon AFTER the や row passes (clean order)', () => {
-  const yoonIdx = ch1.stations.findIndex((s) => s.slug === RULE_MARK_STATION['yoon-small']);
+test('CL-14 positive fixture — the yōon rule follows the whole や-row chapter (clean chain)', () => {
+  const kxp = getChapter('kana-expansion-01')!;
+  const yoonIdx = kxp.stations.findIndex((s) => s.slug === RULE_MARK_STATION['yoon-small']);
   const yaIdx = ch1.stations.findIndex((s) =>
     s.blocks.some(
       (b) =>
@@ -544,7 +555,9 @@ test('CL-14 positive fixture — yōon AFTER the や row passes (clean order)', 
         ['や', 'ゆ', 'よ'].includes(KANA_ITEMS_BY_ID[(b as { kanaId: string }).kanaId]?.glyph ?? ''),
     ),
   );
-  expect(yoonIdx).toBeGreaterThan(yaIdx);
+  expect(yaIdx).toBeGreaterThan(-1);
+  expect(yoonIdx).toBeGreaterThan(-1);
+  expect(kxp.prerequisiteChapterSlug).toBe('kana-foundation-01'); // the chain order
 });
 
 /* ------------------------------- CL-15 (TASK-HANASO-26R §2) -----------
@@ -575,7 +588,7 @@ test('CL-15 — example-set items are reading rows only (no rule-* blocks nested
 test('CL-15 negative fixture — a rule-step nested inside examples[] is caught', () => {
   const mutated = JSON.parse(JSON.stringify(ch1)) as typeof ch1;
   const h12 = mutated.stations.find(
-    (s: { slug: string }) => s.slug === 'stn-kana-h12',
+    (s: { slug: string }) => s.slug === 'stn-kana-10-hira-ha',
   ) as (typeof ch1.stations)[number];
   const es = h12.blocks.find((b: { kind: string }) => b.kind === 'example-set') as unknown as {
     examples: { kind?: string }[];
@@ -627,11 +640,11 @@ test('CL-16 — every unit stationSlugs list matches the authored station order 
 test('CL-16 negative fixture — a stale stationSlugs list (old v26 order, or a dropped station) fails', () => {
   const mutated = JSON.parse(JSON.stringify(ch1)) as typeof ch1;
   const units = (mutated as unknown as { units: { stationSlugs: string[] }[] }).units;
-  const u = units.find((x: { stationSlugs: string[] }) => x.stationSlugs.includes('stn-kana-h6'))!;
+  const u = units.find((x: { stationSlugs: string[] }) => x.stationSlugs.includes('stn-kana-15-long-vowel'))!;
   const slugs = u.stationSlugs;
-  const h6i = slugs.indexOf('stn-kana-h6');
-  slugs.splice(h6i, 1);
-  slugs.splice(slugs.indexOf('stn-kana-h7'), 0, 'stn-kana-h6'); // the v26 defect
+  const sokuonI = slugs.indexOf('stn-kana-16-sokuon');
+  slugs.splice(sokuonI, 1);
+  slugs.splice(slugs.indexOf('stn-kana-14-hira-wa'), 0, 'stn-kana-16-sokuon'); // the v26 defect
   const ordered = [...mutated.stations].sort((a, b) => a.order - b.order).map((s) => s.slug);
   const pos = new Map(ordered.map((s, i) => [s, i]));
   const positions = slugs.map((s) => pos.get(s));
@@ -641,8 +654,8 @@ test('CL-16 negative fixture — a stale stationSlugs list (old v26 order, or a 
   // and a DROPPED station must also fail the permutation check
   const dropped = JSON.parse(JSON.stringify(ch1)) as typeof ch1;
   const du = (dropped as unknown as { units: { stationSlugs: string[] }[] }).units;
-  const dtarget = du.find((x: { stationSlugs: string[] }) => x.stationSlugs.includes('stn-kana-h6'))!;
-  dtarget.stationSlugs.splice(dtarget.stationSlugs.indexOf('stn-kana-opt-r-h9'), 1);
+  const dtarget = du.find((x: { stationSlugs: string[] }) => x.stationSlugs.includes('stn-kana-31-pairs'))!;
+  dtarget.stationSlugs.splice(dtarget.stationSlugs.indexOf('stn-kana-31-pairs'), 1);
   const dflat = du.flat();
   expect(new Set(dflat).size).not.toBe([...dropped.stations].length);
 });

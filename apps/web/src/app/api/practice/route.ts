@@ -32,11 +32,10 @@ export const dynamic = 'force-dynamic';
 
 /** Completed kana-walk stations for this learner (the prerequisite truth). */
 async function completedKanaStations(userId: string): Promise<Set<string>> {
-  const chapter = loadChapterBundle('kana-foundation-01').chapter;
-  const states = await getStationProgressStore().listForUnit(
-    userId,
-    chapter.stations.map((s) => s.slug),
+  const slugs = ['kana-foundation-01', 'kana-expansion-01'].flatMap((slug) =>
+    loadChapterBundle(slug).chapter.stations.map((s) => s.slug),
   );
+  const states = await getStationProgressStore().listForUnit(userId, slugs);
   return new Set(states.filter((s) => s.status === 'completed').map((s) => s.stationSlug));
 }
 
@@ -54,20 +53,34 @@ export async function GET(req: Request) {
   const weak = records.filter(isWeakObject).slice(0, PRACTICE_POLICY.weakMaxSuggestions);
   const sessions = await getPracticeSessionStore().listForUser(userId, 5);
 
-  /** The TASK-27 integrated practice stations (real journey stations). */
-  const chapter = loadChapterBundle('kana-foundation-01').chapter;
-  const practiceStations = chapter.stations
-    .filter((s) => s.type === 'practice' && s.slug.startsWith('stn-kana-p'))
-    .map((s) => ({
-      stationSlug: s.slug,
-      titleFa: s.titleFa,
-      href: `/learn/kana-foundation-01/journey/${s.slug}`,
-      completed: completed.has(s.slug),
-    }));
+  /**
+   * The integrated practice stations (real journey stations). 2026-12 rebuild:
+   * the interleaved p-stations became the in-walk review stations (aks/tn in
+   * chapter 01, voiced/yōon in the expansion) — the hub lists every station
+   * whose type is practice/review (real exercise replays), across BOTH kana
+   * chapters.
+   */
+  const practiceStations = ['kana-foundation-01', 'kana-expansion-01'].flatMap((chapterSlug) => {
+    const ch = loadChapterBundle(chapterSlug).chapter;
+    return ch.stations
+      .filter((s) => (s.type === 'practice' || s.type === 'review') && s.core)
+      .map((s) => ({
+        stationSlug: s.slug,
+        titleFa: s.titleFa,
+        href: `/learn/${chapterSlug}/journey/${s.slug}`,
+        completed: completed.has(s.slug),
+      }));
+  });
   /** Focused targets: every completed kana station that introduced glyphs. */
-  const focusTargets = chapter.stations
-    .filter((s) => completed.has(s.slug) && glyphsIntroducedByStation(s.slug).length > 0)
-    .map((s) => ({ stationSlug: s.slug, titleFa: s.titleFa, glyphCount: glyphsIntroducedByStation(s.slug).length }));
+  const focusTargets = ['kana-foundation-01', 'kana-expansion-01'].flatMap((chapterSlug) =>
+    loadChapterBundle(chapterSlug)
+      .chapter.stations.filter((s) => completed.has(s.slug) && glyphsIntroducedByStation(s.slug).length > 0)
+      .map((s) => ({
+        stationSlug: s.slug,
+        titleFa: s.titleFa,
+        glyphCount: glyphsIntroducedByStation(s.slug).length,
+      })),
+  );
 
   return NextResponse.json(
     ok({

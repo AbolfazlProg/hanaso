@@ -196,19 +196,22 @@ describe('mastery gate — double submit under the advisory lock (BUG-036)', () 
 
 describe('station completion — atomic chapter fold (BUG-036)', () => {
   it('concurrent completes converge: chapter flips exactly once', async () => {
+    // KANA REBUILD 2026-12: the old pack's stn-kana-h1 (hiragana vowels) is now
+    // stn-kana-02-hira-vowels in the rebuilt kana-foundation-01 — same semantic
+    // station, deterministic content id re-derived from the new slug.
     const mk = () => ({
       userId: QB,
       chapterSlug: 'kana-foundation-01',
-      stationSlug: 'stn-kana-h1',
+      stationSlug: 'stn-kana-02-hira-vowels',
       stationState: {
-        stationSlug: 'stn-kana-h1',
+        stationSlug: 'stn-kana-02-hira-vowels',
         status: 'completed' as const,
         bestScore: null,
         attemptCount: 0,
         currentBlock: null,
         lastActivityAt: new Date().toISOString(),
       },
-      coreSlugs: ['stn-kana-h1'],
+      coreSlugs: ['stn-kana-02-hira-vowels'],
     });
     const [a, b] = await Promise.all([completeStationWalk(mk()), completeStationWalk(mk())]);
     expect(a.station.status).toBe('completed');

@@ -22,8 +22,9 @@ const exercises = Object.values(ch1.exercises) as Exercise[];
 
 test('recall feedback — no doubled tails, no cryptic row hints (BUG-020)', () => {
   const recalls = exercises.filter((e) => e.type === 'kana-recall');
-  // TASK-27: +11 practice recalls (p1..p4 incl. coverage pass) → 92+11
-  expect(recalls.length).toBe(104);
+  // 2026-12 rebuild: the optional confusable-pairs deck synthesized 29 more
+  // recall items (92 base-walk + 11 review + 30 pairs-drill) — verify = 133
+  expect(recalls.length).toBe(133);
   for (const ex of recalls) {
     expect(
       ex.feedback.f1Fa.includes('— به شکل درست نگاه کن. — به شکل درست نگاه کن.'),

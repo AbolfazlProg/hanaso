@@ -299,7 +299,7 @@ describe('KANJI §۲ — the two dedicated stations of chapter 02 (the real v3 p
 
     it('a KANA deck passes through UNCHANGED (one drill block — the owner reference)', () => {
       const kanaChapter = getChapter('kana-foundation-01')!;
-      const h1 = kanaChapter.stations.find((s) => s.slug === 'stn-kana-h1')!;
+      const h1 = kanaChapter.stations.find((s) => s.slug === 'stn-kana-02-hira-vowels')!;
       const client = toClientStation(h1);
       const decks = client.blocks.filter((b) => b.kind === 'writing-practice');
       expect(decks.length).toBe(1);

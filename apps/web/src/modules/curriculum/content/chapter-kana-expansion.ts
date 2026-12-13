@@ -1,14 +1,19 @@
 /**
- * HANASO — Chapter 01-Expansion: kana bank completion (Issue #146).
+ * HANASO — Chapter 01-Expansion: kana expansion — THE 2026-12 REBUILD assembly.
  *
- * «بسط کانا» — the compact expansion chapter that completes the kana SYSTEM:
- * 46 dakuten/handakuten + 46 yōon glyphs as registry cards (the 92 base glyphs
- * live in kana-foundation-01). Placement decision (framework-aligned):
- *  - chapter 01 is AT its registered caps (36 core / 441' of 460' — TASK-HANASO-27);
- *    fitting 92 cards there would break CONTENT-103 packets and the minute cap.
- *  - the authored h5 honesty note plans the だ/ば rows «بعداً همراه خودِ ردیف‌ها».
- *  - the framework's kana domain (§7) keeps kana infrastructure PARALLEL and
- *    continuous — a small dedicated expansion chapter, not a heavier ch01.
+ * «بسط کانا» — the expansion chapter that completes the kana SYSTEM as RULES
+ * plus their derived glyph banks:
+ *   Section A (hiragana expansion): readiness → the dakuten RULE (once) →
+ *     ga/za/da/ba/pa rows → voiced review → yōon rule + kya/sha → cha/nya →
+ *     hya/mya/rya → yōon review.
+ *   Section B (katakana expansion): ga/za → da/ba → pa → yōon katakana
+ *     (kya/sha/cha → nya/hya/mya/rya) → foreign combinations → reading → the
+ *     final real-world mission; optional rare-orthography + drill.
+ * Owns the marks: dakuten ゛ (kxp-02), handakuten ゜ (kxp-07), yōon ゃゅょ
+ * (kxp-09), foreign-small ァィゥェ (kxp-24). The 71 rehomed future-form
+ * questions from chapter 01 joined their rows here. FSRS: every derived glyph
+ * has an enrolled identity (kn-rec-<glyph>) + its discrimination card at its
+ * introducing station.
  * Level: L1 (orderInLevel 2), prerequisite = kana-foundation-01 (CHAPTER-CHAIN).
  */
 import type { Chapter } from '../types';
@@ -22,11 +27,11 @@ export const CHAPTER_KANA_EXPANSION: Chapter = {
   canDoFa:
     'در پایان این فصل نظام کاملِ کانای ژاپنی را می‌خوانی: واک‌دارها (が・ザ)، پ‌دارها (ぱ・パ) و فشرده‌ها (きゃ・キャ) — و واژه‌های واقعیِ هر دو خط با همهٔ نشانه‌ها.',
   summaryFa:
-    'بسطِ بانک کانا: ۲۰ ایستگاه، ۹۲ کارتِ تازه (ردیف‌های واک‌دار، پ‌دار و فشرده در هر دو خط)، جفت‌های کمینه با شکل‌های آموخته، یک ایستگاه خواندنِ واقعی و گیت فهم — قواعد از فصل ۰۱، کارت‌ها این‌جا.',
+    'بسطِ نظام کانا: ۲۶ ایستگاه اصلی، ۹۲ کارتِ تازه (ردیف‌های واک‌دار، پ‌دار و فشرده در هر دو خط)، قاعده‌ها این‌جا صریح تدریس می‌شوند، جفت‌های کمینه با شکل‌های آموخته، ایستگاه خواندنِ واقعی و مأموریت پایانی — به‌همراه دو ایستگاه اختیاری.',
   dialogueSlug: 'kana-expansion-01',
   orderInLevel: 2,
-  estMinutes: 189 /* ENGINE-REFORM: hd1/hy1 (+4) + five-lesson mission #158 (+10) */,
-  estLoad: 'light',
+  estMinutes: 278,
+  estLoad: 'medium',
   bandArc: 'kana-expansion',
   sceneFa:
     'کافهٔ یامادا، یک هفته بعد. میکی منوی تازهٔ کافه را نشان می‌دهد: واژه‌های واک‌دار و کاناهای کوچک. سورا تابلوی نانوایی محله را می‌خواند — حالا همه‌چیز خواندنی است.',
@@ -44,47 +49,60 @@ export const CHAPTER_KANA_EXPANSION: Chapter = {
       M4: 'تمایز جفت‌های نشانه/اندازه',
       M5: 'تمایز شنیداری واژه‌های نشانه‌دار',
     },
+    // 2026-12 rebuild remediation map: M1/M2 → the two mid-chapter reviews,
+    // M3 → the reading milestone, M4 → the rare-orthography station, M5 → the
+    // free drill (listening discrimination of the marked forms).
     weakPointMap: {
-      M1: ['stn-kana-hd1', 'stn-kana-kd2'],
-      M2: ['stn-kana-hp1', 'stn-kana-kp1'],
-      M3: ['stn-kana-kx1'],
-      M4: ['stn-kana-hy3', 'stn-kana-kp1'],
-      M5: ['stn-kana-kx1'],
+      M1: ['stn-kxp-08-review-voiced'],
+      M2: ['stn-kxp-13-review-yoon'],
+      M3: ['stn-kxp-25-reading'],
+      M4: ['stn-kxp-27-rare'],
+      M5: ['stn-kxp-28-drill'],
     },
   },
   units: [
     {
       slug: 'section-a-hira-expansion',
       titleFa: 'بسط هیراگانا — واک‌دار، پ‌دار و فشرده',
-      summaryFa: 'ردیف‌های が・ざ・だ・ば・ぱ و بسته‌های یُوئون هیراگانا — با جفت‌های کمینهٔ شکل‌های آموخته.',
+      summaryFa:
+        'قاعدهٔ داکوتن را یک‌بار می‌آموزی و ردیف‌های が・ざ・だ・ば・ぱ را می‌خوانی؛ بعد قاعدهٔ یُوئون و بسته‌های きゃ・しゃ・ちゃ・にゃ・ひゃ・みゃ・りゃ — با جفت‌های کمینهٔ شکل‌های آموخته.',
       stationSlugs: [
-        'stn-kana-hd1',
-        'stn-kana-hd2',
-        'stn-kana-hd3',
-        'stn-kana-hd4',
-        'stn-kana-hp1',
-        'stn-kana-hy1',
-        'stn-kana-hy2',
-        'stn-kana-hy3',
-        'stn-kana-hy4',
+        'stn-kxp-01-readiness',
+        'stn-kxp-02-dakuten-rule',
+        'stn-kxp-03-hira-ga',
+        'stn-kxp-04-hira-za',
+        'stn-kxp-05-hira-da',
+        'stn-kxp-06-hira-ba',
+        'stn-kxp-07-hira-pa',
+        'stn-kxp-08-review-voiced',
+        'stn-kxp-09-yoon-ks',
+        'stn-kxp-10-yoon-tn',
+        'stn-kxp-11-yoon-hm',
+        'stn-kxp-12-yoon-r',
+        'stn-kxp-13-review-yoon',
       ],
     },
     {
       slug: 'section-b-kata-expansion',
       titleFa: 'بسط کاتاکانا — وام‌واژه‌ها با نشانه‌ها',
-      summaryFa: 'ردیف‌های ガ・ザ・ダ・バ・パ و بسته‌های یُوئون کاتاکانا — و ایستگاه خواندنِ واقعی با نظام کامل.',
+      summaryFa:
+        'همان قواعد در خط کاتاکانا: ردیف‌های ガ・ザ・ダ・バ・パ و بسته‌های یُوئون کاتاکانا — بعد ترکیب‌های خارجی (ファ・ティ・ヴ) و خواندنِ واقعی با نظام کامل، تا مأموریت پایانی.',
       stationSlugs: [
-        'stn-kana-kd1',
-        'stn-kana-kd2',
-        'stn-kana-kd3',
-        'stn-kana-kd4',
-        'stn-kana-kp1',
-        'stn-kana-ky1',
-        'stn-kana-ky2',
-        'stn-kana-ky3',
-        'stn-kana-ky4',
-        'stn-kana-ky5',
-        'stn-kana-kx1',
+        'stn-kxp-14-kata-ga',
+        'stn-kxp-15-kata-za',
+        'stn-kxp-16-kata-da',
+        'stn-kxp-17-kata-ba',
+        'stn-kxp-18-kata-pa',
+        'stn-kxp-19-yoon-kya-sha',
+        'stn-kxp-20-yoon-shu-cho',
+        'stn-kxp-21-yoon-nya',
+        'stn-kxp-22-yoon-hya',
+        'stn-kxp-23-yoon-mya-rya',
+        'stn-kxp-24-foreign',
+        'stn-kxp-25-reading',
+        'stn-kxp-26-final-task',
+        'stn-kxp-27-rare',
+        'stn-kxp-28-drill',
       ],
     },
   ],

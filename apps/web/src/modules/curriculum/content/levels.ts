@@ -18,14 +18,14 @@ export const LEVEL_POLICIES: LevelPolicy[] = [
     canDoFa: 'هر دو خط کانا را روان می‌خواند؛ اولین کلمه‌ها را با صدا می‌شناسد.',
     orderInCourse: 1,
     caps: {
-      // TASK-LEARNING-06 (DD-090/120 — the kana chapter is L1's registered independent
-      // exception): L1 IS the kana band — one 31-station chapter across 4 islands.
-      // Caps reflect that single chapter (the [target, hardMax] S3 window covers the
-      // 32-unit scope of section 18; minutes = whole-stage budget).
-      // TASK-HANASO-27 registered exception: +4 integrated practice stations
-      // (stn-kana-p1..p4) raise the core count to 36 — hardMax raised 32→36
-      // with the pedagogy design doc (ops/checkpoints/TASK-HANASO-27/
-      // TASK27_PRACTICE_DESIGN.md §2) as the registered justification.
+      // TASK-LEARNING-06 (DD-090/120 — the kana band is L1's registered
+      // independent exception): L1 IS the kana band — two chapters: the
+      // foundation walk (30 core stations) + the expansion walk (26 core).
+      // Caps reflect that two-chapter band (the [target, hardMax] S3 window
+      // covers the 32+28-unit scope; minutes = whole-stage budget).
+      // 2026-12 rebuild: the old interleaved p1..p4 practice stations became
+      // in-walk review stations — the core counts went 36→30 (foundation) and
+      // 20→26 (expansion, the rehomed rows + rule stations).
       vocabCore: [0, 0],
       grammarClusters: [0, 0],
       stationsCore: [24, 36],

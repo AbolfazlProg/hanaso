@@ -25,11 +25,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { KANA_EXERCISES } from '@/modules/curriculum/content/chapter-kana01.exercises';
-import { PRACTICE_EXERCISES_KANA } from '@/modules/curriculum/content/chapter-kana01.practice.exercises';
+import { KXP_EXERCISES, KXP_MASTERY_EXERCISES } from '@/modules/curriculum/content/chapter-kana-expansion.exercises';
 import type { Exercise } from '@/modules/curriculum/types';
 
 /** All 586 chapter-1 exercises (walk + practice + gate bank). */
-const ALL: Exercise[] = [...KANA_EXERCISES, ...Object.values(PRACTICE_EXERCISES_KANA)];
+/* 2026-12 rebuild: the old practice bank was folded into the chapter banks —
+ * the guard now runs over every shipped kana exercise (both chapters). */
+const ALL: Exercise[] = [...KANA_EXERCISES, ...KXP_EXERCISES, ...KXP_MASTERY_EXERCISES];
 
 const PERSIAN_DIACRITICS = /[\u064B-\u0650\u0670\u0640]/g; // ّ (shadda, \u0651) is phonemic — NOT stripped
 const ZWNJ = /\u200c/g;
@@ -93,6 +95,15 @@ describe('REMEDIATION-02 content-integrity guards — single-answer (RP-01)', ()
   });
 });
 
+/** hiragana↔katakana transliteration of one word (the course teaches the
+ * same word in both scripts — that is ONE word, not a reading collision). */
+const KATA_TO_HIRA: Record<string, string> = {};
+for (let c = 0x30a1; c <= 0x30f6; c += 2) KATA_TO_HIRA[String.fromCharCode(c)] = String.fromCharCode(c - 0x60);
+const sameWord = (a: string, b: string): boolean => {
+  const f = (w: string) => [...w].map((ch) => KATA_TO_HIRA[ch] ?? ch).join('');
+  return f(a) === f(b);
+};
+
 describe('REMEDIATION-02 content-integrity guards — reading uniqueness (RP-02)', () => {
   it('each Persian reading string maps to exactly one Japanese word (no collisions like きょう/きゅう)', () => {
     const byReading = new Map<string, Set<string>>();
@@ -104,7 +115,7 @@ describe('REMEDIATION-02 content-integrity guards — reading uniqueness (RP-02)
       byReading.get(reading)!.add(ex.promptJa);
     }
     const collisions = [...byReading.entries()]
-      .filter(([, words]) => words.size > 1)
+      .filter(([, words]) => [...words].some((w, i, ws) => ws.some((o, j) => j !== i && !sameWord(w, o))))
       .map(([reading, words]) => `«${reading}» → ${[...words].join(' / ')}`);
     expect(collisions).toEqual([]);
   });

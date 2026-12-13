@@ -10,9 +10,9 @@
  *  2. every focus pair's members are already TAUGHT by that point in the walk
  *     (pair discrimination must never preview an untaught glyph — Issue #96
  *     spirit: never test the untaught);
- *  3. writing blocks live in kana-teaching stations only (rule stations —
- *     long-vowel/dakuten/yoon/sokuon/choonpu — teach combos with no shipped
- *     stroke data);
+ *  3. writing blocks live in kana-teaching stations only (the rule
+ *     stations — long-vowel/sokuon/chōonpu/loanwords — teach combos with
+ *     no shipped stroke data);
  *  4. the mission-critical confusable pairs are all covered somewhere:
  *     さ/き · シ/ツ · ソ/ン · め/ぬ;
  *  5. practice-layer honesty: no station's completion/mastery depends on the
@@ -66,32 +66,34 @@ describe('writing-practice blocks vs shipped stroke data (TASK-LEARNING-07)', ()
   const blocks = writingBlocks();
 
   it('are authored across the kana-teaching stations (Ch01 capability is real, not a stub)', () => {
-    expect(blocks.length).toBeGreaterThanOrEqual(20);
+    expect(blocks.length).toBeGreaterThanOrEqual(21);
     const stationsWith = new Set(blocks.map((b) => b.station));
-    // every base-glyph teaching station (h1..h3, h7..h12, h14..h15, k1..k7, k9..k12) has one
+    // every base-glyph teaching station of the 2026-12 rebuild ships one —
+    // the hiragana rows (vowels → わ/を + ん) and the katakana rows
+    // (vowels → ワ/ヲ, with the ン sub-station inside 22-kata-na shipping
+    // its own second block); the optional 32-drill adds the pairs block
     for (const slug of [
-      'stn-kana-h1',
-      'stn-kana-h2',
-      'stn-kana-h3',
-      'stn-kana-h7',
-      'stn-kana-h8',
-      'stn-kana-h9',
-      'stn-kana-h10',
-      'stn-kana-h11',
-      'stn-kana-h12',
-      'stn-kana-h14',
-      'stn-kana-h15',
-      'stn-kana-k1',
-      'stn-kana-k2',
-      'stn-kana-k3',
-      'stn-kana-k4',
-      'stn-kana-k5',
-      'stn-kana-k6',
-      'stn-kana-k7',
-      'stn-kana-k9',
-      'stn-kana-k10',
-      'stn-kana-k11',
-      'stn-kana-k12',
+      'stn-kana-02-hira-vowels',
+      'stn-kana-03-hira-ka',
+      'stn-kana-04-hira-sa',
+      'stn-kana-06-hira-ta',
+      'stn-kana-07-hira-na',
+      'stn-kana-08-hira-n',
+      'stn-kana-10-hira-ha',
+      'stn-kana-11-hira-ma',
+      'stn-kana-12-hira-ya',
+      'stn-kana-13-hira-ra',
+      'stn-kana-14-hira-wa',
+      'stn-kana-18-kata-vowels',
+      'stn-kana-19-kata-ka',
+      'stn-kana-20-kata-sa',
+      'stn-kana-21-kata-ta',
+      'stn-kana-22-kata-na',
+      'stn-kana-23-kata-ha',
+      'stn-kana-24-kata-ma',
+      'stn-kana-25-kata-ya',
+      'stn-kana-26-kata-ra',
+      'stn-kana-27-kata-wa',
     ]) {
       expect(stationsWith.has(slug), `${slug} must ship a writing block`).toBe(true);
     }
@@ -122,8 +124,16 @@ describe('writing-practice blocks vs shipped stroke data (TASK-LEARNING-07)', ()
     }
   });
 
-  it('rule stations (dakuten/yoon/sokuon/long vowels) author NO writing block', () => {
-    const ruleStations = new Set(['stn-kana-h4', 'stn-kana-h5', 'stn-kana-h6', 'stn-kana-h13', 'stn-kana-k8']);
+  it('rule stations (long vowels/sokuon/chōonpu/loanwords) author NO writing block', () => {
+    // the 2026-12 rebuild rule stations of chapter 01 (the dakuten/yōon/
+    // foreign-small rules moved to kana-expansion-01, which ships NO writing
+    // blocks at all); they teach combos with no shipped stroke data
+    const ruleStations = new Set([
+      'stn-kana-15-long-vowel',
+      'stn-kana-16-sokuon',
+      'stn-kana-28-choonpu',
+      'stn-kana-29-loanwords',
+    ]);
     for (const { station } of blocks) {
       expect(ruleStations.has(station), `${station} teaches combo rules — no shipped stroke data`).toBe(false);
     }

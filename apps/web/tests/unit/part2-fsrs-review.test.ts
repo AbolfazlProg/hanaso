@@ -47,7 +47,7 @@ function reviewReq(id: string, body: unknown): Request {
 }
 const asJson = async (res: Response): Promise<Record<string, unknown>> => (await res.json()) as Record<string, unknown>;
 
-const h1 = chapter.stations.find((s) => s.slug === 'stn-kana-h1')!;
+const h1 = chapter.stations.find((s) => s.slug === 'stn-kana-02-hira-vowels')!; // the あ row lesson (old h1)
 
 /** Drive ONE graded answer for a station's first exercise block (registration
  * requires ≥1 server-graded answer before completion — the station guard). */
@@ -89,11 +89,16 @@ describe('PART2 ج — the review engine through the real API', () => {
     expect(json.data?.due).toEqual([]);
   });
 
-  it('② completing h1 registers its kana cards (registration + wave-1 inventory)', async () => {
+  it('② completing the あ row lesson registers its kana cards (registration + wave-1 inventory)', async () => {
     expect(h1.fsrsItems.length).toBeGreaterThanOrEqual(5);
-    // the prerequisite h0 completes first (viewed — no exercise guard)
+    // the prerequisite 01-orientation completes first (viewed — no exercise guard)
     await stationPost(
-      stationReq(UUID_A, { action: 'complete', chapterSlug: chapter.slug, stationSlug: 'stn-kana-h0', score: null }),
+      stationReq(UUID_A, {
+        action: 'complete',
+        chapterSlug: chapter.slug,
+        stationSlug: 'stn-kana-01-orientation',
+        score: null,
+      }),
     );
     await gradeFirstExercise(UUID_A, h1);
     const done = await stationPost(
@@ -118,7 +123,12 @@ describe('PART2 ج — the review engine through the real API', () => {
 
   it('③ ownership — learner B sees an empty queue while A sees their cards', async () => {
     await stationPost(
-      stationReq(UUID_A, { action: 'complete', chapterSlug: chapter.slug, stationSlug: 'stn-kana-h0', score: null }),
+      stationReq(UUID_A, {
+        action: 'complete',
+        chapterSlug: chapter.slug,
+        stationSlug: 'stn-kana-01-orientation',
+        score: null,
+      }),
     );
     await gradeFirstExercise(UUID_A, h1);
     await stationPost(
@@ -138,7 +148,12 @@ describe('PART2 ج — the review engine through the real API', () => {
 
   it('④ answer recording — the grade applies, reschedules, and is idempotent on clientReviewId', async () => {
     await stationPost(
-      stationReq(UUID_A, { action: 'complete', chapterSlug: chapter.slug, stationSlug: 'stn-kana-h0', score: null }),
+      stationReq(UUID_A, {
+        action: 'complete',
+        chapterSlug: chapter.slug,
+        stationSlug: 'stn-kana-01-orientation',
+        score: null,
+      }),
     );
     await gradeFirstExercise(UUID_A, h1);
     await stationPost(
