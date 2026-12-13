@@ -1,123 +1,248 @@
 name: Production Deploy (learn.kotodama.ir)
 
-# HANASO-PRODUCTION-REMEDIATION — the GitHub-Actions production deployment.
+# HANASO KANA-REBUILD CP-6 — the SSH-FREE production release pipeline.
 #
-# Contract (mission §6):
-#   - manual workflow_dispatch ONLY (never a moving branch/tag, never PRs)
-#   - the exact immutable target commit SHA is an input, defaulted to the
-#     release commit of this remediation
-#   - serialized deployments (concurrency: production-deploy, cancel-in-progress=false)
-#   - least-privilege: contents:read only; no secrets in logs (password/secret
-#     values are passed to sshpass via stdin env, never echoed)
-#   - HANASO-only actions on the VPS: the updater (update-hanaso.sh) is the
-#     project's own staged deploy (DB backup → build pinned SHA → health gates
-#     → auto-rollback); KOTODAMA/BBB/FreeSWITCH/VOICEVOX/nginx/HAProxy are
-#     never touched by it.
-#   - the runner connects to the VPS over SSH (port 22) — the runner network
-#     is not subject to the sandbox egress restriction.
+# CONTRACT (owner directive 2026-12-13 — SSH is forbidden for deployment):
+#   - ALL builds, tests and docker images happen on GitHub-hosted runners.
+#     The runner NEVER connects to the VPS (no SSH, no VPS_* secrets).
+#   - The image is pushed to GHCR under an IMMUTABLE full-40-hex-SHA tag.
+#   - The release evidence (image tag + sha256 digest + target commit +
+#     version + the ops/sql files the applier must apply) is published as a
+#     GitHub Release manifest (public, anonymous HTTPS) — GitHub is the
+#     single source of truth the VPS pulls from.
+#   - The VPS side is applied by the OWNER (admin terminal / pull mechanism)
+#     with `infra/deploy/apply-release.sh`, which re-verifies the manifest
+#     digest BEFORE any server change. No curl|bash anywhere: the applier
+#     runs from a git worktree of the pinned commit (git SHA = integrity).
+#   - Public-route verification is a SEPARATE workflow (production-verify.yml)
+#     so the broken shared front line can never be misreported as a deploy
+#     failure, and no Public QA success is claimed while the public route
+#     is unstable.
+#   - Serialized (one production release at a time); manual dispatch only.
+#
+# Legacy: the pre-2026-12-13 version SSH'd into the VPS to run
+# bootstrap-hanaso.sh — that path died with the SSH server. Do NOT
+# reintroduce it.
 
 on:
   workflow_dispatch:
     inputs:
       target_sha:
-        description: 'Exact product commit SHA to deploy (40 hex chars)'
+        description: 'Exact product commit sha to release (40 hex chars)'
         required: true
         type: string
       target_version:
-        description: 'Release version label (e.g. 1.1.0-hanaso31-r01)'
+        description: 'Release version label (e.g. 1.1.0-hanaso34-r01)'
         required: true
+        type: string
+      apply_sql:
+        description: 'Comma list of ops/sql files the VPS applier must apply (e.g. 0019_kana_rebuild_progress_reset.sql)'
+        required: false
+        default: ''
         type: string
 
 permissions:
-  contents: read
+  contents: write # publish the GitHub Release manifest
+  packages: write # push the image to GHCR
 
 concurrency:
   group: production-deploy
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: SSH deploy (staged updater, pinned SHA)
+  build-push-release:
+    name: image → GHCR (SHA tag) → verified release manifest
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      # never printed; used only by the sshpass invocation
-      SSHPASS: ${{ secrets.VPS_PASSWORD }}
+    timeout-minutes: 60
     steps:
-      - name: Validate inputs (immutable 40-hex SHA)
-        run: |
-          sha="${{ inputs.target_sha }}"
-          ver="${{ inputs.target_version }}"
-          if ! echo "$sha" | grep -qE '^[0-9a-f]{40}$'; then
-            echo "::error::target_sha must be an exact 40-char commit SHA (got: ${sha:0:12}…)"
-            exit 1
-          fi
-          if [ -z "$ver" ]; then
-            echo "::error::target_version is required"
-            exit 1
-          fi
-          echo "deploy target: $ver @ $sha"
-
-      - name: Record pre-deploy production identity
-        id: pre
-        run: |
-          echo "=== pre-deploy /api/health ==="
-          curl -fsS --max-time 30 https://learn.kotodama.ir/api/health || echo "(pre-deploy health unreachable — continuing; updater has its own gates)"
-
-      - name: Install SSH tooling
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq sshpass openssh-client >/dev/null
-
-      - name: SSH — run the pinned staged updater on the VPS
-        id: sshdeploy
+      - name: Validate inputs (immutable 40-hex SHA + version label)
+        id: validate
         run: |
           set -euo pipefail
-          SHA='${{ inputs.target_sha }}'
-          VER='${{ inputs.target_version }}'
-          # immutable: the updater runs from EXACTLY the commit this workflow was dispatched on
-          UPDATER_SHA="${{ github.sha }}"
-          echo "updater pinned at the dispatch commit: $UPDATER_SHA"
-          export SSHPASS
-          # StrictHostKeyChecking=accept-new: first-use TOFU; password via SSHPASS env (not argv, not logged)
-          sshpass -e ssh -p "${{ secrets.VPS_SSH_PORT }}" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/tmp/gh_known_hosts -o ConnectTimeout=25 \
-            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
-            "HANASO_TARGET_SHA='$SHA' HANASO_TARGET_VERSION='$VER' HANASO_DEPLOY_SHA='$UPDATER_SHA' bash -s" <<'REMOTE'
-            set -euo pipefail
-            echo "=== remote: pre-deploy state ==="
-            docker ps --format '{{.Names}}\t{{.Image}}' | grep -i hanaso || true
-            cd /opt/hanaso 2>/dev/null && grep -o 'HANASO_WEB_IMAGE=.*' .env || echo "(deploy dir env not readable this way — updater will handle)"
-            echo "=== remote: download bootstrap (pinned) and run the staged updater ==="
-            T=/tmp/hanaso-bootstrap-gha.sh
-            curl -fsSL --connect-timeout 10 --max-time 120 \
-              -H "Accept: application/vnd.github.raw" \
-              "https://api.github.com/repos/AbolfazlProg/hanaso/contents/infra/deploy/bootstrap-hanaso.sh?ref=$UPDATER_SHA" -o "$T"
-            bash "$T"
-          REMOTE
+          SHA="${{ inputs.target_sha }}"
+          VER="${{ inputs.target_version }}"
+          if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::target_sha must be an exact 40-char commit SHA (got: ${SHA:0:12}…)"
+            exit 1
+          fi
+          if ! echo "$VER" | grep -qE '^[0-9][A-Za-z0-9._+~-]*$'; then
+            echo "::error::target_version must start with a digit and contain no spaces (got: '$VER')"
+            exit 1
+          fi
+          # GHCR references must be lowercase (same normalization as build-ghcr.yml)
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:$SHA"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+          echo "release target: $VER @ $SHA"
+          echo "image:          $IMAGE"
+          echo "apply_sql:      ${APPLY_SQL:-none}"
+        env:
+          APPLY_SQL: ${{ inputs.apply_sql }}
 
-      - name: Post-deploy health verification (served commit must equal target)
+      - name: Record pre-release public baseline (best-effort, non-fatal)
+        run: |
+          echo "=== pre-release public probe (learn.kotodama.ir) ==="
+          curl -fsS --max-time 20 https://learn.kotodama.ir/api/health \
+            || echo "(public route currently UNREACHABLE — recorded as the BASELINE. The shared front line is an independent incident; this release continues — only the image + manifest are produced here.)"
+
+      - uses: actions/checkout@v7
+        with:
+          # the pinned release commit — NOT the dispatch tip
+          ref: ${{ inputs.target_sha }}
+          fetch-depth: 1
+
+      - name: Set up Docker Buildx (BuildKit + gha cache)
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR (workflow GITHUB_TOKEN)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push the image (immutable SHA tag)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/Dockerfile
+          platforms: linux/amd64 # the VPS arch (x86_64)
+          push: true
+          tags: ${{ steps.validate.outputs.image }}
+          build-args: |
+            NEXT_PUBLIC_BUILD_SHA=${{ inputs.target_sha }}
+            NEXT_PUBLIC_APP_VERSION=${{ inputs.target_version }}
+            NEXT_PUBLIC_ENV=production
+          cache-from: |
+            type=gha,scope=hanaso-web
+          cache-to: |
+            type=gha,scope=hanaso-web,mode=max,prune=true
+
+      - name: Record the image digest (sha256)
+        id: digest
         run: |
           set -euo pipefail
-          SHA='${{ inputs.target_sha }}'
-          VER='${{ inputs.target_version }}'
-          ok=0
+          IMAGE="${{ steps.validate.outputs.image }}"
+          DIGEST="$(docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+          if ! echo "$DIGEST" | grep -qE '^sha256:[0-9a-f]{64}$'; then
+            echo "::error::could not read a valid digest for $IMAGE (got: $DIGEST)"
+            exit 1
+          fi
+          echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
+          echo "image $IMAGE"
+          echo "digest $DIGEST"
+
+      - name: Smoke — pull the pushed image from GHCR and boot-check it
+        run: |
+          set -euo pipefail
+          # Pull back the exact tag from the registry (proves the pull path the
+          # VPS uses), then verify the image starts and answers /api/health.
+          IMAGE="${{ steps.validate.outputs.image }}"
+          docker pull "$IMAGE"
+          docker image inspect "$IMAGE" --format 'size={{.Size}} arch={{.Architecture}}'
+          SMOKE_SECRET="$(openssl rand -hex 32)"
+          docker run -d --name ghcr-smoke -e PORT=3100 -e HANASO_SESSION_SECRET="$SMOKE_SECRET" -p 127.0.0.1:3102:3100 "$IMAGE"
+          trap 'docker rm -f ghcr-smoke >/dev/null 2>&1 || true' EXIT
           for i in $(seq 1 30); do
-            H="$(curl -fsS --max-time 20 https://learn.kotodama.ir/api/health || true)"
-            if echo "$H" | grep -q "\"commit\":\"$SHA\"" && echo "$H" | grep -q "\"version\":\"$VER\""; then
-              echo "HEALTH OK after ${i} checks:"; echo "$H"
-              ok=1; break
+            if curl -fsS http://127.0.0.1:3102/api/health 2>/dev/null | grep -q '"ok":true'; then
+              echo "GHCR image smoke: HEALTH OK"
+              curl -fsS http://127.0.0.1:3102/api/health
+              exit 0
             fi
-            sleep 5
+            sleep 2
           done
-          if [ "$ok" != 1 ]; then
-            echo "::error::production did not serve $VER @ $SHA within the health window"
-            curl -fsS --max-time 20 https://learn.kotodama.ir/api/health || true
+          echo "::error::pushed image never became healthy on :3102"
+          docker logs --tail 50 ghcr-smoke || true
+          exit 1
+
+      - name: Refuse to reuse an existing release tag (bump target_version instead)
+        run: |
+          set -euo pipefail
+          TAG="v${{ inputs.target_version }}"
+          # public repo: releases are readable anonymously — no token needed here
+          CODE="$(curl -s -o /dev/null -w '%{http_code}' \
+            "https://api.github.com/repos/${{ github.repository }}/releases/tags/$TAG")"
+          if [ "$CODE" = "200" ]; then
+            echo "::error::release tag $TAG already exists — the manifest is immutable evidence. Bump target_version (e.g. -r02) and re-dispatch."
             exit 1
           fi
+          if [ "$CODE" != "404" ]; then
+            echo "::error::could not check release tag $TAG (HTTP $CODE) — retry"
+            exit 1
+          fi
+          echo "release tag $TAG is free"
 
-      - name: Deployment summary
+      - name: Publish the verified release manifest (GitHub Release)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ inputs.target_sha }}
+          VER: ${{ inputs.target_version }}
+          IMAGE: ${{ steps.validate.outputs.image }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+          APPLY_SQL: ${{ inputs.apply_sql }}
+        run: |
+          set -euo pipefail
+          TAG="v$VER"
+          APPLIED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          # manifest.json — the artifact the VPS applier re-verifies (digest,
+          # commit, version, sql list) before touching the server.
+          APPLY_SQL="$APPLY_SQL" SHA="$SHA" VER="$VER" IMAGE="$IMAGE" DIGEST="$DIGEST" \
+          APPLIED_AT="$APPLIED_AT" WF="${{ github.workflow }}" RUN_ID="${{ github.run_id }}" RUN_NUM="${{ github.run_number }}" \
+          python3 > manifest.json <<'PY'
+          import json, os
+          manifest = {
+              "schema": 1,
+              "product": "hanaso",
+              "commit": os.environ["SHA"],
+              "version": os.environ["VER"],
+              "image": os.environ["IMAGE"],
+              "digest": os.environ["DIGEST"],
+              "apply_sql": [s.strip() for s in os.environ.get("APPLY_SQL", "").split(",") if s.strip()],
+              "public_base": "https://learn.kotodama.ir",
+              "built_by": {
+                  "workflow": os.environ["WF"],
+                  "run_id": os.environ["RUN_ID"],
+                  "run_number": os.environ["RUN_NUM"],
+              },
+              "created_at": os.environ["APPLIED_AT"],
+          }
+          print(json.dumps(manifest, indent=2))
+          PY
+          cat manifest.json
+          # release notes (same fields, human-readable)
+          {
+            echo "## HANASO release $VER"
+            echo ""
+            echo "- target commit: \`${SHA}\`"
+            echo "- image: \`${IMAGE}\`"
+            echo "- digest: \`${DIGEST}\`"
+            echo "- ops/sql to apply on the VPS: \`${APPLY_SQL:-none}\`"
+            echo ""
+            echo "Apply on the VPS (owner admin terminal — no SSH, no curl|bash):"
+            echo '```bash'
+            echo "# 1) fetch + verify (git worktree of the release commit)"
+            echo "git -C /opt/hanaso-src fetch origin && git -C /opt/hanaso-src worktree add --detach /tmp/hanaso-apply $SHA"
+            echo "# 2) apply (backup → migrate → sql → staged swap → gates → auto-rollback)"
+            echo "HANASO_TARGET_SHA=$SHA HANASO_TARGET_VERSION=$VER bash /tmp/hanaso-apply/infra/deploy/apply-release.sh"
+            echo '```'
+          } > notes.md
+          gh release create "$TAG" \
+            --target "$SHA" \
+            --title "HANASO $VER @ ${SHA:0:12}" \
+            --notes-file notes.md \
+            manifest.json
+          echo "RELEASE: https://github.com/${{ github.repository }}/releases/tag/$TAG"
+
+      - name: Release summary
         if: always()
         run: |
-          echo "## Production Deploy Summary" >> $GITHUB_STEP_SUMMARY
-          echo "- target: ${{ inputs.target_version }} @ ${{ inputs.target_sha }}" >> $GITHUB_STEP_SUMMARY
-          echo "- site: https://learn.kotodama.ir" >> $GITHUB_STEP_SUMMARY
-          echo "- final health: $(curl -fsS --max-time 20 https://learn.kotodama.ir/api/health || echo unreachable)" >> $GITHUB_STEP_SUMMARY
+          {
+            echo "## Production Release Summary (SSH-free pipeline)"
+            echo "- target: ${{ inputs.target_version }} @ ${{ inputs.target_sha }}"
+            echo "- image: \`${{ steps.validate.outputs.image }}\`"
+            echo "- digest: \`${{ steps.digest.outputs.digest || 'not-reached' }}\`"
+            echo "- release: https://github.com/${{ github.repository }}/releases/tag/v${{ inputs.target_version }}"
+            echo ""
+            echo "Next steps (owner, via the admin terminal — NOT this workflow):"
+            echo "1. run \`infra/deploy/apply-release.sh\` on the VPS from a worktree of ${{ inputs.target_sha }}"
+            echo "2. dispatch **production-verify.yml** for the public-route verdict"
+          } >> "$GITHUB_STEP_SUMMARY"

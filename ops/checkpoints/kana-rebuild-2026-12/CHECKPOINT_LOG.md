@@ -116,3 +116,41 @@ decision, incident. After any session interruption, resume from the last entry.
 - `pnpm build` (production, standalone) verified locally: BUILD_ID ok.
 - NEXT (CP-6): CI green on CP-4/CP-5 → merge PR #286 → VPS backup + 0019 on
   production → GitHub Actions production deploy → post-deploy QA.
+
+## CP-6 · 2026-12-13 ~10:30 — SSH-free deploy pipeline built (branch deploy/ssh-free-production)
+
+- Owner directive (2026-12-13): SSH is FORBIDDEN for deployment; all builds/tests/
+  file+image generation in GitHub Actions; GHCR output tagged with the exact commit
+  SHA; VPS pulls verified output via HTTPS only; image pulls verified by digest;
+  no curl|bash; front server 87.107.129.210 is down as an INDEPENDENT incident
+  (app VPS 45.135.242.140 healthy: tier-1 ok:true @25a2373, tier-2a local SNI ok).
+- The old production-deploy.yml SSH path FAILED (run 49089637765, step "SSH — run the
+  pinned staged updater": SSH server broken). Production remains at 25a2373 (#284).
+- New pipeline on `deploy/ssh-free-production`:
+  - .github/workflows/production-deploy.yml REWRITTEN: validate 40-hex sha+version →
+    public baseline probe (non-fatal) → checkout pinned SHA → buildx push
+    ghcr.io/abolfazlprog/hanaso:<sha> (immutable) → digest record → smoke boot of the
+    pushed image → refuse duplicate release tags → GitHub Release v<version> with
+    manifest.json asset (image, sha256 digest, commit, version, apply_sql list).
+    NO SSH anywhere; contents:write + packages:write only.
+  - .github/workflows/production-verify.yml (new): public-route verdict workflow,
+    classified (PUBLIC OK / PUBLIC DOWN — front-line failure is never reported as a
+    deploy failure; app tier judged by apply-release.sh gates instead).
+  - infra/deploy/apply-release.sh (new, versioned applier — runs from a worktree of
+    the pinned commit, no curl|bash): release-manifest verify (commit+version+
+    digest must match exactly) → align /opt/hanaso-src clone to the SHA → .env
+    snapshot + verified pg_dump backup → docker pull with RepoDigest==manifest
+    digest gate → migrate → ops/sql from the pinned commit with ON_ERROR_STOP →
+    staged swap web+worker → tier-1 gate (commit must equal target; auto-rollback
+    on failure) → tier-2a local SNI gate (exit 3 on fail, no rollback) → tier-2b
+    public probe (classified, non-fatal) → dangling-layer prune + report.
+    Exit codes: 0 ok / 1 aborted-before-change / 2 tier-1 rollback / 3 tier-2a.
+  - infra/deploy/learn-kotodama/README.md §3 rewritten for the new canonical flow;
+    the old SSH+local-build path documented as superseded.
+- Verified before shipping: bash -n + shellcheck clean; evidence tables confirmed
+  live on production (content.lessons, app.station_progress, app.lesson_progress,
+  app.kana_srs_cards); .env untracked (checkout-safe); GHCR package exists (VPS
+  pulled 25a2373 from it on Dec 12); VPS /root/.docker/config.json has ghcr auth.
+- NEXT (still CP-6): merge this branch → dispatch production-deploy.yml for
+  0d771dc69fb7918b5bc098b913fc1c34b4e110d6 @ 1.1.0-hanaso34-r01 with apply_sql
+  0019_kana_rebuild_progress_reset.sql → apply via the admin terminal → QA.
