@@ -105,7 +105,7 @@ interface UnitResult {
   durationMs: number;
 }
 
-function VocabWritingPad({
+export function VocabWritingPad({
   units,
   meaningFa,
   reading,
@@ -128,11 +128,27 @@ function VocabWritingPad({
   audioAvailable: boolean;
   onDone: (results: UnitResult[]) => void;
 }) {
+  /**
+   * WRITING-REVIEW-C (mission §۴) — the per-unit stepper is an EXPLICIT state
+   * machine, not a chain of setState side effects:
+   *
+   *   idle ──pen/judgement──▶ writing ──last stroke accepted──▶ validating
+   *        ◀──reset/advance── accepting  ──confirm beat──▶ advancing ──▶ reset
+   *
+   * `commitUnit` is the ONLY place a unit is recorded. It runs synchronously
+   * in the canvas's onAttemptComplete event (never inside a state updater, so
+   * React can never drop or double-run it), it takes the committed index lock
+   * BEFORE publishing, and it publishes the results to the parent BEFORE any
+   * reset/advance. The last character therefore registers exactly once and
+   * can never get stuck; clearing the canvas afterwards cannot delete the
+   * recorded progress (results live in a ref, not in the canvas state).
+   */
+  type PadPhase = 'idle' | 'writing' | 'validating' | 'accepted' | 'advancing' | 'reset' | 'done';
   const [index, setIndex] = useState(0);
-  /* WRITING-REVIEW-C: results are WRITTEN functionally and lifted to the
-   * parent through onDone — the local array itself is never read here. */
-  const [, setResults] = useState<UnitResult[]>([]);
-  const [unitStart, setUnitStart] = useState(() => Date.now());
+  const [phase, setPhase] = useState<PadPhase>('idle');
+  /** Remount epoch — every unit gets a BRAND-NEW canvas, even when two
+   * consecutive units carry the same character (っ/ー or repeated kana). */
+  const [epoch, setEpoch] = useState(0);
   const [charDataMissing, setCharDataMissing] = useState(false);
   const [feedbackFa, setFeedbackFa] = useState<string | null>(null);
   const [attemptDone, setAttemptDone] = useState(false);
@@ -146,25 +162,57 @@ function VocabWritingPad({
   const [readingShown, setReadingShown] = useState(() => !readingHiddenDefault);
   /* B: slots stay small so the canvas owns the face */
   const slotSizeClass = 'size-7';
-  /* C: while the word is COMPLETED the index sits PAST the end — the
-   * finished pad renders units from the array itself; every code path that
-   * reads a live unit goes through this narrow, typed view instead. */
-  /* C: onDone through a ref — the rate() closures read writingResultsRef anyway. */
+  const unitStartRef = useRef<number>(Date.now());
+  /** The recorded results — a REF: the reset/advance path can never lose a
+   *  committed row, and the parent receives an immutable copy. */
+  const resultsRef = useRef<UnitResult[]>([]);
+  /** The re-entry lock: exactly ONE commit per unit index per card. */
+  const committedRef = useRef<Set<number>>(new Set());
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
-  /* C: the word-level completed flag — after it, the pad renders the
+  const advanceTimer = useRef<number | null>(null);
+  /** C: the word-level completed flag — after it, the pad renders the
    * finished state (all slots filled, canvas inert), never a writable step. */
   const [wordCompleted, setWordCompleted] = useState(false);
-  const advanceTimer = useRef<number | null>(null);
-  /* §3: while writing, index is ALWAYS a valid unit (the machine clamps on
+  /** §3: while writing, index is ALWAYS a valid unit (the machine clamps on
    * advance); once wordCompleted the live-unit view is null — the finished
    * state renders, never a writable canvas on an out-of-range index. */
-  const activeUnit: VocabWritingUnit | undefined = wordCompleted
+  const unit: VocabWritingUnit | undefined = wordCompleted
     ? undefined
     : index >= 0 && index < units.length
       ? units[index]
       : units[units.length - 1];
-  const unit: VocabWritingUnit | undefined = activeUnit;
+
+  /* unmount sweep — a pending advance beat never fires into a dead card */
+  useEffect(
+    () => () => {
+      if (advanceTimer.current !== null) window.clearTimeout(advanceTimer.current);
+    },
+    [],
+  );
+
+  /* A NEW card resets the machine completely — per-exercise isolation: no
+   * committed index, no recorded result, no canvas state can survive into the
+   * next card. The units array is the card's own (stable per card). */
+  useEffect(() => {
+    committedRef.current = new Set();
+    resultsRef.current = [];
+    if (advanceTimer.current !== null) window.clearTimeout(advanceTimer.current);
+    advanceTimer.current = null;
+    setIndex(0);
+    setPhase('idle');
+    setEpoch((e) => e + 1);
+    setAttemptDone(false);
+    setFeedbackFa(null);
+    setWordCompleted(false);
+    setReadingShown(!readingHiddenDefault);
+    setHintSignal(0);
+    setRestartSignal(0);
+    unitStartRef.current = Date.now();
+    // readingHiddenDefault is card-derived and travels with units; units is the
+    // card identity, so resetting on it is enough.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [units]);
 
   const liveChar = unit?.char;
   useEffect(() => {
@@ -184,80 +232,69 @@ function VocabWritingPad({
     };
   }, [liveChar]);
 
-  /* unmount sweep — a pending advance beat never fires into a dead card */
-  useEffect(
-    () => () => {
-      if (advanceTimer.current !== null) window.clearTimeout(advanceTimer.current);
-    },
-    [],
-  );
-
-  /* WRITING-REVIEW-C (mission §۴): the per-unit stepper is now an explicit
-   * mini state machine. `committedRef` is the re-entry lock: exactly ONE
-   * commit per character (index+char pair) — a redraw, a double
-   * onAttemptComplete, or a late timer after the word completed can NEVER
-   * append a second row, never re-fire onDone, never re-open a committed
-   * step. All state updates are functional (no stale-closure results). */
-  const committedRef = useRef<Set<number>>(new Set());
-  useEffect(() => {
-    // a NEW word/card resets the machine (the pad remounts per card via key,
-    // but the sweep keeps restarts honest too)
-    committedRef.current = new Set();
-  }, [units]);
-
-  const recordUnit = useCallback(
-    (verdict: UnitResult['verdict'], metrics: Omit<UnitResult, 'verdict' | 'character' | 'durationMs'>) => {
-      if (committedRef.current.has(index)) return; // idempotent: one cycle per character
-      committedRef.current.add(index);
-      const finishedAt = Date.now();
-      const char = units[index]!.char;
-      setResults((prev) => {
-        const row: UnitResult = {
-          character: char,
-          verdict,
-          ...metrics,
-          durationMs: finishedAt - unitStart,
-        };
-        const next = [...prev, row];
-        if (index + 1 >= units.length) onDoneRef.current?.(next); // word COMPLETED
-        return next;
-      });
-      setAttemptDone(false);
-      setRestartSignal((n) => n + 1); // the canvas REMOUNTS — every stroke of this unit is gone
-      if (index + 1 >= units.length) {
-        /* §3 (2026-12-10): the index NEVER overflows — the completed state is
-         * wordCompleted alone; index stays on the LAST unit so every render
-         * path reads a valid unit and the counter can never show total+1. */
-        setWordCompleted(true);
-      } else {
-        setIndex((i) => Math.min(i + 1, units.length - 1));
-        setUnitStart(Date.now());
-      }
-    },
-    [index, onDoneRef, unitStart, units],
-  );
-
-  /** §2ب — the confirm beat: the accepted unit settles (morph + slot fill),
-   *  THEN the canvas wipes for the next character. */
-  const scheduleAdvance = useCallback(
+  /**
+   * THE commit — runs in the canvas's onAttemptComplete event (a pointer
+   * handler), never inside a React state updater. Order is the contract:
+   *   1. take the per-index lock (a double onAttemptComplete, a redraw or a
+   *      late timer can never append a second row);
+   *   2. append the row to the results REF synchronously;
+   *   3. publish the immutable results to the parent BEFORE any reset;
+   *   4. only then schedule the visual confirm beat / advance / reset.
+   * The LAST unit commits exactly like every other one — and because the
+   * publish happens here (not in a setResults updater), it cannot be dropped.
+   */
+  const commitUnit = useCallback(
     (metrics: Omit<UnitResult, 'verdict' | 'character' | 'durationMs'>) => {
+      if (committedRef.current.has(index)) return; // idempotent: one cycle per character
+      const target = units[index];
+      if (!target) return;
+      committedRef.current.add(index);
+      const row: UnitResult = {
+        character: target.char,
+        verdict: 'pass',
+        ...metrics,
+        durationMs: Date.now() - unitStartRef.current,
+      };
+      resultsRef.current = [...resultsRef.current, row];
+      onDoneRef.current?.([...resultsRef.current]); // registered BEFORE reset
       setAttemptDone(true);
+      setFeedbackFa(fa.vocabReview.writingUnitAccepted);
+      setPhase((p) => (p === 'writing' || p === 'idle' ? 'validating' : p));
+      const isLast = index + 1 >= units.length;
       if (advanceTimer.current !== null) window.clearTimeout(advanceTimer.current);
       advanceTimer.current = window.setTimeout(() => {
         advanceTimer.current = null;
-        recordUnit('pass', metrics);
+        if (isLast) {
+          setPhase('accepted');
+          setWordCompleted(true); // the finished state — all slots filled, canvas inert
+          setPhase('done');
+          return;
+        }
+        setPhase('advancing');
+        setIndex((i) => Math.min(i + 1, units.length - 1));
+        setEpoch((e) => e + 1); // a BRAND-NEW canvas — no stroke survives
+        setRestartSignal((n) => n + 1);
+        setAttemptDone(false);
+        setFeedbackFa(null);
+        setUnitStart(Date.now());
+        setPhase('reset');
+        requestAnimationFrame(() => setPhase('idle'));
       }, 700);
     },
-    [recordUnit],
+    [index, units],
   );
+
+  const setUnitStart = (t: number) => {
+    unitStartRef.current = t;
+  };
 
   /* the slots — the written unit lands SMALL in its own box; pending boxes
    * stay EMPTY: a kanji slot never previews its glyph (mission §2ج) */
   const slotClass = (i: number) =>
     `grid place-items-center rounded-lg border-2 text-h3 font-black ${slotSizeClass} ${
-      i < index
+      i < index || wordCompleted
         ? 'border-success/60 bg-indigo-wash/60 text-indigo-deep'
-        : i === index && !wordCompleted
+        : i === index
           ? 'border-indigo bg-paper text-ink-faint animate-pulse'
           : 'border-dashed border-ink-faint/40 bg-card text-ink-faint'
     }`;
@@ -268,7 +305,11 @@ function VocabWritingPad({
      * R4: the OUTER pad no longer blocks the flip — only the canvas and the
      * control row do. Clicking the meaning/reading/slots (around the canvas)
      * flips the card like any other face, exactly as the owner asked. */
-    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5">
+    <div
+      className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5"
+      data-write-phase={phase}
+      data-write-unit={wordCompleted ? 'complete' : index}
+    >
       {/* §2B — THE PROMPT: the complete Persian meaning + the OPTIONAL audio
            button (never autoplay — the learner asks for help explicitly, so the
            writing stays challenging). */}
@@ -337,10 +378,9 @@ function VocabWritingPad({
       </div>
       {wordCompleted ? (
         /* §4 (2026-12-10): the ONE final result — the finished word rendered
-         * once, larger, in the correct LTR order. The duplicate «نتیجهٔ نوشتن
-         * واژه» chips block is REMOVED below; this block is the single
-         * completion surface. The card can still be flipped/rated at any time
-         * (the optional-writing law); writing simply never demands more. */
+         * once, larger, in the correct LTR order. The card can still be
+         * flipped/rated at any time (the optional-writing law); writing simply
+         * never demands more. */
         <div className="flex flex-col items-center gap-2 py-2" data-vocab-write-complete>
           <span className="text-caption font-bold text-success">{fa.vocabReview.writingDone}</span>
           <JaBlock className="text-h2 font-black leading-none tracking-wide text-indigo-deep" data-vocab-write-final>
@@ -364,12 +404,20 @@ function VocabWritingPad({
               character={unit.char}
               mode="free" // §2ج: write FROM MEMORY — no dashed ghost, no outline
               fit="face" // §2الف: height-driven — the square fits the face
-              key={`${unit.char}-${restartSignal}`}
+              /* epoch + index: a BRAND-NEW component instance per unit — the
+               * previous character's strokes, judgement and progress can never
+               * leak into the next one, even for a repeated character. */
+              key={`${epoch}-${index}-${unit.char}`}
               restartSignal={restartSignal}
               hintSignal={hintSignal} // §2ج — the explicit per-stroke guide flash
-              onJudgement={(j) => setFeedbackFa(j.feedbackFa)}
+              onJudgement={(j, state) => {
+                setFeedbackFa(j.feedbackFa);
+                setPhase((p) => (p === 'idle' ? 'writing' : p));
+                if (state.totalMisses >= 2) setHintSignal((n) => n + 1);
+              }}
               onAttemptComplete={(state) => {
-                scheduleAdvance({
+                setPhase('writing');
+                commitUnit({
                   strokesTotal: state.completed.length,
                   strokesFirstTry: state.firstTry,
                   totalMistakes: state.totalMisses,
@@ -391,7 +439,7 @@ function VocabWritingPad({
              buttons are GONE — a wrong stroke fades on its own and the learner
              simply draws again; the card can be flipped and rated at ANY time
              (the mission's «کارت نباید کاربر را مجبور کند نوشتن را کامل کند»). */}
-        {attemptDone ? null : (
+        {attemptDone || wordCompleted ? null : (
           <button
             type="button"
             onClick={() => setHintSignal((n) => n + 1)}

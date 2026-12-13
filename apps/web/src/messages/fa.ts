@@ -234,6 +234,7 @@ export const fa = {
       `حرف ${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
     /* §3 (2026-12-10): the completed counter state — never an invalid number. */
     writingDone: 'واژه تکمیل شد',
+    writingUnitAccepted: 'این حرف ثبت شد',
     writingClear: 'پاک‌کردن و تلاش دوباره',
     /* ROOT-FIX §2B/§2C (Issue #247): the writing front's new affordances */
     readingShow: 'نمایش خوانش',
