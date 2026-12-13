@@ -219,9 +219,10 @@ jobs:
             echo ""
             echo "Apply on the VPS (owner admin terminal — no SSH, no curl|bash):"
             echo '```bash'
-            echo "# 1) fetch + verify (git worktree of the release commit)"
-            echo "git -C /opt/hanaso-src fetch origin && git -C /opt/hanaso-src worktree add --detach /tmp/hanaso-apply $SHA"
-            echo "# 2) apply (backup → migrate → sql → staged swap → gates → auto-rollback)"
+            echo "# 1) fetch + stage the applier (worktree of THIS pipeline commit, not the target)"
+            echo "git -C /opt/hanaso-src fetch origin"
+            echo "git -C /opt/hanaso-src worktree add --detach /tmp/hanaso-apply ${{ github.sha }}"
+            echo "# 2) apply (manifest verify -> backup -> migrate -> sql -> staged swap -> gates -> auto-rollback)"
             echo "HANASO_TARGET_SHA=$SHA HANASO_TARGET_VERSION=$VER bash /tmp/hanaso-apply/infra/deploy/apply-release.sh"
             echo '```'
           } > notes.md

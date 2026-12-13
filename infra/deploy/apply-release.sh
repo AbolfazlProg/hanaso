@@ -23,12 +23,14 @@
 #   - The GitHub Release manifest is the single source of truth: its commit
 #     and version must match the requested target EXACTLY, and the pulled
 #     image's RepoDigest must equal the manifest digest before ANY change.
-#   - No curl|bash: every applied file (compose, ops/sql, this script
-#     itself) comes from a git checkout of the target commit.
+#   - No curl|bash: every applied file (compose, ops/sql, this script itself)
+#     comes from a git commit — the script from the pipeline commit's worktree,
+#     the target files from $SRC_DIR aligned to the pinned release commit.
 #   - The production .env is never printed; only key names and image tags.
 #
-# USAGE (from a checkout of the pinned release commit — see release notes)
-#   HANASO_TARGET_SHA=<40-hex> HANASO_TARGET_VERSION=<label> \
+# USAGE (from a worktree of the pipeline commit that ships this script — the
+#   TARGET release itself is the HANASO_TARGET_SHA below)
+#   HANASO_TARGET_SHA=<40-hex release> HANASO_TARGET_VERSION=<label> \
 #     bash /tmp/hanaso-apply/infra/deploy/apply-release.sh
 #
 # ENV OVERRIDES (all optional)
@@ -77,15 +79,18 @@ case "$TARGET_VERSION" in
   '' | *[[:space:]]*) die "HANASO_TARGET_VERSION must not be empty or contain spaces" ;;
 esac
 
-# This script MUST run from a checkout of the target commit: every applied
-# file (including this script) is pinned by the git SHA.
+# The applier runs from a git worktree of the PIPELINE commit (the commit that
+# contains this script). The TARGET commit (the product release being applied)
+# must exist in the same repository — the applier never reads any file from its
+# own checkout except itself: ops/sql and the compose files are read from
+# $SRC_DIR after it is aligned to the TARGET below.
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 git -C "$REPO_ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1 \
   || die "script is not inside a git work tree: $REPO_ROOT"
 SELF_SHA="$(git -C "$REPO_ROOT" rev-parse HEAD)"
-[ "$SELF_SHA" = "$TARGET_SHA" ] \
-  || die "applier worktree is at ${SELF_SHA:0:12}, but the target is ${TARGET_SHA:0:12} — run the applier FROM the pinned release commit (see the release notes)"
-log "applier integrity OK — running from the pinned commit ${SELF_SHA:0:12}"
+git -C "$REPO_ROOT" cat-file -e "${TARGET_SHA}^{commit}" 2>/dev/null \
+  || die "target commit ${TARGET_SHA:0:12} is not present in the applier's repository ($REPO_ROOT) — git fetch first, then re-run"
+log "applier integrity OK — applier @ ${SELF_SHA:0:12} (pipeline commit), target @ ${TARGET_SHA:0:12} (release commit)"
 
 # === deploy dir discovery ==============================================
 discover_deploy_dir() {
