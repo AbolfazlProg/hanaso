@@ -37,14 +37,13 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { ArrowLeft, HelpCircle, Mic, MicOff, Play, Volume2 } from 'lucide-react';
+import { ArrowLeft, Mic, MicOff, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { FuriganaText, type FuriganaToken } from '@/components/patterns/furigana-text';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
-import { loadWritingCharData } from '@/modules/writing';
-import { WritingCanvas } from '@/components/writing/writing-canvas';
+import { WritingReviewStepper } from '@/components/review-card/writing-stepper';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
 import { RatingButtons } from '@/components/review-card/rating-buttons';
 import { kanaPersianPronunciation } from '@/modules/vocab-srs/pronunciation';
@@ -105,7 +104,7 @@ interface UnitResult {
   durationMs: number;
 }
 
-function VocabWritingPad({
+export function VocabWritingPad({
   units,
   meaningFa,
   reading,
@@ -117,293 +116,26 @@ function VocabWritingPad({
   units: VocabWritingUnit[];
   /** §2B — the front's ONLY prompt: the COMPLETE Persian meaning. */
   meaningFa: string;
-  /** §2B — the reading rides above the canvas ONLY for a KANJI target (the
-   *  prompt for which kanji to produce). For a kana target it is NULL — there
-   *  the reading IS the answer (the letter list the mission bans). */
+  /** §2B — the reading rides above the canvas ONLY for a KANJI target. */
   reading: string | null;
-  /** §2B — a reading the learner was already taught defaults HIDDEN (one tap
-   *  reveals); an untaught reading shows — the learner needs the prompt. */
   readingHiddenDefault: boolean;
   onPlayAudio: () => void;
   audioAvailable: boolean;
   onDone: (results: UnitResult[]) => void;
 }) {
-  const [index, setIndex] = useState(0);
-  /* WRITING-REVIEW-C: results are WRITTEN functionally and lifted to the
-   * parent through onDone — the local array itself is never read here. */
-  const [, setResults] = useState<UnitResult[]>([]);
-  const [unitStart, setUnitStart] = useState(() => Date.now());
-  const [charDataMissing, setCharDataMissing] = useState(false);
-  const [feedbackFa, setFeedbackFa] = useState<string | null>(null);
-  const [attemptDone, setAttemptDone] = useState(false);
-  const [restartSignal, setRestartSignal] = useState(0);
-  /* §2C — the per-stroke guide flash: ONLY on an explicit tap, scoped to the
-   * stroke it was requested for (the canvas's zero-spoiler law). */
-  const [hintSignal, setHintSignal] = useState(0);
-  /* §5 (2026-12-10): readingShown starts from the taught state — an UNtaught
-   * reading is OPEN (the learner needs the prompt); a fully-taught reading
-   * starts HIDDEN and toggles BOTH ways on tap. */
-  const [readingShown, setReadingShown] = useState(() => !readingHiddenDefault);
-  /* B: slots stay small so the canvas owns the face */
-  const slotSizeClass = 'size-7';
-  /* C: while the word is COMPLETED the index sits PAST the end — the
-   * finished pad renders units from the array itself; every code path that
-   * reads a live unit goes through this narrow, typed view instead. */
-  /* C: onDone through a ref — the rate() closures read writingResultsRef anyway. */
-  const onDoneRef = useRef(onDone);
-  onDoneRef.current = onDone;
-  /* C: the word-level completed flag — after it, the pad renders the
-   * finished state (all slots filled, canvas inert), never a writable step. */
-  const [wordCompleted, setWordCompleted] = useState(false);
-  const advanceTimer = useRef<number | null>(null);
-  /* §3: while writing, index is ALWAYS a valid unit (the machine clamps on
-   * advance); once wordCompleted the live-unit view is null — the finished
-   * state renders, never a writable canvas on an out-of-range index. */
-  const activeUnit: VocabWritingUnit | undefined = wordCompleted
-    ? undefined
-    : index >= 0 && index < units.length
-      ? units[index]
-      : units[units.length - 1];
-  const unit: VocabWritingUnit | undefined = activeUnit;
-
-  const liveChar = unit?.char;
-  useEffect(() => {
-    if (!liveChar) return; // §3: the completed state has no live unit
-    let cancelled = false;
-    setCharDataMissing(false);
-    setFeedbackFa(null);
-    loadWritingCharData(liveChar)
-      .then(() => {
-        if (!cancelled) setCharDataMissing(false);
-      })
-      .catch(() => {
-        if (!cancelled) setCharDataMissing(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [liveChar]);
-
-  /* unmount sweep — a pending advance beat never fires into a dead card */
-  useEffect(
-    () => () => {
-      if (advanceTimer.current !== null) window.clearTimeout(advanceTimer.current);
-    },
-    [],
-  );
-
-  /* WRITING-REVIEW-C (mission §۴): the per-unit stepper is now an explicit
-   * mini state machine. `committedRef` is the re-entry lock: exactly ONE
-   * commit per character (index+char pair) — a redraw, a double
-   * onAttemptComplete, or a late timer after the word completed can NEVER
-   * append a second row, never re-fire onDone, never re-open a committed
-   * step. All state updates are functional (no stale-closure results). */
-  const committedRef = useRef<Set<number>>(new Set());
-  useEffect(() => {
-    // a NEW word/card resets the machine (the pad remounts per card via key,
-    // but the sweep keeps restarts honest too)
-    committedRef.current = new Set();
-  }, [units]);
-
-  const recordUnit = useCallback(
-    (verdict: UnitResult['verdict'], metrics: Omit<UnitResult, 'verdict' | 'character' | 'durationMs'>) => {
-      if (committedRef.current.has(index)) return; // idempotent: one cycle per character
-      committedRef.current.add(index);
-      const finishedAt = Date.now();
-      const char = units[index]!.char;
-      setResults((prev) => {
-        const row: UnitResult = {
-          character: char,
-          verdict,
-          ...metrics,
-          durationMs: finishedAt - unitStart,
-        };
-        const next = [...prev, row];
-        if (index + 1 >= units.length) onDoneRef.current?.(next); // word COMPLETED
-        return next;
-      });
-      setAttemptDone(false);
-      setRestartSignal((n) => n + 1); // the canvas REMOUNTS — every stroke of this unit is gone
-      if (index + 1 >= units.length) {
-        /* §3 (2026-12-10): the index NEVER overflows — the completed state is
-         * wordCompleted alone; index stays on the LAST unit so every render
-         * path reads a valid unit and the counter can never show total+1. */
-        setWordCompleted(true);
-      } else {
-        setIndex((i) => Math.min(i + 1, units.length - 1));
-        setUnitStart(Date.now());
-      }
-    },
-    [index, onDoneRef, unitStart, units],
-  );
-
-  /** §2ب — the confirm beat: the accepted unit settles (morph + slot fill),
-   *  THEN the canvas wipes for the next character. */
-  const scheduleAdvance = useCallback(
-    (metrics: Omit<UnitResult, 'verdict' | 'character' | 'durationMs'>) => {
-      setAttemptDone(true);
-      if (advanceTimer.current !== null) window.clearTimeout(advanceTimer.current);
-      advanceTimer.current = window.setTimeout(() => {
-        advanceTimer.current = null;
-        recordUnit('pass', metrics);
-      }, 700);
-    },
-    [recordUnit],
-  );
-
-  /* the slots — the written unit lands SMALL in its own box; pending boxes
-   * stay EMPTY: a kanji slot never previews its glyph (mission §2ج) */
-  const slotClass = (i: number) =>
-    `grid place-items-center rounded-lg border-2 text-h3 font-black ${slotSizeClass} ${
-      i < index
-        ? 'border-success/60 bg-indigo-wash/60 text-indigo-deep'
-        : i === index && !wordCompleted
-          ? 'border-indigo bg-paper text-ink-faint animate-pulse'
-          : 'border-dashed border-ink-faint/40 bg-card text-ink-faint'
-    }`;
-
+  /* REVIEW-WRITING §3 (2026-12-13): the SAME writing surface as the kana
+   * review — one prompt, one state machine, one canvas-per-unit law. Only the
+   * prompt content differs (meaning vs the kana's sound). */
   return (
-    /* flex-1 min-h-0: the pad OWNS the face's free height and gives it to the
-     * canvas — the whole writing UI stays inside the fixed card face (§2الف).
-     * R4: the OUTER pad no longer blocks the flip — only the canvas and the
-     * control row do. Clicking the meaning/reading/slots (around the canvas)
-     * flips the card like any other face, exactly as the owner asked. */
-    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5">
-      {/* §2B — THE PROMPT: the complete Persian meaning + the OPTIONAL audio
-           button (never autoplay — the learner asks for help explicitly, so the
-           writing stays challenging). */}
-      <div
-        className="flex w-full max-w-full flex-wrap items-center justify-center gap-1.5"
-        data-vocab-front="write-prompt"
-      >
-        <p className="max-w-full truncate text-body font-black leading-snug text-ink">{meaningFa}</p>
-        {audioAvailable ? (
-          <button
-            type="button"
-            onClick={onPlayAudio}
-            data-no-flip
-            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-ink/30 px-3 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
-            aria-label={fa.vocabReview.playSound}
-            data-vocab-write-audio
-          >
-            <Volume2 aria-hidden className="size-4" />
-            {fa.vocabReview.playSound}
-          </button>
-        ) : null}
-      </div>
-      {/* §2B — the reading line: ONLY for a kanji target (clear size); a
-           TAUGHT reading defaults hidden and reveals on tap (the furigana
-           rule); a kana target shows NO reading — it would spell the answer. */}
-      {reading ? (
-        readingShown ? (
-          <div className="flex items-baseline gap-2" data-vocab-front="write-reading">
-            <span className="text-caption font-bold text-indigo-deep">{fa.vocabReview.readingSection}</span>
-            <JaBlock className="text-h3 font-black leading-none text-ink" data-vocab-reading-text>
-              {reading}
-            </JaBlock>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setReadingShown((v) => !v)}
-            data-no-flip
-            className="text-caption font-bold text-ink-soft underline underline-offset-4"
-            data-vocab-reading-reveal
-          >
-            {fa.vocabReview.readingShow}
-          </button>
-        )
-      ) : null}
-      <span className="text-caption font-bold text-indigo-deep" data-vocab-write-progress>
-        {wordCompleted
-          ? fa.vocabReview.writingDone
-          : fa.vocabReview.writingProgress(Math.min(index + 1, units.length), units.length)}
-      </span>
-      {/* §2 (2026-12-10): the slot row is an LTR ISLAND — the RTL page's flex
-       * reversed the visual order (だいがく rendered く が い だ). The row
-       * carries dir="ltr" + unicode-bidi isolate; each slot stays a plain
-       * glyph box (no nested bidi). */}
-      <div
-        className="flex flex-wrap items-center justify-center gap-1"
-        dir="ltr"
-        style={{ unicodeBidi: 'isolate' }}
-        data-vocab-write-slots
-      >
-        {units.map((u, i) => (
-          <span key={`${u.char}-${i}`} className={slotClass(i)} aria-hidden>
-            {i < index || wordCompleted ? u.char : ''}
-          </span>
-        ))}
-      </div>
-      {wordCompleted ? (
-        /* §4 (2026-12-10): the ONE final result — the finished word rendered
-         * once, larger, in the correct LTR order. The duplicate «نتیجهٔ نوشتن
-         * واژه» chips block is REMOVED below; this block is the single
-         * completion surface. The card can still be flipped/rated at any time
-         * (the optional-writing law); writing simply never demands more. */
-        <div className="flex flex-col items-center gap-2 py-2" data-vocab-write-complete>
-          <span className="text-caption font-bold text-success">{fa.vocabReview.writingDone}</span>
-          <JaBlock className="text-h2 font-black leading-none tracking-wide text-indigo-deep" data-vocab-write-final>
-            {units.map((u) => u.char).join('')}
-          </JaBlock>
-        </div>
-      ) : charDataMissing ? (
-        <div className="w-full rounded-lg border border-ink-faint/30 bg-card p-2 text-center text-caption text-ink-soft">
-          {fa.vocabReview.writingDataMissing}
-        </div>
-      ) : (
-        /* the floor: even a cramped face gives the pen square a usable
-         * minimum; the face's ONE scroll absorbs the rest (§2الف) */
-        <div
-          className="flex min-h-[14rem] w-full flex-[3_1_0%] items-center justify-center"
-          data-vocab-write-canvas
-          data-no-flip
-        >
-          {unit ? (
-            <WritingCanvas
-              character={unit.char}
-              mode="free" // §2ج: write FROM MEMORY — no dashed ghost, no outline
-              fit="face" // §2الف: height-driven — the square fits the face
-              key={`${unit.char}-${restartSignal}`}
-              restartSignal={restartSignal}
-              hintSignal={hintSignal} // §2ج — the explicit per-stroke guide flash
-              onJudgement={(j) => setFeedbackFa(j.feedbackFa)}
-              onAttemptComplete={(state) => {
-                scheduleAdvance({
-                  strokesTotal: state.completed.length,
-                  strokesFirstTry: state.firstTry,
-                  totalMistakes: state.totalMisses,
-                });
-              }}
-            />
-          ) : null}
-        </div>
-      )}
-      {feedbackFa ? (
-        <p className="text-caption text-ink-soft" data-vocab-write-feedback>
-          {feedbackFa}
-        </p>
-      ) : null}
-      <div className="flex items-center gap-2" data-no-flip>
-        {/* §2C — the per-stroke HINT: flashes ONLY the expected stroke's guide
-             for the stroke it was requested for — precise, never the whole
-             answer (the zero-spoiler law). R4: the redundant clear/retry/skip
-             buttons are GONE — a wrong stroke fades on its own and the learner
-             simply draws again; the card can be flipped and rated at ANY time
-             (the mission's «کارت نباید کاربر را مجبور کند نوشتن را کامل کند»). */}
-        {attemptDone ? null : (
-          <button
-            type="button"
-            onClick={() => setHintSignal((n) => n + 1)}
-            className="flex h-8 items-center gap-1.5 rounded-full border border-ink/30 px-2.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
-            data-vocab-write-hint
-          >
-            <HelpCircle aria-hidden className="size-3.5" />
-            {fa.vocabReview.writingHint}
-          </button>
-        )}
-      </div>
-    </div>
+    <WritingReviewStepper
+      units={units}
+      promptFa={meaningFa}
+      reading={reading}
+      readingHiddenDefault={readingHiddenDefault}
+      onPlayAudio={onPlayAudio}
+      audioAvailable={audioAvailable}
+      onDone={onDone}
+    />
   );
 }
 
@@ -538,6 +270,7 @@ export function VocabReviewRunner({
   preview = false,
   embedded = false,
   onAdvance,
+  onReveal,
 }: {
   cards: VocabSrsReviewCard[];
   loadFailed: boolean;
@@ -556,9 +289,16 @@ export function VocabReviewRunner({
    *  session decides the next card (onAdvance), never this runner. */
   embedded?: boolean;
   onAdvance?: (outcome: 'rated' | 'skipped') => void;
+  /** REVIEW-WRITING §3 (unified reveal): EMBEDDED in the unified runner the
+   *  reveal heartbeat reports the face HERE — the MIXED session's ONE
+   *  `revealed` flag is the one that survives a refresh; the per-category
+   *  /vocab/reveal writes a different session and is never called. */
+  onReveal?: (revealed: boolean) => void;
 }) {
   const onAdvanceRef = useRef(onAdvance);
   onAdvanceRef.current = onAdvance;
+  const onRevealRef = useRef(onReveal);
+  onRevealRef.current = onReveal;
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
   // the deck IS the server session's order — NO client shuffle (V6 §7).
@@ -585,6 +325,12 @@ export function VocabReviewRunner({
     heartbeat: useCallback(
       (_card: VocabSrsReviewCard | undefined, isRevealed: boolean) => {
         if (preview) return; // preview: the face is never persisted
+        /* EMBEDDED: the MIXED session's ONE reveal flag is persisted (via
+         * onReveal) — never the per-category vocab session. */
+        if (onRevealRef.current) {
+          onRevealRef.current(isRevealed);
+          return;
+        }
         void fetch('/api/review/vocab/reveal', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
@@ -638,6 +384,7 @@ export function VocabReviewRunner({
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
+            ...(embeddedRef.current ? { managed: 'unified' as const } : {}),
             reviews: [
               {
                 wordId: card.wordId,

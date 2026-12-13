@@ -340,3 +340,20 @@ export function strokeInfoFa(data: WritingCharData, index: number): StrokeInfoFa
     movementFa: movementHintFa(median),
   };
 }
+
+/**
+ * REVIEW-WRITING §1 (2026-12-13) — the same stroke narration for ONE PART of
+ * a compound glyph (りゃ・ヒャ): the geometry is the part's own (its own canvas
+ * box), while the numbering is the compound's GLOBAL stroke number — the
+ * learner sees «ضربهٔ ۳ از ۵» for the small kana's first stroke, never a
+ * restarting count. Pure; exported for the regression tests.
+ */
+export function strokeInfoFaAt(
+  data: WritingCharData,
+  localIndex: number,
+  globalIndex: number,
+  globalTotal: number,
+): StrokeInfoFa {
+  const info = strokeInfoFa(data, localIndex);
+  return { ...info, label: `ضربهٔ ${faNum(globalIndex + 1)} از ${faNum(globalTotal)}` };
+}

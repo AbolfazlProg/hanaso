@@ -66,7 +66,22 @@ function requiredChars() {
   );
   const all = [...new Set([...glyphs, ...confusables])].sort();
   if (all.length === 0) throw new Error('kana-items.ts yielded no glyphs — refusing to empty the data set');
-  return all;
+  /* REVIEW-WRITING §1 (2026-12-13): a compound glyph (りゃ・ヒャ…) is rendered
+   * as TWO independent glyphs by the client (one WritingCanvas per code
+   * point). Each code point therefore needs its own shipped asset — the small
+   * kana (ゃ・ュ・ョ…) too, which were never emitted before. */
+  const codePoints = [...new Set(all.flatMap((ch) => [...ch]))].sort();
+  return codePoints;
+}
+
+/** The compound glyphs the content practices (りゃ・ヒャ…). */
+function compoundGlyphs() {
+  const src = readFileSync(path.join(webRoot, 'src/modules/curriculum/content/kana-items.ts'), 'utf8');
+  const glyphs = [...src.matchAll(/glyph: '([^']+)'/g)].map((m) => m[1]);
+  const confusables = [...src.matchAll(/confusableWith: \[([^\]]*)\]/g)].flatMap((m) =>
+    [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]),
+  );
+  return [...new Set([...glyphs, ...confusables])].filter((ch) => [...ch].length > 1).sort();
 }
 
 /**
@@ -364,13 +379,23 @@ function buildChar(ch, svgOf, parser) {
   index.chars[ch] = { strokes: strokes.length };
 }
 
-for (const ch of [...chars].sort()) {
-  const parts = partsOf(ch);
-  const dPaths = parts.flatMap((p) => strokePathsOf(readFileSync(path.join(vendorDir, `${p}.svg`), 'utf8')));
+/** A part's placement inside a compound glyph (109-space). The base kana keeps
+ *  the standard size; the small kana is scaled down and moved to the lower
+ *  right — the actual compound layout (REVIEW-WRITING §1, 2026-12-13). */
+const COMPOUND_PARTS = {
+  base: { scale: 0.58, x: 0.02 * KVG_SIZE, y: 0.02 * KVG_SIZE },
+  small: { scale: 0.4, x: 0.54 * KVG_SIZE, y: 0.44 * KVG_SIZE },
+};
+
+function transformSegs(segs, t) {
+  return segs.map((seg) => seg.map((p) => ({ x: p.x * t.scale + t.x, y: p.y * t.scale + t.y })));
+}
+
+/** Emit one writing-data JSON from already-parsed stroke paths. */
+function emitGlyph(ch, parsed) {
   const strokes = [];
   const medians = [];
-  for (const d of dPaths) {
-    const segs = parsePath(d);
+  for (const segs of parsed) {
     strokes.push(scalePath(segs));
     const flat = flatten(segs).map((p) => ({ x: p.x * SCALE, y: p.y * SCALE }));
     const totalLen = flat.reduce(
@@ -392,6 +417,27 @@ for (const ch of [...chars].sort()) {
   }
   writeFileSync(path.join(outDir, `${ch}.json`), `${JSON.stringify({ strokes, medians })}\n`);
   index.chars[ch] = { strokes: strokes.length };
+}
+
+/* every SINGLE code point the content practices — including the small kana
+ * (ゃ・ュ・ョ…) that compound glyphs are made of. */
+for (const ch of [...chars].sort()) {
+  const dPaths = strokePathsOf(readFileSync(path.join(vendorDir, `${ch}.svg`), 'utf8'));
+  emitGlyph(ch, dPaths.map(parsePath));
+}
+
+/* every COMPOUND glyph: the base kana + the small kana placed at the lower
+ * right — never two full-size glyphs on the same coordinates (the overlap bug
+ * that produced the broken りゃ/ヒャ sheets). */
+for (const ch of compoundGlyphs()) {
+  const parts = partsOf(ch);
+  const parsed = [];
+  parts.forEach((p, i) => {
+    const t = i === 0 ? COMPOUND_PARTS.base : COMPOUND_PARTS.small;
+    const dPaths = strokePathsOf(readFileSync(path.join(vendorDir, `${p}.svg`), 'utf8'));
+    for (const d of dPaths) parsed.push(transformSegs(parsePath(d), t));
+  });
+  emitGlyph(ch, parsed);
 }
 
 /* KANJI-TWO-PHASE §۱ — the N5 kanji set: general grammar (M/c/s/S/C). */

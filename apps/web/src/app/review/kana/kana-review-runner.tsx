@@ -37,7 +37,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Ear, Eraser, Eye, Mic, MicOff, PenLine, Play, Volume2 } from 'lucide-react';
+import { ArrowLeft, Ear, Eye, Mic, MicOff, PenLine, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
@@ -46,6 +46,7 @@ import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components
 import { RatingButtons } from '@/components/review-card/rating-buttons';
 import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader, SkipNote } from '@/components/review-card/session-frame';
 import { useRecorder } from '@/components/review-card/use-recorder';
+import { WritingReviewStepper, type WritingReviewResult } from '@/components/review-card/writing-stepper';
 import type { KanaSrsReviewCard, KanaStrokeSheet } from '@/modules/kana-srs/resolve';
 import type { KanaSrsDimension } from '@/modules/kana-srs/scheduler';
 
@@ -125,6 +126,7 @@ export function KanaReviewRunner({
   preview = false,
   embedded = false,
   onAdvance,
+  onReveal,
 }: {
   cards: KanaSrsReviewCard[];
   loadFailed: boolean;
@@ -147,9 +149,16 @@ export function KanaReviewRunner({
    *  MIXED session's pointer is the one that moves. */
   embedded?: boolean;
   onAdvance?: (outcome: 'rated' | 'skipped') => void;
+  /** REVIEW-WRITING §3 (unified reveal): EMBEDDED in the unified runner the
+   *  reveal heartbeat reports the face HERE — the MIXED session's ONE
+   *  `revealed` flag is the one that survives a refresh; the per-category
+   *  /kana/reveal writes a different session and is never called. */
+  onReveal?: (revealed: boolean) => void;
 }) {
   const onAdvanceRef = useRef(onAdvance);
   onAdvanceRef.current = onAdvance;
+  const onRevealRef = useRef(onReveal);
+  onRevealRef.current = onReveal;
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
   // V6 §7 (live fix): the deck IS the server session's order — NO client
@@ -163,10 +172,18 @@ export function KanaReviewRunner({
   const [skipped, setSkipped] = useState(0);
   const [done, setDone] = useState(false);
   const [nextDue, setNextDue] = useState<string | null>(null);
+  /** REVIEW-WRITING §3 — the kana writing front uses the SAME stepper as the
+   *  vocab writing front. Its committed unit result rides the rating. */
+  const writingResultsRef = useRef<WritingReviewResult[]>([]);
   /** V8 (report #3): refresh the server props when the session ends so the
    *  nav's review badge shows the TRUE remaining count (the skipped cards
    *  stay in today's list). */
   const router = useRouter();
+
+  /* a NEW card starts with no writing result — per-exercise isolation. */
+  useEffect(() => {
+    writingResultsRef.current = [];
+  }, [cards[0]?.kanaId, cards[0]?.dimension]);
 
   /* The gesture callbacks resolve AFTER skip/back are defined below — the
    * engine reads them through refs (its own), so these forwarders stay
@@ -185,6 +202,12 @@ export function KanaReviewRunner({
       (nextCard: KanaSrsReviewCard | undefined, isRevealed: boolean) => {
         if (!nextCard) return;
         if (preview) return; // V10 preview: the face is never persisted
+        /* EMBEDDED: the MIXED session's ONE reveal flag is persisted (via
+         * onReveal) — never the per-category kana session. */
+        if (onRevealRef.current) {
+          onRevealRef.current(isRevealed);
+          return;
+        }
         void fetch('/api/review/kana/reveal', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
@@ -274,6 +297,7 @@ export function KanaReviewRunner({
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
+            ...(embeddedRef.current ? { managed: 'unified' as const } : {}),
             reviews: [
               {
                 kanaId: card.kanaId,
@@ -281,6 +305,18 @@ export function KanaReviewRunner({
                 rating,
                 clientReviewId: id,
                 recorded: card.dimension === 'speaking' && recorder.state === 'recorded',
+                ...(card.dimension === 'writing' && writingResultsRef.current.length > 0
+                  ? {
+                      writingAttempt: writingResultsRef.current.map((r) => ({
+                        character: r.character,
+                        verdict: r.verdict,
+                        strokesTotal: r.strokesTotal,
+                        strokesFirstTry: r.strokesFirstTry,
+                        totalMistakes: r.totalMistakes,
+                        durationMs: r.durationMs,
+                      })),
+                    }
+                  : {}),
               },
             ],
           }),
@@ -462,15 +498,26 @@ export function KanaReviewRunner({
               ) : null}
 
               {card.dimension === 'writing' ? (
-                /* FIX-C (owner 2026-12-07): the front is gesture-live again —
-                 * only the PAD itself (inside KanaWritingPad) is no-flip. */
+                /* REVIEW-WRITING §3: the kana writing front is the SAME
+                 * stepper the vocab writing front uses — one prompt, one
+                 * canvas-per-unit law, one commit state machine, one optional
+                 * flip/rate. Only the prompt content differs (the kana's
+                 * sound instead of a word's meaning). */
                 <div className="flex w-full flex-col items-center gap-2">
-                  <p className="text-lead font-bold text-ink" dir="ltr">
-                    {card.romaji}
-                  </p>
                   {card.pronunciationFa ? <p className="text-caption text-ink-soft">{card.pronunciationFa}</p> : null}
                   <p className="text-caption text-ink-soft">{fa.kanaReview.writePrompt}</p>
-                  <KanaWritingPad />
+                  <WritingReviewStepper
+                    units={[{ char: card.glyph, kind: 'kana', available: true }]}
+                    promptFa={card.romaji}
+                    reading={null}
+                    readingHiddenDefault={false}
+                    onPlayAudio={() => void play(card.audio)}
+                    audioAvailable={!!card.audio}
+                    onDone={(results) => {
+                      writingResultsRef.current = results;
+                    }}
+                    doneLabelFa={fa.kanaReview.writingDoneFa}
+                  />
                 </div>
               ) : null}
 
@@ -675,81 +722,5 @@ export function KanaReviewRunner({
         </p>
       ) : null}
     </section>
-  );
-}
-
-/* ------------------------------------------------------- writing scratchpad */
-
-/** Voluntary scratchpad for the writing front — touch, mouse and pen all land
- *  through ONE pointer path (setPointerCapture), so a finger, a mouse and a
- *  stylus write identically. The reveal stays the judgment. */
-function KanaWritingPad() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const drawing = useRef(false);
-
-  const clear = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }, []);
-
-  const point = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return null;
-    const rect = canvas.getBoundingClientRect();
-    const scale = canvas.width / rect.width;
-    return { x: (e.clientX - rect.left) * scale, y: (e.clientY - rect.top) * scale };
-  };
-
-  return (
-    /* FIX-C: the pad (canvas + clear) is the ONLY no-flip zone on the card —
-     * drawing never flips/drag the card; everything else on the writing front
-     * follows the normal card gestures. */
-    <div className="flex w-full flex-col items-center gap-1.5" data-no-flip>
-      <canvas
-        ref={canvasRef}
-        width={280}
-        height={280}
-        className="touch-none rounded-xl border-2 border-dashed border-indigo/40 bg-paper shadow-inner sm:size-56"
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          drawing.current = true;
-          const ctx = canvasRef.current?.getContext('2d');
-          const p = point(e);
-          if (ctx && p) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineWidth = 8;
-            ctx.lineCap = 'round';
-            ctx.strokeStyle = '#312e81';
-          }
-        }}
-        onPointerMove={(e) => {
-          if (!drawing.current) return;
-          const ctx = canvasRef.current?.getContext('2d');
-          const p = point(e);
-          if (ctx && p) {
-            ctx.lineTo(p.x, p.y);
-            ctx.stroke();
-          }
-        }}
-        onPointerUp={() => {
-          drawing.current = false;
-        }}
-        onPointerLeave={() => {
-          drawing.current = false;
-        }}
-      />
-      <button
-        type="button"
-        onClick={clear}
-        className="flex items-center gap-1.5 text-small text-ink-soft underline underline-offset-4"
-      >
-        <Eraser aria-hidden className="size-4" />
-        {fa.kanaReview.clearCanvas}
-      </button>
-    </div>
   );
 }

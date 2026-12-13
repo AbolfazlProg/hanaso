@@ -64,9 +64,9 @@ import type { KanaItem } from '@/modules/curriculum/types';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
 import { ExampleAudioButton } from '@/components/curriculum/example-audio-button';
-import { WritingCanvas } from '@/components/writing/writing-canvas';
+import { KanaWritingCanvas, partOfStroke } from '@/components/writing/kana-writing-canvas';
 import { loadWritingCharData, writingAvailability, type WritingCharData } from '@/modules/writing';
-import { strokeInfoFa, type StrokeInfoFa } from '@/modules/writing/render';
+import { strokeInfoFaAt, type StrokeInfoFa } from '@/modules/writing/render';
 import type { StrokeJudgement, WritingAttemptState } from '@/modules/writing/engine';
 import { createAttemptState } from '@/modules/writing/engine';
 import { useAudioToggle } from '@/modules/audio/toggle-playback';
@@ -178,7 +178,15 @@ export function KanaCard({
 }: KanaCardProps): React.JSX.Element {
   const teaching = KANA_TEACHING_BY_ID[kana.kanaId];
   const [stage, setStage] = useState<KanaStage>(() => normalizeKanaStage(initialProgress?.stage));
-  const [charData, setCharData] = useState<WritingCharData | null>(null);
+  const [partsData, setPartsData] = useState<WritingCharData[] | null>(null);
+  const parts = useMemo(() => [...kana.glyph], [kana.glyph]);
+  /** Prefix sums of the parts' stroke counts — the GLOBAL stroke numbering. */
+  const offsets = useMemo(() => {
+    const out = [0];
+    if (partsData) for (const p of partsData) out.push(out[out.length - 1]! + p.medians.length);
+    return out;
+  }, [partsData]);
+  const totalStrokes = offsets[offsets.length - 1] ?? 0;
   const [demoStroke, setDemoStroke] = useState(-1);
   const [attempt, setAttempt] = useState<WritingAttemptState | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -206,20 +214,32 @@ export function KanaCard({
   }, []);
 
   // -------------------------------------------------- data + stage persistence
+  // REVIEW-WRITING §1 (2026-12-13): a compound kana (りゃ・ヒャ…) is written as
+  // TWO independent glyphs. The card loads EACH code point's stroke data (the
+  // small kana too — the builder now ships it) and the canvas renders one
+  // WritingCanvas per part; the narration below addresses the active part with
+  // its GLOBAL stroke number (ضربهٔ ۳ از ۵), never a restarting local count.
   useEffect(() => {
     let cancelled = false;
-    void writingAvailability(kana.glyph).then((a) => {
-      if (cancelled || a.status !== 'available') return;
-      loadWritingCharData(kana.glyph)
-        .then((d) => {
-          if (!cancelled) setCharData(d);
-        })
-        .catch(() => undefined);
-    });
+    setPartsData(null);
+    void Promise.all(
+      parts.map((p) =>
+        writingAvailability(p).then((a) => {
+          if (a.status !== 'available') throw new Error(`stroke data for "${p}" not shipped`);
+          return loadWritingCharData(p);
+        }),
+      ),
+    )
+      .then((d) => {
+        if (!cancelled) setPartsData(d);
+      })
+      .catch(() => {
+        if (!cancelled) setPartsData(null);
+      });
     return () => {
       cancelled = true;
     };
-  }, [kana.glyph]);
+  }, [parts]);
 
   useEffect(() => {
     if (stageEnteredRef.current === stage) return;
@@ -358,7 +378,7 @@ export function KanaCard({
         mode,
         verdict:
           state.totalMisses === 0 ? 'correct' : state.assistedCount > 0 ? 'correct_with_hints' : 'accepted_with_review',
-        strokesTotal: charData?.medians.length ?? 0,
+        strokesTotal: totalStrokes,
         strokesFirstTry: state.firstTry,
         totalMistakes: state.totalMisses,
         hintsShown: state.assistedCount,
@@ -366,7 +386,7 @@ export function KanaCard({
         durationMs: attemptStartRef.current ? Date.now() - attemptStartRef.current : state.history.length * 3000,
       });
     },
-    [charData, kana.glyph, onWritingAttempt],
+    [kana.glyph, onWritingAttempt, totalStrokes],
   );
 
   const onGuidedComplete = useCallback(() => {
@@ -395,13 +415,15 @@ export function KanaCard({
   const currentStrokeIndex = showingTeaching
     ? Math.max(demoStroke, 0)
     : attempt
-      ? Math.min(attempt.expectedIndex, (charData?.medians.length ?? 1) - 1)
+      ? Math.min(attempt.expectedIndex, Math.max(totalStrokes, 1) - 1)
       : 0;
+  /** The part that owns the current global stroke + its local index. */
+  const currentPart = partOfStroke(offsets, currentStrokeIndex);
+  const currentLocal = currentStrokeIndex - (offsets[currentPart] ?? 0);
   const strokeInfo: StrokeInfoFa | null = useMemo(
-    () => (charData ? strokeInfoFa(charData, currentStrokeIndex) : null),
-    [charData, currentStrokeIndex],
+    () => (partsData ? strokeInfoFaAt(partsData[currentPart]!, currentLocal, currentStrokeIndex, totalStrokes) : null),
+    [partsData, currentPart, currentLocal, currentStrokeIndex, totalStrokes],
   );
-  const totalStrokes = charData?.medians.length ?? 0;
 
   const mn = teaching?.mnemonic;
   /** §15 (TASK-LEARNING-09) — the mnemonic story renders for EVERY kana that
@@ -770,7 +792,13 @@ export function KanaCard({
           oversized), the info track caps at 34rem (readable line lengths),
           and the whole row centers in whatever space remains — smart use of
           the width, never forced filling. */}
-      <div className="grid grid-cols-1 gap-6 @min-[42rem]:grid-cols-[minmax(19rem,26rem)_minmax(19rem,34rem)] @min-[42rem]:items-start @min-[42rem]:justify-center @min-[42rem]:gap-8">
+      <div
+        className={`grid grid-cols-1 gap-6 @min-[42rem]:items-start @min-[42rem]:justify-center @min-[42rem]:gap-8 ${
+          parts.length > 1
+            ? '@min-[42rem]:grid-cols-[minmax(19rem,44rem)_minmax(19rem,26rem)]'
+            : '@min-[42rem]:grid-cols-[minmax(19rem,26rem)_minmax(19rem,34rem)]'
+        }`}
+      >
         {/* ---- group 1 «رسم و ترتیب نوشتن» — the canvas column (owner §5).
             The heart of the lesson; never unmounts (§3). The STAGE PANEL now
             lives HERE (with the canvas it narrates — the old layout put it in
@@ -778,8 +806,8 @@ export function KanaCard({
             از هم جدا افتاده‌اند» audit flagged). This wrapper is the scroll
             target when practice begins (Addendum-5 §1 kept). */}
         <div ref={canvasAnchorRef} className="flex min-w-0 flex-col gap-3" data-canvas-anchor>
-          <WritingCanvas
-            character={kana.glyph}
+          <KanaWritingCanvas
+            glyph={kana.glyph}
             mode={stage === 'intro' ? 'intro' : stage === 'ready' || stage === 'done' ? 'reference' : stage}
             restartSignal={restartSignal}
             replaySignal={replaySignal}
@@ -861,23 +889,35 @@ export function KanaCard({
           {/* Addendum-4 §2/§3 — ready: the FULL stroke-order overview. This panel
               is completely INDEPENDENT of «تکرار آموزش» — a replay re-runs the
               animation inside the canvas only; nothing around it moves. */}
-          {stage === 'ready' && charData ? (
+          {stage === 'ready' && partsData ? (
             <div className="rounded-md border border-ai/40 bg-indigo-wash/40 p-4" data-stage-panel="order">
               <p className="text-body font-bold text-ink">{fa.curriculum.kanaStageOrderTitle}</p>
               <ol className="mt-2 space-y-1.5">
-                {charData.medians.map((_, i) => {
-                  const info = strokeInfoFa(charData, i);
-                  return (
-                    <li key={i} className="flex items-baseline gap-2 text-small leading-[var(--leading-fa)] text-ink">
-                      <span className="inline-grid size-6 shrink-0 place-items-center rounded-full border border-shu/60 bg-card text-caption font-bold text-shu-deep">
-                        {faNum(i + 1)}
-                      </span>
-                      <span>
-                        {info.startFa.replace(' شروع کن', '')} — {info.directionFa.replace(' بکش', '')}
-                      </span>
-                    </li>
-                  );
-                })}
+                {partsData.flatMap((data, pi) =>
+                  data.medians.map((_, li) => {
+                    const global = (offsets[pi] ?? 0) + li;
+                    const info = strokeInfoFaAt(data, li, global, totalStrokes);
+                    return (
+                      <li
+                        key={`${pi}-${li}`}
+                        className="flex items-baseline gap-2 text-small leading-[var(--leading-fa)] text-ink"
+                        data-stroke-order={global}
+                      >
+                        <span className="inline-grid size-6 shrink-0 place-items-center rounded-full border border-shu/60 bg-card text-caption font-bold text-shu-deep">
+                          {faNum(global + 1)}
+                        </span>
+                        {parts.length > 1 ? (
+                          <span className="font-jp text-small font-bold text-ink-soft" aria-hidden>
+                            {parts[pi]}
+                          </span>
+                        ) : null}
+                        <span>
+                          {info.startFa.replace(' شروع کن', '')} — {info.directionFa.replace(' بکش', '')}
+                        </span>
+                      </li>
+                    );
+                  }),
+                )}
               </ol>
               <p className="mt-2 text-caption leading-[var(--leading-fa)] text-ink-soft">
                 {fa.curriculum.kanaStageOrderRest}

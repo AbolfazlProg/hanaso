@@ -60,6 +60,21 @@ export default async function ReviewPage() {
   const vocabCoverage = await countChapterVocabCoverage(learnerId).catch(() => null);
 
   const totalDue = stats.totalDue ?? 0;
+  /* REVIEW-WRITING §3 — the Review All count is the SUM of the category
+   * counts from ONE unified snapshot; the breakdown makes the ۸/۱۴/۰ split
+   * explainable (۸ واژه + ۶ کارت کانجی/گرامر/عبارت). */
+  const breakdown = (
+    [
+      ['kana', fa.reviewHub.kanaTitle, stats.kana.dueCards],
+      ['vocab', fa.reviewHub.vocabTitle, stats.vocab.dueCards],
+      ['kanji', 'مرور کانجی', stats.kanji.dueCards],
+      ['grammar', 'مرور گرامر', stats.grammar.dueCards],
+      ['phrases', 'مرور عبارت‌ها', stats.phrases.dueCards],
+      ['legacy', 'سایر', stats.legacy.dueCards],
+    ] as const
+  )
+    .map(([key, label, count]) => ({ key, label, count: count ?? 0 }))
+    .filter((b) => b.count > 0);
   const accountDoor = await resolveAccountDoor();
   const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
 
@@ -94,30 +109,30 @@ export default async function ReviewPage() {
     },
     {
       key: 'kanji',
-      href: null,
+      href: '/review/kanji',
       title: 'مرور کانجی',
-      lead: fa.reviewHub.categoryComingSoonLead,
-      enabled: false,
-      dueCards: null,
-      cardsTotal: null,
+      lead: fa.reviewHub.kanjiLead,
+      enabled: true,
+      dueCards: stats.kanji.dueCards,
+      cardsTotal: stats.kanji.cardsTotal,
     },
     {
       key: 'grammar',
-      href: null,
+      href: '/review/grammar',
       title: 'مرور گرامر',
-      lead: fa.reviewHub.categoryComingSoonLead,
-      enabled: false,
-      dueCards: null,
-      cardsTotal: null,
+      lead: fa.reviewHub.grammarLead,
+      enabled: true,
+      dueCards: stats.grammar.dueCards,
+      cardsTotal: stats.grammar.cardsTotal,
     },
     {
       key: 'phrases',
-      href: null,
+      href: '/review/phrases',
       title: 'مرور عبارت‌ها و اصطلاحات',
-      lead: fa.reviewHub.categoryComingSoonLead,
-      enabled: false,
-      dueCards: null,
-      cardsTotal: null,
+      lead: fa.reviewHub.phrasesLead,
+      enabled: true,
+      dueCards: stats.phrases.dueCards,
+      cardsTotal: stats.phrases.cardsTotal,
     },
   ];
 
@@ -157,6 +172,11 @@ export default async function ReviewPage() {
               ) : null}
             </span>
             <span className="mt-1 block text-small text-indigo-mist">{fa.reviewHub.reviewAllLead}</span>
+            {breakdown.length > 0 ? (
+              <span className="mt-1 block text-caption text-indigo-mist" data-review-hub="breakdown">
+                {breakdown.map((b) => `${faNum(b.count)} ${b.label.replace(/^مرور /, '')}`).join(' · ')}
+              </span>
+            ) : null}
             <span className="mt-3 flex w-fit items-center gap-2 rounded-md bg-paper px-5 py-2.5 text-body font-black text-indigo transition-colors group-hover:bg-white">
               {totalDue > 0 ? fa.reviewHub.reviewAllCta : fa.reviewHub.emptyNote}
               <ArrowLeft aria-hidden className="size-4" />

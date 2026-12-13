@@ -156,6 +156,9 @@ export const fa = {
     lead: 'چیزی که امروز سرِ قرار یادآوری‌اش است — نوع مرور را خودت انتخاب کن.',
     kanaTitle: 'مرور کانا',
     kanaLead: 'هر نویسه یک کارت با چند جنبه — تشخیص، شنیداری، نوشتن، گفتاری.',
+    kanjiLead: 'کارت‌های کانجیِ درس‌داده‌شده — تشخیص و نوشتن، از همان صف واحد.',
+    grammarLead: 'الگوهای گرامریِ درس‌داده‌شده — از همان صف واحد مرور.',
+    phrasesLead: 'عبارت‌های کاربردی و خطوط مکالمه — از همان صف واحد مرور.',
     vocabTitle: 'مرور واژگان',
     vocabLead: 'واژه‌هایی که واقعاً درس داده‌ای — تشخیص، شنیداری، یادآوری، جمله، نوشتن.',
     legacyTitle: 'کارت‌های درس (قدیمی)',
@@ -234,10 +237,12 @@ export const fa = {
       `حرف ${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
     /* §3 (2026-12-10): the completed counter state — never an invalid number. */
     writingDone: 'واژه تکمیل شد',
+    writingUnitAccepted: 'این حرف ثبت شد',
     writingClear: 'پاک‌کردن و تلاش دوباره',
     /* ROOT-FIX §2B/§2C (Issue #247): the writing front's new affordances */
     readingShow: 'نمایش خوانش',
     writingHint: 'راهنمای ضربه',
+    writingDoneFa: 'نویسه تکمیل شد',
     writingNext: 'حرف بعدی',
     writingFinish: 'پایان واژه',
     writingSummary: 'نتیجهٔ نوشتن واژه',
@@ -332,6 +337,7 @@ export const fa = {
     listenPrompt: 'صدا را گوش کن و بگو کدام نویسه است',
     /* writing front */
     writePrompt: 'با ترتیب درست ضربه‌ها بنویس',
+    writingDoneFa: 'نویسه تکمیل شد',
     strokeGuide: 'راهنمای ترتیب ضربه‌ها',
     clearCanvas: 'پاک کردن',
     showStrokes: 'نمایش ترتیب ضربه‌ها',

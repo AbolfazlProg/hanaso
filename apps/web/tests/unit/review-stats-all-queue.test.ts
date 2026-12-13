@@ -90,7 +90,7 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     expect(stats.totalDueTurns).toBe(entries.length);
   });
 
-  it('sums kana + vocab + legacy honestly; inactive categories are enabled:false', async () => {
+  it('sums every category honestly; all category views are enabled filters of one queue', async () => {
     const kana = getKanaSrsStore();
     await kana.enroll(USER, ['hira-a', 'hira-i'], null, NOW);
     await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', NOW);
@@ -101,10 +101,15 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     expect(stats.legacy.dueTurns).toBe(0);
     expect(stats.totalDue).toBe(2 + 1); // 2 kana + 1 word = 3 primary cards
     expect(stats.totalDueTurns).toBe(2 * 4 + vocabEntries.length);
-    expect(stats.kanji.enabled).toBe(false);
-    expect(stats.kanji.dueTurns).toBeNull();
-    expect(stats.grammar.enabled).toBe(false);
-    expect(stats.phrases.enabled).toBe(false);
+    // REVIEW-WRITING §3: kanji/grammar/phrases are real filtered views of the
+    // SAME queue (not "coming soon") — empty here, honestly zero.
+    expect(stats.kanji.enabled).toBe(true);
+    expect(stats.kanji.dueTurns).toBe(0);
+    expect(stats.kanji.dueCards).toBe(0);
+    expect(stats.grammar.enabled).toBe(true);
+    expect(stats.phrases.enabled).toBe(true);
+    expect(stats.legacy.enabled).toBe(false); // the honest unknown-kind bucket
+    expect(stats.legacy.dueTurns).toBe(0);
   });
 
   it('todayReviewed counts submitted revlogs since the day boundary', async () => {

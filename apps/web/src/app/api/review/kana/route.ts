@@ -23,6 +23,15 @@ import { isKanaSrsDimension } from '@/modules/kana-srs/scheduler';
 
 export const dynamic = 'force-dynamic';
 
+const writingAttemptSchema = z.object({
+  character: z.string().min(1).max(4),
+  verdict: z.enum(['pass', 'fail', 'skipped']),
+  strokesTotal: z.number().int().min(0).max(64),
+  strokesFirstTry: z.number().int().min(0).max(64),
+  totalMistakes: z.number().int().min(0).max(999),
+  durationMs: z.number().int().min(0).max(3_600_000),
+});
+
 const reviewInputSchema = z.object({
   reviews: z
     .array(
@@ -34,10 +43,16 @@ const reviewInputSchema = z.object({
         rating: z.enum(['again', 'hard', 'good', 'easy']),
         clientReviewId: z.string().uuid(),
         recorded: z.boolean().optional(),
+        /* REVIEW-WRITING §3 — the kana writing front uses the same stepper as
+         * vocab; its structured per-unit summary rides the grade. */
+        writingAttempt: z.array(writingAttemptSchema).max(12).optional(),
       }),
     )
     .min(1)
     .max(25, 'بستهٔ مرور کانا حداکثر ۲۵ آیتم است.'),
+  /** REVIEW-WRITING §3 — a card rated inside the ONE unified session must not
+   *  advance a separate per-category session (there is none any more). */
+  managed: z.literal('unified').optional(),
 });
 
 interface SubmitRow {
@@ -80,6 +95,7 @@ export async function POST(req: Request): Promise<NextResponse> {
           outcome: result.outcome,
           due_after: result.dueAfter,
           recorded: item.recorded === true,
+          writing_attempt: item.writingAttempt,
         },
         guard.userId,
       );
@@ -89,7 +105,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     // Absent session (a caller that never opened the page) advances nothing —
     // the review itself still landed; the page builds the session on next visit.
     const applied = results.some((r) => r.outcome === 'applied');
-    if (applied) {
+    if (applied && parsed.data.managed !== 'unified') {
       const existing = await store.getSession(guard.userId);
       if (existing) {
         const session = await store.advanceSession(guard.userId, now);
