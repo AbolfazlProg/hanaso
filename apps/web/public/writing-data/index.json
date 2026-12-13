@@ -30,15 +30,6 @@
     "き": {
       "strokes": 4
     },
-    "きゃ": {
-      "strokes": 7
-    },
-    "きゅ": {
-      "strokes": 6
-    },
-    "きょ": {
-      "strokes": 6
-    },
     "ぎ": {
       "strokes": 6
     },
@@ -68,15 +59,6 @@
     },
     "し": {
       "strokes": 1
-    },
-    "しゃ": {
-      "strokes": 4
-    },
-    "しゅ": {
-      "strokes": 3
-    },
-    "しょ": {
-      "strokes": 3
     },
     "じ": {
       "strokes": 3
@@ -108,15 +90,6 @@
     "ち": {
       "strokes": 2
     },
-    "ちゃ": {
-      "strokes": 5
-    },
-    "ちゅ": {
-      "strokes": 4
-    },
-    "ちょ": {
-      "strokes": 4
-    },
     "ぢ": {
       "strokes": 4
     },
@@ -144,15 +117,6 @@
     "に": {
       "strokes": 3
     },
-    "にゃ": {
-      "strokes": 6
-    },
-    "にゅ": {
-      "strokes": 5
-    },
-    "にょ": {
-      "strokes": 5
-    },
     "ぬ": {
       "strokes": 2
     },
@@ -173,15 +137,6 @@
     },
     "ひ": {
       "strokes": 1
-    },
-    "ひゃ": {
-      "strokes": 4
-    },
-    "ひゅ": {
-      "strokes": 3
-    },
-    "ひょ": {
-      "strokes": 3
     },
     "び": {
       "strokes": 3
@@ -222,15 +177,6 @@
     "み": {
       "strokes": 2
     },
-    "みゃ": {
-      "strokes": 5
-    },
-    "みゅ": {
-      "strokes": 4
-    },
-    "みょ": {
-      "strokes": 4
-    },
     "む": {
       "strokes": 3
     },
@@ -240,10 +186,19 @@
     "も": {
       "strokes": 3
     },
+    "ゃ": {
+      "strokes": 3
+    },
     "や": {
       "strokes": 3
     },
+    "ゅ": {
+      "strokes": 2
+    },
     "ゆ": {
+      "strokes": 2
+    },
+    "ょ": {
       "strokes": 2
     },
     "よ": {
@@ -254,15 +209,6 @@
     },
     "り": {
       "strokes": 2
-    },
-    "りゃ": {
-      "strokes": 5
-    },
-    "りゅ": {
-      "strokes": 4
-    },
-    "りょ": {
-      "strokes": 4
     },
     "る": {
       "strokes": 1
@@ -306,24 +252,6 @@
     "キ": {
       "strokes": 3
     },
-    "キャ": {
-      "strokes": 5
-    },
-    "キヤ": {
-      "strokes": 5
-    },
-    "キュ": {
-      "strokes": 5
-    },
-    "キユ": {
-      "strokes": 5
-    },
-    "キョ": {
-      "strokes": 6
-    },
-    "キヨ": {
-      "strokes": 6
-    },
     "ギ": {
       "strokes": 5
     },
@@ -353,24 +281,6 @@
     },
     "シ": {
       "strokes": 3
-    },
-    "シャ": {
-      "strokes": 5
-    },
-    "シヤ": {
-      "strokes": 5
-    },
-    "シュ": {
-      "strokes": 5
-    },
-    "シユ": {
-      "strokes": 5
-    },
-    "ショ": {
-      "strokes": 6
-    },
-    "シヨ": {
-      "strokes": 6
     },
     "ジ": {
       "strokes": 5
@@ -402,24 +312,6 @@
     "チ": {
       "strokes": 3
     },
-    "チャ": {
-      "strokes": 5
-    },
-    "チヤ": {
-      "strokes": 5
-    },
-    "チュ": {
-      "strokes": 5
-    },
-    "チユ": {
-      "strokes": 5
-    },
-    "チョ": {
-      "strokes": 6
-    },
-    "チヨ": {
-      "strokes": 6
-    },
     "ヂ": {
       "strokes": 5
     },
@@ -447,24 +339,6 @@
     "ニ": {
       "strokes": 2
     },
-    "ニャ": {
-      "strokes": 4
-    },
-    "ニヤ": {
-      "strokes": 4
-    },
-    "ニュ": {
-      "strokes": 4
-    },
-    "ニユ": {
-      "strokes": 4
-    },
-    "ニョ": {
-      "strokes": 5
-    },
-    "ニヨ": {
-      "strokes": 5
-    },
     "ヌ": {
       "strokes": 2
     },
@@ -485,24 +359,6 @@
     },
     "ヒ": {
       "strokes": 2
-    },
-    "ヒャ": {
-      "strokes": 4
-    },
-    "ヒヤ": {
-      "strokes": 4
-    },
-    "ヒュ": {
-      "strokes": 4
-    },
-    "ヒユ": {
-      "strokes": 4
-    },
-    "ヒョ": {
-      "strokes": 5
-    },
-    "ヒヨ": {
-      "strokes": 5
     },
     "ビ": {
       "strokes": 4
@@ -543,24 +399,6 @@
     "ミ": {
       "strokes": 3
     },
-    "ミャ": {
-      "strokes": 5
-    },
-    "ミヤ": {
-      "strokes": 5
-    },
-    "ミュ": {
-      "strokes": 5
-    },
-    "ミユ": {
-      "strokes": 5
-    },
-    "ミョ": {
-      "strokes": 6
-    },
-    "ミヨ": {
-      "strokes": 6
-    },
     "ム": {
       "strokes": 2
     },
@@ -570,11 +408,20 @@
     "モ": {
       "strokes": 3
     },
+    "ャ": {
+      "strokes": 2
+    },
     "ヤ": {
+      "strokes": 2
+    },
+    "ュ": {
       "strokes": 2
     },
     "ユ": {
       "strokes": 2
+    },
+    "ョ": {
+      "strokes": 3
     },
     "ヨ": {
       "strokes": 3
@@ -584,24 +431,6 @@
     },
     "リ": {
       "strokes": 2
-    },
-    "リャ": {
-      "strokes": 4
-    },
-    "リヤ": {
-      "strokes": 4
-    },
-    "リュ": {
-      "strokes": 4
-    },
-    "リユ": {
-      "strokes": 4
-    },
-    "リョ": {
-      "strokes": 5
-    },
-    "リヨ": {
-      "strokes": 5
     },
     "ル": {
       "strokes": 2
@@ -620,6 +449,195 @@
     },
     "ン": {
       "strokes": 2
+    },
+    "きゃ": {
+      "strokes": 7
+    },
+    "きゅ": {
+      "strokes": 6
+    },
+    "きょ": {
+      "strokes": 6
+    },
+    "しゃ": {
+      "strokes": 4
+    },
+    "しゅ": {
+      "strokes": 3
+    },
+    "しょ": {
+      "strokes": 3
+    },
+    "ちゃ": {
+      "strokes": 5
+    },
+    "ちゅ": {
+      "strokes": 4
+    },
+    "ちょ": {
+      "strokes": 4
+    },
+    "にゃ": {
+      "strokes": 6
+    },
+    "にゅ": {
+      "strokes": 5
+    },
+    "にょ": {
+      "strokes": 5
+    },
+    "ひゃ": {
+      "strokes": 4
+    },
+    "ひゅ": {
+      "strokes": 3
+    },
+    "ひょ": {
+      "strokes": 3
+    },
+    "みゃ": {
+      "strokes": 5
+    },
+    "みゅ": {
+      "strokes": 4
+    },
+    "みょ": {
+      "strokes": 4
+    },
+    "りゃ": {
+      "strokes": 5
+    },
+    "りゅ": {
+      "strokes": 4
+    },
+    "りょ": {
+      "strokes": 4
+    },
+    "キャ": {
+      "strokes": 5
+    },
+    "キヤ": {
+      "strokes": 5
+    },
+    "キュ": {
+      "strokes": 5
+    },
+    "キユ": {
+      "strokes": 5
+    },
+    "キョ": {
+      "strokes": 6
+    },
+    "キヨ": {
+      "strokes": 6
+    },
+    "シャ": {
+      "strokes": 5
+    },
+    "シヤ": {
+      "strokes": 5
+    },
+    "シュ": {
+      "strokes": 5
+    },
+    "シユ": {
+      "strokes": 5
+    },
+    "ショ": {
+      "strokes": 6
+    },
+    "シヨ": {
+      "strokes": 6
+    },
+    "チャ": {
+      "strokes": 5
+    },
+    "チヤ": {
+      "strokes": 5
+    },
+    "チュ": {
+      "strokes": 5
+    },
+    "チユ": {
+      "strokes": 5
+    },
+    "チョ": {
+      "strokes": 6
+    },
+    "チヨ": {
+      "strokes": 6
+    },
+    "ニャ": {
+      "strokes": 4
+    },
+    "ニヤ": {
+      "strokes": 4
+    },
+    "ニュ": {
+      "strokes": 4
+    },
+    "ニユ": {
+      "strokes": 4
+    },
+    "ニョ": {
+      "strokes": 5
+    },
+    "ニヨ": {
+      "strokes": 5
+    },
+    "ヒャ": {
+      "strokes": 4
+    },
+    "ヒヤ": {
+      "strokes": 4
+    },
+    "ヒュ": {
+      "strokes": 4
+    },
+    "ヒユ": {
+      "strokes": 4
+    },
+    "ヒョ": {
+      "strokes": 5
+    },
+    "ヒヨ": {
+      "strokes": 5
+    },
+    "ミャ": {
+      "strokes": 5
+    },
+    "ミヤ": {
+      "strokes": 5
+    },
+    "ミュ": {
+      "strokes": 5
+    },
+    "ミユ": {
+      "strokes": 5
+    },
+    "ミョ": {
+      "strokes": 6
+    },
+    "ミヨ": {
+      "strokes": 6
+    },
+    "リャ": {
+      "strokes": 4
+    },
+    "リヤ": {
+      "strokes": 4
+    },
+    "リュ": {
+      "strokes": 4
+    },
+    "リユ": {
+      "strokes": 4
+    },
+    "リョ": {
+      "strokes": 5
+    },
+    "リヨ": {
+      "strokes": 5
     },
     "一": {
       "strokes": 1

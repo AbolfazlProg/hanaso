@@ -416,4 +416,29 @@ describe('EXPANSION writing-data integrity (Issue #146 — the kana-system compl
     expect(EXPANSION_STANDARD['チャ']!).toBe(5); // チ(3) + ャ(2)
     expect(EXPANSION_STANDARD['ニュ']!).toBe(4); // ニ(2) + ュ(2)
   });
+
+  it('REVIEW-WRITING §1 — a compound places the small kana at the LOWER RIGHT, never on the base coordinates', () => {
+    // the overlap root cause: the builder used to concatenate both vendored
+    // glyphs at FULL SIZE in the same 1024 box. Now the base keeps its place
+    // and the small kana is scaled down and moved to the lower right.
+    const cases: Array<[string, number]> = [
+      ['りゃ', 2],
+      ['ヒャ', 2],
+      ['きゃ', 4],
+      ['シャ', 3],
+    ];
+    const bbox = (ms: number[][][]) => {
+      const xs = ms.flatMap((m) => m.map((p) => p[0]!));
+      const ys = ms.flatMap((m) => m.map((p) => p[1]!));
+      return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+    };
+    for (const [g, baseCount] of cases) {
+      const data = JSON.parse(readFileSync(join(dataDir, `${g}.json`), 'utf8')) as CharData;
+      const base = bbox(data.medians.slice(0, baseCount));
+      const small = bbox(data.medians.slice(baseCount));
+      expect(small.minX, `${g} small kana starts to the right of the base`).toBeGreaterThan(base.minX + 300);
+      expect(small.maxY, `${g} small kana sits at the bottom`).toBeGreaterThan(base.maxY);
+      expect(small.maxY - small.minY, `${g} small kana is scaled down`).toBeLessThan(base.maxY - base.minY);
+    }
+  });
 });
