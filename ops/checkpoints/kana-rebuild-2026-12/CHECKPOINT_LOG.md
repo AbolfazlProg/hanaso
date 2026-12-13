@@ -154,3 +154,68 @@ decision, incident. After any session interruption, resume from the last entry.
 - NEXT (still CP-6): merge this branch → dispatch production-deploy.yml for
   0d771dc69fb7918b5bc098b913fc1c34b4e110d6 @ 1.1.0-hanaso34-r01 with apply_sql
   0019_kana_rebuild_progress_reset.sql → apply via the admin terminal → QA.
+
+## CP-6 · 2026-12-13 ~10:40 — SSH-free pipeline shipped + release built + applied
+
+- PR #287 (squash 1d9db85): production-deploy.yml rewritten SSH-FREE (build on
+  GHA → GHCR immutable full-SHA tag → sha256 digest → smoke boot of the pushed
+  image → GitHub Release manifest.json, public anonymous HTTPS; the runner
+  never touches the VPS), production-verify.yml (public verdict, classified so
+  the down front line is never misreported as a deploy failure), and
+  infra/deploy/apply-release.sh (owner-run VPS applier: manifest+digest verify
+  → align source clone → .env+pg_dump backup → digest-gated docker pull →
+  migrate → ops/sql pinned-commit ON_ERROR_STOP → staged swap → tier-1 gate
+  w/ auto-rollback → tier-2a local SNI gate → classified non-fatal tier-2b).
+  learn-kotodama README §3 documents the new canonical flow. CI green.
+- PR #286 closed with a comment (its content had landed on main via the
+  direct push of 0d771dc — CI green on that commit).
+- Production deploy workflow dispatched for 0d771dc69… @ 1.1.0-hanaso34-r01,
+  apply_sql 0019: run 49096506275 ALL GREEN. Release
+  v1.1.0-hanaso34-r01 published with manifest.json
+  (digest sha256:d46fb5fbbf92c8398af76e9589eafcb0454508312b82a0474692772af204ab8c).
+- First apply attempt caught two applier bugs (staging did its job):
+  1. the applier worktree was created at the TARGET commit which predates the
+     script → PR #288 (54708b7): applier runs from the PIPELINE commit,
+     target only needs to exist in the repo.
+  2. browser_download_url 302-redirects → curl without -L wrote an empty
+     manifest → PR #289 (ba953d2).
+- VPS prep via the admin terminal: docker builder cache pruned + the Dec-11
+  image (9f764a4) removed (re-pullable from GHCR) → 3.2G free for the pull.
+
+## CP-7 · 2026-12-13 ~11:05 — APPLIED on production + full QA + honest public verdict
+
+- Apply run 2 (/tmp/hanaso-apply-run2.log on the VPS, applier @ ba953d2,
+  target 0d771dc69): manifest verified → source clone aligned → .env snapshot
+  update-history/20261213-103734.env + verified pg_dump backup
+  hanaso-2026-12-13-10-37-38.dump (322,810 B) → image pulled, digest VERIFIED
+  → migrate → 0019 applied (progress tables cleared: 52 station_progress,
+  264 kana_srs_cards, 150 learning_objects, 58 stale lessons; fm01 controls
+  untouched) → staged swap → tier-1 OK (~20s) → tier-2a OK (local SNI) →
+  tier-2b DOWN (front line, classified non-fatal) → APPLIED.
+- INCIDENT (root-caused + fixed + recovered): the first apply ran migrate
+  while .env still pointed at the OLD image, so the seed was the OLD station
+  set; 0019 then correctly pruned them as stale → both kana chapters had 0
+  lesson rows right after the swap. Recovered by re-running the compose
+  migrate one-shot with .env already on the new tag (idempotent upsert):
+  content.lessons per unit = fm01 30 / kana-foundation-01 32 /
+  kana-expansion-01 28 (+60 kana station rows, anchor present). Fixed for
+  every future run in this same PR batch: apply-release.sh now switches
+  HANASO_WEB_IMAGE BEFORE migrate (with env restore on migrate failure).
+- Production QA through the local ingress (scripts/kana-prod-qa v3, log on
+  the VPS): health = 1.1.0-hanaso34-r01 @ 0d771dc69 ✓; register ✓; /learn
+  references both chapters ✓; ch01 journey 32 nodes (30 core, first
+  stn-kana-01-orientation, last stn-kana-32-drill) ✓; kxp journey 28 nodes
+  (26 core, stn-kxp-01-readiness…stn-kxp-28-drill) ✓; kxp open per
+  UNLOCK_ALL_MODE=1 (owner open-production directive #282; the prerequisite
+  wall itself was proven in CP-5 normal-mode QA); station pages render with
+  real content (orientation / long-vowel / kxp readiness) ✓; audio: hostwords
+  manifest 428 entries + opus bytes match + kana audio serves ✓; write path
+  roundtrip: register → orientation complete (viewed) → grade
+  ex-kana-h1-rec-hira-a (correct, feedback + audio) → complete with
+  taskCompleted → journey shows 2/30 completed, next stn-kana-03-hira-ka ✓;
+  anti-forgery guards correctly REJECT answer-less and task-less completes ✓.
+- production-verify.yml run 49100593750: PUBLIC DOWN — honest verdict, the
+  front line (87.107.129.210) is an independent incident; no public QA
+  success is claimed (owner directive). App tier fully verified via
+  tier-1/2a.
+- Final report: ops/checkpoints/kana-rebuild-2026-12/FINAL-REPORT.fa.md.

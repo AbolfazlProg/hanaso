@@ -12,12 +12,13 @@
 # FLOW (staged, fail-closed — mirrors update-hanaso.sh v3.0 discipline):
 #   preflight -> manifest verify (digest + commit + version) -> align the
 #   source clone to the pinned SHA -> .env + database backup -> image pull
-#   with DIGEST verify -> migrate (drizzle + seeds) -> ops/sql (pinned
-#   commit, ON_ERROR_STOP) -> staged swap (web + worker) -> tier-1 gate
-#   (local health, commit must equal target) -> auto-rollback on tier-1
-#   failure -> tier-2a gate (local ingress, real SNI) -> tier-2b public
-#   probe (classified, NON-fatal: the shared front line is an independent
-#   incident and never judges the deploy).
+#   with DIGEST verify -> switch HANASO_WEB_IMAGE in .env (so migrate runs
+#   on the NEW image's migrations + seed) -> migrate (drizzle + seeds) ->
+#   ops/sql (pinned commit, ON_ERROR_STOP) -> staged swap (web + worker) ->
+#   tier-1 gate (local health, commit must equal target) -> auto-rollback
+#   on tier-1 failure -> tier-2a gate (local ingress, real SNI) -> tier-2b
+#   public probe (classified, NON-fatal: the shared front line is an
+#   independent incident and never judges the deploy).
 #
 # INTEGRITY RULES
 #   - The GitHub Release manifest is the single source of truth: its commit
@@ -230,15 +231,28 @@ esac
 docker image inspect "$MANIFEST_IMAGE" --format '   image: {{.RepoTags}} size={{.Size}} arch={{.Architecture}}'
 evidence_counts pre-deploy
 
+# === switch the image tag BEFORE migrate (CRITICAL ORDER) =================
+# The migrate one-shot runs from the compose image tag — it must run with the
+# NEW image's drizzle migrations + content seed. The first production run
+# learned this the hard way: with the tag still old, migrate seeded the OLD
+# stations, 0019 pruned them as stale, and the swap brought an app whose
+# chapters had no lesson rows (recovered by re-running migrate on the new tag;
+# see CP-7). The web/worker CONTAINERS themselves only change at the swap
+# below, so the running app is untouched while migrations run.
+log "ENV — point HANASO_WEB_IMAGE at the release (migrate runs on the new tag)"
+sed -i "s|^HANASO_WEB_IMAGE=.*|HANASO_WEB_IMAGE=${MANIFEST_IMAGE}|" .env
+grep '^HANASO_WEB_IMAGE=' .env
+
 # === migrate (drizzle + seeds — idempotent) =================================
-log "MIGRATE (drizzle migrations + content seeds — idempotent)"
+log "MIGRATE (drizzle migrations + content seeds — idempotent, NEW image)"
 set +e
 MIGRATE_OUT="$(${COMPOSE} run --rm migrate 2>&1)"
 MIGRATE_RC=$?
 set -e
 printf '%s\n' "$MIGRATE_OUT" | tail -5
 [ "$MIGRATE_RC" = 0 ] \
-  || die "migrate service failed (rc=$MIGRATE_RC) — nothing was swapped; the previous web/worker still serve"
+  || { sed -i "s|^HANASO_WEB_IMAGE=.*|HANASO_WEB_IMAGE=${PREV_IMAGE}|" .env;
+       die "migrate service failed (rc=$MIGRATE_RC) — env restored to the previous image; nothing was swapped; the previous web/worker still serve"; }
 
 # === ops/sql (pinned commit only, ON_ERROR_STOP, before the swap) ===========
 if [ -n "${APPLY_SQL_LIST:-}" ]; then
@@ -282,8 +296,7 @@ roll_back() {
   exit 2
 }
 
-log "SWAP web+worker -> $MANIFEST_IMAGE"
-sed -i "s|^HANASO_WEB_IMAGE=.*|HANASO_WEB_IMAGE=${MANIFEST_IMAGE}|" .env
+log "SWAP web+worker -> $MANIFEST_IMAGE (env already switched before migrate)"
 grep '^HANASO_WEB_IMAGE=' .env
 ${COMPOSE} up -d web worker
 
