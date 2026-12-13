@@ -16,7 +16,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
-import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 
 import { KanaWritingCanvas, partOfStroke } from '@/components/writing/kana-writing-canvas';
 import { strokeInfoFaAt } from '@/modules/writing/render';

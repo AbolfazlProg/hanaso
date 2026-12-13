@@ -177,7 +177,7 @@ describe('writing state machine — the commit contract (bug 2, 2026-12-13)', ()
     const card = resolve('voc-daigaku', 'writing');
     expect(card.writingUnits?.length).toBe(4);
     const fetchMock = vi.fn(
-      async (_url: string, _init?: RequestInit) =>
+      async () =>
         new Response(JSON.stringify({ ok: true, data: { results: [{ dueAfter: NOW.toISOString() }] } }), {
           status: 200,
         }),
