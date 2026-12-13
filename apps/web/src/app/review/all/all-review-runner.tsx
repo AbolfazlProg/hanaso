@@ -9,23 +9,37 @@
  * each card keeps its full real experience (canvas writing, recorder, drag)
  * without any duplicated card faces. After an applied rating or a skip the
  * embedded runner hands control back here; this component then:
- *   1. POSTs {action:'advance'} so the SERVER pointer moves with the client
- *      (a failed POST never blocks the learner — the pinned session
- *      reconciles with the live queue on the next load anyway);
+ *   1. POSTs the pointer move so the SERVER session follows the client (a
+ *      failed POST never blocks the learner — the pinned session reconciles
+ *      with the live queue on the next load anyway);
  *   2. steps the local index — the counter «کارت X از Y» reads THIS merged
  *      queue (the same data the hub's total counts), so it can no longer
- *      drift from the real page (the §۴ counter bug).
+ *      drift from the real page.
+ *
+ * WRITING-UX-RESTORE §3 (2026-12-13) — THE CARD SWAP ANIMATION IS BACK. The
+ * embedded single-card runners cannot play the deck transition themselves
+ * (their deck is exactly one card), so the previous behavior — rate/skip and
+ * the card just blinked into the next one — was lost. This runner now plays
+ * the SAME exit/enter motion the card engine defines (SWAP_MS out, SWAP_IN_MS
+ * in, translateX ±115%, the same easing and the stage fade):
+ *   - advance (a rating, a skip, a LEFT throw): the current card slides OUT
+ *     to the LEFT and the next card enters from the RIGHT;
+ *   - back (a RIGHT throw): the current card slides OUT to the RIGHT and the
+ *     previous card re-enters from the LEFT.
+ * The embedded runner remounts (key=refKey) exactly at the content-swap
+ * moment, so no stale writing/guide state can survive a card change.
  *
  * A refresh re-lands on the server's pinned position (page passes
  * initialIndex) — an unanswered card is never consumed, and a re-serve of an
  * already-graded card is impossible: entries behind the pointer stay behind.
  */
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { SessionHeader } from '@/components/review-card/session-frame';
+import { SWAP_MS, SWAP_IN_MS } from '@/components/review-card/card-engine';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
 import { ReviewRunner } from '@/app/review/review-runner';
@@ -76,53 +90,107 @@ export function AllReviewRunner({
   filter?: ReviewCategory | 'all';
   /** The pinned reveal state for the FIRST (current) card only. */
   initialRevealed?: boolean;
-  /** REVIEW-WRITING §3 (reveal attribution): true only when this view's first
-   *  entry IS the master pointer's current card. A filtered view whose first
-   *  card is not the master current must not persist a reveal (it belongs to a
-   *  different card) nor apply the pinned `initialRevealed` to its own card. */
+  /** REVIEW-WRITING §3: only the view whose first entry IS the master
+   *  pointer's current card may persist/apply a reveal. */
   canReveal?: boolean;
 }) {
   const [index, setIndex] = useState(initialIndex);
   const [advanceErr, setAdvanceErr] = useState(false);
+  /** WRITING-UX-RESTORE §3 — the unified deck transition (the engine's own
+   *  swap states, applied to the whole embedded card). */
+  const [swap, setSwap] = useState<'idle' | 'out' | 'in' | 'back-out' | 'back-in'>('idle');
+  const swapTimers = useRef<number[]>([]);
+  /** One transition at a time — a REF guard (never a side effect inside a
+   *  state updater: React may drop or double-run those). */
+  const swappingRef = useRef(false);
+
+  const clearSwapTimers = useCallback(() => {
+    for (const t of swapTimers.current) window.clearTimeout(t);
+    swapTimers.current = [];
+  }, []);
+  useEffect(
+    () => () => {
+      clearSwapTimers();
+    },
+    [clearSwapTimers],
+  );
+  /* new server props → the swap must never carry over to a fresh deck */
+  useEffect(() => {
+    clearSwapTimers();
+    swappingRef.current = false;
+    setSwap('idle');
+  }, [entries, clearSwapTimers]);
 
   const entry = entries[index];
 
-  const advance = useCallback(async () => {
-    // 1) the server pointer follows (best-effort — reconcile repairs drift).
-    //    A filtered view moves PAST the rated entry's absolute index so the
-    //    other-category cards in between stay due (never consumed by the filter).
-    try {
-      const absolute = absoluteIndices?.[index];
-      await fetch('/api/review/all', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(absolute === undefined ? { action: 'advance' } : { action: 'advanceTo', index: absolute }),
-      });
-      setAdvanceErr(false);
-    } catch {
-      setAdvanceErr(true);
-    }
-    // 2) the local step (the counter reads the merged queue)
-    setIndex((i) => i + 1);
+  /** §3 — the forward transition: out to the LEFT, content swap, in from the RIGHT. */
+  const advance = useCallback(() => {
+    if (swappingRef.current) return; // one transition at a time
+    swappingRef.current = true;
+    const absolute = absoluteIndices?.[index];
+    // the server pointer follows (best-effort — reconcile repairs drift)
+    void fetch('/api/review/all', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(absolute === undefined ? { action: 'advance' } : { action: 'advanceTo', index: absolute }),
+    })
+      .then(() => setAdvanceErr(false))
+      .catch(() => setAdvanceErr(true));
+    setSwap('out');
+    swapTimers.current.push(
+      window.setTimeout(() => {
+        setIndex((i) => i + 1); // the content swaps here — the old card is gone
+        setSwap('in');
+        swapTimers.current.push(
+          window.setTimeout(() => {
+            swappingRef.current = false;
+            setSwap('idle');
+          }, SWAP_IN_MS),
+        );
+      }, SWAP_MS),
+    );
   }, [absoluteIndices, index]);
+
+  /** §3 — the rewind transition: out to the RIGHT, previous card re-enters from the LEFT. */
+  const goBack = useCallback(() => {
+    if (index === 0) return; // no previous card in this view
+    if (swappingRef.current) return; // one transition at a time
+    swappingRef.current = true;
+    void fetch('/api/review/all', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'back', filter }),
+    })
+      .then(() => setAdvanceErr(false))
+      .catch(() => setAdvanceErr(true));
+    setSwap('back-out');
+    swapTimers.current.push(
+      window.setTimeout(() => {
+        setIndex((i) => Math.max(i - 1, 0));
+        setSwap('back-in');
+        swapTimers.current.push(
+          window.setTimeout(() => {
+            swappingRef.current = false;
+            setSwap('idle');
+          }, SWAP_IN_MS),
+        );
+      }, SWAP_MS),
+    );
+  }, [filter, index]);
 
   /** REVIEW-WRITING §3 — the unified session's reveal heartbeat: an embedded
    *  runner's flip is persisted HERE (the ONE pinned session's `revealed`),
    *  never on a per-category session. Best-effort: reconcile repairs drift. */
   const reveal = useCallback(
-    async (isRevealed: boolean) => {
-      // the ONE session's `revealed` is attributed to the MASTER current card:
-      // a filtered view that starts past it is showing a different card.
-      if (!canReveal) return;
-      try {
-        await fetch('/api/review/all', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ action: 'reveal', revealed: isRevealed }),
-        });
-      } catch {
+    (isRevealed: boolean) => {
+      if (!canReveal) return; // a filtered view whose first card is not the master current must not persist a face
+      void fetch('/api/review/all', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'reveal', revealed: isRevealed }),
+      }).catch(() => {
         /* best-effort — reconcile repairs */
-      }
+      });
     },
     [canReveal],
   );
@@ -173,7 +241,7 @@ export function AllReviewRunner({
         ? fa.vocabReview.kindVocab
         : fa.vocabReview.kindLegacy;
 
-  /** The view's filter badge — the ONLY difference between the three views. */
+  /** The view's filter badge — the ONLY difference between the views. */
   const categoryLabel = (c: ReviewCategory | 'all'): string =>
     c === 'kana'
       ? fa.vocabReview.kindKana
@@ -187,8 +255,22 @@ export function AllReviewRunner({
               ? 'عبارت'
               : fa.vocabReview.kindLegacy;
 
+  /* The unified deck transition — the SAME motion the card engine defines:
+   * a pure horizontal slide (±115%, the thrown edge) with the stage fade. */
+  const swapTransform =
+    swap === 'out'
+      ? 'translateX(-115%)'
+      : swap === 'in'
+        ? 'translateX(115%)'
+        : swap === 'back-out'
+          ? 'translateX(115%)'
+          : swap === 'back-in'
+            ? 'translateX(-115%)'
+            : 'translateX(0)';
+  const swapOpacity = swap === 'idle' ? 1 : 0.001;
+
   return (
-    <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-all-runner>
+    <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-all-runner data-all-swap={swap}>
       {/* ROOT-FIX §5 + owner mission 2026-12-11 — the mixed session uses the
           SAME compact corner counter as every other review surface, plus a
           tiny deck tag (functional in a mixed queue). No title, no skip
@@ -204,56 +286,70 @@ export function AllReviewRunner({
         </p>
       ) : null}
 
-      {/* the card — rendered by its OWN surface's runner in embedded mode */}
-      {entry.kind === 'kana' && entry.kanaCard ? (
-        <KanaReviewRunner
-          key={entry.refKey}
-          cards={[entry.kanaCard]}
-          loadFailed={false}
-          embedded
-          initialRevealed={index === 0 && canReveal ? initialRevealed : false}
-          onAdvance={() => void advance()}
-          onReveal={(r) => void reveal(r)}
-        />
-      ) : null}
-      {entry.kind === 'vocab' && entry.vocabCard ? (
-        <VocabReviewRunner
-          key={entry.refKey}
-          cards={[entry.vocabCard]}
-          loadFailed={false}
-          kanjiDisplayEnabled={entry.vocabKanjiDisplay ?? true}
-          embedded
-          initialRevealed={index === 0 && canReveal ? initialRevealed : false}
-          onAdvance={() => void advance()}
-          onReveal={(r) => void reveal(r)}
-        />
-      ) : null}
-      {entry.kind === 'legacy' && entry.legacyCard ? (
-        <ReviewRunner
-          key={entry.refKey}
-          cards={[entry.legacyCard]}
-          loadFailed={false}
-          embedded
-          initialRevealed={index === 0 && canReveal ? initialRevealed : false}
-          onAdvance={() => void advance()}
-        />
-      ) : null}
-      {/* an unresolvable entry is an honest skip-only card (never a fake card):
-          the underlying content vanished from the registry while the schedule
-          row survived — the learner sees why and moves on. */}
-      {!entry.kanaCard && !entry.vocabCard && !entry.legacyCard ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-ink-faint/50 bg-card p-6 text-center">
-          <p className="text-small text-ink-soft">{fa.review.unknownCard}</p>
-          <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>
-          <button
-            type="button"
-            onClick={() => void advance()}
-            className="rounded-full border border-ink/30 px-4 py-1.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
-          >
-            {fa.vocabReview.skip}
-          </button>
-        </div>
-      ) : null}
+      {/* the card — rendered by its OWN surface's runner in embedded mode,
+          wrapped in the unified swap animation (§3). */}
+      <div
+        className="min-h-0"
+        style={{
+          transform: swapTransform,
+          opacity: swapOpacity,
+          transition: `transform ${swap === 'in' || swap === 'back-in' ? SWAP_IN_MS : SWAP_MS}ms cubic-bezier(.2,.7,.3,1), opacity ${SWAP_MS}ms ease-out`,
+        }}
+        data-all-swap-stage
+      >
+        {entry.kind === 'kana' && entry.kanaCard ? (
+          <KanaReviewRunner
+            key={entry.refKey}
+            cards={[entry.kanaCard]}
+            loadFailed={false}
+            embedded
+            initialRevealed={index === 0 ? initialRevealed : false}
+            onAdvance={() => void advance()}
+            onBack={() => goBack()}
+            onReveal={(r) => void reveal(r)}
+          />
+        ) : null}
+        {entry.kind === 'vocab' && entry.vocabCard ? (
+          <VocabReviewRunner
+            key={entry.refKey}
+            cards={[entry.vocabCard]}
+            loadFailed={false}
+            kanjiDisplayEnabled={entry.vocabKanjiDisplay ?? true}
+            embedded
+            initialRevealed={index === 0 ? initialRevealed : false}
+            onAdvance={() => void advance()}
+            onBack={() => goBack()}
+            onReveal={(r) => void reveal(r)}
+          />
+        ) : null}
+        {entry.kind === 'legacy' && entry.legacyCard ? (
+          <ReviewRunner
+            key={entry.refKey}
+            cards={[entry.legacyCard]}
+            loadFailed={false}
+            embedded
+            initialRevealed={index === 0 ? initialRevealed : false}
+            onAdvance={() => void advance()}
+            onBack={() => goBack()}
+          />
+        ) : null}
+        {/* an unresolvable entry is an honest skip-only card (never a fake card):
+            the underlying content vanished from the registry while the schedule
+            row survived — the learner sees why and moves on. */}
+        {!entry.kanaCard && !entry.vocabCard && !entry.legacyCard ? (
+          <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-ink-faint/50 bg-card p-6 text-center">
+            <p className="text-small text-ink-soft">{fa.review.unknownCard}</p>
+            <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>
+            <button
+              type="button"
+              onClick={() => void advance()}
+              className="rounded-full border border-ink/30 px-4 py-1.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+            >
+              {fa.vocabReview.skip}
+            </button>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

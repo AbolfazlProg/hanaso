@@ -80,6 +80,7 @@ export function ReviewRunner({
   embedded = false,
   initialRevealed = false,
   onAdvance,
+  onBack,
 }: {
   cards: ReviewCard[];
   /** ROOT-FIX §۶ (Review All): EMBEDDED MODE — exactly ONE card, only the
@@ -90,9 +91,14 @@ export function ReviewRunner({
   /** REVIEW-WRITING §3: the pinned face for the current card (refresh). */
   initialRevealed?: boolean;
   onAdvance?: (outcome: 'rated' | 'skipped') => void;
+  /** WRITING-UX-RESTORE §3: EMBEDDED rewind — the unified runner plays the
+   *  previous-card animation and moves the ONE session's pointer. */
+  onBack?: () => void;
 }) {
   const onAdvanceRef = useRef(onAdvance);
   onAdvanceRef.current = onAdvance;
+  const onBackRef = useRef(onBack);
+  onBackRef.current = onBack;
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
   // the deck IS the server session's order — NO client shuffle.
@@ -112,8 +118,8 @@ export function ReviewRunner({
     deck,
     done,
     initialRevealed,
-    gestureForward: () => skipRef.current?.(true), // RIGHT pull → skip (no rating)
-    gestureBackward: () => backRef.current?.(), // LEFT pull → the previous card
+    gestureForward: () => skipRef.current?.(true), // LEFT throw → the next card (skip, no rating)
+    gestureBackward: () => backRef.current?.(), // RIGHT throw → the previous card
   });
   const { card, revealed, flipLock, index } = engine;
 
@@ -189,6 +195,13 @@ export function ReviewRunner({
   );
 
   const back = useCallback(() => {
+    /* WRITING-UX-RESTORE §3: EMBEDDED — the unified runner owns the rewind
+     * (the ONE session's pointer + the shared card animation). */
+    if (embeddedRef.current && onBackRef.current) {
+      engine.resetDrag();
+      onBackRef.current();
+      return;
+    }
     if (submitting || flipLock || index === 0) return;
     engine.resetDrag();
     engine.retreat(() => {

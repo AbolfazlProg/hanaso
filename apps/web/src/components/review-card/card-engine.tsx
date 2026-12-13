@@ -49,10 +49,13 @@ export function dueLabel(iso: string): string {
 
 /** Flip duration (ms) — the lock window matches the animation. */
 export const FLIP_MS = 480;
-/** Card-exit duration (ms): out to the right, then the next enters from the left.
- * V10 (owner feedback): 420ms felt slow — the gap between the old card
- * leaving and the new one arriving dragged. 240ms out + 200ms in keeps the
- * motion legible but brisk (the flip stays 480 — different gesture). */
+/** Card-exit duration (ms): out to the thrown edge, then the next enters from
+ * the opposite one. V10 (owner feedback): 420ms felt slow — the gap between the
+ * old card leaving and the new one arriving dragged. 240ms out + 200ms in keeps the
+ * motion legible but brisk (the flip stays 480 — different gesture).
+ * WRITING-UX-RESTORE §3 (2026-12-13): the owner's carousel contract — drag LEFT
+ * = the NEXT card (exits LEFT, enters from the RIGHT); drag RIGHT = the PREVIOUS
+ * card (exits RIGHT, enters from the LEFT). The exit always follows the finger. */
 export const SWAP_MS = 240;
 export const SWAP_IN_MS = 200;
 
@@ -76,10 +79,11 @@ export interface CardEngineApi<C> {
   notePhase: 'shown' | 'fading';
   /** Flip BOTH ways in place (§2) — guarded by the lock and the runner's veto. */
   reveal: () => void;
-  /** §2 exit: out to the right (no rotation), then `next()` runs and the next
-   *  card enters from the left. */
+  /** §2 exit (WRITING-UX-RESTORE §3): out to the LEFT edge (no rotation — the
+   *  card follows the leftward throw), then `next()` runs and the next card
+   *  enters from the RIGHT. */
   advance: (next: () => void) => void;
-  /** V8 mirror: out to the LEFT, previous card re-enters from the right. */
+  /** The mirror: out to the RIGHT edge, the previous card re-enters from the LEFT. */
   retreat: (next: () => void) => void;
   /** The unanswered-skip toast — shown → fades → unmounts (V10). */
   showSkipNote: (text: string) => void;
@@ -140,10 +144,11 @@ export function useCardEngine<C>(opts: {
     setDragPx(null);
   }, [index]);
 
-  /** THE CARD EXIT (§2): the current card slides OUT to the right edge
-   *  WITHOUT rotating; then the next card enters from the left. The exit is
-   *  pure translateX — the flip never fires here (V5's spin-then-leave is
-   *  exactly what the owner rejected). */
+  /** THE CARD EXIT (§2, WRITING-UX-RESTORE §3): the current card slides OUT to
+   * the LEFT edge — the continuation of the leftward throw — WITHOUT rotating;
+   * then the next card enters from the RIGHT. The exit is pure translateX — the
+   * flip never fires here (V5's spin-then-leave is exactly what the owner
+   * rejected). */
   const advance = useCallback((next: () => void) => {
     setFlipLock(true);
     setSwap('out');
@@ -157,8 +162,9 @@ export function useCardEngine<C>(opts: {
     }, SWAP_MS);
   }, []);
 
-  /** V8: the LEFT pull — the current card slides out to the LEFT edge and
-   *  the previous card re-enters from the right (the mirror of advance). */
+  /** The mirror: the current card slides out to the RIGHT edge — the
+   * continuation of the rightward throw — and the previous card re-enters
+   * from the LEFT. */
   const retreat = useCallback((next: () => void) => {
     setFlipLock(true);
     setSwap('back-out');
@@ -195,12 +201,14 @@ export function useCardEngine<C>(opts: {
     window.setTimeout(() => setNote(null), 2650);
   }, []);
 
-  /* ————— V8: THE HAND (directional) —————
+  /* ————— THE HAND (directional — WRITING-UX-RESTORE §3) —————
    * Tap on the card body = flip BOTH ways (question ⇄ answer). A drag tracks
-   * the pointer 1:1. Released past the threshold: pulled LEFT → the previous
-   * card returns; pulled RIGHT → skip to the next question (NO rating).
+   * the pointer 1:1. Released past the threshold: thrown LEFT → the NEXT
+   * card (the card continues out to the left, the next enters from the
+   * right); thrown RIGHT → the PREVIOUS card returns (the mirror).
    * Interactive children (audio play, writing pad, recorder) stop the
-   * gesture: tapping them NEVER flips the whole card.
+   * gesture: tapping them NEVER flips the whole card — and drawing on the
+   * writing canvas can never be mistaken for a swipe.
    *
    * THE STUCK-CARD FIX: the pointer is CAPTURED on press, so pointerup/
    * outside still resolves the gesture; and every exit path ends with
@@ -249,9 +257,9 @@ export function useCardEngine<C>(opts: {
     const thrown = Math.abs(dx) > Math.max(90, cardW * 0.35); // distance threshold
     resetDrag(); // spring-back / exit transition takes over
     if (!thrown) return; // under threshold — the card eases home
-    if (dx > 0)
-      forwardRef.current?.(); // RIGHT pull → next question
-    else backwardRef.current?.(); // LEFT pull → the previous card returns
+    if (dx < 0)
+      forwardRef.current?.(); // LEFT throw → the NEXT card
+    else backwardRef.current?.(); // RIGHT throw → the PREVIOUS card returns
   };
 
   /** A click that bubbled from a non-interactive part AFTER a completed drag
@@ -323,18 +331,19 @@ export function ReviewCardShell({
    * relax to a square there — the only way the essential answer fits. */
   const ratio = typeof window !== 'undefined' && window.innerHeight <= 560 ? 1 : 0.72;
   const cardW = measuredCardH != null ? Math.round(measuredCardH * ratio) : null;
-  /* The exit transform: pure horizontal slide, NO rotation (§2). V8: the
-   * 'out' path leaves RIGHT (+115%) for the next question; the rewind path
-   * leaves LEFT (−115%) and the previous card re-enters from the RIGHT. */
+  /* The exit transform: pure horizontal slide, NO rotation (§2). The exit
+   * follows the finger: the 'out' path (next) leaves LEFT (−115%) and the
+   * next card enters from the RIGHT; the rewind path (previous) leaves RIGHT
+   * (+115%) and the previous card re-enters from the LEFT. */
   const swapTransform =
     swap === 'out'
-      ? 'translateX(115%)'
+      ? 'translateX(-115%)'
       : swap === 'in'
-        ? 'translateX(-115%)'
+        ? 'translateX(115%)'
         : swap === 'back-out'
-          ? 'translateX(-115%)'
+          ? 'translateX(115%)'
           : swap === 'back-in'
-            ? 'translateX(115%)'
+            ? 'translateX(-115%)'
             : 'translateX(0)';
   const swapOpacity = swap === 'idle' ? 1 : 0.001;
 

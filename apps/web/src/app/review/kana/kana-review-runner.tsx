@@ -126,6 +126,7 @@ export function KanaReviewRunner({
   preview = false,
   embedded = false,
   onAdvance,
+  onBack,
   onReveal,
 }: {
   cards: KanaSrsReviewCard[];
@@ -149,6 +150,9 @@ export function KanaReviewRunner({
    *  MIXED session's pointer is the one that moves. */
   embedded?: boolean;
   onAdvance?: (outcome: 'rated' | 'skipped') => void;
+  /** WRITING-UX-RESTORE §3: EMBEDDED rewind — the unified runner plays the
+   *  previous-card animation and moves the ONE session's pointer. */
+  onBack?: () => void;
   /** REVIEW-WRITING §3 (unified reveal): EMBEDDED in the unified runner the
    *  reveal heartbeat reports the face HERE — the MIXED session's ONE
    *  `revealed` flag is the one that survives a refresh; the per-category
@@ -157,6 +161,8 @@ export function KanaReviewRunner({
 }) {
   const onAdvanceRef = useRef(onAdvance);
   onAdvanceRef.current = onAdvance;
+  const onBackRef = useRef(onBack);
+  onBackRef.current = onBack;
   const onRevealRef = useRef(onReveal);
   onRevealRef.current = onReveal;
   const embeddedRef = useRef(embedded);
@@ -221,8 +227,8 @@ export function KanaReviewRunner({
       },
       [preview],
     ),
-    gestureForward: () => skipRef.current?.(true), // RIGHT pull → skip (no rating)
-    gestureBackward: () => backRef.current?.(), // LEFT pull → the previous card
+    gestureForward: () => skipRef.current?.(true), // LEFT throw → the next card (skip, no rating)
+    gestureBackward: () => backRef.current?.(), // RIGHT throw → the previous card
   });
   const { card, revealed, flipLock, swap, index } = engine;
 
@@ -396,10 +402,15 @@ export function KanaReviewRunner({
     [card, deck.length, index, preview, submitting, flipLock, engine],
   );
 
-  /** V8 (owner report #3): the LEFT pull — rewinds the deck AND the server
-   *  pointer (0 stays 0); the previous card lands on its FRONT (its answer
-   *  was already seen). */
+  /** WRITING-UX-RESTORE §3: the RIGHT throw — rewinds the deck AND the
+   * server pointer (0 stays 0); the previous card lands on its FRONT (its
+   * answer was already seen). EMBEDDED: the unified runner owns the rewind. */
   const back = useCallback(() => {
+    if (embeddedRef.current && onBackRef.current) {
+      engine.resetDrag();
+      onBackRef.current();
+      return;
+    }
     if (submitting || flipLock || index === 0) return;
     engine.resetDrag();
     void (preview

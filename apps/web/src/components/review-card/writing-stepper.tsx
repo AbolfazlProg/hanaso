@@ -1,12 +1,31 @@
 'use client';
 /**
- * HANASO — WritingReviewStepper (REVIEW-WRITING §2/§3, 2026-12-13).
+ * HANASO — WritingReviewStepper (REVIEW-WRITING §2/§3, 2026-12-13;
+ * WRITING-UX-RESTORE 2026-12-13).
  *
  * THE ONE writing surface for every review view. Vocabulary writing and Kana
- * writing are the SAME interaction: a prompt, the target units (one kana, or the
- * characters of a word), a brand-new canvas per unit, the same per-stroke
+ * writing are the SAME interaction: a prompt, the target units (one kana, or
+ * the characters of a word), a brand-new canvas per unit, the same per-stroke
  * validation, the same optional flip/rate, the same feedback. Only the
  * CONTENT differs (meaning vs the kana's sound) — the behavior does not.
+ *
+ * WRITING-UX-RESTORE §1 — ONE CHARACTER PER CANVAS: a writing unit that
+ * carries several code points (the yōon digraph りゃ・きゃ…) is EXPANDED into
+ * one unit per code point. Every character gets its OWN square drawing bounds,
+ * its own slot, its own commit and its own fresh canvas — two different
+ * characters are never drawn on one shared canvas on top of each other.
+ *
+ * WRITING-UX-RESTORE §2 — NO LAYOUT SHIFT WHILE WRITING: the canvas always
+ * renders inside a measured SQUARE box (the largest square that fits the
+ * face's free area — a non-square SVG would letterbox the glyph and desync the
+ * pointer→1024 mapping from the visible guide), and the feedback + control
+ * rows RESERVE their height whether or not they currently carry content, so a
+ * judged stroke can never reflow the layout under the pen.
+ *
+ * WRITING-UX-RESTORE §4 — ZERO-SPOILER GUIDE: the stroke guide is hidden by
+ * default and appears ONLY on an explicit «راهنمای ضربه» press. There is no
+ * automatic escalation after misses — a struggling learner asks for help
+ * themselves, the answer is never leaked.
  *
  * The commit is an explicit state machine:
  *
@@ -20,7 +39,7 @@
  * last character therefore registers exactly once and cannot get stuck;
  * clearing the canvas afterwards cannot delete the recorded progress.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { HelpCircle, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
@@ -59,10 +78,77 @@ export interface WritingReviewStepperProps {
   doneLabelFa?: string;
 }
 
+/** Combining dakuten/handakuten stay attached to their base kana. */
+const COMBINING_MARK = /[\u3099-\u309C\uFF9E\uFF9F]/;
+
+/**
+ * WRITING-UX-RESTORE §1 — expand a unit list into ONE UNIT PER CHARACTER.
+ * A yōon unit (きゃ) becomes き + ゃ; a combining-mark unit (か＋゛) stays one
+ * unit (the mark rides its base); everything else passes through. The result
+ * is what the stepper practices: each character gets its own canvas, its own
+ * slot, its own commit — never two glyphs on one shared box.
+ */
+export function expandWritingUnits(units: WritingReviewUnit[]): WritingReviewUnit[] {
+  const out: WritingReviewUnit[] = [];
+  for (const unit of units) {
+    const groups: string[] = [];
+    for (const ch of [...unit.char]) {
+      if (COMBINING_MARK.test(ch) && groups.length > 0) groups[groups.length - 1] += ch;
+      else groups.push(ch);
+    }
+    for (const char of groups) out.push({ ...unit, char });
+  }
+  return out;
+}
+
 type PadPhase = 'idle' | 'writing' | 'validating' | 'accepted' | 'advancing' | 'reset' | 'done';
 
+/**
+ * WRITING-UX-RESTORE §2 — the SQUARE canvas box. The largest square that fits
+ * the face's free area, measured live (ResizeObserver). A plain `height:100%`
+ * SVG in a non-square wrapper letterboxes the glyph AND desynchronizes the
+ * pointer→1024 mapping from the visible guide — the exact "guide and writing
+ * area are in the wrong place" bug. This box guarantees the drawing surface is
+ * a true square on every viewport, and its size is measured BEFORE the first
+ * stroke so it never resizes mid-attempt (the reserved rows below keep the
+ * free area constant while feedback comes and goes).
+ */
+function SquareCanvasBox({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [size, setSize] = useState<number | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return; // jsdom — CSS fallback
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      const s = Math.floor(Math.min(r.width, r.height));
+      if (s > 0) setSize(s);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className="flex min-h-[14rem] w-full flex-[3_1_0%] items-center justify-center"
+      data-vocab-write-canvas
+      data-no-flip
+    >
+      {size != null ? (
+        <div className="min-h-0 min-w-0" style={{ width: size, height: size }}>
+          {children}
+        </div>
+      ) : (
+        <div className="aspect-square w-full max-w-full">{children}</div>
+      )}
+    </div>
+  );
+}
+
 export function WritingReviewStepper({
-  units,
+  units: rawUnits,
   promptFa,
   reading,
   readingHiddenDefault,
@@ -71,10 +157,12 @@ export function WritingReviewStepper({
   onDone,
   doneLabelFa = fa.vocabReview.writingDone,
 }: WritingReviewStepperProps) {
+  /** ONE CHARACTER PER CANVAS — the yōon digraphs are expanded up front. */
+  const units = useMemo(() => expandWritingUnits(rawUnits), [rawUnits]);
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<PadPhase>('idle');
   /** Remount epoch — every unit gets a BRAND-NEW canvas, even when two
-   * consecutive units carry the same character (っ/ー or repeated kana). */
+   *  consecutive units carry the same character (っ/ー or repeated kana). */
   const [epoch, setEpoch] = useState(0);
   const [charDataMissing, setCharDataMissing] = useState(false);
   const [feedbackFa, setFeedbackFa] = useState<string | null>(null);
@@ -125,7 +213,7 @@ export function WritingReviewStepper({
     unitStartRef.current = Date.now();
     // readingHiddenDefault is card-derived and travels with units; units is the
     // card identity, so resetting on it is enough.
-  }, [units]);
+  }, [rawUnits]);
 
   const liveChar = unit?.char;
   useEffect(() => {
@@ -245,7 +333,8 @@ export function WritingReviewStepper({
       <span className="text-caption font-bold text-indigo-deep" data-vocab-write-progress>
         {wordCompleted ? doneLabelFa : fa.vocabReview.writingProgress(Math.min(index + 1, units.length), units.length)}
       </span>
-      {/* the slot row is an LTR ISLAND — the RTL page never reverses the glyphs */}
+      {/* the slot row is an LTR ISLAND — the RTL page never reverses the glyphs.
+          ONE SLOT PER CHARACTER (the yōon りゃ shows り and ゃ separately). */}
       <div
         className="flex flex-wrap items-center justify-center gap-1"
         dir="ltr"
@@ -270,11 +359,7 @@ export function WritingReviewStepper({
           {fa.vocabReview.writingDataMissing}
         </div>
       ) : (
-        <div
-          className="flex min-h-[14rem] w-full flex-[3_1_0%] items-center justify-center"
-          data-vocab-write-canvas
-          data-no-flip
-        >
+        <SquareCanvasBox>
           {unit ? (
             <WritingCanvas
               character={unit.char}
@@ -286,7 +371,9 @@ export function WritingReviewStepper({
               onJudgement={(j, state) => {
                 setFeedbackFa(j.feedbackFa);
                 setPhase((p) => (p === 'idle' ? 'writing' : p));
-                if (state.totalMisses >= 2) setHintSignal((n) => n + 1);
+                /* §4 — ZERO-SPOILER: no automatic guide escalation on misses.
+                 * The dashed guide appears ONLY on an explicit «راهنمای ضربه». */
+                void state;
               }}
               onAttemptComplete={(state) => {
                 setPhase('writing');
@@ -298,14 +385,20 @@ export function WritingReviewStepper({
               }}
             />
           ) : null}
-        </div>
+        </SquareCanvasBox>
       )}
-      {feedbackFa ? (
-        <p className="text-caption text-ink-soft" data-vocab-write-feedback>
-          {feedbackFa}
-        </p>
-      ) : null}
-      <div className="flex items-center gap-2" data-no-flip>
+      {/* §2 — the feedback row RESERVES its height: a judged stroke can never
+          reflow the layout under the pen (the canvas never resizes mid-attempt). */}
+      <p
+        className="flex min-h-[1.5rem] w-full items-center justify-center text-caption leading-tight text-ink-soft"
+        data-vocab-write-feedback
+        data-feedback-shown={feedbackFa ? 'true' : 'false'}
+        aria-live="polite"
+      >
+        {feedbackFa}
+      </p>
+      {/* §2 — the control row keeps its height when the hint button hides. */}
+      <div className="flex min-h-[2rem] items-center justify-center gap-2" data-no-flip>
         {attemptDone || wordCompleted ? null : (
           <button
             type="button"
