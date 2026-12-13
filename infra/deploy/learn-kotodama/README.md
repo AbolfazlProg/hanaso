@@ -39,9 +39,38 @@
 
 ## ۳. deploy نسخهٔ جدید (SHA جدید main)
 
-> **مسیر استاندارد مالک از TASK-HANASO-DEPLOY-02:** دستور واحدِ `docs/deployment/OWNER-ONE-COMMAND-UPDATE.fa.md`
-> (اسکریپت `infra/deploy/update-hanaso.sh`) همین §۳ + §۵-۱ + بکاپ + گیت سلامت + رول‌بک خودکار را
-> خودکار انجام می‌دهد. مراحل دستی زیر برای مرجع/عیب‌یابی باقی می‌مانند.
+> **مسیر استاندارد از ۲۰۲۶-۱۲-۱۳ (KANA-REBUILD CP-۶) — بدون SSH:**
+>
+> ۱) **GitHub Actions** (workflow دستی `production-deploy.yml`): build کامل ایمیج روی رانر گیت‌هاب، push به
+> GHCR با tag تغییرناکپذیرِ SHA کاملِ کامیت، ثبت digest (sha256)، smoke-boot همان ایمیج، و انتشار
+> `manifest.json` در یک GitHub Release عمومی (`v<version>`). گیت‌هاب = منبع حقیقت.
+>
+> ۲) **اعمال روی VPS** (پایانهٔ مدیریتی مالک — ttyd، بدون SSH و بدون `curl|bash`):
+>
+> ```bash
+> git -C /opt/hanaso-src fetch origin
+> git -C /opt/hanaso-src worktree add --detach /tmp/hanaso-apply <SHA-کامل>
+> HANASO_TARGET_SHA=<SHA-کامل> HANASO_TARGET_VERSION=<نسخه> \
+>   bash /tmp/hanaso-apply/infra/deploy/apply-release.sh
+> ```
+>
+> اسکریپت `apply-release.sh` (نسخه‌دار در همین ریپو، اجرا از کامیت پین‌شده) به‌ترتیب: وریفای
+> manifest از GitHub Release (کامیت + نسخه + digest)، هم‌راستا کردن clone منبع به SHA پین‌شده،
+> بکاپ (.env + pg_dump تأییدشده)، `docker pull` با **تأیید digest**، migrate، اعمال `ops/sql`های
+> تعریف‌شده در manifest (با `ON_ERROR_STOP`)، تعویض مرحله‌ای web+worker، گیت سلامت tier-1
+> (127.0.0.1:3100 — کامیت باید برابر هدف باشد) با رول‌بک خودکار، گیت tier-2a (SNI لوکال)، و
+> پروب عمومی tier-2b (طبقه‌بندی‌شده و غیرمهلک — خرابی خط جلویی مستقل از دپلوی است).
+>
+> ۳) **رأی مسیر عمومی**: workflow دستی `production-verify.yml` — تا وقتی مسیر عمومی پایدار نشده
+> ادعای موفقیت Public QA زده نمی‌شود.
+>
+> مسیر قدیمی (SSH + update-hanaso.sh با build لوکال) با خرابی SSH سرور منسوخ شده؛ ایمیج‌ها دیگر روی
+> VPS ساخته نمی‌شوند (دیسک ۱۹GB جا نمی‌شود). مراحل دستی زیر صرفاً مرجع/عیب‌یابی‌اند.
+
+> **مسیر قدیمی (تا ۲۰۲۶-۱۲-۱۲):** دستور واحدِ `docs/deployment/OWNER-ONE-COMMAND-UPDATE.fa.md`
+> (اسکریپت `infra/deploy/update-hanaso.sh` با build لوکال روی VPS) — با خرابی SSH سرور کاربردی نیست
+> و build لوکال هم روی دیسک ۱۹GB ممکن نیست؛ صرفاً مرجع طراحی گیت‌های سلامت و رول‌بک است. مراحل
+> دستی زیر نیز برای مرجع/عیب‌یابی باقی می‌مانند.
 
 ```bash
 # ۱) image جدید را بکش (توکن GHCR فقط با stdin؛ هرگز در command-line/فایل نگذار):

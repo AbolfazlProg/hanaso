@@ -1,0 +1,107 @@
+name: Production Verify (public route)
+
+# HANASO KANA-REBUILD CP-6 — the PUBLIC verdict of a production release.
+# Read-only, SSH-free, changes nothing on the server.
+#
+# Why this is separate from production-deploy.yml: the shared front line
+# (87.107.129.210 → learn.kotodama.ir) is an INDEPENDENT incident. Per the
+# owner directive, no Public QA success may be claimed while the public
+# route is unstable — but a broken front line must equally never be
+# misreported as a deploy failure (the update-hanaso.sh v3.0 three-tier
+# lesson: TL-14 rolled a healthy app back on exactly this confusion).
+#
+# Verdicts:
+#   PUBLIC OK    — /api/health serves the exact target commit + version.
+#   PUBLIC DOWN — route unreachable / wrong commit: the app tier must then
+#                  be judged from the owner terminal (tier 1/2a gates of
+#                  apply-release.sh), NOT from this workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_sha:
+        description: 'Exact commit sha the production app must serve (40 hex)'
+        required: true
+        type: string
+      target_version:
+        description: 'Version label the production app must serve'
+        required: true
+        type: string
+      window_minutes:
+        description: 'Poll window (minutes) while the owner applies on the VPS'
+        required: false
+        default: '20'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: public health must serve the target commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Validate inputs
+        run: |
+          set -euo pipefail
+          SHA="${{ inputs.target_sha }}"
+          if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::target_sha must be a 40-hex commit sha (got: $SHA)"
+            exit 1
+          fi
+          WIN="${{ inputs.window_minutes }}"
+          if ! [[ "$WIN" =~ ^[1-9][0-9]*$ ]] || [ "$WIN" -gt 40 ]; then
+            echo "::error::window_minutes must be 1..40 (got: $WIN)"
+            exit 1
+          fi
+          echo "verifying ${{ inputs.target_version }} @ ${SHA:0:12} for up to ${WIN}m"
+
+      - name: Poll the public route until it serves the target release
+        id: poll
+        run: |
+          set -u
+          SHA="${{ inputs.target_sha }}"
+          VER="${{ inputs.target_version }}"
+          WIN=$(( ${{ inputs.window_minutes }} * 6 ))   # 10s poll steps
+          LAST='(no response)'
+          for i in $(seq 1 "$WIN"); do
+            H="$(curl -fsS --max-time 15 https://learn.kotodama.ir/api/health 2>/dev/null || true)"
+            if [ -n "$H" ]; then LAST="$H"; fi
+            if echo "$H" | grep -q "\"commit\":\"$SHA\"" && echo "$H" | grep -q "\"version\":\"$VER\""; then
+              echo "PUBLIC OK after $((i * 10))s:"
+              echo "$H"
+              echo "ok=1" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "ok=0" >> "$GITHUB_OUTPUT"
+          echo "::warning::public route did not serve $VER @ ${SHA:0:12} within ${{ inputs.window_minutes }}m"
+          echo "last response: $LAST"
+
+      - name: Classified verdict
+        if: always()
+        run: |
+          if [ "${{ steps.poll.outputs.ok }}" = "1" ]; then
+            echo "## Public verdict: PUBLIC OK" >> "$GITHUB_STEP_SUMMARY"
+            echo "learn.kotodama.ir serves ${{ inputs.target_version }} @ ${{ inputs.target_sha }}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## Public verdict: PUBLIC DOWN (route not serving the target yet)" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "This means ONE of two independent families:" >> "$GITHUB_STEP_SUMMARY"
+            echo "- the release is not applied yet (owner: run apply-release.sh via the admin terminal)," >> "$GITHUB_STEP_SUMMARY"
+            echo "- OR the shared front line (87.107.129.210) is down — an independent incident" >> "$GITHUB_STEP_SUMMARY"
+            echo "  that does NOT judge the deploy. Confirm the app tier from the owner terminal gates" >> "$GITHUB_STEP_SUMMARY"
+            echo "  (apply-release.sh tier-1 127.0.0.1:3100 + tier-2a local SNI) before concluding." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Fail the run honestly when the route is not serving the target
+        if: ${{ steps.poll.outputs.ok != '1' }}
+        run: |
+          echo "::error::public route is not serving ${{ inputs.target_version }} @ ${{ inputs.target_sha }} — see the classified verdict above"
+          exit 1
