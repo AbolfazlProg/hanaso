@@ -41,7 +41,7 @@ export interface KanaWritingCanvasProps {
 }
 
 /** The small kana's share of the row (the base keeps the standard size). */
-const SMALL_PART_FRACTION = '42%';
+const SMALL_PART_FRACTION = '40%';
 
 /** Prefix sums of the parts' stroke counts — the GLOBAL stroke numbering. */
 function offsetsOf(parts: WritingCharData[]): number[] {
@@ -274,9 +274,13 @@ export function KanaWritingCanvas({
     /* LTR ISLAND: the Persian page is RTL and would reverse the visual order
      * (ゃ before り). `dir="ltr"` + unicode-bidi isolate keeps the base kana on
      * the left and the small kana on the right — the Japanese writing order —
-     * in every browser. */
+     * in every browser.
+     *
+     * FIXED LTR ROW: the container never wraps (`flex-nowrap`; the base's 58% +
+     * the small kana's 40% + the 2% gap fill the row exactly), so the glyphs sit
+     * side by side — base 58% on the left, small 40% on the right. */
     <div
-      className={`flex w-full max-w-[26rem] flex-wrap items-end justify-center gap-2 @min-[42rem]:max-w-[44rem] ${className ?? ''}`}
+      className={`flex w-full max-w-[26rem] flex-nowrap items-end justify-center gap-[2%] @min-[42rem]:max-w-[44rem] ${className ?? ''}`}
       dir="ltr"
       style={{ unicodeBidi: 'isolate' }}
       data-kana-writing-composite={parts.join('')}

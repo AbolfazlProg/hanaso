@@ -131,7 +131,12 @@ describe('KanaWritingCanvas — りゃ is two independent glyphs', () => {
     expect(canvases.map((c) => c.getAttribute('data-char'))).toEqual(['り', 'ゃ']); // Japanese order, never RTL-reversed
     const parts = [...container.querySelectorAll('[data-kana-writing-part]')] as HTMLElement[];
     expect(parts[0]!.style.width).toBe('58%');
-    expect(parts[1]!.style.width).toBe('42%');
+    expect(parts[1]!.style.width).toBe('40%');
+    // side by side in ONE fixed LTR row (58% + 40% + 2% gap = 100%), never wrapped.
+    // jsdom has no layout, so the row's flex classes are the reliable witness.
+    expect(row.classList.contains('flex-wrap')).toBe(false);
+    expect(row.classList.contains('flex-nowrap')).toBe(true);
+    expect(row.classList.contains('gap-[2%]')).toBe(true);
   });
 
   it('guided: the base is written first; the small kana is NOT previewed; completion is ONE global state', async () => {

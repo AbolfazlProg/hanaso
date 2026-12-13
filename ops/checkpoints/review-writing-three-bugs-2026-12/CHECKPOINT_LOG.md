@@ -82,3 +82,21 @@
 - Verification: tsc clean, eslint clean, 1613/1613 green, build green with
   NODE_OPTIONS=--max-old-space-size=3072 (sandbox OOM at 3.9 GB without it).
 - NEXT: commit + push CP-3, browser QA, PR → CI → GHCR → VPS pull-apply → QA.
+
+## CP-4 · 2026-12-13 ~13:05 — browser QA fixes: side-by-side compound row + unified reveal
+
+- Browser QA (dev, 1280×900 and 390×844) found the compound row WRAPPED because
+  the base 58% + small 42% + gap exceeded 100%. Fixed to a fixed LTR row:
+  `flex-nowrap`, base 58%, small 40%, 2% gap (exactly 100%). Re-measured:
+  り and ヒャ are side by side at both widths (13px desktop / 6px mobile gap),
+  same row, no overlap, no horizontal overflow. Test asserts the row classes.
+- Browser QA also found the unified reveal did not survive refresh: the embedded
+  kana/vocab runners heartbeated to their per-category reveal endpoints, never
+  to the ONE review-all session. Added an `onReveal` prop to the embedded
+  runners; `AllReviewRunner` routes it to `/api/review/all {action:'reveal'}`.
+  The legacy runner has no heartbeat (pre-existing), so its face still does not
+  persist; recorded as a follow-up, not fixed here.
+- Tests: 12/12 on the touched suites, 33/33 on the neighbouring runner suites;
+  tsc + eslint clean.
+- NEXT: commit + push CP-4; re-run the seeded review QA (reveal persistence,
+  filter switching); then PR → CI → GHCR → VPS pull-apply → public QA.

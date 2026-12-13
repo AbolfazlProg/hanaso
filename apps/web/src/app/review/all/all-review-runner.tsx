@@ -100,6 +100,21 @@ export function AllReviewRunner({
     setIndex((i) => i + 1);
   }, [absoluteIndices, index]);
 
+  /** REVIEW-WRITING §3 — the unified session's reveal heartbeat: an embedded
+   *  runner's flip is persisted HERE (the ONE pinned session's `revealed`),
+   *  never on a per-category session. Best-effort: reconcile repairs drift. */
+  const reveal = useCallback(async (isRevealed: boolean) => {
+    try {
+      await fetch('/api/review/all', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'reveal', revealed: isRevealed }),
+      });
+    } catch {
+      /* best-effort — reconcile repairs */
+    }
+  }, []);
+
   const done = entries.length === 0 || index >= entries.length;
 
   if (loadFailed) {
@@ -186,6 +201,7 @@ export function AllReviewRunner({
           embedded
           initialRevealed={index === 0 ? initialRevealed : false}
           onAdvance={() => void advance()}
+          onReveal={(r) => void reveal(r)}
         />
       ) : null}
       {entry.kind === 'vocab' && entry.vocabCard ? (
@@ -197,6 +213,7 @@ export function AllReviewRunner({
           embedded
           initialRevealed={index === 0 ? initialRevealed : false}
           onAdvance={() => void advance()}
+          onReveal={(r) => void reveal(r)}
         />
       ) : null}
       {entry.kind === 'legacy' && entry.legacyCard ? (

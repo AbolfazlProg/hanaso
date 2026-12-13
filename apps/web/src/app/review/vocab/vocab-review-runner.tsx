@@ -270,6 +270,7 @@ export function VocabReviewRunner({
   preview = false,
   embedded = false,
   onAdvance,
+  onReveal,
 }: {
   cards: VocabSrsReviewCard[];
   loadFailed: boolean;
@@ -288,9 +289,16 @@ export function VocabReviewRunner({
    *  session decides the next card (onAdvance), never this runner. */
   embedded?: boolean;
   onAdvance?: (outcome: 'rated' | 'skipped') => void;
+  /** REVIEW-WRITING §3 (unified reveal): EMBEDDED in the unified runner the
+   *  reveal heartbeat reports the face HERE — the MIXED session's ONE
+   *  `revealed` flag is the one that survives a refresh; the per-category
+   *  /vocab/reveal writes a different session and is never called. */
+  onReveal?: (revealed: boolean) => void;
 }) {
   const onAdvanceRef = useRef(onAdvance);
   onAdvanceRef.current = onAdvance;
+  const onRevealRef = useRef(onReveal);
+  onRevealRef.current = onReveal;
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
   // the deck IS the server session's order — NO client shuffle (V6 §7).
@@ -317,6 +325,12 @@ export function VocabReviewRunner({
     heartbeat: useCallback(
       (_card: VocabSrsReviewCard | undefined, isRevealed: boolean) => {
         if (preview) return; // preview: the face is never persisted
+        /* EMBEDDED: the MIXED session's ONE reveal flag is persisted (via
+         * onReveal) — never the per-category vocab session. */
+        if (onRevealRef.current) {
+          onRevealRef.current(isRevealed);
+          return;
+        }
         void fetch('/api/review/vocab/reveal', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },

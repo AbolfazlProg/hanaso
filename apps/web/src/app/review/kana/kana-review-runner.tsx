@@ -126,6 +126,7 @@ export function KanaReviewRunner({
   preview = false,
   embedded = false,
   onAdvance,
+  onReveal,
 }: {
   cards: KanaSrsReviewCard[];
   loadFailed: boolean;
@@ -148,9 +149,16 @@ export function KanaReviewRunner({
    *  MIXED session's pointer is the one that moves. */
   embedded?: boolean;
   onAdvance?: (outcome: 'rated' | 'skipped') => void;
+  /** REVIEW-WRITING §3 (unified reveal): EMBEDDED in the unified runner the
+   *  reveal heartbeat reports the face HERE — the MIXED session's ONE
+   *  `revealed` flag is the one that survives a refresh; the per-category
+   *  /kana/reveal writes a different session and is never called. */
+  onReveal?: (revealed: boolean) => void;
 }) {
   const onAdvanceRef = useRef(onAdvance);
   onAdvanceRef.current = onAdvance;
+  const onRevealRef = useRef(onReveal);
+  onRevealRef.current = onReveal;
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
   // V6 §7 (live fix): the deck IS the server session's order — NO client
@@ -194,6 +202,12 @@ export function KanaReviewRunner({
       (nextCard: KanaSrsReviewCard | undefined, isRevealed: boolean) => {
         if (!nextCard) return;
         if (preview) return; // V10 preview: the face is never persisted
+        /* EMBEDDED: the MIXED session's ONE reveal flag is persisted (via
+         * onReveal) — never the per-category kana session. */
+        if (onRevealRef.current) {
+          onRevealRef.current(isRevealed);
+          return;
+        }
         void fetch('/api/review/kana/reveal', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
