@@ -58,6 +58,7 @@ export async function ReviewSessionPage({ filter }: { filter: ReviewFilter }) {
           primaryTotal={view.primaryTotal}
           absoluteIndices={view.absoluteIndices}
           filter={filter}
+          canReveal={view.canReveal}
           initialRevealed={view.sessionRevealed}
         />
       </ReviewPageShell>

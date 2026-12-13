@@ -39,6 +39,12 @@ export interface ReviewSessionView {
   primaryOrder: number[];
   primaryTotal: number;
   sessionRevealed: boolean;
+  /** True ONLY when this view's first entry IS the master pointer's current
+   *  card (`slice[0]?.absIndex === session.position`). The ONE session's
+   *  `revealed` flag belongs to THAT card, so a filtered view that starts past
+   *  the master pointer (a different card) must neither persist nor apply a
+   *  reveal — otherwise the master card shows pre-flipped on the next refresh. */
+  canReveal: boolean;
   loadFailed: boolean;
 }
 
@@ -128,8 +134,10 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
     });
 
     // the pinned reveal belongs to the CURRENT card; a filtered view that
-    // starts past the master pointer shows a DIFFERENT card → fresh face.
-    const sessionRevealed = session.revealed && slice[0]?.absIndex === session.position;
+    // starts past the master pointer shows a DIFFERENT card → fresh face, and
+    // it must not persist a reveal either (canReveal).
+    const canReveal = slice[0]?.absIndex === session.position;
+    const sessionRevealed = session.revealed && canReveal;
 
     return {
       entries,
@@ -137,6 +145,7 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
       primaryOrder: slice.map(({ ref }) => ordinalByKey.get(primaryKeyOfRef(ref)) ?? 0),
       primaryTotal: ordinalByKey.size,
       sessionRevealed,
+      canReveal,
       loadFailed: false,
     };
   } catch (err) {
@@ -147,6 +156,7 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
       primaryOrder: [],
       primaryTotal: 0,
       sessionRevealed: false,
+      canReveal: false,
       loadFailed: true,
     };
   }

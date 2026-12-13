@@ -20,12 +20,13 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   buildUnifiedReviewQueue,
   categoryOfLegacyKind,
+  categoryOfRef,
   countByCategory,
   dedupeUnifiedEntries,
 } from '@/modules/review/unified-queue';
 import { InMemoryReviewAllSessionStore } from '@/modules/review/all-store';
 import { getFsrsReviewStore, getKanaSrsStore, getReviewAllSessionStore, getVocabSrsStore } from '@/lib/poc/stores';
-import { loadReviewSessionView } from '@/app/review/session-view';
+import { loadReviewSessionView, type ReviewSessionView } from '@/app/review/session-view';
 
 const USER = '01a2126a-d5a7-7476-a126-4af97cf80bc2';
 const NOW = new Date('2026-12-13T10:00:00.000Z');
@@ -175,5 +176,69 @@ describe('the ONE session — filters share it; advanceTo moves the master point
     expect(kana.loadFailed).toBe(false);
     expect(kana.entries).toHaveLength(0);
     expect(kana.primaryTotal).toBe(0);
+  });
+
+  it('attributes the pinned reveal to the MASTER current card only — a view that starts past it can neither persist nor apply it', async () => {
+    await getKanaSrsStore().enroll(USER, ['hira-a'], null, NOW);
+    await getVocabSrsStore().enroll(USER, ['voc-watashi', 'voc-san'], 'stn-fm01-02-vocab', NOW);
+    await getFsrsReviewStore().enroll(
+      USER,
+      [{ itemId: 'gr-desu-identity', kind: 'gr', wave: 1, enrollStationSlug: 'stn-fm01-01' }],
+      NOW,
+    );
+
+    const store = getReviewAllSessionStore() as InMemoryReviewAllSessionStore;
+    await store.ensureSession(USER, NOW);
+    // the master pointer, read ONCE before the loop: every load reconciles the
+    // same unchanged queue, and a per-view read would only invite drift.
+    const position = (await store.ensureSession(USER, NOW)).position;
+
+    // the law: a view may persist/apply the reveal ONLY when its first entry IS
+    // the master current card — whatever the queue's real order is.
+    const expectAttributedTo = (view: ReviewSessionView, masterPosition: number) => {
+      expect(view.loadFailed).toBe(false);
+      if (view.absoluteIndices.length === 0) {
+        expect(view.canReveal).toBe(false);
+        return;
+      }
+      expect(view.canReveal).toBe(view.absoluteIndices[0] === masterPosition);
+    };
+
+    for (const filter of ['all', 'vocab', 'kana'] as const) {
+      expectAttributedTo(await loadReviewSessionView(USER, filter), position);
+    }
+    // at rest the unfiltered view starts exactly ON the master pointer
+    expect((await loadReviewSessionView(USER, 'all')).canReveal).toBe(true);
+
+    // Rating a vocab card jumps the master pointer PAST it. Pick a vocab card
+    // that is IMMEDIATELY followed by another vocab card in the one queue (read
+    // from the real absolute indices — never hardcoded): the master current is
+    // then the NEXT vocab card, so /vocab starts on it (→ may reveal) while the
+    // kana view starts AHEAD of the pointer on a different card (→ must not:
+    // its heartbeat used to flag the master card, which came back pre-flipped).
+    const vocabIndices = (await loadReviewSessionView(USER, 'vocab')).absoluteIndices;
+    const target = vocabIndices.find((i, n) => vocabIndices[n + 1] === i + 1);
+    expect(target, 'two vocab cards enrolled together sit adjacent in the one queue').toBeDefined();
+    await store.advanceToSession(USER, target!, NOW);
+    // the next ensureSession RECONCILES (the master current card is hoisted to
+    // the front of the merged queue) — the pointer is read back, never assumed.
+    const after = await store.ensureSession(USER, NOW);
+    const positionAfter = after.position;
+    expect(categoryOfRef(after.queue[positionAfter]!)).toBe('vocab');
+
+    const vocabAfter = await loadReviewSessionView(USER, 'vocab');
+    // its first absolute index IS the master position → this view may reveal
+    expect(vocabAfter.absoluteIndices[0]).toBe(positionAfter);
+    expectAttributedTo(vocabAfter, positionAfter);
+    expect(vocabAfter.canReveal).toBe(true);
+
+    const kanaAfter = await loadReviewSessionView(USER, 'kana');
+    // its first absolute index is AHEAD of the master position (or none) → it must not
+    expect(kanaAfter.absoluteIndices[0] === undefined || kanaAfter.absoluteIndices[0] > positionAfter).toBe(true);
+    expectAttributedTo(kanaAfter, positionAfter);
+    expect(kanaAfter.canReveal).toBe(false);
+
+    // the loads reconciled the same queue — the master pointer never drifted
+    expect((await store.ensureSession(USER, NOW)).position).toBe(positionAfter);
   });
 });

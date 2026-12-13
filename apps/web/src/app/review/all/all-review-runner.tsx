@@ -56,6 +56,7 @@ export function AllReviewRunner({
   absoluteIndices,
   filter = 'all',
   initialRevealed = false,
+  canReveal = true,
 }: {
   entries: AllRunnerEntry[];
   loadFailed: boolean;
@@ -75,6 +76,11 @@ export function AllReviewRunner({
   filter?: ReviewCategory | 'all';
   /** The pinned reveal state for the FIRST (current) card only. */
   initialRevealed?: boolean;
+  /** REVIEW-WRITING §3 (reveal attribution): true only when this view's first
+   *  entry IS the master pointer's current card. A filtered view whose first
+   *  card is not the master current must not persist a reveal (it belongs to a
+   *  different card) nor apply the pinned `initialRevealed` to its own card. */
+  canReveal?: boolean;
 }) {
   const [index, setIndex] = useState(initialIndex);
   const [advanceErr, setAdvanceErr] = useState(false);
@@ -103,17 +109,23 @@ export function AllReviewRunner({
   /** REVIEW-WRITING §3 — the unified session's reveal heartbeat: an embedded
    *  runner's flip is persisted HERE (the ONE pinned session's `revealed`),
    *  never on a per-category session. Best-effort: reconcile repairs drift. */
-  const reveal = useCallback(async (isRevealed: boolean) => {
-    try {
-      await fetch('/api/review/all', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ action: 'reveal', revealed: isRevealed }),
-      });
-    } catch {
-      /* best-effort — reconcile repairs */
-    }
-  }, []);
+  const reveal = useCallback(
+    async (isRevealed: boolean) => {
+      // the ONE session's `revealed` is attributed to the MASTER current card:
+      // a filtered view that starts past it is showing a different card.
+      if (!canReveal) return;
+      try {
+        await fetch('/api/review/all', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ action: 'reveal', revealed: isRevealed }),
+        });
+      } catch {
+        /* best-effort — reconcile repairs */
+      }
+    },
+    [canReveal],
+  );
 
   const done = entries.length === 0 || index >= entries.length;
 
@@ -199,7 +211,7 @@ export function AllReviewRunner({
           cards={[entry.kanaCard]}
           loadFailed={false}
           embedded
-          initialRevealed={index === 0 ? initialRevealed : false}
+          initialRevealed={index === 0 && canReveal ? initialRevealed : false}
           onAdvance={() => void advance()}
           onReveal={(r) => void reveal(r)}
         />
@@ -211,7 +223,7 @@ export function AllReviewRunner({
           loadFailed={false}
           kanjiDisplayEnabled={entry.vocabKanjiDisplay ?? true}
           embedded
-          initialRevealed={index === 0 ? initialRevealed : false}
+          initialRevealed={index === 0 && canReveal ? initialRevealed : false}
           onAdvance={() => void advance()}
           onReveal={(r) => void reveal(r)}
         />
@@ -222,7 +234,7 @@ export function AllReviewRunner({
           cards={[entry.legacyCard]}
           loadFailed={false}
           embedded
-          initialRevealed={index === 0 ? initialRevealed : false}
+          initialRevealed={index === 0 && canReveal ? initialRevealed : false}
           onAdvance={() => void advance()}
         />
       ) : null}

@@ -100,3 +100,23 @@
   tsc + eslint clean.
 - NEXT: commit + push CP-4; re-run the seeded review QA (reveal persistence,
   filter switching); then PR → CI → GHCR → VPS pull-apply → public QA.
+
+## CP-5 · 2026-12-13 ~13:20 — reveal attribution: the face belongs to the master card
+
+- Browser QA found a cross-card face leak: the ONE session's `revealed` flag
+  belongs to the card at the master pointer. A filtered view (e.g. /review/kana)
+  starts at a later absolute index; its reveal heartbeat wrote `revealed=true`,
+  so on refresh the *master* card (a different category) was shown pre-flipped.
+- Fix: `ReviewSessionView.canReveal` is true only when the view's first entry
+  IS the master pointer's current card (`slice[0].absIndex === position`).
+  `AllReviewRunner` refuses to persist a reveal when `canReveal` is false and
+  applies `initialRevealed` only then. A filtered view whose first card is ahead
+  simply shows the front face on refresh (no wrong face on another card); a
+  view whose first card is the master current still persists its face.
+- Regression: `review-unified-queue.test.ts` now 7 tests, including the
+  `canReveal` contract after `advanceToSession`.
+- Browser QA: kana flip → no request to `/api/review/all` and `/review/all` not
+  pre-flipped; vocab flip → persists across reload; all 9 cards unchanged;
+  no page errors.
+- NEXT: commit + push CP-5, final full verification (tsc/eslint/tests/build),
+  PR → CI → GHCR → VPS pull-apply → public QA.
