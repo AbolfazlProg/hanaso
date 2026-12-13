@@ -61,7 +61,7 @@ describe('kana review writing front — the SHARED stepper (§3)', () => {
       NOW,
     );
     expect(card).not.toBeNull();
-    const fetchMock = vi.fn(
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
       async () =>
         new Response(JSON.stringify({ ok: true, data: { results: [{ dueAfter: NOW.toISOString() }] } }), {
           status: 200,
