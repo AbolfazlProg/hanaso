@@ -62,3 +62,50 @@ Dev-browser verification (agent-browser, session `qa`):
 
 - NEXT: commit + push CP-1; the full QA matrix (desktop/tablet/mobile, all 11
   scenarios, screenshots); then CI → GHCR → VPS pull-apply → hanaso.ir verify.
+
+## CP-2 · 2026-12-13 ~17:05 — full browser QA matrix green + verification
+
+All 11 required scenarios verified in the dev browser (real pointer events,
+real writing-data medians drawn on the real canvas):
+
+1. Writing one character — さ (3 strokes) drawn and accepted.
+2. Writing a multi-character word — だいがく drawn character by character
+   (だ 6 → い 2 → が 5 → く 1), the slots filling one by one.
+3. The last character registered — the Good rating POST carried
+   `writingAttempt` = [だ, い, が, く] (4 rows, く exactly once).
+4. Canvas clearing without losing the record — every unit got a brand-new
+   canvas (key `${epoch}-${index}-${char}`) while the slots/results stayed.
+5. Several consecutive writing cards — the だいがく word card, the さん card,
+   and the kana りゃ card (see 5b).
+5b. The yōon split, live: the りゃ kana card now reads «حرف ۱ از ۲», renders
+   り (2 strokes) first, then ゃ (3 strokes) on its own fresh canvas, and
+   completes with the final word りゃ — the compound-on-one-canvas bug is gone.
+6. Swipe LEFT and RIGHT with the animation — DOM probes captured mid-flight:
+   out `translateX(-115%)` → in `translateX(115%)`; back-out
+   `translateX(115%)` → back-in `translateX(-115%)`; the rated advance
+   animates right after the submit POST. A held-drag screenshot shows the
+   card displaced ~40% left with the background exposed beside it.
+7. No swipe/drawing interference — drawing だ's first stroke with a wide
+   horizontal sweep: data-dragging false, card transform 0, no flip, no
+   session advance, page scrollY 0.
+8. No unwanted scroll while writing — the canvas box measured 306×306 square
+   before/mid/after a deliberately wrong stroke (feedback row reserved); the
+   page and the face never scrolled.
+9. The guide is hidden until requested — 0 dashed guides before any request,
+   STILL 0 after two deliberate misses, 1 after the explicit «راهنمای ضربه»
+   press, 0 again after the 1400ms window, 0 after flip + tap-back.
+10. Flip + all four ratings — again/hard/good/easy each POSTed and advanced
+    with the swap animation (the rated sequence observed in the fetch log).
+11. Refresh + session continuation — reload resumed the same listening card,
+    no duplicate, no lost card.
+
+Viewports: desktop 1280×900, tablet 820×1180, mobile 390×844 — the writing
+card screenshot at each (VLM-verified: a perfect SQUARE canvas, centered, no
+overlap/clipping; slots above, hint below, comfortable spacing).
+
+Verification: tsc clean, eslint clean, 1629/1629 unit tests green
+(15 new in writing-ux-restore.test.tsx; the test-file typing fixed for CI's
+stricter tsc), production build green (NODE_OPTIONS bounded heap).
+
+- NEXT: PR → CI → GHCR SHA image → VPS pull-apply via the admin terminal
+  (NO SSH) → re-verify all four on https://hanaso.ir/review/all.

@@ -154,7 +154,18 @@ describe('the stepper — one canvas per character, stable layout, zero-spoiler 
   it('§2 — the canvas box is a measured SQUARE (never a letterboxed rectangle)', () => {
     // jsdom returns 0×0 by default — stub a 300×400 wrapper: the square must be 300×300
     HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
-      return { ...realGBCR.call(this), width: 300, height: 400, x: 0, y: 0, left: 0, top: 0, right: 300, bottom: 400, toJSON: () => ({}) } as DOMRect;
+      return {
+        ...realGBCR.call(this),
+        width: 300,
+        height: 400,
+        x: 0,
+        y: 0,
+        left: 0,
+        top: 0,
+        right: 300,
+        bottom: 400,
+        toJSON: () => ({}),
+      } as DOMRect;
     };
     const { container } = render(
       <WritingReviewStepper
@@ -256,7 +267,7 @@ function throwCard(container: HTMLElement, dx: number) {
   const card = container.querySelector('[data-review-card]') as HTMLElement;
   const r = { left: 0, top: 0, width: 400, height: 500 } as DOMRect;
   vi.spyOn(card, 'getBoundingClientRect').mockReturnValue(r);
-  vi.spyOn(card, 'offsetWidth', { get: () => 400 });
+  vi.spyOn(card, 'offsetWidth', 'get').mockImplementation(() => 400);
   const fire = (type: string, x: number, y: number) =>
     card.dispatchEvent(
       new PointerEvent(type, {
@@ -335,9 +346,7 @@ describe('the card engine — the owner carousel contract (§3)', () => {
       let engineApi: ReturnType<typeof useCardEngine<{ id: string }>> | null = null;
       function Harness() {
         engineApi = useCardEngine<{ id: string }>({ deck: [{ id: 'a' }, { id: 'b' }] });
-        return (
-          <ReviewCardShell engine={engineApi!} surface="kana" front={<span>f</span>} back={<span>b</span>} />
-        );
+        return <ReviewCardShell engine={engineApi!} surface="kana" front={<span>f</span>} back={<span>b</span>} />;
       }
       const { container } = render(<Harness />);
       const card = container.querySelector('[data-review-card]') as HTMLElement;
@@ -422,7 +431,9 @@ describe('AllReviewRunner — the restored card swap animation (§3)', () => {
 
   it('advance: out LEFT → content swaps → in from the RIGHT; the pointer POST is advanceTo', () => {
     vi.useFakeTimers();
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
+      async () => new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     const { container } = render(
       <AllReviewRunner entries={ENTRIES} loadFailed={false} absoluteIndices={[40, 41, 42]} />,
@@ -453,8 +464,7 @@ describe('AllReviewRunner — the restored card swap animation (§3)', () => {
     expect(runner().getAttribute('data-card')).toBe('two');
 
     const call = fetchMock.mock.calls.find((c) => String(c[0]) === '/api/review/all') as
-      | [string, RequestInit]
-      | undefined;
+      [string, RequestInit] | undefined;
     expect(call).toBeTruthy();
     expect(JSON.parse(String(call![1]?.body))).toEqual({ action: 'advanceTo', index: 40 });
     vi.unstubAllGlobals();
@@ -462,7 +472,9 @@ describe('AllReviewRunner — the restored card swap animation (§3)', () => {
 
   it('back: out RIGHT → the previous card re-enters from the LEFT; the POST is {action:"back", filter}', () => {
     vi.useFakeTimers();
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
+      async () => new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     const { container } = render(
       <AllReviewRunner
@@ -492,15 +504,16 @@ describe('AllReviewRunner — the restored card swap animation (§3)', () => {
     expect(container.querySelector('[data-all-runner]')!.getAttribute('data-all-swap')).toBe('idle');
 
     const call = fetchMock.mock.calls.find((c) => String(c[0]) === '/api/review/all') as
-      | [string, RequestInit]
-      | undefined;
+      [string, RequestInit] | undefined;
     expect(call).toBeTruthy();
     expect(JSON.parse(String(call![1]?.body))).toEqual({ action: 'back', filter: 'kana' });
     vi.unstubAllGlobals();
   });
 
   it('back at the first card of the view does nothing (there is no previous card)', () => {
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
+      async () => new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     const { container } = render(<AllReviewRunner entries={ENTRIES} loadFailed={false} />);
     const runner = () => container.querySelector('[data-testid="embedded-runner"]') as HTMLElement;
@@ -514,7 +527,9 @@ describe('AllReviewRunner — the restored card swap animation (§3)', () => {
 
   it('after a card change the embedded runner REMOUNTS — no stale writing/guide state survives', () => {
     vi.useFakeTimers();
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
+      async () => new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     const { container } = render(<AllReviewRunner entries={ENTRIES} loadFailed={false} />);
     const runner = () => container.querySelector('[data-testid="embedded-runner"]') as HTMLElement;
