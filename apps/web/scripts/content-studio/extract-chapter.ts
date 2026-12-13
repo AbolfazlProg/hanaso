@@ -39,8 +39,9 @@ import type { Chapter, Exercise, Station, TeachingBlock } from '../../src/module
 /* -- the chapter selection: default = the original ch02 pipeline (byte-stable
  * output for first-meeting-01), `--chapter kana-expansion-01` = the CH01PLUS
  * studio dir. Only these two are wired; anything else fails loudly. */
-const chapterArg = process.argv.find((a) => a.startsWith('--chapter='))?.slice('--chapter='.length)
-  ?? (process.argv.includes('--chapter') ? process.argv[process.argv.indexOf('--chapter') + 1] : undefined);
+const chapterArg =
+  process.argv.find((a) => a.startsWith('--chapter='))?.slice('--chapter='.length) ??
+  (process.argv.includes('--chapter') ? process.argv[process.argv.indexOf('--chapter') + 1] : undefined);
 const SELECTED: { chapter: Chapter; studioDir: string } =
   chapterArg === 'kana-expansion-01' || chapterArg === 'kxp'
     ? { chapter: CHAPTER_KANA_EXPANSION, studioDir: 'ch01plus' }

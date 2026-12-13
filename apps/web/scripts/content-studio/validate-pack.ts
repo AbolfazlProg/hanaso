@@ -577,8 +577,7 @@ export async function validatePack(origin: string): Promise<ValidationReport> {
    * (combined HEADER as fallback). Only kana-expansion-01 is wired to its own
    * module (same import as extract-chapter.ts); everything else keeps the
    * original ch02 default, byte-identical to the previous behavior. */
-  const baseline: Chapter =
-    pack.chapterSlug === 'kana-expansion-01' ? CHAPTER_KANA_EXPANSION : CHAPTER_FIRST_MEETING;
+  const baseline: Chapter = pack.chapterSlug === 'kana-expansion-01' ? CHAPTER_KANA_EXPANSION : CHAPTER_FIRST_MEETING;
   const unitMap = unitMapOf(baseline);
 
   /* ---- source binding ---- */
