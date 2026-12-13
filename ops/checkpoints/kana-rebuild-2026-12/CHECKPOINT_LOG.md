@@ -87,3 +87,32 @@ decision, incident. After any session interruption, resume from the last entry.
     untouched, re-run idempotent, rollback restores (95 lessons back).
 - NEXT (CP-5): UNLOCK_ALL_MODE check + the two-chapter access QA on a real
   built app, then merge PR #286 → production pipeline.
+
+## CP-5 · 2026-12-13 ~09:00 — content/registry QA + FULL RUNTIME QA both modes
+
+- Content Validator (`validateChapter` + `validateChapterAgainstDialogue` with
+  the REAL dialogue lines): **0 violations for all three bundled chapters**
+  (kana-foundation-01, kana-expansion-01, first-meeting-01).
+- Structure facts re-proven from the live content: ch01 = 32 stations (30
+  core) + 567-exercise bank; kxp = 28 stations (26 core) + 254-exercise bank;
+  kxp.prerequisiteChapterSlug = kana-foundation-01.
+- Knowledge Registry validator suite: 12/12 pass. Kana integrity +
+  visual-confusable guards: all pass.
+- RUNTIME QA (production standalone build → real PG → real HTTP, automated in
+  `scripts/kana-rebuild-run-runtime-qa.sh`):
+  - NORMAL mode (UNLOCK_ALL_MODE off — the real pedagogical path):
+    health, register, /learn lists both chapters, ch01 journey lists all 32
+    stations, **kxp GATED behind ch01 (prereq wall, no station content)**,
+    **all 32 ch01 station pages render**, station GET + complete POST +
+    resume anchor verified, hostwords manifest 428 words + real opus/m4a
+    bytes serve, kana audio serves. ALL PASSED.
+  - UNLOCK mode (= current production env): kxp journey OPEN with all 28
+    stations, **all 28 kxp station pages render** too. ALL PASSED.
+- Debug finding fixed in the QA driver: the standalone server renames itself
+  to `next-server` — killing by "node server.js" leaked the old process, the
+  next server hit EADDRINUSE, and the mode-1 QA silently talked to the OLD
+  mode-0 server (which is why kxp looked locked). The runner now kills by both
+  names AND verifies the port actually freed.
+- `pnpm build` (production, standalone) verified locally: BUILD_ID ok.
+- NEXT (CP-6): CI green on CP-4/CP-5 → merge PR #286 → VPS backup + 0019 on
+  production → GitHub Actions production deploy → post-deploy QA.
