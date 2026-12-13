@@ -59,8 +59,12 @@ export function SessionHeader({
   );
 }
 
-/** V10: the unanswered-skip note — a framed toast at the TOP, held ~1.9s
- *  then fading out gently. role=status keeps it announced. */
+/** V10 → DIRECTION-PASS (owner mission 2026-12-14 §۳): the unanswered-skip
+ *  note is an OVERLAY, never in flow — mounting it cannot move the card, the
+ *  rating row or anything else. It is absolutely positioned (anchored to the
+ *  runner root's top edge, horizontally centered), pointer-events-none
+ *  (click-through), held ~1.9s then fading out gently. role=status keeps it
+ *  announced. */
 export function SkipNote({ note, notePhase }: { note: string | null; notePhase: 'shown' | 'fading' }) {
   if (!note) return null;
   return (
@@ -68,7 +72,7 @@ export function SkipNote({ note, notePhase }: { note: string | null; notePhase: 
       role="status"
       data-skip-note
       aria-live="polite"
-      className={`mx-auto flex w-fit items-center gap-1.5 rounded-lg border border-indigo/30 bg-indigo-wash/70 px-3 py-1 transition-opacity duration-700 ${
+      className={`pointer-events-none absolute left-1/2 top-0 z-20 flex w-fit -translate-x-1/2 items-center gap-1.5 rounded-lg border border-indigo/30 bg-indigo-wash/70 px-3 py-1 transition-opacity duration-700 ${
         notePhase === 'fading' ? 'opacity-0' : 'opacity-100'
       }`}
     >

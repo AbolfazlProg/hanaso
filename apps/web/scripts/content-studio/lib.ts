@@ -101,9 +101,25 @@ export const TYPE_FIELD_CONTRACT: Record<RendererExerciseType, { required: strin
   'gist-select': { required: ['promptFa', 'options', 'correctOptionId'], optional: ['promptJa', 'audio'] },
   'kana-recognition': { required: ['promptJa', 'promptFa', 'options', 'correctOptionId'], optional: [] },
   'kana-recall': { required: ['promptFa', 'options', 'correctOptionId'], optional: ['promptJa'] },
-  'kana-decode': { required: ['promptJa', 'promptFa', 'options', 'correctOptionId'], optional: [] },
-  'kana-listening': { required: ['audio', 'promptFa', 'options', 'correctOptionId'], optional: [] },
-  'rule-listening': { required: ['audio', 'promptFa', 'options', 'correctOptionId'], optional: ['promptJa'] },
+  /* CH01PLUS (kana chapters): the kana-type audio contracts mirror what the app
+   * REALLY plays — no `audio` field is involved for these three types:
+   *  - kana-decode: `promptJa` is the decode target ONLY when present (the
+   *    station route guards `type === 'kana-decode' && promptJa` for the
+   *    reveal audio); the kana material may equally live in the option labels
+   *    (meaning-select-style decode, e.g. ex-kana-h15-asm-2) → optional.
+   *  - kana-listening: the sound IS the question — resolved server-side from
+   *    the kana glyph asset of `targetConcept` (kn-* registry), or the correct
+   *    option's committed hostword when the options are multi-glyph words
+   *    (station page, LESSON-UX P2 #203/#200) → `targetConcept` (already
+   *    enforced via EXERCISE_COMMON_REQUIRED) is the binding, not `audio`.
+   *  - rule-listening: the WORD's own committed hostword recording is the
+   *    question (TL-13 / DD-081) → `promptJa` is the audio binding, so it is
+   *    REQUIRED (stronger and truer than the old generic `audio` requirement).
+   * The ch02 pack is unaffected: it has zero kana-listening/rule-listening items
+   * and its single kana-decode (ex-fm01-v15-reading) carries promptJa anyway. */
+  'kana-decode': { required: ['promptFa', 'options', 'correctOptionId'], optional: ['promptJa', 'promptJaReading'] },
+  'kana-listening': { required: ['promptFa', 'options', 'correctOptionId'], optional: [] },
+  'rule-listening': { required: ['promptJa', 'promptFa', 'options', 'correctOptionId'], optional: [] },
 };
 
 /** Feedback ladder + bookkeeping — required on EVERY exercise. */

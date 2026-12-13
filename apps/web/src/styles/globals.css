@@ -261,6 +261,54 @@ body {
   padding-inline: 0.08em;
 }
 
+/*
+ * REVIEW SWAP — DIRECTION-PASS (2026-12-14, owner mission §۲/§۳).
+ * The unified review runner's card exchange, applied to the CARD STAGE ONLY:
+ * the rating buttons and every evaluation control live OUTSIDE
+ * [data-review-stage] and therefore never move or animate with the card.
+ * The owner's carousel contract:
+ *   - LEFT throw (next): the current card exits LEFT (−115%) and the next
+ *     card enters from the RIGHT (+115% → 0) — the content flows LEFTWARD.
+ *   - RIGHT throw (back): the exact mirror — exit RIGHT (+115%), the previous
+ *     card re-enters from the LEFT (−115% → 0).
+ * Choreography: 'out'/'back-out' slide the card out fully OPAQUE (no opacity
+ * crossfade — the direction must read); 'in'/'back-in' PARK the card
+ * instantly off-screen at the entry edge (transition: none — the jump
+ * between two off-screen edges is invisible); 'idle' plays the entry slide.
+ * Durations/easing come from the JS constants via --swap-ms/--swap-in-ms set
+ * on the runner section (card-engine's SWAP_MS/SWAP_IN_MS) so the stylesheet
+ * and the JS lock timers can never drift apart.
+ */
+[data-all-swap] [data-review-stage] {
+  will-change: transform;
+}
+[data-all-swap='out'] [data-review-stage] {
+  transform: translateX(-115%);
+  transition: transform var(--swap-ms, 240ms) cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+[data-all-swap='back-out'] [data-review-stage] {
+  transform: translateX(115%);
+  transition: transform var(--swap-ms, 240ms) cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+[data-all-swap='in'] [data-review-stage] {
+  transform: translateX(115%);
+  transition: none; /* the instant off-screen park at the RIGHT entry edge */
+}
+[data-all-swap='back-in'] [data-review-stage] {
+  transform: translateX(-115%);
+  transition: none; /* the instant off-screen park at the LEFT entry edge */
+}
+[data-all-swap='idle'] [data-review-stage] {
+  transform: translateX(0);
+  transition: transform var(--swap-ms, 240ms) cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-all-swap] [data-review-stage] {
+    transform: none;
+    transition: none;
+  }
+}
+
 /* -- Focus visibility (WCAG 2.4.7 / 2.5.8) --------------------------------- */
 :focus-visible {
   outline: var(--focus-ring);
