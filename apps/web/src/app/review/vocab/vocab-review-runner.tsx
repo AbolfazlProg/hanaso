@@ -806,7 +806,7 @@ export function VocabReviewRunner({
        the card stage grows into the real free space between the page header
        and the rating row (flex-1 + min-h-0), so the vertical card fills what
        is left; the rating row stays pinned under the card in one line. */
-    <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-vocab-runner>
+    <section className="relative grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-vocab-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
       <SessionHeader counter={counter} preview={preview} hidden={embedded} />

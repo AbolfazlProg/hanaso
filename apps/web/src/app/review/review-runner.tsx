@@ -443,7 +443,7 @@ export function ReviewRunner({
   );
 
   return (
-    <section className="flex min-h-[calc(100dvh-10.5rem)] flex-col gap-3" data-legacy-runner>
+    <section className="relative flex min-h-[calc(100dvh-10.5rem)] flex-col gap-3" data-legacy-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
       <SessionHeader counter={counter} hidden={embedded} />

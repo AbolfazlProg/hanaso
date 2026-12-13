@@ -470,7 +470,7 @@ export function KanaReviewRunner({
     : `کارت ${faNum(primaryOrder?.[index] ?? index + 1)} از ${faNum(primaryTotal ?? deck.length)}`;
 
   return (
-    <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-kana-runner>
+    <section className="relative grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-kana-runner>
       <SkipNote note={engine.note} notePhase={engine.notePhase} />
 
       <SessionHeader counter={counter} preview={preview} hidden={embedded} />

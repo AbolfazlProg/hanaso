@@ -30,6 +30,7 @@ import { join } from 'node:path';
 
 import { WritingReviewStepper, expandWritingUnits } from '@/components/review-card/writing-stepper';
 import { ReviewCardShell, useCardEngine, SWAP_MS, SWAP_IN_MS } from '@/components/review-card/card-engine';
+import { SkipNote } from '@/components/review-card/session-frame';
 import { AllReviewRunner } from '@/app/review/all/all-review-runner';
 import type { AllRunnerEntry } from '@/app/review/all/all-review-runner';
 import type { Rating } from '@/components/review-card/card-engine';
@@ -654,5 +655,40 @@ describe('REVIEW SWAP stylesheet — direction standard + fixed controls (§۲/�
 
   it('reduced motion is honored — the swap jumps without sliding', () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\[data-all-swap\] \[data-review-stage\]/);
+  });
+});
+
+/* ---- DIRECTION-PASS (2026-12-14 §۳) — the skip note is an OVERLAY, never flow */
+
+describe('skip note stays out of the layout (§۳ guard)', () => {
+  const src = (p: string) => readFileSync(join(import.meta.dirname, '../../src', p), 'utf8');
+
+  afterEach(() => cleanup());
+
+  it('SkipNote is absolutely positioned, click-through and NEVER in flow', () => {
+    const { container } = render(<SkipNote note="x" notePhase="shown" />);
+    const note = container.querySelector('[data-skip-note]') as HTMLElement;
+    expect(note).toBeTruthy();
+    expect(note.className).toContain('absolute');
+    expect(note.className).toContain('pointer-events-none');
+    expect(note.className).toContain('z-20');
+    // mounting it can NEVER push the card / rating row: it is out of the flow
+    expect(note.className).not.toContain('mx-auto');
+  });
+
+  it('no note → nothing rendered at all', () => {
+    const { container } = render(<SkipNote note={null} notePhase="shown" />);
+    expect(container.querySelector('[data-skip-note]')).toBeNull();
+    expect(container.innerHTML).toBe('');
+  });
+
+  it('the three runner roots anchor the overlay — each root section is relative', () => {
+    expect(src('app/review/kana/kana-review-runner.tsx')).toMatch(
+      /<section className="relative[^"]*" data-kana-runner>/,
+    );
+    expect(src('app/review/vocab/vocab-review-runner.tsx')).toMatch(
+      /<section className="relative[^"]*" data-vocab-runner>/,
+    );
+    expect(src('app/review/review-runner.tsx')).toMatch(/<section className="relative[^"]*" data-legacy-runner>/);
   });
 });
