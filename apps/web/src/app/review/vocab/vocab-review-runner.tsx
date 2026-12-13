@@ -270,6 +270,7 @@ export function VocabReviewRunner({
   preview = false,
   embedded = false,
   onAdvance,
+  onBack,
   onReveal,
 }: {
   cards: VocabSrsReviewCard[];
@@ -289,6 +290,9 @@ export function VocabReviewRunner({
    *  session decides the next card (onAdvance), never this runner. */
   embedded?: boolean;
   onAdvance?: (outcome: 'rated' | 'skipped') => void;
+  /** WRITING-UX-RESTORE §3: EMBEDDED rewind — the unified runner plays the
+   *  previous-card animation and moves the ONE session's pointer. */
+  onBack?: () => void;
   /** REVIEW-WRITING §3 (unified reveal): EMBEDDED in the unified runner the
    *  reveal heartbeat reports the face HERE — the MIXED session's ONE
    *  `revealed` flag is the one that survives a refresh; the per-category
@@ -297,6 +301,8 @@ export function VocabReviewRunner({
 }) {
   const onAdvanceRef = useRef(onAdvance);
   onAdvanceRef.current = onAdvance;
+  const onBackRef = useRef(onBack);
+  onBackRef.current = onBack;
   const onRevealRef = useRef(onReveal);
   onRevealRef.current = onReveal;
   const embeddedRef = useRef(embedded);
@@ -340,8 +346,8 @@ export function VocabReviewRunner({
       },
       [preview],
     ),
-    gestureForward: () => skipRef.current?.(true), // RIGHT pull → skip (no rating)
-    gestureBackward: () => backRef.current?.(), // LEFT pull → the previous card
+    gestureForward: () => skipRef.current?.(true), // LEFT throw → the next card (skip, no rating)
+    gestureBackward: () => backRef.current?.(), // RIGHT throw → the previous card
   });
   const { card, revealed, flipLock, swap, index } = engine;
 
@@ -473,7 +479,14 @@ export function VocabReviewRunner({
     [card, deck.length, index, preview, submitting, flipLock, engine],
   );
 
+  /** WRITING-UX-RESTORE §3: the RIGHT throw — rewinds the deck AND the
+   *  server pointer (0 stays 0); the previous card lands on its FRONT. */
   const back = useCallback(() => {
+    if (embeddedRef.current && onBackRef.current) {
+      engine.resetDrag();
+      onBackRef.current();
+      return;
+    }
     if (submitting || flipLock || index === 0) return;
     engine.resetDrag();
     void (preview
