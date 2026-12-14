@@ -340,6 +340,22 @@ export function WritingCanvas({
    * shown only on an explicit request, for the stroke it was requested for).
    */
   const [hintStroke, setHintStroke] = useState<number | null>(null);
+  /**
+   * STROKE-GUIDE SPOILER FIX (owner mission §۱, 2026-12-14) — a help request
+   * belongs to the canvas instance that was LIVE when the learner asked. A
+   * parent's `hintSignal` counter is persistent state: when the character,
+   * card or exercise changes, a fresh canvas used to MOUNT with the previous
+   * request's non-zero counter and its hint effect fired on the very first
+   * render — flashing the FIRST STROKE OF THE NEXT CHARACTER without any new
+   * request (the reported spoiler). `consumedHintRef` records the signal this
+   * instance has already acted on: the effect below runs ONLY on a real
+   * increment observed by THIS instance. The fresh-attempt effect re-consumes
+   * the counter on every character/mode/restart change, so no request ever
+   * replays onto a later character.
+   */
+  const hintSignalRef = useRef(hintSignal);
+  hintSignalRef.current = hintSignal;
+  const consumedHintRef = useRef(hintSignal);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const liveRef = useRef<Point[]>([]);
@@ -418,9 +434,12 @@ export function WritingCanvas({
     setDemo({ stroke: -1, shown: [] });
     setMorphInk([]);
     /* HANASO-IR: a fresh attempt starts with NO help state — any hint window
-     * from the previous attempt dies with it (zero-spoiler rule). */
+     * from the previous attempt dies with it (zero-spoiler rule). The help
+     * COUNTER is consumed here too: a request made for a previous character
+     * or exercise can never replay onto this fresh attempt (§۱). */
     setHintFlash(0);
     setHintStroke(null);
+    consumedHintRef.current = hintSignalRef.current;
     // charData intentionally not a dep — only read for the soft clear above
   }, [availability, character, mode, restartSignal]);
 
@@ -508,7 +527,18 @@ export function WritingCanvas({
 
   // ---------------------------------------------------------------- hint flash
   useEffect(() => {
-    if (hintSignal === 0) return;
+    if (hintSignal === 0) {
+      // the parent reset its request counter — any live window dies with it
+      setHintFlash(0);
+      setHintStroke(null);
+      return;
+    }
+    /* STROKE-GUIDE SPOILER FIX (§۱): ONLY a real increment observed by THIS
+     * canvas instance is a request. A stale counter carried into a fresh mount
+     * (the previous character's request) is already consumed — no flash, so
+     * the first stroke of a later character can never leak. */
+    if (consumedHintRef.current === hintSignal) return;
+    consumedHintRef.current = hintSignal;
     // freeze the stroke this help request belongs to (the CURRENT expected one)
     setHintStroke(Math.min(attemptRef.current.expectedIndex, totalStrokes - 1));
     setHintFlash((n) => n + 1);
@@ -870,7 +900,7 @@ export function WritingCanvas({
       {(guided ||
         (practiceMode === 'free' && hintFlash > 0 && !attemptDone && hintStroke !== null && hintStroke === expected)) &&
         guideMedian.length >= 2 && (
-          <>
+          <g data-stroke-guide data-stroke-guide-for={expected} data-stroke-guide-mode={practiceMode}>
             <path
               d={charData.strokes[expected]!}
               fill="none"
@@ -898,7 +928,7 @@ export function WritingCanvas({
                 <path d="M0,0 L-38,-20 L-30,0 L-38,20 Z" fill="currentColor" className="text-shu" />
               </g>
             )}
-          </>
+          </g>
         )}
 
       {/* the learner's live pen stroke */}

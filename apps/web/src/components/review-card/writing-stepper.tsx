@@ -263,6 +263,10 @@ export function WritingReviewStepper({
         setIndex((i) => Math.min(i + 1, units.length - 1));
         setEpoch((e) => e + 1); // a BRAND-NEW canvas — no stroke survives
         setRestartSignal((n) => n + 1);
+        /* STROKE-GUIDE STATE RESET (§۱): the help counter is per-character —
+         * a request made for the previous character dies with the advance, so
+         * the next character's canvas can never inherit it. */
+        setHintSignal(0);
         setAttemptDone(false);
         setFeedbackFa(null);
         unitStartRef.current = Date.now();
