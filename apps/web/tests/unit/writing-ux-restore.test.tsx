@@ -30,10 +30,12 @@ import { join } from 'node:path';
 
 import { WritingReviewStepper, expandWritingUnits } from '@/components/review-card/writing-stepper';
 import { ReviewCardShell, useCardEngine, SWAP_MS, SWAP_IN_MS } from '@/components/review-card/card-engine';
-import { SkipNote } from '@/components/review-card/session-frame';
 import { AllReviewRunner } from '@/app/review/all/all-review-runner';
 import type { AllRunnerEntry } from '@/app/review/all/all-review-runner';
 import type { Rating } from '@/components/review-card/card-engine';
+import { skipQueueEntry } from '@/modules/review/all-store';
+import { KanaPairCompare } from '@/components/curriculum/kana-pair-compare';
+import { VocabBack } from '@/components/review-card/vocab-back';
 
 /* --------------------------------------------------------------- §1 — pure */
 
@@ -70,8 +72,14 @@ vi.mock('@/modules/writing', async (importOriginal) => {
   return {
     ...actual,
     loadWritingCharData: vi.fn(async () => ({ strokes: ['M0 0'], medians: [[[0, 0]]] })),
+    writingAvailability: vi.fn(async () => ({ status: 'available' as const })),
   };
 });
+
+/* THE GLOBAL TOAST — sonner is mocked so a test can assert the skip notice
+ * reaches the SITE-WIDE toast (never a local overlay). */
+const toastMock = vi.fn();
+vi.mock('sonner', () => ({ toast: (...args: unknown[]) => toastMock(...args) }));
 
 /** The canvas CONTROL: records the character + hintSignal it was given and
  *  fires onAttemptComplete / onJudgement on demand. */
@@ -425,7 +433,9 @@ vi.mock('@/app/review/kana/kana-review-runner', () => ({
       type: 'button',
       'data-testid': 'embedded-runner',
       'data-card': idOf((props.cards as unknown[] | undefined)?.[0]),
-      onClick: () => (props.onAdvance as () => void)?.(),
+      onClick: () => (props.onAdvance as (outcome?: 'rated' | 'skipped') => void)?.(),
+      // double-click = the embedded runner's SKIP hand-off (onAdvance('skipped'))
+      onDoubleClick: () => (props.onAdvance as (outcome?: 'rated' | 'skipped') => void)?.('skipped'),
       onContextMenu: (e: Event) => {
         e.preventDefault();
         (props.onBack as () => void)?.();
@@ -438,7 +448,9 @@ vi.mock('@/app/review/vocab/vocab-review-runner', () => ({
       type: 'button',
       'data-testid': 'embedded-runner',
       'data-card': idOf((props.cards as unknown[] | undefined)?.[0]),
-      onClick: () => (props.onAdvance as () => void)?.(),
+      onClick: () => (props.onAdvance as (outcome?: 'rated' | 'skipped') => void)?.(),
+      // double-click = the embedded runner's SKIP hand-off (onAdvance('skipped'))
+      onDoubleClick: () => (props.onAdvance as (outcome?: 'rated' | 'skipped') => void)?.('skipped'),
       onContextMenu: (e: Event) => {
         e.preventDefault();
         (props.onBack as () => void)?.();
@@ -451,7 +463,9 @@ vi.mock('@/app/review/review-runner', () => ({
       type: 'button',
       'data-testid': 'embedded-runner',
       'data-card': idOf((props.cards as unknown[] | undefined)?.[0]),
-      onClick: () => (props.onAdvance as () => void)?.(),
+      onClick: () => (props.onAdvance as (outcome?: 'rated' | 'skipped') => void)?.(),
+      // double-click = the embedded runner's SKIP hand-off (onAdvance('skipped'))
+      onDoubleClick: () => (props.onAdvance as (outcome?: 'rated' | 'skipped') => void)?.('skipped'),
       onContextMenu: (e: Event) => {
         e.preventDefault();
         (props.onBack as () => void)?.();
@@ -658,37 +672,288 @@ describe('REVIEW SWAP stylesheet — direction standard + fixed controls (§۲/�
   });
 });
 
-/* ---- DIRECTION-PASS (2026-12-14 §۳) — the skip note is an OVERLAY, never flow */
+/* ---- SKIP (owner mission §5, 2026-12-14) — the site-wide toast, the re-queue
+ * law, the overflow clip, and the shared card-back / pair structures. */
 
-describe('skip note stays out of the layout (§۳ guard)', () => {
-  const src = (p: string) => readFileSync(join(import.meta.dirname, '../../src', p), 'utf8');
+describe('skip is the SITE-WIDE global toast (§5)', () => {
+  afterEach(() => {
+    cleanup();
+    toastMock.mockClear();
+  });
 
+  it('the engine raises the skip notice through sonner — never a local overlay', () => {
+    let api: ReturnType<typeof useCardEngine<{ id: string }>> | null = null;
+    function Harness() {
+      api = useCardEngine<{ id: string }>({ deck: [{ id: 'a' }] });
+      return <ReviewCardShell engine={api!} surface="kana" front={<span>f</span>} back={<span>b</span>} />;
+    }
+    const { container } = render(<Harness />);
+    act(() => api!.showSkipNote('این کارت را رد کردی'));
+    expect(toastMock).toHaveBeenCalledWith(
+      'این کارت را رد کردی',
+      expect.objectContaining({ duration: expect.any(Number) }),
+    );
+    // nothing local was mounted — no in-flow overlay, no note node
+    expect(container.querySelector('[data-skip-note]')).toBeNull();
+    expect(container.textContent).not.toContain('این کارت را رد کردی');
+  });
+
+  it('no runner renders a local SkipNote any more — the Toaster in app/layout owns it', () => {
+    const src = (p: string) => readFileSync(join(import.meta.dirname, '../../src', p), 'utf8');
+    for (const p of [
+      'app/review/kana/kana-review-runner.tsx',
+      'app/review/vocab/vocab-review-runner.tsx',
+      'app/review/review-runner.tsx',
+    ]) {
+      // the local overlay COMPONENT is gone (the engine still calls
+      // showSkipNote → the global toast; only the JSX element must vanish)
+      expect(src(p)).not.toMatch(/<SkipNote/);
+      expect(src(p)).not.toMatch(/import \{[^}]*SkipNote[^}]*\} from '@\/components\/review-card\/session-frame'/);
+    }
+    expect(src('components/review-card/session-frame.tsx')).not.toMatch(/export function SkipNote/);
+    // the site-wide Toaster is mounted at the root layout — portal, bottom, fixed
+    expect(src('app/layout.tsx')).toMatch(/<Toaster \/>/);
+    expect(src('components/ui/toast.tsx')).toMatch(/position="bottom-center"/);
+  });
+
+  it('the motion container clips horizontally — a translated card can never widen the document (§۴)', () => {
+    const src = (p: string) => readFileSync(join(import.meta.dirname, '../../src', p), 'utf8');
+    // the stage's PARENT (the runner's 1fr card row) clips the horizontal axis:
+    // an entering/exiting card at ±115% is cut at the container edge, so no
+    // scrollbar can appear while the page's own vertical scrolling stays intact.
+    for (const p of [
+      'app/review/kana/kana-review-runner.tsx',
+      'app/review/vocab/vocab-review-runner.tsx',
+      'app/review/review-runner.tsx',
+    ]) {
+      expect(src(p)).toMatch(/overflow-x-clip/);
+    }
+  });
+});
+
+describe('skip re-queue — the skipped card returns at the END of the same session (§5)', () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it('a skip moves the card to the END: the next card shows and the done screen waits', () => {
+    vi.useFakeTimers();
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
+      async () =>
+        new Response(JSON.stringify({ ok: true, data: { session: { queue: new Array(4).fill({}), position: 0 } } }), {
+          status: 200,
+        }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const { container } = render(
+      <AllReviewRunner entries={ENTRIES} loadFailed={false} absoluteIndices={[10, 11, 12]} />,
+    );
+    const runner = () => container.querySelector('[data-testid="embedded-runner"]') as HTMLElement;
+    const cardOf = () => runner().getAttribute('data-card');
+    expect(cardOf()).toBe('one');
+
+    fireEvent.doubleClick(runner()); // SKIP card one
+    expect(container.querySelector('[data-all-runner]')!.getAttribute('data-all-swap')).toBe('out');
+    act(() => {
+      vi.advanceTimersByTime(SWAP_MS);
+    });
+    expect(cardOf()).toBe('two'); // the NEXT card slid into the slot
+    act(() => {
+      vi.advanceTimersByTime(SWAP_IN_MS);
+    });
+    // the server was told to SKIP — never to advance/grade
+    const call = fetchMock.mock.calls.find((c) => String(c[0]) === '/api/review/all') as
+      [string, RequestInit] | undefined;
+    expect(call).toBeTruthy();
+    expect(JSON.parse(String(call![1]?.body))).toEqual({ action: 'skip', index: 10 });
+
+    // rate two → three → the skipped card comes back BEFORE the done screen
+    fireEvent.click(runner()); // rate two
+    act(() => {
+      vi.advanceTimersByTime(SWAP_MS + SWAP_IN_MS + 10);
+    });
+    expect(cardOf()).toBe('three');
+    fireEvent.click(runner()); // rate three
+    act(() => {
+      vi.advanceTimersByTime(SWAP_MS + SWAP_IN_MS + 10);
+    });
+    expect(cardOf()).toBe('one'); // the re-queued card is served AGAIN
+    expect(container.querySelector('[data-all-runner]')).toBeTruthy(); // NOT done yet
+    fireEvent.click(runner()); // rate the returned card
+    act(() => {
+      vi.advanceTimersByTime(SWAP_MS + SWAP_IN_MS + 10);
+    });
+    expect(container.querySelector('[data-all-runner]')).toBeNull(); // done only now
+  });
+
+  it('the local absolute indices shift with the splice — the next rating uses the corrected index', async () => {
+    vi.useFakeTimers();
+    const bodies: Array<{ action?: string; index?: number }> = [];
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async (url, init) => {
+      if (String(url) === '/api/review/all') bodies.push(JSON.parse(String(init?.body)));
+      return new Response(
+        JSON.stringify({ ok: true, data: { session: { queue: new Array(3).fill({}), position: 0 } } }),
+        { status: 200 },
+      );
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const { container } = render(
+      <AllReviewRunner entries={ENTRIES} loadFailed={false} absoluteIndices={[10, 11, 12]} />,
+    );
+    const runner = () => container.querySelector('[data-testid="embedded-runner"]') as HTMLElement;
+    fireEvent.doubleClick(runner()); // skip one
+    act(() => {
+      vi.advanceTimersByTime(SWAP_MS);
+    });
+    await act(async () => {
+      await Promise.resolve(); // let the skip response land
+    });
+    act(() => {
+      vi.advanceTimersByTime(SWAP_IN_MS);
+    });
+    fireEvent.click(runner()); // rate two (now the FIRST card in the view)
+    act(() => {
+      vi.advanceTimersByTime(SWAP_MS + SWAP_IN_MS + 10);
+    });
+    const skipCall = bodies.find((b) => b.action === 'skip');
+    const advanceCall = bodies.find((b) => b.action === 'advanceTo');
+    expect(skipCall).toEqual({ action: 'skip', index: 10 });
+    expect(advanceCall).toEqual({ action: 'advanceTo', index: 10 }); // 11 shifted down by one
+  });
+
+  it('the skipQueueEntry law — pure, re-queues at the end, never grades', () => {
+    const q = ['a', 'b', 'c', 'd'].map((id) => ({ kind: 'kana' as const, id, slot: 'recognition' }));
+    const r = skipQueueEntry(q, 0, 0);
+    expect(r.queue.map((e) => e.id)).toEqual(['b', 'c', 'd', 'a']);
+    expect(r.position).toBe(0);
+    // skipping the LAST card leaves it ACTIVE — it must be served again
+    const last = skipQueueEntry(q, 3, 3);
+    expect(last.queue.map((e) => e.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(last.position).toBe(3);
+    // a finished session is left untouched
+    const done = skipQueueEntry(q, 4, 2);
+    expect(done.position).toBe(4);
+  });
+});
+
+/* ---- CONFUSABLE PAIRS (owner mission §۲) — every pair inside its own frame */
+
+describe('KanaPairCompare — every pair inside its own framed cell (§۲)', () => {
   afterEach(() => cleanup());
 
-  it('SkipNote is absolutely positioned, click-through and NEVER in flow', () => {
-    const { container } = render(<SkipNote note="x" notePhase="shown" />);
-    const note = container.querySelector('[data-skip-note]') as HTMLElement;
-    expect(note).toBeTruthy();
-    expect(note.className).toContain('absolute');
-    expect(note.className).toContain('pointer-events-none');
-    expect(note.className).toContain('z-20');
-    // mounting it can NEVER push the card / rating row: it is out of the flow
-    expect(note.className).not.toContain('mx-auto');
+  it('each item is a bordered cell that fully contains its glyph AND its reading', () => {
+    const { container } = render(
+      <KanaPairCompare
+        items={[
+          { glyph: 'あ', readingFa: 'اَ', readingLatin: 'a', role: 'primary' },
+          { glyph: 'お', readingFa: 'اُ', readingLatin: 'o', role: 'pair' },
+        ]}
+      />,
+    );
+    const cells = container.querySelectorAll('[data-kana-pair-item]');
+    expect(cells).toHaveLength(2);
+    for (const cell of cells) {
+      expect(cell.className).toContain('border-2'); // its OWN frame
+      expect(cell.className).toContain('min-w-0'); // can never overflow
+      const reading = cell.querySelector('[data-kana-pair-reading]') as HTMLElement;
+      const romaji = cell.querySelector('[data-kana-pair-romaji]') as HTMLElement;
+      expect(reading).toBeTruthy();
+      expect(romaji).toBeTruthy();
+      // the Persian and the Latin readings are SEPARATE block lines with
+      // explicit directions — never one mixed baseline
+      expect(reading.getAttribute('dir')).toBe('rtl');
+      expect(romaji.getAttribute('dir')).toBe('ltr');
+      expect(cell.contains(reading)).toBe(true);
+      expect(cell.contains(romaji)).toBe(true);
+    }
+    // responsive: a 2-column grid on phones, a wrapping row from sm up
+    const row = container.querySelector('[data-kana-pair-compare]') as HTMLElement;
+    expect(row.className).toContain('grid-cols-2');
+    expect(row.className).toContain('sm:flex');
+    expect(row.getAttribute('data-kana-pair-count')).toBe('2');
   });
 
-  it('no note → nothing rendered at all', () => {
-    const { container } = render(<SkipNote note={null} notePhase="shown" />);
-    expect(container.querySelector('[data-skip-note]')).toBeNull();
-    expect(container.innerHTML).toBe('');
+  it('katakana pairs ride the SAME path — no per-script branch', () => {
+    const { container } = render(
+      <KanaPairCompare
+        items={[
+          { glyph: 'ヘ', readingFa: 'هِ', readingLatin: 'he', role: 'primary' },
+          { glyph: 'ア', readingFa: 'اَ', readingLatin: 'a', role: 'pair' },
+        ]}
+      />,
+    );
+    const cells = container.querySelectorAll('[data-kana-pair-item]');
+    expect(cells[0]!.getAttribute('data-kana-pair-item')).toBe('ヘ');
+    expect(cells[1]!.getAttribute('data-kana-pair-item')).toBe('ア');
+    expect(cells[0]!.getAttribute('data-kana-pair-role')).toBe('primary');
+    expect(cells[1]!.getAttribute('data-kana-pair-role')).toBe('pair');
+  });
+});
+
+/* ---- VOCAB CARD BACK (owner mission §۳) — the shared dossier */
+
+describe('VocabBack — the shared vocabulary dossier (§۳)', () => {
+  afterEach(() => cleanup());
+
+  const card = (over: Record<string, unknown> = {}) =>
+    ({
+      term: '大学',
+      displayTerm: '大学',
+      wordForm: {
+        form: '大学',
+        segments: [{ kind: 'plain', text: '大学' }],
+        partial: false,
+        kanaOnly: false,
+        kanjiReady: true,
+        unresolved: [],
+      },
+      readingKana: 'だいがく',
+      romaji: 'daigaku',
+      meaningFa: 'دانشگاه',
+      audio: { opus: '/a.opus', m4a: '/a.m4a' },
+      examples: [{ ja: '大学に行きます。', fa: 'به دانشگاه می‌روم.' }],
+      ...over,
+    }) as never;
+
+  it('the kana reading is PRIMARY; romaji and the Persian pronunciation are auxiliary', () => {
+    const { container } = render(<VocabBack card={card()} facetLabel="واژگان" onPlayAudio={() => {}} />);
+    const reading = container.querySelector('[data-vocab-back="kana-reading"]') as HTMLElement;
+    expect(reading).toBeTruthy();
+    expect(reading.className).toContain('text-lead'); // the biggest Japanese line
+    const aux = container.querySelector('[data-vocab-back="aux-pronunciation"]') as HTMLElement;
+    expect(aux).toBeTruthy(); // the auxiliary row exists
+    expect((container.querySelector('[data-vocab-back="romaji"]') as HTMLElement).className).toContain('text-micro');
+    expect((container.querySelector('[data-vocab-back="pronunciation"]') as HTMLElement).className).toContain(
+      'text-micro',
+    );
+    // the natural example with its fluent translation
+    expect(container.querySelector('[data-vocab-back="examples"]')!.textContent).toContain('به دانشگاه می‌روم.');
+    // no authored POS/details → NO section is fabricated
+    expect(container.querySelector('[data-vocab-back="pos"]')).toBeNull();
+    expect(container.querySelector('[data-vocab-back="details"]')).toBeNull();
   });
 
-  it('the three runner roots anchor the overlay — each root section is relative', () => {
-    expect(src('app/review/kana/kana-review-runner.tsx')).toMatch(
-      /<section className="relative[^"]*" data-kana-runner>/,
+  it('every authored aggregated detail renders — POS chip, collocations, kanji parts, similar words', () => {
+    const { container } = render(
+      <VocabBack
+        card={card({
+          posFa: 'اسم',
+          collocationsFa: ['大学に行く — رفتن به دانشگاه'],
+          kanjiPartsFa: '大学 = 大 (بزرگ) + 学 (یادگیری)',
+          similarWordsFa: 'با 学校 (مدرسه) اشتباه نشود.',
+          noteFa: '«だいがく» را با «だいがくいん» اشتباه نگیر.',
+        })}
+        facetLabel="واژگان"
+        onPlayAudio={() => {}}
+      />,
     );
-    expect(src('app/review/vocab/vocab-review-runner.tsx')).toMatch(
-      /<section className="relative[^"]*" data-vocab-runner>/,
-    );
-    expect(src('app/review/review-runner.tsx')).toMatch(/<section className="relative[^"]*" data-legacy-runner>/);
+    expect(container.querySelector('[data-vocab-back="pos"]')!.textContent).toContain('اسم');
+    const details = container.querySelector('[data-vocab-back="details"]') as HTMLElement;
+    expect(details.textContent).toContain('大学に行く — رفتن به دانشگاه');
+    expect(details.textContent).toContain('大学 = 大 (بزرگ) + 学 (یادگیری)');
+    expect(details.textContent).toContain('با 学校 (مدرسه) اشتباه نشود.');
+    expect(container.querySelector('[data-vocab-back="note"]')!.textContent).toContain('اشتباه نگیر');
   });
 });

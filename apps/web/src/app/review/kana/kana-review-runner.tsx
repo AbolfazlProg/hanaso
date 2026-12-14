@@ -44,7 +44,7 @@ import { JaBlock } from '@/components/patterns/ja-block';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
 import { RatingButtons } from '@/components/review-card/rating-buttons';
-import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader, SkipNote } from '@/components/review-card/session-frame';
+import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader } from '@/components/review-card/session-frame';
 import { useRecorder } from '@/components/review-card/use-recorder';
 import { WritingReviewStepper, type WritingReviewResult } from '@/components/review-card/writing-stepper';
 import type { KanaSrsReviewCard, KanaStrokeSheet } from '@/modules/kana-srs/resolve';
@@ -172,7 +172,7 @@ export function KanaReviewRunner({
   // stay 1:1, or the reveal heartbeat / advance guard would target the
   // wrong card (found live: session active hira-a/listening while the page
   // showed a shuffled first card — the heartbeat was rejected silently).
-  const [deck] = useState(() => [...cards]);
+  const [deck, setDeck] = useState(() => [...cards]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skipped, setSkipped] = useState(0);
@@ -391,12 +391,25 @@ export function KanaReviewRunner({
         if (fromGesture) engine.resetDrag();
         return;
       }
-      if (index + 1 >= deck.length) setDone(true);
-      else
+      if (preview) {
+        // V10 preview: the inert demo deck simply moves on (a one-card preview
+        // must be able to end — no session exists to re-queue into).
+        if (index + 1 >= deck.length) setDone(true);
+        else
+          engine.advance(() => {
+            engine.setRevealed(false);
+            engine.setIndex((i) => i + 1);
+          });
+      } else {
+        // SKIP RE-QUEUE (owner mission §5): the skipped card moves to the END
+        // of THIS deck and is served again before the session can end — never
+        // graded, never dropped.
+        if (card) setDeck((prev) => [...prev, card]);
         engine.advance(() => {
           engine.setRevealed(false);
           engine.setIndex((i) => i + 1);
         });
+      }
       if (fromGesture) engine.resetDrag();
     },
     [card, deck.length, index, preview, submitting, flipLock, engine],
@@ -471,12 +484,10 @@ export function KanaReviewRunner({
 
   return (
     <section className="relative grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-kana-runner>
-      <SkipNote note={engine.note} notePhase={engine.notePhase} />
-
       <SessionHeader counter={counter} preview={preview} hidden={embedded} />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
-      <div className="flex min-h-0 items-center justify-center">
+      <div className="flex min-h-0 items-center justify-center overflow-x-clip">
         <ReviewCardShell
           engine={engine}
           surface="kana"

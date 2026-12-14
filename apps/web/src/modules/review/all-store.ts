@@ -39,6 +39,11 @@ export interface ReviewAllSessionStore {
   /** Step back to the previous card; with `filter`, to the previous card OF
    *  THAT CATEGORY (a filtered view must never land on another category). */
   backSession(userId: string, now: Date, filter?: ReviewCategory | 'all'): Promise<ReviewAllSession | null>;
+  /** SKIP (owner mission §5, 2026-12-14): the entry at `index` moves to the
+   *  END of the SAME session's queue and the pointer lands on the NEXT slot —
+   *  the card is never graded and never leaves the session, so it MUST be
+   *  served again before the session can end (exit and re-entry keep it). */
+  skipSession(userId: string, index: number, now: Date): Promise<ReviewAllSession>;
   markSessionRevealed(userId: string, revealed: boolean, now: Date): Promise<void>;
   clearSession(userId: string): Promise<void>;
 }
@@ -50,6 +55,30 @@ function rowToSession(r: {
   revealed: boolean;
 }): ReviewAllSession {
   return { userId: r.userId, queue: r.queue, position: r.position, revealed: r.revealed };
+}
+
+/**
+ * SKIP (owner mission §5, 2026-12-14) — the pure queue law shared by both
+ * stores: the entry at `index` moves to the END of the SAME session's queue;
+ * the pointer lands on the slot the NEXT card now occupies, so the skipped
+ * card is served again before the session can end (a repeated skip re-queues
+ * it again — it is never graded and never dropped). A finished session
+ * (position at the end) is left untouched.
+ */
+export function skipQueueEntry(
+  queue: ReviewAllQueueRef[],
+  position: number,
+  index: number,
+): { queue: ReviewAllQueueRef[]; position: number } {
+  if (queue.length === 0 || position >= queue.length) return { queue, position };
+  const idx = Math.min(Math.max(index, position), queue.length - 1);
+  const next = [...queue];
+  const [moved] = next.splice(idx, 1);
+  if (!moved) return { queue: next, position };
+  next.push(moved);
+  // after the splice the following card sits AT idx; skipping the LAST card
+  // leaves the same card active (it must be served again before the end).
+  return { queue: next, position: Math.min(idx, next.length - 1) };
 }
 
 /* --------------------------------------------------- in-memory (DEV/TEST) */
@@ -119,6 +148,17 @@ export class InMemoryReviewAllSessionStore implements ReviewAllSessionStore {
     let next = session.position - 1;
     while (next >= 0 && filter !== 'all' && categoryOfRef(session.queue[next]!) !== filter) next -= 1;
     session.position = Math.max(next, 0);
+    session.revealed = false;
+    return session;
+  }
+
+  async skipSession(userId: string, index: number, _now?: Date): Promise<ReviewAllSession> {
+    void _now;
+    const session = this.sessions.get(userId);
+    if (!session) throw new Error('review-all: skip on a session that does not exist');
+    const skipped = skipQueueEntry(session.queue, session.position, index);
+    session.queue = skipped.queue;
+    session.position = skipped.position;
     session.revealed = false;
     return session;
   }
@@ -246,6 +286,21 @@ export class PgReviewAllSessionStore implements ReviewAllSessionStore {
       const [updated] = await tx.db
         .update(reviewAllSessions)
         .set({ position: next, revealed: false, updatedAt: now })
+        .where(eq(reviewAllSessions.userId, userId))
+        .returning();
+      return rowToSession(updated!);
+    });
+  }
+
+  async skipSession(userId: string, index: number, now: Date): Promise<ReviewAllSession> {
+    return runInTx(async (tx) => {
+      await tx.db.execute(sql`select pg_advisory_xact_lock(hashtext(${advisoryKey(userId)}))`);
+      const [row] = await tx.db.select().from(reviewAllSessions).where(eq(reviewAllSessions.userId, userId)).limit(1);
+      if (!row) throw new Error('review-all: skip on a session that does not exist');
+      const skipped = skipQueueEntry(row.queue, row.position, index);
+      const [updated] = await tx.db
+        .update(reviewAllSessions)
+        .set({ queue: skipped.queue, position: skipped.position, revealed: false, updatedAt: now })
         .where(eq(reviewAllSessions.userId, userId))
         .returning();
       return rowToSession(updated!);

@@ -41,7 +41,7 @@ import { WordPronunciation } from '@/components/curriculum/word-pronunciation';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
 import { RatingButtons } from '@/components/review-card/rating-buttons';
-import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader, SkipNote } from '@/components/review-card/session-frame';
+import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader } from '@/components/review-card/session-frame';
 import type { ResolvedReviewCard } from '@/modules/fsrs/item-registry';
 
 export type ReviewCard = ResolvedReviewCard;
@@ -102,7 +102,7 @@ export function ReviewRunner({
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
   // the deck IS the server session's order — NO client shuffle.
-  const [deck] = useState(() => [...cards]);
+  const [deck, setDeck] = useState(() => [...cards]);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -181,17 +181,18 @@ export function ReviewRunner({
         if (fromGesture) engine.resetDrag();
         return;
       }
-      if (index + 1 >= deck.length) {
-        window.setTimeout(() => setDone(true), 300);
-      } else {
-        engine.advance(() => {
-          engine.setRevealed(false);
-          engine.setIndex((i) => i + 1);
-        });
-      }
+      /* SKIP RE-QUEUE (owner mission §5): the skipped card moves to the END of
+       * THIS deck and is served again before the session can end — never
+       * graded, never dropped (the standalone legacy deck has no pinned
+       * session; the card also stays due server-side). */
+      if (card) setDeck((prev) => [...prev, card]);
+      engine.advance(() => {
+        engine.setRevealed(false);
+        engine.setIndex((i) => i + 1);
+      });
       if (fromGesture) engine.resetDrag();
     },
-    [index, deck.length, submitting, flipLock, engine],
+    [card, submitting, flipLock, engine],
   );
 
   const back = useCallback(() => {
@@ -444,12 +445,10 @@ export function ReviewRunner({
 
   return (
     <section className="relative flex min-h-[calc(100dvh-10.5rem)] flex-col gap-3" data-legacy-runner>
-      <SkipNote note={engine.note} notePhase={engine.notePhase} />
-
       <SessionHeader counter={counter} hidden={embedded} />
 
       {/* ============ THE FLASHCARD — the SHARED card shell ============ */}
-      <div className="flex min-h-0 flex-1 items-center justify-center">
+      <div className="flex min-h-0 flex-1 items-center justify-center overflow-x-clip">
         <ReviewCardShell engine={engine} surface="legacy" front={front} back={backContent} />
       </div>
 

@@ -74,12 +74,12 @@ export interface AllRunnerEntry {
 }
 
 export function AllReviewRunner({
-  entries,
+  entries: initialEntries,
   loadFailed,
   initialIndex = 0,
-  primaryOrder,
+  primaryOrder: initialPrimaryOrder,
   primaryTotal,
-  absoluteIndices,
+  absoluteIndices: initialAbsoluteIndices,
   filter = 'all',
   initialRevealed = false,
   canReveal = true,
@@ -108,6 +108,17 @@ export function AllReviewRunner({
 }) {
   const [index, setIndex] = useState(initialIndex);
   const [advanceErr, setAdvanceErr] = useState(false);
+  /** SKIP RE-QUEUE (owner mission §5, 2026-12-14): the LOCAL view of the one
+   *  session queue. A skipped card is moved to the END here too (exactly like
+   *  the server's queue), so it is served again in THIS session before the done
+   *  screen can appear — the session is not finished while a skipped card is
+   *  unresolved. The absolute indices shift with the server's splice. */
+  const [entries, setEntries] = useState(initialEntries);
+  const [primaryOrder, setPrimaryOrder] = useState<number[] | undefined>(initialPrimaryOrder);
+  const [absoluteIndices, setAbsoluteIndices] = useState<Array<number | undefined> | undefined>(initialAbsoluteIndices);
+  /** The embedded runner's remount epoch — every card change (including a
+   *  re-queued card landing on the same refKey) gets a BRAND-NEW instance. */
+  const [serveSeq, setServeSeq] = useState(0);
   /** WRITING-UX-RESTORE §3 — the unified deck transition (the engine's own
    *  swap states, applied to the whole embedded card). */
   const [swap, setSwap] = useState<'idle' | 'out' | 'in' | 'back-out' | 'back-in'>('idle');
@@ -126,12 +137,18 @@ export function AllReviewRunner({
     },
     [clearSwapTimers],
   );
-  /* new server props → the swap must never carry over to a fresh deck */
+  /* new server props → the swap must never carry over to a fresh deck, and the
+   * local queue view restarts from the server's slice */
   useEffect(() => {
     clearSwapTimers();
     swappingRef.current = false;
     setSwap('idle');
-  }, [entries, clearSwapTimers]);
+  }, [initialEntries, clearSwapTimers]);
+  useEffect(() => {
+    setEntries(initialEntries);
+    setPrimaryOrder(initialPrimaryOrder);
+    setAbsoluteIndices(initialAbsoluteIndices);
+  }, [initialEntries, initialPrimaryOrder, initialAbsoluteIndices]);
 
   const entry = entries[index];
 
@@ -152,6 +169,7 @@ export function AllReviewRunner({
     swapTimers.current.push(
       window.setTimeout(() => {
         setIndex((i) => i + 1); // the content swaps here — the old card is gone
+        setServeSeq((s) => s + 1); // a BRAND-NEW embedded runner
         setSwap('in');
         swapTimers.current.push(
           window.setTimeout(() => {
@@ -162,6 +180,74 @@ export function AllReviewRunner({
       }, SWAP_MS),
     );
   }, [absoluteIndices, index]);
+
+  /** SKIP (owner mission §5): the skipped card moves to the END of the same
+   *  session's queue — server AND local view — and must be served again before
+   *  the review can end. No rating, no FSRS event: only the queue moves. The
+   *  exit/enter animation is the same as a rating's, but the local index stays
+   *  (the next card slid into this slot when the skipped one left it). */
+  const skipCard = useCallback(() => {
+    if (swappingRef.current) return; // one transition at a time
+    const skipped = entries[index];
+    if (!skipped) return;
+    swappingRef.current = true;
+    const absolute = absoluteIndices?.[index];
+    /* 1) the LOCAL queue: remove the skipped entry, shift the FOLLOWING
+     *    entries' absolute indices down by one (the server's splice moves
+     *    them), and append the skipped card at the END. Its own new absolute
+     *    index is corrected from the server's answer below. */
+    setEntries((prev) => [...prev.slice(0, index), ...prev.slice(index + 1), skipped]);
+    setPrimaryOrder((prev) => {
+      const base = prev ?? [];
+      return [...base.slice(0, index), ...base.slice(index + 1), base[index] ?? index + 1];
+    });
+    setAbsoluteIndices((prev) => {
+      const base = prev ?? [];
+      return [
+        ...base.slice(0, index),
+        ...base.slice(index + 1).map((a) => (a === undefined ? undefined : Math.max(a - 1, 0))),
+        undefined,
+      ];
+    });
+    /* 2) the SERVER queue: the same move. The response's session.queue.length
+     *    is the authoritative absolute index of the re-queued card. */
+    void fetch('/api/review/all', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(absolute === undefined ? { action: 'skip' } : { action: 'skip', index: absolute }),
+    })
+      .then(async (res) => {
+        const json = (await res.json().catch(() => null)) as {
+          data?: { session?: { queue?: unknown[] } };
+        } | null;
+        setAdvanceErr(false);
+        return json?.data?.session?.queue?.length ?? null;
+      })
+      .then((queueLen) => {
+        if (typeof queueLen === 'number') {
+          setAbsoluteIndices((prev) => {
+            const next = [...(prev ?? [])];
+            if (next.length > 0) next[next.length - 1] = queueLen - 1;
+            return next;
+          });
+        }
+      })
+      .catch(() => setAdvanceErr(true));
+    /* 3) the SAME exit/enter animation — the next card slides into this slot. */
+    setSwap('out');
+    swapTimers.current.push(
+      window.setTimeout(() => {
+        setServeSeq((s) => s + 1); // a BRAND-NEW embedded runner
+        setSwap('in');
+        swapTimers.current.push(
+          window.setTimeout(() => {
+            swappingRef.current = false;
+            setSwap('idle');
+          }, SWAP_IN_MS),
+        );
+      }, SWAP_MS),
+    );
+  }, [absoluteIndices, entries, index]);
 
   /** §3 — the rewind transition: out to the RIGHT, previous card re-enters from the LEFT. */
   const goBack = useCallback(() => {
@@ -179,6 +265,7 @@ export function AllReviewRunner({
     swapTimers.current.push(
       window.setTimeout(() => {
         setIndex((i) => Math.max(i - 1, 0));
+        setServeSeq((s) => s + 1); // a BRAND-NEW embedded runner
         setSwap('back-in');
         swapTimers.current.push(
           window.setTimeout(() => {
@@ -277,6 +364,8 @@ export function AllReviewRunner({
       className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2"
       data-all-runner
       data-all-swap={swap}
+      data-all-queue-length={entries.length}
+      data-all-index={index}
       style={
         {
           /* the swap durations live here so the stylesheet and the JS timers
@@ -310,37 +399,37 @@ export function AllReviewRunner({
       <div className="min-h-0" data-all-swap-stage>
         {entry.kind === 'kana' && entry.kanaCard ? (
           <KanaReviewRunner
-            key={entry.refKey}
+            key={`${entry.refKey}#${serveSeq}`}
             cards={[entry.kanaCard]}
             loadFailed={false}
             embedded
             initialRevealed={index === 0 ? initialRevealed : false}
-            onAdvance={() => void advance()}
+            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
             onBack={() => goBack()}
             onReveal={(r) => void reveal(r)}
           />
         ) : null}
         {entry.kind === 'vocab' && entry.vocabCard ? (
           <VocabReviewRunner
-            key={entry.refKey}
+            key={`${entry.refKey}#${serveSeq}`}
             cards={[entry.vocabCard]}
             loadFailed={false}
             kanjiDisplayEnabled={entry.vocabKanjiDisplay ?? true}
             embedded
             initialRevealed={index === 0 ? initialRevealed : false}
-            onAdvance={() => void advance()}
+            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
             onBack={() => goBack()}
             onReveal={(r) => void reveal(r)}
           />
         ) : null}
         {entry.kind === 'legacy' && entry.legacyCard ? (
           <ReviewRunner
-            key={entry.refKey}
+            key={`${entry.refKey}#${serveSeq}`}
             cards={[entry.legacyCard]}
             loadFailed={false}
             embedded
             initialRevealed={index === 0 ? initialRevealed : false}
-            onAdvance={() => void advance()}
+            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
             onBack={() => goBack()}
           />
         ) : null}

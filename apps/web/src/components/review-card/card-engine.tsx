@@ -17,6 +17,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { toast } from 'sonner';
 
 import { useViewportCardHeight } from '@/components/review-card/use-viewport-card-height';
 import { fa } from '@/messages/fa';
@@ -68,7 +69,7 @@ export type SwapState = 'idle' | 'out' | 'in' | 'back-out' | 'back-in';
 /* ------------------------------------------------------------ the engine hook */
 
 /** The motion state of ONE runner session — flip in place, slide swap, drag
- *  hand, flip-lock windows and the skip note. Extracted verbatim from the
+ *  hand, flip-lock windows and the skip toast. Extracted verbatim from the
  *  kana runner's body; the two runners bind their own API calls on top. */
 export interface CardEngineApi<C> {
   index: number;
@@ -79,8 +80,6 @@ export interface CardEngineApi<C> {
   flipLock: boolean;
   swap: SwapState;
   dragPx: number | null;
-  note: string | null;
-  notePhase: 'shown' | 'fading';
   /** Flip BOTH ways in place (§2) — guarded by the lock and the runner's veto. */
   reveal: () => void;
   /** §2 exit (WRITING-UX-RESTORE §3): out to the LEFT edge (no rotation — the
@@ -89,7 +88,10 @@ export interface CardEngineApi<C> {
   advance: (next: () => void) => void;
   /** The mirror: out to the RIGHT edge, the previous card re-enters from the LEFT. */
   retreat: (next: () => void) => void;
-  /** The unanswered-skip toast — shown → fades → unmounts (V10). */
+  /** The unanswered-skip notice — the SITE-WIDE global toast (owner mission
+   *  §5, 2026-12-14): sonner portals it to the page bottom, above every
+   *  component, out of the layout flow, and it auto-dismisses. It never lives
+   *  inside the card or a container that unmounts on a card change. */
   showSkipNote: (text: string) => void;
   resetDrag: () => void;
   cardBodyRef: React.RefObject<HTMLElement | null>;
@@ -129,8 +131,6 @@ export function useCardEngine<C>(opts: {
   const [revealed, setRevealed] = useState(initialRevealed);
   const [flipLock, setFlipLock] = useState(false); // clicks swallowed mid-flip
   const [swap, setSwap] = useState<SwapState>('idle');
-  const [note, setNote] = useState<string | null>(null);
-  const [notePhase, setNotePhase] = useState<'shown' | 'fading'>('shown');
   const [dragPx, setDragPx] = useState<number | null>(null);
   const drag = useRef<{ startX: number; moved: boolean; id: number } | null>(null);
   const cardBodyRef = useRef<HTMLElement | null>(null);
@@ -198,11 +198,12 @@ export function useCardEngine<C>(opts: {
   }, [flipLock, deck, index]);
 
   const showSkipNote = useCallback((text: string) => {
-    setNotePhase('shown');
-    setNote(text);
-    // V10: hold ~1.9s, then fade over ~0.7s, then unmount.
-    window.setTimeout(() => setNotePhase('fading'), 1900);
-    window.setTimeout(() => setNote(null), 2650);
+    /* THE GLOBAL SITE TOAST (owner mission §5): sonner portals the message to
+     * the page bottom (the Toaster in app/layout.tsx — position bottom-center),
+     * ABOVE every component, out of the layout flow, and auto-dismisses after
+     * a short hold. It never lives inside the card or a container that
+     * unmounts on a card change, and mounting it never shifts the layout. */
+    toast(text, { duration: 2600 });
   }, []);
 
   /* ————— THE HAND (directional — WRITING-UX-RESTORE §3) —————
@@ -282,8 +283,6 @@ export function useCardEngine<C>(opts: {
     flipLock,
     swap,
     dragPx,
-    note,
-    notePhase,
     reveal,
     advance,
     retreat,

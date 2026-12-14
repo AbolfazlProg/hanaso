@@ -2,14 +2,16 @@
 /**
  * THE SHARED SESSION FRAME (review-unify) — the kana reference's session
  * furniture, verbatim: the compact corner counter (plus preview badge / tiny
- * deck tag), the unanswered-skip toast (shown → fade → unmount), the done
- * screen, the empty-queue note and the load-failure alert. ONE session
- * interaction for every review surface (mission §2 — «یک Session Interaction
- * مشترک»). Skipping is a swipe/drag gesture on the card itself (owner mission
+ * deck tag), the done screen, the empty-queue note and the load-failure
+ * alert. ONE session interaction for every review surface (mission §2 —
+ * «یک Session Interaction مشترک»). The unanswered-skip notice is the SITE-WIDE
+ * global toast (card-engine's showSkipNote → sonner), never a local overlay:
+ * it lives above every component, auto-dismisses, and survives card changes.
+ * Skipping is a swipe/drag gesture on the card itself (owner mission
  * 2026-12-11): no separate «رد کردن» button competes with the four ratings.
  */
 import Link from 'next/link';
-import { ArrowRight, SkipForward } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 
@@ -55,29 +57,6 @@ export function SessionHeader({
           </span>
         ) : null}
       </p>
-    </div>
-  );
-}
-
-/** V10 → DIRECTION-PASS (owner mission 2026-12-14 §۳): the unanswered-skip
- *  note is an OVERLAY, never in flow — mounting it cannot move the card, the
- *  rating row or anything else. It is absolutely positioned (anchored to the
- *  runner root's top edge, horizontally centered), pointer-events-none
- *  (click-through), held ~1.9s then fading out gently. role=status keeps it
- *  announced. */
-export function SkipNote({ note, notePhase }: { note: string | null; notePhase: 'shown' | 'fading' }) {
-  if (!note) return null;
-  return (
-    <div
-      role="status"
-      data-skip-note
-      aria-live="polite"
-      className={`pointer-events-none absolute left-1/2 top-0 z-20 flex w-fit -translate-x-1/2 items-center gap-1.5 rounded-lg border border-indigo/30 bg-indigo-wash/70 px-3 py-1 transition-opacity duration-700 ${
-        notePhase === 'fading' ? 'opacity-0' : 'opacity-100'
-      }`}
-    >
-      <SkipForward aria-hidden className="size-3 text-indigo-deep" />
-      <p className="text-micro font-bold text-indigo-deep">{note}</p>
     </div>
   );
 }

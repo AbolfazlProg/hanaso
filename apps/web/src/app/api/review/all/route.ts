@@ -9,6 +9,8 @@
  *    ahead of the master pointer (the non-matching cards in between stay due
  *    and are served later by Review All — never skipped or lost);
  *  - `back` — with `filter`, the previous card OF THAT CATEGORY;
+ *  - `skip` — the skipped card moves to the END of the same session's queue
+ *    (never graded) and must be served again before the session can end;
  *  - `reveal` — persists the flip across refreshes;
  *  - `clear` — drops the session.
  * The pointer moves ONLY on an applied rating; a failed or duplicate submit
@@ -24,7 +26,7 @@ import { fail } from '@/modules/shared';
 export const dynamic = 'force-dynamic';
 
 const actionSchema = z.object({
-  action: z.enum(['advance', 'advanceTo', 'back', 'reveal', 'clear']),
+  action: z.enum(['advance', 'advanceTo', 'back', 'skip', 'reveal', 'clear']),
   /** The ABSOLUTE queue index of the entry that was just rated. */
   index: z.number().int().min(0).optional(),
   revealed: z.boolean().optional(),
@@ -61,6 +63,19 @@ export async function POST(req: Request): Promise<NextResponse> {
       }
       case 'back': {
         const session = await store.backSession(guard.userId, now, parsed.data.filter ?? 'all');
+        return jsonEnvelope({ ok: true, data: { session } }, 200);
+      }
+      case 'skip': {
+        if (parsed.data.index === undefined) {
+          return jsonEnvelope(
+            fail({ code: 'review-all/missing-index', message: 'شاخص کارت ارسال نشده است.' }) as never,
+            400,
+          );
+        }
+        // SKIP (§5): the card moves to the END of the same session's queue —
+        // no rating, no FSRS event, no mastery change; it must be served again
+        // before the session can end.
+        const session = await store.skipSession(guard.userId, parsed.data.index, now);
         return jsonEnvelope({ ok: true, data: { session } }, 200);
       }
       case 'reveal': {
