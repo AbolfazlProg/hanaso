@@ -171,6 +171,13 @@ export interface VocabSrsReviewCard {
   examples: Array<{ ja: string; fa: string; audio?: { opus: string; m4a: string } }>;
   /** Real per-button FSRS intervals in ms (absent → no sub-labels). */
   previewIntervalsMs?: Record<'again' | 'hard' | 'good' | 'easy', number>;
+  /** CARD-BACK STRUCTURE (owner mission §۳, 2026-12-14) — the optional
+   * aggregated-detail fields, carried verbatim from the authored VocabItem.
+   * Absent → the shared back renders NO section (never fabricated). */
+  posFa?: string;
+  collocationsFa?: string[];
+  kanjiPartsFa?: string;
+  similarWordsFa?: string;
 }
 
 /* ---- the chapter's ANCHOR DIALOGUE (REVIEW-UNIFY root-fix) ----
@@ -393,6 +400,12 @@ export function resolveVocabSrsCardWithContext(
       romaji: word.romaji,
       meaningFa: word.meaningFa,
       noteFa: word.noteFa,
+      // CARD-BACK STRUCTURE (§۳): the optional authored details ride the card
+      // verbatim — the shared back renders each only when it exists.
+      ...(word.posFa ? { posFa: word.posFa } : {}),
+      ...(word.collocationsFa && word.collocationsFa.length > 0 ? { collocationsFa: word.collocationsFa } : {}),
+      ...(word.kanjiPartsFa ? { kanjiPartsFa: word.kanjiPartsFa } : {}),
+      ...(word.similarWordsFa ? { similarWordsFa: word.similarWordsFa } : {}),
       audio,
       ...ctxTemplate,
       round,

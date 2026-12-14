@@ -143,8 +143,12 @@ export const fa = {
     /* KANJI-TWO-PHASE §۳ — the kj-wri reveal note (stroke-order reminder). */
     kanjiStrokeNote: 'ترتیب ضربه‌ها را در مسیر یادگیری تمرین کن.',
     skip: 'رد کردن',
-    /* ROOT-FIX §6 (Issue #247) — the legacy runner on the shared session frame */
-    skipNote: 'این کارت بدون پاسخ رد شد؛ هنوز در مرورِ امروز تو می‌ماند.',
+    /* ROOT-FIX §6 (Issue #247) — the legacy runner on the shared session frame.
+     * SKIP RE-QUEUE (owner mission §5, 2026-12-14): the skipped card moves to
+     * the END of the SAME session and must be served again before the review
+     * can end — the note says exactly that (never a false "stays in today's
+     * list" while the session forgets it). */
+    skipNote: 'این کارت را رد کردی؛ پیش از پایان این مرور دوباره نمایش داده می‌شود.',
     cardOf: 'کارت مرور',
     loadFailed: 'خواندن صف مرور ناموفق بود — بعداً تلاش کنید.',
     submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
@@ -202,7 +206,7 @@ export const fa = {
     prevCard: 'کارت قبلی',
     nextCard: 'کارت بعدی',
     dueCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} مرور سرِ قرار`,
-    skippedNote: 'این کارت بدون پاسخ رد شد؛ هنوز در مرورِ امروز تو می‌ماند.',
+    skippedNote: 'این کارت را رد کردی؛ پیش از پایان این مرور دوباره نمایش داده می‌شود.',
     again: 'دوباره',
     hard: 'سخت',
     good: 'خوب',
@@ -265,6 +269,14 @@ export const fa = {
     readingSection: 'خوانش',
     examplesSection: 'مثال‌های آموزش‌داده‌شده',
     noteSection: 'نکتهٔ کاربردی',
+    /* CARD-BACK STRUCTURE (owner mission §3, 2026-12-14) — the aggregated
+     * detail sections. Each renders ONLY when its data exists (honest-absent —
+     * never fabricated); the labels exist so future chapters' cards render
+     * correctly without touching the shared renderer. */
+    posSection: 'نوع کلمه',
+    collocationsSection: 'ترکیب‌های رایج',
+    kanjiPartsSection: 'اجزای کانجی',
+    similarWordsSection: 'تفاوت با واژه‌های مشابه',
     kanjiSection: 'کانجی‌های واژه',
     kanjiTaught: 'یاد گرفته‌ای',
     kanjiUntaught: 'هنوز درس نداده‌ای',
@@ -293,10 +305,11 @@ export const fa = {
      * jargon — plain Persian + the hand gestures, one readable sentence. */
     leadShort: 'هر کارت یک مهارت می‌سنجد؛ بقیهٔ جزئیات همان پشت کارت است.',
     gestureHint: 'برای دیدن پاسخ روی کارت بزن · با کشیدن کارت به چپ یا راست بین کارت‌ها حرکت کن',
-    /* V8: the no-answer skip note — professional tone, the card STAYS in
-     * today's list (owner: «جوابشو هنوز نداده و تو لیست مرورش هستش»). */
-    skippedNote: 'این کارت بدون پاسخ رد شد؛ هنوز در مرورِ امروز تو می‌ماند.',
-    skippedNoteShort: 'بی‌پاسخ رد شد — در مرور امروز می‌ماند',
+    /* V8: the no-answer skip note — professional tone.
+     * SKIP RE-QUEUE (owner mission §5, 2026-12-14): the skipped card returns
+     * at the END of the same session — never graded, never forgotten. */
+    skippedNote: 'این کارت را رد کردی؛ پیش از پایان این مرور دوباره نمایش داده می‌شود.',
+    skippedNoteShort: 'رد شد — پیش از پایان مرور دوباره می‌آید',
     dueCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} مرور سرِ قرار`,
     dimensionLabel: 'جنبهٔ این نوبت',
     focusBadge: 'نقطهٔ ضعف — تمرکز',

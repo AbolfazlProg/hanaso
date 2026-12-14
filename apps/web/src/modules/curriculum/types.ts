@@ -81,6 +81,21 @@ export interface VocabItem {
    * falls back to the source-line audio honestly when the file is absent.
    */
   wordAudio?: string;
+  /**
+   * CARD-BACK STRUCTURE (owner mission §۳, 2026-12-14) — the OPTIONAL
+   * aggregated-detail fields the shared review back renders. Each is
+   * authorable per word; absent data renders NO section (the honest-absent
+   * law — the shared renderer never fabricates it). Future chapters fill
+   * these in and every card displays them without touching the renderer.
+   */
+  /** Part of speech in Persian («اسم»، «فعل»، «قید»، «حرف اضافه» …). */
+  posFa?: string;
+  /** Common collocations (Persian, e.g. «大学に行く — رفتن به دانشگاه»). */
+  collocationsFa?: string[];
+  /** Kanji-component note (the word's kanji parts in Persian). */
+  kanjiPartsFa?: string;
+  /** How this word differs from similar/confusable words (Persian). */
+  similarWordsFa?: string;
 }
 
 /** Grammar pattern cluster (S1: one cluster = one station objective). */

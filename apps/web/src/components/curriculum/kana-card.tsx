@@ -63,6 +63,7 @@ import { standardWordReadingFa } from '@/modules/curriculum/content/translit-sta
 import type { KanaItem } from '@/modules/curriculum/types';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
+import { KanaPairCompare } from '@/components/curriculum/kana-pair-compare';
 import { ExampleAudioButton } from '@/components/curriculum/example-audio-button';
 import { KanaWritingCanvas, partOfStroke } from '@/components/writing/kana-writing-canvas';
 import { loadWritingCharData, writingAvailability, type WritingCharData } from '@/modules/writing';
@@ -572,37 +573,30 @@ export function KanaCard({
     </div>
   ) : null;
 
-  /** confusable pair, side by side — Persian | Latin under each glyph (§8). */
+  /** confusable pair — THE SHARED framed-cell layout (owner mission §۲:
+   *  each glyph AND its reading live inside their own cell; the Persian and
+   *  the Latin reading are separate lines; responsive 2-col → wrapping row).
+   *  Hiragana and katakana ride the same data-driven path. */
   const pairCard =
     mn?.pairGlyphs && mn.pairGlyphs.length > 0 ? (
       <div className="kana-reveal kana-reveal-4 rounded-md border border-shu/40 bg-surface-warm p-4">
         <p className="text-small font-bold text-ink">{fa.curriculum.kanaPairCompareTitle}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-4">
-          <span className="flex flex-col items-center gap-1">
-            <JaBlock className="grid size-14 place-items-center rounded-md border-2 border-ai bg-card font-jp text-h2 font-bold text-ink">
-              {kana.glyph}
-            </JaBlock>
-            <span className="flex items-baseline gap-1 text-caption font-bold text-ink-soft">
-              {readingFa.replace(/[«»]/g, '').replace(' کوتاه', '').trim()}
-              <span className="font-mono text-micro font-normal text-ink-faint" dir="ltr">
-                {readingLatin}
-              </span>
-            </span>
-          </span>
-          {mn.pairGlyphs.map((glyph) => (
-            <span key={glyph} className="flex flex-col items-center gap-1">
-              <JaBlock className="grid size-14 place-items-center rounded-md border-2 border-ink-faint bg-card font-jp text-h2 font-bold text-ink-soft">
-                {glyph}
-              </JaBlock>
-              <span className="flex items-baseline gap-1 text-caption text-ink-faint">
-                {KANA_READING_FA_BY_GLYPH[glyph] ?? fa.curriculum.kanaPairOther}
-                <span className="font-mono text-micro text-ink-faint/70" dir="ltr">
-                  {KANA_ITEMS_BY_GLYPH[glyph]?.romaji ?? ''}
-                </span>
-              </span>
-            </span>
-          ))}
-        </div>
+        <KanaPairCompare
+          items={[
+            {
+              glyph: kana.glyph,
+              readingFa: readingFa.replace(/[«»]/g, '').replace(' کوتاه', '').trim(),
+              readingLatin,
+              role: 'primary',
+            },
+            ...mn.pairGlyphs.map((glyph) => ({
+              glyph,
+              readingFa: KANA_READING_FA_BY_GLYPH[glyph] ?? fa.curriculum.kanaPairOther,
+              readingLatin: KANA_ITEMS_BY_GLYPH[glyph]?.romaji,
+              role: 'pair' as const,
+            })),
+          ]}
+        />
         {mn.pairHintFa ? (
           /* UI-03/AUD-008: the distinction glyphs (ぬ/め…) in this teaching
            * sentence must be readable — ja-instruct floors the kana runs at

@@ -44,13 +44,18 @@ import { JaBlock } from '@/components/patterns/ja-block';
 import { FuriganaText, type FuriganaToken } from '@/components/patterns/furigana-text';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { WritingReviewStepper } from '@/components/review-card/writing-stepper';
+import { VocabBack, jaTermSizeClass } from '@/components/review-card/vocab-back';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
 import { RatingButtons } from '@/components/review-card/rating-buttons';
-import { kanaPersianPronunciation } from '@/modules/vocab-srs/pronunciation';
-import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader, SkipNote } from '@/components/review-card/session-frame';
+import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader } from '@/components/review-card/session-frame';
 import { useRecorder } from '@/components/review-card/use-recorder';
 import { VOCAB_SRS_FACET_LABELS_FA } from '@/modules/vocab-srs/scheduler';
 import type { VocabSrsReviewCard, VocabWritingUnit } from '@/modules/vocab-srs/resolve';
+
+/* `jaTermSizeClass` stays re-exported from this module for the existing
+ * regression-test import sites — its one definition now lives with the
+ * shared back (components/review-card/vocab-back). */
+export { jaTermSizeClass };
 
 /* ------------------------------------------- the audio hook (kana pattern) */
 
@@ -74,15 +79,9 @@ function useWordAudio() {
 
 /* ------------------------------- the WRITING-UX font ladder (mission §4) ---
  * One Japanese word, ANY length, inside the FIXED card box: the size adapts
- * to the word's length (code points), never the other way round. Exported
- * for the regression tests. */
-export function jaTermSizeClass(term: string): string {
-  const len = [...term].length;
-  if (len <= 2) return 'text-[44px] sm:text-[56px]';
-  if (len <= 4) return 'text-[36px] sm:text-[44px]';
-  if (len <= 6) return 'text-[30px] sm:text-[36px]';
-  return 'text-[24px] sm:text-[28px]';
-}
+ * to the word's length (code points), never the other way round. The ONE
+ * definition lives with the shared back (components/review-card/vocab-back)
+ * and is re-exported above for the regression tests. */
 
 /** ROOT-FIX §4 (Issue #247) — the cloze line's Persian translation rides the
  *  front COMPLETE and natural: no span is masked (the learner needs the full
@@ -196,61 +195,11 @@ function FrontTerm({
 }
 
 /* ---------------------------------------------------------- the back's term */
-
-/** THE ANSWER — shown ONCE, with its real ruby furigana attached to the kanji
- *  (Issue #265 / owner 2026-12-10: the old back rendered the word twice — a
- *  plain term plus a separate bordered furigana box). One large term carries
- *  the learner's OWN furigana policy: an untaught reading is open by default;
- *  a fully-taught word hides the ruby behind a subtle dotted underline and a
- *  tap reveals it. The tap never flips the card (data-no-flip). */
-function BackTerm({ card, onPlayAudio }: { card: VocabSrsReviewCard; onPlayAudio: () => void }) {
-  const [revealTaught, setRevealTaught] = useState(false);
-  const segments = card.wordForm.segments;
-  const furiganaOpen = !card.wordForm.kanjiReady;
-  const tokens: FuriganaToken[] = segments.map((s) =>
-    s.kind === 'kanji' && (furiganaOpen || (revealTaught && s.reading))
-      ? { t: 'ruby', base: s.text, rt: s.reading! }
-      : { t: 'plain', v: s.text },
-  );
-  return (
-    <div className="flex w-full flex-col items-center gap-1" data-vocab-ruby>
-      <div className="flex max-w-full items-center justify-center gap-3">
-        <button
-          type="button"
-          onClick={() => setRevealTaught((v) => !v)}
-          className="block max-w-full"
-          aria-pressed={revealTaught}
-          aria-label={fa.vocabReview.furiganaToggleAria}
-          data-vocab-back="term"
-          data-vocab-ruby-toggle
-          data-no-flip
-        >
-          <FuriganaText
-            tokens={tokens}
-            className={`${jaTermSizeClass(card.displayTerm || card.term)} font-black leading-none break-words text-ink ${
-              furiganaOpen ? '' : 'decoration-dotted underline underline-offset-4'
-            }`}
-          />
-        </button>
-        {card.audio ? (
-          <button
-            type="button"
-            onClick={onPlayAudio}
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-indigo bg-indigo-wash text-indigo-deep transition-colors hover:bg-indigo hover:text-paper"
-            aria-label={fa.vocabReview.playWord(card.displayTerm || card.term)}
-          >
-            <Volume2 aria-hidden className="size-5" />
-          </button>
-        ) : null}
-      </div>
-      {!furiganaOpen && !revealTaught ? (
-        <p className="text-micro text-ink-faint" dir="rtl">
-          {fa.vocabReview.furiganaHiddenHint}
-        </p>
-      ) : null}
-    </div>
-  );
-}
+/* THE SHARED BACK — the answer (term + furigana + independent audio), the
+ * kana reading (primary), the meaning + part of speech, the auxiliary
+ * pronunciation, the natural example, the note and the aggregated details
+ * all live in components/review-card/vocab-back (owner mission §۳). This
+ * runner only binds the audio. */
 
 /* ------------------------------------------------------------ the runner */
 
@@ -308,7 +257,7 @@ export function VocabReviewRunner({
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
   // the deck IS the server session's order — NO client shuffle (V6 §7).
-  const [deck] = useState(() => [...cards]);
+  const [deck, setDeck] = useState(() => [...cards]);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -466,9 +415,22 @@ export function VocabReviewRunner({
         if (fromGesture) engine.resetDrag();
         return;
       }
-      if (index + 1 >= deck.length) {
-        window.setTimeout(() => setDone(true), 300);
+      if (preview) {
+        // preview: the inert demo deck simply moves on (a one-card preview must
+        // be able to end — no session exists to re-queue into).
+        if (index + 1 >= deck.length) {
+          window.setTimeout(() => setDone(true), 300);
+        } else {
+          engine.advance(() => {
+            engine.setRevealed(false);
+            engine.setIndex((i) => i + 1);
+          });
+        }
       } else {
+        // SKIP RE-QUEUE (owner mission §5): the skipped card moves to the END
+        // of THIS deck and is served again before the session can end — never
+        // graded, never dropped.
+        if (card) setDeck((prev) => [...prev, card]);
         engine.advance(() => {
           engine.setRevealed(false);
           engine.setIndex((i) => i + 1);
@@ -721,85 +683,14 @@ export function VocabReviewRunner({
     </>
   );
 
-  /* The BACK — the kana dossier's structure (§3): identity strip → answer
-   * row → furigana/kanji info → examples → note. Answer FIRST, biggest.
-   * WRITING-UX §5: the agreed sections all render — reading + romaji +
-   * the Persian pronunciation aid, the per-learner kanji ruby (tap-to-show
-   * furigana for taught readings), the taught examples with translation,
-   * the practical note. Data that does not exist (alternative meanings,
-   * collocations) stays honestly absent — never fabricated. */
-  const backContent = (
-    <>
-      {/* identity strip — survives the flip */}
-      <div className="flex items-center gap-2">
-        <span className="text-caption font-bold text-indigo-deep">{facetLabel}</span>
-      </div>
-
-      {/* 1 — THE ANSWER: ONE large term with its real ruby furigana (no
-          duplicate plain term + no separate furigana box — owner 2026-12-10),
-          then romaji + the Persian pronunciation aid + the meaning. */}
-      <div className="flex w-full flex-col items-center gap-1">
-        <BackTerm card={card} onPlayAudio={() => void play(card.audio)} />
-        <p className="text-small text-ink-soft" dir="ltr">
-          {card.romaji}
-        </p>
-        {card.readingKana ? (
-          <p className="text-small text-ink-soft" dir="rtl" data-vocab-back="pronunciation">
-            <span className="font-bold text-indigo-deep">{fa.vocabReview.pronunciationSection}: </span>
-            {kanaPersianPronunciation(card.readingKana)}
-          </p>
-        ) : null}
-        <p className="text-lead font-bold text-indigo-deep" dir="rtl">
-          {card.meaningFa}
-        </p>
-      </div>
-
-      {/* 2 — the contextual answer: the full taught line + its translation */}
-      {card.cloze ? (
-        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
-          <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.examplesSection}</p>
-          <JaBlock className="text-small font-bold leading-loose text-ink">{card.cloze.sentenceJa}</JaBlock>
-          <p className="text-caption text-ink-soft" dir="rtl">
-            {card.cloze.translationFa}
-          </p>
-        </div>
-      ) : null}
-      {card.situational ? (
-        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
-          <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.situationalAnswer}</p>
-          <JaBlock className="text-small font-bold leading-loose text-ink">{card.situational.answerJa}</JaBlock>
-          <p className="text-caption text-ink-soft" dir="rtl">
-            {card.situational.situationFa}
-          </p>
-        </div>
-      ) : null}
-
-      {/* 4 — the taught examples (§3 dossier rows, compact) */}
-      {card.examples.length > 0 && !card.cloze ? (
-        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
-          <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.examplesSection}</p>
-          {card.examples.map((ex, i) => (
-            <div key={`${ex.ja}-${i}`} className="flex flex-col gap-0.5 py-0.5">
-              <JaBlock className="text-small font-bold text-ink">{ex.ja}</JaBlock>
-              <p className="text-caption text-ink-soft" dir="rtl">
-                {ex.fa}
-              </p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-
-      {/* 5 — the practical note (compact, low-priority) */}
-      {card.noteFa ? (
-        <div className="rounded-lg border border-ink-faint/20 bg-paper p-2">
-          <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.noteSection}</p>
-          <p className="text-small leading-relaxed text-ink-soft" dir="rtl">
-            {card.noteFa}
-          </p>
-        </div>
-      ) : null}
-    </>
-  );
+  /* The BACK — THE SHARED vocabulary dossier (owner mission §۳): the answer
+   * (term + furigana + independent audio) first and biggest, the kana reading
+   * PRIMARY, the meaning + the part of speech, the auxiliary pronunciation
+   * (romaji + the Persian aid), the contextual answer, the natural example
+   * with its fluent translation, the essential note, and the aggregated
+   * details (collocations · kanji parts · similar words). Every optional
+   * section is honest-absent — the shared renderer never fabricates data. */
+  const backContent = <VocabBack card={card} facetLabel={facetLabel} onPlayAudio={() => void play(card.audio)} />;
 
   return (
     /* CARD-GEOMETRY (Issue #264): the section is a FULL-HEIGHT flex column —
@@ -807,12 +698,10 @@ export function VocabReviewRunner({
        and the rating row (flex-1 + min-h-0), so the vertical card fills what
        is left; the rating row stays pinned under the card in one line. */
     <section className="relative grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-vocab-runner>
-      <SkipNote note={engine.note} notePhase={engine.notePhase} />
-
       <SessionHeader counter={counter} preview={preview} hidden={embedded} />
 
       {/* ============ THE FLASHCARD (§1) — the SHARED card shell ============ */}
-      <div className="flex min-h-0 items-center justify-center">
+      <div className="flex min-h-0 items-center justify-center overflow-x-clip">
         <ReviewCardShell engine={engine} surface="vocab" front={front} back={backContent} />
       </div>
 
