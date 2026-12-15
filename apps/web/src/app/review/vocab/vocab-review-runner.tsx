@@ -282,16 +282,10 @@ export function VocabReviewRunner({
         if (preview) return; // preview: the face is never persisted
         /* EMBEDDED: the MIXED session's ONE reveal flag is persisted (via
          * onReveal) — never the per-category vocab session. */
-        if (onRevealRef.current) {
-          onRevealRef.current(isRevealed);
-          return;
-        }
-        void fetch('/api/review/vocab/reveal', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ revealed: isRevealed }),
-          keepalive: true,
-        }).catch(() => undefined);
+        /* ONE SESSION ENGINE: the unified session's reveal rides onReveal
+         * (embedded). Outside it the face is deliberately not persisted —
+         * there is no per-category session any more. */
+        onRevealRef.current?.(isRevealed);
       },
       [preview],
     ),
@@ -400,16 +394,8 @@ export function VocabReviewRunner({
       if (submitting || flipLock) return;
       setSkipped((n) => n + 1);
       engine.showSkipNote(fa.vocabReview.skippedNote);
-      if (card) {
-        void (preview
-          ? Promise.resolve() // preview: inert — nothing is recorded
-          : fetch('/api/review/vocab/skip', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify({ wordId: card.wordId, facet: card.facet }),
-              keepalive: true,
-            }).catch(() => undefined));
-      }
+      /* ONE SESSION ENGINE (owner mission 2026-12-14): a skip is not an
+       * answer — it never POSTs, never grades, never advances anything. */
       if (embeddedRef.current) {
         onAdvanceRef.current?.('skipped');
         if (fromGesture) engine.resetDrag();
@@ -451,14 +437,8 @@ export function VocabReviewRunner({
     }
     if (submitting || flipLock || index === 0) return;
     engine.resetDrag();
-    void (preview
-      ? Promise.resolve() // preview: inert
-      : fetch('/api/review/vocab/back', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ wordId: card?.wordId, facet: card?.facet }),
-          keepalive: true,
-        }).catch(() => undefined));
+    /* ONE SESSION ENGINE: the rewind is the unified session's business
+     * (embedded — onBack); the standalone deck rewinds locally only. */
     engine.retreat(() => {
       engine.setRevealed(false);
       engine.setIndex((i) => Math.max(i - 1, 0)); // the previous card lands on its front

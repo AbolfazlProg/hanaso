@@ -96,15 +96,10 @@ export async function POST(req: Request): Promise<NextResponse> {
         guard.userId,
       );
     }
-    // ONLY an applied rating advances the pinned session (the kana §7 rule).
-    const applied = results.some((r) => r.outcome === 'applied');
-    if (applied && parsed.data.managed !== 'unified') {
-      const existing = await store.getSession(guard.userId);
-      if (existing) {
-        const session = await store.advanceSession(guard.userId, now);
-        if (session.position >= session.queue.length) await store.clearSession(guard.userId);
-      }
-    }
+    /* ONE SESSION ENGINE (owner mission 2026-12-14): this route ONLY submits
+     * the graded retrieval (the word's single FSRS card + the mode's perf
+     * row). The ONE pinned review session's pointer moves via /api/review/all
+     * — there is no per-category session to advance. */
   } catch (err) {
     console.error('[hanaso/vocab-review] submit failed', err);
     return jsonEnvelope(

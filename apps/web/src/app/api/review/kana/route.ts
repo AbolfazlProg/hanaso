@@ -100,19 +100,10 @@ export async function POST(req: Request): Promise<NextResponse> {
         guard.userId,
       );
     }
-    // KANA-REVIEW-V6 §7: ONLY an applied rating advances the pinned session —
-    // a duplicate replay (double-click / refreshed submit) moves nothing.
-    // Absent session (a caller that never opened the page) advances nothing —
-    // the review itself still landed; the page builds the session on next visit.
-    const applied = results.some((r) => r.outcome === 'applied');
-    if (applied && parsed.data.managed !== 'unified') {
-      const existing = await store.getSession(guard.userId);
-      if (existing) {
-        const session = await store.advanceSession(guard.userId, now);
-        // queue exhausted → the next visit builds a fresh session
-        if (session.position >= session.queue.length) await store.clearSession(guard.userId);
-      }
-    }
+    /* ONE SESSION ENGINE (owner mission 2026-12-14): this route ONLY submits
+     * the graded retrieval (the kana's single FSRS card + the mode's perf
+     * row). The ONE pinned review session's pointer moves via /api/review/all
+     * — there is no per-category session to advance. */
   } catch (err) {
     console.error('[hanaso/kana-review] submit failed', err);
     return jsonEnvelope(
