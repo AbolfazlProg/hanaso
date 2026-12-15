@@ -118,12 +118,25 @@ describe('the word-level scheduler', () => {
     expect(ensureCoverageFacets(first.card, LATER, ['recognition']).added).toEqual([]);
   });
 
-  it('the coverage queue serves the canonical tier-major order (single word — six methods in order)', () => {
+  it("ONE method per due occasion — the coverage order unfolds across the word's own FSRS occasions", () => {
     const card = createVocabSrsCard('voc-kimashita', null, new Date(NOW.getTime() - 86_400_000), VOCAB_SRS_FACETS);
+    /* THE QUEUE LAW (2026-12-14): the queue carries exactly ONE entry per
+     * word — the Mode Selector's next method. The canonical order unfolds
+     * one method per rated occasion, never six turns at once. */
     const queue = buildVocabSrsQueue([card], NOW, 10);
-    expect(queue.map((e) => e.facet)).toEqual([...VOCAB_SRS_FACETS]);
-    expect(queue.every((e) => e.band === 'coverage')).toBe(true);
-    expect(queue.map((e) => e.rank)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(queue).toHaveLength(1);
+    expect(queue[0]!.facet).toBe('recognition'); // the canonical first method
+    expect(queue[0]!.band).toBe('coverage');
+    expect(queue[0]!.reason).toBe('coverage-first');
+    expect(queue[0]!.rank).toBe(0);
+    // after a Good rating the word waits for ITS schedule; the next occasion
+    // serves the NEXT uncovered method (listening), still exactly one.
+    const next = applyVocabSrsReview(card, { wordId: 'voc-kimashita', facet: 'recognition', rating: 'good' }, NOW).card;
+    const dueAt = new Date(next.card.due.getTime() + 60_000);
+    const queue2 = buildVocabSrsQueue([next], dueAt, 10);
+    expect(queue2).toHaveLength(1);
+    expect(queue2[0]!.facet).toBe('listening');
+    expect(queue2[0]!.reason).toBe('coverage-first');
   });
 });
 
@@ -244,8 +257,19 @@ describe('REVIEW-UNIFY (2026-12-08) — the six-mode contract', () => {
     expect(never!.validFacets).not.toContain('speaking');
     expect(never!.validFacets).toContain('writing'); // writing is content-valid
     const queue = await store.listDueQueue('u2', NOW, 50);
-    expect(queue.some((e) => e.wordId === 'voc-watashi' && e.facet === 'speaking')).toBe(true);
-    expect(queue.some((e) => e.wordId === 'voc-never-existed' && e.facet === 'speaking')).toBe(false);
+    /* ONE method per occasion: the queue never carries a `speaking` slot on
+     * its own — the GATE is that speaking can never be the SELECTED method
+     * for the content-less word. The audio-less word serves its canonical
+     * first method (recognition); speaking only ever rides a due occasion of
+     * a word whose valid set contains it (voc-watashi — verified above). */
+    const servedByWord = new Map(queue.map((e) => [e.wordId, e.facet]));
+    expect(servedByWord.get('voc-watashi')).toBeDefined();
+    expect(servedByWord.get('voc-never-existed')).toBeDefined();
+    // the gated word never serves speaking — its queue entries over its whole
+    // coverage cycle can never be speaking:
+    const neverCard = (await store.listCards('u2')).find((c) => c.wordId === 'voc-never-existed')!;
+    expect(neverCard.validFacets).not.toContain('speaking');
+    expect(queue.filter((e) => e.wordId === 'voc-never-existed').every((e) => e.facet !== 'speaking')).toBe(true);
   });
 
   it('the contextual mode ROTATES: cloze ↔ situational alternates by round', async () => {
@@ -309,10 +333,17 @@ describe('REVIEW-UNIFY (2026-12-08) — the six-mode contract', () => {
     await store.enroll('u9', ['voc-watashi'], 'stn-x', NOW);
     await store.setSpeakingEnabled('u9', false, NOW);
     const queue = await store.listDueQueue('u9', NOW, 50);
-    expect(queue.some((e) => e.facet === 'speaking')).toBe(false);
-    expect(queue.some((e) => e.facet === 'recognition')).toBe(true);
+    expect(queue.some((e) => e.facet === 'speaking')).toBe(false); // parked
+    expect(queue.some((e) => e.facet === 'recognition')).toBe(true); // the canonical first method still serves
     await store.setSpeakingEnabled('u9', true, NOW);
+    /* with speaking re-enabled the word's VALID set grows — but the queue
+     * still serves exactly ONE method per occasion (never all six). Speaking
+     * joins the cycle through the Mode Selector on a later occasion, and the
+     * card's valid set proves it is no longer parked. */
+    const cardsEnabled = await store.listCards('u9');
+    expect(cardsEnabled[0]!.validFacets).toContain('speaking');
     const queue2 = await store.listDueQueue('u9', NOW, 50);
-    expect(queue2.some((e) => e.facet === 'speaking')).toBe(true);
+    expect(queue2).toHaveLength(1);
+    expect(queue2[0]!.facet).not.toBe('speaking'); // the first occasion stays canonical
   });
 });

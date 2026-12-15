@@ -105,8 +105,10 @@ describe('§7-2 — migrateLegacyWordCards (the one-time carry + retirement)', (
      * DOUBLE-COUNT (16 phantom rows on top of the real due set), not a
      * pinned facet count. */
     const vocabCards = await vocab.listCards(USER);
+    /* ONE QUEUE LAW (2026-12-14): one entry per word — 8 due words = 8
+     * queue entries (the method is not a turn). */
     const realVocabDue = vocabCards.reduce((a, c) => a + buildVocabSrsQueue([c], NOW, 50).length, 0);
-    expect(realVocabDue).toBeGreaterThanOrEqual(8 * 4); // at least the reading four per word
+    expect(realVocabDue).toBe(8);
     expect(before.vocab.dueTurns).toBe(realVocabDue);
     /* REVIEW-WRITING §3 (2026-12-13): the ONE unified queue de-dupes the
      * legacy w/s rows against the live vocab-srs words — the phantom 16 never

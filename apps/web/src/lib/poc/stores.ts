@@ -30,6 +30,7 @@ import { InMemoryEventStore } from './event-store';
 import { assertProductionDatabase, databaseConfigured, getDbClient } from '@/db/client';
 import { createFsrsReviewStore, InMemoryFsrsReviewStore, type FsrsReviewStore } from '@/modules/fsrs/review-store';
 import { createKanaSrsStore, InMemoryKanaSrsStore, type KanaSrsStore } from '@/modules/kana-srs/store';
+import { createKanjiSrsStore, InMemoryKanjiSrsStore, type KanjiSrsStore } from '@/modules/kanji-srs/store';
 import { createVocabSrsStore, InMemoryVocabSrsStore, type VocabSrsStore } from '@/modules/vocab-srs/store';
 import { createReviewAllSessionStore, type ReviewAllSessionStore } from '@/modules/review/all-store';
 import { createFsrsProfileStore, type FsrsProfileStore } from '@/modules/kana-srs/profile-store';
@@ -59,6 +60,7 @@ const storeCache = globalThis as typeof globalThis & {
     learningObjectStore: LearningObjectRepository | null;
     fsrsReviewStore: FsrsReviewStore | null;
     kanaSrsStore: KanaSrsStore | null;
+    kanjiSrsStore: KanjiSrsStore | null;
     vocabSrsStore: VocabSrsStore | null;
     fsrsProfileStore: FsrsProfileStore | null;
     learningEventsStore: LearningEventsStore | null;
@@ -75,6 +77,7 @@ storeCache.__hanasoStores ??= {
   learningObjectStore: null,
   fsrsReviewStore: null,
   kanaSrsStore: null,
+  kanjiSrsStore: null,
   vocabSrsStore: null,
   reviewAllSessionStore: null,
   fsrsProfileStore: null,
@@ -188,6 +191,14 @@ export function getKanaSrsStore(): KanaSrsStore {
   return singletons.kanaSrsStore;
 }
 
+/** KANJI-SRS (2026-12-14): the kanji's ONE review item (modes recognition /
+ *  writing) — the same generic law as vocab/kana. */
+export function getKanjiSrsStore(): KanjiSrsStore {
+  assertStoreBackend();
+  singletons.kanjiSrsStore ??= usingPostgresStores() ? createKanjiSrsStore() : new InMemoryKanjiSrsStore();
+  return singletons.kanjiSrsStore;
+}
+
 /** REVIEW-ALL (2026-12-08): the mixed Review-All pinned session store. */
 export function getReviewAllSessionStore(): ReviewAllSessionStore {
   assertStoreBackend();
@@ -215,6 +226,9 @@ export function resetStoresForTests(): void {
   singletons.learningObjectStore = null;
   singletons.fsrsReviewStore = null;
   singletons.kanaSrsStore = null;
+  singletons.kanjiSrsStore = null;
+  singletons.vocabSrsStore = null;
+  singletons.reviewAllSessionStore = null;
   singletons.learningEventsStore = null;
 }
 

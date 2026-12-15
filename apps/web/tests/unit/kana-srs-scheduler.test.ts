@@ -76,12 +76,23 @@ describe('KANA-SRS word-level scheduler', () => {
     expect(dues[1]!).toBeGreaterThan(dues[0]!);
   });
 
-  it('coverage serves the four modes in the canonical order and counts the kana once', () => {
+  it("ONE method per due occasion — the canonical coverage order unfolds across the kana's own FSRS occasions", () => {
     const card = createKanaSrsCard('hira-a', null, NOW);
+    /* THE QUEUE LAW (2026-12-14): ONE entry per kana — the Mode Selector's
+     * next method; the canonical order unfolds one method per rated
+     * occasion, never four turns at once. */
     const { entries, dueCount } = buildKanaSrsQueueWithCount([card], NOW, 10);
-    expect(entries.map((e) => e.dimension)).toEqual([...KANA_SRS_DIMENSIONS]);
-    expect(entries.every((e) => e.reason === 'coverage-first')).toBe(true);
+    expect(entries).toHaveLength(1);
+    expect(entries[0]!.dimension).toBe('recognition');
+    expect(entries[0]!.reason).toBe('coverage-first');
     expect(dueCount).toBe(1); // one kana, not four
+    // after a Good rating the next due occasion serves listening, still one
+    const next = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension: 'recognition', rating: 'good' }, NOW).card;
+    const dueAt = new Date(next.card.due.getTime() + 60_000);
+    const q2 = buildKanaSrsQueueWithCount([next], dueAt, 10);
+    expect(q2.entries).toHaveLength(1);
+    expect(q2.entries[0]!.dimension).toBe('listening');
+    expect(q2.entries[0]!.reason).toBe('coverage-first');
   });
 
   it('the second round is one weak mode per due occasion, max two', () => {

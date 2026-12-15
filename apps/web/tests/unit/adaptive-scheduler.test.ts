@@ -77,17 +77,41 @@ describe('WORD-LEVEL SRS — Issue: the fifteen mandatory scenarios', () => {
     expect(card.validFacets).toEqual([...VOCAB_SRS_FACETS]);
     expect(card.facetStats).toEqual({}); // no per-mode schedules
     const { entries, dueCount } = await store.listDueQueueWithCount(USER, NOW, 50);
-    expect(entries).toHaveLength(6); // six assessment turns…
-    expect(dueCount).toBe(1); // …but ONE review item
+    /* ONE QUEUE LAW (2026-12-14): ONE entry per due occasion — one display,
+     * ONE active method (the Mode Selector's choice). Six valid modes still
+     * means ONE review item and ONE turn in the queue. */
+    expect(entries).toHaveLength(1);
+    expect(entries[0]!.facet).toBe('recognition'); // the canonical first method
+    expect(dueCount).toBe(1); // ONE review item
   });
 
   /* ---------------------------------------------------------- ۲ */
 
-  it('۲ — every valid mode is shown once, in the canonical Coverage order', async () => {
+  it('۲ — every valid mode is shown once, in the canonical Coverage order (one per due occasion)', async () => {
     await store.enroll(USER, [WORD], 'stn-x', NOW);
-    const { entries } = await store.listDueQueueWithCount(USER, NOW, 50);
-    expect(entries.map((e) => e.facet)).toEqual([...VOCAB_SRS_FACETS]);
-    expect(entries.every((e) => e.reason === 'coverage-first')).toBe(true);
+    /* The initial coverage cycle now spans the word's own FSRS occasions:
+     * each due occasion serves exactly ONE method — the next uncovered mode
+     * in the canonical order — and only a RATING advances the selection
+     * («با هر بار مرور موفقیت‌آمیز یک مرحله، روش بعدی انتخاب شود»). */
+    const served: string[] = [];
+    let t = NOW;
+    for (let i = 0; i < VOCAB_SRS_FACETS.length; i += 1) {
+      const q = await store.listDueQueueWithCount(USER, t, 50);
+      expect(q.entries).toHaveLength(1); // ONE method per display
+      expect(q.entries[0]!.reason).toBe('coverage-first');
+      served.push(q.entries[0]!.facet);
+      await store.submit(
+        USER,
+        { wordId: WORD, facet: q.entries[0]!.facet, rating: 'good', clientReviewId: `cov-${i}` },
+        t,
+      );
+      const card = (await store.listCards(USER))[0]!;
+      t = new Date(card.card.due.getTime() + 60_000); // the word's own next due
+    }
+    expect(served).toEqual([...VOCAB_SRS_FACETS]); // the canonical order, once each
+    // coverage complete → the next occasion is adaptive, not coverage
+    const after = await store.listDueQueueWithCount(USER, t, 50);
+    expect(after.entries[0]!.reason).toBe('adaptive');
   });
 
   /* ---------------------------------------------------------- ۳ */
@@ -275,15 +299,22 @@ describe('WORD-LEVEL SRS — Issue: the fifteen mandatory scenarios', () => {
   it('۱۱ — six modes never become six cards or six independent sessions', async () => {
     await store.enroll(USER, [WORD], 'stn-x', NOW);
     const { entries, dueCount } = await store.listDueQueueWithCount(USER, NOW, 50);
-    expect(entries).toHaveLength(6); // assessment turns
+    expect(entries).toHaveLength(1); // ONE method per due occasion
     expect(dueCount).toBe(1); // ONE review item
     expect(await store.listCards(USER)).toHaveLength(1); // ONE row/card
-    for (const entry of entries) {
+    /* six graded retrievals (one per occasion — the queue always serves the
+     * next method) still advance exactly ONE card */
+    let t = NOW;
+    for (let i = 0; i < VOCAB_SRS_FACETS.length; i += 1) {
+      const q = await store.listDueQueueWithCount(USER, t, 50);
+      expect(q.entries).toHaveLength(1);
       await store.submit(
         USER,
-        { wordId: WORD, facet: entry.facet, rating: 'good', clientReviewId: `all-${entry.facet}` },
-        NOW,
+        { wordId: WORD, facet: q.entries[0]!.facet, rating: 'good', clientReviewId: `all-${i}` },
+        t,
       );
+      const card = (await store.listCards(USER))[0]!;
+      t = new Date(card.card.due.getTime() + 60_000);
     }
     const cards = await store.listCards(USER);
     expect(cards).toHaveLength(1);
@@ -326,8 +357,10 @@ describe('WORD-LEVEL SRS — Issue: the fifteen mandatory scenarios', () => {
     const category = await getVocabSrsStore().listDueQueue(user, NOW, 50);
     const all = await buildReviewAllQueue(user, NOW, 50);
     const vocabSlice = all.filter((e) => e.kind === 'vocab');
-    expect(vocabSlice.length).toBe(category.length);
-    expect(vocabSlice.map((e) => `${e.id}:${e.slot}`)).toEqual(category.map((e) => `${e.wordId}:${e.facet}`));
+    expect(vocabSlice.length).toBe(category.length); // ONE entry per word
+    /* the served METHOD rides the transient `mode` — the ref identity is the
+     * word (slot null) */
+    expect(vocabSlice.map((e) => `${e.id}:${e.mode}`)).toEqual(category.map((e) => `${e.wordId}:${e.facet}`));
   });
 
   /* ---------------------------------------------------------- ۱۴ */
@@ -386,12 +419,12 @@ describe('WORD-LEVEL SRS — Issue: the fifteen mandatory scenarios', () => {
     const vocab = getVocabSrsStore();
     await vocab.enroll(user, [WORD, 'voc-daigaku'], 'stn-x', NOW);
     const { entries, dueCount } = await vocab.listDueQueueWithCount(user, NOW, 50);
-    expect(entries).toHaveLength(12); // two words × six assessment turns
+    expect(entries).toHaveLength(2); // ONE entry per word — the method is not a turn
     expect(dueCount).toBe(2); // TWO review items
     const cards = await vocab.listCards(user);
     const bucket = bucketizeVocabWordCards(cards, NOW, new Date(NOW.getTime() - 86_400_000));
     expect(bucket.dueCards).toBe(2);
-    expect(bucket.dueTurns).toBe(12);
+    expect(bucket.dueTurns).toBe(2); // one queue entry per primary item
     const stats = await resolveReviewStats(user, NOW);
     expect(stats.totalDue).toBe(2);
     expect(stats.vocab.dueCards).toBe(2);

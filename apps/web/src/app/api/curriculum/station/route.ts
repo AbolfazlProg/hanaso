@@ -725,8 +725,17 @@ async function handleStationPost(req: Request): Promise<Response> {
    * tracks per word (w + s + vocab-srs = the «۲۴ نوبت» for 8 words). The
    * legacy deck keeps everything with no vocab-srs twin: gr / chrk / s-line /
    * kj / kn-disc. */
+  /* ONE CARD PER ITEM (2026-12-14): the kj-rec/kj-wri legacy PAIR is
+   * retired — the kanji engine enrolls the kanji's ONE review card instead
+   * (below, from the station's kanji-card blocks). The legacy enrollment
+   * keeps every other single-card kind (gr / chrk / s-line / kn-disc). */
   const stationCards = listChapterCards(bundle.chapter).filter(
-    (c) => c.enrollStationSlug === station.slug && c.kind !== 'w' && c.kind !== 's',
+    (c) =>
+      c.enrollStationSlug === station.slug &&
+      c.kind !== 'w' &&
+      c.kind !== 's' &&
+      c.kind !== 'kj-rec' &&
+      c.kind !== 'kj-wri',
   );
   const enrollTotal = stationCards.length;
   if (stationCards.length > 0) {
@@ -771,6 +780,37 @@ async function handleStationPost(req: Request): Promise<Response> {
    * The legacy kn-rec enrollment above stays (history/audit) but the old queue
    * rows are retired by the kana queue's migration carry on first review visit.
    */
+  /*
+   * KANJI-SRS (2026-12-14 «یک کارت اصلی، یک FSRS»): completing a kanji
+   * station enrolls each taught kanji's ONE review card — recognition first;
+   * writing joins as a MODE once recognition has been graded (the two-phase
+   * gate as a mode-validity law). The old kj-rec/kj-wri two-schedule pair is
+   * retired (existing rows migrate via the unified backfill).
+   */
+  let kanjiEnrolled = 0;
+  const stationKanjiIds = station.blocks
+    .flatMap((b) => (b.kind === 'kanji-card' ? [b.kanjiId] : []))
+    .filter((kanjiId, i, all) => all.indexOf(kanjiId) === i);
+  if (station.type === 'kanji' && stationKanjiIds.length > 0) {
+    try {
+      const { getKanjiSrsStore } = await import('@/lib/poc/stores');
+      const kanjiResult = await getKanjiSrsStore().enroll(userId, stationKanjiIds, station.slug, new Date());
+      kanjiEnrolled = kanjiResult.enrolled.length;
+    } catch (err) {
+      console.error('[hanaso/kanji-review] enrollment failed', err);
+    }
+    recordLearningEvent(
+      'fsrs_cards_enrolled',
+      {
+        chapter_id: payload.chapterSlug,
+        station_id: station.slug,
+        items: stationKanjiIds,
+        engine: 'KANJI-SRS',
+        enrolled_count: kanjiEnrolled,
+      },
+      userId,
+    );
+  }
   let kanaEnrolled = 0;
   const stationKanaIds = station.blocks
     .flatMap((b) => (b.kind === 'kana-card' ? [b.kanaId] : []))

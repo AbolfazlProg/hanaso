@@ -88,17 +88,17 @@ describe('KANA-REVIEW-V9', () => {
     await enrollAll(store, ['hira-o']);
     await store.ensureSession(UUID_A, () => store.listDueQueue(UUID_A, now, 50), now);
     const slice = [{ kanaId: 'hira-o', dimension: 'recognition' }];
-    // the coverage queue carries all four modes of the kana; the tail copy
-    // adds exactly ONE entry (4 + 1), and a second call adds nothing.
+    /* the queue carries ONE entry per kana (the served method); the tail copy
+     * adds exactly ONE entry (1 + 1), and a second call adds nothing. */
     const a = await store.extendSession(UUID_A, slice);
-    expect(a!.queue.length).toBe(5);
+    expect(a!.queue.length).toBe(2);
     const b = await store.extendSession(UUID_A, slice);
-    expect(b!.queue.length).toBe(5); // idempotent — no duplicate tail copy
-    // a slice already present in the coverage queue never duplicates either
+    expect(b!.queue.length).toBe(2); // idempotent — no duplicate tail copy
+    // a slice already present in the queue never duplicates either
     const c = await store.extendSession(UUID_A, [{ kanaId: 'hira-o', dimension: 'listening' }]);
-    expect(c!.queue.length).toBe(5);
+    expect(c!.queue.length).toBe(3);
     const d = await store.extendSession(UUID_A, [{ kanaId: 'hira-o', dimension: 'listening' }]);
-    expect(d!.queue.length).toBe(5);
+    expect(d!.queue.length).toBe(3);
   });
 
   it('§B — the learner profile drives the engine (desired retention loosens intervals)', () => {

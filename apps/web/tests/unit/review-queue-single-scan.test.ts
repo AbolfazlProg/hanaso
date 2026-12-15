@@ -33,12 +33,14 @@ describe('review-queue-single-scan — listDueQueueWithCount', () => {
     const store = getKanaSrsStore();
     const ids = KANA_ITEMS.slice(0, 12).map((k) => k.kanaId);
     await store.enroll(USER, ids, 'stn-probe', NOW);
-    // every freshly enrolled card's recognition slice is due NOW
+    /* ONE entry per kana per due occasion (2026-12-14): 12 due kana = 12
+     * queue entries — the served method is not a separate turn. The queue
+     * keeps its limit; the count does NOT. */
     const { entries, dueCount } = await store.listDueQueueWithCount(USER, NOW, 5);
     const queue = await store.listDueQueue(USER, NOW, 5);
     expect(entries).toEqual(queue); // the same builder over the same scan
     expect(entries.length).toBe(5); // the queue keeps its limit…
-    expect(dueCount).toBe(12); // …the count does NOT (12 slices due)
+    expect(dueCount).toBe(12); // …the count does NOT (12 kana due)
     expect(dueCount).toBeGreaterThanOrEqual(entries.length);
   });
 
@@ -57,18 +59,17 @@ describe('review-queue-single-scan — listDueQueueWithCount', () => {
     const now = new Date(NOW.getTime());
     const withWriting = await store.listDueQueueWithCount(USER, now, 50);
     expect(withWriting.writingEnabled).toBe(true);
-    const writingDueBefore = withWriting.entries.filter((e) => e.facet === 'writing').length;
-    expect(writingDueBefore).toBeGreaterThan(0);
+    expect(withWriting.entries).toHaveLength(2); // one method per word
     expect(withWriting.dueCount).toBe(2); // two PRIMARY words
 
     // park writing (the honest opt-out) — the SAME scan reports the pref AND
-    // applies it to the queue in one pass; the PRIMARY word count is unchanged
-    // (a parked method removes a turn, never a review item).
+    // applies it in one pass; the PRIMARY word count is unchanged (a parked
+    // method removes a method from the valid set, never a review item).
     await store.setWritingEnabled(USER, false, now);
     const parked = await store.listDueQueueWithCount(USER, now, 50);
     expect(parked.writingEnabled).toBe(false);
     expect(parked.entries.some((e) => e.facet === 'writing')).toBe(false);
-    expect(parked.entries.length).toBe(withWriting.entries.length - writingDueBefore);
+    expect(parked.entries.length).toBe(2); // still one entry per word
     expect(parked.dueCount).toBe(2); // still two words
     // and countDue agrees with the scan (no divergent counter anywhere)
     expect(await store.countDue(USER, now)).toBe(parked.dueCount);

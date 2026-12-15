@@ -1,17 +1,24 @@
 /**
- * HANASO — REVIEW SESSION VIEW (REVIEW-WRITING §3, 2026-12-13).
+ * HANASO — REVIEW SESSION VIEW (REVIEW-WRITING §3, 2026-12-13; owner mission
+ * 2026-12-14 «یک کارت اصلی، یک FSRS، یک Session Engine»).
  *
  * THE ONE LOADER every review surface reads: Review All AND its filtered views
  * (Vocabulary / Kana / Kanji / Grammar / Phrases) call this function with a
  * different `filter`. It:
  *   1. ensures/reconciles the ONE pinned session (`review_all_sessions`) whose
- *      queue is the unified mixed queue (kana-srs + vocab-srs + legacy);
+ *      queue is the unified mixed queue (kana-srs + vocab-srs + kanji-srs +
+ *      legacy) — ONE queue entry per PRIMARY item (the served method is NOT
+ *      identity);
  *   2. takes the slice FROM THE MASTER POINTER (refresh resumes the same card)
- *      and, for a filtered view, keeps ONLY that category — the skipped
- *      other-category cards stay due and are served later by Review All;
- *   3. resolves each ref into the SAME card DTO the surface runner needs;
- *   4. computes the counter from the SAME slice (one primary item per kana /
- *      word / legacy card — never the facet turns).
+ *      and, for a filtered view, keeps ONLY that category — the other
+ *      categories' cards stay due and are served later by Review All;
+ *   3. resolves each ref into the SAME card DTO the surface runner needs —
+ *      the METHOD comes from the Mode Selector's build-time choice on the
+ *      fresh entry (`mode`), which is a pure function of the item's card
+ *      state: deterministic on every load, so a refresh or a re-serve after
+ *      a skip lands on the SAME method (a skip never advances the selection);
+ *   4. computes the counter from the SAME slice (one primary item per entry —
+ *      the facet-turn counting of the multi-turn era is gone by construction).
  *
  * There is NO separate scheduler, queue, session or counter for a category:
  * a filter is a pure predicate over the one session.
@@ -20,13 +27,9 @@ import { getFsrsProfileStore, getFsrsReviewStore, getReviewAllSessionStore, getV
 import { resolveKanaSrsCard } from '@/modules/kana-srs/resolve';
 import { resolveVocabSrsCardWithContext } from '@/modules/vocab-srs/resolve';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
+import { resolveKanjiSrsCard } from '@/modules/kanji-srs/resolve';
 import { resolveReviewCardWithContext } from '@/modules/fsrs/item-registry';
-import {
-  buildUnifiedReviewQueue,
-  categoryOfRef,
-  primaryKeyOfRef,
-  type ReviewCategory,
-} from '@/modules/review/unified-queue';
+import { buildUnifiedReviewQueue, categoryOfRef, type ReviewCategory } from '@/modules/review/unified-queue';
 import { reviewAllRefKey } from '@/modules/review/all-queue';
 import type { AllRunnerEntry } from './all/all-review-runner';
 
@@ -83,24 +86,29 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
       slice.push({ ref, absIndex: i });
     }
 
-    // one ordinal per DISTINCT primary item, in the slice's own order
-    const ordinalByKey = new Map<string, number>();
-    for (const { ref } of slice) {
-      const key = primaryKeyOfRef(ref);
-      if (!ordinalByKey.has(key)) ordinalByKey.set(key, ordinalByKey.size + 1);
-    }
-
     const entries: AllRunnerEntry[] = slice.map(({ ref }) => {
       const refKey = reviewAllRefKey(ref);
+      const fresh = freshByKey.get(refKey);
+      // the kanji queue entry's serialized FSRS card (the plain-object shape)
+      const schedule = fresh?.schedule as
+        | {
+            state: number;
+            stability: number;
+            difficulty: number;
+            due: Date;
+            last_review?: Date | null;
+            reps: number;
+            lapses: number;
+          }
+        | undefined;
       if (ref.kind === 'kana') {
         const resolved = resolveKanaSrsCard(
           {
             kanaId: ref.id,
-            dimension: (ref.slot ?? 'recognition') as Parameters<typeof resolveKanaSrsCard>[0]['dimension'],
+            dimension: (fresh?.mode ?? 'recognition') as Parameters<typeof resolveKanaSrsCard>[0]['dimension'],
             dueAt: now.toISOString(),
             isFocus: false,
-            schedule: freshByKey.get(refKey)?.schedule as
-              Parameters<typeof resolveKanaSrsCard>[0]['schedule'] | undefined,
+            schedule: fresh?.schedule as Parameters<typeof resolveKanaSrsCard>[0]['schedule'] | undefined,
           },
           now,
           profile,
@@ -111,15 +119,28 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
         const resolved = resolveVocabSrsCardWithContext(
           {
             wordId: ref.id,
-            facet: (ref.slot ?? 'recognition') as Parameters<typeof resolveVocabSrsCardWithContext>[0]['facet'],
+            facet: (fresh?.mode ?? 'recognition') as Parameters<typeof resolveVocabSrsCardWithContext>[0]['facet'],
             dueAt: now.toISOString(),
             isFocus: false,
-            schedule: freshByKey.get(refKey)?.schedule as
-              Parameters<typeof resolveVocabSrsCardWithContext>[0]['schedule'] | undefined,
+            schedule: fresh?.schedule as Parameters<typeof resolveVocabSrsCardWithContext>[0]['schedule'] | undefined,
           },
           { profile, learnerKanji, now },
         );
         return { kind: 'vocab', refKey, vocabCard: resolved.card, vocabKanjiDisplay };
+      }
+      if (ref.kind === 'kanji') {
+        const mode = (fresh?.mode ?? 'recognition') as 'recognition' | 'writing';
+        const resolved = resolveKanjiSrsCard(ref.id, mode, {
+          schedule,
+          now,
+          profile,
+        });
+        return {
+          kind: 'kanji',
+          refKey,
+          kanjiCard: resolved,
+          kanjiContext: { kanjiId: ref.id, mode },
+        };
       }
       const legacyResolved = resolveReviewCardWithContext(
         ref.id,
@@ -139,11 +160,13 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
     const canReveal = slice[0]?.absIndex === session.position;
     const sessionRevealed = session.revealed && canReveal;
 
+    /* ONE entry per primary item (the engines emit one per due occasion and
+     * the ref identity is the item) — the counter is the slice itself. */
     return {
       entries,
       absoluteIndices: slice.map((s) => s.absIndex),
-      primaryOrder: slice.map(({ ref }) => ordinalByKey.get(primaryKeyOfRef(ref)) ?? 0),
-      primaryTotal: ordinalByKey.size,
+      primaryOrder: slice.map((_, i) => i + 1),
+      primaryTotal: entries.length,
       sessionRevealed,
       canReveal,
       loadFailed: false,

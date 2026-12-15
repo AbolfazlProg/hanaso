@@ -592,6 +592,69 @@ export const vocabSrsRevlogs = app.table(
   ],
 );
 
+/* ------------------------------------------- kanji_srs_cards (KANJI-SRS) */
+/** The kanji's ONE review item (owner mission 2026-12-14 «یک کارت اصلی، یک
+ *  FSRS»): ONE row per (learner, kanji) carrying the single ts-fsrs Card and
+ *  the per-mode performance bookkeeping (recognition / writing — the old
+ *  legacy kj-rec/kj-wri two-schedule pair retired onto this one card). */
+export const kanjiSrsCards = app.table(
+  'kanji_srs_cards',
+  {
+    userId: text('user_id').notNull(),
+    /** KanjiReferenceEntry.kanjiId — the stable content id ('kj-65e5', …). */
+    kanjiId: text('kanji_id').notNull(),
+    /** The station whose completion enrolled this card (traceability). */
+    enrolledStation: text('enrolled_station'),
+    /** THE single ts-fsrs Card — the one schedule and the one due date. */
+    card: jsonb('card').$type<import('ts-fsrs').Card>(),
+    /** First-served instant per mode (ISO strings — coverage observability). */
+    introducedAt: jsonb('introduced_at')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** Per-mode performance bookkeeping — the same ModePerf contract as the
+     *  vocab/kana engines (coverage progress + real weak-rating counts). */
+    modeStats: jsonb('mode_stats')
+      .$type<Partial<Record<string, import('../../src/modules/review/mode-engine').ModePerf>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** 'coverage' until every valid mode is coverage-complete, then 'adaptive'. */
+    phase: text('phase').notNull().default('coverage'),
+    enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.kanjiId] })],
+);
+
+/* ------------------------------------------ kanji_srs_revlogs (KANJI-SRS) */
+/** Append-only kanji review log — one row per graded retrieval, idempotent
+ *  on the UNIQUE client_review_id (the kana/vocab revlog contract verbatim). */
+export const kanjiSrsRevlogs = app.table(
+  'kanji_srs_revlogs',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    kanjiId: text('kanji_id').notNull(),
+    /** The assessed method of the single card: 'recognition' | 'writing'. */
+    mode: text('mode').notNull(),
+    clientReviewId: uuid('client_review_id').notNull(),
+    rating: text('rating').notNull(),
+    grade: integer('grade').notNull(),
+    cardBefore: jsonb('card_before').notNull(),
+    cardAfter: jsonb('card_after').notNull(),
+    dueAfter: timestamp('due_after', { withTimezone: true }).notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('kanji_srs_revlogs_client_review_id_key').on(t.clientReviewId),
+    index('kanji_srs_revlogs_user_idx').on(t.userId, t.reviewedAt),
+    index('kanji_srs_revlogs_kanji_idx').on(t.userId, t.kanjiId),
+  ],
+);
+
 /* ---------------------------------------- vocab_srs_sessions (VOCAB-SRS §7) */
 /** The server-pinned vocab review session — the kana_srs_sessions contract
  *  verbatim (refresh resumes the same card on the same face; the pointer

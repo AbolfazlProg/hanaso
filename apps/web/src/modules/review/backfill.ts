@@ -24,7 +24,7 @@
 import { CHAPTERS } from '@/modules/curriculum';
 import type { Station } from '@/modules/curriculum/types';
 import { recordLearningEvent } from '@/modules/curriculum/events';
-import { getKanaSrsStore, getStationProgressStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { getKanaSrsStore, getKanjiSrsStore, getStationProgressStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 
 /** content station slug → what its cards teach (computed once per process). */
@@ -32,12 +32,14 @@ interface StationInventory {
   chapterId: string;
   vocabWordIds: string[];
   kanaIds: string[];
+  kanjiIds: string[];
 }
 const INVENTORY_BY_SLUG = new Map<string, StationInventory>();
 for (const chapter of CHAPTERS) {
   for (const station of chapter.stations as Station[]) {
     const vocabWordIds: string[] = [];
     const kanaIds: string[] = [];
+    const kanjiIds: string[] = [];
     for (const block of station.blocks ?? []) {
       if (block.kind === 'vocab-card' && block.wordId && !vocabWordIds.includes(block.wordId)) {
         vocabWordIds.push(block.wordId);
@@ -45,9 +47,12 @@ for (const chapter of CHAPTERS) {
       if (block.kind === 'kana-card' && block.kanaId && !kanaIds.includes(block.kanaId)) {
         kanaIds.push(block.kanaId);
       }
+      if (block.kind === 'kanji-card' && block.kanjiId && !kanjiIds.includes(block.kanjiId)) {
+        kanjiIds.push(block.kanjiId);
+      }
     }
-    if (vocabWordIds.length > 0 || kanaIds.length > 0) {
-      INVENTORY_BY_SLUG.set(station.slug, { chapterId: chapter.slug, vocabWordIds, kanaIds });
+    if (vocabWordIds.length > 0 || kanaIds.length > 0 || kanjiIds.length > 0) {
+      INVENTORY_BY_SLUG.set(station.slug, { chapterId: chapter.slug, vocabWordIds, kanaIds, kanjiIds });
     }
   }
 }
@@ -65,6 +70,8 @@ export interface BackfillOutcome {
   vocabAlready: number;
   kanaEnrolled: string[];
   kanaAlready: number;
+  kanjiEnrolled: string[];
+  kanjiAlready: number;
   skippedUnknownStations: string[];
 }
 
@@ -80,6 +87,7 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
 
   const vocabWordIds = new Set<string>();
   const kanaIds = new Set<string>();
+  const kanjiIds = new Set<string>();
   const skippedUnknownStations: string[] = [];
   const contributions: Array<{ chapterId: string; stationId: string; vocab: string[]; kana: string[] }> = [];
   let completedWithCards = 0;
@@ -95,12 +103,21 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
      * at first-meeting-01. A completed kana-chapter station teaches characters,
      * not words — its (currently empty) vocab-card inventory must never enroll
      * into the word engine. */
+    /* KANJI rides its own scope law (no vocab-chapter gate): a completed
+     * kanji station enrolls its kanji review items regardless of chapter. */
+    for (const kj of inv.kanjiIds) kanjiIds.add(kj);
     if (!isVocabReviewChapter(inv.chapterId)) continue;
-    if (inv.vocabWordIds.length === 0 && inv.kanaIds.length === 0) continue;
+    if (inv.vocabWordIds.length === 0 && inv.kanaIds.length === 0 && inv.kanjiIds.length === 0) continue;
     completedWithCards += 1;
     for (const w of inv.vocabWordIds) vocabWordIds.add(w);
     for (const k of inv.kanaIds) kanaIds.add(k);
-    contributions.push({ chapterId: inv.chapterId, stationId: slug, vocab: inv.vocabWordIds, kana: inv.kanaIds });
+    contributions.push({
+      chapterId: inv.chapterId,
+      stationId: slug,
+      vocab: inv.vocabWordIds,
+      kana: inv.kanaIds,
+      ...(inv.kanjiIds.length > 0 ? { kanji: inv.kanjiIds } : {}),
+    });
   }
 
   const outcome: BackfillOutcome = {
@@ -110,6 +127,8 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
     vocabAlready: 0,
     kanaEnrolled: [],
     kanaAlready: 0,
+    kanjiEnrolled: [],
+    kanjiAlready: 0,
     skippedUnknownStations,
   };
 
@@ -122,6 +141,39 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
     const res = await getKanaSrsStore().enroll(userId, [...kanaIds], null, now);
     outcome.kanaEnrolled = res.enrolled;
     outcome.kanaAlready = res.already.length;
+  }
+  /* KANJI-SRS (2026-12-14): the kanji's ONE review card — recognition first,
+   * writing joins as a mode after recognition is graded. */
+  if (kanjiIds.size > 0) {
+    const res = await getKanjiSrsStore().enroll(userId, [...kanjiIds], null, now);
+    outcome.kanjiEnrolled = res.enrolled;
+    outcome.kanjiAlready = res.already.length;
+  }
+  try {
+    await getKanjiSrsStore().ensureCoverageKanjiModes(userId, now);
+  } catch {
+    // best-effort — a failure never blocks the hub
+  }
+  /* The one-time legacy kj-rec/kj-wri retirement: the two-schedule pair
+   * becomes the kanji's ONE card (the recognition row's schedule carries;
+   * the writing mode seeds from the wri row's real reps). Idempotent. */
+  try {
+    const legacyKanji = await getKanjiSrsStore().migrateLegacyKanjiCards(userId, now);
+    if (legacyKanji.migrated.length > 0) {
+      recordLearningEvent(
+        'fsrs_cards_enrolled',
+        {
+          chapter_id: 'legacy-kanji-carry',
+          station_id: 'legacy-kanji-carry',
+          items: legacyKanji.migrated,
+          engine: 'KANJI-SRS',
+          enrolled_count: legacyKanji.migrated.length,
+        },
+        userId,
+      );
+    }
+  } catch {
+    // best-effort — a failure never blocks the hub
   }
   /* KANA word-level coverage (owner mission 2026-12-11): every valid mode gets
    * a performance row so the library/queue see the full mode set. It never

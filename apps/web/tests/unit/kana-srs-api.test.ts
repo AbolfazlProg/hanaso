@@ -17,7 +17,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { POST as kanaReviewPost } from '@/app/api/review/kana/route';
-import { GET as kanaQueueGet } from '@/app/api/review/kana/queue/route';
 import { POST as stationPost } from '@/app/api/curriculum/station/route';
 import { getKanaSrsStore, getFsrsReviewStore, resetStoresForTests } from '@/lib/poc/stores';
 import { getChapter } from '@/modules/curriculum/content';
@@ -39,9 +38,6 @@ function stationReq(id: string, body: unknown): Request {
     headers: { 'content-type': 'application/json', cookie: cookieFor(id) },
     body: JSON.stringify(body),
   });
-}
-function queueReq(id: string): Request {
-  return new Request(BASE + '/review/kana/queue?limit=50', { headers: { cookie: cookieFor(id) } });
 }
 function kanaReviewReq(id: string, body: unknown): Request {
   return new Request(BASE + '/review/kana', {
@@ -97,10 +93,9 @@ interface QueueEntry {
 }
 
 async function queueOf(id: string): Promise<QueueEntry[]> {
-  const json = (await asJson(await kanaQueueGet(queueReq(id)))) as {
-    data?: { queue?: QueueEntry[] };
-  };
-  return json.data?.queue ?? [];
+  // ONE QUEUE SOURCE (2026-12-14): the per-category queue route is gone —
+  // the store's queue (the same listDueQueue the unified Review All reads).
+  return getKanaSrsStore().listDueQueue(id, new Date(), 50);
 }
 
 async function submitOne(
@@ -130,12 +125,15 @@ describe('KANA-SRS — the mission criteria through the real API', () => {
     const queue = await queueOf(UUID_A);
     const ids = new Set(queue.map((e) => e.kanaId));
     expect(ids).toEqual(new Set(['hira-a', 'hira-i', 'hira-u', 'hira-e', 'hira-o']));
-    // every kana starts with all four modes in its coverage cycle
-    expect(queue.length).toBe(5 * 4);
+    /* ONE QUEUE LAW (2026-12-14): ONE entry per kana per due occasion —
+     * five kana = five queue entries, each carrying the Mode Selector's
+     * single method (the canonical first: recognition). The four modes live
+     * on the kana's ONE card, not in the queue. */
+    expect(queue.length).toBe(5);
     for (const kanaId of ids) {
-      expect(new Set(queue.filter((e) => e.kanaId === kanaId).map((e) => e.dimension))).toEqual(
-        new Set(['recognition', 'listening', 'writing', 'speaking']),
-      );
+      const served = queue.filter((e) => e.kanaId === kanaId);
+      expect(served).toHaveLength(1);
+      expect(served[0]!.dimension).toBe('recognition');
     }
     // untaught characters never appear
     expect(ids.has('hira-ka')).toBe(false);
@@ -297,18 +295,18 @@ describe('KANA-SRS — the mission criteria through the real API', () => {
       { itemId: 'kn-rec-hira-a', rating: 'good', clientReviewId: 'c7000000-0000-4000-8000-000000000000' },
       new Date(),
     );
-    const json = (await asJson(await kanaQueueGet(queueReq(UUID_A)))) as {
-      data?: { migrated?: number; queue?: QueueEntry[] };
-    };
-    expect(json.data?.migrated).toBe(1);
+    // the migration now runs in the unified backfill path (the queue route is
+    // gone) — call the store's carry directly (the same call backfill makes)
+    const migration = await getKanaSrsStore().migrateLegacyKanaCards(UUID_A, new Date());
+    expect(migration.migrated.length).toBe(1);
     const store = getKanaSrsStore() as InMemoryKanaSrsStore;
     const cards = await store.listCards(UUID_A);
     const hiraA = cards.find((c) => c.kanaId === 'hira-a')!;
     expect(hiraA.card.reps).toBe(1); // the legacy progress, carried into the ONE card
     expect(hiraA.card.due.getTime()).toBeGreaterThan(new Date().getTime() - 60_000);
     // re-migration is idempotent — nothing duplicates
-    const json2 = (await asJson(await kanaQueueGet(queueReq(UUID_A)))) as { data?: { migrated?: number } };
-    expect(json2.data?.migrated).toBe(0);
+    const migration2 = await getKanaSrsStore().migrateLegacyKanaCards(UUID_A, new Date());
+    expect(migration2.migrated.length).toBe(0);
     const countAfter = (await store.listCards(UUID_A)).length;
     expect(countAfter).toBe(1);
   });

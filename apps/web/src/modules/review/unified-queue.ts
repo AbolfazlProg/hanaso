@@ -64,10 +64,12 @@ export function categoryOfLegacyKind(kind: string | null | undefined): ReviewCat
   }
 }
 
-/** Classify a persistable queue ref (kana-srs / vocab-srs / legacy). */
+/** Classify a persistable queue ref (kana-srs / vocab-srs / kanji-srs /
+ *  legacy). */
 export function categoryOfRef(ref: ReviewAllQueueRef): ReviewCategory {
   if (ref.kind === 'kana') return 'kana';
   if (ref.kind === 'vocab') return 'vocab';
+  if (ref.kind === 'kanji') return 'kanji';
   return categoryOfLegacyKind(ref.slot ?? '');
 }
 
@@ -83,6 +85,12 @@ function legacyKanaId(itemId: string): string | null {
   return m ? m[0] : null;
 }
 
+/** Parse the kanji id out of a legacy `kj` item id (kj-rec-kj-4eba → kj-4eba). */
+function legacyKanjiId(itemId: string): string | null {
+  const m = itemId.match(/^kj-(?:rec|wri)-(kj-[0-9a-f]+)$/);
+  return m ? m[1]! : null;
+}
+
 /** The word stem of a legacy `w`/`s` item id (w-fm01-anokata → anokata). */
 function legacyWordStem(itemId: string): string | null {
   const parts = itemId.split('-');
@@ -94,12 +102,16 @@ function legacyWordStem(itemId: string): string | null {
  *  - a legacy `kn` whose kana already has a live kana-srs card → drop the
  *    legacy row (the kana-srs engine owns that card);
  *  - a legacy `w`/`s` whose word already has a live vocab-srs card → drop it;
- *  - then the ordinary kind+id+slot dedupe (one slot never served twice).
+ *  - a legacy `kj-rec`/`kj-wri` whose kanji already has a live kanji-srs
+ *    card → drop BOTH legacy rows (the kanji engine owns the kanji's ONE
+ *    card — the two-schedule pair is retired);
+ *  - then the ordinary kind+id dedupe (one primary item never served twice).
  * Order is preserved (the scheduler's order is never re-sorted).
  */
 export function dedupeUnifiedEntries(entries: ReviewAllQueueEntry[]): ReviewAllQueueEntry[] {
   const kanaIds = new Set(entries.filter((e) => e.kind === 'kana').map((e) => e.id));
   const wordStems = new Set(entries.filter((e) => e.kind === 'vocab').map((e) => e.id.replace(/^voc-/, '')));
+  const kanjiIds = new Set(entries.filter((e) => e.kind === 'kanji').map((e) => e.id));
   const seen = new Set<string>();
   const out: ReviewAllQueueEntry[] = [];
   for (const e of entries) {
@@ -112,6 +124,10 @@ export function dedupeUnifiedEntries(entries: ReviewAllQueueEntry[]): ReviewAllQ
       if (category === 'vocab') {
         const stem = legacyWordStem(e.id);
         if (stem && wordStems.has(stem)) continue;
+      }
+      if (category === 'kanji') {
+        const kanjiId = legacyKanjiId(e.id);
+        if (kanjiId && kanjiIds.has(kanjiId)) continue;
       }
     }
     const key = reviewAllRefKey(e);

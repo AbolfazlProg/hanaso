@@ -86,8 +86,10 @@ describe('R4 — resolveReviewStats exposes PRIMARY cards on every surface', () 
     const stats = await resolveReviewStats(USER, NOW);
 
     expect(dueCount).toBe(8); // ONE primary review item per word
-    expect(entries.length).toBeGreaterThanOrEqual(8 * 4); // the real assessment turns
-    expect(stats.vocab.dueTurns).toBe(entries.length); // internal unit stays honest
+    /* ONE QUEUE LAW (2026-12-14): one entry per word — the served method
+     * rides the entry; it is not a turn of its own. */
+    expect(entries.length).toBe(8);
+    expect(stats.vocab.dueTurns).toBe(entries.length); // turns == cards now
     expect(stats.vocab.dueCards).toBe(8); // THE display unit
     expect(stats.vocab.cardsTotal).toBe(8);
     expect(stats.totalDue).toBe(8); // nav / Home / Hub / Review All

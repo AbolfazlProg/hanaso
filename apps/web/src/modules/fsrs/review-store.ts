@@ -93,7 +93,7 @@ const GRADE_BY_RATING: Record<FsrsRating, 1 | 2 | 3 | 4> = { again: 1, hard: 2, 
  *  the stats' listCards (the pre-fix code counted retired rows forever, which
  *  is half of the «۲۴ نوبت» mystery: one completed station double-enrolled
  *  every word into w + s legacy rows alongside vocab-srs). */
-export const RETIRED_KINDS = ['kn-migrated', 'w-migrated', 's-migrated'] as const;
+export const RETIRED_KINDS = ['kn-migrated', 'w-migrated', 's-migrated', 'kj-rec-migrated', 'kj-wri-migrated'] as const;
 
 export function isRetiredKind(kind: string): boolean {
   return (RETIRED_KINDS as readonly string[]).includes(kind);

@@ -82,7 +82,9 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     // dueCount over the same serveable set, never a hardcoded number.
     const { dueCount, entries } = await vocab.listDueQueueWithCount(USER, NOW, 50);
     expect(dueCount).toBe(2); // ONE primary review item per word
-    expect(entries.length).toBeGreaterThanOrEqual(2 * 4); // the real assessment turns
+    /* ONE QUEUE LAW (2026-12-14): one entry per word — turns == cards; the
+     * served method rides the entry, it is not a turn of its own. */
+    expect(entries.length).toBe(2);
     expect(stats.vocab.dueTurns).toBe(entries.length);
     expect(stats.vocab.dueCards).toBe(2); // ONE primary card per word (R4)
     expect(stats.vocab.cardsTotal).toBe(2);
@@ -96,11 +98,11 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', NOW);
     const stats = await resolveReviewStats(USER, NOW);
     const { entries: vocabEntries } = await getVocabSrsStore().listDueQueueWithCount(USER, NOW, 50);
-    expect(stats.kana.dueTurns).toBe(2 * 4); // two kana × four coverage modes
+    expect(stats.kana.dueTurns).toBe(2); // one entry per kana (the served method)
     expect(stats.vocab.dueTurns).toBe(vocabEntries.length);
     expect(stats.legacy.dueTurns).toBe(0);
     expect(stats.totalDue).toBe(2 + 1); // 2 kana + 1 word = 3 primary cards
-    expect(stats.totalDueTurns).toBe(2 * 4 + vocabEntries.length);
+    expect(stats.totalDueTurns).toBe(2 + vocabEntries.length);
     // REVIEW-WRITING §3: kanji/grammar/phrases are real filtered views of the
     // SAME queue (not "coming soon") — empty here, honestly zero.
     expect(stats.kanji.enabled).toBe(true);
@@ -149,10 +151,14 @@ describe('buildReviewAllQueue — the mixed Review-All queue (§۶)', () => {
     expect(queue[0]!.kind).toBe('legacy');
     expect(queue[1]!.kind).toBe('vocab'); // the vocab coverage turns are due NOW
     expect(queue[queue.length - 1]!.kind).toBe('kana'); // the kana coverage turns are due NOW too
-    // the vocab slice keeps its coverage tier order (recognition → …)
-    const vocabSlots = queue.filter((e) => e.kind === 'vocab').map((e) => e.slot);
-    expect(vocabSlots[0]).toBe('recognition');
-    // dedupe: a (kind,id,slot) triple never repeats
+    /* ONE QUEUE LAW (2026-12-14): the vocab slice carries ONE entry per word;
+     * the ref's slot is null (the method is NOT identity) and the served
+     * method rides the transient `mode`. */
+    const vocabEntries = queue.filter((e) => e.kind === 'vocab');
+    expect(vocabEntries).toHaveLength(1);
+    expect(vocabEntries[0]!.slot).toBeNull();
+    expect(vocabEntries[0]!.mode).toBe('recognition');
+    // dedupe: one primary item never repeats
     const keys = queue.map(reviewAllRefKey);
     expect(new Set(keys).size).toBe(keys.length);
   });
@@ -185,8 +191,8 @@ describe('ReviewAllSessionStore — the mixed pinned session (§۶ + §۴)', () 
     await getVocabSrsStore().enroll(USER, ['voc-watashi'], 'stn-fm01-02-vocab', t0);
     const store = new InMemoryReviewAllSessionStore();
     const first = await store.ensureSession(USER, t0);
-    // the whole coverage cycle of the word rides the queue (all valid facets)
-    expect(first.queue.length).toBeGreaterThanOrEqual(4);
+    // ONE entry per word — the served method, not the whole coverage cycle
+    expect(first.queue.length).toBe(1);
     expect(first.queue.every((e) => e.id === 'voc-watashi')).toBe(true);
     const firstLen = first.queue.length; // the InMemory twin MUTATES the same object on reconcile
 
@@ -195,7 +201,7 @@ describe('ReviewAllSessionStore — the mixed pinned session (§۶ + §۴)', () 
     await getVocabSrsStore().enroll(USER, ['voc-san'], 'stn-fm01-02-vocab', t1);
     const merged = await store.ensureSession(USER, t1);
     // the previously-current card survived AND the new word joined
-    expect(merged.queue.length).toBeGreaterThanOrEqual(firstLen + 4);
+    expect(merged.queue.length).toBeGreaterThanOrEqual(firstLen + 1);
     expect(merged.queue.some((e) => e.id === 'voc-san')).toBe(true);
     expect(merged.queue.some((e) => e.id === 'voc-watashi')).toBe(true);
   });

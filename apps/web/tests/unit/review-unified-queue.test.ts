@@ -111,13 +111,15 @@ describe('buildUnifiedReviewQueue — the ONE queue across the stores', () => {
     expect(queue.some((e) => e.id === 'chrk-fm01-hai' && e.category === 'phrases')).toBe(true);
 
     const counts = countByCategory(queue, NOW, NOW);
-    expect(counts.kana.dueCards).toBe(1); // ONE primary kana (4 coverage turns)
+    expect(counts.kana.dueCards).toBe(1); // ONE primary kana
     expect(counts.vocab.dueCards).toBe(1);
     expect(counts.kanji.dueCards).toBe(1);
     expect(counts.grammar.dueCards).toBe(1);
     expect(counts.phrases.dueCards).toBe(1);
     expect(counts.total.dueCards).toBe(5);
-    expect(counts.kana.dueTurns).toBe(4); // four coverage modes for one kana
+    /* ONE QUEUE LAW (2026-12-14): ONE entry per primary item — turns ==
+     * cards; the served method rides the entry, it is not a turn of its own. */
+    expect(counts.kana.dueTurns).toBe(1);
     expect(counts.total.dueTurns).toBe(queue.length);
   });
 });

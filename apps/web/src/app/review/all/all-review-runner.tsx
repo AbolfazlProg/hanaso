@@ -68,6 +68,12 @@ export interface AllRunnerEntry {
   kanaCard?: KanaSrsReviewCard;
   vocabCard?: VocabSrsReviewCard;
   legacyCard?: ResolvedReviewCard;
+  /** KANJI-SRS (2026-12-14): the kanji's ONE review card + the served method.
+   *  The card reuses the legacy kj face payload so the shared legacy renderer
+   *  renders it; the rating routes to the KANJI engine (never the legacy
+   *  two-schedule pair). */
+  kanjiCard?: ResolvedReviewCard;
+  kanjiContext?: { kanjiId: string; mode: 'recognition' | 'writing' };
   /** WRITING-UX §7: the learner's kanji-display choice rides the entry so
    *  the embedded vocab runner's fronts match /review/vocab exactly. */
   vocabKanjiDisplay?: boolean;
@@ -391,7 +397,10 @@ export function AllReviewRunner({
       ) : null}
 
       {/* the card — rendered by its OWN surface's runner in embedded mode.
-       * DIRECTION-PASS: this wrapper is a STATIC container. The swap motion is
+       * The KANJI branch reuses the legacy runner's renderer (the kj face
+       * payload) but routes the rating to the KANJI engine (one card, one
+       * FSRS — the two-schedule kj pair is retired). DIRECTION-PASS: this
+       * wrapper is a STATIC container. The swap motion is
        * applied by the stylesheet to the embedded shell's card stage ONLY
        * (`[data-all-swap] [data-review-stage]` — see the REVIEW SWAP block in
        * globals.css), so the rating buttons and every other control below the
@@ -420,6 +429,18 @@ export function AllReviewRunner({
             onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
             onBack={() => goBack()}
             onReveal={(r) => void reveal(r)}
+          />
+        ) : null}
+        {entry.kind === 'kanji' && entry.kanjiCard && entry.kanjiContext ? (
+          <ReviewRunner
+            key={`${entry.refKey}#${serveSeq}`}
+            cards={[entry.kanjiCard]}
+            loadFailed={false}
+            embedded
+            kanjiContext={entry.kanjiContext}
+            initialRevealed={index === 0 ? initialRevealed : false}
+            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
+            onBack={() => goBack()}
           />
         ) : null}
         {entry.kind === 'legacy' && entry.legacyCard ? (
