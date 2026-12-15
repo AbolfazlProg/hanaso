@@ -115,13 +115,23 @@ interface KanjiRow {
   lastReviewAt: Date | null;
 }
 
+/** Postgres jsonb stores the ts-fsrs Card's dates as strings — deserialize
+ *  (the kana/vocab pg stores' contract verbatim). */
+function deserializeCard(raw: Card): Card {
+  return {
+    ...raw,
+    due: new Date(raw.due),
+    last_review: raw.last_review ? new Date(raw.last_review) : undefined,
+  };
+}
+
 function rowToCard(row: KanjiRow, now: Date): KanjiSrsCard {
   const card: KanjiSrsCard = {
     kanjiId: row.kanjiId,
     enrolledStation: row.enrolledStation,
     // a pre-mode row without the single card: an honest empty New card (never
     // a guessed schedule — the migration seeds real ones)
-    card: row.card ?? createEmptyCard(now),
+    card: row.card ? deserializeCard(row.card) : createEmptyCard(now),
     modeStats: row.modeStats as KanjiSrsCard['modeStats'],
     introducedAt: row.introducedAt as KanjiSrsCard['introducedAt'],
     phase: row.phase === 'adaptive' ? 'adaptive' : 'coverage',
