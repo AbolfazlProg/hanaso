@@ -30,8 +30,12 @@ describe('Pg kana word-level SRS (real PostgreSQL)', () => {
     const now = new Date();
     await store.enroll(userId, ['hira-a', 'hira-i'], 'stn-kana-h1', now);
 
+    /* ONE QUEUE LAW (2026-12-14): ONE entry per kana per due occasion —
+     * the served method rides the entry (recognition first); the four modes
+     * live on the kana's ONE card, not in the queue. */
     const { entries, dueCount } = await store.listDueQueueWithCount(userId, now, 50);
-    expect(entries).toHaveLength(8); // two kana × four assessment turns
+    expect(entries).toHaveLength(2);
+    expect(entries.every((e) => e.dimension === 'recognition')).toBe(true);
     expect(dueCount).toBe(2); // TWO primary review items
 
     const out = await store.submit(

@@ -45,8 +45,11 @@ describe('Pg word-level SRS (real PostgreSQL)', () => {
     const now = new Date();
     await store.enroll(userId, ['voc-watashi'], 'stn-fm01-02-vocab', now);
 
+    /* ONE QUEUE LAW (2026-12-14): ONE entry per word per due occasion — the
+     * served method (recognition first) rides the entry. */
     const { entries, dueCount } = await store.listDueQueueWithCount(userId, now, 50);
-    expect(entries).toHaveLength(6); // six assessment turns
+    expect(entries).toHaveLength(1);
+    expect(entries[0]!.facet).toBe('recognition');
     expect(dueCount).toBe(1); // ONE primary review item
 
     const out = await store.submit(
