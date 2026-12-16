@@ -152,8 +152,10 @@ function rowToCard(row: GrammarRow, now: Date): GrammarSrsCard {
 
 /** The legacy `gr` face's carry: the first canonical face's performance row
  * seeds from the legacy row's real reps — never a guessed rating (the kanji
- * recognition carry's law verbatim). */
+ * recognition carry's law verbatim). Date-shape safe: a card that round
+ * tripped PG jsonb carries its dates as ISO strings. */
 function legacyCarryModeStats(legacyCard: Card): GrammarSrsCard['modeStats'] {
+  const lastReview = legacyCard.last_review ? new Date(legacyCard.last_review as unknown as string | Date) : null;
   return {
     recall: {
       covered: true,
@@ -163,7 +165,7 @@ function legacyCarryModeStats(legacyCard: Card): GrammarSrsCard['modeStats'] {
       hardCount: 0,
       hardStreak: 0,
       lastRating: null,
-      lastReviewedAt: legacyCard.last_review ? legacyCard.last_review.toISOString() : null,
+      lastReviewedAt: lastReview && !Number.isNaN(lastReview.getTime()) ? lastReview.toISOString() : null,
       lastRatings: [],
     },
   };
