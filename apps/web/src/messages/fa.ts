@@ -300,7 +300,8 @@ export const fa = {
    * (one grammar, one FSRS card, faces recall / translation / fill-blank). */
   grammarReview: {
     title: 'مرور گرامر',
-    leadShort: 'هر کارت گرامر با یکی از سه وجه (یادآوری الگو، ترجمهٔ جمله، جای خالی) سنجیده می‌شود؛ مرجع کامل همان پشت کارت است.',
+    leadShort:
+      'هر کارت گرامر با یکی از سه وجه (یادآوری الگو، ترجمهٔ جمله، جای خالی) سنجیده می‌شود؛ مرجع کامل همان پشت کارت است.',
     skippedNote: 'این کارت را رد کردی؛ پیش از پایان این مرور دوباره نمایش داده می‌شود.',
     kindGrammar: 'گرامر',
     counter: (index: number, total: number) =>

@@ -113,7 +113,10 @@ export function GrammarBack({ card, faceLabel }: { card: GrammarSrsReviewCard; f
 
       {/* 3-7 — the fixed teaching reference (honest-absent per section) */}
       {card.conceptFa || card.usageFa || parts.length > 0 || keys.length > 0 || examples.length > 0 ? (
-        <div className="flex flex-col gap-1.5 rounded-lg border border-ink-faint/20 bg-paper p-2" data-grammar-back-reference>
+        <div
+          className="flex flex-col gap-1.5 rounded-lg border border-ink-faint/20 bg-paper p-2"
+          data-grammar-back-reference
+        >
           {card.conceptFa ? <DetailRow label={fa.grammarReview.conceptSection}>{card.conceptFa}</DetailRow> : null}
           {card.usageFa ? <DetailRow label={fa.grammarReview.usageSection}>{card.usageFa}</DetailRow> : null}
           {parts.length > 0 ? (

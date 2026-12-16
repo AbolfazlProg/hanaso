@@ -90,14 +90,11 @@ export function GrammarReviewRunner({
     deck,
     initialRevealed,
     done,
-    heartbeat: useCallback(
-      (_card: GrammarSrsReviewCard | undefined, isRevealed: boolean) => {
-        /* ONE SESSION ENGINE: the unified session's reveal rides onReveal
-         * (embedded) — there is no per-category session any more. */
-        onRevealRef.current?.(isRevealed);
-      },
-      [],
-    ),
+    heartbeat: useCallback((_card: GrammarSrsReviewCard | undefined, isRevealed: boolean) => {
+      /* ONE SESSION ENGINE: the unified session's reveal rides onReveal
+       * (embedded) — there is no per-category session any more. */
+      onRevealRef.current?.(isRevealed);
+    }, []),
     gestureForward: () => skipRef.current?.(true), // LEFT throw → the next card (skip, no rating)
     gestureBackward: () => backRef.current?.(), // RIGHT throw → the previous card
   });
@@ -246,27 +243,36 @@ export function GrammarReviewRunner({
         </div>
       ) : card.mode === 'recall' && card.recallPromptFa ? (
         <div className="flex w-full flex-col items-center gap-2" data-grammar-front="recall">
-          <p className="text-caption font-bold text-indigo-deep">{fa.grammarReview.faceLabel}: {faceLabel}</p>
+          <p className="text-caption font-bold text-indigo-deep">
+            {fa.grammarReview.faceLabel}: {faceLabel}
+          </p>
           <p className="max-w-md text-h3 font-black leading-[var(--leading-fa)] text-ink" dir="rtl">
             {card.recallPromptFa}
           </p>
         </div>
       ) : card.mode === 'translation' && card.translation ? (
         <div className="flex w-full flex-col items-center gap-2" data-grammar-front="translation">
-          <p className="text-caption font-bold text-indigo-deep">{fa.grammarReview.faceLabel}: {faceLabel}</p>
+          <p className="text-caption font-bold text-indigo-deep">
+            {fa.grammarReview.faceLabel}: {faceLabel}
+          </p>
           <p className="max-w-md text-h3 font-black leading-[var(--leading-fa)] text-ink" dir="rtl">
             {card.translation.fa}
           </p>
         </div>
       ) : card.mode === 'fill-blank' && card.fillBlank ? (
         <div className="flex w-full flex-col items-center gap-2" data-grammar-front="fill-blank">
-          <p className="text-caption font-bold text-indigo-deep">{fa.grammarReview.faceLabel}: {faceLabel}</p>
+          <p className="text-caption font-bold text-indigo-deep">
+            {fa.grammarReview.faceLabel}: {faceLabel}
+          </p>
           <JaBlock className="max-w-full text-h2 font-black leading-loose break-words text-ink">
             {card.fillBlank.template.split('＿＿＿').map((part, i, arr) => (
               <span key={i}>
                 {part}
                 {i < arr.length - 1 ? (
-                  <span className="mx-1 inline-block min-w-16 rounded-lg border-b-4 border-indigo/60 bg-indigo-wash/60 px-2 text-indigo-deep" data-grammar-blank>
+                  <span
+                    className="mx-1 inline-block min-w-16 rounded-lg border-b-4 border-indigo/60 bg-indigo-wash/60 px-2 text-indigo-deep"
+                    data-grammar-blank
+                  >
                     ＿＿＿
                   </span>
                 ) : null}

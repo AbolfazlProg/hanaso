@@ -62,12 +62,7 @@ for (const chapter of CHAPTERS) {
     /* GRAMMAR-REVIEW (2026-12-16): the grammar clusters a station REALLY
      * teaches — the same host law the live completion enrolls by. */
     const grammarIds = grammarClustersOfStation(chapter, station.slug);
-    if (
-      vocabWordIds.length > 0 ||
-      kanaIds.length > 0 ||
-      kanjiIds.length > 0 ||
-      grammarIds.length > 0
-    ) {
+    if (vocabWordIds.length > 0 || kanaIds.length > 0 || kanjiIds.length > 0 || grammarIds.length > 0) {
       INVENTORY_BY_SLUG.set(station.slug, { chapterId: chapter.slug, vocabWordIds, kanaIds, kanjiIds, grammarIds });
     }
   }

@@ -70,10 +70,7 @@ describe('Pg grammar SRS (real PostgreSQL)', () => {
     expect(GRAMMAR_SRS_MODES.length).toBe(3);
 
     /* the revlog: one row, the served face recorded, cardBefore/After real */
-    const revlogs = await db
-      .select()
-      .from(grammarSrsRevlogs)
-      .where(eq(grammarSrsRevlogs.userId, userId));
+    const revlogs = await db.select().from(grammarSrsRevlogs).where(eq(grammarSrsRevlogs.userId, userId));
     expect(revlogs).toHaveLength(1);
     expect(revlogs[0]!.mode).toBe('recall');
     expect((revlogs[0]!.cardBefore as { reps?: number }).reps).toBe(0);
@@ -103,10 +100,7 @@ describe('Pg grammar SRS (real PostgreSQL)', () => {
     expect(dup.outcome).toBe('duplicate');
     const cards = await store.listCards(userId);
     expect(cards[0]!.card.reps).toBe(1);
-    const revlogs = await db
-      .select()
-      .from(grammarSrsRevlogs)
-      .where(eq(grammarSrsRevlogs.userId, userId));
+    const revlogs = await db.select().from(grammarSrsRevlogs).where(eq(grammarSrsRevlogs.userId, userId));
     expect(revlogs).toHaveLength(1);
 
     const unknown = await store.submit(
@@ -177,10 +171,7 @@ describe('Pg grammar SRS (real PostgreSQL)', () => {
     expect(cards[0]!.modeStats.recall!.timesSeen).toBe(4); // seeded from real reps
 
     // the legacy row retired — never serves again
-    const [legacyRow] = await db
-      .select()
-      .from(fsrsCards)
-      .where(eq(fsrsCards.userId, userId));
+    const [legacyRow] = await db.select().from(fsrsCards).where(eq(fsrsCards.userId, userId));
     expect(legacyRow!.kind).toBe('gr-migrated');
 
     // idempotent: a second run changes nothing

@@ -779,10 +779,7 @@ describe('R17 — the three-face grammar dossier (grammar review 2026-12-16)', (
           expect(t.ja.trim(), `${where}: translation «${t.fa}» has no Japanese answer`).toBeTruthy();
           for (const alt of t.altJa ?? []) {
             expect(alt.trim(), `${where}: an empty alternative answer`).toBeTruthy();
-            expect(
-              alt === t.ja,
-              `${where}: alternative «${alt}» duplicates the primary answer`,
-            ).toBe(false);
+            expect(alt === t.ja, `${where}: alternative «${alt}» duplicates the primary answer`).toBe(false);
           }
         }
 

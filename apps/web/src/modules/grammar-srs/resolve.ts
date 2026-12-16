@@ -20,11 +20,7 @@
 import { CHAPTERS, type Chapter, type GrammarCluster } from '@/modules/curriculum';
 import { previewKanaSrsIntervals } from '@/modules/kana-srs/resolve';
 import type { FsrsProfile } from '@/modules/kana-srs/engine';
-import {
-  GRAMMAR_SRS_MODE_TASK_FA,
-  validGrammarModesForContent,
-  type GrammarSrsMode,
-} from './scheduler';
+import { GRAMMAR_SRS_MODE_TASK_FA, validGrammarModesForContent, type GrammarSrsMode } from './scheduler';
 
 /* --------------------------------------------------- the content registry */
 
@@ -48,9 +44,7 @@ for (const chapter of CHAPTERS) {
 
 /** The grammar cluster + chapter for one grammar id (null when the content
  *  registry does not know the id — the honest unknown). */
-export function grammarContentById(
-  grammarId: string,
-): { cluster: GrammarCluster; chapter: Chapter } | null {
+export function grammarContentById(grammarId: string): { cluster: GrammarCluster; chapter: Chapter } | null {
   const cluster = CLUSTER_BY_ID.get(grammarId);
   if (!cluster) return null;
   return { cluster, chapter: CHAPTER_BY_GRAMMAR_ID.get(grammarId)! };
@@ -164,9 +158,7 @@ export function resolveGrammarSrsCard(
     titleFa: cluster.titleFa,
     ...(cluster.conceptFa ? { conceptFa: cluster.conceptFa } : {}),
     ...(cluster.usageFa ? { usageFa: cluster.usageFa } : {}),
-    ...(cluster.structureParts && cluster.structureParts.length > 0
-      ? { structureParts: cluster.structureParts }
-      : {}),
+    ...(cluster.structureParts && cluster.structureParts.length > 0 ? { structureParts: cluster.structureParts } : {}),
     ...(cluster.keyElements && cluster.keyElements.length > 0 ? { keyElements: cluster.keyElements } : {}),
     ...(cluster.examples && cluster.examples.length > 0 ? { examples: cluster.examples } : {}),
     ...(cluster.recall ? { recallPromptFa: cluster.recall.promptFa } : {}),

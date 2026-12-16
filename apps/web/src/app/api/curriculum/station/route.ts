@@ -784,8 +784,8 @@ async function handleStationPost(req: Request): Promise<Response> {
    * content-validity gate at read time is honest-absent for the rest).
    */
   let grammarEnrolled = 0;
-  const stationGrammarIds = grammarClustersOfStation(bundle.chapter, station.slug).filter((id, i, all) =>
-    all.indexOf(id) === i,
+  const stationGrammarIds = grammarClustersOfStation(bundle.chapter, station.slug).filter(
+    (id, i, all) => all.indexOf(id) === i,
   );
   if (stationGrammarIds.length > 0) {
     try {

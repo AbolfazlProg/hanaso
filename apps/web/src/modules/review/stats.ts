@@ -258,31 +258,40 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   // is the ONE source of truth for due counts: Review All, the Vocabulary/Kana
   // filters, the hub and the nav badge all read the same entries (REVIEW-
   // WRITING §3). The store reads below only supply totals/today's revlogs. ———
-  const [kanaCards, kanaReviewed, vocabCards, vocabReviewed, legacyCards, legacyReviewed, grammarCards, sessionRemaining, unified] =
-    (await Promise.all([
-      safe(() => getKanaSrsStore().listCards(learnerId)),
-      safe(() => getKanaSrsStore().countReviewsSince(learnerId, dayStart)),
-      safe(() => getVocabSrsStore().listCards(learnerId)),
-      safe(() => getVocabSrsStore().countReviewsSince(learnerId, dayStart)),
-      safe(() => getFsrsReviewStore().listCards(learnerId)),
-      safe(() => getFsrsReviewStore().countReviewsSince(learnerId, dayStart)),
-      /* GRAMMAR-REVIEW (2026-12-16): the grammar engine's OWN cards — the
-       * category total is the engine count + the still-live legacy gr rows
-       * (retired rows leave the grammar bucket by their kind). */
-      safe(() => getGrammarSrsStore().listCards(learnerId)),
-      safe(() => sumSessionRemaining(learnerId)),
-      safe(() => buildUnifiedReviewQueue(learnerId, now, 200)),
-    ])) as [
-      KanaSrsCard[] | null,
-      number | null,
-      VocabSrsCard[] | null,
-      number | null,
-      Array<{ itemId: string; kind: string; due: Date; state: number }> | null,
-      number | null,
-      Array<{ grammarId: string }> | null,
-      number | null,
-      UnifiedReviewEntry[] | null,
-    ];
+  const [
+    kanaCards,
+    kanaReviewed,
+    vocabCards,
+    vocabReviewed,
+    legacyCards,
+    legacyReviewed,
+    grammarCards,
+    sessionRemaining,
+    unified,
+  ] = (await Promise.all([
+    safe(() => getKanaSrsStore().listCards(learnerId)),
+    safe(() => getKanaSrsStore().countReviewsSince(learnerId, dayStart)),
+    safe(() => getVocabSrsStore().listCards(learnerId)),
+    safe(() => getVocabSrsStore().countReviewsSince(learnerId, dayStart)),
+    safe(() => getFsrsReviewStore().listCards(learnerId)),
+    safe(() => getFsrsReviewStore().countReviewsSince(learnerId, dayStart)),
+    /* GRAMMAR-REVIEW (2026-12-16): the grammar engine's OWN cards — the
+     * category total is the engine count + the still-live legacy gr rows
+     * (retired rows leave the grammar bucket by their kind). */
+    safe(() => getGrammarSrsStore().listCards(learnerId)),
+    safe(() => sumSessionRemaining(learnerId)),
+    safe(() => buildUnifiedReviewQueue(learnerId, now, 200)),
+  ])) as [
+    KanaSrsCard[] | null,
+    number | null,
+    VocabSrsCard[] | null,
+    number | null,
+    Array<{ itemId: string; kind: string; due: Date; state: number }> | null,
+    number | null,
+    Array<{ grammarId: string }> | null,
+    number | null,
+    UnifiedReviewEntry[] | null,
+  ];
 
   const counts = unified ? countByCategory(unified, now, dayStart) : null;
   const buckets: Record<'kana' | 'vocab' | 'kanji' | 'grammar' | 'phrases' | 'legacy', ReviewCategoryStats> = {

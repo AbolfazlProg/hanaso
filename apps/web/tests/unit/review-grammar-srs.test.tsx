@@ -98,9 +98,7 @@ describe('① new grammar generation + import — the future-chapter path and th
   });
 
   it('a future-chapter DRAFT lowers the dossier verbatim into the runtime chapter (compile + import)', () => {
-    const parsed = parseYaml(
-      readFileSync(join(process.cwd(), 'content/lesson-engine/n5-lesson-01.yaml'), 'utf8'),
-    );
+    const parsed = parseYaml(readFileSync(join(process.cwd(), 'content/lesson-engine/n5-lesson-01.yaml'), 'utf8'));
     const safe = engineChapterSchema.safeParse(parsed);
     expect(safe.success, 'the draft schema-validates with the review block').toBe(true);
     const compiled = compileEngineChapter(safe.data!);
@@ -156,8 +154,14 @@ describe('② the three faces ask and answer correctly', () => {
   });
 
   it('the exercise rotation is deterministic on the card reps (never one fixed sentence)', () => {
-    const a = resolveGrammarSrsCard(GRAMMAR_ID, 'translation', { now: NOW, schedule: { due: NOW, state: 0, stability: 0, difficulty: 0, reps: 0, lapses: 0 } });
-    const b = resolveGrammarSrsCard(GRAMMAR_ID, 'translation', { now: NOW, schedule: { due: NOW, state: 0, stability: 0, difficulty: 0, reps: 1, lapses: 0 } });
+    const a = resolveGrammarSrsCard(GRAMMAR_ID, 'translation', {
+      now: NOW,
+      schedule: { due: NOW, state: 0, stability: 0, difficulty: 0, reps: 0, lapses: 0 },
+    });
+    const b = resolveGrammarSrsCard(GRAMMAR_ID, 'translation', {
+      now: NOW,
+      schedule: { due: NOW, state: 0, stability: 0, difficulty: 0, reps: 1, lapses: 0 },
+    });
     expect(a.translation?.fa).toBeTruthy();
     expect(b.translation?.fa).toBeTruthy();
     // gr-desu-identity authors 2 translations → reps 0 and 1 rotate between them
@@ -176,7 +180,10 @@ describe('③ the three faces share ONE teaching dossier on the back', () => {
   it('the shared reference sections are IDENTICAL for all three faces', () => {
     const htmls = faces.map((mode) =>
       renderToString(
-        <GrammarBack card={resolveGrammarSrsCard(GRAMMAR_ID, mode, { now: NOW })} faceLabel={GRAMMAR_SRS_MODE_LABELS_FA[mode]} />,
+        <GrammarBack
+          card={resolveGrammarSrsCard(GRAMMAR_ID, mode, { now: NOW })}
+          faceLabel={GRAMMAR_SRS_MODE_LABELS_FA[mode]}
+        />,
       ),
     );
     for (const html of htmls) {
@@ -193,21 +200,30 @@ describe('③ the three faces share ONE teaching dossier on the back', () => {
     expect(reference(htmls[1]!)).toBe(reference(htmls[2]!));
   });
 
-  it("only the ANSWER block differs per face — the current question answer is highlighted", () => {
+  it('only the ANSWER block differs per face — the current question answer is highlighted', () => {
     // recall: the pattern is the answer
     const recall = renderToString(
-      <GrammarBack card={resolveGrammarSrsCard(GRAMMAR_ID, 'recall', { now: NOW })} faceLabel={GRAMMAR_SRS_MODE_LABELS_FA.recall} />,
+      <GrammarBack
+        card={resolveGrammarSrsCard(GRAMMAR_ID, 'recall', { now: NOW })}
+        faceLabel={GRAMMAR_SRS_MODE_LABELS_FA.recall}
+      />,
     );
     expect(recall).toContain('data-grammar-back-answer="pattern"');
     // translation: the Japanese sentence + the alternatives
     const translation = renderToString(
-      <GrammarBack card={resolveGrammarSrsCard(GRAMMAR_ID, 'translation', { now: NOW })} faceLabel={GRAMMAR_SRS_MODE_LABELS_FA.translation} />,
+      <GrammarBack
+        card={resolveGrammarSrsCard(GRAMMAR_ID, 'translation', { now: NOW })}
+        faceLabel={GRAMMAR_SRS_MODE_LABELS_FA.translation}
+      />,
     );
     expect(translation).toContain('data-grammar-back-answer="translation"');
     expect(translation).toContain('پاسخ‌های معتبر دیگر');
     // fill-blank: the filled sentence with the deleted element highlighted
     const fill = renderToString(
-      <GrammarBack card={resolveGrammarSrsCard(GRAMMAR_ID, 'fill-blank', { now: NOW })} faceLabel={GRAMMAR_SRS_MODE_LABELS_FA['fill-blank']} />,
+      <GrammarBack
+        card={resolveGrammarSrsCard(GRAMMAR_ID, 'fill-blank', { now: NOW })}
+        faceLabel={GRAMMAR_SRS_MODE_LABELS_FA['fill-blank']}
+      />,
     );
     expect(fill).toContain('data-grammar-back-answer="fill-blank"');
     expect(fill).toContain('data-grammar-fill-answer');
@@ -269,7 +285,7 @@ function throughCoverage(card: GrammarSrsCard): GrammarSrsCard {
 }
 
 describe('⑤ after the initial coverage, the four ratings move the served face differently', () => {
-  it("Again raises the served face priority more than Hard; Good/Easy do not", () => {
+  it('Again raises the served face priority more than Hard; Good/Easy do not', () => {
     const base = throughCoverage(freshCard());
     const rated = (mode: 'recall' | 'translation' | 'fill-blank', rating: 'again' | 'hard' | 'good' | 'easy') =>
       throughCoverage(
@@ -349,13 +365,21 @@ describe('⑦ the whole grammar carries exactly ONE FSRS schedule', () => {
     expect(dueBefore).toHaveLength(1);
     const before = dueBefore[0]!;
     const id = crypto.randomUUID();
-    const res = await store.submit(USER, { grammarId: GRAMMAR_ID, mode: before.mode, rating: 'good', clientReviewId: id }, NOW);
+    const res = await store.submit(
+      USER,
+      { grammarId: GRAMMAR_ID, mode: before.mode, rating: 'good', clientReviewId: id },
+      NOW,
+    );
     expect(res.outcome).toBe('applied');
     // the ONE schedule advanced: the card is not due now, exactly ONE revlog row
-    expect((await store.listDueQueue(USER, NOW, 50))).toHaveLength(0);
+    expect(await store.listDueQueue(USER, NOW, 50)).toHaveLength(0);
     expect(await store.listCardHistory(USER, GRAMMAR_ID)).toHaveLength(1);
     // a replayed submit is a duplicate — the schedule advanced exactly ONCE
-    const dup = await store.submit(USER, { grammarId: GRAMMAR_ID, mode: before.mode, rating: 'good', clientReviewId: id }, NOW);
+    const dup = await store.submit(
+      USER,
+      { grammarId: GRAMMAR_ID, mode: before.mode, rating: 'good', clientReviewId: id },
+      NOW,
+    );
     expect(dup.outcome).toBe('duplicate');
     expect(await store.listCardHistory(USER, GRAMMAR_ID)).toHaveLength(1);
   });
@@ -452,7 +476,7 @@ describe('⑩ a flip / a refresh / an exit-and-return never advance the selector
 /* ══════════════════ ⑪ — Review All and the Grammar filter: ONE engine ══════════════════ */
 
 describe('⑪ Review All and the Grammar filter are the SAME engine (one queue, one session, one counter source)', () => {
-  it("the unified queue carries the grammar engine entries; the filter is a pure predicate", async () => {
+  it('the unified queue carries the grammar engine entries; the filter is a pure predicate', async () => {
     const grammarStore = getGrammarSrsStore();
     await grammarStore.enroll(USER, [GRAMMAR_ID, 'gr-mo'], null, NOW);
     const legacy = getFsrsReviewStore();
@@ -479,11 +503,7 @@ describe('⑪ Review All and the Grammar filter are the SAME engine (one queue, 
     const grammarStore = getGrammarSrsStore();
     await grammarStore.enroll(USER, [GRAMMAR_ID], null, NOW);
     const legacy = getFsrsReviewStore();
-    await legacy.enroll(
-      USER,
-      [{ itemId: LEGACY_GRAMMAR_ITEM, kind: 'gr', wave: 1, enrollStationSlug: 'stn-x' }],
-      NOW,
-    );
+    await legacy.enroll(USER, [{ itemId: LEGACY_GRAMMAR_ITEM, kind: 'gr', wave: 1, enrollStationSlug: 'stn-x' }], NOW);
     const unified = await buildUnifiedReviewQueue(USER, NOW, 200);
     // exactly ONE entry for this grammar — the engine's, never the legacy row
     const forGrammar = unified.filter((e) => e.id === GRAMMAR_ID || e.id === LEGACY_GRAMMAR_ITEM);
@@ -493,11 +513,7 @@ describe('⑪ Review All and the Grammar filter are the SAME engine (one queue, 
 
   it('the legacy gr carry retires the legacy row and preserves the schedule (progress kept)', async () => {
     const legacy = getFsrsReviewStore();
-    await legacy.enroll(
-      USER,
-      [{ itemId: LEGACY_GRAMMAR_ITEM, kind: 'gr', wave: 1, enrollStationSlug: 'stn-x' }],
-      NOW,
-    );
+    await legacy.enroll(USER, [{ itemId: LEGACY_GRAMMAR_ITEM, kind: 'gr', wave: 1, enrollStationSlug: 'stn-x' }], NOW);
     // the legacy card earns real progress first
     const rated = await legacy.submit(
       USER,

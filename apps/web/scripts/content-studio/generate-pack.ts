@@ -333,7 +333,10 @@ ${g.recall ? `- وجه یادآوری (A) — نشانه: ${g.recall.promptFa}` 
 ${
   g.translation && g.translation.length > 0
     ? `- وجه ترجمه (B):\n${g.translation
-        .map((t: any) => `  - ${t.fa} → \`${t.ja}\`${t.altJa && t.altJa.length > 0 ? ` (پاسخ‌های معتبر دیگر: ${t.altJa.map((a: string) => `\`${a}\``).join(' · ')})` : ''}`)
+        .map(
+          (t: any) =>
+            `  - ${t.fa} → \`${t.ja}\`${t.altJa && t.altJa.length > 0 ? ` (پاسخ‌های معتبر دیگر: ${t.altJa.map((a: string) => `\`${a}\``).join(' · ')})` : ''}`,
+        )
         .join('\n')}`
     : ''
 }

@@ -34,7 +34,13 @@
  * ONE session: the pinned review session (review_all_sessions) owns every
  * surface's queue/pointer/reveal; no per-category session exists any more.
  */
-import { getFsrsReviewStore, getGrammarSrsStore, getKanaSrsStore, getKanjiSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import {
+  getFsrsReviewStore,
+  getGrammarSrsStore,
+  getKanaSrsStore,
+  getKanjiSrsStore,
+  getVocabSrsStore,
+} from '@/lib/poc/stores';
 import type { KanaSrsQueueEntry } from '@/modules/kana-srs/scheduler';
 import type { KanjiSrsQueueEntry } from '@/modules/kanji-srs/scheduler';
 import type { GrammarSrsQueueEntry } from '@/modules/grammar-srs/scheduler';
