@@ -44,6 +44,8 @@ export const LEARNING_EVENTS = [
   'kana_review_logged',
   'vocab_review_logged',
   'kanji_review_logged',
+  // grammar-SRS (GRAMMAR-REVIEW 2026-12-16 — one grammar, one FSRS, three faces)
+  'grammar_review_logged',
 ] as const;
 
 export type LearningEventName = (typeof LEARNING_EVENTS)[number];

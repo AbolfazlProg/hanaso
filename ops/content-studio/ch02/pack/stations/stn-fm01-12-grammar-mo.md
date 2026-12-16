@@ -29,8 +29,8 @@ objectiveFa: بگو فرد دیگری نیز در همان دسته قرار م�
 knowledge:
   taughtHere:
     - gr-mo
-  cumulativeBeforeCount: 314
-  cumulativeCount: 289
+  cumulativeBeforeCount: 313
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱۴ — افزودن معنی «هم» با も

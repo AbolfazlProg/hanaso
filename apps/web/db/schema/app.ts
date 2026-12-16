@@ -655,6 +655,71 @@ export const kanjiSrsRevlogs = app.table(
   ],
 );
 
+/* ----------------------------------------- grammar_srs_cards (GRAMMAR-SRS) */
+/** The grammar's ONE review item (GRAMMAR-REVIEW mission 2026-12-16: one
+ *  grammar, one FSRS, three faces): ONE row per (learner, grammar) carrying
+ *  the single ts-fsrs Card and the per-face performance bookkeeping (recall /
+ *  translation / fill-blank — the faces are sub-information of the card,
+ *  never independent schedules). The legacy single-method `gr` row migrates
+ *  onto this one card (progress carried) and retires. */
+export const grammarSrsCards = app.table(
+  'grammar_srs_cards',
+  {
+    userId: text('user_id').notNull(),
+    /** GrammarCluster.id — the stable content id ('gr-desu-identity', …). */
+    grammarId: text('grammar_id').notNull(),
+    /** The station whose completion enrolled this card (traceability). */
+    enrolledStation: text('enrolled_station'),
+    /** THE single ts-fsrs Card — the one schedule and the one due date. */
+    card: jsonb('card').$type<import('ts-fsrs').Card>(),
+    /** First-served instant per face (ISO strings — coverage observability). */
+    introducedAt: jsonb('introduced_at')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** Per-face performance bookkeeping — the same ModePerf contract as the
+     *  vocab/kana/kanji engines (coverage progress + real weak-rating counts). */
+    modeStats: jsonb('mode_stats')
+      .$type<Partial<Record<string, import('../../src/modules/review/mode-engine').ModePerf>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** 'coverage' until every valid face is coverage-complete, then 'adaptive'. */
+    phase: text('phase').notNull().default('coverage'),
+    enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.grammarId] })],
+);
+
+/* ---------------------------------------- grammar_srs_revlogs (GRAMMAR-SRS) */
+/** Append-only grammar review log — one row per graded retrieval, idempotent
+ *  on the UNIQUE client_review_id (the kana/vocab/kanji revlog contract). */
+export const grammarSrsRevlogs = app.table(
+  'grammar_srs_revlogs',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    grammarId: text('grammar_id').notNull(),
+    /** The assessed face of the single card: 'recall' | 'translation' | 'fill-blank'. */
+    mode: text('mode').notNull(),
+    clientReviewId: uuid('client_review_id').notNull(),
+    rating: text('rating').notNull(),
+    grade: integer('grade').notNull(),
+    cardBefore: jsonb('card_before').notNull(),
+    cardAfter: jsonb('card_after').notNull(),
+    dueAfter: timestamp('due_after', { withTimezone: true }).notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('grammar_srs_revlogs_client_review_id_key').on(t.clientReviewId),
+    index('grammar_srs_revlogs_user_idx').on(t.userId, t.reviewedAt),
+    index('grammar_srs_revlogs_grammar_idx').on(t.userId, t.grammarId),
+  ],
+);
+
 /* ---------------------------------------- vocab_srs_sessions (VOCAB-SRS §7) */
 /** The server-pinned vocab review session — the kana_srs_sessions contract
  *  verbatim (refresh resumes the same card on the same face; the pointer

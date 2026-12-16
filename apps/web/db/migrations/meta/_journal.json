@@ -134,6 +134,13 @@
       "when": 1801100000000,
       "tag": "0018_kanji_srs",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1801200000000,
+      "tag": "0019_grammar_srs",
+      "breakpoints": true
     }
   ]
 }

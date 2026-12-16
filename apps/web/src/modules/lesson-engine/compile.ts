@@ -316,12 +316,41 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
     fsrs: { w: `w-${v.id}`, s: `s-${v.id}` },
   }));
 
+  /* GRAMMAR-REVIEW (2026-12-16): the draft's three-face review dossier lowers
+   * VERBATIM into the runtime GrammarCluster — concept/usage/structure/key
+   * elements + the three faces (recall cue, sentence translations WITH
+   * alternative answers, fill-blank items with the PRESET deleted element).
+   * Future chapters author the dossier in the draft; the engine and the
+   * review renderer consume it with NO hand-editing. */
   const grammar: GrammarCluster[] = draft.grammar.map((g) => ({
     id: g.id,
     pattern: g.patternJa,
     titleFa: g.functionFa,
     lineRefs: [lineId(1)],
     fsrs: { gr: `gr-${g.id}` },
+    ...(g.review
+      ? {
+          conceptFa: g.review.conceptFa,
+          usageFa: g.review.usageFa,
+          structureParts: g.review.structureParts.map((p) => ({ marker: p.marker, roleFa: p.roleFa })),
+          keyElements: [...g.review.keyElements],
+          examples: g.examples
+            .filter((ex) => !!ex.ja && !!ex.fa)
+            .slice(0, 3)
+            .map((ex) => ({ ja: ex.ja, ...(ex.reading ? { reading: ex.reading } : {}), fa: ex.fa! })),
+          recall: { promptFa: g.review.recallPromptFa },
+          translation: g.review.translation.map((t) => ({
+            fa: t.fa,
+            ja: t.ja,
+            ...(t.altJa.length > 0 ? { altJa: [...t.altJa] } : {}),
+          })),
+          fillBlank: g.review.fillBlank.map((f) => ({
+            template: f.template,
+            answer: f.answer,
+            ...(f.noteFa ? { noteFa: f.noteFa } : {}),
+          })),
+        }
+      : {}),
   }));
 
   // REBUILD-02: formulaic expressions → the runtime six-column ExpressionItem.

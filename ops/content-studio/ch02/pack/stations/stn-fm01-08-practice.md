@@ -35,8 +35,8 @@ objectiveFa: واژگان و دو الگوی خبری/پرسشی را در جم�
 knowledge:
   taughtHere:
     - self-intro-practice
-  cumulativeBeforeCount: 309
-  cumulativeCount: 289
+  cumulativeBeforeCount: 308
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱۰ — تمرین هدایت‌شدهٔ معرفی و سؤال

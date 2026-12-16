@@ -26,6 +26,7 @@
  * split and makes every counter agree by construction.
  */
 import { buildReviewAllQueue, reviewAllRefKey, type ReviewAllQueueEntry, type ReviewAllQueueRef } from './all-queue';
+import { grammarIdOfLegacyItem } from '@/modules/grammar-srs/resolve';
 
 /** The canonical review categories. `legacy` is the honest bucket for an
  *  unknown kind — never silently merged into a real category. */
@@ -65,11 +66,12 @@ export function categoryOfLegacyKind(kind: string | null | undefined): ReviewCat
 }
 
 /** Classify a persistable queue ref (kana-srs / vocab-srs / kanji-srs /
- *  legacy). */
+ *  grammar-srs / legacy). */
 export function categoryOfRef(ref: ReviewAllQueueRef): ReviewCategory {
   if (ref.kind === 'kana') return 'kana';
   if (ref.kind === 'vocab') return 'vocab';
   if (ref.kind === 'kanji') return 'kanji';
+  if (ref.kind === 'grammar') return 'grammar';
   return categoryOfLegacyKind(ref.slot ?? '');
 }
 
@@ -97,6 +99,13 @@ function legacyWordStem(itemId: string): string | null {
   return parts.length > 0 ? parts[parts.length - 1]! : null;
 }
 
+/** The grammar cluster id of a legacy `gr` item id — the legacy fsrs row's
+ *  itemId IS the cluster's fsrs.gr id (gr-fm01-desu-identity → the engine's
+ *  primary id gr-desu-identity via the content registry). */
+function legacyGrammarId(itemId: string): string | null {
+  return grammarIdOfLegacyItem(itemId);
+}
+
 /**
  * Remove cross-store duplicates: one primary card exactly once.
  *  - a legacy `kn` whose kana already has a live kana-srs card → drop the
@@ -105,6 +114,9 @@ function legacyWordStem(itemId: string): string | null {
  *  - a legacy `kj-rec`/`kj-wri` whose kanji already has a live kanji-srs
  *    card → drop BOTH legacy rows (the kanji engine owns the kanji's ONE
  *    card — the two-schedule pair is retired);
+ *  - a legacy `gr` whose grammar already has a live grammar-srs card → drop
+ *    the legacy row (the grammar engine owns the grammar's ONE card —
+ *    GRAMMAR-REVIEW 2026-12-16);
  *  - then the ordinary kind+id dedupe (one primary item never served twice).
  * Order is preserved (the scheduler's order is never re-sorted).
  */
@@ -112,6 +124,7 @@ export function dedupeUnifiedEntries(entries: ReviewAllQueueEntry[]): ReviewAllQ
   const kanaIds = new Set(entries.filter((e) => e.kind === 'kana').map((e) => e.id));
   const wordStems = new Set(entries.filter((e) => e.kind === 'vocab').map((e) => e.id.replace(/^voc-/, '')));
   const kanjiIds = new Set(entries.filter((e) => e.kind === 'kanji').map((e) => e.id));
+  const grammarIds = new Set(entries.filter((e) => e.kind === 'grammar').map((e) => e.id));
   const seen = new Set<string>();
   const out: ReviewAllQueueEntry[] = [];
   for (const e of entries) {
@@ -128,6 +141,10 @@ export function dedupeUnifiedEntries(entries: ReviewAllQueueEntry[]): ReviewAllQ
       if (category === 'kanji') {
         const kanjiId = legacyKanjiId(e.id);
         if (kanjiId && kanjiIds.has(kanjiId)) continue;
+      }
+      if (category === 'grammar') {
+        const grammarId = legacyGrammarId(e.id);
+        if (grammarId && grammarIds.has(grammarId)) continue;
       }
     }
     const key = reviewAllRefKey(e);

@@ -713,3 +713,99 @@ describe('R16 — within-block difficulty never regresses (B4: the drill ladders
     });
   }
 });
+
+/* ------------------------------------------------------------------ R17 */
+
+/**
+ * GRAMMAR-REVIEW (2026-12-16) — the three-face grammar dossier law.
+ *
+ * The adaptive grammar review serves ONE review item per grammar with three
+ * assessment faces (Grammar Recall / Sentence Translation / Fill in the
+ * Blank) off the SAME authored dossier. This rule enforces the dossier on
+ * EVERY grammar cluster in the corpus — published chapters AND compiled
+ * drafts — so a future chapter cannot land a grammar cluster whose review
+ * faces would silently degrade:
+ *  - the reference block (concept / usage / structure parts / key elements /
+ *    examples) is complete;
+ *  - Face A (recall) has a cue that never leaks the pattern's own key
+ *    elements (the LEAK rule — the cue is the question, the pattern is the
+ *    answer);
+ *  - Face B (translation) carries the Persian cue, the Japanese answer and
+ *    only non-empty, distinct valid alternatives;
+ *  - Face C (fill-blank) deletes EXACTLY ONE preset key element: the
+ *    template carries exactly one '＿＿＿' blank, the answer is a declared
+ *    key element, and filling it leaves no blank behind.
+ */
+const GRAMMAR_BLANK = '＿＿＿';
+
+describe('R17 — the three-face grammar dossier (grammar review 2026-12-16)', () => {
+  for (const { chapter, kind } of corpus()) {
+    it(`chapter ${chapter.slug} (${kind})`, () => {
+      for (const g of chapter.grammar) {
+        const where = `${chapter.slug}/${g.id}`;
+        // — the reference block —
+        expect(g.conceptFa?.trim(), `${where}: conceptFa missing`).toBeTruthy();
+        expect(g.usageFa?.trim(), `${where}: usageFa missing`).toBeTruthy();
+        expect((g.structureParts ?? []).length, `${where}: structureParts empty`).toBeGreaterThan(0);
+        for (const p of g.structureParts ?? []) {
+          expect(p.marker.trim(), `${where}: a structure part has an empty marker`).toBeTruthy();
+          expect(p.roleFa.trim(), `${where}: structure part ${p.marker} has an empty role`).toBeTruthy();
+        }
+        const keys = g.keyElements ?? [];
+        expect(keys.length, `${where}: keyElements empty`).toBeGreaterThan(0);
+        for (const k of keys) expect(k.trim(), `${where}: an empty key element`).toBeTruthy();
+        const examples = g.examples ?? [];
+        expect(examples.length, `${where}: examples empty`).toBeGreaterThan(0);
+        for (const ex of examples) {
+          expect(ex.ja.trim(), `${where}: an example has no Japanese`).toBeTruthy();
+          expect(ex.fa.trim(), `${where}: example «${ex.ja}» has no Persian translation`).toBeTruthy();
+        }
+
+        // — Face A: Grammar Recall (the cue, never the answer) —
+        const prompt = g.recall?.promptFa?.trim();
+        expect(prompt, `${where}: recall.promptFa missing`).toBeTruthy();
+        for (const k of keys) {
+          expect(
+            (g.recall?.promptFa ?? '').includes(k),
+            `${where}: the recall cue leaks the key element «${k}» — the cue is the question, the pattern is the answer`,
+          ).toBe(false);
+        }
+
+        // — Face B: Sentence Translation (answer + valid alternatives) —
+        const translations = g.translation ?? [];
+        expect(translations.length, `${where}: translation exercises empty`).toBeGreaterThan(0);
+        for (const t of translations) {
+          expect(t.fa.trim(), `${where}: a translation has no Persian cue`).toBeTruthy();
+          expect(t.ja.trim(), `${where}: translation «${t.fa}» has no Japanese answer`).toBeTruthy();
+          for (const alt of t.altJa ?? []) {
+            expect(alt.trim(), `${where}: an empty alternative answer`).toBeTruthy();
+            expect(
+              alt === t.ja,
+              `${where}: alternative «${alt}» duplicates the primary answer`,
+            ).toBe(false);
+          }
+        }
+
+        // — Face C: Fill in the Blank (EXACTLY ONE preset deleted element) —
+        const blanks = g.fillBlank ?? [];
+        expect(blanks.length, `${where}: fillBlank exercises empty`).toBeGreaterThan(0);
+        for (const b of blanks) {
+          const count = b.template.split(GRAMMAR_BLANK).length - 1;
+          expect(
+            count === 1,
+            `${where}: fill-blank «${b.template}» must carry EXACTLY ONE '＿＿＿' blank (found ${count})`,
+          ).toBe(true);
+          expect(b.answer.trim(), `${where}: fill-blank «${b.template}» has an empty answer`).toBeTruthy();
+          expect(
+            keys.includes(b.answer),
+            `${where}: fill-blank answer «${b.answer}» is not a declared key element — the deleted element must be explicitly specified`,
+          ).toBe(true);
+          expect(
+            b.template.replace(GRAMMAR_BLANK, b.answer).includes(GRAMMAR_BLANK),
+            `${where}: filling the blank must leave no blank behind`,
+          ).toBe(false);
+        }
+      }
+    });
+  }
+});

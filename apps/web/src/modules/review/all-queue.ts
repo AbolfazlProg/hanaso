@@ -34,9 +34,10 @@
  * ONE session: the pinned review session (review_all_sessions) owns every
  * surface's queue/pointer/reveal; no per-category session exists any more.
  */
-import { getFsrsReviewStore, getKanaSrsStore, getKanjiSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { getFsrsReviewStore, getGrammarSrsStore, getKanaSrsStore, getKanjiSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
 import type { KanaSrsQueueEntry } from '@/modules/kana-srs/scheduler';
 import type { KanjiSrsQueueEntry } from '@/modules/kanji-srs/scheduler';
+import type { GrammarSrsQueueEntry } from '@/modules/grammar-srs/scheduler';
 import type { VocabSrsQueueEntry } from '@/modules/vocab-srs/scheduler';
 import { schedulerPriority } from './session-reconcile';
 
@@ -71,7 +72,7 @@ export interface ReviewAllQueueEntry extends ReviewAllQueueRef {
   mode?: string;
 }
 
-const KIND_ORDER: Record<string, number> = { kana: 0, vocab: 1, kanji: 2, legacy: 3 };
+const KIND_ORDER: Record<string, number> = { kana: 0, vocab: 1, kanji: 2, grammar: 3, legacy: 4 };
 
 function refKey(e: ReviewAllQueueRef): string {
   return `${e.kind}\u0000${e.id}\u0000${e.slot ?? ''}`;
@@ -119,7 +120,7 @@ function weaveVocabSequence(nonVocab: ReviewAllQueueEntry[], vocab: ReviewAllQue
  * per-category fetches stay capped like their own sessions (200).
  */
 export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 200): Promise<ReviewAllQueueEntry[]> {
-  const [kana, vocab, kanji, legacy] = await Promise.all([
+  const [kana, vocab, kanji, grammar, legacy] = await Promise.all([
     getKanaSrsStore()
       .listDueQueue(learnerId, now, 200)
       .catch(() => [] as KanaSrsQueueEntry[]),
@@ -129,6 +130,9 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
     getKanjiSrsStore()
       .listDueQueue(learnerId, now, 200)
       .catch(() => [] as KanjiSrsQueueEntry[]),
+    getGrammarSrsStore()
+      .listDueQueue(learnerId, now, 200)
+      .catch(() => [] as GrammarSrsQueueEntry[]),
     getFsrsReviewStore()
       .listDue(learnerId, now, 200)
       .catch(() => [] as Array<{ itemId: string; kind: string; wave: 1 | 2; dueAt: string }>),
@@ -166,6 +170,21 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
     nonVocab.push({
       kind: 'kanji',
       id: e.kanjiId,
+      slot: null,
+      mode: e.mode,
+      dueAt: e.dueAt,
+      isFocus: e.isFocus,
+      state: e.state,
+      schedule: e.schedule,
+    });
+  }
+  /* GRAMMAR-SRS (2026-12-16): the grammar's ONE review item — the served
+   * FACE (recall / translation / fill-blank) is the transient `mode`, never
+   * part of the identity. ONE entry per grammar per due occasion. */
+  for (const e of grammar) {
+    nonVocab.push({
+      kind: 'grammar',
+      id: e.grammarId,
       slot: null,
       mode: e.mode,
       dueAt: e.dueAt,

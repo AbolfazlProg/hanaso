@@ -30,8 +30,8 @@ titleFa: گسترش الگوی کشور و ملیت (اختیاری)
 objectiveFa: الگوی «نام کشور + じん» را روی چند نمونهٔ تازه ببین.
 knowledge:
   taughtHere: []
-  cumulativeBeforeCount: 332
-  cumulativeCount: 288
+  cumulativeBeforeCount: 331
+  cumulativeCount: 287
 ---
 
 # ایستگاه ۲۷ — گسترش الگوی کشور و ملیت (اختیاری)

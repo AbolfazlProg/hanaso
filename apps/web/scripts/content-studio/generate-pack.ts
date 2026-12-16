@@ -315,7 +315,33 @@ ${snap.grammar
     (g: any) => `### \`${g.id}\` — ${g.pattern}
 - ${g.titleFa}
 - خطوط منبع: ${g.lineRefs.map((l: string) => `\`${l}\``).join(' · ')}
-- کارت FSRS: \`${g.fsrs.gr}\``,
+- کارت FSRS: \`${g.fsrs.gr}\`
+${g.conceptFa ? `- مفهوم: ${g.conceptFa}` : ''}
+${g.usageFa ? `- کاربرد: ${g.usageFa}` : ''}
+${
+  g.structureParts && g.structureParts.length > 0
+    ? `- ساختار: ${g.structureParts.map((p: any) => `\`${p.marker}\` = ${p.roleFa}`).join('؛ ')}`
+    : ''
+}
+${g.keyElements && g.keyElements.length > 0 ? `- عناصر کلیدی: ${g.keyElements.map((k: string) => `\`${k}\``).join(' · ')}` : ''}
+${
+  g.examples && g.examples.length > 0
+    ? `- مثال‌ها:\n${g.examples.map((ex: any) => `  - ${ex.ja}${ex.reading ? `［${ex.reading}］` : ''} — ${ex.fa}`).join('\n')}`
+    : ''
+}
+${g.recall ? `- وجه یادآوری (A) — نشانه: ${g.recall.promptFa}` : ''}
+${
+  g.translation && g.translation.length > 0
+    ? `- وجه ترجمه (B):\n${g.translation
+        .map((t: any) => `  - ${t.fa} → \`${t.ja}\`${t.altJa && t.altJa.length > 0 ? ` (پاسخ‌های معتبر دیگر: ${t.altJa.map((a: string) => `\`${a}\``).join(' · ')})` : ''}`)
+        .join('\n')}`
+    : ''
+}
+${
+  g.fillBlank && g.fillBlank.length > 0
+    ? `- وجه جای خالی (C):\n${g.fillBlank.map((f: any) => `  - \`${f.template}\` → پاسخ: \`${f.answer}\`${f.noteFa ? ` — ${f.noteFa}` : ''}`).join('\n')}`
+    : ''
+}`,
   )
   .join('\n\n')}
 

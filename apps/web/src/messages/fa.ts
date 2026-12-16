@@ -296,6 +296,37 @@ export const fa = {
     situationalAnswer: 'جملهٔ آموزش‌داده‌شدهٔ همین موقعیت',
     speakingToggleOff: 'جنبهٔ گفتاری غیرفعال است',
   },
+  /* GRAMMAR-SRS (GRAMMAR-REVIEW 2026-12-16) — the three-face grammar runner
+   * (one grammar, one FSRS card, faces recall / translation / fill-blank). */
+  grammarReview: {
+    title: 'مرور گرامر',
+    leadShort: 'هر کارت گرامر با یکی از سه وجه (یادآوری الگو، ترجمهٔ جمله، جای خالی) سنجیده می‌شود؛ مرجع کامل همان پشت کارت است.',
+    skippedNote: 'این کارت را رد کردی؛ پیش از پایان این مرور دوباره نمایش داده می‌شود.',
+    kindGrammar: 'گرامر',
+    counter: (index: number, total: number) =>
+      `کارت ${new Intl.NumberFormat('fa-IR').format(index + 1)} از ${new Intl.NumberFormat('fa-IR').format(total)}`,
+    faceLabel: 'وجه این نوبت',
+    revealHint: 'اول از حافظه بگو، بعد نشان بده',
+    /* the three faces' prompts (the front's ONLY guidance) */
+    recallPrompt: 'کارکرد و موقعیت کاربرد الگو را بخوان و خودِ الگوی ژاپنی را از حافظه بیاور.',
+    translationPrompt: 'جملهٔ فارسی را با همین الگوی گرامری به ژاپنی (مودبانه) بساز.',
+    fillBlankPrompt: 'جملهٔ ژاپنی را بخوان و عنصر کلیدی حذف‌شده (جای خالی) را از حافظه بیاور.',
+    /* the back's sections — the fixed teaching reference */
+    answerSection: 'پاسخ',
+    patternSection: 'الگو',
+    conceptSection: 'مفهوم',
+    usageSection: 'کاربرد',
+    structureSection: 'ساختار الگو',
+    keyElementsSection: 'عناصر کلیدی',
+    examplesSection: 'مثال‌ها',
+    alternativeAnswers: 'پاسخ‌های معتبر دیگر',
+    filledSentence: 'جملهٔ کامل',
+    deletedElement: 'عنصر حذف‌شده',
+    unknownGrammar: 'این الگوی گرامری در محتوای فعلی پیدا نشد.',
+    unknownGrammarNote: 'رتبه‌ای ثبت نمی‌شود — کارتِ بی‌محتوا از زمان‌بندی خارج نمی‌شود و فقط می‌توانی ردش کنی.',
+    loadFailed: 'خواندن صف مرور گرامر ناموفق بود — بعداً تلاش کنید.',
+    submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
+  },
   /* KANA-SRS (2026-12-05) — the per-dimension kana review runner (/review/kana). */
   kanaReview: {
     title: 'مرور کانا',

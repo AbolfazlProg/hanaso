@@ -34,8 +34,8 @@ knowledge:
     - chrk-soodesuka
     - chrk-wakarimashita
     - reaction-to-news
-  cumulativeBeforeCount: 319
-  cumulativeCount: 291
+  cumulativeBeforeCount: 318
+  cumulativeCount: 290
 ---
 
 # ایستگاه ۱۸ — واکنش به اطلاعات تازه

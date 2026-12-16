@@ -31,6 +31,7 @@ import { assertProductionDatabase, databaseConfigured, getDbClient } from '@/db/
 import { createFsrsReviewStore, InMemoryFsrsReviewStore, type FsrsReviewStore } from '@/modules/fsrs/review-store';
 import { createKanaSrsStore, InMemoryKanaSrsStore, type KanaSrsStore } from '@/modules/kana-srs/store';
 import { createKanjiSrsStore, InMemoryKanjiSrsStore, type KanjiSrsStore } from '@/modules/kanji-srs/store';
+import { createGrammarSrsStore, InMemoryGrammarSrsStore, type GrammarSrsStore } from '@/modules/grammar-srs/store';
 import { createVocabSrsStore, InMemoryVocabSrsStore, type VocabSrsStore } from '@/modules/vocab-srs/store';
 import { createReviewAllSessionStore, type ReviewAllSessionStore } from '@/modules/review/all-store';
 import { createFsrsProfileStore, type FsrsProfileStore } from '@/modules/kana-srs/profile-store';
@@ -61,6 +62,7 @@ const storeCache = globalThis as typeof globalThis & {
     fsrsReviewStore: FsrsReviewStore | null;
     kanaSrsStore: KanaSrsStore | null;
     kanjiSrsStore: KanjiSrsStore | null;
+    grammarSrsStore: GrammarSrsStore | null;
     vocabSrsStore: VocabSrsStore | null;
     fsrsProfileStore: FsrsProfileStore | null;
     learningEventsStore: LearningEventsStore | null;
@@ -78,6 +80,7 @@ storeCache.__hanasoStores ??= {
   fsrsReviewStore: null,
   kanaSrsStore: null,
   kanjiSrsStore: null,
+  grammarSrsStore: null,
   vocabSrsStore: null,
   reviewAllSessionStore: null,
   fsrsProfileStore: null,
@@ -199,6 +202,15 @@ export function getKanjiSrsStore(): KanjiSrsStore {
   return singletons.kanjiSrsStore;
 }
 
+/** GRAMMAR-SRS (2026-12-16): the grammar's ONE review item with its three
+ *  assessment faces (recall / translation / fill-blank) — the same generic
+ *  law as vocab/kana/kanji. */
+export function getGrammarSrsStore(): GrammarSrsStore {
+  assertStoreBackend();
+  singletons.grammarSrsStore ??= usingPostgresStores() ? createGrammarSrsStore() : new InMemoryGrammarSrsStore();
+  return singletons.grammarSrsStore;
+}
+
 /** REVIEW-ALL (2026-12-08): the mixed Review-All pinned session store. */
 export function getReviewAllSessionStore(): ReviewAllSessionStore {
   assertStoreBackend();
@@ -227,6 +239,7 @@ export function resetStoresForTests(): void {
   singletons.fsrsReviewStore = null;
   singletons.kanaSrsStore = null;
   singletons.kanjiSrsStore = null;
+  singletons.grammarSrsStore = null;
   singletons.vocabSrsStore = null;
   singletons.reviewAllSessionStore = null;
   singletons.learningEventsStore = null;

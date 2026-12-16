@@ -29,8 +29,8 @@ objectiveFa: بفهم حذف موضوع ممکن است، اما اجباری ن
 knowledge:
   taughtHere:
     - sov-bridge-persian
-  cumulativeBeforeCount: 299
-  cumulativeCount: 289
+  cumulativeBeforeCount: 298
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۵ — چه وقت می‌توان موضوع را نگفت؟

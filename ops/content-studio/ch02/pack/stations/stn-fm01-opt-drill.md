@@ -36,8 +36,8 @@ objectiveFa: چند تمایز دشوار این فصل را در چهار سؤ�
 knowledge:
   taughtHere:
     - drill-discrimination
-  cumulativeBeforeCount: 334
-  cumulativeCount: 289
+  cumulativeBeforeCount: 333
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۳۰ — تمرین تمایزهای دشوار (اختیاری)

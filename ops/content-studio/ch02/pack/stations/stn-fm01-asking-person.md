@@ -35,8 +35,8 @@ knowledge:
     - asking-about-person
     - chrk-anokata-donata
     - voc-anokata
-  cumulativeBeforeCount: 311
-  cumulativeCount: 291
+  cumulativeBeforeCount: 310
+  cumulativeCount: 290
 ---
 
 # ایستگاه ۱۳ — پرسیدن دربارهٔ یک شخص

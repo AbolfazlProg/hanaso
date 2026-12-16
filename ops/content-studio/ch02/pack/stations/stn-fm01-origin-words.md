@@ -35,8 +35,8 @@ knowledge:
     - origin-pattern
     - voc-kara
     - voc-kimashita
-  cumulativeBeforeCount: 323
-  cumulativeCount: 291
+  cumulativeBeforeCount: 322
+  cumulativeCount: 290
 ---
 
 # ایستگاه ۲۰ — واژه‌های «از» و «آمدن»

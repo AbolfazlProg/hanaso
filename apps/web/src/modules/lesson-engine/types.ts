@@ -281,6 +281,45 @@ export const engineGrammarItemSchema = z.object({
     )
     .max(6)
     .default([]),
+  /**
+   * GRAMMAR-REVIEW (2026-12-16): the three-face review dossier — the
+   * structured content the adaptive grammar review serves (recall / sentence
+   * translation / fill-in-the-blank). Optional here (a mid-authoring draft
+   * may lack it), but the content-contract suite REQUIRES it on every
+   * grammar cluster the corpus compiles — a publishable chapter authors it.
+   */
+  review: z
+    .object({
+      conceptFa: z.string().min(1).max(300),
+      usageFa: z.string().min(1).max(300),
+      structureParts: z
+        .array(z.object({ marker: z.string().min(1).max(40), roleFa: z.string().min(1).max(160) }))
+        .min(1)
+        .max(6),
+      keyElements: z.array(z.string().min(1).max(40)).min(1).max(6),
+      recallPromptFa: z.string().min(1).max(300),
+      translation: z
+        .array(
+          z.object({
+            fa: z.string().min(1).max(200),
+            ja: z.string().min(1).max(200),
+            altJa: z.array(z.string().min(1).max(200)).max(4).default([]),
+          }),
+        )
+        .min(1)
+        .max(4),
+      fillBlank: z
+        .array(
+          z.object({
+            template: z.string().min(1).max(200),
+            answer: z.string().min(1).max(40),
+            noteFa: z.string().max(160).optional(),
+          }),
+        )
+        .min(1)
+        .max(4),
+    })
+    .optional(),
   sourceRef: lessonSourceRefSchema,
   flags: z.array(draftFlagSchema).default([]),
 });

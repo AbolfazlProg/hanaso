@@ -24,7 +24,14 @@
 import { CHAPTERS } from '@/modules/curriculum';
 import type { Station } from '@/modules/curriculum/types';
 import { recordLearningEvent } from '@/modules/curriculum/events';
-import { getKanaSrsStore, getKanjiSrsStore, getStationProgressStore, getVocabSrsStore } from '@/lib/poc/stores';
+import {
+  getGrammarSrsStore,
+  getKanaSrsStore,
+  getKanjiSrsStore,
+  getStationProgressStore,
+  getVocabSrsStore,
+} from '@/lib/poc/stores';
+import { grammarClustersOfStation } from '@/modules/fsrs/integration';
 import { isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 
 /** content station slug → what its cards teach (computed once per process). */
@@ -33,6 +40,7 @@ interface StationInventory {
   vocabWordIds: string[];
   kanaIds: string[];
   kanjiIds: string[];
+  grammarIds: string[];
 }
 const INVENTORY_BY_SLUG = new Map<string, StationInventory>();
 for (const chapter of CHAPTERS) {
@@ -51,8 +59,16 @@ for (const chapter of CHAPTERS) {
         kanjiIds.push(block.kanjiId);
       }
     }
-    if (vocabWordIds.length > 0 || kanaIds.length > 0 || kanjiIds.length > 0) {
-      INVENTORY_BY_SLUG.set(station.slug, { chapterId: chapter.slug, vocabWordIds, kanaIds, kanjiIds });
+    /* GRAMMAR-REVIEW (2026-12-16): the grammar clusters a station REALLY
+     * teaches — the same host law the live completion enrolls by. */
+    const grammarIds = grammarClustersOfStation(chapter, station.slug);
+    if (
+      vocabWordIds.length > 0 ||
+      kanaIds.length > 0 ||
+      kanjiIds.length > 0 ||
+      grammarIds.length > 0
+    ) {
+      INVENTORY_BY_SLUG.set(station.slug, { chapterId: chapter.slug, vocabWordIds, kanaIds, kanjiIds, grammarIds });
     }
   }
 }
@@ -72,6 +88,8 @@ export interface BackfillOutcome {
   kanaAlready: number;
   kanjiEnrolled: string[];
   kanjiAlready: number;
+  grammarEnrolled: string[];
+  grammarAlready: number;
   skippedUnknownStations: string[];
 }
 
@@ -88,6 +106,7 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
   const vocabWordIds = new Set<string>();
   const kanaIds = new Set<string>();
   const kanjiIds = new Set<string>();
+  const grammarIds = new Set<string>();
   const skippedUnknownStations: string[] = [];
   const contributions: Array<{ chapterId: string; stationId: string; vocab: string[]; kana: string[] }> = [];
   let completedWithCards = 0;
@@ -105,9 +124,18 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
      * into the word engine. */
     /* KANJI rides its own scope law (no vocab-chapter gate): a completed
      * kanji station enrolls its kanji review items regardless of chapter. */
+    /* GRAMMAR rides its own scope law too (the teaching-home law): a
+     * completed grammar/structure station enrolls its grammar clusters. */
     for (const kj of inv.kanjiIds) kanjiIds.add(kj);
+    for (const g of inv.grammarIds) grammarIds.add(g);
     if (!isVocabReviewChapter(inv.chapterId)) continue;
-    if (inv.vocabWordIds.length === 0 && inv.kanaIds.length === 0 && inv.kanjiIds.length === 0) continue;
+    if (
+      inv.vocabWordIds.length === 0 &&
+      inv.kanaIds.length === 0 &&
+      inv.kanjiIds.length === 0 &&
+      inv.grammarIds.length === 0
+    )
+      continue;
     completedWithCards += 1;
     for (const w of inv.vocabWordIds) vocabWordIds.add(w);
     for (const k of inv.kanaIds) kanaIds.add(k);
@@ -129,6 +157,8 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
     kanaAlready: 0,
     kanjiEnrolled: [],
     kanjiAlready: 0,
+    grammarEnrolled: [],
+    grammarAlready: 0,
     skippedUnknownStations,
   };
 
@@ -172,6 +202,46 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
         userId,
       );
     }
+  } catch {
+    // best-effort — a failure never blocks the hub
+  }
+  /* GRAMMAR-SRS (GRAMMAR-REVIEW mission 2026-12-16): the grammar's ONE review
+   * card with its three faces. ORDER MATTERS: the legacy `gr` carry runs
+   * FIRST (the legacy schedule becomes the engine card's schedule — progress
+   * preserved, the legacy row retires), then the missing cards enroll
+   * (onConflictDoNothing — a migrated card counts as existing, so a learner
+   * with legacy progress is NEVER reset to New), then the coverage rows
+   * materialize. Idempotent end-to-end. */
+  /* The one-time legacy gr retirement: the single-method row becomes the
+   * grammar's ONE card (the legacy schedule carries; the first canonical
+   * face's perf seeds from the legacy row's real reps — never a guessed
+   * rating). Only grammars whose authored dossier exists migrate. */
+  try {
+    const legacyGrammar = await getGrammarSrsStore().migrateLegacyGrammarCards(userId, now);
+    if (legacyGrammar.migrated.length > 0) {
+      recordLearningEvent(
+        'fsrs_cards_enrolled',
+        {
+          chapter_id: 'legacy-grammar-carry',
+          station_id: 'legacy-grammar-carry',
+          items: legacyGrammar.migrated,
+          engine: 'GRAMMAR-SRS',
+          enrolled_count: legacyGrammar.migrated.length,
+          source: 'legacy-grammar-migration',
+        },
+        userId,
+      );
+    }
+  } catch {
+    // best-effort — a failure never blocks the hub
+  }
+  if (grammarIds.size > 0) {
+    const res = await getGrammarSrsStore().enroll(userId, [...grammarIds], null, now);
+    outcome.grammarEnrolled = res.enrolled;
+    outcome.grammarAlready = res.already.length;
+  }
+  try {
+    await getGrammarSrsStore().ensureCoverageGrammarModes(userId, now);
   } catch {
     // best-effort — a failure never blocks the hub
   }

@@ -20,7 +20,7 @@ import { KANA_ITEMS } from '@/modules/curriculum/content/kana-items';
 import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
 import { recordLearningEvent } from '@/modules/curriculum/events';
-import { listChapterCards, fsrsPort } from '@/modules/fsrs/integration';
+import { listChapterCards, fsrsPort, grammarClustersOfStation } from '@/modules/fsrs/integration';
 import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 import { resumeFreshness, parseActivityAt } from '@/modules/curriculum/resume-policy';
@@ -723,19 +723,23 @@ async function handleStationPost(req: Request): Promise<Response> {
    * station's own vocab enroll below); the legacy w/s pair for the SAME word
    * must never enroll again — one completed station used to mint 3 review
    * tracks per word (w + s + vocab-srs = the «۲۴ نوبت» for 8 words). The
-   * legacy deck keeps everything with no vocab-srs twin: gr / chrk / s-line /
-   * kj / kn-disc. */
+   * legacy deck keeps everything with no vocab-srs twin: chrk / s-line /
+   * kn-disc. */
   /* ONE CARD PER ITEM (2026-12-14): the kj-rec/kj-wri legacy PAIR is
    * retired — the kanji engine enrolls the kanji's ONE review card instead
-   * (below, from the station's kanji-card blocks). The legacy enrollment
-   * keeps every other single-card kind (gr / chrk / s-line / kn-disc). */
+   * (below, from the station's kanji-card blocks). */
+  /* GRAMMAR-REVIEW (2026-12-16): the legacy `gr` row is retired too — the
+   * GRAMMAR engine enrolls the grammar's ONE review card (three faces)
+   * instead (below, from the station's grammar clusters). The legacy
+   * enrollment keeps every other single-card kind (chrk / s-line / kn-disc). */
   const stationCards = listChapterCards(bundle.chapter).filter(
     (c) =>
       c.enrollStationSlug === station.slug &&
       c.kind !== 'w' &&
       c.kind !== 's' &&
       c.kind !== 'kj-rec' &&
-      c.kind !== 'kj-wri',
+      c.kind !== 'kj-wri' &&
+      c.kind !== 'gr',
   );
   const enrollTotal = stationCards.length;
   if (stationCards.length > 0) {
@@ -767,6 +771,38 @@ async function handleStationPost(req: Request): Promise<Response> {
         items: stationCards.map((c) => c.itemId),
         engine: fsrsPort.status === 'integrated' ? 'FSRS-6' : 'not-integrated',
         enrolled_count: enrolledCount,
+      },
+      userId,
+    );
+  }
+  /*
+   * GRAMMAR-SRS (GRAMMAR-REVIEW mission 2026-12-16 «یک گرامر، یک کارت اصلی،
+   * یک FSRS، سه وجه»): completing a grammar/structure station enrolls each
+   * taught grammar cluster's ONE review card — the three faces (recall /
+   * translation / fill-blank) are modes of that card, never independent
+   * schedules. Only clusters whose dossier content exists enroll (the
+   * content-validity gate at read time is honest-absent for the rest).
+   */
+  let grammarEnrolled = 0;
+  const stationGrammarIds = grammarClustersOfStation(bundle.chapter, station.slug).filter((id, i, all) =>
+    all.indexOf(id) === i,
+  );
+  if (stationGrammarIds.length > 0) {
+    try {
+      const { getGrammarSrsStore } = await import('@/lib/poc/stores');
+      const grammarResult = await getGrammarSrsStore().enroll(userId, stationGrammarIds, station.slug, new Date());
+      grammarEnrolled = grammarResult.enrolled.length;
+    } catch (err) {
+      console.error('[hanaso/grammar-review] enrollment failed', err);
+    }
+    recordLearningEvent(
+      'fsrs_cards_enrolled',
+      {
+        chapter_id: payload.chapterSlug,
+        station_id: station.slug,
+        items: stationGrammarIds,
+        engine: 'GRAMMAR-SRS',
+        enrolled_count: grammarEnrolled,
       },
       userId,
     );

@@ -125,6 +125,20 @@ export const PG_FSRS_PORT: FsrsReviewPort = {
 export const fsrsPort: FsrsReviewPort = PG_FSRS_PORT;
 
 /**
+ * GRAMMAR-REVIEW (2026-12-16): the grammar clusters a station REALLY teaches —
+ * the clusters whose every source line the station carries (the same host law
+ * `listChapterCards` grades enrollments by, extracted so the GRAMMAR-SRS
+ * enrollment + the backfill share ONE definition of the teaching home).
+ */
+export function grammarClustersOfStation(chapter: Chapter, stationSlug: string): string[] {
+  const station = chapter.stations.find((s) => s.slug === stationSlug);
+  if (!station || (station.type !== 'grammar' && station.type !== 'structure')) return [];
+  return chapter.grammar
+    .filter((g) => g.lineRefs.length > 0 && g.lineRefs.every((l) => station.lineRefs.includes(l)))
+    .map((g) => g.id);
+}
+
+/**
  * Aggregate a chapter's full card inventory from its shipped data (pure — works
  * today). Wave-1 cards come from words (w/s), grammar (gr), expressions (chrk),
  * stations' fsrsItems (s-line + extras) and the kana registry (kn); wave-2

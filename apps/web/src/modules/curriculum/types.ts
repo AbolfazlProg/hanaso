@@ -106,6 +106,39 @@ export interface GrammarCluster {
   titleFa: string;
   lineRefs: string[];
   fsrs: { gr: string };
+  /**
+   * THE THREE-FACE REVIEW DOSSIER (GRAMMAR-REVIEW mission 2026-12-16 — the
+   * adaptive grammar review: ONE grammar = ONE review item = ONE FSRS card,
+   * three assessment faces). The structure follows the VocabItem card-back
+   * precedent: every field is authorable per grammar; absent data renders NO
+   * section (the honest-absent law — the shared renderer never fabricates
+   * it). The three faces are served ONLY when their content exists:
+   *   A. Grammar Recall  — `recall.promptFa` is the concept/usage cue; the
+   *      PATTERN is the answer (never shown on the front).
+   *   B. Sentence Translation — `translation[]`: a Persian sentence → the
+   *      Japanese sentence produced from memory (+ valid alternatives).
+   *   C. Fill in the Blank — `fillBlank[]`: a Japanese sentence with ONE
+   *      preset key element deleted; the deleted element is EXPLICITLY
+   *      authored (never randomly chosen).
+   */
+  conceptFa?: string;
+  /** Where/when this pattern naturally appears (Persian usage scenarios). */
+  usageFa?: string;
+  /** The pattern's structure parts and each part's role. */
+  structureParts?: Array<{ marker: string; roleFa: string }>;
+  /** The key grammatical elements (particles / endings / forms) the learner
+   *  must retrieve — the fill-blank candidates. */
+  keyElements?: string[];
+  /** Natural example sentences (Japanese + reading + Persian). */
+  examples?: Array<{ ja: string; reading?: string; fa: string }>;
+  /** Face A — Grammar Recall: the concept/usage cue (Persian only — never
+   *  leaks the pattern or its key elements). */
+  recall?: { promptFa: string };
+  /** Face B — Sentence Translation: Persian cue → Japanese answer. */
+  translation?: Array<{ fa: string; ja: string; altJa?: string[] }>;
+  /** Face C — Fill in the Blank: the sentence with ONE '＿＿＿' blank and
+   *  the exact deleted element as the answer. */
+  fillBlank?: Array<{ template: string; answer: string; noteFa?: string }>;
 }
 
 /** Functional expression (four-column record — station-design §۴). */

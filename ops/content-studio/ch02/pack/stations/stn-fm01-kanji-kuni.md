@@ -31,8 +31,8 @@ objectiveFa: معنی 国 و خوانش آن را در واژه‌های همی�
 knowledge:
   taughtHere:
     - kj-56fd
-  cumulativeBeforeCount: 331
-  cumulativeCount: 289
+  cumulativeBeforeCount: 330
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۶ — کانجی 国 — کشور

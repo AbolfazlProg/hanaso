@@ -29,8 +29,8 @@ objectiveFa: صدای ん را به‌عنوان یک واحد ریتمی کام
 knowledge:
   taughtHere:
     - listen-mora-n
-  cumulativeBeforeCount: 322
-  cumulativeCount: 289
+  cumulativeBeforeCount: 321
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱۹ — شنیدن و نگه‌داشتن صدای ん

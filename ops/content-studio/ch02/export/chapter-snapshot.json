@@ -2,7 +2,7 @@
   "meta": {
     "tool": "content-studio/extract-chapter.mts",
     "packContract": "HANASO-CONTENT-PACK/1.0",
-    "exportedAt": "2026-12-12T10:42:46.855Z",
+    "exportedAt": "2026-12-16T11:05:21.761Z",
     "chapterSlug": "first-meeting-01",
     "sourceFiles": [
       "apps/web/src/modules/curriculum/content/index.ts",
@@ -15,7 +15,7 @@
       "apps/web/public/audio/dialogues/manifest.json",
       "apps/web/src/modules/curriculum/kanji/n5-reference.ts"
     ],
-    "sourceDigest": "4a49d28f1390b689d04687059c56fa5eee53b34a971f1fd648f6c5a4ba1af19e"
+    "sourceDigest": "40663af47482eecf1fbc8534a85543a8bfadbd2fd244749da34cedb1301d9b6f"
   },
   "chapter": {
     "slug": "first-meeting-01",
@@ -1120,7 +1120,79 @@
       ],
       "fsrs": {
         "gr": "gr-fm01-desu-identity"
-      }
+      },
+      "conceptFa": "جملهٔ هویتی مودبانه: چیزی را دربارهٔ موضوع جمله (خودت یا شخص دیگری) به شکل مؤدانه بیان می‌کنی — «A (موضوع)، B است/هستم».",
+      "usageFa": "معرفی خودت (من سورا هستم)، معرفی دیگران (ایشان علی‌سان هستند)، بیان ملیت یا نقش (ژاپنی‌ام، استاد دانشگاه است).",
+      "structureParts": [
+        {
+          "marker": "A",
+          "roleFa": "موضوع جمله — اسم یا ضمیری که درباره‌اش حرف می‌زنی"
+        },
+        {
+          "marker": "は",
+          "roleFa": "ذرهٔ موضوع — می‌گوید «دربارهٔ A»؛ همیشه «وا» خوانده می‌شود"
+        },
+        {
+          "marker": "B",
+          "roleFa": "هویت یا نقش — اسمی که به A نسبت داده می‌شود"
+        },
+        {
+          "marker": "です",
+          "roleFa": "دال مودبانه — جمله را رسمی و مؤدانه می‌کند"
+        }
+      ],
+      "keyElements": [
+        "は",
+        "です"
+      ],
+      "examples": [
+        {
+          "ja": "わたしは にほんじんです。",
+          "reading": "わたしは にほんじんです。",
+          "fa": "من ژاپنی‌ام."
+        },
+        {
+          "ja": "わたしは ちゅうごくじんです。",
+          "reading": "わたしは ちゅうごくじんです。",
+          "fa": "من چینی هستم."
+        },
+        {
+          "ja": "アリさんは イランじんです。",
+          "reading": "アリさんは イランじんです。",
+          "fa": "علی‌سان ایرانی است."
+        }
+      ],
+      "recall": {
+        "promptFa": "می‌خواهی هویت یا نقشت را به شکل مؤدانه به ژاپنی بگویی (مثل «من ژاپنی‌ام» یا «او استاد دانشگاه است») و موضوع جمله را با ذرهٔ موضوع مشخص کنی. الگوی اصلی این کارکرد چیست؟"
+      },
+      "translation": [
+        {
+          "fa": "من چینی هستم.",
+          "ja": "わたしは ちゅうごくじんです。",
+          "altJa": [
+            "わたしは中国人です。"
+          ]
+        },
+        {
+          "fa": "علی‌سان ایرانی است.",
+          "ja": "アリさんは イランじんです。",
+          "altJa": [
+            "アリさんは イラン人です。"
+          ]
+        }
+      ],
+      "fillBlank": [
+        {
+          "template": "わたし＿＿＿ちゅうごくじんです。",
+          "answer": "は",
+          "noteFa": "ذرهٔ موضوع — «دربارهٔ من»"
+        },
+        {
+          "template": "わたしは ちゅうごくじん＿＿＿。",
+          "answer": "です",
+          "noteFa": "دال مودبانهٔ جملهٔ هویتی"
+        }
+      ]
     },
     {
       "id": "gr-desu-qa",
@@ -1131,7 +1203,54 @@
       ],
       "fsrs": {
         "gr": "gr-fm01-desu-qa"
-      }
+      },
+      "conceptFa": "پرسشی‌کردن و تأییدکردن جملهٔ هویتی: با افزودن ذرهٔ پرسش یا ذرهٔ تأیید به پایان جملهٔ مودبانه، همان الگو به پرسش یا درخواستِ تأیید تبدیل می‌شود.",
+      "usageFa": "پرسیدن هویت یا نقش کسی («چینی هستید؟»)، پرسیدن «چه کسی؟» و با تأییدی، ابراز درک و همدلی با حرف طرف مقابل.",
+      "structureParts": [
+        {
+          "marker": "ですか",
+          "roleFa": "پرسش مودبانه — جملهٔ هویتی را سؤالی می‌کند"
+        },
+        {
+          "marker": "ですね",
+          "roleFa": "تأیید و ابراز درک — از طرف مقابل توافق می‌خواهد"
+        }
+      ],
+      "keyElements": [
+        "か",
+        "ね"
+      ],
+      "examples": [
+        {
+          "ja": "ソラさんは ちゅうごくじんですか。",
+          "reading": "ソラさんは ちゅうごくじんですか。",
+          "fa": "سورا-سان، چینی هستید؟"
+        },
+        {
+          "ja": "あのかたは どなたですか。",
+          "reading": "あのかたは どなたですか。",
+          "fa": "ایشان چه کسی هستند؟"
+        }
+      ],
+      "recall": {
+        "promptFa": "می‌خواهی جملهٔ هویتی مودبانه را سؤالی کنی (مثل «چینی هستید؟») یا با صدای تأییدی از طرف مقابل توافق بخواهی. چه چیزی به پایان جمله می‌افزایی؟"
+      },
+      "translation": [
+        {
+          "fa": "آیا کیم-سان چینی است؟",
+          "ja": "キムさんは ちゅうごくじんですか。",
+          "altJa": [
+            "キムさんは中国人ですか。"
+          ]
+        }
+      ],
+      "fillBlank": [
+        {
+          "template": "ソラさんは ちゅうごくじんです＿＿＿。",
+          "answer": "か",
+          "noteFa": "ذرهٔ پرسش — پایان سؤال"
+        }
+      ]
     },
     {
       "id": "gr-mo",
@@ -1142,7 +1261,48 @@
       ],
       "fsrs": {
         "gr": "gr-fm01-mo"
-      }
+      },
+      "conceptFa": "«هم‌دسته‌بودن»: وقتی A همانند فرد یا چیزی که قبلاً گفته شده در همان دسته قرار می‌گیرد، ذرهٔ «هم» جای ذرهٔ موضوع را می‌گیرد و جملهٔ هویتی را به معنی «A هم B است» تبدیل می‌کند.",
+      "usageFa": "وقتی می‌خواهی بگویی کسی هم مثل فرد قبلی همان است — مثلاً وقتی پرسیده‌اند یک نفر چینی است و می‌خواهی بپرسی آیا نفر دوم هم چینی است.",
+      "structureParts": [
+        {
+          "marker": "Aも",
+          "roleFa": "موضوع + ذرهٔ «هم» — می‌گوید A هم در همان دسته است"
+        },
+        {
+          "marker": "Bです",
+          "roleFa": "هویت یا نقش + دال مودبانه"
+        }
+      ],
+      "keyElements": [
+        "も"
+      ],
+      "examples": [
+        {
+          "ja": "キムさんも ちゅうごくじんですか。",
+          "reading": "キムさんも ちゅうごくじんですか。",
+          "fa": "آیا کیم-سان هم چینی است؟"
+        }
+      ],
+      "recall": {
+        "promptFa": "دربارهٔ دو نفر که هر دو در یک دسته‌اند حرف می‌زنی و می‌خواهی بگویی نفر دوم «هم» مانند نفر اول است. کدام ذره جای ذرهٔ موضوع را می‌گیرد و الگوی «A هم B است» چگونه ساخته می‌شود؟"
+      },
+      "translation": [
+        {
+          "fa": "آیا کیم-سان هم چینی است؟",
+          "ja": "キムさんも ちゅうごくじんですか。",
+          "altJa": [
+            "キムさんも中国人ですか。"
+          ]
+        }
+      ],
+      "fillBlank": [
+        {
+          "template": "キムさん＿＿＿ちゅうごくじんですか。",
+          "answer": "も",
+          "noteFa": "ذرهٔ «هم» — به‌جای ذرهٔ موضوع"
+        }
+      ]
     },
     {
       "id": "gr-dewa-arimasen",
@@ -1153,7 +1313,63 @@
       ],
       "fsrs": {
         "gr": "gr-fm01-dewa-arimasen"
-      }
+      },
+      "conceptFa": "منفی مودبانهٔ جملهٔ هویتی: با ترکیب دال منفی مودبانه، می‌گویی که A در دستهٔ B نیست — و معمولاً بلافاصله هویت درست را با جملهٔ مثبت بعد از آن می‌گویی.",
+      "usageFa": "اصلاح مؤدانهٔ یک تصور اشتباه: «نه، فلانی چینی نیست؛ کره‌ای است.» در موقعیت‌های رسمی و مؤدانه.",
+      "structureParts": [
+        {
+          "marker": "Aは",
+          "roleFa": "موضوع + ذرهٔ موضوع"
+        },
+        {
+          "marker": "Bでは",
+          "roleFa": "اسم + نشانگر منفی مودبانه"
+        },
+        {
+          "marker": "ありません",
+          "roleFa": "شکل منفی مودبانهٔ فعل «بودن»"
+        }
+      ],
+      "keyElements": [
+        "では",
+        "ありません"
+      ],
+      "examples": [
+        {
+          "ja": "キムさんは ちゅうごくじんでは ありません。",
+          "reading": "キムさんは ちゅうごくじんでは ありません。",
+          "fa": "کیم-سان چینی نیست."
+        },
+        {
+          "ja": "わたしは がくせいでは ありません。",
+          "reading": "わたしは がくせいでは ありません。",
+          "fa": "من دانشجو نیستم."
+        }
+      ],
+      "recall": {
+        "promptFa": "می‌خواهی مؤدانه و صریح بگویی که چیزی درست نیست — «نه، او چینی نیست» — و سپس هویت درست را بگویی. شکل منفی مودبانهٔ جملهٔ هویتی چگونه ساخته می‌شود؟"
+      },
+      "translation": [
+        {
+          "fa": "کیم-سان چینی نیست.",
+          "ja": "キムさんは ちゅうごくじんでは ありません。",
+          "altJa": [
+            "キムさんは中国人ではありません。"
+          ]
+        }
+      ],
+      "fillBlank": [
+        {
+          "template": "キムさんは ちゅうごくじん＿＿＿ ありません。",
+          "answer": "では",
+          "noteFa": "نشانگر منفی مودبانه — پیش از شکل منفی"
+        },
+        {
+          "template": "わたしは がくせいでは ＿＿＿。",
+          "answer": "ありません",
+          "noteFa": "شکل منفی مودبانهٔ «بودن»"
+        }
+      ]
     },
     {
       "id": "gr-kara-kimashita",
@@ -1164,7 +1380,49 @@
       ],
       "fsrs": {
         "gr": "gr-fm01-kara-kimashita"
-      }
+      },
+      "conceptFa": "بیان مبدأ حرکت: شکل گذشتهٔ مودبانهٔ فعل «آمدن» با ذرهٔ «از»، جایگاه/کشوری که از آن آمده‌ای را می‌گوید — «از ... آمده‌ام».",
+      "usageFa": "معرفی خاستگاه خودت یا دیگری در نخستین دیدار: «از کرهٔ جنوبی آمده‌ام»، «ایران از ... آمده‌ام».",
+      "structureParts": [
+        {
+          "marker": "〜から",
+          "roleFa": "مبدأ + ذرهٔ «از» — نقطهٔ شروع حرکت"
+        },
+        {
+          "marker": "きました",
+          "roleFa": "شکل گذشتهٔ مودبانهٔ فعل «آمدن»"
+        }
+      ],
+      "keyElements": [
+        "から",
+        "きました"
+      ],
+      "examples": [
+        {
+          "ja": "かんこくから きました。",
+          "reading": "かんこくから きました。",
+          "fa": "از کرهٔ جنوبی آمده‌ام."
+        }
+      ],
+      "recall": {
+        "promptFa": "می‌خواهی در معرفی خودت بگویی از کجا آمده‌ای — «از ایران آمده‌ام». الگوی «از ... آمده‌ام» با کدام ذرهٔ مبدأ و کدام شکل فعل ساخته می‌شود؟"
+      },
+      "translation": [
+        {
+          "fa": "از کرهٔ جنوبی آمده‌ام.",
+          "ja": "かんこくから きました。",
+          "altJa": [
+            "韓国から来ました。"
+          ]
+        }
+      ],
+      "fillBlank": [
+        {
+          "template": "かんこく＿＿＿ きました。",
+          "answer": "から",
+          "noteFa": "ذرهٔ مبدأ — «از»"
+        }
+      ]
     }
   ],
   "expressions": [
@@ -17731,6 +17989,126 @@
         "durationMs": 1159,
         "hash": "8e79f9cc3c69234c",
         "batch": "runner-voicevox-0.26.2"
+      },
+      "きっさてん": {
+        "file": "w-8755c0574f02cb0a",
+        "bytes": 9379,
+        "bytesM4a": 13845,
+        "durationMs": 913,
+        "hash": "4a6cd5975e74d3e0",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "たかい": {
+        "file": "w-3b4cc3f02fb1ac6d",
+        "bytes": 7995,
+        "bytesM4a": 11317,
+        "durationMs": 753,
+        "hash": "27263d53aabcd5f4",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "カサ": {
+        "file": "w-5c6f370a1723221f",
+        "bytes": 6577,
+        "bytesM4a": 9933,
+        "durationMs": 636,
+        "hash": "343a1b69d10fd32b",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "カメラ": {
+        "file": "w-fb6e4872b7202b8d",
+        "bytes": 7604,
+        "bytesM4a": 10990,
+        "durationMs": 721,
+        "hash": "616fc11ba183e506",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "スシ": {
+        "file": "w-6318701e58966b76",
+        "bytes": 7194,
+        "bytesM4a": 11623,
+        "durationMs": 743,
+        "hash": "22cf34d07eaf1776",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "タナカ": {
+        "file": "w-44bda9a7c5589660",
+        "bytes": 7852,
+        "bytesM4a": 11010,
+        "durationMs": 732,
+        "hash": "6562847bac3b3f32",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "ナシ": {
+        "file": "w-c583e4e1794c86b1",
+        "bytes": 6814,
+        "bytesM4a": 10506,
+        "durationMs": 679,
+        "hash": "7cd20dac2aa2a549",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "ニク": {
+        "file": "w-d2426ce47138a101",
+        "bytes": 7340,
+        "bytesM4a": 10356,
+        "durationMs": 679,
+        "hash": "024c5a2e1f539e3e",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "ハチ": {
+        "file": "w-69f43fca47fb94dc",
+        "bytes": 7491,
+        "bytesM4a": 10595,
+        "durationMs": 711,
+        "hash": "2c6628665321bda0",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "ヒト": {
+        "file": "w-95c81f1f2a9ddf0f",
+        "bytes": 6438,
+        "bytesM4a": 9110,
+        "durationMs": 615,
+        "hash": "24706b3dc8c26926",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "ミルク": {
+        "file": "w-ad3aa4bf97f2aa1a",
+        "bytes": 8138,
+        "bytesM4a": 11705,
+        "durationMs": 743,
+        "hash": "d411f65a115afed2",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "レモン": {
+        "file": "w-c26fc8c71604d6b0",
+        "bytes": 7314,
+        "bytesM4a": 10495,
+        "durationMs": 711,
+        "hash": "7c3562055888a13c",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "ワイン": {
+        "file": "w-176987c87c65be49",
+        "bytes": 8135,
+        "bytesM4a": 11804,
+        "durationMs": 796,
+        "hash": "70374ecbb1bf9eaf",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "テキスト": {
+        "file": "w-eab6741c0f596830",
+        "bytes": 8639,
+        "bytesM4a": 13559,
+        "durationMs": 860,
+        "hash": "a5f9692e93ebc885",
+        "batch": "runner-voicevox-0.26.2"
+      },
+      "ネクタイ": {
+        "file": "w-8d4ce1616a36880b",
+        "bytes": 8622,
+        "bytesM4a": 12429,
+        "durationMs": 807,
+        "hash": "fbba8812e199f5bf",
+        "batch": "runner-voicevox-0.26.2"
       }
     },
     "dialogueLines": {
@@ -17822,7 +18200,7 @@
   },
   "registry": {
     "schemaVersion": 1,
-    "digest": "f31709f9",
+    "digest": "dc0b2658",
     "perStationKnowledge": {
       "stn-fm01-01-anchor": {
         "cumulativeBefore": [
@@ -17997,10 +18375,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -18288,10 +18665,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -18584,10 +18960,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -18875,10 +19250,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -19180,10 +19554,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -19475,10 +19848,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -19779,10 +20151,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -20077,10 +20448,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -20376,10 +20746,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -20673,10 +21042,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -20973,10 +21341,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -21275,10 +21642,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -21581,10 +21947,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -21881,10 +22246,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -22187,10 +22551,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -22487,10 +22850,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -22795,10 +23157,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -23093,10 +23454,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -23401,10 +23761,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -23700,10 +24059,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -24008,10 +24366,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -24308,10 +24665,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -24616,10 +24972,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -24917,10 +25272,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -25222,10 +25576,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -25525,10 +25878,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -25837,10 +26189,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -26140,10 +26491,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -26450,10 +26800,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -26752,10 +27101,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -27065,10 +27413,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -27370,10 +27717,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -27681,10 +28027,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -27986,10 +28331,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -28298,10 +28642,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -28604,10 +28947,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -28921,10 +29263,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -29226,10 +29567,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -29541,10 +29881,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -29847,10 +30186,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -30166,10 +30504,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -30476,10 +30813,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -30791,10 +31127,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -31100,10 +31435,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -31416,10 +31750,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -31727,10 +32060,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -32043,10 +32375,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -32354,10 +32685,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -32671,10 +33001,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -32981,10 +33310,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -33299,10 +33627,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -33610,10 +33937,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -33928,10 +34254,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -34240,10 +34565,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -34555,10 +34879,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -34868,10 +35191,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -35186,10 +35508,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -35498,10 +35819,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -35817,10 +36137,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",
@@ -36131,10 +36450,9 @@
           "kana-opt-drill",
           "kana-opt-review",
           "kana-orientation",
+          "kana-plus-readiness",
           "kana-practice-1",
           "kana-practice-2",
-          "kana-practice-3",
-          "kana-practice-4",
           "kana-realworld-reading",
           "kana-sokuon",
           "kana-two-script-use",

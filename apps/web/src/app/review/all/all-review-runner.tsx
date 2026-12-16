@@ -54,9 +54,11 @@ import { SessionHeader } from '@/components/review-card/session-frame';
 import { SWAP_MS, SWAP_IN_MS } from '@/components/review-card/card-engine';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
+import { GrammarReviewRunner } from '@/app/review/grammar/grammar-review-runner';
 import { ReviewRunner } from '@/app/review/review-runner';
 import type { KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
+import type { GrammarSrsReviewCard } from '@/modules/grammar-srs/resolve';
 import type { ResolvedReviewCard } from '@/modules/fsrs/item-registry';
 import type { ReviewAllKind } from '@/modules/review/all-queue';
 import type { ReviewCategory } from '@/modules/review/unified-queue';
@@ -74,6 +76,12 @@ export interface AllRunnerEntry {
    *  two-schedule pair). */
   kanjiCard?: ResolvedReviewCard;
   kanjiContext?: { kanjiId: string; mode: 'recognition' | 'writing' };
+  /** GRAMMAR-SRS (GRAMMAR-REVIEW 2026-12-16): the grammar's ONE review card
+   *  built for the SERVED face (recall / translation / fill-blank) + the
+   *  context the grammar runner needs (the rating routes to the GRAMMAR
+   *  engine — never the legacy single-method card). */
+  grammarCard?: GrammarSrsReviewCard;
+  grammarContext?: { grammarId: string; mode: 'recall' | 'translation' | 'fill-blank' };
   /** WRITING-UX §7: the learner's kanji-display choice rides the entry so
    *  the embedded vocab runner's fronts match /review/vocab exactly. */
   vocabKanjiDisplay?: boolean;
@@ -344,7 +352,9 @@ export function AllReviewRunner({
       ? fa.vocabReview.kindKana
       : entry.kind === 'vocab'
         ? fa.vocabReview.kindVocab
-        : fa.vocabReview.kindLegacy;
+        : entry.kind === 'grammar'
+          ? fa.grammarReview.kindGrammar
+          : fa.vocabReview.kindLegacy;
 
   /** The view's filter badge — the ONLY difference between the views. */
   const categoryLabel = (c: ReviewCategory | 'all'): string =>
@@ -443,6 +453,18 @@ export function AllReviewRunner({
             onBack={() => goBack()}
           />
         ) : null}
+        {entry.kind === 'grammar' && entry.grammarCard ? (
+          <GrammarReviewRunner
+            key={`${entry.refKey}#${serveSeq}`}
+            cards={[entry.grammarCard]}
+            loadFailed={false}
+            embedded
+            initialRevealed={index === 0 ? initialRevealed : false}
+            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
+            onBack={() => goBack()}
+            onReveal={(r) => void reveal(r)}
+          />
+        ) : null}
         {entry.kind === 'legacy' && entry.legacyCard ? (
           <ReviewRunner
             key={`${entry.refKey}#${serveSeq}`}
@@ -457,7 +479,7 @@ export function AllReviewRunner({
         {/* an unresolvable entry is an honest skip-only card (never a fake card):
             the underlying content vanished from the registry while the schedule
             row survived — the learner sees why and moves on. */}
-        {!entry.kanaCard && !entry.vocabCard && !entry.legacyCard ? (
+        {!entry.kanaCard && !entry.vocabCard && !entry.legacyCard && !entry.kanjiCard && !entry.grammarCard ? (
           <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-ink-faint/50 bg-card p-6 text-center">
             <p className="text-small text-ink-soft">{fa.review.unknownCard}</p>
             <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>

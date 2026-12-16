@@ -582,15 +582,38 @@ vocabulary:
 grammar:
   - id: g-n5-lesson-02-01
     patternJa: ね
-    functionFa: 'TODO: کارکرد ارتباطی (A1 — از دل مکالمه)'
+    functionFa: 'درخواست تأیید و همدلی — به پایان جمله می‌چسبد و می‌گوید «همین‌طور است، نه؟»؛ از طرف مقابل توافق می‌خواهد'
     commonErrors: []
     examples:
       - ja: あしたの しごとの しりょうですね。
+        reading: ashitanoshigotonoshiryoudesune
+        fa: 'مواد کار فردایی است، نه؟'
         kind: anchor
       - ja: インドから きましたね。
+        reading: indokara kimashitane
+        fa: 'از هند آمده‌ای، نه؟'
         kind: anchor
       - ja: キムさんは かんこくじんですね。
+        reading: kimsanwa kankokujindesune
+        fa: 'کیم‌سان کره‌ای است، نه؟'
         kind: anchor
+    review:
+      conceptFa: 'ذرهٔ تأیید و همدلی: به پایان جملهٔ مودبانه می‌چسبد و آن را به یک درخواست توافق تبدیل می‌کند — گوینده مطمئن است ولی از شنونده تأیید می‌خواهد.'
+      usageFa: 'وقتی از چیزی مطمئنی و می‌خواهی طرف مقابل هم تأییدش کند؛ یا وقتی با حرف طرف مقابل همدلی نشان می‌دهی.'
+      structureParts:
+        - { marker: 〜ね, roleFa: 'ذرهٔ تأیید — به پایان جمله می‌چسبد و توافق می‌خواهد' }
+      keyElements: [ね]
+      recallPromptFa: 'از چیزی که گفته شده مطمئنی و می‌خواهی شنونده تأییدش کند — «همین‌طور است، نه؟». کدام ذره به پایان جمله می‌چسبد و این درخواست تأیید را می‌سازد؟'
+      translation:
+        - fa: کیم‌سان کره‌ای است، نه؟
+          ja: キムさんは かんこくじんですね。
+          altJa: [キムさんは 韓国人ですね。]
+        - fa: از هند آمده‌ای، نه؟
+          ja: インドから きましたね。
+          altJa: [インドから来ましたね。]
+      fillBlank:
+        - { template: 'キムさんは かんこくじんです＿＿＿。', answer: ね, noteFa: 'ذرهٔ تأیید — پایان جمله' }
+        - { template: 'インドから きました＿＿＿。', answer: ね, noteFa: 'ذرهٔ تأیید — پایان جمله' }
     sourceRef:
       artifact: n5-booklet
       lesson: 2

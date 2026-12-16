@@ -22,7 +22,7 @@
  *    `enabled:false` — no fake zeros dressed as real counts, no fake cards;
  *  - store outages degrade one category to null without poisoning the others.
  */
-import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { getFsrsReviewStore, getGrammarSrsStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { buildKanaSrsQueueWithCount, KANA_SRS_DIMENSIONS, type KanaSrsCard } from '@/modules/kana-srs/scheduler';
 import {
   buildUnifiedReviewQueue,
@@ -258,7 +258,7 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   // is the ONE source of truth for due counts: Review All, the Vocabulary/Kana
   // filters, the hub and the nav badge all read the same entries (REVIEW-
   // WRITING §3). The store reads below only supply totals/today's revlogs. ———
-  const [kanaCards, kanaReviewed, vocabCards, vocabReviewed, legacyCards, legacyReviewed, sessionRemaining, unified] =
+  const [kanaCards, kanaReviewed, vocabCards, vocabReviewed, legacyCards, legacyReviewed, grammarCards, sessionRemaining, unified] =
     (await Promise.all([
       safe(() => getKanaSrsStore().listCards(learnerId)),
       safe(() => getKanaSrsStore().countReviewsSince(learnerId, dayStart)),
@@ -266,6 +266,10 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
       safe(() => getVocabSrsStore().countReviewsSince(learnerId, dayStart)),
       safe(() => getFsrsReviewStore().listCards(learnerId)),
       safe(() => getFsrsReviewStore().countReviewsSince(learnerId, dayStart)),
+      /* GRAMMAR-REVIEW (2026-12-16): the grammar engine's OWN cards — the
+       * category total is the engine count + the still-live legacy gr rows
+       * (retired rows leave the grammar bucket by their kind). */
+      safe(() => getGrammarSrsStore().listCards(learnerId)),
       safe(() => sumSessionRemaining(learnerId)),
       safe(() => buildUnifiedReviewQueue(learnerId, now, 200)),
     ])) as [
@@ -275,6 +279,7 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
       number | null,
       Array<{ itemId: string; kind: string; due: Date; state: number }> | null,
       number | null,
+      Array<{ grammarId: string }> | null,
       number | null,
       UnifiedReviewEntry[] | null,
     ];
@@ -332,7 +337,7 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     kana.cardsTotal = (kana.cardsTotal ?? 0) + kanaLegacy;
     vocab.cardsTotal = (vocab.cardsTotal ?? 0) + vocabLegacy;
     kanji.cardsTotal = kanjiLegacy;
-    grammar.cardsTotal = grammarLegacy;
+    grammar.cardsTotal = grammarLegacy + (grammarCards?.length ?? 0);
     phrases.cardsTotal = phrasesLegacy;
     legacy.cardsTotal = otherLegacy;
   }
