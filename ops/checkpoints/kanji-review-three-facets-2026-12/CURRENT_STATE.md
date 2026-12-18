@@ -101,7 +101,11 @@ generate all of this automatically (§۷), and the full 21-test battery (§۸).
   (glyph=人 + the stroke-order guide), no-scroll, rated Good; round 3 — the
   hub کانجی door + the /review/all mixed queue. Screenshots:
   `download/qa-kanji-prod/*.png` + `download/qa-kanji/*.png` (dev).
-  production-verify.yml dispatched for the public-route verdict.
+  production-verify.yml dispatched (run 50404163920) — its GitHub-runner polling
+  again rides the **known shared front-line incident** (the h41-r01 precedent,
+  classified non-fatal): the route serves the exact target release from the
+  sandbox (tier-1: HTTP 200, `1.1.0-hanaso42-r01 @ 741fe061fdd9`) AND from the
+  VPS's own local SNI (tier-2a, identical payload).
 
 ## Honest notes
 
