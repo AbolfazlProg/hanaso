@@ -186,18 +186,18 @@ function KanjiStrokeOrder({ glyph }: { glyph: string }) {
     );
   }
   return (
-    <div className="flex items-center gap-2" data-kanji-stroke-order>
-      <div className="size-20 shrink-0" data-no-flip>
+    <div className="flex items-center gap-1.5" data-kanji-stroke-order>
+      <div className="size-16 shrink-0" data-no-flip>
         <WritingCanvas character={glyph} mode="demo" replaySignal={replaySignal} />
       </div>
       <button
         type="button"
         onClick={() => setReplaySignal((n) => n + 1)}
         data-no-flip
-        className="flex h-8 items-center gap-1.5 rounded-full border border-ink/30 px-2.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+        className="flex h-7 items-center gap-1 rounded-full border border-ink/30 px-2 text-micro font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
         data-kanji-stroke-replay
       >
-        <RotateCcw aria-hidden className="size-3.5" />
+        <RotateCcw aria-hidden className="size-3" />
         {fa.kanjiReview.strokeOrderReplay}
       </button>
     </div>
@@ -219,15 +219,15 @@ function ReadingAnswerRow({
 }) {
   const [recalled, setRecalled] = useState<boolean | null>(null);
   return (
-    <div className="flex flex-col gap-0.5 py-0.5" data-kanji-reading-word={word.wordId}>
+    <div className="flex flex-col gap-0 py-0" data-kanji-reading-word={word.wordId}>
       <div className="flex items-baseline justify-between gap-2">
-        <JaBlock className="text-body font-black text-ink">{word.term}</JaBlock>
-        <JaBlock className="text-body font-bold text-indigo-deep" data-kanji-reading-answer>
+        <JaBlock className="text-small font-black text-ink">{word.term}</JaBlock>
+        <JaBlock className="text-small font-bold text-indigo-deep" data-kanji-reading-answer>
           {word.reading}
         </JaBlock>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <p className="text-caption text-ink-soft" dir="rtl">
+        <p className="text-micro text-ink-soft" dir="rtl">
           {word.meaningFa}
         </p>
         <button
@@ -239,7 +239,7 @@ function ReadingAnswerRow({
           }}
           data-no-flip
           aria-pressed={recalled === true}
-          className={`flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-micro font-bold transition-colors ${
+          className={`flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-micro font-bold transition-colors ${
             recalled === true
               ? 'border-success bg-indigo-wash text-indigo-deep'
               : recalled === false
@@ -248,7 +248,7 @@ function ReadingAnswerRow({
           }`}
           data-kanji-reading-check
         >
-          <HelpCircle aria-hidden className="size-3" />
+          <HelpCircle aria-hidden className="size-2.5" />
           {recalled === true ? fa.kanjiReview.perWordSelfCheck : fa.kanjiReview.perWordSelfCheckOff}
         </button>
       </div>
@@ -258,37 +258,38 @@ function ReadingAnswerRow({
 
 /** THE SHARED BACK (§۳) — one component, identical data on every facet,
  *  fixed order: glyph → meaning + explanation → components/radical →
- *  selected words → stroke count + writing entry. Compact by design (the
- *  back NEVER scrolls for the necessary information). */
+ *  selected words → stroke count + writing entry. COMPACT BY DESIGN (§۳:
+ *  «کارت پشت بدون اسکرول» — the necessary information fits the fixed card
+ *  face at every viewport; only genuinely optional detail ever scrolls). */
 export function KanjiSharedBackView({ back }: { back: KanjiSharedBack }) {
   return (
-    <div className="flex w-full flex-col items-center gap-1.5" data-kanji-shared-back>
+    <div className="flex w-full flex-col items-center gap-1" data-kanji-shared-back>
       {/* 1 — the big glyph */}
-      <JaBlock className="text-[56px] font-black leading-none text-ink" data-kanji-back-glyph>
+      <JaBlock className="text-[44px] font-black leading-none text-ink" data-kanji-back-glyph>
         {back.glyph}
       </JaBlock>
 
       {/* 2 — the core meaning + the short explanation */}
-      <p className="text-lead font-bold text-indigo-deep" dir="rtl" data-kanji-back-meaning>
+      <p className="text-body font-bold text-indigo-deep" dir="rtl" data-kanji-back-meaning>
         {back.meaningFa}
       </p>
       {back.explanationFa ? (
-        <p className="max-w-full text-caption leading-relaxed text-ink-soft" dir="rtl" data-kanji-back-explanation>
+        <p className="max-w-full text-micro leading-relaxed text-ink-soft" dir="rtl" data-kanji-back-explanation>
           {back.explanationFa}
         </p>
       ) : null}
 
       {/* 3 — the visual components / radical (hidden honestly when absent) */}
       {back.componentsFa.length > 0 || back.radicalFa ? (
-        <div className="w-full rounded-lg border border-ink-faint/20 bg-paper p-2" data-kanji-back-components>
+        <div className="w-full rounded-lg border border-ink-faint/20 bg-paper p-1.5" data-kanji-back-components>
           {back.radicalFa ? (
-            <p className="text-caption leading-relaxed text-ink-soft" dir="rtl">
+            <p className="text-micro leading-snug text-ink-soft" dir="rtl">
               <span className="font-bold text-indigo-deep">{fa.kanjiReview.backRadicalSection}: </span>
               {back.radicalFa}
             </p>
           ) : null}
           {back.componentsFa.map((c, i) => (
-            <p key={i} className="text-caption leading-relaxed text-ink-soft" dir="rtl">
+            <p key={i} className="text-micro leading-snug text-ink-soft" dir="rtl">
               {c}
             </p>
           ))}
@@ -297,10 +298,9 @@ export function KanjiSharedBackView({ back }: { back: KanjiSharedBack }) {
 
       {/* 4 — the selected words (reading + meaning) */}
       {back.words.length > 0 ? (
-        <div className="w-full rounded-lg border border-ink-faint/20 bg-paper p-2" data-kanji-back-words>
-          <p className="text-caption font-bold text-indigo-deep">{fa.kanjiReview.backWordsSection}</p>
+        <div className="w-full rounded-lg border border-ink-faint/20 bg-paper p-1.5" data-kanji-back-words>
           {back.words.map((w) => (
-            <div key={w.wordId} className="flex items-baseline justify-between gap-2 py-0.5">
+            <div key={w.wordId} className="flex items-baseline justify-between gap-2 py-0">
               <JaBlock className="text-small font-bold text-ink">{w.term}</JaBlock>
               <span className="flex items-baseline gap-1.5">
                 <JaBlock className="text-small font-bold text-indigo-deep">{w.reading}</JaBlock>
@@ -628,25 +628,24 @@ export function KanjiReviewRunner({
 
       {/* THE CURRENT FACET'S ANSWER — clearly labeled, first and biggest. */}
       {card.facet === 'meaning-recognition' ? (
-        <div className="flex w-full flex-col items-center gap-0.5" data-kanji-answer="meaning">
-          <p className="text-caption font-bold text-ink-faint">{fa.kanjiReview.backAnswerMeaning}</p>
-          <p className="text-h2 font-black text-indigo-deep" dir="rtl" data-kanji-answer-text>
+        <div className="flex w-full flex-col items-center gap-0" data-kanji-answer="meaning">
+          <p className="text-micro font-bold text-ink-faint">{fa.kanjiReview.backAnswerMeaning}</p>
+          <p className="text-h3 font-black text-indigo-deep" dir="rtl" data-kanji-answer-text>
             {card.back.meaningFa}
           </p>
         </div>
       ) : null}
       {card.facet === 'vocabulary-reading' && card.back.words.length > 0 ? (
-        <div className="w-full rounded-lg border border-ink-faint/20 bg-paper p-2" data-kanji-answer="reading">
-          <p className="text-caption font-bold text-indigo-deep">{fa.kanjiReview.backAnswerReading}</p>
+        <div className="w-full rounded-lg border border-ink-faint/20 bg-paper p-1.5" data-kanji-answer="reading">
           {card.back.words.map((w) => (
             <ReadingAnswerRow key={w.wordId} word={w} onCheck={setReadingCheck} />
           ))}
         </div>
       ) : null}
       {card.facet === 'active-writing' ? (
-        <div className="flex w-full flex-col items-center gap-1" data-kanji-answer="writing">
-          <p className="text-caption font-bold text-ink-faint">{fa.kanjiReview.backAnswerWriting}</p>
-          <JaBlock className="text-h1 font-black leading-none text-ink" data-kanji-answer-glyph>
+        <div className="flex w-full flex-col items-center gap-0.5" data-kanji-answer="writing">
+          <p className="text-micro font-bold text-ink-faint">{fa.kanjiReview.backAnswerWriting}</p>
+          <JaBlock className="text-h2 font-black leading-none text-ink" data-kanji-answer-glyph>
             {card.back.glyph}
           </JaBlock>
           <KanjiStrokeOrder glyph={card.back.glyph} />

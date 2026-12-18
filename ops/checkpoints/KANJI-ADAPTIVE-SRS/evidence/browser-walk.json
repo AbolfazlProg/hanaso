@@ -1,0 +1,219 @@
+{
+ "checks": [
+  {
+   "label": "the queue API is green",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "label": "the queue counts PRIMARY kanji (2), never per-facet turns",
+   "ok": true,
+   "detail": "dueCount=2 entries=6"
+  },
+  {
+   "label": "the first rotation round serves all three facets per kanji",
+   "ok": true,
+   "detail": "['meaning-recognition', 'meaning-recognition', 'vocabulary-reading', 'vocabulary-reading', 'active-writing', 'active-writing']"
+  },
+  {
+   "label": "[mob-390] card 0: the glyph front renders the kanji",
+   "ok": true,
+   "detail": "人 این کانجی چیست؟"
+  },
+  {
+   "label": "[mob-390] card 0: no meaning/answer text on the glyph front",
+   "ok": true,
+   "detail": "人 این کانجی چیست؟"
+  },
+  {
+   "label": "[mob-390] card 0: the shared §۳ back renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[mob-390] card 0: the back carries all five §۳ sections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[mob-390] card 0: the back needs NO scroll",
+   "ok": true,
+   "detail": "{\"faceSh\": 622, \"faceCh\": 622, \"cardSh\": 622, \"cardCh\": 622}"
+  },
+  {
+   "label": "[mob-390] card 1: the glyph front renders the kanji",
+   "ok": true,
+   "detail": "国 این کانجی چیست؟"
+  },
+  {
+   "label": "[mob-390] card 1: no meaning/answer text on the glyph front",
+   "ok": true,
+   "detail": "国 این کانجی چیست؟"
+  },
+  {
+   "label": "[mob-390] card 1: the shared §۳ back renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[mob-390] card 1: the back carries all five §۳ sections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[mob-390] card 1: the back needs NO scroll",
+   "ok": true,
+   "detail": "{\"faceSh\": 592, \"faceCh\": 592, \"cardSh\": 592, \"cardCh\": 592}"
+  },
+  {
+   "label": "[mob-390] card 2: multiple words on the reading front",
+   "ok": true,
+   "detail": "rows=3"
+  },
+  {
+   "label": "[mob-390] card 2: NO reading text on the reading front",
+   "ok": true,
+   "detail": "خوانش هر واژه را به یاد بیاور — خوانش‌ها پشت کارت است. 日本人 ژاپنی؛ اهل ژاپن 中国人 چینی؛ اهل چین イラン人 ایرانی؛ اهل ایران"
+  },
+  {
+   "label": "[mob-390] card 2: no furigana markup on the front",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[mob-390] card 2: the shared §۳ back renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[mob-390] card 2: the back carries all five §۳ sections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[mob-390] card 2: the back needs NO scroll",
+   "ok": true,
+   "detail": "{\"faceSh\": 592, \"faceCh\": 592, \"cardSh\": 592, \"cardCh\": 592}"
+  },
+  {
+   "label": "[desk-1440] card 0: multiple words on the reading front",
+   "ok": true,
+   "detail": "rows=2"
+  },
+  {
+   "label": "[desk-1440] card 0: NO reading text on the reading front",
+   "ok": true,
+   "detail": "خوانش هر واژه را به یاد بیاور — خوانش‌ها پشت کارت است. 韓国人 اهل کرهٔ جنوبی 中国人 چینی؛ اهل چین"
+  },
+  {
+   "label": "[desk-1440] card 0: no furigana markup on the front",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[desk-1440] card 0: the shared §۳ back renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[desk-1440] card 0: the back carries all five §۳ sections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[desk-1440] card 0: the back needs NO scroll",
+   "ok": true,
+   "detail": "{\"faceSh\": 708, \"faceCh\": 708, \"cardSh\": 708, \"cardCh\": 708}"
+  },
+  {
+   "label": "[desk-1440] card 1: the cue renders (kana + meaning + hint)",
+   "ok": true,
+   "detail": "خوانش واژه: イランじん ایرانی؛ اهل ایران کانجِی به‌معنای «انسان، شخص» که در این واژه می‌آید — همان را بنویس. کانجیِ خواسته‌شده را در کادر بنویس. پاک‌کردن و تلاش دوباره"
+  },
+  {
+   "label": "[desk-1440] card 1: ZERO kanji glyph on the writing front",
+   "ok": true,
+   "detail": "خوانش واژه: イランじん ایرانی؛ اهل ایران کانجِی به‌معنای «انسان، شخص» که در این واژه می‌آید — همان را بنویس. کانجیِ خواسته‌شده را در کادر بنویس. پاک‌کردن و تلاش دوباره"
+  },
+  {
+   "label": "[desk-1440] card 1: the writing canvas renders",
+   "ok": true,
+   "detail": "svg=1"
+  },
+  {
+   "label": "[desk-1440] card 1: the shared §۳ back renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[desk-1440] card 1: the back carries all five §۳ sections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[desk-1440] card 1: the back needs NO scroll",
+   "ok": true,
+   "detail": "{\"faceSh\": 678, \"faceCh\": 678, \"cardSh\": 678, \"cardCh\": 678}"
+  },
+  {
+   "label": "[desk-1440] card 2: the cue renders (kana + meaning + hint)",
+   "ok": true,
+   "detail": "خوانش واژه: かんこくじん اهل کرهٔ جنوبی کانجِی به‌معنای «کشور» که در این واژه می‌آید — همان را بنویس. کانجیِ خواسته‌شده را در کادر بنویس. پاک‌کردن و تلاش دوباره"
+  },
+  {
+   "label": "[desk-1440] card 2: ZERO kanji glyph on the writing front",
+   "ok": true,
+   "detail": "خوانش واژه: かんこくじん اهل کرهٔ جنوبی کانجِی به‌معنای «کشور» که در این واژه می‌آید — همان را بنویس. کانجیِ خواسته‌شده را در کادر بنویس. پاک‌کردن و تلاش دوباره"
+  },
+  {
+   "label": "[desk-1440] card 2: the writing canvas renders",
+   "ok": true,
+   "detail": "svg=1"
+  },
+  {
+   "label": "[desk-1440] card 2: the shared §۳ back renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[desk-1440] card 2: the back carries all five §۳ sections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "label": "[desk-1440] card 2: the back needs NO scroll",
+   "ok": true,
+   "detail": "{\"faceSh\": 678, \"faceCh\": 678, \"cardSh\": 678, \"cardCh\": 678}"
+  },
+  {
+   "label": "the first rotation round serves every facet exactly TWICE (once per kanji)",
+   "ok": true,
+   "detail": "['meaning', 'meaning', 'reading', 'reading', 'writing', 'writing']"
+  },
+  {
+   "label": "the mobile walk rendered cards",
+   "ok": true,
+   "detail": "['meaning', 'meaning', 'reading']"
+  },
+  {
+   "label": "the desktop walk rendered cards",
+   "ok": true,
+   "detail": "['reading', 'writing', 'writing']"
+  }
+ ],
+ "shots": [
+  "mob-390-00-meaning-front",
+  "mob-390-00-meaning-back",
+  "mob-390-01-meaning-front",
+  "mob-390-01-meaning-back",
+  "mob-390-02-reading-front",
+  "mob-390-02-reading-back",
+  "desk-1440-00-reading-front",
+  "desk-1440-00-reading-back",
+  "desk-1440-01-writing-front",
+  "desk-1440-01-writing-back",
+  "desk-1440-02-writing-front",
+  "desk-1440-02-writing-back"
+ ],
+ "failures": []
+}
