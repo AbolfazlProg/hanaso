@@ -33,9 +33,7 @@
  * station with a kanji-card block contributes (the lesson-engine pipeline
  * + EQA-12 + P1-KANJI already enforce anchors-taught-before and ≥2 anchors).
  */
-import { CHAPTERS, type Chapter, type VocabItem } from '@/modules/curriculum';
-import type { Station, KanjiReferenceEntry } from '@/modules/curriculum/types';
-import { KANJI_ITEMS_BY_ID } from '@/modules/curriculum/kanji';
+import type { VocabItem, KanjiReferenceEntry } from '@/modules/curriculum/types';
 import { kanjiTeachingData } from './content-map';
 import { previewKanaSrsIntervals } from '@/modules/kana-srs/resolve';
 import type { FsrsProfile } from '../kana-srs/engine';
