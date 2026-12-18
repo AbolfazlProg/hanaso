@@ -36,6 +36,14 @@ import {
   type KanjiSrsQueueEntry,
 } from './scheduler';
 
+/** Date-shape safety (the h39-r02 lesson, grammar-srs verbatim): a card that
+ * round-tripped PG jsonb carries its dates as ISO strings, not Date objects. */
+function toDateOrNull(value: Date | string | null | undefined): string | null {
+  if (!value) return null;
+  const asDate = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(asDate.getTime()) ? null : asDate.toISOString();
+}
+
 export interface KanjiSrsSubmitInput {
   kanjiId: string;
   mode: KanjiSrsMode;
@@ -525,6 +533,11 @@ export class PgKanjiSrsStore implements KanjiSrsStore {
             skipped.push(kanjiId);
           } else {
             const recCard = rec.card as Card;
+            // date-shape safe (the h39-r02 lesson, grammar-srs verbatim): a card
+            // that round-tripped PG jsonb carries its dates as ISO strings.
+            const recLastReview = toDateOrNull(recCard.last_review);
+            const wriCard = wri ? (wri.card as Card) : null;
+            const wriLastReview = wriCard ? toDateOrNull(wriCard.last_review) : null;
             await tx.db
               .insert(kanjiSrsCards)
               .values({
@@ -543,22 +556,20 @@ export class PgKanjiSrsStore implements KanjiSrsStore {
                     hardCount: 0,
                     hardStreak: 0,
                     lastRating: null,
-                    lastReviewedAt: recCard.last_review ? recCard.last_review.toISOString() : null,
+                    lastReviewedAt: recLastReview,
                     lastRatings: [],
                   },
-                  ...(wri && ((wri.card as Card).reps ?? 0) > 0
+                  ...(wriCard && (wriCard.reps ?? 0) > 0
                     ? {
                         writing: {
                           covered: true,
-                          coverageShown: Math.min(2, (wri.card as Card).reps),
-                          timesSeen: (wri.card as Card).reps,
+                          coverageShown: Math.min(2, wriCard.reps),
+                          timesSeen: wriCard.reps,
                           againCount: 0,
                           hardCount: 0,
                           hardStreak: 0,
                           lastRating: null,
-                          lastReviewedAt: (wri.card as Card).last_review
-                            ? (wri.card as Card).last_review!.toISOString()
-                            : null,
+                          lastReviewedAt: wriLastReview,
                           lastRatings: [],
                         },
                       }
