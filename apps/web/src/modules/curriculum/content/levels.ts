@@ -53,8 +53,10 @@ export const LEVEL_POLICIES: LevelPolicy[] = [
       // DD-123) — one anchor dialogue of 14 lines, 18 core walk stations + gate, 11 core
       // words (8+3 spread across the units — the 05B risk-table exception) and 5 grammar
       // clusters (2+3). Numbers are owner-tunable DATA per DD-091/OQ-035.
+      // GRAMMAR-SPLIT (2026-12-18): the merged ですか/ですね cluster was split into
+      // two independent targets — one review card each — so the honest count is 6.
       vocabCore: [4, 11],
-      grammarClusters: [1, 5],
+      grammarClusters: [1, 6],
       stationsCore: [8, 26],
       /*
        * HANASO-PEDAGOGICAL-STANDARD v1.0.0 / CH02 REDESIGN v3: the chapter is the

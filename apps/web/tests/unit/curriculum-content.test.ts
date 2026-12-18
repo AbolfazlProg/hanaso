@@ -211,7 +211,9 @@ describe('chapter first-meeting-01 vs L2 policy', () => {
     expect(chapter.stations.filter((s) => s.core)).toHaveLength(26);
     expect(chapter.stations.filter((s) => !s.core)).toHaveLength(4);
     expect(chapter.words).toHaveLength(11);
-    expect(chapter.grammar).toHaveLength(5);
+    // GRAMMAR-SPLIT (2026-12-18): the merged ですか/ですね cluster was split into
+    // two independent clusters — one review card each — so the honest count is 6.
+    expect(chapter.grammar).toHaveLength(6);
     expect(dialogue.lines).toHaveLength(13);
     expect(chapter.expressions).toHaveLength(8);
     expect(chapter.kanji).toHaveLength(2);

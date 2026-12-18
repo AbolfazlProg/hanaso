@@ -29,7 +29,7 @@ objectiveFa: به یک حدس اشتباه پاسخ بده، اطلاعات در
 knowledge:
   taughtHere:
     - final-mission
-  cumulativeBeforeCount: 328
+  cumulativeBeforeCount: 329
   cumulativeCount: 288
 ---
 

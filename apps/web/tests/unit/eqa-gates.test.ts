@@ -818,8 +818,11 @@ describe('EQA-8 (course-wide prerequisites) — mutations MUST be rejected', () 
     expect(findings.filter((f) => f.severity === 'error')).toEqual([]);
     expect(findings.some((f) => f.rule === 'registry-integrity' && f.severity === 'warning')).toBe(false);
     expect(findings.some((f) => f.rule === 'registry-unique-ids')).toBe(false);
-    // the grammar taught-points are the REAL teaching stations, not the anchor
-    expect(registry.taughtAt.get('gr-desu-qa')?.stationSlug).toBe('stn-fm01-desune');
+    // the grammar taught-points are the REAL teaching stations, not the anchor.
+    // GRAMMAR-SPLIT (2026-12-18): ですか and ですね are two independent targets —
+    // each anchored to its OWN dedicated teaching station.
+    expect(registry.taughtAt.get('gr-desu-qa')?.stationSlug).toBe('stn-fm01-05-grammar-qa');
+    expect(registry.taughtAt.get('gr-desune')?.stationSlug).toBe('stn-fm01-desune');
     expect(registry.taughtAt.get('gr-desu-identity')?.stationSlug).toBe('stn-fm01-03-grammar-desu');
   });
 

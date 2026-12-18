@@ -30,7 +30,7 @@ objectiveFa: مفاهیم بخش دوم را در چند موقعیت متفاو
 knowledge:
   taughtHere:
     - correction-origin-practice
-  cumulativeBeforeCount: 327
+  cumulativeBeforeCount: 328
   cumulativeCount: 288
 ---
 

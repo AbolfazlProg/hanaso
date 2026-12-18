@@ -35,7 +35,7 @@ knowledge:
     - asking-about-person
     - chrk-anokata-donata
     - voc-anokata
-  cumulativeBeforeCount: 310
+  cumulativeBeforeCount: 311
   cumulativeCount: 290
 ---
 

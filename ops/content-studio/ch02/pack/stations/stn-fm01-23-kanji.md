@@ -34,7 +34,7 @@ objectiveFa: معنی 人 و خوانش آن را در واژه‌های ملی�
 knowledge:
   taughtHere:
     - kj-4eba
-  cumulativeBeforeCount: 329
+  cumulativeBeforeCount: 330
   cumulativeCount: 288
 ---
 

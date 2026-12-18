@@ -30,7 +30,7 @@ objectiveFa: بدانی ملیت و محل آمدن دو پرسش متفاوت�
 knowledge:
   taughtHere:
     - nationality-vs-origin
-  cumulativeBeforeCount: 326
+  cumulativeBeforeCount: 327
   cumulativeCount: 288
 ---
 

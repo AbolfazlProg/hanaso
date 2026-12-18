@@ -31,7 +31,7 @@ objectiveFa: موراهای اصلی چند واژهٔ فصل را با دقت �
 knowledge:
   taughtHere:
     - listen-mora-rhythm
-  cumulativeBeforeCount: 307
+  cumulativeBeforeCount: 308
   cumulativeCount: 288
 ---
 

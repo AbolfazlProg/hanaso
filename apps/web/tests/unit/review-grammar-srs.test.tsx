@@ -47,6 +47,7 @@ import {
 } from '@/modules/grammar-srs/scheduler';
 import { InMemoryGrammarSrsStore } from '@/modules/grammar-srs/store';
 import { resolveGrammarSrsCard, validGrammarModesForId } from '@/modules/grammar-srs/resolve';
+import { grammarClustersOfStation } from '@/modules/fsrs/integration';
 import { GrammarBack } from '@/components/review-card/grammar-back';
 import { GRAMMAR_SRS_MODE_LABELS_FA } from '@/modules/grammar-srs/scheduler';
 import { compileEngineChapter, engineChapterSchema } from '@/modules/lesson-engine';
@@ -118,6 +119,50 @@ describe('① new grammar generation + import — the future-chapter path and th
       expect(f.template.split('＿＿＿').length - 1).toBe(1);
       expect(gr.keyElements).toContain(f.answer);
     }
+  });
+});
+
+/* ══════════════════ ①b — GRAMMAR-SPLIT: ですか / ですね are TWO cards (2026-12-18) ══════════════════ */
+describe('①b the ですか / ですね split — two independent targets, two review cards', () => {
+  it('the merged cluster is GONE: FM01 ships AはBですか and Aですね as separate clusters', () => {
+    const desuKa = CHAPTER_FIRST_MEETING.grammar.find((g) => g.id === 'gr-desu-qa')!;
+    const desuNe = CHAPTER_FIRST_MEETING.grammar.find((g) => g.id === 'gr-desune')!;
+    expect(desuKa, 'gr-desu-qa (ですか) must exist').toBeTruthy();
+    expect(desuNe, 'gr-desune (ですね) must exist').toBeTruthy();
+    expect(desuKa.pattern).toBe('AはBですか');
+    expect(desuNe.pattern).toBe('Aですね');
+    // TWO review items — the legacy fsrs ids differ, so the cards can never merge
+    expect(desuKa.fsrs.gr).toBe('gr-fm01-desu-qa');
+    expect(desuNe.fsrs.gr).toBe('gr-fm01-desune');
+    expect(desuKa.fsrs.gr).not.toBe(desuNe.fsrs.gr);
+    expect(desuKa.keyElements).toContain('か');
+    expect(desuNe.keyElements).toContain('ね');
+    // neither cluster still carries the OTHER grammar's key element
+    expect(desuKa.keyElements).not.toContain('ね');
+    expect(desuNe.keyElements).not.toContain('か');
+  });
+
+  it('each target anchors to its OWN teaching station (the teaching-home law)', () => {
+    expect(grammarClustersOfStation(CHAPTER_FIRST_MEETING, 'stn-fm01-05-grammar-qa')).toEqual(['gr-desu-qa']);
+    expect(grammarClustersOfStation(CHAPTER_FIRST_MEETING, 'stn-fm01-desune')).toEqual(['gr-desune']);
+  });
+
+  it('both targets resolve to a valid THREE-face card off the same content registry', () => {
+    for (const id of ['gr-desu-qa', 'gr-desune']) {
+      expect(validGrammarModesForId(id).sort(), `${id}: all three faces valid`).toEqual([
+        'fill-blank',
+        'recall',
+        'translation',
+      ]);
+    }
+    const ka = resolveGrammarSrsCard('gr-desu-qa', 'fill-blank', { now: NOW });
+    const ne = resolveGrammarSrsCard('gr-desune', 'fill-blank', { now: NOW });
+    expect(ka.unknown).toBe(false);
+    expect(ne.unknown).toBe(false);
+    expect(ka.fillBlank!.answer).toBe('か');
+    expect(ne.fillBlank!.answer).toBe('ね');
+    expect(ka.pattern).toBe('AはBですか');
+    expect(ne.pattern).toBe('Aですね');
   });
 });
 

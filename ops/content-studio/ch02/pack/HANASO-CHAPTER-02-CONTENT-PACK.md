@@ -2,7 +2,7 @@
 
 <!-- ==== SECTION: HEADER ==== -->
 - بسته: HANASO-CONTENT-PACK/1.0 · فصل: `first-meeting-01`
-- gitCommit: `deabb3f5c63f92dca60538eb0944bcf5e69be64f` · sourceDigest: `40663af47482eecf1fbc8534a85543a8bfadbd2fd244749da34cedb1301d9b6f` · registryDigest: `dc0b2658` · payloadDigest: `536936278a03e653a4210e57eb2f185ef3b35cfe63c324cb23aa0e1fcabf393a`
+- gitCommit: `d5481819eedbc08a5690b28179c438e6925056b7` · sourceDigest: `de779d4da6689f3ee0ef2c9a93254d3c606eb53923043c075705ce6cc549ae9a` · registryDigest: `3df4cf39` · payloadDigest: `39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c`
 - این فایل = کل بسته در یک فایل (README + manifest + reference + ۳۰ ایستگاه). نشانه‌های `SECTION` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
 <!-- ==== /SECTION ==== -->
 
@@ -60,11 +60,11 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 این بسته به نسخهٔ مشخصی از محتوای مخزن گره خورده است:
 
 ```yaml
-gitCommit: deabb3f5c63f92dca60538eb0944bcf5e69be64f
-sourceDigest: 40663af47482eecf1fbc8534a85543a8bfadbd2fd244749da34cedb1301d9b6f
-registryDigest: dc0b2658
-payloadDigest: 536936278a03e653a4210e57eb2f185ef3b35cfe63c324cb23aa0e1fcabf393a
-exportedAt: 2026-12-16T11:05:21.761Z
+gitCommit: d5481819eedbc08a5690b28179c438e6925056b7
+sourceDigest: de779d4da6689f3ee0ef2c9a93254d3c606eb53923043c075705ce6cc549ae9a
+registryDigest: 3df4cf39
+payloadDigest: 39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c
+exportedAt: 2026-12-18T13:35:42.365Z
 contract: HANASO-CONTENT-PACK/1.0
 ```
 
@@ -84,11 +84,11 @@ contract: HANASO-CONTENT-PACK/1.0
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: deabb3f5c63f92dca60538eb0944bcf5e69be64f
-sourceDigest: 40663af47482eecf1fbc8534a85543a8bfadbd2fd244749da34cedb1301d9b6f
-registryDigest: dc0b2658
-payloadDigest: 536936278a03e653a4210e57eb2f185ef3b35cfe63c324cb23aa0e1fcabf393a
-exportedAt: 2026-12-16T11:05:21.761Z
+gitCommit: d5481819eedbc08a5690b28179c438e6925056b7
+sourceDigest: de779d4da6689f3ee0ef2c9a93254d3c606eb53923043c075705ce6cc549ae9a
+registryDigest: 3df4cf39
+payloadDigest: 39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c
+exportedAt: 2026-12-18T13:35:42.365Z
 contract: HANASO-CONTENT-PACK/1.0
 chapterTitleFa: "فصل ۰۲ — اولین آشنایی و معرفی خود"
 canDoFa: "در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی."
@@ -96,7 +96,7 @@ level: L2
 prerequisiteChapter: kana-foundation-01
 dialogueSlug: first-meeting-01
 estMinutes: 110
-counts: {stations: 30, exercises: 123, words: 11, grammar: 5, expressions: 8, kanji: 2, dialogueLines: 13}
+counts: {stations: 30, exercises: 123, words: 11, grammar: 6, expressions: 8, kanji: 2, dialogueLines: 13}
 protected: [شناسه‌های سیستمی, روابط Knowledge Registry, پیش‌نیازها, ترتیب ایستگاه‌ها, ترتیب/نوع بلوک‌ها, بانک تسلط, fsrsItems]
 editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌ها(برچسب), پاسخ درست, Hint, بازخورد, مثال‌ها(در محدودهٔ دانش), difficulty, op]
 ---
@@ -299,7 +299,7 @@ doc: reference-grammar
 chapter: first-meeting-01
 ---
 
-# مرجع گرامر فصل (۵ خوشه — محدودهٔ واقعی فصل)
+# مرجع گرامر فصل (۶ خوشه — محدودهٔ واقعی فصل)
 
 ### `gr-desu-identity` — AはBです
 - بیان هویت یا نقش به‌شکل مودبانه — «A، B است». در این الگو، は موضوع جمله را نشان می‌دهد و «وا» خوانده می‌شود؛ همیشه آن را معادل دقیق فاعل ندان.
@@ -321,22 +321,38 @@ chapter: first-meeting-01
   - `わたし＿＿＿ちゅうごくじんです。` → پاسخ: `は` — ذرهٔ موضوع — «دربارهٔ من»
   - `わたしは ちゅうごくじん＿＿＿。` → پاسخ: `です` — دال مودبانهٔ جملهٔ هویتی
 
-### `gr-desu-qa` — ですか / ですね
-- پرسش و تأیید هویت
-- خطوط منبع: `s-first-meeting-01-l5`
+### `gr-desu-qa` — AはBですか
+- پرسش بله/خیر دربارهٔ هویت — «A، B است؟».
+- خطوط منبع: `s-first-meeting-01-l7`
 - کارت FSRS: `gr-fm01-desu-qa`
-- مفهوم: پرسشی‌کردن و تأییدکردن جملهٔ هویتی: با افزودن ذرهٔ پرسش یا ذرهٔ تأیید به پایان جملهٔ مودبانه، همان الگو به پرسش یا درخواستِ تأیید تبدیل می‌شود.
-- کاربرد: پرسیدن هویت یا نقش کسی («چینی هستید؟»)، پرسیدن «چه کسی؟» و با تأییدی، ابراز درک و همدلی با حرف طرف مقابل.
-- ساختار: `ですか` = پرسش مودبانه — جملهٔ هویتی را سؤالی می‌کند؛ `ですね` = تأیید و ابراز درک — از طرف مقابل توافق می‌خواهد
-- عناصر کلیدی: `か` · `ね`
+- مفهوم: پرسشی‌کردن جملهٔ هویتی مودبانه: با افزودن ذرهٔ پرسش به پایان جمله، همان الگوی شناسنامه‌ای به یک پرسش بله/خیر تبدیل می‌شود.
+- کاربرد: پرسیدن هویت یا نقش کسی («چینی هستید؟»)، پرسیدن «چه کسی؟» و پرسیدن دربارهٔ شخص سوم به شکل مودبانه.
+- ساختار: `Aは` = موضوع + ذرهٔ موضوع — دربارهٔ چه کسی می‌پرسی؛ `B` = هویت یا نقشی که درباره‌اش می‌پرسی؛ `です` = دال مودبانه — جمله را رسمی می‌کند؛ `か` = ذرهٔ پرسش — جملهٔ خبری را به پرسش بله/خیر تبدیل می‌کند
+- عناصر کلیدی: `か`
 - مثال‌ها:
   - ソラさんは ちゅうごくじんですか。［ソラさんは ちゅうごくじんですか。］ — سورا-سان، چینی هستید؟
   - あのかたは どなたですか。［あのかたは どなたですか。］ — ایشان چه کسی هستند؟
-- وجه یادآوری (A) — نشانه: می‌خواهی جملهٔ هویتی مودبانه را سؤالی کنی (مثل «چینی هستید؟») یا با صدای تأییدی از طرف مقابل توافق بخواهی. چه چیزی به پایان جمله می‌افزایی؟
+- وجه یادآوری (A) — نشانه: می‌خواهی جملهٔ هویتی مودبانه را به یک پرسش بله/خیر تبدیل کنی (مثل «چینی هستید؟» یا «ایشان چه کسی هستند؟»). چه چیزی به پایان جمله می‌افزایی؟
 - وجه ترجمه (B):
   - آیا کیم-سان چینی است؟ → `キムさんは ちゅうごくじんですか。` (پاسخ‌های معتبر دیگر: `キムさんは中国人ですか。`)
 - وجه جای خالی (C):
   - `ソラさんは ちゅうごくじんです＿＿＿。` → پاسخ: `か` — ذرهٔ پرسش — پایان سؤال
+
+### `gr-desune` — Aですね
+- تأیید چیزی که فهمیده‌ای — «پس … هستید، درست است؟».
+- خطوط منبع: `s-first-meeting-01-l5`
+- کارت FSRS: `gr-fm01-desune`
+- مفهوم: تأیید و درخواست توافق: وقتی چیزی را شنیده یا فهمیده‌ای و می‌خواهی مطمئن شوی، ذرهٔ تأیید را به پایان جملهٔ مودبانه می‌افزایی و از طرف مقابل همدلی می‌خواهی.
+- کاربرد: تأیید نام یا هویتی که تازه شنیده‌ای («پس سورا-سان هستید، درست است؟») و ابراز درک مشترک با حرف طرف مقابل.
+- ساختار: `A` = موضوع — چیزی که تازه فهمیده‌ای و تأییدش می‌خواهی؛ `です` = دال مودبانه — جمله را رسمی می‌کند؛ `ね` = ذرهٔ تأیید — درک مشترک و توافق می‌خواهد، نه پاسخ واقعی
+- عناصر کلیدی: `ね`
+- مثال‌ها:
+  - ソラさんですね。［ソラさんですね。］ — پس سورا-سان هستید، درست است؟
+- وجه یادآوری (A) — نشانه: نام یا هویت کسی را تازه شنیده‌ای و می‌خواهی به شکل مودبانه بگویی «پس … هستید، درست است؟» و از او توافق بخواهی. چه چیزی به پایان جملهٔ مودبانه می‌افزایی؟
+- وجه ترجمه (B):
+  - پس سورا-سان هستید، درست است؟ → `ソラさんですね。`
+- وجه جای خالی (C):
+  - `ソラさんです＿＿＿。` → پاسخ: `ね` — ذرهٔ تأیید — درک مشترک، نه پرسش واقعی
 
 ### `gr-mo` — AもBです
 - نشان دادن «هم/نیز» — وقتی A هم مانند فرد یا چیزی که پیش‌تر مطرح شده، در همان دسته قرار می‌گیرد. در این الگوی ساده، も به‌جای は می‌آید.
@@ -388,7 +404,7 @@ chapter: first-meeting-01
 - وجه جای خالی (C):
   - `かんこく＿＿＿ きました。` → پاسخ: `から` — ذرهٔ مبدأ — «از»
 
-> محدوده: فقط همین ۵ الگو در این فصل تدریس می‌شوند. `でした` و هر الگوی دیگر ممنوع است مگر در `proposed_new_content`.
+> محدوده: فقط همین ۶ الگو در این فصل تدریس می‌شوند. `でした` و هر الگوی دیگر ممنوع است مگر در `proposed_new_content`.
 
 
 <!-- ==== /SECTION ==== -->
@@ -530,7 +546,7 @@ scene: "کافه‌ای کوچک نزدیک دانشگاه در توکیو، ب�
 - **ژاپنی:** ソラさんですね。ちゅうごくじんですか。
 - **تایپ‌ها:** ソラさん[ソラさん] です[です] ね[ね] 。[。] ちゅうごくじん[ちゅうごくじん] です[です] か[か] 。[。]
 - **فارسی:** پس شما سورا-سان هستید. چینی هستید؟
-- تدریس: `gr-desu-qa` · `voc-chuugokujin`
+- تدریس: `gr-desune` · `gr-desu-qa` · `voc-chuugokujin`
 - صوت: 🎧
 
 ### s-first-meeting-01-l6 — سورا
@@ -652,7 +668,7 @@ chapter: first-meeting-01
 schemaVersion: 1
 doc: reference-knowledge-map
 chapter: first-meeting-01
-registryDigest: dc0b2658
+registryDigest: 3df4cf39
 ---
 
 # نقشهٔ دانش هر ایستگاه — «چه چیزی در کجا تدریس می‌شود»
@@ -691,121 +707,121 @@ registryDigest: dc0b2658
 
 ### 7. `stn-fm01-05-grammar-qa` (grammar)
 - تا قبل این ایستگاه: 303 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `chrk-hai` · `desu-question`
-- مجموع تا پایان ایستگاه: 289 مدخل
+- در این ایستگاه تدریس می‌شود: `chrk-hai` · `desu-question` · `gr-desu-qa`
+- مجموع تا پایان ایستگاه: 290 مدخل
 
 ### 8. `stn-fm01-desune` (grammar)
-- تا قبل این ایستگاه: 305 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `desune-confirmation` · `gr-desu-qa`
+- تا قبل این ایستگاه: 306 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `desune-confirmation` · `gr-desune`
 - مجموع تا پایان ایستگاه: 289 مدخل
 
 ### 9. `stn-fm01-07-listen` (listen)
-- تا قبل این ایستگاه: 307 مدخل دانش
+- تا قبل این ایستگاه: 308 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `listen-mora-rhythm`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 10. `stn-fm01-08-practice` (practice)
-- تا قبل این ایستگاه: 308 مدخل دانش
+- تا قبل این ایستگاه: 309 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `self-intro-practice`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 11. `stn-fm01-09-integrate` (integrate)
-- تا قبل این ایستگاه: 309 مدخل دانش
+- تا قبل این ایستگاه: 310 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `self-intro-production`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 12. `stn-fm01-10-reconnect` (anchor)
-- تا قبل این ایستگاه: 310 مدخل دانش
+- تا قبل این ایستگاه: 311 مدخل دانش
 - در این ایستگاه تدریس می‌شود: —
 - مجموع تا پایان ایستگاه: 287 مدخل
 
 ### 13. `stn-fm01-asking-person` (vocab)
-- تا قبل این ایستگاه: 310 مدخل دانش
+- تا قبل این ایستگاه: 311 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `asking-about-person` · `chrk-anokata-donata` · `voc-anokata`
 - مجموع تا پایان ایستگاه: 290 مدخل
 
 ### 14. `stn-fm01-12-grammar-mo` (grammar)
-- تا قبل این ایستگاه: 313 مدخل دانش
+- تا قبل این ایستگاه: 314 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `gr-mo`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 15. `stn-fm01-11-vocab2` (vocab)
-- تا قبل این ایستگاه: 314 مدخل دانش
+- تا قبل این ایستگاه: 315 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `kankokujin-word` · `voc-kankokujin`
 - مجموع تا پایان ایستگاه: 289 مدخل
 
 ### 16. `stn-fm01-13-grammar-dewa` (grammar)
-- تا قبل این ایستگاه: 316 مدخل دانش
+- تا قبل این ایستگاه: 317 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `gr-dewa-arimasen`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 17. `stn-fm01-14-expression` (expression)
-- تا قبل این ایستگاه: 317 مدخل دانش
+- تا قبل این ایستگاه: 318 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `chrk-iie`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 18. `stn-fm01-reactions` (expression)
-- تا قبل این ایستگاه: 318 مدخل دانش
+- تا قبل این ایستگاه: 319 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `chrk-soodesuka` · `chrk-wakarimashita` · `reaction-to-news`
 - مجموع تا پایان ایستگاه: 290 مدخل
 
 ### 19. `stn-fm01-15-listen` (listen)
-- تا قبل این ایستگاه: 321 مدخل دانش
+- تا قبل این ایستگاه: 322 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `listen-mora-n`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 20. `stn-fm01-origin-words` (vocab)
-- تا قبل این ایستگاه: 322 مدخل دانش
+- تا قبل این ایستگاه: 323 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `origin-pattern` · `voc-kara` · `voc-kimashita`
 - مجموع تا پایان ایستگاه: 290 مدخل
 
 ### 21. `stn-fm01-16-grammar-kara` (grammar)
-- تا قبل این ایستگاه: 325 مدخل دانش
+- تا قبل این ایستگاه: 326 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `gr-kara-kimashita`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 22. `stn-fm01-nationality-vs-origin` (grammar)
-- تا قبل این ایستگاه: 326 مدخل دانش
+- تا قبل این ایستگاه: 327 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `nationality-vs-origin`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 23. `stn-fm01-17-practice` (practice)
-- تا قبل این ایستگاه: 327 مدخل دانش
+- تا قبل این ایستگاه: 328 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `correction-origin-practice`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 24. `stn-fm01-18-integrate` (integrate)
-- تا قبل این ایستگاه: 328 مدخل دانش
+- تا قبل این ایستگاه: 329 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `final-mission`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 25. `stn-fm01-23-kanji` (kanji)
-- تا قبل این ایستگاه: 329 مدخل دانش
+- تا قبل این ایستگاه: 330 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `kj-4eba`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 26. `stn-fm01-kanji-kuni` (kanji)
-- تا قبل این ایستگاه: 330 مدخل دانش
+- تا قبل این ایستگاه: 331 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `kj-56fd`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 27. `stn-fm01-opt-countries` (deepdive)
-- تا قبل این ایستگاه: 331 مدخل دانش
+- تا قبل این ایستگاه: 332 مدخل دانش
 - در این ایستگاه تدریس می‌شود: —
 - مجموع تا پایان ایستگاه: 287 مدخل
 
 ### 28. `stn-fm01-opt-jobs` (deepdive)
-- تا قبل این ایستگاه: 331 مدخل دانش
+- تا قبل این ایستگاه: 332 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `jobs-recognition`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 29. `stn-fm01-opt-review-desu` (review)
-- تا قبل این ایستگاه: 332 مدخل دانش
+- تا قبل این ایستگاه: 333 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `review-desu`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 30. `stn-fm01-opt-drill` (review)
-- تا قبل این ایستگاه: 333 مدخل دانش
+- تا قبل این ایستگاه: 334 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `drill-discrimination`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
@@ -3302,6 +3318,7 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems:
+    - gr-fm01-desu-qa
     - chrk-fm01-hai
 titleFa: سؤال بله/خیر با ですか
 objectiveFa: یک جملهٔ خبری ساده را به سؤال بله/خیر تبدیل کن.
@@ -3309,8 +3326,9 @@ knowledge:
   taughtHere:
     - chrk-hai
     - desu-question
+    - gr-desu-qa
   cumulativeBeforeCount: 303
-  cumulativeCount: 289
+  cumulativeCount: 290
 ---
 
 # ایستگاه ۷ — سؤال بله/خیر با ですか
@@ -3319,7 +3337,7 @@ knowledge:
 - هدف: یک جملهٔ خبری ساده را به سؤال بله/خیر تبدیل کن.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-03-grammar-desu` · `stn-fm01-06-expression`
 - خطوط مکالمه: `s-first-meeting-01-l7`
-- در این ایستگاه تدریس می‌شود: `chrk-hai` · `desu-question`
+- در این ایستگاه تدریس می‌شود: `chrk-hai` · `desu-question` · `gr-desu-qa`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
@@ -3655,14 +3673,14 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems:
-    - gr-fm01-desu-qa
+    - gr-fm01-desune
 titleFa: تأیید با ですね
 objectiveFa: ですね را از سؤال مستقیم ですか تشخیص بده.
 knowledge:
   taughtHere:
     - desune-confirmation
-    - gr-desu-qa
-  cumulativeBeforeCount: 305
+    - gr-desune
+  cumulativeBeforeCount: 306
   cumulativeCount: 289
 ---
 
@@ -3672,7 +3690,7 @@ knowledge:
 - هدف: ですね را از سؤال مستقیم ですか تشخیص بده.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-05-grammar-qa`
 - خطوط مکالمه: `s-first-meeting-01-l5`
-- در این ایستگاه تدریس می‌شود: `desune-confirmation` · `gr-desu-qa`
+- در این ایستگاه تدریس می‌شود: `desune-confirmation` · `gr-desune`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 
@@ -3997,7 +4015,7 @@ objectiveFa: موراهای اصلی چند واژهٔ فصل را با دقت �
 knowledge:
   taughtHere:
     - listen-mora-rhythm
-  cumulativeBeforeCount: 307
+  cumulativeBeforeCount: 308
   cumulativeCount: 288
 ---
 
@@ -4294,7 +4312,7 @@ objectiveFa: واژگان و دو الگوی خبری/پرسشی را در جم�
 knowledge:
   taughtHere:
     - self-intro-practice
-  cumulativeBeforeCount: 308
+  cumulativeBeforeCount: 309
   cumulativeCount: 288
 ---
 
@@ -4710,7 +4728,7 @@ objectiveFa: یک معرفی کوتاه و شخصی بساز؛ نه بازساز
 knowledge:
   taughtHere:
     - self-intro-production
-  cumulativeBeforeCount: 309
+  cumulativeBeforeCount: 310
   cumulativeCount: 288
 ---
 
@@ -4867,7 +4885,7 @@ titleFa: بازگشت به نیمهٔ دوم مکالمه
 objectiveFa: تغییر کلی موقعیت در نیمهٔ دوم را متوجه شو.
 knowledge:
   taughtHere: []
-  cumulativeBeforeCount: 310
+  cumulativeBeforeCount: 311
   cumulativeCount: 287
 ---
 
@@ -5094,7 +5112,7 @@ knowledge:
     - asking-about-person
     - chrk-anokata-donata
     - voc-anokata
-  cumulativeBeforeCount: 310
+  cumulativeBeforeCount: 311
   cumulativeCount: 290
 ---
 
@@ -5446,7 +5464,7 @@ objectiveFa: بگو فرد دیگری نیز در همان دسته قرار م�
 knowledge:
   taughtHere:
     - gr-mo
-  cumulativeBeforeCount: 313
+  cumulativeBeforeCount: 314
   cumulativeCount: 288
 ---
 
@@ -5798,7 +5816,7 @@ knowledge:
   taughtHere:
     - kankokujin-word
     - voc-kankokujin
-  cumulativeBeforeCount: 314
+  cumulativeBeforeCount: 315
   cumulativeCount: 289
 ---
 
@@ -6115,7 +6133,7 @@ objectiveFa: یک هویت را به شکل مؤدبانه رد کن.
 knowledge:
   taughtHere:
     - gr-dewa-arimasen
-  cumulativeBeforeCount: 316
+  cumulativeBeforeCount: 317
   cumulativeCount: 288
 ---
 
@@ -6410,7 +6428,7 @@ objectiveFa: یک حدس نادرست را رد کن و اطلاعات درست 
 knowledge:
   taughtHere:
     - chrk-iie
-  cumulativeBeforeCount: 317
+  cumulativeBeforeCount: 318
   cumulativeCount: 288
 ---
 
@@ -6685,7 +6703,7 @@ knowledge:
     - chrk-soodesuka
     - chrk-wakarimashita
     - reaction-to-news
-  cumulativeBeforeCount: 318
+  cumulativeBeforeCount: 319
   cumulativeCount: 290
 ---
 
@@ -6955,7 +6973,7 @@ objectiveFa: صدای ん را به‌عنوان یک واحد ریتمی کام
 knowledge:
   taughtHere:
     - listen-mora-n
-  cumulativeBeforeCount: 321
+  cumulativeBeforeCount: 322
   cumulativeCount: 288
 ---
 
@@ -7251,7 +7269,7 @@ knowledge:
     - origin-pattern
     - voc-kara
     - voc-kimashita
-  cumulativeBeforeCount: 322
+  cumulativeBeforeCount: 323
   cumulativeCount: 290
 ---
 
@@ -7598,7 +7616,7 @@ objectiveFa: بتوانی بگویی از کجا آمده‌ای.
 knowledge:
   taughtHere:
     - gr-kara-kimashita
-  cumulativeBeforeCount: 325
+  cumulativeBeforeCount: 326
   cumulativeCount: 288
 ---
 
@@ -7906,7 +7924,7 @@ objectiveFa: بدانی ملیت و محل آمدن دو پرسش متفاوت�
 knowledge:
   taughtHere:
     - nationality-vs-origin
-  cumulativeBeforeCount: 326
+  cumulativeBeforeCount: 327
   cumulativeCount: 288
 ---
 
@@ -8214,7 +8232,7 @@ objectiveFa: مفاهیم بخش دوم را در چند موقعیت متفاو
 knowledge:
   taughtHere:
     - correction-origin-practice
-  cumulativeBeforeCount: 327
+  cumulativeBeforeCount: 328
   cumulativeCount: 288
 ---
 
@@ -8533,7 +8551,7 @@ objectiveFa: به یک حدس اشتباه پاسخ بده، اطلاعات در
 knowledge:
   taughtHere:
     - final-mission
-  cumulativeBeforeCount: 328
+  cumulativeBeforeCount: 329
   cumulativeCount: 288
 ---
 
@@ -8694,7 +8712,7 @@ objectiveFa: معنی 人 و خوانش آن را در واژه‌های ملی�
 knowledge:
   taughtHere:
     - kj-4eba
-  cumulativeBeforeCount: 329
+  cumulativeBeforeCount: 330
   cumulativeCount: 288
 ---
 
@@ -8999,7 +9017,7 @@ objectiveFa: معنی 国 و خوانش آن را در واژه‌های همی�
 knowledge:
   taughtHere:
     - kj-56fd
-  cumulativeBeforeCount: 330
+  cumulativeBeforeCount: 331
   cumulativeCount: 288
 ---
 
@@ -9297,7 +9315,7 @@ titleFa: گسترش الگوی کشور و ملیت (اختیاری)
 objectiveFa: الگوی «نام کشور + じん» را روی چند نمونهٔ تازه ببین.
 knowledge:
   taughtHere: []
-  cumulativeBeforeCount: 331
+  cumulativeBeforeCount: 332
   cumulativeCount: 287
 ---
 
@@ -9563,7 +9581,7 @@ objectiveFa: چند واژهٔ شغلی را برای شناخت بیشتر بب
 knowledge:
   taughtHere:
     - jobs-recognition
-  cumulativeBeforeCount: 331
+  cumulativeBeforeCount: 332
   cumulativeCount: 288
 ---
 
@@ -9844,7 +9862,7 @@ objectiveFa: سه تمرین کوتاه برای تشخیص موضوع، ساخ�
 knowledge:
   taughtHere:
     - review-desu
-  cumulativeBeforeCount: 332
+  cumulativeBeforeCount: 333
   cumulativeCount: 288
 ---
 
@@ -10064,7 +10082,7 @@ objectiveFa: چند تمایز دشوار این فصل را در چهار سؤ�
 knowledge:
   taughtHere:
     - drill-discrimination
-  cumulativeBeforeCount: 333
+  cumulativeBeforeCount: 334
   cumulativeCount: 288
 ---
 
@@ -10103,9 +10121,9 @@ op: keep
 id: ex-fm01-or30-desuka
 type: response-select
 targetSkill: grammar
-targetConcept: gr-desu-qa
+targetConcept: desune-confirmation
 assessesConcepts:
-  - gr-desu-qa
+  - desune-confirmation
 lineRef: null
 difficulty: 3
 promptFa: می‌خواهی چیزی را که فهمیده‌ای تأیید کنی، نه سؤال مستقیم بپرسی. کدام پایان مناسب است؟
@@ -10137,7 +10155,7 @@ feedback:
 assessmentRole: practice
 referenceBlockId: blk-or30-scene
 ```
-- هدف: `gr-desu-qa`
+- هدف: `desune-confirmation`
 - صوت: —
 - Hint (F2): سؤال مستقیم با か ساخته می‌شود.
 
