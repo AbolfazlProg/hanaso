@@ -338,12 +338,14 @@ export function KanjiReviewRunner({
           <WritingReviewStepper
             /* the glyph NEVER appears in the prompt — the hint is the only
              * guidance; the answer reveals on the back (and the completed
-             * slot after the learner writes it). */
+             * slot after the learner writes it). The pad's aria-label is
+             * NEUTRAL too (§۲ zero-leak: the default would NAME the glyph). */
             units={[{ char: card.literal, kind: 'kanji', available: true }]}
             promptFa={fa.kanjiReview.writingPrompt}
             reading={null}
             readingHiddenDefault
             audioAvailable={false}
+            padAriaLabelFa="محل نوشتن کانجی از حافظه"
             onDone={(results) => setWritingResults(results)}
             doneLabelFa={fa.kanjiReview.writingAnswerLabel}
           />

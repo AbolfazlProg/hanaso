@@ -133,6 +133,9 @@ export function VocabWritingPad({
       readingHiddenDefault={readingHiddenDefault}
       onPlayAudio={onPlayAudio}
       audioAvailable={audioAvailable}
+      /* §۲ zero-leak: the word's characters are the ANSWER — the pad's aria
+       * label must not name them (the Persian meaning prompt stays). */
+      padAriaLabelFa="محل نوشتن واژه از حافظه"
       onDone={onDone}
     />
   );

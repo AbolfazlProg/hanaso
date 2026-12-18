@@ -513,6 +513,9 @@ export function KanaReviewRunner({
                     readingHiddenDefault={false}
                     onPlayAudio={() => void play(card.audio)}
                     audioAvailable={!!card.audio}
+                    /* §۲ zero-leak: the glyph is the ANSWER — the pad's aria
+                     * label must not name it (the romaji prompt stays). */
+                    padAriaLabelFa="محل نوشتن کانا از حافظه"
                     onDone={(results) => {
                       writingResultsRef.current = results;
                     }}
