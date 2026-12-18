@@ -1,13 +1,13 @@
 /**
  * HANASO — POST /api/review/kanji (owner mission 2026-12-14 «یک کارت اصلی،
- * یک FSRS» for every content type).
+ * یک FSRS»; KANJI-REVIEW 2026-12-18 — the three facets).
  *
  * The kanji review submit: ONE graded retrieval for the kanji's ONE review
- * card, measured by the served method (recognition / writing — the Mode
- * Selector's choice). Contract (the kana/vocab routes' law verbatim):
+ * card, measured by the served facet (meaning / reading / writing — the
+ * Facet Selector's choice). Contract (the kana/vocab routes' law verbatim):
  *  - the rating advances the kanji's SINGLE FSRS card exactly once; Again
  *    moves it into Relearning — never a new card, never a second schedule;
- *  - the method's performance row is recorded with the served mode's id;
+ *  - the facet's performance row is recorded with the served facet's id;
  *  - idempotent on clientReviewId (a replayed submit returns the original
  *    outcome as a duplicate);
  *  - NO session writes live here: the ONE pinned review session
@@ -27,7 +27,7 @@ export const dynamic = 'force-dynamic';
 
 const reviewInputSchema = z.object({
   kanjiId: z.string().min(1).max(64),
-  mode: z.string().refine(isKanjiSrsMode, 'mode باید یکی از recognition/writing باشد.'),
+  mode: z.string().refine(isKanjiSrsMode, 'mode باید یکی از meaning/reading/writing باشد.'),
   rating: z.enum(['again', 'hard', 'good', 'easy']),
   clientReviewId: z.string().uuid(),
   recorded: z.boolean().optional(),

@@ -1,21 +1,20 @@
 /**
- * HANASO — KANJI-SRS STORE (owner mission 2026-12-14 «یک کارت اصلی، یک FSRS»).
+ * HANASO — KANJI-SRS STORE (owner mission 2026-12-14 «یک کارت اصلی، یک FSRS»;
+ * KANJI-REVIEW 2026-12-18: the three facets — meaning / reading / writing).
  *
- * The kanji's ONE review item + its two assessment modes (recognition /
- * writing) — persisted in `app.kanji_srs_cards` (one row per (learner,
- * kanji)) with the per-mode bookkeeping in `mode_stats` jsonb. The revlogs
- * land in `app.kanji_srs_revlogs` (idempotent on clientReviewId).
+ * The kanji's ONE review item + its three assessment facets — persisted in
+ * `app.kanji_srs_cards` (one row per (learner, kanji)) with the per-facet
+ * bookkeeping in `mode_stats` jsonb. The revlogs land in
+ * `app.kanji_srs_revlogs` (idempotent on clientReviewId).
+ *
+ * The VALID facet set is content-derived (`validKanjiModesForId` — a facet
+ * without its authored dossier content never serves; the grammar law). A
+ * pre-2026-12-18 row's `recognition` performance carries onto the `meaning`
+ * facet (the same glyph→concept direction) — never reset, never guessed.
  *
  * NO session machinery lives here: the ONE pinned review session
  * (`review_all_sessions`) owns every queue/pointer/reveal for every content
  * type — this store only reads/writes review items.
- *
- * The legacy carry (`migrateLegacyKanjiCards`) retires the old two-schedule
- * `kj-rec-*`/`kj-wri-*` pair: the recognition row's schedule becomes the
- * kanji's single FSRS card (progress preserved, never reset); the writing
- * mode's performance row seeds from the writing row's real reps; both legacy
- * rows retire (kind → '*-migrated') so the old queue stops serving them.
- * Idempotent — retired rows never re-migrate.
  */
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
@@ -25,12 +24,13 @@ import { fsrsCards, kanjiSrsCards, kanjiSrsRevlogs } from '../../../db/schema';
 import { createEmptyCard, type Card } from '@/modules/fsrs';
 import type { FsrsProfile } from '@/modules/kana-srs/engine';
 import type { FsrsRating } from '@/modules/fsrs/integration';
+import { validKanjiModesForId } from './resolve';
 import {
   applyKanjiSrsReview,
   buildKanjiSrsQueueWithCount,
   createKanjiSrsCard,
   ensureCoverageKanjiModes,
-  validKanjiModes,
+  normalizeKanjiModeStats,
   type KanjiSrsCard,
   type KanjiSrsMode,
   type KanjiSrsQueueEntry,
@@ -132,13 +132,17 @@ function rowToCard(row: KanjiRow, now: Date): KanjiSrsCard {
     // a pre-mode row without the single card: an honest empty New card (never
     // a guessed schedule — the migration seeds real ones)
     card: row.card ? deserializeCard(row.card) : createEmptyCard(now),
-    modeStats: row.modeStats as KanjiSrsCard['modeStats'],
+    // the pre-2026-12-18 recognition facet carries onto meaning (honest
+    // carry — never reset); unknown keys drop out (honest-absent)
+    modeStats: normalizeKanjiModeStats(row.modeStats as Record<string, never>),
     introducedAt: row.introducedAt as KanjiSrsCard['introducedAt'],
-    phase: row.phase === 'adaptive' ? 'adaptive' : 'coverage',
+    phase: 'coverage',
     enrolledAt: row.enrolledAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };
-  card.validModes = validKanjiModes(card);
+  // the kanji-specific phase law (§۶) — re-derived from the FSRS reps
+  card.phase = card.card.reps < 2 ? 'coverage' : 'adaptive';
+  card.validModes = validKanjiModesForId(row.kanjiId);
   return card;
 }
 
@@ -178,7 +182,7 @@ export class InMemoryKanjiSrsStore implements KanjiSrsStore {
       if (!k.startsWith(`${userId}\u0000`)) continue;
       const { lastReviewAt: _lastReviewAt, ...rest } = row;
       void _lastReviewAt;
-      cards.push({ ...rest, validModes: validKanjiModes(row) });
+      cards.push({ ...rest, validModes: validKanjiModesForId(row.kanjiId) });
     }
     return buildKanjiSrsQueueWithCount(cards, now, limit);
   }
@@ -197,7 +201,7 @@ export class InMemoryKanjiSrsStore implements KanjiSrsStore {
         already.push(kanjiId);
         continue;
       }
-      const fresh = createKanjiSrsCard(kanjiId, station, now, validKanjiModes({ modeStats: {} }));
+      const fresh = createKanjiSrsCard(kanjiId, station, now, validKanjiModesForId(kanjiId));
       this.cards.set(k, fresh);
       enrolled.push(kanjiId);
     }
@@ -211,7 +215,7 @@ export class InMemoryKanjiSrsStore implements KanjiSrsStore {
     const materialized: Array<{ kanjiId: string; modes: string[] }> = [];
     for (const [k, row] of this.cards) {
       if (!k.startsWith(`${userId}\u0000`)) continue;
-      const valid = validKanjiModes(row);
+      const valid = validKanjiModesForId(row.kanjiId);
       const { card, added } = ensureCoverageKanjiModes(row, now, valid);
       if (added.length > 0) {
         Object.assign(row, card);
@@ -262,10 +266,12 @@ export class InMemoryKanjiSrsStore implements KanjiSrsStore {
           // card — progress preserved, never reset. The writing mode seeds
           // from the wri row's real reps (never a guessed rating).
           this.cards.set(k, {
-            ...createKanjiSrsCard(kanjiId, rec.enrolledStation, now, validKanjiModes({ modeStats: {} })),
+            ...createKanjiSrsCard(kanjiId, rec.enrolledStation, now, validKanjiModesForId(kanjiId)),
             card: rec.card,
+            // KANJI-REVIEW 2026-12-18: the legacy recognition direction IS the
+            // meaning facet — its real reps carry over (never a guessed rating).
             modeStats: {
-              recognition: {
+              meaning: {
                 covered: true,
                 coverageShown: Math.min(2, rec.card.reps),
                 timesSeen: rec.card.reps,
@@ -320,7 +326,7 @@ export class InMemoryKanjiSrsStore implements KanjiSrsStore {
     }
     const outcome = applyKanjiSrsReview(
       row,
-      { kanjiId: input.kanjiId, mode: input.mode, rating: input.rating, validModes: validKanjiModes(row) },
+      { kanjiId: input.kanjiId, mode: input.mode, rating: input.rating, validModes: validKanjiModesForId(input.kanjiId) },
       now,
       profile,
     );
@@ -349,7 +355,7 @@ export class InMemoryKanjiSrsStore implements KanjiSrsStore {
       if (!k.startsWith(`${userId}\u0000`)) continue;
       const { lastReviewAt: _lastReviewAt, ...rest } = row;
       void _lastReviewAt;
-      out.push({ ...rest, validModes: validKanjiModes(row) });
+      out.push({ ...rest, validModes: validKanjiModesForId(row.kanjiId) });
     }
     return out;
   }
@@ -412,7 +418,7 @@ export class PgKanjiSrsStore implements KanjiSrsStore {
     if (kanjiIds.length === 0) return { enrolled: [], already: [] };
     return runInTx(async (tx) => {
       const rows = kanjiIds.map((kanjiId) => {
-        const fresh = createKanjiSrsCard(kanjiId, station, now, validKanjiModes({ modeStats: {} }));
+        const fresh = createKanjiSrsCard(kanjiId, station, now, validKanjiModesForId(kanjiId));
         return {
           userId,
           kanjiId,
@@ -461,7 +467,7 @@ export class PgKanjiSrsStore implements KanjiSrsStore {
         },
         now,
       );
-      const valid = validKanjiModes(card);
+      const valid = validKanjiModesForId(row.kanjiId);
       const { card: next, added } = ensureCoverageKanjiModes(card, now, valid);
       if (added.length > 0) {
         updates.push({ kanjiId: row.kanjiId, modeStats: next.modeStats, introducedAt: next.introducedAt });
@@ -521,9 +527,10 @@ export class PgKanjiSrsStore implements KanjiSrsStore {
                 kanjiId,
                 enrolledStation: rec.enrolledStation,
                 card: recCard,
-                introducedAt: { recognition: now.toISOString() },
+                // the legacy recognition direction IS the meaning facet (§ KANJI-REVIEW)
+                introducedAt: { meaning: now.toISOString() },
                 modeStats: {
-                  recognition: {
+                  meaning: {
                     covered: true,
                     coverageShown: Math.min(2, recCard.reps),
                     timesSeen: recCard.reps,
@@ -621,7 +628,7 @@ export class PgKanjiSrsStore implements KanjiSrsStore {
       );
       const outcome = applyKanjiSrsReview(
         card,
-        { kanjiId: input.kanjiId, mode: input.mode, rating: input.rating, validModes: validKanjiModes(card) },
+        { kanjiId: input.kanjiId, mode: input.mode, rating: input.rating, validModes: validKanjiModesForId(input.kanjiId) },
         now,
         profile,
       );

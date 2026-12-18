@@ -55,10 +55,12 @@ import { SWAP_MS, SWAP_IN_MS } from '@/components/review-card/card-engine';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
 import { GrammarReviewRunner } from '@/app/review/grammar/grammar-review-runner';
+import { KanjiReviewRunner } from '@/app/review/kanji/kanji-review-runner';
 import { ReviewRunner } from '@/app/review/review-runner';
 import type { KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
 import type { GrammarSrsReviewCard } from '@/modules/grammar-srs/resolve';
+import type { KanjiSrsReviewCard, KanjiSrsMode } from '@/modules/kanji-srs/resolve';
 import type { ResolvedReviewCard } from '@/modules/fsrs/item-registry';
 import type { ReviewAllKind } from '@/modules/review/all-queue';
 import type { ReviewCategory } from '@/modules/review/unified-queue';
@@ -70,12 +72,12 @@ export interface AllRunnerEntry {
   kanaCard?: KanaSrsReviewCard;
   vocabCard?: VocabSrsReviewCard;
   legacyCard?: ResolvedReviewCard;
-  /** KANJI-SRS (2026-12-14): the kanji's ONE review card + the served method.
-   *  The card reuses the legacy kj face payload so the shared legacy renderer
-   *  renders it; the rating routes to the KANJI engine (never the legacy
-   *  two-schedule pair). */
-  kanjiCard?: ResolvedReviewCard;
-  kanjiContext?: { kanjiId: string; mode: 'recognition' | 'writing' };
+  /** KANJI-SRS (KANJI-REVIEW 2026-12-18): the kanji's ONE review card built
+   *  for the SERVED facet (meaning / reading / writing) + the context the
+   *  kanji runner needs (the rating routes to the KANJI engine — never the
+   *  retired legacy kj-rec/kj-wri pair). */
+  kanjiCard?: KanjiSrsReviewCard;
+  kanjiContext?: { kanjiId: string; mode: KanjiSrsMode };
   /** GRAMMAR-SRS (GRAMMAR-REVIEW 2026-12-16): the grammar's ONE review card
    *  built for the SERVED face (recall / translation / fill-blank) + the
    *  context the grammar runner needs (the rating routes to the GRAMMAR
@@ -442,15 +444,15 @@ export function AllReviewRunner({
           />
         ) : null}
         {entry.kind === 'kanji' && entry.kanjiCard && entry.kanjiContext ? (
-          <ReviewRunner
+          <KanjiReviewRunner
             key={`${entry.refKey}#${serveSeq}`}
             cards={[entry.kanjiCard]}
             loadFailed={false}
             embedded
-            kanjiContext={entry.kanjiContext}
             initialRevealed={index === 0 ? initialRevealed : false}
             onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
             onBack={() => goBack()}
+            onReveal={(r) => void reveal(r)}
           />
         ) : null}
         {entry.kind === 'grammar' && entry.grammarCard ? (

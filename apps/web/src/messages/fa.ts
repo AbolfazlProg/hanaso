@@ -328,6 +328,37 @@ export const fa = {
     loadFailed: 'خواندن صف مرور گرامر ناموفق بود — بعداً تلاش کنید.',
     submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
   },
+  /* KANJI-REVIEW (2026-12-18) — the three-facet kanji review runner
+   * (/review/kanji — one kanji, one card, three facets). */
+  kanjiReview: {
+    title: 'مرور کانجی',
+    leadShort:
+      'هر کانجی یک کارت است با سه وجه (شناخت مفهوم، خواندن در واژگان، نوشتن از حافظه)؛ مرجع کامل همان پشت کارت است.',
+    skippedNote: 'این کارت را رد کردی؛ پیش از پایان این مرور، با همان وجه دوباره نمایش داده می‌شود.',
+    facetLabel: 'وجه این نوبت',
+    revealHint: 'اول از حافظه بگو، بعد نشان بده',
+    /* the three facets' prompts (the front's ONLY guidance — scheduler's
+       task line is the same text; this is the display mirror) */
+    meaningPrompt: 'این کانجی چه مفهومی دارد؟ مفهوم اصلی آن را از حافظه بیاور.',
+    readingPrompt: 'خوانش هر واژه را از حافظه بیاور — خوانش‌ها و فوریگانا را نمی‌بینی.',
+    writingPrompt: 'کانجی مشترک این واژه‌ها را از حافظه در کادر بنویس.',
+    readingWordsLabel: 'واژه‌هایی که این کانجی درشان نشسته:',
+    readingUntaughtBadge: 'کانجی‌های کم‌رنگ هنوز آموزش داده نشده‌اند — تمرکز روی کانجی پررنگ.',
+    writingCluesLabel: 'سرنخ‌ها',
+    /* the back's sections — the fixed teaching reference (§۳) */
+    readingAnswerLabel: 'خوانش واژه‌ها',
+    writingAnswerLabel: 'کانجی درست',
+    strokesUnit: 'ضربه',
+    conceptLabel: 'مفهوم و کاربرد',
+    componentsLabel: 'اجزای شکل',
+    moreDetails: 'جزئیات بیشتر',
+    strokeGuideLabel: 'راهنمای ترتیب ضربه‌ها',
+    strokeGuideMissing: 'راهنمای نوشتن این نویسه هنوز بارگذاری نشده است.',
+    unknownKanji: 'این کانجی در محتوای فعلی پیدا نشد.',
+    unknownKanjiNote: 'رتبه‌ای ثبت نمی‌شود — کارتِ بی‌محتوا از زمان‌بندی خارج نمی‌شود و فقط می‌توانی ردش کنی.',
+    loadFailed: 'خواندن صف مرور کانجی ناموفق بود — بعداً تلاش کنید.',
+    submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
+  },
   /* KANA-SRS (2026-12-05) — the per-dimension kana review runner (/review/kana). */
   kanaReview: {
     title: 'مرور کانا',

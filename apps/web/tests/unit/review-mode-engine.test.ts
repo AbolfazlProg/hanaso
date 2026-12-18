@@ -27,8 +27,10 @@ import {
   applyKanjiSrsReview,
   buildKanjiSrsQueueWithCount,
   createKanjiSrsCard,
-  predictNextKanjiMode,
-  validKanjiModes,
+  derivedKanjiPhase,
+  predictNextKanjiFacet,
+  KANJI_SRS_MODES,
+  type KanjiSrsCard,
 } from '@/modules/kanji-srs/scheduler';
 import { InMemoryKanjiSrsStore } from '@/modules/kanji-srs/store';
 import {
@@ -196,22 +198,44 @@ describe('coverage first, then adaptive — weaker methods get more practice', (
     expect(card.phase).toBe('coverage');
   });
 
-  it('an INVALID method never serves — the kanji two-phase gate', () => {
-    const card = createKanjiSrsCard('kj-4eba', null, NOW);
-    expect(validKanjiModes(card)).toEqual(['recognition']); // writing gated
-    const q = buildKanjiSrsQueueWithCount([card], NOW, 50);
-    expect(q.entries[0]!.mode).toBe('recognition');
-    // after recognition is graded, writing joins the valid set (the store
-    // resolves the valid set at read time — exactly this recomputation)
-    const rated = applyKanjiSrsReview(card, { kanjiId: 'kj-4eba', mode: 'recognition', rating: 'good' }, NOW).card;
-    expect(validKanjiModes(rated)).toEqual(['recognition', 'writing']);
-    const view = { ...rated, validModes: validKanjiModes(rated) as ['recognition', 'writing'] };
-    const q2 = buildKanjiSrsQueueWithCount(
-      [{ ...view, card: { ...view.card, due: new Date(NOW.getTime() + 60_000) } }],
+  it('the kanji coverage rotation — the first TWO reviews rotate, adaptive from the third (§۶)', () => {
+    const card = createKanjiSrsCard('kj-4eba', null, NOW, KANJI_SRS_MODES);
+    expect(derivedKanjiPhase(card)).toBe('coverage');
+    expect(predictNextKanjiFacet(card, NOW)).toBe('meaning'); // review #1
+    // review #1 graded Again — the rating does NOT deflect the rotation
+    // (the relearning repeat is NOT applied during the two coverage turns)
+    const rated1 = applyKanjiSrsReview(card, { kanjiId: 'kj-4eba', mode: 'meaning', rating: 'good' }, NOW).card;
+    expect(rated1.card.reps).toBe(1);
+    const due1 = { ...rated1, card: { ...rated1.card, due: new Date(NOW.getTime() + 60_000) } };
+    expect(derivedKanjiPhase(due1)).toBe('coverage');
+    expect(predictNextKanjiFacet(due1, new Date(NOW.getTime() + 120_000))).toBe('reading'); // review #2 — STILL the rotation
+    // review #2 graded Good — from the third review the adaptive selector owns it
+    const rated2 = applyKanjiSrsReview(
+      due1,
+      { kanjiId: 'kj-4eba', mode: 'reading', rating: 'good' },
       new Date(NOW.getTime() + 120_000),
-      50,
-    );
-    expect(q2.entries[0]!.mode).toBe('writing'); // the next uncovered method
+    ).card;
+    const due2 = { ...rated2, card: { ...rated2.card, due: new Date(NOW.getTime() + 180_000) } };
+    expect(derivedKanjiPhase(due2)).toBe('adaptive');
+    // writing was never served — its starvation share wins the third turn
+    expect(predictNextKanjiFacet(due2, new Date(NOW.getTime() + 240_000))).toBe('writing');
+    // the queue serves the SAME facet the selector picks (one entry, one facet)
+    const q = buildKanjiSrsQueueWithCount([due2 as KanjiSrsCard], new Date(NOW.getTime() + 240_000), 50);
+    expect(q.entries[0]!.mode).toBe('writing');
+    expect(q.entries[0]!.reason).toBe('adaptive');
+
+    /* the ADAPTIVE law from review 3: Again ↑ the facet's priority strongly —
+     * a failed facet beats even the never-served facet's starvation share. */
+    const rated1b = applyKanjiSrsReview(card, { kanjiId: 'kj-4eba', mode: 'meaning', rating: 'again' }, NOW).card;
+    const due1b = { ...rated1b, card: { ...rated1b.card, due: new Date(NOW.getTime() + 60_000) } };
+    const rated2b = applyKanjiSrsReview(
+      due1b,
+      { kanjiId: 'kj-4eba', mode: 'reading', rating: 'easy' },
+      new Date(NOW.getTime() + 120_000),
+    ).card;
+    const due2b = { ...rated2b, card: { ...rated2b.card, due: new Date(NOW.getTime() + 180_000) } };
+    expect(derivedKanjiPhase(due2b)).toBe('adaptive');
+    expect(predictNextKanjiFacet(due2b, new Date(NOW.getTime() + 240_000))).toBe('meaning'); // the weak facet
   });
 });
 
@@ -262,8 +286,8 @@ describe('the full-system audit invariants', () => {
     const cards = await getKanjiSrsStore().listCards(USER);
     expect(cards).toHaveLength(1); // ONE kanji card (never two schedules)
     expect(cards[0]!.card.reps).toBe(1); // the rec schedule carried
-    expect(cards[0]!.modeStats.recognition!.timesSeen).toBe(1);
-    expect(validKanjiModes(cards[0]!)).toEqual(['recognition', 'writing']); // both modes on the card
+    expect(cards[0]!.modeStats.meaning!.timesSeen).toBe(1); // the recognition carry lands on the meaning facet
+    expect(cards[0]!.validModes).toEqual(['meaning', 'reading', 'writing']); // all three facets (content-derived)
     // idempotent: re-migration duplicates nothing
     const again = await getKanjiSrsStore().migrateLegacyKanjiCards(USER, NOW);
     expect(again.migrated).toEqual([]);
@@ -275,18 +299,18 @@ describe('the full-system audit invariants', () => {
     const store = getKanjiSrsStore();
     const out = await store.submit(
       USER,
-      { kanjiId: 'kj-4eba', mode: 'recognition', rating: 'good', clientReviewId: 'kj-sub-1' },
+      { kanjiId: 'kj-4eba', mode: 'meaning', rating: 'good', clientReviewId: 'kj-sub-1' },
       NOW,
     );
     expect(out.outcome).toBe('applied');
     const cards = await store.listCards(USER);
     expect(cards).toHaveLength(1);
     expect(cards[0]!.card.reps).toBe(1);
-    expect(cards[0]!.modeStats.recognition!.lastRating).toBe('good');
+    expect(cards[0]!.modeStats.meaning!.lastRating).toBe('good');
     // a replayed submit is a duplicate — one rating, one FSRS answer
     const dup = await store.submit(
       USER,
-      { kanjiId: 'kj-4eba', mode: 'recognition', rating: 'easy', clientReviewId: 'kj-sub-1' },
+      { kanjiId: 'kj-4eba', mode: 'meaning', rating: 'easy', clientReviewId: 'kj-sub-1' },
       NOW,
     );
     expect(dup.outcome).toBe('duplicate');
@@ -356,12 +380,12 @@ describe('the kanji engine rides the same stores law', () => {
     expect(kanaQ.entries).toHaveLength(1);
     expect(kanaQ.entries[0]!.dimension).toBe('recognition');
     expect(kanjiQ.entries).toHaveLength(1);
-    expect(kanjiQ.entries[0]!.mode).toBe('recognition');
+    expect(kanjiQ.entries[0]!.mode).toBe('meaning'); // the coverage rotation's first facet
     expect(kanjiQ.dueCount).toBe(1);
-    // predictNextDimension / predictNextKanjiMode are pure observability of the same choice
+    // predictNextDimension / predictNextKanjiFacet are pure observability of the same choice
     const kanaCard = (await kana.listCards(USER))[0]!;
     expect(predictNextDimension(kanaCard, NOW)).toBe(kanaQ.entries[0]!.dimension);
     const kanjiCard = (await kanji.listCards(USER))[0]!;
-    expect(predictNextKanjiMode(kanjiCard, NOW)).toBe(kanjiQ.entries[0]!.mode);
+    expect(predictNextKanjiFacet(kanjiCard, NOW)).toBe(kanjiQ.entries[0]!.mode);
   });
 });
