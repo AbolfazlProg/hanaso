@@ -306,7 +306,10 @@ export function KanjiReviewRunner({
         /* C — the clue rows (kana + Persian meaning) + the hint + the shared
          * writing stepper: write FROM MEMORY in the square canvas; the
          * zero-spoiler guide law is the stepper's own (hint button only). */
-        <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5" data-kanji-front="writing">
+        <div
+          className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5"
+          data-kanji-front="writing"
+        >
           <p className="text-caption font-bold text-indigo-deep">
             {fa.kanjiReview.facetLabel}: {facetLabel}
           </p>
@@ -324,7 +327,11 @@ export function KanjiReviewRunner({
             ))}
           </ul>
           {card.writingHintFa ? (
-            <p className="max-w-md text-caption leading-[var(--leading-fa)] text-ink-soft" dir="rtl" data-kanji-writing-hint>
+            <p
+              className="max-w-md text-caption leading-[var(--leading-fa)] text-ink-soft"
+              dir="rtl"
+              data-kanji-writing-hint
+            >
               {card.writingHintFa}
             </p>
           ) : null}

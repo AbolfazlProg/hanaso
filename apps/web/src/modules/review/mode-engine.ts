@@ -252,12 +252,16 @@ export function applyModeReview<M extends string>(
 /* --------------------------------------------------- adaptive mode selection */
 
 /** The real-history weakness of one graded mode — the adaptive selection's
- *  core signal. Weak-rating counts, hard streaks and the last rating only. */
+ *  core signal. Weak-rating counts, hard streaks and the last rating only.
+ *  KANJI-REVIEW 2026-12-18 §۶ recalibration (the owner's graded ladder):
+ *  Again raises the need MORE than Hard in EVERY state — the old weights
+ *  tied a single-shot Again (2·1+2) with a single-shot Hard (1.5·1+1.5·1+1);
+ *  the again weights now dominate in every configuration. */
 export function modeWeakness<M extends string>(core: ModeCore<M>, mode: M): number {
   const perf = core.modeStats[mode];
   if (!perf) return 0;
-  const bonus = perf.lastRating === 'again' ? 2 : perf.lastRating === 'hard' ? 1 : 0;
-  return 2 * perf.againCount + 1.5 * perf.hardCount + 1.5 * perf.hardStreak + bonus;
+  const bonus = perf.lastRating === 'again' ? 2.5 : perf.lastRating === 'hard' ? 1 : 0;
+  return 2.5 * perf.againCount + 1.5 * perf.hardCount + 1.5 * perf.hardStreak + bonus;
 }
 
 function lastReviewedMs<M extends string>(core: ModeCore<M>, mode: M): number {
@@ -285,6 +289,10 @@ export function modeSelectionNeed<M extends string>(core: ModeCore<M>, mode: M, 
   const daysSince = Number.isFinite(last) ? Math.max(0, (now.getTime() - last) / 86_400_000) : Number.POSITIVE_INFINITY;
   if (Number.isFinite(daysSince)) need -= Math.max(0, 1 - daysSince / 2) * 0.25; // just-seen penalty
   need -= 0.2 * perf.timesSeen; // familiarity: do not over-test a known mode
+  /* KANJI-REVIEW 2026-12-18 §۶ «Easy: کاهش بیشتر اولویت وجهی که کاربر بر آن
+   * مسلط است» — the mastered relief: an Easy relief lowers the need further
+   * than a Good (the graded ladder's bottom rung). */
+  if (perf.lastRating === 'easy') need -= 0.5;
   if (!Number.isFinite(daysSince) || daysSince > 21) need += 0.75; // starvation guard
   return need;
 }

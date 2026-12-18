@@ -35,7 +35,12 @@ const FM01_KANJI: KanjiItem[] = [
     anchorWordIds: ['voc-nihonjin', 'voc-chuugokujin', 'voc-iranjin', 'voc-kankokujin'],
     conceptFa:
       'مفهوم 人 «انسان / شخص» است — تصویر ساده‌شدهٔ انسانی که ایستاده و راه می‌رود. این کانجی به‌تنهایی «هی토» (ひと) خوانده می‌شود، اما در واژه‌های ملیت این فصل همیشه به‌صورت «جین» (じん) می‌آید و یعنی «اهلِ …»: 日本人 = اهل ژاپن، イラン人 = اهل ایران.',
-    components: [{ part: '人', roleFa: 'تصویر یک انسانِ ایستاده — خط چپ پای اول و خط راست پای دوم؛ خودِ کانجی، رادیکال «انسان» است.' }],
+    components: [
+      {
+        part: '人',
+        roleFa: 'تصویر یک انسانِ ایستاده — خط چپ پای اول و خط راست پای دوم؛ خودِ کانجی، رادیکال «انسان» است.',
+      },
+    ],
     mnemonicFa: 'دو پای یک آدم را ببین که در حال قدم زدن است — هر جا پای آدم کنار هم رفت، آنجا «انسان» است.',
     readingWordIds: ['voc-nihonjin', 'voc-iranjin', 'voc-chuugokujin', 'voc-kankokujin'],
     writingWordIds: ['voc-nihonjin', 'voc-iranjin', 'voc-chuugokujin', 'voc-kankokujin'],

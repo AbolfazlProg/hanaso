@@ -21,7 +21,7 @@
  *    semantic hint — the glyph NEVER appears (the canvas's guide is the
  *    zero-spoiler law the stepper already enforces).
  */
-import { CHAPTERS, type Chapter, type KanjiItem, type VocabItem } from '@/modules/curriculum';
+import { CHAPTERS, type Chapter, type KanjiItem } from '@/modules/curriculum';
 import { KANJI_ITEMS_BY_ID } from '@/modules/curriculum/kanji';
 import { previewKanaSrsIntervals } from '@/modules/kana-srs/resolve';
 import type { FsrsProfile } from '@/modules/kana-srs/engine';
@@ -273,21 +273,22 @@ export function resolveKanjiSrsCard(
       ? servedReading.map((w) => ({
           wordId: w.wordId,
           term: w.term,
+          /* the §٥ display law — the ONE shared helper (wordKanjiDisplayLaw):
+           * the target kanji is always the highlighted question; other
+           * taught kanji render normal; untaught kanji render dimmed with
+           * the not-yet-learned badge (never a bare untaught glyph). */
           segments: [...w.term].map((ch) => ({
             ch,
             isTarget: ch === ref.literal,
             isKanji: ch !== ref.literal && /[\u4E00-\u9FFF\u3005]/.test(ch),
             taught:
-              ch === ref.literal ||
-              ctx.learnerKanji?.get(ch)?.taught === true ||
-              !/[\u4E00-\u9FFF\u3005]/.test(ch),
+              ch === ref.literal || ctx.learnerKanji?.get(ch)?.taught === true || !/[\u4E00-\u9FFF\u3005]/.test(ch),
           })),
           readingKana: w.readingKana,
           meaningFa: w.meaningFa,
         }))
       : undefined;
-  const readingHasUntaught =
-    readingWords?.some((w) => w.segments.some((s) => s.isKanji && !s.taught)) ?? false;
+  const readingHasUntaught = readingWords?.some((w) => w.segments.some((s) => s.isKanji && !s.taught)) ?? false;
 
   const writingClues: KanjiWritingClue[] | undefined =
     facet === 'writing'
@@ -307,7 +308,10 @@ export function resolveKanjiSrsCard(
   ]);
   const byServed = (a: { wordId: string }, b: { wordId: string }) =>
     Number(servedIds.has(b.wordId)) - Number(servedIds.has(a.wordId));
-  const dossierOrder = [...readingPool, ...writingPool.filter((w) => !readingPool.some((r) => r.wordId === w.wordId))].sort(byServed);
+  const dossierOrder = [
+    ...readingPool,
+    ...writingPool.filter((w) => !readingPool.some((r) => r.wordId === w.wordId)),
+  ].sort(byServed);
   const seen = new Set<string>();
   const dossierWords: KanjiDossierWord[] = [];
   for (const w of dossierOrder) {

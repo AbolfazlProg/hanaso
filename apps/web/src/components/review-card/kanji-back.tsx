@@ -71,7 +71,12 @@ function KanjiStrokeGuide({ literal }: { literal: string }) {
       {/* LTR island — the stroke squares follow the drawing order, left→right */}
       <div className="flex flex-wrap justify-center gap-1.5" dir="ltr">
         {strokes.map((d, i) => (
-          <svg key={i} viewBox="0 0 1024 1024" className="size-12 rounded-md border border-ink-faint/50 bg-paper" aria-hidden>
+          <svg
+            key={i}
+            viewBox="0 0 1024 1024"
+            className="size-12 rounded-md border border-ink-faint/50 bg-paper"
+            aria-hidden
+          >
             {/* the previous strokes in soft ink, the CURRENT stroke in full ink */}
             {strokes.slice(0, i + 1).map((prev, j) => (
               <path

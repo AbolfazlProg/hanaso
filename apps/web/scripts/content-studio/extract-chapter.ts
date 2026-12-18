@@ -250,7 +250,18 @@ const sourceDigest = sha256(
     words: snapshot.words,
     grammar: snapshot.grammar,
     expressions: snapshot.expressions,
-    kanji: snapshot.kanji.map((k) => ({ kanjiId: k.kanjiId, anchorWordIds: k.anchorWordIds })),
+    kanji: snapshot.kanji.map((k) => ({
+      kanjiId: k.kanjiId,
+      anchorWordIds: k.anchorWordIds,
+      /* KANJI-REVIEW 2026-12-18 §٧: the dossier is pack-visible content —
+       * a change to it changes the source digest (stale-pack detection). */
+      conceptFa: k.conceptFa ?? null,
+      components: k.components ?? null,
+      mnemonicFa: k.mnemonicFa ?? null,
+      readingWordIds: k.readingWordIds ?? null,
+      writingWordIds: k.writingWordIds ?? null,
+      writingHintFa: k.writingHintFa ?? null,
+    })),
     stations: snapshot.stations,
     exercises: snapshot.exercises,
     audioWords: Object.keys(snapshot.audio.words).sort(),

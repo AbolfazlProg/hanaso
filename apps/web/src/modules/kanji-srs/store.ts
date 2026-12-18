@@ -326,7 +326,12 @@ export class InMemoryKanjiSrsStore implements KanjiSrsStore {
     }
     const outcome = applyKanjiSrsReview(
       row,
-      { kanjiId: input.kanjiId, mode: input.mode, rating: input.rating, validModes: validKanjiModesForId(input.kanjiId) },
+      {
+        kanjiId: input.kanjiId,
+        mode: input.mode,
+        rating: input.rating,
+        validModes: validKanjiModesForId(input.kanjiId),
+      },
       now,
       profile,
     );
@@ -628,7 +633,12 @@ export class PgKanjiSrsStore implements KanjiSrsStore {
       );
       const outcome = applyKanjiSrsReview(
         card,
-        { kanjiId: input.kanjiId, mode: input.mode, rating: input.rating, validModes: validKanjiModesForId(input.kanjiId) },
+        {
+          kanjiId: input.kanjiId,
+          mode: input.mode,
+          rating: input.rating,
+          validModes: validKanjiModesForId(input.kanjiId),
+        },
         now,
         profile,
       );

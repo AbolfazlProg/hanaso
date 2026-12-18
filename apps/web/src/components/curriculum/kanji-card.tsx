@@ -160,7 +160,10 @@ export function KanjiCard({ kanji, noteFa }: { kanji: KanjiCardData; noteFa?: st
         </div>
       )}
       {kanji.mnemonicFa && (
-        <p className="mt-3 flex items-start gap-2 text-small leading-[var(--leading-fa)] text-ink-soft" data-kanji-mnemonic>
+        <p
+          className="mt-3 flex items-start gap-2 text-small leading-[var(--leading-fa)] text-ink-soft"
+          data-kanji-mnemonic
+        >
           <Lightbulb aria-hidden className="mt-0.5 size-4 shrink-0 text-indigo" />
           <span>
             <b>شیوهٔ به‌خاطر‌سپردن: </b>

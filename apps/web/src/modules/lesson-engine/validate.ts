@@ -439,7 +439,74 @@ export function validateEngineChapter(chapter: EngineChapter, options: ValidateO
             `kanji[${k.id}]`,
             'هر کانجی حداقل ۲ واژهٔ anchor لازم دارد (خوانش فقط درون‌واژه — D-0006).',
           );
+        /* KANJI-REVIEW 2026-12-18 (§۱/§۲/§۷): the three-facet dossier is
+         * MANDATORY on a publishable draft — the concept (K8), the ≥2
+         * reading words (K10 — the anchors are the default pool), the
+         * sufficient + leak-free writing clues (K11). A draft missing them
+         * never compiles into a chapter whose review facets serve. */
+        if (!k.review || !k.review.conceptFa || k.review.conceptFa.trim().length === 0)
+          push(
+            'L-DOMAIN',
+            'hard',
+            `kanji[${k.id}]`,
+            'کانجی بدون آموزش مفهوم (review.conceptFa) منتشر نمی‌شود — مفهوم و کاربرد معنایی باید صریح و قابل ارزیابی باشد (K8/§۱).',
+          );
+        if (!k.review || !k.review.writingHintFa || k.review.writingHintFa.trim().length === 0)
+          push(
+            'L-DOMAIN',
+            'hard',
+            `kanji[${k.id}]`,
+            'کانجی بدون سرنخ معنایی وجه نوشتن (review.writingHintFa) منتشر نمی‌شود — زبان‌آموز باید بدون دیدن شکل بفهمد کدام کانجی موردنظر است (K11/§۲C).',
+          );
+        else if (k.review.writingHintFa.includes(k.character))
+          push(
+            'L-DOMAIN',
+            'hard',
+            `kanji[${k.id}]`,
+            `سرنخ وجه نوشتن خودِ «${k.character}» را لو می‌دهد — پاسخ نباید در هیچ‌یک از سرنخ‌ها دیده شود (K11/§۲C).`,
+          );
       });
+      /* KANJI-REVIEW §٧ (K12): the kanji↔station contract — every declared
+       * kanji has its ONE dedicated kanji station (kanjiTargetIds), and a
+       * kanji station names exactly its one target. */
+      const kanjiStations = chapter.stations.filter((s) => s.domain === 'kanji');
+      const targetsServed = new Set<string>();
+      for (const s of kanjiStations) {
+        const targets = s.kanjiTargetIds ?? [];
+        if (targets.length === 0)
+          push(
+            'L-STRUCTURE',
+            'hard',
+            `station[${s.id}]`,
+            'ایستگاه کانجی بدون هدف کانجی (kanjiTargetIds) — هر ایستگاه کانجی باید دقیقاً یک کانجی هدف داشته باشد (K12/§۱).',
+          );
+        for (const t of targets) {
+          if (!chapter.kanji.some((k) => k.id === t))
+            push(
+              'L-STRUCTURE',
+              'hard',
+              `station[${s.id}]`,
+              `هدف کانجی «${t}» در فهرست کانجی درفت نیست — اعلام ایستگاه و کانجی باید دوطرفه همخوان باشد (K12/§۷).`,
+            );
+          if (targetsServed.has(t))
+            push(
+              'L-STRUCTURE',
+              'hard',
+              `station[${s.id}]`,
+              `کانجی «${t}» بیش از یک ایستگاه تدریس اعلام کرده — هر کانجی یک ایستگاه اختصاصی دارد (K12).`,
+            );
+          targetsServed.add(t);
+        }
+      }
+      for (const k of chapter.kanji) {
+        if (!targetsServed.has(k.id))
+          push(
+            'L-STRUCTURE',
+            'hard',
+            `kanji[${k.id}]`,
+            'کانجی اعلام‌شده بدون ایستگاه اختصاصی (kanjiTargetIds) — هر کانجی باید ایستگاه و هدف آموزشی مستقل خودش را داشته باشد (K12/§۱).',
+          );
+      }
       // kanji-per-chapter budget
       if (
         chapter.kanji.length > 0 &&

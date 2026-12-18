@@ -54,7 +54,6 @@ import type { FsrsProfile } from '@/modules/kana-srs/engine';
 import {
   applyModeReview,
   buildModeQueue,
-  derivedPhase as derivedModePhase,
   ensureCoverageModes,
   modeBandPriority,
   modeSelectionNeed,

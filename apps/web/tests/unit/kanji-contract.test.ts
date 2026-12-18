@@ -87,7 +87,9 @@ describe('the kanji teaching contract over the REAL course + specimen', () => {
     expect(kanjiEntries.map((e) => e.id).sort()).toEqual(['kj-4eba', 'kj-56fd']);
     for (const e of kanjiEntries) {
       // K12: each kanji has its OWN dedicated station — 人 here, 国 there
-      expect(e.firstTaught.stationSlug).toBe(e.id === 'kj-4eba' ? KANJI_PILOT_STATION.slug : KANJI_PILOT_STATION_KUNI.slug);
+      expect(e.firstTaught.stationSlug).toBe(
+        e.id === 'kj-4eba' ? KANJI_PILOT_STATION.slug : KANJI_PILOT_STATION_KUNI.slug,
+      );
       // the anchor words ride in the prerequisites (word ids + reading glyphs)
       for (const wid of ['voc-nihonjin', 'voc-chuugokujin']) {
         if (e.id === 'kj-4eba' || (e.id === 'kj-56fd' && wid === 'voc-chuugokujin')) {
