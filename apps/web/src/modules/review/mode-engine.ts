@@ -252,12 +252,16 @@ export function applyModeReview<M extends string>(
 /* --------------------------------------------------- adaptive mode selection */
 
 /** The real-history weakness of one graded mode — the adaptive selection's
- *  core signal. Weak-rating counts, hard streaks and the last rating only. */
+ *  core signal. Weak-rating counts, hard streaks and the last rating only.
+ *  KANJI-REVIEW 2026-12-18 §۶ recalibration (the owner's graded ladder):
+ *  Again raises the need MORE than Hard in EVERY state — the old weights
+ *  tied a single-shot Again (2·1+2) with a single-shot Hard (1.5·1+1.5·1+1);
+ *  the again weights now dominate in every configuration. */
 export function modeWeakness<M extends string>(core: ModeCore<M>, mode: M): number {
   const perf = core.modeStats[mode];
   if (!perf) return 0;
-  const bonus = perf.lastRating === 'again' ? 2 : perf.lastRating === 'hard' ? 1 : 0;
-  return 2 * perf.againCount + 1.5 * perf.hardCount + 1.5 * perf.hardStreak + bonus;
+  const bonus = perf.lastRating === 'again' ? 2.5 : perf.lastRating === 'hard' ? 1 : 0;
+  return 2.5 * perf.againCount + 1.5 * perf.hardCount + 1.5 * perf.hardStreak + bonus;
 }
 
 function lastReviewedMs<M extends string>(core: ModeCore<M>, mode: M): number {
@@ -285,6 +289,10 @@ export function modeSelectionNeed<M extends string>(core: ModeCore<M>, mode: M, 
   const daysSince = Number.isFinite(last) ? Math.max(0, (now.getTime() - last) / 86_400_000) : Number.POSITIVE_INFINITY;
   if (Number.isFinite(daysSince)) need -= Math.max(0, 1 - daysSince / 2) * 0.25; // just-seen penalty
   need -= 0.2 * perf.timesSeen; // familiarity: do not over-test a known mode
+  /* KANJI-REVIEW 2026-12-18 §۶ «Easy: کاهش بیشتر اولویت وجهی که کاربر بر آن
+   * مسلط است» — the mastered relief: an Easy relief lowers the need further
+   * than a Good (the graded ladder's bottom rung). */
+  if (perf.lastRating === 'easy') need -= 0.5;
   if (!Number.isFinite(daysSince) || daysSince > 21) need += 0.75; // starvation guard
   return need;
 }
@@ -297,15 +305,24 @@ export function modeSelectionNeed<M extends string>(core: ModeCore<M>, mode: M, 
  *      a real weakness (anti-consecutive);
  *   4. a mode never wins three occasions in a row while another mode has any
  *      need — no permanent dominance;
- *   5. deterministic tie-breaks: canonical order, then the oldest assessment. */
+ *   5. deterministic tie-breaks: canonical order, then the oldest assessment.
+ *
+ * `includeUnseen` (KANJI-REVIEW 2026-12-18 §۶): by default only modes with a
+ * graded history are candidates. The kanji engine's coverage law ends after
+ * the SECOND graded review — before every facet has been seen — so it passes
+ * includeUnseen: a never-served facet stays a candidate whose need carries
+ * the starvation guard (+0.75: `daysSince = ∞` in modeSelectionNeed) — no
+ * facet is ever starved forever. Default false = the exact prior behavior
+ * for every other engine. */
 export function selectAdaptiveMode<M extends string>(
   core: ModeCore<M>,
   validModes: readonly M[],
   modeIndex: Record<M, number>,
   now: Date = new Date(),
+  includeUnseen = false,
 ): M | null {
   const seen = validModes.filter((mode) => (core.modeStats[mode]?.timesSeen ?? 0) > 0);
-  const candidates = seen.length > 0 ? seen : [...validModes];
+  const candidates = includeUnseen ? [...validModes] : seen.length > 0 ? seen : [...validModes];
   if (candidates.length === 0) return null;
 
   const lastMode = candidates.reduce((best, mode) =>
@@ -365,6 +382,34 @@ function pickCoverageSecond<M extends string>(
   );
 }
 
+/** THE RELEARNING EXCEPTION (mission §۳/§۴, 2026-12-14): a scheduled
+ *  Learning/Relearning repeat whose most recent graded mode was weak repeats
+ *  THAT mode on its minute step — before any coverage or adaptive choice.
+ *  Exported (KANJI-REVIEW 2026-12-18 §۶) so the kanji engine's adaptive
+ *  phase applies the identical exception without the generic coverage law. */
+export function relearningRepeatMode<M extends string>(
+  core: Pick<ModeCore<M>, 'card' | 'modeStats'>,
+  validModes: readonly M[],
+): M | null {
+  const state = Number(core.card.state);
+  if (state !== 1 && state !== 3) return null;
+  const lastMode = validModes
+    .filter((m) => core.modeStats[m]?.lastReviewedAt)
+    .reduce<M | null>(
+      (best, m) =>
+        best === null ||
+        Date.parse(core.modeStats[m]!.lastReviewedAt!) > Date.parse(core.modeStats[best]!.lastReviewedAt!)
+          ? m
+          : best,
+      null,
+    );
+  const lastPerf = lastMode !== null ? core.modeStats[lastMode] : undefined;
+  if (lastMode !== null && (lastPerf?.lastRating === 'again' || lastPerf?.lastRating === 'hard')) {
+    return lastMode;
+  }
+  return null;
+}
+
 /** THE MODE SELECTOR — the single method the scheduler would serve NEXT for
  *  this item's current due occasion. Pure, deterministic (a refresh or a
  *  re-serve after a skip lands on the SAME method), never a promise. */
@@ -376,27 +421,13 @@ export function predictNextMode<M extends string>(
 ): M | null {
   if (validModes.length === 0) return null;
   /* THE RELEARNING EXCEPTION FIRST (mission §۳/§۴: «Again ممکن است کارت را
-   * وارد یادگیری مجدد کند»): a Learning/Relearning item whose most recent
-   * graded mode was weak repeats THAT mode on its minute step — before any
-   * coverage-first choice. Again re-enters the learning cycle; it never
-   * creates a card or advances the selection to a different method. */
-  const state = Number(core.card.state);
-  if (state === 1 || state === 3) {
-    const lastMode = validModes
-      .filter((m) => core.modeStats[m]?.lastReviewedAt)
-      .reduce<M | null>(
-        (best, m) =>
-          best === null ||
-          Date.parse(core.modeStats[m]!.lastReviewedAt!) > Date.parse(core.modeStats[best]!.lastReviewedAt!)
-            ? m
-            : best,
-        null,
-      );
-    const lastPerf = lastMode !== null ? core.modeStats[lastMode] : undefined;
-    if (lastMode !== null && (lastPerf?.lastRating === 'again' || lastPerf?.lastRating === 'hard')) {
-      return lastMode;
-    }
-  }
+   * وارد یادگیری مجدد کند») — extracted into `relearningRepeatMode` so the
+   * kanji engine reuses the SAME exception in its adaptive phase without
+   * inheriting the generic coverage cycle. Again re-enters the learning
+   * cycle; it never creates a card or advances the selection to a
+   * different method. */
+  const repeat = relearningRepeatMode(core, validModes);
+  if (repeat !== null) return repeat;
   const phase = derivedPhase(core, validModes);
   if (phase === 'coverage') {
     const firstRound = validModes.filter((m) => (core.modeStats[m]?.coverageShown ?? 0) === 0);
@@ -441,6 +472,21 @@ export function modeBandPriority(e: { band?: ModeBand; rank?: number }): number[
   return [e.band !== undefined ? MODE_BAND_ORDER[e.band] : 9, e.rank ?? Number.MAX_SAFE_INTEGER];
 }
 
+/** Optional per-engine overrides for `buildModeQueue` — additive, all
+ * defaulting to the generic behavior (KANJI-REVIEW 2026-12-18 §۶). An engine
+ * whose coverage law differs from the generic per-mode cycle (the kanji
+ * engine: the first TWO graded reviews rotate facets, adaptive from the
+ * third) injects its own `predictMode`/`phaseOf`; every other engine keeps
+ * the shipped behavior byte-for-byte. */
+export interface ModeQueueOverrides<M extends string> {
+  /** The single method this due occasion serves (default: predictNextMode). */
+  predictMode?: (core: ModeCore<M>, validModes: readonly M[], modeIndex: Record<M, number>, now: Date) => M | null;
+  /** The item's phase (default: derivedPhase). */
+  phaseOf?: (core: ModeCore<M>, validModes: readonly M[]) => 'coverage' | 'adaptive';
+  /** True when this occasion is a FIRST coverage round (default: coverageShown === 0). */
+  firstRoundOf?: (core: ModeCore<M>, mode: M) => boolean;
+}
+
 /**
  * THE word-level due queue — ONE ENTRY PER PRIMARY ITEM.
  *
@@ -460,19 +506,23 @@ export function buildModeQueue<M extends string>(
   modes: readonly M[],
   modeIndex: Record<M, number>,
   now: Date,
+  overrides: ModeQueueOverrides<M> = {},
 ): Array<ModeQueueEntry<M>> {
+  const predict = overrides.predictMode ?? predictNextMode;
+  const phaseOf = overrides.phaseOf ?? derivedPhase;
+  const firstRoundOf = overrides.firstRoundOf ?? ((core, mode) => (core.modeStats[mode]?.coverageShown ?? 0) === 0);
   const entries: Array<ModeQueueEntry<M> & { dueMs: number; modeIdx: number }> = [];
   for (const { id, core } of items) {
     const valid = core.validModes ?? modes;
     if (valid.length === 0) continue;
     const dueMs = core.card.due.getTime();
     if (dueMs > now.getTime()) continue; // FSRS owns WHEN — coverage included
-    const mode = predictNextMode(core, valid, modeIndex, now);
+    const mode = predict(core, valid, modeIndex, now);
     if (!mode) continue;
     const state = Number(core.card.state);
     const learning = state === 1 || state === 3;
-    const phase = derivedPhase(core, valid);
-    const firstRound = (core.modeStats[mode]?.coverageShown ?? 0) === 0;
+    const phase = phaseOf(core, valid);
+    const firstRound = firstRoundOf(core, mode);
     const reason: ModeQueueReason =
       phase === 'coverage' ? (firstRound ? 'coverage-first' : 'coverage-second') : 'adaptive';
     entries.push({

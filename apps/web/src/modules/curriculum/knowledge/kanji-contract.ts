@@ -41,6 +41,27 @@
  *               (§۱ — «هر کانجی اسلاید مخصوص خودش، از موتور»), so a future
  *               agent-authored station can never smuggle an off-target or
  *               untaught kanji into the writing experience.
+ *   K8 (error)  KANJI-CONCEPT (KANJI-REVIEW 2026-12-18 §۱/§۷): every chapter
+ *               kanji carries an authored CONCEPT (conceptFa — the main
+ *               meaning + a simple semantic explanation). «نبود آموزش مفهوم
+ *               کانجی، خطای اعتبارسنجی باشد» — a kanji without a real
+ *               concept teaching is a build failure, never a shipped glyph.
+ *   K9 (error)  KANJI-DOSSIER-WORDS (§۴): every word the THREE review facets
+ *               serve from (readingWordIds / writingWordIds — defaulting to
+ *               the anchors) is a REGISTERED word TAUGHT strictly before the
+ *               kanji station whose surface CARRIES the kanji (the K3 vessel
+ *               law, extended to the whole dossier).
+ *   K10 (error) KANJI-READING-POOL (§۲B): the reading facet needs MORE THAN
+ *               ONE valid word — «وجه خواندن باید بیش از یک مثال معتبر و
+ *               مناسب داشته باشد».
+ *   K11 (error) KANJI-WRITING-LEAK (§۲C): the writing facet needs ≥2 clue
+ *               words AND a semantic hint; the hint must never contain the
+ *               kanji literal (the answer) — «وجه نوشتن باید سرنخ کافی
+ *               داشته باشد و پاسخ را لو ندهد».
+ *   K12 (error) KANJI-ONE-OBJECTIVE (§۱): one DISTINCT kanji per dedicated
+ *               kanji station, its objectiveCode being the kanji id — «هر
+ *               کانجی باید یک هدف آموزشی مستقل و قابل شناسایی داشته باشد»;
+ *               multiple independent kanji never share one objective.
  *
  * The number of kanji stations per chapter is NOT fixed — one or more as
  * content needs («تعداد ثابت و تصنعی تعیین نکن»); nothing here imposes one.
@@ -58,6 +79,10 @@ import { collectChapterSurfaces } from './surfaces';
 import { isKanjiChar } from './reading-model';
 
 const KANJI_STATION_BUDGET_MAX = 4; // kanji-interaction-blueprint «۲–۴ کانجی/ایستگاه»
+/** KANJI-REVIEW §۲B: the reading facet's minimum word pool. */
+const KANJI_READING_POOL_MIN = 2;
+/** KANJI-REVIEW §۲C: the writing facet's minimum clue pool. */
+const KANJI_WRITING_POOL_MIN = 2;
 
 export function gateEqa12(chapter: Chapter, registry: KnowledgeRegistry): EqaFinding[] {
   const findings: EqaFinding[] = [];
@@ -77,9 +102,66 @@ export function gateEqa12(chapter: Chapter, registry: KnowledgeRegistry): EqaFin
   const chapterSurfaces = collectChapterSurfaces(chapter);
 
   const declared = new Set((chapter.kanji ?? []).map((k) => k.kanjiId));
+  const declaredById = new Map((chapter.kanji ?? []).map((k) => [k.kanjiId, k] as const));
   const taughtHere = new Set<string>();
   const chIdx = registry.course.indexOf(chapter.slug);
   const stationGlobal = (order: number): number => (chIdx >= 0 ? chIdx + 1 : 1) * 10000 + order;
+
+  /** The K3 vessel-word audit, shared by the anchors AND the dossier word
+   *  pools (K9) — one law, one implementation. */
+  const auditVesselWord = (
+    kanjiLiteral: string,
+    wid: string,
+    station: (typeof chapter.stations)[number],
+    cardId: string,
+    pool: 'anchor' | 'reading' | 'writing',
+  ): boolean => {
+    const word = chapter.words.find((w) => w.id === wid);
+    if (!word) {
+      push(
+        pool === 'anchor' ? 'kanji-anchor-unknown-word' : 'kanji-dossier-unknown-word',
+        'error',
+        station.slug,
+        `کانجی ${kanjiLiteral}: واژهٔ ${pool === 'anchor' ? 'anchor' : pool === 'reading' ? 'وجه خواندن' : 'وجه نوشتن'} «${wid}» در واژگان فصل ${chapter.slug} نیست (K3/K9).`,
+      );
+      return false;
+    }
+    if (!word.term.includes(kanjiLiteral)) {
+      push(
+        pool === 'anchor' ? 'kanji-anchor-not-vessel' : 'kanji-dossier-not-vessel',
+        'error',
+        station.slug,
+        `کانجی ${kanjiLiteral}: واژهٔ «${word.term}» (${wid}) در فهرست ${pool === 'reading' ? 'خواندن' : pool === 'writing' ? 'نوشتن' : 'anchor'} این کانجی را در بر ندارد — واژهٔ حامل باید خودِ کانجی را داشته باشد (D-0006؛ K3/K9).`,
+      );
+      return false;
+    }
+    const taught = registry.taughtAt.get(wid);
+    if (!taught) {
+      push(
+        pool === 'anchor' ? 'kanji-anchor-unregistered' : 'kanji-dossier-unregistered',
+        'error',
+        station.slug,
+        `کانجی ${kanjiLiteral}: واژهٔ «${word.term}» (${wid}) در رجیستری دانش ثبت نشده — پیش‌نیاز واقعی آن قابل ردیابی نیست (K3/K9).`,
+      );
+      return false;
+    }
+    const sameStation = taught.stationSlug === station.slug && taught.chapterSlug === chapter.slug;
+    const ok = sameStation
+      ? station.blocks.findIndex((x) => x.id === taught.blockId) < station.blocks.findIndex((x) => x.id === cardId)
+      : taught.globalIndex < stationGlobal(station.order);
+    if (!ok) {
+      push(
+        pool === 'anchor' ? 'kanji-anchor-not-before' : 'kanji-dossier-not-before',
+        'error',
+        station.slug,
+        pool === 'anchor'
+          ? `کانجی ${kanjiLiteral}: واژهٔ «${word.term}» (${wid}) در ${taught.chapterSlug}/${taught.stationSlug} تدریس می‌شود — پس از ایستگاه کانجی؛ خوانش کانجی باید داخل واژهٔ آموزش‌دادهٔ قبلی بیاید (K3/D-0006).`
+          : `کانجی ${kanjiLiteral}: واژهٔ «${word.term}» (${wid}) در ${taught.chapterSlug}/${taught.stationSlug} تدریس می‌شود — بعد از ایستگاه کانجی؛ هر واژهٔ مورد استفادهٔ کانجی باید قبلاً در بخش واژگان آموزش داده شده باشد (K3/K9/D-0006).`,
+      );
+      return false;
+    }
+    return true;
+  };
 
   for (const station of stationsInWalkOrder(chapter)) {
     const kanjiCards = station.blocks.filter((b) => b.kind === 'kanji-card');
@@ -174,6 +256,29 @@ export function gateEqa12(chapter: Chapter, registry: KnowledgeRegistry): EqaFin
       }
     }
 
+    /* K12 — KANJI-ONE-OBJECTIVE (§۱): one DISTINCT kanji per dedicated kanji
+     *  station; the station's objectiveCode IS the kanji id. Multiple
+     *  independent kanji never share one teaching objective. */
+    const distinctKanjiIds = new Set(kanjiCards.map((b) => (b as { kanjiId: string }).kanjiId));
+    if (distinctKanjiIds.size > 1) {
+      push(
+        'kanji-station-shared-objective',
+        'error',
+        station.slug,
+        `ایستگاه ${station.slug} بیش از یک کانجی مستقل دارد (${[...distinctKanjiIds].join('، ')}) — هر کانجی باید هدف آموزشی مستقل و ایستگاه اختصاصی خودش را داشته باشد؛ ادغام چند کانجی در یک هدف آموزشی مجاز نیست (K12).`,
+      );
+    }
+    for (const kanjiId of distinctKanjiIds) {
+      if (station.objectiveCode !== kanjiId) {
+        push(
+          'kanji-station-objective-mismatch',
+          'error',
+          station.slug,
+          `ایستگاه ${station.slug} کانجی ${kanjiId} را تدریس می‌کند اما objectiveCode آن «${station.objectiveCode}» است — هدف آموزشی ایستگاه کانجی باید دقیقاً شناسهٔ همان کانجی باشد تا مستقل و قابل ارزیابی باشد (K12).`,
+        );
+      }
+    }
+
     for (const b of kanjiCards) {
       const card = b as Extract<(typeof station.blocks)[number], { kind: 'kanji-card' }>;
       const ref = KANJI_ITEMS_BY_ID.get(card.kanjiId);
@@ -200,7 +305,8 @@ export function gateEqa12(chapter: Chapter, registry: KnowledgeRegistry): EqaFin
         );
       }
 
-      /* K3 — anchors: count, vessel, registration and TIMING. */
+      /* K3 — anchors: count + the SHARED vessel audit (one law for every
+       *  word pool the kanji's surfaces use — anchors, reading, writing). */
       if (card.anchorWordIds.length < 2) {
         push(
           'kanji-anchor-count',
@@ -210,46 +316,69 @@ export function gateEqa12(chapter: Chapter, registry: KnowledgeRegistry): EqaFin
         );
       }
       for (const wid of card.anchorWordIds) {
-        const word = chapter.words.find((w) => w.id === wid);
-        if (!word) {
-          push(
-            'kanji-anchor-unknown-word',
-            'error',
-            station.slug,
-            `کانجی ${ref.literal}: واژهٔ anchor «${wid}» در واژگان فصل ${chapter.slug} نیست (K3).`,
-          );
-          continue;
-        }
-        if (!word.term.includes(ref.literal)) {
-          push(
-            'kanji-anchor-not-vessel',
-            'error',
-            station.slug,
-            `کانجی ${ref.literal}: واژهٔ anchor «${word.term}» (${wid}) این کانجی را در بر ندارد — واژهٔ anchor باید حامل خودِ کانجی باشد (D-0006؛ K3).`,
-          );
-        }
-        const taught = registry.taughtAt.get(wid);
-        if (!taught) {
-          push(
-            'kanji-anchor-unregistered',
-            'error',
-            station.slug,
-            `کانجی ${ref.literal}: واژهٔ anchor «${word.term}» (${wid}) در رجیستری دانش ثبت نشده — تدریس واقعی آن قابل ردیابی نیست (K3).`,
-          );
-          continue;
-        }
-        const sameStation = taught.stationSlug === station.slug && taught.chapterSlug === chapter.slug;
-        const ok = sameStation
-          ? station.blocks.findIndex((x) => x.id === taught.blockId) < station.blocks.findIndex((x) => x.id === card.id)
-          : taught.globalIndex < stationGlobal(station.order);
-        if (!ok) {
-          push(
-            'kanji-anchor-not-before',
-            'error',
-            station.slug,
-            `کانجی ${ref.literal} (${card.kanjiId}): واژهٔ anchor «${word.term}» (${wid}) در ${taught.chapterSlug}/${taught.stationSlug} تدریس می‌شود — پس از ایستگاه کانجی؛ خوانش کانجی باید داخل واژهٔ آموزش‌دیدهٔ قبلی بیاید (K3/D-0006).`,
-          );
-        }
+        auditVesselWord(ref.literal, wid, station, card.id, 'anchor');
+      }
+
+      /* K8 — the CONCEPT (§۱): the station must REALLY teach the meaning and
+       *  its semantic use — «نبود آموزش مفهوم کانجی، خطای اعتبارسنجی
+       *  باشد». Checked against the CHAPTER declaration (the dossier's
+       *  home) so the teaching card, the station and the review all serve
+       *  the same authored concept. */
+      const dossier = declaredById.get(card.kanjiId);
+      if (!dossier?.conceptFa || dossier.conceptFa.trim().length === 0) {
+        push(
+          'kanji-concept-missing',
+          'error',
+          station.slug,
+          `کانجی ${ref.literal} (${card.kanjiId}) فاقد آموزش مفهوم (conceptFa) است — نمایش شکل و خوانش‌ها به‌تنهایی آموزش نیست؛ مفهوم و کاربرد معنایی باید صریح و قابل ارزیابی در محتوا باشد (K8).`,
+        );
+      }
+
+      /* K9/K10 — the reading pool: ≥2 valid vessel words, all taught before. */
+      const readingWordIds = dossier?.readingWordIds ?? card.anchorWordIds;
+      let validReadingWords = 0;
+      for (const wid of readingWordIds) {
+        if (auditVesselWord(ref.literal, wid, station, card.id, 'reading')) validReadingWords += 1;
+      }
+      if (validReadingWords < KANJI_READING_POOL_MIN) {
+        push(
+          'kanji-reading-pool-too-small',
+          'error',
+          station.slug,
+          `کانجی ${ref.literal} (${card.kanjiId}) فقط ${validReadingWords} واژهٔ معتبر برای وجه خواندن دارد — وجه خواندن باید بیش از یک مثال معتبر و مناسب داشته باشد و به یک مثال ثابت محدود نشود (K10).`,
+        );
+      }
+
+      /* K9/K11 — the writing clue pool: ≥2 valid vessel words + a hint that
+       *  never leaks the answer (the kanji literal). */
+      const writingWordIds = dossier?.writingWordIds ?? card.anchorWordIds;
+      let validWritingWords = 0;
+      for (const wid of writingWordIds) {
+        if (auditVesselWord(ref.literal, wid, station, card.id, 'writing')) validWritingWords += 1;
+      }
+      if (validWritingWords < KANJI_WRITING_POOL_MIN) {
+        push(
+          'kanji-writing-pool-too-small',
+          'error',
+          station.slug,
+          `کانجی ${ref.literal} (${card.kanjiId}) فقط ${validWritingWords} سرنخ واژگانی معتبر برای وجه نوشتن دارد — سرنخ‌های وجه نوشتن باید کافی باشند تا سؤال مبهم نباشد (K11).`,
+        );
+      }
+      const hint = dossier?.writingHintFa;
+      if (!hint || hint.trim().length === 0) {
+        push(
+          'kanji-writing-hint-missing',
+          'error',
+          station.slug,
+          `کانجی ${ref.literal} (${card.kanjiId}) سرنخ معنایی وجه نوشتن (writingHintFa) ندارد — زبان‌آموز باید بدون دیدن شکل بفهمد کدام کانجی موردنظر است (K11).`,
+        );
+      } else if (hint.includes(ref.literal)) {
+        push(
+          'kanji-writing-hint-leak',
+          'error',
+          station.slug,
+          `کانجی ${ref.literal} (${card.kanjiId}): سرنخ وجه نوشتن خودِ «${ref.literal}» را لو می‌دهد — پاسخ نباید در هیچ‌یک از سرنخ‌ها دیده شود (K11).`,
+        );
       }
     }
   }

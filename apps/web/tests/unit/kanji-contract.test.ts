@@ -27,18 +27,26 @@ import {
   KANJI_PILOT_EXERCISES,
   KANJI_PILOT_KANJI_ITEMS,
   KANJI_PILOT_STATION,
+  KANJI_PILOT_STATION_KUNI,
 } from '../../content/lesson-engine/specimens/station-kanji-hito.specimen';
 
 /* ------------------------------------------------------------------ helpers */
 
 /** The REAL chapter 02 with the phase-2 kanji specimen attached (the honest
- *  test harness: real words, real stations, the real registry path). */
+ *  test harness: real words, real stations, the real registry path).
+ *  KANJI-REVIEW 2026-12-18 (K12): the specimen's TWO dedicated stations — one
+ *  kanji per objective — replace the chapter's two real kanji stations. */
 function chapterWithKanjiPilot(): Chapter {
   const base = structuredClone(getChapter('first-meeting-01')!);
+  const specimenSlugs = new Set([KANJI_PILOT_STATION.slug, KANJI_PILOT_STATION_KUNI.slug]);
   return {
     ...base,
     kanji: KANJI_PILOT_KANJI_ITEMS,
-    stations: [...base.stations.filter((s) => s.slug !== KANJI_PILOT_STATION.slug), KANJI_PILOT_STATION],
+    stations: [
+      ...base.stations.filter((s) => !specimenSlugs.has(s.slug)),
+      KANJI_PILOT_STATION,
+      KANJI_PILOT_STATION_KUNI,
+    ],
     exercises: { ...base.exercises, ...Object.fromEntries(KANJI_PILOT_EXERCISES.map((e) => [e.id, e])) },
   };
 }
@@ -78,7 +86,10 @@ describe('the kanji teaching contract over the REAL course + specimen', () => {
     const kanjiEntries = registry.entries.filter((e) => e.kind === 'kanji');
     expect(kanjiEntries.map((e) => e.id).sort()).toEqual(['kj-4eba', 'kj-56fd']);
     for (const e of kanjiEntries) {
-      expect(e.firstTaught.stationSlug).toBe(KANJI_PILOT_STATION.slug);
+      // K12: each kanji has its OWN dedicated station — 人 here, 国 there
+      expect(e.firstTaught.stationSlug).toBe(
+        e.id === 'kj-4eba' ? KANJI_PILOT_STATION.slug : KANJI_PILOT_STATION_KUNI.slug,
+      );
       // the anchor words ride in the prerequisites (word ids + reading glyphs)
       for (const wid of ['voc-nihonjin', 'voc-chuugokujin']) {
         if (e.id === 'kj-4eba' || (e.id === 'kj-56fd' && wid === 'voc-chuugokujin')) {
@@ -282,7 +293,7 @@ describe('the mission rejection cases (every violation MUST fail the engine)', (
       chapterWithKanjiPilot(),
     ];
     const pilot = chapters.find((c) => c.slug === 'first-meeting-01')!;
-    const station = pilot.stations.find((s) => s.slug === KANJI_PILOT_STATION.slug)!;
+    const station = pilot.stations.find((s) => s.slug === KANJI_PILOT_STATION_KUNI.slug)!;
     const card = station.blocks.find((b) => b.id === 'kcard-kuni') as Extract<
       (typeof station.blocks)[number],
       { kind: 'kanji-card' }

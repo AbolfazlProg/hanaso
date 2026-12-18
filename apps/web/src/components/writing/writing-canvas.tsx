@@ -117,6 +117,11 @@ export interface WritingCanvasProps {
   hintSignal?: number;
   /** free mode: overlay the reference after completion (default true). */
   revealOnDone?: boolean;
+  /** KANJI-REVIEW 2026-12-18 §۲ (the zero-leak law): when the target glyph is
+   *  the ANSWER (the kanji/vocab write faces), the default aria-label would
+   *  name it (`محل نوشتن 人 — …`) — a screen-reader leak of the answer on the
+   *  front. Pass a NEUTRAL label instead; teaching surfaces keep the default. */
+  ariaLabelFa?: string;
   className?: string;
 }
 
@@ -308,6 +313,7 @@ export function WritingCanvas({
   replaySignal = 0,
   onReplayDone,
   restartSignal = 0,
+  ariaLabelFa,
   hintSignal = 0,
   revealOnDone = true,
   className,
@@ -730,7 +736,7 @@ export function WritingCanvas({
       ref={svgRef}
       viewBox="0 0 1024 1024"
       role="img"
-      aria-label={`محل نوشتن ${character} — ${totalStrokes} ضربه`}
+      aria-label={ariaLabelFa ?? `محل نوشتن ${character} — ${totalStrokes} ضربه`}
       className={`frame-ink ${canvasTouchClass(mode, { attemptDone, replaying })} select-none rounded-lg bg-paper shadow-card ${className ?? ''}`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

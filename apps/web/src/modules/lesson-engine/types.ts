@@ -203,6 +203,17 @@ export const engineStationSchema = z.object({
     })
     .default({ practiceStationIds: [] }),
   fsrsItems: z.array(z.string()).default([]),
+  /** KANJI-REVIEW 2026-12-18 §٧ (K12): a domain-'kanji' station names its ONE
+   *  kanji target (the draft kanji item's id). The compile lowers it into the
+   *  dedicated kanji-card block + the station's objectiveCode — future
+   *  chapters need no hand-built card per kanji. Max 1 = one kanji per
+   *  objective (the owner law «هر کانجی یک هدف آموزشی مستقل»). */
+  kanjiTargetIds: z.array(z.string().min(1).max(40)).max(1).default([]),
+  /** §٧ (same law for words): a domain-'vocab' station names the vocabulary
+   *  items it teaches (the draft vocab item ids). The compile lowers each
+   *  into the vocab-card block — the registry's teaching truth (K3/K9 depend
+   *  on it; without these the draft's words never become prerequisites). */
+  vocabTargetIds: z.array(z.string().min(1).max(60)).max(8).default([]),
   sourceRef: lessonSourceRefSchema.optional(),
   flags: z.array(draftFlagSchema).default([]),
 });
@@ -325,7 +336,13 @@ export const engineGrammarItemSchema = z.object({
 });
 export type EngineGrammarItem = z.infer<typeof engineGrammarItemSchema>;
 
-/** Kanji target draft (D-0006: readings only inside ≥2 anchor words). */
+/** Kanji target draft (D-0006: readings only inside ≥2 anchor words).
+ *  KANJI-REVIEW (2026-12-18 §٧): the three-facet dossier rides the draft —
+ *  `review` is optional at AUTHORING time (a mid-draft may lack it) but the
+ *  draft gates make it mandatory before publish (concept, writing hint, ≥2
+ *  anchors), and the compile lowers it onto the runtime KanjiItem so the
+ *  station teaching AND the three review facets serve from the same
+ *  authored content — future chapters need no engine change per kanji. */
 export const engineKanjiItemSchema = z.object({
   id: z.string().min(1).max(40),
   character: z.string().length(1),
@@ -341,6 +358,24 @@ export const engineKanjiItemSchema = z.object({
     .min(1),
   sourceRef: lessonSourceRefSchema,
   flags: z.array(draftFlagSchema).default([]),
+  /** The three-facet dossier (concept / components / mnemonic / the writing
+   *  hint). readingWordIds/writingWordIds default to the anchor words. */
+  review: z
+    .object({
+      /** The concept: main meaning + simple semantic explanation (K8). */
+      conceptFa: z.string().min(1).max(400),
+      /** Visual components / radicals, when they genuinely help the shape. */
+      components: z
+        .array(z.object({ part: z.string().min(1).max(4), roleFa: z.string().min(1).max(120) }))
+        .max(4)
+        .default([]),
+      /** A short shape-memory hook. */
+      mnemonicFa: z.string().max(200).optional(),
+      /** The writing facet's semantic hint — must never contain the kanji
+       *  character itself (K11's leak rule, draft-gated). */
+      writingHintFa: z.string().min(1).max(200),
+    })
+    .optional(),
 });
 export type EngineKanjiItem = z.infer<typeof engineKanjiItemSchema>;
 

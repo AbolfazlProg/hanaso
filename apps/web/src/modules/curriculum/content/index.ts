@@ -20,17 +20,46 @@ import type { KanjiItem } from '../types';
  * (kj-56fd) inside two of them. Facts live in the N5 reference; the
  * declaration is what makes the kanji «taught» in the course (the registry
  * reads the kanji-card of stn-fm01-23-kanji — EQA-12 K2 both directions).
+ *
+ * KANJI-REVIEW 2026-12-18 (§۱/§۲/§۷): each target now carries its
+ * THREE-FACET DOSSIER — the concept the station really TEACHES (K8), the
+ * visual components/mnemonic, and the word pools the reading/writing facets
+ * serve from (K9/K10: every one a registered TAUGHT-BEFORE vessel word).
+ * Readings ride inside words only (D-0006) — the concept, never the bare
+ * on/kun lists, is the teaching payload.
  */
 const FM01_KANJI: KanjiItem[] = [
   {
     kanjiId: 'kj-4eba',
     fsrs: { rec: 'kj-rec-kj-4eba', wri: 'kj-wri-kj-4eba' },
     anchorWordIds: ['voc-nihonjin', 'voc-chuugokujin', 'voc-iranjin', 'voc-kankokujin'],
+    conceptFa:
+      'مفهوم 人 «انسان / شخص» است — تصویر ساده‌شدهٔ انسانی که ایستاده و راه می‌رود. این کانجی به‌تنهایی «هی토» (ひと) خوانده می‌شود، اما در واژه‌های ملیت این فصل همیشه به‌صورت «جین» (じん) می‌آید و یعنی «اهلِ …»: 日本人 = اهل ژاپن، イラン人 = اهل ایران.',
+    components: [
+      {
+        part: '人',
+        roleFa: 'تصویر یک انسانِ ایستاده — خط چپ پای اول و خط راست پای دوم؛ خودِ کانجی، رادیکال «انسان» است.',
+      },
+    ],
+    mnemonicFa: 'دو پای یک آدم را ببین که در حال قدم زدن است — هر جا پای آدم کنار هم رفت، آنجا «انسان» است.',
+    readingWordIds: ['voc-nihonjin', 'voc-iranjin', 'voc-chuugokujin', 'voc-kankokujin'],
+    writingWordIds: ['voc-nihonjin', 'voc-iranjin', 'voc-chuugokujin', 'voc-kankokujin'],
+    writingHintFa: 'کانجی مشترک هر چهار واژه به معنی «انسان / شخص» است — همان کانجی مشترک را بنویس.',
   },
   {
     kanjiId: 'kj-56fd',
     fsrs: { rec: 'kj-rec-kj-56fd', wri: 'kj-wri-kj-56fd' },
     anchorWordIds: ['voc-chuugokujin', 'voc-kankokujin'],
+    conceptFa:
+      'مفهوم 国 «کشور / مملکت» است — یک قلمرو بسته که مرزش با خط دورش کشیده شده و گنج (玉) درون آن است. در واژه‌های این فصل خوانش آن تغییر می‌کند: در かんこく «کوکُ» (こく) و در ちゅうごく «گوکُ» (ごく) شنیده می‌شود.',
+    components: [
+      { part: '囗', roleFa: 'کادر دور تا دور = مرز و قلمروی کشور.' },
+      { part: '玉', roleFa: 'گوهری که درون مرز نشسته = پادشاه با گنج‌اش؛ کشور یعنی همین قلمروی گنج‌دار.' },
+    ],
+    mnemonicFa: 'خانه‌ای با حصار دورش که گوهری داخلش است — «سرزمینِ گنج‌دار» یعنی کشور.',
+    readingWordIds: ['voc-chuugokujin', 'voc-kankokujin'],
+    writingWordIds: ['voc-chuugokujin', 'voc-kankokujin'],
+    writingHintFa: 'کانجی مشترک هر دو واژه به معنی «کشور / مملکت» است — کانجیِ مرز و گوهر درون آن را بنویس.',
   },
 ];
 

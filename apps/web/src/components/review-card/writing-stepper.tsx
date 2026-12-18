@@ -76,6 +76,9 @@ export interface WritingReviewStepperProps {
   onDone: (results: WritingReviewResult[]) => void;
   /** The completion line («واژه تکمیل شد» vs «نویسه تکمیل شد»). */
   doneLabelFa?: string;
+  /** KANJI-REVIEW 2026-12-18 §۲ (the zero-leak law): a NEUTRAL pad label for
+   *  the answer-glyph faces (the default aria-label names the character). */
+  padAriaLabelFa?: string;
 }
 
 /** Combining dakuten/handakuten stay attached to their base kana. */
@@ -156,6 +159,7 @@ export function WritingReviewStepper({
   audioAvailable,
   onDone,
   doneLabelFa = fa.vocabReview.writingDone,
+  padAriaLabelFa,
 }: WritingReviewStepperProps) {
   /** ONE CHARACTER PER CANVAS — the yōon digraphs are expanded up front. */
   const units = useMemo(() => expandWritingUnits(rawUnits), [rawUnits]);
@@ -372,6 +376,7 @@ export function WritingReviewStepper({
               key={`${epoch}-${index}-${unit.char}`}
               restartSignal={restartSignal}
               hintSignal={hintSignal}
+              ariaLabelFa={padAriaLabelFa}
               onJudgement={(j, state) => {
                 setFeedbackFa(j.feedbackFa);
                 setPhase((p) => (p === 'idle' ? 'writing' : p));

@@ -1070,12 +1070,42 @@ export interface KanjiItem {
   /** N5 reference registry key ('kj-65e5' — joins KanjiReferenceEntry 1:1). */
   kanjiId: string;
   /** FSRS wave-1 card ids: kj-rec-<kanjiId> (recognition) and kj-wri-<kanjiId>
-   *  (writing/recall — kanji review is NOT vocab review; distinct cards). */
+   *  (writing/recall — kanji review is NOT vocab review; distinct cards). The
+   *  kanji ENGINE (kanji-srs) owns the kanji's ONE review card keyed by
+   *  kanjiId itself; these legacy ids remain the carry/dedupe keys for the
+   *  retired legacy pair (the grammar `gr` precedent). */
   fsrs: { rec: string; wri: string };
   /** Word ids of this chapter carrying the kanji — the anchor words (D-0006:
    *  readings taught only inside anchor words; each must be a REGISTERED word
    *  TAUGHT before the kanji station — EQA-12). */
   anchorWordIds: string[];
+  /**
+   * THE THREE-FACET TEACHING + REVIEW DOSSIER (KANJI-REVIEW 2026-12-18 —
+   * «سیستم آموزش و مرور تطبیقی کانجی»). The structured content BOTH the
+   * dedicated teaching station AND the three review facets serve from —
+   * the GrammarCluster dossier precedent: every field is authorable per
+   * kanji, and `conceptFa` is MANDATORY on every shipped chapter kanji
+   * (EQA-12 K8 — «نبود آموزش مفهوم کانجی، خطای اعتبارسنجی باشد»).
+   */
+  /** The kanji's concept: the main meaning + a simple, level-appropriate
+   *  explanation of what it MEANS and how it is used semantically. THE
+   *  teaching payload of the station and the answer of the meaning facet. */
+  conceptFa?: string;
+  /** The visual components / important radicals, when they genuinely help
+   *  see and remember the shape (e.g. 国 = 囗 the border + 玉 inside). */
+  components?: Array<{ part: string; roleFa: string }>;
+  /** A short shape-memory hook (mnemonic), when one genuinely helps. */
+  mnemonicFa?: string;
+  /** The word ids the READING facet serves (EQA-12 K9/K10: registered
+   *  taught-before vessel words, ≥2). Defaults to `anchorWordIds`. */
+  readingWordIds?: string[];
+  /** The word ids the WRITING facet takes its clues from (EQA-12 K9: ≥2
+   *  registered taught-before vessel words). Defaults to `anchorWordIds`. */
+  writingWordIds?: string[];
+  /** The writing facet's semantic hint — identifies the TARGET kanji
+   *  without showing it (EQA-12 K11: must never contain the kanji literal
+   *  nor its readings' kanji form). */
+  writingHintFa?: string;
 }
 
 /**

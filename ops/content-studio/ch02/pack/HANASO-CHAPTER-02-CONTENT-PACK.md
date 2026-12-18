@@ -2,7 +2,7 @@
 
 <!-- ==== SECTION: HEADER ==== -->
 - بسته: HANASO-CONTENT-PACK/1.0 · فصل: `first-meeting-01`
-- gitCommit: `d5481819eedbc08a5690b28179c438e6925056b7` · sourceDigest: `de779d4da6689f3ee0ef2c9a93254d3c606eb53923043c075705ce6cc549ae9a` · registryDigest: `3df4cf39` · payloadDigest: `39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c`
+- gitCommit: `f58d9dbf5b9faa085a41e24f9dc00d78997a3cf1` · sourceDigest: `58f8df91aa485adb4074fcfd621c5d8647df74f21737d2cde41abbcb0c7efdfc` · registryDigest: `3df4cf39` · payloadDigest: `39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c`
 - این فایل = کل بسته در یک فایل (README + manifest + reference + ۳۰ ایستگاه). نشانه‌های `SECTION` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
 <!-- ==== /SECTION ==== -->
 
@@ -60,11 +60,11 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 این بسته به نسخهٔ مشخصی از محتوای مخزن گره خورده است:
 
 ```yaml
-gitCommit: d5481819eedbc08a5690b28179c438e6925056b7
-sourceDigest: de779d4da6689f3ee0ef2c9a93254d3c606eb53923043c075705ce6cc549ae9a
+gitCommit: f58d9dbf5b9faa085a41e24f9dc00d78997a3cf1
+sourceDigest: 58f8df91aa485adb4074fcfd621c5d8647df74f21737d2cde41abbcb0c7efdfc
 registryDigest: 3df4cf39
 payloadDigest: 39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c
-exportedAt: 2026-12-18T13:35:42.365Z
+exportedAt: 2026-12-18T16:37:54.903Z
 contract: HANASO-CONTENT-PACK/1.0
 ```
 
@@ -84,11 +84,11 @@ contract: HANASO-CONTENT-PACK/1.0
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: d5481819eedbc08a5690b28179c438e6925056b7
-sourceDigest: de779d4da6689f3ee0ef2c9a93254d3c606eb53923043c075705ce6cc549ae9a
+gitCommit: f58d9dbf5b9faa085a41e24f9dc00d78997a3cf1
+sourceDigest: 58f8df91aa485adb4074fcfd621c5d8647df74f21737d2cde41abbcb0c7efdfc
 registryDigest: 3df4cf39
 payloadDigest: 39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c
-exportedAt: 2026-12-18T13:35:42.365Z
+exportedAt: 2026-12-18T16:37:54.903Z
 contract: HANASO-CONTENT-PACK/1.0
 chapterTitleFa: "فصل ۰۲ — اولین آشنایی و معرفی خود"
 canDoFa: "در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی."
@@ -487,6 +487,13 @@ chapter: first-meeting-01
 - واژه‌های لنگر: `voc-nihonjin` · `voc-chuugokujin` · `voc-iranjin` · `voc-kankokujin`
 - ایستگاه تدریس: `stn-fm01-23-kanji`
 - یادداشت کارت: —
+- **پروندهٔ سه‌وجه (KANJI-REVIEW §۷ — محتوای محافظت‌شده، فقط از مرجع زنده تولید می‌شود):**
+  - مفهوم و کاربرد: مفهوم 人 «انسان / شخص» است — تصویر ساده‌شدهٔ انسانی که ایستاده و راه می‌رود. این کانجی به‌تنهایی «هی토» (ひと) خوانده می‌شود، اما در واژه‌های ملیت این فصل همیشه به‌صورت «جین» (じん) می‌آید و یعنی «اهلِ …»: 日本人 = اهل ژاپن، イラン人 = اهل ایران.
+  - اجزای شکل: 人 = تصویر یک انسانِ ایستاده — خط چپ پای اول و خط راست پای دوم؛ خودِ کانجی، رادیکال «انسان» است.
+  - شیوهٔ به‌خاطر‌سپردن: دو پای یک آدم را ببین که در حال قدم زدن است — هر جا پای آدم کنار هم رفت، آنجا «انسان» است.
+  - واژه‌های وجه خواندن: `voc-nihonjin` · `voc-iranjin` · `voc-chuugokujin` · `voc-kankokujin`
+  - سرنخ‌های وجه نوشتن: `voc-nihonjin` · `voc-iranjin` · `voc-chuugokujin` · `voc-kankokujin`
+  - سرنخ معنایی نوشتن: کانجی مشترک هر چهار واژه به معنی «انسان / شخص» است — همان کانجی مشترک را بنویس.
 
 ### `kj-56fd` — undefined
 - معنی: کشور
@@ -495,6 +502,13 @@ chapter: first-meeting-01
 - واژه‌های لنگر: `voc-chuugokujin` · `voc-kankokujin`
 - ایستگاه تدریس: `stn-fm01-23-kanji`
 - یادداشت کارت: —
+- **پروندهٔ سه‌وجه (KANJI-REVIEW §۷ — محتوای محافظت‌شده، فقط از مرجع زنده تولید می‌شود):**
+  - مفهوم و کاربرد: مفهوم 国 «کشور / مملکت» است — یک قلمرو بسته که مرزش با خط دورش کشیده شده و گنج (玉) درون آن است. در واژه‌های این فصل خوانش آن تغییر می‌کند: در かんこく «کوکُ» (こく) و در ちゅうごく «گوکُ» (ごく) شنیده می‌شود.
+  - اجزای شکل: 囗 = کادر دور تا دور = مرز و قلمروی کشور. · 玉 = گوهری که درون مرز نشسته = پادشاه با گنج‌اش؛ کشور یعنی همین قلمروی گنج‌دار.
+  - شیوهٔ به‌خاطر‌سپردن: خانه‌ای با حصار دورش که گوهری داخلش است — «سرزمینِ گنج‌دار» یعنی کشور.
+  - واژه‌های وجه خواندن: `voc-chuugokujin` · `voc-kankokujin`
+  - سرنخ‌های وجه نوشتن: `voc-chuugokujin` · `voc-kankokujin`
+  - سرنخ معنایی نوشتن: کانجی مشترک هر دو واژه به معنی «کشور / مملکت» است — کانجیِ مرز و گوهر درون آن را بنویس.
 
 > بقیهٔ کانجی‌های واژه‌های این فصل (日/本/中/大/学/先/生/来) فقط ۱ واژهٔ لنگر دارند → طبق قاعدهٔ ≥۲ لنگر، تدریس اختصاصی ندارند و کانجیِ آن‌ها فقط با Furigana روی کارت واژه دیده می‌شود.
 

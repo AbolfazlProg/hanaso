@@ -81,7 +81,6 @@ export function ReviewRunner({
   initialRevealed = false,
   onAdvance,
   onBack,
-  kanjiContext,
 }: {
   cards: ReviewCard[];
   /** ROOT-FIX §۶ (Review All): EMBEDDED MODE — exactly ONE card, only the
@@ -95,11 +94,6 @@ export function ReviewRunner({
   /** WRITING-UX-RESTORE §3: EMBEDDED rewind — the unified runner plays the
    *  previous-card animation and moves the ONE session's pointer. */
   onBack?: () => void;
-  /** KANJI-SRS (owner mission 2026-12-14): when set, the rendered card is a
-   *  KANJI review item (the kj face payload) and the rating routes to the
-   *  KANJI engine — the kanji's ONE card + the served method. Without it the
-   *  legacy store submit path applies. */
-  kanjiContext?: { kanjiId: string; mode: 'recognition' | 'writing' };
 }) {
   const onAdvanceRef = useRef(onAdvance);
   onAdvanceRef.current = onAdvance;
@@ -107,8 +101,6 @@ export function ReviewRunner({
   onBackRef.current = onBack;
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
-  const kanjiRef = useRef(kanjiContext);
-  kanjiRef.current = kanjiContext;
   // the deck IS the server session's order — NO client shuffle.
   const [deck, setDeck] = useState(() => [...cards]);
   const [submitting, setSubmitting] = useState(false);
@@ -142,26 +134,11 @@ export function ReviewRunner({
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
             : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
-        /* KANJI-SRS: the rendered card is a kanji review item — the rating
-         * routes to the KANJI engine (the kanji's ONE card + the served
-         * method); FSRS receives exactly one answer. */
-        const kanji = kanjiRef.current;
-        const res = kanji
-          ? await fetch('/api/review/kanji', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify({
-                kanjiId: kanji.kanjiId,
-                mode: kanji.mode,
-                rating,
-                clientReviewId: id,
-              }),
-            })
-          : await fetch('/api/review', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify({ reviews: [{ itemId: card.itemId, rating, clientReviewId: id }] }),
-            });
+        const res = await fetch('/api/review', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ reviews: [{ itemId: card.itemId, rating, clientReviewId: id }] }),
+        });
         const json = (await res.json()) as {
           ok?: boolean;
           data?: { results?: { dueAfter?: string; outcome?: string }[]; dueAfter?: string };
@@ -170,7 +147,7 @@ export function ReviewRunner({
           setError(fa.review.submitFailed);
           return;
         }
-        const due = kanji ? json.data?.dueAfter : json.data?.results?.[0]?.dueAfter;
+        const due = json.data?.results?.[0]?.dueAfter;
         setNextDue(due ?? null);
         /* ROOT-FIX §۶: the mixed session's pointer is the one that moves. */
         if (embeddedRef.current) {

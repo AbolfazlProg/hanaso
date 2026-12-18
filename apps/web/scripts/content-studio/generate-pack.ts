@@ -384,7 +384,14 @@ const kanjiTable = snap.kanji
 - ضربه‌ها: ${k.reference.strokes}
 - واژه‌های لنگر: ${k.anchorWordIds.map((w: string) => `\`${w}\``).join(' · ')}
 - ایستگاه تدریس: \`stn-fm01-23-kanji\`
-- یادداشت کارت: ${k.reference.noteFa ?? k.noteFa ?? '—'}`,
+- یادداشت کارت: ${k.reference.noteFa ?? k.noteFa ?? '—'}
+- **پروندهٔ سه‌وجه (KANJI-REVIEW §۷ — محتوای محافظت‌شده، فقط از مرجع زنده تولید می‌شود):**
+  - مفهوم و کاربرد: ${k.conceptFa ?? '—'}
+  - اجزای شکل: ${(k.components ?? []).map((c: any) => `${c.part} = ${c.roleFa}`).join(' · ') || '—'}
+  - شیوهٔ به‌خاطر‌سپردن: ${k.mnemonicFa ?? '—'}
+  - واژه‌های وجه خواندن: ${(k.readingWordIds ?? k.anchorWordIds).map((w: string) => `\`${w}\``).join(' · ')}
+  - سرنخ‌های وجه نوشتن: ${(k.writingWordIds ?? k.anchorWordIds).map((w: string) => `\`${w}\``).join(' · ')}
+  - سرنخ معنایی نوشتن: ${k.writingHintFa ?? '—'}`,
   )
   .join('\n\n');
 const kanjiScopeNote =

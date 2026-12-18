@@ -435,17 +435,26 @@ export default async function StationPage({
    * anchor words resolved from the chapter's own vocabulary, each carrying
    * its OWN standalone audio pair (the D-0006 reading display rides inside
    * the anchor words — never an on/kun list). Serializable RSC transport.
+   *
+   * KANJI-REVIEW 2026-12-18 §۱: the chapter-level dossier (the CONCEPT the
+   * station really teaches, the visual components, the mnemonic) rides the
+   * same transport — the teaching card renders it verbatim (K8's content:
+   * the concept is explicit and assessable, never just a glyph + readings).
    */
   const kanjiDataByKanjiId: Record<string, KanjiCardData | undefined> = {};
   for (const block of station.blocks) {
     if (block.kind !== 'kanji-card') continue;
     const ref = KANJI_ITEMS_BY_ID.get(block.kanjiId);
     if (!ref) continue;
+    const dossier = (chapter.kanji ?? []).find((k) => k.kanjiId === block.kanjiId);
     kanjiDataByKanjiId[block.kanjiId] = {
       kanjiId: block.kanjiId,
       literal: ref.literal,
       meaningFa: ref.meaningFa,
       strokeCount: ref.strokeCount,
+      ...(dossier?.conceptFa ? { conceptFa: dossier.conceptFa } : {}),
+      ...(dossier?.components && dossier.components.length > 0 ? { components: dossier.components } : {}),
+      ...(dossier?.mnemonicFa ? { mnemonicFa: dossier.mnemonicFa } : {}),
       anchors: block.anchorWordIds.flatMap((wid) => {
         const w = chapter.words.find((x) => x.id === wid);
         if (!w) return [];

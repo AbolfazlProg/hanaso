@@ -214,3 +214,49 @@ export function resolveWordDisplayForm(
     unresolved,
   };
 }
+
+/* ------------------------------------------------------- the §٥ display law */
+
+/**
+ * KANJI-REVIEW 2026-12-18 §٥ — the SITE-WIDE kanji-spelling display law, the
+ * ONE shared helper every surface answers from (lessons' SmartRuby, the
+ * vocab review/library display form, the kanji review's question faces):
+ *
+ *  - a word whose EVERY kanji is taught may display its full kanji spelling
+ *    (clean — the furigana then follows the ruby law);
+ *  - a word with ANY untaught kanji keeps its furigana marker open (the
+ *    reading rides the ruby — the educational marker; a question surface
+ *    that must NOT show readings instead renders the untaught glyphs
+ *    DIMMED with the not-yet-learned badge — never a bare untaught kanji);
+ *  - the display says NOTHING about the learner's mastery of the WORD
+ *    itself (kanji display ≠ word mastery — the word keeps its own review).
+ *
+ * `resolveWordDisplayForm` above IS this law for the standard word form;
+ * this helper exposes the per-literal verdict for the surfaces that render
+ * per-glyph (the kanji reading facet's segments).
+ */
+export interface WordKanjiDisplayLaw {
+  /** True when EVERY kanji of the term is taught — the full kanji spelling
+   *  may display bare. */
+  kanjiSpellingAllowed: boolean;
+  /** Per-literal verdict in term order (kana rows carry taught=true). */
+  literals: Array<{ literal: string; isKanji: boolean; taught: boolean }>;
+}
+
+export function wordKanjiDisplayLaw(
+  term: string,
+  learnerKanji: VocabLearnerKanjiView | undefined,
+): WordKanjiDisplayLaw {
+  const literals: WordKanjiDisplayLaw['literals'] = [];
+  let kanjiSpellingAllowed = true;
+  for (const literal of term) {
+    if (!isKanjiChar(literal)) {
+      literals.push({ literal, isKanji: false, taught: true });
+      continue;
+    }
+    const taught = learnerKanji?.get(literal)?.taught === true;
+    if (!taught) kanjiSpellingAllowed = false;
+    literals.push({ literal, isKanji: true, taught });
+  }
+  return { kanjiSpellingAllowed, literals };
+}

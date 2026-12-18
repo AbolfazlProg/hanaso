@@ -131,11 +131,17 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
         return { kind: 'vocab', refKey, vocabCard: resolved.card, vocabKanjiDisplay };
       }
       if (ref.kind === 'kanji') {
-        const mode = (fresh?.mode ?? 'recognition') as 'recognition' | 'writing';
+        /* KANJI-REVIEW 2026-12-18: the kanji's ONE card for the SERVED facet
+         * — the facet comes from the fresh build's deterministic selector, so
+         * a refresh or a re-serve after a skip lands on the SAME facet. The
+         * per-learner kanji view rides in (the §٥ marker law on the reading
+         * front). */
+        const mode = (fresh?.mode ?? 'meaning') as Parameters<typeof resolveKanjiSrsCard>[1];
         const resolved = resolveKanjiSrsCard(ref.id, mode, {
           schedule,
           now,
           profile,
+          learnerKanji,
         });
         return {
           kind: 'kanji',
