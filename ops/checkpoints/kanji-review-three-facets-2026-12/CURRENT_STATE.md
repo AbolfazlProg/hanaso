@@ -78,9 +78,30 @@ generate all of this automatically (§۷), and the full 21-test battery (§۸).
   `qa-kanji-writing.mjs` — session tooling, out of the repo).
   Full battery after the fixes: tsc/eslint clean, **1729/1729 unit** +
   **101 integration (8 skipped)** green.
-- [ ] CP-6b — PR + CI + merge + the standard no-SSH release (GHCR →
-  apply-release) + production QA on hanaso.ir + closing the superseded
-  parallel PR #301 (built on the pre-mode-engine main — dirty vs main).
+- [x] CP-6b — **RELEASED `1.1.0-hanaso42-r01`** (2026-12-19): PR #302 (CI green
+  both jobs) squash-merged → main `741fe061fdd9` → the standard no-SSH path:
+  GHA build → GHCR image + digest → public release manifest
+  (`v1.1.0-hanaso42-r01`) → `apply-release.sh` from the pinned-commit worktree
+  on the VPS admin terminal (backup, migrate, staged swap, gates) →
+  `GET https://hanaso.ir/api/health` →
+  `"version":"1.1.0-hanaso42-r01","commit":"741fe061fdd9…"`. PR #301 (the
+  parallel pre-architecture branch, dirty vs main) closed as superseded.
+- [x] CP-6c — production QA on hanaso.ir (2026-12-19): fresh account
+  `qa42k3519697` via the real register API; ALL 30 FM01 stations walked with
+  real exercise grading (server-side answer key, 123/123 practice exercises)
+  + the two kanji stations' writing records → both kanji cards enrolled
+  (`/review/kanji` SSR `queueLength=2`). API contract: meaning Good → applied
+  (both), same-`clientReviewId` replay → duplicate, unknown kanji →
+  `unknown_kanji`, the retired `recognition` mode → 400. Browser (mobile
+  390×844): round 1 — review #2 = READING (the rotation), 中国人/韓国人 with
+  the dimmed 中/韓 markers, zero furigana, back readings, no-scroll, both
+  cards rated Good through the real UI; round 2 (a controlled QA-account
+  nudge) — review #3 = WRITING (the adaptive starvation share), the clue rows,
+  the glyph absent (visible AND in-DOM), the hint, the pad, the reveal
+  (glyph=人 + the stroke-order guide), no-scroll, rated Good; round 3 — the
+  hub کانجی door + the /review/all mixed queue. Screenshots:
+  `download/qa-kanji-prod/*.png` + `download/qa-kanji/*.png` (dev).
+  production-verify.yml dispatched for the public-route verdict.
 
 ## Honest notes
 
