@@ -30,7 +30,7 @@ objectiveFa: بتوانی بگویی از کجا آمده‌ای.
 knowledge:
   taughtHere:
     - gr-kara-kimashita
-  cumulativeBeforeCount: 325
+  cumulativeBeforeCount: 326
   cumulativeCount: 288
 ---
 

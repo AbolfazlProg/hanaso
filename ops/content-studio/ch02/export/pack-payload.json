@@ -1960,6 +1960,7 @@
         },
         "introducesGlyphs": null,
         "fsrsItems": [
+          "gr-fm01-desu-qa",
           "chrk-fm01-hai"
         ]
       },
@@ -2315,7 +2316,7 @@
         },
         "introducesGlyphs": null,
         "fsrsItems": [
-          "gr-fm01-desu-qa"
+          "gr-fm01-desune"
         ]
       },
       "unit": "mission-1-first-meeting",
@@ -8781,9 +8782,9 @@
               "id": "ex-fm01-or30-desuka",
               "type": "response-select",
               "targetSkill": "grammar",
-              "targetConcept": "gr-desu-qa",
+              "targetConcept": "desune-confirmation",
               "assessesConcepts": [
-                "gr-desu-qa"
+                "desune-confirmation"
               ],
               "lineRef": null,
               "difficulty": 3,
@@ -15019,9 +15020,9 @@
       "id": "ex-fm01-or30-desuka",
       "type": "response-select",
       "targetSkill": "grammar",
-      "targetConcept": "gr-desu-qa",
+      "targetConcept": "desune-confirmation",
       "assessesConcepts": [
-        "gr-desu-qa"
+        "desune-confirmation"
       ],
       "lineRef": null,
       "difficulty": 3,

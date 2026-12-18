@@ -24,14 +24,14 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems:
-    - gr-fm01-desu-qa
+    - gr-fm01-desune
 titleFa: تأیید با ですね
 objectiveFa: ですね را از سؤال مستقیم ですか تشخیص بده.
 knowledge:
   taughtHere:
     - desune-confirmation
-    - gr-desu-qa
-  cumulativeBeforeCount: 305
+    - gr-desune
+  cumulativeBeforeCount: 306
   cumulativeCount: 289
 ---
 
@@ -41,7 +41,7 @@ knowledge:
 - هدف: ですね را از سؤال مستقیم ですか تشخیص بده.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-05-grammar-qa`
 - خطوط مکالمه: `s-first-meeting-01-l5`
-- در این ایستگاه تدریس می‌شود: `desune-confirmation` · `gr-desu-qa`
+- در این ایستگاه تدریس می‌شود: `desune-confirmation` · `gr-desune`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 

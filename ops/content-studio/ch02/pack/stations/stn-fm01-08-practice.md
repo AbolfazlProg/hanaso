@@ -35,7 +35,7 @@ objectiveFa: واژگان و دو الگوی خبری/پرسشی را در جم�
 knowledge:
   taughtHere:
     - self-intro-practice
-  cumulativeBeforeCount: 308
+  cumulativeBeforeCount: 309
   cumulativeCount: 288
 ---
 

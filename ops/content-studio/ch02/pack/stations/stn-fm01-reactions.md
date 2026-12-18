@@ -34,7 +34,7 @@ knowledge:
     - chrk-soodesuka
     - chrk-wakarimashita
     - reaction-to-news
-  cumulativeBeforeCount: 318
+  cumulativeBeforeCount: 319
   cumulativeCount: 290
 ---
 

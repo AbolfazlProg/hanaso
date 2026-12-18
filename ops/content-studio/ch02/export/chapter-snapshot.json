@@ -2,7 +2,7 @@
   "meta": {
     "tool": "content-studio/extract-chapter.mts",
     "packContract": "HANASO-CONTENT-PACK/1.0",
-    "exportedAt": "2026-12-16T11:05:21.761Z",
+    "exportedAt": "2026-12-18T13:35:42.365Z",
     "chapterSlug": "first-meeting-01",
     "sourceFiles": [
       "apps/web/src/modules/curriculum/content/index.ts",
@@ -15,7 +15,7 @@
       "apps/web/public/audio/dialogues/manifest.json",
       "apps/web/src/modules/curriculum/kanji/n5-reference.ts"
     ],
-    "sourceDigest": "40663af47482eecf1fbc8534a85543a8bfadbd2fd244749da34cedb1301d9b6f"
+    "sourceDigest": "de779d4da6689f3ee0ef2c9a93254d3c606eb53923043c075705ce6cc549ae9a"
   },
   "chapter": {
     "slug": "first-meeting-01",
@@ -412,6 +412,7 @@
         "text": "ソラさんですね。ちゅうごくじんですか。",
         "fa": "پس شما سورا-سان هستید. چینی هستید؟",
         "teaches": [
+          "gr-desune",
           "gr-desu-qa",
           "voc-chuugokujin"
         ],
@@ -1196,29 +1197,36 @@
     },
     {
       "id": "gr-desu-qa",
-      "pattern": "ですか / ですね",
-      "titleFa": "پرسش و تأیید هویت",
+      "pattern": "AはBですか",
+      "titleFa": "پرسش بله/خیر دربارهٔ هویت — «A، B است؟».",
       "lineRefs": [
-        "s-first-meeting-01-l5"
+        "s-first-meeting-01-l7"
       ],
       "fsrs": {
         "gr": "gr-fm01-desu-qa"
       },
-      "conceptFa": "پرسشی‌کردن و تأییدکردن جملهٔ هویتی: با افزودن ذرهٔ پرسش یا ذرهٔ تأیید به پایان جملهٔ مودبانه، همان الگو به پرسش یا درخواستِ تأیید تبدیل می‌شود.",
-      "usageFa": "پرسیدن هویت یا نقش کسی («چینی هستید؟»)، پرسیدن «چه کسی؟» و با تأییدی، ابراز درک و همدلی با حرف طرف مقابل.",
+      "conceptFa": "پرسشی‌کردن جملهٔ هویتی مودبانه: با افزودن ذرهٔ پرسش به پایان جمله، همان الگوی شناسنامه‌ای به یک پرسش بله/خیر تبدیل می‌شود.",
+      "usageFa": "پرسیدن هویت یا نقش کسی («چینی هستید؟»)، پرسیدن «چه کسی؟» و پرسیدن دربارهٔ شخص سوم به شکل مودبانه.",
       "structureParts": [
         {
-          "marker": "ですか",
-          "roleFa": "پرسش مودبانه — جملهٔ هویتی را سؤالی می‌کند"
+          "marker": "Aは",
+          "roleFa": "موضوع + ذرهٔ موضوع — دربارهٔ چه کسی می‌پرسی"
         },
         {
-          "marker": "ですね",
-          "roleFa": "تأیید و ابراز درک — از طرف مقابل توافق می‌خواهد"
+          "marker": "B",
+          "roleFa": "هویت یا نقشی که درباره‌اش می‌پرسی"
+        },
+        {
+          "marker": "です",
+          "roleFa": "دال مودبانه — جمله را رسمی می‌کند"
+        },
+        {
+          "marker": "か",
+          "roleFa": "ذرهٔ پرسش — جملهٔ خبری را به پرسش بله/خیر تبدیل می‌کند"
         }
       ],
       "keyElements": [
-        "か",
-        "ね"
+        "か"
       ],
       "examples": [
         {
@@ -1233,7 +1241,7 @@
         }
       ],
       "recall": {
-        "promptFa": "می‌خواهی جملهٔ هویتی مودبانه را سؤالی کنی (مثل «چینی هستید؟») یا با صدای تأییدی از طرف مقابل توافق بخواهی. چه چیزی به پایان جمله می‌افزایی؟"
+        "promptFa": "می‌خواهی جملهٔ هویتی مودبانه را به یک پرسش بله/خیر تبدیل کنی (مثل «چینی هستید؟» یا «ایشان چه کسی هستند؟»). چه چیزی به پایان جمله می‌افزایی؟"
       },
       "translation": [
         {
@@ -1249,6 +1257,60 @@
           "template": "ソラさんは ちゅうごくじんです＿＿＿。",
           "answer": "か",
           "noteFa": "ذرهٔ پرسش — پایان سؤال"
+        }
+      ]
+    },
+    {
+      "id": "gr-desune",
+      "pattern": "Aですね",
+      "titleFa": "تأیید چیزی که فهمیده‌ای — «پس … هستید، درست است؟».",
+      "lineRefs": [
+        "s-first-meeting-01-l5"
+      ],
+      "fsrs": {
+        "gr": "gr-fm01-desune"
+      },
+      "conceptFa": "تأیید و درخواست توافق: وقتی چیزی را شنیده یا فهمیده‌ای و می‌خواهی مطمئن شوی، ذرهٔ تأیید را به پایان جملهٔ مودبانه می‌افزایی و از طرف مقابل همدلی می‌خواهی.",
+      "usageFa": "تأیید نام یا هویتی که تازه شنیده‌ای («پس سورا-سان هستید، درست است؟») و ابراز درک مشترک با حرف طرف مقابل.",
+      "structureParts": [
+        {
+          "marker": "A",
+          "roleFa": "موضوع — چیزی که تازه فهمیده‌ای و تأییدش می‌خواهی"
+        },
+        {
+          "marker": "です",
+          "roleFa": "دال مودبانه — جمله را رسمی می‌کند"
+        },
+        {
+          "marker": "ね",
+          "roleFa": "ذرهٔ تأیید — درک مشترک و توافق می‌خواهد، نه پاسخ واقعی"
+        }
+      ],
+      "keyElements": [
+        "ね"
+      ],
+      "examples": [
+        {
+          "ja": "ソラさんですね。",
+          "reading": "ソラさんですね。",
+          "fa": "پس سورا-سان هستید، درست است؟"
+        }
+      ],
+      "recall": {
+        "promptFa": "نام یا هویت کسی را تازه شنیده‌ای و می‌خواهی به شکل مودبانه بگویی «پس … هستید، درست است؟» و از او توافق بخواهی. چه چیزی به پایان جملهٔ مودبانه می‌افزایی؟"
+      },
+      "translation": [
+        {
+          "fa": "پس سورا-سان هستید، درست است؟",
+          "ja": "ソラさんですね。",
+          "altJa": []
+        }
+      ],
+      "fillBlank": [
+        {
+          "template": "ソラさんです＿＿＿。",
+          "answer": "ね",
+          "noteFa": "ذرهٔ تأیید — درک مشترک، نه پرسش واقعی"
         }
       ]
     },
@@ -3490,6 +3552,7 @@
         }
       ],
       "fsrsItems": [
+        "gr-fm01-desu-qa",
         "chrk-fm01-hai"
       ]
     },
@@ -3774,7 +3837,7 @@
         }
       ],
       "fsrsItems": [
-        "gr-fm01-desu-qa"
+        "gr-fm01-desune"
       ]
     },
     {
@@ -8933,9 +8996,9 @@
               "id": "ex-fm01-or30-desuka",
               "type": "response-select",
               "targetSkill": "grammar",
-              "targetConcept": "gr-desu-qa",
+              "targetConcept": "desune-confirmation",
               "assessesConcepts": [
-                "gr-desu-qa"
+                "desune-confirmation"
               ],
               "difficulty": 3,
               "promptFa": "می‌خواهی چیزی را که فهمیده‌ای تأیید کنی، نه سؤال مستقیم بپرسی. کدام پایان مناسب است؟",
@@ -13783,9 +13846,9 @@
       "id": "ex-fm01-or30-desuka",
       "type": "response-select",
       "targetSkill": "grammar",
-      "targetConcept": "gr-desu-qa",
+      "targetConcept": "desune-confirmation",
       "assessesConcepts": [
-        "gr-desu-qa"
+        "desune-confirmation"
       ],
       "difficulty": 3,
       "promptFa": "می‌خواهی چیزی را که فهمیده‌ای تأیید کنی، نه سؤال مستقیم بپرسی. کدام پایان مناسب است؟",
@@ -18200,7 +18263,7 @@
   },
   "registry": {
     "schemaVersion": 1,
-    "digest": "dc0b2658",
+    "digest": "3df4cf39",
     "perStationKnowledge": {
       "stn-fm01-01-anchor": {
         "cumulativeBefore": [
@@ -22134,6 +22197,7 @@
           "glyph-ュ",
           "glyph-ョ",
           "glyph-ヴ",
+          "gr-desu-qa",
           "hd1-row",
           "hd2-row",
           "hd3-row",
@@ -22365,7 +22429,8 @@
         ],
         "taughtHere": [
           "chrk-hai",
-          "desu-question"
+          "desu-question",
+          "gr-desu-qa"
         ]
       },
       "stn-fm01-desune": {
@@ -22436,6 +22501,7 @@
           "glyph-ョ",
           "glyph-ヴ",
           "gr-desu-identity",
+          "gr-desu-qa",
           "greet-first-meeting",
           "hd1-row",
           "hd2-row",
@@ -22737,7 +22803,7 @@
           "glyph-ュ",
           "glyph-ョ",
           "glyph-ヴ",
-          "gr-desu-qa",
+          "gr-desune",
           "hd1-row",
           "hd2-row",
           "hd3-row",
@@ -22969,7 +23035,7 @@
         ],
         "taughtHere": [
           "desune-confirmation",
-          "gr-desu-qa"
+          "gr-desune"
         ]
       },
       "stn-fm01-07-listen": {
@@ -23042,6 +23108,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "greet-first-meeting",
           "hd1-row",
           "hd2-row",
@@ -23646,6 +23713,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "greet-first-meeting",
           "hd1-row",
           "hd2-row",
@@ -24251,6 +24319,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "greet-first-meeting",
           "hd1-row",
           "hd2-row",
@@ -24857,6 +24926,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "greet-first-meeting",
           "hd1-row",
           "hd2-row",
@@ -25461,6 +25531,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "greet-first-meeting",
           "hd1-row",
           "hd2-row",
@@ -26074,6 +26145,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "greet-first-meeting",
           "hd1-row",
           "hd2-row",
@@ -26684,6 +26756,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-mo",
           "greet-first-meeting",
           "hd1-row",
@@ -27297,6 +27370,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-mo",
           "greet-first-meeting",
           "hd1-row",
@@ -27910,6 +27984,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-mo",
           "greet-first-meeting",
@@ -28525,6 +28600,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-mo",
           "greet-first-meeting",
@@ -29146,6 +29222,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-mo",
           "greet-first-meeting",
@@ -29764,6 +29841,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-mo",
           "greet-first-meeting",
@@ -30387,6 +30465,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-mo",
           "greet-first-meeting",
@@ -31009,6 +31088,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-kara-kimashita",
           "gr-mo",
@@ -31632,6 +31712,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-kara-kimashita",
           "gr-mo",
@@ -32257,6 +32338,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-kara-kimashita",
           "gr-mo",
@@ -32883,6 +32965,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-kara-kimashita",
           "gr-mo",
@@ -33509,6 +33592,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-kara-kimashita",
           "gr-mo",
@@ -34136,6 +34220,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-kara-kimashita",
           "gr-mo",
@@ -34761,6 +34846,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-kara-kimashita",
           "gr-mo",
@@ -35389,6 +35475,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-kara-kimashita",
           "gr-mo",
@@ -36018,6 +36105,7 @@
           "glyph-ヴ",
           "gr-desu-identity",
           "gr-desu-qa",
+          "gr-desune",
           "gr-dewa-arimasen",
           "gr-kara-kimashita",
           "gr-mo",

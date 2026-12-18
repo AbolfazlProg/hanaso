@@ -32,7 +32,7 @@ objectiveFa: سه تمرین کوتاه برای تشخیص موضوع، ساخ�
 knowledge:
   taughtHere:
     - review-desu
-  cumulativeBeforeCount: 332
+  cumulativeBeforeCount: 333
   cumulativeCount: 288
 ---
 

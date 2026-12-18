@@ -30,7 +30,7 @@ objectiveFa: یک معرفی کوتاه و شخصی بساز؛ نه بازساز
 knowledge:
   taughtHere:
     - self-intro-production
-  cumulativeBeforeCount: 309
+  cumulativeBeforeCount: 310
   cumulativeCount: 288
 ---
 

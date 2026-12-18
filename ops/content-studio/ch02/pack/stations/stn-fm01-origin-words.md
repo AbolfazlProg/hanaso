@@ -35,7 +35,7 @@ knowledge:
     - origin-pattern
     - voc-kara
     - voc-kimashita
-  cumulativeBeforeCount: 322
+  cumulativeBeforeCount: 323
   cumulativeCount: 290
 ---
 

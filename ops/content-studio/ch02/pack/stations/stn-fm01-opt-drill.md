@@ -36,7 +36,7 @@ objectiveFa: چند تمایز دشوار این فصل را در چهار سؤ�
 knowledge:
   taughtHere:
     - drill-discrimination
-  cumulativeBeforeCount: 333
+  cumulativeBeforeCount: 334
   cumulativeCount: 288
 ---
 
@@ -75,9 +75,9 @@ op: keep
 id: ex-fm01-or30-desuka
 type: response-select
 targetSkill: grammar
-targetConcept: gr-desu-qa
+targetConcept: desune-confirmation
 assessesConcepts:
-  - gr-desu-qa
+  - desune-confirmation
 lineRef: null
 difficulty: 3
 promptFa: می‌خواهی چیزی را که فهمیده‌ای تأیید کنی، نه سؤال مستقیم بپرسی. کدام پایان مناسب است؟
@@ -109,7 +109,7 @@ feedback:
 assessmentRole: practice
 referenceBlockId: blk-or30-scene
 ```
-- هدف: `gr-desu-qa`
+- هدف: `desune-confirmation`
 - صوت: —
 - Hint (F2): سؤال مستقیم با か ساخته می‌شود.
 

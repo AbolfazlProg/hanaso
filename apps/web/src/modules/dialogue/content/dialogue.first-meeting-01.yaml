@@ -126,7 +126,7 @@ lines:
       - { surface: か, reading: か, pos: particle }
       - { surface: 。, reading: 。, pos: punctuation }
     fa: پس شما سورا-سان هستید. چینی هستید؟
-    teaches: [gr-desu-qa, voc-chuugokujin]
+    teaches: [gr-desune, gr-desu-qa, voc-chuugokujin]
     emotion_tag: thinking
     gap_after_ms: 550
 

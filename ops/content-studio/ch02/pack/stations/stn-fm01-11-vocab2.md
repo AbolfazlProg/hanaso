@@ -32,7 +32,7 @@ knowledge:
   taughtHere:
     - kankokujin-word
     - voc-kankokujin
-  cumulativeBeforeCount: 314
+  cumulativeBeforeCount: 315
   cumulativeCount: 289
 ---
 

@@ -31,7 +31,7 @@ objectiveFa: معنی 国 و خوانش آن را در واژه‌های همی�
 knowledge:
   taughtHere:
     - kj-56fd
-  cumulativeBeforeCount: 330
+  cumulativeBeforeCount: 331
   cumulativeCount: 288
 ---
 

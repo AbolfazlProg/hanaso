@@ -29,7 +29,7 @@ objectiveFa: بگو فرد دیگری نیز در همان دسته قرار م�
 knowledge:
   taughtHere:
     - gr-mo
-  cumulativeBeforeCount: 313
+  cumulativeBeforeCount: 314
   cumulativeCount: 288
 ---
 

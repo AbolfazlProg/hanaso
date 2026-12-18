@@ -25,6 +25,7 @@ station:
     threshold: 0.6
   introducesGlyphs: null
   fsrsItems:
+    - gr-fm01-desu-qa
     - chrk-fm01-hai
 titleFa: سؤال بله/خیر با ですか
 objectiveFa: یک جملهٔ خبری ساده را به سؤال بله/خیر تبدیل کن.
@@ -32,8 +33,9 @@ knowledge:
   taughtHere:
     - chrk-hai
     - desu-question
+    - gr-desu-qa
   cumulativeBeforeCount: 303
-  cumulativeCount: 289
+  cumulativeCount: 290
 ---
 
 # ایستگاه ۷ — سؤال بله/خیر با ですか
@@ -42,7 +44,7 @@ knowledge:
 - هدف: یک جملهٔ خبری ساده را به سؤال بله/خیر تبدیل کن.
 - پیش‌نیازها (محافظت‌شده): `stn-fm01-03-grammar-desu` · `stn-fm01-06-expression`
 - خطوط مکالمه: `s-first-meeting-01-l7`
-- در این ایستگاه تدریس می‌شود: `chrk-hai` · `desu-question`
+- در این ایستگاه تدریس می‌شود: `chrk-hai` · `desu-question` · `gr-desu-qa`
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
 

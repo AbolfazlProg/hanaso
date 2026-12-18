@@ -30,7 +30,7 @@ objectiveFa: یک هویت را به شکل مؤدبانه رد کن.
 knowledge:
   taughtHere:
     - gr-dewa-arimasen
-  cumulativeBeforeCount: 316
+  cumulativeBeforeCount: 317
   cumulativeCount: 288
 ---
 

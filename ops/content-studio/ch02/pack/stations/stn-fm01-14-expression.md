@@ -29,7 +29,7 @@ objectiveFa: یک حدس نادرست را رد کن و اطلاعات درست 
 knowledge:
   taughtHere:
     - chrk-iie
-  cumulativeBeforeCount: 317
+  cumulativeBeforeCount: 318
   cumulativeCount: 288
 ---
 

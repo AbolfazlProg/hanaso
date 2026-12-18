@@ -372,7 +372,7 @@ export const FM01_V3_STATIONS: Station[] = [
         itemsFa: ['ですか سؤال می‌سازد؛ です جملهٔ خبری است.', 'はい = بله؛ پاسخ کوتاه مثبت به یک سؤال.'],
       },
     ],
-    fsrsItems: ['chrk-fm01-hai'],
+    fsrsItems: ['gr-fm01-desu-qa', 'chrk-fm01-hai'],
   },
   {
     slug: 'stn-fm01-desune',
@@ -427,7 +427,7 @@ export const FM01_V3_STATIONS: Station[] = [
         ],
       },
     ],
-    fsrsItems: ['gr-fm01-desu-qa'],
+    fsrsItems: ['gr-fm01-desune'],
   },
   {
     slug: 'stn-fm01-07-listen',

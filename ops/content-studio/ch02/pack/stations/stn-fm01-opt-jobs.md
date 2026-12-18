@@ -30,7 +30,7 @@ objectiveFa: چند واژهٔ شغلی را برای شناخت بیشتر بب
 knowledge:
   taughtHere:
     - jobs-recognition
-  cumulativeBeforeCount: 331
+  cumulativeBeforeCount: 332
   cumulativeCount: 288
 ---
 
