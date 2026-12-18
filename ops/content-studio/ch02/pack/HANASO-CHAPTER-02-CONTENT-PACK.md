@@ -2,7 +2,7 @@
 
 <!-- ==== SECTION: HEADER ==== -->
 - بسته: HANASO-CONTENT-PACK/1.0 · فصل: `first-meeting-01`
-- gitCommit: `f460aa5f94473d173d65e9ce9f2db1053aa78746` · sourceDigest: `4a49d28f1390b689d04687059c56fa5eee53b34a971f1fd648f6c5a4ba1af19e` · registryDigest: `f31709f9` · payloadDigest: `536936278a03e653a4210e57eb2f185ef3b35cfe63c324cb23aa0e1fcabf393a`
+- gitCommit: `1e71146b60d522851db57948a660b2c025d74874` · sourceDigest: `79f0f85b7ccd45bd73273a37a1003ebf52f11164b99e1325fa3ceba44fc5d9dd` · registryDigest: `3176215f` · payloadDigest: `526074635841a7416c871beca8a1fa947cc00379b3043ec56f24e91ddcf15ff2`
 - این فایل = کل بسته در یک فایل (README + manifest + reference + ۲۳ ایستگاه). نشانه‌های `SECTION` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
 <!-- ==== /SECTION ==== -->
 
@@ -60,11 +60,11 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 این بسته به نسخهٔ مشخصی از محتوای مخزن گره خورده است:
 
 ```yaml
-gitCommit: f460aa5f94473d173d65e9ce9f2db1053aa78746
-sourceDigest: 4a49d28f1390b689d04687059c56fa5eee53b34a971f1fd648f6c5a4ba1af19e
-registryDigest: f31709f9
-payloadDigest: 536936278a03e653a4210e57eb2f185ef3b35cfe63c324cb23aa0e1fcabf393a
-exportedAt: 2026-12-12T10:42:46.855Z
+gitCommit: 1e71146b60d522851db57948a660b2c025d74874
+sourceDigest: 79f0f85b7ccd45bd73273a37a1003ebf52f11164b99e1325fa3ceba44fc5d9dd
+registryDigest: 3176215f
+payloadDigest: 526074635841a7416c871beca8a1fa947cc00379b3043ec56f24e91ddcf15ff2
+exportedAt: 2026-12-18T19:33:02.360Z
 contract: HANASO-CONTENT-PACK/1.0
 ```
 
@@ -84,11 +84,11 @@ contract: HANASO-CONTENT-PACK/1.0
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: f460aa5f94473d173d65e9ce9f2db1053aa78746
-sourceDigest: 4a49d28f1390b689d04687059c56fa5eee53b34a971f1fd648f6c5a4ba1af19e
-registryDigest: f31709f9
-payloadDigest: 536936278a03e653a4210e57eb2f185ef3b35cfe63c324cb23aa0e1fcabf393a
-exportedAt: 2026-12-12T10:42:46.855Z
+gitCommit: 1e71146b60d522851db57948a660b2c025d74874
+sourceDigest: 79f0f85b7ccd45bd73273a37a1003ebf52f11164b99e1325fa3ceba44fc5d9dd
+registryDigest: 3176215f
+payloadDigest: 526074635841a7416c871beca8a1fa947cc00379b3043ec56f24e91ddcf15ff2
+exportedAt: 2026-12-18T19:33:02.360Z
 contract: HANASO-CONTENT-PACK/1.0
 chapterTitleFa: "فصل ۰۲ — اولین آشنایی و معرفی خود"
 canDoFa: "در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی."
@@ -578,7 +578,7 @@ chapter: first-meeting-01
 ## قواعد صدا برای مدل نویسنده
 
 - صدای جمله یا خط مکالمه هرگز جای صوت مستقل واژه استفاده نمی‌شود (واحد صوت باید با واحد آموزش برابر باشد).
-- `413` صوت hostword (جفت‌های کمینهٔ کانا) موجود است — شناسه‌ها: あう, あおい, あさ, あした, あつい, あなた, あの, あのかたは どなたですか。…
+- `428` صوت hostword (جفت‌های کمینهٔ کانا) موجود است — شناسه‌ها: あう, あおい, あさ, あした, あつい, あなた, あの, あのかたは どなたですか。…
 - خطوط بدون صوتِ واقعی: فقط با Placeholder صادقانه گزارش شوند. تولید صوت روی VPS/Production ممنوع؛ فایل نهایی فقط از Runner خارجی و وارد مخزن.
 
 
@@ -590,7 +590,7 @@ chapter: first-meeting-01
 schemaVersion: 1
 doc: reference-knowledge-map
 chapter: first-meeting-01
-registryDigest: f31709f9
+registryDigest: 3176215f
 ---
 
 # نقشهٔ دانش هر ایستگاه — «چه چیزی در کجا تدریس می‌شود»
@@ -598,154 +598,154 @@ registryDigest: f31709f9
 > قاعدهٔ طلایی: هیچ سؤال/گزینه/Hint/Feedback/توضیحی نباید دانشی را پیش‌فرض بگیرد که تا آن نقطه تدریس نشده. مدخل‌ها شامل زنجیرهٔ پیش‌نیاز فصل (`kana-foundation-01`) هم می‌شوند.
 
 ### 1. `stn-fm01-01-anchor` (anchor)
-- تا قبل این ایستگاه: 288 مدخل دانش
+- تا قبل این ایستگاه: 287 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `greet-first-meeting`
-- مجموع تا پایان ایستگاه: 289 مدخل
+- مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 2. `stn-fm01-02-vocab` (vocab)
-- تا قبل این ایستگاه: 289 مدخل دانش
+- تا قبل این ایستگاه: 288 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `identity-vocab-core` · `voc-daigaku` · `voc-san` · `voc-sensee` · `voc-watashi`
-- مجموع تا پایان ایستگاه: 293 مدخل
+- مجموع تا پایان ایستگاه: 292 مدخل
 
 ### 3. `stn-fm01-nationality` (vocab)
-- تا قبل این ایستگاه: 294 مدخل دانش
+- تا قبل این ایستگاه: 293 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `country-pattern` · `voc-chuugokujin` · `voc-iranjin` · `voc-nihonjin`
-- مجموع تا پایان ایستگاه: 292 مدخل
+- مجموع تا پایان ایستگاه: 291 مدخل
 
 ### 4. `stn-fm01-03-grammar-desu` (grammar)
-- تا قبل این ایستگاه: 298 مدخل دانش
+- تا قبل این ایستگاه: 297 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `gr-desu-identity`
-- مجموع تا پایان ایستگاه: 289 مدخل
+- مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 5. `stn-fm01-04-structure` (structure)
-- تا قبل این ایستگاه: 299 مدخل دانش
+- تا قبل این ایستگاه: 298 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `sov-bridge-persian`
-- مجموع تا پایان ایستگاه: 289 مدخل
+- مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 6. `stn-fm01-06-expression` (expression)
-- تا قبل این ایستگاه: 300 مدخل دانش
+- تا قبل این ایستگاه: 299 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `chrk-hajimemashite` · `chrk-konnichiwa` · `chrk-yoroshiku` · `introduction-etiquette`
-- مجموع تا پایان ایستگاه: 292 مدخل
+- مجموع تا پایان ایستگاه: 291 مدخل
 
 ### 7. `stn-fm01-05-grammar-qa` (grammar)
-- تا قبل این ایستگاه: 304 مدخل دانش
+- تا قبل این ایستگاه: 303 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `chrk-hai` · `desu-question`
-- مجموع تا پایان ایستگاه: 290 مدخل
+- مجموع تا پایان ایستگاه: 289 مدخل
 
 ### 8. `stn-fm01-desune` (grammar)
-- تا قبل این ایستگاه: 306 مدخل دانش
+- تا قبل این ایستگاه: 305 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `desune-confirmation` · `gr-desu-qa`
-- مجموع تا پایان ایستگاه: 290 مدخل
+- مجموع تا پایان ایستگاه: 289 مدخل
 
 ### 9. `stn-fm01-07-listen` (listen)
-- تا قبل این ایستگاه: 308 مدخل دانش
+- تا قبل این ایستگاه: 307 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `listen-mora-rhythm`
-- مجموع تا پایان ایستگاه: 289 مدخل
+- مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 10. `stn-fm01-08-practice` (practice)
-- تا قبل این ایستگاه: 309 مدخل دانش
+- تا قبل این ایستگاه: 308 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `self-intro-practice`
-- مجموع تا پایان ایستگاه: 289 مدخل
+- مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 11. `stn-fm01-09-integrate` (integrate)
-- تا قبل این ایستگاه: 310 مدخل دانش
+- تا قبل این ایستگاه: 309 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `self-intro-production`
-- مجموع تا پایان ایستگاه: 289 مدخل
+- مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 12. `stn-fm01-10-reconnect` (anchor)
-- تا قبل این ایستگاه: 311 مدخل دانش
+- تا قبل این ایستگاه: 310 مدخل دانش
 - در این ایستگاه تدریس می‌شود: —
-- مجموع تا پایان ایستگاه: 288 مدخل
+- مجموع تا پایان ایستگاه: 287 مدخل
 
 ### 13. `stn-fm01-asking-person` (vocab)
-- تا قبل این ایستگاه: 311 مدخل دانش
+- تا قبل این ایستگاه: 310 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `asking-about-person` · `chrk-anokata-donata` · `voc-anokata`
-- مجموع تا پایان ایستگاه: 291 مدخل
-
-### 14. `stn-fm01-12-grammar-mo` (grammar)
-- تا قبل این ایستگاه: 314 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `gr-mo`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 15. `stn-fm01-11-vocab2` (vocab)
-- تا قبل این ایستگاه: 315 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `kankokujin-word` · `voc-kankokujin`
 - مجموع تا پایان ایستگاه: 290 مدخل
 
-### 16. `stn-fm01-13-grammar-dewa` (grammar)
-- تا قبل این ایستگاه: 317 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `gr-dewa-arimasen`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 17. `stn-fm01-14-expression` (expression)
-- تا قبل این ایستگاه: 318 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `chrk-iie`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 18. `stn-fm01-reactions` (expression)
-- تا قبل این ایستگاه: 319 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `chrk-soodesuka` · `chrk-wakarimashita` · `reaction-to-news`
-- مجموع تا پایان ایستگاه: 291 مدخل
-
-### 19. `stn-fm01-15-listen` (listen)
-- تا قبل این ایستگاه: 322 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `listen-mora-n`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 20. `stn-fm01-origin-words` (vocab)
-- تا قبل این ایستگاه: 323 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `origin-pattern` · `voc-kara` · `voc-kimashita`
-- مجموع تا پایان ایستگاه: 291 مدخل
-
-### 21. `stn-fm01-16-grammar-kara` (grammar)
-- تا قبل این ایستگاه: 326 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `gr-kara-kimashita`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 22. `stn-fm01-nationality-vs-origin` (grammar)
-- تا قبل این ایستگاه: 327 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `nationality-vs-origin`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 23. `stn-fm01-17-practice` (practice)
-- تا قبل این ایستگاه: 328 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `correction-origin-practice`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 24. `stn-fm01-18-integrate` (integrate)
-- تا قبل این ایستگاه: 329 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `final-mission`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 25. `stn-fm01-23-kanji` (kanji)
-- تا قبل این ایستگاه: 330 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `kj-4eba`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 26. `stn-fm01-kanji-kuni` (kanji)
-- تا قبل این ایستگاه: 331 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `kj-56fd`
-- مجموع تا پایان ایستگاه: 289 مدخل
-
-### 27. `stn-fm01-opt-countries` (deepdive)
-- تا قبل این ایستگاه: 332 مدخل دانش
-- در این ایستگاه تدریس می‌شود: —
+### 14. `stn-fm01-12-grammar-mo` (grammar)
+- تا قبل این ایستگاه: 313 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `gr-mo`
 - مجموع تا پایان ایستگاه: 288 مدخل
 
-### 28. `stn-fm01-opt-jobs` (deepdive)
-- تا قبل این ایستگاه: 332 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `jobs-recognition`
+### 15. `stn-fm01-11-vocab2` (vocab)
+- تا قبل این ایستگاه: 314 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `kankokujin-word` · `voc-kankokujin`
 - مجموع تا پایان ایستگاه: 289 مدخل
+
+### 16. `stn-fm01-13-grammar-dewa` (grammar)
+- تا قبل این ایستگاه: 316 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `gr-dewa-arimasen`
+- مجموع تا پایان ایستگاه: 288 مدخل
+
+### 17. `stn-fm01-14-expression` (expression)
+- تا قبل این ایستگاه: 317 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `chrk-iie`
+- مجموع تا پایان ایستگاه: 288 مدخل
+
+### 18. `stn-fm01-reactions` (expression)
+- تا قبل این ایستگاه: 318 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `chrk-soodesuka` · `chrk-wakarimashita` · `reaction-to-news`
+- مجموع تا پایان ایستگاه: 290 مدخل
+
+### 19. `stn-fm01-15-listen` (listen)
+- تا قبل این ایستگاه: 321 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `listen-mora-n`
+- مجموع تا پایان ایستگاه: 288 مدخل
+
+### 20. `stn-fm01-origin-words` (vocab)
+- تا قبل این ایستگاه: 322 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `origin-pattern` · `voc-kara` · `voc-kimashita`
+- مجموع تا پایان ایستگاه: 290 مدخل
+
+### 21. `stn-fm01-16-grammar-kara` (grammar)
+- تا قبل این ایستگاه: 325 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `gr-kara-kimashita`
+- مجموع تا پایان ایستگاه: 288 مدخل
+
+### 22. `stn-fm01-nationality-vs-origin` (grammar)
+- تا قبل این ایستگاه: 326 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `nationality-vs-origin`
+- مجموع تا پایان ایستگاه: 288 مدخل
+
+### 23. `stn-fm01-17-practice` (practice)
+- تا قبل این ایستگاه: 327 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `correction-origin-practice`
+- مجموع تا پایان ایستگاه: 288 مدخل
+
+### 24. `stn-fm01-18-integrate` (integrate)
+- تا قبل این ایستگاه: 328 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `final-mission`
+- مجموع تا پایان ایستگاه: 288 مدخل
+
+### 25. `stn-fm01-23-kanji` (kanji)
+- تا قبل این ایستگاه: 329 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `kj-4eba`
+- مجموع تا پایان ایستگاه: 288 مدخل
+
+### 26. `stn-fm01-kanji-kuni` (kanji)
+- تا قبل این ایستگاه: 330 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `kj-56fd`
+- مجموع تا پایان ایستگاه: 288 مدخل
+
+### 27. `stn-fm01-opt-countries` (deepdive)
+- تا قبل این ایستگاه: 331 مدخل دانش
+- در این ایستگاه تدریس می‌شود: —
+- مجموع تا پایان ایستگاه: 287 مدخل
+
+### 28. `stn-fm01-opt-jobs` (deepdive)
+- تا قبل این ایستگاه: 331 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `jobs-recognition`
+- مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 29. `stn-fm01-opt-review-desu` (review)
-- تا قبل این ایستگاه: 333 مدخل دانش
+- تا قبل این ایستگاه: 332 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `review-desu`
-- مجموع تا پایان ایستگاه: 289 مدخل
+- مجموع تا پایان ایستگاه: 288 مدخل
 
 ### 30. `stn-fm01-opt-drill` (review)
-- تا قبل این ایستگاه: 334 مدخل دانش
+- تا قبل این ایستگاه: 333 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `drill-discrimination`
-- مجموع تا پایان ایستگاه: 289 مدخل
+- مجموع تا پایان ایستگاه: 288 مدخل
 
 > فهرست کامل شناسه‌های دانشِ هر ایستگاه (ماشین‌خوان) در `ops/content-studio/ch02/export/chapter-snapshot.json` → `registry.perStationKnowledge`.
 
@@ -1309,8 +1309,8 @@ objectiveFa: با گوش‌دادن به نیمهٔ اول مکالمه، بفه
 knowledge:
   taughtHere:
     - greet-first-meeting
-  cumulativeBeforeCount: 288
-  cumulativeCount: 289
+  cumulativeBeforeCount: 287
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱ — اولین برخورد — فقط فهم فضای آشنایی
@@ -1504,8 +1504,8 @@ knowledge:
     - voc-san
     - voc-sensee
     - voc-watashi
-  cumulativeBeforeCount: 289
-  cumulativeCount: 293
+  cumulativeBeforeCount: 288
+  cumulativeCount: 292
 ---
 
 # ایستگاه ۲ — واژه‌های معرفی و نقش افراد
@@ -1850,8 +1850,8 @@ knowledge:
     - voc-chuugokujin
     - voc-iranjin
     - voc-nihonjin
-  cumulativeBeforeCount: 294
-  cumulativeCount: 292
+  cumulativeBeforeCount: 293
+  cumulativeCount: 291
 ---
 
 # ایستگاه ۳ — گفتن ملیت با 〜じん
@@ -2217,8 +2217,8 @@ objectiveFa: یک جملهٔ سادهٔ خبری برای معرفی هویت ب
 knowledge:
   taughtHere:
     - gr-desu-identity
-  cumulativeBeforeCount: 298
-  cumulativeCount: 289
+  cumulativeBeforeCount: 297
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۴ — جملهٔ خبری — AはBです
@@ -2624,8 +2624,8 @@ objectiveFa: بفهم حذف موضوع ممکن است، اما اجباری ن
 knowledge:
   taughtHere:
     - sov-bridge-persian
-  cumulativeBeforeCount: 299
-  cumulativeCount: 289
+  cumulativeBeforeCount: 298
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۵ — چه وقت می‌توان موضوع را نگفت؟
@@ -2920,8 +2920,8 @@ knowledge:
     - chrk-konnichiwa
     - chrk-yoroshiku
     - introduction-etiquette
-  cumulativeBeforeCount: 300
-  cumulativeCount: 292
+  cumulativeBeforeCount: 299
+  cumulativeCount: 291
 ---
 
 # ایستگاه ۶ — شروع و پایان آشنایی
@@ -3247,8 +3247,8 @@ knowledge:
   taughtHere:
     - chrk-hai
     - desu-question
-  cumulativeBeforeCount: 304
-  cumulativeCount: 290
+  cumulativeBeforeCount: 303
+  cumulativeCount: 289
 ---
 
 # ایستگاه ۷ — سؤال بله/خیر با ですか
@@ -3600,8 +3600,8 @@ knowledge:
   taughtHere:
     - desune-confirmation
     - gr-desu-qa
-  cumulativeBeforeCount: 306
-  cumulativeCount: 290
+  cumulativeBeforeCount: 305
+  cumulativeCount: 289
 ---
 
 # ایستگاه ۸ — تأیید با ですね
@@ -3935,8 +3935,8 @@ objectiveFa: موراهای اصلی چند واژهٔ فصل را با دقت �
 knowledge:
   taughtHere:
     - listen-mora-rhythm
-  cumulativeBeforeCount: 308
-  cumulativeCount: 289
+  cumulativeBeforeCount: 307
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۹ — شنیدن کشش واکه‌ها و ضرب‌آهنگ
@@ -4232,8 +4232,8 @@ objectiveFa: واژگان و دو الگوی خبری/پرسشی را در جم�
 knowledge:
   taughtHere:
     - self-intro-practice
-  cumulativeBeforeCount: 309
-  cumulativeCount: 289
+  cumulativeBeforeCount: 308
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱۰ — تمرین هدایت‌شدهٔ معرفی و سؤال
@@ -4648,8 +4648,8 @@ objectiveFa: یک معرفی کوتاه و شخصی بساز؛ نه بازساز
 knowledge:
   taughtHere:
     - self-intro-production
-  cumulativeBeforeCount: 310
-  cumulativeCount: 289
+  cumulativeBeforeCount: 309
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱۱ — معرفی خودت در یک موقعیت تازه
@@ -4805,8 +4805,8 @@ titleFa: بازگشت به نیمهٔ دوم مکالمه
 objectiveFa: تغییر کلی موقعیت در نیمهٔ دوم را متوجه شو.
 knowledge:
   taughtHere: []
-  cumulativeBeforeCount: 311
-  cumulativeCount: 288
+  cumulativeBeforeCount: 310
+  cumulativeCount: 287
 ---
 
 # ایستگاه ۱۲ — بازگشت به نیمهٔ دوم مکالمه
@@ -5032,8 +5032,8 @@ knowledge:
     - asking-about-person
     - chrk-anokata-donata
     - voc-anokata
-  cumulativeBeforeCount: 311
-  cumulativeCount: 291
+  cumulativeBeforeCount: 310
+  cumulativeCount: 290
 ---
 
 # ایستگاه ۱۳ — پرسیدن دربارهٔ یک شخص
@@ -5384,8 +5384,8 @@ objectiveFa: بگو فرد دیگری نیز در همان دسته قرار م�
 knowledge:
   taughtHere:
     - gr-mo
-  cumulativeBeforeCount: 314
-  cumulativeCount: 289
+  cumulativeBeforeCount: 313
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱۴ — افزودن معنی «هم» با も
@@ -5736,8 +5736,8 @@ knowledge:
   taughtHere:
     - kankokujin-word
     - voc-kankokujin
-  cumulativeBeforeCount: 315
-  cumulativeCount: 290
+  cumulativeBeforeCount: 314
+  cumulativeCount: 289
 ---
 
 # ایستگاه ۱۵ — واژهٔ «اهل کره»
@@ -6053,8 +6053,8 @@ objectiveFa: یک هویت را به شکل مؤدبانه رد کن.
 knowledge:
   taughtHere:
     - gr-dewa-arimasen
-  cumulativeBeforeCount: 317
-  cumulativeCount: 289
+  cumulativeBeforeCount: 316
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱۶ — منفی مؤدبانه با ではありません
@@ -6348,8 +6348,8 @@ objectiveFa: یک حدس نادرست را رد کن و اطلاعات درست 
 knowledge:
   taughtHere:
     - chrk-iie
-  cumulativeBeforeCount: 318
-  cumulativeCount: 289
+  cumulativeBeforeCount: 317
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱۷ — رد و اصلاح مؤدبانه با いいえ
@@ -6623,8 +6623,8 @@ knowledge:
     - chrk-soodesuka
     - chrk-wakarimashita
     - reaction-to-news
-  cumulativeBeforeCount: 319
-  cumulativeCount: 291
+  cumulativeBeforeCount: 318
+  cumulativeCount: 290
 ---
 
 # ایستگاه ۱۸ — واکنش به اطلاعات تازه
@@ -6893,8 +6893,8 @@ objectiveFa: صدای ん را به‌عنوان یک واحد ریتمی کام
 knowledge:
   taughtHere:
     - listen-mora-n
-  cumulativeBeforeCount: 322
-  cumulativeCount: 289
+  cumulativeBeforeCount: 321
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱۹ — شنیدن و نگه‌داشتن صدای ん
@@ -7189,8 +7189,8 @@ knowledge:
     - origin-pattern
     - voc-kara
     - voc-kimashita
-  cumulativeBeforeCount: 323
-  cumulativeCount: 291
+  cumulativeBeforeCount: 322
+  cumulativeCount: 290
 ---
 
 # ایستگاه ۲۰ — واژه‌های «از» و «آمدن»
@@ -7536,8 +7536,8 @@ objectiveFa: بتوانی بگویی از کجا آمده‌ای.
 knowledge:
   taughtHere:
     - gr-kara-kimashita
-  cumulativeBeforeCount: 326
-  cumulativeCount: 289
+  cumulativeBeforeCount: 325
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۱ — گفتن خاستگاه — 〜から きました
@@ -7844,8 +7844,8 @@ objectiveFa: بدانی ملیت و محل آمدن دو پرسش متفاوت�
 knowledge:
   taughtHere:
     - nationality-vs-origin
-  cumulativeBeforeCount: 327
-  cumulativeCount: 289
+  cumulativeBeforeCount: 326
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۲ — تفاوت ملیت و خاستگاه
@@ -8152,8 +8152,8 @@ objectiveFa: مفاهیم بخش دوم را در چند موقعیت متفاو
 knowledge:
   taughtHere:
     - correction-origin-practice
-  cumulativeBeforeCount: 328
-  cumulativeCount: 289
+  cumulativeBeforeCount: 327
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۳ — تمرین اصلاح حدس و گفتن خاستگاه
@@ -8471,8 +8471,8 @@ objectiveFa: به یک حدس اشتباه پاسخ بده، اطلاعات در
 knowledge:
   taughtHere:
     - final-mission
-  cumulativeBeforeCount: 329
-  cumulativeCount: 289
+  cumulativeBeforeCount: 328
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۴ — مأموریت پایانی — گفت‌وگوی واقعی و کوتاه
@@ -8632,8 +8632,8 @@ objectiveFa: معنی 人 و خوانش آن را در واژه‌های ملی�
 knowledge:
   taughtHere:
     - kj-4eba
-  cumulativeBeforeCount: 330
-  cumulativeCount: 289
+  cumulativeBeforeCount: 329
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۵ — کانجی 人 — انسان / شخص
@@ -8657,6 +8657,9 @@ anchorWordIds:
   - voc-iranjin
   - voc-kankokujin
 noteFa: در واژه‌های ملیت این فصل، 人 به‌صورت じん خوانده می‌شود.
+componentsFa:
+  - 人 خودش یک انسانِ دوپا در حال راه‌رفتن است — دو خط مورب که مثل دو پا از هم باز می‌شوند و بدن را روی زمین نگه می‌دارند.
+radicalFa: بن‌مایهٔ خودِ 人 — «انسان»
 ```
 → حقایق کانجی در `reference/kanji.md`
 
@@ -8937,8 +8940,8 @@ objectiveFa: معنی 国 و خوانش آن را در واژه‌های همی�
 knowledge:
   taughtHere:
     - kj-56fd
-  cumulativeBeforeCount: 331
-  cumulativeCount: 289
+  cumulativeBeforeCount: 330
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۶ — کانجی 国 — کشور
@@ -8960,6 +8963,10 @@ anchorWordIds:
   - voc-chuugokujin
   - voc-kankokujin
 noteFa: 国 در かんこく به شکل こく و در ちゅうごく به شکل ごく شنیده می‌شود.
+componentsFa:
+  - 国 = قاب مربعی 囗 (مرز و محدودهٔ سرزمین) + 玉 (گوهر درون قاب).
+  - 'داستانش: گوهری که پادشاه داخل مرزهای سرزمینش نگه می‌داشت — «سرزمینِ من».'
+radicalFa: '囗 — «قاب/محصورکننده»: همان مربع دور کانجی'
 ```
 → حقایق کانجی در `reference/kanji.md`
 
@@ -9235,8 +9242,8 @@ titleFa: گسترش الگوی کشور و ملیت (اختیاری)
 objectiveFa: الگوی «نام کشور + じん» را روی چند نمونهٔ تازه ببین.
 knowledge:
   taughtHere: []
-  cumulativeBeforeCount: 332
-  cumulativeCount: 288
+  cumulativeBeforeCount: 331
+  cumulativeCount: 287
 ---
 
 # ایستگاه ۲۷ — گسترش الگوی کشور و ملیت (اختیاری)
@@ -9501,8 +9508,8 @@ objectiveFa: چند واژهٔ شغلی را برای شناخت بیشتر بب
 knowledge:
   taughtHere:
     - jobs-recognition
-  cumulativeBeforeCount: 332
-  cumulativeCount: 289
+  cumulativeBeforeCount: 331
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۸ — شغل‌ها و معرفی نقش (اختیاری)
@@ -9782,8 +9789,8 @@ objectiveFa: سه تمرین کوتاه برای تشخیص موضوع، ساخ�
 knowledge:
   taughtHere:
     - review-desu
-  cumulativeBeforeCount: 333
-  cumulativeCount: 289
+  cumulativeBeforeCount: 332
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۹ — تمرین کوتاه は و です (اختیاری)
@@ -10002,8 +10009,8 @@ objectiveFa: چند تمایز دشوار این فصل را در چهار سؤ�
 knowledge:
   taughtHere:
     - drill-discrimination
-  cumulativeBeforeCount: 334
-  cumulativeCount: 289
+  cumulativeBeforeCount: 333
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۳۰ — تمرین تمایزهای دشوار (اختیاری)

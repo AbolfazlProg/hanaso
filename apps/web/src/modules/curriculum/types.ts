@@ -405,6 +405,15 @@ export type TeachingBlock =
       anchorWordIds: string[];
       /** Persian teaching note shown on the card (optional authoring layer). */
       noteFa?: string;
+      /**
+       * KANJI-ADAPTIVE-SRS §۱/§۳ (2026-12-19): the VISUAL COMPONENTS story —
+       * the decomposition the teaching card and the shared review-card back
+       * show (e.g. 国 = 囗 قاب + 玉 گوهر). Optional; absent → the section
+       * degrades honestly (hidden, never a placeholder).
+       */
+      componentsFa?: string[];
+      /** The radical's Persian meaning (e.g. «قاب/محصور‌کننده» for 囗). */
+      radicalFa?: string;
     }
   | {
       /** DIA-loop step I — guided discovery (grammar stations).

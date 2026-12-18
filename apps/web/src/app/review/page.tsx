@@ -94,12 +94,12 @@ export default async function ReviewPage() {
     },
     {
       key: 'kanji',
-      href: null,
-      title: 'مرور کانجی',
-      lead: fa.reviewHub.categoryComingSoonLead,
-      enabled: false,
-      dueCards: null,
-      cardsTotal: null,
+      href: '/review/kanji',
+      title: fa.reviewHub.kanjiTitle,
+      lead: fa.reviewHub.kanjiLead,
+      enabled: true,
+      dueCards: stats.kanji.dueCards,
+      cardsTotal: stats.kanji.cardsTotal,
     },
     {
       key: 'grammar',

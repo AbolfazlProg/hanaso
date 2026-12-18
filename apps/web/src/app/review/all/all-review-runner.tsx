@@ -28,9 +28,11 @@ import { fa } from '@/messages/fa';
 import { SessionHeader } from '@/components/review-card/session-frame';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
+import { KanjiReviewRunner } from '@/app/review/kanji/kanji-review-runner';
 import { ReviewRunner } from '@/app/review/review-runner';
 import type { KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
+import type { KanjiSrsReviewCard } from '@/modules/kanji-srs/resolve';
 import type { ResolvedReviewCard } from '@/modules/fsrs/item-registry';
 import type { ReviewAllKind } from '@/modules/review/all-queue';
 
@@ -40,6 +42,7 @@ export interface AllRunnerEntry {
   refKey: string;
   kanaCard?: KanaSrsReviewCard;
   vocabCard?: VocabSrsReviewCard;
+  kanjiCard?: KanjiSrsReviewCard;
   legacyCard?: ResolvedReviewCard;
   /** WRITING-UX §7: the learner's kanji-display choice rides the entry so
    *  the embedded vocab runner's fronts match /review/vocab exactly. */
@@ -128,7 +131,9 @@ export function AllReviewRunner({
       ? fa.vocabReview.kindKana
       : entry.kind === 'vocab'
         ? fa.vocabReview.kindVocab
-        : fa.vocabReview.kindLegacy;
+        : entry.kind === 'kanji'
+          ? fa.kanjiReview.title
+          : fa.vocabReview.kindLegacy;
 
   return (
     <section className="grid min-h-0 grid-rows-[auto_1fr_auto] gap-2" data-all-runner>
@@ -167,6 +172,15 @@ export function AllReviewRunner({
           onAdvance={() => void advance()}
         />
       ) : null}
+      {entry.kind === 'kanji' && entry.kanjiCard ? (
+        <KanjiReviewRunner
+          key={entry.refKey}
+          cards={[entry.kanjiCard]}
+          loadFailed={false}
+          embedded
+          onAdvance={() => void advance()}
+        />
+      ) : null}
       {entry.kind === 'legacy' && entry.legacyCard ? (
         <ReviewRunner
           key={entry.refKey}
@@ -179,7 +193,7 @@ export function AllReviewRunner({
       {/* an unresolvable entry is an honest skip-only card (never a fake card):
           the underlying content vanished from the registry while the schedule
           row survived — the learner sees why and moves on. */}
-      {!entry.kanaCard && !entry.vocabCard && !entry.legacyCard ? (
+      {!entry.kanaCard && !entry.vocabCard && !entry.kanjiCard && !entry.legacyCard ? (
         <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-ink-faint/50 bg-card p-6 text-center">
           <p className="text-small text-ink-soft">{fa.review.unknownCard}</p>
           <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>

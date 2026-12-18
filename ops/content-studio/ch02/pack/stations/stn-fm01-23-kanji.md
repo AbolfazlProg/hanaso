@@ -34,8 +34,8 @@ objectiveFa: معنی 人 و خوانش آن را در واژه‌های ملی�
 knowledge:
   taughtHere:
     - kj-4eba
-  cumulativeBeforeCount: 330
-  cumulativeCount: 289
+  cumulativeBeforeCount: 329
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۵ — کانجی 人 — انسان / شخص
@@ -59,6 +59,9 @@ anchorWordIds:
   - voc-iranjin
   - voc-kankokujin
 noteFa: در واژه‌های ملیت این فصل، 人 به‌صورت じん خوانده می‌شود.
+componentsFa:
+  - 人 خودش یک انسانِ دوپا در حال راه‌رفتن است — دو خط مورب که مثل دو پا از هم باز می‌شوند و بدن را روی زمین نگه می‌دارند.
+radicalFa: بن‌مایهٔ خودِ 人 — «انسان»
 ```
 → حقایق کانجی در `reference/kanji.md`
 

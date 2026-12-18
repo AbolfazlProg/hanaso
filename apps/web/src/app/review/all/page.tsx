@@ -6,6 +6,8 @@ import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { resolveReviewStats } from '@/modules/review/stats';
 import { resolveKanaSrsCard } from '@/modules/kana-srs/resolve';
 import { resolveVocabSrsCardWithContext } from '@/modules/vocab-srs/resolve';
+import { resolveKanjiSrsCard } from '@/modules/kanji-srs/resolve';
+import { loadKanjiLearnerContext } from '@/modules/kanji-srs/learner-view';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { resolveReviewCardWithContext } from '@/modules/fsrs/item-registry';
 import { AllReviewRunner, type AllRunnerEntry } from './all-review-runner';
@@ -70,7 +72,7 @@ export default async function ReviewAllPage() {
      * FSRS Card + the learner's profile, so the shared RatingButtons show the
      * REAL per-button intervals on legacy cards too (one due-with-schedule
      * scan feeds the map; an entry no longer due renders honest-absent). */
-    const [profile, learnerKanji, vocabKanjiDisplay, legacyDue] = await Promise.all([
+    const [profile, learnerKanji, vocabKanjiDisplay, legacyDue, kanjiLearnerCtx] = await Promise.all([
       getFsrsProfileStore()
         .get(learnerId)
         .catch(() => null),
@@ -81,6 +83,7 @@ export default async function ReviewAllPage() {
       getFsrsReviewStore()
         .listDueWithSchedule(learnerId, now, 50)
         .catch(() => []),
+      loadKanjiLearnerContext(learnerId),
     ]);
     const legacyScheduleById = new Map(legacyDue.map((l) => [l.itemId, l]));
 
@@ -123,6 +126,22 @@ export default async function ReviewAllPage() {
           { profile, learnerKanji, now },
         );
         return { kind: 'vocab', refKey, vocabCard: resolved.card, vocabKanjiDisplay };
+      }
+      if (ref.kind === 'kanji') {
+        const resolved = resolveKanjiSrsCard(
+          {
+            kanjiId: ref.id,
+            facet: (ref.slot ?? 'meaning-recognition') as Parameters<typeof resolveKanjiSrsCard>[0]['facet'],
+            dueAt: now.toISOString(),
+            isFocus: false,
+            schedule: freshByKey.get(refKey)?.schedule as
+              Parameters<typeof resolveKanjiSrsCard>[0]['schedule'] | undefined,
+          },
+          { profile, learner: kanjiLearnerCtx, now },
+        );
+        return resolved.resolved
+          ? { kind: 'kanji', refKey, kanjiCard: resolved.card }
+          : { kind: 'kanji', refKey }; // honest unresolvable → skip-only card
       }
       const legacyResolved = resolveReviewCardWithContext(
         ref.id,

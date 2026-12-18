@@ -1282,6 +1282,8 @@ export const FM01_V3_STATIONS: Station[] = [
         kanjiId: 'kj-4eba',
         anchorWordIds: ['voc-nihonjin', 'voc-chuugokujin', 'voc-iranjin', 'voc-kankokujin'],
         noteFa: 'در واژه‌های ملیت این فصل، 人 به‌صورت じん خوانده می‌شود.',
+        componentsFa: ['人 خودش یک انسانِ دوپا در حال راه‌رفتن است — دو خط مورب که مثل دو پا از هم باز می‌شوند و بدن را روی زمین نگه می‌دارند.'],
+        radicalFa: 'بن‌مایهٔ خودِ 人 — «انسان»',
       },
       ex('blk-kj25-ret-1', ['ex-fm01-kj25-shape', 'ex-fm01-kj25-reading']),
       {
@@ -1347,6 +1349,11 @@ export const FM01_V3_STATIONS: Station[] = [
         kanjiId: 'kj-56fd',
         anchorWordIds: ['voc-chuugokujin', 'voc-kankokujin'],
         noteFa: '国 در かんこく به شکل こく و در ちゅうごく به شکل ごく شنیده می‌شود.',
+        componentsFa: [
+          '国 = قاب مربعی 囗 (مرز و محدودهٔ سرزمین) + 玉 (گوهر درون قاب).',
+          'داستانش: گوهری که پادشاه داخل مرزهای سرزمینش نگه می‌داشت — «سرزمینِ من».',
+        ],
+        radicalFa: '囗 — «قاب/محصورکننده»: همان مربع دور کانجی',
       },
       ex('blk-kj26-ret-1', ['ex-fm01-kj26-shape', 'ex-fm01-kj26-reading']),
       {

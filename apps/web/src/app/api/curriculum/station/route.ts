@@ -21,7 +21,7 @@ import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import { listChapterCards, fsrsPort } from '@/modules/fsrs/integration';
-import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { getFsrsReviewStore, getKanaSrsStore, getKanjiSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 import { resumeFreshness, parseActivityAt } from '@/modules/curriculum/resume-policy';
 import { completeStationWalk } from '@/lib/poc/completions';
@@ -724,9 +724,16 @@ async function handleStationPost(req: Request): Promise<Response> {
    * must never enroll again — one completed station used to mint 3 review
    * tracks per word (w + s + vocab-srs = the «۲۴ نوبت» for 8 words). The
    * legacy deck keeps everything with no vocab-srs twin: gr / chrk / s-line /
-   * kj / kn-disc. */
+   * kn-disc. KANJI-ADAPTIVE-SRS (2026-12-19): a KANJI's review engine is
+   * KANJI-SRS (the kanji enroll below) — the legacy kj-rec/kj-wri pair must
+   * never enroll again either (ONE card per kanji, never two). */
   const stationCards = listChapterCards(bundle.chapter).filter(
-    (c) => c.enrollStationSlug === station.slug && c.kind !== 'w' && c.kind !== 's',
+    (c) =>
+      c.enrollStationSlug === station.slug &&
+      c.kind !== 'w' &&
+      c.kind !== 's' &&
+      c.kind !== 'kj-rec' &&
+      c.kind !== 'kj-wri',
   );
   const enrollTotal = stationCards.length;
   if (stationCards.length > 0) {
@@ -790,6 +797,38 @@ async function handleStationPost(req: Request): Promise<Response> {
         items: stationKanaIds,
         engine: 'KANA-SRS',
         enrolled_count: kanaEnrolled,
+      },
+      userId,
+    );
+  }
+  /*
+   * KANJI-SRS (2026-12-19 — owner mission «سیستم تطبیقی آموزش و مرور کانجی»):
+   * the kanji this completed station REALLY taught (its kanji-card blocks —
+   * the ONE event that makes a kanji «taught») enroll their ONE word-level
+   * review card (three facets, one FSRS schedule) at the same moment the
+   * kana/vocab cards do. Admission rule = the same law the registry and
+   * EQA-12 enforce: only the station's OWN kanji. Idempotent
+   * (onConflictDoNothing on (user, kanji)).
+   */
+  let kanjiEnrolled = 0;
+  const stationKanjiIds = station.blocks
+    .flatMap((b) => (b.kind === 'kanji-card' && b.kanjiId ? [b.kanjiId] : []))
+    .filter((id, i, all) => all.indexOf(id) === i);
+  if (stationKanjiIds.length > 0) {
+    try {
+      const kanjiResult = await getKanjiSrsStore().enroll(userId, stationKanjiIds, station.slug, new Date());
+      kanjiEnrolled = kanjiResult.enrolled.length;
+    } catch (err) {
+      console.error('[hanaso/kanji-review] enrollment failed', err);
+    }
+    recordLearningEvent(
+      'fsrs_cards_enrolled',
+      {
+        chapter_id: payload.chapterSlug,
+        station_id: station.slug,
+        items: stationKanjiIds,
+        engine: 'KANJI-SRS',
+        enrolled_count: kanjiEnrolled,
       },
       userId,
     );

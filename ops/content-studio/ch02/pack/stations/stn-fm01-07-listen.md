@@ -31,8 +31,8 @@ objectiveFa: موراهای اصلی چند واژهٔ فصل را با دقت �
 knowledge:
   taughtHere:
     - listen-mora-rhythm
-  cumulativeBeforeCount: 308
-  cumulativeCount: 289
+  cumulativeBeforeCount: 307
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۹ — شنیدن کشش واکه‌ها و ضرب‌آهنگ

@@ -298,9 +298,10 @@ export function ReviewCardShell({
   back,
 }: {
   engine: CardEngineApi<unknown>;
-  /** 'kana' | 'vocab' | 'legacy' — keeps each surface's existing DOM hooks
-   * alive (ROOT-FIX §6: the legacy deck rides the same shell). */
-  surface: 'kana' | 'vocab' | 'legacy';
+  /** 'kana' | 'vocab' | 'legacy' | 'kanji' — keeps each surface's existing
+   *  DOM hooks alive (ROOT-FIX §۶: the legacy deck rides the same shell;
+   * KANJI-ADAPTIVE-SRS: the kanji deck too). */
+  surface: 'kana' | 'vocab' | 'legacy' | 'kanji';
   front: ReactNode;
   back: ReactNode;
 }) {
@@ -347,7 +348,9 @@ export function ReviewCardShell({
         ? { 'data-kana-stage': true }
         : surface === 'vocab'
           ? { 'data-vocab-stage': true }
-          : { 'data-legacy-stage': true })}
+          : surface === 'kanji'
+            ? { 'data-kanji-stage': true }
+            : { 'data-legacy-stage': true })}
       data-surface={surface}
       style={{
         opacity: swapOpacity,
@@ -369,7 +372,9 @@ export function ReviewCardShell({
           ? { 'data-kana-card': true }
           : surface === 'vocab'
             ? { 'data-vocab-card': true }
-            : { 'data-legacy-card': true })}
+            : surface === 'kanji'
+              ? { 'data-kanji-card': true }
+              : { 'data-legacy-card': true })}
         style={{
           width: cardW != null ? `min(${cardW}px, 100%)` : 'min(var(--review-card-w), 100%)',
           height: 'var(--review-card-h)',

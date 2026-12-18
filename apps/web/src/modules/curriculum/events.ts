@@ -48,7 +48,7 @@ export interface LearningEventPayloads {
     chapter_id: string;
     station_id: string;
     items: string[];
-    engine: 'not-integrated' | 'FSRS-6' | 'KANA-SRS' | 'VOCAB-SRS';
+    engine: 'not-integrated' | 'FSRS-6' | 'KANA-SRS' | 'VOCAB-SRS' | 'KANJI-SRS';
     enrolled_count: number;
   };
   kana_gate_measure_completed: { measure: string; score: number; attempt_loop: number };
@@ -69,6 +69,16 @@ export interface LearningEventPayloads {
     due_after?: string;
     focus_after?: string | null;
     recorded?: boolean;
+  };
+  kanji_review_logged: {
+    kanji_id: string;
+    facet: string;
+    rating: string;
+    outcome: string;
+    due_after?: string;
+    phase_after?: 'coverage' | 'adaptive';
+    writing_attempt?: unknown;
+    reading_check?: unknown;
   };
   reading_word_played: { word: string };
   mnemonic_revealed: { kana_id: string };

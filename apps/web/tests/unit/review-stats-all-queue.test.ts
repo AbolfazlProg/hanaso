@@ -101,8 +101,12 @@ describe('resolveReviewStats — the ONE source of truth', () => {
     expect(stats.legacy.dueTurns).toBe(0);
     expect(stats.totalDue).toBe(2 + 1); // 2 kana + 1 word = 3 primary cards
     expect(stats.totalDueTurns).toBe(2 * 4 + vocabEntries.length);
-    expect(stats.kanji.enabled).toBe(false);
-    expect(stats.kanji.dueTurns).toBeNull();
+    /* KANJI-ADAPTIVE-SRS (2026-12-19): the kanji category went LIVE — with
+     * no enrolled kanji cards it reports honest zeros (never null), and the
+     * still-inactive categories stay enabled:false. */
+    expect(stats.kanji.enabled).toBe(true);
+    expect(stats.kanji.dueTurns).toBe(0);
+    expect(stats.kanji.dueCards).toBe(0);
     expect(stats.grammar.enabled).toBe(false);
     expect(stats.phrases.enabled).toBe(false);
   });

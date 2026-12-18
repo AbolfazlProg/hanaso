@@ -30,8 +30,8 @@ objectiveFa: چند واژهٔ شغلی را برای شناخت بیشتر بب
 knowledge:
   taughtHere:
     - jobs-recognition
-  cumulativeBeforeCount: 332
-  cumulativeCount: 289
+  cumulativeBeforeCount: 331
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۸ — شغل‌ها و معرفی نقش (اختیاری)

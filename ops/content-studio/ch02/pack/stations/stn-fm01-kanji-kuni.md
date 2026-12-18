@@ -31,8 +31,8 @@ objectiveFa: معنی 国 و خوانش آن را در واژه‌های همی�
 knowledge:
   taughtHere:
     - kj-56fd
-  cumulativeBeforeCount: 331
-  cumulativeCount: 289
+  cumulativeBeforeCount: 330
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۶ — کانجی 国 — کشور
@@ -54,6 +54,10 @@ anchorWordIds:
   - voc-chuugokujin
   - voc-kankokujin
 noteFa: 国 در かんこく به شکل こく و در ちゅうごく به شکل ごく شنیده می‌شود.
+componentsFa:
+  - 国 = قاب مربعی 囗 (مرز و محدودهٔ سرزمین) + 玉 (گوهر درون قاب).
+  - 'داستانش: گوهری که پادشاه داخل مرزهای سرزمینش نگه می‌داشت — «سرزمینِ من».'
+radicalFa: '囗 — «قاب/محصورکننده»: همان مربع دور کانجی'
 ```
 → حقایق کانجی در `reference/kanji.md`
 

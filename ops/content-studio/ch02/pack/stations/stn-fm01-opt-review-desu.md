@@ -32,8 +32,8 @@ objectiveFa: سه تمرین کوتاه برای تشخیص موضوع، ساخ�
 knowledge:
   taughtHere:
     - review-desu
-  cumulativeBeforeCount: 333
-  cumulativeCount: 289
+  cumulativeBeforeCount: 332
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۲۹ — تمرین کوتاه は و です (اختیاری)

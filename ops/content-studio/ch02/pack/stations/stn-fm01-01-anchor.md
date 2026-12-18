@@ -34,8 +34,8 @@ objectiveFa: با گوش‌دادن به نیمهٔ اول مکالمه، بفه
 knowledge:
   taughtHere:
     - greet-first-meeting
-  cumulativeBeforeCount: 288
-  cumulativeCount: 289
+  cumulativeBeforeCount: 287
+  cumulativeCount: 288
 ---
 
 # ایستگاه ۱ — اولین برخورد — فقط فهم فضای آشنایی

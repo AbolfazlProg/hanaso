@@ -382,6 +382,36 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
   draft.stations.forEach((station) => {
     const { station: compiled, exercises } = compileStation(draft, dialogueSlug, station, order, findings);
     order += 1;
+    /* KANJI-ADAPTIVE-SRS §۷ (2026-12-19): the kanji items whose teachStationId
+     * points HERE lower their DEDICATED teaching card (the runtime
+     * kanji-card block) into this station's deck automatically — anchor
+     * ids + the authored teaching fields ride the block. Future chapters
+     * declare `draft.kanji` + the linkage; the pipeline generates the
+     * teaching card, the enrollment, and the three review facets derive at
+     * runtime from the content — no engine code changes. */
+    const kanjiHere = draft.kanji.filter(
+      (k) =>
+        k.teachStationId === station.id &&
+        KANJI_ITEMS_BY_LITERAL.has(k.character) &&
+        station.domain === 'kanji',
+    );
+    for (const k of kanjiHere) {
+      const ref = KANJI_ITEMS_BY_LITERAL.get(k.character)!;
+      const anchors = k.anchorWords
+        .map((a) => draft.vocabulary.find((v) => v.surface === a.word)?.id)
+        .filter((id): id is string => Boolean(id));
+      const block: TeachingBlock = {
+        kind: 'kanji-card',
+        id: `kjc-${station.id}-${k.id}`,
+        kanjiId: ref.kanjiId,
+        anchorWordIds: anchors,
+        noteFa: k.noteFa ?? `کانجی ${k.character} — ${k.meaningFa}.`,
+        ...(k.componentsFa && k.componentsFa.length > 0 ? { componentsFa: k.componentsFa } : {}),
+        ...(k.radicalFa ? { radicalFa: k.radicalFa } : {}),
+      };
+      compiled.blocks = [block, ...compiled.blocks];
+      compiled.fsrsItems = [...compiled.fsrsItems, `kj-rec-${ref.kanjiId}`, `kj-wri-${ref.kanjiId}`];
+    }
     stations.push(compiled);
     exercises.forEach((e) => {
       allExercises[e.id] = e;

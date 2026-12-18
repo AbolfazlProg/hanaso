@@ -30,9 +30,10 @@
  * hits the same store submit (idempotent on clientReviewId) — the FSRS
  * schedules are one truth, so neither session can corrupt the other.
  */
-import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { getFsrsReviewStore, getKanaSrsStore, getKanjiSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
 import type { KanaSrsQueueEntry } from '@/modules/kana-srs/scheduler';
 import type { VocabSrsQueueEntry } from '@/modules/vocab-srs/scheduler';
+import type { KanjiSrsQueueEntry } from '@/modules/kanji-srs/scheduler';
 import { schedulerPriority } from './session-reconcile';
 
 /** The kind tags of the mixed queue. Future categories join as a new tag +
@@ -58,7 +59,7 @@ export interface ReviewAllQueueEntry extends ReviewAllQueueRef {
   schedule?: unknown;
 }
 
-const KIND_ORDER: Record<string, number> = { kana: 0, vocab: 1, legacy: 2 };
+const KIND_ORDER: Record<string, number> = { kana: 0, vocab: 1, kanji: 2, legacy: 3 };
 
 function refKey(e: ReviewAllQueueRef): string {
   return `${e.kind}\u0000${e.id}\u0000${e.slot ?? ''}`;
@@ -106,7 +107,7 @@ function weaveVocabSequence(nonVocab: ReviewAllQueueEntry[], vocab: ReviewAllQue
  * per-category fetches stay capped like their own sessions (50).
  */
 export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 200): Promise<ReviewAllQueueEntry[]> {
-  const [kana, vocab, legacy] = await Promise.all([
+  const [kana, vocab, legacy, kanji] = await Promise.all([
     getKanaSrsStore()
       .listDueQueue(learnerId, now, 200)
       .catch(() => [] as KanaSrsQueueEntry[]),
@@ -116,6 +117,9 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
     getFsrsReviewStore()
       .listDue(learnerId, now, 200)
       .catch(() => [] as Array<{ itemId: string; kind: string; wave: 1 | 2; dueAt: string }>),
+    getKanjiSrsStore()
+      .listDueQueue(learnerId, now, 200)
+      .catch(() => [] as KanjiSrsQueueEntry[]),
   ]);
 
   const entries: ReviewAllQueueEntry[] = [];
@@ -149,6 +153,19 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
     // slot carries the legacy row's kind (w/s/…) so the resolver can rebuild
     // the right card face — the ref stays persistable in the jsonb queue.
     nonVocab.push({ kind: 'legacy', id: e.itemId, slot: e.kind, dueAt: e.dueAt, isFocus: false, state: 2 });
+  }
+  /* KANJI-ADAPTIVE-SRS: the kanji slice — ONE due card per kanji, the facet
+   * as its slot (the same entries /review/kanji serves; no separate truth). */
+  for (const e of kanji) {
+    nonVocab.push({
+      kind: 'kanji',
+      id: e.kanjiId,
+      slot: e.facet,
+      dueAt: e.dueAt,
+      isFocus: e.isFocus,
+      state: e.state,
+      schedule: e.schedule,
+    });
   }
   for (const e of entries) nonVocab.push(e);
   nonVocab.sort(nonVocabComparator);

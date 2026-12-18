@@ -286,7 +286,13 @@ export const engineGrammarItemSchema = z.object({
 });
 export type EngineGrammarItem = z.infer<typeof engineGrammarItemSchema>;
 
-/** Kanji target draft (D-0006: readings only inside ≥2 anchor words). */
+/** Kanji target draft (D-0006: readings only inside ≥2 anchor words).
+ *
+ * KANJI-ADAPTIVE-SRS §۷ (2026-12-19): `teachStationId` links the kanji to
+ * its DEDICATED kanji-domain station — compile lowers the teaching card
+ * (the runtime kanji-card block) into that station automatically, so future
+ * chapters need authored content only, never engine code. The teaching
+ * fields (noteFa/componentsFa/radicalFa) ride the same block. */
 export const engineKanjiItemSchema = z.object({
   id: z.string().min(1).max(40),
   character: z.string().length(1),
@@ -300,6 +306,15 @@ export const engineKanjiItemSchema = z.object({
       }),
     )
     .min(1),
+  /** The DEDICATED kanji-domain station that teaches this kanji (P1-KANJI
+   *  owns the same linkage on the plan side). */
+  teachStationId: z.string().min(1).max(80),
+  /** Persian teaching note — the explanation on the card + review back. */
+  noteFa: z.string().max(400).optional(),
+  /** The visual-components story (the §۱/§۳ teaching layer). */
+  componentsFa: z.array(z.string().max(200)).max(4).default([]),
+  /** The radical's Persian meaning. */
+  radicalFa: z.string().max(120).optional(),
   sourceRef: lessonSourceRefSchema,
   flags: z.array(draftFlagSchema).default([]),
 });
