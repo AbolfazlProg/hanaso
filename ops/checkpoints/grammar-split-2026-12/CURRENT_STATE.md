@@ -73,9 +73,32 @@ card (`app.grammar_srs_cards` PK user+grammar). One grammar = one review item
 5. `POST /api/review/grammar` advances the single FSRS card (idempotent on
    clientReviewId; unknown grammar honest).
 
-## Evidence
+## Evidence (all on the LIVE https://hanaso.ir — 2026-12-18)
 
-- (filled after the release + QA)
+- Release v1.1.0-hanaso41-r01 @ 28e42038 (digest sha256:1ad5bf97…) — deploy
+  run 50309750099 success; VPS apply via the admin terminal:
+  `APPLY-EXIT:0`, tier-1 OK (~20s), tier-2a OK; tier-2b = the known front-line
+  incident (classified non-fatal). Full log: `evidence/qa41-log.md`.
+- DB (ops/sql/0020): BEFORE engine_cards=2 / legacy_cards=6 / pinned=4 →
+  AFTER all 0; then the real station completions enrolled BOTH split cards
+  (`gr-desu-qa` @ stn-fm01-05-grammar-qa, `gr-desune` @ stn-fm01-desune).
+  An older dev account also received both cards via the automatic backfill.
+- API: register + full FM01 walk (28/30) → backfill `grammarAlready: 6`
+  (was 5); `/review/grammar` server-rendered HTML carries BOTH patterns and
+  NO merged one; `POST /api/review/grammar`: applied / duplicate (replay) /
+  applied / unknown_grammar.
+- Browser, THREE rounds on the live site — 16/16 + 10/10 PASS:
+  - R1 face A (recall) for BOTH split cards;
+  - R2 face B (translation) — «آیا کیم-سان چینی است؟» / «پس سورا-سان
+    هستید، درست است؟»;
+  - R3 face C (fill-blank) — `ソラさんは ちゅうごくじんです＿＿＿。` → か and
+    `ソラさんです＿＿＿。` → ね.
+  - NO merged card in ANY round. Screenshots: `evidence/*.png`.
+- Public verdict (run 50320962125): PUBLIC DOWN — the shared front line
+  (87.107.129.210) is the same independent incident as h38–h40; hanaso.ir
+  (the live production domain) is fully verified.
+
+STATUS: **COMPLETE — the split is live and verified on the real site.**
 
 ## Out of scope / honest notes
 

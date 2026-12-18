@@ -114,3 +114,12 @@
 - **انتشار Production از طریق Web Terminal (ops.hanaso.ir، طبق دستور مالک):** بکاپ امنیتی pre-deploy (pg_dump فقط-خواندنی 669,595 بایت + کپی .env در `/root/hanaso-backups/`) → اسکریپت staged-swap با الگوی `deploy-c9f74d4.sh`، انتقال base64 شش‌قطعه‌ای با **پین SHA-256 روی سرور** (`723b0cea…` برابر پین محلی) → pull image CI از GHCR (tag = SHA دقیق) → تعویض فقط خط image در .env (**UNLOCK_ALL_MODE=1 مالک دست‌نخورده**) → migrate one-shot → recreate web+worker (**postgres/pgbouncer دست‌نخورده**) → health gate → **NEW SHA LIVE** → پروب‌های ادغام → زنجیرهٔ rollback چهار تگی حفظ شد (`a7f5325/c9f74d4/b46b948/e2f05c0`).
 - **راستی‌آزمایی پس از انتشار از بیرون:** `hanaso.ir/api/health` → `commit: a7f5325…` · ready = DB ok (PG 18.6) · /learn /review / همه ۲۰۰ · `/api/review/queue` → `FSRS-6 · integrated · dueCount:0` (صف صادقانه) · **هیچ دادهٔ واقعی کاربر تغییر نکرد** (فقط dump خواندنی).
 - **یادداشت محیطی (پیشینه‌ای، نه ناشی از این deploy):** `learn.kotodama.ir` و `kotodama.ir` به IP سرور قدیمی اشاره می‌کنند که پاسخ نمی‌دهد؛ production زنده `hanaso.ir` است — برای مالک در رکورد ثبت شد. رکورد کامل: `ops/runs/RUN-20261120-FINAL-INTEGRATION.md`.
+
+## ۲۰۲۶-۱۸-۱۲ — GRAMMAR-SPLIT (Z.ai — تفکیک کارت تجمیعی ですか/ですね در Production)
+
+- **دیسکاوری:** origin/main از کلون محلی جلوتر بود (مأموریت grammar-srs منتشرشده h40-r01)؛ کلون sync شد و کار روی معماری زنده انجام شد (نسخهٔ محلی قدیمی در شاخهٔ local backup نگه داشته شد، push نشد).
+- **اصلاح:** خوشهٔ ادغامی `gr-desu-qa` («ですか / ですね») به دو کارت مستقل تفکیک شد — `gr-desu-qa` (AはBですか، ایستگاه ۰۵) و `gr-desune` (Aですね، ایستگاه desune)؛ پروندهٔ کامل سه‌وجه + شناسهٔ FSRS جدا برای هرکدام.
+- ** انتشار:** PR #300 (CI سبز) → main `28e42038` → production-deploy `1.1.0-hanaso41-r01` (apply_sql=0020) → GHCR + Release manifest → اعمال روی VPS از ترمینال مدیریتی بدون SSH (tier-1/tier-2a سبز).
+- **دیتابیس:** `ops/sql/0020` در مسیر استاندارد — کارت تجمیعی (۲ engine + ۶ legacy + ۴ session پین‌شده) reset شد؛ چهار خوشهٔ دیگر دست‌نخورده.
+- **QA واقعی:** API (register + پیمایش ۲۸ ایستگاه + backfill grammarAlready:6 + قرارداد submit: applied/duplicate/unknown) و مرورگر سه‌دوره‌ای روی hanaso.ir — هر سه وجه (یادآوری/ترجمه/جای‌خالی) برای هر دو کارت، ۱۶/۱۶ + ۱۰/۱۰ PASS؛ هیچ کارت ادغامی. حکم عمومی: PUBLIC DOWN طبقه‌بندی‌شده (خط مقدم مشترک — حادثهٔ مستقل).
+- **رکورد:** `ops/checkpoints/grammar-split-2026-12/` (CURRENT_STATE + FINAL-REPORT + evidence).
