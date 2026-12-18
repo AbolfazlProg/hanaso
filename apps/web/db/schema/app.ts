@@ -37,6 +37,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { dialogues, lessons, units } from './content';
 import type { VocabFacetPerf } from '../../src/modules/vocab-srs/scheduler';
+import type { KanjiFacetPerf } from '../../src/modules/kanji-srs/scheduler';
 
 /** Schema `app` — user data; never rewritten from content publishes. */
 export const app = pgSchema('app');
@@ -630,6 +631,112 @@ export const vocabWritingPrefs = app.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('vocab_writing_prefs_updated_idx').on(t.updatedAt)],
+);
+
+/* ------------------------------------- kanji_srs_cards (KANJI-ADAPTIVE-SRS 2026-12-19) */
+/**
+ * The kanji review system (owner mission 2026-12-19 «سیستم تطبیقی آموزش و
+ * مرور کانجی»): ONE logical card per kanji with ONE ts-fsrs Card — the
+ * kanji's single FSRS schedule and single due date. The three facets
+ * (meaning-recognition / vocabulary-reading / active-writing) are ASSESSMENT
+ * MODES of that card, never independent schedules; their real performance
+ * history lives in `facet_stats` and feeds the adaptive Mode Selector (first
+ * two effective reviews per facet = rating-neutral rotation; from the 3rd
+ * appearance Again↑↑ / Hard↑ / Good↓ / Easy↓↓, gradual, no permanent
+ * exclusion).
+ */
+export const kanjiSrsCards = app.table(
+  'kanji_srs_cards',
+  {
+    userId: text('user_id').notNull(),
+    /** N5 reference registry key ('kj-4eba', …) — the stable content id. */
+    kanjiId: text('kanji_id').notNull(),
+    /** The station whose completion enrolled this card (traceability). */
+    enrolledStation: text('enrolled_station'),
+    /** THE kanji-level ts-fsrs Card — the single schedule/due date. */
+    card: jsonb('card').$type<import('ts-fsrs').Card>(),
+    /** First-served instant per facet (ISO strings — coverage observability). */
+    introducedAt: jsonb('introduced_at')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** Per-facet performance bookkeeping — rotation progress + real
+     *  weak/easy-rating counts (decayed on write) for the adaptive Mode
+     *  Selector. Pure derived-from-reviews data; never a mastery score. */
+    facetStats: jsonb('facet_stats')
+      .$type<Partial<Record<string, KanjiFacetPerf>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** The card's life-cycle phase ('coverage' until every facet has two
+     *  effective reviews, then 'adaptive'). Denormalized observability copy —
+     *  the queue derives the phase from the facet data itself. */
+    phase: text('phase').notNull().default('coverage'),
+    /** Set when a legacy kj-rec/kj-wri pair carried into this card — the
+     *  one-time migration's audit stamp (null on fresh rows). */
+    kanjiMigratedAt: timestamp('kanji_migrated_at', { withTimezone: true }),
+    enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.kanjiId] })],
+);
+
+/* -------------------------------------------- kanji_srs_revlogs (KANJI-SRS) */
+/** Append-only kanji review log — one row per graded retrieval. The UNIQUE
+ *  client_review_id makes a retried submit replay as a duplicate (same
+ *  contract as the vocab/kana revlogs). The writing facet carries its
+ *  structured stroke-attempt summary and the reading facet its per-word
+ *  self-verification — raw strokes never leave the browser. */
+export const kanjiSrsRevlogs = app.table(
+  'kanji_srs_revlogs',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    kanjiId: text('kanji_id').notNull(),
+    facet: text('facet').notNull(),
+    clientReviewId: uuid('client_review_id').notNull(),
+    rating: text('rating').notNull(),
+    grade: integer('grade').notNull(),
+    cardBefore: jsonb('card_before').notNull(),
+    cardAfter: jsonb('card_after').notNull(),
+    dueAfter: timestamp('due_after', { withTimezone: true }).notNull(),
+    /** Writing facet only: the single kanji's structured stroke summary. */
+    writingAttempt: jsonb('writing_attempt'),
+    /** Reading facet only: the per-word self-verification observation. */
+    readingCheck: jsonb('reading_check'),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('kanji_srs_revlogs_client_review_id_key').on(t.clientReviewId),
+    index('kanji_srs_revlogs_user_idx').on(t.userId, t.reviewedAt),
+    index('kanji_srs_revlogs_kanji_idx').on(t.userId, t.kanjiId),
+  ],
+);
+
+/* --------------------------------------- kanji_srs_sessions (KANJI-SRS §۶) */
+/** The server-pinned kanji review session — the vocab_srs_sessions contract
+ *  verbatim (refresh resumes the same card on the same face; the pointer
+ *  only moves on an applied rating; SKIP advances without grading AND
+ *  re-queues the skipped card at the session tail with the SAME facet). */
+export const kanjiSrsSessions = app.table(
+  'kanji_srs_sessions',
+  {
+    userId: text('user_id').primaryKey(),
+    /** The pinned queue at session build: [{kanjiId, facet}] in order. */
+    queue: jsonb('queue')
+      .$type<Array<{ kanjiId: string; facet: string }>>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    /** Index of the ACTIVE card inside `queue` (0-based; ≥ length → done). */
+    position: integer('position').notNull().default(0),
+    /** true = the learner already revealed THIS card's back (survives refresh). */
+    revealed: boolean('revealed').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('kanji_srs_sessions_updated_idx').on(t.updatedAt)],
 );
 
 /* ------------------------------------- review_all_sessions (ROOT-FIX §۶) */
