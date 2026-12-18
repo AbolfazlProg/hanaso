@@ -16,7 +16,7 @@
  * on/kun data stays in the N5 reference (lookup layer) — displayed nowhere at
  * this level (the framework rule: «On/Kun خام = فقط دادهٔ مرجع»).
  */
-import { BookOpenText, Layers } from 'lucide-react';
+import { BookOpenText, Layers, Lightbulb } from 'lucide-react';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { SmartJaText, SmartMixedFaJaText } from '@/components/patterns/smart-ja-text';
 import { LineAudioButton } from '@/components/curriculum/line-audio-button';
@@ -35,12 +35,28 @@ export interface KanjiCardAnchorWord {
   audio: { opus: string; m4a: string } | null;
 }
 
+/** One visual component / important radical of the glyph (KANJI-REVIEW §۱). */
+export interface KanjiCardComponent {
+  part: string;
+  roleFa: string;
+}
+
 export interface KanjiCardData {
   kanjiId: string;
   literal: string;
   meaningFa: string;
   strokeCount: number;
   anchors: KanjiCardAnchorWord[];
+  /** KANJI-REVIEW 2026-12-18 §۱: the CONCEPT the station really teaches —
+   *  the main meaning + a simple, level-appropriate semantic explanation
+   *  (the meaning-select exercise assesses it; the review dossier carries
+   *  it to the card back). Honest-absent when unauthored (K8 fails the
+   *  build on shipped chapters, so served content always has it). */
+  conceptFa?: string;
+  /** The visual components / important radicals, when they genuinely help. */
+  components?: KanjiCardComponent[];
+  /** A short shape-memory hook (mnemonic). */
+  mnemonicFa?: string;
 }
 
 export function KanjiCard({ kanji, noteFa }: { kanji: KanjiCardData; noteFa?: string }) {
@@ -111,6 +127,44 @@ export function KanjiCard({ kanji, noteFa }: { kanji: KanjiCardData; noteFa?: st
           <span>
             <b>{fa.curriculum.kanjiCardNote}: </b>
             <SmartMixedFaJaText text={noteFa} />
+          </span>
+        </p>
+      )}
+
+      {/* KANJI-REVIEW §۱ — the CONCEPT: the main meaning + the simple
+          semantic explanation the station REALLY teaches. This is the
+          assessable teaching payload (the meaning-select exercise asks it;
+          the review meaning facet's answer is this same content). */}
+      {kanji.conceptFa && (
+        <div className="mt-4 rounded-md border border-indigo/25 bg-indigo-wash/40 p-4" data-kanji-concept>
+          <p className="text-caption font-bold text-indigo-deep">مفهوم و کاربرد</p>
+          <p className="mt-1.5 text-small leading-[var(--leading-fa)] text-ink">
+            <SmartMixedFaJaText text={kanji.conceptFa} />
+          </p>
+        </div>
+      )}
+
+      {/* KANJI-REVIEW §۱ — the visual components / radicals + the mnemonic:
+          honest-absent (rendered only when authored). */}
+      {kanji.components && kanji.components.length > 0 && (
+        <div className="mt-3 rounded-md bg-surface-warm p-4" data-kanji-components>
+          <p className="text-caption text-ink-soft">اجزای شکل:</p>
+          <ul className="mt-2 flex flex-col gap-1.5">
+            {kanji.components.map((c) => (
+              <li key={c.part} className="flex items-baseline gap-2">
+                <JaBlock className="text-h3 font-bold text-ink">{c.part}</JaBlock>
+                <span className="text-small leading-[var(--leading-fa)] text-ink-soft">{c.roleFa}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {kanji.mnemonicFa && (
+        <p className="mt-3 flex items-start gap-2 text-small leading-[var(--leading-fa)] text-ink-soft" data-kanji-mnemonic>
+          <Lightbulb aria-hidden className="mt-0.5 size-4 shrink-0 text-indigo" />
+          <span>
+            <b>شیوهٔ به‌خاطر‌سپردن: </b>
+            <SmartMixedFaJaText text={kanji.mnemonicFa} />
           </span>
         </p>
       )}
