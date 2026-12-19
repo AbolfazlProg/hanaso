@@ -123,3 +123,14 @@
 - **دیتابیس:** `ops/sql/0020` در مسیر استاندارد — کارت تجمیعی (۲ engine + ۶ legacy + ۴ session پین‌شده) reset شد؛ چهار خوشهٔ دیگر دست‌نخورده.
 - **QA واقعی:** API (register + پیمایش ۲۸ ایستگاه + backfill grammarAlready:6 + قرارداد submit: applied/duplicate/unknown) و مرورگر سه‌دوره‌ای روی hanaso.ir — هر سه وجه (یادآوری/ترجمه/جای‌خالی) برای هر دو کارت، ۱۶/۱۶ + ۱۰/۱۰ PASS؛ هیچ کارت ادغامی. حکم عمومی: PUBLIC DOWN طبقه‌بندی‌شده (خط مقدم مشترک — حادثهٔ مستقل).
 - **رکورد:** `ops/checkpoints/grammar-split-2026-12/` (CURRENT_STATE + FINAL-REPORT + evidence).
+
+## ۲۰۲۶-۱۲-۱۹ — IDIOM-REVIEW (Z.ai — سیستم یادگیری و مرور اصطلاحات ژاپنی)
+
+- **شاخه:** `feat/idiom-review-system` (از `origin/main` @ `b32eeb0`) — بدون شاخهٔ موازی قدیمی، بدون force push.
+- **معماری:** `IdiomTarget` + دقیقاً دو وجه (`ja-meaning` / `meaning-ja`) روی **یک** Review Item/FSRS؛ موتور `idiom-srs` روی همان `mode-engine` عمومی (بدون موتور مرور/زمان‌بندی جداگانه). Migration افزودنی `0020_idiom_srs` (cards + revlogs، PK `(user, idiom)`، بدون جدول facet).
+- **تولید خودکار:** اسکیمای درفت `engineIdiomSchema` + `chapter.idioms` + `idiomTargetIds` → compile → بلوک `idiom-card` → تکمیل ایستگاه → enroll idempotent؛ backfill برای یادگیرندگان قبلی. Validator های `L-DOMAIN`، `IDIOM-DOSSIER`، `IDIOM-STATION`، P1/P2 (plan.idioms) و Content Studio (`reference/idioms.md` + digest) هماهنگ شدند؛ pack ch02 بازتولید و `IMPORT-READY` (31 station / 135 exercise).
+- **محتوا:** سه اصطلاح واقعی در `first-meeting-01` (猫の手も借りたい / 一石二鳥 / 七転び八起き) در ایستگاه اختیاری `stn-fm01-opt-idioms`؛ بدون ادعای صوت/منشأ جعلی.
+- **دروازه‌ها:** typecheck ✓ · unit ۱۵۴ فایل/۱۷۶۴ تست ✓ · PG واقعی ۱۸ فایل/۱۰۵ ✓ (idiom-srs.spec) · EQA PASS · lint/format/build ✓ · Content pack IMPORT-READY.
+- **QA مرورگر واقعی (PG محلی):** ۳ کارت ثبت شد؛ `ja-meaning` عبارت+خوانش بدون معنی؛ `meaning-ja` فقط سرنخ فارسی و بدون هیچ نشت عبارت/خوانش/aria/title؛ پشت کارت بدون اسکرول داخلی (574px)؛ rating → revlog دوم و reps 2؛ Skip و Refresh بدون تغییر FSRS و با همان وجه.
+- **مستندات:** `docs/lesson-engine/IDIOM-REVIEW.md` + `ops/checkpoints/idiom-review-2026-12/`.
+- **بعدی:** commit → push → PR → CI سبز → merge/انتشار فقط با مسیر استاندارد GHCR/apply-release (تصمیم مالک).

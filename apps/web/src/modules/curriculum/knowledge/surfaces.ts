@@ -142,6 +142,7 @@ export function collectChapterSurfaces(chapter: Chapter): ContentSurface[] {
         case 'kana-card':
         case 'vocab-card':
         case 'expression-card':
+        case 'idiom-card':
         /* KANJI-TWO-PHASE §۲ — the kanji-card's own surfaces (literal, anchor
          * words, readings) fold through the registry builder at its own block
          * (its kanji id joins the known set there; its anchor words are

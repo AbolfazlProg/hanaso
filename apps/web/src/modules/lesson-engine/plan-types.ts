@@ -90,6 +90,20 @@ export const plannedKanjiSchema = z.object({
 });
 export type PlannedKanji = z.infer<typeof plannedKanjiSchema>;
 
+/** An extracted IDIOM target (IDIOM-REVIEW 2026-12-19) — the idiom station's
+ *  placement unit. The full two-face dossier is authored in phase 2; the plan
+ *  only pins the target and its teaching home. */
+export const plannedIdiomSchema = z.object({
+  id: z.string().min(1).max(60),
+  expressionJa: z.string().min(1).max(120),
+  reading: z.string().min(1).max(160),
+  category: z.enum(['kanyoku', 'kotowaza', 'yojijukugo']),
+  meaningFa: z.string().min(1).max(240),
+  teachStationId: z.string().min(1),
+  sourceRef: planSourceRefSchema,
+});
+export type PlannedIdiom = z.infer<typeof plannedIdiomSchema>;
+
 /** The extracted anchor dialogue (raw — no three-origin declaration yet). */
 export const plannedDialogueLineSchema = z.object({
   speaker: z.string().min(1).max(40),
@@ -122,6 +136,7 @@ export const plannedStationSchema = z.object({
     'practice',
     'review',
     'transfer',
+    'idiom',
   ]),
   type: z.enum(['teaching', 'practice', 'review']),
   /** ONE measurable sentence — the station's goal (QC1). */
@@ -153,6 +168,9 @@ export const curriculumPlanSchema = z.object({
   vocabulary: z.array(plannedVocabSchema).max(80),
   grammar: z.array(plannedGrammarSchema).max(8),
   expressions: z.array(plannedExpressionSchema).max(12),
+  /** IDIOM-REVIEW (2026-12-19): the chapter's idiom targets and their
+   *  teaching homes (the idiom stations). */
+  idioms: z.array(plannedIdiomSchema).max(12).default([]),
   kanji: z.array(plannedKanjiSchema).max(20),
   stations: z.array(plannedStationSchema).max(40),
   /** Extraction-time flags — honest gaps that phase 2 or the owner must resolve. */

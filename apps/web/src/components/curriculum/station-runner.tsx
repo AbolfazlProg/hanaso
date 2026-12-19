@@ -68,6 +68,7 @@ import type { CharacterRef, Dialogue } from '@/modules/dialogue';
 import { WritingCanvas } from '@/components/writing/writing-canvas';
 import { KanaCard, normalizeKanaStage, type KanaCardProgress, type KanaRelatedExample } from './kana-card';
 import { KanjiCard, type KanjiCardData } from './kanji-card';
+import { IdiomCard } from './idiom-card';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { KanjiWritingCard, type KanjiWritingEntry } from '@/components/curriculum/kanji-writing-card';
 import { isKanjiChar } from '@/modules/curriculum/knowledge/reading-model';
@@ -146,7 +147,7 @@ export interface StationRunnerProps {
   chapterSlug: string;
   /** The stripped station (no answer material — server grades everything). */
   station: ClientStation;
-  chapter: Pick<Chapter, 'words' | 'expressions'>;
+  chapter: Pick<Chapter, 'words' | 'expressions' | 'idioms'>;
   /**
    * TASK-LEARNING-10 §6 — the next CORE station on the learning map after this
    * one (server-resolved from the real chapter data, same core-path ordering
@@ -1952,7 +1953,7 @@ function BlockView({
   block: ClientTeachingBlock;
   stationSlug: string;
   chapterSlug: string;
-  chapter: Pick<Chapter, 'words' | 'expressions'>;
+  chapter: Pick<Chapter, 'words' | 'expressions' | 'idioms'>;
   clientExercises: Record<string, ClientExercise>;
   /** ENGINE-REFORM §۳ — labels for the focused-line teaching view's teaches chips
    * (JOURNEY-FIX 2026-11-23 §۶: also threaded to the inline dialogue player —
@@ -2319,6 +2320,23 @@ function BlockView({
           </dl>
         </section>
       );
+    }
+
+    case 'idiom-card': {
+      /* IDIOM-REVIEW 2026-12-19 §۶ — the DEDICATED idiom teaching card. The
+         idiom resolves from the chapter's own idioms (content-as-code); its
+         standalone audio resolves through the word-audio registry (honest
+         absence when no committed asset exists). */
+      const idiom = chapter.idioms?.find((i) => i.id === block.idiomId);
+      if (!idiom) {
+        return (
+          <section className="rounded-md border border-danger/40 bg-card p-5">
+            <p className="text-body text-ink">{fa.curriculum.kanjiCardMissing(block.idiomId)}</p>
+          </section>
+        );
+      }
+      const audio = wordAudioByWord?.[block.idiomId] ?? null;
+      return <IdiomCard key={block.id} idiom={idiom} noteFa={block.noteFa} audio={audio} />;
     }
 
     case 'guided-discovery':

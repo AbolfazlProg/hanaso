@@ -160,6 +160,21 @@ for (const [character, ids] of anchors) {
   );
 }
 
+/* IDIOM-REVIEW (2026-12-19): the idiom inventory + its teaching home (the
+ * station carrying its idiom-card) — extraction facts, not a re-authoring. */
+const idioms = (chapter.idioms ?? []).map((i) => {
+  const host = chapter.stations.find((st) => st.blocks.some((b) => b.kind === 'idiom-card' && b.idiomId === i.id));
+  return {
+    id: i.id,
+    expressionJa: i.expressionJa,
+    reading: i.readingKana,
+    category: i.category,
+    meaningFa: i.meaningFa,
+    teachStationId: host?.slug ?? '',
+    sourceRef: { artifact: `chapter-${chapter.slug}`, lesson: chapter.orderInLevel, locator: `idiom:${i.id}` },
+  };
+});
+
 const plan: CurriculumPlan = {
   planVersion: 1,
   chapterId: chapter.slug,
@@ -182,6 +197,7 @@ const plan: CurriculumPlan = {
   vocabulary,
   grammar,
   expressions,
+  idioms,
   kanji: [],
   stations,
   notes,

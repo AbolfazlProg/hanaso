@@ -359,6 +359,11 @@ export default async function StationPage({
   for (const w of chapter.words) {
     wordAudioByWord[w.id] = w.wordAudio ? wordAudioUrls(w.wordAudio) : null;
   }
+  // IDIOM-REVIEW (2026-12-19): the idiom teaching card resolves its own
+  // standalone audio server-side too (the client never imports node:fs).
+  for (const i of chapter.idioms ?? []) {
+    wordAudioByWord[i.id] = i.wordAudio ? wordAudioUrls(i.wordAudio) : null;
+  }
   // TASK-LEARNING-08 (WP-2/WP-3 — owner feedback A): per-glyph kana audio resolved
   // server-side from the PRE-GENERATED registry (public/audio/kana — DD-081).
   // Null = no committed asset yet; the card degrades honestly.
@@ -519,7 +524,7 @@ export default async function StationPage({
         <StationRunner
           chapterSlug={chapterSlug}
           station={toClientStation(station)}
-          chapter={{ words: chapter.words, expressions: chapter.expressions }}
+          chapter={{ words: chapter.words, expressions: chapter.expressions, idioms: chapter.idioms }}
           dialogueFirstListen={isChapterFirstAnchor}
           clientExercises={clientExercises}
           dialogueItemLabels={dialogueItemLabels}

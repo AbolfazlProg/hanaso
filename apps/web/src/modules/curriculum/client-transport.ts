@@ -28,6 +28,14 @@ export type ClientTeachingBlock =
   | { kind: 'vocab-card'; id: string; wordId: string }
   | { kind: 'expression-card'; id: string; expressionId: string }
   | {
+      /** IDIOM-REVIEW 2026-12-19 — the dedicated idiom teaching card (purely
+       *  receptive; its retrieval packet is the idiom review engine). */
+      kind: 'idiom-card';
+      id: string;
+      idiomId: string;
+      noteFa?: string;
+    }
+  | {
       /** KANJI-TWO-PHASE §۲ — the dedicated kanji teaching card (no answer
        *  material — the card is purely receptive; its retrieval packet is a
        *  normal exercise block). Passes to the client unchanged. */

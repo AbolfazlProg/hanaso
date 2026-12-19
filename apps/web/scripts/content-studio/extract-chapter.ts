@@ -227,6 +227,7 @@ const snapshot = {
   words: chapter.words,
   grammar: chapter.grammar,
   expressions: chapter.expressions,
+  idioms: chapter.idioms ?? [],
   kanji: kanjiFacts,
   stations: chapter.stations.map(expandStation),
   exercises: chapter.exercises,
@@ -250,6 +251,15 @@ const sourceDigest = sha256(
     words: snapshot.words,
     grammar: snapshot.grammar,
     expressions: snapshot.expressions,
+    idioms: snapshot.idioms.map((i) => ({
+      id: i.id,
+      expressionJa: i.expressionJa,
+      readingKana: i.readingKana,
+      category: i.category,
+      meaningFa: i.meaningFa,
+      explanationFa: i.explanationFa,
+      review: i.review ?? null,
+    })),
     kanji: snapshot.kanji.map((k) => ({
       kanjiId: k.kanjiId,
       anchorWordIds: k.anchorWordIds,
@@ -288,6 +298,8 @@ console.log(
   chapter.grammar.length,
   '| expressions:',
   chapter.expressions.length,
+  '| idioms:',
+  (chapter.idioms ?? []).length,
   '| kanji:',
   kanjiFacts.length,
 );

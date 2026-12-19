@@ -255,3 +255,40 @@ describe('migration: app tables (dialogue-content-schema §۳)', () => {
     expect(sql).not.toContain('CREATE TABLE "app"."unit_progress"');
   });
 });
+
+describe('migration: idiom_srs (IDIOM-REVIEW mission 2026-12-19)', () => {
+  it('idiom_srs_cards: ONE row per (learner, idiom) carrying ONE card + mode_stats', () => {
+    expectColumns(tableBody(sql, 'app', 'idiom_srs_cards'), [
+      'user_id',
+      'idiom_id',
+      'enrolled_station',
+      'card',
+      'introduced_at',
+      'mode_stats',
+      'phase',
+      'enrolled_at',
+      'updated_at',
+      'last_review_at',
+    ]);
+    expect(sql).toContain('CONSTRAINT "idiom_srs_cards_user_id_idiom_id_pk" PRIMARY KEY("user_id","idiom_id")');
+    // NO per-face card table: the two faces live in mode_stats, never as rows.
+    expect(sql).not.toContain('CREATE TABLE "app"."idiom_srs_facets"');
+  });
+
+  it('idiom_srs_revlogs: idempotent on client_review_id, per-idiom index', () => {
+    expectColumns(tableBody(sql, 'app', 'idiom_srs_revlogs'), [
+      'user_id',
+      'idiom_id',
+      'mode',
+      'client_review_id',
+      'rating',
+      'grade',
+      'card_before',
+      'card_after',
+      'due_after',
+      'reviewed_at',
+    ]);
+    expect(sql).toContain('CONSTRAINT "idiom_srs_revlogs_client_review_id_key" UNIQUE("client_review_id")');
+    expect(sql).toContain('CREATE INDEX "idiom_srs_revlogs_idiom_idx"');
+  });
+});

@@ -123,7 +123,7 @@ describe('EQA gates over the REAL bundled chapters (the CI gate)', () => {
      * the optional branch (19–23) the same standard — every previous fm01
      * waiver is GONE because the stations were really rebuilt. */
     const fm = result.chapters.find((c) => c.chapter.slug === 'first-meeting-01')!;
-    expect(fm.chapter.stations.length).toBe(30);
+    expect(fm.chapter.stations.length).toBe(31); // 30 + the optional idiom station
     for (const st of fm.chapter.stations) {
       /* ERRORS are the machine-gated layer. (EQA-9 warnings stay by design:
        * the kanji station's single-glyph distractor rationales are deliberate

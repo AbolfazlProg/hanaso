@@ -29,7 +29,9 @@ import { resolveVocabSrsCardWithContext } from '@/modules/vocab-srs/resolve';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { resolveKanjiSrsCard } from '@/modules/kanji-srs/resolve';
 import { resolveGrammarSrsCard } from '@/modules/grammar-srs/resolve';
+import { resolveIdiomSrsCard } from '@/modules/idiom-srs/resolve';
 import type { GrammarSrsMode } from '@/modules/grammar-srs/scheduler';
+import type { IdiomSrsMode } from '@/modules/idiom-srs/scheduler';
 import { resolveReviewCardWithContext } from '@/modules/fsrs/item-registry';
 import { buildUnifiedReviewQueue, categoryOfRef, type ReviewCategory } from '@/modules/review/unified-queue';
 import { reviewAllRefKey } from '@/modules/review/all-queue';
@@ -161,6 +163,19 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
           refKey,
           grammarCard: resolved,
           grammarContext: { grammarId: ref.id, mode },
+        };
+      }
+      if (ref.kind === 'idiom') {
+        /* IDIOM-SRS (2026-12-19): the idiom's ONE card for the SERVED face
+         * (ja-meaning / meaning-ja) — deterministic on every load, so a refresh
+         * or a re-serve after a skip lands on the SAME face. */
+        const mode = (fresh?.mode ?? 'ja-meaning') as IdiomSrsMode;
+        const resolved = resolveIdiomSrsCard(ref.id, mode, { schedule, now, profile });
+        return {
+          kind: 'idiom',
+          refKey,
+          idiomCard: resolved,
+          idiomContext: { idiomId: ref.id, mode },
         };
       }
       const legacyResolved = resolveReviewCardWithContext(

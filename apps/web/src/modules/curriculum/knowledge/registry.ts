@@ -244,6 +244,7 @@ export function buildKnowledgeRegistry(
 
     const wordById = new Map(chapter.words.map((w) => [w.id, w]));
     const expressionById = new Map(chapter.expressions.map((x) => [x.id, x]));
+    const idiomById = new Map((chapter.idioms ?? []).map((i) => [i.id, i]));
 
     for (const station of ordered) {
       /* entry knowledge of THIS station (exclusive snapshot — the deck builds on it). */
@@ -335,6 +336,36 @@ export function buildKnowledgeRegistry(
             reading: x.reading,
             meaningFa: x.functionFa,
             prerequisites: [...glyphPrereqs(x.reading)],
+            firstTaught: p,
+          });
+        }
+        /* IDIOM-REVIEW (2026-12-19): the idiom-card registers the idiom as a
+         * whole-chunk knowledge entry — its reading's kana are the prerequisites
+         * (the kanji ride inside the chunk with furigana; they are NOT taught as
+         * kanji targets here — the K1 law stays with dedicated kanji stations). */
+        if (block.kind === 'idiom-card') {
+          if (station.type !== 'idiom') {
+            notes.push({
+              rule: 'idiom-card-outside-idiom-station',
+              message: `کارت اصطلاح ${block.id} در ایستگاه ${station.slug} از نوع ${station.type} است — تدریس اصطلاح فقط در ایستگاه اختصاصی idiom مجاز است.`,
+            });
+            continue;
+          }
+          const idiom = idiomById.get(block.idiomId);
+          if (!idiom) {
+            notes.push({
+              rule: 'idiom-unknown-id',
+              message: `idiom-card با شناسهٔ ناشناخته ${block.idiomId}.`,
+            });
+            continue;
+          }
+          register({
+            id: idiom.id,
+            kind: 'idiom',
+            surface: idiom.expressionJa,
+            reading: idiom.readingKana,
+            meaningFa: idiom.meaningFa,
+            prerequisites: [...glyphPrereqs(idiom.readingKana)],
             firstTaught: p,
           });
         }
@@ -483,6 +514,7 @@ export function buildKnowledgeRegistry(
         if (b.kind === 'kana-card' && KANA_ITEMS_BY_ID[b.kanaId]) running.add(b.kanaId);
         if (b.kind === 'vocab-card') running.add(b.wordId);
         if (b.kind === 'expression-card') running.add(b.expressionId);
+        if (b.kind === 'idiom-card') running.add(b.idiomId);
         if (b.kind === 'kanji-card') running.add(b.kanjiId);
         for (const s of teachingDisplaySurfaces(b)) for (const f of derivedFormsIn(s)) running.add(`glyph-${f}`);
       }

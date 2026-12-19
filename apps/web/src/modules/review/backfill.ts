@@ -26,6 +26,7 @@ import type { Station } from '@/modules/curriculum/types';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import {
   getGrammarSrsStore,
+  getIdiomSrsStore,
   getKanaSrsStore,
   getKanjiSrsStore,
   getStationProgressStore,
@@ -41,6 +42,7 @@ interface StationInventory {
   kanaIds: string[];
   kanjiIds: string[];
   grammarIds: string[];
+  idiomIds: string[];
 }
 const INVENTORY_BY_SLUG = new Map<string, StationInventory>();
 for (const chapter of CHAPTERS) {
@@ -48,6 +50,7 @@ for (const chapter of CHAPTERS) {
     const vocabWordIds: string[] = [];
     const kanaIds: string[] = [];
     const kanjiIds: string[] = [];
+    const idiomIds: string[] = [];
     for (const block of station.blocks ?? []) {
       if (block.kind === 'vocab-card' && block.wordId && !vocabWordIds.includes(block.wordId)) {
         vocabWordIds.push(block.wordId);
@@ -58,12 +61,28 @@ for (const chapter of CHAPTERS) {
       if (block.kind === 'kanji-card' && block.kanjiId && !kanjiIds.includes(block.kanjiId)) {
         kanjiIds.push(block.kanjiId);
       }
+      if (block.kind === 'idiom-card' && block.idiomId && !idiomIds.includes(block.idiomId)) {
+        idiomIds.push(block.idiomId);
+      }
     }
     /* GRAMMAR-REVIEW (2026-12-16): the grammar clusters a station REALLY
      * teaches — the same host law the live completion enrolls by. */
     const grammarIds = grammarClustersOfStation(chapter, station.slug);
-    if (vocabWordIds.length > 0 || kanaIds.length > 0 || kanjiIds.length > 0 || grammarIds.length > 0) {
-      INVENTORY_BY_SLUG.set(station.slug, { chapterId: chapter.slug, vocabWordIds, kanaIds, kanjiIds, grammarIds });
+    if (
+      vocabWordIds.length > 0 ||
+      kanaIds.length > 0 ||
+      kanjiIds.length > 0 ||
+      grammarIds.length > 0 ||
+      idiomIds.length > 0
+    ) {
+      INVENTORY_BY_SLUG.set(station.slug, {
+        chapterId: chapter.slug,
+        vocabWordIds,
+        kanaIds,
+        kanjiIds,
+        grammarIds,
+        idiomIds,
+      });
     }
   }
 }
@@ -85,6 +104,8 @@ export interface BackfillOutcome {
   kanjiAlready: number;
   grammarEnrolled: string[];
   grammarAlready: number;
+  idiomEnrolled: string[];
+  idiomAlready: number;
   skippedUnknownStations: string[];
 }
 
@@ -102,6 +123,7 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
   const kanaIds = new Set<string>();
   const kanjiIds = new Set<string>();
   const grammarIds = new Set<string>();
+  const idiomIds = new Set<string>();
   const skippedUnknownStations: string[] = [];
   const contributions: Array<{ chapterId: string; stationId: string; vocab: string[]; kana: string[] }> = [];
   let completedWithCards = 0;
@@ -123,12 +145,16 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
      * completed grammar/structure station enrolls its grammar clusters. */
     for (const kj of inv.kanjiIds) kanjiIds.add(kj);
     for (const g of inv.grammarIds) grammarIds.add(g);
+    /* IDIOM rides its own scope law (no vocab-chapter gate): a completed idiom
+     * station enrolls its idiom targets regardless of chapter. */
+    for (const idiomId of inv.idiomIds) idiomIds.add(idiomId);
     if (!isVocabReviewChapter(inv.chapterId)) continue;
     if (
       inv.vocabWordIds.length === 0 &&
       inv.kanaIds.length === 0 &&
       inv.kanjiIds.length === 0 &&
-      inv.grammarIds.length === 0
+      inv.grammarIds.length === 0 &&
+      inv.idiomIds.length === 0
     )
       continue;
     completedWithCards += 1;
@@ -154,6 +180,8 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
     kanjiAlready: 0,
     grammarEnrolled: [],
     grammarAlready: 0,
+    idiomEnrolled: [],
+    idiomAlready: 0,
     skippedUnknownStations,
   };
 
@@ -237,6 +265,32 @@ export async function backfillReviewEnrollments(userId: string, now: Date = new 
   }
   try {
     await getGrammarSrsStore().ensureCoverageGrammarModes(userId, now);
+  } catch {
+    // best-effort — a failure never blocks the hub
+  }
+  /* IDIOM-SRS (2026-12-19): the idiom's ONE review card with its two faces.
+   * Idempotent (onConflictDoNothing); the coverage rows materialize after. */
+  if (idiomIds.size > 0) {
+    const res = await getIdiomSrsStore().enroll(userId, [...idiomIds], null, now);
+    outcome.idiomEnrolled = res.enrolled;
+    outcome.idiomAlready = res.already.length;
+    if (res.enrolled.length > 0) {
+      recordLearningEvent(
+        'fsrs_cards_enrolled',
+        {
+          chapter_id: 'idiom-backfill',
+          station_id: 'idiom-backfill',
+          items: res.enrolled,
+          engine: 'IDIOM-SRS',
+          enrolled_count: res.enrolled.length,
+          source: 'backfill',
+        },
+        userId,
+      );
+    }
+  }
+  try {
+    await getIdiomSrsStore().ensureCoverageIdiomModes(userId, now);
   } catch {
     // best-effort — a failure never blocks the hub
   }

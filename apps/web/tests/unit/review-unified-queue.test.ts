@@ -25,14 +25,26 @@ import {
   dedupeUnifiedEntries,
 } from '@/modules/review/unified-queue';
 import { InMemoryReviewAllSessionStore } from '@/modules/review/all-store';
-import { getFsrsReviewStore, getKanaSrsStore, getReviewAllSessionStore, getVocabSrsStore } from '@/lib/poc/stores';
+import {
+  getFsrsReviewStore,
+  getIdiomSrsStore,
+  getKanaSrsStore,
+  getReviewAllSessionStore,
+  getVocabSrsStore,
+} from '@/lib/poc/stores';
 import { loadReviewSessionView, type ReviewSessionView } from '@/app/review/session-view';
 
 const USER = '01a2126a-d5a7-7476-a126-4af97cf80bc2';
 const NOW = new Date('2026-12-13T10:00:00.000Z');
 
 function resetStores() {
-  for (const s of [getFsrsReviewStore(), getKanaSrsStore(), getVocabSrsStore(), getReviewAllSessionStore()]) {
+  for (const s of [
+    getFsrsReviewStore(),
+    getKanaSrsStore(),
+    getVocabSrsStore(),
+    getIdiomSrsStore(),
+    getReviewAllSessionStore(),
+  ]) {
     (s as unknown as { reset?: () => void }).reset?.();
   }
 }
@@ -121,6 +133,19 @@ describe('buildUnifiedReviewQueue — the ONE queue across the stores', () => {
      * cards; the served method rides the entry, it is not a turn of its own. */
     expect(counts.kana.dueTurns).toBe(1);
     expect(counts.total.dueTurns).toBe(queue.length);
+  });
+
+  it('an idiom card rides the SAME queue under the idiom category — one primary item, one served face', async () => {
+    await getIdiomSrsStore().enroll(USER, ['idi-neko-no-te'], 'stn-fm01-opt-idioms', NOW);
+    const queue = await buildUnifiedReviewQueue(USER, NOW, 200);
+    const idiomEntries = queue.filter((e) => e.category === 'idiom');
+    expect(idiomEntries).toHaveLength(1);
+    expect(idiomEntries[0]!.id).toBe('idi-neko-no-te');
+    expect(idiomEntries[0]!.kind).toBe('idiom');
+    expect(idiomEntries[0]!.mode).toBe('ja-meaning'); // the first coverage face
+    const counts = countByCategory(queue, NOW, NOW);
+    expect(counts.idiom.dueCards).toBe(1);
+    expect(counts.idiom.dueTurns).toBe(1);
   });
 });
 

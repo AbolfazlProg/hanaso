@@ -37,6 +37,7 @@ import {
   ArrowRight,
   Award,
   Blocks,
+  BookMarked,
   BookOpen,
   CircleCheck,
   Compass,
@@ -70,6 +71,7 @@ export type StationContentKind =
   | 'grammar'
   | 'structure'
   | 'expression'
+  | 'idiom'
   | 'listen'
   | 'practice'
   | 'integrate'
@@ -142,6 +144,7 @@ const CONTENT_KIND_ICON: Record<
   grammar: Shapes,
   structure: Blocks,
   expression: MessageCircle,
+  idiom: BookMarked,
   listen: Headphones,
   practice: Target,
   integrate: Puzzle,
@@ -158,6 +161,7 @@ const CONTENT_KIND_LABEL_FA: Record<StationContentKind, string> = {
   grammar: 'درس گرامر',
   structure: 'درس ساختار',
   expression: 'درس تعبیر',
+  idiom: 'درس اصطلاح',
   listen: 'درس شنیداری',
   practice: 'تمرین',
   integrate: 'کاربرد',

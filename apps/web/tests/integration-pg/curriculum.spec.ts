@@ -60,7 +60,7 @@ describe('curriculum seed (content rows)', () => {
     // L2 window moved [35,75]→[40,95] with the same honest-budget justification.
     // AUDIO-UNIT/KANJI 2026-11-23 §۲: the dedicated kanji station (+7′) raises
     // the honest sum to 98 (87′ core + 11′ optional); window [40,95]→[40,105].
-    expect(unit.est_minutes).toBe(110);
+    expect(unit.est_minutes).toBe(115); // +5 = the optional idiom station (IDIOM-REVIEW 2026-12-19)
 
     const { rows: stationRows } = await pool!.query(
       'select slug, type, core, "order" from content.lessons where unit_id = $1 order by "order"',
@@ -71,7 +71,7 @@ describe('curriculum seed (content rows)', () => {
     // AUDIO-UNIT/KANJI 2026-11-23 §۲: +stn-fm01-23-kanji (core) → 19 core +
     // 4 optional = 23 rows; kanji sits last by order (23) so the pinned
     // head/position-9 rows above are unchanged.
-    expect(stationRows).toHaveLength(30);
+    expect(stationRows).toHaveLength(31); // 26 core + 4 optional + the optional idiom station
     expect(stationRows.filter((r: { core: boolean }) => r.core)).toHaveLength(26);
     expect(stationRows[24]).toMatchObject({ slug: 'stn-fm01-23-kanji', type: 'kanji' });
     expect(stationRows[25]).toMatchObject({ slug: 'stn-fm01-kanji-kuni', type: 'kanji' });

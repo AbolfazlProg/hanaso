@@ -202,14 +202,14 @@ describe('chapter first-meeting-01 vs L2 policy', () => {
     expect(violations).toEqual([]);
   });
 
-  it('carries the v3 blueprint numbers: 26 core stations + 4 optional, 11 words, 5 clusters, 13 lines, 8 expressions', () => {
+  it('carries the v3 blueprint numbers: 26 core stations + 5 optional, 11 words, 5 clusters, 13 lines, 8 expressions, 3 idioms', () => {
     // TASK-LEARNING-06 (05B — KB section 19): two story units · the 13-turn
     // source-faithful anchor (TASK-LEARNING-07 audit fix: 12 single-speaker turns +
     // 1 JOINT final turn) · gate = the assessment page (never a walk station).
     // AUDIO-UNIT/KANJI 2026-11-23 §۲: +1 core = the dedicated kanji station
     // (stn-fm01-23-kanji, 人/国) — the kanji-pilot plan's P1-green position.
     expect(chapter.stations.filter((s) => s.core)).toHaveLength(26);
-    expect(chapter.stations.filter((s) => !s.core)).toHaveLength(4);
+    expect(chapter.stations.filter((s) => !s.core)).toHaveLength(5);
     expect(chapter.words).toHaveLength(11);
     // GRAMMAR-SPLIT (2026-12-18): the merged ですか/ですね cluster was split into
     // two independent clusters — one review card each — so the honest count is 6.
@@ -259,6 +259,7 @@ describe('chapter first-meeting-01 vs L2 policy', () => {
       'stn-fm01-opt-jobs',
       'stn-fm01-opt-review-desu',
       'stn-fm01-opt-drill',
+      'stn-fm01-opt-idioms',
     ]);
     // prerequisites always precede
     const byslug = new Map(chapter.stations.map((s) => [s.slug, s]));

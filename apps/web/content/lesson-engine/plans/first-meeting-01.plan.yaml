@@ -302,6 +302,37 @@ expressions:
       artifact: chapter-first-meeting-01
       lesson: 1
       locator: s-first-meeting-01-l11
+idioms:
+  - id: idi-neko-no-te
+    expressionJa: 猫の手も借りたい
+    reading: ねこのてもかりたい
+    category: kanyoku
+    meaningFa: آن‌قدر گرفتار و سرشار از کارم که حتی به کمک یک گربه هم نیاز دارم.
+    teachStationId: stn-fm01-opt-idioms
+    sourceRef:
+      artifact: chapter-first-meeting-01
+      lesson: 1
+      locator: idioms
+  - id: idi-isseki-nichou
+    expressionJa: 一石二鳥
+    reading: いっせきにちょう
+    category: yojijukugo
+    meaningFa: با یک کار، دو هدف را همزمان پیش بردن؛ یک تیر و دو نشان.
+    teachStationId: stn-fm01-opt-idioms
+    sourceRef:
+      artifact: chapter-first-meeting-01
+      lesson: 1
+      locator: idioms
+  - id: idi-nanakorobi-yaoki
+    expressionJa: 七転び八起き
+    reading: ななころびやおき
+    category: kotowaza
+    meaningFa: هر بار که می‌افتی بلند شو و ادامه بده؛ پشتکار و تاب‌آوری پس از شکست.
+    teachStationId: stn-fm01-opt-idioms
+    sourceRef:
+      artifact: chapter-first-meeting-01
+      lesson: 1
+      locator: idioms
 kanji:
   # HANASO-PEDAGOGICAL-STANDARD v1.0.0 / redesign v3 — one dedicated kanji
   # station per kanji (人 → stn-fm01-23-kanji, 国 → stn-fm01-kanji-kuni).
@@ -555,6 +586,13 @@ stations:
       - stn-fm01-12-grammar-mo
       - stn-fm01-13-grammar-dewa
       - stn-fm01-nationality-vs-origin
+  - id: stn-fm01-opt-idioms
+    domain: idiom
+    type: teaching
+    objectiveFa: "سه اصطلاح واقعی ژاپنی را بشناس: معنی، خوانش و موقعیت کاربردشان را یاد بگیر."
+    order: 31
+    prerequisites:
+      - stn-fm01-14-expression
 notes:
   - کانجی 日 فقط ۱ واژهٔ anchor در این فصل دارد — تدریس اختصاصی به فصل بعدی موکول شود (قاعدهٔ ≥۲ anchor).
   - کانجی 本 فقط ۱ واژهٔ anchor در این فصل دارد — تدریس اختصاصی به فصل بعدی موکول شود (قاعدهٔ ≥۲ anchor).

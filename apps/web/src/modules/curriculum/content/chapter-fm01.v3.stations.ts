@@ -1570,4 +1570,48 @@ export const FM01_V3_STATIONS: Station[] = [
     ],
     fsrsItems: [],
   },
+  /* IDIOM-REVIEW 2026-12-19 §۶ — the DEDICATED idiom station (optional). The
+   * three idiom-cards teach the whole-chunk dossier; completing the station
+   * enrolls each idiom's ONE review item (two facets, one FSRS card) through
+   * the station-completion hook. No new station count for the core path: the
+   * station is optional, so the 26-station core journey is unchanged. */
+  {
+    slug: 'stn-fm01-opt-idioms',
+    type: 'idiom',
+    titleFa: 'اصطلاحات ژاپنی: اصطلاح، ضرب‌المثل، ترکیب چهارکانجی',
+    objectiveFa: 'سه اصطلاح واقعی ژاپنی را بشناس: معنی، خوانش و موقعیت کاربردشان را یاد بگیر.',
+    core: false,
+    order: 31,
+    prerequisites: ['stn-fm01-14-expression'],
+    lineRefs: [],
+    objectiveCode: 'idiom-first-meeting-01',
+    teachesConcepts: ['first-meeting-01:stn-fm01-opt-idioms:teach-idioms'],
+    estMinutes: 5,
+    estLoad: 'light',
+    completion: { kind: 'task_completed' },
+    mastery: { threshold: 0.7 },
+    blocks: [
+      {
+        kind: 'scene',
+        id: 'blk-idioms-31-scene',
+        titleFa: 'سه اصطلاح، سه خانواده',
+        bodyFa:
+          'اصطلاح کنایی、ضرب‌المثل و ترکیب چهارکانجی سه خانوادهٔ متفاوت‌اند: یکی ترکیب اصطلاحی، یکی حکایت فرهنگی و یکی ترکیب چهارکانجی فشرده. هر کدام را با معنی، خوانش و یک مثال واقعی یاد بگیر — نه با ترجمهٔ کلمه‌به‌کلمه.',
+      },
+      { kind: 'idiom-card', id: 'icard-idi-neko-no-te', idiomId: 'idi-neko-no-te' },
+      { kind: 'idiom-card', id: 'icard-idi-isseki-nichou', idiomId: 'idi-isseki-nichou' },
+      { kind: 'idiom-card', id: 'icard-idi-nanakorobi-yaoki', idiomId: 'idi-nanakorobi-yaoki' },
+      {
+        kind: 'wrap-up',
+        id: 'blk-idioms-31-wrap',
+        titleFa: 'یادت باشد',
+        itemsFa: [
+          'هر اصطلاح را با «معنی + یک مثال» یاد بگیر، نه با ترجمهٔ تحت‌اللفظی تنها.',
+          'اصطلاح کنایی، ضرب‌المثل و ترکیب چهارکانجی را با هم اشتباه نکن.',
+          'بعد از این ایستگاه، هر سه اصطلاح وارد مرور FSRS می‌شوند؛ هر کدام یک کارت با دو وجه.',
+        ],
+      },
+    ],
+    fsrsItems: [],
+  },
 ];

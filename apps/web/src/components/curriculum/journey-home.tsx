@@ -53,6 +53,7 @@ function contentKindOf(station: Station): StationContentKind {
     case 'grammar':
     case 'structure':
     case 'expression':
+    case 'idiom':
     case 'listen':
     case 'practice':
     case 'integrate':

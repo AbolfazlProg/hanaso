@@ -328,6 +328,36 @@ export const fa = {
     loadFailed: 'خواندن صف مرور گرامر ناموفق بود — بعداً تلاش کنید.',
     submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
   },
+  /* IDIOM-REVIEW (2026-12-19) — the two-facet idiom review runner (/review/idiom
+   * — one idiom, one card, two facets). */
+  idiomReview: {
+    title: 'مرور اصطلاحات',
+    leadShort:
+      'هر اصطلاح یک کارت است با دو وجه (شناخت معنی از عبارت ژاپنی و بازیابی عبارت از مفهوم)؛ مرجع کامل همان پشت کارت است.',
+    skippedNote: 'این کارت را رد کردی؛ پیش از پایان این مرور، با همان وجه دوباره نمایش داده می‌شود.',
+    kindIdiom: 'اصطلاح',
+    faceLabel: 'وجه این نوبت',
+    revealHint: 'اول از حافظه بگو، بعد نشان بده',
+    jaMeaningPrompt: 'این اصطلاح در زبان ژاپنی چه مفهومی دارد؟',
+    meaningJaPrompt: 'کدام اصطلاح ژاپنی این مفهوم را بیان می‌کند؟',
+    answerSection: 'پاسخ',
+    meaningSection: 'معنی اصطلاحی',
+    literalSection: 'معنی تحت‌اللفظی',
+    equivalentSection: 'معادل فارسی',
+    explanationSection: 'توضیح',
+    usageSection: 'موقعیت کاربرد',
+    registerSection: 'سطح زبان',
+    nuanceSection: 'ظرافت معنایی',
+    grammarSection: 'الگوی کاربرد',
+    examplesSection: 'مثال‌ها',
+    mistakesSection: 'اشتباه‌های رایج',
+    readingLabel: 'خوانش',
+    alternativesLabel: 'پاسخ‌های معتبر دیگر',
+    unknownIdiom: 'این اصطلاح در محتوای فعلی پیدا نشد.',
+    unknownIdiomNote: 'رتبه‌ای ثبت نمی‌شود — کارتِ بی‌محتوا از زمان‌بندی خارج نمی‌شود و فقط می‌توانی ردش کنی.',
+    loadFailed: 'خواندن صف مرور اصطلاحات ناموفق بود — بعداً تلاش کنید.',
+    submitFailed: 'ثبت مرور ناموفق بود — دوباره تلاش کنید.',
+  },
   /* KANJI-REVIEW (2026-12-18) — the three-facet kanji review runner
    * (/review/kanji — one kanji, one card, three facets). */
   kanjiReview: {
@@ -846,6 +876,7 @@ export const fa = {
     /* AUDIO-UNIT 2026-11-23 §۱ — the honest absence label when a word card has
      * no committed standalone audio yet (never a line-audio substitute). */
     wordAudioPending: 'تلفظ مستقل این واژه هنوز تولید نشده',
+    idiomCardMissing: (id: string) => `اصطلاح با شناسهٔ ${id} در محتوای فعلی پیدا نشد.`,
     /* AUDIO-UNIT/KANJI §۲ — the kanji card's anchor-word audio control + note label. */
     wordAudioPlay: 'پخش تلفظ واژه',
     kanjiCardNote: 'آموزش کانجی',

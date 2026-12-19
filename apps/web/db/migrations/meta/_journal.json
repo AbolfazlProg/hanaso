@@ -141,6 +141,13 @@
       "when": 1801200000000,
       "tag": "0019_grammar_srs",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1801300000000,
+      "tag": "0020_idiom_srs",
+      "breakpoints": true
     }
   ]
 }

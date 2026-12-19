@@ -21,13 +21,13 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { CHAPTERS } from '@/modules/curriculum';
-import { getStationProgressStore, getVocabSrsStore, getKanaSrsStore } from '@/lib/poc/stores';
+import { getStationProgressStore, getVocabSrsStore, getKanaSrsStore, getIdiomSrsStore } from '@/lib/poc/stores';
 
 const USER = '01a2126a-d5a7-7476-a126-4af97cf80bc2';
 const NOW = new Date('2026-12-08T10:00:00.000Z');
 
 function resetStores() {
-  for (const s of [getStationProgressStore(), getVocabSrsStore(), getKanaSrsStore()]) {
+  for (const s of [getStationProgressStore(), getVocabSrsStore(), getKanaSrsStore(), getIdiomSrsStore()]) {
     (s as unknown as { reset?: () => void }).reset?.();
   }
 }
@@ -163,5 +163,30 @@ describe('vocab backfill (mission §۲ — ورود خودکار و Backfill)', 
     // a vocab station carries no kana-card blocks — the kana store stays
     // untouched (honesty: nothing invented, nothing guessed).
     expect((await getKanaSrsStore().listCards(USER)).length).toBe(0);
+  });
+});
+
+describe('idiom backfill (IDIOM-REVIEW 2026-12-19 — a completed idiom station enrolls its three targets)', () => {
+  beforeEach(resetStores);
+
+  it('a COMPLETED idiom station backfills exactly its idiom targets, idempotently', async () => {
+    const progress = getStationProgressStore();
+    await progress.upsert(USER, 'stn-fm01-opt-idioms', {
+      stationSlug: 'stn-fm01-opt-idioms',
+      status: 'completed',
+      bestScore: null,
+      attemptCount: 1,
+    });
+    const first = await backfillReviewEnrollments(USER, NOW);
+    const store = getIdiomSrsStore();
+    const cards = await store.listCards(USER);
+    expect(cards.map((c) => c.idiomId).sort()).toEqual(['idi-isseki-nichou', 'idi-nanakorobi-yaoki', 'idi-neko-no-te']);
+    expect(first.idiomEnrolled).toHaveLength(3);
+    expect(first.idiomAlready).toBe(0);
+    // idempotent — a second run reports everything as already, no duplicates
+    const second = await backfillReviewEnrollments(USER, NOW);
+    expect(second.idiomEnrolled).toEqual([]);
+    expect(second.idiomAlready).toBe(3);
+    expect((await store.listCards(USER)).map((c) => c.idiomId).sort()).toEqual(cards.map((c) => c.idiomId).sort());
   });
 });

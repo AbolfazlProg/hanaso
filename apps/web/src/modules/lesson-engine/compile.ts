@@ -24,6 +24,7 @@ import type {
   VocabItem,
   GrammarCluster,
   ExpressionItem,
+  IdiomItem,
 } from '@/modules/curriculum/types';
 import { KANJI_ITEMS_BY_LITERAL, kanjiFsrsCardIds } from '@/modules/curriculum/kanji';
 import { ENGINE_CONFIG } from './engine-config';
@@ -113,7 +114,9 @@ function compileInteraction(
           ? 'grammar'
           : station.domain === 'kana'
             ? 'structure'
-            : 'listening',
+            : station.domain === 'idiom'
+              ? 'expression'
+              : 'listening',
     targetConcept: `${chapter.id}:${station.id}:${step.goal}`,
     assessesConcepts: [],
     lineRef: step.card?.lineRef,
@@ -259,6 +262,23 @@ function compileStation(
    * the kanji id (the independent, assessable objective).
    */
   let kanjiObjectiveCode: string | null = null;
+  let idiomObjectiveCode: string | null = null;
+  if (station.domain === 'idiom') {
+    for (const targetId of station.idiomTargetIds ?? []) {
+      const i = chapter.idioms.find((x) => x.id === targetId);
+      if (!i) {
+        findings.push({
+          rule: 'C-IDIOM-TARGET',
+          severity: 'hard',
+          message: `ایستگاه ${station.id} اصطلاح «${targetId}» را اعلام کرده اما چنین اصطلاحی در درفت ${chapter.id} نیست (§٧).`,
+          location: `stations[${station.id}].idiomTargetIds`,
+        });
+        continue;
+      }
+      blocks.push({ kind: 'idiom-card', id: `icard-${i.id}`, idiomId: i.id } as TeachingBlock);
+      idiomObjectiveCode = i.id;
+    }
+  }
   if (station.domain === 'kanji') {
     for (const targetId of station.kanjiTargetIds ?? []) {
       const k = chapter.kanji.find((x) => x.id === targetId);
@@ -314,7 +334,7 @@ function compileStation(
     order,
     prerequisites: station.prerequisites,
     lineRefs: [...lineRefs],
-    objectiveCode: kanjiObjectiveCode ?? `OBJ-${chapter.id.toUpperCase()}-${order}`,
+    objectiveCode: kanjiObjectiveCode ?? idiomObjectiveCode ?? `OBJ-${chapter.id.toUpperCase()}-${order}`,
     teachesConcepts: station.steps.map((s) => `${chapter.id}:${station.id}:${s.goal}`),
     estMinutes: minutes,
     estLoad: minutes > 10 ? 'heavy' : minutes > 6 ? 'medium' : 'light',
@@ -343,6 +363,11 @@ function mapDomainToStationType(domain: EngineStation['domain']): Station['type'
      * kanji-card blocks (EQA-12 K1 enforces it on the compiled output). */
     case 'kanji':
       return 'kanji';
+    /* IDIOM-REVIEW (2026-12-19): the idiom domain lowers to the runtime's
+     * DEDICATED idiom station type — the only type whose deck may carry
+     * idiom-card blocks. */
+    case 'idiom':
+      return 'idiom';
     case 'listening':
       return 'listen';
     case 'practice':
@@ -431,6 +456,43 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
     replyFa: e.replyFa,
     lineRef: e.lineRef ?? lineId(1),
     fsrs: { chrk: `chrk-${e.id}` },
+  }));
+
+  /* IDIOM-REVIEW (2026-12-19): the draft's idiom targets lower VERBATIM into
+   * the runtime IdiomItem — expression/reading/furigana, the full teaching
+   * dossier (meaning/literal/equivalent/explanation/usage/register/nuance/
+   * grammar/examples/mistakes) and the TWO facets' authored fronts. The engine
+   * consumes it with no hand-editing; future chapters author the draft. */
+  const idioms: IdiomItem[] = draft.idioms.map((i) => ({
+    id: i.id,
+    expressionJa: i.expressionJa,
+    readingKana: i.readingKana,
+    ...(i.termFurigana ? { termFurigana: i.termFurigana } : {}),
+    category: i.category,
+    meaningFa: i.meaningFa,
+    ...(i.literalMeaningFa ? { literalMeaningFa: i.literalMeaningFa } : {}),
+    ...(i.persianEquivalentFa ? { persianEquivalentFa: i.persianEquivalentFa } : {}),
+    explanationFa: i.explanationFa,
+    ...(i.usageContextFa ? { usageContextFa: i.usageContextFa } : {}),
+    ...(i.registerFa ? { registerFa: i.registerFa } : {}),
+    ...(i.nuanceFa ? { nuanceFa: i.nuanceFa } : {}),
+    ...(i.grammarPatternFa ? { grammarPatternFa: i.grammarPatternFa } : {}),
+    examples: i.examples.map((ex) => ({ ...ex })),
+    commonMistakesFa: [...(i.commonMistakesFa ?? [])],
+    ...(i.lineRef ? { lineRef: i.lineRef } : {}),
+    ...(i.sourceRef ? { sourceRef: i.sourceRef } : {}),
+    ...(i.wordAudio ? { wordAudio: i.wordAudio } : {}),
+    ...(i.review
+      ? {
+          review: {
+            jaToMeaning: { ...(i.review.jaToMeaning ?? {}) },
+            meaningToJa: {
+              promptFa: i.review.meaningToJa.promptFa,
+              alternativesJa: [...(i.review.meaningToJa.alternativesJa ?? [])],
+            },
+          },
+        }
+      : {}),
   }));
 
   /*
@@ -588,6 +650,7 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
     words,
     grammar,
     expressions,
+    idioms: idioms.length > 0 ? idioms : undefined,
     kanji: kanjiItems.length > 0 ? kanjiItems : undefined,
     stations,
     exercises: allExercises,
