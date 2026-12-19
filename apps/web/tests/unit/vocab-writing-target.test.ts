@@ -73,8 +73,10 @@ describe('the WRITING target — systemic kanji by real station completion (§۳
     expect(card.writingUnits?.map((u) => u.char)).toEqual(['ちゅ', 'う', 'ご', 'く', 'じ', 'ん']);
     expect(card.writingUnits?.every((u) => u.kind === 'kana')).toBe(true);
     expect(card.writingUnits?.some((u) => u.char === '国')).toBe(false);
-    // the DISPLAY meanwhile shows the standard form (display ≠ target)
-    expect(card.displayTerm).toBe('中国人');
+    // the DISPLAY follows the SAME law (restored 2026-12-19): 中 untaught →
+    // the whole word stays on its kana form (display ≠ writing target only
+    // when a reading is still unexhibited)
+    expect(card.displayTerm).toBe('ちゅうごくじん');
   });
 
   it('§4 — shape taught but reading NOT → the target STAYS kana (イラン人)', () => {
@@ -105,12 +107,22 @@ describe('the WRITING target — systemic kanji by real station completion (§۳
     expect(taughtAll.kanaForm).toBe('ちゅうごくじん'); // the OFF-state shape
   });
 
-  it('recognition cards: displayTerm is the STANDARD form; kanaForm is the OFF-state', () => {
+  it('recognition cards: displayTerm follows the restored law (kana until every kanji is taught)', () => {
     const card = resolveVocabSrsCardWithContext(
       { wordId: 'voc-chuugokujin', facet: 'recognition', dueAt: NOW.toISOString(), isFocus: false },
       { now: NOW },
     ).card;
     expect(card.kanaForm).toBe('ちゅうごくじん');
-    expect(card.displayTerm).toBe('中国人'); // §3: standard form always
+    expect(card.displayTerm).toBe('ちゅうごくじん'); // no kanji taught → the kana form
+    const taughtAll = resolveVocabSrsCardWithContext(
+      { wordId: 'voc-chuugokujin', facet: 'recognition', dueAt: NOW.toISOString(), isFocus: false },
+      {
+        now: NOW,
+        learnerKanji: {
+          get: (l: string) => (['中', '国', '人'].includes(l) ? { taught: true, readings: [] } : undefined),
+        },
+      },
+    ).card;
+    expect(taughtAll.displayTerm).toBe('中国人'); // every kanji taught → the standard form
   });
 });

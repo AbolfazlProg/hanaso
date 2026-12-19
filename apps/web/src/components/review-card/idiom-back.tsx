@@ -1,19 +1,26 @@
 'use client';
 /**
  * HANASO — IdiomBack — THE SHARED idiom-card back (IDIOM-REVIEW mission
- * 2026-12-19: «یک اصطلاح، یک کارت، دو وجه»).
+ * 2026-12-19; pre-release completion 2026-12-19: «یک اصطلاح، یک کارت، دو وجه»).
  *
- * ONE fixed teaching reference for BOTH faces (§۶: the back is the same dossier
- * whatever the question — only the current question's ANSWER is highlighted):
- *   1. THE ANSWER — the figurative meaning (ja-meaning) or the expression with
- *      its reading + valid alternatives (meaning-ja).
- *   2. THE EXPRESSION + READING — always visible (the reference core).
- *   3. THE TEACHING DOSSIER — literal meaning, Persian equivalent, explanation,
- *      usage, register, nuance, grammar pattern, examples, common mistakes.
+ * ONE teaching reference for BOTH faces — the back is (almost) the SAME for
+ * ja-meaning and meaning-ja; only the current question's ANSWER block is
+ * highlighted. The PRE-RELEASE layout law:
+ *   1. the identity strip — the face label + the idiom's CATEGORY (Idiom /
+ *      Proverb / Yojijukugo) + the register chip;
+ *   2. THE ANSWER — the figurative meaning (ja-meaning) or the expression
+ *      with its reading + valid alternatives (meaning-ja);
+ *   3. the expression + full reading — always visible (the reference core);
+ *   4. the ESSENTIAL rows, visible without any scroll: the literal meaning
+ *      (when it helps), the usage context, ONE natural example with its
+ *      Persian translation;
+ *   5. everything longer (the explanation, the nuance, the grammar pattern,
+ *      the common mistakes, the second example) lives in ONE disclosure —
+ *      the main view stays clean and the card never needs an inner scroll
+ *      on a phone.
  *
- * HONEST-ABSENT LAW: every optional section renders ONLY when its data exists.
- * AUDIO: manual play only, and only when the idiom's own standalone asset exists
- * (never a dialogue-line substitute, never autoplay).
+ * AUDIO: manual play only, and only when the idiom's own standalone asset
+ * exists — no misleading control, never the dialogue-line substitute.
  */
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
@@ -38,13 +45,10 @@ function FaceAnswer({ card }: { card: IdiomSrsReviewCard }) {
   if (card.mode === 'meaning-ja') {
     const ruby = card.termFurigana ?? `${card.expressionJa}[${card.readingKana}]`;
     return (
-      <div className="flex w-full flex-col items-center gap-1" data-idiom-back-answer="meaning-ja">
+      <div className="flex w-full flex-col items-center gap-0.5" data-idiom-back-answer="meaning-ja">
         <JaBlock className="text-lead font-black leading-relaxed text-ink">
           <FuriganaText>{ruby}</FuriganaText>
         </JaBlock>
-        <p className="text-caption text-ink-faint" dir="ltr" lang="ja">
-          {card.readingKana}
-        </p>
         {card.alternativesJa && card.alternativesJa.length > 0 ? (
           <div className="flex flex-col items-center gap-0.5" dir="rtl">
             <p className="text-caption font-bold text-indigo-deep">{fa.idiomReview.alternativesLabel}</p>
@@ -60,15 +64,10 @@ function FaceAnswer({ card }: { card: IdiomSrsReviewCard }) {
   }
   /* ja-meaning: the figurative meaning is the answer. */
   return (
-    <div className="flex w-full flex-col items-center gap-1" data-idiom-back-answer="ja-meaning">
+    <div className="flex w-full flex-col items-center gap-0.5" data-idiom-back-answer="ja-meaning">
       <p className="max-w-md text-center text-h3 font-black leading-relaxed text-ink" dir="rtl">
         {card.meaningFa}
       </p>
-      {card.persianEquivalentFa ? (
-        <p className="text-small text-ink-soft" dir="rtl">
-          {fa.idiomReview.equivalentSection}: {card.persianEquivalentFa}
-        </p>
-      ) : null}
     </div>
   );
 }
@@ -76,18 +75,27 @@ function FaceAnswer({ card }: { card: IdiomSrsReviewCard }) {
 /** THE SHARED BACK — every idiom card, every face. */
 export function IdiomBack({ card, faceLabel }: { card: IdiomSrsReviewCard; faceLabel: string }) {
   const ruby = card.termFurigana ?? `${card.expressionJa}[${card.readingKana}]`;
+  const example = card.examples[0];
   return (
-    <div className="flex w-full flex-col gap-2" data-idiom-back-dossier>
-      {/* identity strip — survives the flip */}
-      <div className="flex items-center gap-2">
+    <div className="flex w-full flex-col gap-1.5" data-idiom-back-dossier>
+      {/* 1 — the identity strip: the served face + the category + register */}
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
         <span className="text-caption font-bold text-indigo-deep">{faceLabel}</span>
+        <span className="rounded-full border border-ink-faint/50 bg-paper px-2 py-0.5 text-micro font-bold text-ink">
+          {fa.idiomReview.categoryFa[card.category]}
+        </span>
+        {card.registerFa ? (
+          <span className="rounded-full border border-ink-faint/40 px-2 py-0.5 text-micro text-ink-soft">
+            {card.registerFa}
+          </span>
+        ) : null}
       </div>
 
-      {/* 1 — THE ANSWER: the served face's answer, highlighted */}
+      {/* 2 — THE ANSWER: the served face's answer, highlighted */}
       <FaceAnswer card={card} />
 
-      {/* 2 — THE EXPRESSION + READING: always visible (the reference core).
-          For the production face this is already the answer row above. */}
+      {/* 3 — the expression + full reading: always visible (for the
+          production face this is already the answer row above). */}
       {card.mode !== 'meaning-ja' ? (
         <div className="flex flex-col items-center gap-0.5" data-idiom-back-expression>
           <JaBlock className="text-body font-black text-ink">
@@ -99,86 +107,75 @@ export function IdiomBack({ card, faceLabel }: { card: IdiomSrsReviewCard; faceL
         </div>
       ) : null}
 
-      {/* 3 — the fixed teaching reference (honest-absent per section). The
-          long teaching detail lives in DISCLOSURES, so the card back never
-          needs an inner scroll on a phone: the answer, the expression and
-          the reading are visible at a glance; one tap opens the explanation /
-          usage / examples / mistakes. */}
-      <div className="flex flex-col gap-1.5" data-idiom-back-reference>
-        <details className="rounded-lg border border-ink-faint/20 bg-paper p-2">
-          <summary className="cursor-pointer text-caption font-bold text-indigo-deep">
-            {fa.idiomReview.explanationSection}، {fa.idiomReview.usageSection} و نکات
-          </summary>
-          <div className="mt-1.5 flex flex-col gap-1.5">
-            {card.literalMeaningFa ? (
-              <DetailRow label={fa.idiomReview.literalSection}>{card.literalMeaningFa}</DetailRow>
-            ) : null}
-            <DetailRow label={fa.idiomReview.explanationSection}>{card.explanationFa}</DetailRow>
-            {card.usageContextFa ? (
-              <DetailRow label={fa.idiomReview.usageSection}>{card.usageContextFa}</DetailRow>
-            ) : null}
-            <div className="flex flex-wrap gap-x-4 gap-y-1">
-              {card.registerFa ? (
-                <span className="text-caption text-ink-soft" dir="rtl">
-                  <b>{fa.idiomReview.registerSection}: </b>
-                  {card.registerFa}
-                </span>
-              ) : null}
-              {card.nuanceFa ? (
-                <span className="text-caption text-ink-soft" dir="rtl">
-                  <b>{fa.idiomReview.nuanceSection}: </b>
-                  {card.nuanceFa}
-                </span>
-              ) : null}
-            </div>
-            {card.grammarPatternFa ? (
-              <DetailRow label={fa.idiomReview.grammarSection}>{card.grammarPatternFa}</DetailRow>
-            ) : null}
-            {card.commonMistakesFa && card.commonMistakesFa.length > 0 ? (
-              <DetailRow label={fa.idiomReview.mistakesSection}>
-                <ul className="flex flex-col gap-0.5">
-                  {card.commonMistakesFa.map((m, i) => (
-                    <li key={i}>{m}</li>
-                  ))}
-                </ul>
-              </DetailRow>
-            ) : null}
-            {card.audio ? (
-              <div className="flex justify-center">
-                <LineAudioButton
-                  lineId={`idiom-${card.idiomId}`}
-                  audioUrl={card.audio.opus}
-                  audioUrlFallback={card.audio.m4a}
-                  audioAvailable
-                  label="پخش تلفظ اصطلاح"
-                />
-              </div>
-            ) : null}
+      {/* 4 — the ESSENTIAL rows (visible, no scroll): the literal meaning,
+          the usage context, ONE natural example with its translation. */}
+      <div
+        className="flex flex-col gap-1.5 rounded-lg border border-ink-faint/20 bg-paper p-2"
+        data-idiom-back-reference
+      >
+        {card.literalMeaningFa ? (
+          <DetailRow label={fa.idiomReview.literalSection}>{card.literalMeaningFa}</DetailRow>
+        ) : null}
+        {card.persianEquivalentFa ? (
+          <DetailRow label={fa.idiomReview.equivalentSection}>{card.persianEquivalentFa}</DetailRow>
+        ) : null}
+        {card.usageContextFa ? <DetailRow label={fa.idiomReview.usageSection}>{card.usageContextFa}</DetailRow> : null}
+        {example ? (
+          <div className="flex flex-col gap-0.5" data-idiom-back-example>
+            <JaBlock className="text-small font-bold text-ink">
+              <SmartJaText text={example.ja} />
+            </JaBlock>
+            <p className="text-caption text-ink-soft" dir="rtl">
+              {example.fa}
+            </p>
           </div>
-        </details>
-        {card.examples.length > 0 ? (
-          <details className="rounded-lg border border-ink-faint/20 bg-paper p-2">
-            <summary className="cursor-pointer text-caption font-bold text-indigo-deep">
-              {fa.idiomReview.examplesSection} ({card.examples.length})
-            </summary>
-            <ul className="mt-1.5 flex flex-col gap-1.5">
-              {card.examples.slice(0, 2).map((ex, i) => (
-                <li key={`${ex.ja}-${i}`} className="flex flex-col gap-0.5">
-                  <JaBlock className="font-bold text-ink">
-                    <SmartJaText text={ex.ja} />
-                  </JaBlock>
-                  {ex.readingFa && ex.readingFa !== ex.ja ? (
-                    <span className="text-caption text-ink-faint" dir="ltr" lang="ja">
-                      {ex.readingFa}
-                    </span>
-                  ) : null}
-                  <span className="text-caption text-ink-soft">{ex.fa}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
+        ) : null}
+        {card.audio ? (
+          <div className="flex justify-center">
+            <LineAudioButton
+              lineId={`idiom-${card.idiomId}`}
+              audioUrl={card.audio.opus}
+              audioUrlFallback={card.audio.m4a}
+              audioAvailable
+              label="پخش تلفظ اصطلاح"
+            />
+          </div>
         ) : null}
       </div>
+
+      {/* 5 — the longer teaching detail in ONE disclosure: the main view stays
+          clean and the card never needs an inner scroll on a phone. */}
+      <details className="rounded-lg border border-ink-faint/20 bg-paper p-2" data-idiom-back-details>
+        <summary className="cursor-pointer text-caption font-bold text-indigo-deep">
+          {fa.idiomReview.explanationSection}، {fa.idiomReview.nuanceSection} و نکات
+        </summary>
+        <div className="mt-1.5 flex flex-col gap-1.5">
+          <DetailRow label={fa.idiomReview.explanationSection}>{card.explanationFa}</DetailRow>
+          {card.nuanceFa ? <DetailRow label={fa.idiomReview.nuanceSection}>{card.nuanceFa}</DetailRow> : null}
+          {card.grammarPatternFa ? (
+            <DetailRow label={fa.idiomReview.grammarSection}>{card.grammarPatternFa}</DetailRow>
+          ) : null}
+          {card.commonMistakesFa && card.commonMistakesFa.length > 0 ? (
+            <DetailRow label={fa.idiomReview.mistakesSection}>
+              <ul className="flex flex-col gap-0.5">
+                {card.commonMistakesFa.map((m, i) => (
+                  <li key={i}>{m}</li>
+                ))}
+              </ul>
+            </DetailRow>
+          ) : null}
+          {card.examples.length > 1 ? (
+            <div className="flex flex-col gap-0.5" data-idiom-back-example-2>
+              <JaBlock className="text-small font-bold text-ink">
+                <SmartJaText text={card.examples[1]!.ja} />
+              </JaBlock>
+              <p className="text-caption text-ink-soft" dir="rtl">
+                {card.examples[1]!.fa}
+              </p>
+            </div>
+          ) : null}
+        </div>
+      </details>
     </div>
   );
 }

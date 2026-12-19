@@ -648,9 +648,12 @@ describe('⑰ + ⑱ the §٥ display law — ONE shared helper for every surface
     expect(law.kanjiSpellingAllowed).toBe(false);
     expect(law.literals.filter((l) => l.isKanji && !l.taught).map((l) => l.literal)).toEqual(['中', '国']);
     const form = resolveWordDisplayForm('中国人', 'ちゅうごくじん', view as never);
-    expect(form.kanjiReady).toBe(false); // the furigana stays OPEN (the marker)
+    expect(form.kanjiReady).toBe(false); // the writing target stays kana
     expect(form.partial).toBe(true);
-    expect(form.form).toBe('中国人'); // the standard form + the open ruby = the §٥ marker
+    // the RESTORED law (pre-release 2026-12-19): 中 untaught → the WHOLE
+    // word renders on its kana reading — the untaught glyph never displays
+    expect(form.form).toBe('ちゅうごくじん');
+    expect(form.kanaOnly).toBe(true);
     // 韓 is outside the N5 reference (it can never be taught in this course)
     // — its word stays on the marker law too (never a bare untaught glyph)
     const safe = resolveWordDisplayForm('韓国人', 'かんこくじん', view as never);

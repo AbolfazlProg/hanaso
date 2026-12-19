@@ -50,11 +50,11 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 این بسته به نسخهٔ مشخصی از محتوای مخزن گره خورده است:
 
 ```yaml
-gitCommit: b32eeb0666288ae1404d88ad653dfcd59bc02095
-sourceDigest: 46e13ef83c39e7ae4f7f7bd67edaee734ec3e1f0491a43126f37f1bfff37b2f3
+gitCommit: 0ec2de806cd8340d6321bff970905d1cb5c6377f
+sourceDigest: a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4
 registryDigest: 43cde382
 payloadDigest: 4ee7ebc493c9cf63a17c16b24fff8395574aad3cf52674f32c63bd984245502e
-exportedAt: 2026-12-19T09:18:29.988Z
+exportedAt: 2026-12-19T13:00:42.254Z
 contract: HANASO-CONTENT-PACK/1.0
 ```
 

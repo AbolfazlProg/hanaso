@@ -2,7 +2,7 @@
   "meta": {
     "tool": "content-studio/extract-chapter.mts",
     "packContract": "HANASO-CONTENT-PACK/1.0",
-    "exportedAt": "2026-12-19T09:18:29.988Z",
+    "exportedAt": "2026-12-19T13:00:42.254Z",
     "chapterSlug": "first-meeting-01",
     "sourceFiles": [
       "apps/web/src/modules/curriculum/content/index.ts",
@@ -15,7 +15,7 @@
       "apps/web/public/audio/dialogues/manifest.json",
       "apps/web/src/modules/curriculum/kanji/n5-reference.ts"
     ],
-    "sourceDigest": "46e13ef83c39e7ae4f7f7bd67edaee734ec3e1f0491a43126f37f1bfff37b2f3"
+    "sourceDigest": "a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4"
   },
   "chapter": {
     "slug": "first-meeting-01",
@@ -1622,7 +1622,7 @@
       ],
       "review": {
         "meaningToJa": {
-          "promptFa": "آن‌قدر گرفتار هستم که حتی به کمک یک گربه هم نیاز دارم؛ کدام اصطلاح ژاپنی این مفهوم را بیان می‌کند؟"
+          "promptFa": "آن‌قدر درگیر کارها شده‌ای که به هر کمکی — حتی کمک یک گربه — نیاز داری و می‌خواهی این گرفتاری را با لحنی شوخی بگویی. از چه عبارت ژاپنی استفاده می‌کنی؟"
         }
       }
     },
@@ -1657,7 +1657,7 @@
       ],
       "review": {
         "meaningToJa": {
-          "promptFa": "با یک کار دو هدف را همزمان پیش می‌بری؛ کدام اصطلاح ژاپنی؟"
+          "promptFa": "می‌خواهی بگویی با انجام یک کار، به دو نتیجهٔ مثبت دست پیدا کردی. از چه عبارت ژاپنی استفاده می‌کنی؟"
         }
       }
     },
@@ -1692,7 +1692,7 @@
       ],
       "review": {
         "meaningToJa": {
-          "promptFa": "بارها زمین می‌خوری اما هر بار بلند می‌شوی و ادامه می‌دهی؛ کدام ضرب‌المثل ژاپنی این مفهوم را بیان می‌کند؟"
+          "promptFa": "می‌خواهی از کسی بگویی که بارها شکست خورده یا زمین خورده، اما هر بار دوباره بلند شده و ادامه داده است. از چه عبارت ژاپنی استفاده می‌کنی؟"
         }
       }
     }

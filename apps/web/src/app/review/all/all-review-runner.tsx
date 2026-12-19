@@ -429,7 +429,13 @@ export function AllReviewRunner({
        * (`[data-all-swap] [data-review-stage]` — see the REVIEW SWAP block in
        * globals.css), so the rating buttons and every other control below the
        * card NEVER move or animate with the card. */}
-      <div className="min-h-0" data-all-swap-stage>
+      {/* PRE-RELEASE 2026-12-19 (mobile layout fix): the stage is a GRID so
+          the embedded runner's section STRETCHES to fill the whole row —
+          the card grows into the free space and the rating buttons land
+          near the bottom on every viewport (the old plain block left a dead
+          band under the buttons on phones). DIRECTION-PASS is untouched:
+          the swap motion still targets `[data-review-stage]` inside. */}
+      <div className="grid min-h-0" data-all-swap-stage>
         {entry.kind === 'kana' && entry.kanaCard ? (
           <KanaReviewRunner
             key={`${entry.refKey}#${serveSeq}`}

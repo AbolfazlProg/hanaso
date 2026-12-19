@@ -845,9 +845,18 @@ describe('R18 — the two-face idiom dossier (idiom review 2026-12-19)', () => {
           expect(ex.fa.trim(), `${where}: example «${ex.ja}» has no Persian translation`).toBeTruthy();
         }
 
-        // — Face B (Meaning → Japanese): a Persian-only, leak-free cue —
+        // — Face B (Meaning → Japanese): a Persian-only, leak-free,
+        //   SITUATIONAL cue (pre-release 2026-12-19: a real situation with a
+        //   production question — never a bare short translation) —
         const cue = i.review?.meaningToJa?.promptFa?.trim();
         expect(cue, `${where}: review.meaningToJa.promptFa missing`).toBeTruthy();
+        expect(cue!.length, `${where}: the production cue is too short/ambiguous`).toBeGreaterThanOrEqual(40);
+        expect(cue, `${where}: the production cue must invite production`).toContain('؟');
+        expect(cue === i.meaningFa.trim(), `${where}: the production cue is a bare translation`).toBe(false);
+        expect(
+          cue === (i.persianEquivalentFa ?? cue!)!.trim(),
+          `${where}: the production cue is the bare equivalent`,
+        ).toBe(false);
         expect(
           (cue ?? '').includes(i.expressionJa) || (cue ?? '').includes(i.readingKana),
           `${where}: the production cue leaks the expression/reading`,

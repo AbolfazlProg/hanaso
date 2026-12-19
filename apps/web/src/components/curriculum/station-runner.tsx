@@ -69,6 +69,7 @@ import { WritingCanvas } from '@/components/writing/writing-canvas';
 import { KanaCard, normalizeKanaStage, type KanaCardProgress, type KanaRelatedExample } from './kana-card';
 import { KanjiCard, type KanjiCardData } from './kanji-card';
 import { IdiomCard } from './idiom-card';
+import { WordFormText } from '@/components/patterns/word-form-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { KanjiWritingCard, type KanjiWritingEntry } from '@/components/curriculum/kanji-writing-card';
 import { isKanjiChar } from '@/modules/curriculum/knowledge/reading-model';
@@ -2139,8 +2140,17 @@ function BlockView({
                   kanji AND the exhibited reading are taught to THIS learner
                   (completed stations only); then it hides by default and the
                   kanji becomes tap-to-inspect. */}
+              {/* PRE-RELEASE 2026-12-19 — the SHARED word-display law (the
+                  restored kana-until-taught law + the furigana toggle), the
+                  same renderer as every review surface; it flips live when a
+                  kanji station completes (the provider's invalidation). */}
               <JaBlock className="mt-2 text-word-hero font-bold leading-snug">
-                <SmartJaText tokens={[{ surface: word.term, reading: word.readingKana }]} />
+                <WordFormText
+                  term={word.term}
+                  readingKana={word.readingKana}
+                  termFurigana={word.termFurigana}
+                  surface="vocab-card"
+                />
               </JaBlock>
               {/* ENGINE-NEXTGEN W-D: the dual pronunciation renders through
                * the ONE shared component (reading · romaji + the derived

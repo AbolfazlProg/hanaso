@@ -21,13 +21,7 @@ import { FuriganaText } from '@/components/patterns/furigana-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { LineAudioButton } from '@/components/curriculum/line-audio-button';
 import { fa } from '@/messages/fa';
-import type { IdiomCategory, IdiomItem } from '@/modules/curriculum/types';
-
-const CATEGORY_LABEL_FA: Record<IdiomCategory, string> = {
-  kanyoku: 'اصطلاح کنایی (慣用句)',
-  kotowaza: 'ضرب‌المثل (ことわざ)',
-  yojijukugo: 'ترکیب چهارکانجی (四字熟語)',
-};
+import type { IdiomItem } from '@/modules/curriculum/types';
 
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -76,7 +70,7 @@ export function IdiomCard({
 
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <span className="rounded-full border border-ink-faint bg-surface-warm px-3 py-1 text-caption font-bold text-ink">
-          {CATEGORY_LABEL_FA[idiom.category]}
+          {fa.idiomReview.categoryFa[idiom.category]}
         </span>
         {idiom.registerFa ? (
           <span className="rounded-full border border-ink-faint px-3 py-1 text-caption text-ink-soft">

@@ -398,6 +398,27 @@ export function validateChapter(chapter: Chapter, level: LevelPolicy): ContentVi
         rule: RULES.idiomDossier,
         message: `${where}: the Meaning → Japanese prompt leaks the answer (Japanese text or the expression/reading)`,
       });
+    /* PRE-RELEASE 2026-12-19 — the SITUATIONAL cue law: the production
+     * question gives a concrete situation (≥ 40 chars), invites production
+     * with a question, and is never a bare short translation. */
+    if (cue && cue.trim().length < 40)
+      v.push({
+        rule: RULES.idiomDossier,
+        message: `${where}: the Meaning → Japanese prompt is too short/ambiguous — it must describe a concrete situation (≥ 40 chars)`,
+      });
+    if (cue && !cue.includes('؟'))
+      v.push({
+        rule: RULES.idiomDossier,
+        message: `${where}: the Meaning → Japanese prompt must invite production with a question (؟)`,
+      });
+    if (
+      cue &&
+      (cue.trim() === i.meaningFa.trim() || (!!i.persianEquivalentFa && cue.trim() === i.persianEquivalentFa.trim()))
+    )
+      v.push({
+        rule: RULES.idiomDossier,
+        message: `${where}: the Meaning → Japanese prompt is a bare translation — write a real situation instead`,
+      });
     const stations = idiomCardsById.get(i.id) ?? [];
     if (stations.length !== 1)
       v.push({

@@ -209,9 +209,11 @@ describe('③ the two faces share ONE teaching dossier on the back', () => {
       ),
     );
     for (const html of htmls) {
+      // the pre-release back: the essentials visible (explanation summary,
+      // usage, the example) + the long detail behind ONE disclosure
       expect(html).toContain('توضیح');
-      expect(html).toContain('مثال‌ها');
       expect(html).toContain('موقعیت کاربرد');
+      expect(html).toContain('این هفته'); // the first example rides the visible block
       expect(html).toContain(EXPRESSION);
     }
     const reference = (html: string) => html.split('data-idiom-back-reference')[1] ?? '';
@@ -540,6 +542,6 @@ describe('⑭ the dedicated teaching card renders the real dossier', () => {
     expect(html).toContain(MEANING);
     expect(html).toContain('توضیح');
     expect(html).toContain('مثال‌های طبیعی');
-    expect(html).toContain('اصطلاح کنایی');
+    expect(html).toContain('اصطلاح (慣用句)'); // the shared category label
   });
 });
