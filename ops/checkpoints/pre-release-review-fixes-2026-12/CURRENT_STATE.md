@@ -31,6 +31,8 @@ anything that works:
 - Real browser QA (Chromium, PG-backed app): DONE — see CHECKPOINT_LOG.md
   CP-3 and the screenshots under the sandbox `download/qa-release/`
   (before/ = 5, after/ = 11).
+- **CI green on the pushed head `4021487`** (run 50490501253: verify +
+  compose smoke success); PR #303 `mergeable: clean`.
 - **NOT merged, NOT deployed** (owner order: no merge/deploy without the
   final approval). PR #303 carries the whole work.
 

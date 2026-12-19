@@ -111,8 +111,12 @@ Screenshots (the sandbox's user-visible `download/` folder):
 
 ## CP-4 · 2026-12-19 — release prep (NO merge / NO deploy)
 
-- Commit + push to `feat/idiom-review-system` (PR #303 stays OPEN).
-- CI on the pushed head must be green (the previous head was green;
-  the push retriggers it).
+- Commit `4021487` pushed to `feat/idiom-review-system`; PR #303 stays
+  OPEN (owner order — no merge, no deploy without the final approval).
+- **CI green on `4021487`:** verify job (format/lint/typecheck/unit/PG18
+  integration/build/audit/smoke) `success`; compose smoke (real image,
+  pgbouncer path, backup drill) `success`; image→GHCR `skipped` on the PR
+  as designed. Run: https://github.com/AbolfazlProg/hanaso/actions/runs/50490501253
+- PR #303: `mergeable: true`, `mergeable_state: clean`, head `4021487`.
 - Production release: only the standard path (GitHub Actions → GHCR →
   apply-release), only after the owner's explicit approval.
