@@ -24,7 +24,7 @@
  */
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
-import { FuriganaText } from '@/components/patterns/furigana-text';
+import { WordFormText } from '@/components/patterns/word-form-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { LineAudioButton } from '@/components/curriculum/line-audio-button';
 import type { IdiomSrsReviewCard } from '@/modules/idiom-srs/resolve';
@@ -43,18 +43,26 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
 /** THE ANSWER of the served face — the biggest row on the back, highlighted. */
 function FaceAnswer({ card }: { card: IdiomSrsReviewCard }) {
   if (card.mode === 'meaning-ja') {
-    const ruby = card.termFurigana ?? `${card.expressionJa}[${card.readingKana}]`;
     return (
       <div className="flex w-full flex-col items-center gap-0.5" data-idiom-back-answer="meaning-ja">
+        {/* THE WORD LAW — the expression answer renders through the shared
+            WordFormText (kana until every kanji is taught; the kanji form
+            with the tap-to-toggle ruby after — identical to every word
+            surface on the site). */}
         <JaBlock className="text-lead font-black leading-relaxed text-ink">
-          <FuriganaText>{ruby}</FuriganaText>
+          <WordFormText
+            term={card.expressionJa}
+            readingKana={card.readingKana}
+            termFurigana={card.termFurigana}
+            surface="idiom-back-answer"
+          />
         </JaBlock>
         {card.alternativesJa && card.alternativesJa.length > 0 ? (
           <div className="flex flex-col items-center gap-0.5" dir="rtl">
             <p className="text-caption font-bold text-indigo-deep">{fa.idiomReview.alternativesLabel}</p>
             {card.alternativesJa.map((alt) => (
               <JaBlock key={alt} className="text-small font-bold text-ink-soft">
-                {alt}
+                <WordFormText term={alt} surface="idiom-back-alt" />
               </JaBlock>
             ))}
           </div>
@@ -74,7 +82,6 @@ function FaceAnswer({ card }: { card: IdiomSrsReviewCard }) {
 
 /** THE SHARED BACK — every idiom card, every face. */
 export function IdiomBack({ card, faceLabel }: { card: IdiomSrsReviewCard; faceLabel: string }) {
-  const ruby = card.termFurigana ?? `${card.expressionJa}[${card.readingKana}]`;
   const example = card.examples[0];
   return (
     <div className="flex w-full flex-col gap-1.5" data-idiom-back-dossier>
@@ -98,8 +105,14 @@ export function IdiomBack({ card, faceLabel }: { card: IdiomSrsReviewCard; faceL
           production face this is already the answer row above). */}
       {card.mode !== 'meaning-ja' ? (
         <div className="flex flex-col items-center gap-0.5" data-idiom-back-expression>
+          {/* THE WORD LAW — the same shared renderer as the answer row. */}
           <JaBlock className="text-body font-black text-ink">
-            <FuriganaText>{ruby}</FuriganaText>
+            <WordFormText
+              term={card.expressionJa}
+              readingKana={card.readingKana}
+              termFurigana={card.termFurigana}
+              surface="idiom-back-expression"
+            />
           </JaBlock>
           <p className="text-caption text-ink-faint" dir="ltr" lang="ja">
             {card.readingKana}

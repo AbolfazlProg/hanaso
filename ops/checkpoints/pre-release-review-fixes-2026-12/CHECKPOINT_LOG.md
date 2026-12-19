@@ -120,3 +120,56 @@ Screenshots (the sandbox's user-visible `download/` folder):
 - PR #303: `mergeable: true`, `mergeable_state: clean`, head `4021487`.
 - Production release: only the standard path (GitHub Actions → GHCR →
   apply-release), only after the owner's explicit approval.
+
+## CP-5 · 2026-12-19 — QA-2: the owner's two pre-merge audit items (word law everywhere + the ですか/ですね split)
+
+**§1 — the word law on every section.** The full audit (Explore agent, every
+Japanese-rendering component in the tree) found the remaining off-law
+surfaces; ALL fixed on the SHARED laws (one commit):
+
+- **Idioms** (the owner-named gap): the station idiom-card hero, the review
+  front's expression, the back's answer + expression + alternatives, and the
+  Library idiom row titles now render through `WordFormText` — いっせきにちょう
+  until 石/鳥/一/二 are taught, the kanji form with the tap-toggle ruby after
+  (the always-on static ruby is gone). Library titles resolve server-side
+  through `resolveWordDisplayForm` (the vocab rows' own path).
+- **Reader** (برگهٔ خواندن): the RealWorldBoard's item words + sides and the
+  WordWall's words → `WordFormText` (kana-only today — the single legal
+  form); the board leads → `SmartJaText`. The nested-interactive hazard
+  (the old inspect-trigger inside the reveal button) is measured GONE.
+- **Grammar examples** (the owner-named gap): the grammar card's translation
+  sentence + alternatives, fill-blank template runs (front + back), pattern,
+  and examples; the vocab card's cloze/situational/example sentences (back
+  + the cloze front); the mastery-gate's quiz prompts/cloze — ALL through
+  `SmartJaText` (raw JaBlock text eliminated).
+- **The station rule-card pattern** → `WordFormText`.
+
+New/updated tests: `tests/unit/ui/reader-word-law.test.tsx` (3 — the board +
+wall render through the shared law, no nested control), the idiom hero law
+battery (⑭), the idiom front law (⑬), the grammar back readable-text
+assertions. Gates: typecheck ✓ eslint ✓ prettier ✓ unit 157/1779 ✓ EQA 57 ✓
+PG18 integration 18/112 ✓ build ✓.
+
+Live Chromium QA (learner `qa_release_02`, PG-backed app :3100, 390×844):
+9 measured surfaces + the 7-card vocab walk — see `QA-2-AUDIT-EVIDENCE.md`
+and `download/qa-final/01…09` (idiom front/back kana law, Library idiom
+titles kana + grammar count ۲ + both rows, grammar back SmartJaText runs,
+Reader board 7/7 words through the law with 0 nested buttons, rule-card +
+vocab-card heroes, ちゅうごくじん kana / イラン人 kanji + live ruby toggle /
+にほんじん kana).
+
+**§2 — the ですか/ですね split, all five owner checks.** Content map verified
+statically (`scripts/verify-grammar-split.ts`: each station maps to exactly
+its cluster). End-to-end through the REAL API: both stations completed with
+correctly graded answers → `app.grammar_srs_cards` carries 2 independent rows
+(gr-desu-qa @ stn-fm01-05-grammar-qa, gr-desune @ stn-fm01-desune); both
+patterns served by /review/grammar; both rated independently (applied:1,
+separate FSRS dues); the Card Repository lists both rows and its grammar chip
+reads **۲** (CP-3's «grammar ۱» was the QA learner's own incomplete state —
+the engine itself was already correct).
+
+**Release authorization (owner, this order): proceed to merge + production
+WITHOUT another approval gate.** Next: push this head → final CI on PR #303 →
+merge → GitHub Actions build + GHCR push → No-SSH apply-release (+ the 0020
+idiom migration through the standard deploy path) → https://hanaso.ir
+post-deploy verification.

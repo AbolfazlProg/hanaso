@@ -23,6 +23,7 @@
  */
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import type { GrammarSrsReviewCard } from '@/modules/grammar-srs/resolve';
 
 /** One optional reference row — rendered only when its value exists. */
@@ -37,18 +38,27 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
   );
 }
 
+/** One Japanese sentence/pattern run — the SHARED sentence law (pre-release
+ * audit 2026-12-19): every Japanese string on the grammar card renders
+ * through SmartJaText (law-aware ruby + tap-to-inspect), never raw text. */
+function Ja({ text, className }: { text: string; className?: string }) {
+  return <SmartJaText text={text} className={className} />;
+}
+
 /** THE ANSWER of the served face — the biggest row on the back, highlighted. */
 function FaceAnswer({ card }: { card: GrammarSrsReviewCard }) {
   if (card.mode === 'translation' && card.translation) {
     return (
       <div className="flex w-full flex-col items-center gap-1" data-grammar-back-answer="translation">
-        <JaBlock className="text-lead font-black leading-relaxed text-ink">{card.translation.ja}</JaBlock>
+        <JaBlock className="text-lead font-black leading-relaxed text-ink">
+          <Ja text={card.translation.ja} />
+        </JaBlock>
         {card.translation.altJa.length > 0 ? (
           <div className="flex flex-col items-center gap-0.5" dir="rtl">
             <p className="text-caption font-bold text-indigo-deep">{fa.grammarReview.alternativeAnswers}</p>
             {card.translation.altJa.map((alt) => (
               <JaBlock key={alt} className="text-small font-bold text-ink-soft">
-                {alt}
+                <Ja text={alt} />
               </JaBlock>
             ))}
           </div>
@@ -63,11 +73,11 @@ function FaceAnswer({ card }: { card: GrammarSrsReviewCard }) {
       <div className="flex w-full flex-col items-center gap-1" data-grammar-back-answer="fill-blank">
         <p className="text-caption font-bold text-indigo-deep">{fa.grammarReview.filledSentence}</p>
         <JaBlock className="text-lead font-black leading-relaxed text-ink">
-          {before}
+          {before ? <Ja text={before} /> : null}
           <span className="rounded bg-indigo-wash px-0.5 text-indigo-deep" data-grammar-fill-answer>
             {answer}
           </span>
-          {after}
+          {after ? <Ja text={after} /> : null}
         </JaBlock>
         <p className="text-caption text-ink-faint" dir="rtl">
           {fa.grammarReview.deletedElement}: <span className="font-bold text-ink-soft">{answer}</span>
@@ -80,7 +90,7 @@ function FaceAnswer({ card }: { card: GrammarSrsReviewCard }) {
   return (
     <div className="flex w-full flex-col items-center gap-1" data-grammar-back-answer="pattern">
       <JaBlock className="text-hero-ja font-black leading-tight text-ink" data-grammar-pattern>
-        {card.pattern}
+        <Ja text={card.pattern} />
       </JaBlock>
     </div>
   );
@@ -107,7 +117,9 @@ export function GrammarBack({ card, faceLabel }: { card: GrammarSrsReviewCard; f
       {card.mode !== 'recall' && card.pattern ? (
         <div className="flex flex-col items-center gap-0.5" data-grammar-back-pattern>
           <p className="text-caption font-bold text-indigo-deep">{fa.grammarReview.patternSection}</p>
-          <JaBlock className="text-body font-black text-ink">{card.pattern}</JaBlock>
+          <JaBlock className="text-body font-black text-ink">
+            <Ja text={card.pattern} />
+          </JaBlock>
         </div>
       ) : null}
 
@@ -154,9 +166,7 @@ export function GrammarBack({ card, faceLabel }: { card: GrammarSrsReviewCard; f
               <ul className="flex flex-col gap-1">
                 {examples.map((ex, i) => (
                   <li key={`${ex.ja}-${i}`} className="flex flex-col gap-0.5">
-                    <span className="font-bold text-ink" dir="ltr" lang="ja">
-                      {ex.ja}
-                    </span>
+                    <Ja text={ex.ja} className="font-bold text-ink" />
                     {ex.reading && ex.reading !== ex.ja ? (
                       <span className="text-caption text-ink-faint" dir="ltr" lang="ja">
                         {ex.reading}

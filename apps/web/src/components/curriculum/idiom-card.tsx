@@ -17,7 +17,7 @@
 import { BookOpenText, MessageCircleWarning, Sparkles } from 'lucide-react';
 
 import { JaBlock } from '@/components/patterns/ja-block';
-import { FuriganaText } from '@/components/patterns/furigana-text';
+import { WordFormText } from '@/components/patterns/word-form-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { LineAudioButton } from '@/components/curriculum/line-audio-button';
 import { fa } from '@/messages/fa';
@@ -44,15 +44,26 @@ export function IdiomCard({
   /** The idiom's own standalone audio (null = honest absence). */
   audio: { opus: string; m4a: string } | null;
 }) {
-  const ruby = idiom.termFurigana ? idiom.termFurigana : `${idiom.expressionJa}[${idiom.readingKana}]`;
+  const hero = (
+    <JaBlock className="mt-2 block text-[length:var(--text-word-hero)] font-bold leading-[1.3] text-ink">
+      {/* THE WORD LAW (pre-release audit 2026-12-19): the idiom's expression
+          is a WORD display — the ONE shared WordFormText renders it on its
+          kana reading until every kanji of the expression is taught, then
+          the kanji form with the tap-to-toggle furigana. */}
+      <WordFormText
+        term={idiom.expressionJa}
+        readingKana={idiom.readingKana}
+        termFurigana={idiom.termFurigana}
+        surface="idiom-card"
+      />
+    </JaBlock>
+  );
   return (
     <section className="rounded-md border border-ink-faint bg-card p-5" data-idiom-card={idiom.id}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-h2 font-black leading-tight text-ink">{idiom.meaningFa}</p>
-          <JaBlock className="mt-2 block text-[length:var(--text-word-hero)] font-bold leading-[1.3] text-ink">
-            <FuriganaText>{ruby}</FuriganaText>
-          </JaBlock>
+          {hero}
           <p className="mt-1 text-caption text-ink-soft" dir="ltr" lang="ja">
             {idiom.readingKana}
           </p>

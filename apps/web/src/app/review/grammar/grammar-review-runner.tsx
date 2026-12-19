@@ -34,6 +34,7 @@ import { RatingButtons } from '@/components/review-card/rating-buttons';
 import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader } from '@/components/review-card/session-frame';
 import { GrammarBack } from '@/components/review-card/grammar-back';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import type { GrammarSrsReviewCard } from '@/modules/grammar-srs/resolve';
 import { GRAMMAR_SRS_MODE_LABELS_FA } from '@/modules/grammar-srs/scheduler';
 
@@ -265,9 +266,12 @@ export function GrammarReviewRunner({
             {fa.grammarReview.faceLabel}: {faceLabel}
           </p>
           <JaBlock className="max-w-full text-h2 font-black leading-loose break-words text-ink">
+            {/* THE SHARED SENTENCE LAW (pre-release audit 2026-12-19): the
+                cloze template's runs render through SmartJaText — never
+                raw text (an untaught kanji keeps its law-aware ruby). */}
             {card.fillBlank.template.split('＿＿＿').map((part, i, arr) => (
               <span key={i}>
-                {part}
+                {part ? <SmartJaText text={part} /> : null}
                 {i < arr.length - 1 ? (
                   <span
                     className="mx-1 inline-block min-w-16 rounded-lg border-b-4 border-indigo/60 bg-indigo-wash/60 px-2 text-indigo-deep"

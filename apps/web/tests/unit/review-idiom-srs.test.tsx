@@ -521,12 +521,18 @@ describe('⑬ the production front leaks neither the expression nor its reading'
     expect(front).not.toMatch(/title="[^"]*猫/);
   });
 
-  it('ja-meaning front: the expression + reading, NEVER the meaning', () => {
+  it('ja-meaning front: the law-resolved display + reading, NEVER the meaning', () => {
     const card = resolveIdiomSrsCard(IDIOM_ID, 'ja-meaning', { now: NOW });
     const html = renderToString(<IdiomReviewRunner cards={[card]} loadFailed={false} initialRevealed={false} />);
     const front = frontHtml(html);
-    expect(front).toContain(EXPRESSION);
+    /* THE WORD LAW (pre-release audit 2026-12-19): without a provider the
+     * learner view is the all-untaught default — the expression renders on
+     * its FULL KANA reading (ねこのてもかりたい), exactly like a vocab word
+     * whose kanji are not all taught. The kanji form appears only after
+     * every kanji of the expression is taught. */
     expect(front).toContain(READING);
+    expect(front).toContain('data-word-form="kana"');
+    expect(front).not.toContain(EXPRESSION);
     expect(front).not.toContain(MEANING);
   });
 });
@@ -543,5 +549,20 @@ describe('⑭ the dedicated teaching card renders the real dossier', () => {
     expect(html).toContain('توضیح');
     expect(html).toContain('مثال‌های طبیعی');
     expect(html).toContain('اصطلاح (慣用句)'); // the shared category label
+  });
+
+  it('THE WORD LAW: the hero renders through the shared WordFormText (kana form while the expression has untaught kanji — never the always-on static ruby)', () => {
+    const idiom = CHAPTER_FIRST_MEETING.idioms!.find((i) => i.id === IDIOM_ID)!;
+    const html = renderToString(<IdiomCard idiom={idiom} audio={null} />);
+    /* the providerless test view is the all-untaught default → the whole
+     * expression renders on its full kana reading through the ONE shared
+     * word renderer (data-word-form=kana), exactly like a vocab word. */
+    expect(html).toContain('data-word-surface="idiom-card"');
+    expect(html).toContain('data-word-form="kana"');
+    expect(html).toContain(READING);
+    /* the raw static-ruby DSL (termFurigana / expression[reading]) is GONE
+     * from the hero — the law replaced it everywhere. */
+    const hero = html.split('data-idiom-card')[1]!.split('معنی اصطلاحی')[0]!;
+    expect(hero).not.toContain('[ねこのてもかりたい]');
   });
 });

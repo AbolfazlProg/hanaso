@@ -20,6 +20,7 @@ import { ArrowLeft, Ear, Loader2, Repeat2, RotateCcw, Volume2 } from 'lucide-rea
 import { fa } from '@/messages/fa';
 import type { ClientExercise } from '@/modules/curriculum/grading';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { LineAudioButton } from './line-audio-button';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 
@@ -330,12 +331,16 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
           <div className="rounded-md bg-surface-warm p-4">
             {ex.clozeTokens ? (
               <JaBlock className="text-lead">
+                {/* THE SHARED SENTENCE LAW — same renderer as the exercise
+                    session (pre-release audit: no independent display). */}
                 {ex.clozeTokens.map((tok, i) =>
-                  tok === null ? <span key={i}>＿＿</span> : <span key={i}>{tok}</span>,
+                  tok === null ? <span key={i}>＿＿</span> : <SmartJaText key={i} text={tok} />,
                 )}
               </JaBlock>
             ) : (
-              <JaBlock className="text-lead">{ex.promptJa}</JaBlock>
+              <JaBlock className="text-lead">
+                <SmartJaText text={ex.promptJa ?? ''} />
+              </JaBlock>
             )}
           </div>
         )}

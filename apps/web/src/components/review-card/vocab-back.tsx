@@ -30,6 +30,7 @@ import { Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { WordFormText } from '@/components/patterns/word-form-text';
 import { kanaPersianPronunciation } from '@/modules/vocab-srs/pronunciation';
 import type { ResolvedWordForm } from '@/modules/vocab-srs/word-form';
@@ -177,7 +178,11 @@ export function VocabBack({
       {card.cloze ? (
         <div className="rounded-lg border border-ink-faint/20 bg-paper p-2" data-vocab-back="context">
           <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.examplesSection}</p>
-          <JaBlock className="text-small font-bold leading-loose text-ink">{card.cloze.sentenceJa}</JaBlock>
+          {/* THE SHARED SENTENCE LAW — the taught line renders through
+              SmartJaText (law-aware ruby + tap-to-inspect), never raw. */}
+          <JaBlock className="text-small font-bold leading-loose text-ink">
+            <SmartJaText text={card.cloze.sentenceJa} />
+          </JaBlock>
           <p className="text-caption text-ink-soft" dir="rtl">
             {card.cloze.translationFa}
           </p>
@@ -186,7 +191,9 @@ export function VocabBack({
       {card.situational ? (
         <div className="rounded-lg border border-ink-faint/20 bg-paper p-2" data-vocab-back="context">
           <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.situationalAnswer}</p>
-          <JaBlock className="text-small font-bold leading-loose text-ink">{card.situational.answerJa}</JaBlock>
+          <JaBlock className="text-small font-bold leading-loose text-ink">
+            <SmartJaText text={card.situational.answerJa} />
+          </JaBlock>
           <p className="text-caption text-ink-soft" dir="rtl">
             {card.situational.situationFa}
           </p>
@@ -200,7 +207,9 @@ export function VocabBack({
           {examples.map((ex, i) => (
             <div key={`${ex.ja}-${i}`} className="flex flex-col gap-0.5 py-0.5">
               <div className="flex items-center gap-2">
-                <JaBlock className="text-small font-bold text-ink">{ex.ja}</JaBlock>
+                <JaBlock className="text-small font-bold text-ink">
+                  <SmartJaText text={ex.ja} />
+                </JaBlock>
                 {ex.audio ? (
                   <button
                     type="button"

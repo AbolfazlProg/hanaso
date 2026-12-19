@@ -223,6 +223,11 @@ describe('③ the three faces share ONE teaching dossier on the back', () => {
   const faces = GRAMMAR_SRS_MODES;
 
   it('the shared reference sections are IDENTICAL for all three faces', () => {
+    /* THE SHARED SENTENCE LAW (pre-release audit 2026-12-19): every Japanese
+     * string on the grammar card renders through SmartJaText, which splits
+     * the Latin/kana runs into separate spans — the text assertions read the
+     * TAG-STRIPPED html so they assert what the learner READS, not the DOM. */
+    const readable = (html: string) => html.replace(/<[^>]+>/g, '');
     const htmls = faces.map((mode) =>
       renderToString(
         <GrammarBack
@@ -232,7 +237,7 @@ describe('③ the three faces share ONE teaching dossier on the back', () => {
       ),
     );
     for (const html of htmls) {
-      expect(html).toContain('AはBです');
+      expect(readable(html)).toContain('AはBです');
       expect(html).toContain('مفهوم');
       expect(html).toContain('کاربرد');
       expect(html).toContain('ساختار الگو');

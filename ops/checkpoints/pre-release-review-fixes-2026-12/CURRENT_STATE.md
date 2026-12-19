@@ -67,6 +67,38 @@ anything that works:
 3. Optional later: standalone audio assets for the three sample idioms (the
    resolver/back pick them up automatically — no engine change).
 
+## QA-2 addendum (2026-12-19, later the same day — the owner's two pre-merge audit items)
+
+The owner's final pre-merge directive: audit the word law EVERYWHERE
+(especially the Reader, grammar examples, idioms) + verify the ですか/ですね
+split end-to-end, then — WITHOUT waiting for another approval — merge PR #303
+and release to production through the standard No-SSH path.
+
+What QA-2 changed (commit `feat(review): the word law on every section …`):
+
+- **The audit** found the remaining off-law surfaces: the idiom expression
+  surfaces (static always-on ruby), the Reader's board/wall words (raw +
+  a nested-interactive hazard), the grammar card's Japanese runs (raw), the
+  vocab card's dossier sentences (raw), the mastery-gate prompts (raw), the
+  Library generic row titles.
+- **The law is now universal**: WORD displays → `WordFormText` (idioms
+  everywhere, Reader board/side/wall words, the station rule-card pattern,
+  Library idiom/grammar/phrase row titles — server law-resolved); SENTENCE
+  displays → `SmartJaText` (grammar translation/fill-blank/pattern/examples,
+  vocab cloze/situational/examples, mastery-gate prompts, board leads).
+  Full evidence: `QA-2-AUDIT-EVIDENCE.md` (+ the 9 live-browser rows and the
+  screenshots under the sandbox `download/qa-final/`).
+- **The ですか/ですね split verified end-to-end**: both targets, both
+  teaching stations, 2 independent grammar_srs_cards rows, both served by
+  `/review/grammar`, both listed in the Card Repository, the grammar chip
+  reads ۲ (the CP-3 «grammar ۱» was the QA learner's own state, not a bug).
+- Gates: typecheck ✓ eslint ✓ prettier ✓ unit 157/1779 ✓ EQA 57 ✓
+  PG18 integration 18 files/112 ✓ build ✓.
+- **MERGE + PRODUCTION RELEASE AUTHORIZED by the owner (no further
+  approval gate this time)** — execute: final CI check → merge PR #303 →
+  GitHub Actions build → GHCR push → No-SSH apply-release → migrations/seeds →
+  https://hanaso.ir verification.
+
 ## Out of scope / guardrails
 
 - The sentence-level ruby law (SmartJaText: ruby open while a kanji is

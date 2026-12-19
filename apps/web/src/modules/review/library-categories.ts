@@ -39,6 +39,8 @@ import { IDIOM_SRS_MODE_LABELS_FA, IDIOM_SRS_MODES, predictNextIdiomMode } from 
 import { resolveIdiomSrsCard, validIdiomModesForId } from '@/modules/idiom-srs/resolve';
 import { resolveReviewCard } from '@/modules/fsrs/item-registry';
 import type { Card } from '@/modules/fsrs';
+import { resolveWordDisplayForm } from '@/modules/vocab-srs/word-form';
+import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { fa } from '@/messages/fa';
 
 /** The Repository's tab keys — the review engines' own categories. */
@@ -121,6 +123,22 @@ const idiomById = (() => {
   return map;
 })();
 
+/** The word-display law applied to a row title (server-resolved — the same
+ * law the vocab rows follow): the kana form while any kanji of the term is
+ * untaught, the kanji form after. A term with no reading keeps its own form
+ * (the law's no-reading branch). */
+function lawTitleOf(
+  term: string,
+  reading: string | undefined,
+  learnerKanji: Awaited<ReturnType<typeof loadVocabLearnerKanji>>,
+): string {
+  try {
+    return resolveWordDisplayForm(term, reading ?? '', learnerKanji).form;
+  } catch {
+    return term;
+  }
+}
+
 async function loadKanji(learnerId: string): Promise<GenericLibraryItem[]> {
   const cards = await getKanjiSrsStore().listCards(learnerId);
   const now = new Date();
@@ -169,7 +187,10 @@ async function loadKanji(learnerId: string): Promise<GenericLibraryItem[]> {
 }
 
 async function loadGrammar(learnerId: string): Promise<GenericLibraryItem[]> {
-  const cards = await getGrammarSrsStore().listCards(learnerId);
+  const [cards, learnerKanji] = await Promise.all([
+    getGrammarSrsStore().listCards(learnerId),
+    loadVocabLearnerKanji(learnerId),
+  ]);
   const now = new Date();
   return cards.map((card) => {
     const valid = validGrammarModesForId(card.grammarId);
@@ -187,7 +208,7 @@ async function loadGrammar(learnerId: string): Promise<GenericLibraryItem[]> {
     return {
       id: card.grammarId,
       category: 'grammar' as const,
-      title: resolveGrammarSrsCard(card.grammarId, 'recall', { now }).pattern,
+      title: lawTitleOf(resolveGrammarSrsCard(card.grammarId, 'recall', { now }).pattern, undefined, learnerKanji),
       subtitle: resolveGrammarSrsCard(card.grammarId, 'recall', { now }).titleFa,
       chapter: chapterOfGrammar(card.grammarId),
       state: Number(card.card.state),
@@ -207,24 +228,36 @@ async function loadGrammar(learnerId: string): Promise<GenericLibraryItem[]> {
 }
 
 async function loadIdioms(learnerId: string): Promise<GenericLibraryItem[]> {
-  const cards = await getIdiomSrsStore().listCards(learnerId);
+  const [cards, learnerKanji] = await Promise.all([
+    getIdiomSrsStore().listCards(learnerId),
+    loadVocabLearnerKanji(learnerId),
+  ]);
   const now = new Date();
   return cards.map((card) => {
     const valid = validIdiomModesForId(card.idiomId);
     const focus = predictNextIdiomMode(card, now);
+    const content = idiomById.get(card.idiomId);
+    /* THE WORD LAW — the idiom's expression is a WORD display: the row
+     * title carries the law-resolved form (kana until every kanji of the
+     * expression is taught — e.g. 一石二鳥 reads いっせきにちょう first). */
+    const displayExpression = content
+      ? lawTitleOf(content.expressionJa, content.readingKana, learnerKanji)
+      : card.idiomId;
     const previews: Record<string, { front: string; back: string }> = {};
     for (const mode of valid) {
       const dto = resolveIdiomSrsCard(card.idiomId, mode, { schedule: scheduleOf(card.card), now });
       previews[mode] =
         mode === 'ja-meaning'
-          ? { front: `${dto.expressionJa} (${dto.readingKana}) — این اصطلاح چه مفهومی دارد؟`, back: dto.meaningFa }
-          : { front: dto.promptFa ?? '', back: `${dto.expressionJa} (${dto.readingKana})` };
+          ? {
+              front: `${displayExpression} (${dto.readingKana}) — این اصطلاح چه مفهومی دارد؟`,
+              back: dto.meaningFa,
+            }
+          : { front: dto.promptFa ?? '', back: `${displayExpression} (${dto.readingKana})` };
     }
-    const content = idiomById.get(card.idiomId);
     return {
       id: card.idiomId,
       category: 'idiom' as const,
-      title: content?.expressionJa ?? card.idiomId,
+      title: displayExpression,
       subtitle: content?.meaningFa ?? '',
       reading: content?.readingKana,
       chapter: chapterOfIdiom(card.idiomId),
@@ -246,7 +279,10 @@ async function loadIdioms(learnerId: string): Promise<GenericLibraryItem[]> {
 
 /** The legacy phrase cards (chrk / s-line) — the phrases category's rows. */
 async function loadPhrases(learnerId: string): Promise<GenericLibraryItem[]> {
-  const cards = await getFsrsReviewStore().listCards(learnerId);
+  const [cards, learnerKanji] = await Promise.all([
+    getFsrsReviewStore().listCards(learnerId),
+    loadVocabLearnerKanji(learnerId),
+  ]);
   return cards
     .filter((c) => c.kind === 'chrk' || c.kind === 's-line')
     .map((c) => {
@@ -254,7 +290,7 @@ async function loadPhrases(learnerId: string): Promise<GenericLibraryItem[]> {
       return {
         id: c.itemId,
         category: 'phrases' as const,
-        title: resolved?.term ?? c.itemId,
+        title: lawTitleOf(resolved?.term ?? c.itemId, resolved?.readingKana, learnerKanji),
         subtitle: resolved?.meaningFa ?? '',
         reading: resolved?.readingKana,
         chapter: '',

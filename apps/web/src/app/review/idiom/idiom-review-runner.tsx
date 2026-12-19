@@ -32,7 +32,7 @@ import { RatingButtons } from '@/components/review-card/rating-buttons';
 import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader } from '@/components/review-card/session-frame';
 import { IdiomBack } from '@/components/review-card/idiom-back';
 import { JaBlock } from '@/components/patterns/ja-block';
-import { FuriganaText } from '@/components/patterns/furigana-text';
+import { WordFormText } from '@/components/patterns/word-form-text';
 import type { IdiomSrsReviewCard } from '@/modules/idiom-srs/resolve';
 import { IDIOM_SRS_MODE_LABELS_FA } from '@/modules/idiom-srs/scheduler';
 
@@ -214,7 +214,6 @@ export function IdiomReviewRunner({
 
   const counter = `کارت ${faNum(primaryOrder?.[index] ?? index + 1)} از ${faNum(primaryTotal ?? deck.length)}`;
   const faceLabel = IDIOM_SRS_MODE_LABELS_FA[card.mode];
-  const ruby = card.termFurigana ?? `${card.expressionJa}[${card.readingKana}]`;
 
   /* The per-face FRONT — asks ONLY this face's question (THE LEAK RULE):
    *   A. ja-meaning  — the expression + its reading; the meaning is the answer.
@@ -237,8 +236,17 @@ export function IdiomReviewRunner({
           <p className="text-caption font-bold text-indigo-deep">
             {fa.idiomReview.faceLabel}: {faceLabel}
           </p>
+          {/* THE WORD LAW (pre-release audit 2026-12-19): the idiom's
+              expression is a WORD display — the shared WordFormText renders
+              it on its kana reading until EVERY kanji of the expression is
+              taught, then the kanji form with the tap-to-toggle ruby. */}
           <JaBlock className="max-w-full text-hero-ja font-black leading-relaxed text-ink">
-            <FuriganaText>{ruby}</FuriganaText>
+            <WordFormText
+              term={card.expressionJa}
+              readingKana={card.readingKana}
+              termFurigana={card.termFurigana}
+              surface="idiom-front"
+            />
           </JaBlock>
           <p className="text-caption text-ink-soft" dir="ltr" lang="ja">
             {card.readingKana}

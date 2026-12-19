@@ -41,6 +41,7 @@ import { ArrowLeft, Mic, MicOff, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { WordFormText } from '@/components/patterns/word-form-text';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { WritingReviewStepper } from '@/components/review-card/writing-stepper';
@@ -515,7 +516,10 @@ export function VocabReviewRunner({
       {card.facet === 'contextual' && card.contextualMode !== 'situational' && card.cloze ? (
         <div className="flex w-full flex-col items-center gap-2">
           <JaBlock className="max-w-sm text-lead font-bold leading-loose" data-vocab-front="cloze">
-            {card.cloze.blanked}
+            {/* THE SHARED SENTENCE LAW — the blanked sentence renders through
+                SmartJaText (law-aware ruby on the OTHER words; the target is
+                blanked by the content itself, so nothing leaks). */}
+            <SmartJaText text={card.cloze.blanked} />
           </JaBlock>
           {/* ROOT-FIX §4 (Issue #247) — the sentence's COMPLETE, natural Persian
                translation rides the front. No masking: the learner must
