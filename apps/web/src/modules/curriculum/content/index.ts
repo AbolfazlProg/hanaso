@@ -6,7 +6,7 @@
  * FK-critical rows (units/stations) via the seed; the runtime reads content here.
  */
 import type { Chapter } from '../types';
-import { FM01_EXPRESSIONS, FM01_GRAMMAR, FM01_WORDS } from './chapter-fm01.items';
+import { FM01_EXPRESSIONS, FM01_GRAMMAR, FM01_IDIOMS, FM01_WORDS } from './chapter-fm01.items';
 import { FM01_V3_EXERCISES as FM01_EXERCISES } from './chapter-fm01.v3.exercises';
 import { FM01_V3_STATIONS as FM01_STATIONS } from './chapter-fm01.v3.stations';
 import { CHAPTER_KANA_FOUNDATION } from './chapter-kana01';
@@ -86,7 +86,7 @@ export const CHAPTER_FIRST_MEETING: Chapter = {
    * kanji-cards with retrieval, the writing practice, the exit) makes the
    * honest sum 98′ (= 87′ core + 11′ optional); the window moves to [40,105]
    * on the same honest-budget rule. */
-  estMinutes: 110,
+  estMinutes: 115,
   estLoad: 'medium',
   bandArc: 'cafe-intro',
   sceneFa:
@@ -94,6 +94,9 @@ export const CHAPTER_FIRST_MEETING: Chapter = {
   words: FM01_WORDS,
   grammar: FM01_GRAMMAR,
   expressions: FM01_EXPRESSIONS,
+  /* IDIOM-REVIEW (2026-12-19): the chapter's three idiom targets — each one
+   * review item with exactly two facets sharing ONE FSRS card. */
+  idioms: FM01_IDIOMS,
   stations: FM01_STATIONS,
   kanji: FM01_KANJI,
   exercises: Object.fromEntries(FM01_EXERCISES.map((e) => [e.id, e])),
@@ -172,7 +175,13 @@ export const CHAPTER_FIRST_MEETING: Chapter = {
       slug: 'optional-practice',
       titleFa: 'تمرین بیشتر (اختیاری)',
       summaryFa: 'گسترش کشور و ملیت، شغل‌ها، مرور は/です و تمرین تمایزها — ایستگاه‌های ۲۷ تا ۳۰',
-      stationSlugs: ['stn-fm01-opt-countries', 'stn-fm01-opt-jobs', 'stn-fm01-opt-review-desu', 'stn-fm01-opt-drill'],
+      stationSlugs: [
+        'stn-fm01-opt-countries',
+        'stn-fm01-opt-jobs',
+        'stn-fm01-opt-review-desu',
+        'stn-fm01-opt-drill',
+        'stn-fm01-opt-idioms',
+      ],
     },
   ],
   pedagogicalStandard: { id: 'HANASO-PEDAGOGICAL-STANDARD', version: '1.0.0' },

@@ -2,7 +2,7 @@
 schemaVersion: 1
 doc: reference-knowledge-map
 chapter: first-meeting-01
-registryDigest: 3df4cf39
+registryDigest: 43cde382
 ---
 
 # نقشهٔ دانش هر ایستگاه — «چه چیزی در کجا تدریس می‌شود»
@@ -158,5 +158,10 @@ registryDigest: 3df4cf39
 - تا قبل این ایستگاه: 334 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `drill-discrimination`
 - مجموع تا پایان ایستگاه: 288 مدخل
+
+### 31. `stn-fm01-opt-idioms` (idiom)
+- تا قبل این ایستگاه: 335 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `first-meeting-01:stn-fm01-opt-idioms:teach-idioms` · `idi-isseki-nichou` · `idi-nanakorobi-yaoki` · `idi-neko-no-te` · `idiom-first-meeting-01`
+- مجموع تا پایان ایستگاه: 292 مدخل
 
 > فهرست کامل شناسه‌های دانشِ هر ایستگاه (ماشین‌خوان) در `ops/content-studio/ch02/export/chapter-snapshot.json` → `registry.perStationKnowledge`.

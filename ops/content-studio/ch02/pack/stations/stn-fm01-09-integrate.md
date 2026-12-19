@@ -92,7 +92,7 @@ exerciseIds:
   - ex-fm01-i11-open
 ```
 
-### سؤال `ex-fm01-i11-open` — open-production () · d۲ · practice
+### سؤال `ex-fm01-i11-open` — open-production (تولید آزاد (متن باز)) · d۲ · practice
 ```yaml ex:ex-fm01-i11-open
 op: keep
 id: ex-fm01-i11-open

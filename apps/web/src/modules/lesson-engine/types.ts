@@ -114,6 +114,7 @@ export const ENGINE_DOMAINS = [
   'grammar',
   'vocab',
   'kanji',
+  'idiom',
   'kana',
   'pron',
   'listening',
@@ -214,6 +215,12 @@ export const engineStationSchema = z.object({
    *  into the vocab-card block — the registry's teaching truth (K3/K9 depend
    *  on it; without these the draft's words never become prerequisites). */
   vocabTargetIds: z.array(z.string().min(1).max(60)).max(8).default([]),
+  /** IDIOM-REVIEW (2026-12-19 §۷): a domain-'idiom' station names the idiom
+   *  targets it teaches (the draft idiom item ids). The compile lowers each
+   *  into the dedicated idiom-card block — the registry's teaching truth and
+   *  the station-completion enrollment's inventory. Max 4 = one focused
+   *  teaching station, never an idiom dump. */
+  idiomTargetIds: z.array(z.string().min(1).max(60)).max(4).default([]),
   sourceRef: lessonSourceRefSchema.optional(),
   flags: z.array(draftFlagSchema).default([]),
 });
@@ -336,6 +343,53 @@ export const engineGrammarItemSchema = z.object({
 });
 export type EngineGrammarItem = z.infer<typeof engineGrammarItemSchema>;
 
+/** Idiom target draft (IDIOM-REVIEW mission 2026-12-19 — «یک اصطلاح، یک
+ *  Review Item، دو وجه، یک FSRS»). The two facets' front content is authored
+ *  in `review`: the Japanese → Meaning question (optional override of the
+ *  default) and the Meaning → Japanese Persian-only cue (mandatory, leak-free —
+ *  the draft gate rejects any cue that contains the expression or its
+ *  reading). Optional at AUTHORING time, mandatory before publish. */
+export const engineIdiomSchema = z.object({
+  id: z.string().min(1).max(60),
+  expressionJa: z.string().min(1).max(120),
+  readingKana: z.string().min(1).max(160),
+  termFurigana: z.string().max(200).optional(),
+  category: z.enum(['kanyoku', 'kotowaza', 'yojijukugo']),
+  meaningFa: z.string().min(1).max(240),
+  literalMeaningFa: z.string().max(240).optional(),
+  persianEquivalentFa: z.string().max(240).optional(),
+  explanationFa: z.string().min(1).max(600),
+  usageContextFa: z.string().max(400).optional(),
+  registerFa: z.string().max(80).optional(),
+  nuanceFa: z.string().max(400).optional(),
+  grammarPatternFa: z.string().max(240).optional(),
+  examples: z
+    .array(
+      z.object({
+        ja: z.string().min(1).max(200),
+        readingFa: z.string().max(200).optional(),
+        fa: z.string().min(1).max(240),
+      }),
+    )
+    .min(1)
+    .max(6),
+  commonMistakesFa: z.array(z.string().max(240)).max(4).default([]),
+  lineRef: z.string().max(80).optional(),
+  sourceRef: z.string().max(240).optional(),
+  wordAudio: z.string().max(80).optional(),
+  review: z
+    .object({
+      jaToMeaning: z.object({ promptFa: z.string().max(240).optional() }).optional(),
+      meaningToJa: z.object({
+        promptFa: z.string().min(1).max(300),
+        alternativesJa: z.array(z.string().min(1).max(120)).max(3).default([]),
+      }),
+    })
+    .optional(),
+  flags: z.array(draftFlagSchema).default([]),
+});
+export type EngineIdiom = z.infer<typeof engineIdiomSchema>;
+
 /** Kanji target draft (D-0006: readings only inside ≥2 anchor words).
  *  KANJI-REVIEW (2026-12-18 §٧): the three-facet dossier rides the draft —
  *  `review` is optional at AUTHORING time (a mid-draft may lack it) but the
@@ -448,6 +502,9 @@ export const engineChapterSchema = z.object({
   masteryBank: z.array(engineMasteryItemSchema).max(24).default([]),
   /** REBUILD-02 (documented additive — blueprint §۱ expressions domain). */
   expressions: z.array(engineExpressionSchema).max(12).default([]),
+  /** IDIOM-REVIEW (2026-12-19): the chapter's idiom targets — the compile
+   *  lowers them verbatim and the idiom station's cards enroll them. */
+  idioms: z.array(engineIdiomSchema).max(12).default([]),
   productionAudit: z
     .object({
       coveragePercent: z.number().min(0).max(100).optional(),

@@ -518,6 +518,95 @@ export function validateEngineChapter(chapter: EngineChapter, options: ValidateO
           'chapter.kanji',
           `تعداد کانجی فصل ${chapter.kanji.length} است — بازهٔ طراحی ${cfg.kanjiPerChapter.min}–${cfg.kanjiPerChapter.max} (Q-004؛ فصل‌های کانا مستثنا).`,
         );
+
+      /* ---- IDIOM-REVIEW (2026-12-19): the Idiom Target's publish gate — a
+       * draft that declares an idiom must author its FULL dossier AND the two
+       * facets' fronts; a Meaning → Japanese cue that carries Japanese text or
+       * the expression itself is a leak and never publishes. Every declared
+       * idiom must be served by exactly ONE idiom station. */
+      const JP_RE = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      const idiomStations = chapter.stations.filter((s) => s.domain === 'idiom');
+      const idiomsServed = new Map<string, number>();
+      for (const i of chapter.idioms ?? []) {
+        const loc = `idiom[${i.id}]`;
+        if (!i.expressionJa.trim() || !i.readingKana.trim())
+          push('L-DOMAIN', 'hard', loc, 'اصطلاح بدون عبارت ژاپنی یا خوانش کامل منتشر نمی‌شود.');
+        if (!i.meaningFa.trim() || !i.explanationFa.trim())
+          push(
+            'L-DOMAIN',
+            'hard',
+            loc,
+            'اصطلاح بدون معنی اصطلاحی (meaningFa) یا توضیح آموزشی (explanationFa) منتشر نمی‌شود.',
+          );
+        if (!i.examples || i.examples.length === 0)
+          push('L-DOMAIN', 'hard', loc, 'اصطلاح بدون مثال طبیعی ژاپنی منتشر نمی‌شود (حداقل یک مثال لازم است).');
+        const cue = i.review?.meaningToJa?.promptFa ?? '';
+        if (!cue.trim())
+          push(
+            'L-DOMAIN',
+            'hard',
+            loc,
+            'وجه Meaning → Japanese بدون سرنخ فارسی (review.meaningToJa.promptFa) منتشر نمی‌شود — زبان‌آموز باید بتواند اصطلاح را از حافظه بیاورد.',
+          );
+        if (cue && (cue.includes(i.expressionJa) || (i.readingKana && cue.includes(i.readingKana))))
+          push(
+            'L-DOMAIN',
+            'hard',
+            loc,
+            'سرنخ وجه Meaning → Japanese خودِ عبارت/خوانش را لو می‌دهد — پاسخ نباید در سرنخ دیده شود.',
+          );
+        if (cue && JP_RE.test(cue))
+          push(
+            'L-DOMAIN',
+            'hard',
+            loc,
+            'سرنخ وجه Meaning → Japanese فقط فارسی است — هیچ متن ژاپنی نباید در آن باشد (لو رفتن پاسخ).',
+          );
+        if (i.lineRef && !chapter.dialogue.some((_l, idx) => `s-${chapter.id}-l${idx + 1}` === i.lineRef))
+          push('L-DOMAIN', 'soft', loc, 'lineRef اصطلاح به خط مکالمهٔ درفت اشاره نمی‌کند — بررسی کن.');
+        const servers = idiomStations.filter((st) => (st.idiomTargetIds ?? []).includes(i.id));
+        if (servers.length === 0)
+          push(
+            'L-DOMAIN',
+            'hard',
+            loc,
+            'اصطلاح اعلام‌شده بدون ایستگاه تدریس (idiomTargetIds) — هر اصطلاح باید یک ایستگاه اختصاصی idiom داشته باشد.',
+          );
+        if (servers.length > 1)
+          push(
+            'L-DOMAIN',
+            'hard',
+            loc,
+            'اصطلاح در بیش از یک ایستگاه idiom تدریس اعلام شده — هر اصطلاح یک هدف مستقل است.',
+          );
+        idiomsServed.set(i.id, servers.length);
+      }
+      for (const st of chapter.stations) {
+        const targets = st.idiomTargetIds ?? [];
+        if (targets.length > 0 && st.domain !== 'idiom')
+          push(
+            'L-DOMAIN',
+            'hard',
+            `station[${st.id}]`,
+            'idiomTargetIds فقط در ایستگاه با دامنهٔ idiom مجاز است — کارت اصطلاح در ایستگاه دیگر، تدریس اصطلاح نیست.',
+          );
+        for (const t of targets) {
+          if (!(chapter.idioms ?? []).some((i) => i.id === t))
+            push(
+              'L-DOMAIN',
+              'hard',
+              `station[${st.id}]`,
+              `هدف اصطلاح «${t}» در فهرست idioms درفت نیست — اعلام ایستگاه و اصطلاح باید دوطرفه همخوان باشد.`,
+            );
+        }
+        if (st.domain === 'idiom' && st.type !== 'teaching')
+          push(
+            'L-DOMAIN',
+            'hard',
+            `station[${st.id}]`,
+            'ایستگاه idiom باید Teaching Station باشد — تدریس اصطلاح، سنجش نیست.',
+          );
+      }
     }
     chapter.stations
       .filter((s) => s.domain === 'kana')
@@ -651,6 +740,13 @@ export function validateEngineChapter(chapter: EngineChapter, options: ValidateO
       registerChars(e.reading);
     });
     chapter.kanji.forEach((k) => registerChars(k.character));
+    /* IDIOM-REVIEW (2026-12-19): an idiom is a whole chunk taught by its own
+     * card — its expression and reading register their glyphs, exactly like a
+     * vocabulary word's surface, so later surfaces may use the idiom freely. */
+    (chapter.idioms ?? []).forEach((i) => {
+      registerChars(i.expressionJa);
+      registerChars(i.readingKana);
+    });
     const checkSurface = (text: string | undefined, location: string) => {
       if (!text) return;
       const unknownKanji = [...text].filter((ch) => KANJI_RE.test(ch) && !registeredJa.has(ch));

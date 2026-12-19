@@ -48,7 +48,7 @@ export interface LearningEventPayloads {
     chapter_id: string;
     station_id: string;
     items: string[];
-    engine: 'not-integrated' | 'FSRS-6' | 'KANA-SRS' | 'VOCAB-SRS' | 'KANJI-SRS' | 'GRAMMAR-SRS';
+    engine: 'not-integrated' | 'FSRS-6' | 'KANA-SRS' | 'VOCAB-SRS' | 'KANJI-SRS' | 'GRAMMAR-SRS' | 'IDIOM-SRS';
     enrolled_count: number;
   };
   kana_gate_measure_completed: { measure: string; score: number; attempt_loop: number };
@@ -79,6 +79,13 @@ export interface LearningEventPayloads {
   };
   grammar_review_logged: {
     grammar_id: string;
+    mode: string;
+    rating: string;
+    outcome: string;
+    due_after?: string;
+  };
+  idiom_review_logged: {
+    idiom_id: string;
     mode: string;
     rating: string;
     outcome: string;

@@ -34,6 +34,7 @@ export type KnowledgeKind =
   | 'word' // a vocabulary item — taught by vocab-card (chapter words list)
   | 'grammar' // a grammar pattern cluster — taught by the station anchoring its lines
   | 'expression' // a functional expression — taught by expression-card
+  | 'idiom' // an idiom target (kanyōku/kotowaza/yojijukugo) — taught by idiom-card (IDIOM-REVIEW 2026-12-19)
   | 'derived-glyph' // a derived form (voiced/small/foreign) — taught by its first explicit teaching display
   | 'concept' // a station-declared concept (objectiveCode / teachesConcepts) — taught at its station
   | 'kanji'; // a reference kanji (n5-reference: kj-65e5 …) — taught ONLY by a kanji-card in a DEDICATED kanji station (KANJI-TWO-PHASE §۲)

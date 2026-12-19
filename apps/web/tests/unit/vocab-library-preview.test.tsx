@@ -141,9 +141,9 @@ describe('vocab-library-preview — six honest tabs', () => {
     // the REAL runner's markers — not a text-box look-alike
     expect(livePreview()!.querySelector('[data-vocab-card]')).toBeTruthy();
     expect(livePreview()!.querySelector('[data-review-front]')).toBeTruthy();
-    // the front shows the LEARNER's display form (the kanji law — untaught
-    // station → the word stays on its own kana form)
-    expect(livePreview()!.querySelector('[data-review-front]')!.textContent).toContain('イラン人');
+    // the front shows the LEARNER's display form (the restored law — no
+    // completed kanji station → the word stays on its own kana form)
+    expect(livePreview()!.querySelector('[data-review-front]')!.textContent).toContain('イランじん');
   });
 
   it('§6 — a producible-but-unintroduced facet shows its FUTURE template + the honest note', async () => {

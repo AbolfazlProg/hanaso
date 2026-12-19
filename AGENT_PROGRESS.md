@@ -123,3 +123,25 @@
 - **دیتابیس:** `ops/sql/0020` در مسیر استاندارد — کارت تجمیعی (۲ engine + ۶ legacy + ۴ session پین‌شده) reset شد؛ چهار خوشهٔ دیگر دست‌نخورده.
 - **QA واقعی:** API (register + پیمایش ۲۸ ایستگاه + backfill grammarAlready:6 + قرارداد submit: applied/duplicate/unknown) و مرورگر سه‌دوره‌ای روی hanaso.ir — هر سه وجه (یادآوری/ترجمه/جای‌خالی) برای هر دو کارت، ۱۶/۱۶ + ۱۰/۱۰ PASS؛ هیچ کارت ادغامی. حکم عمومی: PUBLIC DOWN طبقه‌بندی‌شده (خط مقدم مشترک — حادثهٔ مستقل).
 - **رکورد:** `ops/checkpoints/grammar-split-2026-12/` (CURRENT_STATE + FINAL-REPORT + evidence).
+
+## ۲۰۲۶-۱۲-۱۹ — IDIOM-REVIEW (Z.ai — سیستم یادگیری و مرور اصطلاحات ژاپنی)
+
+- **شاخه:** `feat/idiom-review-system` (از `origin/main` @ `b32eeb0`) — بدون شاخهٔ موازی قدیمی، بدون force push.
+- **معماری:** `IdiomTarget` + دقیقاً دو وجه (`ja-meaning` / `meaning-ja`) روی **یک** Review Item/FSRS؛ موتور `idiom-srs` روی همان `mode-engine` عمومی (بدون موتور مرور/زمان‌بندی جداگانه). Migration افزودنی `0020_idiom_srs` (cards + revlogs، PK `(user, idiom)`، بدون جدول facet).
+- **تولید خودکار:** اسکیمای درفت `engineIdiomSchema` + `chapter.idioms` + `idiomTargetIds` → compile → بلوک `idiom-card` → تکمیل ایستگاه → enroll idempotent؛ backfill برای یادگیرندگان قبلی. Validator های `L-DOMAIN`، `IDIOM-DOSSIER`، `IDIOM-STATION`، P1/P2 (plan.idioms) و Content Studio (`reference/idioms.md` + digest) هماهنگ شدند؛ pack ch02 بازتولید و `IMPORT-READY` (31 station / 135 exercise).
+- **محتوا:** سه اصطلاح واقعی در `first-meeting-01` (猫の手も借りたい / 一石二鳥 / 七転び八起き) در ایستگاه اختیاری `stn-fm01-opt-idioms`؛ بدون ادعای صوت/منشأ جعلی.
+- **دروازه‌ها:** typecheck ✓ · unit ۱۵۴ فایل/۱۷۶۴ تست ✓ · PG واقعی ۱۸ فایل/۱۰۵ ✓ (idiom-srs.spec) · EQA PASS · lint/format/build ✓ · Content pack IMPORT-READY.
+- **QA مرورگر واقعی (PG محلی):** ۳ کارت ثبت شد؛ `ja-meaning` عبارت+خوانش بدون معنی؛ `meaning-ja` فقط سرنخ فارسی و بدون هیچ نشت عبارت/خوانش/aria/title؛ پشت کارت بدون اسکرول داخلی (574px)؛ rating → revlog دوم و reps 2؛ Skip و Refresh بدون تغییر FSRS و با همان وجه.
+- **مستندات:** `docs/lesson-engine/IDIOM-REVIEW.md` + `ops/checkpoints/idiom-review-2026-12/`.
+- **بعدی:** commit → push → PR → CI سبز → merge/انتشار فقط با مسیر استاندارد GHCR/apply-release (تصمیم مالک).
+
+## ۲۰۲۶-۱۲-۱۹ (بعدازظهر) — PRE-RELEASE REVIEW FIXES (Z.ai — اصلاح نهایی موتور مرور و تجربهٔ کاربری پیش از انتشار)
+
+- **شاخه:** ادامهٔ `feat/idiom-review-system` / PR #303 — بدون شاخهٔ موازی، بدون بازنویسی کار قبلی.
+- **۱. بازیابی قانون نمایش کانجی:** قانون قدیمی در `git show cd82171:…/word-form.ts` پیدا شد (فرم کانا تا آموزش همهٔ کانجی‌های واژه). قانون به ماژول خالص `curriculum/knowledge/word-display.ts` منتقل و در کامپوننت مشترک `WordFormText` تثبیت شد — جلو/پشت کارت واژگان، کارت آموزش ایستگاه و مخزن همگی از همان یک قانون استفاده می‌کنند؛ فوریگانا پیش‌فرض مخفی + تاگل با کلیک روی خود واژه؛ معیار = وضعیت آموزشی (ایستگاه‌های کامل‌شده)، نه تسلط FSRS.
+- **۲. تکمیل اصطلاحات:** سه سرنخ تولید موقعیتی (نه معادل کوتاه)، قواعد اعتبارسنجی هر دو لایه (≥۴۰ نویسه، «؟»، عدم ترجمهٔ خام، بدون نشت)، چیپ دسته (Idiom/Proverb/Yojijukugo) و پشت کارت با اطلاعات ضروری بدون اسکرول.
+- **۳. چیدمان موبایل:** در سطح مشترک — استیج Review All گرید شد تا کارت فضا را پر کند و دکمه‌ها پایین بنشینند؛ Padding موبایل = نوار ناوبری + Safe Area. فاصلهٔ دکمه‌ها تا ناوبری از ۵۴px به ۲۲px رسید (۳۶۰×۶۴۰، ۳۶۰×۵۶۸، ۳۹۰×۸۴۴، ۴۱۲×۹۱۵ همه بدون هم‌پوشانی؛ دسکتاپ بدون Regression).
+- **۴. مخزن کارت‌ها:** رجیستری واحد `library-categories.ts` — تب‌ها/شمارنده‌ها از موتورهای واقعی (کانا ۵، واژگان ۹، کانجی ۲، گرامر ۱، اصطلاحات ۳، عبارت ۱)، لیست عمومی مشترک با پیش‌نمایش وجه‌ها؛ هیچ «به‌زودی» برای دستهٔ پیاده‌شده نماند.
+- **۵. متن راهنمای مرور:** متن مصوب مالک با ساختار خوانا جایگزین شد و با رفتار واقعی Queue/FSRS/Facet/Counter تطبیق داده شد.
+- **دروازه‌ها:** typecheck/lint/format ✓ · unit ۱۵۶ فایل/۱۷۷۵ ✓ · EQA ۵۷ ✓ · PG واقعی ۱۸ فایل/۱۰۵ ✓ · build ✓ · Browser QA واقعی با ۱۶ اسکرین‌شات قبل/بعد (`download/qa-release/`).
+- **محدودیت انتشار:** طبق دستور مالک — PR ادغام نشد و Production منتشر نشد؛ فقط commit/push + CI. رکورد: `ops/checkpoints/pre-release-review-fixes-2026-12/`.

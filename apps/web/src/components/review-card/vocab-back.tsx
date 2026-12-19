@@ -26,12 +26,12 @@
  * author the optional fields on `VocabItem` and every card displays them
  * without touching this file.
  */
-import { useState } from 'react';
 import { Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
-import { FuriganaText, type FuriganaToken } from '@/components/patterns/furigana-text';
+import { SmartJaText } from '@/components/patterns/smart-ja-text';
+import { WordFormText } from '@/components/patterns/word-form-text';
 import { kanaPersianPronunciation } from '@/modules/vocab-srs/pronunciation';
 import type { ResolvedWordForm } from '@/modules/vocab-srs/word-form';
 
@@ -67,41 +67,20 @@ export interface VocabBackCard {
   examples: Array<{ ja: string; fa: string; audio?: { opus: string; m4a: string } }>;
 }
 
-/** THE ANSWER — shown ONCE, with its real ruby furigana attached to the kanji
- *  (Issue #265 / owner 2026-12-10: the old back rendered the word twice — a
- *  plain term plus a separate bordered furigana box). One large term carries
- *  the learner's OWN furigana policy: an untaught reading is open by default;
- *  a fully-taught word hides the ruby behind a subtle dotted underline and a
- *  tap reveals it. The tap never flips the card (data-no-flip). */
+/** THE ANSWER — shown ONCE, through the shared word renderer (PRE-RELEASE
+ *  2026-12-19: the restored display law — the kana form while any required
+ *  kanji is untaught, the kanji form after, furigana HIDDEN BY DEFAULT and
+ *  one tap on the word toggling the ruby). The tap never flips the card
+ *  (data-no-flip, inside WordFormText). */
 export function BackTerm({ card, onPlayAudio }: { card: VocabBackCard; onPlayAudio: () => void }) {
-  const [revealTaught, setRevealTaught] = useState(false);
-  const segments = card.wordForm.segments;
-  const furiganaOpen = !card.wordForm.kanjiReady;
-  const tokens: FuriganaToken[] = segments.map((s) =>
-    s.kind === 'kanji' && (furiganaOpen || (revealTaught && s.reading))
-      ? { t: 'ruby', base: s.text, rt: s.reading! }
-      : { t: 'plain', v: s.text },
-  );
   return (
     <div className="flex w-full flex-col items-center gap-1" data-vocab-ruby>
       <div className="flex max-w-full items-center justify-center gap-3">
-        <button
-          type="button"
-          onClick={() => setRevealTaught((v) => !v)}
-          className="block max-w-full"
-          aria-pressed={revealTaught}
-          aria-label={fa.vocabReview.furiganaToggleAria}
-          data-vocab-back="term"
-          data-vocab-ruby-toggle
-          data-no-flip
-        >
-          <FuriganaText
-            tokens={tokens}
-            className={`${jaTermSizeClass(card.displayTerm || card.term)} max-w-full font-black leading-none break-words text-ink ${
-              furiganaOpen ? '' : 'decoration-dotted underline underline-offset-4'
-            }`}
-          />
-        </button>
+        <WordFormText
+          wordForm={card.wordForm}
+          surface="vocab-back"
+          className={`${jaTermSizeClass(card.displayTerm || card.term)} max-w-full font-black leading-none break-words text-ink`}
+        />
         {card.audio ? (
           <button
             type="button"
@@ -113,11 +92,9 @@ export function BackTerm({ card, onPlayAudio }: { card: VocabBackCard; onPlayAud
           </button>
         ) : null}
       </div>
-      {!furiganaOpen && !revealTaught ? (
-        <p className="text-micro text-ink-faint" dir="rtl">
-          {fa.vocabReview.furiganaHiddenHint}
-        </p>
-      ) : null}
+      <p className="text-micro text-ink-faint" dir="rtl">
+        {fa.vocabReview.furiganaHiddenHint}
+      </p>
     </div>
   );
 }
@@ -201,7 +178,11 @@ export function VocabBack({
       {card.cloze ? (
         <div className="rounded-lg border border-ink-faint/20 bg-paper p-2" data-vocab-back="context">
           <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.examplesSection}</p>
-          <JaBlock className="text-small font-bold leading-loose text-ink">{card.cloze.sentenceJa}</JaBlock>
+          {/* THE SHARED SENTENCE LAW — the taught line renders through
+              SmartJaText (law-aware ruby + tap-to-inspect), never raw. */}
+          <JaBlock className="text-small font-bold leading-loose text-ink">
+            <SmartJaText text={card.cloze.sentenceJa} />
+          </JaBlock>
           <p className="text-caption text-ink-soft" dir="rtl">
             {card.cloze.translationFa}
           </p>
@@ -210,7 +191,9 @@ export function VocabBack({
       {card.situational ? (
         <div className="rounded-lg border border-ink-faint/20 bg-paper p-2" data-vocab-back="context">
           <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.situationalAnswer}</p>
-          <JaBlock className="text-small font-bold leading-loose text-ink">{card.situational.answerJa}</JaBlock>
+          <JaBlock className="text-small font-bold leading-loose text-ink">
+            <SmartJaText text={card.situational.answerJa} />
+          </JaBlock>
           <p className="text-caption text-ink-soft" dir="rtl">
             {card.situational.situationFa}
           </p>
@@ -224,7 +207,9 @@ export function VocabBack({
           {examples.map((ex, i) => (
             <div key={`${ex.ja}-${i}`} className="flex flex-col gap-0.5 py-0.5">
               <div className="flex items-center gap-2">
-                <JaBlock className="text-small font-bold text-ink">{ex.ja}</JaBlock>
+                <JaBlock className="text-small font-bold text-ink">
+                  <SmartJaText text={ex.ja} />
+                </JaBlock>
                 {ex.audio ? (
                   <button
                     type="button"

@@ -80,6 +80,7 @@ function deckHasTeachingMaterial(blocks: TeachingBlock[]): boolean {
     (b) =>
       b.kind === 'vocab-card' ||
       b.kind === 'expression-card' ||
+      b.kind === 'idiom-card' ||
       b.kind === 'kana-card' ||
       b.kind === 'kanji-card' ||
       b.kind === 'rule-card' ||
@@ -191,15 +192,17 @@ export function gateP2PublishReadiness(chapter: Chapter, options: GateP2Options)
                 ? 'kana'
                 : ps.domain === 'kanji'
                   ? 'kanji'
-                  : ps.domain === 'listening'
-                    ? 'listen'
-                    : ps.domain === 'practice'
-                      ? 'practice'
-                      : ps.domain === 'review'
-                        ? 'review'
-                        : ps.type === 'practice'
-                          ? 'practice'
-                          : 'structure';
+                  : ps.domain === 'idiom'
+                    ? 'idiom'
+                    : ps.domain === 'listening'
+                      ? 'listen'
+                      : ps.domain === 'practice'
+                        ? 'practice'
+                        : ps.domain === 'review'
+                          ? 'review'
+                          : ps.type === 'practice'
+                            ? 'practice'
+                            : 'structure';
       /* The runtime's station types are finer-grained than the plan's domains
        * (structure≡grammar · expression≡vocab · integrate≡deepdive…): family
        * mismatches are SOFT notes. The DEDICATED kanji station is the one
@@ -211,6 +214,13 @@ export function gateP2PublishReadiness(chapter: Chapter, options: GateP2Options)
           'hard',
           `station[${ps.id}]`,
           `ایستگاه کانجی نقشه (${ps.id}) در فصل با نوع ${st.type} تألیف شده — تدریس کانجی فقط در ایستگاه اختصاصی kanji مجاز است.`,
+        );
+      } else if (ps.domain === 'idiom' && st.type !== 'idiom') {
+        push(
+          'G2-PLAN',
+          'hard',
+          `station[${ps.id}]`,
+          `ایستگاه اصطلاح نقشه (${ps.id}) در فصل با نوع ${st.type} تألیف شده — تدریس اصطلاح فقط در ایستگاه اختصاصی idiom مجاز است.`,
         );
       } else if (st.type !== expectedType && ps.type === 'teaching') {
         push(
@@ -286,6 +296,31 @@ export function gateP2PublishReadiness(chapter: Chapter, options: GateP2Options)
           'hard',
           `kanji[${k.character}]`,
           `کانجی ${k.character} در ایستگاه ${host.slug} تدریس شده اما نقشه ${k.teachStationId} را تعیین کرده بود.`,
+        );
+      }
+    }
+    /* IDIOM-REVIEW (2026-12-19): every planned idiom is declared on the
+     * chapter AND taught by an idiom-card in the planned station. */
+    for (const i of plan.idioms ?? []) {
+      const declared = chapter.idioms?.some((item) => item.id === i.id);
+      const host = chapter.stations.find(
+        (s) => s.type === 'idiom' && s.blocks.some((b) => b.kind === 'idiom-card' && b.idiomId === i.id),
+      );
+      if (!declared || !host) {
+        push(
+          'G2-COMPLETE',
+          'hard',
+          `idioms[${i.id}]`,
+          `اصطلاح ${i.id} از نقشه در فصل تدریس نشده است (اعلام idioms یا idiom-card ناقص) — بلوک آموزش اصطلاح ناقص.`,
+        );
+        continue;
+      }
+      if (host.slug !== i.teachStationId) {
+        push(
+          'G2-PLAN',
+          'hard',
+          `idioms[${i.id}]`,
+          `اصطلاح ${i.id} در ایستگاه ${host.slug} تدریس شده اما نقشه ${i.teachStationId} را تعیین کرده بود.`,
         );
       }
     }

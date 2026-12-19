@@ -46,6 +46,7 @@ const TEACHING_STATION_TYPES = new Set([
   'grammar',
   'structure',
   'expression',
+  'idiom',
   'listen',
   'integrate',
   'deepdive',
@@ -129,6 +130,13 @@ export const STATION_TYPE_CONTRACT: Record<
     ruleFa: 'ایستگاه عبارت: دست‌کم یک کارت عبارت + یک تمرین',
     requires: (b) => b.kind === 'expression-card',
     requirementFa: 'expression-card',
+  },
+  /* IDIOM-REVIEW 2026-12-19 — the dedicated idiom station's minimal
+   * contract: at least one idiom-card (the ONLY legal idiom teaching event). */
+  idiom: {
+    ruleFa: 'ایستگاه اصطلاح: دست‌کم یک کارت اصطلاح اختصاصی',
+    requires: (b) => b.kind === 'idiom-card',
+    requirementFa: 'idiom-card',
   },
   grammar: {
     ruleFa: 'ایستگاه گرامر: دست‌کم یک بلوک قاعده/کشف هدایت‌شده + یک تمرین',

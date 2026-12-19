@@ -2,8 +2,8 @@
 
 <!-- ==== SECTION: HEADER ==== -->
 - بسته: HANASO-CONTENT-PACK/1.0 · فصل: `first-meeting-01`
-- gitCommit: `f58d9dbf5b9faa085a41e24f9dc00d78997a3cf1` · sourceDigest: `58f8df91aa485adb4074fcfd621c5d8647df74f21737d2cde41abbcb0c7efdfc` · registryDigest: `3df4cf39` · payloadDigest: `39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c`
-- این فایل = کل بسته در یک فایل (README + manifest + reference + ۳۰ ایستگاه). نشانه‌های `SECTION` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
+- gitCommit: `0ec2de806cd8340d6321bff970905d1cb5c6377f` · sourceDigest: `a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4` · registryDigest: `43cde382` · payloadDigest: `4ee7ebc493c9cf63a17c16b24fff8395574aad3cf52674f32c63bd984245502e`
+- این فایل = کل بسته در یک فایل (README + manifest + reference + ۳۱ ایستگاه). نشانه‌های `SECTION` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
 <!-- ==== /SECTION ==== -->
 
 <!-- ==== SECTION: README.md ==== -->
@@ -60,11 +60,11 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 این بسته به نسخهٔ مشخصی از محتوای مخزن گره خورده است:
 
 ```yaml
-gitCommit: f58d9dbf5b9faa085a41e24f9dc00d78997a3cf1
-sourceDigest: 58f8df91aa485adb4074fcfd621c5d8647df74f21737d2cde41abbcb0c7efdfc
-registryDigest: 3df4cf39
-payloadDigest: 39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c
-exportedAt: 2026-12-18T16:37:54.903Z
+gitCommit: 0ec2de806cd8340d6321bff970905d1cb5c6377f
+sourceDigest: a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4
+registryDigest: 43cde382
+payloadDigest: 4ee7ebc493c9cf63a17c16b24fff8395574aad3cf52674f32c63bd984245502e
+exportedAt: 2026-12-19T13:00:42.254Z
 contract: HANASO-CONTENT-PACK/1.0
 ```
 
@@ -84,19 +84,19 @@ contract: HANASO-CONTENT-PACK/1.0
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: f58d9dbf5b9faa085a41e24f9dc00d78997a3cf1
-sourceDigest: 58f8df91aa485adb4074fcfd621c5d8647df74f21737d2cde41abbcb0c7efdfc
-registryDigest: 3df4cf39
-payloadDigest: 39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c
-exportedAt: 2026-12-18T16:37:54.903Z
+gitCommit: 0ec2de806cd8340d6321bff970905d1cb5c6377f
+sourceDigest: a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4
+registryDigest: 43cde382
+payloadDigest: 4ee7ebc493c9cf63a17c16b24fff8395574aad3cf52674f32c63bd984245502e
+exportedAt: 2026-12-19T13:00:42.254Z
 contract: HANASO-CONTENT-PACK/1.0
 chapterTitleFa: "فصل ۰۲ — اولین آشنایی و معرفی خود"
 canDoFa: "در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی."
 level: L2
 prerequisiteChapter: kana-foundation-01
 dialogueSlug: first-meeting-01
-estMinutes: 110
-counts: {stations: 30, exercises: 123, words: 11, grammar: 6, expressions: 8, kanji: 2, dialogueLines: 13}
+estMinutes: 115
+counts: {stations: 31, exercises: 123, words: 11, grammar: 6, expressions: 8, idioms: 3, kanji: 2, dialogueLines: 13}
 protected: [شناسه‌های سیستمی, روابط Knowledge Registry, پیش‌نیازها, ترتیب ایستگاه‌ها, ترتیب/نوع بلوک‌ها, بانک تسلط, fsrsItems]
 editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌ها(برچسب), پاسخ درست, Hint, بازخورد, مثال‌ها(در محدودهٔ دانش), difficulty, op]
 ---
@@ -137,6 +137,7 @@ editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌
 | 28 | `stn-fm01-opt-jobs` | deepdive | اختیاری | شغل‌ها و معرفی نقش (اختیاری) | `stn-fm01-02-vocab` `stn-fm01-kanji-kuni` | 4 | [`stations/stn-fm01-opt-jobs.md`](stations/stn-fm01-opt-jobs.md) |
 | 29 | `stn-fm01-opt-review-desu` | review | اختیاری | تمرین کوتاه は و です (اختیاری) | `stn-fm01-03-grammar-desu` `stn-fm01-04-structure` `stn-fm01-05-grammar-qa` | 3 | [`stations/stn-fm01-opt-review-desu.md`](stations/stn-fm01-opt-review-desu.md) |
 | 30 | `stn-fm01-opt-drill` | review | اختیاری | تمرین تمایزهای دشوار (اختیاری) | `stn-fm01-05-grammar-qa` `stn-fm01-desune` `stn-fm01-12-grammar-mo` `stn-fm01-13-grammar-dewa` `stn-fm01-nationality-vs-origin` | 4 | [`stations/stn-fm01-opt-drill.md`](stations/stn-fm01-opt-drill.md) |
+| 31 | `stn-fm01-opt-idioms` | idiom | اختیاری | اصطلاحات ژاپنی: اصطلاح، ضرب‌المثل، ترکیب چهارکانجی | `stn-fm01-14-expression` | 0 | [`stations/stn-fm01-opt-idioms.md`](stations/stn-fm01-opt-idioms.md) |
 
 ## واحدهای داستانی
 
@@ -158,7 +159,7 @@ editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌
 
 ### `optional-practice` — تمرین بیشتر (اختیاری)
 گسترش کشور و ملیت، شغل‌ها، مرور は/です و تمرین تمایزها — ایستگاه‌های ۲۷ تا ۳۰
-ایستگاه‌ها: `stn-fm01-opt-countries` · `stn-fm01-opt-jobs` · `stn-fm01-opt-review-desu` · `stn-fm01-opt-drill`
+ایستگاه‌ها: `stn-fm01-opt-countries` · `stn-fm01-opt-jobs` · `stn-fm01-opt-review-desu` · `stn-fm01-opt-drill` · `stn-fm01-opt-idioms`
 
 ## بانک تسلط فصل (محافظت‌شده)
 
@@ -182,7 +183,7 @@ editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌
 - `listen-minimal-pair` — جفت کمینهٔ شنیداری
 - `listen-who-asked` — شنیداری خالص: چه/از چه کسی پرسید
 - `produce-template` — تولید نیمه‌آزاد با قطعه‌ها
-- `open-production` — 
+- `open-production` — تولید آزاد (متن باز)
 - `gist-select` — جست مکالمه
 - `kana-recognition` — تشخیص کانا (گلیف → صدا)
 - `kana-recall` — بازیافت کانا (روماجی → گلیف)
@@ -194,7 +195,7 @@ editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌
 
 - `README.md` — دستورالعمل مدل نویسنده
 - `manifest.md` — همین فایل
-- `stations/stn-fm01-*.md` — 30 فایل ایستگاه
+- `stations/stn-fm01-*.md` — 31 فایل ایستگاه
 - `reference/{vocabulary,grammar,expressions,kanji,dialogue,audio,knowledge-map,mastery-bank}.md`
 - `HANASO-CHAPTER-02-CONTENT-PACK.md` — فایل تجمیعی (همین بسته در یک فایل)
 
@@ -470,6 +471,45 @@ chapter: first-meeting-01
 
 <!-- ==== /SECTION ==== -->
 
+<!-- ==== SECTION: reference/idioms.md ==== -->
+
+---
+schemaVersion: 1
+doc: reference-idioms
+chapter: first-meeting-01
+---
+
+# مرجع اصطلاحات فصل (۳ اصطلاح — شناسه‌ها محافظت‌شده)
+
+### `idi-neko-no-te` — 猫の手も借りたい
+- دسته: kanyoku
+- خوانش: ねこのてもかりたい
+- معنی اصطلاحی: آن‌قدر گرفتار و سرشار از کارم که حتی به کمک یک گربه هم نیاز دارم.
+- توضیح: «手を借りる» یعنی «دست قرض گرفتن / کمک گرفتن». تصویرِ گربه برای شوخ‌طبعی است: گربه کمک چندانی نمی‌کند، ولی آن‌قدر گرفتاری هستی که حتی کمک او را هم می‌پذیری. این اصطلاح گرفتاریِ شدید را با لحنی طنزآمیز بیان می‌کند.
+- سرنخ وجه Meaning → Japanese: آن‌قدر درگیر کارها شده‌ای که به هر کمکی — حتی کمک یک گربه — نیاز داری و می‌خواهی این گرفتاری را با لحنی شوخی بگویی. از چه عبارت ژاپنی استفاده می‌کنی؟
+- مثال‌ها: 2
+
+### `idi-isseki-nichou` — 一石二鳥
+- دسته: yojijukugo
+- خوانش: いっせきにちょう
+- معنی اصطلاحی: با یک کار، دو هدف را همزمان پیش بردن؛ یک تیر و دو نشان.
+- توضیح: تصویر: یک سنگ پرتاب می‌کنی و دو پرنده را می‌زنی. یعنی یک عمل یا یک هزینه دو سود و نتیجه دارد. در ژاپنی بسیار رایج است و در برنامه‌ریزی و تصمیم‌گیری به کار می‌رود.
+- سرنخ وجه Meaning → Japanese: می‌خواهی بگویی با انجام یک کار، به دو نتیجهٔ مثبت دست پیدا کردی. از چه عبارت ژاپنی استفاده می‌کنی؟
+- مثال‌ها: 2
+
+### `idi-nanakorobi-yaoki` — 七転び八起き
+- دسته: kotowaza
+- خوانش: ななころびやおき
+- معنی اصطلاحی: هر بار که می‌افتی بلند شو و ادامه بده؛ پشتکار و تاب‌آوری پس از شکست.
+- توضیح: عدد هفت و هشت در ژاپنی نماد «بارها» است؛ یعنی حتی اگر بارها شکست بخوری، یک بار بیشتر برمی‌خیزی. این ضرب‌المثل دربارهٔ تاب‌آوری و ادامه دادن است.
+- سرنخ وجه Meaning → Japanese: می‌خواهی از کسی بگویی که بارها شکست خورده یا زمین خورده، اما هر بار دوباره بلند شده و ادامه داده است. از چه عبارت ژاپنی استفاده می‌کنی؟
+- مثال‌ها: 2
+
+> هر اصطلاح یک Review Item با دقیقاً دو وجه دارد: Japanese → Meaning و Meaning → Japanese.
+
+
+<!-- ==== /SECTION ==== -->
+
 <!-- ==== SECTION: reference/kanji.md ==== -->
 
 ---
@@ -682,7 +722,7 @@ chapter: first-meeting-01
 schemaVersion: 1
 doc: reference-knowledge-map
 chapter: first-meeting-01
-registryDigest: 3df4cf39
+registryDigest: 43cde382
 ---
 
 # نقشهٔ دانش هر ایستگاه — «چه چیزی در کجا تدریس می‌شود»
@@ -838,6 +878,11 @@ registryDigest: 3df4cf39
 - تا قبل این ایستگاه: 334 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `drill-discrimination`
 - مجموع تا پایان ایستگاه: 288 مدخل
+
+### 31. `stn-fm01-opt-idioms` (idiom)
+- تا قبل این ایستگاه: 335 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `first-meeting-01:stn-fm01-opt-idioms:teach-idioms` · `idi-isseki-nichou` · `idi-nanakorobi-yaoki` · `idi-neko-no-te` · `idiom-first-meeting-01`
+- مجموع تا پایان ایستگاه: 292 مدخل
 
 > فهرست کامل شناسه‌های دانشِ هر ایستگاه (ماشین‌خوان) در `ops/content-studio/ch02/export/chapter-snapshot.json` → `registry.perStationKnowledge`.
 
@@ -4804,7 +4849,7 @@ exerciseIds:
   - ex-fm01-i11-open
 ```
 
-### سؤال `ex-fm01-i11-open` — open-production () · d۲ · practice
+### سؤال `ex-fm01-i11-open` — open-production (تولید آزاد (متن باز)) · d۲ · practice
 ```yaml ex:ex-fm01-i11-open
 op: keep
 id: ex-fm01-i11-open
@@ -8627,7 +8672,7 @@ exerciseIds:
   - ex-fm01-i24-open
 ```
 
-### سؤال `ex-fm01-i24-open` — open-production () · d۲ · practice
+### سؤال `ex-fm01-i24-open` — open-production (تولید آزاد (متن باز)) · d۲ · practice
 ```yaml ex:ex-fm01-i24-open
 op: keep
 id: ex-fm01-i24-open
@@ -10317,6 +10362,99 @@ id: blk-or30-wrap
 titleFa: تمایزها
 itemsFa:
   - تمایزها را با باکت و ساختار تشخیص بده، نه فقط با آهنگ صدا.
+```
+
+
+<!-- ==== /SECTION ==== -->
+
+<!-- ==== SECTION: stations/stn-fm01-opt-idioms.md ==== -->
+
+---
+schemaVersion: 1
+doc: station
+pack: HANASO-CONTENT-PACK/1.0
+chapter: first-meeting-01
+unit: optional-practice
+station:
+  slug: stn-fm01-opt-idioms
+  type: idiom
+  order: 31
+  core: false
+  prerequisites:
+    - stn-fm01-14-expression
+  lineRefs: []
+  objectiveCode: idiom-first-meeting-01
+  teachesConcepts:
+    - first-meeting-01:stn-fm01-opt-idioms:teach-idioms
+  estMinutes: 5
+  estLoad: light
+  completion:
+    kind: task_completed
+  mastery:
+    threshold: 0.7
+  introducesGlyphs: null
+  fsrsItems: []
+titleFa: 'اصطلاحات ژاپنی: اصطلاح، ضرب‌المثل، ترکیب چهارکانجی'
+objectiveFa: 'سه اصطلاح واقعی ژاپنی را بشناس: معنی، خوانش و موقعیت کاربردشان را یاد بگیر.'
+knowledge:
+  taughtHere:
+    - first-meeting-01:stn-fm01-opt-idioms:teach-idioms
+    - idi-isseki-nichou
+    - idi-nanakorobi-yaoki
+    - idi-neko-no-te
+    - idiom-first-meeting-01
+  cumulativeBeforeCount: 335
+  cumulativeCount: 292
+---
+
+# ایستگاه ۳۱ — اصطلاحات ژاپنی: اصطلاح، ضرب‌المثل، ترکیب چهارکانجی
+
+- نوع: `idiom` · هسته: اختیاری · زمان: ~۵′
+- هدف: سه اصطلاح واقعی ژاپنی را بشناس: معنی، خوانش و موقعیت کاربردشان را یاد بگیر.
+- پیش‌نیازها (محافظت‌شده): `stn-fm01-14-expression`
+- خطوط مکالمه: —
+- در این ایستگاه تدریس می‌شود: `first-meeting-01:stn-fm01-opt-idioms:teach-idioms` · `idi-isseki-nichou` · `idi-nanakorobi-yaoki` · `idi-neko-no-te` · `idiom-first-meeting-01`
+
+> بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
+
+## بلوک 1 · `blk-idioms-31-scene` — scene (کارت صحنه)
+```yaml blk:blk-idioms-31-scene
+kind: scene
+id: blk-idioms-31-scene
+titleFa: سه اصطلاح، سه خانواده
+bodyFa: 'اصطلاح کنایی、ضرب‌المثل و ترکیب چهارکانجی سه خانوادهٔ متفاوت‌اند: یکی ترکیب اصطلاحی، یکی حکایت فرهنگی و یکی ترکیب چهارکانجی فشرده. هر کدام را با معنی، خوانش و یک مثال واقعی یاد بگیر — نه با ترجمهٔ کلمه‌به‌کلمه.'
+```
+
+## بلوک 2 · `icard-idi-neko-no-te` — idiom-card (کارت اصطلاح)
+```yaml blk:icard-idi-neko-no-te
+kind: idiom-card
+id: icard-idi-neko-no-te
+idiomId: idi-neko-no-te
+```
+
+## بلوک 3 · `icard-idi-isseki-nichou` — idiom-card (کارت اصطلاح)
+```yaml blk:icard-idi-isseki-nichou
+kind: idiom-card
+id: icard-idi-isseki-nichou
+idiomId: idi-isseki-nichou
+```
+
+## بلوک 4 · `icard-idi-nanakorobi-yaoki` — idiom-card (کارت اصطلاح)
+```yaml blk:icard-idi-nanakorobi-yaoki
+kind: idiom-card
+id: icard-idi-nanakorobi-yaoki
+idiomId: idi-nanakorobi-yaoki
+```
+
+## بلوک 5 · `blk-idioms-31-wrap` — wrap-up (جمع‌بندی)
+```yaml blk:blk-idioms-31-wrap
+kind: wrap-up
+id: blk-idioms-31-wrap
+titleFa: یادت باشد
+itemsFa:
+  - هر اصطلاح را با «معنی + یک مثال» یاد بگیر، نه با ترجمهٔ تحت‌اللفظی تنها.
+  - اصطلاح کنایی، ضرب‌المثل و ترکیب چهارکانجی را با هم اشتباه نکن.
+  - بعد از این ایستگاه، هر سه اصطلاح وارد مرور FSRS می‌شوند؛ هر کدام یک کارت با دو وجه.
 ```
 
 

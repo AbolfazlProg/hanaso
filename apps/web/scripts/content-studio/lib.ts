@@ -175,6 +175,7 @@ export const BLOCK_EDITABLE_BY_KIND: Record<string, string[]> = {
   'vocab-card': [],
   'expression-card': [],
   'kanji-card': ['noteFa'],
+  'idiom-card': ['noteFa'],
   'rule-card': ['titleFa', 'bodyFa', 'persianBridgeFa', 'honestyLabelFa', 'listenNoteFa'],
   'example-set': ['examples'], // per-example: fa/whyFa/selfExplainFa/pronFa editable; ja/reading/role/lineRef validated
   'structured-input': ['questionFa', 'explainFa', 'options', 'correctOptionId'],

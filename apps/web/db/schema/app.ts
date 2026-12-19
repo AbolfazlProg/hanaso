@@ -720,6 +720,70 @@ export const grammarSrsRevlogs = app.table(
   ],
 );
 
+/* ----------------------------------------- idiom_srs_cards (IDIOM-SRS) */
+/** The idiom's ONE review item (IDIOM-REVIEW mission 2026-12-19: one idiom,
+ *  ONE Review Item, TWO faces, one FSRS): ONE row per (learner, idiom) carrying
+ *  the single ts-fsrs Card and the per-face performance bookkeeping
+ *  (ja-meaning / meaning-ja — the faces are sub-information of the card, never
+ *  independent schedules). */
+export const idiomSrsCards = app.table(
+  'idiom_srs_cards',
+  {
+    userId: text('user_id').notNull(),
+    /** IdiomItem.id — the stable content id ('idi-neko-no-te', …). */
+    idiomId: text('idiom_id').notNull(),
+    /** The station whose completion enrolled this card (traceability). */
+    enrolledStation: text('enrolled_station'),
+    /** THE single ts-fsrs Card — the one schedule and the one due date. */
+    card: jsonb('card').$type<import('ts-fsrs').Card>(),
+    /** First-served instant per face (ISO strings — coverage observability). */
+    introducedAt: jsonb('introduced_at')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** Per-face performance bookkeeping — the same ModePerf contract as the
+     *  vocab/kana/kanji/grammar engines. */
+    modeStats: jsonb('mode_stats')
+      .$type<Partial<Record<string, import('../../src/modules/review/mode-engine').ModePerf>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    /** 'coverage' until every valid face is coverage-complete, then 'adaptive'. */
+    phase: text('phase').notNull().default('coverage'),
+    enrolledAt: timestamp('enrolled_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.idiomId] })],
+);
+
+/* ---------------------------------------- idiom_srs_revlogs (IDIOM-SRS) */
+/** Append-only idiom review log — one row per graded retrieval, idempotent on
+ *  the UNIQUE client_review_id (the kana/vocab/kanji/grammar revlog contract). */
+export const idiomSrsRevlogs = app.table(
+  'idiom_srs_revlogs',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    idiomId: text('idiom_id').notNull(),
+    /** The assessed face of the single card: 'ja-meaning' | 'meaning-ja'. */
+    mode: text('mode').notNull(),
+    clientReviewId: uuid('client_review_id').notNull(),
+    rating: text('rating').notNull(),
+    grade: integer('grade').notNull(),
+    cardBefore: jsonb('card_before').notNull(),
+    cardAfter: jsonb('card_after').notNull(),
+    dueAfter: timestamp('due_after', { withTimezone: true }).notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('idiom_srs_revlogs_client_review_id_key').on(t.clientReviewId),
+    index('idiom_srs_revlogs_user_idx').on(t.userId, t.reviewedAt),
+    index('idiom_srs_revlogs_idiom_idx').on(t.userId, t.idiomId),
+  ],
+);
+
 /* ---------------------------------------- vocab_srs_sessions (VOCAB-SRS §7) */
 /** The server-pinned vocab review session — the kana_srs_sessions contract
  *  verbatim (refresh resumes the same card on the same face; the pointer

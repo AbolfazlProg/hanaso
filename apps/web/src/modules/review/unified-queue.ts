@@ -30,10 +30,10 @@ import { grammarIdOfLegacyItem } from '@/modules/grammar-srs/resolve';
 
 /** The canonical review categories. `legacy` is the honest bucket for an
  *  unknown kind — never silently merged into a real category. */
-export type ReviewCategory = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'phrases' | 'legacy';
+export type ReviewCategory = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases' | 'legacy';
 
 /** The categories the hub exposes as filter doors (legacy has no door). */
-export const REVIEW_CATEGORY_DOORS = ['kana', 'vocab', 'kanji', 'grammar', 'phrases'] as const;
+export const REVIEW_CATEGORY_DOORS = ['kana', 'vocab', 'kanji', 'grammar', 'idiom', 'phrases'] as const;
 export type ReviewDoorCategory = (typeof REVIEW_CATEGORY_DOORS)[number];
 
 /** The one mixed entry every surface renders. `category` is derived, never
@@ -72,6 +72,7 @@ export function categoryOfRef(ref: ReviewAllQueueRef): ReviewCategory {
   if (ref.kind === 'vocab') return 'vocab';
   if (ref.kind === 'kanji') return 'kanji';
   if (ref.kind === 'grammar') return 'grammar';
+  if (ref.kind === 'idiom') return 'idiom';
   return categoryOfLegacyKind(ref.slot ?? '');
 }
 
@@ -205,6 +206,7 @@ export function countByCategory(
     vocab: empty(),
     kanji: empty(),
     grammar: empty(),
+    idiom: empty(),
     phrases: empty(),
     legacy: empty(),
     total: empty(),

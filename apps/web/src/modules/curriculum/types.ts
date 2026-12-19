@@ -159,6 +159,68 @@ export interface ExpressionItem {
   fsrs: { chrk: string };
 }
 
+/* --------------------------------------------------------------- idioms (2026-12-19) */
+
+/** The three idiom families the Idiom Target covers — distinct categories,
+ *  ONE shared review engine (they never substitute for one another). */
+export type IdiomCategory = 'kanyoku' | 'kotowaza' | 'yojijukugo';
+
+/** An Idiom Target (IDIOM-REVIEW mission 2026-12-19): ONE idiom = ONE review
+ *  item with EXACTLY TWO facets — Japanese → Meaning and Meaning → Japanese —
+ *  sharing ONE FSRS card. The dossier is the teaching content the station
+ *  card AND both review backs render; every field is authored, never invented
+ *  at render time. `review` carries the two facets' authored front prompts:
+ *  the Meaning → Japanese cue is Persian-only and must never leak the
+ *  expression or its reading (validator-enforced). */
+export interface IdiomItem {
+  /** Stable content id — the review item's id (`idi-...`). */
+  id: string;
+  /** The Japanese expression itself. */
+  expressionJa: string;
+  /** Full kana reading. */
+  readingKana: string;
+  /** Optional group-ruby DSL over the expression (FuriganaText children
+   *  format, e.g. 猫の手も借りたい[ねこのてもかりたい]). */
+  termFurigana?: string;
+  category: IdiomCategory;
+  /** Figurative meaning — what the idiom actually means (Persian). */
+  meaningFa: string;
+  /** Literal meaning, when it genuinely helps (Persian). */
+  literalMeaningFa?: string;
+  /** Natural Persian equivalent / closest idiom. */
+  persianEquivalentFa?: string;
+  /** Teaching explanation of the concept. */
+  explanationFa: string;
+  /** Where/when the idiom is naturally used. */
+  usageContextFa?: string;
+  /** Register: 'رسمی' | 'محاوره‌ای' | 'ادبی' | 'خنثی' … */
+  registerFa?: string;
+  /** Semantic nuance / emotional charge. */
+  nuanceFa?: string;
+  /** Grammar pattern / how it sits in a sentence. */
+  grammarPatternFa?: string;
+  /** Natural Japanese examples with reading + Persian translation. */
+  examples: Array<{ ja: string; readingFa?: string; fa: string }>;
+  /** Common learner mistakes, when useful. */
+  commonMistakesFa?: string[];
+  /** Source dialogue line (when the idiom genuinely appears there). */
+  lineRef?: string;
+  /** Provenance (dictionary/reference) — a historical origin is authored
+   *  ONLY with a reliable source. */
+  sourceRef?: string;
+  /** Stable id of the idiom's independent audio asset (absent → no control). */
+  wordAudio?: string;
+  /** The TWO review facets' authored front content (mandatory on a published
+   *  chapter — the validator enforces it; optional only for a mid-authoring
+   *  draft). */
+  review?: {
+    /** Japanese → Meaning: the fixed question or a custom cue. */
+    jaToMeaning?: { promptFa?: string };
+    /** Meaning → Japanese: the Persian-only production cue (leak-free). */
+    meaningToJa: { promptFa: string; alternativesJa?: string[] };
+  };
+}
+
 /* ------------------------------------------------------------------ exercises */
 
 /** Exercise types v1 (from the Q-catalog QUESTION_ARCH §۱ — the shapes this chapter needs). */
@@ -428,6 +490,19 @@ export type TeachingBlock =
     }
   | { kind: 'vocab-card'; id: string; wordId: string }
   | { kind: 'expression-card'; id: string; expressionId: string }
+  | {
+      /** IDIOM-REVIEW (2026-12-19): the DEDICATED idiom teaching card — the
+       *  station teaches the idiom as a whole chunk (expression + reading +
+       *  meaning + explanation + examples). Registering this block is the ONE
+       *  event that makes the idiom «taught»; completing the station enrolls
+       *  its ONE review item (two facets, one FSRS card). */
+      kind: 'idiom-card';
+      id: string;
+      /** IdiomItem.id ('idi-...'). */
+      idiomId: string;
+      /** Persian teaching note shown on the card (optional authoring layer). */
+      noteFa?: string;
+    }
   | {
       /**
        * KANJI-TWO-PHASE §۲ — the DEDICATED kanji teaching card.
@@ -855,6 +930,9 @@ export const STATION_TYPES = [
    *  the only station type whose deck may carry kanji-card blocks. One or more
    *  per chapter as content needs (no fixed artificial count). */
   'kanji',
+  /** IDIOM-REVIEW (2026-12-19): the DEDICATED idiom-teaching station — the
+   *  only station type whose deck may carry idiom-card blocks. */
+  'idiom',
 ] as const;
 export type StationType = (typeof STATION_TYPES)[number];
 
@@ -939,6 +1017,9 @@ export interface Chapter {
   words: VocabItem[];
   grammar: GrammarCluster[];
   expressions: ExpressionItem[];
+  /** IDIOM-REVIEW (2026-12-19): the chapter's idiom targets — absent/empty =
+   *  a chapter that teaches no idioms (all existing chapters). */
+  idioms?: IdiomItem[];
   /**
    * KANJI-TWO-PHASE §۲ (2026-11-22, add-only): the chapter's kanji TEACHING
    *  targets — the kanji whose dedicated kanji stations exist in this

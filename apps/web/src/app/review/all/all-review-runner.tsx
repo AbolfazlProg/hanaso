@@ -55,11 +55,14 @@ import { SWAP_MS, SWAP_IN_MS } from '@/components/review-card/card-engine';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
 import { GrammarReviewRunner } from '@/app/review/grammar/grammar-review-runner';
+import { IdiomReviewRunner } from '@/app/review/idiom/idiom-review-runner';
 import { KanjiReviewRunner } from '@/app/review/kanji/kanji-review-runner';
 import { ReviewRunner } from '@/app/review/review-runner';
 import type { KanaSrsReviewCard } from '@/modules/kana-srs/resolve';
 import type { VocabSrsReviewCard } from '@/modules/vocab-srs/resolve';
 import type { GrammarSrsReviewCard } from '@/modules/grammar-srs/resolve';
+import type { IdiomSrsReviewCard } from '@/modules/idiom-srs/resolve';
+import type { IdiomSrsMode } from '@/modules/idiom-srs/scheduler';
 import type { KanjiSrsReviewCard, KanjiSrsMode } from '@/modules/kanji-srs/resolve';
 import type { ResolvedReviewCard } from '@/modules/fsrs/item-registry';
 import type { ReviewAllKind } from '@/modules/review/all-queue';
@@ -84,6 +87,11 @@ export interface AllRunnerEntry {
    *  engine — never the legacy single-method card). */
   grammarCard?: GrammarSrsReviewCard;
   grammarContext?: { grammarId: string; mode: 'recall' | 'translation' | 'fill-blank' };
+  /** IDIOM-SRS (2026-12-19): the idiom's ONE review card built for the
+   *  SERVED face (ja-meaning / meaning-ja) + the context the idiom runner
+   *  needs (the rating routes to the IDIOM engine). */
+  idiomCard?: IdiomSrsReviewCard;
+  idiomContext?: { idiomId: string; mode: IdiomSrsMode };
   /** WRITING-UX §7: the learner's kanji-display choice rides the entry so
    *  the embedded vocab runner's fronts match /review/vocab exactly. */
   vocabKanjiDisplay?: boolean;
@@ -356,7 +364,9 @@ export function AllReviewRunner({
         ? fa.vocabReview.kindVocab
         : entry.kind === 'grammar'
           ? fa.grammarReview.kindGrammar
-          : fa.vocabReview.kindLegacy;
+          : entry.kind === 'idiom'
+            ? fa.idiomReview.kindIdiom
+            : fa.vocabReview.kindLegacy;
 
   /** The view's filter badge — the ONLY difference between the views. */
   const categoryLabel = (c: ReviewCategory | 'all'): string =>
@@ -368,9 +378,11 @@ export function AllReviewRunner({
           ? 'کانجی'
           : c === 'grammar'
             ? 'گرامر'
-            : c === 'phrases'
-              ? 'عبارت'
-              : fa.vocabReview.kindLegacy;
+            : c === 'idiom'
+              ? 'اصطلاح'
+              : c === 'phrases'
+                ? 'عبارت'
+                : fa.vocabReview.kindLegacy;
 
   /* The unified deck transition state — DIRECTION-PASS: the swap state is
    * applied via the stylesheet (`data-all-swap` on the section → transform
@@ -417,7 +429,13 @@ export function AllReviewRunner({
        * (`[data-all-swap] [data-review-stage]` — see the REVIEW SWAP block in
        * globals.css), so the rating buttons and every other control below the
        * card NEVER move or animate with the card. */}
-      <div className="min-h-0" data-all-swap-stage>
+      {/* PRE-RELEASE 2026-12-19 (mobile layout fix): the stage is a GRID so
+          the embedded runner's section STRETCHES to fill the whole row —
+          the card grows into the free space and the rating buttons land
+          near the bottom on every viewport (the old plain block left a dead
+          band under the buttons on phones). DIRECTION-PASS is untouched:
+          the swap motion still targets `[data-review-stage]` inside. */}
+      <div className="grid min-h-0" data-all-swap-stage>
         {entry.kind === 'kana' && entry.kanaCard ? (
           <KanaReviewRunner
             key={`${entry.refKey}#${serveSeq}`}
@@ -467,6 +485,18 @@ export function AllReviewRunner({
             onReveal={(r) => void reveal(r)}
           />
         ) : null}
+        {entry.kind === 'idiom' && entry.idiomCard ? (
+          <IdiomReviewRunner
+            key={`${entry.refKey}#${serveSeq}`}
+            cards={[entry.idiomCard]}
+            loadFailed={false}
+            embedded
+            initialRevealed={index === 0 ? initialRevealed : false}
+            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
+            onBack={() => goBack()}
+            onReveal={(r) => void reveal(r)}
+          />
+        ) : null}
         {entry.kind === 'legacy' && entry.legacyCard ? (
           <ReviewRunner
             key={`${entry.refKey}#${serveSeq}`}
@@ -481,7 +511,12 @@ export function AllReviewRunner({
         {/* an unresolvable entry is an honest skip-only card (never a fake card):
             the underlying content vanished from the registry while the schedule
             row survived — the learner sees why and moves on. */}
-        {!entry.kanaCard && !entry.vocabCard && !entry.legacyCard && !entry.kanjiCard && !entry.grammarCard ? (
+        {!entry.kanaCard &&
+        !entry.vocabCard &&
+        !entry.legacyCard &&
+        !entry.kanjiCard &&
+        !entry.grammarCard &&
+        !entry.idiomCard ? (
           <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-ink-faint/50 bg-card p-6 text-center">
             <p className="text-small text-ink-soft">{fa.review.unknownCard}</p>
             <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>

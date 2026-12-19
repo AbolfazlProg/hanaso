@@ -27,6 +27,7 @@ import { BookOpen, Sparkles } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
+import { WordFormText } from '@/components/patterns/word-form-text';
 import { ExampleAudioButton } from './example-audio-button';
 import type { ClientTeachingBlock } from '@/modules/curriculum/client-transport';
 import { useAudioToggle } from '@/modules/audio/toggle-playback';
@@ -93,7 +94,11 @@ export function RealWorldBoard({ block, audioByWord }: { block: RealWorldBoardBl
             <p className="text-caption font-black text-indigo">{panel.titleFa}</p>
             {panel.leadJa ? (
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-ink-faint pb-2">
-                <JaBlock className="text-lead font-bold">{panel.leadJa}</JaBlock>
+                {/* the shared SENTENCE law for the phrase leads (law-aware ruby
+                    + tap-to-inspect — never raw text). */}
+                <JaBlock className="text-lead font-bold">
+                  <SmartJaText text={panel.leadJa} />
+                </JaBlock>
                 <ExampleAudioButton word={panel.leadJa} urls={audioByWord[panel.leadJa] ?? null} />
               </div>
             ) : null}
@@ -111,7 +116,12 @@ export function RealWorldBoard({ block, audioByWord }: { block: RealWorldBoardBl
                     <div className="flex items-center justify-between gap-3">
                       {/* the word itself is the reveal control — decode first,
                           verify second (the reading is never visible before
-                          the learner has had the chance to read it). */}
+                          the learner has had the chance to read it).
+                          THE WORD LAW (pre-release audit 2026-12-19): the
+                          board's words are WORD displays — the ONE shared
+                          WordFormText renders them on their kana reading
+                          until every kanji of the word is taught (kana-only
+                          words render as-is — one legal form). */}
                       <button
                         type="button"
                         onClick={() => toggle(key)}
@@ -121,7 +131,7 @@ export function RealWorldBoard({ block, audioByWord }: { block: RealWorldBoardBl
                         lang="ja"
                         data-board-word
                       >
-                        <SmartJaText text={item.ja} />
+                        <WordFormText term={item.ja} surface="board-word" />
                       </button>
                       <span className="flex shrink-0 items-center gap-1.5">
                         {/* glossed boards (the bilingual menu): the word's own
@@ -137,10 +147,11 @@ export function RealWorldBoard({ block, audioByWord }: { block: RealWorldBoardBl
                               label={fa.curriculum.boardSideAudioLabel(item.sideJa)}
                             />
                             {/* real learner-read JP (prices, 〜あります) — the
-                                JP font stack, raised above the furigana floor
-                                (ENGINE-NEXTGEN W-B class contract). */}
+                                WORD LAW: the shared renderer (kana words as-is;
+                                a kanji word keeps its kanji form per the
+                                no-reading branch of the law). */}
                             <span className="ja-block shrink-0 text-small text-ink-faint" dir="ltr" lang="ja">
-                              {item.sideJa}
+                              <WordFormText term={item.sideJa} surface="board-side" />
                             </span>
                           </>
                         ) : null}
@@ -199,7 +210,11 @@ export function WordWall({ block, audioByWord }: { block: WordWallBlock; audioBy
             data-wall-word={w.ja}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <JaBlock className="text-word-hero font-bold leading-snug text-ink">{w.ja}</JaBlock>
+              {/* THE WORD LAW — the wall's words are WORD displays through
+                  the ONE shared renderer (kana until all kanji taught). */}
+              <JaBlock className="text-word-hero font-bold leading-snug text-ink">
+                <WordFormText term={w.ja} surface="wall-word" />
+              </JaBlock>
               <ExampleAudioButton word={w.ja} urls={audioByWord[w.ja] ?? null} />
             </div>
             <p className="border-b border-ink-faint/60 pb-1.5 text-h3 font-bold text-ink" dir="rtl">

@@ -37,6 +37,7 @@
 import {
   getFsrsReviewStore,
   getGrammarSrsStore,
+  getIdiomSrsStore,
   getKanaSrsStore,
   getKanjiSrsStore,
   getVocabSrsStore,
@@ -44,13 +45,14 @@ import {
 import type { KanaSrsQueueEntry } from '@/modules/kana-srs/scheduler';
 import type { KanjiSrsQueueEntry } from '@/modules/kanji-srs/scheduler';
 import type { GrammarSrsQueueEntry } from '@/modules/grammar-srs/scheduler';
+import type { IdiomSrsQueueEntry } from '@/modules/idiom-srs/scheduler';
 import type { VocabSrsQueueEntry } from '@/modules/vocab-srs/scheduler';
 import { schedulerPriority } from './session-reconcile';
 
 /** The kind tags of the mixed queue. Future categories join as a new tag +
  *  a resolve branch — the architecture already carries them (mission §۶:
  *  «دسته‌های آینده از معماری حذف نشوند»). */
-export type ReviewAllKind = 'kana' | 'vocab' | 'legacy' | 'kanji' | 'grammar' | 'phrases';
+export type ReviewAllKind = 'kana' | 'vocab' | 'legacy' | 'kanji' | 'grammar' | 'idiom' | 'phrases';
 
 /** A queue entry reference — persistable (review_all_sessions.queue jsonb).
  *  The identity is the PRIMARY ITEM: for the engines (kana/vocab/kanji) the
@@ -78,7 +80,7 @@ export interface ReviewAllQueueEntry extends ReviewAllQueueRef {
   mode?: string;
 }
 
-const KIND_ORDER: Record<string, number> = { kana: 0, vocab: 1, kanji: 2, grammar: 3, legacy: 4 };
+const KIND_ORDER: Record<string, number> = { kana: 0, vocab: 1, kanji: 2, grammar: 3, idiom: 4, legacy: 5 };
 
 function refKey(e: ReviewAllQueueRef): string {
   return `${e.kind}\u0000${e.id}\u0000${e.slot ?? ''}`;
@@ -126,7 +128,7 @@ function weaveVocabSequence(nonVocab: ReviewAllQueueEntry[], vocab: ReviewAllQue
  * per-category fetches stay capped like their own sessions (200).
  */
 export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 200): Promise<ReviewAllQueueEntry[]> {
-  const [kana, vocab, kanji, grammar, legacy] = await Promise.all([
+  const [kana, vocab, kanji, grammar, idiom, legacy] = await Promise.all([
     getKanaSrsStore()
       .listDueQueue(learnerId, now, 200)
       .catch(() => [] as KanaSrsQueueEntry[]),
@@ -139,6 +141,9 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
     getGrammarSrsStore()
       .listDueQueue(learnerId, now, 200)
       .catch(() => [] as GrammarSrsQueueEntry[]),
+    getIdiomSrsStore()
+      .listDueQueue(learnerId, now, 200)
+      .catch(() => [] as IdiomSrsQueueEntry[]),
     getFsrsReviewStore()
       .listDue(learnerId, now, 200)
       .catch(() => [] as Array<{ itemId: string; kind: string; wave: 1 | 2; dueAt: string }>),
@@ -191,6 +196,21 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
     nonVocab.push({
       kind: 'grammar',
       id: e.grammarId,
+      slot: null,
+      mode: e.mode,
+      dueAt: e.dueAt,
+      isFocus: e.isFocus,
+      state: e.state,
+      schedule: e.schedule,
+    });
+  }
+  /* IDIOM-SRS (2026-12-19): the idiom's ONE review item — the served FACE
+   * (ja-meaning / meaning-ja) is the transient `mode`, never part of the
+   * identity. ONE entry per idiom per due occasion. */
+  for (const e of idiom) {
+    nonVocab.push({
+      kind: 'idiom',
+      id: e.idiomId,
       slot: null,
       mode: e.mode,
       dueAt: e.dueAt,

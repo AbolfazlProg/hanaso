@@ -267,6 +267,6 @@ describe('pack hygiene', () => {
     expect(m.payloadDigest).toMatch(/^[0-9a-f]{64}$/);
     expect(m.sourceDigest).toMatch(/^[0-9a-f]{64}$/);
     expect(m.gitCommit).toMatch(/^[0-9a-f]{40}$/);
-    expect(counts.stations).toBe(30);
+    expect(counts.stations).toBe(31);
   });
 });

@@ -806,3 +806,79 @@ describe('R17 — the three-face grammar dossier (grammar review 2026-12-16)', (
     });
   }
 });
+
+/* ------------------------------------------------------------------ R18 */
+
+/**
+ * IDIOM-REVIEW (2026-12-19) — the two-face idiom dossier law.
+ *
+ * The adaptive idiom review serves ONE review item per idiom with EXACTLY TWO
+ * assessment faces (Japanese → Meaning and Meaning → Japanese) off the SAME
+ * authored dossier. This rule enforces the dossier on EVERY idiom in the
+ * corpus — published chapters AND compiled drafts:
+ *  - the reference block (expression / reading / meaning / explanation /
+ *    examples) is complete;
+ *  - Face A (Japanese → Meaning) is served by the expression + reading;
+ *  - Face B (Meaning → Japanese) carries a Persian-only cue that never leaks
+ *    the expression, its reading, or any Japanese text (the LEAK rule);
+ *  - each idiom has EXACTLY ONE dedicated idiom-card station (one review item).
+ */
+const JP_RE = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+
+describe('R18 — the two-face idiom dossier (idiom review 2026-12-19)', () => {
+  for (const { chapter, kind } of corpus()) {
+    it(`chapter ${chapter.slug} (${kind})`, () => {
+      const idioms = chapter.idioms ?? [];
+      const idiomCards = chapter.stations.flatMap((s) =>
+        s.blocks.flatMap((b) => (b.kind === 'idiom-card' ? [{ station: s, idiomId: b.idiomId }] : [])),
+      );
+      for (const i of idioms) {
+        const where = `${chapter.slug}/${i.id}`;
+        // — the reference block —
+        expect(i.expressionJa.trim(), `${where}: expressionJa missing`).toBeTruthy();
+        expect(i.readingKana.trim(), `${where}: readingKana missing`).toBeTruthy();
+        expect(i.meaningFa.trim(), `${where}: meaningFa missing`).toBeTruthy();
+        expect(i.explanationFa.trim(), `${where}: explanationFa missing`).toBeTruthy();
+        expect(i.examples.length, `${where}: examples empty`).toBeGreaterThan(0);
+        for (const ex of i.examples) {
+          expect(ex.ja.trim(), `${where}: an example has no Japanese`).toBeTruthy();
+          expect(ex.fa.trim(), `${where}: example «${ex.ja}» has no Persian translation`).toBeTruthy();
+        }
+
+        // — Face B (Meaning → Japanese): a Persian-only, leak-free,
+        //   SITUATIONAL cue (pre-release 2026-12-19: a real situation with a
+        //   production question — never a bare short translation) —
+        const cue = i.review?.meaningToJa?.promptFa?.trim();
+        expect(cue, `${where}: review.meaningToJa.promptFa missing`).toBeTruthy();
+        expect(cue!.length, `${where}: the production cue is too short/ambiguous`).toBeGreaterThanOrEqual(40);
+        expect(cue, `${where}: the production cue must invite production`).toContain('؟');
+        expect(cue === i.meaningFa.trim(), `${where}: the production cue is a bare translation`).toBe(false);
+        expect(
+          cue === (i.persianEquivalentFa ?? cue!)!.trim(),
+          `${where}: the production cue is the bare equivalent`,
+        ).toBe(false);
+        expect(
+          (cue ?? '').includes(i.expressionJa) || (cue ?? '').includes(i.readingKana),
+          `${where}: the production cue leaks the expression/reading`,
+        ).toBe(false);
+        expect(JP_RE.test(cue ?? ''), `${where}: the production cue contains Japanese text`).toBe(false);
+        for (const alt of i.review?.meaningToJa?.alternativesJa ?? []) {
+          expect(alt.trim(), `${where}: an empty alternative answer`).toBeTruthy();
+          expect(alt === i.expressionJa, `${where}: alternative «${alt}» duplicates the primary answer`).toBe(false);
+        }
+
+        // — ONE idiom-card station per idiom —
+        const stations = idiomCards.filter((c) => c.idiomId === i.id);
+        expect(stations.length, `${where}: expected exactly one idiom-card station`).toBe(1);
+        expect(stations[0]!.station.type, `${where}: idiom-card outside an idiom station`).toBe('idiom');
+      }
+      // no orphan idiom-card (a card whose idiom is not declared on the chapter)
+      for (const c of idiomCards) {
+        expect(
+          idioms.some((i) => i.id === c.idiomId),
+          `${chapter.slug}: idiom-card ${c.idiomId} has no chapter.idioms entry`,
+        ).toBe(true);
+      }
+    });
+  }
+});

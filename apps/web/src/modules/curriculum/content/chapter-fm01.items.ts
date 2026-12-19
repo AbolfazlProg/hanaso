@@ -17,7 +17,7 @@
  * wordAudio ids = the DD-119 independent-audio contract (assets pending the audio task —
  * the UI falls back to the source-line audio honestly until files land).
  */
-import type { ExpressionItem, GrammarCluster, VocabItem } from '../types';
+import type { ExpressionItem, GrammarCluster, IdiomItem, VocabItem } from '../types';
 
 const L = (n: number) => `s-first-meeting-01-l${n}`;
 
@@ -494,5 +494,128 @@ export const FM01_EXPRESSIONS: ExpressionItem[] = [
     replyFa: 'معمولاً گفتگو ادامه پیدا می‌کند یا همان موضوع جمع‌بندی می‌شود',
     lineRef: L(11),
     fsrs: { chrk: 'chrk-fm01-wakarimashita' },
+  },
+];
+
+/* ------------------------------------------------------------------ idioms
+ * IDIOM-REVIEW 2026-12-19 — the chapter's three IDIOM TARGETS. Every field is
+ * AUTHORED from the real Japanese usage (no invented origins; the historical
+ * origin of a kotowaza is deliberately NOT claimed without a reliable source).
+ * Each idiom = ONE review item with EXACTLY TWO facets sharing ONE FSRS card:
+ *   A. Japanese → Meaning — front: the expression + its reading.
+ *   B. Meaning → Japanese — front: a Persian-only cue (never the expression).
+ * The full dossier below is the teaching card AND the shared review back.
+ */
+export const FM01_IDIOMS: IdiomItem[] = [
+  {
+    id: 'idi-neko-no-te',
+    expressionJa: '猫の手も借りたい',
+    readingKana: 'ねこのてもかりたい',
+    termFurigana: '猫の手も借りたい[ねこのてもかりたい]',
+    category: 'kanyoku',
+    meaningFa: 'آن‌قدر گرفتار و سرشار از کارم که حتی به کمک یک گربه هم نیاز دارم.',
+    literalMeaningFa: 'حتی دستِ یک گربه را هم می‌خواهم قرض بگیرم.',
+    persianEquivalentFa: 'دست به دامن هر کسی شدن؛ گرفتاریِ شدید.',
+    explanationFa:
+      '«手を借りる» یعنی «دست قرض گرفتن / کمک گرفتن». تصویرِ گربه برای شوخ‌طبعی است: گربه کمک چندانی نمی‌کند، ولی آن‌قدر گرفتاری هستی که حتی کمک او را هم می‌پذیری. این اصطلاح گرفتاریِ شدید را با لحنی طنزآمیز بیان می‌کند.',
+    usageContextFa:
+      'در موقعیت‌های غیررسمی تا نیمه‌رسمی، وقتی می‌خواهی میزان گرفتاری‌ات را با شوخ‌طبعی بگویی؛ مثلاً وقتی کسی پیشنهاد کمک می‌دهد.',
+    registerFa: 'محاوره‌ای / نیمه‌رسمی',
+    nuanceFa: 'بار احساسی خنثی تا شوخ؛ نه شکایت تلخ، بلکه بیان طنزآمیزِ گرفتاری.',
+    grammarPatternFa:
+      'معمولاً به شکل «猫の手も借りたい» یا «猫の手も借りたいほど忙しい» (آن‌قدر گرفتارم که …) به کار می‌رود.',
+    examples: [
+      {
+        ja: '今週は仕事が山ほどあって、猫の手も借りたい。',
+        readingFa: 'こんしゅうはしごとがやまほどあって、ねこのてもかりたい。',
+        fa: 'این هفته آن‌قدر کار دارم که حتی به کمک یک گربه هم نیاز دارم.',
+      },
+      {
+        ja: '猫の手も借りたいほど忙しいから、今日は無理だ。',
+        readingFa: 'ねこのてもかりたいほどいそがしいから、きょうはむりだ。',
+        fa: 'آن‌قدر گرفتارم که حتی به یک گربه هم نیاز دارم؛ امروز نمی‌شود.',
+      },
+    ],
+    commonMistakesFa: [
+      '«猫の手も借りたい» را با «猫の手も借りない» (معنای منفی) اشتباه نگیر؛ در این اصطلاح «たい» یعنی «می‌خواهم».',
+    ],
+    review: {
+      meaningToJa: {
+        promptFa:
+          'آن‌قدر درگیر کارها شده‌ای که به هر کمکی — حتی کمک یک گربه — نیاز داری و می‌خواهی این گرفتاری را با لحنی شوخی بگویی. از چه عبارت ژاپنی استفاده می‌کنی؟',
+      },
+    },
+  },
+  {
+    id: 'idi-isseki-nichou',
+    expressionJa: '一石二鳥',
+    readingKana: 'いっせきにちょう',
+    termFurigana: '一石二鳥[いっせきにちょう]',
+    category: 'yojijukugo',
+    meaningFa: 'با یک کار، دو هدف را همزمان پیش بردن؛ یک تیر و دو نشان.',
+    literalMeaningFa: 'یک سنگ، دو پرنده.',
+    persianEquivalentFa: 'با یک تیر دو نشان زدن.',
+    explanationFa:
+      'تصویر: یک سنگ پرتاب می‌کنی و دو پرنده را می‌زنی. یعنی یک عمل یا یک هزینه دو سود و نتیجه دارد. در ژاپنی بسیار رایج است و در برنامه‌ریزی و تصمیم‌گیری به کار می‌رود.',
+    usageContextFa: 'برای کارها یا خریدهایی که همزمان دو فایده دارند؛ مثلاً کتابی که هم زبان یاد می‌دهد و هم فرهنگ.',
+    registerFa: 'خنثی / کمی رسمی',
+    nuanceFa: 'بار مثبت و کاربردی؛ تأکید بر بهره‌وری، نه شانس.',
+    grammarPatternFa: 'به شکل «一石二鳥だ» یا «一石二鳥になる»؛ اغلب با 名詞+の یا で می‌آید.',
+    examples: [
+      {
+        ja: '駅前の新しいカフェは安くて静かで、勉強にも休憩にも使える。一石二鳥だ。',
+        readingFa:
+          'えきまえのあたらしいカフェはやすくてしずかで、べんきょうにもきゅうけいにもつかえる。いっせきにちょうだ。',
+        fa: 'کافهٔ جدید جلوی ایستگاه هم ارزان است هم آرام؛ هم برای درس خواندن و هم استراحت خوب است. یک تیر و دو نشان.',
+      },
+      {
+        ja: 'この本を買えば、語彙も増えるし、読解の練習にもなる。一石二鳥だ。',
+        readingFa: 'このほんをかえば、ごいもふえるし、どっかいのれんしゅうにもなる。いっせきにちょうだ。',
+        fa: 'اگر این کتاب را بخری، هم واژگانت زیاد می‌شود هم تمرین درک مطلب می‌کنی؛ یک تیر و دو نشان.',
+      },
+    ],
+    commonMistakesFa: ['دربارهٔ یک عمل عمدی و برنامه‌ریزی‌شده است، نه دو اتفاق ناخواسته.'],
+    review: {
+      meaningToJa: {
+        promptFa: 'می‌خواهی بگویی با انجام یک کار، به دو نتیجهٔ مثبت دست پیدا کردی. از چه عبارت ژاپنی استفاده می‌کنی؟',
+      },
+    },
+  },
+  {
+    id: 'idi-nanakorobi-yaoki',
+    expressionJa: '七転び八起き',
+    readingKana: 'ななころびやおき',
+    termFurigana: '七転び八起き[ななころびやおき]',
+    category: 'kotowaza',
+    meaningFa: 'هر بار که می‌افتی بلند شو و ادامه بده؛ پشتکار و تاب‌آوری پس از شکست.',
+    literalMeaningFa: 'هفت بار زمین خوردن، هشت بار برخاستن.',
+    persianEquivalentFa: 'هر بار که افتادی، بلند شو و ادامه بده.',
+    explanationFa:
+      'عدد هفت و هشت در ژاپنی نماد «بارها» است؛ یعنی حتی اگر بارها شکست بخوری، یک بار بیشتر برمی‌خیزی. این ضرب‌المثل دربارهٔ تاب‌آوری و ادامه دادن است.',
+    usageContextFa: 'وقتی کسی بعد از شکست دوباره تلاش می‌کند؛ در جمع‌های انگیزشی، تربیت کودک، ورزش و کار.',
+    registerFa: 'ضرب‌المثل / نیمه‌رسمی',
+    nuanceFa: 'بار احساسی مثبت و دلگرم‌کننده؛ تأکید بر پشتکار، نه سرسختی کورکورانه.',
+    grammarPatternFa: 'اغلب با 「七転び八起きで」 یا 「七転び八起きの精神»؛ به شکل «〜ように» هم می‌آید.',
+    examples: [
+      {
+        ja: '試験に三回落ちたけど、七転び八起きでもう一度挑戦する。',
+        readingFa: 'しけんにさんかいおちたけど、ななころびやおきでもういちどちょうせんする。',
+        fa: 'سه بار در آزمون رد شدم، اما با روحیهٔ «هفت بار زمین خوردن، هشت بار برخاستن» دوباره تلاش می‌کنم.',
+      },
+      {
+        ja: '七転び八起きの精神で、小さい失敗を恐れずに続けよう。',
+        readingFa: 'ななころびやおきのせいしんで、ちいさいしっぱいをおそれずにつづけよう。',
+        fa: 'با روحیهٔ «هر بار که افتادی بلند شو»، از شکست‌های کوچک نترس و ادامه بده.',
+      },
+    ],
+    commonMistakesFa: [
+      'با «転んでもただでは起きない» (هر شکست را جبران می‌کنم) اشتباه نگیر؛ آن یکی بار معنایی حسابگرانه‌تری دارد.',
+    ],
+    review: {
+      meaningToJa: {
+        promptFa:
+          'می‌خواهی از کسی بگویی که بارها شکست خورده یا زمین خورده، اما هر بار دوباره بلند شده و ادامه داده است. از چه عبارت ژاپنی استفاده می‌کنی؟',
+      },
+    },
   },
 ];

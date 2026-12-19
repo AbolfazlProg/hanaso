@@ -69,6 +69,7 @@ export default async function ReviewPage() {
       ['vocab', fa.reviewHub.vocabTitle, stats.vocab.dueCards],
       ['kanji', 'مرور کانجی', stats.kanji.dueCards],
       ['grammar', 'مرور گرامر', stats.grammar.dueCards],
+      ['idiom', 'مرور اصطلاحات', stats.idiom.dueCards],
       ['phrases', 'مرور عبارت‌ها', stats.phrases.dueCards],
       ['legacy', 'سایر', stats.legacy.dueCards],
     ] as const
@@ -124,6 +125,15 @@ export default async function ReviewPage() {
       enabled: true,
       dueCards: stats.grammar.dueCards,
       cardsTotal: stats.grammar.cardsTotal,
+    },
+    {
+      key: 'idiom',
+      href: '/review/idiom',
+      title: 'مرور اصطلاحات',
+      lead: fa.reviewHub.idiomLead,
+      enabled: true,
+      dueCards: stats.idiom.dueCards,
+      cardsTotal: stats.idiom.cardsTotal,
     },
     {
       key: 'phrases',
@@ -255,19 +265,48 @@ export default async function ReviewPage() {
           </p>
         ) : null}
 
-        {/* ——— §۷: the REAL FSRS logic, honestly explained ——— */}
+        {/* ——— §۷: the REAL FSRS logic, honestly explained (PRE-RELEASE
+            2026-12-19 — the owner-approved text, structured for mobile) ——— */}
         <details className="mt-8 rounded-2xl border border-ink-faint/40 bg-card px-5 py-4" data-fsrs-explainer>
           <summary className="flex cursor-pointer items-center gap-2 text-body font-bold text-indigo-deep">
             <Info aria-hidden className="size-4" />
             {fa.reviewHub.explainTitle}
           </summary>
-          <div className="mt-3 flex flex-col gap-2 text-small leading-[var(--leading-fa)] text-ink-soft">
+          <div className="mt-3 flex flex-col gap-4 text-small leading-[var(--leading-fa)] text-ink-soft">
             <p>{fa.reviewHub.explainLead}</p>
-            <p>{fa.reviewHub.explainDue}</p>
-            <p>{fa.reviewHub.explainNew}</p>
-            <p>{fa.reviewHub.explainMinutes}</p>
-            <p>{fa.reviewHub.explainRatings}</p>
-            <p className="text-ink-faint">{fa.reviewHub.explainUnits}</p>
+            <div className="flex flex-col gap-1.5">
+              <p className="font-bold text-ink">{fa.reviewHub.explainRatingsTitle}</p>
+              <ul className="flex flex-col gap-1">
+                {fa.reviewHub.explainRatings.map((line) => (
+                  <li key={line} className="flex flex-col">
+                    {line}
+                  </li>
+                ))}
+              </ul>
+              <p>{fa.reviewHub.explainInterval}</p>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <p className="font-bold text-ink">{fa.reviewHub.explainRepeatTitle}</p>
+              <p>{fa.reviewHub.explainRepeat}</p>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <p className="font-bold text-ink">{fa.reviewHub.explainFacetsTitle}</p>
+              <p>{fa.reviewHub.explainFacets}</p>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <p className="font-bold text-ink">{fa.reviewHub.explainSkipTitle}</p>
+              <p>{fa.reviewHub.explainSkip}</p>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <p className="font-bold text-ink">{fa.reviewHub.explainUnitsTitle}</p>
+              <ul className="flex flex-col gap-1">
+                {fa.reviewHub.explainUnits.map((line) => (
+                  <li key={line} className="flex flex-col">
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </details>
       </main>

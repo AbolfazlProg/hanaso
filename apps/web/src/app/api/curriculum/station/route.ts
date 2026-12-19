@@ -808,6 +808,37 @@ async function handleStationPost(req: Request): Promise<Response> {
     );
   }
   /*
+   * IDIOM-SRS (IDIOM-REVIEW mission 2026-12-19 «یک اصطلاح، یک Review Item، دو
+   * وجه، یک FSRS»): completing the dedicated idiom station enrolls each taught
+   * idiom's ONE review card — the two faces (ja-meaning / meaning-ja) are modes
+   * of that card, never independent schedules. Only the station's OWN idiom-card
+   * targets enroll (a word merely seen in dialogue enrolls nothing).
+   */
+  let idiomEnrolled = 0;
+  const stationIdiomIds = station.blocks
+    .flatMap((b) => (b.kind === 'idiom-card' ? [b.idiomId] : []))
+    .filter((idiomId, i, all) => all.indexOf(idiomId) === i);
+  if (station.type === 'idiom' && stationIdiomIds.length > 0) {
+    try {
+      const { getIdiomSrsStore } = await import('@/lib/poc/stores');
+      const idiomResult = await getIdiomSrsStore().enroll(userId, stationIdiomIds, station.slug, new Date());
+      idiomEnrolled = idiomResult.enrolled.length;
+    } catch (err) {
+      console.error('anaso/idiom-review] enrollment failed', err);
+    }
+    recordLearningEvent(
+      'fsrs_cards_enrolled',
+      {
+        chapter_id: payload.chapterSlug,
+        station_id: station.slug,
+        items: stationIdiomIds,
+        engine: 'IDIOM-SRS',
+        enrolled_count: idiomEnrolled,
+      },
+      userId,
+    );
+  }
+  /*
    * KANA-SRS (2026-12-05): the NEW kana review system enrolls its per-dimension
    * cards at the SAME moment — completing the station that teaches characters
    * creates their logical cards automatically (mission §4: «پس از آموزش واقعی

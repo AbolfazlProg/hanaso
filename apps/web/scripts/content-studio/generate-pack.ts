@@ -107,6 +107,7 @@ const faType: Record<string, string> = {
   'listen-minimal-pair': 'جفت کمینهٔ شنیداری',
   'listen-who-asked': 'شنیداری خالص: چه/از چه کسی پرسید',
   'produce-template': 'تولید نیمه‌آزاد با قطعه‌ها',
+  'open-production': 'تولید آزاد (متن باز)',
   'gist-select': 'جست مکالمه',
   'kana-recognition': 'تشخیص کانا (گلیف → صدا)',
   'kana-recall': 'بازیافت کانا (روماجی → گلیف)',
@@ -226,7 +227,7 @@ level: ${chapter.levelCode}
 prerequisiteChapter: ${chapter.prerequisiteChapterSlug}
 dialogueSlug: ${chapter.dialogueSlug}
 estMinutes: ${chapter.estMinutes}
-counts: {stations: ${snap.stations.length}, exercises: ${Object.keys(allExercises).length}, words: ${snap.words.length}, grammar: ${snap.grammar.length}, expressions: ${snap.expressions.length}, kanji: ${snap.kanji.length}, dialogueLines: ${snap.dialogue.lines.length}}
+counts: {stations: ${snap.stations.length}, exercises: ${Object.keys(allExercises).length}, words: ${snap.words.length}, grammar: ${snap.grammar.length}, expressions: ${snap.expressions.length}, idioms: ${(snap.idioms ?? []).length}, kanji: ${snap.kanji.length}, dialogueLines: ${snap.dialogue.lines.length}}
 protected: [شناسه‌های سیستمی, روابط Knowledge Registry, پیش‌نیازها, ترتیب ایستگاه‌ها, ترتیب/نوع بلوک‌ها, بانک تسلط, fsrsItems]
 editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌ها(برچسب), پاسخ درست, Hint, بازخورد, مثال‌ها(در محدودهٔ دانش), difficulty, op]
 ---
@@ -372,6 +373,33 @@ ${e.taarofNoteFa ? `- نکتهٔ تعارف: ${e.taarofNoteFa}` : ''}
 - خط منبع: \`${e.lineRef}\` · کارت FSRS: \`${e.fsrs.chrk}\``,
   )
   .join('\n\n')}
+`,
+  'utf8',
+);
+
+writeFileSync(
+  path.join(PACK_DIR, 'reference', 'idioms.md'),
+  `---
+schemaVersion: 1
+doc: reference-idioms
+chapter: ${chapter.slug}
+---
+
+# مرجع اصطلاحات فصل (${faNum((snap.idioms ?? []).length)} اصطلاح — شناسه‌ها محافظت‌شده)
+
+${(snap.idioms ?? [])
+  .map(
+    (i: any) => `### \`${i.id}\` — ${i.expressionJa}
+- دسته: ${i.category}
+- خوانش: ${i.readingKana}
+- معنی اصطلاحی: ${i.meaningFa}
+- توضیح: ${i.explanationFa}
+- سرنخ وجه Meaning → Japanese: ${i.review?.meaningToJa?.promptFa ?? '—'}
+- مثال‌ها: ${(i.examples ?? []).length}`,
+  )
+  .join('\n\n')}
+
+> هر اصطلاح یک Review Item با دقیقاً دو وجه دارد: Japanese → Meaning و Meaning → Japanese.
 `,
   'utf8',
 );
@@ -572,6 +600,7 @@ function blockHeading(i: number, b: any): string {
     'vocab-card': 'واژه‌کارت',
     'expression-card': 'کارت عبارت',
     'kanji-card': 'کارت کانجی',
+    'idiom-card': 'کارت اصطلاح',
     'rule-card': 'کارت قاعده',
     'example-set': 'مجموعهٔ مثال (پلکان fading)',
     'structured-input': 'ورودی ساختاریافته',
@@ -621,7 +650,7 @@ ${toYaml(fm).trim()}
 - نوع: \`${st.type}\` · هسته: ${st.core ? 'بله' : 'اختیاری'} · زمان: ~${faNum(st.estMinutes)}′
 - هدف: ${sp.objectiveFa}
 - پیش‌نیازها (محافظت‌شده): ${st.prerequisites.length ? st.prerequisites.map((p: string) => `\`${p}\``).join(' · ') : '—'}
-- خطوط مکالمه: ${st.lineRefs.map((l: string) => `\`${l}\``).join(' · ')}
+- خطوط مکالمه: ${st.lineRefs.length > 0 ? st.lineRefs.map((l: string) => `\`${l}\``).join(' · ') : '—'}
 - در این ایستگاه تدریس می‌شود: ${km.taughtHere.length ? km.taughtHere.map((t: string) => `\`${t}\``).join(' · ') : '—'}
 
 > بلوک‌ها به همین ترتیب اجرا می‌شوند (ترتیب/نوع بلوک محافظت‌شده). متن‌های فارسیِ داخل بلوک‌ها قابل بازطراحی‌اند.
@@ -704,6 +733,7 @@ for (const rf of [
   'vocabulary',
   'grammar',
   'expressions',
+  'idioms',
   'kanji',
   'dialogue',
   'audio',

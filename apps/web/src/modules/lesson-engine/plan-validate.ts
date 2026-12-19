@@ -132,6 +132,18 @@ export function gateP1ValidatePlan(
         );
       }
     });
+    (plan.idioms ?? []).forEach((i) => {
+      const d = domainOf(i.teachStationId);
+      if (!d) push('P1-MAP', 'hard', `idioms[${i.id}]`, `ایستگاه تدریس ${i.teachStationId} در نقشه نیست.`);
+      else if (d !== 'idiom') {
+        push(
+          'P1-MAP',
+          'hard',
+          `idioms[${i.id}]`,
+          `اصطلاح به ایستگاه دامنهٔ ${d} واگذار شده — اصطلاح باید در ایستگاه idiom تدریس شود.`,
+        );
+      }
+    });
     // every teaching station of a content domain carries at least one assigned item
     for (const s of stations) {
       if (s.type !== 'teaching') continue;
@@ -139,6 +151,7 @@ export function gateP1ValidatePlan(
         ...plan.vocabulary.filter((v) => v.teachStationId === s.id),
         ...plan.grammar.filter((g) => g.teachStationId === s.id),
         ...plan.expressions.filter((e) => e.teachStationId === s.id),
+        ...(plan.idioms ?? []).filter((i) => i.teachStationId === s.id),
         ...plan.kanji.filter((k) => k.teachStationId === s.id),
       ];
       if (
@@ -253,6 +266,13 @@ export function gateP1ValidatePlan(
 
   /* ---- P1-BUDGET: framework budgets at plan level ---- */
   run('P1-BUDGET', () => {
+    if ((plan.idioms ?? []).length > 12)
+      push(
+        'P1-BUDGET',
+        'soft',
+        'idioms',
+        `بودجهٔ اصطلاحات حداکثر ۱۲ هدف است — طرح ${(plan.idioms ?? []).length} دارد؛ برای فصل‌های جدید باید با دلیل ثبت شود.`,
+      );
     if (plan.grammar.length > ENGINE_CONFIG.grammarPerChapter.max)
       push(
         'P1-BUDGET',

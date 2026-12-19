@@ -22,7 +22,13 @@
  *    `enabled:false` — no fake zeros dressed as real counts, no fake cards;
  *  - store outages degrade one category to null without poisoning the others.
  */
-import { getFsrsReviewStore, getGrammarSrsStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import {
+  getFsrsReviewStore,
+  getGrammarSrsStore,
+  getIdiomSrsStore,
+  getKanaSrsStore,
+  getVocabSrsStore,
+} from '@/lib/poc/stores';
 import { buildKanaSrsQueueWithCount, KANA_SRS_DIMENSIONS, type KanaSrsCard } from '@/modules/kana-srs/scheduler';
 import {
   buildUnifiedReviewQueue,
@@ -133,6 +139,8 @@ export interface ReviewStats {
   legacy: ReviewCategoryStats;
   kanji: ReviewCategoryStats;
   grammar: ReviewCategoryStats;
+  /** IDIOM-SRS (2026-12-19): the idiom engine's own cards. */
+  idiom: ReviewCategoryStats;
   phrases: ReviewCategoryStats;
   /** Sum of enabled categories' PRIMARY due cards (one per word/kana/item).
    *  null only if EVERY read failed. This is the nav/Home/Hub/session number. */
@@ -244,6 +252,7 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   const legacy = emptyCategory(false);
   const kanji = emptyCategory(true);
   const grammar = emptyCategory(true);
+  const idiom = emptyCategory(true);
   const phrases = emptyCategory(true);
 
   const safe = async <T>(fn: () => Promise<T>): Promise<T | null> => {
@@ -266,6 +275,7 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     legacyCards,
     legacyReviewed,
     grammarCards,
+    idiomCards,
     sessionRemaining,
     unified,
   ] = (await Promise.all([
@@ -279,6 +289,8 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
      * category total is the engine count + the still-live legacy gr rows
      * (retired rows leave the grammar bucket by their kind). */
     safe(() => getGrammarSrsStore().listCards(learnerId)),
+    /* IDIOM-SRS (2026-12-19): the idiom engine's OWN cards — no legacy twin. */
+    safe(() => getIdiomSrsStore().listCards(learnerId)),
     safe(() => sumSessionRemaining(learnerId)),
     safe(() => buildUnifiedReviewQueue(learnerId, now, 200)),
   ])) as [
@@ -289,20 +301,23 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     Array<{ itemId: string; kind: string; due: Date; state: number }> | null,
     number | null,
     Array<{ grammarId: string }> | null,
+    Array<{ idiomId: string }> | null,
     number | null,
     UnifiedReviewEntry[] | null,
   ];
 
   const counts = unified ? countByCategory(unified, now, dayStart) : null;
-  const buckets: Record<'kana' | 'vocab' | 'kanji' | 'grammar' | 'phrases' | 'legacy', ReviewCategoryStats> = {
-    kana,
-    vocab,
-    kanji,
-    grammar,
-    phrases,
-    legacy,
-  };
-  for (const cat of ['kana', 'vocab', 'kanji', 'grammar', 'phrases', 'legacy'] as const) {
+  const buckets: Record<'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases' | 'legacy', ReviewCategoryStats> =
+    {
+      kana,
+      vocab,
+      kanji,
+      grammar,
+      idiom,
+      phrases,
+      legacy,
+    };
+  for (const cat of ['kana', 'vocab', 'kanji', 'grammar', 'idiom', 'phrases', 'legacy'] as const) {
     const c = counts?.[cat];
     if (!c) {
       buckets[cat]!.dueTurns = null;
@@ -350,6 +365,7 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     phrases.cardsTotal = phrasesLegacy;
     legacy.cardsTotal = otherLegacy;
   }
+  if (idiomCards) idiom.cardsTotal = idiomCards.length;
 
   // ——— today's submitted reviews (revlog rows) ———
   kana.todayReviewed = kanaReviewed;
@@ -358,7 +374,7 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
   // the legacy bucket (no fake per-category split without a revlog kind scan)
   legacy.todayReviewed = legacyReviewed;
 
-  const categoryList: ReviewCategoryStats[] = [kana, vocab, kanji, grammar, phrases, legacy];
+  const categoryList: ReviewCategoryStats[] = [kana, vocab, kanji, grammar, idiom, phrases, legacy];
   const dueValues = categoryList.map((c) => c.dueCards);
   const turnValues = categoryList.map((c) => c.dueTurns);
   const totalDue = dueValues.every((v) => v === null) ? null : dueValues.reduce<number>((a, v) => a + (v ?? 0), 0);
@@ -376,6 +392,7 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     legacy,
     kanji,
     grammar,
+    idiom,
     phrases,
     totalDue,
     totalDueTurns,

@@ -41,7 +41,8 @@ import { ArrowLeft, Mic, MicOff, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
-import { FuriganaText, type FuriganaToken } from '@/components/patterns/furigana-text';
+import { SmartJaText } from '@/components/patterns/smart-ja-text';
+import { WordFormText } from '@/components/patterns/word-form-text';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { WritingReviewStepper } from '@/components/review-card/writing-stepper';
 import { VocabBack, jaTermSizeClass } from '@/components/review-card/vocab-back';
@@ -155,44 +156,22 @@ export function VocabWritingPad({
  *  An untaught reading is open by default; a fully-taught word hides the ruby
  *  and a tiny «نمایش خوانش» button reveals it. The term itself is NOT a
  *  button, so tapping the word still flips the card. */
-function FrontTerm({
-  card,
-  term,
-  marker,
-  useKanji,
-}: {
-  card: VocabSrsReviewCard;
-  term: string;
-  marker: string;
-  useKanji: boolean;
-}) {
-  const [revealed, setRevealed] = useState(false);
-  const furiganaOpen = useKanji && !card.wordForm.kanjiReady;
-  const tokens: FuriganaToken[] = useKanji
-    ? card.wordForm.segments.map((s) =>
-        s.kind === 'kanji' && (furiganaOpen || (revealed && s.reading))
-          ? { t: 'ruby', base: s.text, rt: s.reading! }
-          : { t: 'plain', v: s.text },
-      )
-    : [{ t: 'plain', v: term }];
+function FrontTerm({ card, marker, useKanji }: { card: VocabSrsReviewCard; marker: string; useKanji: boolean }) {
+  /* PRE-RELEASE 2026-12-19 — the shared word renderer (the restored law):
+   * kana form while any required kanji is untaught, the kanji form after,
+   * furigana hidden by default and ONE TAP on the word toggling the ruby.
+   * The learner's kanji-display OFF choice forces the word's kana form. */
   return (
     <div className="flex flex-col items-center gap-1">
       <div data-vocab-front={marker}>
-        <FuriganaText
-          tokens={tokens}
-          className={`${jaTermSizeClass(term)} max-w-full font-black leading-tight break-words text-ink`}
+        <WordFormText
+          wordForm={card.wordForm}
+          kanaFallback={card.kanaForm || card.readingKana}
+          forceKana={!useKanji}
+          surface={marker}
+          className={`${jaTermSizeClass(card.wordForm.form)} max-w-full font-black leading-tight break-words text-ink`}
         />
       </div>
-      {useKanji && !furiganaOpen && !revealed ? (
-        <button
-          type="button"
-          onClick={() => setRevealed(true)}
-          data-no-flip
-          className="text-micro font-bold text-ink-soft underline underline-offset-4"
-        >
-          {fa.vocabReview.readingShow}
-        </button>
-      ) : null}
     </div>
   );
 }
@@ -491,12 +470,10 @@ export function VocabReviewRunner({
 
   /* The per-facet FRONT — asks ONLY this facet's question (the LEAK rule).
    * speaking is a production exercise: the word + meaning ARE the prompt.
-   * ADDENDUM §3 (Issue #265): the STANDARD kanji form always renders when
-   * the word has one — the learner's display choice may still switch to the
-   * word's full KANA form (the reading), but never to a mixed hybrid. */
-  const frontTerm =
-    kanjiDisplayEnabled || card.kanaForm === '' ? card.displayTerm || card.term : card.kanaForm || card.term;
-
+   * PRE-RELEASE 2026-12-19: the word display is the shared WordFormText law —
+   * the kana form until every required kanji is taught, the kanji form
+   * after, furigana hidden by default (tap the word to toggle). The
+   * learner's kanji-display OFF choice still forces the full kana form. */
   const front = (
     <>
       {/* ROOT-FIX §5 (Issue #247) — the front asks ONLY its question: no facet
@@ -504,7 +481,7 @@ export function VocabReviewRunner({
           whole face. The back keeps the small identity strip. */}
 
       {card.facet === 'recognition' ? (
-        <FrontTerm card={card} term={frontTerm} marker="term" useKanji={kanjiDisplayEnabled || card.kanaForm === ''} />
+        <FrontTerm card={card} marker="term" useKanji={kanjiDisplayEnabled || card.kanaForm === ''} />
       ) : null}
 
       {card.facet === 'listening' ? (
@@ -539,7 +516,10 @@ export function VocabReviewRunner({
       {card.facet === 'contextual' && card.contextualMode !== 'situational' && card.cloze ? (
         <div className="flex w-full flex-col items-center gap-2">
           <JaBlock className="max-w-sm text-lead font-bold leading-loose" data-vocab-front="cloze">
-            {card.cloze.blanked}
+            {/* THE SHARED SENTENCE LAW — the blanked sentence renders through
+                SmartJaText (law-aware ruby on the OTHER words; the target is
+                blanked by the content itself, so nothing leaks). */}
+            <SmartJaText text={card.cloze.blanked} />
           </JaBlock>
           {/* ROOT-FIX §4 (Issue #247) — the sentence's COMPLETE, natural Persian
                translation rides the front. No masking: the learner must
@@ -586,12 +566,7 @@ export function VocabReviewRunner({
 
       {card.facet === 'speaking' ? (
         <div className="flex flex-col items-center gap-3" data-no-flip>
-          <FrontTerm
-            card={card}
-            term={frontTerm}
-            marker="speaking-term"
-            useKanji={kanjiDisplayEnabled || card.kanaForm === ''}
-          />
+          <FrontTerm card={card} marker="speaking-term" useKanji={kanjiDisplayEnabled || card.kanaForm === ''} />
           <p className="text-body font-bold text-ink">{card.meaningFa}</p>
           {/* ROOT-FIX §3 (Issue #247) — every action button on this card is
               ONE uniform size: same height, same min-width, same padding,

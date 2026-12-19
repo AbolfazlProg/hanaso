@@ -105,6 +105,10 @@ const RULES = {
   fsrsUnique:
     'FSRS-UNIQUE (HANASO-PEDAGOGICAL-STANDARD §6.3 — one review identity per concept; no fsrsItem reused across stations)',
   unitCoverage: 'UNIT-COVERAGE (HANASO-PEDAGOGICAL-STANDARD §4.3 — every station belongs to exactly one mission/unit)',
+  idiomDossier:
+    'IDIOM-DOSSIER (IDIOM-REVIEW 2026-12-19 — every idiom carries a full dossier and exactly two leak-free facets)',
+  idiomStation:
+    'IDIOM-STATION (IDIOM-REVIEW 2026-12-19 — every idiom has exactly one dedicated idiom station; idiom-cards live only there)',
 } as const;
 
 /** Validate one chapter against its level policy. Returns [] when shippable. */
@@ -356,6 +360,78 @@ export function validateChapter(chapter: Chapter, level: LevelPolicy): ContentVi
       rule: RULES.estMinutes,
       message: `${chapter.slug}: declared estMinutes ${chapter.estMinutes} ≠ station sum ${estSum}`,
     });
+  }
+
+  /* ---- IDIOM-REVIEW (2026-12-19): the published Idiom Target contract — a
+   * full dossier, EXACTLY two facets, and a leak-free Meaning → Japanese cue
+   * (the front never carries the expression, its reading, or any Japanese). */
+  const JP_RE = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+  const idiomCardsById = new Map<string, string[]>();
+  for (const station of chapter.stations) {
+    for (const b of station.blocks) {
+      if (b.kind !== 'idiom-card') continue;
+      if (station.type !== 'idiom')
+        v.push({
+          rule: RULES.idiomStation,
+          message: `${chapter.slug}: idiom-card ${b.id} lives in ${station.slug} (type ${station.type}) — idiom cards belong only in an idiom station`,
+        });
+      idiomCardsById.set(b.idiomId, [...(idiomCardsById.get(b.idiomId) ?? []), station.slug]);
+    }
+  }
+  for (const i of chapter.idioms ?? []) {
+    const where = `${chapter.slug}: idiom ${i.id}`;
+    if (!i.expressionJa.trim() || !i.readingKana.trim() || !i.meaningFa.trim() || !i.explanationFa.trim())
+      v.push({
+        rule: RULES.idiomDossier,
+        message: `${where}: expression/reading/meaningFa/explanationFa are all required`,
+      });
+    if (!i.examples || i.examples.length === 0)
+      v.push({ rule: RULES.idiomDossier, message: `${where}: at least one natural example is required` });
+    const cue = i.review?.meaningToJa?.promptFa ?? '';
+    if (!cue.trim())
+      v.push({
+        rule: RULES.idiomDossier,
+        message: `${where}: the Meaning → Japanese facet needs its Persian prompt (review.meaningToJa.promptFa)`,
+      });
+    if (cue && (cue.includes(i.expressionJa) || cue.includes(i.readingKana) || JP_RE.test(cue)))
+      v.push({
+        rule: RULES.idiomDossier,
+        message: `${where}: the Meaning → Japanese prompt leaks the answer (Japanese text or the expression/reading)`,
+      });
+    /* PRE-RELEASE 2026-12-19 — the SITUATIONAL cue law: the production
+     * question gives a concrete situation (≥ 40 chars), invites production
+     * with a question, and is never a bare short translation. */
+    if (cue && cue.trim().length < 40)
+      v.push({
+        rule: RULES.idiomDossier,
+        message: `${where}: the Meaning → Japanese prompt is too short/ambiguous — it must describe a concrete situation (≥ 40 chars)`,
+      });
+    if (cue && !cue.includes('؟'))
+      v.push({
+        rule: RULES.idiomDossier,
+        message: `${where}: the Meaning → Japanese prompt must invite production with a question (؟)`,
+      });
+    if (
+      cue &&
+      (cue.trim() === i.meaningFa.trim() || (!!i.persianEquivalentFa && cue.trim() === i.persianEquivalentFa.trim()))
+    )
+      v.push({
+        rule: RULES.idiomDossier,
+        message: `${where}: the Meaning → Japanese prompt is a bare translation — write a real situation instead`,
+      });
+    const stations = idiomCardsById.get(i.id) ?? [];
+    if (stations.length !== 1)
+      v.push({
+        rule: RULES.idiomStation,
+        message: `${where}: expected exactly ONE idiom-card station, found ${stations.length}`,
+      });
+  }
+  for (const [idiomId, stations] of idiomCardsById) {
+    if (!(chapter.idioms ?? []).some((i) => i.id === idiomId))
+      v.push({
+        rule: RULES.idiomStation,
+        message: `${chapter.slug}: idiom-card ${idiomId} has no chapter.idioms entry (orphan card) in ${stations.join(', ')}`,
+      });
   }
 
   return v;

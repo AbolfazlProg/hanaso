@@ -18,6 +18,8 @@ import { KANA_ITEMS_BY_ID } from '@/modules/curriculum/content/kana-items';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { KanaLibraryList, type LibraryItem } from './kana-library-list';
 import { VocabLibraryList, type VocabLibraryItem } from './vocab-library-list';
+import { GenericLibraryList } from './generic-library-list';
+import { LIBRARY_TABS, loadLibraryCategories, type LibraryTabKey } from '@/modules/review/library-categories';
 import Link from 'next/link';
 import { fa } from '@/messages/fa';
 
@@ -31,9 +33,12 @@ import { fa } from '@/messages/fa';
  * buttons, no reveal heartbeat, no session pointer move (mission:
  * «Preview نباید وضعیت FSRS، تاریخچهٔ مرور یا صف کاربر را تغییر دهد»).
  *
- * The architecture knows the other categories (Kanji / Vocabulary / Grammar
- * / Expressions render as «به‌زودی» tabs client-side) — the repository layer
- * is category-shaped from day one, only Kana is operational (mission §3 scope).
+ * PRE-RELEASE 2026-12-19 — the registry-driven Repository: the tabs, the
+ * counts and the generic browse lists come from the REAL review engines
+ * (library-categories.ts), so kanji / grammar / idioms / phrases are first
+ * class citizens of the Repository — one source of truth, no «به‌زودی» for
+ * anything that is actually implemented, and a future engine joins with a
+ * single registry entry.
  */
 export const dynamic = 'force-dynamic';
 
@@ -208,16 +213,25 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     // the empty list stays honest
   }
 
-  const tab = (await searchParams).tab === 'vocab' ? 'vocab' : 'kana';
+  /* PRE-RELEASE 2026-12-19 — the REGISTRY-DRIVEN tabs: the list comes from
+   * the real review engines (LIBRARY_TABS), every implemented category
+   * renders with its TRUE count (the same stores Review All reads), and the
+   * hardcoded «به‌زودی» tabs are gone (a category that is genuinely not
+   * implemented would say so — none is, today). */
+  const categories = await loadLibraryCategories(learnerId);
+  const countByKey = new Map(categories.map((c) => [c.key, c.count]));
+  const itemsByKey = new Map(categories.map((c) => [c.key, c.items]));
+  const requested = (await searchParams).tab as LibraryTabKey | undefined;
+  const tab: LibraryTabKey = LIBRARY_TABS.some((t) => t.key === requested) ? requested! : 'kana';
   const accountDoor = await resolveAccountDoor();
 
-  const TABS = [
-    { key: 'kana', label: fa.library.tabKana, active: tab === 'kana', href: '/library?tab=kana' },
-    { key: 'vocab', label: fa.library.tabVocab, active: tab === 'vocab', href: '/library?tab=vocab' },
-    { key: 'kanji', label: fa.library.tabKanji, active: false, href: null },
-    { key: 'grammar', label: fa.library.tabGrammar, active: false, href: null },
-    { key: 'phrases', label: fa.library.tabPhrases, active: false, href: null },
-  ];
+  const TABS = LIBRARY_TABS.map((t) => ({
+    key: t.key,
+    label: t.label,
+    active: tab === t.key,
+    href: `/library?tab=${t.key}`,
+    count: countByKey.get(t.key) ?? 0,
+  }));
 
   return (
     <>
@@ -227,46 +241,46 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
           <h1 className="text-h3 font-black text-indigo">{fa.library.title}</h1>
           <p className="hidden text-small text-ink-soft sm:block">{fa.library.lead}</p>
         </header>
-        {/* ROOT-FIX §۳ج: the real category tabs — kana + vocab live; kanji/
-            grammar/phrases render their honest به‌زودی state (no fake content). */}
+        {/* the registry-driven tabs — every IMPLEMENTED category, with its
+            TRUE card count from the engine's own store. */}
         <nav aria-label={fa.library.tabsAria} className="mb-4 flex flex-wrap gap-2" data-library-tabs>
-          {TABS.map((t) =>
-            t.href ? (
-              <Link
-                key={t.key}
-                href={t.href}
-                prefetch={false}
-                aria-current={t.active ? 'page' : undefined}
-                className={`rounded-full px-4 py-1.5 text-caption font-bold transition-colors ${
-                  t.active
-                    ? 'bg-indigo text-paper'
-                    : 'border border-ink-faint/50 bg-card text-ink-soft hover:border-indigo'
-                }`}
-              >
-                {t.label}
-              </Link>
-            ) : (
+          {TABS.map((t) => (
+            <Link
+              key={t.key}
+              href={t.href}
+              prefetch={false}
+              aria-current={t.active ? 'page' : undefined}
+              data-library-tab={t.key}
+              className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-caption font-bold transition-colors ${
+                t.active
+                  ? 'bg-indigo text-paper'
+                  : 'border border-ink-faint/50 bg-card text-ink-soft hover:border-indigo'
+              }`}
+            >
+              {t.label}
               <span
-                key={t.key}
-                aria-disabled
-                className="rounded-full border border-dashed border-ink-faint/40 px-4 py-1.5 text-caption font-bold text-ink-faint"
+                className={`rounded-full px-1.5 py-0.5 text-micro ${t.active ? 'bg-paper text-indigo-deep' : 'bg-surface-warm text-ink-faint'}`}
+                data-library-tab-count={t.key}
               >
-                {t.label} — {fa.reviewHub.categoryComingSoon}
+                {new Intl.NumberFormat('fa-IR').format(t.count)}
               </span>
-            ),
-          )}
+            </Link>
+          ))}
         </nav>
         {/* SSR list seeds the client component's first render — the filters
             then re-query the read-only API. Previews are server-resolved. */}
         {tab === 'kana' ? (
           <KanaLibraryList initialItems={items} previews={previews} />
-        ) : (
+        ) : tab === 'vocab' ? (
           <VocabLibraryList
             initialItems={vocabItems}
             previews={vocabPreviews}
             chapters={[...new Set([...vocabChapters].filter(Boolean))]}
             kanjiDisplayEnabled={kanjiDisplayOn}
           />
+        ) : (
+          /* the shared generic browse list — one component, every engine. */
+          <GenericLibraryList items={itemsByKey.get(tab) ?? []} categoryKey={tab} />
         )}
       </main>
     </>

@@ -91,7 +91,7 @@ exerciseIds:
   - ex-fm01-i24-open
 ```
 
-### سؤال `ex-fm01-i24-open` — open-production () · d۲ · practice
+### سؤال `ex-fm01-i24-open` — open-production (تولید آزاد (متن باز)) · d۲ · practice
 ```yaml ex:ex-fm01-i24-open
 op: keep
 id: ex-fm01-i24-open

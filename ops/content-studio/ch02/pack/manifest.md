@@ -1,19 +1,19 @@
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: f58d9dbf5b9faa085a41e24f9dc00d78997a3cf1
-sourceDigest: 58f8df91aa485adb4074fcfd621c5d8647df74f21737d2cde41abbcb0c7efdfc
-registryDigest: 3df4cf39
-payloadDigest: 39262296437fcf80e4cee093025ca01e29ef8935ee57ad99975a13f2c5bb614c
-exportedAt: 2026-12-18T16:37:54.903Z
+gitCommit: 0ec2de806cd8340d6321bff970905d1cb5c6377f
+sourceDigest: a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4
+registryDigest: 43cde382
+payloadDigest: 4ee7ebc493c9cf63a17c16b24fff8395574aad3cf52674f32c63bd984245502e
+exportedAt: 2026-12-19T13:00:42.254Z
 contract: HANASO-CONTENT-PACK/1.0
 chapterTitleFa: "فصل ۰۲ — اولین آشنایی و معرفی خود"
 canDoFa: "در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی."
 level: L2
 prerequisiteChapter: kana-foundation-01
 dialogueSlug: first-meeting-01
-estMinutes: 110
-counts: {stations: 30, exercises: 123, words: 11, grammar: 6, expressions: 8, kanji: 2, dialogueLines: 13}
+estMinutes: 115
+counts: {stations: 31, exercises: 123, words: 11, grammar: 6, expressions: 8, idioms: 3, kanji: 2, dialogueLines: 13}
 protected: [شناسه‌های سیستمی, روابط Knowledge Registry, پیش‌نیازها, ترتیب ایستگاه‌ها, ترتیب/نوع بلوک‌ها, بانک تسلط, fsrsItems]
 editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌ها(برچسب), پاسخ درست, Hint, بازخورد, مثال‌ها(در محدودهٔ دانش), difficulty, op]
 ---
@@ -54,6 +54,7 @@ editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌
 | 28 | `stn-fm01-opt-jobs` | deepdive | اختیاری | شغل‌ها و معرفی نقش (اختیاری) | `stn-fm01-02-vocab` `stn-fm01-kanji-kuni` | 4 | [`stations/stn-fm01-opt-jobs.md`](stations/stn-fm01-opt-jobs.md) |
 | 29 | `stn-fm01-opt-review-desu` | review | اختیاری | تمرین کوتاه は و です (اختیاری) | `stn-fm01-03-grammar-desu` `stn-fm01-04-structure` `stn-fm01-05-grammar-qa` | 3 | [`stations/stn-fm01-opt-review-desu.md`](stations/stn-fm01-opt-review-desu.md) |
 | 30 | `stn-fm01-opt-drill` | review | اختیاری | تمرین تمایزهای دشوار (اختیاری) | `stn-fm01-05-grammar-qa` `stn-fm01-desune` `stn-fm01-12-grammar-mo` `stn-fm01-13-grammar-dewa` `stn-fm01-nationality-vs-origin` | 4 | [`stations/stn-fm01-opt-drill.md`](stations/stn-fm01-opt-drill.md) |
+| 31 | `stn-fm01-opt-idioms` | idiom | اختیاری | اصطلاحات ژاپنی: اصطلاح، ضرب‌المثل، ترکیب چهارکانجی | `stn-fm01-14-expression` | 0 | [`stations/stn-fm01-opt-idioms.md`](stations/stn-fm01-opt-idioms.md) |
 
 ## واحدهای داستانی
 
@@ -75,7 +76,7 @@ editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌
 
 ### `optional-practice` — تمرین بیشتر (اختیاری)
 گسترش کشور و ملیت، شغل‌ها، مرور は/です و تمرین تمایزها — ایستگاه‌های ۲۷ تا ۳۰
-ایستگاه‌ها: `stn-fm01-opt-countries` · `stn-fm01-opt-jobs` · `stn-fm01-opt-review-desu` · `stn-fm01-opt-drill`
+ایستگاه‌ها: `stn-fm01-opt-countries` · `stn-fm01-opt-jobs` · `stn-fm01-opt-review-desu` · `stn-fm01-opt-drill` · `stn-fm01-opt-idioms`
 
 ## بانک تسلط فصل (محافظت‌شده)
 
@@ -99,7 +100,7 @@ editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌
 - `listen-minimal-pair` — جفت کمینهٔ شنیداری
 - `listen-who-asked` — شنیداری خالص: چه/از چه کسی پرسید
 - `produce-template` — تولید نیمه‌آزاد با قطعه‌ها
-- `open-production` — 
+- `open-production` — تولید آزاد (متن باز)
 - `gist-select` — جست مکالمه
 - `kana-recognition` — تشخیص کانا (گلیف → صدا)
 - `kana-recall` — بازیافت کانا (روماجی → گلیف)
@@ -111,6 +112,6 @@ editable: [متن‌های فارسی آموزش, متن سؤال, گزینه‌
 
 - `README.md` — دستورالعمل مدل نویسنده
 - `manifest.md` — همین فایل
-- `stations/stn-fm01-*.md` — 30 فایل ایستگاه
+- `stations/stn-fm01-*.md` — 31 فایل ایستگاه
 - `reference/{vocabulary,grammar,expressions,kanji,dialogue,audio,knowledge-map,mastery-bank}.md`
 - `HANASO-CHAPTER-02-CONTENT-PACK.md` — فایل تجمیعی (همین بسته در یک فایل)

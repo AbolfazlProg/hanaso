@@ -31,7 +31,7 @@ const actionSchema = z.object({
   index: z.number().int().min(0).optional(),
   revealed: z.boolean().optional(),
   /** `back` in a filtered view steps to the previous card OF THAT CATEGORY. */
-  filter: z.enum(['kana', 'vocab', 'kanji', 'grammar', 'phrases', 'all']).optional(),
+  filter: z.enum(['kana', 'vocab', 'kanji', 'grammar', 'idiom', 'phrases', 'all']).optional(),
 });
 
 export async function POST(req: Request): Promise<NextResponse> {

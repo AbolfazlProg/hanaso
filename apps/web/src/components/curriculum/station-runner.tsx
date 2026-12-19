@@ -68,6 +68,8 @@ import type { CharacterRef, Dialogue } from '@/modules/dialogue';
 import { WritingCanvas } from '@/components/writing/writing-canvas';
 import { KanaCard, normalizeKanaStage, type KanaCardProgress, type KanaRelatedExample } from './kana-card';
 import { KanjiCard, type KanjiCardData } from './kanji-card';
+import { IdiomCard } from './idiom-card';
+import { WordFormText } from '@/components/patterns/word-form-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { KanjiWritingCard, type KanjiWritingEntry } from '@/components/curriculum/kanji-writing-card';
 import { isKanjiChar } from '@/modules/curriculum/knowledge/reading-model';
@@ -146,7 +148,7 @@ export interface StationRunnerProps {
   chapterSlug: string;
   /** The stripped station (no answer material — server grades everything). */
   station: ClientStation;
-  chapter: Pick<Chapter, 'words' | 'expressions'>;
+  chapter: Pick<Chapter, 'words' | 'expressions' | 'idioms'>;
   /**
    * TASK-LEARNING-10 §6 — the next CORE station on the learning map after this
    * one (server-resolved from the real chapter data, same core-path ordering
@@ -1952,7 +1954,7 @@ function BlockView({
   block: ClientTeachingBlock;
   stationSlug: string;
   chapterSlug: string;
-  chapter: Pick<Chapter, 'words' | 'expressions'>;
+  chapter: Pick<Chapter, 'words' | 'expressions' | 'idioms'>;
   clientExercises: Record<string, ClientExercise>;
   /** ENGINE-REFORM §۳ — labels for the focused-line teaching view's teaches chips
    * (JOURNEY-FIX 2026-11-23 §۶: also threaded to the inline dialogue player —
@@ -2138,8 +2140,17 @@ function BlockView({
                   kanji AND the exhibited reading are taught to THIS learner
                   (completed stations only); then it hides by default and the
                   kanji becomes tap-to-inspect. */}
+              {/* PRE-RELEASE 2026-12-19 — the SHARED word-display law (the
+                  restored kana-until-taught law + the furigana toggle), the
+                  same renderer as every review surface; it flips live when a
+                  kanji station completes (the provider's invalidation). */}
               <JaBlock className="mt-2 text-word-hero font-bold leading-snug">
-                <SmartJaText tokens={[{ surface: word.term, reading: word.readingKana }]} />
+                <WordFormText
+                  term={word.term}
+                  readingKana={word.readingKana}
+                  termFurigana={word.termFurigana}
+                  surface="vocab-card"
+                />
               </JaBlock>
               {/* ENGINE-NEXTGEN W-D: the dual pronunciation renders through
                * the ONE shared component (reading · romaji + the derived
@@ -2321,6 +2332,23 @@ function BlockView({
       );
     }
 
+    case 'idiom-card': {
+      /* IDIOM-REVIEW 2026-12-19 §۶ — the DEDICATED idiom teaching card. The
+         idiom resolves from the chapter's own idioms (content-as-code); its
+         standalone audio resolves through the word-audio registry (honest
+         absence when no committed asset exists). */
+      const idiom = chapter.idioms?.find((i) => i.id === block.idiomId);
+      if (!idiom) {
+        return (
+          <section className="rounded-md border border-danger/40 bg-card p-5">
+            <p className="text-body text-ink">{fa.curriculum.kanjiCardMissing(block.idiomId)}</p>
+          </section>
+        );
+      }
+      const audio = wordAudioByWord?.[block.idiomId] ?? null;
+      return <IdiomCard key={block.id} idiom={idiom} noteFa={block.noteFa} audio={audio} />;
+    }
+
     case 'guided-discovery':
       return (
         <DiscoveryBlock
@@ -2350,7 +2378,12 @@ function BlockView({
     case 'rule-card':
       return (
         <section className="rounded-md border-2 border-indigo bg-card p-5">
-          <JaBlock className="text-h3 font-bold text-indigo">{block.patternJa}</JaBlock>
+          {/* THE WORD LAW — the pattern display goes through the ONE shared
+              renderer (kana-only patterns render as-is — the single legal
+              form; a kanji pattern follows the taught-state law). */}
+          <JaBlock className="text-h3 font-bold text-indigo">
+            <WordFormText term={block.patternJa} surface="rule-card-pattern" />
+          </JaBlock>
           <h3 className="mt-2 text-body font-bold">
             <MixedFaJaText text={block.titleFa} />
           </h3>
