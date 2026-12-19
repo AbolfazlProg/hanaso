@@ -19,9 +19,13 @@ PostgreSQL + browser QA.
 
 - Branch: `feat/idiom-review-system` (from `origin/main` @ `b32eeb0`).
 - Work complete; all local gates green (see CHECKPOINT_LOG.md).
-- **Not yet merged / not deployed.** PR + CI are the next step. Production
-  release only through the standard `GitHub → Actions → GHCR →
-  apply-release` path (owner decision).
+- **PR #303 open:** https://github.com/AbolfazlProg/hanaso/pull/303
+  (head `ea16322`). **CI green** on the PR head: verify job (format/lint/
+  typecheck/unit/PG18 integration/build/audit/smoke) + compose smoke success;
+  image→GHCR skipped on PR as designed.
+  https://github.com/AbolfazlProg/hanaso/actions/runs/50473009194
+- **Not merged / not deployed.** Production release only through the
+  standard `GitHub → Actions → GHCR → apply-release` path (owner decision).
 
 ## What landed
 
@@ -42,9 +46,8 @@ PostgreSQL + browser QA.
 
 ## Next step
 
-1. Commit the work, push `feat/idiom-review-system`, open the PR, wait for
-   CI green (verify + docker/compose-smoke).
-2. Owner review/merge; then the standard release path only.
+1. Owner review/merge of PR #303 (CI is green); then the standard release
+   path only.
 3. If audio assets for the three sample idioms are generated later, add the
    `wordAudio` ids to the content and the resolver/back picks them up
    automatically (no engine change).

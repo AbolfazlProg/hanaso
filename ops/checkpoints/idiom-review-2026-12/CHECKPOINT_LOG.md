@@ -81,4 +81,11 @@
 
 - Added `docs/lesson-engine/IDIOM-REVIEW.md` (architecture + final report).
 - This checkpoint + CURRENT_STATE.
-- **Next:** commit → push → PR → CI green → owner merge → standard release.
+- Commit `ea7b34d` (feature) + `ea16322` (review-hub idiom door) pushed to
+  `feat/idiom-review-system`.
+- **PR #303 opened:** https://github.com/AbolfazlProg/hanaso/pull/303
+- **CI green on `ea16322`:** verify job (format/lint/typecheck/unit/PG18
+  integration/build/audit/smoke) `success`; compose smoke (real image,
+  pgbouncer path, backup drill) `success`; image→GHCR `skipped` on PR as
+  designed. Run: https://github.com/AbolfazlProg/hanaso/actions/runs/50473009194
+- **Next:** owner merge → standard release path only.
