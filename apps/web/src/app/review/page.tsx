@@ -69,6 +69,7 @@ export default async function ReviewPage() {
       ['vocab', fa.reviewHub.vocabTitle, stats.vocab.dueCards],
       ['kanji', 'مرور کانجی', stats.kanji.dueCards],
       ['grammar', 'مرور گرامر', stats.grammar.dueCards],
+      ['idiom', 'مرور اصطلاحات', stats.idiom.dueCards],
       ['phrases', 'مرور عبارت‌ها', stats.phrases.dueCards],
       ['legacy', 'سایر', stats.legacy.dueCards],
     ] as const
@@ -124,6 +125,15 @@ export default async function ReviewPage() {
       enabled: true,
       dueCards: stats.grammar.dueCards,
       cardsTotal: stats.grammar.cardsTotal,
+    },
+    {
+      key: 'idiom',
+      href: '/review/idiom',
+      title: 'مرور اصطلاحات',
+      lead: fa.reviewHub.idiomLead,
+      enabled: true,
+      dueCards: stats.idiom.dueCards,
+      cardsTotal: stats.idiom.cardsTotal,
     },
     {
       key: 'phrases',
