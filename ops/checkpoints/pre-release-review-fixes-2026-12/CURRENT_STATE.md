@@ -99,6 +99,20 @@ What QA-2 changed (commit `feat(review): the word law on every section …`):
   GitHub Actions build → GHCR push → No-SSH apply-release → migrations/seeds →
   https://hanaso.ir verification.
 
+## FINAL STATUS — RELEASED `1.1.0-hanaso43-r01` (2026-12-19)
+
+- QA-2 commit `9bcb5fe` (CI run 50508767638 green) → PR #303 squash-merged →
+  main `e6347c9358ff9db04d678cab001a04f755f79e2f`.
+- production-deploy run 50510533430 (success) → GHCR image + digest
+  `sha256:a4aa8d57…217` → public manifest `v1.1.0-hanaso43-r01`.
+- VPS apply via the no-SSH owner terminal: migrate applied
+  `0020_idiom_srs.sql`, staged swap, tier-1/tier-2a green.
+- https://hanaso.ir/api/health serves `1.1.0-hanaso43-r01 @ e6347c9358ff…`.
+- Production QA (learner `qa_release_43`): both grammar cards + 3 idiom
+  cards in the DB; the Library grammar chip = ۲; the word law + the live
+  furigana toggle verified in the browser on every surface — see CP-6 in
+  CHECKPOINT_LOG.md + `download/qa-final/prod-01…07`.
+
 ## Out of scope / guardrails
 
 - The sentence-level ruby law (SmartJaText: ruby open while a kanji is

@@ -173,3 +173,46 @@ WITHOUT another approval gate.** Next: push this head → final CI on PR #303 �
 merge → GitHub Actions build + GHCR push → No-SSH apply-release (+ the 0020
 idiom migration through the standard deploy path) → https://hanaso.ir
 post-deploy verification.
+
+## CP-6 · 2026-12-19 — RELEASE `1.1.0-hanaso43-r01` (merge + production deploy, per the owner's no-further-approval order)
+
+1. **QA-2 commit `9bcb5fe`** pushed to `feat/idiom-review-system`; **CI run
+   50508767638 green** (verify job: format/lint/typecheck/unit/PG18
+   integration/build/audit/smoke — success; compose smoke — success; the
+   image→GHCR job correctly skipped on the PR).
+2. **PR #303 squash-merged** → main `e6347c9358ff9db04d678cab001a04f755f79e2f`.
+3. **production-deploy.yml dispatched** (run 50510533430, success):
+   image `ghcr.io/abolfazlprog/hanaso:e6347c9358ff9db04d678cab001a04f755f79e2f`
+   (digest `sha256:a4aa8d57…217`) pushed, GHCR pull-back smoke boot green,
+   release manifest published (public anonymous HTTPS):
+   `https://github.com/AbolfazlProg/hanaso/releases/tag/v1.1.0-hanaso43-r01`
+   (apply_sql: none — the Drizzle migrate step carries the idiom migration).
+4. **VPS apply — the no-SSH owner channel** (the ttyd web terminal at
+   ops.hanaso.ir; the sandbox `scripts/vps.mjs` driver, the same channel the
+   browser uses): the /opt/hanaso-src clone fetched, the pinned worktree
+   `/tmp/hanaso-apply` at e6347c93, `apply-release.sh` ran the full staged
+   sequence — manifest verify (digest + commit + version), .env + pg_dump
+   backup, digest-gated image pull, **migrate applied `0020_idiom_srs.sql`**
+   (the `app.idiom_srs_cards` + `app.idiom_srs_revlogs` tables now exist on
+   production), staged web+worker swap, tier-1 + tier-2a gates green.
+5. **Production verification (hanaso.ir)**:
+   - `GET https://hanaso.ir/api/health` →
+     `"version":"1.1.0-hanaso43-r01","commit":"e6347c9358ff9db04d678cab001a04f755f79e2f","ok":true`
+     (and the same from the VPS-local tier-1 + local-SNI tier-2a checks).
+   - Fresh learner `qa_release_43` registered through the real API; 7 stations
+     completed through the real graded-answer API (both grammar stations, the
+     idiom station, vocab, nationality, both kanji stations).
+   - **DB (production)**: `grammar_srs_cards` for the learner =
+     `gr-desu-qa @ stn-fm01-05-grammar-qa` + `gr-desune @ stn-fm01-desune`
+     (2 independent cards); `idiom_srs_cards` = 3.
+   - **Browser (Chromium 390×844 on hanaso.ir)**: the idiom review front =
+     `いっせきにちょう` kana form + the back expression strip kana; the Library
+     grammar chip = **۲** with both rows (AはBですか + Aですね), idioms ۳;
+     the vocab walk = `ちゅうごくじん` kana / **`イラン人` kanji-ruby-off →
+     one tap → kanji-ruby-on** (the live furigana toggle) / `にほんじん` kana;
+     the grammar review serves BOTH patterns, the back's pattern + examples
+     render as SmartJaText runs; the Reader board's 7 words all
+     `data-word-form="kana"` through the shared law, 0 nested buttons.
+     Screenshots: `download/qa-final/prod-01…07`.
+   - production-verify.yml dispatched (run 50512909375) — result recorded in
+     the final report.
