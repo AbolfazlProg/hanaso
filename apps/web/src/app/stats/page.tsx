@@ -90,7 +90,7 @@ export default async function StatsPage() {
         reviewDueCount={reviewDueCount}
       />
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-10 pt-6 sm:px-6">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-nav-safe pt-6 sm:px-6 md:pb-10">
         {/* ——— the page head ——— */}
         <header className="flex flex-col gap-1">
           <p className="text-caption font-bold uppercase tracking-[0.14em] text-ink-faint">{fa.stats.lead}</p>

@@ -103,6 +103,40 @@ body {
   z-index: var(--z-modal);
 }
 
+/*
+ * OWNER UI/UX PASS (2026-12-20) — the bottom-nav RESERVATION law.
+ *
+ * Every page that renders the fixed mobile tab bar reserves the bar's
+ * REAL height — the token-derived --bottom-nav-reserve (row + border +
+ * the device's safe-area inset, see tokens.css) plus one breathing
+ * room — instead of a guessed Tailwind rem constant (the old pb-24/
+ * pb-28 left the last cards behind the bar on inset devices).
+ *
+ * Mobile-only BY CONSTRUCTION: below md the utility owns the padding;
+ * at md+ its media query goes quiet and the page's own md:pb-* stands,
+ * so desktop layouts stay pixel-identical (no regression law).
+ * Usage: `pb-nav-safe md:pb-24` (the md value = what the page had).
+ */
+@utility pb-nav-safe {
+  @media (max-width: 47.99rem) {
+    padding-bottom: calc(var(--bottom-nav-reserve) + 1rem);
+  }
+}
+
+/*
+ * The bar's own geometry consumes the SAME tokens (anti-drift): the
+ * tab row height, the top border and the safe-area padding all come
+ * from --bottom-nav-*, never from utility classes that could drift
+ * away from the reserve above.
+ */
+[data-site-nav-bottom] {
+  border-block-start: var(--bottom-nav-border) solid var(--color-indigo);
+  padding-block-end: var(--safe-area-bottom);
+}
+[data-site-nav-bottom] a {
+  min-block-size: var(--bottom-nav-row);
+}
+
 /* -- انیمیشن‌های پایه (بررسی r3-F2: keyframes تعریف‌نشده = انیمیشن مرده) -------
    همه با توکن dur/ease؛ زیر prefers-reduced-motion مقدارها صفرند → بی‌حرکت. */
 @keyframes hanaso-fade-in {

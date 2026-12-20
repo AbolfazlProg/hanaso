@@ -16,7 +16,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteNav active="learn" />
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pb-28 pt-8 text-center md:pb-12 md:pt-10">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pb-nav-safe pt-8 text-center md:pb-12 md:pt-10">
         <Compass aria-hidden className="size-10 text-indigo" />
         <h1 className="text-h1 font-black text-indigo">{fa.notFound.title}</h1>
         <p className="max-w-xl text-body leading-[var(--leading-fa)] text-ink-soft">{fa.notFound.body}</p>

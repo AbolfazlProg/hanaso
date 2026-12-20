@@ -82,7 +82,11 @@ export default async function HomePage() {
         reviewDueCount={reviewDueCount}
       />
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 pb-28 pt-8 md:pb-12 md:pt-10">
+      {/* OWNER UI/UX PASS (2026-12-20): pb-nav-safe reserves the REAL bottom
+       * bar height + the device safe-area (token law — never a rem guess);
+       * mobile gaps compacted to gap-4 (sm:gap-6 / desktop pt unchanged —
+       * no desktop regression). */}
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 pb-nav-safe pt-6 sm:gap-6 md:pb-12 md:pt-10">
         {/* ---- greeting: one short line + neutral day-line (PG-01; no name —
          * no valid name data exists; no motivational slogans) ---- */}
         <header className="flex flex-col gap-1">

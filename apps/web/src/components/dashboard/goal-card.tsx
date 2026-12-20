@@ -22,7 +22,7 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
       <section
         aria-label={fa.home.goalCardTitle}
         data-home-goal
-        className="flex items-center justify-between gap-3 rounded-md border-2 border-dashed border-ink-faint bg-card p-5"
+        className="flex items-center justify-between gap-3 rounded-md border-2 border-dashed border-ink-faint bg-card p-4 sm:p-6"
       >
         <div className="flex items-center gap-3">
           <span
@@ -51,7 +51,7 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
     <section
       aria-label={fa.home.goalCardTitle}
       data-home-goal
-      className="rounded-md border-2 border-ink-faint bg-card p-5 sm:p-6"
+      className="rounded-md border-2 border-ink-faint bg-card p-4 sm:p-6"
     >
       <div className="flex items-center gap-3">
         <span

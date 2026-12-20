@@ -146,11 +146,17 @@ export function SiteNav({
         </nav>
       </header>
 
-      {/* ---- mobile: fixed bottom tab bar (immersive pages never render it) ---- */}
+      {/* ---- mobile: fixed bottom tab bar (immersive pages never render it).
+       * OWNER UI/UX PASS (2026-12-20): the bar's geometry (row height, top
+       * border, safe-area padding) is owned by [data-site-nav-bottom] in
+       * globals.css — the SAME --bottom-nav-* tokens every bottom-nav page
+       * reserves with pb-nav-safe, so the bar and the reserve can never
+       * drift apart (the old min-h-14/border-t-2 + per-page pb-24/pb-28
+       * guesses left cards behind the bar on safe-area devices). ---- */}
       <nav
         aria-label={fa.nav.ariaLabel}
-        className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-indigo bg-paper/97 backdrop-blur md:hidden"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        data-site-nav-bottom
+        className="fixed inset-x-0 bottom-0 z-30 bg-paper/97 backdrop-blur md:hidden"
       >
         <ul className="mx-auto grid max-w-md grid-cols-3">
           {DESTINATIONS.map(({ key, href, label, Icon }) => (
@@ -164,7 +170,7 @@ export function SiteNav({
                   key === 'review' && dueCount !== null && dueCount > 0 ? fa.nav.reviewAriaDue(dueCount) : undefined
                 }
                 className={[
-                  'flex min-h-14 flex-col items-center justify-center gap-0.5 text-caption font-bold transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ai',
+                  'flex flex-col items-center justify-center gap-0.5 text-caption font-bold transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ai',
                   active === key ? 'text-indigo' : 'text-ink-soft',
                 ].join(' ')}
               >

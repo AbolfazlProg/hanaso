@@ -212,6 +212,23 @@
   --frame-scene-w: 1024px; /* desktop scene frame (16:9) */
   --focus-ring: 3px solid var(--color-shu); /* focus ring ≥3:1 (4.85 on paper) */
 
+  /* OWNER UI/UX PASS (2026-12-20) — the mobile bottom tab bar's REAL height
+     law. ONE source for the bar AND every page's bottom reserve (the old
+     pb-24/pb-28 guesses left cards behind the bar on inset devices):
+       --bottom-nav-row    the tab row (min-h-14 = 3.5rem)
+       --bottom-nav-border the bar's top border (2px)
+       --bottom-nav-h      the bar itself (3.625rem — the same figure the
+                           review-card geometry tokens already assume)
+       --safe-area-bottom  the DEVICE's home-indicator inset
+     The bar consumes --bottom-nav-row/--bottom-nav-border via
+     [data-site-nav-bottom] (globals.css) and every bottom-nav page reserves
+     via the pb-nav-safe utility — bar and reserve can never drift apart. */
+  --bottom-nav-row: 3.5rem;
+  --bottom-nav-border: 2px;
+  --bottom-nav-h: calc(var(--bottom-nav-row) + var(--bottom-nav-border));
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --bottom-nav-reserve: calc(var(--bottom-nav-h) + var(--safe-area-bottom));
+
   /* ابعاد کارت مرور — REVIEW-STABILITY (2026-12-09): ONE measure for EVERY
      review card (kana + vocab, every facet, both faces) — the kana reference
      card. Width = the kana reference (26rem → sm 28rem → md 32rem, unchanged);

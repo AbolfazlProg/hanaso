@@ -38,7 +38,7 @@ export default async function ReviewPage() {
     return (
       <>
         <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={0} />
-        <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-24 pt-10">
+        <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-nav-safe pt-10 md:pb-24">
           <StudyDoor next="/review" />
         </main>
       </>
@@ -154,7 +154,7 @@ export default async function ReviewPage() {
         active="review"
         reviewDueCount={stats.totalDue}
       />
-      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-24 pt-10">
+      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-nav-safe pt-10 md:pb-24">
         <header className="mb-6 flex flex-col gap-2">
           <h1 className="text-h1 font-black text-indigo">{fa.reviewHub.title}</h1>
           <p className="text-lead text-ink-soft">{fa.reviewHub.lead}</p>

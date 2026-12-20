@@ -1,7 +1,9 @@
 /**
- * HANASO — the upcoming-reviews forecast card (HOME-DASHBOARD CP-3).
+ * HANASO — the upcoming-reviews forecast card (HOME-DASHBOARD CP-3 · OWNER
+ * UI/UX PASS 2026-12-20).
  *
- * SERVER component. The honesty laws:
+ * SERVER component. The honesty laws (UNCHANGED — the data source is the
+ * REAL FSRS dues, read-only):
  *  - every number is a REAL FSRS due projected onto the learner's OWN
  *    local days (a forecast, never a promise — the copy says so);
  *  - each Review Item counts ONCE (the one-card-per-item law; practice
@@ -10,8 +12,13 @@
  *    the backlog is never hidden inside «فردا»;
  *  - a store outage hides the whole card (degraded → null numbers),
  *    never a fake zero; read-only — FSRS is never touched.
- * Quiet visual: the existing cream/navy/white tokens, a 7-bar mini
- * chart, no gradients, no new decoration.
+ *
+ * OWNER UI/UX PASS — the layout law (the old «۱ کارت برای فردا» headline
+ * wrapped into stacked words on narrow phones): the tomorrow count is a
+ * BIG single-line number with a short label beside it; 3-day and 7-day
+ * totals are compact comparable chips under the chart; tomorrow = 0
+ * renders the natural sentence «فردا کارت موعدداری نداری» — never a
+ * giant meaningless ۰ headline.
  */
 import { CalendarClock } from 'lucide-react';
 import { fa } from '@/messages/fa';
@@ -24,13 +31,14 @@ export function ForecastCard({ forecast }: { forecast: ReviewForecast }) {
   if (forecast.degraded) return null; // outage → hidden, never faked
 
   const max = Math.max(1, ...forecast.days.map((d) => d.count));
+  const tomorrow = forecast.tomorrowTotal ?? 0;
   const empty = forecast.dueNow === 0 && forecast.next7Total === 0;
 
   return (
     <section
       aria-label={fa.home.forecastTitle}
       data-home-forecast
-      className="rounded-md border-2 border-ink-faint bg-card p-5 sm:p-6"
+      className="rounded-md border-2 border-ink-faint bg-card p-4 sm:p-6"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -40,14 +48,30 @@ export function ForecastCard({ forecast }: { forecast: ReviewForecast }) {
           >
             <CalendarClock aria-hidden className="size-5" />
           </span>
-          <div>
-            <p className="text-caption font-bold uppercase tracking-[0.14em] text-ink-faint">{fa.home.forecastTitle}</p>
-            <p className="text-h3 font-black text-ink">
-              {fa.home.forecastHeadline(faNum(forecast.tomorrowTotal ?? 0))}
-            </p>
-          </div>
+          <p className="text-caption font-bold uppercase tracking-[0.14em] text-ink-faint">{fa.home.forecastTitle}</p>
         </div>
         <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.home.forecastHint}</p>
+      </div>
+
+      {/* the tomorrow count — ONE line: a big number + a short label that
+       * never wraps apart (the zero state renders the natural sentence). */}
+      <div className="mt-3 flex items-baseline gap-3">
+        {tomorrow > 0 ? (
+          <>
+            <span
+              data-forecast-tomorrow
+              className="text-h2 font-black leading-none text-ink"
+              aria-label={fa.home.forecastTomorrowLabel}
+            >
+              {faNum(tomorrow)}
+            </span>
+            <span className="text-body font-bold text-ink">{fa.home.forecastTomorrowLabel}</span>
+          </>
+        ) : (
+          <p data-forecast-tomorrow className="text-h3 font-black text-ink">
+            {fa.home.forecastTomorrowZero}
+          </p>
+        )}
       </div>
 
       {/* the 7-day mini bar chart — learner-local days, tomorrow first */}
@@ -66,8 +90,18 @@ export function ForecastCard({ forecast }: { forecast: ReviewForecast }) {
         ))}
       </div>
 
-      {/* the honest summary row: totals as a forecast, not a guarantee */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-ink-soft">
+      {/* the 3-day / 7-day comparable chips — the compact summary row */}
+      <div className="mt-4 flex flex-wrap items-center gap-2" data-forecast-chips>
+        <span className="rounded-sm bg-surface-warm px-2.5 py-1 text-caption font-bold text-ink-soft">
+          {fa.home.forecastDays3(faNum(forecast.next3Total ?? 0))}
+        </span>
+        <span className="rounded-sm bg-surface-warm px-2.5 py-1 text-caption font-bold text-ink-soft">
+          {fa.home.forecastDays7(faNum(forecast.next7Total ?? 0))}
+        </span>
+      </div>
+
+      {/* the honest summary row: today's real backlog, never hidden */}
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-ink-soft">
         {forecast.dueNow !== null && forecast.dueNow > 0 ? (
           <span>
             {fa.home.forecastDueNow(faNum(forecast.dueNow))}
@@ -77,8 +111,6 @@ export function ForecastCard({ forecast }: { forecast: ReviewForecast }) {
           </span>
         ) : null}
         {forecast.dueLaterToday ? <span>{fa.home.forecastLaterToday(faNum(forecast.dueLaterToday))}</span> : null}
-        <span>{fa.home.forecast3Days(faNum(forecast.next3Total ?? 0))}</span>
-        <span>{fa.home.forecast7Days(faNum(forecast.next7Total ?? 0))}</span>
         {empty ? <span>{fa.home.forecastAllClear}</span> : null}
       </div>
     </section>

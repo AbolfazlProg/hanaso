@@ -29,7 +29,7 @@ export async function ReviewSessionPage({ filter }: { filter: ReviewFilter }) {
     return (
       <>
         <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={0} />
-        <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-24 pt-10">
+        <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-nav-safe pt-10 md:pb-24">
           <StudyDoor next={nextPath} />
         </main>
       </>

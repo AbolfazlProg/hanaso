@@ -61,7 +61,7 @@ export default async function SettingsPage() {
         active="settings"
         reviewDueCount={reviewDueCount}
       />
-      <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-28 pt-10 md:pb-12">
+      <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-nav-safe pt-10 md:pb-12">
         <header className="flex flex-col gap-2">
           <h1 className="text-h1 font-black text-indigo">{fa.settings.title}</h1>
           <p className="text-lead text-ink-soft">{fa.settings.lead}</p>

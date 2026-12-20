@@ -162,7 +162,7 @@ export function JourneyHome(props: JourneyHomeProps) {
       : null;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-6 px-4 pb-28 pt-10 sm:pt-12 md:pb-12">
+    <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-6 px-4 pb-nav-safe pt-10 sm:pt-12 md:pb-12">
       {/* ---- page header ---- */}
       <header className="flex flex-col gap-2">
         <p className="text-caption text-ink-soft">

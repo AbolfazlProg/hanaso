@@ -23,7 +23,7 @@ export function ProgressSummary({ view }: { view: HomeView }) {
   const chaptersDone = stats?.chaptersUnderstood ?? 0;
 
   return (
-    <section aria-label={fa.home.progressTitle} className="rounded-md border-2 border-ink-faint bg-card p-5 sm:p-6">
+    <section aria-label={fa.home.progressTitle} className="rounded-md border-2 border-ink-faint bg-card p-4 sm:p-6">
       <p className="text-caption font-bold uppercase tracking-[0.14em] text-ink-faint">{fa.home.progressTitle}</p>
       <h2 className="mt-2 text-h3 font-bold text-ink">
         {fa.home.progressChapter}: {path.chapterTitleFa}

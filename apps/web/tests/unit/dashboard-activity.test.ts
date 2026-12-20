@@ -179,3 +179,78 @@ describe('activity — the real-activity law', () => {
     expect(out.endsToday).toBe(true);
   });
 });
+
+/* ==============================================================
+ * OWNER UI/UX PASS (2026-12-20) — the PERSIAN-WEEK law (the streak
+ * strip shows the current week شنبه→جمعه, never a rolling window).
+ * ============================================================== */
+describe('day-law — the Persian week', () => {
+  it('anchors to شنبه and returns exactly 7 consecutive keys Sat→Fri', async () => {
+    const { persianWeekKeys } = await import('@/modules/dashboard/day-law');
+    // 2026-12-20 is یکشنبه → the week starts 2026-12-19 (شنبه)
+    expect(persianWeekKeys('2026-12-20')).toEqual([
+      '2026-12-19',
+      '2026-12-20',
+      '2026-12-21',
+      '2026-12-22',
+      '2026-12-23',
+      '2026-12-24',
+      '2026-12-25',
+    ]);
+  });
+
+  it('today = شنبه → the week starts today (no backward walk)', async () => {
+    const { persianWeekKeys } = await import('@/modules/dashboard/day-law');
+    // 2026-12-26 is شنبه
+    expect(persianWeekKeys('2026-12-26')[0]).toBe('2026-12-26');
+    expect(persianWeekKeys('2026-12-26')[6]).toBe('2027-01-01'); // جمعه — a year boundary inside the week
+  });
+
+  it('today = جمعه → the week ends today (a 6-day walk back)', async () => {
+    const { persianWeekKeys } = await import('@/modules/dashboard/day-law');
+    // 2026-12-25 is جمعه → شنبه was 2026-12-19
+    expect(persianWeekKeys('2026-12-25')).toEqual([
+      '2026-12-19',
+      '2026-12-20',
+      '2026-12-21',
+      '2026-12-22',
+      '2026-12-23',
+      '2026-12-24',
+      '2026-12-25',
+    ]);
+  });
+
+  it('crosses month boundaries correctly (a mid-month جمعه)', async () => {
+    const { persianWeekKeys } = await import('@/modules/dashboard/day-law');
+    // 2027-01-01 is جمعه → شنبه was 2026-12-26 (across the year line)
+    expect(persianWeekKeys('2027-01-01')).toEqual([
+      '2026-12-26',
+      '2026-12-27',
+      '2026-12-28',
+      '2026-12-29',
+      '2026-12-30',
+      '2026-12-31',
+      '2027-01-01',
+    ]);
+  });
+
+  it('weekday letters: شنبه→ش … جمعه→ج (the strip alphabet)', async () => {
+    const { faWeekdayLetter } = await import('@/modules/dashboard/day-law');
+    expect(faWeekdayLetter('2026-12-19')).toBe('ش'); // شنبه
+    expect(faWeekdayLetter('2026-12-20')).toBe('ی'); // یکشنبه
+    expect(faWeekdayLetter('2026-12-25')).toBe('ج'); // جمعه
+  });
+
+  it('weekday names: the full fa-IR names for tooltips', async () => {
+    const { faWeekdayName } = await import('@/modules/dashboard/day-law');
+    expect(faWeekdayName('2026-12-19')).toBe('شنبه');
+    expect(faWeekdayName('2026-12-25')).toBe('جمعه');
+  });
+
+  it('isFutureDayKey: strictly-later keys only (today is never the future)', async () => {
+    const { isFutureDayKey } = await import('@/modules/dashboard/day-law');
+    expect(isFutureDayKey('2026-12-21', '2026-12-20')).toBe(true);
+    expect(isFutureDayKey('2026-12-20', '2026-12-20')).toBe(false);
+    expect(isFutureDayKey('2026-12-19', '2026-12-20')).toBe(false);
+  });
+});

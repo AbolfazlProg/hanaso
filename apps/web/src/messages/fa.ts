@@ -119,9 +119,11 @@ export const fa = {
     streakTodayDone: 'امروز هم تثبیت شد.',
     streakKeepToday: 'امروز یک مرور یا یک ایستگاه، همین حلقه را ادامه می‌دهد.',
     streakStartToday: 'امروز اولین روز استمرار تو ثبت می‌شود.',
-    streakLastDays: 'روزهای اخیر',
+    streakWeekAria: 'هفتهٔ جاری — شنبه تا جمعه',
     streakDayActive: 'فعال',
-    streakDayQuiet: 'بی‌فعالیت',
+    streakDayQuiet: 'بدون فعالیت',
+    streakDayFuture: 'هنوز نرسیده',
+    streakTodayChip: 'امروز',
     /* هدف روزانه (HOME-DASHBOARD CP-2) */
     goalCardTitle: 'هدف امروز',
     goalCardDoneOf: (n: number, m: number) =>
@@ -129,16 +131,19 @@ export const fa = {
     goalCardReach: 'هدف امروز کامل شد.',
     goalCardGo: 'برو سراغ مرور',
     goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
-    /* پیش‌بینی مرورهای پیش‌رو (HOME-DASHBOARD CP-3) */
+    /* پیش‌بینی مرورهای پیش‌رو (HOME-DASHBOARD CP-3 · OWNER UI/UX PASS 2026-12-20:
+     * عدد فردا برجسته و تک‌خطی؛ ۳/۷ روز به‌صورت چیپ‌های قابل مقایسه؛ صفر = جملهٔ
+     * طبیعی، نه تیترِ عددِ صفر) */
     forecastTitle: 'مرورهای پیش‌رو',
-    forecastHeadline: (n: string) => `${n} کارت برای فردا`,
-    forecastHint: 'بر اساس زمان‌بندی واقعی مرورها — پیش‌بینی است، نه عدد تضمینی.',
+    forecastTomorrowLabel: 'کارت برای فردا',
+    forecastTomorrowZero: 'فردا کارت موعدداری نداری.',
+    forecastHint: 'زمان‌بندی واقعی مرورها؛ پیش‌بینی است، نه عدد تضمینی.',
     forecastChartLabel: 'نمودار روزهای هفتهٔ آینده',
     forecastDueNow: (n: string) => `${n} کارت از امروز مانده`,
     forecastLaterToday: (n: string) => `${n} کارت در ادامهٔ امروز`,
     forecastOverdue: (n: string) => `${n} عقب‌افتاده`,
-    forecast3Days: (n: string) => `۳ روز آینده: ${n} کارت`,
-    forecast7Days: (n: string) => `۷ روز آینده: ${n} کارت`,
+    forecastDays3: (n: string) => `۳ روز: ${n}`,
+    forecastDays7: (n: string) => `۷ روز: ${n}`,
     forecastAllClear: 'هفتهٔ پیش‌رو سبک است.',
     /* خلاصهٔ پیشرفت (HOME-DASHBOARD CP-1) */
     progressTitle: 'پیشرفت یادگیری',
