@@ -131,3 +131,27 @@ count-once, overdue separated, learner-local days).
 
 **Next**: CP-4 — the /stats page (30-day activity, hour-of-day, category
 performance, stations, streak trend, due/overdue; home = summary + link).
+
+## CP-4 · 2026-12-20 — the Detailed Statistics page (/stats)
+
+**Shipped** (branch `feat/home-dashboard`, commit pushed with this entry):
+- `modules/dashboard/stats.ts`: the page's ONE source — the SAME data
+  Home reads (the activity law 30-day history + streak/longest, the one
+  review-stats source, the forecast) + a NEW per-category ratings UNION
+  (reviews + the honest Again/Hard share — never a fake mastery %) +
+  completed-stations count. Learner-local hour buckets. Read-only.
+- The `/stats` RSC page: streak + longest + 30-day strip, 30-day
+  activity bars (reviews/stations), hour-of-day chart (the real range
+  only), 6-category performance rows, overview (stations/due/overdue) —
+  honest per-section empty states; fa copy. Home's stats door turned
+  real («آمار کامل» → /stats); home keeps the summary only.
+- **Tests**: unit 1834 ✓ (7 new) · integration 22 files / 122 ✓ (the
+  real UNION over real tables, local-day/hour laws, read-only, fresh
+  zeros) · build ✓.
+- **Browser QA**: the home door → /stats; every section renders real
+  numbers consistent with the home/nav numbers (vocab ۲ پاسخ / ۱
+  آمادهٔ مرور / ۴ کارت); zero horizontal scroll at 1280×900, 390×844,
+  390×640; 3 screenshots (download/qa-dashboard/cp4-*).
+
+**Next**: CP-5 — the final home layout (the owner's desktop order,
+mobile vertical law, multi-size QA).

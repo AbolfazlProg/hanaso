@@ -104,10 +104,43 @@ Actions. No SSH to the VPS; official release path only
 
 ## Next step
 
-Implement CP-4 (the /stats page — 30-day activity history, hour-of-day
-reviews, per-category performance, stations completed, streak trend,
-due/overdue; home shows summaries + link only). Working branch:
-`feat/home-dashboard`.
+Implement CP-5 (the final home design — the owner's desktop order:
+greeting+date → continue-learning → review-today → streak+goal row →
+progress summary → 7-day forecast (compact) → full-stats link; mobile
+vertical, no horizontal scroll, no nav/safe-area overlap; multi-size
+browser QA). Working branch: `feat/home-dashboard`.
+
+## CP-4 status (2026-12-20) — DONE
+
+- `modules/dashboard/stats.ts` — the /stats page's ONE source reading
+  the SAME data Home and the review engine read: the activity law
+  (30-day per-day reviews + stations, streak + longest in window), a
+  NEW per-category ratings read (one UNION over the 6 revlog tables —
+  reviews + the honest Again/Hard share, never a fabricated mastery
+  %), completed-stations count (status='completed' only), the one
+  review-stats source (due/overdue per category), the forecast —
+  nothing can disagree with the hub/home numbers by construction.
+  Hour-of-day buckets use the LEARNER-LOCAL hour. Read-only.
+- Store: `PgDashboardStatsStore` + InMemory twin +
+  `getDashboardStatsStore()` (stores.ts singleton, the CP-1 pattern).
+- `/stats` page (RSC): استمرار (streak + longest + 30-day strip),
+  فعالیت ۳۰ روزه (reviews+stations bars), ساعت‌های مرور (real
+  hour-range only, never 24 empty zeros), عملکرد دسته‌ها (6 categories
+  with data-stats-category hooks), نمای کلی (stations/due-now/overdue).
+  Every section's honest empty state on a source failure; fa.ts copy.
+- Home: the progress card's «آمار کامل به‌زودی» placeholder → a REAL
+  /stats door (`progressStatsLink`) — home keeps the summary only.
+- Gates: typecheck ✓ eslint ✓ unit **1834 passed** (7 new: 30-day
+  history, learner-local hour laws incl. a far-west zone, Again/Hard
+  shares, honest degradation) · PG18 integration **22 files / 122
+  passed** (new dashboard-stats.spec: the real UNION read over real
+  tables, completed-stations count, local-day + local-hour buckets,
+  read-only, fresh-learner honest zeros) · `next build` ✓.
+- Browser QA (:3100, qa_dash_01): home's door → /stats; all 5 sections
+  render with REAL numbers (vocab: ۲ پاسخ، ۱ آمادهٔ مرور، ۴ کارت —
+  matching the seeded dues); zero horizontal scroll at 1280×900,
+  390×844, 390×640. Screenshots:
+  download/qa-dashboard/cp4-stats-{desktop,mobile,mobile-short}.png.
 
 ## CP-3 status (2026-12-20) — DONE
 

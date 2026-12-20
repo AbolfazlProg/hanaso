@@ -47,6 +47,7 @@ import {
   type ActivityEvent,
   type DashboardActivityStore,
 } from '@/modules/dashboard/activity';
+import { InMemoryDashboardStatsStore, PgDashboardStatsStore, type DashboardStatsStore } from '@/modules/dashboard/stats';
 import {
   InMemoryLearnerPrefsStore,
   PgLearnerPrefsStore,
@@ -81,6 +82,7 @@ const storeCache = globalThis as typeof globalThis & {
     learningEventsStore: LearningEventsStore | null;
     reviewAllSessionStore: ReviewAllSessionStore | null;
     dashboardActivityStore: DashboardActivityStore | null;
+    dashboardStatsStore: DashboardStatsStore | null;
     learnerPrefsStore: LearnerPrefsStore | null;
   };
 };
@@ -102,6 +104,7 @@ storeCache.__hanasoStores ??= {
   fsrsProfileStore: null,
   learningEventsStore: null,
   dashboardActivityStore: null,
+  dashboardStatsStore: null,
   learnerPrefsStore: null,
 };
 const singletons = storeCache.__hanasoStores;
@@ -290,6 +293,17 @@ export function getDashboardActivityStore(): DashboardActivityStore {
     ? new PgDashboardActivityStore()
     : new InMemoryDashboardActivityStore(inMemoryActivityReaders());
   return singletons.dashboardActivityStore;
+}
+
+/** HOME-DASHBOARD CP-4: the detailed-stats store (category ratings +
+ *  completed stations). The in-memory twin ships empty (dev) — tests
+ *  construct their own with data. */
+export function getDashboardStatsStore(): DashboardStatsStore {
+  assertStoreBackend();
+  singletons.dashboardStatsStore ??= usingPostgresStores()
+    ? new PgDashboardStatsStore()
+    : new InMemoryDashboardStatsStore([]);
+  return singletons.dashboardStatsStore;
 }
 
 function inMemoryActivityReaders(): Array<(userId: string, since: Date) => ActivityEvent[]> {

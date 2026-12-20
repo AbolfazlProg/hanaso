@@ -56,12 +56,15 @@ export function ProgressSummary({ view }: { view: HomeView }) {
           {fa.home.progressPathLink}
           <ArrowLeft aria-hidden className="size-4" />
         </Link>
-        {/* CP-4 fills this door with the real /stats page — an honest label,
-         * never a dead link before the page exists. */}
-        <span className="flex h-11 items-center gap-2 rounded-md border-2 border-dashed border-ink-faint px-4 text-small text-ink-faint">
+        {/* CP-4: the real detailed-statistics door — home keeps the summary,
+         * the charts live on /stats. */}
+        <Link
+          href="/stats"
+          className="flex h-11 items-center gap-2 rounded-md border-2 border-ink-faint bg-card px-5 text-body font-bold text-ink transition-colors hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+        >
           <BarChart3 aria-hidden className="size-4" />
-          {fa.home.progressStatsSoon}
-        </span>
+          {fa.home.progressStatsLink}
+        </Link>
       </div>
     </section>
   );
