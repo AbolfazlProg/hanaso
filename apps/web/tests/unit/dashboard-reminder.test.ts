@@ -194,7 +194,13 @@ describe('reminder — the service worker contract (structural)', () => {
     expect(sw).toContain('clients.openWindow');
   });
 
-  it('carries NO caching strategy (the app is RSC-online)', () => {
-    expect(sw).not.toContain('caches.open');
+  it('keeps caching out of the push handlers (offline caching is the CP-1 contract)', () => {
+    /* PHASE-3 CP-1 superseded the old «no caching» law: the worker now
+     * precaches the offline shell + media, but never caches /api/*. */
+    const pushBlock = sw.slice(
+      sw.indexOf("addEventListener('push'"),
+      sw.indexOf("addEventListener('notificationclick'"),
+    );
+    expect(pushBlock).not.toContain('caches.open');
   });
 });

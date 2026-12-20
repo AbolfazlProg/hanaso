@@ -1422,6 +1422,20 @@ export const fa = {
     guestDoorSignupCta: 'ساخت حساب رایگان',
     guestDoorBack: 'بازگشت به فهرست درس‌ها',
   },
+  /* PHASE-3 CP-1 — PWA: install offer, version update, offline shell. */
+  pwa: {
+    installTitle: 'هاناسو را روی دستگاهت نصب کن',
+    installBody: 'مثل یک اپلیکیشن باز می‌شود؛ سریع‌تر و بدون مرورگر.',
+    installCta: 'نصب',
+    later: 'بعداً',
+    updateTitle: 'نسخهٔ جدید هاناسو آماده است.',
+    updateCta: 'به‌روزرسانی',
+    offlineTitle: 'اینترنت قطع است',
+    offlineBody:
+      'درس‌ها و همگام‌سازی مرورها به اینترنت نیاز دارند؛ کارت‌هایی که از قبل آماده کرده باشی را می‌توانی همین‌جا مرور کنی.',
+    offlineReviewHint: 'برای مرور آفلاین، وقتی آنلاین هستی از صفحهٔ مرور «آماده‌سازی مرور آفلاین» را بزن.',
+    versionTitle: 'نسخهٔ برنامه',
+  },
 } as const;
 
 export type Dict = typeof fa; // کلیدها compile-time چک می‌شوند

@@ -131,6 +131,18 @@ Every CP: tests → independent commit → push → both checkpoint docs updated
 - Release: PR → CI → squash → production-deploy (HTTPS/GHCR) →
   `https://hanaso.ir` verify only.
 
+## CP-1 status (2026-12-21) — DONE
+
+- PWA surface complete: manifest + 6 generated icons + offline shell +
+  `public/sw.js` caching/offline policy + safe update UX + quiet install offer.
+- Gates: typecheck ✓ eslint ✓ prettier ✓ unit **1866/1866** · build ✓.
+- Real Chromium QA: SW controlled + caches; server stopped → `/` and
+  `/offline` served the cached shell; install offer accept/dismiss/cooldown;
+  SW v1→v2 update bar → tap → reload on v2 caches. Details: CHECKPOINT_LOG.md.
+- Honest limit: actual Add-to-Home-Screen needs a device UI; installability
+  criteria (manifest 192/512/maskable, standalone display, SW with fetch
+  handler, HTTPS/localhost) are verified in the real browser.
+
 ## Next step
 
-CP-1 (PWA). No code changed in CP-0.
+CP-2 (Offline review).

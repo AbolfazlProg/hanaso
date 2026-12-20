@@ -11,6 +11,7 @@ import { getVocabSrsStore, getLearnerPrefsStore } from '@/lib/poc/stores';
 import { hasPreviewAccess } from '@/lib/preview';
 import { resolveLearnerId } from '@/lib/learner/server';
 import { LEARNER_TZ_CHOICES } from '@/modules/dashboard/day-law';
+import { buildInfo } from '@/lib/build-info';
 
 /**
  * /settings — UX-AUDIT #144: the minimal product shell page (previously a
@@ -40,6 +41,7 @@ export default async function SettingsPage() {
      2026-12-11): the session page is about the card; the opt-in/out choices
      stay fully functional in Settings. */
   const vocabStore = getVocabSrsStore();
+  const build = buildInfo();
   const [vocabWriting, vocabSpeaking, vocabKanjiDisplay, learnerPrefs] = await Promise.all([
     vocabStore.writingEnabled(learnerId).catch(() => true),
     vocabStore.speakingEnabled(learnerId).catch(() => true),
@@ -154,6 +156,18 @@ export default async function SettingsPage() {
             </p>
           ) : null}
           <p className="leading-[var(--leading-fa)]">{fa.settings.learnerIdHint}</p>
+        </section>
+
+        {/* ---- PHASE-3 CP-1: the running version (the update bar's anchor) ---- */}
+        <section
+          className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-ink-faint bg-card p-4 text-small text-ink-soft"
+          data-app-version
+        >
+          <h2 className="text-small font-bold text-ink">{fa.pwa.versionTitle}</h2>
+          <p className="font-mono text-caption text-ink-soft" dir="ltr">
+            {build.version}
+            <span className="ms-2 text-ink-faint">({build.commitSha.slice(0, 12) || 'dev'})</span>
+          </p>
         </section>
 
         {previewActive ? (
