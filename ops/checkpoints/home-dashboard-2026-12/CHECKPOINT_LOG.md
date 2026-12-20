@@ -178,3 +178,33 @@ mobile vertical law, multi-size QA).
 
 **Next**: CP-6 — the integrated audit + the ≥10-condition browser QA
 matrix + the final report.
+
+## CP-6 · 2026-12-20 — the integrated audit + the final report
+
+**Shipped** (branch `feat/home-dashboard`, pushed with this entry):
+- The QA world REBUILT from zero (sandbox recycle had wiped the PG18
+  data dir in /tmp): PG18 up → hanaso_qa recreated → migrate +
+  seed:curriculum → qa_dash_01 re-registered through the real API →
+  TWO real graded station completions + ONE real vocab rating today →
+  yesterday's evidence + the four exact forecast dues + prefs (goal 5,
+  reminder @21, Tehran). cp6-data-truth.py now resolves the user id
+  LIVE by username (no hardcoded uuidv7).
+- **CP-6a DATA-TRUTH: PASS 7/7** — T1 streak == DB chain («۲ روز
+  پیوسته»), T2 goal «۱ از ۵» == today's 1 revlog, T3 FSRS byte-identical
+  after reading every surface, T4 forecast buckets == DB dues (1/1/1/3),
+  T5 count-once (4 == 4 distinct), T6 one number across home + nav +
+  /stats + API, T7 prefs survive refresh + re-login.
+- **CP-6b BROWSER-MATRIX: PASS 17/17 over the 10 conditions** — C1
+  desktop full dashboard · C2 390×844 order · C3 390×640 reachable · C4
+  new-account honest empties · C5 streak · C6 due + overdue split · C7
+  no-due light week · C8 denied + locked reminder · C9 ACTIVE reminder
+  (official Chrome, REAL push subscription) · C10 refresh + re-login
+  persistence. Screenshots cp6-*.png (9, content-verified).
+- Local gates on the final head: typecheck ✓ · eslint ✓ · unit 161
+  files / 1834 ✓ · integration 22 files / 122 (+8 skipped) ✓ ·
+  next build ✓.
+- `FINAL-REPORT.fa.md` written (the mission's final documented report).
+
+**Next**: open the PR → CI green → owner merge → standard release
+(no SSH). Recommended after release: re-run the same browser matrix
+against hanaso.ir (production DB).

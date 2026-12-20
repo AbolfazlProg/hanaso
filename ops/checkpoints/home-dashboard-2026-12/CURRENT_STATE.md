@@ -104,11 +104,44 @@ Actions. No SSH to the VPS; official release path only
 
 ## Next step
 
-Implement CP-6 (the integrated audit: the data-truth matrix — new /
-active / inactive / overdue learners, permission states, refresh +
-re-login persistence; the ≥10-condition browser QA matrix with before/
-after screenshots; the final documented report: CI results, browser QA,
-commits, checkpoints, leftovers). Working branch: `feat/home-dashboard`.
+1. Owner review/merge of the home-dashboard PR (CI green on the head);
+   then the standard release path only (GitHub Actions → GHCR →
+   apply-release — no SSH).
+2. After release: a production QA pass on hanaso.ir (home + /stats +
+   settings) is recommended — same browser matrix, production DB.
+
+## CP-6 status (2026-12-20) — DONE (the integrated audit)
+
+- **The QA world was REBUILT from scratch this session** (the sandbox
+  recycle had wiped /tmp — the PG18 data dir and every QA row were gone):
+  PG18 restarted → `hanaso_qa` recreated → migrate + seed:curriculum →
+  `qa_dash_01` re-registered through the real API → TWO real station
+  completions (anchor + vocab, all graded answers) + ONE real vocab
+  rating ('good' — today's revlog) → yesterday's evidence row +
+  the four forecast dues + prefs (goal 5, reminder on @21, Tehran)
+  seeded → `scripts/cp6-data-truth.py` now resolves the user id LIVE by
+  username (no hardcoded uuidv7 to drift).
+- **CP-6a DATA-TRUTH — VERDICT: PASS (7/7)**: T1 home streak == DB chain
+  («۲ روز پیوسته» ↔ 2026-12-19+2026-12-20); T2 goal «۱ از ۵ پاسخ» ==
+  today's 1 real revlog; T3 FSRS INTACT — reading every dashboard surface
+  leaves card dues byte-identical; T4 forecast buckets == DB dues
+  (dueNow 1 / overdue 1 / tomorrow 1 / next7 3); T5 count-once
+  (totalCards 4 == distinct items); T6 one number on home + nav + /stats
+  + API; T7 prefs survive refresh + fresh re-login (DB row unchanged).
+- **CP-6b BROWSER-MATRIX — VERDICT: PASS (17/17 checks, 10 conditions)**:
+  C1 desktop 1280×900 full dashboard (no overflow) · C2 390×844 order
+  intact · C3 390×640 reachable · C4 NEW account honest empty states
+  («۰ روز پیوسته» + goal hint + primary CTA; signup through the real
+  form) · C5 streak chain · C6 due CTA + «عقب‌افتاده» split · C7 fresh
+  learner's «امروز مروری نداری» light-week · C8 no-permission honest
+  denied + locked reminder · C9 ACTIVE reminder (official Chrome +
+  REAL push subscription → switch on → hour saved) · C10 refresh +
+  re-login persistence. Screenshots: download/qa-dashboard/cp6-*.png (9,
+  all content-verified non-blank).
+- **Local gates re-run on the final head**: typecheck ✓ · eslint ✓ ·
+  unit **161 files / 1834 passed** · PG18 integration **22 files /
+  122 passed (+8 skipped)** · `next build` ✓ (+ worker/db-cli bundles).
+- Full evidence + verdicts: `FINAL-REPORT.fa.md` (this directory).
 
 ## CP-5 status (2026-12-20) — DONE
 
