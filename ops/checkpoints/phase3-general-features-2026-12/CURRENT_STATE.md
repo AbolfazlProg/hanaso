@@ -1,0 +1,136 @@
+# PHASE 3 — GENERAL FEATURES & UX — CURRENT STATE (2026-12-21)
+
+> Single source of truth for the Phase-3 mission (owner order 2026-12-21).
+> If a session is interrupted, read THIS file first, then CHECKPOINT_LOG.md,
+> and resume from `## Next step`.
+
+## Mission (short)
+
+Add the missing general features WITHOUT rebuilding what already works:
+
+1. PWA + install experience (CP-1)
+2. Offline review (CP-2) — review cards, NOT full lesson offline
+3. Appearance & accessibility: Dark Mode, font size, Reduced Motion (CP-3)
+4. Keyboard shortcuts + Command Palette (CP-4)
+5. Gestures, haptics, toast/undo, copy/share, report bug, back-to-top (CP-5)
+6. Integrated audit + browser QA + release (CP-6)
+
+Every CP: tests → independent commit → push → both checkpoint docs updated.
+
+## Baseline (CP-0 audit, 2026-12-21)
+
+- Branch: `feat/phase3-general-features` (from main @ 00e1543 =
+  release `1.1.0-hanaso44-r01`, PR #307 merged; hanaso.ir healthy).
+- Unit baseline: 1834 tests / 161 files; integration PG18: 122 passed.
+
+## Feature audit (what EXISTS, what is MISSING)
+
+| Area | State | Evidence (code truth) | Action |
+|---|---|---|---|
+| Web App Manifest | MISSING | no `manifest.*`, no metadata icons, no `themeColor` | build in CP-1 |
+| App icons / splash | MISSING | `public/` = audio + sw.js only | build in CP-1 |
+| Service Worker caching | MISSING | `public/sw.js` handles push + notificationclick ONLY, comment says «no caching, no offline tricks» | extend in CP-1 |
+| Offline shell | MISSING | no `/_offline`, no runtime fallback | build in CP-1 |
+| Update / new-version UX | MISSING | no `updatefound`, no reload prompt | build in CP-1 |
+| Local storage | PARTIAL | `lib/learner/preferences.ts` (name/subtitle/audio speed, localStorage); theme/font/motion absent | extend in CP-3 |
+| Server-side learner prefs | PARTIAL | `learner_prefs` (timezone, dailyGoal, reminderEnabled, reminderHour) + `/api/settings/prefs` | add theme/font/motion columns in CP-3 |
+| Sync infrastructure | PARTIAL | POST `/api/review` is idempotent via `clientReviewId` (uuidv7); per-engine submit routes exist | reuse in CP-2 |
+| Offline review | MISSING | no IndexedDB, no pack, no pending queue | build in CP-2 |
+| Dark Mode | MISSING | tokens are light-only; no `prefers-color-scheme` block | build in CP-3 |
+| Font size setting | MISSING | typography tokens fixed; no scale | build in CP-3 |
+| Reduced Motion | PARTIAL | 9 `@media (prefers-reduced-motion: reduce)` blocks; no manual override | extend in CP-3 |
+| Keyboard shortcuts | PARTIAL | review runner: Space/Enter reveal, 1–4 rate (input-agnostic; no nav shortcuts) | extend in CP-4 |
+| Command Palette | MISSING | `components/ui/command.tsx` exists (used only in /poc/ui); no app palette | build in CP-4 |
+| Toast | PARTIAL | sonner `<Toaster>` + `toast()`; no dedupe, no undo helper | extend in CP-5 |
+| Copy / Share | PARTIAL | clipboard only in phrase-backup panel; no share buttons on content | build in CP-5 |
+| Report bug | MISSING | no surface, no endpoint | build in CP-5 |
+| Back to top | MISSING | none | build in CP-5 |
+| Haptics | MISSING | no `navigator.vibrate` anywhere | build in CP-5 |
+| Gestures | PARTIAL | card-engine drag/throw on review cards; no list swipe, no scroll guard helper | extend in CP-5 |
+
+## Architecture decisions (recorded before coding)
+
+### CP-1 — PWA
+
+- `public/manifest.webmanifest` + `<link rel="manifest">`, theme-color,
+  apple-touch-icon, icons 192/512 + maskable.
+- `public/sw.js` extended (still dependency-free):
+  - `install` → precache the offline shell + icons;
+  - `activate` → cleanup old caches;
+  - `fetch` → navigation fallback to `/_offline` ONLY for same-origin GET
+    navigations when the network fails; static assets stale-while-revalidate;
+    **never cache `/api/*`** (user data + auth stay network-only);
+  - `message` → SKIP_WAITING for the explicit update action;
+  - existing push handlers unchanged.
+- Update UX: client `PwaUpdateBar` — only when `updatefound`; «به‌روزرسانی»
+  applies, «بعداً» defers. Never auto-reloads.
+- Install UX: `PwaInstallPrompt` uses `beforeinstallprompt`; shown once per
+  session, dismissible, never on auth pages or during review, and never when
+  the app already runs standalone.
+- Icons: generated programmatically (PNG 192/512/180 + maskable) from the
+  HANASO palette (cream paper + navy indigo + shu dot). No external images.
+
+### CP-2 — Offline review
+
+- **Prepare (online):** `GET /api/review/offline-pack?filter=all|kana|vocab|…`
+  → the SAME `loadReviewSessionView` + resolved card DTOs the page uses,
+  returned as JSON (`entries`, `filter`, `preparedAt`, `expiresAt` = 7 days).
+  The client stores it in IndexedDB (`modules/offline/idb.ts`, dependency-free).
+- **Review offline:** `AllReviewRunner` gains an offline branch — same embedded
+  runners, same card engine; ratings go to the local pending queue
+  (`{clientReviewId, kind, itemId, rating, at}`) instead of fetch. Skip stays
+  neutral (no local op, no FSRS change). Local FSRS preview intervals use
+  `ts-fsrs` with the entry's own card state (display only; never persisted).
+- **Sync:** `modules/offline/sync.ts` sends pending ops to the SAME submit
+  endpoints with the SAME `clientReviewId` (idempotent), deletes only after a
+  2xx per-op `applied|duplicate|unknown_item`, keeps them on any failure.
+  Server FSRS is the final truth (`dueAfter` from the response replaces the local
+  guess). Sync status surfaces in the UI (pending count / syncing / error).
+- Multi-device: the server recomputes; a duplicate `clientReviewId` is a no-op.
+- Limits: full lessons/stations/generation stay OUT of scope (documented).
+
+### CP-3 — Appearance & accessibility
+
+- Migration `0023_appearance_prefs`: `learner_prefs` += `theme`
+  ('system'|'light'|'dark'), `font_scale` ('sm'|'md'|'lg'), `reduced_motion`
+  ('system'|'reduce'|'full'). API + store extended; settings UI added.
+- Dark palette: a dedicated dark token override block on
+  `html[data-theme="dark"]` (not an inversion: deep navy-ink surfaces, warm
+  text, adjusted accents, AA contrast), cream identity preserved in light mode.
+- Font scale: `html[data-font-scale]` overrides the typography token sizes in
+  rem; Japanese/furigana/Writing Canvas keep their own sizes.
+- Reduced motion: `html[data-reduced-motion="reduce"]` collapses durations
+  (keeps functional feedback); "full" leaves the OS media queries alone; "system"
+  follows the OS. Client `ThemeProvider` applies before paint (inline script in
+  layout) to avoid a flash.
+
+### CP-4 — Shortcuts + palette
+
+- `modules/shortcuts`: single global handler; `g then h/r/l/s`, `?` help,
+  `Ctrl/Cmd+K` palette. Guard: never when target is input/textarea/select/
+  contenteditable or the Writing Canvas; never with modifier conflicts.
+- `components/command-palette.tsx`: cmdk, RTL, fa+en search, keyboard
+  navigation, context-aware actions (review rate controls only on a review
+  page), no unavailable actions.
+
+### CP-5 — Interactions
+
+- `lib/haptics.ts` (navigator.vibrate, graceful, setting-gated, no vibration on
+  unsupported devices), `lib/share.ts` (Web Share API + clipboard fallback),
+  `components/report-bug.tsx` + `POST /api/support/report` (page + description
+  + optional non-sensitive technical info; explicit consent; no personal data),
+  `components/back-to-top.tsx`, list swipe with vertical-scroll guard.
+
+### CP-6 — QA + release
+
+- Browser matrix: 1280×900, 360×640, 360×568, 390×844, 412×915; PWA install
+  (desktop Chromium), offline review (prepare → go offline → rate → online →
+  sync → no duplicate), dark/font/motion persistence, shortcuts, palette,
+  gestures, haptics (supported/unsupported), toast/undo, copy/share, report
+  bug, back-to-top.
+- Release: PR → CI → squash → production-deploy (HTTPS/GHCR) →
+  `https://hanaso.ir` verify only.
+
+## Next step
+
+CP-1 (PWA). No code changed in CP-0.
