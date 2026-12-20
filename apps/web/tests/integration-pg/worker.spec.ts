@@ -12,7 +12,7 @@
 import { PgBoss, type Job } from 'pg-boss';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Pool } from 'pg';
-import { WORKER_SCHEDULES, JOB_TZ } from '@/worker/schedules';
+import { WORKER_SCHEDULES, JOB_TZ, ensureWorkerQueues, ensureWorkerSchedules } from '@/worker/schedules';
 import { ensureTestDatabase } from './helpers';
 
 let boss: PgBoss | null = null;
@@ -56,11 +56,12 @@ describe('pg-boss 12 (polling mode — the production wiring)', () => {
   });
 
   it('stores the production cron schedules in pgboss.schedule', async () => {
-    // register with the SHARED constants — exactly what the worker does on boot
-    for (const { name, cron } of WORKER_SCHEDULES) {
-      await boss!.createQueue(name);
-      await boss!.schedule(name, cron, null, { tz: JOB_TZ });
-    }
+    // register through the REAL worker path (CP-6 root-fix: the compose smoke
+    // caught the worker forgetting createQueue for ops.daily-reminder — this
+    // test used to re-implement registration inline and hid the drift). The
+    // exact functions main.ts calls on boot, no parallel truth.
+    await ensureWorkerQueues(boss!);
+    await ensureWorkerSchedules(boss!);
 
     const { rows } = await pool!.query<{ name: string; cron: string; timezone: string }>(
       'SELECT name, cron, timezone FROM pgboss.schedule ORDER BY name',
@@ -70,6 +71,19 @@ describe('pg-boss 12 (polling mode — the production wiring)', () => {
         .sort((a, b) => a.name.localeCompare(b.name))
         .map(({ name, cron }) => ({ name, cron, timezone: JOB_TZ })),
     );
+  });
+
+  it('creates a pgboss QUEUE for every WORKER_SCHEDULES job (the crash-loop guard)', async () => {
+    // the compose-smoke bug class: a work()/schedule() on a queue that was
+    // never created throws at boot → the worker crash-loops after partially
+    // registering. The queue set must equal the schedule set.
+    const { rows } = await pool!.query<{ name: string }>('SELECT name FROM pgboss.queue ORDER BY name');
+    const queueNames = rows
+      .map((r) => r.name)
+      // 'test.ping' is this spec's own probe; '__pgboss__*' are the engine's
+      // internal maintenance queues — neither belongs to the worker set.
+      .filter((n) => n !== 'test.ping' && !n.startsWith('__pgboss__'));
+    expect([...queueNames].sort()).toEqual([...WORKER_SCHEDULES].map((s) => s.name).sort());
   });
 
   it('records completed jobs for observability (db-cli jobs reads this table)', async () => {

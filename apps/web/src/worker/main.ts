@@ -29,6 +29,8 @@ import {
   JOB_DAILY_REMINDER,
   JOB_DAILY_REMINDER_CRON,
   JOB_TZ,
+  ensureWorkerQueues,
+  ensureWorkerSchedules,
 } from './schedules';
 import { runEventsRetention } from './events-retention';
 import { runAuthSweep } from './auth-sweep';
@@ -65,11 +67,12 @@ export async function main(): Promise<void> {
 
   await boss.start();
 
-  // pg-boss 12: queues must exist before send/work/schedule (createQueue is idempotent).
-  await boss.createQueue(JOB_BACKUP);
-  await boss.createQueue(JOB_DB_VERIFY);
-  await boss.createQueue(JOB_EVENTS_RETENTION);
-  await boss.createQueue(JOB_AUTH_SWEEP);
+  // pg-boss 12: queues must exist before send/work/schedule (createQueue is
+  // idempotent). CP-6 root-fix: the queue set is DERIVED from WORKER_SCHEDULES
+  // via the shared ensureWorkerQueues — a job added to the table can never be
+  // missing here again (the bug class the compose smoke caught on
+  // ops.daily-reminder).
+  await ensureWorkerQueues(boss);
 
   await boss.work(JOB_BACKUP, { pollingIntervalSeconds: 15 }, async (jobs: Job<null>[]) => {
     let outcome: Awaited<ReturnType<typeof runBackup>> | null = null;
@@ -118,12 +121,9 @@ export async function main(): Promise<void> {
     return report;
   });
 
-  // Idempotent upserts on every boot (pg-boss scheduling docs) — tz pinned to the users' zone.
-  await boss.schedule(JOB_BACKUP, JOB_BACKUP_CRON, null, { tz: JOB_TZ });
-  await boss.schedule(JOB_DB_VERIFY, JOB_DB_VERIFY_CRON, null, { tz: JOB_TZ });
-  await boss.schedule(JOB_EVENTS_RETENTION, JOB_EVENTS_RETENTION_CRON, null, { tz: JOB_TZ });
-  await boss.schedule(JOB_AUTH_SWEEP, JOB_AUTH_SWEEP_CRON, null, { tz: JOB_TZ });
-  await boss.schedule(JOB_DAILY_REMINDER, JOB_DAILY_REMINDER_CRON, null, { tz: JOB_TZ });
+  // Idempotent upserts on every boot (pg-boss scheduling docs) — tz pinned to
+  // the users' zone; the SAME derived table as the queues (CP-6 root-fix).
+  await ensureWorkerSchedules(boss);
 
   log(
     'worker',
