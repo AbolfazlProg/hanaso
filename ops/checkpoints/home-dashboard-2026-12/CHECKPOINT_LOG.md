@@ -220,3 +220,23 @@ against hanaso.ir (production DB).
   eslint ✓ · unit 161/1834 ✓ · integration 22/122(+8) ✓.
 - Commit: `style: prettier — the 20 files CP-2..CP-6 missed` + this
   entry, pushed together — CI restarts on this head.
+
+## CP-6 addendum 2 · 2026-12-20 — the compose-smoke crash-loop root-fix
+
+- The second CI run (50634797452): the verify job GREEN, but the compose
+  smoke FAILED — the worker container crash-looped after registering only
+  4 schedules. Root cause: CP-2 added `ops.daily-reminder` to
+  WORKER_SCHEDULES but `worker/main.ts` never called
+  `createQueue(JOB_DAILY_REMINDER)` (pg-boss 12: queues must exist
+  before work/schedule). The integration spec had re-implemented the
+  registration inline — passing while the real worker threw.
+- Root-fix (`fix(worker)` commit): the queue + schedule registration is
+  DERIVED from the WORKER_SCHEDULES table via shared
+  `ensureWorkerQueues`/`ensureWorkerSchedules` (schedules.ts) — both the
+  worker boot and the integration spec call the SAME functions; a new
+  integration test asserts the pgboss.queue set == WORKER_SCHEDULES set
+  (the crash-loop guard; integration now 123 passed).
+- Real-worker proof: the bundled worker booted clean against hanaso_qa
+  (no crash, clean SIGTERM) and `db-cli jobs` lists ALL FIVE schedules.
+- Gates re-run: typecheck ✓ · eslint ✓ · prettier ✓ · unit 161/1834 ✓ ·
+  integration 22/123(+8) ✓.
