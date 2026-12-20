@@ -378,3 +378,43 @@ commit + push.
 **Next**: merge PR #305 → dispatch production-deploy.yml
 (1.1.0-hanaso44-r01) → the no-SSH apply → verify https://hanaso.ir → the
 same browser matrix against production.
+
+## CP-U4 · 2026-12-20 — RELEASE `1.1.0-hanaso44-r01` (merge + production deploy, per the owner's no-second-approval order)
+
+1. **CI green on the final branch head** `546c6b1` (run 50645445822:
+   format/lint/typecheck/unit 1848/PG18 integration 123/build/audit/smoke —
+   success).
+2. **PR #305 squash-merged** → main `08a2f94ce993d7c2c8ad982f2ba6d53d403a4102`
+   («feat(dashboard): the complete home dashboard + the owner UI/UX mobile
+   pass (#305)»).
+3. **production-deploy.yml dispatched** (run **50646140839**, job success):
+   image `ghcr.io/abolfazlprog/hanaso:08a2f94ce993d7c2c8ad982f2ba6d53d403a4102`
+   (digest `sha256:be104c8268de106410e27532020b0dafe3ca57edd8fbf96eb2af96632f609586`)
+   pushed to GHCR, pull-back smoke green, the release manifest published:
+   https://github.com/AbolfazlProg/hanaso/releases/tag/v1.1.0-hanaso44-r01
+   (apply_sql: none — migrations 0021/0022 carried by the Drizzle step).
+4. **VPS apply — the no-SSH owner channel** (the ttyd admin terminal at
+   ops.hanaso.ir, the sandbox `scripts/vps.mjs` driver): preflight (disk
+   7.7G free) → the pinned worktree `/tmp/hanaso-apply` @ 08a2f94 →
+   apply-release.sh (detached, `/root/apply-08a2f94.log`): manifest verify
+   (digest + commit + version) → .env + pg_dump backup → digest-gated image
+   pull → **migrate applied 0021_learner_prefs + 0022_daily_reminder** →
+   seeds (103 stations) → staged web+worker swap → tier-1 OK (local health
+   = exact commit+version) → tier-2a OK (local SNI) → tier-2b OK
+   (https://hanaso.ir serves 08a2f94ce993). Rollback image (e6347c93,
+   hanaso43) retained.
+5. **production-verify.yml dispatched** (run **50646944629**) — «public health
+   must serve the target commit» → **success**. Worker healthy with ALL FIVE
+   schedules (ops.daily-reminder */15 registered — the CP-6 root-fix carried).
+6. **PRODUCTION BROWSER QA** (scripts/prod44_qa.py — the fresh QA learner
+   `qa_release_44` through the real API: two REAL station completions with
+   graded answers + goal 5 + one real vocab rating; only the QA account's
+   own rows): **PASS 8/8** — the nav-reservation law at 360×640, 360×568,
+   390×844, 412×915 (full-scroll gap 16px, zero horizontal scroll), the
+   streak week (شیدسچپج, شنبه rightmost, today ringed, «۱ روز پیوسته»),
+   the goal («۱ از ۵ پاسخ» — the real rating), the forecast zero sentence,
+   the desktop order + side-by-side streak/goal + no bottom bar, and the
+   nudge's active + deferred states. Screenshots:
+   download/prod44-qa/prod44-* (7 files).
+
+Mission COMPLETE: the UI/UX pass is live on https://hanaso.ir.
