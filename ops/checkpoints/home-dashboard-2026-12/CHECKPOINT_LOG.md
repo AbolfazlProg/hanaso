@@ -240,3 +240,16 @@ against hanaso.ir (production DB).
   (no crash, clean SIGTERM) and `db-cli jobs` lists ALL FIVE schedules.
 - Gates re-run: typecheck ✓ · eslint ✓ · prettier ✓ · unit 161/1834 ✓ ·
   integration 22/123(+8) ✓.
+
+## CP-6 closing · 2026-12-20 — CI GREEN on PR #305
+
+- **PR #305 open** (feat/home-dashboard → main). After the two root-fixes
+  (format gate + worker crash-loop), CI run **50636784236** on head
+  `7b53960` is **fully green**: the verify job (format/lint/typecheck/
+  unit/integration PG18/build/audit/smoke) AND the compose smoke (real
+  image · pgbouncer path · backup drill). Image→GHCR skips on PRs by
+  design.
+- FINAL-REPORT.fa.md updated with the CI evidence + the crash-loop
+  root-fix story. Mission COMPLETE on the branch; merge is the
+  owner's call (the standing pattern), release only via the standard
+  path after merge.
