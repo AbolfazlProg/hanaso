@@ -253,3 +253,41 @@ against hanaso.ir (production DB).
   root-fix story. Mission COMPLETE on the branch; merge is the
   owner's call (the standing pattern), release only via the standard
   path after merge.
+
+## CP-U0 · 2026-12-20 — the owner UI/UX pass: investigation + plan
+
+Owner order (same day, after CP-6/PR #305): fix the mobile home's
+visual/functional issues from the owner's screenshot, test fully, then
+merge + release to production (no second approval gate). Nothing
+healthy gets rewritten.
+
+**Verified in code (all seven owner items located):**
+1. Bottom-nav overlap — every bottom-nav page GUESSES its bottom
+   padding (pb-24/pb-28 Tailwind constants) instead of reserving the
+   bar's real height (min-h-14 + border-t-2 + safe-area inset). Fix
+   law: one token pair driving both the bar and a `pb-nav-safe`
+   mobile-only utility; page's md:pb-* untouched (desktop identical).
+2. Forecast headline «n کارت برای فردا» wraps into stacked words on
+   narrow phones; zero renders as a meaningless headline. Fix:
+   number-first layout + compact 3d/7d chips + the natural zero
+   sentence.
+3. Streak strip = rolling 7-day window (unreadable which-day-is-which;
+   Persian week order not shown). Fix: the current Persian week
+   شنبه→جمعه with explicit today/active/quiet/future states + new pure
+   day-law helpers (unit-tested).
+4. Recovery nudge eats the first screen. Fix: compact two-line
+   structure, tempered shu, same honest security message + buttons.
+5. Copy table (owner's exact replacements) + home copy sweep.
+6. Density: mobile card padding/gaps compacted; desktop unchanged.
+7. Fresh-account empty states re-audited in CP-U3 (zero ≠ error).
+
+**Release path verified alive this session**: GitHub API (PR #305 open,
+mergeable, head 233ce51, CI green) · admin ttyd channel probe ✓ ·
+hanaso.ir healthy @ 1.1.0-hanaso43-r01. Next release label:
+`1.1.0-hanaso44-r01` (follows the public 43; tag verified unused).
+
+Plan recorded in CURRENT_STATE.md. Pushed with this entry (CP-U0).
+
+**Next**: CP-U1 — the nav-reservation law + forecast/streak redesigns
++ the density pass (all bottom-nav surfaces), gates, independent
+commit + push.

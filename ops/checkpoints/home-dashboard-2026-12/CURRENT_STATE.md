@@ -104,11 +104,89 @@ Actions. No SSH to the VPS; official release path only
 
 ## Next step
 
-1. Owner review/merge of the home-dashboard PR (CI green on the head);
-   then the standard release path only (GitHub Actions → GHCR →
-   apply-release — no SSH).
-2. After release: a production QA pass on hanaso.ir (home + /stats +
-   settings) is recommended — same browser matrix, production DB.
+THE OWNER UI/UX PASS (2026-12-20, the order that opened this phase) —
+see «## Owner UI/UX pass» below. CP-U0 done (plan recorded); CP-U1 is
+next: the nav-overlap law + the forecast/streak redesigns + the density
+pass, then CP-U2 texts/nudge, CP-U3 full QA, then merge PR #305 →
+release 1.1.0-hanaso44-r01 via the standard no-SSH path.
+
+## Owner UI/UX pass (2026-12-20) — the mobile home corrections
+
+Owner order (verbatim scope): the home page is IMPLEMENTED on mobile,
+but the owner's screenshot shows fixable visual/functional issues.
+Nothing healthy gets rewritten. The order's own CP law: CP-U0
+investigate+plan+push → CP-U1 mobile UI → CP-U2 texts+alert → CP-U3
+test+audit → merge+release (no second approval gate), with the full
+browser matrix re-run on hanaso.ir after the release.
+
+### The problems the owner named (CP-U0 findings — all verified in code)
+
+1. **Bottom-nav overlap**: the fixed mobile tab bar can cover the last
+   cards. Root cause (code truth): every page guesses its own bottom
+   padding (`pb-24`/`pb-28` — Tailwind rem constants, NOT derived from
+   the bar) while the bar = `min-h-14` rows + `border-t-2` +
+   `env(safe-area-inset-bottom)`. Any device whose font metrics or
+   safe-area exceed the guess loses content behind the bar.
+   FIX LAW: ONE token pair `--bottom-nav-h` (+ `--safe-area-bottom`)
+   drives BOTH the bar's own row height AND every page's reserve
+   (`pb-nav-safe` utility, mobile-only; the page's existing `md:pb-*`
+   stays → desktop pixel-identical). Applied to EVERY bottom-nav
+   surface: home, /learn (+journey), /library, /review (+legacy+
+   session), /settings (+security), /stats, not-found.
+2. **Forecast card**: «۱ کارت برای فردا» headline wraps badly on
+   narrow phones (number and words stack). FIX: number-first layout —
+   big fa-IR count + short label; 3-day/7-day as compact comparable
+   chips; tomorrow=0 → the natural sentence «فردا کارت موعدداری
+   نداری» (never a giant ۰ headline); data source unchanged (real
+   FSRS dues, read-only).
+3. **Streak week strip**: a rolling 7-day window is unreadable (which
+   day is today? which is just quiet?). FIX: the CURRENT Persian week
+   شنبه→جمعه (RTL order), three visual states (active / today —
+   marked even when still quiet / past-quiet), plus future days of
+   this week as neutral placeholders. The streak number stays
+   prominent. New pure helpers in day-law.ts with unit tests.
+4. **Recovery nudge too tall**: it outranks the primary card. FIX:
+   compact one-line title + one-line body + the same CTA row; stays a
+   `role=alert` with the shu accent (security importance, tempered);
+   dismissal stays per-browser (never marks recovery active).
+5. **Persian copy** (the owner's table, applied verbatim):
+   «بعداً یادآوری بده»→«بعداً یادآوری کن» · goal CTA→«تنظیم هدف» ·
+   reviewEmpty→«امروز کارت موعدداری نداری؛ می‌توانی درس بعدی را
+   شروع کنی.» · streakStartToday→«با انجام اولین درس یا مرور امروز،
+   زنجیره استمرار تو آغاز می‌شود.» + a home-copy sweep
+   (نیم‌فاصله/روانی/کوتاهی).
+6. **Density**: mobile gap-6→gap-4, card p-5→p-4 (sm unchanged),
+   shorter forecast/streak internals; the primary CTA stays the
+   visual hero; the owner's section ORDER untouched; desktop
+   unchanged.
+7. **Empty states**: fresh-account honesty re-audit in CP-U3 (no
+   streak / no dues / no goal / zero progress + active nudge) —
+   zero is NEVER styled as error; no hardcoded data.
+
+### Release plan (per the same order)
+
+CP-U3 green → squash-merge PR #305 → dispatch production-deploy.yml
+(target = the merge SHA, version `1.1.0-hanaso44-r01`) → apply via the
+admin ttyd channel (apply-release.sh) → verify
+https://hanaso.ir/api/health serves the exact SHA+version → re-run the
+browser matrix against production → final report. No SSH; no new
+migrations expected (CP-U1..3 are UI-only; 0021/0022 already ship in
+the PR and migrate through the standard deploy path).
+
+## CP-U0 status (2026-12-20) — DONE
+
+- Baseline re-verified: branch `feat/home-dashboard` @ 233ce51, PR #305
+  open+mergeable, CI run 50636784236 green on that head; production
+  still `1.1.0-hanaso43-r01` @ e6347c93 (hanaso.ir healthy, verified
+  live this session).
+- Every owner-named problem reproduced/located in code (§ above) — the
+  screenshot's full-page artifacts separated from the real layout law
+  gaps (the padding guesses + the rolling week window).
+- The release channel verified alive end-to-end this session: GitHub
+  API ✓ (PR state), the admin ttyd terminal ✓ (channel probe ran
+  `docker ps` — web+worker healthy), hanaso.ir public health ✓.
+- Plan recorded in CURRENT_STATE.md + CHECKPOINT_LOG.md (this entry),
+  pushed per the checkpoint law.
 
 ## CP-6 status (2026-12-20) — DONE (the integrated audit)
 
