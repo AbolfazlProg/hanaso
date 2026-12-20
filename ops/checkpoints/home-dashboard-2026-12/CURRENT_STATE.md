@@ -104,11 +104,15 @@ Actions. No SSH to the VPS; official release path only
 
 ## Next step
 
-THE OWNER UI/UX PASS (2026-12-20, the order that opened this phase) —
-see «## Owner UI/UX pass» below. CP-U0 done (plan recorded); CP-U1 is
-next: the nav-overlap law + the forecast/streak redesigns + the density
-pass, then CP-U2 texts/nudge, CP-U3 full QA, then merge PR #305 →
-release 1.1.0-hanaso44-r01 via the standard no-SSH path.
+The OWNER UI/UX pass is COMPLETE on the branch (CP-U0..CP-U3 all done,
+head 3517bab, gates + browser matrix green — see the CP-U1/U2/U3 log
+entries). THE RELEASE: squash-merge PR #305 → main → dispatch
+production-deploy.yml (target = the merge SHA, version
+`1.1.0-hanaso44-r01`) → apply via the admin ttyd channel
+(apply-release.sh) → verify https://hanaso.ir serves the exact SHA +
+version → re-run the browser matrix against production → the final
+report. No SSH; migrations 0021/0022 already ship in the PR (migrate
+runs through the standard deploy path).
 
 ## Owner UI/UX pass (2026-12-20) — the mobile home corrections
 

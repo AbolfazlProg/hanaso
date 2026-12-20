@@ -291,3 +291,90 @@ Plan recorded in CURRENT_STATE.md. Pushed with this entry (CP-U0).
 **Next**: CP-U1 — the nav-reservation law + forecast/streak redesigns
 + the density pass (all bottom-nav surfaces), gates, independent
 commit + push.
+
+## CP-U1 · 2026-12-20 — the nav-reservation law + the streak week + the number-first forecast + density
+
+**Shipped** (commit `feat(home): CP-U1 …`, pushed with this entry):
+- THE BOTTOM-NAV LAW: `--bottom-nav-row/border/h` + `--safe-area-bottom`
+  tokens (tokens.css) now own BOTH the fixed mobile bar's geometry
+  (`[data-site-nav-bottom]` rules in globals.css — row min-height, top
+  border, safe-area padding; the JSX classes removed) AND every page's
+  bottom reserve (`@utility pb-nav-safe`, mobile-only media query; the
+  page's own md:pb-* stands at md+ → desktop pixel-identical). All 13
+  mains across home/learn(+journey)/library×2/review(+legacy×2, session
+  loading)/settings(+security×2)/stats/not-found migrated off the
+  pb-24/pb-28/pb-16/pb-10 guesses (stats' pb-10 and library/legacy's
+  pb-16 were REAL overlap bugs found by the audit). The review session
+  shell already reserved safe-area + 4rem ≥ bar height — verified,
+  untouched.
+- STREAK: the strip = the CURRENT Persian week شنبه→جمعه (RTL, شنبه
+  rightmost; new pure helpers persianWeekKeys/faWeekdayLetter/
+  faWeekdayName/isFutureDayKey in day-law.ts + 7 unit tests incl.
+  year-boundary weeks). Self-explanatory states: filled navy=active ·
+  ringed=today (dashed ring when still quiet — never a failure look) ·
+  sand=past quiet · bare outline=future. Tooltips carry full fa weekday
+  names + honest state.
+- FORECAST: number-first single-line layout (big fa-IR count + short
+  label), 3d/7d compact comparable chips, tomorrow=0 renders the natural
+  sentence «فردا کارت موعدداری نداری» — data source untouched (real
+  FSRS dues, read-only; the module's own test batteries unchanged and
+  green).
+- DENSITY: home gap-6→gap-4 mobile (sm:gap-6), dashboard cards p-5→p-4
+  (sm:p-6), pt-8→pt-6; the primary CTA card keeps its visual lead.
+- Gates: typecheck ✓ eslint ✓ prettier ✓ unit 1841 ✓. Browser QA
+  (scripts/cpu1-nav-law.py): the nav law PASS at all four mobile sizes +
+  desktop, with AND without a simulated 47px inset (bar 58→105px, reserve
+  74→121px — grows WITH the device inset, full-scroll gap ≥15.8px
+  everywhere, zero horizontal scroll); the streak week + forecast (number
+  AND zero states) + fresh-account empties PASS; all 6 bottom-nav
+  surfaces verified at 360×640.
+
+## CP-U2 · 2026-12-20 — the owner's copy table + the compact recovery nudge
+
+**Shipped** (commit `feat(home): CP-U2 …`, pushed with this entry):
+- The four verbatim replacements live (+ old strings gone): «بعداً یادآوری
+  کن» · the goal CTA «تنظیم هدف» · «امروز کارت موعدداری نداری؛ می‌توانی
+  درس بعدی را شروع کنی.» · «با انجام اولین درس یا مرور امروز، زنجیره
+  استمرار تو آغاز می‌شود.»
+- The compact nudge: one short title row + one body line + the CTA row —
+  measured 149px @360px (~⅓ the primary card; the old block was a
+  multi-line ~190px+). The dismissal is the honest «بعداً یادآوری کن»: a
+  TEMPORARY 7-day deferral (timestamp in localStorage v2, re-checked on
+  tab focus); deferral never marks recovery active (server-side
+  hasRecoveryMethod alone decides); the real security state re-resolves
+  per render (refresh/re-login honest).
+- Tests: 7 new (recovery-nudge-deferral.test.tsx — timestamp-not-flag,
+  remount persistence, 7-day expiry, v1-forever-flag retired by design,
+  storage-denied still shows, client-only writes). Browser: all
+  replacements verified on a fresh account; deferral persists across
+  refresh; prefs/goal survive refresh (qa account «۴ از ۵ پاسخ» stable).
+
+## CP-U3 · 2026-12-20 — the final gates + the full browser matrix + audit
+
+- **Gates on the final head (3517bab)**: typecheck ✓ · eslint ✓ ·
+  prettier --check ✓ · unit **162 files / 1848 passed** (CP-6 baseline
+  161/1834 + the deferral suite + the week-law tests) · PG18 integration
+  **22 files / 123 passed (+8 skipped)** — the CP-6 numbers unchanged ·
+  `next build` ✓.
+- **BROWSER MATRIX (scripts/cpu3-browser-matrix.py): PASS 11/11** —
+  360×640 · 360×568 · 390×844 · 412×915 (+47px-inset simulations on
+  both 360s) · desktop 1280×900: full-scroll gap ≥15.8px above the bar
+  everywhere, zero horizontal scroll, the forecast number row one line
+  at every size, the streak week شنبه→جمعه with today ringed, the
+  desktop order + side-by-side streak/goal + no bottom bar (no
+  regression), the fresh account's honest empties (zero sentence, ۰-day
+  streak + the new start-today copy, «تنظیم هدف», no error styling on
+  zeros), and the nudge's active + deferred states.
+- **Before/after evidence**: cp6-02-mobile.png (before) vs
+  cpu3-after-fullpage-390.png (after) — VLM comparison confirms: the
+  forecast card un-stacked (number + label one row), the week strip
+  clearer, the nudge ~half height, the rhythm tighter. Screenshots:
+  download/qa-dashboard/cpu3-* (8 files) + cpu1-* (10).
+- QA-world note (recorded for the next session): the sandbox recycle
+  left a zombie app instance + PG; after the PG restart the data reads
+  are consistent. All QA logins use the ONE-login-per-run pattern with a
+  session assertion (the guest-race guard in the matrix script).
+
+**Next**: merge PR #305 → dispatch production-deploy.yml
+(1.1.0-hanaso44-r01) → the no-SSH apply → verify https://hanaso.ir → the
+same browser matrix against production.
