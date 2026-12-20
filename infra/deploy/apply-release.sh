@@ -2,7 +2,7 @@
 # =============================================================================
 # HANASO apply-release — the SSH-FREE VPS applier (KANA-REBUILD CP-6, 2026-12-13)
 # =============================================================================
-# Owner-run, PULL-based production applier for https://learn.kotodama.ir.
+# Owner-run, PULL-based production applier for https://hanaso.ir.
 # Consumes the verified release published by the GitHub Actions pipeline
 # (production-deploy.yml -> GHCR image + GitHub Release manifest.json) and
 # applies it on this server. It never builds anything (this 19GB 1-core host
@@ -38,7 +38,9 @@
 #   HANASO_SRC_DIR       source clone aligned to the target (default /opt/hanaso-src)
 #   HANASO_DEPLOY_DIR    compose + .env dir (auto-discovered by default)
 #   HANASO_RELEASE_TAG   GitHub Release tag (default v<version>)
-#   HANASO_PUBLIC_BASE   public base URL (default https://learn.kotodama.ir)
+#   HANASO_PUBLIC_BASE   public base URL (default https://hanaso.ir — the ONLY
+#                        production domain; the retired kotodama front line
+#                        must never be re-introduced here)
 #   HANASO_FORCE         1 = re-apply even if already serving the target
 #   HANASO_REPO_API      GitHub API base (default AbolfazlProg/hanaso, anonymous)
 #
@@ -54,7 +56,7 @@ TARGET_SHA="${HANASO_TARGET_SHA:-}"
 TARGET_VERSION="${HANASO_TARGET_VERSION:-}"
 RELEASE_TAG="${HANASO_RELEASE_TAG:-v${TARGET_VERSION}}"
 SRC_DIR="${HANASO_SRC_DIR:-/opt/hanaso-src}"
-PUBLIC_BASE="${HANASO_PUBLIC_BASE:-https://learn.kotodama.ir}"
+PUBLIC_BASE="${HANASO_PUBLIC_BASE:-https://hanaso.ir}"
 PUBLIC_HOST="$(printf '%s' "$PUBLIC_BASE" | sed 's#^https\?://##; s#[:/].*$##')"
 FORCE="${HANASO_FORCE:-0}"
 REPO_API="${HANASO_REPO_API:-https://api.github.com/repos/AbolfazlProg/hanaso}"
@@ -340,7 +342,7 @@ if printf '%s' "$PUB" | grep -q "\"commit\":\"$TARGET_SHA\""; then
   echo "   tier-2b OK: $PUBLIC_BASE serves ${TARGET_SHA:0:12}"
 else
   echo "   tier-2b DOWN: $PUBLIC_BASE unreachable / wrong commit (last: $(printf '%s' "$PUB" | head -c 120))"
-  echo "   -> the shared front line (87.107.129.210) is an INDEPENDENT incident and does NOT"
+  echo "   -> an unreachable hanaso.ir front line is an INDEPENDENT incident and does NOT"
   echo "      judge this deploy. Public verdict workflow: production-verify.yml"
 fi
 
