@@ -104,9 +104,45 @@ Actions. No SSH to the VPS; official release path only
 
 ## Next step
 
-Implement CP-3 (upcoming-reviews forecast — real FSRS dues, item-level
-count-once law, overdue separated, `/api/dashboard/forecast`). Working
-branch: `feat/home-dashboard`.
+Implement CP-4 (the /stats page — 30-day activity history, hour-of-day
+reviews, per-category performance, stations completed, streak trend,
+due/overdue; home shows summaries + link only). Working branch:
+`feat/home-dashboard`.
+
+## CP-3 status (2026-12-20) — DONE
+
+- `modules/dashboard/forecast.ts` — the forecast over the REAL FSRS
+  dues. The one-card-per-item law (every engine's single `card.due`;
+  facets/dimensions/modes are card-internal stats, never independent
+  schedules) → each Review Item counted EXACTLY once; the SAME
+  cross-store dedupe as the unified queue (a legacy kn/w/kj/gr row whose
+  item a modern engine owns never double-counts — `dedupeItemDues`
+  adapts `dedupeUnifiedEntries`); buckets: dueNow/overdue
+  (separated), dueLaterToday (the gap the tests caught — a card due
+  tonight is neither backlog nor «فردا»), 7 learner-local future days
+  (tomorrow/3-day/7-day totals derived from the same buckets); tz from
+  learner_prefs; READ-ONLY (integration spec pins: no revlog row, no
+  card-row change); live per read (a real review moves the bucket
+  instantly — spec-proven); any store failure → degraded (nulls, the
+  card hides — never a silent undercount).
+- API `GET /api/dashboard/forecast`; home `ForecastCard` (7-bar mini
+  chart, fa weekday initials, «پیش‌بینی است، نه عدد تضمینی» copy,
+  due-now + overdue + tonight + 3d + 7d honest row) placed after the
+  progress summary; fa.ts copy.
+- Gates: typecheck ✓ eslint ✓ unit **1827 passed** (14 new: bucket
+  laws incl. tz-move/DST-day/8th-day-window/tonight-gap, dedupe laws
+  incl. bare-word vocab ids — the REAL id formats) · PG18 integration
+  **21 files / 120 passed** (new dashboard-forecast.spec: real tables,
+  the R4 eligibility law walked honestly via real completed stations,
+  cross-store dedupe over real rows, read-only pinned, live re-read,
+  tz preference) · `next build` ✓.
+- Browser QA (:3100, qa_dash_01): card renders from the REAL dues (4
+  due-now matched the nav badge ۴); seeded future dues (tomorrow/+2/+6
+  days + an overdue) → «۱ کارت برای فردا», bars د/چ/ش, «۱ عقب‌افتاده»,
+  ۳ روز: ۲, ۷ روز: ۳; API values identical to the card; 1280×900 +
+  390×640 zero horizontal scroll. Screenshots:
+  download/qa-dashboard/cp3-forecast-desktop.png, cp3-forecast-mobile.png,
+  cp3-forecast-full-desktop.png, cp3-forecast-mobile-short.png.
 
 ## CP-2 status (2026-12-20) — DONE
 

@@ -8,7 +8,9 @@ import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { RecoveryNudge } from '@/components/auth/recovery-nudge';
 import { StreakCard } from '@/components/dashboard/streak-card';
 import { GoalCard } from '@/components/dashboard/goal-card';
+import { ForecastCard } from '@/components/dashboard/forecast-card';
 import { ProgressSummary } from '@/components/dashboard/progress-summary';
+import { resolveReviewForecast, type ReviewForecast } from '@/modules/dashboard/forecast';
 import { fa } from '@/messages/fa';
 
 /**
@@ -34,7 +36,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const learnerId = await resolveLearnerId();
-  const { view, dateLine, activity, dailyGoal } = await resolveHome(learnerId);
+  const { view, dateLine, activity, dailyGoal, timezone } = await resolveHome(learnerId);
   /* ROOT-FIX §7 (Issue #247): Home runs the SAME controlled backfill + legacy
    * w/s retirement the review surfaces run (best-effort, idempotent) — the
    * counters Home shows are the post-carry truth from the ONE source, on the
@@ -47,6 +49,11 @@ export default async function HomePage() {
   const stats = await resolveReviewStats(learnerId);
   const reviewDueCount = stats.totalDue;
   const accountDoor = await resolveAccountDoor();
+
+  /* CP-3: the upcoming-reviews forecast over the REAL FSRS dues — the
+   * learner's own timezone (from the home resolve) draws the day lines.
+   * Read-only; any outage hides the card (never a fake number). */
+  const forecast: ReviewForecast | null = await resolveReviewForecast(learnerId, timezone).catch(() => null);
 
   /* ROOT-FIX §۵: the card's STATE also follows the unified total — a learner
    * whose due cards are all vocab (legacy count 0) still sees the review CTA. */
@@ -197,6 +204,12 @@ export default async function HomePage() {
          * when real, and the two doors (map + stats). Replaces the old path
          * strip with the same honesty law. ---- */}
         <ProgressSummary view={view} />
+
+        {/* ---- مرورهای پیش‌رو (CP-3): the REAL FSRS dues projected onto the
+         * learner's OWN local days — a forecast, never a promise; each Review
+         * Item counted once; today's backlog kept OUT of the future buckets;
+         * read-only; hidden (never faked) on a store outage. ---- */}
+        {forecast ? <ForecastCard forecast={forecast} /> : null}
 
         {/* ---- honest one-line stats (only when there is real progress) ---- */}
         {view.stats ? (

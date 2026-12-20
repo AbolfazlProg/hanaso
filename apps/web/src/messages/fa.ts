@@ -129,6 +129,17 @@ export const fa = {
     goalCardReach: 'هدف امروز کامل شد.',
     goalCardGo: 'برو سراغ مرور',
     goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
+    /* پیش‌بینی مرورهای پیش‌رو (HOME-DASHBOARD CP-3) */
+    forecastTitle: 'مرورهای پیش‌رو',
+    forecastHeadline: (n: string) => `${n} کارت برای فردا`,
+    forecastHint: 'بر اساس زمان‌بندی واقعی مرورها — پیش‌بینی است، نه عدد تضمینی.',
+    forecastChartLabel: 'نمودار روزهای هفتهٔ آینده',
+    forecastDueNow: (n: string) => `${n} کارت از امروز مانده`,
+    forecastLaterToday: (n: string) => `${n} کارت در ادامهٔ امروز`,
+    forecastOverdue: (n: string) => `${n} عقب‌افتاده`,
+    forecast3Days: (n: string) => `۳ روز آینده: ${n} کارت`,
+    forecast7Days: (n: string) => `۷ روز آینده: ${n} کارت`,
+    forecastAllClear: 'هفتهٔ پیش‌رو سبک است.',
     /* خلاصهٔ پیشرفت (HOME-DASHBOARD CP-1) */
     progressTitle: 'پیشرفت یادگیری',
     progressChapter: 'فصل جاری',

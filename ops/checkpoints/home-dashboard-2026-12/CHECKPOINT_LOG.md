@@ -104,3 +104,30 @@ Pushed: `feat/home-dashboard` @ CP-0 docs commit.
 
 **Next**: CP-3 — upcoming-reviews forecast (real FSRS dues, item-level
 count-once, overdue separated, learner-local days).
+
+## CP-3 · 2026-12-20 — Upcoming-Reviews Forecast (real FSRS dues)
+
+**Shipped** (branch `feat/home-dashboard`, commit pushed with this entry):
+- `modules/dashboard/forecast.ts` — one Review Item = one `card.due`
+  (the mode-engine law) → counted exactly once; the unified queue's own
+  cross-store dedupe reused over the forecast items (legacy twins of
+  modern-engine cards never double-count); buckets dueNow / overdue /
+  dueLaterToday (tonight — a gap the tests caught and the law now owns)
+  / 7 learner-local future days with tomorrow/3-day/7-day totals from
+  the same buckets; learner's own tz (a tz change re-derives instantly);
+  READ-ONLY (pinned by the spec: zero writes, zero revlog rows); live
+  per read (a real review instantly moves the bucket); degraded hides
+  rather than undercounts.
+- `GET /api/dashboard/forecast` + the home `ForecastCard` (quiet
+  cream/navy card, 7-bar mini chart, honest forecast-not-promise copy).
+- **Tests**: unit 1827 ✓ (14 new) · integration 21 files / 120 ✓ (3
+  new — real tables, the R4 vocab eligibility walked via real completed
+  stations, dedupe over real rows, read-only + live-re-read + tz laws) ·
+  build ✓.
+- **Browser QA**: real-dues render (4 due-now = the nav badge), seeded
+  future/overdue dues → every bucket + bar verified through the API AND
+  the card; 1280×900 + 390×844 + 390×640 zero horizontal scroll; 4
+  screenshots (download/qa-dashboard/cp3-*).
+
+**Next**: CP-4 — the /stats page (30-day activity, hour-of-day, category
+performance, stations, streak trend, due/overdue; home = summary + link).
