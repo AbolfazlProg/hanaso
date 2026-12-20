@@ -104,15 +104,13 @@ Actions. No SSH to the VPS; official release path only
 
 ## Next step
 
-The OWNER UI/UX pass is COMPLETE on the branch (CP-U0..CP-U3 all done,
-head 3517bab, gates + browser matrix green — see the CP-U1/U2/U3 log
-entries). THE RELEASE: squash-merge PR #305 → main → dispatch
-production-deploy.yml (target = the merge SHA, version
-`1.1.0-hanaso44-r01`) → apply via the admin ttyd channel
-(apply-release.sh) → verify https://hanaso.ir serves the exact SHA +
-version → re-run the browser matrix against production → the final
-report. No SSH; migrations 0021/0022 already ship in the PR (migrate
-runs through the standard deploy path).
+NONE — the mission is COMPLETE and LIVE. Release `1.1.0-hanaso44-r01`
+@ `08a2f94ce993d7c2c8ad982f2ba6d53d403a4102` is serving
+https://hanaso.ir (public verify run 50646944629 success; the production
+browser matrix passed 8/8 — see the CP-U4 log entry). Follow-ups for a
+future session: delete the QA accounts (`qa_u1_*` on QA; `qa_release_44`
+on production) when no longer needed; the VPS disk was at 76% post-apply
+(6.7G free) — fine, watch on the next release.
 
 ## Owner UI/UX pass (2026-12-20) — the mobile home corrections
 
