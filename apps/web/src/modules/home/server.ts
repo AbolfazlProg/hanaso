@@ -8,9 +8,16 @@
  */
 import { listChapters, resolveLearnerJourney } from '@/modules/curriculum/server';
 import { courseOrder } from '@/modules/curriculum/reveal';
-import { getStationProgressStore, getFsrsReviewStore } from '@/lib/poc/stores';
+import {
+  getStationProgressStore,
+  getFsrsReviewStore,
+  getDashboardActivityStore,
+  getLearnerPrefsStore,
+} from '@/lib/poc/stores';
 import { fsrsPort } from '@/modules/fsrs/integration';
 import { parseActivityAt } from '@/modules/curriculum/resume-policy';
+import { resolveLearnerActivity, type LearnerActivity } from '@/modules/dashboard/activity';
+import { DEFAULT_LEARNER_TZ } from '@/modules/dashboard/day-law';
 import { resolveHomeView, faDateLine, type HomeView, type HomeCourseFacts, type HomeReviewFacts } from './home-view';
 
 /** Terminal walk states (completed / soft-passed / skipped) — island §۹. */
@@ -22,6 +29,15 @@ export interface HomeRender {
   view: HomeView;
   /** Persian day-line for the greeting (Asia/Tehran, fa-IR). */
   dateLine: string;
+  /** HOME-DASHBOARD CP-1: the learner's real-activity picture (streak /
+   *  calendar / today's counts) under their own timezone — null ONLY on a
+   *  store outage (the page then hides the card, never invents a number). */
+  activity: LearnerActivity | null;
+  /** The learner's day-law timezone (the prefs read's honest value). */
+  timezone: string;
+  /** CP-2: the learner's daily review goal (null = off — the goal card
+   *  then shows its quiet «set a goal» hint). */
+  dailyGoal: number | null;
 }
 
 export async function resolveHome(userId: string): Promise<HomeRender> {
@@ -47,6 +63,9 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
     chapterSlug: journeyHome.chapter.slug,
     chapterTitleFa: journeyHome.chapter.titleFa,
     coreCompleted: journeyHome.coreCompleted,
+    // HOME-DASHBOARD CP-1: the honest «n از m» denominator — every core
+    // station of the ACTIVE chapter (same resolver output the map renders).
+    coreTotal: nodes.filter((n) => n.station.core).length,
     corePathComplete: journeyHome.corePathComplete,
     nextStation: nextAvailable
       ? {
@@ -103,6 +122,25 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
   };
 
   const nowMs = Date.now();
+  const now = new Date(nowMs);
+
+  /* ---- HOME-DASHBOARD CP-1: the real-activity law (streak + calendar +
+   * today's counts) under the learner's OWN timezone. Best-effort: an
+   * outage hides the streak card — it never breaks the dashboard. ---- */
+  let timezone = DEFAULT_LEARNER_TZ;
+  let activity: LearnerActivity | null = null;
+  let dailyGoal: number | null = null;
+  try {
+    const prefs = await getLearnerPrefsStore().get(userId);
+    timezone = prefs.timezone;
+    dailyGoal = prefs.dailyGoal;
+    activity = await resolveLearnerActivity(userId, timezone, now, getDashboardActivityStore(), 14);
+  } catch {
+    timezone = DEFAULT_LEARNER_TZ;
+    activity = null;
+    dailyGoal = null;
+  }
+
   return {
     view: resolveHomeView({
       nowMs,
@@ -111,5 +149,8 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
       review: reviewFacts,
     }),
     dateLine: faDateLine(nowMs),
+    activity,
+    timezone,
+    dailyGoal,
   };
 }

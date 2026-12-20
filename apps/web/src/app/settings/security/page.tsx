@@ -31,7 +31,7 @@ export default async function SecurityPage() {
           active={null}
           reviewDueCount={reviewDueCount}
         />
-        <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-8 px-4 pb-16 pt-10">
+        <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-8 px-4 pb-nav-safe pt-10 md:pb-16">
           <h1 className="text-h1 font-black text-indigo">{fa.auth.securityTitle}</h1>
           <p className="text-lead text-ink-soft">{fa.auth.loginRequired}</p>
           <Link
@@ -55,7 +55,7 @@ export default async function SecurityPage() {
         active="account"
         reviewDueCount={reviewDueCount}
       />
-      <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-28 pt-10 md:pb-12">
+      <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-nav-safe pt-10 md:pb-12">
         <header className="flex flex-col gap-3">
           <Link
             href="/settings"

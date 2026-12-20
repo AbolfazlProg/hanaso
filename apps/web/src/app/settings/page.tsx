@@ -3,10 +3,14 @@ import { ArrowLeft, CircleCheck, Repeat2, ShieldCheck } from 'lucide-react';
 import { SiteNav, resolveReviewDueCount, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
 import { LearnerSettingsForm } from './settings-form';
+import { TimezoneSetting } from './timezone-setting';
+import { NotificationSetting } from './notification-setting';
+import { GoalReminderSettings } from './goal-reminder-settings';
 import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
-import { getVocabSrsStore } from '@/lib/poc/stores';
+import { getVocabSrsStore, getLearnerPrefsStore } from '@/lib/poc/stores';
 import { hasPreviewAccess } from '@/lib/preview';
 import { resolveLearnerId } from '@/lib/learner/server';
+import { LEARNER_TZ_CHOICES } from '@/modules/dashboard/day-law';
 
 /**
  * /settings — UX-AUDIT #144: the minimal product shell page (previously a
@@ -36,10 +40,15 @@ export default async function SettingsPage() {
      2026-12-11): the session page is about the card; the opt-in/out choices
      stay fully functional in Settings. */
   const vocabStore = getVocabSrsStore();
-  const [vocabWriting, vocabSpeaking, vocabKanjiDisplay] = await Promise.all([
+  const [vocabWriting, vocabSpeaking, vocabKanjiDisplay, learnerPrefs] = await Promise.all([
     vocabStore.writingEnabled(learnerId).catch(() => true),
     vocabStore.speakingEnabled(learnerId).catch(() => true),
     vocabStore.kanjiDisplayEnabled(learnerId).catch(() => true),
+    /* HOME-DASHBOARD CP-1: the day-law timezone — an outage renders the
+     * product default (the select still works after save). */
+    getLearnerPrefsStore()
+      .get(learnerId)
+      .catch(() => null),
   ]);
 
   return (
@@ -52,7 +61,7 @@ export default async function SettingsPage() {
         active="settings"
         reviewDueCount={reviewDueCount}
       />
-      <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-28 pt-10 md:pb-12">
+      <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-nav-safe pt-10 md:pb-12">
         <header className="flex flex-col gap-2">
           <h1 className="text-h1 font-black text-indigo">{fa.settings.title}</h1>
           <p className="text-lead text-ink-soft">{fa.settings.lead}</p>
@@ -62,6 +71,36 @@ export default async function SettingsPage() {
         <section className="flex flex-col gap-3 rounded-md border-2 border-indigo bg-card p-5" data-settings-profile>
           <h2 className="text-h3 font-bold text-indigo">{fa.settings.profileTitle}</h2>
           <LearnerSettingsForm />
+        </section>
+
+        {/* ---- HOME-DASHBOARD CP-1: the day-law timezone (streak/goal/
+         * forecast base) — server-persisted per learner. ---- */}
+        <section className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5" data-settings-tz>
+          <TimezoneSetting
+            initialTimezone={learnerPrefs?.timezone ?? 'Asia/Tehran'}
+            tzChoices={[...LEARNER_TZ_CHOICES]}
+          />
+        </section>
+
+        {/* ---- HOME-DASHBOARD CP-2: the daily goal + the daily reminder +
+         * the notifications permission lifecycle. ---- */}
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5"
+          data-settings-goal-reminder
+        >
+          <GoalReminderSettings
+            initialGoal={learnerPrefs?.dailyGoal ?? null}
+            initialReminderEnabled={learnerPrefs?.reminderEnabled ?? false}
+            initialReminderHour={learnerPrefs?.reminderHour ?? 20}
+          />
+        </section>
+
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5"
+          data-settings-notifications-section
+        >
+          <h2 className="text-h3 font-bold text-ink">{fa.settings.notifTitle}</h2>
+          <NotificationSetting />
         </section>
 
         {/* ---- the vocab review options (moved from /review/vocab) ---- */}

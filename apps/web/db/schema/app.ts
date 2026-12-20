@@ -824,6 +824,72 @@ export const vocabWritingPrefs = app.table(
   (t) => [index('vocab_writing_prefs_updated_idx').on(t.updatedAt)],
 );
 
+/* ------------------------------------------------- learner_prefs (home-dashboard CP-1) */
+/**
+ * Per-learner dashboard preferences (HOME-DASHBOARD 2026-12): the timezone
+ * behind the streak/goal/forecast day law (CP-1) and — added in CP-2 — the
+ * daily review goal + the reminder settings. One row per learner; upserted
+ * through the shared prefs store, never cached per-day.
+ */
+export const learnerPrefs = app.table(
+  'learner_prefs',
+  {
+    userId: text('user_id').primaryKey(),
+    /** IANA zone of the learner's day law (validated server-side). */
+    timezone: text('timezone').notNull().default('Asia/Tehran'),
+    /** Daily review goal — VALID ratings to submit per day (null = off). */
+    dailyGoal: integer('daily_goal'),
+    /** Daily reminder switch (needs an active push subscription to fire). */
+    reminderEnabled: boolean('reminder_enabled').notNull().default(false),
+    /** Reminder hour in the LEARNER'S local time (0..23). */
+    reminderHour: integer('reminder_hour').notNull().default(20),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('learner_prefs_updated_idx').on(t.updatedAt)],
+);
+
+/* --------------------------------------- push/reminder infra (home-dashboard CP-2) */
+/** The learner's Web-Push endpoints — one row per browser/device
+ *  (endpoint UNIQUE: re-subscribing the same browser is an upsert). */
+export const pushSubscriptions = app.table(
+  'push_subscriptions',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    endpoint: text('endpoint').notNull(),
+    p256dh: text('p256dh').notNull(),
+    auth: text('auth').notNull(),
+    userAgent: text('user_agent'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('push_subscriptions_endpoint_key').on(t.endpoint),
+    index('push_subscriptions_user_idx').on(t.userId),
+  ],
+);
+
+/** The no-duplicate-per-day law: one reminder send per (learner, LOCAL date). */
+export const reminderLog = app.table(
+  'reminder_log',
+  {
+    userId: text('user_id').notNull(),
+    localDate: text('local_date').notNull(),
+    sentAt: timestamp('sent_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.localDate] })],
+);
+
+/** Tiny server-side kv (the VAPID keypair — generated once on first use,
+ *  never baked into the image/env of the app). */
+export const systemKv = app.table('system_kv', {
+  key: text('key').primaryKey(),
+  value: jsonb('value').$type<Record<string, unknown>>().notNull().default({}),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
 /* ------------------------------------- review_all_sessions (ROOT-FIX §۶) */
 /** The Review-All pinned session (owner mission «رفع ریشه‌ای Review» §۶):
  *  ONE mixed queue across the ACTIVE review categories (kana + vocab + the

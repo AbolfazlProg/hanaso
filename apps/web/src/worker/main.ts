@@ -26,10 +26,15 @@ import {
   JOB_EVENTS_RETENTION_CRON,
   JOB_AUTH_SWEEP,
   JOB_AUTH_SWEEP_CRON,
+  JOB_DAILY_REMINDER,
+  JOB_DAILY_REMINDER_CRON,
   JOB_TZ,
+  ensureWorkerQueues,
+  ensureWorkerSchedules,
 } from './schedules';
 import { runEventsRetention } from './events-retention';
 import { runAuthSweep } from './auth-sweep';
+import { runDailyReminderWorker } from './daily-reminder';
 
 function requiredEnv(name: string): string {
   const value = process.env[name];
@@ -62,11 +67,12 @@ export async function main(): Promise<void> {
 
   await boss.start();
 
-  // pg-boss 12: queues must exist before send/work/schedule (createQueue is idempotent).
-  await boss.createQueue(JOB_BACKUP);
-  await boss.createQueue(JOB_DB_VERIFY);
-  await boss.createQueue(JOB_EVENTS_RETENTION);
-  await boss.createQueue(JOB_AUTH_SWEEP);
+  // pg-boss 12: queues must exist before send/work/schedule (createQueue is
+  // idempotent). CP-6 root-fix: the queue set is DERIVED from WORKER_SCHEDULES
+  // via the shared ensureWorkerQueues — a job added to the table can never be
+  // missing here again (the bug class the compose smoke caught on
+  // ops.daily-reminder).
+  await ensureWorkerQueues(boss);
 
   await boss.work(JOB_BACKUP, { pollingIntervalSeconds: 15 }, async (jobs: Job<null>[]) => {
     let outcome: Awaited<ReturnType<typeof runBackup>> | null = null;
@@ -104,15 +110,24 @@ export async function main(): Promise<void> {
     return report;
   });
 
-  // Idempotent upserts on every boot (pg-boss scheduling docs) — tz pinned to the users' zone.
-  await boss.schedule(JOB_BACKUP, JOB_BACKUP_CRON, null, { tz: JOB_TZ });
-  await boss.schedule(JOB_DB_VERIFY, JOB_DB_VERIFY_CRON, null, { tz: JOB_TZ });
-  await boss.schedule(JOB_EVENTS_RETENTION, JOB_EVENTS_RETENTION_CRON, null, { tz: JOB_TZ });
-  await boss.schedule(JOB_AUTH_SWEEP, JOB_AUTH_SWEEP_CRON, null, { tz: JOB_TZ });
+  /* HOME-DASHBOARD CP-2: the daily reminder scan — every 15 min, each
+   * learner's LOCAL hour law decides (see daily-reminder.ts). */
+  await boss.work(JOB_DAILY_REMINDER, { pollingIntervalSeconds: 15 }, async (jobs: Job<null>[]) => {
+    let report: Awaited<ReturnType<typeof runDailyReminderWorker>> | null = null;
+    for (const job of jobs) {
+      report = await runDailyReminderWorker();
+      log(JOB_DAILY_REMINDER, `daily reminder scan ok (job ${job.id})`, report);
+    }
+    return report;
+  });
+
+  // Idempotent upserts on every boot (pg-boss scheduling docs) — tz pinned to
+  // the users' zone; the SAME derived table as the queues (CP-6 root-fix).
+  await ensureWorkerSchedules(boss);
 
   log(
     'worker',
-    `started — jobs: ${JOB_BACKUP} (${JOB_BACKUP_CRON}), ${JOB_DB_VERIFY} (${JOB_DB_VERIFY_CRON}), ${JOB_EVENTS_RETENTION} (${JOB_EVENTS_RETENTION_CRON}), ${JOB_AUTH_SWEEP} (${JOB_AUTH_SWEEP_CRON}) @ ${JOB_TZ}`,
+    `started — jobs: ${JOB_BACKUP} (${JOB_BACKUP_CRON}), ${JOB_DB_VERIFY} (${JOB_DB_VERIFY_CRON}), ${JOB_EVENTS_RETENTION} (${JOB_EVENTS_RETENTION_CRON}), ${JOB_AUTH_SWEEP} (${JOB_AUTH_SWEEP_CRON}), ${JOB_DAILY_REMINDER} (${JOB_DAILY_REMINDER_CRON}) @ ${JOB_TZ}`,
   );
 
   const shutdown = async (signal: string) => {

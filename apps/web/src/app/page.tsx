@@ -1,11 +1,16 @@
 import Link from 'next/link';
-import { ArrowLeft, BookOpenText, CircleCheck, Compass, Repeat2 } from 'lucide-react';
+import { ArrowLeft, BarChart3, Compass, Repeat2 } from 'lucide-react';
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveHome } from '@/modules/home/server';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { resolveReviewStats } from '@/modules/review/stats';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { RecoveryNudge } from '@/components/auth/recovery-nudge';
+import { StreakCard } from '@/components/dashboard/streak-card';
+import { GoalCard } from '@/components/dashboard/goal-card';
+import { ForecastCard } from '@/components/dashboard/forecast-card';
+import { ProgressSummary } from '@/components/dashboard/progress-summary';
+import { resolveReviewForecast, type ReviewForecast } from '@/modules/dashboard/forecast';
 import { fa } from '@/messages/fa';
 
 /**
@@ -31,7 +36,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const learnerId = await resolveLearnerId();
-  const { view, dateLine } = await resolveHome(learnerId);
+  const { view, dateLine, activity, dailyGoal, timezone } = await resolveHome(learnerId);
   /* ROOT-FIX §7 (Issue #247): Home runs the SAME controlled backfill + legacy
    * w/s retirement the review surfaces run (best-effort, idempotent) — the
    * counters Home shows are the post-carry truth from the ONE source, on the
@@ -44,6 +49,11 @@ export default async function HomePage() {
   const stats = await resolveReviewStats(learnerId);
   const reviewDueCount = stats.totalDue;
   const accountDoor = await resolveAccountDoor();
+
+  /* CP-3: the upcoming-reviews forecast over the REAL FSRS dues — the
+   * learner's own timezone (from the home resolve) draws the day lines.
+   * Read-only; any outage hides the card (never a fake number). */
+  const forecast: ReviewForecast | null = await resolveReviewForecast(learnerId, timezone).catch(() => null);
 
   /* ROOT-FIX §۵: the card's STATE also follows the unified total — a learner
    * whose due cards are all vocab (legacy count 0) still sees the review CTA. */
@@ -72,7 +82,11 @@ export default async function HomePage() {
         reviewDueCount={reviewDueCount}
       />
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 pb-28 pt-8 md:pb-12 md:pt-10">
+      {/* OWNER UI/UX PASS (2026-12-20): pb-nav-safe reserves the REAL bottom
+       * bar height + the device safe-area (token law — never a rem guess);
+       * mobile gaps compacted to gap-4 (sm:gap-6 / desktop pt unchanged —
+       * no desktop regression). */}
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 pb-nav-safe pt-6 sm:gap-6 md:pb-12 md:pt-10">
         {/* ---- greeting: one short line + neutral day-line (PG-01; no name —
          * no valid name data exists; no motivational slogans) ---- */}
         <header className="flex flex-col gap-1">
@@ -181,34 +195,39 @@ export default async function HomePage() {
           </p>
         ) : null}
 
-        {/* ---- the compact path strip — map stays one quiet link away ---- */}
-        <section className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-md border-2 border-dashed border-ink-faint bg-surface-warm px-5 py-4">
-          <div className="min-w-0">
-            <p className="text-body font-bold text-ink">{fa.home.pathCurrentChapter(view.path.chapterTitleFa)}</p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-caption text-ink-soft">
-              <CircleCheck aria-hidden className="size-3.5 text-success" />
-              {fa.home.pathCoreDone(view.path.coreCompleted)}
-            </p>
-          </div>
+        {/* ---- استمرار + هدف (CP-1/CP-2): the real-activity streak and the
+         * daily goal side by side on desktop, stacked on mobile — two SEPARATE
+         * concepts (استمرار ≠ هدف), both honest, never punitive. ---- */}
+        <div className="grid gap-4 sm:grid-cols-2 sm:items-stretch">
+          <StreakCard activity={activity} />
+          <GoalCard activity={activity} dailyGoal={dailyGoal} />
+        </div>
+
+        {/* ---- خلاصهٔ پیشرفت (CP-1): the current chapter, the core-path ratio
+         * (the ONLY percentage on home — a real fraction), completed chapters
+         * when real, and the two doors (map + stats). Replaces the old path
+         * strip with the same honesty law. ---- */}
+        <ProgressSummary view={view} />
+
+        {/* ---- مرورهای پیش‌رو (CP-3): the REAL FSRS dues projected onto the
+         * learner's OWN local days — a forecast, never a promise; each Review
+         * Item counted once; today's backlog kept OUT of the future buckets;
+         * read-only; hidden (never faked) on a store outage. ---- */}
+        {forecast ? <ForecastCard forecast={forecast} /> : null}
+
+        {/* ---- درِ آمار کامل (CP-5, the owner's final item): the quiet closing
+         * link — home keeps the SUMMARY, the detailed charts live on /stats.
+         * A plain link row, NOT another card (the no-crowding law). ---- */}
+        <div className="flex justify-center pb-2 pt-1">
           <Link
-            href={view.path.href}
-            className="flex h-12 shrink-0 items-center gap-2 rounded-md border-2 border-indigo bg-card px-5 text-body font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+            href="/stats"
+            className="flex h-11 items-center gap-2 rounded-md px-5 text-body font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
           >
-            <BookOpenText aria-hidden className="size-4" />
-            {fa.home.pathLink}
+            <BarChart3 aria-hidden className="size-4" />
+            {fa.home.progressStatsLink}
             <ArrowLeft aria-hidden className="size-4" />
           </Link>
-        </section>
-
-        {/* ---- honest one-line stats (only when there is real progress) ---- */}
-        {view.stats ? (
-          <p className="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 text-caption text-ink-faint">
-            <span>{fa.home.statsStations(view.stats.stationsCompleted)}</span>
-            {view.stats.chaptersUnderstood > 0 ? (
-              <span>{fa.home.statsChapters(view.stats.chaptersUnderstood)}</span>
-            ) : null}
-          </p>
-        ) : null}
+        </div>
       </main>
 
       {/*

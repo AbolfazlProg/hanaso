@@ -48,7 +48,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     return (
       <>
         <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active={null} reviewDueCount={0} />
-        <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-24 pt-10">
+        <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-nav-safe pt-10 md:pb-24">
           <StudyDoor next="/library" />
         </main>
       </>
@@ -236,7 +236,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active={null} reviewDueCount={0} />
-      <main className="mx-auto flex w-full max-w-2xl flex-col px-4 pb-16 pt-4 sm:pt-6">
+      <main className="mx-auto flex w-full max-w-2xl flex-col px-4 pb-nav-safe pt-4 sm:pt-6 md:pb-16">
         <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h1 className="text-h3 font-black text-indigo">{fa.library.title}</h1>
           <p className="hidden text-small text-ink-soft sm:block">{fa.library.lead}</p>

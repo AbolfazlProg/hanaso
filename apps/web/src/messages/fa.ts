@@ -104,7 +104,7 @@ export const fa = {
     reviewQueuePending: 'کارت‌های مرورِ آنچه یاد گرفته‌ای ثبت شده‌اند — صفحهٔ «مرور» هر روز سرِ قرارِ یادآوری توست.',
     reviewDue: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت مرور برای امروز`,
     reviewStartCta: 'شروع مرور امروز',
-    reviewEmpty: 'امروز مروری نداری — درس بدهی یا بخوانی؟',
+    reviewEmpty: 'امروز کارت موعدداری نداری؛ می‌توانی درس بعدی را شروع کنی.',
     /* خط مسیر */
     pathLink: 'مشاهدهٔ مسیر یادگیری',
     pathCurrentChapter: (title: string) => `فصل جاری: ${title}`,
@@ -112,6 +112,96 @@ export const fa = {
     /* آمار خلاصهٔ صادقانه */
     statsStations: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} ایستگاه یادگیری را کامل کرده‌ای`,
     statsChapters: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} فصل را فهمیده‌ای`,
+    /* استمرار یادگیری (HOME-DASHBOARD CP-1) — صادق و بدون فشار روانی */
+    streakTitle: 'استمرار یادگیری',
+    streakDays: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} روز پیوسته`,
+    streakDaysOne: '۱ روز پیوسته',
+    streakTodayDone: 'امروز هم تثبیت شد.',
+    streakKeepToday: 'امروز یک مرور یا یک ایستگاه، همین حلقه را ادامه می‌دهد.',
+    streakStartToday: 'با انجام اولین درس یا مرور امروز، زنجیره استمرار تو آغاز می‌شود.',
+    streakWeekAria: 'هفتهٔ جاری — شنبه تا جمعه',
+    streakDayActive: 'فعال',
+    streakDayQuiet: 'بدون فعالیت',
+    streakDayFuture: 'هنوز نرسیده',
+    streakTodayChip: 'امروز',
+    /* هدف روزانه (HOME-DASHBOARD CP-2) */
+    goalCardTitle: 'هدف امروز',
+    goalCardDoneOf: (n: number, m: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(m)} پاسخ`,
+    goalCardReach: 'هدف امروز کامل شد.',
+    goalCardGo: 'برو سراغ مرور',
+    goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
+    goalCardSetCta: 'تنظیم هدف',
+    /* پیش‌بینی مرورهای پیش‌رو (HOME-DASHBOARD CP-3 · OWNER UI/UX PASS 2026-12-20:
+     * عدد فردا برجسته و تک‌خطی؛ ۳/۷ روز به‌صورت چیپ‌های قابل مقایسه؛ صفر = جملهٔ
+     * طبیعی، نه تیترِ عددِ صفر) */
+    forecastTitle: 'مرورهای پیش‌رو',
+    forecastTomorrowLabel: 'کارت برای فردا',
+    forecastTomorrowZero: 'فردا کارت موعدداری نداری.',
+    forecastHint: 'زمان‌بندی واقعی مرورها؛ پیش‌بینی است، نه عدد تضمینی.',
+    forecastChartLabel: 'نمودار روزهای هفتهٔ آینده',
+    forecastDueNow: (n: string) => `${n} کارت از امروز مانده`,
+    forecastLaterToday: (n: string) => `${n} کارت در ادامهٔ امروز`,
+    forecastOverdue: (n: string) => `${n} عقب‌افتاده`,
+    forecastDays3: (n: string) => `۳ روز: ${n}`,
+    forecastDays7: (n: string) => `۷ روز: ${n}`,
+    forecastAllClear: 'هفتهٔ پیش‌رو سبک است.',
+    /* خلاصهٔ پیشرفت (HOME-DASHBOARD CP-1) */
+    progressTitle: 'پیشرفت یادگیری',
+    progressChapter: 'فصل جاری',
+    progressCoreDoneOf: (n: number, m: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(m)} ایستگاه اصلی فصل`,
+    progressChaptersUnderstood: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} فصل تکمیل‌شده`,
+    progressPathLink: 'مسیر یادگیری',
+    progressStatsSoon: 'آمار کامل به‌زودی',
+    progressStatsLink: 'آمار کامل',
+  },
+  /* صفحهٔ آمار کامل (HOME-DASHBOARD CP-4) */
+  stats: {
+    lead: 'هاناسو',
+    title: 'آمار یادگیری',
+    subtitle: 'بر پایهٔ فعالیت واقعی — پاسخ‌های مرور و تکمیل ایستگاه‌ها؛ ورود و بازدید هرگز شمرده نمی‌شوند.',
+    outage: 'خواندن آمار ناموفق بود — بعداً دوباره تلاش کن.',
+    sectionOutage: 'این بخش موقتاً در دسترس نیست.',
+    backHome: 'بازگشت به خانه',
+    /* استمرار */
+    streakTitle: 'استمرار یادگیری',
+    longestStreak: (n: string) => `بلندترین زنجیرهٔ ۳۰ روز اخیر: ${n} روز`,
+    streakStripLabel: 'نوار فعالیت ۳۰ روز اخیر',
+    streakStripHint: 'هر ستون یک روز است؛ بلندی ستون، حجم فعالیت همان روز.',
+    /* فعالیت */
+    activityTitle: 'فعالیت ۳۰ روز اخیر',
+    activityWindow: '۳۰ روز گذشته',
+    activityReviews: (n: string) => `${n} پاسخ مرور`,
+    activityStations: (n: string) => `${n} ایستگاه تکمیل‌شده`,
+    activityChartLabel: 'نمودار پاسخ‌های روزانهٔ ۳۰ روز اخیر',
+    activityHint: 'ستون پررنگ: پاسخ‌های مرور؛ ستون کم‌رنگ: روزی که فقط ایستگاه تکمیل شده است.',
+    /* ساعات مرور */
+    hoursTitle: 'ساعت‌های مرور',
+    hoursChartLabel: 'نمودار حجم مرور بر حسب ساعت شبانه‌روز',
+    hoursHint: 'بر اساس ساعت منطقهٔ زمانی خودت.',
+    hoursEmpty: 'هنوز مروری ثبت نشده است.',
+    /* دسته‌ها */
+    categoriesTitle: 'عملکرد دسته‌ها',
+    categoriesHint: '«دوباره/سخت» سهم پاسخ‌های سخت‌گذشته از کل است — نه درصد نمره.',
+    categories: {
+      kana: 'کانا',
+      vocab: 'واژگان',
+      kanji: 'کانجی',
+      grammar: 'گرامر',
+      idiom: 'اصطلاحات',
+      legacy: 'کارت‌های قدیمی',
+    } as const,
+    catReviews: (n: string) => `${n} پاسخ`,
+    catAgainHard: (a: string, total: string) => `${a} دوباره/سخت از ${total}`,
+    catDue: (n: string) => `${n} آمادهٔ مرور`,
+    catCards: (n: string) => `${n} کارت`,
+    /* نمای کلی */
+    overviewTitle: 'نمای کلی',
+    stationsCompleted: 'ایستگاه‌های تکمیل‌شده',
+    dueNowLabel: 'آمادهٔ مرور الان',
+    overdueLabel: 'عقب‌افتاده',
+    overviewHint: 'اعداد «آمادهٔ مرور» همان چیزی است که خانه و مرور نشان می‌دهند.',
   },
   audio: {
     playSentence: 'پخش صدای این جمله',
@@ -1068,6 +1158,42 @@ export const fa = {
     reviewTitle: 'مرور روزانه',
     reviewBody: 'کارت‌های سرِ قرارِ امروز و زمان‌بندی FSRS از همین‌جا دنبال می‌شود.',
     reviewCta: 'رفتن به مرور',
+    /* منطقهٔ زمانی (HOME-DASHBOARD CP-1) — مبنای قانون روزِ استمرار/هدف/پیش‌بینی */
+    tzTitle: 'منطقهٔ زمانی شما',
+    tzBody: 'استمرار یادگیری، هدف روزانه و پیش‌بینی مرورها بر اساس همین منطقهٔ زمانی حساب می‌شوند.',
+    tzUseDevice: 'استفاده از منطقهٔ زمانی این دستگاه',
+    tzSaved: 'منطقهٔ زمانی ذخیره شد.',
+    tzSaveFailed: 'ذخیرهٔ منطقهٔ زمانی ناموفق بود.',
+    tzLoading: 'در حال خواندن تنظیمات…',
+    /* هدف روزانه و یادآور (HOME-DASHBOARD CP-2) */
+    goalTitle: 'هدف روزانه',
+    goalBody:
+      'پاسخ‌های واقعی مرور (دوباره/سخت/خوب/آسان) به‌سمت هدف حساب می‌شوند؛ ردکردن کارت و تازه‌سازی صفحه هرگز شمرده نمی‌شود.',
+    goalOff: 'خاموش',
+    goalPresets: [5, 10, 20] as const,
+    goalCustom: 'عدد دلخواه',
+    goalSaved: 'هدف روزانه ذخیره شد.',
+    goalFailed: 'ذخیرهٔ هدف ناموفق بود.',
+    reminderTitle: 'یادآور روزانه',
+    reminderBody: 'اگر تا ساعت انتخابی، هدف روزانه‌ات را انجام نداده باشی، یک یادآور می‌فرستیم — فقط یکی در روز.',
+    reminderHourLabel: 'ساعت یادآوری',
+    reminderNeedsNotifications: 'برای یادآور، اول اعلان‌ها را فعال کن.',
+    reminderSaved: 'یادآور ذخیره شد.',
+    reminderFailed: 'ذخیرهٔ یادآور ناموفق بود.',
+    reminderEnable: 'فعال‌سازی یادآور',
+    reminderDisable: 'غیرفعال‌کردن یادآور',
+    /* اعلان‌ها (HOME-DASHBOARD CP-2) — Web-Push */
+    notifTitle: 'اعلان‌ها',
+    notifEnable: 'فعال‌سازی اعلان‌ها',
+    notifEnabled: 'اعلان‌ها برای این دستگاه فعال است.',
+    notifDenied: 'اعلان‌ها برای این سایت رد شده‌اند — از تنظیمات مرورگر می‌توانی فعالش کنی.',
+    notifUnsupported: 'این مرورگر از اعلان پشتیبانی نمی‌کند.',
+    notifSubscribeFailed: 'فعال‌سازی اعلان ناموفق بود.',
+    notifOff: 'خاموش‌کردن اعلان‌ها',
+    notifTest: 'ارسال اعلان آزمایشی',
+    notifTestSent: 'اعلان آزمایشی فرستاده شد.',
+    notifTestFailed: 'ارسال اعلان آزمایشی ناموفق بود.',
+    notifEnabling: 'در حال فعال‌سازی…',
     vocabReviewTitle: 'تنظیمات مرور واژگان',
     vocabReviewBody:
       'روش‌های سنجش اختیاری (نوشتن و گفتاری) و نمایش کانجی در کارت‌های تشخیص و گفتاری. خاموش‌کردن هیچ‌وقت حذف پیشرفت نیست.',
@@ -1075,6 +1201,13 @@ export const fa = {
     learnerIdHint: 'پیشرفت شما با همین شناسهٔ محلی روی این مرورگر نگه داشته می‌شود — بدون حساب کاربری.',
     exitPreview: 'خروج از حالت پیش‌نمایش مالک',
     backHome: 'بازگشت به خانه',
+  },
+  /* Web-Push payloads + the goal card (HOME-DASHBOARD CP-2) */
+  push: {
+    reminderTitle: 'وقت مرور هاناسو',
+    reminderBody: 'مرورهای امروز منتظر تو هستند — چند دقیقه کافی است.',
+    testTitle: 'اعلان آزمایشی هاناسو',
+    testBody: 'اگر این را می‌بینی، اعلان‌ها درست کار می‌کنند.',
   },
   /*
    * M2 · AUTH-PASSWORD (owner revision 2026-11-24) — username+password is
@@ -1252,11 +1385,10 @@ export const fa = {
     recoveryNoneActiveTitle: 'هیچ راه بازیابی فعالی نداری',
     recoveryNoneActiveBody:
       'اگر رمزت را فراموش کنی و هیچ راه بازیابی (عبارت، ایمیل یا گوگل) فعال نباشد، راهی برای بازگرداندن حساب‌ات نمی‌ماند و حساب از دست می‌رود. حداقل یکی را همین حالا فعال کن.',
-    recoveryNudgeTitle: 'پیش از فراموشی رمز، یک راه بازیابی فعال کن',
-    recoveryNudgeBody:
-      'برای حساب‌ات هنوز هیچ راه بازیابی‌ای فعال نیست — با فراموش شدن رمز، حساب از دست می‌رود. از تنظیمات امنیتی، عبارت بازیابی بساز یا ایمیل/گوگل را وصل کن.',
+    recoveryNudgeTitle: 'راه بازیابی حساب را فعال کن',
+    recoveryNudgeBody: 'با فراموشی رمز و بدون راه بازیابی، حساب از دست می‌رود.',
     recoveryNudgeCta: 'فعال‌کردن راه بازیابی',
-    recoveryNudgeDismiss: 'بعداً یادآوری بده',
+    recoveryNudgeDismiss: 'بعداً یادآوری کن',
     emailLinkTitle: 'افزودن ایمیل بازیابی',
     emailLinkBody: 'کد به ایمیلت می‌رود؛ با تأییدش، ایمیل به‌عنوان راه بازیابی رمز به همین حساب وصل می‌شود.',
     emailLinkCta: 'اتصال ایمیل',

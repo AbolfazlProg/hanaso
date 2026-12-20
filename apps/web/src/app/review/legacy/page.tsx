@@ -19,7 +19,7 @@ export default async function LegacyReviewPage() {
     return (
       <>
         <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={0} />
-        <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-24 pt-10">
+        <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center px-4 pb-nav-safe pt-10 md:pb-24">
           <StudyDoor next="/review/legacy" />
         </main>
       </>
@@ -52,7 +52,7 @@ export default async function LegacyReviewPage() {
     <>
       <SiteNav accountHref={accountDoor.href} accountLabel={accountDoor.label} active="review" reviewDueCount={null} />
       {/* ROOT-FIX §5 — compact header: the session is about the cards. */}
-      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-16 pt-4 sm:pt-6">
+      <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-nav-safe pt-4 sm:pt-6 md:pb-16">
         <header className="mb-2">
           <h1 className="text-h3 font-black text-indigo">{fa.review.title}</h1>
         </header>

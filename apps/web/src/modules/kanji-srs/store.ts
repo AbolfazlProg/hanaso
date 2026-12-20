@@ -172,6 +172,14 @@ export class InMemoryKanjiSrsStore implements KanjiSrsStore {
     return `${userId}\u0000${kanjiId}`;
   }
 
+  /** DASHBOARD ACTIVITY (home-dashboard CP-1): read-only revlog timestamps —
+   *  the activity/streak law's in-memory source (never a second bookkeeping). */
+  reviewTimestampsForUser(userId: string, since: Date): Date[] {
+    return this.revlogs
+      .filter((r) => r.userId === userId && r.reviewedAt.getTime() >= since.getTime())
+      .map((r) => r.reviewedAt);
+  }
+
   async listDueQueue(userId: string, now: Date, limit: number): Promise<KanjiSrsQueueEntry[]> {
     return (await this.listDueQueueWithCount(userId, now, limit)).entries;
   }

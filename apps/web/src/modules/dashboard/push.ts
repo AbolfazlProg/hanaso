@@ -1,0 +1,219 @@
+/**
+ * HANASO — WEB-PUSH (HOME-DASHBOARD CP-2, 2026-12-20) — server.
+ *
+ * The real reminder transport. Laws (owner order):
+ *  - the VAPID keypair is generated ONCE on first use and stored in
+ *    `app.system_kv` — nothing baked into the image, no env edits on the
+ *    VPS (the standard release path picks it up with the DB alone);
+ *  - a subscription is per (learner, browser endpoint) — re-subscribing
+ *    the same browser UPSERTS (endpoint UNIQUE), never duplicates;
+ *  - sending is REAL: web-push protocol POST with VAPID auth + the
+ *    encrypted payload; a 404/410 endpoint is pruned (the browser
+ *    unsubscribed), anything else is logged and never crashes a job;
+ *  - cancellation = DELETE the subscription (the settings UI) — after
+ *    that no reminder can reach that browser.
+ */
+import { and, eq } from 'drizzle-orm';
+import { generateVAPIDKeys, sendNotification, setVapidDetails } from 'web-push';
+import { getDbClient } from '@/db/client';
+import { pushSubscriptions, systemKv } from '../../../db/schema';
+import { usingPostgresStores } from '@/lib/poc/stores';
+
+export interface PushSubscriptionRow {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+}
+
+export interface DashboardPushStore {
+  /** Upsert one browser subscription for the learner. */
+  saveSubscription(userId: string, sub: PushSubscriptionRow, userAgent: string | null, now: Date): Promise<void>;
+  /** The learner's active endpoints. */
+  listSubscriptions(userId: string): Promise<PushSubscriptionRow[]>;
+  /** Remove one endpoint (the unsubscribe/cancel law). */
+  removeSubscription(userId: string, endpoint: string): Promise<boolean>;
+  /** Drop dead endpoints (404/410) after a failed send. */
+  removeEndpoints(endpoints: string[]): Promise<void>;
+}
+
+/* -------------------------------------------------------------- Pg twin */
+
+export class PgDashboardPushStore implements DashboardPushStore {
+  async saveSubscription(userId: string, sub: PushSubscriptionRow, userAgent: string | null, now: Date): Promise<void> {
+    const { db } = getDbClient();
+    await db
+      .insert(pushSubscriptions)
+      .values({
+        userId,
+        endpoint: sub.endpoint,
+        p256dh: sub.p256dh,
+        auth: sub.auth,
+        userAgent,
+        updatedAt: now,
+      })
+      .onConflictDoUpdate({
+        target: pushSubscriptions.endpoint,
+        set: { userId, p256dh: sub.p256dh, auth: sub.auth, userAgent, updatedAt: now },
+      });
+  }
+
+  async listSubscriptions(userId: string): Promise<PushSubscriptionRow[]> {
+    const { db } = getDbClient();
+    const rows = await db
+      .select({ endpoint: pushSubscriptions.endpoint, p256dh: pushSubscriptions.p256dh, auth: pushSubscriptions.auth })
+      .from(pushSubscriptions)
+      .where(eq(pushSubscriptions.userId, userId));
+    return rows;
+  }
+
+  async removeSubscription(userId: string, endpoint: string): Promise<boolean> {
+    const { db } = getDbClient();
+    const removed = await db
+      .delete(pushSubscriptions)
+      .where(and(eq(pushSubscriptions.userId, userId), eq(pushSubscriptions.endpoint, endpoint)))
+      .returning({ id: pushSubscriptions.id });
+    return removed.length > 0;
+  }
+
+  async removeEndpoints(endpoints: string[]): Promise<void> {
+    if (endpoints.length === 0) return;
+    const { db } = getDbClient();
+    for (const endpoint of endpoints) {
+      await db.delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
+    }
+  }
+}
+
+/* ------------------------------------------------- in-memory twin (dev/test) */
+
+export class InMemoryDashboardPushStore implements DashboardPushStore {
+  private readonly rows = new Map<string, PushSubscriptionRow & { userId: string }>();
+
+  async saveSubscription(userId: string, sub: PushSubscriptionRow): Promise<void> {
+    this.rows.set(sub.endpoint, { ...sub, userId });
+  }
+
+  async listSubscriptions(userId: string): Promise<PushSubscriptionRow[]> {
+    return [...this.rows.values()]
+      .filter((r) => r.userId === userId)
+      .map((r) => ({ endpoint: r.endpoint, p256dh: r.p256dh, auth: r.auth }));
+  }
+
+  async removeSubscription(userId: string, endpoint: string): Promise<boolean> {
+    const row = this.rows.get(endpoint);
+    if (!row || row.userId !== userId) return false;
+    this.rows.delete(endpoint);
+    return true;
+  }
+
+  async removeEndpoints(endpoints: string[]): Promise<void> {
+    for (const endpoint of endpoints) this.rows.delete(endpoint);
+  }
+}
+
+/* ------------------------------------------------------------------- VAPID */
+
+export interface VapidKeys {
+  publicKey: string;
+  privateKey: string;
+}
+
+const VAPID_KV_KEY = 'web-push:vapid';
+const VAPID_SUBJECT = process.env.WEB_PUSH_SUBJECT ?? 'mailto:ops@hanaso.ir';
+
+/**
+ * The VAPID keypair: generated once, stored in system_kv (Pg mode); in the
+ * dev/test in-memory mode a process-local pair is fine (no persistence to
+ * keep). Env override WEB_PUSH_VAPID_PUBLIC_KEY / _PRIVATE_KEY wins — ops
+ * can pin a fixed pair if ever needed.
+ */
+export async function getVapidKeys(): Promise<VapidKeys> {
+  const envPub = process.env.WEB_PUSH_VAPID_PUBLIC_KEY;
+  const envPriv = process.env.WEB_PUSH_VAPID_PRIVATE_KEY;
+  if (envPub && envPriv) return { publicKey: envPub, privateKey: envPriv };
+
+  if (!usingPostgresStores()) {
+    processCache ??= generateVAPIDKeys();
+    return processCache;
+  }
+
+  const { db } = getDbClient();
+  const [existing] = await db.select().from(systemKv).where(eq(systemKv.key, VAPID_KV_KEY)).limit(1);
+  if (existing) {
+    const value = existing.value as { publicKey?: string; privateKey?: string };
+    if (value.publicKey && value.privateKey) {
+      return { publicKey: value.publicKey, privateKey: value.privateKey };
+    }
+  }
+  const generated = generateVAPIDKeys();
+  const value: Record<string, string> = { publicKey: generated.publicKey, privateKey: generated.privateKey };
+  await db
+    .insert(systemKv)
+    .values({ key: VAPID_KV_KEY, value, updatedAt: new Date() })
+    .onConflictDoUpdate({ target: systemKv.key, set: { value, updatedAt: new Date() } });
+  return generated;
+}
+
+let processCache: VapidKeys | null = null;
+
+/* ------------------------------------------------------------------ sending */
+
+export interface PushPayload {
+  title: string;
+  body: string;
+  /** Deep link opened on click. */
+  url: string;
+}
+
+/** The reminder payload (fa — the learners' language). */
+export function reminderPayload(fa: { title: string; body: string }): PushPayload {
+  return { ...fa, url: '/review' };
+}
+
+export interface PushSendReport {
+  attempted: number;
+  delivered: number;
+  pruned: string[];
+  errors: string[];
+}
+
+/**
+ * Send one payload to every ACTIVE subscription of the learner — a REAL
+ * web-push POST per endpoint. Never throws: per-endpoint failures are
+ * reported; 404/410 prune the row (the browser unsubscribed).
+ */
+export async function sendPushToUser(
+  userId: string,
+  payload: PushPayload,
+  store: DashboardPushStore,
+): Promise<PushSendReport> {
+  const report: PushSendReport = { attempted: 0, delivered: 0, pruned: [], errors: [] };
+  const subs = await store.listSubscriptions(userId);
+  if (subs.length === 0) return report;
+
+  const keys = await getVapidKeys();
+  setVapidDetails(VAPID_SUBJECT, keys.publicKey, keys.privateKey);
+
+  await Promise.all(
+    subs.map(async (sub) => {
+      report.attempted += 1;
+      try {
+        await sendNotification(
+          { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
+          JSON.stringify(payload),
+          { TTL: 24 * 3600 },
+        );
+        report.delivered += 1;
+      } catch (err) {
+        const status = (err as { statusCode?: number }).statusCode;
+        if (status === 404 || status === 410) {
+          report.pruned.push(sub.endpoint);
+        } else {
+          report.errors.push(`${sub.endpoint.slice(0, 48)}… → ${status ?? 'network-error'}`);
+        }
+      }
+    }),
+  );
+  if (report.pruned.length > 0) await store.removeEndpoints(report.pruned);
+  return report;
+}

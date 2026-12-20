@@ -19,6 +19,7 @@ function input(overrides?: Partial<HomeInput['journey'] & HomeInput['course'] & 
       chapterSlug: 'kana-foundation-01',
       chapterTitleFa: 'فصل کانا',
       coreCompleted: 0,
+      coreTotal: 12,
       corePathComplete: false,
       nextStation: { slug: 'stn-kana-h0', titleFa: 'ایستگاه اول', estMinutes: 9 },
       inProgress: null,
@@ -155,18 +156,19 @@ describe('home-view — the honest review card (§3.2 — no fake numbers)', () 
   });
 });
 
-describe('home-view — no future totals (progressive reveal §3.5)', () => {
-  it('the path strip carries only the CURRENT chapter + its done count', () => {
+describe('home-view — no future totals (progressive reveal §3.5 + CP-1)', () => {
+  it('the path carries the CURRENT chapter + its done/total (owner CP-1 order)', () => {
     const v = resolveHomeView(input({ coreCompleted: 3 }));
     expect(v.path).toEqual({
       href: '/learn',
       chapterTitleFa: 'فصل کانا',
       coreCompleted: 3,
+      coreTotal: 12,
     });
-    // no course-total denominators exist anywhere in the view model
+    // still no FUTURE-course reveal: hidden chapters/counters never leak
     const serialized = JSON.stringify(v);
-    expect(serialized).not.toContain('coreTotal');
     expect(serialized).not.toContain('hiddenCount');
+    expect(serialized).not.toContain('stationsTotalCourse');
   });
 
   it('stats are honest counters only (null for a brand-new learner)', () => {

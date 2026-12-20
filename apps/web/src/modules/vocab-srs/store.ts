@@ -340,6 +340,14 @@ export class InMemoryVocabSrsStore implements VocabSrsStore {
     return `${userId}\u0000${wordId}`;
   }
 
+  /** DASHBOARD ACTIVITY (home-dashboard CP-1): read-only revlog timestamps —
+   *  the activity/streak law's in-memory source (never a second bookkeeping). */
+  reviewTimestampsForUser(userId: string, since: Date): Date[] {
+    return this.revlogs
+      .filter((r) => r.userId === userId && r.reviewedAt.getTime() >= since.getTime())
+      .map((r) => r.reviewedAt);
+  }
+
   async listDueQueue(userId: string, now: Date, limit: number): Promise<VocabSrsQueueEntry[]> {
     return (await this.listDueQueueWithCount(userId, now, limit)).entries;
   }
