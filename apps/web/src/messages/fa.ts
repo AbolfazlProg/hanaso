@@ -1422,6 +1422,35 @@ export const fa = {
     guestDoorSignupCta: 'ساخت حساب رایگان',
     guestDoorBack: 'بازگشت به فهرست درس‌ها',
   },
+  /* PHASE-3 CP-2 — offline review: prepare, review, sync. */
+  offlineReview: {
+    title: 'مرور آفلاین',
+    lead: 'وقتی اینترنت داری کارت‌ها را آماده کن؛ بعد از قطع اینترنت همین‌جا مرورشان کن.',
+    prepareTitle: 'آماده‌سازی مرور آفلاین',
+    prepareBody:
+      'کارت‌های سرِ قرار همراه با محتوای نمایش، تمرین نوشتار و صدا روی همین دستگاه ذخیره می‌شوند. ارزیابی‌های آفلاین بعد از اتصال به اینترنت همگام می‌شوند.',
+    filterLabel: 'دستهٔ مرور',
+    prepareCta: 'آماده‌سازی',
+    preparing: 'در حال آماده‌سازی…',
+    preparedCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت آماده شد.`,
+    prepareFailed: 'آماده‌سازی ممکن نشد؛ دوباره تلاش کن.',
+    pendingCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} مرور در انتظار همگام‌سازی`,
+    syncCta: 'همگام‌سازی',
+    syncing: 'در حال همگام‌سازی…',
+    syncDone: 'همگام‌سازی شد؛ همهٔ مرورها ثبت شدند. برای مرور آفلاین دوباره آماده‌سازی کن.',
+    syncPartial: (sent: number, failed: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(sent)} مرور ثبت شد؛ ${new Intl.NumberFormat('fa-IR').format(failed)} مورد برای تلاش بعدی ماند.`,
+    syncOffline: 'اینترنت نیست؛ مرورها همین‌جا می‌مانند و با اتصال دوباره ارسال می‌شوند.',
+    startOffline: 'شروع مرور آفلاین',
+    preparedAt: 'آماده‌شده در',
+    emptyTitle: 'هنوز کارتی برای مرور آفلاین آماده نکرده‌ای',
+    emptyBody:
+      'وقتی آنلاین هستی از صفحهٔ مرور «آماده‌سازی مرور آفلاین» را بزن؛ کارت‌ها روی دستگاه ذخیره می‌شوند و بعد از قطع اینترنت همین‌جا مرور می‌شوند.',
+    goPrepare: 'رفتن به صفحهٔ مرور',
+    stale: 'این بسته قدیمی است؛ برای مرور تازه دوباره آماده‌سازی کن.',
+    pendingNote: 'ارزیابی‌ها فعلاً فقط روی همین دستگاه ذخیره شده‌اند و بعد از اتصال به اینترنت همگام می‌شوند.',
+    backReview: 'بازگشت به مرور',
+  },
   /* PHASE-3 CP-1 — PWA: install offer, version update, offline shell. */
   pwa: {
     installTitle: 'هاناسو را روی دستگاهت نصب کن',

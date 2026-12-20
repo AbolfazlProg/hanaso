@@ -114,8 +114,11 @@ describe('TASK-HANASO-29 F1 — the home review CTA links the REAL /review route
     // per-surface routes the hub links to
     expect(page).toContain('resolveReviewStats');
     const runner = readFileSync(join(srcDir, 'app/review/review-runner.tsx'), 'utf8');
-    // the runner submits through the idempotent review API — never a fake queue
-    expect(runner).toContain("fetch('/api/review'");
+    // the runner submits through the idempotent review API — never a fake queue.
+    // PHASE-3 CP-2: the submit door is the offline-aware fetch wrapper (the
+    // same idempotency key; a network failure queues locally, never fakes).
+    expect(runner).toContain('offlineFetch(');
+    expect(runner).toContain("'/api/review'");
     expect(runner).toContain('clientReviewId');
   });
 

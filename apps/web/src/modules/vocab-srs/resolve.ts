@@ -171,6 +171,8 @@ export interface VocabSrsReviewCard {
   examples: Array<{ ja: string; fa: string; audio?: { opus: string; m4a: string } }>;
   /** Real per-button FSRS intervals in ms (absent → no sub-labels). */
   previewIntervalsMs?: Record<'again' | 'hard' | 'good' | 'easy', number>;
+  /** The item's ONE FSRS Card state (the offline pack's local preview source). */
+  schedule?: import('@/modules/fsrs/card-state').FsrsCardState;
   /** CARD-BACK STRUCTURE (owner mission §۳, 2026-12-14) — the optional
    * aggregated-detail fields, carried verbatim from the authored VocabItem.
    * Absent → the shared back renders NO section (never fabricated). */
@@ -416,6 +418,7 @@ export function resolveVocabSrsCardWithContext(
       kanjiInfo,
       examples: examplesFor(word, chapter),
       ...(preview ? { previewIntervalsMs: preview } : {}),
+      ...(entry.schedule ? { schedule: entry.schedule } : {}),
     },
   };
 }

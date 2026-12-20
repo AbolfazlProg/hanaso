@@ -17,7 +17,7 @@ import { getDbClient } from '@/db/client';
 import { stationProgress, grammarSrsRevlogs, kanaSrsRevlogs } from '../../db/schema';
 import { PgDashboardActivityStore, resolveLearnerActivity } from '@/modules/dashboard/activity';
 import { PgLearnerPrefsStore, validatePrefsPatch } from '@/modules/dashboard/prefs';
-import { localDayKey } from '@/modules/dashboard/day-law';
+import { localDayKey, shiftDayKey } from '@/modules/dashboard/day-law';
 import { lessons } from '../../db/schema';
 
 beforeAll(async () => {
@@ -34,7 +34,9 @@ describe('dashboard activity (real PostgreSQL)', () => {
     // one kana revlog (today) + one grammar revlog (yesterday) — raw inserts
     // into the SAME tables the engines write (the union's real sources)
     const now = new Date();
-    const yesterday = new Date(now.getTime() - 26 * 3600 * 1000);
+    /* The PREVIOUS LOCAL DAY at a safe hour — a fixed 26h offset lands on the
+     * day before yesterday near midnight (the streak law is calendar-based). */
+    const yesterday = new Date(`${shiftDayKey(localDayKey(now, TZ), -1)}T12:00:00.000Z`);
     await db.insert(kanaSrsRevlogs).values({
       userId,
       kanaId: 'ka-a',

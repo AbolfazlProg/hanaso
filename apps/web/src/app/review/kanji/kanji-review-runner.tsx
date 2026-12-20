@@ -1,4 +1,6 @@
 'use client';
+
+import { offlineFetch } from '@/modules/offline/fetch';
 /**
  * KanjiReviewRunner — KANJI-SRS on the SHARED CARD ENGINE (KANJI-REVIEW
  * 2026-12-18: «یک کانجی، یک کارت اصلی، یک FSRS، سه وجه»).
@@ -119,16 +121,20 @@ export function KanjiReviewRunner({
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
             : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
-        const res = await fetch('/api/review/kanji', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            kanjiId: card.kanjiId,
-            mode: card.facet,
-            rating,
-            clientReviewId: id,
-          }),
-        });
+        const res = await offlineFetch(
+          '/api/review/kanji',
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              kanjiId: card.kanjiId,
+              mode: card.facet,
+              rating,
+              clientReviewId: id,
+            }),
+          },
+          { schedule: card.schedule, rating, label: card.kanjiId },
+        );
         const json = (await res.json()) as {
           ok?: boolean;
           data?: { dueAfter?: string | null };

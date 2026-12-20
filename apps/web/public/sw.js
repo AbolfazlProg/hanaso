@@ -15,7 +15,7 @@
  *     - `message` SKIP_WAITING → the explicit update action only (the new
  *       worker waits; the app never reloads the learner behind their back).
  */
-const VERSION = 'hanaso-pwa-v1';
+const VERSION = 'hanaso-pwa-v3';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
@@ -23,6 +23,8 @@ const MEDIA_CACHE_MAX = 80;
 const OFFLINE_URL = '/offline';
 const PRECACHE = [
   OFFLINE_URL,
+  /* PHASE-3 CP-2 — the offline review shell (static, no server data). */
+  '/review/offline',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -37,11 +39,53 @@ self.addEventListener('install', (event) => {
     (async () => {
       const cache = await caches.open(SHELL_CACHE);
       await cache.addAll(PRECACHE);
+      await precacheShellAssets(cache);
     })(),
   );
   /* NO skipWaiting here — an updated worker waits until the learner taps
    * «به‌روزرسانی» (the update bar posts SKIP_WAITING). */
 });
+
+/**
+ * The offline pages are server-rendered shells whose client chunks are hashed
+ * per build. The HTML links them, so the worker reads those links (and the
+ * CSS font/media URLs) at install and caches exactly what the two shells need
+ * — nothing speculative, and a missing chunk never fails the install.
+ */
+async function precacheShellAssets(cache) {
+  const urls = new Set();
+  for (const page of [OFFLINE_URL, '/review/offline']) {
+    try {
+      const response = await fetch(page);
+      if (!response.ok) continue;
+      const html = await response.text();
+      for (const match of html.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+)"/g)) {
+        urls.add(match[1]);
+      }
+    } catch {
+      /* the page itself is already precached; its chunks retry on next install */
+    }
+  }
+  const cssUrls = [...urls].filter((url) => url.endsWith('.css'));
+  for (const cssUrl of cssUrls) {
+    try {
+      const css = await (await fetch(cssUrl)).text();
+      for (const match of css.matchAll(/url\((['"]?)(\/_next\/static\/media\/[^)'"]+)\1\)/g)) {
+        urls.add(match[2]);
+      }
+    } catch {
+      /* fonts are a visual nicety; the shell still works */
+    }
+  }
+  for (const url of urls) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) await cache.put(url, response);
+    } catch {
+      /* one failed asset must not fail the install */
+    }
+  }
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -82,9 +126,12 @@ self.addEventListener('fetch', (event) => {
 
 async function networkFirstNavigation(req) {
   try {
-    const fresh = await fetch(req);
-    return fresh;
+    return await fetch(req);
   } catch {
+    /* A precached page (the offline review shell) answers for ITSELF; only
+     * an un-cached URL falls back to the generic offline page. */
+    const own = await caches.match(req, { ignoreSearch: false });
+    if (own) return own;
     const shell = await caches.match(OFFLINE_URL, { ignoreSearch: true });
     if (shell) return shell;
     return Response.error();

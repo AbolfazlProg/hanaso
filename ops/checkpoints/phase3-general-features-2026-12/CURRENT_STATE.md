@@ -143,6 +143,19 @@ Every CP: tests → independent commit → push → both checkpoint docs updated
   criteria (manifest 192/512/maskable, standalone display, SW with fetch
   handler, HTTPS/localhost) are verified in the real browser.
 
+## CP-2 status (2026-12-21) — DONE
+
+- Offline review is real: the pack = the SAME session view, the submit door =
+  `offlineFetch` (queue only on network failure, same clientReviewId), the
+  local due line = a ts-fsrs preview, sync = replay + delete-on-ok + retire
+  packs, status observable. `/review/offline` is a static precached shell.
+- Gates: typecheck ✓ eslint ✓ prettier ✓ unit **1883/1883** · integration PG18
+  **124 passed** · build ✓.
+- Real Chromium QA: prepare 8 cards → server stopped → offline session rated
+  Good → pending 1 → online auto-sync → 1 revlog; replaying the same
+  clientReviewId returned duplicate and did not double-apply. Details in
+  CHECKPOINT_LOG.md.
+
 ## Next step
 
-CP-2 (Offline review).
+CP-3 (appearance & accessibility).

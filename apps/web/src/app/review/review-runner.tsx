@@ -1,4 +1,6 @@
 'use client';
+
+import { offlineFetch } from '@/modules/offline/fetch';
 /**
  * ReviewRunner — the LEGACY FSRS surface on THE SHARED CARD ENGINE.
  *
@@ -134,11 +136,15 @@ export function ReviewRunner({
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
             : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
-        const res = await fetch('/api/review', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ reviews: [{ itemId: card.itemId, rating, clientReviewId: id }] }),
-        });
+        const res = await offlineFetch(
+          '/api/review',
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ reviews: [{ itemId: card.itemId, rating, clientReviewId: id }] }),
+          },
+          { schedule: card.schedule, rating, label: card.term ?? card.itemId },
+        );
         const json = (await res.json()) as {
           ok?: boolean;
           data?: { results?: { dueAfter?: string; outcome?: string }[]; dueAfter?: string };

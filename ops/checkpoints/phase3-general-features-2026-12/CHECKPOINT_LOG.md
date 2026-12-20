@@ -69,3 +69,61 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   scripts/generate-pwa-icons.py, app/layout.tsx, app/offline/*,
   components/pwa/*, modules/pwa/*, app/settings/page.tsx, messages/fa.ts,
   tests/unit/{pwa-*,dashboard-reminder}.*. Pushed.
+
+## CP-2 — 2026-12-21 — Offline review (branch `feat/phase3-general-features`)
+
+- **Architecture (no second engine)**: `GET /api/review/offline-pack` builds the
+  pack from `loadReviewSessionView` — the SAME queue, resolved card DTOs and
+  adaptive order the online page renders; `stringifyDates`/`parseDates` carry
+  the FSRS schedules' Dates through JSON/IndexedDB (JSON.stringify's
+  Date.toJSON ordering bug caught by the unit test). The client stores the
+  pack in IndexedDB (`modules/offline/idb.ts`, dependency-free).
+- **The one submit door**: the 6 runners + the legacy runner now call
+  `offlineFetch(url, init, {schedule, rating, label})` instead of raw `fetch`.
+  Online: the plain fetch. On a NETWORK failure only: the same body + the same
+  `clientReviewId` is queued in IndexedDB and a synthetic 200 returns so the
+  card advances; an HTTP error from a reachable server is returned untouched
+  (a 500 is never dressed up as an offline success). `/api/review/all` pointer
+  moves are never queued; in the offline session (`offline` prop) they are
+  skipped entirely (the pack IS the session).
+- **Local FSRS**: `modules/offline/local-fsrs.ts` runs the SAME ts-fsrs
+  parameters on the item's own card state for the due-line PREVIEW only; the
+  server recomputes at sync (multi-device truth).
+- **Sync**: `modules/offline/reviews.ts` replays each op verbatim; an op is
+  deleted ONLY on 2xx + ok (applied or duplicate); any failure keeps it; a
+  full successful sync retires the packs (a snapshot is never re-reviewed
+  after the server graded it); sync status is observable (pending badge).
+- **UI**: prepare card on the review hub (filter + 50-card bounded pack +
+  asset prefetch: writing-data + card audio), `/review/offline` STATIC shell
+  precached by the SW; honest empty/synced/stale states; the SW's navigation
+  fallback now serves a precached page for ITSELF (`/review/offline`) before
+  the generic `/offline` shell (the first QA pass exposed the old
+  always-`/offline` fallback; root-fixed).
+- **Schedule on the DTOs**: `KanaSrsReviewCard`/`VocabSrsReviewCard`/
+  `GrammarSrsReviewCard`/`IdiomSrsReviewCard`/`KanjiSrsReviewCard`/
+  `ResolvedReviewCard` carry `schedule` (the item's ONE FSRS card state) so
+  the pack can preview locally; FSRS scheduling logic untouched.
+- **Tests**: new unit files `offline-serialize` (3), `offline-local-fsrs` (3),
+  `offline-fetch` (5), `offline-sync` (6), the new PG18 integration
+  `offline-pack.spec` (real resolved card + date round-trip), the SW contract
+  extended (`/review/offline` precache), and the t29 structural assertion
+  moved to `offlineFetch` (the same idempotency key).
+  Gates: typecheck ✓ · eslint ✓ · prettier ✓ · unit **1883/1883 (169 files)** ·
+  integration PG18 **124 passed + 8 skipped (23 files)** · build ✓.
+  (Also fixed a pre-existing time fragility in `dashboard-activity.spec` —
+  a fixed 26h «yesterday» lands on the day-before-yesterday near midnight;
+  the test now uses the previous LOCAL day.)
+- **Real browser QA** (production `next start`, real PG18, Chromium):
+  - prepare on `/review` → «۸ کارت آماده شد»; IndexedDB `packs=all:8`.
+  - server stopped → `/review/offline` served from the SW cache (runner + 1
+    card rendered); reveal + Good → «کارت ۲ از ۸», pending «۱ مرور در انتظار
+    همگام‌سازی», IndexedDB pending op with the real clientReviewId.
+  - server back + reload → auto-sync → DB **1 vocab revlog (good)**,
+    pending 0, packs 0, the page shows «همگام‌سازی شد».
+  - **idempotency replay**: re-POST of the same clientReviewId →
+    `outcome:"duplicate"`, applied 0, revlog count stayed 1.
+  - Screenshots: download/pwa-cp2-offline-review.png,
+    pwa-cp2-offline-rated.png.
+- Honest limits: full lessons/stations/generation stay OUT of scope (per the
+  order); audio/writing assets are prefetched best-effort (a never-fetched
+  asset degrades that card offline); re-preparing is required after a sync.

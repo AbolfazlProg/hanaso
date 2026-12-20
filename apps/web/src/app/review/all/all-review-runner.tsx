@@ -107,6 +107,7 @@ export function AllReviewRunner({
   filter = 'all',
   initialRevealed = false,
   canReveal = true,
+  offline = false,
 }: {
   entries: AllRunnerEntry[];
   loadFailed: boolean;
@@ -129,6 +130,9 @@ export function AllReviewRunner({
   /** REVIEW-WRITING §3: only the view whose first entry IS the master
    *  pointer's current card may persist/apply a reveal. */
   canReveal?: boolean;
+  /** PHASE-3 CP-2: the offline session — the local queue IS the session, so
+   *  the server pointer/reveal POSTs are skipped (the pack is the snapshot). */
+  offline?: boolean;
 }) {
   const [index, setIndex] = useState(initialIndex);
   const [advanceErr, setAdvanceErr] = useState(false);
@@ -150,6 +154,8 @@ export function AllReviewRunner({
   /** One transition at a time — a REF guard (never a side effect inside a
    *  state updater: React may drop or double-run those). */
   const swappingRef = useRef(false);
+  const offlineRef = useRef(offline);
+  offlineRef.current = offline;
 
   const clearSwapTimers = useCallback(() => {
     for (const t of swapTimers.current) window.clearTimeout(t);
@@ -182,13 +188,14 @@ export function AllReviewRunner({
     swappingRef.current = true;
     const absolute = absoluteIndices?.[index];
     // the server pointer follows (best-effort — reconcile repairs drift)
-    void fetch('/api/review/all', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(absolute === undefined ? { action: 'advance' } : { action: 'advanceTo', index: absolute }),
-    })
-      .then(() => setAdvanceErr(false))
-      .catch(() => setAdvanceErr(true));
+    if (!offlineRef.current)
+      void fetch('/api/review/all', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(absolute === undefined ? { action: 'advance' } : { action: 'advanceTo', index: absolute }),
+      })
+        .then(() => setAdvanceErr(false))
+        .catch(() => setAdvanceErr(true));
     setSwap('out');
     swapTimers.current.push(
       window.setTimeout(() => {
@@ -235,28 +242,29 @@ export function AllReviewRunner({
     });
     /* 2) the SERVER queue: the same move. The response's session.queue.length
      *    is the authoritative absolute index of the re-queued card. */
-    void fetch('/api/review/all', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(absolute === undefined ? { action: 'skip' } : { action: 'skip', index: absolute }),
-    })
-      .then(async (res) => {
-        const json = (await res.json().catch(() => null)) as {
-          data?: { session?: { queue?: unknown[] } };
-        } | null;
-        setAdvanceErr(false);
-        return json?.data?.session?.queue?.length ?? null;
+    if (!offlineRef.current)
+      void fetch('/api/review/all', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(absolute === undefined ? { action: 'skip' } : { action: 'skip', index: absolute }),
       })
-      .then((queueLen) => {
-        if (typeof queueLen === 'number') {
-          setAbsoluteIndices((prev) => {
-            const next = [...(prev ?? [])];
-            if (next.length > 0) next[next.length - 1] = queueLen - 1;
-            return next;
-          });
-        }
-      })
-      .catch(() => setAdvanceErr(true));
+        .then(async (res) => {
+          const json = (await res.json().catch(() => null)) as {
+            data?: { session?: { queue?: unknown[] } };
+          } | null;
+          setAdvanceErr(false);
+          return json?.data?.session?.queue?.length ?? null;
+        })
+        .then((queueLen) => {
+          if (typeof queueLen === 'number') {
+            setAbsoluteIndices((prev) => {
+              const next = [...(prev ?? [])];
+              if (next.length > 0) next[next.length - 1] = queueLen - 1;
+              return next;
+            });
+          }
+        })
+        .catch(() => setAdvanceErr(true));
     /* 3) the SAME exit/enter animation — the next card slides into this slot. */
     setSwap('out');
     swapTimers.current.push(
@@ -278,13 +286,14 @@ export function AllReviewRunner({
     if (index === 0) return; // no previous card in this view
     if (swappingRef.current) return; // one transition at a time
     swappingRef.current = true;
-    void fetch('/api/review/all', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ action: 'back', filter }),
-    })
-      .then(() => setAdvanceErr(false))
-      .catch(() => setAdvanceErr(true));
+    if (!offlineRef.current)
+      void fetch('/api/review/all', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'back', filter }),
+      })
+        .then(() => setAdvanceErr(false))
+        .catch(() => setAdvanceErr(true));
     setSwap('back-out');
     swapTimers.current.push(
       window.setTimeout(() => {
@@ -307,13 +316,14 @@ export function AllReviewRunner({
   const reveal = useCallback(
     (isRevealed: boolean) => {
       if (!canReveal) return; // a filtered view whose first card is not the master current must not persist a face
-      void fetch('/api/review/all', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ action: 'reveal', revealed: isRevealed }),
-      }).catch(() => {
-        /* best-effort — reconcile repairs */
-      });
+      if (!offlineRef.current)
+        void fetch('/api/review/all', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ action: 'reveal', revealed: isRevealed }),
+        }).catch(() => {
+          /* best-effort — reconcile repairs */
+        });
     },
     [canReveal],
   );

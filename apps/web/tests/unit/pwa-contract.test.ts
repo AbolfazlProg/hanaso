@@ -60,6 +60,7 @@ describe('manifest — installable PWA', () => {
 describe('service worker — offline shell, cache policy, safe update', () => {
   it('precaches the offline shell + manifest + icons', () => {
     expect(sw).toContain("const OFFLINE_URL = '/offline'");
+    expect(sw).toContain("'/review/offline'");
     expect(sw).toContain('/manifest.webmanifest');
     expect(sw).toContain('/icons/icon-512.png');
     expect(sw).toContain('caches.open');

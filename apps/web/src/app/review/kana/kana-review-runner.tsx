@@ -1,4 +1,6 @@
 'use client';
+
+import { offlineFetch } from '@/modules/offline/fetch';
 /**
  * KanaReviewRunner — KANA-SRS v6 (KANA-REVIEW-V6, owner mission 2026-12-06).
  *
@@ -289,34 +291,38 @@ export function KanaReviewRunner({
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
             : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
-        const res = await fetch('/api/review/kana', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            ...(embeddedRef.current ? { managed: 'unified' as const } : {}),
-            reviews: [
-              {
-                kanaId: card.kanaId,
-                dimension: card.dimension,
-                rating,
-                clientReviewId: id,
-                recorded: card.dimension === 'speaking' && recorder.state === 'recorded',
-                ...(card.dimension === 'writing' && writingResultsRef.current.length > 0
-                  ? {
-                      writingAttempt: writingResultsRef.current.map((r) => ({
-                        character: r.character,
-                        verdict: r.verdict,
-                        strokesTotal: r.strokesTotal,
-                        strokesFirstTry: r.strokesFirstTry,
-                        totalMistakes: r.totalMistakes,
-                        durationMs: r.durationMs,
-                      })),
-                    }
-                  : {}),
-              },
-            ],
-          }),
-        });
+        const res = await offlineFetch(
+          '/api/review/kana',
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              ...(embeddedRef.current ? { managed: 'unified' as const } : {}),
+              reviews: [
+                {
+                  kanaId: card.kanaId,
+                  dimension: card.dimension,
+                  rating,
+                  clientReviewId: id,
+                  recorded: card.dimension === 'speaking' && recorder.state === 'recorded',
+                  ...(card.dimension === 'writing' && writingResultsRef.current.length > 0
+                    ? {
+                        writingAttempt: writingResultsRef.current.map((r) => ({
+                          character: r.character,
+                          verdict: r.verdict,
+                          strokesTotal: r.strokesTotal,
+                          strokesFirstTry: r.strokesFirstTry,
+                          totalMistakes: r.totalMistakes,
+                          durationMs: r.durationMs,
+                        })),
+                      }
+                    : {}),
+                },
+              ],
+            }),
+          },
+          { schedule: card.schedule, rating, label: card.glyph },
+        );
         const json = (await res.json()) as {
           ok?: boolean;
           data?: { applied?: number; results?: { dueAfter?: string }[] };
