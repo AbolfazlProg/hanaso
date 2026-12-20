@@ -39,6 +39,8 @@ export interface HomeJourneyFacts {
   chapterSlug: string;
   chapterTitleFa: string;
   coreCompleted: number;
+  /** Core stations of the active chapter (the «n از m» denominator). */
+  coreTotal: number;
   corePathComplete: boolean;
   /** First AVAILABLE core station in walk order (prereqs satisfied). */
   nextStation: { slug: string; titleFa: string; estMinutes: number } | null;
@@ -110,7 +112,7 @@ export interface HomeView {
   nextLesson: HomeNextLesson | null;
   review: HomeReviewCard;
   /** Compact path strip — the ONLY place chapter progress appears on home. */
-  path: { href: string; chapterTitleFa: string; coreCompleted: number };
+  path: { href: string; chapterTitleFa: string; coreCompleted: number; coreTotal: number };
   /** Honest one-line stats (null for a brand-new learner). */
   stats: { stationsCompleted: number; chaptersUnderstood: number } | null;
   /** True when the resume pointer expired — tone flag only (no red numbers). */
@@ -222,6 +224,7 @@ export function resolveHomeView(input: HomeInput): HomeView {
       href: '/learn',
       chapterTitleFa: journey.chapterTitleFa,
       coreCompleted: journey.coreCompleted,
+      coreTotal: journey.coreTotal,
     },
     stats,
     returningAfterAbsence,

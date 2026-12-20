@@ -824,6 +824,30 @@ export const vocabWritingPrefs = app.table(
   (t) => [index('vocab_writing_prefs_updated_idx').on(t.updatedAt)],
 );
 
+/* ------------------------------------------------- learner_prefs (home-dashboard CP-1) */
+/**
+ * Per-learner dashboard preferences (HOME-DASHBOARD 2026-12): the timezone
+ * behind the streak/goal/forecast day law (CP-1) and — added in CP-2 — the
+ * daily review goal + the reminder settings. One row per learner; upserted
+ * through the shared prefs store, never cached per-day.
+ */
+export const learnerPrefs = app.table(
+  'learner_prefs',
+  {
+    userId: text('user_id').primaryKey(),
+    /** IANA zone of the learner's day law (validated server-side). */
+    timezone: text('timezone').notNull().default('Asia/Tehran'),
+    /** Daily review goal — VALID ratings to submit per day (null = off). */
+    dailyGoal: integer('daily_goal'),
+    /** Daily reminder switch (needs an active push subscription to fire). */
+    reminderEnabled: boolean('reminder_enabled').notNull().default(false),
+    /** Reminder hour in the LEARNER'S local time (0..23). */
+    reminderHour: integer('reminder_hour').notNull().default(20),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('learner_prefs_updated_idx').on(t.updatedAt)],
+);
+
 /* ------------------------------------- review_all_sessions (ROOT-FIX §۶) */
 /** The Review-All pinned session (owner mission «رفع ریشه‌ای Review» §۶):
  *  ONE mixed queue across the ACTIVE review categories (kana + vocab + the

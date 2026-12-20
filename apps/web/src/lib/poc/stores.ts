@@ -41,6 +41,17 @@ import {
   InMemoryLearningEventsStore,
   type LearningEventsStore,
 } from '@/modules/analytics/store';
+import {
+  InMemoryDashboardActivityStore,
+  PgDashboardActivityStore,
+  type ActivityEvent,
+  type DashboardActivityStore,
+} from '@/modules/dashboard/activity';
+import {
+  InMemoryLearnerPrefsStore,
+  PgLearnerPrefsStore,
+  type LearnerPrefsStore,
+} from '@/modules/dashboard/prefs';
 
 /*
  * TASK-LEARNING-08 (WP-5): the singletons live on globalThis — Next dev
@@ -69,6 +80,8 @@ const storeCache = globalThis as typeof globalThis & {
     fsrsProfileStore: FsrsProfileStore | null;
     learningEventsStore: LearningEventsStore | null;
     reviewAllSessionStore: ReviewAllSessionStore | null;
+    dashboardActivityStore: DashboardActivityStore | null;
+    learnerPrefsStore: LearnerPrefsStore | null;
   };
 };
 storeCache.__hanasoStores ??= {
@@ -88,6 +101,8 @@ storeCache.__hanasoStores ??= {
   reviewAllSessionStore: null,
   fsrsProfileStore: null,
   learningEventsStore: null,
+  dashboardActivityStore: null,
+  learnerPrefsStore: null,
 };
 const singletons = storeCache.__hanasoStores;
 
@@ -256,6 +271,55 @@ export function resetStoresForTests(): void {
   singletons.vocabSrsStore = null;
   singletons.reviewAllSessionStore = null;
   singletons.learningEventsStore = null;
+  singletons.dashboardActivityStore = null;
+  singletons.learnerPrefsStore = null;
+}
+
+/* --------------------------------------------- home-dashboard (CP-1, 2026-12) */
+
+/**
+ * The ONE real-activity law store (streak / calendar / daily-goal counter).
+ * Pg: a single UNION over the SAME revlog + completion tables the engines
+ * write. In-memory dev twin: reads the in-memory SRS stores' OWN revlogs
+ * through their public readers (no second bookkeeping; the legacy fsrs twin
+ * keeps no revlog history in memory by design — its contribution reads 0).
+ */
+export function getDashboardActivityStore(): DashboardActivityStore {
+  assertStoreBackend();
+  singletons.dashboardActivityStore ??= usingPostgresStores()
+    ? new PgDashboardActivityStore()
+    : new InMemoryDashboardActivityStore(inMemoryActivityReaders());
+  return singletons.dashboardActivityStore;
+}
+
+function inMemoryActivityReaders(): Array<(userId: string, since: Date) => ActivityEvent[]> {
+  const readers: Array<(userId: string, since: Date) => ActivityEvent[]> = [];
+  const add = (
+    store: { reviewTimestampsForUser(userId: string, since: Date): Date[] } | null,
+  ): void => {
+    if (!store) return;
+    readers.push((userId, since) =>
+      store.reviewTimestampsForUser(userId, since).map((at) => ({ at, kind: 'review' as const })),
+    );
+  };
+  // The in-memory SRS singletons (already built through their getters).
+  if (!usingPostgresStores()) {
+    add(singletons.kanaSrsStore as InMemoryKanaSrsStore | null);
+    add(singletons.vocabSrsStore as InMemoryVocabSrsStore | null);
+    add(singletons.kanjiSrsStore as InMemoryKanjiSrsStore | null);
+    add(singletons.grammarSrsStore as InMemoryGrammarSrsStore | null);
+    add(singletons.idiomSrsStore as InMemoryIdiomSrsStore | null);
+  }
+  return readers;
+}
+
+/** The per-learner dashboard preferences (timezone, goal, reminder). */
+export function getLearnerPrefsStore(): LearnerPrefsStore {
+  assertStoreBackend();
+  singletons.learnerPrefsStore ??= usingPostgresStores()
+    ? new PgLearnerPrefsStore()
+    : new InMemoryLearnerPrefsStore();
+  return singletons.learnerPrefsStore;
 }
 
 export type { PocEvent };

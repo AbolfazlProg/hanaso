@@ -112,6 +112,24 @@ export const fa = {
     /* آمار خلاصهٔ صادقانه */
     statsStations: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} ایستگاه یادگیری را کامل کرده‌ای`,
     statsChapters: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} فصل را فهمیده‌ای`,
+    /* استمرار یادگیری (HOME-DASHBOARD CP-1) — صادق و بدون فشار روانی */
+    streakTitle: 'استمرار یادگیری',
+    streakDays: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} روز پیوسته`,
+    streakDaysOne: '۱ روز پیوسته',
+    streakTodayDone: 'امروز هم تثبیت شد.',
+    streakKeepToday: 'امروز یک مرور یا یک ایستگاه، همین حلقه را ادامه می‌دهد.',
+    streakStartToday: 'امروز اولین روز استمرار تو ثبت می‌شود.',
+    streakLastDays: 'روزهای اخیر',
+    streakDayActive: 'فعال',
+    streakDayQuiet: 'بی‌فعالیت',
+    /* خلاصهٔ پیشرفت (HOME-DASHBOARD CP-1) */
+    progressTitle: 'پیشرفت یادگیری',
+    progressChapter: 'فصل جاری',
+    progressCoreDoneOf: (n: number, m: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(m)} ایستگاه اصلی فصل`,
+    progressChaptersUnderstood: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} فصل تکمیل‌شده`,
+    progressPathLink: 'مسیر یادگیری',
+    progressStatsSoon: 'آمار کامل به‌زودی',
   },
   audio: {
     playSentence: 'پخش صدای این جمله',
@@ -1068,6 +1086,13 @@ export const fa = {
     reviewTitle: 'مرور روزانه',
     reviewBody: 'کارت‌های سرِ قرارِ امروز و زمان‌بندی FSRS از همین‌جا دنبال می‌شود.',
     reviewCta: 'رفتن به مرور',
+    /* منطقهٔ زمانی (HOME-DASHBOARD CP-1) — مبنای قانون روزِ استمرار/هدف/پیش‌بینی */
+    tzTitle: 'منطقهٔ زمانی شما',
+    tzBody: 'استمرار یادگیری، هدف روزانه و پیش‌بینی مرورها بر اساس همین منطقهٔ زمانی حساب می‌شوند.',
+    tzUseDevice: 'استفاده از منطقهٔ زمانی این دستگاه',
+    tzSaved: 'منطقهٔ زمانی ذخیره شد.',
+    tzSaveFailed: 'ذخیرهٔ منطقهٔ زمانی ناموفق بود.',
+    tzLoading: 'در حال خواندن تنظیمات…',
     vocabReviewTitle: 'تنظیمات مرور واژگان',
     vocabReviewBody:
       'روش‌های سنجش اختیاری (نوشتن و گفتاری) و نمایش کانجی در کارت‌های تشخیص و گفتاری. خاموش‌کردن هیچ‌وقت حذف پیشرفت نیست.',

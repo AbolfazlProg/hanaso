@@ -104,5 +104,58 @@ Actions. No SSH to the VPS; official release path only
 
 ## Next step
 
-Implement CP-1 (day-law + activity store + streak UI + progress summary +
-tz pref). Working branch: `feat/home-dashboard`.
+Implement CP-2 (daily goal + reminders/notifications — the web-push
+infrastructure, pg-boss `ops.daily-reminder` job, settings sections, the
+goal card next to the streak). Working branch: `feat/home-dashboard`.
+
+## CP-1 status (2026-12-20) — DONE
+
+- Day law (`modules/dashboard/day-law.ts`, PURE): `localDayKey` (Intl-rendered
+  — the tz database decides every boundary: midnight + DST correct by
+  construction), `shiftDayKey` (PURE calendar-date math — the first draft's
+  wall-clock ±24h step failed the DST unit test and was root-fixed),
+  `streakLaw` (chain ending today counts; ending yesterday still shows —
+  non-punitive; gap before yesterday → 0; longestInWindow for stats).
+- Activity law (`modules/dashboard/activity.ts`): revlog rows from ALL SIX
+  engines (kana/vocab/kanji/grammar/idiom/legacy fsrs) + real station
+  completions (`status='completed'`) are the ONLY activity. Pg store = one
+  UNION ALL query; in-memory twin reads the in-memory stores' own revlogs
+  via new tiny public readers (no second bookkeeping). Logins/views/
+  refresh/skip never write → never count. Nothing stored per-day (a tz
+  change re-derives the streak from raw timestamps).
+- Migration `0021_learner_prefs` (schema `learnerPrefs`; the goal/reminder
+  columns are declared up-front with safe defaults, exercised from CP-2) +
+  `PgLearnerPrefsStore`/`InMemoryLearnerPrefsStore` (validated: real IANA
+  zones only; goal 1..500; hour 0..23).
+- API `GET/POST /api/settings/prefs` + the settings section (select of
+  trusted zones + «use this device's zone» button, explicit save, banners).
+- Home: `StreakCard` (number + 7-day calendar strip, non-punitive copy) +
+  `ProgressSummary` (current chapter, REAL `n از m` core-station ratio —
+  the only percentage on home, completed chapters when real, map + stats
+  doors). The old path strip was replaced by the summary (same honesty law);
+  the old home-view test's «no totals» assertion updated to the owner's
+  CP-1 law (current-chapter denominator only; future chapters still hidden).
+- Gates: typecheck ✓ eslint ✓ prettier ✓ unit **1723 passed** (35 new:
+  day-law/streak/activity incl. DST + tz-change + midnight cases) · PG18
+  integration **19 files / 111 passed** (new `dashboard-activity.spec.ts`:
+  6 tests — the UNION read, in-progress-never-counts, user isolation, prefs
+  upsert/validation) · `next build` ✓.
+- Browser QA (PG-backed app on :3100, account `qa_dash_01`):
+  - 2 REAL station completions (anchor + vocab stations, all graded answers
+    through the real API — the honest `no_graded_answers` gate demanded
+    them) + 1 real vocab rating (good) → real revlogs today + a seeded
+    yesterday revlog.
+  - Home shows: **«۲ روز پیوسته» + «امروز هم تثبیت شد»**, the 7-day strip,
+    **«۰ از ۳۰ ایستگاه اصلی فصل»**, 3 real due cards, nav badge ۳.
+  - Settings tz: React onChange → POST → **DB persisted** (Tehran→Dubai→
+    Tehran round-trip verified in psql), save banner shown.
+  - Viewports: 1280×900 / 390×844 / 390×640 — no horizontal scroll
+    anywhere, all sections render. Screenshots:
+    `download/qa-dashboard/cp1-home-desktop.png`,
+    `cp1-home-mobile.png`, `cp1-home-mobile-short.png`,
+    `cp1-settings-mobile.png`, `cp1-settings-tz-saved.png`.
+  - QA-infra note: the STANDALONE server build does not serve `/_next/
+    static` chunks (all client JS 404 → zero hydration). Local browser QA
+    must use `next start` (fixed this session). Production serves assets
+    through nginx from the image and is unaffected.
+

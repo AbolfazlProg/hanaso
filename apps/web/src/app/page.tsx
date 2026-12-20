@@ -1,11 +1,13 @@
 import Link from 'next/link';
-import { ArrowLeft, BookOpenText, CircleCheck, Compass, Repeat2 } from 'lucide-react';
+import { ArrowLeft, Compass, Repeat2 } from 'lucide-react';
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveHome } from '@/modules/home/server';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { resolveReviewStats } from '@/modules/review/stats';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { RecoveryNudge } from '@/components/auth/recovery-nudge';
+import { StreakCard } from '@/components/dashboard/streak-card';
+import { ProgressSummary } from '@/components/dashboard/progress-summary';
 import { fa } from '@/messages/fa';
 
 /**
@@ -31,7 +33,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const learnerId = await resolveLearnerId();
-  const { view, dateLine } = await resolveHome(learnerId);
+  const { view, dateLine, activity } = await resolveHome(learnerId);
   /* ROOT-FIX §7 (Issue #247): Home runs the SAME controlled backfill + legacy
    * w/s retirement the review surfaces run (best-effort, idempotent) — the
    * counters Home shows are the post-carry truth from the ONE source, on the
@@ -181,24 +183,16 @@ export default async function HomePage() {
           </p>
         ) : null}
 
-        {/* ---- the compact path strip — map stays one quiet link away ---- */}
-        <section className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-md border-2 border-dashed border-ink-faint bg-surface-warm px-5 py-4">
-          <div className="min-w-0">
-            <p className="text-body font-bold text-ink">{fa.home.pathCurrentChapter(view.path.chapterTitleFa)}</p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-caption text-ink-soft">
-              <CircleCheck aria-hidden className="size-3.5 text-success" />
-              {fa.home.pathCoreDone(view.path.coreCompleted)}
-            </p>
-          </div>
-          <Link
-            href={view.path.href}
-            className="flex h-12 shrink-0 items-center gap-2 rounded-md border-2 border-indigo bg-card px-5 text-body font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
-          >
-            <BookOpenText aria-hidden className="size-4" />
-            {fa.home.pathLink}
-            <ArrowLeft aria-hidden className="size-4" />
-          </Link>
-        </section>
+        {/* ---- استمرار یادگیری (CP-1): the real-activity streak + the recent
+         * week strip — honest, quiet, non-punitive; hidden only on a store
+         * outage (never a fake 0). ---- */}
+        <StreakCard activity={activity} />
+
+        {/* ---- خلاصهٔ پیشرفت (CP-1): the current chapter, the core-path ratio
+         * (the ONLY percentage on home — a real fraction), completed chapters
+         * when real, and the two doors (map + stats). Replaces the old path
+         * strip with the same honesty law. ---- */}
+        <ProgressSummary view={view} />
 
         {/* ---- honest one-line stats (only when there is real progress) ---- */}
         {view.stats ? (

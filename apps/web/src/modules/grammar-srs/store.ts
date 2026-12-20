@@ -189,6 +189,14 @@ export class InMemoryGrammarSrsStore implements GrammarSrsStore {
     return `${userId}\u0000${grammarId}`;
   }
 
+  /** DASHBOARD ACTIVITY (home-dashboard CP-1): read-only revlog timestamps —
+   *  the activity/streak law's in-memory source (never a second bookkeeping). */
+  reviewTimestampsForUser(userId: string, since: Date): Date[] {
+    return this.revlogs
+      .filter((r) => r.userId === userId && r.reviewedAt.getTime() >= since.getTime())
+      .map((r) => r.reviewedAt);
+  }
+
   async listDueQueue(userId: string, now: Date, limit: number): Promise<GrammarSrsQueueEntry[]> {
     return (await this.listDueQueueWithCount(userId, now, limit)).entries;
   }
