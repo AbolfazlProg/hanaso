@@ -1,4 +1,4 @@
-name: Production Deploy (learn.kotodama.ir)
+name: Production Deploy (hanaso.ir)
 
 # HANASO KANA-REBUILD CP-6 — the SSH-FREE production release pipeline.
 #
@@ -41,6 +41,12 @@ on:
         default: ''
         type: string
 
+env:
+  # DOMAIN LAW (2026-12-20): HANASO production is https://hanaso.ir — the ONLY
+  # accepted public target (the retired kotodama front line must never be
+  # probed or published as production again). Validated in the first step.
+  PRODUCTION_BASE: https://hanaso.ir
+
 permissions:
   contents: write # publish the GitHub Release manifest
   packages: write # push the image to GHCR
@@ -55,10 +61,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Validate inputs (immutable 40-hex SHA + version label)
+      - name: Validate inputs (immutable 40-hex SHA + version label + the domain law)
         id: validate
         run: |
           set -euo pipefail
+          if [ "$PRODUCTION_BASE" != "https://hanaso.ir" ]; then
+            echo "::error::PRODUCTION_BASE must be exactly 'https://hanaso.ir' (got: '$PRODUCTION_BASE') — the kotodama front line is retired"
+            exit 1
+          fi
           SHA="${{ inputs.target_sha }}"
           VER="${{ inputs.target_version }}"
           if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
@@ -80,9 +90,9 @@ jobs:
 
       - name: Record pre-release public baseline (best-effort, non-fatal)
         run: |
-          echo "=== pre-release public probe (learn.kotodama.ir) ==="
-          curl -fsS --max-time 20 https://learn.kotodama.ir/api/health \
-            || echo "(public route currently UNREACHABLE — recorded as the BASELINE. The shared front line is an independent incident; this release continues — only the image + manifest are produced here.)"
+          echo "=== pre-release public probe ($PRODUCTION_BASE) ==="
+          curl -fsS --max-time 20 "$PRODUCTION_BASE/api/health" \
+            || echo "(public route currently UNREACHABLE — recorded as the BASELINE. An unreachable front line is an independent incident; this release continues — only the image + manifest are produced here.)"
 
       - uses: actions/checkout@v7
         with:
@@ -197,7 +207,7 @@ jobs:
               "image": os.environ["IMAGE"],
               "digest": os.environ["DIGEST"],
               "apply_sql": [s.strip() for s in os.environ.get("APPLY_SQL", "").split(",") if s.strip()],
-              "public_base": "https://learn.kotodama.ir",
+              "public_base": "https://hanaso.ir",
               "built_by": {
                   "workflow": os.environ["WF"],
                   "run_id": os.environ["RUN_ID"],
