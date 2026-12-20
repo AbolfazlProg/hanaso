@@ -208,3 +208,15 @@ matrix + the final report.
 **Next**: open the PR → CI green → owner merge → standard release
 (no SSH). Recommended after release: re-run the same browser matrix
 against hanaso.ir (production DB).
+
+## CP-6 addendum · 2026-12-20 — the CI format gate root-fix
+
+- The first CI run on CP-5's head (run 50628578753) FAILED at the
+  **Format check** step: CP-2..CP-5 commits had stopped running prettier
+  (CP-1 was the last green format gate). 20 files affected.
+- Root-fixed: `pnpm format` (+ a second pass on dashboard-stats.spec —
+  a known prettier multi-pass quirk) → `pnpm format:check` green.
+- Full gates RE-RUN after the (whitespace-only) changes: typecheck ✓ ·
+  eslint ✓ · unit 161/1834 ✓ · integration 22/122(+8) ✓.
+- Commit: `style: prettier — the 20 files CP-2..CP-6 missed` + this
+  entry, pushed together — CI restarts on this head.
