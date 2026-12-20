@@ -104,7 +104,7 @@ export const fa = {
     reviewQueuePending: 'کارت‌های مرورِ آنچه یاد گرفته‌ای ثبت شده‌اند — صفحهٔ «مرور» هر روز سرِ قرارِ یادآوری توست.',
     reviewDue: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت مرور برای امروز`,
     reviewStartCta: 'شروع مرور امروز',
-    reviewEmpty: 'امروز مروری نداری — درس بدهی یا بخوانی؟',
+    reviewEmpty: 'امروز کارت موعدداری نداری؛ می‌توانی درس بعدی را شروع کنی.',
     /* خط مسیر */
     pathLink: 'مشاهدهٔ مسیر یادگیری',
     pathCurrentChapter: (title: string) => `فصل جاری: ${title}`,
@@ -118,7 +118,7 @@ export const fa = {
     streakDaysOne: '۱ روز پیوسته',
     streakTodayDone: 'امروز هم تثبیت شد.',
     streakKeepToday: 'امروز یک مرور یا یک ایستگاه، همین حلقه را ادامه می‌دهد.',
-    streakStartToday: 'امروز اولین روز استمرار تو ثبت می‌شود.',
+    streakStartToday: 'با انجام اولین درس یا مرور امروز، زنجیره استمرار تو آغاز می‌شود.',
     streakWeekAria: 'هفتهٔ جاری — شنبه تا جمعه',
     streakDayActive: 'فعال',
     streakDayQuiet: 'بدون فعالیت',
@@ -131,6 +131,7 @@ export const fa = {
     goalCardReach: 'هدف امروز کامل شد.',
     goalCardGo: 'برو سراغ مرور',
     goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
+    goalCardSetCta: 'تنظیم هدف',
     /* پیش‌بینی مرورهای پیش‌رو (HOME-DASHBOARD CP-3 · OWNER UI/UX PASS 2026-12-20:
      * عدد فردا برجسته و تک‌خطی؛ ۳/۷ روز به‌صورت چیپ‌های قابل مقایسه؛ صفر = جملهٔ
      * طبیعی، نه تیترِ عددِ صفر) */
@@ -1384,11 +1385,10 @@ export const fa = {
     recoveryNoneActiveTitle: 'هیچ راه بازیابی فعالی نداری',
     recoveryNoneActiveBody:
       'اگر رمزت را فراموش کنی و هیچ راه بازیابی (عبارت، ایمیل یا گوگل) فعال نباشد، راهی برای بازگرداندن حساب‌ات نمی‌ماند و حساب از دست می‌رود. حداقل یکی را همین حالا فعال کن.',
-    recoveryNudgeTitle: 'پیش از فراموشی رمز، یک راه بازیابی فعال کن',
-    recoveryNudgeBody:
-      'برای حساب‌ات هنوز هیچ راه بازیابی‌ای فعال نیست — با فراموش شدن رمز، حساب از دست می‌رود. از تنظیمات امنیتی، عبارت بازیابی بساز یا ایمیل/گوگل را وصل کن.',
+    recoveryNudgeTitle: 'راه بازیابی حساب را فعال کن',
+    recoveryNudgeBody: 'با فراموشی رمز و بدون راه بازیابی، حساب از دست می‌رود.',
     recoveryNudgeCta: 'فعال‌کردن راه بازیابی',
-    recoveryNudgeDismiss: 'بعداً یادآوری بده',
+    recoveryNudgeDismiss: 'بعداً یادآوری کن',
     emailLinkTitle: 'افزودن ایمیل بازیابی',
     emailLinkBody: 'کد به ایمیلت می‌رود؛ با تأییدش، ایمیل به‌عنوان راه بازیابی رمز به همین حساب وصل می‌شود.',
     emailLinkCta: 'اتصال ایمیل',

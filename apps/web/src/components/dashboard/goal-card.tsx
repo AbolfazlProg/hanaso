@@ -37,7 +37,7 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
           href="/settings"
           className="flex h-11 shrink-0 items-center rounded-md border-2 border-indigo px-4 text-small font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
         >
-          {fa.home.goalCardTitle}
+          {fa.home.goalCardSetCta}
         </Link>
       </section>
     );
