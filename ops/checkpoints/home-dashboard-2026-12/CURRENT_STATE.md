@@ -104,11 +104,38 @@ Actions. No SSH to the VPS; official release path only
 
 ## Next step
 
-Implement CP-5 (the final home design — the owner's desktop order:
-greeting+date → continue-learning → review-today → streak+goal row →
-progress summary → 7-day forecast (compact) → full-stats link; mobile
-vertical, no horizontal scroll, no nav/safe-area overlap; multi-size
-browser QA). Working branch: `feat/home-dashboard`.
+Implement CP-6 (the integrated audit: the data-truth matrix — new /
+active / inactive / overdue learners, permission states, refresh +
+re-login persistence; the ≥10-condition browser QA matrix with before/
+after screenshots; the final documented report: CI results, browser QA,
+commits, checkpoints, leftovers). Working branch: `feat/home-dashboard`.
+
+## CP-5 status (2026-12-20) — DONE
+
+- The home page now follows the owner's EXACT order: greeting+date →
+  RecoveryNudge → continue-learning → review-today → streak+goal
+  (side-by-side ≥640px, stacked below) → progress summary → 7-day
+  forecast (compact) → the full-stats closing link. The redundant
+  one-line stats row was REMOVED (crowding law) and the stats door
+  moved out of the progress card to the page's quiet closing row
+  («آمار کامل», a plain link — not another card). Visual language
+  unchanged: cream bg, navy, white cards, thin borders, the existing
+  offset CTA shadows only.
+- Multi-size matrix (scripts/cp5-layout.py, ONE login for all sizes —
+  see the rate-limit note below): 1280×900 desktop, 768×1024 tablet,
+  390×844 mobile, 390×640 short mobile, 360×780 small Android —
+  verified PER SIZE by DOM y-positions: the owner's order intact,
+  streak+goal side-by-side on desktop/tablet + stacked on all mobile
+  widths, zero horizontal scroll, no nav overlap, the stats link is
+  the LAST content child. VERDICT: PASS. Screenshots:
+  download/qa-dashboard/cp5-home-{desktop,tablet,mobile,mobile-short,
+  small-android}.png.
+- **QA-infra lesson (recorded for CP-6)**: the auth login rate limit
+  (40 logins/hour/IP, app.auth_rate_events) silently returned 429 → NO
+  session cookie → every read degraded to the GUEST scope (empty
+  dashboard reads that look exactly like a data bug). Cleared the
+  bucket in the QA DB and re-ran; all QA scripts now reuse ONE login
+  per run (viewport RESIZE, not re-login).
 
 ## CP-4 status (2026-12-20) — DONE
 

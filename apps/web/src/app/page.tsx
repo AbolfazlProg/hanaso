@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, Compass, Repeat2 } from 'lucide-react';
+import { ArrowLeft, BarChart3, Compass, Repeat2 } from 'lucide-react';
 import { resolveLearnerId } from '@/lib/learner/server';
 import { resolveHome } from '@/modules/home/server';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
@@ -211,15 +211,19 @@ export default async function HomePage() {
          * read-only; hidden (never faked) on a store outage. ---- */}
         {forecast ? <ForecastCard forecast={forecast} /> : null}
 
-        {/* ---- honest one-line stats (only when there is real progress) ---- */}
-        {view.stats ? (
-          <p className="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 text-caption text-ink-faint">
-            <span>{fa.home.statsStations(view.stats.stationsCompleted)}</span>
-            {view.stats.chaptersUnderstood > 0 ? (
-              <span>{fa.home.statsChapters(view.stats.chaptersUnderstood)}</span>
-            ) : null}
-          </p>
-        ) : null}
+        {/* ---- درِ آمار کامل (CP-5, the owner's final item): the quiet closing
+         * link — home keeps the SUMMARY, the detailed charts live on /stats.
+         * A plain link row, NOT another card (the no-crowding law). ---- */}
+        <div className="flex justify-center pb-2 pt-1">
+          <Link
+            href="/stats"
+            className="flex h-11 items-center gap-2 rounded-md px-5 text-body font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+          >
+            <BarChart3 aria-hidden className="size-4" />
+            {fa.home.progressStatsLink}
+            <ArrowLeft aria-hidden className="size-4" />
+          </Link>
+        </div>
       </main>
 
       {/*

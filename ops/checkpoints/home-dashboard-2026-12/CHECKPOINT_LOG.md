@@ -155,3 +155,26 @@ performance, stations, streak trend, due/overdue; home = summary + link).
 
 **Next**: CP-5 — the final home layout (the owner's desktop order,
 mobile vertical law, multi-size QA).
+
+## CP-5 · 2026-12-20 — the final home design
+
+**Shipped** (branch `feat/home-dashboard`, commit pushed with this entry):
+- The owner's exact desktop order landed: greeting+date → recovery nudge
+  → continue-learning → review-today → streak+goal side-by-side →
+  progress summary → compact 7-day forecast → the full-stats closing
+  link. The redundant one-line stats row removed (no-crowding); the
+  stats door moved from the progress card to the page's quiet closing
+  row (a plain link, not a card). Existing cream/navy/white visual
+  language untouched.
+- Multi-size browser matrix (desktop 1280×900, tablet 768×1024, mobile
+  390×844, short 390×640, small-Android 360×780): the order verified by
+  DOM y-positions per size; streak+goal side-by-side ≥640px, stacked
+  below; zero horizontal scroll; no nav overlap; stats link last.
+  PASS on all 5. Screenshots cp5-home-*.png (5).
+- QA-infra lesson: the login rate limit (40/hour/IP) made 429 logins
+  drop the session cookie → guest-scope empty reads that mimic a data
+  bug. Cleared in the QA DB; all QA scripts now use ONE login per run
+  (viewport resize). Recorded for the CP-6 audit matrix.
+
+**Next**: CP-6 — the integrated audit + the ≥10-condition browser QA
+matrix + the final report.

@@ -5,11 +5,11 @@
  * core stations completed OF the total, the current path's progress and —
  * only when real data exists — completed chapters. No invented mastery
  * percentages: the only «درصد» shown is the core-path fraction (a real
- * ratio), and the two doors out are the learning map and (from CP-4) the
- * full statistics page.
+ * ratio). CP-5: the map door only — the full-stats link is the page's
+ * quiet closing row (the owner's final item), not a second card here.
  */
 import Link from 'next/link';
-import { ArrowLeft, BookOpenText, BarChart3 } from 'lucide-react';
+import { ArrowLeft, BookOpenText } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import type { HomeView } from '@/modules/home/home-view';
 
@@ -55,15 +55,6 @@ export function ProgressSummary({ view }: { view: HomeView }) {
           <BookOpenText aria-hidden className="size-4" />
           {fa.home.progressPathLink}
           <ArrowLeft aria-hidden className="size-4" />
-        </Link>
-        {/* CP-4: the real detailed-statistics door — home keeps the summary,
-         * the charts live on /stats. */}
-        <Link
-          href="/stats"
-          className="flex h-11 items-center gap-2 rounded-md border-2 border-ink-faint bg-card px-5 text-body font-bold text-ink transition-colors hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
-        >
-          <BarChart3 aria-hidden className="size-4" />
-          {fa.home.progressStatsLink}
         </Link>
       </div>
     </section>
