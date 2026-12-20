@@ -84,7 +84,10 @@ export default async function SettingsPage() {
 
         {/* ---- HOME-DASHBOARD CP-2: the daily goal + the daily reminder +
          * the notifications permission lifecycle. ---- */}
-        <section className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5" data-settings-goal-reminder>
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5"
+          data-settings-goal-reminder
+        >
           <GoalReminderSettings
             initialGoal={learnerPrefs?.dailyGoal ?? null}
             initialReminderEnabled={learnerPrefs?.reminderEnabled ?? false}
@@ -92,7 +95,10 @@ export default async function SettingsPage() {
           />
         </section>
 
-        <section className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5" data-settings-notifications-section>
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5"
+          data-settings-notifications-section
+        >
           <h2 className="text-h3 font-bold text-ink">{fa.settings.notifTitle}</h2>
           <NotificationSetting />
         </section>

@@ -57,7 +57,10 @@ function startReceiver(): Promise<{ server: https.Server; url: string; received:
   const received: ReceivedPush[] = [];
   const fixtures = join(process.cwd(), 'tests', 'fixtures');
   const server = https.createServer(
-    { key: readFileSync(join(fixtures, 'push-test-key.pem')), cert: readFileSync(join(fixtures, 'push-test-cert.pem')) },
+    {
+      key: readFileSync(join(fixtures, 'push-test-key.pem')),
+      cert: readFileSync(join(fixtures, 'push-test-cert.pem')),
+    },
     (req, res) => {
       const chunks: Buffer[] = [];
       req.on('data', (c: Buffer) => chunks.push(c));
@@ -120,18 +123,30 @@ const FA = { title: 'وقت مرور هاناسو', body: 'مرورهای امر
 /** The CURRENT hour in Tehran — `now` must fall inside the learner's
  * reminder hour for the scan to fire. */
 function currentTehranHour(): number {
-  return Number(
-    new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', hour12: false }).format(new Date()),
-  ) % 24;
+  return (
+    Number(
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', hour12: false }).format(new Date()),
+    ) % 24
+  );
 }
 
 describe('push subscriptions + VAPID (real PostgreSQL)', () => {
   it('round-trips a subscription; the same endpoint UPSERTS, never duplicates', async () => {
     const store = new PgDashboardPushStore();
     const pair = browserKeypair();
-    await store.saveSubscription(USER, { endpoint: `${receiver.url}/push/abc`, p256dh: pair.p256dh, auth: pair.auth }, 'test-agent', new Date());
+    await store.saveSubscription(
+      USER,
+      { endpoint: `${receiver.url}/push/abc`, p256dh: pair.p256dh, auth: pair.auth },
+      'test-agent',
+      new Date(),
+    );
     const pair2 = browserKeypair();
-    await store.saveSubscription(USER, { endpoint: `${receiver.url}/push/abc`, p256dh: pair2.p256dh, auth: pair2.auth }, 'test-agent', new Date());
+    await store.saveSubscription(
+      USER,
+      { endpoint: `${receiver.url}/push/abc`, p256dh: pair2.p256dh, auth: pair2.auth },
+      'test-agent',
+      new Date(),
+    );
     const subs = await store.listSubscriptions(USER);
     expect(subs).toHaveLength(1);
     expect(subs[0]!.p256dh).toBe(pair2.p256dh);
@@ -202,7 +217,11 @@ describe('the REAL send + the reminder scan (end-to-end)', () => {
 
     const before = receiver.received.length;
     const { getDashboardActivityStore } = await import('@/lib/poc/stores');
-    const report = await runDailyReminderScan(new Date(), { pushStore, activityStore: getDashboardActivityStore() }, FA);
+    const report = await runDailyReminderScan(
+      new Date(),
+      { pushStore, activityStore: getDashboardActivityStore() },
+      FA,
+    );
 
     expect(report.sent).toBe(1);
     expect(receiver.received.length).toBe(before + 1);
@@ -216,14 +235,15 @@ describe('the REAL send + the reminder scan (end-to-end)', () => {
       month: '2-digit',
       day: '2-digit',
     }).format(new Date());
-    const rows = await db
-      .select()
-      .from(reminderLog)
-      .where(eq(reminderLog.userId, USER));
+    const rows = await db.select().from(reminderLog).where(eq(reminderLog.userId, USER));
     expect(rows.some((r) => r.localDate === todayKey)).toBe(true);
 
     // a second scan the same day: NOTHING new
-    const second = await runDailyReminderScan(new Date(), { pushStore, activityStore: getDashboardActivityStore() }, FA);
+    const second = await runDailyReminderScan(
+      new Date(),
+      { pushStore, activityStore: getDashboardActivityStore() },
+      FA,
+    );
     expect(second.sent).toBe(0);
     expect(second.alreadySent).toBe(1);
     expect(receiver.received.filter((r) => r.path === '/push/scan')).toHaveLength(1);
@@ -246,7 +266,11 @@ describe('the REAL send + the reminder scan (end-to-end)', () => {
 
     const pushStore = new PgDashboardPushStore();
     const { getDashboardActivityStore } = await import('@/lib/poc/stores');
-    const report = await runDailyReminderScan(new Date(), { pushStore, activityStore: getDashboardActivityStore() }, FA);
+    const report = await runDailyReminderScan(
+      new Date(),
+      { pushStore, activityStore: getDashboardActivityStore() },
+      FA,
+    );
     expect(report.sent).toBe(0);
     expect(report.targetMet).toBe(1);
   });
@@ -289,7 +313,11 @@ describe('the REAL send + the reminder scan (end-to-end)', () => {
      * subscription gone even a due scan has NOTHING to reach. */
     await pushStore.removeSubscription(CANCEL_USER, `${receiver.url}/push/cancel`);
     await db.delete(reminderLog).where(eq(reminderLog.userId, CANCEL_USER));
-    const report = await runDailyReminderScan(new Date(), { pushStore, activityStore: getDashboardActivityStore() }, FA);
+    const report = await runDailyReminderScan(
+      new Date(),
+      { pushStore, activityStore: getDashboardActivityStore() },
+      FA,
+    );
     expect(report.noSubscriptions).toBe(1);
     expect(report.sent).toBe(0);
     // and still exactly ONE push ever reached that browser

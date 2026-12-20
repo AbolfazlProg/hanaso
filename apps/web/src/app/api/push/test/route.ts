@@ -23,7 +23,10 @@ export async function POST(req: Request): Promise<NextResponse> {
     const report = await sendPushToUser(guard.userId, payload, new PgDashboardPushStore());
     if (report.attempted === 0) {
       return jsonEnvelope(
-        { ok: false, error: { code: 'push/no_subscription', message: 'هیچ اعلان فعالی برای این حساب ثبت نشده است.' } } as never,
+        {
+          ok: false,
+          error: { code: 'push/no_subscription', message: 'هیچ اعلان فعالی برای این حساب ثبت نشده است.' },
+        } as never,
         404,
       );
     }

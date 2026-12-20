@@ -16,7 +16,15 @@ import { and, eq } from 'drizzle-orm';
 
 import { ensureTestDatabase } from './helpers';
 import { getDbClient } from '@/db/client';
-import { kanaSrsCards, vocabSrsCards, fsrsCards, kanaSrsRevlogs, vocabSrsRevlogs, lessons, stationProgress } from '../../db/schema';
+import {
+  kanaSrsCards,
+  vocabSrsCards,
+  fsrsCards,
+  kanaSrsRevlogs,
+  vocabSrsRevlogs,
+  lessons,
+  stationProgress,
+} from '../../db/schema';
 import { resolveReviewForecast } from '@/modules/dashboard/forecast';
 import { VOCAB_WORD_SOURCE } from '@/modules/vocab-srs/eligibility';
 
@@ -92,9 +100,27 @@ describe('dashboard forecast (real PostgreSQL)', () => {
      * deduped against the modern wordPlus4), one kana twin (kn-rec-hira-a →
      * deduped against the modern hira-a) */
     await db.insert(fsrsCards).values([
-      { userId, itemId: 'chrk-fm01-l02', kind: 'chrk', card: cardAt(new Date('2026-12-27T09:00:00Z')), due: new Date('2026-12-27T09:00:00Z') },
-      { userId, itemId: `w-fm01-${wordPlus4.replace(/^voc-/, '')}`, kind: 'w', card: cardAt(new Date('2026-12-25T09:00:00Z')), due: new Date('2026-12-25T09:00:00Z') },
-      { userId, itemId: 'kn-rec-hira-a', kind: 'kn', card: cardAt(new Date('2026-12-19T09:00:00Z')), due: new Date('2026-12-19T09:00:00Z') },
+      {
+        userId,
+        itemId: 'chrk-fm01-l02',
+        kind: 'chrk',
+        card: cardAt(new Date('2026-12-27T09:00:00Z')),
+        due: new Date('2026-12-27T09:00:00Z'),
+      },
+      {
+        userId,
+        itemId: `w-fm01-${wordPlus4.replace(/^voc-/, '')}`,
+        kind: 'w',
+        card: cardAt(new Date('2026-12-25T09:00:00Z')),
+        due: new Date('2026-12-25T09:00:00Z'),
+      },
+      {
+        userId,
+        itemId: 'kn-rec-hira-a',
+        kind: 'kn',
+        card: cardAt(new Date('2026-12-19T09:00:00Z')),
+        due: new Date('2026-12-19T09:00:00Z'),
+      },
     ]);
 
     /* the pre-read truth (for the read-only assertion) */
@@ -127,15 +153,9 @@ describe('dashboard forecast (real PostgreSQL)', () => {
     const vocabAfter = await db.select().from(vocabSrsCards);
     expect(kanaAfter).toEqual(kanaBefore);
     expect(vocabAfter).toEqual(vocabBefore);
-    const revlogs = await db
-      .select()
-      .from(kanaSrsRevlogs)
-      .where(eq(kanaSrsRevlogs.userId, userId));
+    const revlogs = await db.select().from(kanaSrsRevlogs).where(eq(kanaSrsRevlogs.userId, userId));
     expect(revlogs).toHaveLength(0);
-    const vocabRevlogs = await db
-      .select()
-      .from(vocabSrsRevlogs)
-      .where(eq(vocabSrsRevlogs.userId, userId));
+    const vocabRevlogs = await db.select().from(vocabSrsRevlogs).where(eq(vocabSrsRevlogs.userId, userId));
     expect(vocabRevlogs).toHaveLength(0);
   });
 
@@ -162,13 +182,13 @@ describe('dashboard forecast (real PostgreSQL)', () => {
     expect(after.days[2]!.count).toBe(1); // now lives on +3 (2026-12-23)
   });
 
-  it('the learner\'s timezone preference moves the day lines (same data)', async () => {
+  it("the learner's timezone preference moves the day lines (same data)", async () => {
     const userId = `it-forecast3-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const { db } = getDbClient();
     /* 2026-12-21T01:00Z = Dec 21 04:30 Tehran = Dec 20 17:00 Los Angeles */
-    await db.insert(kanaSrsCards).values([
-      { userId, kanaId: 'hira-a', card: cardAt(new Date('2026-12-21T01:00:00Z')) },
-    ]);
+    await db
+      .insert(kanaSrsCards)
+      .values([{ userId, kanaId: 'hira-a', card: cardAt(new Date('2026-12-21T01:00:00Z')) }]);
 
     const tehran = await resolveReviewForecast(userId, 'Asia/Tehran', NOW);
     expect(tehran.dueLaterToday).toBe(0);

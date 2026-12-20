@@ -39,7 +39,9 @@ export function GoalReminderSettings({
   initialReminderHour: number;
 }) {
   const [goal, setGoal] = useState<number | null>(initialGoal);
-  const [custom, setCustom] = useState<string>(initialGoal && ![5, 10, 20].includes(initialGoal) ? String(initialGoal) : '');
+  const [custom, setCustom] = useState<string>(
+    initialGoal && ![5, 10, 20].includes(initialGoal) ? String(initialGoal) : '',
+  );
   const [goalSaved, setGoalSaved] = useState(false);
   const [goalFailed, setGoalFailed] = useState(false);
   const [notificationsReady, setNotificationsReady] = useState(false);
@@ -102,7 +104,9 @@ export function GoalReminderSettings({
             type="button"
             onClick={() => void saveGoal(null)}
             className={`h-11 rounded-md border-2 px-4 text-small font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai ${
-              goal === null ? 'border-indigo bg-indigo text-paper' : 'border-ink-faint bg-card text-ink hover:bg-surface-warm'
+              goal === null
+                ? 'border-indigo bg-indigo text-paper'
+                : 'border-ink-faint bg-card text-ink hover:bg-surface-warm'
             }`}
           >
             {fa.settings.goalOff}
@@ -113,7 +117,9 @@ export function GoalReminderSettings({
               type="button"
               onClick={() => void saveGoal(preset)}
               className={`h-11 rounded-md border-2 px-4 text-small font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai ${
-                goal === preset ? 'border-indigo bg-indigo text-paper' : 'border-ink-faint bg-card text-ink hover:bg-surface-warm'
+                goal === preset
+                  ? 'border-indigo bg-indigo text-paper'
+                  : 'border-ink-faint bg-card text-ink hover:bg-surface-warm'
               }`}
             >
               {faNum(preset)}
@@ -161,7 +167,9 @@ export function GoalReminderSettings({
               role="switch"
               aria-checked={reminderEnabled}
               className={`h-11 rounded-md border-2 px-4 text-small font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai ${
-                reminderEnabled ? 'border-indigo bg-indigo text-paper' : 'border-ink-faint bg-card text-ink hover:bg-surface-warm'
+                reminderEnabled
+                  ? 'border-indigo bg-indigo text-paper'
+                  : 'border-ink-faint bg-card text-ink hover:bg-surface-warm'
               }`}
             >
               {reminderEnabled ? fa.settings.reminderDisable : fa.settings.reminderEnable}
@@ -176,14 +184,18 @@ export function GoalReminderSettings({
               >
                 {Array.from({ length: 24 }, (_, h) => h).map((h) => (
                   <option key={h} value={h}>
-                    {new Intl.DateTimeFormat('fa-IR', { hour: 'numeric', hour12: false }).format(new Date(2026, 0, 1, h))}
+                    {new Intl.DateTimeFormat('fa-IR', { hour: 'numeric', hour12: false }).format(
+                      new Date(2026, 0, 1, h),
+                    )}
                   </option>
                 ))}
               </select>
             </label>
           </div>
         ) : (
-          <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.settings.reminderNeedsNotifications}</p>
+          <p className="text-small leading-[var(--leading-fa)] text-ink-soft">
+            {fa.settings.reminderNeedsNotifications}
+          </p>
         )}
         <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.settings.reminderBody}</p>
         {reminderSaved ? (

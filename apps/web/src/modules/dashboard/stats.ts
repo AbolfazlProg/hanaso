@@ -16,7 +16,12 @@
 import { sql } from 'drizzle-orm';
 import { getDbClient } from '@/db/client';
 import { localDayKey } from './day-law';
-import { resolveLearnerActivity, type ActivityDay, type DashboardActivityStore, type LearnerActivity } from './activity';
+import {
+  resolveLearnerActivity,
+  type ActivityDay,
+  type DashboardActivityStore,
+  type LearnerActivity,
+} from './activity';
 import { resolveReviewForecast, type ReviewForecast } from './forecast';
 import { resolveReviewStats, type ReviewStats } from '@/modules/review/stats';
 
@@ -66,7 +71,10 @@ export interface DashboardStats {
 /** The extra read the stats page needs beyond CP-1/CP-3 sources. */
 export interface DashboardStatsStore {
   /** Per-category rating rows since `since` (the 6 revlog tables). */
-  listCategoryRatings(userId: string, since: Date): Promise<Array<{ category: StatsCategory; rating: 'again' | 'hard' | 'good' | 'easy' }>>;
+  listCategoryRatings(
+    userId: string,
+    since: Date,
+  ): Promise<Array<{ category: StatsCategory; rating: 'again' | 'hard' | 'good' | 'easy' }>>;
   /** All-time completed stations count. */
   countCompletedStations(userId: string): Promise<number>;
 }
@@ -115,7 +123,13 @@ export class PgDashboardStatsStore implements DashboardStatsStore {
 /* ------------------------------------------------- in-memory twin (dev/test) */
 
 export class InMemoryDashboardStatsStore implements DashboardStatsStore {
-  constructor(private readonly ratings: Array<{ userId: string; category: StatsCategory; rating: 'again' | 'hard' | 'good' | 'easy' }>) {}
+  constructor(
+    private readonly ratings: Array<{
+      userId: string;
+      category: StatsCategory;
+      rating: 'again' | 'hard' | 'good' | 'easy';
+    }>,
+  ) {}
   async listCategoryRatings(
     userId: string,
     _since?: Date,
@@ -151,19 +165,22 @@ export async function resolveDashboardStats(
     deps.statsStore.listCategoryRatings(userId, windowStart).catch(() => null),
     deps.statsStore.countCompletedStations(userId).catch(() => null),
     resolveReviewStats(userId, now),
-    resolveReviewForecast(userId, tz, now).catch(() => ({
-      asOfISO: now.toISOString(),
-      timezone: tz,
-      dueNow: null,
-      overdue: null,
-      dueLaterToday: null,
-      days: [],
-      tomorrowTotal: null,
-      next3Total: null,
-      next7Total: null,
-      totalCards: null,
-      degraded: true,
-    } satisfies ReviewForecast)),
+    resolveReviewForecast(userId, tz, now).catch(
+      () =>
+        ({
+          asOfISO: now.toISOString(),
+          timezone: tz,
+          dueNow: null,
+          overdue: null,
+          dueLaterToday: null,
+          days: [],
+          tomorrowTotal: null,
+          next3Total: null,
+          next7Total: null,
+          totalCards: null,
+          degraded: true,
+        }) satisfies ReviewForecast,
+    ),
     /* hour-of-day needs the event INSTANTS — the same activity store read
      * (one extra query in Pg, zero extra in the in-memory twin). */
     deps.activityStore.listActivity(userId, windowStart).catch(() => [] as { at: Date; kind: 'review' | 'station' }[]),
@@ -173,7 +190,8 @@ export async function resolveDashboardStats(
   const hours: HourStat[] = Array.from({ length: 24 }, (_, hour) => ({ hour, reviews: 0 }));
   for (const event of hourEvents) {
     if (event.kind !== 'review') continue;
-    const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }).format(event.at)) % 24;
+    const h =
+      Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }).format(event.at)) % 24;
     hours[h]!.reviews += 1;
   }
 
@@ -190,12 +208,42 @@ export async function resolveDashboardStats(
   }
   const categories: CategoryStat[] = (
     [
-      { key: 'kana', dueNow: review.kana.dueCards, overdueTurns: review.kana.overdueTurns, cardsTotal: review.kana.cardsTotal },
-      { key: 'vocab', dueNow: review.vocab.dueCards, overdueTurns: review.vocab.overdueTurns, cardsTotal: review.vocab.cardsTotal },
-      { key: 'kanji', dueNow: review.kanji.dueCards, overdueTurns: review.kanji.overdueTurns, cardsTotal: review.kanji.cardsTotal },
-      { key: 'grammar', dueNow: review.grammar.dueCards, overdueTurns: review.grammar.overdueTurns, cardsTotal: review.grammar.cardsTotal },
-      { key: 'idiom', dueNow: review.idiom.dueCards, overdueTurns: review.idiom.overdueTurns, cardsTotal: review.idiom.cardsTotal },
-      { key: 'legacy', dueNow: review.legacy.dueCards, overdueTurns: review.legacy.overdueTurns, cardsTotal: review.legacy.cardsTotal },
+      {
+        key: 'kana',
+        dueNow: review.kana.dueCards,
+        overdueTurns: review.kana.overdueTurns,
+        cardsTotal: review.kana.cardsTotal,
+      },
+      {
+        key: 'vocab',
+        dueNow: review.vocab.dueCards,
+        overdueTurns: review.vocab.overdueTurns,
+        cardsTotal: review.vocab.cardsTotal,
+      },
+      {
+        key: 'kanji',
+        dueNow: review.kanji.dueCards,
+        overdueTurns: review.kanji.overdueTurns,
+        cardsTotal: review.kanji.cardsTotal,
+      },
+      {
+        key: 'grammar',
+        dueNow: review.grammar.dueCards,
+        overdueTurns: review.grammar.overdueTurns,
+        cardsTotal: review.grammar.cardsTotal,
+      },
+      {
+        key: 'idiom',
+        dueNow: review.idiom.dueCards,
+        overdueTurns: review.idiom.overdueTurns,
+        cardsTotal: review.idiom.cardsTotal,
+      },
+      {
+        key: 'legacy',
+        dueNow: review.legacy.dueCards,
+        overdueTurns: review.legacy.overdueTurns,
+        cardsTotal: review.legacy.cardsTotal,
+      },
     ] as Array<{ key: StatsCategory; dueNow: number | null; overdueTurns: number | null; cardsTotal: number | null }>
   ).map((c) => {
     const bucket = byCategory.get(c.key)!;

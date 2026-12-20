@@ -64,7 +64,11 @@ describe('stats — the 30-day activity history (the same law as Home)', () => {
 
   it('hour-of-day buckets use the LEARNER-LOCAL hour (not UTC)', async () => {
     /* 10:00Z = 13:30 Tehran → hour 13; 18:00Z = 21:30 → 21; 18:30Z = 22:00 → 22 */
-    const events = [reviewEvent('2026-12-20T10:00:00Z'), reviewEvent('2026-12-20T18:00:00Z'), reviewEvent('2026-12-20T18:30:00Z')];
+    const events = [
+      reviewEvent('2026-12-20T10:00:00Z'),
+      reviewEvent('2026-12-20T18:00:00Z'),
+      reviewEvent('2026-12-20T18:30:00Z'),
+    ];
     const s = await resolveDashboardStats('u1', TZ, NOW, {
       activityStore: activityStore(events),
       statsStore: statsStore([]),
@@ -106,7 +110,10 @@ describe('stats — per-category performance (real ratings only)', () => {
   });
 
   it('the categories carry the hub due/overdue numbers (same source as Home)', async () => {
-    const s = await resolveDashboardStats('u1', TZ, NOW, { activityStore: activityStore([]), statsStore: statsStore([]) });
+    const s = await resolveDashboardStats('u1', TZ, NOW, {
+      activityStore: activityStore([]),
+      statsStore: statsStore([]),
+    });
     const keys = s.categories.map((c) => c.key);
     expect(keys).toEqual(['kana', 'vocab', 'kanji', 'grammar', 'idiom', 'legacy']);
     /* in the in-memory (no-PG) mode the review stats read the in-memory

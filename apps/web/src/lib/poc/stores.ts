@@ -47,12 +47,12 @@ import {
   type ActivityEvent,
   type DashboardActivityStore,
 } from '@/modules/dashboard/activity';
-import { InMemoryDashboardStatsStore, PgDashboardStatsStore, type DashboardStatsStore } from '@/modules/dashboard/stats';
 import {
-  InMemoryLearnerPrefsStore,
-  PgLearnerPrefsStore,
-  type LearnerPrefsStore,
-} from '@/modules/dashboard/prefs';
+  InMemoryDashboardStatsStore,
+  PgDashboardStatsStore,
+  type DashboardStatsStore,
+} from '@/modules/dashboard/stats';
+import { InMemoryLearnerPrefsStore, PgLearnerPrefsStore, type LearnerPrefsStore } from '@/modules/dashboard/prefs';
 
 /*
  * TASK-LEARNING-08 (WP-5): the singletons live on globalThis — Next dev
@@ -308,9 +308,7 @@ export function getDashboardStatsStore(): DashboardStatsStore {
 
 function inMemoryActivityReaders(): Array<(userId: string, since: Date) => ActivityEvent[]> {
   const readers: Array<(userId: string, since: Date) => ActivityEvent[]> = [];
-  const add = (
-    store: { reviewTimestampsForUser(userId: string, since: Date): Date[] } | null,
-  ): void => {
+  const add = (store: { reviewTimestampsForUser(userId: string, since: Date): Date[] } | null): void => {
     if (!store) return;
     readers.push((userId, since) =>
       store.reviewTimestampsForUser(userId, since).map((at) => ({ at, kind: 'review' as const })),
@@ -330,9 +328,7 @@ function inMemoryActivityReaders(): Array<(userId: string, since: Date) => Activ
 /** The per-learner dashboard preferences (timezone, goal, reminder). */
 export function getLearnerPrefsStore(): LearnerPrefsStore {
   assertStoreBackend();
-  singletons.learnerPrefsStore ??= usingPostgresStores()
-    ? new PgLearnerPrefsStore()
-    : new InMemoryLearnerPrefsStore();
+  singletons.learnerPrefsStore ??= usingPostgresStores() ? new PgLearnerPrefsStore() : new InMemoryLearnerPrefsStore();
   return singletons.learnerPrefsStore;
 }
 

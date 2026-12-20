@@ -13,13 +13,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import {
-  DEFAULT_LEARNER_TZ,
-  isValidTimeZone,
-  localDayKey,
-  shiftDayKey,
-  streakLaw,
-} from '@/modules/dashboard/day-law';
+import { DEFAULT_LEARNER_TZ, isValidTimeZone, localDayKey, shiftDayKey, streakLaw } from '@/modules/dashboard/day-law';
 import {
   InMemoryDashboardActivityStore,
   resolveLearnerActivity,
@@ -147,7 +141,7 @@ describe('activity — the real-activity law', () => {
     expect(inUtc.streakDays).toBe(1);
   });
 
-  it('todayReviews counts only TODAY\'S reviews (the daily-goal counter)', async () => {
+  it("todayReviews counts only TODAY'S reviews (the daily-goal counter)", async () => {
     const store = mkStore([
       { at: at('2026-12-20', 4), kind: 'review' },
       { at: at('2026-12-20', 7), kind: 'review' },

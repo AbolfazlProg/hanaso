@@ -99,7 +99,9 @@ export default async function StatsPage() {
         </header>
 
         {!stats ? (
-          <p className="rounded-md border border-error/40 bg-card px-4 py-3 text-small text-ink-soft">{fa.stats.outage}</p>
+          <p className="rounded-md border border-error/40 bg-card px-4 py-3 text-small text-ink-soft">
+            {fa.stats.outage}
+          </p>
         ) : (
           <>
             {/* ——— استمرار: streak current + longest + the 30-day strip ——— */}
@@ -199,7 +201,9 @@ export default async function StatsPage() {
                     <p className="text-body font-bold text-ink">{fa.stats.categories[cat.key]}</p>
                     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-small text-ink-soft">
                       <span>{fa.stats.catReviews(faNum(cat.reviews))}</span>
-                      {cat.reviews > 0 ? <span>{fa.stats.catAgainHard(faNum(cat.againHard), faNum(cat.reviews))}</span> : null}
+                      {cat.reviews > 0 ? (
+                        <span>{fa.stats.catAgainHard(faNum(cat.againHard), faNum(cat.reviews))}</span>
+                      ) : null}
                       {cat.dueNow !== null && cat.dueNow > 0 ? <span>{fa.stats.catDue(faNum(cat.dueNow))}</span> : null}
                       {cat.cardsTotal !== null && cat.cardsTotal > 0 ? (
                         <span>{fa.stats.catCards(faNum(cat.cardsTotal))}</span>

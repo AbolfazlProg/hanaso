@@ -8,7 +8,12 @@
  */
 import { listChapters, resolveLearnerJourney } from '@/modules/curriculum/server';
 import { courseOrder } from '@/modules/curriculum/reveal';
-import { getStationProgressStore, getFsrsReviewStore, getDashboardActivityStore, getLearnerPrefsStore } from '@/lib/poc/stores';
+import {
+  getStationProgressStore,
+  getFsrsReviewStore,
+  getDashboardActivityStore,
+  getLearnerPrefsStore,
+} from '@/lib/poc/stores';
 import { fsrsPort } from '@/modules/fsrs/integration';
 import { parseActivityAt } from '@/modules/curriculum/resume-policy';
 import { resolveLearnerActivity, type LearnerActivity } from '@/modules/dashboard/activity';
@@ -129,13 +134,7 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
     const prefs = await getLearnerPrefsStore().get(userId);
     timezone = prefs.timezone;
     dailyGoal = prefs.dailyGoal;
-    activity = await resolveLearnerActivity(
-      userId,
-      timezone,
-      now,
-      getDashboardActivityStore(),
-      14,
-    );
+    activity = await resolveLearnerActivity(userId, timezone, now, getDashboardActivityStore(), 14);
   } catch {
     timezone = DEFAULT_LEARNER_TZ;
     activity = null;

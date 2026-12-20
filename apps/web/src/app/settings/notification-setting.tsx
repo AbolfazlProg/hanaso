@@ -176,7 +176,9 @@ export function NotificationSetting() {
         <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.settings.notifUnsupported}</p>
       ) : (
         <>
-          <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.settings.reminderNeedsNotifications}</p>
+          <p className="text-small leading-[var(--leading-fa)] text-ink-soft">
+            {fa.settings.reminderNeedsNotifications}
+          </p>
           <button
             type="button"
             onClick={() => void enable()}

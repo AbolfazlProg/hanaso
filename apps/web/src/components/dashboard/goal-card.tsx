@@ -25,7 +25,10 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
         className="flex items-center justify-between gap-3 rounded-md border-2 border-dashed border-ink-faint bg-card p-5"
       >
         <div className="flex items-center gap-3">
-          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-warm text-ink-soft">
+          <span
+            aria-hidden
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-warm text-ink-soft"
+          >
             <Target aria-hidden className="size-5" />
           </span>
           <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.home.goalCardSetHint}</p>
@@ -45,7 +48,11 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
   const pct = Math.min(Math.round((done / Math.max(dailyGoal, 1)) * 100), 100);
 
   return (
-    <section aria-label={fa.home.goalCardTitle} data-home-goal className="rounded-md border-2 border-ink-faint bg-card p-5 sm:p-6">
+    <section
+      aria-label={fa.home.goalCardTitle}
+      data-home-goal
+      className="rounded-md border-2 border-ink-faint bg-card p-5 sm:p-6"
+    >
       <div className="flex items-center gap-3">
         <span
           aria-hidden
@@ -68,10 +75,7 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
         aria-valuemax={100}
         aria-label={fa.home.goalCardDoneOf(done, dailyGoal)}
       >
-        <div
-          className={`h-full rounded-full ${reached ? 'bg-success' : 'bg-indigo'}`}
-          style={{ width: `${pct}%` }}
-        />
+        <div className={`h-full rounded-full ${reached ? 'bg-success' : 'bg-indigo'}`} style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-3 text-small leading-[var(--leading-fa)] text-ink-soft">
         {reached ? fa.home.goalCardReach : fa.home.goalCardGo}

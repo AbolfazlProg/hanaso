@@ -34,7 +34,10 @@ export function ForecastCard({ forecast }: { forecast: ReviewForecast }) {
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-warm text-ink-soft">
+          <span
+            aria-hidden
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-warm text-ink-soft"
+          >
             <CalendarClock aria-hidden className="size-5" />
           </span>
           <div>
@@ -68,7 +71,9 @@ export function ForecastCard({ forecast }: { forecast: ReviewForecast }) {
         {forecast.dueNow !== null && forecast.dueNow > 0 ? (
           <span>
             {fa.home.forecastDueNow(faNum(forecast.dueNow))}
-            {forecast.overdue ? <span className="text-ink-soft"> · {fa.home.forecastOverdue(faNum(forecast.overdue))}</span> : null}
+            {forecast.overdue ? (
+              <span className="text-ink-soft"> · {fa.home.forecastOverdue(faNum(forecast.overdue))}</span>
+            ) : null}
           </span>
         ) : null}
         {forecast.dueLaterToday ? <span>{fa.home.forecastLaterToday(faNum(forecast.dueLaterToday))}</span> : null}

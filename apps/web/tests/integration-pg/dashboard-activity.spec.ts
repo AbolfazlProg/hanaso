@@ -100,7 +100,7 @@ describe('dashboard activity (real PostgreSQL)', () => {
     expect(out.calendar.every((d) => !d.active)).toBe(true);
   });
 
-  it('user isolation — another learner\'s rows never leak into the read', async () => {
+  it("user isolation — another learner's rows never leak into the read", async () => {
     const userIdA = `it-dash-iso-a-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const userIdB = `it-dash-iso-b-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const { db } = getDbClient();

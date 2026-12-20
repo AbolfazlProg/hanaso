@@ -31,7 +31,10 @@ export async function GET(req: Request): Promise<NextResponse> {
   } catch (err) {
     console.error('[dashboard/forecast] resolve failed', err);
     return jsonEnvelope(
-      { ok: false, error: { code: 'dashboard/forecast_failed', message: 'محاسبهٔ پیش‌بینی مرورها ناموفق بود.' } } as never,
+      {
+        ok: false,
+        error: { code: 'dashboard/forecast_failed', message: 'محاسبهٔ پیش‌بینی مرورها ناموفق بود.' },
+      } as never,
       500,
     );
   }

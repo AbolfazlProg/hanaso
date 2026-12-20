@@ -33,17 +33,63 @@ describe('dashboard stats (real PostgreSQL)', () => {
     /* real revlog rows in two engines with distinct ratings */
     const t = (offsetHours: number) => new Date(NOW.getTime() - offsetHours * 3600 * 1000);
     await db.insert(vocabSrsRevlogs).values([
-      { userId, wordId: 'voc-x1', facet: 'recognition', clientReviewId: crypto.randomUUID(), rating: 'good', grade: 3, cardBefore: {}, cardAfter: {}, dueAfter: NOW, reviewedAt: t(2) },
-      { userId, wordId: 'voc-x2', facet: 'recognition', clientReviewId: crypto.randomUUID(), rating: 'again', grade: 1, cardBefore: {}, cardAfter: {}, dueAfter: NOW, reviewedAt: t(3) },
-      { userId, wordId: 'voc-x3', facet: 'recognition', clientReviewId: crypto.randomUUID(), rating: 'hard', grade: 2, cardBefore: {}, cardAfter: {}, dueAfter: NOW, reviewedAt: t(4) },
+      {
+        userId,
+        wordId: 'voc-x1',
+        facet: 'recognition',
+        clientReviewId: crypto.randomUUID(),
+        rating: 'good',
+        grade: 3,
+        cardBefore: {},
+        cardAfter: {},
+        dueAfter: NOW,
+        reviewedAt: t(2),
+      },
+      {
+        userId,
+        wordId: 'voc-x2',
+        facet: 'recognition',
+        clientReviewId: crypto.randomUUID(),
+        rating: 'again',
+        grade: 1,
+        cardBefore: {},
+        cardAfter: {},
+        dueAfter: NOW,
+        reviewedAt: t(3),
+      },
+      {
+        userId,
+        wordId: 'voc-x3',
+        facet: 'recognition',
+        clientReviewId: crypto.randomUUID(),
+        rating: 'hard',
+        grade: 2,
+        cardBefore: {},
+        cardAfter: {},
+        dueAfter: NOW,
+        reviewedAt: t(4),
+      },
     ]);
     await db.insert(kanaSrsRevlogs).values([
-      { userId, kanaId: 'hira-a', dimension: 'recognition', clientReviewId: crypto.randomUUID(), rating: 'easy', grade: 4, cardBefore: {}, cardAfter: {}, dueAfter: NOW, reviewedAt: t(5) },
+      {
+        userId,
+        kanaId: 'hira-a',
+        dimension: 'recognition',
+        clientReviewId: crypto.randomUUID(),
+        rating: 'easy',
+        grade: 4,
+        cardBefore: {},
+        cardAfter: {},
+        dueAfter: NOW,
+        reviewedAt: t(5),
+      },
     ]);
     /* a real completion (yesterday) */
     const [lesson] = await db.select({ id: lessons.id }).from(lessons).limit(1);
     if (lesson) {
-      await db.insert(stationProgress).values({ userId, stationId: lesson.id, status: 'completed', completedAt: t(30) });
+      await db
+        .insert(stationProgress)
+        .values({ userId, stationId: lesson.id, status: 'completed', completedAt: t(30) });
     }
 
     const statsStore = new PgDashboardStatsStore();

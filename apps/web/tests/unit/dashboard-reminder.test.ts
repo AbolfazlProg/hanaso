@@ -127,7 +127,10 @@ describe('reminder — the scan (injected stores)', () => {
   });
 
   it('does NOT send when the goal is already reached (the target law)', async () => {
-    const events: ActivityEvent[] = [{ at: NOW, kind: 'review' }, { at: NOW, kind: 'review' }];
+    const events: ActivityEvent[] = [
+      { at: NOW, kind: 'review' },
+      { at: NOW, kind: 'review' },
+    ];
     const d = mkDeps(events);
     await seedLearner(d, { userId: 'u-met', reminderHour: 15, dailyGoal: 2 });
     const report = await runDailyReminderScan(NOW, d, FA);
