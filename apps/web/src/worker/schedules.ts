@@ -20,6 +20,13 @@ export const JOB_EVENTS_RETENTION_CRON = '10 4 * * *'; // 04:10 — durable lear
 export const JOB_AUTH_SWEEP = 'ops.auth-sweep';
 export const JOB_AUTH_SWEEP_CRON = '20 4 * * *'; // 04:20 — auth artifacts: sealed phrases, OTPs, oauth states, rate events
 
+/** HOME-DASHBOARD CP-2 — the daily study reminder scan. Every 15 minutes;
+ *  each learner's own LOCAL hour (their tz) decides whether THIS scan is
+ *  their reminder moment. One send per learner per local day (dedupe in
+ *  reminder_log) and only while the daily target isn't met. */
+export const JOB_DAILY_REMINDER = 'ops.daily-reminder';
+export const JOB_DAILY_REMINDER_CRON = '*/15 * * * *';
+
 /** Crons fire in the users' timezone (owner + learners are in Iran). */
 export const JOB_TZ = 'Asia/Tehran';
 
@@ -29,4 +36,5 @@ export const WORKER_SCHEDULES: ReadonlyArray<{ name: string; cron: string }> = [
   { name: JOB_DB_VERIFY, cron: JOB_DB_VERIFY_CRON },
   { name: JOB_EVENTS_RETENTION, cron: JOB_EVENTS_RETENTION_CRON },
   { name: JOB_AUTH_SWEEP, cron: JOB_AUTH_SWEEP_CRON },
+  { name: JOB_DAILY_REMINDER, cron: JOB_DAILY_REMINDER_CRON },
 ];

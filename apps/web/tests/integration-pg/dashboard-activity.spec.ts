@@ -138,7 +138,6 @@ describe('learner prefs (real PostgreSQL)', () => {
     await store.save(userId, { timezone: 'Europe/Berlin' }, new Date());
     const { db } = getDbClient();
     const rows = await db.execute(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (await import('drizzle-orm')).sql`select count(*)::int as n from app.learner_prefs where user_id = ${userId}`,
     );
     expect((rows.rows[0] as { n: number }).n).toBe(1);

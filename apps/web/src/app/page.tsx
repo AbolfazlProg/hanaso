@@ -7,6 +7,7 @@ import { resolveReviewStats } from '@/modules/review/stats';
 import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { RecoveryNudge } from '@/components/auth/recovery-nudge';
 import { StreakCard } from '@/components/dashboard/streak-card';
+import { GoalCard } from '@/components/dashboard/goal-card';
 import { ProgressSummary } from '@/components/dashboard/progress-summary';
 import { fa } from '@/messages/fa';
 
@@ -33,7 +34,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const learnerId = await resolveLearnerId();
-  const { view, dateLine, activity } = await resolveHome(learnerId);
+  const { view, dateLine, activity, dailyGoal } = await resolveHome(learnerId);
   /* ROOT-FIX §7 (Issue #247): Home runs the SAME controlled backfill + legacy
    * w/s retirement the review surfaces run (best-effort, idempotent) — the
    * counters Home shows are the post-carry truth from the ONE source, on the
@@ -183,10 +184,13 @@ export default async function HomePage() {
           </p>
         ) : null}
 
-        {/* ---- استمرار یادگیری (CP-1): the real-activity streak + the recent
-         * week strip — honest, quiet, non-punitive; hidden only on a store
-         * outage (never a fake 0). ---- */}
-        <StreakCard activity={activity} />
+        {/* ---- استمرار + هدف (CP-1/CP-2): the real-activity streak and the
+         * daily goal side by side on desktop, stacked on mobile — two SEPARATE
+         * concepts (استمرار ≠ هدف), both honest, never punitive. ---- */}
+        <div className="grid gap-4 sm:grid-cols-2 sm:items-stretch">
+          <StreakCard activity={activity} />
+          <GoalCard activity={activity} dailyGoal={dailyGoal} />
+        </div>
 
         {/* ---- خلاصهٔ پیشرفت (CP-1): the current chapter, the core-path ratio
          * (the ONLY percentage on home — a real fraction), completed chapters

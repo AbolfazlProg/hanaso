@@ -4,6 +4,8 @@ import { SiteNav, resolveReviewDueCount, resolveAccountDoor } from '@/components
 import { fa } from '@/messages/fa';
 import { LearnerSettingsForm } from './settings-form';
 import { TimezoneSetting } from './timezone-setting';
+import { NotificationSetting } from './notification-setting';
+import { GoalReminderSettings } from './goal-reminder-settings';
 import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
 import { getVocabSrsStore, getLearnerPrefsStore } from '@/lib/poc/stores';
 import { hasPreviewAccess } from '@/lib/preview';
@@ -78,6 +80,21 @@ export default async function SettingsPage() {
             initialTimezone={learnerPrefs?.timezone ?? 'Asia/Tehran'}
             tzChoices={[...LEARNER_TZ_CHOICES]}
           />
+        </section>
+
+        {/* ---- HOME-DASHBOARD CP-2: the daily goal + the daily reminder +
+         * the notifications permission lifecycle. ---- */}
+        <section className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5" data-settings-goal-reminder>
+          <GoalReminderSettings
+            initialGoal={learnerPrefs?.dailyGoal ?? null}
+            initialReminderEnabled={learnerPrefs?.reminderEnabled ?? false}
+            initialReminderHour={learnerPrefs?.reminderHour ?? 20}
+          />
+        </section>
+
+        <section className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5" data-settings-notifications-section>
+          <h2 className="text-h3 font-bold text-ink">{fa.settings.notifTitle}</h2>
+          <NotificationSetting />
         </section>
 
         {/* ---- the vocab review options (moved from /review/vocab) ---- */}

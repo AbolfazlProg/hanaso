@@ -30,6 +30,9 @@ export interface HomeRender {
   activity: LearnerActivity | null;
   /** The learner's day-law timezone (the prefs read's honest value). */
   timezone: string;
+  /** CP-2: the learner's daily review goal (null = off — the goal card
+   *  then shows its quiet «set a goal» hint). */
+  dailyGoal: number | null;
 }
 
 export async function resolveHome(userId: string): Promise<HomeRender> {
@@ -121,8 +124,11 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
    * outage hides the streak card — it never breaks the dashboard. ---- */
   let timezone = DEFAULT_LEARNER_TZ;
   let activity: LearnerActivity | null = null;
+  let dailyGoal: number | null = null;
   try {
-    timezone = (await getLearnerPrefsStore().get(userId)).timezone;
+    const prefs = await getLearnerPrefsStore().get(userId);
+    timezone = prefs.timezone;
+    dailyGoal = prefs.dailyGoal;
     activity = await resolveLearnerActivity(
       userId,
       timezone,
@@ -133,6 +139,7 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
   } catch {
     timezone = DEFAULT_LEARNER_TZ;
     activity = null;
+    dailyGoal = null;
   }
 
   return {
@@ -145,5 +152,6 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
     dateLine: faDateLine(nowMs),
     activity,
     timezone,
+    dailyGoal,
   };
 }

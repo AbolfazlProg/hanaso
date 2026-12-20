@@ -63,3 +63,44 @@ Pushed: `feat/home-dashboard` @ CP-0 docs commit.
 **Next**: CP-2 — daily goal + reminders/notifications (web-push + VAPID in
 `system_kv`, `push_subscriptions`, `reminder_log`, pg-boss
 `ops.daily-reminder` cron, permission-aware settings UI, goal card).
+
+## CP-2 · 2026-12-20 — Daily Goal + Reminders & Notifications (REAL web-push)
+
+**Shipped** (branch `feat/home-dashboard`, commit pushed with this entry):
+- The goal law: progress = today's VALID ratings (revlog rows — skip/
+  refresh can never count, same source as the streak); NEVER touches
+  FSRS; framed as هدف (a separate card), never as استمرار.
+- Migration 0022: `push_subscriptions` (endpoint UNIQUE — re-subscribe
+  upserts), `reminder_log` ((user, local_date) PK — the duplicate-guard
+  survives restarts), `system_kv` (VAPID keypair generated once
+  server-side — no VPS env change, the standard release path suffices).
+- `modules/dashboard/push.ts` + `public/sw.js` + 3 APIs (vapid /
+  subscribe POST+DELETE / test POST — the same transport the job uses).
+- `modules/dashboard/reminder.ts` + worker `ops.daily-reminder` (*/15):
+  local-hour law, one-send-per-local-day law, target-not-met law, no
+  subscription → skip, best-effort (per-learner errors reported).
+- Settings: goal presets + custom, notifications lifecycle (explicit
+  permission click, honest denied/unsupported, test send, off), reminder
+  enable + hour — the reminder unlocks LIVE via the `hanaso:push-state`
+  window event (QA caught the original mount-only probe needing a
+  reload — root-fixed, not test-patched).
+- Home: `GoalCard` beside `StreakCard` (grid sm:2 — side by side desktop,
+  stacked mobile). fa.ts copy. prefs API extended.
+- **Tests**: unit 1813 ✓ (16 new) · PG18 integration 20 files / 117 ✓
+  (new dashboard-reminder.spec — a REAL local HTTPS push receiver
+  asserts VAPID Authorization + TTL + the encrypted body; each of the 6
+  tests on its own learner after the shared-id state leak was diagnosed
+  and fixed in the spec) · build ✓.
+- **Browser QA**: the full REAL chain in official Chrome (OSS Chromium
+  ships no FCM keys → "push service not available"; Playwright incognito
+  contexts block the Push API — persistent profile used): permission
+  grant → /sw.js registration → real FCM subscription in DB → «ارسال
+  اعلان آزمایشی» real web-push POST «(۱/1)» → reminder on @۲۱ →
+  «خاموش‌کردن اعلان‌ها» → 0 rows left. Denied state + reminder-locked
+  state verified in plain contexts. Goal set via UI persists across
+  refresh + re-login (DB truth). 390×844 / 390×640: zero horizontal
+  scroll. 9 screenshots: download/qa-dashboard/cp2-*. QA scripts:
+  scripts/cp2-push-flow.py, scripts/cp2-mobile-persistence.py.
+
+**Next**: CP-3 — upcoming-reviews forecast (real FSRS dues, item-level
+count-once, overdue separated, learner-local days).

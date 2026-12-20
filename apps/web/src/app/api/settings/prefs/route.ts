@@ -19,6 +19,10 @@ export const dynamic = 'force-dynamic';
 
 const patchSchema = z.object({
   timezone: z.string().min(1).max(64).optional(),
+  /* CP-2 — the goal + reminder fields ride the same route. */
+  dailyGoal: z.number().int().min(1).max(500).nullable().optional(),
+  reminderEnabled: z.boolean().optional(),
+  reminderHour: z.number().int().min(0).max(23).optional(),
 });
 
 export async function GET(req: Request): Promise<NextResponse> {
@@ -30,7 +34,13 @@ export async function GET(req: Request): Promise<NextResponse> {
     return jsonEnvelope(
       {
         ok: true,
-        data: { timezone: prefs.timezone, tzChoices: LEARNER_TZ_CHOICES },
+        data: {
+          timezone: prefs.timezone,
+          dailyGoal: prefs.dailyGoal,
+          reminderEnabled: prefs.reminderEnabled,
+          reminderHour: prefs.reminderHour,
+          tzChoices: LEARNER_TZ_CHOICES,
+        },
       },
       200,
     );
@@ -53,7 +63,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   const parsed = patchSchema.safeParse(body.body);
   if (!parsed.success) return validationFailed('settings-prefs', parsed.error.flatten());
 
-  const { timezone } = parsed.data;
+  const { timezone, dailyGoal, reminderEnabled, reminderHour } = parsed.data;
   if (timezone !== undefined && !isValidTimeZone(timezone)) {
     return validationFailed('settings-prefs', { timezone: ['منطقهٔ زمانی معتبر نیست.'] });
   }
@@ -61,10 +71,26 @@ export async function POST(req: Request): Promise<NextResponse> {
   try {
     const prefs = await getLearnerPrefsStore().save(
       guard.userId,
-      timezone !== undefined ? { timezone } : {},
+      {
+        ...(timezone !== undefined ? { timezone } : {}),
+        ...(dailyGoal !== undefined ? { dailyGoal } : {}),
+        ...(reminderEnabled !== undefined ? { reminderEnabled } : {}),
+        ...(reminderHour !== undefined ? { reminderHour } : {}),
+      },
       new Date(),
     );
-    return jsonEnvelope({ ok: true, data: { timezone: prefs.timezone } }, 200);
+    return jsonEnvelope(
+      {
+        ok: true,
+        data: {
+          timezone: prefs.timezone,
+          dailyGoal: prefs.dailyGoal,
+          reminderEnabled: prefs.reminderEnabled,
+          reminderHour: prefs.reminderHour,
+        },
+      },
+      200,
+    );
   } catch (err) {
     console.error('[dashboard/prefs] save failed', err);
     return jsonEnvelope(

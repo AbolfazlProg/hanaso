@@ -104,9 +104,54 @@ Actions. No SSH to the VPS; official release path only
 
 ## Next step
 
-Implement CP-2 (daily goal + reminders/notifications — the web-push
-infrastructure, pg-boss `ops.daily-reminder` job, settings sections, the
-goal card next to the streak). Working branch: `feat/home-dashboard`.
+Implement CP-3 (upcoming-reviews forecast — real FSRS dues, item-level
+count-once law, overdue separated, `/api/dashboard/forecast`). Working
+branch: `feat/home-dashboard`.
+
+## CP-2 status (2026-12-20) — DONE
+
+- Migration `0022_daily_reminder` (push_subscriptions endpoint-UNIQUE,
+  reminder_log (user,local_date) PK — the one-send-per-day law survives
+  restarts, system_kv) + schema + `web-push@4` dep.
+- Web-Push (`modules/dashboard/push.ts`): VAPID keypair generated ONCE
+  into system_kv (env override WEB_PUSH_VAPID_*); send = real web-push
+  POST with TTL; 404/410 → endpoint pruned; cancel = DELETE. InMemory
+  twin for tests. `public/sw.js` (push + notificationclick, fa/RTL,
+  no caching). APIs: GET /api/push/vapid, POST/DELETE
+  /api/push/subscribe, POST /api/push/test (the real-send door).
+- The reminder engine (`modules/dashboard/reminder.ts`): pg-boss cron
+  `ops.daily-reminder` */15 (worker main + schedules + spec asserted);
+  a learner is nudged only at their LOCAL hour (tz law), once per LOCAL
+  day, only while the target isn't met (goal → today's valid ratings <
+  goal; no goal → fully quiet day); no subscription → skipped; never
+  throws (per-learner errors reported). FSRS untouched (read-only).
+- Settings: the goal section (off/۵/۱۰/۲۰/custom 1..500, honest body
+  copy) + the notifications section (explicit permission button,
+  honest denied/unsupported/default/subscribed states, test send,
+  turn-off) + the reminder section (unlock tied to a live subscription
+  — mount probe + LIVE `hanaso:push-state` event so it unlocks the
+  moment notifications are enabled, no reload). Home: `GoalCard`
+  («۱ از ۵ پاسخ», progress bar, reached state; no-goal → quiet hint
+  + settings door; hidden on outage, never faked) beside the streak.
+- prefs API carries dailyGoal/reminderEnabled/reminderHour; fa.ts copy.
+- Gates: typecheck ✓ eslint ✓ unit **1813 passed** (16 new: the
+  pure laws + the service-worker contract) · PG18 integration **20
+  files / 117 passed** (new dashboard-reminder.spec: real HTTPS push
+  receiver — VAPID Authorization + TTL + encrypted body asserted;
+  upsert/no-duplicate; VAPID stable; local-hour + dedupe law; goal-met
+  suppression; CANCEL — each test on its OWN learner after the shared-id
+  leak was caught and fixed) · `next build` ✓.
+- Browser QA (PG-backed :3100, qa_dash_01): the REAL chain end-to-end —
+  official-Chrome (OSS Chromium has no FCM keys) + persistent context
+  (incognito blocks Push) + Playwright permission grant (headless
+  static Notification.permission lies — init script makes the getter
+  truthful; requestPermission/subscribe stay real): subscribe → REAL
+  FCM endpoint in DB → test send «(۱/1)» → reminder on @۲۱ in DB →
+  cancel → 0 rows. Denied state + locked-reminder state verified in a
+  plain context. Goal ۵ set via UI → persisted (refresh + re-login) →
+  home «۱ از ۵ پاسخ». 390×844 + 390×640: zero horizontal scroll.
+  Screenshots (9): download/qa-dashboard/cp2-*.
+- QA scripts: scripts/cp2-push-flow.py + scripts/cp2-mobile-persistence.py.
 
 ## CP-1 status (2026-12-20) — DONE
 
