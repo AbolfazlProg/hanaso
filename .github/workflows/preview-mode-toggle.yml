@@ -71,7 +71,8 @@ jobs:
             sleep 5
             LEN=$(docker exec hanaso-web printenv PREVIEW_MODE_KEY 2>/dev/null | tr -d '\n' | wc -c)
             echo "PREVIEW_MODE_KEY present in container: $([ "$LEN" -gt 0 ] && echo yes || echo no) (length $LEN)"
-            curl -fsS --max-time 20 http://127.0.0.1:3000/api/health >/dev/null 2>&1 || curl -fsS --max-time 20 https://learn.kotodama.ir/api/health || true
+            # tier-1 style local probe first (web is published on 127.0.0.1:3100 — the container's :3000 is NOT host-reachable), then the public route (hanaso.ir — the retired kotodama front line must never be probed)
+            curl -fsS --max-time 20 http://127.0.0.1:3100/api/health >/dev/null 2>&1 || curl -fsS --max-time 20 https://hanaso.ir/api/health || true
             echo "toggle done: $ACTION"
           REMOTE
 
@@ -79,11 +80,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ "${{ inputs.action }}" = "deactivate" ]; then
-            CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://learn.kotodama.ir/preview/enter?key=probe" || true)
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://hanaso.ir/preview/enter?key=probe" || true)
             echo "preview/enter with env disabled → HTTP $CODE (expect 404)"
             [ "$CODE" = "404" ] || { echo "::error::preview route did NOT close after deactivation"; exit 1; }
           else
-            H=$(curl -fsS --max-time 20 https://learn.kotodama.ir/api/health || true)
+            H=$(curl -fsS --max-time 20 https://hanaso.ir/api/health || true)
             echo "health: $H"
             echo "activation done — the owner enters with /preview/enter?key=<the PREVIEW_MODE_KEY value>"
           fi
