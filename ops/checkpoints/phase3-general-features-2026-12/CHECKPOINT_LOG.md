@@ -175,3 +175,34 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   learner_prefs row). Screenshots: download/pwa-cp3-dark-settings.png,
   pwa-cp3-dark-home-mobile.png, pwa-cp3-dark-home-desktop.png,
   pwa-cp3-dark-review-lg.png, pwa-cp3-redone-dark-home.png.
+
+## CP-4 — 2026-12-22 — Keyboard shortcuts + command palette (branch `feat/phase3-general-features`)
+
+- **The pure laws** (`modules/shortcuts/hotkeys.ts`): goto mapping `g` then
+  h/r/l/s → /, /review, /learn, /settings; `shouldIgnoreHotkey` guards
+  INPUT/TEXTAREA/SELECT/contenteditable AND the Writing Canvas (both canvas
+  svgs now carry `data-writing-canvas`); goto requires a plain key (no
+  Ctrl/Meta/Alt — the browser keeps its shortcuts); palette = Ctrl/Cmd+K;
+  help = a plain `?`; the review rating keys (Space/Enter, 1..4) stay the
+  runners' own contract and are only LISTED in the help.
+- **KeyboardGoto** (`components/shortcuts/keyboard-goto.tsx`): the g-prefix
+  with a 1.4s expiry — a stray `g` never waits forever; any wrong key disarms.
+- **CommandPalette** (`components/shortcuts/command-palette.tsx`): cmdk on
+  the existing RTL Command primitives + Dialog. Search matches Persian AND
+  English (every item carries en keywords); full keyboard navigation;
+  groups: «رفتن به» (home / learn / review / review-all / offline review /
+  library / stats / settings), «کارها» (theme toggle, offline sync — the sync
+  command renders ONLY when reviews are really queued), «میانبرها» (the help
+  list). A subtle desktop-only trigger button (bottom-left, hidden on mobile
+  where the bottom tab bar owns navigation) + Ctrl+K/? everywhere.
+- **Tests**: `shortcuts.test.tsx` (10: pure laws incl. the canvas/contenteditable
+  guards, goto navigation + disarm + expiry + unmount, palette open/close with
+  Ctrl+K and ?, routing via a command, sync-command availability). Gates:
+  typecheck ✓ · eslint ✓ · prettier ✓ · unit **1902/1902 (171 files)** · build ✓.
+- **Real Chromium QA**: trigger visible ≥md (computed `none` at 390px); Ctrl+K
+  opens (17 items); «home» finds خانه, «مرور» finds the review commands;
+  ArrowDown+Enter navigates; g→r → /review, g→h → /; keys bubbled from a
+  focused input do NOT navigate or open the palette (the guard's real path —
+  synthetic events on window have no target, bubbled-from-input ones proved
+  the law); sync hidden at 0 pending; the palette's theme toggle round-tripped
+  dark→light→dark. Screenshot: download/pwa-cp4-palette.png.

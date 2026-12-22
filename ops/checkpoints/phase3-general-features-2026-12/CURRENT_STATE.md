@@ -168,6 +168,15 @@ Every CP: tests → independent commit → push → both checkpoint docs updated
 - Ops note: a sandbox recycle lost the uncommitted CP-3 tree; CP-0..CP-2 were
   safe on origin and CP-3 was redone + re-verified (see the CP-3 log entry).
 
+## CP-4 status (2026-12-22) — DONE
+
+- Shortcuts + palette complete: g-prefix navigation with guards, Ctrl/Cmd+K
+  palette (fa+en search, RTL, keyboard nav, availability-honest actions),
+  `?` help, the Writing Canvas marked for the guard. Gates: typecheck ✓
+  eslint ✓ prettier ✓ unit **1902/1902** · build ✓.
+- Real Chromium QA: open/search/route/navigation + the typing-guard's real
+  bubbled-event path verified.
+
 ## Next step
 
-CP-4 (shortcuts + command palette).
+CP-5 (gestures, haptics, toast/undo, copy/share, report bug, back to top).

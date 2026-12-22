@@ -679,6 +679,7 @@ export function WritingCanvas({
       <svg
         viewBox="0 0 1024 1024"
         aria-hidden="true"
+        data-writing-canvas
         data-canvas-skeleton
         className={`frame-ink select-none rounded-lg bg-paper shadow-card ${className ?? ''}`}
         style={
@@ -736,6 +737,7 @@ export function WritingCanvas({
       ref={svgRef}
       viewBox="0 0 1024 1024"
       role="img"
+      data-writing-canvas
       aria-label={ariaLabelFa ?? `محل نوشتن ${character} — ${totalStrokes} ضربه`}
       className={`frame-ink ${canvasTouchClass(mode, { attemptDone, replaying })} select-none rounded-lg bg-paper shadow-card ${className ?? ''}`}
       onPointerDown={onPointerDown}

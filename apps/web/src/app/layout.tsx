@@ -6,6 +6,8 @@ import { Toaster } from '@/components/ui/toast';
 import { PwaClient } from '@/components/pwa/pwa-client';
 import { AppearanceScript } from '@/components/appearance/appearance-script';
 import { AppearanceSync } from '@/components/appearance/appearance-sync';
+import { CommandPalette } from '@/components/shortcuts/command-palette';
+import { KeyboardGoto } from '@/components/shortcuts/keyboard-goto';
 import { LearnerIdBootstrap } from '@/lib/learner/bootstrap';
 import { LearnerJaProvider } from '@/components/patterns/learner-ja-provider';
 import { getRubyTransportModel } from '@/modules/curriculum/knowledge/learner-ja-server';
@@ -57,6 +59,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <LearnerJaProvider model={getRubyTransportModel()}>{children}</LearnerJaProvider>
           <PwaClient />
           <AppearanceSync />
+          {/* PHASE-3 CP-4 — global goto shortcuts + the command palette */}
+          <KeyboardGoto />
+          <CommandPalette />
           <Toaster />
         </Providers>
       </body>

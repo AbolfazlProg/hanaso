@@ -1451,6 +1451,21 @@ export const fa = {
     pendingNote: 'ارزیابی‌ها فعلاً فقط روی همین دستگاه ذخیره شده‌اند و بعد از اتصال به اینترنت همگام می‌شوند.',
     backReview: 'بازگشت به مرور',
   },
+  /* PHASE-3 CP-4 — command palette + shortcuts. */
+  palette: {
+    triggerLabel: 'پنل فرمان',
+    title: 'پنل فرمان',
+    lead: 'صفحه‌ها و کارهای پرکاربرد را سریع پیدا کن.',
+    placeholder: 'جست‌وجو… (فارسی یا انگلیسی)',
+    empty: 'چیزی پیدا نشد.',
+    goTo: 'رفتن به',
+    actions: 'کارها',
+    help: 'میانبرها',
+    reviewAll: 'شروع مرور همه',
+    stats: 'آمار کامل',
+    themeToggle: 'تغییر حالت روشن/تاریک',
+    syncOffline: 'همگام‌سازی مرورهای آفلاین',
+  },
   /* PHASE-3 CP-3 — appearance & accessibility. */
   appearance: {
     title: 'ظاهر و دسترس‌پذیری',
