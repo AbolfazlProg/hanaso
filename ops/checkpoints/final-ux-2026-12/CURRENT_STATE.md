@@ -86,6 +86,17 @@ GitHub Release manifest → the VPS applier (admin channel) → verify ONLY
 - The standalone progress card removed from Home (component/data/API/learn/
   stats untouched); rhythm verified, no overflow. Unit 1934/1934.
 
+## CP-6 status (2026-12-22) — DONE
+
+- Auto/manual/off shipped (migration 0025; default auto): auto-prepare after
+  login with no click, flag earned by a real deck (the guest-200-empty
+  poison root-caused live), empty decks never saved, quota/network classified,
+  skip-if-cached asset prefetch, storage estimate, off never deletes data,
+  the sync engine alive in every mode, the SW shell rebuilt on eviction.
+- The real 14-step offline scenario passed (real network cut, Persian digit
+  ratings, CDP-drag skip, exactly-once in PostgreSQL, the replay as
+  duplicate). Unit 1944/1944 · integration 126 passed.
+
 ## Next step
 
-CP-6 (offline review automation: auto / manual / off).
+CP-7 (Settings categorization).

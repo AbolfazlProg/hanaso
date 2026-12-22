@@ -849,6 +849,8 @@ export const learnerPrefs = app.table(
     fontScale: text('font_scale').notNull().default('md'),
     /** PHASE-3 CP-3: motion — system | reduce (never forced motion). */
     reducedMotion: text('reduced_motion').notNull().default('system'),
+    /** FINAL-UX CP-6: offline review — auto | manual | off. */
+    offlineMode: text('offline_mode').notNull().default('auto'),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('learner_prefs_updated_idx').on(t.updatedAt)],

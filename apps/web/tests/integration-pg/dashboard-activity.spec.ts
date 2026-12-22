@@ -145,14 +145,20 @@ describe('learner prefs (real PostgreSQL)', () => {
     expect((rows.rows[0] as { n: number }).n).toBe(1);
     expect((await store.get(userId)).timezone).toBe('Europe/Berlin');
 
-    // PHASE-3 CP-3 — the appearance columns persist through the same upsert
-    await store.save(userId, { theme: 'dark', fontScale: 'lg', reducedMotion: 'reduce' }, new Date());
+    // PHASE-3 CP-3 + FINAL-UX CP-6 — the appearance/offline-mode columns persist
+    await store.save(
+      userId,
+      { theme: 'dark', fontScale: 'lg', reducedMotion: 'reduce', offlineMode: 'manual' },
+      new Date(),
+    );
     const appearance = await store.get(userId);
     expect(appearance.theme).toBe('dark');
     expect(appearance.fontScale).toBe('lg');
     expect(appearance.reducedMotion).toBe('reduce');
+    expect(appearance.offlineMode).toBe('manual');
     // an illegal value never reaches the store (validation is the choke point)
     expect(validatePrefsPatch({ theme: 'neon' as unknown as 'dark' })).not.toBeNull();
+    expect(validatePrefsPatch({ offlineMode: 'sometimes' as unknown as 'auto' })).not.toBeNull();
   });
 
   it('the validation law rejects fake zones before any write', () => {
@@ -177,6 +183,7 @@ describe('learner prefs (real PostgreSQL)', () => {
       theme: 'system',
       fontScale: 'md',
       reducedMotion: 'system',
+      offlineMode: 'auto',
     });
   });
 });

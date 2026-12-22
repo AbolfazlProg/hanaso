@@ -1454,6 +1454,24 @@ export const fa = {
     stale: 'این بسته قدیمی است؛ برای مرور تازه دوباره آماده‌سازی کن.',
     pendingNote: 'ارزیابی‌ها فعلاً فقط روی همین دستگاه ذخیره شده‌اند و بعد از اتصال به اینترنت همگام می‌شوند.',
     backReview: 'بازگشت به مرور',
+    /* FINAL-UX CP-6 — the mode + the honest status rows. */
+    modeTitle: 'حالت مرور آفلاین',
+    modeAuto: 'خودکار',
+    modeManual: 'دستی',
+    modeOff: 'غیرفعال',
+    modeAutoHint: 'با اتصال اینترنت، کارت‌های مرور خودکار روی دستگاه آماده می‌شوند و همگام‌سازی خودکار انجام می‌شود.',
+    modeManualHint: 'خودت تصمیم می‌گیری کِی کارت‌ها دانلود شوند.',
+    modeOffHint: 'آماده‌سازی جدید انجام نمی‌شود؛ کارت‌های آماده‌شده و رویدادهای همگام‌نشده حفظ می‌شوند.',
+    modeOffNote:
+      'آماده‌سازی آفلاین جدید انجام نمی‌شود. کارت‌های قبلاً آماده‌شده، رویدادهای ثبت‌شده و داده‌های دستگاهت حذف نمی‌شوند و همگام‌سازی همچنان انجام می‌شود.',
+    statusPrepared: (n: number, hours: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} کارت برای مرور آفلاین آماده است${
+        hours > 0 ? ` (حدود ${new Intl.NumberFormat('fa-IR').format(hours)} ساعت پیش)` : ' (تازه)'
+      }.`,
+    statusNone: 'هنوز کارتی برای مرور آفلاین آماده نشده است.',
+    storageUsed: (used: string, quota: string) => `فضای استفاده‌شدهٔ هاناسو روی این دستگاه: ${used} از ${quota}`,
+    quotaFull: 'فضای دستگاه کافی نیست؛ کارت‌های کمتری آماده کن یا فایل‌های دیگر را پاک کن.',
+    refreshCta: 'به‌روزرسانی بستهٔ آفلاین',
   },
   /* PHASE-3 CP-5 — interactions: share, haptics, report, undo, back-to-top. */
   interact: {

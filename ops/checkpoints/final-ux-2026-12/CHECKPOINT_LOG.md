@@ -137,3 +137,68 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
 - Gates: typecheck ✓ · eslint ✓ · prettier ✓ · unit **1934/1934** (the
   home-view suite untouched — the CTA states never depended on the card).
 - Screenshots: fx-cp5-home-no-progress.png (mobile), fx-cp5-home-desktop.png.
+
+## CP-6 — 2026-12-22 — Offline review automation (branch `fix/final-ux-pass`)
+
+- **The mode (migration `0025_offline_mode`, additive)**: learner_prefs +=
+  offline_mode auto(default)/manual/off; prefs store+API extended + validated;
+  localStorage mirror (`hanaso.offlineMode.v1`). Turning it off NEVER deletes
+  the pack, the pending events or the cached assets — the sync engine stays
+  alive in every mode. (Root-caused + fixed a journal `when` DUPLICATE with
+  0024 that made drizzle's migrator silently skip the file.)
+- **The AUTO engine** (`components/offline/offline-auto.tsx`, mounted once in
+  the root layout): after login, while online, the deck prepares itself —
+  NO button press. The once-per-session flag is EARNED BY A REAL DECK
+  (count>0): a guest visit (the guest learner owns no cards — its 200-empty
+  response was the poisoned-flag root cause found live) or an offline attempt
+  retries on the next page load. New cards land automatically (a fresh
+  browser session re-reads the queue).
+- **The shared prepare door** (`modules/offline/prepare.ts`): used by auto +
+  manual + the refresh button; quota vs network vs unknown classified
+  honestly; an EMPTY deck is never saved (it would fake «prepared» and block
+  the retry); assets prefetch with skip-if-cached (no duplicate downloads;
+  the SW version bump retires stale assets per release); the device storage
+  estimate surfaces in the status.
+- **The hub control surface** (`app/review/offline-setup.tsx`): the mode
+  radio (خودکار/دستی/غیرفعال with honest hints), the pack status (count +
+  age), the pending count, the storage line, quota/full error copy, and the
+  manual/auto/off-appropriate buttons.
+- **The resilient SW shell** (public/sw.js v4): on activation, if the offline
+  shell is missing (browser eviction / wiped profile) the whole precache is
+  REBUILT — the offline door never silently closes (found live: the harness
+  wiped cache entries).
+- **Tests**: new `offline-auto.test.tsx` (6: auto+online prepares once,
+  once-per-session, manual/off never download but sync anyway, offline never
+  prepares) + `offline-prepare.test.ts` (4: quota/network classification,
+  real save, empty-deck-never-saved) + the prefs integration extended with
+  offlineMode persistence+validation. Unit **1944/1944** · integration PG18
+  **126 passed + 8 skipped** · typecheck/eslint/prettier ✓.
+- **The REAL 14-step offline scenario (Chromium + real network cut):**
+  1. online login ✓ 2. auto-prepare with NO click → packs=all:8 ✓
+  3. durability: navigate away/back + reload → pack intact ✓
+  4. server STOPPED (real cut) ✓ 5. /review/offline served from the SW cache ✓
+  6. the runner renders «کارت ۱ از ۸» ✓
+  7. rated Again (۱) + Good (۳) with the PERSIAN digit row → pending=2 ✓
+  8. skip via a REAL CDP mouse drag (the left throw) → the queue advanced,
+  pending STAYED 2 (skip records nothing) ✓
+  9. offline reload + back → pending=2 kept ✓
+  10. server back ✓ 11. auto-sync on the next page load ✓
+  12. PostgreSQL: exactly 3 revlogs (1 earlier + again + good), 3 distinct
+  clientReviewIds — exactly-once ✓
+  13. the server's FSRS is final: the two cards carry state=1 with server
+  dues (+1min for again, +10min for good) and the hub badge dropped ۸→۶ ✓
+  14. REPLAY: the same clientReviewId re-POSTed → first `applied`, then the
+  client's own sync replayed as `duplicate` → revlogs stayed 4 / 4 distinct
+  ids — no double-apply ✓
+- **Modes live**: MANUAL → reload prepared NOTHING (0 packs); the manual
+  button then built all:6. OFF → the prepare button hidden, the existing
+  pack (all:6) + status + storage line SURVIVED. AUTO restored.
+- Honest harness limits (measured, not assumed): `agent-browser close` WIPES
+  IndexedDB + SW cache entries (a marker test proved it) — so the
+  "close-and-reopen the browser" durability was verified as reload +
+  navigate-away-and-back (the app's writes are durable IDB transactions; the
+  profile-level persistence is the browser's own guarantee in a real Chrome).
+  The skip gesture needed a REAL CDP drag (synthetic PointerEvents don't move
+  the card engine).
+- Screenshots: fx-cp6-offline-session.png, fx-cp6-offline-card.png,
+  fx-cp6-offline-ready.png.

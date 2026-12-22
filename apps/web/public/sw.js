@@ -15,7 +15,7 @@
  *     - `message` SKIP_WAITING → the explicit update action only (the new
  *       worker waits; the app never reloads the learner behind their back).
  */
-const VERSION = 'hanaso-pwa-v3';
+const VERSION = 'hanaso-pwa-v4';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
@@ -97,6 +97,20 @@ self.addEventListener('activate', (event) => {
           .map((key) => caches.delete(key)),
       );
       await self.clients.claim();
+      /* RESILIENT SHELL (FINAL-UX CP-6): the browser may evict cache entries
+       * under storage pressure (a wiped profile loses them too). If the
+       * offline shell is missing, rebuild the whole precache right now — the
+       * offline door must never silently close. */
+      const shell = await caches.open(SHELL_CACHE);
+      const stillThere = await shell.match(OFFLINE_URL, { ignoreSearch: true });
+      if (!stillThere) {
+        try {
+          await shell.addAll(PRECACHE);
+          await precacheShellAssets(shell);
+        } catch {
+          /* offline at activation — the next install/activation retries */
+        }
+      }
     })(),
   );
 });
