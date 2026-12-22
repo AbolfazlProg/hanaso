@@ -212,6 +212,38 @@ only in the sandbox/CI.
   that clearly signals pressable» — 8/10. Screenshots:
   m3-cp7-primary-light.png, m3-cp7-primary-dark.png, m3-cp7-completion-cta.png.
 
-## Next step
+## CP-8 status (2026-12-23) — DONE (the mission complete)
 
-CP-8 (final audit + regression + PR + release).
+- The full regression set GREEN at the final head: unit 1979/1979 · PG18
+  integration 127 passed + 8 skipped · typecheck/eslint/prettier ✓ · build ✓
+  · no migrations shipped.
+- The integrated live audit **22/22** (light + dark, real app, the
+  logged-in QA learner): CP-1 «حساب»+«تنظیمات» doors · CP-2 the station
+  surface + the live `hanaso-pwa-v5` worker · CP-3 the bidi law · CP-4 the
+  gate surface · CP-5 «۲ از ۵» (the law, 5 raw presses in the DB) · CP-6
+  the clipped grain · CP-7 the letterpress + shu underside on the hero and
+  the migrated settings save. Evidence: `download/m3-cp8-audit.json`.
+- The mission's eight commits (CP-0 audit + one per fix CP + this final
+  gate) ride `fix/final-quality`; the PR → main, then the official release
+  path only (GHA → GHCR → verified manifest → VPS apply → verify).
+
+## Mission summary (owner order 2026-12-22 → delivered 2026-12-23)
+
+1. **CP-1** the unwanted-logout illusion — the header resolves the account
+   door itself; the mobile settings gear at every size.
+2. **CP-2** the audio chain — the ranged-media service-worker root cause
+   fixed (v5) + the Sora voice re-cast at natural pacing.
+3. **CP-3** RTL — every authored mixed-text surface rides the one bidi
+   engine.
+4. **CP-4** the Final Chapter Gate — concept-transfer items (no dialogue
+   memorization), the GATE-NO-TRIVIA validator, instant per-question
+   feedback, the core-complete unlock law.
+5. **CP-5** the daily-goal counting law — unique primary items whose
+   post-review due LEFT the local day's loop (the raw press count stays
+   the quiet-day evidence).
+6. **CP-6** the seal's dark rectangle — the unclipped feTurbulence grain
+   (reproduced, pixel-measured, killed) + the theme-stable carving token.
+7. **CP-7** the buttons — the states pass on the shared module + tokens
+   (the vermilion underside, the line affordance, the disabled surface,
+   the dark letterpress re-ink) + adoption on the owner's daily path.
+8. **CP-8** this final audit + regression + PR.

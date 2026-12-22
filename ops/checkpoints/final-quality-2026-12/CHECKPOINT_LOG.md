@@ -286,3 +286,31 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   headless browser cannot emulate hover media.) Screenshots:
   m3-cp7-primary-light.png, m3-cp7-primary-dark.png,
   m3-cp7-completion-cta.png.
+
+## CP-8 — 2026-12-23 — the final audit + regression + PR (branch `fix/final-quality`)
+
+- **The full regression gate set, all green at the final head (a01890bf)**:
+  unit **1979/1979 (181 files)** (one re-run clean after the known
+  pre-existing react-dom/jsdom teardown flake); PG18 integration **127
+  passed + 8 skipped (24 files)**; typecheck ✓; eslint ✓; prettier ✓;
+  production build ✓. No migrations this mission (0025 remains the last) —
+  the release ships no SQL.
+- **The integrated browser audit (22/22, light + dark, the REAL app as the
+  logged-in qa_cp5 learner)** — every mission surface verified as DOM /
+  computed-style facts, never eyeballs:
+  - CP-1: the journey header shows «حساب» + «تنظیمات», never the guest
+    «ورود» door (both themes);
+  - CP-2: the station walk surface renders + the LIVE service worker is
+    `hanaso-pwa-v5` (the ranged-media fix is what's serving);
+  - CP-3: Japanese text carries its own dir (the one bidi engine);
+  - CP-4: the assessment/gate surface renders;
+  - CP-5: the goal card reads **«۲ از ۵»** (the cleared-items law, with 5
+    raw presses in the DB);
+  - CP-6: the seal grain is clipped to the disc (no square, either theme);
+  - CP-7: the hero carries the shu underside + the offset letterpress and
+    the migrated settings save renders with the affordance (its dark fill
+    flips to the dark palette's indigo — the re-inked letterpress flows).
+  Evidence: `download/m3-cp8-audit.json` + the per-CP screenshots.
+- **The PR**: `fix/final-quality` → `main` (the eight-commit chain, one per
+  checkpoint + this audit) — then the official release path only
+  (GHA build → GHCR → verified manifest → VPS apply → production verify).
