@@ -81,6 +81,11 @@ GitHub Release manifest → the VPS applier (admin channel) → verify ONLY
   number one-source). Unit 1934/1934; live QA incl. the DB row + reload
   persistence + the invalid-input refusal.
 
+## CP-5 status (2026-12-22) — DONE
+
+- The standalone progress card removed from Home (component/data/API/learn/
+  stats untouched); rhythm verified, no overflow. Unit 1934/1934.
+
 ## Next step
 
-CP-5 (remove the duplicated progress card from Home).
+CP-6 (offline review automation: auto / manual / off).

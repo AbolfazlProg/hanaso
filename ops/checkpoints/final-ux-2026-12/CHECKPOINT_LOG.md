@@ -124,3 +124,16 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   in PostgreSQL; reload → 10 persists; 999 → the honest validation message and
   NO write (DB unchanged); انصراف closes without saving.
   Screenshots: fx-cp4-goal-dialog.png, fx-cp4-goal-dialog-invalid.png.
+
+## CP-5 — 2026-12-22 — the duplicated progress card removed from Home (branch `fix/final-ux-pass`)
+
+- The standalone «پیشرفت یادگیری» card (`<ProgressSummary view={view}/>`) is
+  removed from **Home only** — the same facts live on /learn (the map) and
+  /stats (the charts), one source, no duplicate. The component, its data, the
+  API and the other surfaces are untouched (the order's law).
+- The home rhythm after removal (vision-checked mobile screenshot): the
+  streak+goal row → forecast → the stats link carry the learning rhythm with
+  NO awkward gap; no horizontal scroll at 390×844 or 1280×900.
+- Gates: typecheck ✓ · eslint ✓ · prettier ✓ · unit **1934/1934** (the
+  home-view suite untouched — the CTA states never depended on the card).
+- Screenshots: fx-cp5-home-no-progress.png (mobile), fx-cp5-home-desktop.png.
