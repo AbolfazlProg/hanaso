@@ -132,7 +132,32 @@ jobs:
         run: |
           set -euo pipefail
           IMAGE="${{ steps.validate.outputs.image }}"
-          DIGEST="$(docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+          # PHASE-3 (2026-12-22): the applier verifies the digest DOCKER PULL
+          # records on the VPS (the linux/amd64 MANIFEST digest), not the
+          # multi-arch index digest — a multi-arch/provenance index reports a
+          # different digest than the pull, and apply-release.sh (rightly)
+          # refuses the mismatch. Record the platform manifest first; the
+          # index digest stays the fallback for a genuinely single-manifest
+          # push.
+          DIGEST="$(
+            docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifests}}' \
+              | python3 -c '
+                  import json, sys
+                  try:
+                      manifests = json.load(sys.stdin)
+                  except Exception:
+                      raise SystemExit(1)
+                  for m in manifests:
+                      platform = m.get("platform") or {}
+                      if platform.get("os") == "linux" and platform.get("architecture") == "amd64":
+                          print(m["digest"])
+                          raise SystemExit(0)
+                  raise SystemExit(1)
+                '
+          )"
+          if ! echo "$DIGEST" | grep -qE '^sha256:[0-9a-f]{64}$'; then
+            DIGEST="$(docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+          fi
           if ! echo "$DIGEST" | grep -qE '^sha256:[0-9a-f]{64}$'; then
             echo "::error::could not read a valid digest for $IMAGE (got: $DIGEST)"
             exit 1
