@@ -146,24 +146,26 @@ jobs:
           # PHASE-3 (2026-12-22): the applier verifies the digest DOCKER PULL
           # records on the VPS. A single-manifest push (provenance/sbom off —
           # see the build step) makes the pulled RepoDigest the manifest's own
-          # digest; the raw-index reader below still prefers the linux/amd64
-          # platform manifest for a multi-manifest push, and the
-          # imagetools .Manifest.Digest stays the last fallback.
+          # digest. The raw-index reader below still prefers the linux/amd64
+          # platform manifest for a multi-manifest push (guarded — a failed
+          # read falls through); the imagetools .Manifest.Digest is the
+          # fallback that fits the single-manifest push.
           DIGEST=""
           if docker buildx imagetools inspect "$IMAGE" --raw > /tmp/idx.json 2>/dev/null; then
             DIGEST="$(python3 -c '
-import json
-try:
-    idx = json.load(open("/tmp/idx.json"))
-except Exception:
-    raise SystemExit(1)
-for m in idx.get("manifests", []):
-    p = m.get("platform") or {}
-    if p.get("os") == "linux" and p.get("architecture") == "amd64":
-        print(m["digest"])
-        raise SystemExit(0)
-raise SystemExit(1)
-' || true)"
+          import json
+          try:
+              with open("/tmp/idx.json") as fh:
+                  idx = json.load(fh)
+          except Exception:
+              raise SystemExit(1)
+          for m in idx.get("manifests", []):
+              p = m.get("platform") or {}
+              if p.get("os") == "linux" and p.get("architecture") == "amd64":
+                  print(m["digest"])
+                  raise SystemExit(0)
+          raise SystemExit(1)
+          ' || true)"
           fi
           if ! echo "$DIGEST" | grep -qE '^sha256:[0-9a-f]{64}$'; then
             DIGEST="$(docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifest.Digest}}' | tr -d '"')"
