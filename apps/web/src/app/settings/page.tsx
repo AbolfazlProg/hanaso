@@ -13,6 +13,8 @@ import { hasPreviewAccess } from '@/lib/preview';
 import { resolveLearnerId } from '@/lib/learner/server';
 import { LEARNER_TZ_CHOICES } from '@/modules/dashboard/day-law';
 import { buildInfo } from '@/lib/build-info';
+import { Bug } from 'lucide-react';
+import { ReportBugButton } from './report-bug-button';
 
 /**
  * /settings — UX-AUDIT #144: the minimal product shell page (previously a
@@ -176,6 +178,21 @@ export default async function SettingsPage() {
             </p>
           ) : null}
           <p className="leading-[var(--leading-fa)]">{fa.settings.learnerIdHint}</p>
+        </section>
+
+        {/* ---- PHASE-3 CP-5: the report-a-problem door ---- */}
+        <section
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md border-2 border-ink-faint bg-card p-5"
+          data-settings-report-bug
+        >
+          <div className="flex items-start gap-3">
+            <Bug aria-hidden className="mt-0.5 size-5 text-ink-soft" />
+            <div>
+              <h2 className="text-h3 font-bold text-ink">{fa.interact.reportBugTitle}</h2>
+              <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">{fa.interact.reportBugLead}</p>
+            </div>
+          </div>
+          <ReportBugButton />
         </section>
 
         {/* ---- PHASE-3 CP-1: the running version (the update bar's anchor) ---- */}

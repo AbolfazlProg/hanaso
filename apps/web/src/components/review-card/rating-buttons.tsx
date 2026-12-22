@@ -9,6 +9,7 @@
 import { useState } from 'react';
 
 import { fa } from '@/messages/fa';
+import { hapticFeedback } from '@/lib/haptics';
 import { dueLabel, intervalLabelFa, type Rating } from './card-engine';
 
 /** The gray `!` affordance: hover on desktop (group-hover pairs with explicit
@@ -116,7 +117,10 @@ export function RatingButtons({
             key={b.value}
             type="button"
             disabled={!revealed || submitting || flipLock}
-            onClick={() => onRate(b.value)}
+            onClick={() => {
+              hapticFeedback('medium');
+              onRate(b.value);
+            }}
             className={`flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-lg border-2 bg-card px-1 py-1.5 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 sm:min-h-12 ${b.tone}`}
             data-rating={b.value}
           >

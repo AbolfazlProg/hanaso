@@ -29,6 +29,7 @@
 import { Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
+import { CardShareButton } from './card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { WordFormText } from '@/components/patterns/word-form-text';
@@ -129,6 +130,13 @@ export function VocabBack({
       {/* identity strip — survives the flip */}
       <div className="flex items-center gap-2">
         <span className="text-caption font-bold text-indigo-deep">{facetLabel}</span>
+        <CardShareButton
+          className="ms-auto"
+          content={{
+            title: card.displayTerm || card.term,
+            text: `${card.term}（${card.readingKana}） — ${card.meaningFa}`,
+          }}
+        />
       </div>
 
       {/* 1 — THE ANSWER: the standard word with its real furigana + audio */}

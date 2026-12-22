@@ -13,6 +13,7 @@ import { CircleCheck, Monitor, Moon, Sun } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { applyAppearance, writeAppearance } from '@/lib/appearance/client';
+import { hapticFeedback, hapticsEnabled, setHapticsEnabled } from '@/lib/haptics';
 import {
   normalizeAppearance,
   type AppearancePrefs,
@@ -91,6 +92,7 @@ export function AppearanceSettings({
     fontScale: initial.fontScale,
     reducedMotion: initial.reducedMotion,
   });
+  const [hapticsOn, setHapticsOn] = useState(true);
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -111,6 +113,7 @@ export function AppearanceSettings({
       } else {
         applyAppearance({ theme: initial.theme, fontScale: initial.fontScale, reducedMotion: initial.reducedMotion });
       }
+      setHapticsOn(hapticsEnabled());
     } catch {
       /* storage blocked — the server values stay */
     }
@@ -166,6 +169,36 @@ export function AppearanceSettings({
         onChange={(fontScale) => update({ fontScale })}
         hint={fa.appearance.fontHint}
       />
+      <div className="flex flex-col gap-2">
+        <span className="text-body font-bold text-ink">{fa.interact.hapticsTitle}</span>
+        <div role="radiogroup" aria-label={fa.interact.hapticsTitle} className="flex flex-wrap gap-2">
+          {[
+            { value: true, label: fa.interact.hapticsOn },
+            { value: false, label: fa.interact.hapticsOff },
+          ].map((opt) => (
+            <button
+              key={String(opt.value)}
+              type="button"
+              role="radio"
+              aria-checked={hapticsOn === opt.value}
+              onClick={() => {
+                setHapticsOn(opt.value);
+                setHapticsEnabled(opt.value);
+                if (opt.value) hapticFeedback('success'); // the user just felt it work
+              }}
+              className={[
+                'flex min-h-11 items-center gap-2 rounded-md border-2 px-4 text-small font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai',
+                hapticsOn === opt.value
+                  ? 'border-indigo bg-indigo-wash text-indigo'
+                  : 'border-ink-faint bg-card text-ink-soft hover:border-ink-soft hover:text-ink',
+              ].join(' ')}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <p className="text-caption leading-[var(--leading-fa)] text-ink-soft">{fa.interact.hapticsHint}</p>
+      </div>
       <OptionsGroup
         legend={fa.appearance.motionTitle}
         options={MOTION_OPTIONS}

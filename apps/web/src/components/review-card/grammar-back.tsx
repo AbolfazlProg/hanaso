@@ -22,6 +22,7 @@
  * without touching this file (the VocabBack precedent verbatim).
  */
 import { fa } from '@/messages/fa';
+import { CardShareButton } from './card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import type { GrammarSrsReviewCard } from '@/modules/grammar-srs/resolve';
@@ -106,6 +107,10 @@ export function GrammarBack({ card, faceLabel }: { card: GrammarSrsReviewCard; f
       {/* identity strip — survives the flip */}
       <div className="flex items-center gap-2">
         <span className="text-caption font-bold text-indigo-deep">{faceLabel}</span>
+        <CardShareButton
+          className="ms-auto"
+          content={{ title: card.pattern, text: `${card.pattern} — ${card.titleFa}` }}
+        />
       </div>
 
       {/* 1 — THE ANSWER: the served face's answer, highlighted */}

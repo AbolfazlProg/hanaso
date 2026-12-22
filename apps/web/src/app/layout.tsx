@@ -7,6 +7,8 @@ import { PwaClient } from '@/components/pwa/pwa-client';
 import { AppearanceScript } from '@/components/appearance/appearance-script';
 import { AppearanceSync } from '@/components/appearance/appearance-sync';
 import { CommandPalette } from '@/components/shortcuts/command-palette';
+import { BackToTop } from '@/components/back-to-top';
+import { ReportBug } from '@/components/report-bug';
 import { KeyboardGoto } from '@/components/shortcuts/keyboard-goto';
 import { LearnerIdBootstrap } from '@/lib/learner/bootstrap';
 import { LearnerJaProvider } from '@/components/patterns/learner-ja-provider';
@@ -62,6 +64,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {/* PHASE-3 CP-4 — global goto shortcuts + the command palette */}
           <KeyboardGoto />
           <CommandPalette />
+          {/* PHASE-3 CP-5 — interactions: back-to-top + the report door */}
+          <BackToTop />
+          <ReportBug />
           <Toaster />
         </Providers>
       </body>

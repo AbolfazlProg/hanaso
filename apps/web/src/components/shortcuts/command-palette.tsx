@@ -17,6 +17,7 @@ import { useRouter } from 'next/navigation';
 import {
   ArrowLeftRight,
   BookOpenText,
+  Bug,
   ChartColumnBig,
   Home,
   Map,
@@ -37,10 +38,11 @@ import {
   CommandSeparator,
 } from '@/components/ui/command';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { toast } from 'sonner';
+import { notify, notifyUndo } from '@/lib/toast';
 import { applyAppearance, readAppearance, writeAppearance } from '@/lib/appearance/client';
 import { pendingReviewCount, syncPendingReviews } from '@/modules/offline/reviews';
 import { SHORTCUT_HELP, isHelpTrigger, isPaletteOpenEvent, shouldIgnoreHotkey } from '@/modules/shortcuts/hotkeys';
+import { REPORT_OPEN_EVENT } from '@/components/report-bug';
 
 export const PALETTE_OPEN_EVENT = 'hanaso:palette-open';
 
@@ -87,9 +89,9 @@ export function CommandPalette() {
   );
 
   const toggleTheme = useCallback(() => {
-    const current = readAppearance();
+    const previous = readAppearance();
     const nextTheme = (document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark') as 'light' | 'dark';
-    const next = { ...current, theme: nextTheme };
+    const next = { ...previous, theme: nextTheme };
     writeAppearance(next);
     applyAppearance(next);
     setOpen(false);
@@ -100,20 +102,30 @@ export function CommandPalette() {
     }).catch(() => {
       /* the local choice is already applied; the server copy retries later */
     });
+    /* PHASE-3 CP-5 — a genuinely reversible action gets a REAL undo. */
+    notifyUndo(fa.interact.themeChanged, fa.interact.undo, () => {
+      writeAppearance(previous);
+      applyAppearance(previous);
+      void fetch('/api/settings/prefs', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ theme: previous.theme }),
+      }).catch(() => undefined);
+    });
   }, []);
 
   const syncNow = useCallback(async () => {
     setOpen(false);
     const result = await syncPendingReviews();
     if (result.offline) {
-      toast.warning(fa.offlineReview.syncOffline);
+      notify('warning', fa.offlineReview.syncOffline);
       return;
     }
     if (result.failed > 0) {
-      toast.warning(fa.offlineReview.syncPartial(result.sent, result.failed));
+      notify('warning', fa.offlineReview.syncPartial(result.sent, result.failed));
       return;
     }
-    if (result.sent > 0) toast.success(fa.offlineReview.syncDone);
+    if (result.sent > 0) notify('success', fa.offlineReview.syncDone);
   }, []);
 
   return (
@@ -185,6 +197,16 @@ export function CommandPalette() {
                 <CommandItem onSelect={toggleTheme} keywords={['theme', 'dark', 'light', 'dark mode', 'halat']}>
                   <MoonStar aria-hidden className="size-4 text-ink-soft" />
                   {fa.palette.themeToggle}
+                </CommandItem>
+                <CommandItem
+                  onSelect={() => {
+                    setOpen(false);
+                    window.dispatchEvent(new CustomEvent(REPORT_OPEN_EVENT));
+                  }}
+                  keywords={['bug', 'report', 'problem', 'issue', 'gozaresh', 'moshkel']}
+                >
+                  <Bug aria-hidden className="size-4 text-ink-soft" />
+                  {fa.interact.reportBugTitle}
                 </CommandItem>
                 {pending > 0 ? (
                   <CommandItem

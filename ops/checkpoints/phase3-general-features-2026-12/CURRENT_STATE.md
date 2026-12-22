@@ -177,6 +177,19 @@ Every CP: tests → independent commit → push → both checkpoint docs updated
 - Real Chromium QA: open/search/route/navigation + the typing-guard's real
   bubbled-event path verified.
 
+## CP-5 status (2026-12-22) — DONE
+
+- Interactions complete: the dominant-axis gesture guard (no accidental
+  flips/scroll conflicts), subtle haptics with an opt-out, the unified
+  deduped toast door with REAL undo, copy/share on every review card back
+  (reading + meaning, never a bare glyph), the consent-scoped bug report
+  (migration 0024) opened from Settings + the palette, and back-to-top.
+- Gates: typecheck ✓ eslint ✓ prettier ✓ unit **1915/1915** · integration
+  **126 passed** · build ✓.
+- Real Chromium QA: report row in the DB, share toast, undo round-trip,
+  vertical-drag-no-flip on a real card, back-to-top, haptics opt-out.
+
 ## Next step
 
-CP-5 (gestures, haptics, toast/undo, copy/share, report bug, back to top).
+CP-6 (integrated audit + browser QA matrix + PR + CI + release +
+production verify on https://hanaso.ir).

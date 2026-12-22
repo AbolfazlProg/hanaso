@@ -119,7 +119,8 @@ describe('appearance settings component', () => {
     const { container, getAllByRole } = render(
       <AppearanceSettings initial={{ theme: 'system', fontScale: 'md', reducedMotion: 'system' }} />,
     );
-    expect(getAllByRole('radio').length).toBe(8);
+    /* 3 theme + 3 font + 2 motion + 2 haptics (CP-5) */
+    expect(getAllByRole('radio').length).toBe(10);
     const dark = [...container.querySelectorAll('[role="radio"]')].find((b) =>
       b.textContent?.includes('تاریک'),
     ) as HTMLButtonElement;

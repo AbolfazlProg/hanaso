@@ -42,6 +42,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Ear, Eye, Mic, MicOff, PenLine, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
+import { CardShareButton } from '@/components/review-card/card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
@@ -609,6 +610,13 @@ export function KanaReviewRunner({
               <div className="flex items-center gap-2">
                 <DimensionIcon aria-hidden className="size-4 text-indigo-deep" />
                 <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
+                <CardShareButton
+                  className="ms-auto"
+                  content={{
+                    title: card.glyph,
+                    text: `${card.glyph} (${card.romaji}) — ${card.pronunciationFa ?? ''}`.trim(),
+                  }}
+                />
               </div>
 
               {/* 1 — THE ANSWER: glyph + romaji + pronunciation + replay */}

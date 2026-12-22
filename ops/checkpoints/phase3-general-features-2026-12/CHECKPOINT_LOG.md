@@ -206,3 +206,52 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   synthetic events on window have no target, bubbled-from-input ones proved
   the law); sync hidden at 0 pending; the palette's theme toggle round-tripped
   dark→light→dark. Screenshot: download/pwa-cp4-palette.png.
+
+## CP-5 — 2026-12-22 — Interactions: gestures, haptics, toast/undo, copy/share, report, back-to-top
+
+- **Gestures** (`modules/gestures/swipe.ts` + card-engine): the
+  dominant-axis law now guards the review card's carousel — a vertical page
+  scroll that starts on the card is cancelled forever (no drag, and the
+  release is NOT a flip); a tap is the only release below the threshold on
+  BOTH axes. The throw thresholds (35% width) are unchanged — a deliberate
+  throw still skips/goes back; the Writing Canvas (now marked
+  `data-writing-canvas`) never flips the card. The rating buttons and nav are
+  untouched.
+- **Haptics** (`lib/haptics.ts`): subtle patterns (≤30ms) for card flip
+  (light) and a real rating (medium); an opt-out in Settings (device-local);
+  graceful no-op without `navigator.vibrate`.
+- **Toast/undo** (`lib/toast.ts`): every temporary message rides one door —
+  kind-styled sonner toasts at the fixed bottom position, DEDUPED per
+  kind+message (the same id replaces, never stacks); `notifyUndo` gives REAL
+  undo to genuinely reversible actions (the palette's theme toggle) — no fake
+  undo anywhere.
+- **Copy/Share** (`lib/share.ts` + `card-share-button.tsx`): the OS share
+  sheet when available, a readable clipboard copy otherwise (clipboard API
+  with the execCommand fallback); the button sits on every review card's BACK
+  (vocab / kana / kanji / grammar / idiom) and the copied text always carries
+  the reading + the meaning — never a bare glyph.
+- **Report bug** (migration `0024_support_reports` + `POST /api/support/report`
+  + `components/report-bug.tsx`): page (prefilled with the current path) +
+  free description + an OPTIONAL consent checkbox (default OFF) for the
+  non-sensitive allow-list (version/env/browser/viewport/theme — validated
+  server-side with `.strip()`; no personal data, no private content); the
+  honest result is shown. Opened from Settings and the command palette.
+- **Back-to-top** (`components/back-to-top.tsx`): a quiet end-edge button
+  after 600px of real scroll, above the bottom nav, smooth scroll that turns
+  instant under reduced motion; never appears on non-scrolling surfaces.
+- **Tests**: `gestures-haptics.test.tsx` (6: the axis law, the tap law,
+  patterns, the opt-out, the no-vibrate no-op) + `interactions.test.tsx`
+  (7: toast dedupe + real undo, clipboard API + execCommand fallback + share
+  preference, the report form's consent law end-to-end, back-to-top
+  visibility) + the PG18 `support-report.spec` (2). Gates: typecheck ✓ ·
+  eslint ✓ · prettier ✓ · unit **1915/1915 (173 files)** · integration
+  **126 passed + 8 skipped (24 files)** · build ✓ · migration 0024 applied.
+- **Real Chromium QA**: back-to-top appears at 900px → click → scrollY 0;
+  the report dialog (settings door) → consented tech → **a real row in
+  app.support_reports (version + theme)** + the success banner; the card
+  share button → a real CDP click → «در حافظه کپی شد» (the synthetic-click
+  failure was the missing user activation, not the app); the palette theme
+  toggle → the undo toast → click → theme reverted; the gesture law on a
+  REAL card: vertical drag → NO flip, tap → flip, left/right throws intact;
+  the haptics toggle → localStorage `off`. Screenshots:
+  download/pwa-cp5-back-to-top.png, pwa-cp5-share.png, pwa-cp5-haptics.png.

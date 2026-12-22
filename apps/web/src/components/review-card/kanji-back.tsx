@@ -30,6 +30,7 @@ import { useEffect, useState } from 'react';
 import { BookOpenText, HelpCircle, Layers, Lightbulb } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
+import { CardShareButton } from './card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { loadWritingCharData } from '@/modules/writing';
@@ -167,6 +168,10 @@ export function KanjiBack({ card, facetLabel }: { card: KanjiSrsReviewCard; face
           <span className="text-caption font-bold text-indigo-deep" data-kanji-facet-label>
             {fa.kanjiReview.facetLabel}: {facetLabel}
           </span>
+          <CardShareButton
+            className="self-start"
+            content={{ title: card.literal, text: `${card.literal} — ${card.meaningFa}` }}
+          />
         </div>
       </div>
 
