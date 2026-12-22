@@ -27,10 +27,10 @@ html[data-theme='dark'] {
   --color-surface-sunken: #0a1017;
 
   /* the structural indigo — fills stay dark so cream text keeps its contrast */
-  --color-indigo: #2e4a64;
-  --color-indigo-deep: #20374c;
+  --color-indigo: #4d7399;
+  --color-indigo-deep: #38587d;
   --color-indigo-mist: #b9cbdc;
-  --color-indigo-wash: #1b2836;
+  --color-indigo-wash: #2a4259;
 
   /* ink — TEXT goes light; solid ink FILLS are pinned below */
   --color-ink: #ece7db;
@@ -60,7 +60,7 @@ html[data-theme='dark'] .group-hover\:text-indigo,
 html[data-theme='dark'] .group-hover\:text-indigo-deep,
 html[data-theme='dark'] .hover\:text-indigo,
 html[data-theme='dark'] .hover\:text-indigo-deep {
-  color: #a9c6df;
+  color: #b9d2ea;
 }
 html[data-theme='dark'] .text-indigo-deep,
 html[data-theme='dark'] .text-indigo-mist {
@@ -87,16 +87,30 @@ html[data-theme='dark'] .bg-ink\/40 {
   background-color: rgba(0, 0, 0, 0.55);
 }
 html[data-theme='dark'] .bg-success {
-  background-color: #2f6b4f;
+  background-color: #3d8462;
 }
 html[data-theme='dark'] .bg-error {
-  background-color: #8a3325;
+  background-color: #b34e36;
 }
 html[data-theme='dark'] .bg-warning {
-  background-color: #6b5518;
+  background-color: #7a6220;
 }
 
 /* -- focus rings must stay visible on the dark surfaces -------------------- */
+
+/* -- the disabled law: a disabled control must never read as enabled ---------
+   WCAG exempts disabled controls from contrast minimums; the design problem
+   was the opposite — they LOOKED ready. One global rule dims + desaturates
+   every disabled control so the state is unmistakable (the enabled button
+   keeps its full-saturation fill). */
+html[data-theme='dark'] button:disabled,
+html[data-theme='dark'] select:disabled,
+html[data-theme='dark'] input:disabled,
+html[data-theme='dark'] [aria-disabled='true'] {
+  opacity: 0.55;
+  filter: saturate(0.35);
+  cursor: not-allowed;
+}
 html[data-theme='dark'] .outline-ai,
 html[data-theme='dark'] .focus-visible\:outline-ai,
 html[data-theme='dark'] .focus\:outline-ai {

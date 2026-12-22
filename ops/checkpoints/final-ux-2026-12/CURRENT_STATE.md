@@ -51,6 +51,15 @@ PR → CI (format/lint/typecheck/unit/eqa/integration-PG18/build/audit/smoke)
 GitHub Release manifest → the VPS applier (admin channel) → verify ONLY
 `https://hanaso.ir`. No SSH. No new infrastructure.
 
+## CP-1 status (2026-12-22) — DONE
+
+- Dark palette raised at the TOKEN level (indigo fill 3.28:1 vs card, selected
+  wash 1.09→1.57, markers ≥3:1, `.text-indigo` 10.4:1) + the global disabled
+  law + `dark-palette.test.ts` (the contrast contract is CI-enforced).
+  Measured before/after with scripts/contrast-audit.py — 19/19 pairs AA.
+- Gates: unit 1921/1921, typecheck/lint/prettier ✓. Browser QA: journey
+  done/current/locked distinct in dark; settings + palette verified.
+
 ## Next step
 
-CP-1 (dark mode contrast at the token level).
+CP-2 (shortcuts on a Persian keyboard layout — the physical-key law).
