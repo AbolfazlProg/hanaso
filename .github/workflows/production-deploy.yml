@@ -133,28 +133,29 @@ jobs:
           set -euo pipefail
           IMAGE="${{ steps.validate.outputs.image }}"
           # PHASE-3 (2026-12-22): the applier verifies the digest DOCKER PULL
-          # records on the VPS (the linux/amd64 MANIFEST digest), not the
-          # multi-arch index digest — a multi-arch/provenance index reports a
-          # different digest than the pull, and apply-release.sh (rightly)
-          # refuses the mismatch. Record the platform manifest first; the
-          # index digest stays the fallback for a genuinely single-manifest
-          # push.
-          DIGEST="$(
-            docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifests}}' \
-              | python3 -c '
-                  import json, sys
-                  try:
-                      manifests = json.load(sys.stdin)
-                  except Exception:
-                      raise SystemExit(1)
-                  for m in manifests:
-                      platform = m.get("platform") or {}
-                      if platform.get("os") == "linux" and platform.get("architecture") == "amd64":
-                          print(m["digest"])
-                          raise SystemExit(0)
-                  raise SystemExit(1)
-                '
-          )"
+          # records on the VPS — for a multi-arch/provenance index that is
+          # the linux/amd64 MANIFEST digest, NOT the index digest. Read the
+          # raw registry index and pick the linux/amd64 manifest; the index
+          # digest stays the fallback for a single-manifest push.
+          DIGEST=""
+          if docker buildx imagetools inspect "$IMAGE" --raw > /tmp/idx.json 2>/dev/null; then
+            DIGEST="$(
+              python3 - <<'PYEOF'
+          import json
+          try:
+              with open('/tmp/idx.json') as fh:
+                  idx = json.load(fh)
+          except Exception:
+              raise SystemExit(1)
+          for m in idx.get('manifests', []):
+              platform = m.get('platform') or {}
+              if platform.get('os') == 'linux' and platform.get('architecture') == 'amd64':
+                  print(m['digest'])
+                  raise SystemExit(0)
+          raise SystemExit(1)
+          PYEOF
+            )"
+          fi
           if ! echo "$DIGEST" | grep -qE '^sha256:[0-9a-f]{64}$'; then
             DIGEST="$(docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifest.Digest}}' | tr -d '"')"
           fi
