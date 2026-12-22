@@ -255,3 +255,31 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   REAL card: vertical drag → NO flip, tap → flip, left/right throws intact;
   the haptics toggle → localStorage `off`. Screenshots:
   download/pwa-cp5-back-to-top.png, pwa-cp5-share.png, pwa-cp5-haptics.png.
+
+## CP-6 — 2026-12-22 — Integrated audit + the QA matrix + the release (branch `feat/phase3-general-features` @ d849f9e)
+
+- **Browser matrix (scripts/cp6-phase3-matrix.py) — PASS 25/25**:
+  - M1 desktop 1280×900: SW active+controlling from the second navigation,
+    manifest link, the palette trigger + Ctrl+K open, the settings version.
+  - M2 412×915 / M3 390×844 (dark) / M4 360×640 (font lg, root 18px) /
+    M5 360×568: NO horizontal scroll on /, /review, /learn, /library,
+    /settings, /stats at every size (light + dark).
+  - P1 persistence: dark+lg+reduce saved server-side → localStorage AND
+    sessionStorage wiped → the next load restored all three from the server.
+  - Screenshots: download/phase3-cp6/m1-desktop-settings.png,
+    m3-mobile-dark-home.png, m4-mobile-lg-review.png, m5-short-mobile.png.
+- **Offline e2e (scripts/cp6-phase3-offline.py) — PASS 6/6**: prepare (8
+  cards) → server STOPPED → /review/offline served from the SW cache →
+  reveal + Good → ONE pending op with a real clientReviewId → the pending
+  survives an offline reload → server back → auto-sync → exactly ONE new
+  vocab_srs_revlogs row → replaying the same clientReviewId returned
+  `duplicate` and the revlog count did NOT grow.
+- **Interaction QA (CP-5 pass, same head)**: vertical-drag-no-flip on a real
+  card, tap-flip, left/right throws intact; report-bug → a real DB row with
+  the consented allow-list; share → «در حافظه کپی شد» (a real CDP click);
+  the palette theme undo round-trip; back-to-top; the haptics opt-out.
+- Gates on the final head: typecheck ✓ eslint ✓ prettier ✓ unit
+  **1915/1915 (173 files)** · PG18 integration **126 passed + 8 skipped
+  (24 files)** · `next build` ✓ · migrations 0023 + 0024 applied on QA.
+- Next: PR → CI → squash → GHCR → production-deploy → verify
+  https://hanaso.ir.

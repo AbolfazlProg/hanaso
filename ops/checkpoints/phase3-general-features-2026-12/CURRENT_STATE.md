@@ -189,7 +189,13 @@ Every CP: tests → independent commit → push → both checkpoint docs updated
 - Real Chromium QA: report row in the DB, share toast, undo round-trip,
   vertical-drag-no-flip on a real card, back-to-top, haptics opt-out.
 
+## CP-6 status (2026-12-22) — QA COMPLETE, release in flight
+
+- Matrix 25/25 + offline e2e 6/6 + interaction QA (above). All gates green
+  on the final head. Next: PR → CI → squash → GHCR → production-deploy →
+  verify https://hanaso.ir.
+
 ## Next step
 
-CP-6 (integrated audit + browser QA matrix + PR + CI + release +
-production verify on https://hanaso.ir).
+The PR + the release + the production verify (update this section with the
+PR number, CI run, release tag, image digest and the live verify verdict).
