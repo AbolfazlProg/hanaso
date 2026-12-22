@@ -2,7 +2,7 @@
 
 <!-- ==== SECTION: HEADER ==== -->
 - بسته: HANASO-CONTENT-PACK/1.0 · فصل: `first-meeting-01`
-- gitCommit: `0ec2de806cd8340d6321bff970905d1cb5c6377f` · sourceDigest: `a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4` · registryDigest: `43cde382` · payloadDigest: `4ee7ebc493c9cf63a17c16b24fff8395574aad3cf52674f32c63bd984245502e`
+- gitCommit: `280a337b59932304c68a7efee54fe3553a06b312` · sourceDigest: `dee9ac20a72633035eb2f1128f8d45f0c4aeb142292caf9da88897cd69e4e55c` · registryDigest: `43cde382` · payloadDigest: `c598d3d96860c352f7efd0d9b62e7920f6d4c259d4419beb26b6a56ea042fd3c`
 - این فایل = کل بسته در یک فایل (README + manifest + reference + ۳۱ ایستگاه). نشانه‌های `SECTION` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
 <!-- ==== /SECTION ==== -->
 
@@ -60,11 +60,11 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 این بسته به نسخهٔ مشخصی از محتوای مخزن گره خورده است:
 
 ```yaml
-gitCommit: 0ec2de806cd8340d6321bff970905d1cb5c6377f
-sourceDigest: a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4
+gitCommit: 280a337b59932304c68a7efee54fe3553a06b312
+sourceDigest: dee9ac20a72633035eb2f1128f8d45f0c4aeb142292caf9da88897cd69e4e55c
 registryDigest: 43cde382
-payloadDigest: 4ee7ebc493c9cf63a17c16b24fff8395574aad3cf52674f32c63bd984245502e
-exportedAt: 2026-12-19T13:00:42.254Z
+payloadDigest: c598d3d96860c352f7efd0d9b62e7920f6d4c259d4419beb26b6a56ea042fd3c
+exportedAt: 2026-12-22T18:32:24.236Z
 contract: HANASO-CONTENT-PACK/1.0
 ```
 
@@ -84,11 +84,11 @@ contract: HANASO-CONTENT-PACK/1.0
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: 0ec2de806cd8340d6321bff970905d1cb5c6377f
-sourceDigest: a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4
+gitCommit: 280a337b59932304c68a7efee54fe3553a06b312
+sourceDigest: dee9ac20a72633035eb2f1128f8d45f0c4aeb142292caf9da88897cd69e4e55c
 registryDigest: 43cde382
-payloadDigest: 4ee7ebc493c9cf63a17c16b24fff8395574aad3cf52674f32c63bd984245502e
-exportedAt: 2026-12-19T13:00:42.254Z
+payloadDigest: c598d3d96860c352f7efd0d9b62e7920f6d4c259d4419beb26b6a56ea042fd3c
+exportedAt: 2026-12-22T18:32:24.236Z
 contract: HANASO-CONTENT-PACK/1.0
 chapterTitleFa: "فصل ۰۲ — اولین آشنایی و معرفی خود"
 canDoFa: "در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی."
@@ -1325,28 +1325,29 @@ referenceBlockId: null
 
 ## سنجهٔ M5 — 2 سؤال
 
-### سؤال `ex-fm01-v3-m5-1` — speaker-identify (چه کسی گفت (صوت)) · d۱
+### سؤال `ex-fm01-v3-m5-1` — response-select (پاسخ موقعیتی) · d۱
 ```yaml ex:ex-fm01-v3-m5-1
 op: keep
 id: ex-fm01-v3-m5-1
-type: speaker-identify
-targetSkill: listening
-targetConcept: identity-vocab-core
-assessesConcepts: null
+type: response-select
+targetSkill: expression
+targetConcept: gr-dewa-arimasen
+assessesConcepts:
+  - gr-dewa-arimasen
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: گوش بده — این ردّ مؤدبانه را چه کسی می‌گوید؟
+promptFa: رفیقت فکر می‌کند تو ژاپنی هستی — مؤدبانه ردش کن.
 promptJa: null
 promptJaReading: null
 audio: null
-audioLineRef: s-first-meeting-01-l10
+audioLineRef: null
 options:
   - id: a
-    label: سورا
+    label: わたしは にほんじんでは ありません。
   - id: b
-    label: یامادا
+    label: わたしは にほんじんです。
   - id: c
-    label: میکی
+    label: にほんじんかです。
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -1354,13 +1355,13 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: یامادا پرسش را مطرح کرد، نه این ردّ را.
-  c: میکی این جمله را نمی‌گوید.
+  b: این تأیید است، نه رد — الگوی مثبت です را می‌دهد.
+  c: ذرهٔ は/か این‌جا الگوی منفی نمی‌سازد.
 production: null
 feedback:
-  f1Fa: این جمله پاسخ به حدس یامادا دربارهٔ کیم است.
-  f2HintFa: گوینده، nationalité کیم را اصلاح می‌کند.
-  f3ExplainFa: 'سورا این جمله را می‌گوید: いいえ、キムさんは ちゅうごくじんでは ありません。'
+  f1Fa: جمله باید مؤدبانه منفی باشد.
+  f2HintFa: الگوی منفی محترمانه با では ありません ساخته می‌شود.
+  f3ExplainFa: わたしは にほんじんでは ありません = من ژاپنی نیستم.
 assessmentRole: mastery_M5
 referenceBlockId: null
 ```
@@ -1372,10 +1373,11 @@ id: ex-fm01-v3-m5-2
 type: response-select
 targetSkill: expression
 targetConcept: chrk-wakarimashita
-assessesConcepts: null
+assessesConcepts:
+  - chrk-wakarimashita
 lineRef: s-first-meeting-01-l11
 difficulty: 1
-promptFa: یامادا اطلاعات تازه‌ای دربارهٔ کیم گرفت — واکنش او چه بود؟
+promptFa: همکلاسی‌ات تو را از تغییر ساعت کلاس باخیر می‌کند — چه می‌گویی؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -1386,7 +1388,7 @@ options:
   - id: b
     label: はじめまして。
   - id: c
-    label: いいえ。
+    label: すみません。
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -1394,13 +1396,13 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: はじめまして آغاز آشنایی است.
-  c: いいえ رد است، نه واکنش به اطلاعات.
+  b: はじめまして برای اولین دیدار است.
+  c: すみません عذرخواهی/اجازه است، نه اعلام فهمیدن.
 production: null
 feedback:
-  f1Fa: واکنش، اعلام فهمیدن اطلاعات تازه است.
-  f2HintFa: واژه‌ای که «متوجه شدم» می‌رساند.
-  f3ExplainFa: わかりました = متوجه شدم / فهمیدم.
+  f1Fa: به اطلاعات تازه، واکنش «متوجه شدم» می‌دهی.
+  f2HintFa: عبارتی که فهمیدن را اعلام می‌کند را انتخاب کن.
+  f3ExplainFa: わかりました = متوجه شدم.
 assessmentRole: mastery_M5
 referenceBlockId: null
 ```

@@ -46,6 +46,12 @@ const RULES = {
   answerShape: 'ANSWER-SHAPE (QUESTION §۵ — per-type answer + acceptance fields)',
   masteryPool: 'MASTERY-POOL (QUESTION §۵-۱ — mastery items never in practice blocks)',
   masterySwitches: 'MASTERY-SWITCHES (QUESTION §۵-۲ — ≥2 items per measure)',
+  /* FINAL-QUALITY CP-4 — the owner's gate law: the chapter gate measures
+   * CONCEPT mastery (recognition/decoding/usage/transfer), never recall of
+   * the anchor dialogue. The forbidden types are dialogue-trivia by
+   * construction. */
+  gateNoTrivia:
+    'GATE-NO-TRIVIA (FINAL-QUALITY 2026-12-22 — the gate never asks who said what or the order of the dialogue)',
   gateThreshold: 'GATE-THRESHOLD (level caps — chapter gate must match level policy)',
   exerciseAnchored: 'EXERCISE-ANCHORED (CONTENT-085 — non-production exercises carry lineRef/audioLineRef)',
   weightsSum: 'WEIGHTS-SUM (dialogue-mastery-model §۱ — weights sum to 1)',
@@ -274,6 +280,19 @@ export function validateChapter(chapter: Chapter, level: LevelPolicy): ContentVi
     const count = Object.values(chapter.exercises).filter((e) => e.assessmentRole === `mastery_${measure}`).length;
     if (count < 2) {
       v.push({ rule: RULES.masterySwitches, message: `mastery bank ${measure}: ${count} switches (<2)` });
+    }
+  }
+  /* FINAL-QUALITY CP-4 — the forbidden gate patterns: speaker-identify (who
+   * said this line?) and dialogue-order (rebuild the dialogue's sequence) are
+   * dialogue recall, not concept mastery. A gate carrying them fails content
+   * validation, so future chapters can never re-ship the owner's complaint. */
+  const FORBIDDEN_GATE_TYPES = new Set(['speaker-identify', 'dialogue-order']);
+  for (const ex of Object.values(chapter.exercises)) {
+    if (ex.assessmentRole.startsWith('mastery_') && FORBIDDEN_GATE_TYPES.has(ex.type)) {
+      v.push({
+        rule: RULES.gateNoTrivia,
+        message: `gate item ${ex.id} is type ${ex.type} — the gate measures concepts, never dialogue recall`,
+      });
     }
   }
 

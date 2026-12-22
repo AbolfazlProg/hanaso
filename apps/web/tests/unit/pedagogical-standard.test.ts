@@ -67,3 +67,33 @@ describe('HANASO-PEDAGOGICAL-STANDARD — machine gates', () => {
     }
   });
 });
+
+describe('FINAL-QUALITY CP-4 — the gate law (concept mastery, never dialogue recall)', () => {
+  it('the real gate banks carry no speaker-identify / dialogue-order items', () => {
+    const violations = validateChapter(fm(), LEVELS_BY_CODE[fm().levelCode]!);
+    expect(violations.filter((v) => v.rule.startsWith('GATE-NO-TRIVIA'))).toEqual([]);
+  });
+
+  it('GATE-NO-TRIVIA rejects a speaker-identify gate item (the owner’s forbidden pattern)', () => {
+    const ch = structuredClone(fm());
+    const anyItem = Object.values(ch.exercises).find((e) => e.assessmentRole.startsWith('mastery_'))!;
+    const clone = { ...anyItem, id: 'ex-gate-trivia-probe', type: 'speaker-identify' as never };
+    ch.exercises = { ...ch.exercises, [clone.id]: clone };
+    const findings = validateChapter(ch, LEVELS_BY_CODE[ch.levelCode]!).filter((v) =>
+      v.rule.startsWith('GATE-NO-TRIVIA'),
+    );
+    expect(findings).toHaveLength(1);
+    expect(findings[0]!.message).toContain('speaker-identify');
+  });
+
+  it('the replaced M5 items are concept-transfer, anchored to taught concepts', () => {
+    const m51 = fm().exercises['ex-fm01-v3-m5-1'];
+    const m52 = fm().exercises['ex-fm01-v3-m5-2'];
+    expect(m51?.type).toBe('response-select');
+    expect(m51?.assessesConcepts).toContain('gr-dewa-arimasen');
+    expect(m52?.type).toBe('response-select');
+    expect(m52?.assessesConcepts).toContain('chrk-wakarimashita');
+    // and no gate item asks WHO said a line any more
+    expect(Object.values(fm().exercises).some((e) => e.type === 'speaker-identify')).toBe(false);
+  });
+});

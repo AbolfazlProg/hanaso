@@ -51,6 +51,17 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<GateResult | null>(null);
   const [gateError, setGateError] = useState<string | null>(null);
+  /* FINAL-QUALITY CP-4 — the instant per-question feedback law: the learner
+   * answers ONE question, the server grades it (the key never ships
+   * pre-answer), and the correct answer + explanation land IMMEDIATELY —
+   * never a full-quiz wait. */
+  const [grading, setGrading] = useState(false);
+  const [feedback, setFeedback] = useState<{
+    correct: boolean;
+    correctLabel: string | null;
+    correctOptionId: string | null;
+    explainFa: string;
+  } | null>(null);
 
   const ex = exercises[index];
   const isLast = index === exercises.length - 1;
@@ -92,6 +103,41 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
       }
     };
   }, [index, listenPrompt?.opus]);
+
+  const gradeOne = useCallback(async () => {
+    if (!ex) return;
+    const answer = ex.options
+      ? selected
+        ? { kind: 'option', optionId: selected }
+        : null
+      : ex.chunks && ordered.length === ex.chunks.length
+        ? { kind: 'order', orderedIds: ordered }
+        : null;
+    if (!answer) return;
+    setGrading(true);
+    try {
+      const res = await fetch('/api/curriculum/mastery', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'grade', chapterSlug, exerciseId: ex.id, answer }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        data?: { correct: boolean; correctLabel: string | null; correctOptionId: string | null; explainFa: string };
+        error?: { message?: string };
+      };
+      if (res.ok && json.ok && json.data) {
+        setAnswers((a) => ({ ...a, [ex.id]: answer as { kind: string; optionId?: string; orderedIds?: string[] } }));
+        setFeedback(json.data);
+      } else {
+        setGateError(json.error?.message ?? 'بررسی پاسخ ناموفق بود — دوباره تلاش کن.');
+      }
+    } catch {
+      setGateError('بررسی پاسخ ناموفق بود — دوباره تلاش کن.');
+    } finally {
+      setGrading(false);
+    }
+  }, [chapterSlug, ex, ordered, selected]);
 
   const record = useCallback(() => {
     if (!ex) return;
@@ -351,24 +397,32 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
         )}
 
         {ex.options ? (
-          <div role="radiogroup" className="flex flex-col gap-2">
-            {ex.options.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                role="radio"
-                aria-checked={selected === opt.id}
-                onClick={() => setSelected(opt.id)}
-                className={[
-                  'min-h-11 rounded-md border px-4 py-3 text-start text-body transition-colors',
-                  selected === opt.id
-                    ? 'border-ai bg-indigo-wash font-bold'
-                    : 'border-ink-faint bg-card hover:border-ai',
-                ].join(' ')}
-              >
-                <span dir="auto">{opt.label}</span>
-              </button>
-            ))}
+          <div role="radiogroup" aria-disabled={!!feedback} className="flex flex-col gap-2">
+            {ex.options.map((opt) => {
+              const isCorrect = !!feedback && opt.id === feedback.correctOptionId;
+              const state = feedback
+                ? isCorrect
+                  ? 'border-success bg-success/10 font-bold'
+                  : selected === opt.id
+                    ? 'border-error bg-error/10'
+                    : 'border-ink-faint/50 bg-card opacity-70'
+                : selected === opt.id
+                  ? 'border-ai bg-indigo-wash font-bold'
+                  : 'border-ink-faint bg-card hover:border-ai';
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected === opt.id}
+                  disabled={!!feedback}
+                  onClick={() => setSelected(opt.id)}
+                  className={`min-h-11 rounded-md border px-4 py-3 text-start text-body transition-colors ${state}`}
+                >
+                  <span dir="auto">{opt.label}</span>
+                </button>
+              );
+            })}
           </div>
         ) : ex.chunks ? (
           <div className="flex flex-col gap-3">
@@ -414,8 +468,40 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
         </div>
       )}
 
+      {feedback ? (
+        /* FINAL-QUALITY CP-4 — the instant feedback panel: correct/incorrect,
+         * the correct answer, and the explanation — per question, not at
+         * the end of the quiz. */
+        <div
+          role="status"
+          aria-live="polite"
+          data-gate-feedback={feedback.correct ? 'correct' : 'incorrect'}
+          className={[
+            'flex flex-col gap-2 rounded-md border-2 p-4',
+            feedback.correct ? 'border-success bg-success/5' : 'border-error bg-error/5',
+          ].join(' ')}
+        >
+          <p className={['text-body font-bold', feedback.correct ? 'text-success' : 'text-error'].join(' ')}>
+            {feedback.correct ? fa.curriculum.gateCorrectTitle : fa.curriculum.gateIncorrectTitle}
+          </p>
+          {feedback.correctLabel ? (
+            <p className="text-body text-ink">
+              {fa.curriculum.gateCorrectAnswer}:{' '}
+              <JaBlock className="font-bold" dir="auto">
+                {feedback.correctLabel}
+              </JaBlock>
+            </p>
+          ) : null}
+          {feedback.explainFa ? (
+            <p className="ja-instruct text-small leading-[var(--leading-fa)] text-ink-soft">
+              <SmartMixedFaJaText text={feedback.explainFa} />
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
       <div className="flex items-center gap-3">
-        {index > 0 && (
+        {index > 0 && !feedback ? (
           <button
             type="button"
             onClick={() => {
@@ -429,37 +515,56 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
           >
             قبلی
           </button>
-        )}
-        {!isLast ? (
-          <button
-            type="button"
-            onClick={() => {
-              record();
-              const nxt = exercises[index + 1]!;
-              setIndex(index + 1);
-              setSelected(nxt.options ? (answers[nxt.id]?.optionId ?? null) : null);
-              setOrdered(nxt.chunks ? ((answers[nxt.id]?.orderedIds as string[] | undefined) ?? []) : []);
-            }}
-            disabled={ex.options ? !selected : ex.chunks ? ordered.length !== ex.chunks.length : true}
-            className="flex h-11 items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px disabled:opacity-45"
-          >
-            {fa.curriculum.continueBlock}
-            <ArrowLeft aria-hidden className="size-4" />
-          </button>
+        ) : null}
+        {feedback ? (
+          !isLast ? (
+            <button
+              type="button"
+              onClick={() => {
+                const nxt = exercises[index + 1]!;
+                setIndex(index + 1);
+                setSelected(nxt.options ? (answers[nxt.id]?.optionId ?? null) : null);
+                setOrdered(nxt.chunks ? ((answers[nxt.id]?.orderedIds as string[] | undefined) ?? []) : []);
+                setFeedback(null);
+              }}
+              data-gate-next
+              className="flex h-11 items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px"
+            >
+              {fa.curriculum.gateNextQuestion}
+              <ArrowLeft aria-hidden className="size-4" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setFeedback(null);
+                void submit();
+              }}
+              disabled={submitting}
+              aria-busy={submitting}
+              data-testid="gate-submit"
+              data-gate-finish
+              className="flex h-11 items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px disabled:opacity-45"
+            >
+              {submitting ? (
+                <Loader2 aria-hidden className="size-4 motion-safe:animate-[spin_var(--dur-spin)_linear_infinite]" />
+              ) : null}
+              {fa.curriculum.gateSeeResult}
+            </button>
+          )
         ) : (
           <button
             type="button"
-            onClick={submit}
-            disabled={submitting || (ex.options ? !selected : ex.chunks ? ordered.length !== ex.chunks.length : true)}
-            aria-busy={submitting}
-            data-testid="gate-submit"
+            onClick={() => void gradeOne()}
+            disabled={grading || (ex.options ? !selected : ex.chunks ? ordered.length !== ex.chunks.length : true)}
+            aria-busy={grading}
+            data-gate-check
             className="flex h-11 items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px disabled:opacity-45"
           >
-            {/* TASK-HANASO-22 §11: a slow network must SHOW the click registered. */}
-            {submitting ? (
+            {grading ? (
               <Loader2 aria-hidden className="size-4 motion-safe:animate-[spin_var(--dur-spin)_linear_infinite]" />
             ) : null}
-            {fa.curriculum.gateSubmit}
+            {fa.curriculum.gateCheck}
           </button>
         )}
       </div>

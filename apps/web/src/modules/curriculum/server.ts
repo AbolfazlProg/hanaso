@@ -226,8 +226,28 @@ export async function chapterAccessStatus(
     return { locked: false, prerequisiteSlug: null, prerequisiteTitleFa: null };
   }
   const state = await (await import('@/lib/poc/stores')).getChapterProgressStore().get(userId, prereq.slug);
+  if (state?.status === 'understood') {
+    return { locked: false, prerequisiteSlug: null, prerequisiteTitleFa: null };
+  }
+  /* FINAL-QUALITY CP-4 (the owner's order): the gate is a DIAGNOSTIC, never
+   * a wall — the prerequisite chapter also opens when every CORE station
+   * (the gate walk included) is COMPLETED, whatever the gate score was. The
+   * verdict still records `understood` for the catalog/mastery display; it
+   * just no longer blocks the path. */
+  const coreSlugs = prereq.stations.filter((st) => st.core).map((st) => st.slug);
+  if (coreSlugs.length > 0) {
+    const stationStates = await (
+      await import('@/lib/poc/stores')
+    )
+      .getStationProgressStore()
+      .listForUnit(userId, coreSlugs);
+    const done = new Set(stationStates.filter((st) => st.status === 'completed').map((st) => st.stationSlug));
+    if (coreSlugs.every((slug) => done.has(slug))) {
+      return { locked: false, prerequisiteSlug: null, prerequisiteTitleFa: null };
+    }
+  }
   return {
-    locked: state?.status !== 'understood',
+    locked: true,
     prerequisiteSlug: prereq.slug,
     prerequisiteTitleFa: prereq.titleFa,
   };

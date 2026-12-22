@@ -118,3 +118,49 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   punctuation, Japanese chips clean — «Layout is correct; no bidi fixes
   needed». Screenshots: download/m3-cp3-grammar-mixed.png,
   m3-cp3-cloze-mixed.png.
+
+## CP-4 — 2026-12-22 — the Final Chapter Gate becomes a diagnostic (branch `fix/final-quality`)
+
+- **The forbidden content replaced** (fm01 v3 gate bank, 2 items):
+  - `ex-fm01-v3-m5-1` was `speaker-identify` («این ردّ مؤدبانه را چه کسی
+    می‌گوید؟» — pure who-said-what recall) → now a polite-denial TRANSFER:
+    «رفیقت فکر می‌کند تو ژاپنی هستی — مؤدبانه ردش کن» (gr-dewa-arimasen, a
+    situation the learner never saw).
+  - `ex-fm01-v3-m5-2` was recall of Yamada's exact reaction → now a
+    わかりました transfer: «همکلاسی‌ات تو را از تغییر ساعت کلاس باخیر می‌کند —
+    چه می‌گویی؟» (chrk-wakarimashita).
+  - The kana-chapter gate bank was already concept-based (25 items) — audited,
+    untouched.
+- **The GATE-NO-TRIVIA validator rule** (`validation.ts`): speaker-identify
+  and dialogue-order items can never ship in a mastery bank again — content
+  validation fails loudly (pinned by a new test that plants a forbidden item
+  and expects the violation).
+- **Instant per-question feedback** (`mastery-gate.tsx` + the mastery route's
+  new `action:'grade'`): answer → «بررسی پاسخ» → the correct/incorrect
+  verdict + THE CORRECT ANSWER + the explanation, immediately (the key never
+  ships pre-answer; post-answer it IS the feedback). The options lock, the
+  correct one is highlighted; order questions show the correct order as
+  readable Japanese (never internal chunk ids — a QA-caught bug, fixed). The
+  last question's button becomes «دیدن نتیجهٔ آزمون» → the verdict screen
+  with the per-station remediation suggestions.
+- **The gate no longer blocks the path** (`chapterAccessStatus`): the
+  prerequisite chapter also opens when every CORE station is completed —
+  the verdict stays recorded (understood/catalog/mastery display) but a low
+  score never walls the learner; the gate is diagnostic. An incomplete core
+  path still locks honestly.
+- **The content pack regenerated** (extract-chapter + generate-pack): the
+  ch02 authoring pack round-trips to the new chapter payload again.
+- **Tests**: 3 new gate-law tests (forbidden-types rejection, the replaced
+  items are anchored transfers, the real banks are clean) + the unlock-law
+  tests rewritten for the new law. Unit **1961/1961 (181 files)** ·
+  integration PG18 **126 passed + 8 skipped** · EQA 57/57 · typecheck ✓ ·
+  eslint ✓ · prettier ✓ · build ✓.
+- **Real Chromium QA** (390×844, fm01 core seeded): the gate flows
+  question-by-question — wrong pick → «نادرست / پاسخ درست: کیم هم چینی است؟ /
+  キムさんも ちゅうごくじんですか…»; the order question shows «پاسخ درست:
+  かんこく から きました»; the final screen shows «هنوز کامل نشده» with 11
+  per-station remediation links; the NEW transfer M5 item served live
+  (すみません/わかりました/はじめまして). The unlock law live: with the
+  prerequisite's core path completed but NO passed gate, the next chapter
+  opens (verified on /learn/kana-expansion-01 — no lock notice).
+  Screenshots: m3-cp4-gate-feedback.png, m3-cp4-gate-result.png.

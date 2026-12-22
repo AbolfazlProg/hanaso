@@ -119,6 +119,13 @@ only in the sandbox/CI.
   station copy, card notes) renders through the one bidi engine; structural
   tests pin the law; live DOM + VLM verification passed.
 
+## CP-4 status (2026-12-22) — DONE
+
+- The gate: concept-transfer items (speaker-identify/reaction-recall
+  replaced), GATE-NO-TRIVIA validator, instant per-question feedback (the
+  grade action + the feedback panel), and the core-complete unlock law. The
+  ch02 pack regenerated.
+
 ## Next step
 
-CP-4 (the Final Chapter Gate redesign).
+CP-5 (the daily-goal counting law).
