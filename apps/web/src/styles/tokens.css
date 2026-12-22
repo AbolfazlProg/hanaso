@@ -180,6 +180,11 @@
   --color-ai-deep: #16324a;
   --color-shu: #c2401c;
   --color-shu-deep: #a33317;
+  /* FINAL-QUALITY CP-6 — the hanko's carved face: a THEME-STABLE art token.
+     A stamp impression is always vermilion-on-paper whatever the learner's
+     theme; the dark palette re-inks SURFACES (--color-paper) but must never
+     re-ink the carving, so appearance.css deliberately does NOT override it. */
+  --color-seal-paper: #faf7ef;
   --color-indigo: #173049;
   --color-indigo-deep: #12253a;
   --color-indigo-mist: #c9d8e4;

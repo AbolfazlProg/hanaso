@@ -211,3 +211,39 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   **«۲ از ۵ پاسخ»**, bar 40% (`aria-valuenow=40`). The OLD counter would
   have shown «۵ از ۵» + «هدف امروز کامل شد» — a false completion. Screenshot:
   m3-cp5-goal-card.png.
+
+## CP-6 — 2026-12-23 — the seal's dark backdrop root-caused + fixed (branch `fix/final-quality`)
+
+- **Reproduced + root-caused (not assumed)**: the audit guessed the dark
+  card showed as a rectangle behind the round stamp. The live reproduction
+  (dark, 390×844, a seeded completed station) + pixel math + VLM found the
+  real culprit INSIDE the seal: the paper-fiber grain layer
+  (`filter=url(#aizen-seal-grain)` on a circle) — `feTurbulence` paints its
+  whole filter region, a ~167px SQUARE that the source circle never clips,
+  and its `feColorMatrix` emits warm paper at up to 35% alpha. On the light
+  card that square is invisible (paper on paper — why every light-mode QA
+  passed); on the dark card it read as a lighter navy square behind the
+  round vermilion stamp (corners measured (44,53,63) vs card (23,33,44);
+  VLM: «a misplaced dark tile», quality 4/10).
+- **The fix (the bug)**: the grain circle now carries
+  `clip-path="url(#aizen-seal-clip)"` — the paper fibers can only paint on
+  the impression, where they belong.
+- **The fix (the art token)**: the carving (藍染 glyphs, carved rings,
+  ink-skip chips, shimmer stops) rode `var(--color-paper)` — re-inked to
+  #0f151d by the dark palette (navy strokes on vermilion — the muddy
+  carving the VLM flagged). New THEME-STABLE art token
+  `--color-seal-paper: #faf7ef` in tokens.css (runtime palette, next to
+  --color-shu); appearance.css deliberately does not override it, with a
+  note documenting the exemption (an impression is always
+  vermilion-on-paper — the dark theme must never re-ink the carving).
+- **Laws pinned**: S7 (the grain ALWAYS carries the clip — structural) and
+  S8 (the seal art uses --color-seal-paper, never --color-paper; the dark
+  block has no --color-seal-paper declaration) + the updated S5 vocabulary
+  assertions. Unit **1974/1974** · typecheck ✓ · eslint ✓ · prettier ✓ ·
+  build ✓.
+- **Live re-verification (server restarted on the new build)**: pixels
+  outside the disc are EXACTLY the card color in dark (the old square's
+  marks at diag r=73 read (23,33,44) now — card — vs (45,54,64) before);
+  VLM dark: «no square/rectangle», cream 藍染 carving, **8/10** (was 4/10);
+  light mode unchanged (8/10). Screenshots: m3-cp6-seal-before.png,
+  m3-cp6-seal-after-dark.png, m3-cp6-seal-after-light.png.

@@ -16,6 +16,13 @@
  * S6 — reduced motion: the stamp animation class is bound to token-driven
  *      durations which the design system zeroes under prefers-reduced-motion
  *      (globals.css contract) — asserted structurally here.
+ * S7 — FINAL-QUALITY CP-6, the dark-rectangle law: the paper-fiber grain is
+ *      CLIPPED to the seal disc (feTurbulence paints its whole SQUARE filter
+ *      region — on the dark card that read as a dark rectangle behind the
+ *      round stamp).
+ * S8 — the seal's carved face rides --color-seal-paper, the THEME-STABLE art
+ *      token — never --color-paper (which the dark palette re-inks dark) —
+ *      and the dark palette never overrides it (structural file pins).
  */
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -126,10 +133,36 @@ describe('AizenSeal — TASK-HANASO-21 the completion seal', () => {
     // the vermilion field + the carved paper ring are token-driven, never raw hex
     const html = svg?.innerHTML ?? '';
     expect(html).toContain('var(--color-shu)');
-    expect(html).toContain('var(--color-paper)');
+    expect(html).toContain('var(--color-seal-paper)');
     // ink-skip chips exist (a real impression's uneven edge)
-    const chips = (html.match(/<circle[^>]*fill="var\(--color-paper\)"[^>]*opacity="0\.[0-9]+"[^>]*>/g) ?? []).length;
+    const chips = (html.match(/<circle[^>]*fill="var\(--color-seal-paper\)"[^>]*opacity="0\.[0-9]+"[^>]*>/g) ?? [])
+      .length;
     expect(chips).toBeGreaterThanOrEqual(3);
+  });
+
+  it('S7: the paper-fiber grain is CLIPPED to the disc (never a square behind the stamp)', () => {
+    const { container } = render(<AizenSeal animate={false} label="مهر" />);
+    const html = container.querySelector('svg[role="img"]')?.innerHTML ?? '';
+    // the grain layer carries BOTH the filter and the clip to the seal circle
+    const grain =
+      html.match(/<circle[^>]*filter="url\(#aizen-seal-grain\)"[^>]*>/)?.[0] ??
+      html.match(/<circle[^>]*clip-path="url\(#aizen-seal-clip\)"[^>]*filter="url\(#aizen-seal-grain\)"[^>]*>/)?.[0];
+    expect(grain).toBeTruthy();
+    expect(grain).toContain('clip-path="url(#aizen-seal-clip)"');
+  });
+
+  it('S8: the carved face is THEME-STABLE art — --color-seal-paper, never the re-inkable --color-paper', async () => {
+    const { container } = render(<AizenSeal animate={false} label="مهر" />);
+    const html = container.querySelector('svg[role="img"]')?.innerHTML ?? '';
+    expect(html).toContain('var(--color-seal-paper)');
+    expect(html).not.toContain('var(--color-paper)'); // the dark palette's surface token never re-inks the carving
+    // the design system pins the art token, and the dark palette does NOT override it
+    const { readFileSync } = await import('node:fs');
+    const tokens = readFileSync('src/styles/tokens.css', 'utf8');
+    expect(tokens).toMatch(/--color-seal-paper: #faf7ef;/);
+    const dark = readFileSync('src/styles/appearance.css', 'utf8');
+    const darkBlock = dark.slice(dark.indexOf("html[data-theme='dark'] {"));
+    expect(darkBlock.slice(0, darkBlock.indexOf('}') + 1)).not.toContain('--color-seal-paper:'); // a DECLARATION would re-ink the carving; the explanatory comment mentions the token by name only
   });
 
   it('S1: a FRESH completion renders the seal WITH the ceremonial stamp class', async () => {

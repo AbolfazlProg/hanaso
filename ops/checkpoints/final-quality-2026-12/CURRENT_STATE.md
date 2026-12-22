@@ -151,6 +151,31 @@ only in the sandbox/CI.
   shows **«۲ از ۵ پاسخ»** with the bar at 40% — NOT the raw 5 the old
   counter would have shown («۵ از ۵» — a false «goal reached»).
 
+## CP-6 status (2026-12-23) — DONE
+
+- THE DARK RECTANGLE, root-caused and killed: it was NOT the card — it was
+  the seal's own paper-fiber GRAIN layer. `feTurbulence` paints its whole
+  filter region (a SQUARE, ~167px, unclipped by the source circle), and its
+  feColorMatrix emits warm paper at up to 35% alpha — invisible on the
+  light card (paper on paper), but on the dark card a lighter navy square
+  behind the round stamp (reproduced: pixels (44,53,63) vs card (23,33,44)
+  at the art corners; VLM: «a dark gray square behind the stamp», 4/10).
+  Fix: the grain circle is now `clip-path`ed to the seal disc.
+- The seal's carved face is now THEME-STABLE ART: the glyphs/rings/chips/
+  shimmer rode `var(--color-paper)`, which the dark palette re-inks to
+  #0f151d — navy strokes on vermilion (the muddy carving VLM noted). New
+  `--color-seal-paper: #faf7ef` (tokens.css, runtime palette) — the dark
+  palette deliberately does NOT override it (documented in appearance.css).
+- Laws pinned by tests (S7: the grain always carries the clip; S8: the seal
+  art uses --color-seal-paper, never --color-paper, and the dark block has
+  no --color-seal-paper declaration). Unit **1974/1974** · typecheck/eslint/
+  prettier ✓ · build ✓.
+- Re-verified live (server restarted on the new build): pixels outside the
+  disc are exactly the card color in dark; VLM dark **8/10** (was 4/10,
+  «no square/rectangle», cream 藍染 carving); light mode unchanged (8/10).
+  Screenshots: m3-cp6-seal-before.png, m3-cp6-seal-after-dark.png,
+  m3-cp6-seal-after-light.png.
+
 ## Next step
 
-CP-6 (the station-completion seal's dark backdrop).
+CP-7 (button & colour design-system quality).
