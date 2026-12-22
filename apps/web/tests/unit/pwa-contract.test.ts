@@ -79,6 +79,16 @@ describe('service worker — offline shell, cache policy, safe update', () => {
     expect(sw).toContain('caches.match(OFFLINE_URL');
   });
 
+  it('FINAL-QUALITY CP-2: ranged media requests are NEVER cached and a cache failure never breaks a good response', () => {
+    /* The production audio outage: media elements issue ranged reads (the
+     * server answers 206) and Cache.put REJECTS partial responses — the old
+     * handler caught that throw and collapsed into Response.error(), so
+     * every first-listen play() promise never settled. */
+    expect(sw).toContain("req.headers.has('range')");
+    expect(sw).toContain('fresh.status === 200');
+    expect(sw).not.toMatch(/caches\.open[\s\S]{0,80}await cache\.put/);
+  });
+
   it('does NOT auto-activate an update (the learner taps the update bar)', () => {
     const installBlock = sw.slice(sw.indexOf("addEventListener('install'"), sw.indexOf("addEventListener('activate'"));
     expect(installBlock).not.toContain('self.skipWaiting()');

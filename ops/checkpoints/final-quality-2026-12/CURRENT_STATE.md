@@ -106,6 +106,13 @@ only in the sandbox/CI.
   owner's scenario re-run live: the journey header shows «حساب» after a
   station completes. Unit 1952/1952 · typecheck/eslint/prettier green.
 
+## CP-2 status (2026-12-22) — DONE
+
+- sw.js v5: ranged media never cached, cold cache passes through (206
+  native), warm full entries answer ranged reads; the Sora re-cast with
+  猫使アル at natural pacing (9 lines regenerated, measured selection).
+- Cold-SW Chromium QA: play() resolves, lines advance, native 206s.
+
 ## Next step
 
-CP-2 (audio: the SW range fix + the Sora voice).
+CP-3 (RTL of mixed fa/ja/en text).

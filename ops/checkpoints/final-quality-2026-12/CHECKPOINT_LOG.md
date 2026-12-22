@@ -51,3 +51,42 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   - The header at 390px shows BOTH «حساب» and «تنظیمات» ✓.
   - Guest journey → the login door ✓; the authenticated 404 now resolves
     «حساب» (was the guest door) ✓.
+
+## CP-2 — 2026-12-22 — the audio chain fixed + the Sora re-cast (branch `fix/final-quality`)
+
+- **The service-worker root fix (sw.js v5)**: ranged media requests are NEVER
+  cached and a cache failure can never break a good response —
+  `staleWhileRevalidate` now (1) answers a warm FULL entry even for a ranged
+  read (that is what keeps prepared offline review audio playable), and
+  (2) on a cold cache passes the request through untouched: only a plain
+  200 is cached, asynchronously. The outage: media elements issue
+  `Range: bytes=0-…`, the server answers 206, `Cache.put` REJECTS partial
+  responses, and the old catch collapsed the whole network branch into
+  `Response.error()` — every first-listen `play()` promise never settled
+  (reproduced live before the fix: `TypeError: Failed to fetch`).
+  `cacheFirst` got the same never-lose-a-good-response guard.
+- **The Sora re-cast (猫使アル, style 55)**: the measured comparison
+  (`scripts/sora-cast-compare.mjs`, voicevox_engine 0.26.2 CPU on an
+  isolated offline sandbox) over 8 never-rejected young-female candidates:
+  猫使アル is the most fluent (7.76 chars/sec at speedScale 1.0 vs きりたん
+  7.00, ずんだもん 6.15, 中国うさぎ 5.55) with F0 252.6 Hz (−6.6 st vs
+  miki's measured 369 Hz). All 9 Sora dialogue lines regenerated
+  (`scripts/sora-recast-aru-audio.mjs`) at NATURAL pacing — speedScale 1.0,
+  pre 0.03s / post 0.1s, NO tail breath (the old +0.12s pause was the
+  «مکث‌های طولانی»). Same mastering chain + −23.5 dB RMS. Durations:
+  l4 4017→3388ms, l10 5063→4188ms, l2 1809→1511ms (−16% with a NEW voice,
+  not an artificial speed-up). voices.yaml + manifest + AUDIO_CREDITS.md +
+  the dialogue YAML comments updated (the placeholder-scale f0Hz law kept —
+  the schema spec pins it).
+- **Tests**: the SW contract extended (ranged requests never cached, only
+  200s, no awaited put on the response path) — unit **1953/1953 (180
+  files)** · integration PG18 **126 passed + 8 skipped** · typecheck ✓ ·
+  eslint ✓ · prettier ✓ · build ✓.
+- **Real Chromium QA (cold service worker)**: SW unregistered + caches
+  cleared → the orientation station replay → the dialogue player's
+  `play()` promises RESOLVE and the lines advance l1→l2 (Sora's NEW
+  voice)→l3; the network panel shows native `206` partial media responses
+  (was: no-status failures). Screenshot: download/m3-cp2-audio-playing.png.
+- Honest note: the VOICEVOX engine ran on the isolated sandbox CPU (never
+  the VPS); the owner's ear makes the final voice call — 猫使アル was chosen
+  by measurement (fluency + register + never-rejected status).

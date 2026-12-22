@@ -15,7 +15,7 @@
  *     - `message` SKIP_WAITING → the explicit update action only (the new
  *       worker waits; the app never reloads the learner behind their back).
  */
-const VERSION = 'hanaso-pwa-v4';
+const VERSION = 'hanaso-pwa-v5';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
@@ -157,9 +157,12 @@ async function cacheFirst(req, cacheName) {
   if (cached) return cached;
   try {
     const fresh = await fetch(req);
-    if (fresh && fresh.ok) {
+    if (fresh && fresh.status === 200) {
+      /* A cache failure must NEVER lose a good response (see the media law
+       * below — the FINAL-QUALITY CP-2 root cause). */
+      const copy = fresh.clone();
       const cache = await caches.open(cacheName);
-      await cache.put(req, fresh.clone());
+      void cache.put(req, copy).catch(() => undefined);
     }
     return fresh;
   } catch {
@@ -169,17 +172,39 @@ async function cacheFirst(req, cacheName) {
 
 async function staleWhileRevalidate(req, cacheName, maxEntries) {
   const cache = await caches.open(cacheName);
+  /* A warm FULL entry answers the media element even for its ranged reads
+   * (browsers accept a 200 body for a range request — this is exactly what
+   * keeps the prepared offline review audio playable). */
   const cached = await cache.match(req, { ignoreSearch: false });
-  const network = fetch(req)
-    .then(async (fresh) => {
-      if (fresh && fresh.ok) {
-        await cache.put(req, fresh.clone());
-        await trimCache(cache, maxEntries);
-      }
-      return fresh;
-    })
-    .catch(() => null);
-  return cached || (await network) || Response.error();
+  if (cached) {
+    void fetch(req)
+      .then(async (fresh) => {
+        if (fresh && fresh.status === 200 && !req.headers.has('range')) {
+          await cache.put(req, fresh.clone());
+          await trimCache(cache, maxEntries);
+        }
+      })
+      .catch(() => undefined);
+    return cached;
+  }
+  /* Cold cache: pass the request through UNTOUCHED. Media elements issue
+   * ranged reads (Range: bytes=0-…); the server answers 206, and Cache.put
+   * REJECTS partial responses — the old handler caught that put() throw and
+   * collapsed the whole network branch into Response.error(), which is why
+   * every first-listen play() promise never settled (the production audio
+   * outage). Only a plain full 200 is cached — asynchronously, so a cache
+   * failure can never break the response. */
+  try {
+    const fresh = await fetch(req);
+    if (fresh && fresh.status === 200 && !req.headers.has('range')) {
+      const copy = fresh.clone();
+      void cache.put(req, copy).catch(() => undefined);
+      void trimCache(cache, maxEntries).catch(() => undefined);
+    }
+    return fresh;
+  } catch {
+    return Response.error();
+  }
 }
 
 async function trimCache(cache, maxEntries) {
