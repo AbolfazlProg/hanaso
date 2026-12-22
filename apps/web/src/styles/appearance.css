@@ -1,0 +1,132 @@
+/* ============================================================================
+   HANASO — APPEARANCE (Phase-3 CP-3, 2026-12-21)
+   ----------------------------------------------------------------------------
+   Three learner choices, applied on <html> by the pre-paint script:
+     data-theme         light | dark
+     data-font-scale    sm | md | lg
+     data-reduced-motion system | reduce
+
+   DARK PALETTE — a designed dark theme, NOT an inversion: deep ink-navy
+   surfaces, warm cream text, the structural indigo kept dark for FILLS
+   (buttons keep their cream text) while TEXT accents get light tints. The
+   light theme is untouched (the cream/navy HANASO identity law).
+   ========================================================================== */
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* surfaces */
+  --color-paper: #0f151d;
+  --color-card: #17212c;
+  --color-surface-warm: #1c2733;
+  --color-surface-muted: #1c2733;
+  --color-surface-sunken: #0a1017;
+
+  /* the structural indigo — fills stay dark so cream text keeps its contrast */
+  --color-indigo: #2e4a64;
+  --color-indigo-deep: #20374c;
+  --color-indigo-mist: #b9cbdc;
+  --color-indigo-wash: #1b2836;
+
+  /* ink — TEXT goes light; solid ink FILLS are pinned below */
+  --color-ink: #ece7db;
+  --color-ink-soft: #c3bbae;
+  --color-ink-faint: #98a2ae;
+
+  /* accents — fills keep enough depth for cream; text tints are overridden */
+  --color-ai: #2a5c80;
+  --color-ai-deep: #1c425f;
+  --color-shu: #c2401c;
+  --color-shu-deep: #a33317;
+
+  /* states — light enough to READ as text on the dark paper */
+  --color-success: #8cc7a5;
+  --color-error: #f0a08c;
+  --color-warning: #e3c26f;
+  --color-info: #9cc0dc;
+
+  --color-scrim: rgba(0, 0, 0, 0.6);
+  --color-overlay-audio: rgba(10, 15, 21, 0.86);
+}
+
+/* -- text accents: readable on the dark surfaces (the tokens above stay dark
+   enough to be FILLS with cream text) ------------------------------------- */
+html[data-theme='dark'] .text-indigo,
+html[data-theme='dark'] .group-hover\:text-indigo,
+html[data-theme='dark'] .group-hover\:text-indigo-deep,
+html[data-theme='dark'] .hover\:text-indigo,
+html[data-theme='dark'] .hover\:text-indigo-deep {
+  color: #a9c6df;
+}
+html[data-theme='dark'] .text-indigo-deep,
+html[data-theme='dark'] .text-indigo-mist {
+  color: #c4d8e8;
+}
+html[data-theme='dark'] .text-ai,
+html[data-theme='dark'] .hover\:text-ai {
+  color: #9cc0dc;
+}
+html[data-theme='dark'] .text-ai-deep,
+html[data-theme='dark'] .hover\:text-ai-deep {
+  color: #b9d5ea;
+}
+html[data-theme='dark'] .text-shu,
+html[data-theme='dark'] .text-shu-deep {
+  color: #f08a63;
+}
+
+/* -- solid fills that must keep their depth (cream text on them) ------------ */
+html[data-theme='dark'] .bg-ink {
+  background-color: #2b2a28;
+}
+html[data-theme='dark'] .bg-ink\/40 {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+html[data-theme='dark'] .bg-success {
+  background-color: #2f6b4f;
+}
+html[data-theme='dark'] .bg-error {
+  background-color: #8a3325;
+}
+html[data-theme='dark'] .bg-warning {
+  background-color: #6b5518;
+}
+
+/* -- focus rings must stay visible on the dark surfaces -------------------- */
+html[data-theme='dark'] .outline-ai,
+html[data-theme='dark'] .focus-visible\:outline-ai,
+html[data-theme='dark'] .focus\:outline-ai {
+  outline-color: #9cc0dc;
+}
+
+/* --------------------------------------------------------------------------
+   TYPE SCALE — a root rem scale: every rem token (text, spacing, card sizes)
+   scales together, so cards/buttons keep their proportions. Japanese,
+   furigana and the Writing Canvas keep their relative sizes.
+   -------------------------------------------------------------------------- */
+html[data-font-scale='sm'] {
+  font-size: 93.75%;
+}
+html[data-font-scale='lg'] {
+  font-size: 112.5%;
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION — the manual choice collapses CSS durations/transitions while
+   every functional feedback (state change, toast, aria live, canvas result)
+   still happens instantly. The OS `prefers-reduced-motion` blocks remain for
+   the «system» choice; JS surfaces read `lib/appearance/motion.ts`, which
+   honors this attribute too.
+   -------------------------------------------------------------------------- */
+html[data-reduced-motion='reduce'] *,
+html[data-reduced-motion='reduce'] *::before,
+html[data-reduced-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

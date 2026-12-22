@@ -127,3 +127,51 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
 - Honest limits: full lessons/stations/generation stay OUT of scope (per the
   order); audio/writing assets are prefetched best-effort (a never-fetched
   asset degrades that card offline); re-preparing is required after a sync.
+
+## CP-3 — 2026-12-22 — Dark mode, type scale, reduced motion (branch `feat/phase3-general-features`)
+
+- **Recovered and redone**: a sandbox recycle rolled the local tree back to the
+  pre-branch snapshot; CP-0..CP-2 were safe on origin (f7a4ce5, 5c69ee5,
+  45ea706) and CP-3 was rebuilt from the recorded content and re-verified.
+  (The QA Postgres data dir survived — only its empty structural dirs had to
+  be recreated; the QA DB with the vocab cards was intact.)
+- **Server prefs**: migration `0023_appearance_prefs` (additive: `theme`,
+  `font_scale`, `reduced_motion` with safe defaults) + schema + the prefs
+  store/API extended (`GET/POST /api/settings/prefs` carries all three;
+  `validatePrefsPatch` rejects anything outside the legal sets).
+- **Pre-paint + sync**: `components/appearance/appearance-script.tsx` applies
+  `data-theme` / `data-font-scale` / `data-reduced-motion` from localStorage
+  in the root `<head>` BEFORE hydration (no flash); `appearance-sync.tsx`
+  follows the OS theme and other tabs, and — only when the device has NO
+  local choice — pulls the server preference once per session (cross-device
+  persistence; a local choice always wins).
+- **Dark palette** (`styles/appearance.css`): a designed dark theme, not an
+  inversion — deep ink-navy surfaces (#0f151d/#17212c), warm cream text, the
+  structural indigo kept DARK for fills (buttons keep cream contrast) while
+  text accents get light tints; solid `bg-ink`/`bg-success`/`bg-error`/
+  `bg-warning` keep their depth; focus rings lightened; the cream/navy light
+  identity untouched. The one raw `bg-white` was replaced by `bg-card`.
+- **Type scale**: root rem scale (`sm` 93.75%, `md` 100%, `lg` 112.5%) — every
+  rem token scales together, so cards/buttons keep their proportions.
+- **Reduced motion**: `data-reduced-motion="reduce"` collapses CSS animation/
+  transition durations while functional feedback stays; the OS
+  `prefers-reduced-motion` blocks remain for «system»; `lib/appearance/motion.ts`
+  makes the JS surfaces honor the manual choice too (4 files, 6 call sites:
+  dialogue scene, section journey ×3, kana card, kanji writing). Forcing
+  motion against the OS is deliberately NOT offered (a11y honesty).
+- **Settings UI**: `app/settings/appearance-settings.tsx` — three accessible
+  radiogroups, instant local apply + debounced POST; a save failure is shown.
+- **Tests**: `appearance.test.tsx` (9: normalize, theme resolution, read/
+  write/apply, OS theme, JS motion helper, pre-paint script, settings
+  interaction + POST, prefs validation); prefs integration test extended
+  with appearance persistence + validation; the offline-pack spec typing
+  tightened (`entry!`). Gates: typecheck ✓ · eslint ✓ · prettier ✓ · unit
+  **1892/1892 (170 files)** · integration PG18 **124 passed + 8 skipped
+  (23 files)** · build ✓ · migration 0023 applied on the QA DB.
+- **Real Chromium QA (redone on the rebuilt code)**: settings dark toggle →
+  bg #0f151d + text #ece7db + root 18px + «ذخیره شد»; reload persisted
+  dark/lg/reduce; NO horizontal overflow on /, /review, /learn, /settings at
+  390×844 and 360×568; POST /api/settings/prefs persisted (verified in the
+  learner_prefs row). Screenshots: download/pwa-cp3-dark-settings.png,
+  pwa-cp3-dark-home-mobile.png, pwa-cp3-dark-home-desktop.png,
+  pwa-cp3-dark-review-lg.png, pwa-cp3-redone-dark-home.png.

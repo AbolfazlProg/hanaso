@@ -188,7 +188,7 @@ export default async function ReviewPage() {
                 {breakdown.map((b) => `${faNum(b.count)} ${b.label.replace(/^مرور /, '')}`).join(' · ')}
               </span>
             ) : null}
-            <span className="mt-3 flex w-fit items-center gap-2 rounded-md bg-paper px-5 py-2.5 text-body font-black text-indigo transition-colors group-hover:bg-white">
+            <span className="mt-3 flex w-fit items-center gap-2 rounded-md bg-paper px-5 py-2.5 text-body font-black text-indigo transition-colors group-hover:bg-card">
               {totalDue > 0 ? fa.reviewHub.reviewAllCta : fa.reviewHub.emptyNote}
               <ArrowLeft aria-hidden className="size-4" />
             </span>

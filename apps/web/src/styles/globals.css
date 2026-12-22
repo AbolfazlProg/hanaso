@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './appearance.css';
 
 /* HANASO base — Persian-first, RTL-safe, WCAG 2.2 AA.
    Japanese text always lives inside explicit `lang="ja" dir="ltr"` blocks.

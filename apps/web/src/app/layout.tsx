@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { Providers } from '@/components/providers';
 import { Toaster } from '@/components/ui/toast';
 import { PwaClient } from '@/components/pwa/pwa-client';
+import { AppearanceScript } from '@/components/appearance/appearance-script';
+import { AppearanceSync } from '@/components/appearance/appearance-sync';
 import { LearnerIdBootstrap } from '@/lib/learner/bootstrap';
 import { LearnerJaProvider } from '@/components/patterns/learner-ja-provider';
 import { getRubyTransportModel } from '@/modules/curriculum/knowledge/learner-ja-server';
@@ -38,6 +40,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="fa" dir="rtl" className={`${vazirmatn.variable} ${zenkaku.variable} ${notoSerifJP.variable}`}>
+      <head>
+        {/* PHASE-3 CP-3 — theme/font/motion apply BEFORE the first paint (no
+            flash); the same keys are written by the settings + sync. */}
+        <AppearanceScript />
+      </head>
       <body>
         {/* DirectionProvider dir="rtl" — الزامی برای رفتار درست Radix در RTL (spike M0-06) */}
         <Providers>
@@ -49,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
               per-learner view fetched once per session by the provider. */}
           <LearnerJaProvider model={getRubyTransportModel()}>{children}</LearnerJaProvider>
           <PwaClient />
+          <AppearanceSync />
           <Toaster />
         </Providers>
       </body>

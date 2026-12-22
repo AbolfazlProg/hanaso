@@ -1,4 +1,5 @@
 'use client';
+import { prefersReducedMotion } from '@/lib/appearance/motion';
 /**
  * HANASO — KanjiWritingCard (SMART-RUBY 2026-11-23 §۴ — mission «اصلاح بخش
  * نوشتاری کانجی»).
@@ -210,7 +211,7 @@ export function KanjiWritingCard({
     const header = document.querySelector('header.sticky');
     const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
     const top = el.getBoundingClientRect().top + window.scrollY - Math.max(0, headerBottom) - 12;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    const reduce = prefersReducedMotion();
     window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
   }, []);
 

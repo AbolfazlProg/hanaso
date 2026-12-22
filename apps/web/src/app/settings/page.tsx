@@ -6,6 +6,7 @@ import { LearnerSettingsForm } from './settings-form';
 import { TimezoneSetting } from './timezone-setting';
 import { NotificationSetting } from './notification-setting';
 import { GoalReminderSettings } from './goal-reminder-settings';
+import { AppearanceSettings } from './appearance-settings';
 import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
 import { getVocabSrsStore, getLearnerPrefsStore } from '@/lib/poc/stores';
 import { hasPreviewAccess } from '@/lib/preview';
@@ -73,6 +74,25 @@ export default async function SettingsPage() {
         <section className="flex flex-col gap-3 rounded-md border-2 border-indigo bg-card p-5" data-settings-profile>
           <h2 className="text-h3 font-bold text-indigo">{fa.settings.profileTitle}</h2>
           <LearnerSettingsForm />
+        </section>
+
+        {/* ---- PHASE-3 CP-3: appearance & accessibility (theme, type scale,
+         * reduced motion) — applied instantly + persisted per learner. ---- */}
+        <section
+          className="flex flex-col gap-4 rounded-md border-2 border-ink-faint bg-card p-5"
+          data-settings-appearance
+        >
+          <div className="flex flex-col gap-1">
+            <h2 className="text-h3 font-bold text-ink">{fa.appearance.title}</h2>
+            <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.appearance.lead}</p>
+          </div>
+          <AppearanceSettings
+            initial={{
+              theme: learnerPrefs?.theme ?? 'system',
+              fontScale: learnerPrefs?.fontScale ?? 'md',
+              reducedMotion: learnerPrefs?.reducedMotion ?? 'system',
+            }}
+          />
         </section>
 
         {/* ---- HOME-DASHBOARD CP-1: the day-law timezone (streak/goal/

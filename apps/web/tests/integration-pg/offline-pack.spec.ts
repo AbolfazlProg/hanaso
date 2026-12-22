@@ -51,7 +51,7 @@ describe('offline pack — the same session view + a date-safe envelope', () => 
     const view = await loadReviewSessionView(USER, 'vocab');
     expect(view.loadFailed).toBe(false);
     expect(view.entries.length).toBeGreaterThan(0);
-    const entry = view.entries[0];
+    const entry = view.entries[0]!;
     expect(entry.kind).toBe('vocab');
     expect(entry.vocabCard?.wordId).toBe(WORD);
     expect(entry.vocabCard?.schedule).toBeTruthy();

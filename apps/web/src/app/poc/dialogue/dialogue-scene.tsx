@@ -1,4 +1,5 @@
 'use client';
+import { prefersReducedMotion } from '@/lib/appearance/motion';
 /**
  * HANASO — PoC dialogue scene (TASK-DLG-POC-01; overhauled in TASK-LEARNING-07 Wave 2) — the player island.
  *
@@ -367,8 +368,7 @@ export function DialogueScene({
     if (!container || !el) return;
     // guards: environments without matchMedia (jsdom, very old browsers) get the
     // smooth default — never a crash in the scroll path.
-    const reduce =
-      typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+    const reduce = prefersReducedMotion();
     const behavior: ScrollBehavior = reduce ? 'auto' : 'smooth';
     const target = comfortScrollTarget(
       {

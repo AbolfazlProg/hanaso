@@ -1,4 +1,5 @@
 'use client';
+import { prefersReducedMotion } from '@/lib/appearance/motion';
 /**
  * HANASO — SectionJourney (TASK-HANASO-16 · icons + locked feedback: TASK-HANASO-22).
  *
@@ -294,7 +295,7 @@ export function SectionJourney({ chapterSlug, initialSectionSlug, nextStationSlu
     const rect = el.getBoundingClientRect();
     const offscreen = rect.top < 0 || rect.bottom > window.innerHeight;
     if (!offscreen) return;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const calm = prefersReducedMotion();
     el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   }, [lockedFeedback]);
 
@@ -361,7 +362,7 @@ export function SectionJourney({ chapterSlug, initialSectionSlug, nextStationSlu
         window.history.replaceState(null, '', url.toString());
       }
       if (!firstRender.current) {
-        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const calm = prefersReducedMotion();
         panelRef.current?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
       }
       firstRender.current = false;
@@ -395,7 +396,7 @@ export function SectionJourney({ chapterSlug, initialSectionSlug, nextStationSlu
     const rect = li.getBoundingClientRect();
     const belowFold = rect.top > window.innerHeight * 0.75 || rect.bottom < 0;
     if (!belowFold) return;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const calm = prefersReducedMotion();
     li.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   }, []);
 

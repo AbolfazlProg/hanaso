@@ -843,6 +843,12 @@ export const learnerPrefs = app.table(
     reminderEnabled: boolean('reminder_enabled').notNull().default(false),
     /** Reminder hour in the LEARNER'S local time (0..23). */
     reminderHour: integer('reminder_hour').notNull().default(20),
+    /** PHASE-3 CP-3: appearance — system | light | dark. */
+    theme: text('theme').notNull().default('system'),
+    /** PHASE-3 CP-3: type scale — sm | md | lg. */
+    fontScale: text('font_scale').notNull().default('md'),
+    /** PHASE-3 CP-3: motion — system | reduce (never forced motion). */
+    reducedMotion: text('reduced_motion').notNull().default('system'),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('learner_prefs_updated_idx').on(t.updatedAt)],

@@ -156,6 +156,18 @@ Every CP: tests → independent commit → push → both checkpoint docs updated
   clientReviewId returned duplicate and did not double-apply. Details in
   CHECKPOINT_LOG.md.
 
+## CP-3 status (2026-12-22) — DONE
+
+- Appearance & accessibility complete: dark palette + type scale + reduced
+  motion, pre-paint application, server-side persistence (migration 0023),
+  settings UI, JS motion helper. Gates: typecheck ✓ eslint ✓ prettier ✓ unit
+  **1892/1892** · integration **124 passed** · build ✓.
+- Real Chromium QA: light/dark computed colors, 18px root, no overflow at
+  390×844 / 360×568, reload persistence, server-side prefs verified in the
+  learner_prefs row.
+- Ops note: a sandbox recycle lost the uncommitted CP-3 tree; CP-0..CP-2 were
+  safe on origin and CP-3 was redone + re-verified (see the CP-3 log entry).
+
 ## Next step
 
-CP-3 (appearance & accessibility).
+CP-4 (shortcuts + command palette).

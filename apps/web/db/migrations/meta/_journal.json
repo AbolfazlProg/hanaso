@@ -162,6 +162,13 @@
       "when": 1801500000000,
       "tag": "0022_daily_reminder",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1801600000000,
+      "tag": "0023_appearance_prefs",
+      "breakpoints": true
     }
   ]
 }
