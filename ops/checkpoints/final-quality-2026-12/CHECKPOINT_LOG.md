@@ -314,3 +314,35 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
 - **The PR**: `fix/final-quality` → `main` (the eight-commit chain, one per
   checkpoint + this audit) — then the official release path only
   (GHA build → GHCR → verified manifest → VPS apply → production verify).
+
+## CP-8 (continued) — 2026-12-23 — the PR + the release record
+
+- **The flake that blocked CI, fixed honestly**: the run failed twice on
+  `Vitest caught 3 unhandled errors — ReferenceError: window is not defined`
+  while every test passed — the pre-existing react-dom scheduler ×
+  environment-teardown race (observed locally ~half the runs BEFORE this
+  mission's diff). Fix: `tests/setup/scheduler-drain.ts` (setupFiles) drains
+  the macrotask queues (setImmediate + setTimeout rounds) after each file
+  while the environment still lives. Three consecutive full-suite runs
+  clean; CI green on the final head.
+- **PR #314** (`fix/final-quality` → `main`): CI green (run 51189886254) →
+  squash-merged as `5db05bc9` — «fix: FINAL QUALITY — header door, audio
+  chain, RTL, the diagnostic gate, the goal law, the seal, the buttons».
+- **The release**: `production-deploy.yml` dispatched (target 5db05bc9,
+  `1.1.0-hanaso47-r01`, no SQL) — the pipeline SUCCEEDED (run 51191256270):
+  image → GHCR (single-manifest digest), the verified release manifest
+  published, tag `v1.1.0-hanaso47-r01` created at 5db05bc9.
+- **The verify**: `production-verify.yml` dispatched (target 5db05bc9,
+  window 25m) polling https://hanaso.ir — the VPS applier (the admin
+  channel, per the release law) lands the release; at dispatch time
+  production still served the previous `1.1.0-hanaso46-r01` healthy
+  (uptime ~9.4h, no downtime). The domain law holds: verify ONLY
+  https://hanaso.ir.
+- **The verify's honest close**: the 25-minute poll window ended with the
+  applier not yet run — the run closed `failure` (PUBLIC DOWN for the
+  TARGET release) while production stayed HEALTHY on `1.1.0-hanaso46-r01`
+  the whole time (uptime monotonic ~9.7h, zero disruption). The release
+  `v1.1.0-hanaso47-r01` is PUBLISHED and WAITING for the owner's admin
+  apply (`infra/deploy/apply-release.sh`, the digest-verified pull); a
+  re-dispatch of `production-verify.yml` (target 5db05bc9 /
+  1.1.0-hanaso47-r01) confirms the landing whenever the applier runs.
