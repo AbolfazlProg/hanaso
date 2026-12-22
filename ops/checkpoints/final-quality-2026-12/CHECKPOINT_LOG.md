@@ -164,3 +164,50 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   prerequisite's core path completed but NO passed gate, the next chapter
   opens (verified on /learn/kana-expansion-01 — no lock notice).
   Screenshots: m3-cp4-gate-feedback.png, m3-cp4-gate-result.png.
+
+## CP-5 — 2026-12-23 — the daily-goal counting law fixed (branch `fix/final-quality`)
+
+- **The law (owner)**: the goal counter is TODAY's UNIQUE primary items whose
+  post-review due LEFT the local day's review loop — not the count of all
+  rating events. The audit (CP-0) confirmed `goal-card` rode
+  `activity.todayReviews` = every Again/Hard/Good/Easy press, so a learner
+  mashing Again on one card could «reach» the goal and a reminder would stay
+  silent while nothing was actually cleared.
+- **The two-counters law**: `todayReviews` stays the RAW press count — the
+  no-goal reminder's quiet-day evidence (a day of pure Again loops is real
+  work, never «quiet»); the NEW `todayGoalItems` is the goal counter. The
+  reminder's goal-met check rides the new counter; its quiet-day check keeps
+  the raw one. The goal card displays only the law.
+- **Identity**: the counter dedupes on the review queue's own primary-item
+  identity (`domain\0id`) — the kana DIMENSION and the vocab FACET are not
+  identity (two dimensions of one kana = one item), and an item that left
+  the loop cannot be served again today, so «any leaving rating» == «the
+  leaving rating».
+- **Leaving the loop**: `localDayKey(due_after, tz) > todayKey` — the
+  engine-persisted post-rating due is the evidence; derived on every read,
+  so a later re-review that finally graduates the item counts on the next
+  render, and a timezone change re-derives the same history honestly.
+- **Implementation**: the Pg activity store's UNION read now carries each
+  revlog row's domain/item/due_after (the legacy fsrs and station rows
+  included); the resolver derives the counter in one pass; every in-memory
+  engine store's activity reader (`reviewLogForUser`) reports the same two
+  facts (their revlogs already kept them — no second bookkeeping).
+- **Tests**: +9 goal-law unit tests (leaving counts, in-loop never counts,
+  same-item dedupe, dimension dedupe, yesterday's leaving never counts, the
+  near-midnight tz boundary, the derived-on-read law, the tz-change
+  re-derivation, fact-less rows never crash) + the reminder's
+  two-counter laws (raw presses never satisfy a set goal; Again-loops are
+  never «quiet») + a NEW PG18 integration spec pinning the law against the
+  real union read (kana dedupe across dimensions + in-loop Again + a legacy
+  row). Unit **1972/1972 (181 files)** · integration **127 passed + 8
+  skipped (24 files)** · typecheck ✓ · eslint ✓ · prettier ✓.
+  (One pre-existing flake observed twice under `pnpm -r`: react-dom's
+  scheduler firing after jsdom teardown — «window is not defined» —
+  unrelated to this diff; clean on re-run.)
+- **Real browser e2e** (`qa_cp5`, 390×844, goal 5 set through the in-home
+  editor): 5 REAL engine presses seeded (two words graduated out of today by
+  their own learning steps — dues Dec 24; one word's single Again stays
+  inside today's loop — 5 revlog rows in the DB) → the card shows
+  **«۲ از ۵ پاسخ»**, bar 40% (`aria-valuenow=40`). The OLD counter would
+  have shown «۵ از ۵» + «هدف امروز کامل شد» — a false completion. Screenshot:
+  m3-cp5-goal-card.png.

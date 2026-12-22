@@ -126,6 +126,31 @@ only in the sandbox/CI.
   grade action + the feedback panel), and the core-complete unlock law. The
   ch02 pack regenerated.
 
+## CP-5 status (2026-12-23) — DONE
+
+- THE DAILY-GOAL COUNTING LAW: the counter is TODAY's UNIQUE primary items
+  whose post-review due LEFT the local day's review loop — a rating that
+  keeps the item inside today's loop (Again, a short Hard step) never
+  advances the goal, and one item counts once however often it was rated
+  today (dedupe on the queue identity: the kana dimension and the vocab
+  facet are NOT identity). Derived on read under the learner's tz; the raw
+  press count stays a separate honest number (`todayReviews` — the
+  no-goal reminder's quiet-day law, so a day of pure Again loops is real
+  work, never «quiet»).
+- Implementation: the activity store's union read now carries each revlog
+  row's primary-item identity + `due_after`; the resolver derives
+  `todayGoalItems`; the goal card and the reminder both ride the law.
+- In-memory twins: every engine store's activity reader now reports
+  `{at, itemKey, dueAfter}` rows (the same two facts the Pg read carries).
+- Tests: unit 1972/1972 · PG18 integration 127 passed (the new CP-5 spec
+  pins the law against the real union read: dedupe + in-loop Again never
+  counts) · typecheck/eslint/prettier green.
+- REAL browser e2e (`qa_cp5`, 390×844): goal 5 set through the in-home
+  editor; 5 real engine presses seeded (two words graduated out of today +
+  one Again that stayed in the loop — 5 revlog rows in the DB) → the card
+  shows **«۲ از ۵ پاسخ»** with the bar at 40% — NOT the raw 5 the old
+  counter would have shown («۵ از ۵» — a false «goal reached»).
+
 ## Next step
 
-CP-5 (the daily-goal counting law).
+CP-6 (the station-completion seal's dark backdrop).

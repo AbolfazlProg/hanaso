@@ -21,10 +21,21 @@ import { sql } from 'drizzle-orm';
 import { getDbClient } from '@/db/client';
 import { localDayKey, shiftDayKey, streakLaw } from './day-law';
 
-/** One real-activity event (already user-scoped). */
+/**
+ * One real-activity event (already user-scoped). A REVIEW event also
+ * carries the PRIMARY-item identity (`itemKey` = `${domain}\u0000${id}` — the
+ * same identity the review queues dedupe on: the kana dimension and the
+ * vocab facet are NOT identity) and the item's due AFTER that rating
+ * (`dueAfter` — the engine-persisted FSRS schedule, the honest evidence
+ * for the daily-goal law). Station events carry neither.
+ */
 export interface ActivityEvent {
   at: Date;
   kind: 'review' | 'station';
+  /** Review only: the primary-item identity (never two queues' items colliding). */
+  itemKey?: string;
+  /** Review only: the item's post-rating due (undefined on station events). */
+  dueAfter?: Date;
 }
 
 export interface DashboardActivityStore {
@@ -34,31 +45,47 @@ export interface DashboardActivityStore {
 
 /* ------------------------------------------------------------------ Pg twin */
 
-/** Reads the SAME revlog/completion tables the engines write (one query). */
+/** Reads the SAME revlog/completion tables the engines write (one query).
+ *  Review rows ride with their primary-item identity + the post-rating due
+ *  (the daily-goal law's two facts); station rows carry neither. */
 export class PgDashboardActivityStore implements DashboardActivityStore {
   async listActivity(userId: string, since: Date): Promise<ActivityEvent[]> {
     const { db } = getDbClient();
-    const result = await db.execute<{ at: Date | string; kind: 'review' | 'station' }>(
+    const result = await db.execute<{
+      at: Date | string;
+      kind: 'review' | 'station';
+      domain: string | null;
+      item: string | null;
+      dueAfter: Date | string | null;
+    }>(
       sql`
-        select reviewed_at as at, 'review'::text as kind from app.kana_srs_revlogs
+        select reviewed_at as at, 'review'::text as kind,
+               'kana'::text as domain, kana_id as item, due_after as "dueAfter"
+          from app.kana_srs_revlogs
           where user_id = ${userId} and reviewed_at >= ${since}
         union all
-        select reviewed_at, 'review' from app.vocab_srs_revlogs
+        select reviewed_at, 'review', 'vocab', word_id, due_after
+          from app.vocab_srs_revlogs
           where user_id = ${userId} and reviewed_at >= ${since}
         union all
-        select reviewed_at, 'review' from app.kanji_srs_revlogs
+        select reviewed_at, 'review', 'kanji', kanji_id, due_after
+          from app.kanji_srs_revlogs
           where user_id = ${userId} and reviewed_at >= ${since}
         union all
-        select reviewed_at, 'review' from app.grammar_srs_revlogs
+        select reviewed_at, 'review', 'grammar', grammar_id, due_after
+          from app.grammar_srs_revlogs
           where user_id = ${userId} and reviewed_at >= ${since}
         union all
-        select reviewed_at, 'review' from app.idiom_srs_revlogs
+        select reviewed_at, 'review', 'idiom', idiom_id, due_after
+          from app.idiom_srs_revlogs
           where user_id = ${userId} and reviewed_at >= ${since}
         union all
-        select reviewed_at, 'review' from app.fsrs_revlogs
+        select reviewed_at, 'review', 'legacy', item_id, due_after
+          from app.fsrs_revlogs
           where user_id = ${userId} and reviewed_at >= ${since}
         union all
-        select completed_at, 'station' from app.station_progress
+        select completed_at, 'station', null::text, null::text, null::timestamptz
+          from app.station_progress
           where user_id = ${userId} and status = 'completed' and completed_at is not null
             and completed_at >= ${since}
         order by at asc
@@ -67,6 +94,8 @@ export class PgDashboardActivityStore implements DashboardActivityStore {
     return result.rows.map((r) => ({
       at: r.at instanceof Date ? r.at : new Date(r.at),
       kind: r.kind,
+      itemKey: r.domain && r.item !== null ? `${r.domain}\u0000${r.item}` : undefined,
+      dueAfter: r.dueAfter == null ? undefined : r.dueAfter instanceof Date ? r.dueAfter : new Date(r.dueAfter),
     }));
   }
 }
@@ -108,10 +137,18 @@ export interface LearnerActivity {
   longestStreakInWindow: number;
   /** Recent-day calendar strip, oldest → today (length = calendarDays). */
   calendar: ActivityDay[];
-  /** Valid review submissions TODAY (the daily-goal progress counter). */
+  /** Raw rating submissions TODAY (every Again/Hard/Good/Easy press) — the
+   *  quiet-day evidence (the no-goal reminder law), NEVER the goal counter. */
   todayReviews: number;
   /** Real station completions TODAY. */
   todayStations: number;
+  /** THE DAILY-GOAL LAW (final-quality CP-5): unique PRIMARY items whose
+   *  post-review due LEFT the local day's review loop — a rating that keeps
+   *  the item inside today's loop (Again, a short Hard step) never advances
+   *  the goal, and one item counts at most once however often it was rated
+   *  today. Derived on read — a later re-review that finally moves the item
+   *  out counts on the very next render, under the learner's own tz. */
+  todayGoalItems: number;
 }
 
 /**
@@ -132,6 +169,7 @@ export async function resolveLearnerActivity(
 
   const byDay = new Map<string, ActivityDay>();
   const calendar: ActivityDay[] = [];
+  const goalItems = new Set<string>();
   for (let i = windowDays - 1; i >= 0; i -= 1) {
     const key = shiftDayKey(todayKey, -i);
     const day: ActivityDay = { dateKey: key, active: false, reviews: 0, stations: 0 };
@@ -142,10 +180,20 @@ export async function resolveLearnerActivity(
   for (const event of events) {
     const key = localDayKey(event.at, tz);
     const day = byDay.get(key);
-    if (!day) continue; // outside the calendar strip (older) — streak unaffected
-    day.active = true;
-    if (event.kind === 'review') day.reviews += 1;
-    else day.stations += 1;
+    if (day) {
+      // inside the calendar strip — activity evidence (streak + dots)
+      day.active = true;
+      if (event.kind === 'review') day.reviews += 1;
+      else day.stations += 1;
+    }
+    // THE DAILY-GOAL LAW runs on every review event (not just the strip):
+    // today's UNIQUE primary items whose post-review due is on a LATER
+    // LOCAL DAY than today — the rating moved the item OUT of today's
+    // review loop. An in-loop due (Again, a short Hard step) never counts;
+    // the same item can never count twice (Set on the item identity).
+    if (event.kind === 'review' && event.itemKey && event.dueAfter && key === todayKey) {
+      if (localDayKey(event.dueAfter, tz) > todayKey) goalItems.add(event.itemKey);
+    }
   }
 
   const activeKeys = new Set(calendar.filter((d) => d.active).map((d) => d.dateKey));
@@ -159,5 +207,6 @@ export async function resolveLearnerActivity(
     calendar,
     todayReviews: today?.reviews ?? 0,
     todayStations: today?.stations ?? 0,
+    todayGoalItems: goalItems.size,
   };
 }

@@ -251,13 +251,16 @@ describe('the REAL send + the reminder scan (end-to-end)', () => {
 
   it('the goal-met law: a reached goal suppresses the send (no FSRS writes)', async () => {
     const { db } = getDbClient();
-    // same learner, goal already satisfied by 5 real rating rows TODAY
+    /* same learner, goal already satisfied by 5 real rating rows TODAY —
+     * final-quality CP-5: the counter is UNIQUE items whose post-review due
+     * LEFT the local day's loop, so every row's due lands two days OUT. */
     const now = new Date();
+    const outOfToday = new Date(now.getTime() + 48 * 3600 * 1000);
     for (let i = 0; i < 5; i += 1) {
       await db.execute(
         (await import('drizzle-orm')).sql`insert into app.vocab_srs_revlogs
           (user_id, word_id, facet, client_review_id, rating, grade, card_before, card_after, due_after, reviewed_at)
-          values (${USER}, 'voc-goal-' || ${i}::text, 'recognition', gen_random_uuid(), 'good', 2, '{}', '{}', ${now}, ${now})`,
+          values (${USER}, 'voc-goal-' || ${i}::text, 'recognition', gen_random_uuid(), 'good', 2, '{}', '{}', ${outOfToday}, ${now})`,
       );
     }
     // a FRESH learner-day for the dedupe (tomorrow's date key is not used —

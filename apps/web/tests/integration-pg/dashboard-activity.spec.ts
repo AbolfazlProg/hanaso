@@ -2,9 +2,12 @@
  * HANASO — HOME-DASHBOARD CP-1 integration (real PostgreSQL 18).
  *
  * Pins the dashboard's real-activity law end-to-end against the ACTUAL
- * tables the engines write (owner order 2026-12-20):
+ * tables the engines write (owner order 2026-12-20; final-quality CP-5):
  *  - the Pg activity store's UNION read counts revlog rows from EVERY
  *    engine + real station completions, and ONLY those;
+ *  - the DAILY-GOAL counting law (CP-5): today's counter is the UNIQUE
+ *    primary items whose post-review due LEFT the local day's loop — raw
+ *    in-loop presses never advance it;
  *  - skip/refresh/never-rated items produce NO event (they write no row);
  *  - the streak/calendar derive under the learner's timezone law;
  *  - the learner prefs store upserts timezone (survives re-read) and
@@ -14,7 +17,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 import { ensureTestDatabase } from './helpers';
 import { getDbClient } from '@/db/client';
-import { stationProgress, grammarSrsRevlogs, kanaSrsRevlogs } from '../../db/schema';
+import { stationProgress, grammarSrsRevlogs, kanaSrsRevlogs, fsrsRevlogs } from '../../db/schema';
 import { PgDashboardActivityStore, resolveLearnerActivity } from '@/modules/dashboard/activity';
 import { PgLearnerPrefsStore, validatePrefsPatch } from '@/modules/dashboard/prefs';
 import { localDayKey, shiftDayKey } from '@/modules/dashboard/day-law';
@@ -77,12 +80,80 @@ describe('dashboard activity (real PostgreSQL)', () => {
 
     expect(out.endsToday).toBe(true); // the kana revlog landed today
     expect(out.streakDays).toBe(2); // yesterday (grammar + completion) + today
-    expect(out.todayReviews).toBe(1);
+    expect(out.todayReviews).toBe(1); // the RAW press (quiet-day evidence)
+    expect(out.todayGoalItems).toBe(0); // CP-5: its due (now) is STILL today — never left the loop
     const yKey = localDayKey(yesterday, TZ);
     const yDay = out.calendar.find((d) => d.dateKey === yKey);
     expect(yDay?.active).toBe(true);
     expect(yDay?.reviews).toBe(1);
     expect(yDay?.stations).toBe(1);
+  });
+
+  it('the daily-goal counting law (CP-5) over the REAL union read', async () => {
+    const userId = `it-dash-goal-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    const { db } = getDbClient();
+    const now = new Date();
+    const stillToday = now; // a due that stays inside the local day
+    const leftTheLoop = new Date(now.getTime() + 48 * 3600 * 1000); // two days out — ANY zone
+    const tKey = localDayKey(now, TZ);
+    expect(localDayKey(leftTheLoop, TZ) > tKey).toBe(true);
+
+    // item A: rated Good, due out of today → COUNTS
+    await db.insert(kanaSrsRevlogs).values({
+      userId,
+      kanaId: 'ka-goal-a',
+      dimension: 'recognition',
+      clientReviewId: crypto.randomUUID(),
+      rating: 'good',
+      grade: 2,
+      cardBefore: {},
+      cardAfter: {},
+      dueAfter: leftTheLoop,
+      reviewedAt: now,
+    });
+    // item A again (the OTHER dimension, same kana) — same identity, still ONE
+    await db.insert(kanaSrsRevlogs).values({
+      userId,
+      kanaId: 'ka-goal-a',
+      dimension: 'production',
+      clientReviewId: crypto.randomUUID(),
+      rating: 'good',
+      grade: 2,
+      cardBefore: {},
+      cardAfter: {},
+      dueAfter: leftTheLoop,
+      reviewedAt: now,
+    });
+    // item B: rated Again, due still today → NEVER counts
+    await db.insert(kanaSrsRevlogs).values({
+      userId,
+      kanaId: 'ka-goal-b',
+      dimension: 'recognition',
+      clientReviewId: crypto.randomUUID(),
+      rating: 'again',
+      grade: 1,
+      cardBefore: {},
+      cardAfter: {},
+      dueAfter: stillToday,
+      reviewedAt: now,
+    });
+    // a legacy fsrs row: a DIFFERENT domain, due out of today → counts
+    await db.insert(fsrsRevlogs).values({
+      userId,
+      itemId: 'legacy-x',
+      clientReviewId: crypto.randomUUID(),
+      rating: 'good',
+      grade: 2,
+      cardBefore: {},
+      cardAfter: {},
+      dueAfter: leftTheLoop,
+      reviewedAt: now,
+    });
+
+    const out = await resolveLearnerActivity(userId, TZ, now, new PgDashboardActivityStore(), 14);
+    expect(out.todayReviews).toBe(4); // all four raw presses
+    expect(out.todayGoalItems).toBe(2); // the kana (ONE item) + the legacy row
+    expect(out.endsToday).toBe(true);
   });
 
   it('an in-progress station (NOT completed) and a plain learner row are never activity', async () => {
@@ -122,6 +193,7 @@ describe('dashboard activity (real PostgreSQL)', () => {
     const outB = await resolveLearnerActivity(userIdB, TZ, now, new PgDashboardActivityStore(), 14);
     expect(outB.streakDays).toBe(0);
     expect(outB.todayReviews).toBe(0);
+    expect(outB.todayGoalItems).toBe(0);
   });
 });
 
