@@ -1,4 +1,5 @@
 'use client';
+import { isRevealKey, ratingFromKey } from '@/modules/shortcuts/hotkeys';
 
 import { offlineFetch } from '@/modules/offline/fetch';
 /**
@@ -216,14 +217,14 @@ export function KanjiReviewRunner({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (done) return;
-      if (e.key === ' ' || e.key === 'Enter') {
+      if (e.isComposing || e.repeat) return; // IME input / a held key — never a shortcut
+      if (isRevealKey(e)) {
         e.preventDefault();
         engine.reveal();
         return;
       }
       if (!revealed || submitting || flipLock) return;
-      const byKey: Record<string, Rating> = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
-      const rating = byKey[e.key];
+      const rating = ratingFromKey(e);
       if (rating) {
         e.preventDefault();
         void rate(rating);

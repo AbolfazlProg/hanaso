@@ -9,7 +9,6 @@ import { RecoveryNudge } from '@/components/auth/recovery-nudge';
 import { StreakCard } from '@/components/dashboard/streak-card';
 import { GoalCard } from '@/components/dashboard/goal-card';
 import { ForecastCard } from '@/components/dashboard/forecast-card';
-import { ProgressSummary } from '@/components/dashboard/progress-summary';
 import { resolveReviewForecast, type ReviewForecast } from '@/modules/dashboard/forecast';
 import { fa } from '@/messages/fa';
 
@@ -203,11 +202,11 @@ export default async function HomePage() {
           <GoalCard activity={activity} dailyGoal={dailyGoal} />
         </div>
 
-        {/* ---- خلاصهٔ پیشرفت (CP-1): the current chapter, the core-path ratio
-         * (the ONLY percentage on home — a real fraction), completed chapters
-         * when real, and the two doors (map + stats). Replaces the old path
-         * strip with the same honesty law. ---- */}
-        <ProgressSummary view={view} />
+        {/* FINAL-UX CP-5 — the standalone «پیشرفت یادگیری» card is REMOVED
+         * from Home (the same facts live on /learn and /stats — one source,
+         * no duplicate). The streak + goal row above and the forecast below
+         * now carry the learning rhythm; the component, its data and the
+         * other surfaces are untouched. */}
 
         {/* ---- مرورهای پیش‌رو (CP-3): the REAL FSRS dues projected onto the
          * learner's OWN local days — a forecast, never a promise; each Review

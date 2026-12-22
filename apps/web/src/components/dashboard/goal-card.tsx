@@ -10,10 +10,10 @@
  *  - tone: a quiet ring/bar, a soft «کامل شد» state — no punishment, no
  *    red, no guilt when the day isn't done.
  */
-import Link from 'next/link';
 import { Target } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import type { LearnerActivity } from '@/modules/dashboard/activity';
+import { GoalEditDialog } from './goal-edit';
 
 export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | null; dailyGoal: number | null }) {
   if (!activity) return null; // outage → hidden, never faked
@@ -33,12 +33,8 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
           </span>
           <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.home.goalCardSetHint}</p>
         </div>
-        <Link
-          href="/settings"
-          className="flex h-11 shrink-0 items-center rounded-md border-2 border-indigo px-4 text-small font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
-        >
-          {fa.home.goalCardSetCta}
-        </Link>
+        {/* FINAL-UX CP-4 — the goal is set RIGHT HERE (no Settings trip). */}
+        <GoalEditDialog dailyGoal={null} variant="set" />
       </section>
     );
   }
@@ -66,6 +62,10 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
           <p className="text-caption font-bold uppercase tracking-[0.14em] text-ink-faint">{fa.home.goalCardTitle}</p>
           <p className="text-h3 font-black text-ink">{fa.home.goalCardDoneOf(done, dailyGoal)}</p>
         </div>
+        {/* FINAL-UX CP-4 — change the goal without leaving Home. */}
+        <span className="ms-auto">
+          <GoalEditDialog dailyGoal={dailyGoal} variant="change" />
+        </span>
       </div>
       <div
         className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-surface-warm"

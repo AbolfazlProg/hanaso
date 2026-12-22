@@ -1,0 +1,72 @@
+/* ============================================================================
+   HANASO — THE SHARED SCROLLBAR (FINAL-UX CP-8, 2026-12-22)
+   ----------------------------------------------------------------------------
+   ONE scrollbar law for the whole product — the page, the sidebars, the
+   command palette, the dialogs, the readers and every inner scroll panel
+   (they all inherit this; no per-component scrollbar CSS may exist).
+
+   Design (the Aizen identity, both modes):
+     light — a warm sand track that belongs to the cream paper, a neutral
+             thumb that deepens on hover;
+     dark  — a card-toned track, a clearly visible steel thumb that brightens
+             on hover/drag.
+   Engines:
+     Firefox + the standard track — `scrollbar-width: thin` + `scrollbar-color`
+     (inherited from <html>, the two standard properties);
+     WebKit (Chrome/Edge/Safari + the PWA) — the slim pseudo-element bars with
+     the SAME tokens.
+   The bar is narrow but grabbable (10px incl. a 2px track-colored border);
+   hover/drag give visible feedback; scrolling itself (mouse, touch, keyboard)
+   is never touched.
+   ========================================================================== */
+
+html {
+  /* the standard (Firefox) properties — inherited by every scroll container */
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root {
+  --scrollbar-track: #f0ebdf; /* sand — the paper's own warm surface */
+  --scrollbar-thumb: #8f8775; /* neutral warm gray — 3.0:1 on the sand */
+  --scrollbar-thumb-hover: #6f6757; /* deepens on hover — 4.7:1 */
+}
+
+html[data-theme='dark'] {
+  --scrollbar-track: #17212c; /* the card surface itself */
+  --scrollbar-thumb: #5d7089; /* steel — 3.2:1 on the dark track */
+  --scrollbar-thumb-hover: #7d92aa; /* brightens on hover/drag — 5.1:1 */
+}
+
+/* -- the WebKit bars (Chrome / Edge / Safari / the installed PWA) ---------- */
+::-webkit-scrollbar {
+  inline-size: 10px;
+  block-size: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 5px;
+  border: 2px solid var(--scrollbar-track); /* slim look, calm edges */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-hover); /* the drag state keeps feedback */
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+
+/* The horizontal bar in the few legitimately wide panels shares the law. */
+::-webkit-scrollbar:horizontal {
+  block-size: 10px;
+}

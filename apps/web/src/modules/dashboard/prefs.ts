@@ -12,6 +12,7 @@ import { getDbClient } from '@/db/client';
 import { learnerPrefs } from '../../../db/schema';
 import { DEFAULT_LEARNER_TZ, isValidTimeZone } from './day-law';
 import type { FontScaleChoice, ReducedMotionChoice, ThemeChoice } from '@/modules/appearance/types';
+import type { OfflineModeChoice } from '@/modules/offline/mode';
 
 export interface LearnerPrefs {
   timezone: string;
@@ -22,6 +23,8 @@ export interface LearnerPrefs {
   theme: ThemeChoice;
   fontScale: FontScaleChoice;
   reducedMotion: ReducedMotionChoice;
+  /** FINAL-UX CP-6 — offline review: auto | manual | off. */
+  offlineMode: OfflineModeChoice;
 }
 
 export interface LearnerPrefsStore {
@@ -39,6 +42,7 @@ export const DEFAULT_LEARNER_PREFS: LearnerPrefs = {
   theme: 'system',
   fontScale: 'md',
   reducedMotion: 'system',
+  offlineMode: 'auto',
 };
 
 /** Validate + normalize a prefs patch; returns an error string for bad input. */
@@ -68,6 +72,9 @@ export function validatePrefsPatch(patch: Partial<LearnerPrefs>): string | null 
   if (patch.reducedMotion !== undefined && !['system', 'reduce'].includes(patch.reducedMotion)) {
     return 'reducedMotion must be system or reduce';
   }
+  if (patch.offlineMode !== undefined && !['auto', 'manual', 'off'].includes(patch.offlineMode)) {
+    return 'offlineMode must be auto, manual or off';
+  }
   return null;
 }
 
@@ -96,6 +103,7 @@ export class PgLearnerPrefsStore implements LearnerPrefsStore {
         theme: merged.theme,
         fontScale: merged.fontScale,
         reducedMotion: merged.reducedMotion,
+        offlineMode: merged.offlineMode,
         updatedAt: now,
       })
       .onConflictDoUpdate({
@@ -108,6 +116,7 @@ export class PgLearnerPrefsStore implements LearnerPrefsStore {
           theme: merged.theme,
           fontScale: merged.fontScale,
           reducedMotion: merged.reducedMotion,
+          offlineMode: merged.offlineMode,
           updatedAt: now,
         },
       });
@@ -123,6 +132,7 @@ function rowToPrefs(row: {
   theme: string;
   fontScale: string;
   reducedMotion: string;
+  offlineMode: string;
 }): LearnerPrefs {
   return {
     timezone: row.timezone,
@@ -132,6 +142,7 @@ function rowToPrefs(row: {
     theme: normalizeChoice<ThemeChoice>(row.theme, ['system', 'light', 'dark'], 'system'),
     fontScale: normalizeChoice<FontScaleChoice>(row.fontScale, ['sm', 'md', 'lg'], 'md'),
     reducedMotion: normalizeChoice<ReducedMotionChoice>(row.reducedMotion, ['system', 'reduce'], 'system'),
+    offlineMode: normalizeChoice<OfflineModeChoice>(row.offlineMode, ['auto', 'manual', 'off'], 'auto'),
   };
 }
 

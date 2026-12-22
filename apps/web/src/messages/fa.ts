@@ -132,6 +132,10 @@ export const fa = {
     goalCardGo: 'برو سراغ مرور',
     goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
     goalCardSetCta: 'تنظیم هدف',
+    /* FINAL-UX CP-4 — the in-home goal editor (no Settings trip). */
+    goalEditTitle: 'هدف روزانه',
+    goalEditCta: 'تغییر هدف',
+    goalEditInvalid: 'عدد دلخواه باید عددی صحیح بین ۱ تا ۵۰۰ باشد.',
     /* پیش‌بینی مرورهای پیش‌رو (HOME-DASHBOARD CP-3 · OWNER UI/UX PASS 2026-12-20:
      * عدد فردا برجسته و تک‌خطی؛ ۳/۷ روز به‌صورت چیپ‌های قابل مقایسه؛ صفر = جملهٔ
      * طبیعی، نه تیترِ عددِ صفر) */
@@ -1450,6 +1454,24 @@ export const fa = {
     stale: 'این بسته قدیمی است؛ برای مرور تازه دوباره آماده‌سازی کن.',
     pendingNote: 'ارزیابی‌ها فعلاً فقط روی همین دستگاه ذخیره شده‌اند و بعد از اتصال به اینترنت همگام می‌شوند.',
     backReview: 'بازگشت به مرور',
+    /* FINAL-UX CP-6 — the mode + the honest status rows. */
+    modeTitle: 'حالت مرور آفلاین',
+    modeAuto: 'خودکار',
+    modeManual: 'دستی',
+    modeOff: 'غیرفعال',
+    modeAutoHint: 'با اتصال اینترنت، کارت‌های مرور خودکار روی دستگاه آماده می‌شوند و همگام‌سازی خودکار انجام می‌شود.',
+    modeManualHint: 'خودت تصمیم می‌گیری کِی کارت‌ها دانلود شوند.',
+    modeOffHint: 'آماده‌سازی جدید انجام نمی‌شود؛ کارت‌های آماده‌شده و رویدادهای همگام‌نشده حفظ می‌شوند.',
+    modeOffNote:
+      'آماده‌سازی آفلاین جدید انجام نمی‌شود. کارت‌های قبلاً آماده‌شده، رویدادهای ثبت‌شده و داده‌های دستگاهت حذف نمی‌شوند و همگام‌سازی همچنان انجام می‌شود.',
+    statusPrepared: (n: number, hours: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} کارت برای مرور آفلاین آماده است${
+        hours > 0 ? ` (حدود ${new Intl.NumberFormat('fa-IR').format(hours)} ساعت پیش)` : ' (تازه)'
+      }.`,
+    statusNone: 'هنوز کارتی برای مرور آفلاین آماده نشده است.',
+    storageUsed: (used: string, quota: string) => `فضای استفاده‌شدهٔ هاناسو روی این دستگاه: ${used} از ${quota}`,
+    quotaFull: 'فضای دستگاه کافی نیست؛ کارت‌های کمتری آماده کن یا فایل‌های دیگر را پاک کن.',
+    refreshCta: 'به‌روزرسانی بستهٔ آفلاین',
   },
   /* PHASE-3 CP-5 — interactions: share, haptics, report, undo, back-to-top. */
   interact: {
@@ -1459,6 +1481,7 @@ export const fa = {
     undo: 'بازگردانی',
     themeChanged: 'حالت نمایش عوض شد.',
     hapticsTitle: 'بازخورد لرزشی',
+    shortcutsTitle: 'میانبرهای کیبورد',
     hapticsOn: 'روشن',
     hapticsOff: 'خاموش',
     hapticsHint: 'در دستگاه‌های دارای قابلیت لرزش، بازخورد ظریف برای لحظه‌های مهم مثل ثبت ارزیابی کارت.',
@@ -1483,13 +1506,32 @@ export const fa = {
     lead: 'صفحه‌ها و کارهای پرکاربرد را سریع پیدا کن.',
     placeholder: 'جست‌وجو… (فارسی یا انگلیسی)',
     empty: 'چیزی پیدا نشد.',
-    goTo: 'رفتن به',
+    /* FINAL-UX CP-3 — the ONE list: every row is runnable and carries its own
+     * kbd hint; descriptions keep the rows self-explanatory. */
+    goTo: 'صفحه‌ها',
     actions: 'کارها',
-    help: 'میانبرها',
     reviewAll: 'شروع مرور همه',
     stats: 'آمار کامل',
     themeToggle: 'تغییر حالت روشن/تاریک',
+    themeToggleHint: 'روشن و تاریک را همین‌جا عوض کن',
     syncOffline: 'همگام‌سازی مرورهای آفلاین',
+    homeHint: 'داشبورد روزانهٔ تو',
+    journeyHint: 'فصل‌ها و ایستگاه‌های درس',
+    reviewHint: 'کارت‌های سرِ قرار با موتور FSRS',
+    reviewAllHint: 'مرور همهٔ کارت‌های سرِ قرار',
+    offlineHint: 'مرور کارت‌های آماده‌شدهٔ آفلاین',
+    libraryHint: 'مخزن همهٔ کارت‌ها',
+    statsHint: 'نمودارها و پیشرفت کامل',
+    settingsHint: 'تنظیمات و ترجیحات',
+    reportHint: 'گزارش یک مشکل به تیم هاناسو',
+  },
+  /* FINAL-UX CP-7 — the settings categories. */
+  settingsCategories: {
+    account: 'حساب و امنیت',
+    appearance: 'ظاهر و دسترس‌پذیری',
+    learning: 'یادگیری و مرور',
+    notifications: 'اعلان‌ها و یادآورها',
+    interactions: 'امکانات و تعاملات',
   },
   /* PHASE-3 CP-3 — appearance & accessibility. */
   appearance: {

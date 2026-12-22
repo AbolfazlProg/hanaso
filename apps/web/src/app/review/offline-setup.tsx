@@ -1,31 +1,40 @@
 'use client';
 
 /**
- * HANASO — offline review preparation (Phase-3 CP-2).
+ * HANASO — the offline review control surface (Phase-3 CP-2; FINAL-UX CP-6
+ * — the mode + the honest status).
  *
- * The prepare door on the review hub:
- *  - fetches the SAME session view as an offline pack and stores it in
- *    IndexedDB (bounded snapshot, 7-day honesty window);
- *  - prefetches only the assets those cards need (writing stroke data + card
- *    audio) so the service worker can serve them offline;
- *  - shows the pending-sync count and replays the queue (same idempotency
- *    keys) — a successful full sync retires the stale packs (single-use law).
+ * The learner's ONE choice (FINAL-UX CP-6):
+ *  - خودکار (DEFAULT): the deck prepares itself once per session while
+ *    online — no button, no prompt; new cards land automatically;
+ *  - دستی: the learner presses prepare and controls every download;
+ *  - غیرفعال: no NEW preparation. Existing packs, pending events and cached
+ *    assets are NEVER deleted (the sync engine stays alive in every mode).
+ *
+ * The status rows are all honest: the prepared deck (count + age), the pending
+ * sync count, the device storage estimate, and the quota/network failure
+ * messages. The manual prepare uses the same door as the auto engine.
  */
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { CloudDownload, CloudOff, RefreshCw } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
-import { collectPackAssets } from '@/modules/offline/assets';
-import { parseDates } from '@/modules/offline/serialize';
+import { prepareOfflinePack, storageEstimate } from '@/modules/offline/prepare';
 import {
-  deleteAllPacks,
   getSyncStatus,
   listPacks,
   refreshPendingCount,
-  savePack,
   subscribeSyncStatus,
   syncPendingReviews,
 } from '@/modules/offline/reviews';
+import {
+  OFFLINE_MODE_CHOICES,
+  normalizeOfflineMode,
+  readOfflineMode,
+  writeOfflineMode,
+  type OfflineModeChoice,
+} from '@/modules/offline/mode';
 import type { OfflineReviewPack, SyncResult, SyncStatus } from '@/modules/offline/types';
 
 const FILTER_OPTIONS: Array<{
@@ -43,135 +52,216 @@ const FILTER_OPTIONS: Array<{
 
 const PACK_LIMIT = 50;
 
-async function prefetchPackAssets(pack: OfflineReviewPack): Promise<void> {
-  const urls = collectPackAssets(pack);
-  /* Best-effort: the service worker's media cache (stale-while-revalidate)
-   * holds whatever succeeds; a missing asset degrades that card honestly. */
-  for (const url of urls) {
-    try {
-      await fetch(url, { cache: 'reload' });
-    } catch {
-      /* offline already — the next online prepare refetches */
-    }
-  }
+function formatBytes(bytes: number): string {
+  const mb = bytes / (1024 * 1024);
+  if (mb >= 1) return `${new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 }).format(mb)} مگابایت`;
+  return `${new Intl.NumberFormat('fa-IR').format(Math.round(bytes / 1024))} کیلوبایت`;
 }
 
 export function OfflineReviewSetup() {
+  const [mode, setMode] = useState<OfflineModeChoice>('auto');
   const [filter, setFilter] = useState<'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases'>('all');
   const [preparing, setPreparing] = useState(false);
+  const [prepared, setPrepared] = useState<{ count: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [prepared, setPrepared] = useState<{ count: number; filter: string } | null>(null);
   const [packs, setPacks] = useState<OfflineReviewPack[]>([]);
   const [status, setStatus] = useState<SyncStatus>(getSyncStatus());
   const [syncing, setSyncing] = useState(false);
   const [syncResult, setSyncResult] = useState<SyncResult | null>(null);
-  const [offline, setOffline] = useState(false);
+  const [storage, setStorage] = useState<{ usage: number; quota: number } | null>(null);
+
+  const reloadPacks = useCallback(() => {
+    void listPacks()
+      .then((found) => setPacks(found))
+      .catch(() => setPacks([]));
+  }, []);
 
   useEffect(() => {
-    let alive = true;
-    void listPacks()
-      .then((found) => {
-        if (alive) setPacks(found);
-      })
-      .catch(() => {
-        if (alive) setPacks([]);
-      });
+    setMode(readOfflineMode());
+    reloadPacks();
     void refreshPendingCount();
+    void storageEstimate().then(setStorage);
     const unsubscribe = subscribeSyncStatus(setStatus);
-    setOffline(navigator.onLine === false);
     const onOnline = () => {
-      setOffline(false);
       void refreshPendingCount();
+      reloadPacks();
     };
-    const onOffline = () => setOffline(true);
     window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
     return () => {
-      alive = false;
       unsubscribe();
       window.removeEventListener('online', onOnline);
-      window.removeEventListener('offline', onOffline);
     };
-  }, []);
+  }, [reloadPacks]);
+
+  const changeMode = (next: OfflineModeChoice) => {
+    setMode(next);
+    writeOfflineMode(next);
+    void fetch('/api/settings/prefs', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ offlineMode: next }),
+    }).catch(() => {
+      /* the local choice is already applied; the server copy retries later */
+    });
+  };
 
   const prepare = useCallback(async () => {
     setPreparing(true);
     setError(null);
     setPrepared(null);
-    try {
-      const res = await fetch(`/api/review/offline-pack?filter=${filter}&limit=${PACK_LIMIT}`);
-      const raw = await res.text();
-      const json = parseDates<{
-        ok: boolean;
-        data?: OfflineReviewPack & { count: number };
-        error?: { message?: string };
-      }>(raw);
-      if (!res.ok || !json.ok || !json.data) {
-        throw new Error(json.error?.message ?? 'offline-pack failed');
-      }
-      await savePack(json.data);
-      void prefetchPackAssets(json.data);
-      setPrepared({ count: json.data.count, filter: json.data.filter });
-      const found = await listPacks();
-      setPacks(found);
-    } catch {
-      setError(fa.offlineReview.prepareFailed);
-    } finally {
-      setPreparing(false);
+    const outcome = await prepareOfflinePack(filter, PACK_LIMIT);
+    if (outcome.ok && outcome.pack) {
+      setPrepared({ count: outcome.count ?? 0 });
+      reloadPacks();
+      void storageEstimate().then(setStorage);
+    } else {
+      setError(
+        outcome.reason === 'quota'
+          ? fa.offlineReview.quotaFull
+          : outcome.reason === 'network'
+            ? fa.offlineReview.prepareFailed
+            : fa.offlineReview.prepareFailed,
+      );
     }
-  }, [filter]);
+    setPreparing(false);
+  }, [filter, reloadPacks]);
 
   const syncNow = useCallback(async () => {
     setSyncing(true);
     try {
       const result = await syncPendingReviews();
       setSyncResult(result);
-      if (result.failed === 0 && result.remaining === 0 && result.sent > 0) {
-        /* Single-use law: a synced pack is a stale snapshot — retire it so the
-         * learner never re-reviews cards the server already graded. */
-        await deleteAllPacks();
-        setPacks([]);
-        setPrepared(null);
-      }
     } finally {
       setSyncing(false);
       void refreshPendingCount();
+      reloadPacks();
     }
-  }, []);
+  }, [reloadPacks]);
+
+  const newestPack = packs[0];
+  const packAgeHours = newestPack
+    ? Math.floor((Date.now() - new Date(newestPack.preparedAt).getTime()) / (60 * 60 * 1000))
+    : null;
 
   return (
     <section
-      className="flex flex-col gap-3 rounded-2xl border-2 border-indigo/30 bg-card p-5 shadow-card"
+      className="flex flex-col gap-4 rounded-2xl border-2 border-indigo/30 bg-card p-5 shadow-card"
       data-offline-review-setup
     >
       <div className="flex flex-col gap-1">
-        <h2 className="text-h3 font-black text-ink">{fa.offlineReview.prepareTitle}</h2>
-        <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.offlineReview.prepareBody}</p>
+        <h2 className="text-h3 font-black text-ink">{fa.offlineReview.title}</h2>
+        <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.offlineReview.lead}</p>
       </div>
 
-      <label className="flex flex-col gap-1">
-        <span className="text-small font-bold text-ink">{fa.offlineReview.filterLabel}</span>
-        <select
-          value={filter}
-          onChange={(e) => setFilter(e.target.value as typeof filter)}
-          className="h-11 rounded-md border border-ink-faint bg-paper px-3 text-small text-ink focus:border-ai focus:outline-2 focus:outline-offset-2 focus:outline-ai"
-        >
-          {FILTER_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      {/* ---- the mode (FINAL-UX CP-6) ---- */}
+      <div role="radiogroup" aria-label={fa.offlineReview.modeTitle} className="flex flex-wrap gap-2">
+        {OFFLINE_MODE_CHOICES.map((choice) => (
+          <button
+            key={choice}
+            type="button"
+            role="radio"
+            aria-checked={mode === choice}
+            onClick={() => changeMode(choice)}
+            data-offline-mode={choice}
+            className={[
+              'flex min-h-11 items-center gap-2 rounded-md border-2 px-4 text-small font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai',
+              mode === choice
+                ? 'border-indigo bg-indigo-wash text-indigo'
+                : 'border-ink-faint bg-card text-ink-soft hover:border-ink-soft hover:text-ink',
+            ].join(' ')}
+          >
+            {choice === 'auto' ? (
+              <CloudDownload aria-hidden className="size-4" />
+            ) : choice === 'manual' ? (
+              <RefreshCw aria-hidden className="size-4" />
+            ) : (
+              <CloudOff aria-hidden className="size-4" />
+            )}
+            {choice === 'auto'
+              ? fa.offlineReview.modeAuto
+              : choice === 'manual'
+                ? fa.offlineReview.modeManual
+                : fa.offlineReview.modeOff}
+          </button>
+        ))}
+      </div>
+      <p className="-mt-2 text-caption leading-[var(--leading-fa)] text-ink-soft">
+        {mode === 'auto'
+          ? fa.offlineReview.modeAutoHint
+          : mode === 'manual'
+            ? fa.offlineReview.modeManualHint
+            : fa.offlineReview.modeOffHint}
+      </p>
 
-      <button
-        type="button"
-        onClick={() => void prepare()}
-        disabled={preparing || offline}
-        className="min-h-11 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-colors hover:bg-indigo-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {preparing ? fa.offlineReview.preparing : fa.offlineReview.prepareCta}
-      </button>
+      {/* ---- the honest status rows ---- */}
+      <div className="flex flex-col gap-1 text-small text-ink-soft" data-offline-status>
+        <p>
+          {newestPack
+            ? fa.offlineReview.statusPrepared(newestPack.entries.length, packAgeHours ?? 0)
+            : fa.offlineReview.statusNone}
+        </p>
+        {status.pending > 0 ? <p>{fa.offlineReview.pendingCount(status.pending)}</p> : null}
+        {storage ? (
+          <p className="text-caption text-ink-faint">
+            {fa.offlineReview.storageUsed(formatBytes(storage.usage), formatBytes(storage.quota))}
+          </p>
+        ) : null}
+      </div>
+
+      {/* ---- the manual controls (auto: a refresh door; manual: the main
+              prepare button; off: no new preparation, data kept) ---- */}
+      {mode !== 'off' ? (
+        <div className="flex flex-col gap-3">
+          {mode === 'manual' ? (
+            <label className="flex flex-col gap-1">
+              <span className="text-small font-bold text-ink">{fa.offlineReview.filterLabel}</span>
+              <select
+                value={filter}
+                onChange={(e) => setFilter(e.target.value as typeof filter)}
+                className="h-11 rounded-md border border-ink-faint bg-paper px-3 text-small text-ink focus:border-ai focus:outline-2 focus:outline-offset-2 focus:outline-ai"
+              >
+                {FILTER_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void prepare()}
+              disabled={preparing}
+              className="min-h-11 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-colors hover:bg-indigo-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {preparing
+                ? fa.offlineReview.preparing
+                : mode === 'manual'
+                  ? fa.offlineReview.prepareCta
+                  : fa.offlineReview.refreshCta}
+            </button>
+            <button
+              type="button"
+              onClick={() => void syncNow()}
+              disabled={syncing || status.pending === 0}
+              className="min-h-11 rounded-md border-2 border-indigo px-4 text-small font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {syncing ? fa.offlineReview.syncing : fa.offlineReview.syncCta}
+            </button>
+            {packs.length > 0 ? (
+              <Link
+                href="/review/offline"
+                className="min-h-11 rounded-md border-2 border-ink-faint px-4 py-2 text-small font-bold text-ink-soft transition-colors hover:border-indigo hover:text-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai"
+              >
+                {fa.offlineReview.startOffline}
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      ) : (
+        <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.offlineReview.modeOffNote}</p>
+      )}
 
       {prepared ? (
         <p role="status" className="text-small font-bold text-success">
@@ -183,32 +273,6 @@ export function OfflineReviewSetup() {
           {error}
         </p>
       ) : null}
-      {offline ? <p className="text-caption text-ink-faint">{fa.offlineReview.syncOffline}</p> : null}
-
-      {status.pending > 0 ? (
-        <p data-offline-pending className="text-small text-ink-soft">
-          {fa.offlineReview.pendingCount(status.pending)}
-        </p>
-      ) : null}
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => void syncNow()}
-          disabled={syncing || offline || status.pending === 0}
-          className="min-h-11 rounded-md border-2 border-indigo px-4 text-small font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {syncing ? fa.offlineReview.syncing : fa.offlineReview.syncCta}
-        </button>
-        {packs.length > 0 ? (
-          <Link
-            href="/review/offline"
-            className="min-h-11 rounded-md bg-indigo px-4 py-2 text-small font-bold text-paper transition-colors hover:bg-indigo-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai"
-          >
-            {fa.offlineReview.startOffline}
-          </Link>
-        ) : null}
-      </div>
-      {packs.length > 0 ? <p className="text-caption text-ink-faint">{fa.offlineReview.pendingNote}</p> : null}
       {syncResult ? (
         <p
           role="status"
@@ -227,6 +291,9 @@ export function OfflineReviewSetup() {
                 : null}
         </p>
       ) : null}
+      {packs.length > 0 ? <p className="text-caption text-ink-faint">{fa.offlineReview.pendingNote}</p> : null}
     </section>
   );
 }
+
+export { normalizeOfflineMode };
