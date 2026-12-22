@@ -74,6 +74,13 @@ GitHub Release manifest → the VPS applier (admin channel) → verify ONLY
   the same command as the shortcut; the duplicate help list removed. Both
   Persian and English search verified live. Unit 1929/1929.
 
+## CP-4 status (2026-12-22) — DONE
+
+- The goal is settable from Home (dialog: current value, presets + custom
+  1..500, save/cancel, validation, honest failure; router.refresh keeps every
+  number one-source). Unit 1934/1934; live QA incl. the DB row + reload
+  persistence + the invalid-input refusal.
+
 ## Next step
 
-CP-4 (the daily goal settable from Home).
+CP-5 (remove the duplicated progress card from Home).

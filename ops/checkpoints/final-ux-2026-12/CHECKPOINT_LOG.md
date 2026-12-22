@@ -103,3 +103,24 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   disabled/help rows must be 0, the review row must carry its kbd hint, and
   the click must route. Unit **1929/1929** · typecheck ✓ · eslint ✓ ·
   prettier ✓.
+
+## CP-4 — 2026-12-22 — the daily goal settable from Home (branch `fix/final-ux-pass`)
+
+- `components/dashboard/goal-edit.tsx`: an in-home dialog (no Settings trip) —
+  the CURRENT value (presets prefilled; a custom goal prefilled), off/۵/۱۰/۲۰ +
+  a custom 1..500 input, Save/Cancel, honest validation («عدد دلخواه باید عددی
+  صحیح بین ۱ تا ۵۰۰ باشد»), and a save failure that keeps the previous value.
+  A successful save POSTs /api/settings/prefs and calls router.refresh() so the
+  card (and every honest number on Home) re-renders from the SAME source.
+- `GoalCard`: the no-goal CTA is now the dialog trigger («تنظیم هدف» — was a
+  link to /settings); a goal-bearing card gains the compact «تغییر هدف»
+  trigger in its header. The Settings editor stays (the same API, one law).
+- **Tests**: new `goal-edit.test.tsx` (5: preset save + refresh, the current
+  value prefilled + custom save, the invalid-number refusal with NO post, the
+  failed save keeps the value + shows the error, cancel). Unit **1934/1934** ·
+  typecheck ✓ · eslint ✓ · prettier ✓.
+- **Real Chromium QA**: the no-goal card → dialog → ۱۰ → ذخیره → the card
+  instantly reads «۱ از ۱۰ پاسخ» + «تغییر هدف»; learner_prefs.daily_goal = 10
+  in PostgreSQL; reload → 10 persists; 999 → the honest validation message and
+  NO write (DB unchanged); انصراف closes without saving.
+  Screenshots: fx-cp4-goal-dialog.png, fx-cp4-goal-dialog-invalid.png.

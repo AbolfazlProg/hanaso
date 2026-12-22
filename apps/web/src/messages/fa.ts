@@ -132,6 +132,10 @@ export const fa = {
     goalCardGo: 'برو سراغ مرور',
     goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
     goalCardSetCta: 'تنظیم هدف',
+    /* FINAL-UX CP-4 — the in-home goal editor (no Settings trip). */
+    goalEditTitle: 'هدف روزانه',
+    goalEditCta: 'تغییر هدف',
+    goalEditInvalid: 'عدد دلخواه باید عددی صحیح بین ۱ تا ۵۰۰ باشد.',
     /* پیش‌بینی مرورهای پیش‌رو (HOME-DASHBOARD CP-3 · OWNER UI/UX PASS 2026-12-20:
      * عدد فردا برجسته و تک‌خطی؛ ۳/۷ روز به‌صورت چیپ‌های قابل مقایسه؛ صفر = جملهٔ
      * طبیعی، نه تیترِ عددِ صفر) */
