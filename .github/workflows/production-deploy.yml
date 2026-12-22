@@ -144,28 +144,26 @@ jobs:
           set -euo pipefail
           IMAGE="${{ steps.validate.outputs.image }}"
           # PHASE-3 (2026-12-22): the applier verifies the digest DOCKER PULL
-          # records on the VPS — for a multi-arch/provenance index that is
-          # the linux/amd64 MANIFEST digest, NOT the index digest. Read the
-          # raw registry index and pick the linux/amd64 manifest; the index
-          # digest stays the fallback for a single-manifest push.
+          # records on the VPS. A single-manifest push (provenance/sbom off —
+          # see the build step) makes the pulled RepoDigest the manifest's own
+          # digest; the raw-index reader below still prefers the linux/amd64
+          # platform manifest for a multi-manifest push, and the
+          # imagetools .Manifest.Digest stays the last fallback.
           DIGEST=""
           if docker buildx imagetools inspect "$IMAGE" --raw > /tmp/idx.json 2>/dev/null; then
-            DIGEST="$(
-              python3 - <<'PYEOF'
-          import json
-          try:
-              with open('/tmp/idx.json') as fh:
-                  idx = json.load(fh)
-          except Exception:
-              raise SystemExit(1)
-          for m in idx.get('manifests', []):
-              platform = m.get('platform') or {}
-              if platform.get('os') == 'linux' and platform.get('architecture') == 'amd64':
-                  print(m['digest'])
-                  raise SystemExit(0)
-          raise SystemExit(1)
-          PYEOF
-            )"
+            DIGEST="$(python3 -c '
+import json
+try:
+    idx = json.load(open("/tmp/idx.json"))
+except Exception:
+    raise SystemExit(1)
+for m in idx.get("manifests", []):
+    p = m.get("platform") or {}
+    if p.get("os") == "linux" and p.get("architecture") == "amd64":
+        print(m["digest"])
+        raise SystemExit(0)
+raise SystemExit(1)
+' || true)"
           fi
           if ! echo "$DIGEST" | grep -qE '^sha256:[0-9a-f]{64}$'; then
             DIGEST="$(docker buildx imagetools inspect "$IMAGE" --format '{{json .Manifest.Digest}}' | tr -d '"')"
