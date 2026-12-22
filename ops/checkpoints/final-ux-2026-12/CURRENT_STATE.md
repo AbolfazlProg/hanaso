@@ -104,6 +104,12 @@ GitHub Release manifest → the VPS applier (admin channel) → verify ONLY
   shell; every prior setting kept, split into its true home. Unit 1947/1947,
   integration 126 passed; desktop + mobile QA live.
 
+## CP-8 status (2026-12-22) — DONE
+
+- One scrollbar law (tokens, light+dark, standard + WebKit, stylelint clean,
+  CI-pinned). Computed styles verified live in Chromium; real wheel scrolling
+  intact. Unit 1948/1948.
+
 ## Next step
 
-CP-8 (the shared scrollbar).
+CP-9 (the final audit + regression matrix + PR + release).

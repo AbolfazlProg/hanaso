@@ -97,6 +97,16 @@ describe('the dark palette contract (WCAG 2.1)', () => {
     expect(contrast('#9cc0dc', DARK_CARD)).toBeGreaterThanOrEqual(3); // the focus ring
   });
 
+  it('the shared scrollbar stays visible in dark (FINAL-UX CP-8)', () => {
+    const scrollbar = readFileSync('src/styles/scrollbar.css', 'utf8');
+    const darkThumb = scrollbar.match(/html\[data-theme='dark'\][\s\S]*?--scrollbar-thumb: (#[0-9a-fA-F]{6})/)?.[1];
+    expect(darkThumb).toBeTruthy();
+    expect(contrast(darkThumb!, DARK_CARD)).toBeGreaterThanOrEqual(3);
+    expect(scrollbar).toContain('scrollbar-width: thin');
+    expect(scrollbar).toContain('scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track)');
+    expect(scrollbar).toContain('::-webkit-scrollbar-thumb:hover');
+  });
+
   it('the disabled law exists (a disabled control never reads as enabled)', () => {
     expect(CSS).toContain("html[data-theme='dark'] button:disabled");
     expect(CSS).toContain("html[data-theme='dark'] [aria-disabled='true']");

@@ -233,3 +233,38 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   category switch works; setting the goal ۵ from the new panel wrote
   learner_prefs.daily_goal=5 in PostgreSQL.
   Screenshots: fx-cp7-settings-{desktop,learning,mobile}.png.
+
+## CP-8 — 2026-12-22 — the shared scrollbar (branch `fix/final-ux-pass`)
+
+- **ONE law** (`styles/scrollbar.css`, imported once by globals.css): the
+  page + every scroll container (sidebars, the palette list, dialogs,
+  readers, inner panels) — all inherit the same bar; no per-component
+  scrollbar CSS exists (the review card's inner face keeps its OWN documented
+  law: the framed flashcard hides its cosmetic indicator; the pan itself
+  stays wheel/touch/pan-y).
+- **The visual language** (tokens, both modes): light — a sand track
+  (#f0ebdf, the paper's own surface) + a warm neutral thumb (#8f8775,
+  3.0:1) that deepens on hover (#6f6757, 4.7:1); dark — the card-toned
+  track (#17212c) + a steel thumb (#5d7089, 3.2:1) that brightens on
+  hover/drag (#7d92aa, 5.1:1). Slim (10px incl. a 2px track-colored border),
+  rounded, grabbable.
+- **Engines**: the standard `scrollbar-width: thin` + `scrollbar-color` on
+  <html> (Firefox + the standard track; INHERITED by every scroll container)
+  + the WebKit pseudo-element bars with the SAME tokens (Chrome/Edge/Safari/
+  the installed PWA). Logical properties (inline-size/block-size) — stylelint
+  clean (a pre-existing `padding-bottom` in globals.css fixed too).
+- **CI guard**: the dark-palette contract now pins the scrollbar tokens
+  (thumb ≥3:1 on the dark card, both standard properties, the hover rule).
+- **QA**: the computed styles PROVEN live in Chromium —
+  `scrollbarColor: rgb(143,135,117) rgb(240,235,223)` + `scrollbarWidth:
+  thin` (exactly our tokens); real CDP wheel scrolling works (scrollY 400);
+  the palette list scrolls (overflow auto, scrollTop 30). Honest harness
+  limit: this headless Chrome hides PAGE scrollbars (the `--hide-scrollbars`
+  default — pixel-scanned screenshots show only the page background at the
+  edges), so the Chrome bar's LOOK could not be screenshotted here; the CSS
+  is the standard universal law and the owner's real Chrome/Edge will render
+  it (the production QA pass re-verifies). Firefox itself is not installed
+  in this sandbox — its path is the STANDARD property pair, proven by the
+  computed read.
+- Gates: unit **1948/1948 (179 files)** · typecheck ✓ · eslint ✓ · prettier ✓
+  · stylelint ✓ · build ✓.
