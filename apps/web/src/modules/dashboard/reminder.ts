@@ -8,9 +8,11 @@
  *  - at most ONE send per learner per LOCAL day (reminder_log PK — the
  *    duplicate-notification guard survives restarts and overlapping runs);
  *  - the reminder is sent ONLY while the learner has NOT done their daily
- *    target: goal set → today's valid ratings < goal; no goal → no real
- *    activity today (the same activity law as the streak — logins/views
- *    never satisfy it);
+ *    target: goal set → today's unique cleared items (the SAME counting
+ *    law as the goal card, final-quality CP-5 — items whose post-review due
+ *    left the local day's review loop) < goal; no goal → no real activity
+ *    today (the same activity law as the streak — logins/views never
+ *    satisfy it);
  *  - a learner with NO active push subscriptions is skipped (nothing to
  *    reach — the settings UI only offers the reminder with notifications
  *    enabled);
@@ -32,7 +34,9 @@ export interface ReminderCandidate {
   dailyGoal: number | null;
   /** The learner's local day key at `now`. */
   localDate: string;
-  /** Today's valid ratings so far (null = activity store outage). */
+  /** Today's UNIQUE cleared goal items — the goal counter (null = outage). */
+  todayGoalItems: number | null;
+  /** Raw rating submissions today — the quiet-day evidence (outage → null). */
   todayReviews: number | null;
   /** Real station completions today. */
   todayStations: number;
@@ -51,9 +55,11 @@ export interface ReminderRunReport {
 
 /** Pure: does this candidate still need today's nudge? */
 export function needsReminder(candidate: ReminderCandidate): boolean {
-  if (candidate.todayReviews === null) return true; // outage → the honest default is to nudge
-  if (candidate.dailyGoal !== null) return candidate.todayReviews < candidate.dailyGoal;
-  // no goal set: the nudge is only for a fully quiet day (no rating, no station)
+  if (candidate.todayGoalItems === null) return true; // outage → the honest default is to nudge
+  if (candidate.dailyGoal !== null) return candidate.todayGoalItems < candidate.dailyGoal;
+  // no goal set: the nudge is only for a fully quiet day (no rating, no
+  // station) — the raw activity law, NOT the goal counter (a day of pure
+  // Again loops is real work, never «quiet»)
   return candidate.todayReviews === 0 && candidate.todayStations === 0;
 }
 
@@ -121,6 +127,7 @@ export async function runDailyReminderScan(
           reminderHour: row.reminderHour,
           dailyGoal: row.dailyGoal,
           localDate,
+          todayGoalItems: activity.todayGoalItems,
           todayReviews: activity.todayReviews,
           todayStations: activity.todayStations,
         };
@@ -131,6 +138,7 @@ export async function runDailyReminderScan(
           reminderHour: row.reminderHour,
           dailyGoal: row.dailyGoal,
           localDate,
+          todayGoalItems: null,
           todayReviews: null,
           todayStations: 0,
         };

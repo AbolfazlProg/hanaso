@@ -432,28 +432,29 @@ referenceBlockId: null
 
 ## سنجهٔ M5 — 2 سؤال
 
-### سؤال `ex-fm01-v3-m5-1` — speaker-identify (چه کسی گفت (صوت)) · d۱
+### سؤال `ex-fm01-v3-m5-1` — response-select (پاسخ موقعیتی) · d۱
 ```yaml ex:ex-fm01-v3-m5-1
 op: keep
 id: ex-fm01-v3-m5-1
-type: speaker-identify
-targetSkill: listening
-targetConcept: identity-vocab-core
-assessesConcepts: null
+type: response-select
+targetSkill: expression
+targetConcept: gr-dewa-arimasen
+assessesConcepts:
+  - gr-dewa-arimasen
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: گوش بده — این ردّ مؤدبانه را چه کسی می‌گوید؟
+promptFa: رفیقت فکر می‌کند تو ژاپنی هستی — مؤدبانه ردش کن.
 promptJa: null
 promptJaReading: null
 audio: null
-audioLineRef: s-first-meeting-01-l10
+audioLineRef: null
 options:
   - id: a
-    label: سورا
+    label: わたしは にほんじんでは ありません。
   - id: b
-    label: یامادا
+    label: わたしは にほんじんです。
   - id: c
-    label: میکی
+    label: にほんじんかです。
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -461,13 +462,13 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: یامادا پرسش را مطرح کرد، نه این ردّ را.
-  c: میکی این جمله را نمی‌گوید.
+  b: این تأیید است، نه رد — الگوی مثبت です را می‌دهد.
+  c: ذرهٔ は/か این‌جا الگوی منفی نمی‌سازد.
 production: null
 feedback:
-  f1Fa: این جمله پاسخ به حدس یامادا دربارهٔ کیم است.
-  f2HintFa: گوینده، nationalité کیم را اصلاح می‌کند.
-  f3ExplainFa: 'سورا این جمله را می‌گوید: いいえ、キムさんは ちゅうごくじんでは ありません。'
+  f1Fa: جمله باید مؤدبانه منفی باشد.
+  f2HintFa: الگوی منفی محترمانه با では ありません ساخته می‌شود.
+  f3ExplainFa: わたしは にほんじんでは ありません = من ژاپنی نیستم.
 assessmentRole: mastery_M5
 referenceBlockId: null
 ```
@@ -479,10 +480,11 @@ id: ex-fm01-v3-m5-2
 type: response-select
 targetSkill: expression
 targetConcept: chrk-wakarimashita
-assessesConcepts: null
+assessesConcepts:
+  - chrk-wakarimashita
 lineRef: s-first-meeting-01-l11
 difficulty: 1
-promptFa: یامادا اطلاعات تازه‌ای دربارهٔ کیم گرفت — واکنش او چه بود؟
+promptFa: همکلاسی‌ات تو را از تغییر ساعت کلاس باخیر می‌کند — چه می‌گویی؟
 promptJa: null
 promptJaReading: null
 audio: null
@@ -493,7 +495,7 @@ options:
   - id: b
     label: はじめまして。
   - id: c
-    label: いいえ。
+    label: すみません。
 correctOptionId: a
 clozeTokens: null
 chunks: null
@@ -501,13 +503,13 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: はじめまして آغاز آشنایی است.
-  c: いいえ رد است، نه واکنش به اطلاعات.
+  b: はじめまして برای اولین دیدار است.
+  c: すみません عذرخواهی/اجازه است، نه اعلام فهمیدن.
 production: null
 feedback:
-  f1Fa: واکنش، اعلام فهمیدن اطلاعات تازه است.
-  f2HintFa: واژه‌ای که «متوجه شدم» می‌رساند.
-  f3ExplainFa: わかりました = متوجه شدم / فهمیدم.
+  f1Fa: به اطلاعات تازه، واکنش «متوجه شدم» می‌دهی.
+  f2HintFa: عبارتی که فهمیدن را اعلام می‌کند را انتخاب کن.
+  f3ExplainFa: わかりました = متوجه شدم.
 assessmentRole: mastery_M5
 referenceBlockId: null
 ```

@@ -14,7 +14,7 @@
 import { describe, expect, it } from 'vitest';
 import { getChapter } from '@/modules/curriculum/content';
 import { chapterAccessStatus } from '@/modules/curriculum/server';
-import { getChapterProgressStore } from '@/lib/poc/stores';
+import { getChapterProgressStore, getStationProgressStore } from '@/lib/poc/stores';
 import { POC_DEFAULT_USER_ID } from '@/lib/poc/principal';
 
 describe('chapterAccessStatus — the chapter soft lock (#94 / DD-117/120)', () => {
@@ -33,13 +33,47 @@ describe('chapterAccessStatus — the chapter soft lock (#94 / DD-117/120)', () 
     expect(access.prerequisiteTitleFa).toBe(getChapter('kana-foundation-01')!.titleFa);
   });
 
-  it('walking the prerequisite without passing its gate is NOT enough (only understood unlocks)', async () => {
+  it('FINAL-QUALITY CP-4: CORE stations completed unlocks the chapter even without a passed gate (the gate is diagnostic)', async () => {
     const store = getChapterProgressStore();
     await store.upsert(POC_DEFAULT_USER_ID, 'kana-foundation-01', {
       status: 'stations_complete',
       bestWeighted: null,
       bestMeasures: null,
       remediationCount: 0,
+    });
+    const stationStore = getStationProgressStore();
+    const core = getChapter('kana-foundation-01')!.stations.filter((st) => st.core);
+    for (const st of core) {
+      await stationStore.upsert(POC_DEFAULT_USER_ID, st.slug, {
+        stationSlug: st.slug,
+        status: 'completed',
+        bestScore: 1,
+        attemptCount: 1,
+        currentBlock: null,
+      });
+    }
+    const access = await chapterAccessStatus(getChapter('first-meeting-01')!, POC_DEFAULT_USER_ID);
+    expect(access.locked).toBe(false);
+  });
+
+  it('FINAL-QUALITY CP-4: an INCOMPLETE core path still locks (honest gate)', async () => {
+    const stationStore = getStationProgressStore();
+    const core = getChapter('kana-foundation-01')!.stations.filter((st) => st.core);
+    for (const st of core.slice(0, core.length - 1)) {
+      await stationStore.upsert(POC_DEFAULT_USER_ID, st.slug, {
+        stationSlug: st.slug,
+        status: 'completed',
+        bestScore: 1,
+        attemptCount: 1,
+        currentBlock: null,
+      });
+    }
+    await stationStore.upsert(POC_DEFAULT_USER_ID, core[core.length - 1]!.slug, {
+      stationSlug: core[core.length - 1]!.slug,
+      status: 'in_progress',
+      bestScore: null,
+      attemptCount: 1,
+      currentBlock: null,
     });
     const access = await chapterAccessStatus(getChapter('first-meeting-01')!, POC_DEFAULT_USER_ID);
     expect(access.locked).toBe(true);
@@ -55,6 +89,6 @@ describe('chapterAccessStatus — the chapter soft lock (#94 / DD-117/120)', () 
     });
     const access = await chapterAccessStatus(getChapter('first-meeting-01')!, POC_DEFAULT_USER_ID);
     expect(access.locked).toBe(false);
-    expect(access.prerequisiteSlug).toBe('kana-foundation-01'); // still named for the UI
+    expect(access.prerequisiteSlug).toBeNull(); // unlocked — no lock reason to name
   });
 });

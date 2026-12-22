@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { fail, ok } from '@/modules/shared';
 import { getStationProgressStore } from '@/lib/poc/stores';
 import { loadChapterBundle } from '@/modules/curriculum/server';
-import { gradeMasterySubmission, type ExerciseAnswerPayload } from '@/modules/curriculum';
+import { gradeExerciseAnswer, gradeMasterySubmission, type ExerciseAnswerPayload } from '@/modules/curriculum';
 import { LEVELS_BY_CODE } from '@/modules/curriculum/content/levels';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import { GUEST_LEARNER_ID, resolveLearnerIdFromRequest } from '@/lib/learner/server';
@@ -34,10 +34,21 @@ const answerSchema = z.discriminatedUnion('kind', [
   }),
 ]);
 
-const bodySchema = z.object({
-  chapterSlug: z.string().min(1),
-  answers: z.record(z.string().min(1), answerSchema),
-});
+const bodySchema = z.union([
+  /* FINAL-QUALITY CP-4 — per-question feedback: grade ONE gate answer and
+   * return the correct answer + the explanation (the key never leaves the
+   * server pre-answer; post-answer it IS the feedback the owner asked for). */
+  z.object({
+    action: z.literal('grade'),
+    chapterSlug: z.string().min(1),
+    exerciseId: z.string().min(1),
+    answer: answerSchema,
+  }),
+  z.object({
+    chapterSlug: z.string().min(1),
+    answers: z.record(z.string().min(1), answerSchema),
+  }),
+]);
 
 export async function POST(req: Request) {
   let body: unknown;
@@ -52,7 +63,7 @@ export async function POST(req: Request) {
       status: 400,
     });
   }
-  const { chapterSlug, answers } = parsed.data;
+  const { chapterSlug } = parsed.data;
   const userId = await resolveLearnerIdFromRequest(req);
   if (userId === GUEST_LEARNER_ID) {
     return NextResponse.json(
@@ -73,6 +84,43 @@ export async function POST(req: Request) {
     });
   }
   const chapter = bundle.chapter;
+
+  /* FINAL-QUALITY CP-4 — the per-question feedback door. The learner answered
+   * ONCE and the full explanation arrives immediately (the owner's instant
+   * feedback law); the key was never sent pre-answer and post-answer it IS
+   * the feedback. */
+  /* narrows the union: only the grade form carries `action` */
+  const gradeBody = 'action' in parsed.data && parsed.data.action === 'grade' ? parsed.data : null;
+  if (gradeBody) {
+    const ex = Object.values(chapter.exercises).find((e) => e.id === gradeBody.exerciseId);
+    if (!ex || !ex.assessmentRole.startsWith('mastery_')) {
+      return NextResponse.json(
+        fail({ code: 'mastery/unknown_gate_item', message: 'این پرسش در بانک دروازهٔ فصل نیست.' }),
+        { status: 404 },
+      );
+    }
+    const outcome = gradeExerciseAnswer(ex, gradeBody.answer as ExerciseAnswerPayload, 3);
+    const correctLabel =
+      ex.options?.find((opt) => opt.id === ex.correctOptionId)?.label ??
+      /* order questions: the CORRECT ORDER as its readable Japanese text,
+       * never the internal chunk ids (w1/w2/…). */
+      (ex.chunks && ex.correctOrder
+        ? ex.correctOrder.map((id) => ex.chunks!.find((c) => c.id === id)?.ja ?? id).join(' ')
+        : undefined);
+    return NextResponse.json(
+      ok({
+        correct: outcome.correct,
+        correctLabel: correctLabel ?? null,
+        correctOptionId: ex.correctOptionId ?? null,
+        explainFa: ex.feedback.f3ExplainFa,
+      }),
+      { headers: { 'cache-control': 'no-store' } },
+    );
+  }
+  const answers = gradeBody ? undefined : 'answers' in parsed.data ? parsed.data.answers : undefined;
+  if (!answers) {
+    return NextResponse.json(fail({ code: 'mastery/no_answers', message: 'answers required' }), { status: 400 });
+  }
 
   // The gate only opens after the core path is walked (island §۷ — DD-048: the
   // D-stage replay tests comprehension of a dialogue the learner has studied).

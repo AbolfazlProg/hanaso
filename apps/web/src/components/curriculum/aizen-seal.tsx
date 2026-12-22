@@ -21,8 +21,13 @@
  *    prefers-reduced-motion the whole sequence collapses to the simple fade
  *    the token file promises («seal → simple fade») — and the rotating ring +
  *    shimmer stop dead (they are pure flourish, never information).
- *  - Color: tokens only (--color-shu / --color-shu-deep / --color-paper) —
- *    shu is the design system's dedicated seal accent (DD-084).
+ *  - Color: tokens only (--color-shu / --color-shu-deep / --color-seal-paper) —
+ *    shu is the design system's dedicated seal accent (DD-084). The carved
+ *    face rides --color-seal-paper, a THEME-STABLE art token (final-quality
+ *    CP-6): an impression is always vermilion-on-paper — the dark theme
+ *    must never re-ink the carving, and the paper-fiber grain can NEVER
+ *    paint outside the disc (it is clipped to the seal circle — the
+ *    dark-mode «dark square behind the stamp» bug).
  */
 import * as React from 'react';
 
@@ -114,9 +119,9 @@ export function AizenSeal({ animate, label, className }: AizenSealProps) {
            * sheen, not a sparkle). Masked to the seal circle via CSS.
            */}
           <linearGradient id="aizen-seal-shimmer" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--color-paper)" stopOpacity="0" />
-            <stop offset="0.5" stopColor="var(--color-paper)" stopOpacity="0.34" />
-            <stop offset="1" stopColor="var(--color-paper)" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--color-seal-paper)" stopOpacity="0" />
+            <stop offset="0.5" stopColor="var(--color-seal-paper)" stopOpacity="0.34" />
+            <stop offset="1" stopColor="var(--color-seal-paper)" stopOpacity="0" />
           </linearGradient>
           <clipPath id="aizen-seal-clip">
             <circle cx="60" cy="60" r="55" />
@@ -126,15 +131,15 @@ export function AizenSeal({ animate, label, className }: AizenSealProps) {
         <circle cx="60" cy="60" r="55" fill="var(--color-shu)" />
         <circle cx="60" cy="60" r="55" fill="var(--color-shu-deep)" opacity="0.22" />
         {/* the carved ring (relief-negative: paper shows where stone was cut) */}
-        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-paper)" strokeWidth="2.6" />
-        <circle cx="60" cy="60" r="46.5" fill="none" stroke="var(--color-paper)" strokeWidth="1" opacity="0.55" />
+        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-seal-paper)" strokeWidth="2.6" />
+        <circle cx="60" cy="60" r="46.5" fill="none" stroke="var(--color-seal-paper)" strokeWidth="1" opacity="0.55" />
         {/* 藍染 — Aizen's name, vertical tategaki, carved in the stone */}
         <text
           x="60"
           y="45"
           textAnchor="middle"
           dominantBaseline="central"
-          fill="var(--color-paper)"
+          fill="var(--color-seal-paper)"
           style={{ font: '900 var(--text-seal-glyph) var(--font-ja-serif, serif)' }}
         >
           藍
@@ -144,19 +149,30 @@ export function AizenSeal({ animate, label, className }: AizenSealProps) {
           y="80"
           textAnchor="middle"
           dominantBaseline="central"
-          fill="var(--color-paper)"
+          fill="var(--color-seal-paper)"
           style={{ font: '900 var(--text-seal-glyph) var(--font-ja-serif, serif)' }}
         >
           染
         </text>
         {/* ink-skip chips — where the stone's edge kissed the paper unevenly */}
-        <circle cx="14" cy="38" r="2.4" fill="var(--color-paper)" opacity="0.9" />
-        <circle cx="106" cy="52" r="1.8" fill="var(--color-paper)" opacity="0.85" />
-        <circle cx="30" cy="100" r="1.6" fill="var(--color-paper)" opacity="0.8" />
-        <circle cx="88" cy="12" r="1.5" fill="var(--color-paper)" opacity="0.75" />
-        <circle cx="52" cy="108" r="1.3" fill="var(--color-paper)" opacity="0.7" />
-        {/* grain over the whole impression (progressive enhancement) */}
-        <circle cx="60" cy="60" r="55" filter="url(#aizen-seal-grain)" opacity="0.5" />
+        <circle cx="14" cy="38" r="2.4" fill="var(--color-seal-paper)" opacity="0.9" />
+        <circle cx="106" cy="52" r="1.8" fill="var(--color-seal-paper)" opacity="0.85" />
+        <circle cx="30" cy="100" r="1.6" fill="var(--color-seal-paper)" opacity="0.8" />
+        <circle cx="88" cy="12" r="1.5" fill="var(--color-seal-paper)" opacity="0.75" />
+        <circle cx="52" cy="108" r="1.3" fill="var(--color-seal-paper)" opacity="0.7" />
+        {/* grain over the whole impression (progressive enhancement).
+         * FINAL-QUALITY CP-6: CLIPPED to the seal disc — feTurbulence paints
+         * its whole filter region (a SQUARE), which on the dark card read as
+         * a dark rectangle behind the round stamp. The clip pins the paper
+         * fibers to the impression, where they belong. */}
+        <circle
+          cx="60"
+          cy="60"
+          r="55"
+          filter="url(#aizen-seal-grain)"
+          clip-path="url(#aizen-seal-clip)"
+          opacity="0.5"
+        />
         {/* the shimmer sweep (one pass, after the press — animate only) */}
         {animate ? (
           <rect

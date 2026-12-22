@@ -23,5 +23,8 @@ export default defineConfig({
     // The unit suite runs the DEV-ONLY in-memory repositories: neutralize any ambient
     // DATABASE_URL (sandbox/CI leftovers must not flip the store switch).
     env: { DATABASE_URL: '' },
+    // CP-8: drain react-dom's scheduler before each file's environment tears
+    // down (the pre-existing «window is not defined» unhandled-error flake).
+    setupFiles: ['tests/setup/scheduler-drain.ts'],
   },
 });

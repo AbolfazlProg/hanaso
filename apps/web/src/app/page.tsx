@@ -123,7 +123,7 @@ export default async function HomePage() {
           ) : null}
           <Link
             href={view.primary.href}
-            className="mt-5 flex min-h-14 w-fit items-center justify-center gap-3 rounded-md bg-indigo px-8 text-lead font-black text-paper shadow-[var(--shadow-offset-cta)] transition-colors hover:bg-indigo-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+            className="mt-5 flex min-h-14 w-fit items-center justify-center gap-3 rounded-md bg-indigo px-8 text-lead font-black text-paper shadow-[var(--shadow-primary-rest)] transition-[background-color,box-shadow,translate] hover:bg-indigo-deep hover:shadow-[var(--shadow-primary-hover)] hover:-translate-x-px hover:-translate-y-px active:translate-x-0.5 active:translate-y-0.5 active:shadow-[var(--shadow-primary-active)] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-shu"
           >
             {primaryLabel}
             <ArrowLeft aria-hidden className="size-5" />
@@ -182,7 +182,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/review"
-              className="flex h-11 items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
+              className="flex h-11 items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper shadow-[var(--shadow-primary-rest)] transition-[background-color,box-shadow,translate] hover:bg-indigo-deep hover:shadow-[var(--shadow-primary-hover)] hover:-translate-x-px hover:-translate-y-px active:translate-x-0.5 active:translate-y-0.5 active:shadow-[var(--shadow-primary-active)]"
             >
               {fa.home.reviewStartCta}
               <ArrowLeft aria-hidden className="size-4" />

@@ -1015,24 +1015,28 @@ export const FM01_V3_EXERCISES_PART3: Exercise[] = [
   mq(
     {
       id: 'ex-fm01-v3-m5-1',
-      type: 'speaker-identify',
-      targetSkill: 'listening',
-      targetConcept: 'identity-vocab-core',
-      audioLineRef: L(10),
-      promptFa: 'گوش بده — این ردّ مؤدبانه را چه کسی می‌گوید؟',
-      correct: 'سورا',
-      wrong1: 'یامادا',
-      wrong2: 'میکی',
+      /* FINAL-QUALITY CP-4 — the owner's forbidden pattern REPLACED: this was
+       * a speaker-identify item («این ردّ مؤدبانه را چه کسی می‌گوید؟») — pure
+       * dialogue recall. The new item TRANSFERS the taught polite-denial
+       * pattern (gr-dewa-arimasen) to a situation the learner never saw. */
+      type: 'response-select',
+      targetSkill: 'expression',
+      targetConcept: 'gr-dewa-arimasen',
+      promptFa: 'رفیقت فکر می‌کند تو ژاپنی هستی — مؤدبانه ردش کن.',
+      correct: 'わたしは にほんじんでは ありません。',
+      wrong1: 'わたしは にほんじんです。',
+      wrong2: 'にほんじんかです。',
       at: 0,
       f: [
-        'این جمله پاسخ به حدس یامادا دربارهٔ کیم است.',
-        'گوینده، nationalité کیم را اصلاح می‌کند.',
-        'سورا این جمله را می‌گوید: いいえ、キムさんは ちゅうごくじんでは ありません。',
+        'جمله باید مؤدبانه منفی باشد.',
+        'الگوی منفی محترمانه با では ありません ساخته می‌شود.',
+        'わたしは にほんじんでは ありません = من ژاپنی نیستم.',
       ],
       rationale: {
-        wrong1: 'یامادا پرسش را مطرح کرد، نه این ردّ را.',
-        wrong2: 'میکی این جمله را نمی‌گوید.',
+        wrong1: 'این تأیید است، نه رد — الگوی مثبت です را می‌دهد.',
+        wrong2: 'ذرهٔ は/か این‌جا الگوی منفی نمی‌سازد.',
       },
+      assessesConcepts: ['gr-dewa-arimasen'],
       lineRef: L(10),
     },
     'mastery_M5',
@@ -1040,23 +1044,27 @@ export const FM01_V3_EXERCISES_PART3: Exercise[] = [
   mq(
     {
       id: 'ex-fm01-v3-m5-2',
+      /* FINAL-QUALITY CP-4 — was «یامادا ... واکنش او چه بود؟» (recalling the
+       * dialogue's exact reaction). The new item transfers the taught
+       * reaction expression (chrk-wakarimashita) to a NEW situation. */
       type: 'response-select',
       targetSkill: 'expression',
       targetConcept: 'chrk-wakarimashita',
-      promptFa: 'یامادا اطلاعات تازه‌ای دربارهٔ کیم گرفت — واکنش او چه بود؟',
+      promptFa: 'همکلاسی‌ات تو را از تغییر ساعت کلاس باخیر می‌کند — چه می‌گویی؟',
       correct: 'わかりました。',
       wrong1: 'はじめまして。',
-      wrong2: 'いいえ。',
+      wrong2: 'すみません。',
       at: 0,
       f: [
-        'واکنش، اعلام فهمیدن اطلاعات تازه است.',
-        'واژه‌ای که «متوجه شدم» می‌رساند.',
-        'わかりました = متوجه شدم / فهمیدم.',
+        'به اطلاعات تازه، واکنش «متوجه شدم» می‌دهی.',
+        'عبارتی که فهمیدن را اعلام می‌کند را انتخاب کن.',
+        'わかりました = متوجه شدم.',
       ],
       rationale: {
-        wrong1: 'はじめまして آغاز آشنایی است.',
-        wrong2: 'いいえ رد است، نه واکنش به اطلاعات.',
+        wrong1: 'はじめまして برای اولین دیدار است.',
+        wrong2: 'すみません عذرخواهی/اجازه است، نه اعلام فهمیدن.',
       },
+      assessesConcepts: ['chrk-wakarimashita'],
       lineRef: L(11),
     },
     'mastery_M5',

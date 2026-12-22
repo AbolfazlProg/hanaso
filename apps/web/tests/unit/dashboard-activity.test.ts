@@ -94,6 +94,12 @@ describe('day-law — streakLaw', () => {
   });
 });
 
+/** A review event factory for the goal-law fixtures (the primary-item
+ *  identity + the post-rating due — the engine revlog's two facts). */
+function review(at: Date, itemKey: string, dueAfter: Date): ActivityEvent {
+  return { at, kind: 'review', itemKey, dueAfter };
+}
+
 describe('activity — the real-activity law', () => {
   /** Fake store: only REAL events (reviews + completions) are ever listed. */
   const mkStore = (events: ActivityEvent[]) => new InMemoryDashboardActivityStore([() => events]);
@@ -141,7 +147,7 @@ describe('activity — the real-activity law', () => {
     expect(inUtc.streakDays).toBe(1);
   });
 
-  it("todayReviews counts only TODAY'S reviews (the daily-goal counter)", async () => {
+  it("todayReviews counts only TODAY'S RAW rating events (the quiet-day evidence)", async () => {
     const store = mkStore([
       { at: at('2026-12-20', 4), kind: 'review' },
       { at: at('2026-12-20', 7), kind: 'review' },
@@ -177,6 +183,111 @@ describe('activity — the real-activity law', () => {
     const out = await resolveLearnerActivity('u1', 'America/New_York', nyNow, store, 7);
     expect(out.streakDays).toBe(3);
     expect(out.endsToday).toBe(true);
+  });
+});
+
+/* ==============================================================
+ * THE DAILY-GOAL COUNTING LAW (final-quality CP-5, 2026-12-22):
+ * the goal counter = TODAY's UNIQUE primary items whose post-review
+ * due LEFT the local day's review loop. A raw press that keeps the item
+ * inside today's loop never advances the goal; one item counts once.
+ * ============================================================== */
+describe('activity — the daily-goal counting law (CP-5)', () => {
+  const mkStore = (events: ActivityEvent[]) => new InMemoryDashboardActivityStore([() => events]);
+  /** Local-day fixtures under the SAME fixed test clock (Tehran +03:30):
+   *  NOW = 2026-12-20T08:30Z = 12:00 Tehran — every rating happened BEFORE it. */
+  const today = at('2026-12-20', 4); // 07:30 Tehran
+  const againLaterToday = new Date('2026-12-20T06:00:00Z'); // 09:30 Tehran — still the 20th
+  const outOfToday = new Date('2026-12-21T02:00:00Z'); // 05:30 Tehran on the 21st — LEFT the loop
+
+  it('an item whose rating moved its due to a LATER local day counts', async () => {
+    const store = mkStore([review(today, 'kana\u0000あ', outOfToday)]);
+    const out = await resolveLearnerActivity('u1', TZ, NOW, store, 7);
+    expect(out.todayGoalItems).toBe(1);
+  });
+
+  it('an in-loop rating (due still TODAY) never advances the goal', async () => {
+    const store = mkStore([review(today, 'kana\u0000あ', againLaterToday)]);
+    const out = await resolveLearnerActivity('u1', TZ, NOW, store, 7);
+    expect(out.todayReviews).toBe(1); // the raw press still happened (quiet-day evidence)
+    expect(out.todayGoalItems).toBe(0);
+  });
+
+  it('the SAME item rated twice counts ONCE (unique primary items)', async () => {
+    // an Again (stays in the loop) then a Good that moves it out — one item
+    const store = mkStore([
+      review(today, 'vocab\u0000hi', againLaterToday),
+      review(today, 'vocab\u0000hi', outOfToday),
+    ]);
+    const out = await resolveLearnerActivity('u1', TZ, NOW, store, 7);
+    expect(out.todayReviews).toBe(2);
+    expect(out.todayGoalItems).toBe(1);
+  });
+
+  it('two distinct items both leaving the loop count as 2 (dedupe is on identity)', async () => {
+    const store = mkStore([review(today, 'kana\u0000あ', outOfToday), review(today, 'vocab\u0000hi', outOfToday)]);
+    const out = await resolveLearnerActivity('u1', TZ, NOW, store, 7);
+    expect(out.todayGoalItems).toBe(2);
+  });
+
+  it('two dimensions of the SAME kana are ONE item (the queue identity law)', async () => {
+    const store = mkStore([
+      review(today, 'kana\u0000あ', outOfToday),
+      review(today, 'kana\u0000あ', outOfToday), // the other dimension — same kana
+    ]);
+    const out = await resolveLearnerActivity('u1', TZ, NOW, store, 7);
+    expect(out.todayGoalItems).toBe(1);
+  });
+
+  it('an item that left the loop YESTERDAY counts for yesterday, never today', async () => {
+    const yesterdayNoon = new Date('2026-12-19T08:00:00Z'); // 11:30 Tehran on the 19th
+    const store = mkStore([review(yesterdayNoon, 'kana\u0000あ', outOfToday)]);
+    const out = await resolveLearnerActivity('u1', TZ, NOW, store, 7);
+    expect(out.todayGoalItems).toBe(0);
+    expect(out.todayReviews).toBe(0);
+  });
+
+  it('the near-midnight law: a due landing on the NEXT local day left the loop', async () => {
+    // rated at 23:20 Tehran, due 00:05 the next local day — LEFT today's loop
+    // (the render clock is 23:50 Tehran — the same local day, after the rating)
+    const lateNow = new Date('2026-12-20T20:20:00Z'); // 23:50 Tehran
+    const lateEvening = new Date('2026-12-20T19:50:00Z'); // 23:20 Tehran
+    const justPastMidnight = new Date('2026-12-20T20:35:00Z'); // 00:05 Tehran on the 21st
+    const store = mkStore([review(lateEvening, 'gram\u0000x', justPastMidnight)]);
+    const out = await resolveLearnerActivity('u1', TZ, lateNow, store, 7);
+    expect(out.todayGoalItems).toBe(1);
+  });
+
+  it('the counter is DERIVED: an in-loop item counts the moment a later rating moves it out', async () => {
+    const onlyAgain = mkStore([review(today, 'kana\u0000あ', againLaterToday)]);
+    expect((await resolveLearnerActivity('u1', TZ, NOW, onlyAgain, 7)).todayGoalItems).toBe(0);
+    const afterGood = mkStore([
+      review(today, 'kana\u0000あ', againLaterToday),
+      review(at('2026-12-20', 7), 'kana\u0000あ', outOfToday), // 10:30 Tehran — the re-review
+    ]);
+    expect((await resolveLearnerActivity('u1', TZ, NOW, afterGood, 7)).todayGoalItems).toBe(1);
+  });
+
+  it('a timezone change re-derives the SAME reviews under the new day law', async () => {
+    // one rating at 23:20 Tehran (19:50 UTC): Tehran's due lands 00:05 the
+    // NEXT Tehran day (left the loop); the same due at 20:35 UTC is still
+    // the 20th in UTC → not left. One history, two honest readings.
+    const lateNow = new Date('2026-12-20T20:20:00Z'); // 23:50 Tehran / 20:20 UTC
+    const ev = review(new Date('2026-12-20T19:50:00Z'), 'kana\u0000あ', new Date('2026-12-20T20:35:00Z'));
+    const inTehran = await resolveLearnerActivity('u1', TZ, lateNow, mkStore([ev]), 7);
+    const inUtc = await resolveLearnerActivity('u1', 'UTC', lateNow, mkStore([ev]), 7);
+    expect(inTehran.todayGoalItems).toBe(1);
+    expect(inUtc.todayGoalItems).toBe(0);
+  });
+
+  it('events without the item facts (legacy station-adjacent rows) never crash the law', async () => {
+    const store = mkStore([
+      { at: today, kind: 'review' }, // no itemKey/dueAfter — counts as raw evidence only
+      { at: today, kind: 'station' },
+    ]);
+    const out = await resolveLearnerActivity('u1', TZ, NOW, store, 7);
+    expect(out.todayReviews).toBe(1);
+    expect(out.todayGoalItems).toBe(0);
   });
 });
 

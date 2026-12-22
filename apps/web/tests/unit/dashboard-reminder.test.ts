@@ -4,8 +4,9 @@
  * The owner's laws under test:
  *  - the reminder fires only at the learner's chosen LOCAL hour;
  *  - at most ONE send per learner per local day (the reminder_log law);
- *  - sent ONLY while the daily target isn't met (goal set → today's valid
- *    ratings < goal; no goal → a fully quiet day);
+ *  - sent ONLY while the daily target isn't met (goal set → today's unique
+ *    cleared items — the SAME counting law as the goal card, final-quality
+ *    CP-5 — < goal; no goal → a fully quiet day);
  *  - a learner with no active subscription is skipped;
  *  - the service worker really handles push + notificationclick.
  */
@@ -35,6 +36,7 @@ function candidate(overrides: Partial<ReminderCandidate> = {}): ReminderCandidat
     reminderHour: 15,
     dailyGoal: null,
     localDate: '2026-12-20',
+    todayGoalItems: 0,
     todayReviews: 0,
     todayStations: 0,
     ...overrides,
@@ -42,13 +44,15 @@ function candidate(overrides: Partial<ReminderCandidate> = {}): ReminderCandidat
 }
 
 describe('reminder — the daily-target law (pure)', () => {
-  it('a goal set and NOT reached → the nudge is needed', () => {
-    expect(needsReminder(candidate({ dailyGoal: 10, todayReviews: 3 }))).toBe(true);
+  it('a goal set and NOT reached (cleared items below it) → the nudge is needed', () => {
+    expect(needsReminder(candidate({ dailyGoal: 10, todayGoalItems: 3 }))).toBe(true);
+    // raw presses NEVER satisfy the goal — the counter is cleared items only
+    expect(needsReminder(candidate({ dailyGoal: 10, todayGoalItems: 3, todayReviews: 40 }))).toBe(true);
   });
 
-  it('a goal set and reached → NO nudge', () => {
-    expect(needsReminder(candidate({ dailyGoal: 5, todayReviews: 5 }))).toBe(false);
-    expect(needsReminder(candidate({ dailyGoal: 5, todayReviews: 9 }))).toBe(false);
+  it('a goal set and reached (cleared items) → NO nudge', () => {
+    expect(needsReminder(candidate({ dailyGoal: 5, todayGoalItems: 5 }))).toBe(false);
+    expect(needsReminder(candidate({ dailyGoal: 5, todayGoalItems: 9 }))).toBe(false);
   });
 
   it('no goal + a fully quiet day → the nudge', () => {
@@ -56,12 +60,15 @@ describe('reminder — the daily-target law (pure)', () => {
   });
 
   it('no goal + ANY real activity today → NO nudge (a rating OR a station)', () => {
+    // raw ratings — even with NOTHING cleared (pure Again loops), the day
+    // is real work and never «quiet»
     expect(needsReminder(candidate({ todayReviews: 1 }))).toBe(false);
+    expect(needsReminder(candidate({ todayGoalItems: 0, todayReviews: 7 }))).toBe(false);
     expect(needsReminder(candidate({ todayStations: 2 }))).toBe(false);
   });
 
   it('an activity-store outage → the honest default is to nudge', () => {
-    expect(needsReminder(candidate({ todayReviews: null, dailyGoal: 10 }))).toBe(true);
+    expect(needsReminder(candidate({ todayGoalItems: null, todayReviews: null, dailyGoal: 10 }))).toBe(true);
   });
 
   it('the hour law: only the chosen local hour matches', () => {
@@ -126,10 +133,10 @@ describe('reminder — the scan (injected stores)', () => {
     expect(report.candidates).toBe(0);
   });
 
-  it('does NOT send when the goal is already reached (the target law)', async () => {
+  it('does NOT send when the goal is already reached (cleared items, the CP-5 law)', async () => {
     const events: ActivityEvent[] = [
-      { at: NOW, kind: 'review' },
-      { at: NOW, kind: 'review' },
+      { at: NOW, kind: 'review', itemKey: 'kana\u0000a', dueAfter: new Date('2026-12-21T12:00:00Z') },
+      { at: NOW, kind: 'review', itemKey: 'vocab\u0000b', dueAfter: new Date('2026-12-21T12:00:00Z') },
     ];
     const d = mkDeps(events);
     await seedLearner(d, { userId: 'u-met', reminderHour: 15, dailyGoal: 2 });
@@ -143,6 +150,21 @@ describe('reminder — the scan (injected stores)', () => {
     const d = mkDeps(events);
     await seedLearner(d, { userId: 'u-notmet', reminderHour: 15, dailyGoal: 3 });
     const report = await runDailyReminderScan(NOW, d, FA);
+    expect(report.sent).toBe(1);
+  });
+
+  it('sends when the day is FULL of ratings but nothing left the loop (the honest counter)', async () => {
+    // five presses, all Again — the item stays inside today's loop, so the
+    // CP-5 counter reads 0 and a set goal is still unmet
+    const events: ActivityEvent[] = [
+      { at: NOW, kind: 'review', itemKey: 'kana\u0000x', dueAfter: new Date('2026-12-20T18:00:00Z') },
+      { at: NOW, kind: 'review', itemKey: 'kana\u0000x', dueAfter: new Date('2026-12-20T18:30:00Z') },
+      { at: NOW, kind: 'review', itemKey: 'kana\u0000x', dueAfter: new Date('2026-12-20T19:00:00Z') },
+    ];
+    const d = mkDeps(events);
+    await seedLearner(d, { userId: 'u-loop', reminderHour: 15, dailyGoal: 3 });
+    const report = await runDailyReminderScan(NOW, d, FA);
+    expect(report.targetMet).toBe(0);
     expect(report.sent).toBe(1);
   });
 

@@ -1,9 +1,11 @@
 /**
  * HANASO — the daily-goal card (HOME-DASHBOARD CP-2, 2026-12-20).
  *
- * SERVER component. The honest goal law:
- *  - progress = TODAY's valid review ratings (the same activity-law counter
- *    as the streak — skip/refresh can never inflate it);
+ * SERVER component. The honest goal law (final-quality CP-5):
+ *  - progress = TODAY's UNIQUE primary items whose post-review due LEFT the
+ *    local day's review loop — an Again/Hard that keeps the item inside
+ *    today's loop never inflates the goal, and one item counts once however
+ *    often it was rated today (skip/refresh still can never count);
  *  - the goal NEVER touches FSRS (display-only) and is NEVER framed as the
  *    streak (separate card, separate copy — «هدف» vs «استمرار»);
  *  - no goal set → the quiet hint with a one-tap door to Settings;
@@ -39,7 +41,7 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
     );
   }
 
-  const done = activity.todayReviews;
+  const done = activity.todayGoalItems; // the CP-5 counting law (unique items out of today's loop)
   const reached = done >= dailyGoal;
   const pct = Math.min(Math.round((done / Math.max(dailyGoal, 1)) * 100), 100);
 

@@ -1,5 +1,5 @@
 {
- "generatedBy": "voicevox:0.15.7 (VPS engine) — TASK-LEARNING-02 pre-generation | LESSON-UX P2 #2026-11-27 re-cast batch: every chr-sora line regenerated with 東北きりたん (speaker 108, voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE RUNNER — never on the VPS/production), same params + mastering chain + −23.5 dB RMS dialogue level",
+ "generatedBy": "voicevox:0.15.7 (VPS engine) — TASK-LEARNING-02 pre-generation | LESSON-UX P2 #2026-11-27 re-cast batch (きりたん) | FINAL-QUALITY 2026-12-22 re-cast: every chr-sora line regenerated with 猫使アル (speaker 55, voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE SANDBOX — never on the VPS/production), NATURAL pacing (speedScale 1.0, pre 0.03s / post 0.1s, no tail breath), same mastering chain + −23.5 dB RMS",
  "format": "dual-opus32k-m4a96k",
  "params": {
   "speedScale": 0.95,
@@ -24,9 +24,9 @@
   },
   "vv-female-05-young": {
    "engine": "voicevox",
-   "speakerName": "東北きりたん",
-   "speakerStyleId": 108,
-   "credit": "VOICEVOX:東北きりたん"
+   "speakerName": "猫使アル",
+   "speakerStyleId": 55,
+   "credit": "VOICEVOX:猫使アル"
   }
  },
  "entries": {
@@ -37,9 +37,9 @@
    "hash": "3279393afc9cd491"
   },
   "s-cafe-morning-01-l10": {
-   "bytes": 5765,
-   "bytesM4a": 18782,
-   "durationMs": 1564,
+   "bytes": 5052,
+   "bytesM4a": 16071,
+   "durationMs": 1244,
    "hash": "a92259b659356d6b"
   },
   "s-cafe-morning-01-l2": {
@@ -55,9 +55,9 @@
    "hash": "9f1ea5b164aedb0a"
   },
   "s-cafe-morning-01-l4": {
-   "bytes": 4929,
-   "bytesM4a": 16056,
-   "durationMs": 1340,
+   "bytes": 4070,
+   "bytesM4a": 13385,
+   "durationMs": 1020,
    "hash": "0f31afec401a0fba"
   },
   "s-cafe-morning-01-l5": {
@@ -67,9 +67,9 @@
    "hash": "aa631e7022c12df9"
   },
   "s-cafe-morning-01-l6": {
-   "bytes": 6958,
-   "bytesM4a": 19845,
-   "durationMs": 1724,
+   "bytes": 6283,
+   "bytesM4a": 17149,
+   "durationMs": 1447,
    "hash": "073b42f32475aeec"
   },
   "s-cafe-morning-01-l7": {
@@ -97,9 +97,9 @@
    "hash": "827fd65b82e92522"
   },
   "s-first-meeting-01-l10": {
-   "bytes": 17648,
-   "bytesM4a": 54511,
-   "durationMs": 5063,
+   "bytes": 15475,
+   "bytesM4a": 48572,
+   "durationMs": 4188,
    "hash": "3f30b4d819d1c5df"
   },
   "s-first-meeting-01-l11": {
@@ -115,9 +115,9 @@
    "hash": "67f730693dfaa235"
   },
   "s-first-meeting-01-l13": {
-   "bytes": 6631,
-   "bytesM4a": 21038,
-   "durationMs": 1767,
+   "bytes": 5826,
+   "bytesM4a": 19602,
+   "durationMs": 1500,
    "hash": "df32442b15e6dfb1"
   },
   "s-first-meeting-01-l13-co": {
@@ -139,9 +139,9 @@
    "hash": "361c04b6b900fba3"
   },
   "s-first-meeting-01-l4": {
-   "bytes": 13821,
-   "bytesM4a": 44526,
-   "durationMs": 4017,
+   "bytes": 12548,
+   "bytesM4a": 42026,
+   "durationMs": 3388,
    "hash": "44e4004ae513c0d6"
   },
   "s-first-meeting-01-l5": {
@@ -151,9 +151,9 @@
    "hash": "2363f724310dfa11"
   },
   "s-first-meeting-01-l6": {
-   "bytes": 9110,
-   "bytesM4a": 28408,
-   "durationMs": 2716,
+   "bytes": 8250,
+   "bytesM4a": 28100,
+   "durationMs": 2204,
    "hash": "75fd58aa5d3da143"
   },
   "s-first-meeting-01-l7": {
@@ -181,9 +181,9 @@
    "hash": "36843609e0315533"
   },
   "s-kana-expansion-01-l2": {
-   "bytes": 4955,
-   "bytesM4a": 14180,
-   "durationMs": 1244,
+   "bytes": 4395,
+   "bytesM4a": 14886,
+   "durationMs": 1137,
    "hash": "ab6e69e2565fdab5"
   },
   "s-kana-expansion-01-l3": {
@@ -199,9 +199,9 @@
    "hash": "3230d47dd806deac"
   },
   "s-kana-welcome-01-l2": {
-   "bytes": 6765,
-   "bytesM4a": 22783,
-   "durationMs": 1809,
+   "bytes": 6090,
+   "bytesM4a": 20245,
+   "durationMs": 1511,
    "hash": "996f5850de7a91be"
   },
   "s-kana-welcome-01-l3": {

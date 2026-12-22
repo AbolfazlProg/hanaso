@@ -147,6 +147,19 @@
   --shadow-offset-indigo: 4px 4px 0 rgba(18, 37, 58, 0.25); /* indigo button resting */
   --shadow-offset-indigo-hover: 5px 5px 0 rgba(18, 37, 58, 0.25);
   --shadow-offset-indigo-active: 1px 1px 0 rgba(18, 37, 58, 0.25);
+  /* FINAL-QUALITY CP-7 — the PRIMARY's letterpress + the VERMILION UNDERSIDE:
+     the brand band's shu-edge motif (DD-084 --band-edge) on the primary fill —
+     the accent liveliness the owner asked for, harmonized with the seal's
+     vermilion (the same --color-shu the hanko rides). Referenced through
+     arbitrary var() utilities so the dark palette's letterpress re-ink flows
+     at runtime. */
+  --shadow-primary-rest: inset 0 -3px 0 var(--color-shu), 4px 4px 0 var(--color-letterpress);
+  --shadow-primary-hover: inset 0 -3px 0 var(--color-shu), 5px 5px 0 var(--color-letterpress);
+  --shadow-primary-active: inset 0 -2px 0 var(--color-shu), 1px 1px 0 var(--color-letterpress);
+  /* the LINE button's quiet lift (secondary) — the same letterpress, softer */
+  --shadow-line-rest: 3px 3px 0 var(--color-letterpress);
+  --shadow-line-hover: 4px 4px 0 var(--color-letterpress);
+  --shadow-line-active: 1px 1px 0 var(--color-letterpress);
   --shadow-focus-input: 4px 4px 0 rgba(194, 64, 28, 0.35); /* input focus — shu ghost */
   /* سایهٔ رنگی/گلو ممنوع (art-direction §۷) */
 
@@ -180,6 +193,15 @@
   --color-ai-deep: #16324a;
   --color-shu: #c2401c;
   --color-shu-deep: #a33317;
+  /* FINAL-QUALITY CP-6 — the hanko's carved face: a THEME-STABLE art token.
+     A stamp impression is always vermilion-on-paper whatever the learner's
+     theme; the dark palette re-inks SURFACES (--color-paper) but must never
+     re-ink the carving, so appearance.css deliberately does NOT override it. */
+  --color-seal-paper: #faf7ef;
+  /* FINAL-QUALITY CP-7 — the LETTERPRESS INK of the Aizen offset shadows
+     (a shadow is a surface decision, so the dark palette re-inks it —
+     the light navy-grey offset is invisible on ink-navy surfaces). */
+  --color-letterpress: rgba(18, 37, 58, 0.25);
   --color-indigo: #173049;
   --color-indigo-deep: #12253a;
   --color-indigo-mist: #c9d8e4;

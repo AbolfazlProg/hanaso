@@ -43,6 +43,17 @@ html[data-theme='dark'] {
   --color-shu: #c2401c;
   --color-shu-deep: #a33317;
 
+  /* NOTE — FINAL-QUALITY CP-6: --color-seal-paper (the hanko's carved face)
+     is deliberately NOT overridden here. The seal is theme-independent ART
+     (an impression is always vermilion-on-paper); re-inking its carving with
+     the dark surface token is the «dark stamp on a dark card» bug. */
+
+  /* FINAL-QUALITY CP-7 — the letterpress ink re-inks BLACK on the dark
+     surfaces: the light navy-grey offset (18,37,58 at 25%) is invisible on
+     ink-navy, which is why dark-mode buttons read flat. Every Aizen offset
+     shadow rides this token, so the letterpress survives both themes. */
+  --color-letterpress: rgba(0, 0, 0, 0.5);
+
   /* states — light enough to READ as text on the dark paper */
   --color-success: #8cc7a5;
   --color-error: #f0a08c;

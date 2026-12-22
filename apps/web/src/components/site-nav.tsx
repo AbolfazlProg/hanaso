@@ -63,12 +63,20 @@ export async function resolveReviewDueCount(): Promise<number | null> {
   return resolveReviewBadgeCount();
 }
 
-export function SiteNav({
+export async function SiteNav({
   active,
   reviewDueCount,
   accountHref,
   accountLabel,
 }: SiteNavProps & { accountHref?: string; accountLabel?: string }) {
+  /* FINAL-QUALITY CP-1 (the logout-illusion root fix): a page that forgets
+   * to resolve the account door must NEVER render the guest login icon for
+   * a signed-in learner — the journey map did exactly that after a station
+   * completed, and the owner read it as «از حساب خارج شدم». The nav is the
+   * ONE place that resolves the door itself when the page didn't pass it. */
+  const door = accountHref
+    ? { href: accountHref, label: accountLabel ?? fa.auth.navLogin }
+    : await resolveAccountDoor();
   const dueCount = reviewDueCount ?? null;
 
   const reviewLabel = (label: string) =>
@@ -124,7 +132,7 @@ export function SiteNav({
           ))}
           {/* M1 · AUTH-ACCOUNTS: the account door — logged-in users manage
               their security methods, anonymous visitors reach the login hub. */}
-          <AuthNavLink accountHref={accountHref} accountLabel={accountLabel} active={active === 'account'} />
+          <AuthNavLink accountHref={door.href} accountLabel={door.label} active={active === 'account'} />
           <Link
             href="/settings"
             hrefLang="fa"
@@ -132,7 +140,10 @@ export function SiteNav({
             aria-label={fa.nav.settings}
             aria-current={active === 'settings' ? 'page' : undefined}
             className={[
-              'hidden h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai md:flex',
+              /* FINAL-QUALITY CP-1: the settings gear is reachable from the
+               * header on EVERY size — mobile previously had no settings
+               * door at all (the owner's «دسترسی مستقیم به تنظیمات»). */
+              'flex h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai',
               // V8 (report #3): the settings gear underlines ONLY on the
               // settings surface (active === null) — «تو تنظیمات … اون خطش
               // نشون نمیده» was a missing-state bug, fixed with a visible one.
@@ -201,6 +212,7 @@ function AuthNavLink({
   accountLabel,
   active = false,
 }: {
+  /** The resolved door (always present after CP-1 — SiteNav resolves it). */
   accountHref?: string;
   accountLabel?: string;
   /** V8: the security/profile pages underline the door (their surface's
@@ -209,7 +221,10 @@ function AuthNavLink({
 }) {
   const href = accountHref ?? '/auth/login';
   const label = accountLabel ?? fa.auth.navLogin;
-  const AuthIcon = accountHref ? UserRound : LogIn;
+  /* The icon tells the truth: the LOGIN door only when the resolved target
+   * actually IS the login page; every authenticated account door gets the
+   * person icon (never a login icon on a signed-in surface). */
+  const AuthIcon = href === '/auth/login' ? LogIn : UserRound;
   return (
     <Link
       href={href}

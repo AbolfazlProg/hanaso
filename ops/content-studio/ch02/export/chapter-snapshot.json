@@ -2,7 +2,7 @@
   "meta": {
     "tool": "content-studio/extract-chapter.mts",
     "packContract": "HANASO-CONTENT-PACK/1.0",
-    "exportedAt": "2026-12-19T13:00:42.254Z",
+    "exportedAt": "2026-12-22T18:32:24.236Z",
     "chapterSlug": "first-meeting-01",
     "sourceFiles": [
       "apps/web/src/modules/curriculum/content/index.ts",
@@ -15,7 +15,7 @@
       "apps/web/public/audio/dialogues/manifest.json",
       "apps/web/src/modules/curriculum/kanji/n5-reference.ts"
     ],
-    "sourceDigest": "a0e97588531a7c0a1c37fa9d7a88db7198afdfc0ceff6874d12078d46b5309e4"
+    "sourceDigest": "dee9ac20a72633035eb2f1128f8d45f0c4aeb142292caf9da88897cd69e4e55c"
   },
   "chapter": {
     "slug": "first-meeting-01",
@@ -14574,37 +14574,39 @@
     },
     "ex-fm01-v3-m5-1": {
       "id": "ex-fm01-v3-m5-1",
-      "type": "speaker-identify",
-      "targetSkill": "listening",
-      "targetConcept": "identity-vocab-core",
+      "type": "response-select",
+      "targetSkill": "expression",
+      "targetConcept": "gr-dewa-arimasen",
+      "assessesConcepts": [
+        "gr-dewa-arimasen"
+      ],
       "lineRef": "s-first-meeting-01-l10",
       "difficulty": 1,
-      "promptFa": "گوش بده — این ردّ مؤدبانه را چه کسی می‌گوید؟",
+      "promptFa": "رفیقت فکر می‌کند تو ژاپنی هستی — مؤدبانه ردش کن.",
       "options": [
         {
           "id": "a",
-          "label": "سورا"
+          "label": "わたしは にほんじんでは ありません。"
         },
         {
           "id": "b",
-          "label": "یامادا"
+          "label": "わたしは にほんじんです。"
         },
         {
           "id": "c",
-          "label": "میکی"
+          "label": "にほんじんかです。"
         }
       ],
       "correctOptionId": "a",
       "feedback": {
-        "f1Fa": "این جمله پاسخ به حدس یامادا دربارهٔ کیم است.",
-        "f2HintFa": "گوینده، nationalité کیم را اصلاح می‌کند.",
-        "f3ExplainFa": "سورا این جمله را می‌گوید: いいえ、キムさんは ちゅうごくじんでは ありません。"
+        "f1Fa": "جمله باید مؤدبانه منفی باشد.",
+        "f2HintFa": "الگوی منفی محترمانه با では ありません ساخته می‌شود.",
+        "f3ExplainFa": "わたしは にほんじんでは ありません = من ژاپنی نیستم."
       },
       "assessmentRole": "mastery_M5",
-      "audioLineRef": "s-first-meeting-01-l10",
       "distractorRationaleFa": {
-        "b": "یامادا پرسش را مطرح کرد، نه این ردّ را.",
-        "c": "میکی این جمله را نمی‌گوید."
+        "b": "این تأیید است، نه رد — الگوی مثبت です را می‌دهد.",
+        "c": "ذرهٔ は/か این‌جا الگوی منفی نمی‌سازد."
       }
     },
     "ex-fm01-v3-m5-2": {
@@ -14612,9 +14614,12 @@
       "type": "response-select",
       "targetSkill": "expression",
       "targetConcept": "chrk-wakarimashita",
+      "assessesConcepts": [
+        "chrk-wakarimashita"
+      ],
       "lineRef": "s-first-meeting-01-l11",
       "difficulty": 1,
-      "promptFa": "یامادا اطلاعات تازه‌ای دربارهٔ کیم گرفت — واکنش او چه بود؟",
+      "promptFa": "همکلاسی‌ات تو را از تغییر ساعت کلاس باخیر می‌کند — چه می‌گویی؟",
       "options": [
         {
           "id": "a",
@@ -14626,19 +14631,19 @@
         },
         {
           "id": "c",
-          "label": "いいえ。"
+          "label": "すみません。"
         }
       ],
       "correctOptionId": "a",
       "feedback": {
-        "f1Fa": "واکنش، اعلام فهمیدن اطلاعات تازه است.",
-        "f2HintFa": "واژه‌ای که «متوجه شدم» می‌رساند.",
-        "f3ExplainFa": "わかりました = متوجه شدم / فهمیدم."
+        "f1Fa": "به اطلاعات تازه، واکنش «متوجه شدم» می‌دهی.",
+        "f2HintFa": "عبارتی که فهمیدن را اعلام می‌کند را انتخاب کن.",
+        "f3ExplainFa": "わかりました = متوجه شدم."
       },
       "assessmentRole": "mastery_M5",
       "distractorRationaleFa": {
-        "b": "はじめまして آغاز آشنایی است.",
-        "c": "いいえ رد است، نه واکنش به اطلاعات."
+        "b": "はじめまして برای اولین دیدار است.",
+        "c": "すみません عذرخواهی/اجازه است، نه اعلام فهمیدن."
       }
     },
     "ex-fm01-n22-cloze-origin": {
@@ -18390,9 +18395,9 @@
         "hash": "827fd65b82e92522"
       },
       "s-first-meeting-01-l10": {
-        "bytes": 17648,
-        "bytesM4a": 54511,
-        "durationMs": 5063,
+        "bytes": 15475,
+        "bytesM4a": 48572,
+        "durationMs": 4188,
         "hash": "3f30b4d819d1c5df"
       },
       "s-first-meeting-01-l11": {
@@ -18408,9 +18413,9 @@
         "hash": "67f730693dfaa235"
       },
       "s-first-meeting-01-l13": {
-        "bytes": 6631,
-        "bytesM4a": 21038,
-        "durationMs": 1767,
+        "bytes": 5826,
+        "bytesM4a": 19602,
+        "durationMs": 1500,
         "hash": "df32442b15e6dfb1"
       },
       "s-first-meeting-01-l13-co": {
@@ -18432,9 +18437,9 @@
         "hash": "361c04b6b900fba3"
       },
       "s-first-meeting-01-l4": {
-        "bytes": 13821,
-        "bytesM4a": 44526,
-        "durationMs": 4017,
+        "bytes": 12548,
+        "bytesM4a": 42026,
+        "durationMs": 3388,
         "hash": "44e4004ae513c0d6"
       },
       "s-first-meeting-01-l5": {
@@ -18444,9 +18449,9 @@
         "hash": "2363f724310dfa11"
       },
       "s-first-meeting-01-l6": {
-        "bytes": 9110,
-        "bytesM4a": 28408,
-        "durationMs": 2716,
+        "bytes": 8250,
+        "bytesM4a": 28100,
+        "durationMs": 2204,
         "hash": "75fd58aa5d3da143"
       },
       "s-first-meeting-01-l7": {

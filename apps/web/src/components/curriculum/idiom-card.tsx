@@ -19,6 +19,7 @@ import { BookOpenText, MessageCircleWarning, Sparkles } from 'lucide-react';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { WordFormText } from '@/components/patterns/word-form-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
+import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
 import { LineAudioButton } from '@/components/curriculum/line-audio-button';
 import { fa } from '@/messages/fa';
 import type { IdiomItem } from '@/modules/curriculum/types';
@@ -151,7 +152,9 @@ export function IdiomCard({
       {noteFa ? (
         <p className="mt-3 flex items-start gap-2 text-small text-ink-soft">
           <Sparkles aria-hidden className="mt-0.5 size-4 shrink-0" />
-          <span>{noteFa}</span>
+          <span className="ja-instruct">
+            <MixedFaJaText text={noteFa} />
+          </span>
         </p>
       ) : null}
     </section>

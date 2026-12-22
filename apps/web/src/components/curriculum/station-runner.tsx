@@ -28,6 +28,8 @@ import {
 } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { AizenSeal } from '@/components/curriculum/aizen-seal';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { invalidateLearnerJa } from '@/components/patterns/learner-ja-provider';
 import type { ClientExercise } from '@/modules/curriculum/grading';
 import type { ClientStation, ClientTeachingBlock } from '@/modules/curriculum/client-transport';
@@ -1491,17 +1493,12 @@ export function StationRunner(props: StationRunnerProps) {
               block.kind !== 'character-scene' &&
               block.kind !== 'kana-card' &&
               !isKanjiWritingDeck(block.kind === 'writing-practice' ? block : null) && (
-                <button
-                  type="button"
-                  onClick={next}
-                  disabled={completing}
-                  className="flex h-11 items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai disabled:opacity-45"
-                >
+                <Button variant="primary" onClick={next} disabled={completing}>
                   {/* TL-10 §6/§7: a plain forward action — a status text is never
                  posed as a button, and a normal action is never red. */}
                   {fa.curriculum.continueBlock}
                   <ArrowLeft aria-hidden className="size-4" />
-                </button>
+                </Button>
               )}
           </div>
         )}
@@ -1587,14 +1584,10 @@ export function StationRunner(props: StationRunnerProps) {
               </Link>
             </p>
           ) : null}
-          <button
-            type="button"
-            onClick={goCompletionDestination}
-            className="flex h-12 w-fit items-center gap-2 rounded-md bg-indigo px-6 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
-          >
+          <Button variant="primary" size="main" onClick={goCompletionDestination} className="w-fit">
             {completionTarget.label}
             <ArrowLeft aria-hidden className="size-4" />
-          </button>
+          </Button>
           {nextCoreStation ? (
             <p className="text-caption text-ink-soft">{fa.curriculum.nextStationShown(nextCoreStation.titleFa)}</p>
           ) : null}
@@ -1627,14 +1620,10 @@ export function StationRunner(props: StationRunnerProps) {
             {fa.curriculum.replayEndedMessage}
           </p>
           <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.curriculum.replayEndedNote}</p>
-          <button
-            type="button"
-            onClick={goCompletionDestination}
-            className="flex h-12 w-fit items-center gap-2 rounded-md bg-indigo px-6 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
-          >
+          <Button variant="primary" size="main" onClick={goCompletionDestination} className="w-fit">
             {completionTarget.label}
             <ArrowLeft aria-hidden className="size-4" />
-          </button>
+          </Button>
           <button
             type="button"
             onClick={reviewWalkAgain}
@@ -1670,7 +1659,7 @@ export function StationRunner(props: StationRunnerProps) {
               walked and registered for the chain to unlock. */}
           <Link
             href={`/learn/${chapterSlug}/journey/${completionFailure.prerequisites[0]!.slug}`}
-            className="flex h-11 w-fit items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+            className={cn(buttonVariants({ variant: 'primary' }), 'w-fit')}
           >
             {fa.curriculum.completionPrereqGo}: «{completionFailure.prerequisites[0]!.titleFa}»
             <ArrowLeft aria-hidden className="size-4" />
@@ -1701,7 +1690,7 @@ export function StationRunner(props: StationRunnerProps) {
             type="button"
             onClick={retryFinalExercise}
             data-testid="redo-final-exercise"
-            className="flex h-11 w-fit items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+            className={cn(buttonVariants({ variant: 'primary' }), 'w-fit')}
           >
             <RotateCcw aria-hidden className="size-4" />
             {fa.curriculum.completionCriterionRedo}
@@ -1719,7 +1708,7 @@ export function StationRunner(props: StationRunnerProps) {
           <button
             type="button"
             onClick={retryCompletion}
-            className="flex h-11 w-fit items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+            className={cn(buttonVariants({ variant: 'primary' }), 'w-fit')}
           >
             <RotateCcw aria-hidden className="size-4" />
             {fa.curriculum.completionRetry}
@@ -1770,7 +1759,9 @@ function WritingPracticeBlock({
     <section className="flex flex-col gap-4" aria-label={fa.curriculum.writingBlockTitle}>
       <h3 className="text-h3 font-bold">{fa.curriculum.writingBlockTitle}</h3>
       {block.instructionsFa ? (
-        <p className="text-body leading-[var(--leading-fa)] text-ink-soft">{block.instructionsFa}</p>
+        <p className="ja-instruct text-body leading-[var(--leading-fa)] text-ink-soft">
+          <MixedFaJaText text={block.instructionsFa} />
+        </p>
       ) : null}
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-small text-ink-faint">{fa.curriculum.writingPickChar}</span>
@@ -2451,7 +2442,11 @@ function BlockView({
               <MixedFaJaText text={block.persianBridgeFa} />
             </p>
           )}
-          {block.honestyLabelFa && <p className="mt-2 text-caption text-ink-faint">{block.honestyLabelFa}</p>}
+          {block.honestyLabelFa && (
+            <p className="ja-instruct mt-2 text-caption text-ink-faint">
+              <MixedFaJaText text={block.honestyLabelFa} />
+            </p>
+          )}
         </section>
       );
 
@@ -2735,14 +2730,10 @@ function BlockView({
             <p className="text-body leading-[var(--leading-fa)] text-ink-soft">
               {fa.curriculum.exerciseAlreadyDoneBody}
             </p>
-            <button
-              type="button"
-              onClick={() => onExerciseDone(exerciseScore)}
-              className="flex h-11 w-fit items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
-            >
+            <Button variant="primary" onClick={() => onExerciseDone(exerciseScore)} className="w-fit">
               {isLastBlock ? fa.curriculum.stationDone : fa.curriculum.continueBlock}
               <ArrowLeft aria-hidden className="size-4" />
-            </button>
+            </Button>
           </section>
         );
       }
@@ -2774,7 +2765,9 @@ function BlockView({
              * the fallback for blocks without authored text. */}
             {block.titleFa ?? fa.curriculum.listeningTaskTitle}
           </h3>
-          <p className="mt-3 text-body text-ink-soft">{block.bodyFa ?? fa.curriculum.listeningTaskBody}</p>
+          <p className="ja-instruct mt-3 text-body text-ink-soft">
+            <MixedFaJaText text={block.bodyFa ?? fa.curriculum.listeningTaskBody} />
+          </p>
         </section>
       );
 
@@ -2814,8 +2807,12 @@ function BlockView({
     case 'drill-menu':
       return (
         <section className="flex flex-col gap-4 rounded-md border-2 border-ai bg-card p-5" data-drill-menu>
-          <h3 className="text-h3 font-bold text-ink">{block.titleFa}</h3>
-          <p className="text-body leading-[var(--leading-fa)] text-ink-soft">{block.bodyFa}</p>
+          <h3 className="text-h3 font-bold text-ink">
+            <MixedFaJaText text={block.titleFa} />
+          </h3>
+          <p className="ja-instruct text-body leading-[var(--leading-fa)] text-ink-soft">
+            <MixedFaJaText text={block.bodyFa} />
+          </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {block.options.map((opt) => (
               <button
@@ -2862,7 +2859,9 @@ function BlockView({
     case 'wrap-up':
       return (
         <section className="rounded-md border-2 border-shu/60 bg-card p-5">
-          <h3 className="text-h3 font-bold text-shu">{block.titleFa}</h3>
+          <h3 className="text-h3 font-bold text-shu">
+            <MixedFaJaText text={block.titleFa} />
+          </h3>
           <ul className="mt-3 flex flex-col gap-2">
             {block.itemsFa.map((item, i) => (
               <li key={i} className="flex items-start gap-2 text-body">
@@ -2928,7 +2927,7 @@ function BlockView({
           <p className="text-body text-ink-soft">{fa.curriculum.dialogueGoToListen}</p>
           <Link
             href={`/learn/${chapterSlug}/dialogue`}
-            className="flex h-12 w-fit items-center gap-2 rounded-md bg-indigo px-6 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px"
+            className={cn(buttonVariants({ variant: 'primary', size: 'main' }), 'w-fit')}
           >
             {fa.curriculum.replayDialogue}
             <ArrowLeft aria-hidden className="size-4" />
@@ -3257,7 +3256,11 @@ function RuleContrastBlock({
   const { playing, playBoth } = useSequentialWordPlay();
   return (
     <section className="flex flex-col gap-4" data-rule-contrast>
-      {block.titleFa && <h3 className="text-h3 font-bold">{block.titleFa}</h3>}
+      {block.titleFa && (
+        <h3 className="text-h3 font-bold">
+          <MixedFaJaText text={block.titleFa} />
+        </h3>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <ContrastPanel word={block.a} urls={urlsA} />
         <ContrastPanel word={block.b} urls={urlsB} />
@@ -3557,17 +3560,17 @@ function CharacterSceneBlock({
                     </div>
                   </div>
                 )}
-                <button
-                  type="button"
+                <Button
+                  variant="primary"
                   onClick={submitReply}
                   disabled={
                     busy ||
                     (s.userReply.kind === 'choice' ? !choice : built.length !== (s.userReply.chips?.length ?? 0))
                   }
-                  className="h-11 w-fit rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px disabled:opacity-45"
+                  className="w-fit"
                 >
                   {fa.curriculum.checkAnswer}
-                </button>
+                </Button>
               </div>
             )}
             {sendFailed && i === stepIndex && !answered && (
@@ -3592,24 +3595,16 @@ function CharacterSceneBlock({
           this, a multi-step scene whose early steps are narration-only locks at
           its first step forever (stn-fm01-09-integrate / blk-i1-scene). */}
       {(reply[stepIndex] || !current?.userReply) && !finished && (
-        <button
-          type="button"
-          onClick={advance}
-          className="flex h-11 w-fit items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px"
-        >
+        <Button variant="primary" onClick={advance} className="w-fit">
           {fa.curriculum.continueBlock}
-        </button>
+        </Button>
       )}
       {finished && (
-        <button
-          type="button"
-          onClick={onSceneDone}
-          className="flex h-11 w-fit items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px"
-        >
+        <Button variant="primary" onClick={onSceneDone} className="w-fit">
           {/* TL-10 §6/§7: a plain forward action — never a status text posed as
              a button, and a normal action is never red. */}
           {fa.curriculum.continueBlock}
-        </button>
+        </Button>
       )}
     </section>
   );

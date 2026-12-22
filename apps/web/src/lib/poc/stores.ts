@@ -308,10 +308,18 @@ export function getDashboardStatsStore(): DashboardStatsStore {
 
 function inMemoryActivityReaders(): Array<(userId: string, since: Date) => ActivityEvent[]> {
   const readers: Array<(userId: string, since: Date) => ActivityEvent[]> = [];
-  const add = (store: { reviewTimestampsForUser(userId: string, since: Date): Date[] } | null): void => {
+  // each engine's read-only revlog report carries the primary-item identity
+  // and the post-rating due — the final-quality CP-5 daily-goal law's facts
+  const add = (
+    store: {
+      reviewLogForUser(userId: string, since: Date): Array<{ at: Date; itemKey: string; dueAfter: Date }>;
+    } | null,
+  ): void => {
     if (!store) return;
     readers.push((userId, since) =>
-      store.reviewTimestampsForUser(userId, since).map((at) => ({ at, kind: 'review' as const })),
+      store
+        .reviewLogForUser(userId, since)
+        .map((r) => ({ at: r.at, kind: 'review' as const, itemKey: r.itemKey, dueAfter: r.dueAfter })),
     );
   };
   // The in-memory SRS singletons (already built through their getters).

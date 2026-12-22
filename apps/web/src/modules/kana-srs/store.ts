@@ -159,12 +159,16 @@ export class InMemoryKanaSrsStore implements KanaSrsStore {
     return `${userId}\u0000${kanaId}`;
   }
 
-  /** DASHBOARD ACTIVITY (home-dashboard CP-1): read-only revlog timestamps —
-   *  the activity/streak law's in-memory source (never a second bookkeeping). */
-  reviewTimestampsForUser(userId: string, since: Date): Date[] {
+  /** DASHBOARD ACTIVITY (home-dashboard CP-1 + the final-quality CP-5 goal
+   *  law): read-only revlog rows — the activity/streak AND daily-goal laws'
+   *  in-memory source (never a second bookkeeping). Each row carries the
+   *  PRIMARY-item identity (the `kana\u0000{itemId}` key the review
+   *  queues dedupe on — the method/facet is NOT identity) and the item's
+   *  post-rating due. */
+  reviewLogForUser(userId: string, since: Date): Array<{ at: Date; itemKey: string; dueAfter: Date }> {
     return this.revlogs
       .filter((r) => r.userId === userId && r.reviewedAt.getTime() >= since.getTime())
-      .map((r) => r.reviewedAt);
+      .map((r) => ({ at: r.reviewedAt, itemKey: `kana\u0000${r.kanaId}`, dueAfter: r.dueAfter }));
   }
 
   async listDueQueue(userId: string, now: Date, limit: number): Promise<KanaSrsQueueEntry[]> {

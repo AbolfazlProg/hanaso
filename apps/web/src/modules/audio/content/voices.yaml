@@ -8,7 +8,7 @@
 # Casting (distinctness matrix §۳ — every co-present pair differs on ≥2 of 3 axes):
 #   miki   -> VOICEVOX:四国めたん (ノーマル, style 2)  — bright young female, high pitch
 #   yamada -> VOICEVOX:玄野武宏 (ノーマル, style 11) — mature male, low pitch
-#   sora   -> VOICEVOX:東北きりたん (ノーマル, style 108) — cheerful young female, mid pitch
+#   sora   -> VOICEVOX:猫使アル (ノーマル, style 55) — cheerful young female, fluent natural pacing
 #   kim    -> VOICEVOX:春日部つむぎ (ノーマル, style 8) — bright young female, highest pitch
 #
 # LESSON-UX P2 #201 (2026-11-27) — the Sora re-cast: the owner rejected 九州そら's
@@ -23,7 +23,17 @@
 #   harshness 2.1% raw (九州そら was 6.0%) — cleaner than the voice it replaces;
 #   presence 3.9% raw / 4.6% mastered (九州そら: 5.0/6.2) — comparable;
 #   persona: the cheerful young STUDENT the calm-adult voice lacked.
-# Credit (VOICEVOX character terms): "VOICEVOX:四国めたん・玄野武宏・東北きりたん・春日部つむぎ"
+# FINAL-QUALITY CP-2 (2026-12-22) — the SECOND Sora re-cast (the owner:
+# «صدای فعلی سورا سرعت گفتار بسیار کمی دارد و مکث‌های طولانی و غیرطبیعی»).
+# The measured comparison (scripts/sora-cast-compare.mjs, voicevox_engine
+# 0.26.2 CPU on an ISOLATED offline sandbox): 猫使アル wins —
+#   fluency 7.76 chars/sec at speedScale 1.0 (きりたん 7.00, ずんだもん 6.15,
+#     中国うさぎ 5.55) — the most fluent never-rejected young-female candidate;
+#   F0 252.6 Hz on s-first-meeting-01-l10 (autocorrelation, the A5-4 method)
+#     → Δ −6.6 st vs miki 四国めたん (measured 369.2 Hz), +14.4 st vs yamada;
+#   pacing NATURAL: speedScale 1.0, pre 0.03s / post 0.1s, NO tail breath
+#     (the old +0.12s pause caused the «مکث‌های طولانی»).
+# Credit (VOICEVOX character terms): "VOICEVOX:四国めたん・玄野武宏・猫使アル・春日部つむぎ"
 # — surfaced in the dialogue player UI and docs. Per-voice terms re-verified before
 # public launch (TASK-AUD-09).
 voices:
@@ -43,17 +53,19 @@ voices:
     character: chr-yamada
     family: male-mature
     params: { f0Hz: 110, harmonics: [1.0, 0.5, 0.25, 0.1], speedScale: 0.95 }
-  # LESSON-UX P2 #201 — Sora's new voice (was vv-neutral-03-normal / 九州そら,
-  # owner-rejected). f0Hz 175 = the placeholder-synth slot on the legacy scale
-  # (measured real-voice F0 ≈ 250 Hz — see the casting note above).
+  # FINAL-QUALITY CP-2 — Sora's voice (was 九州そら, then 東北きりたん — both
+  # owner-rejected on quality: slow pacing / long pauses). Measured real-voice
+  # F0 ≈ 253 Hz (autocorrelation, see the casting note above); f0Hz 175 =
+  # the placeholder-synth slot on the legacy dev scale (never played in
+  # production — the real assets are the committed VOICEVOX files).
   vv-female-05-young:
     engine: voicevox
-    speakerName: 東北きりたん
-    speakerStyleId: 108
-    credit: VOICEVOX:東北きりたん
+    speakerName: 猫使アル
+    speakerStyleId: 55
+    credit: VOICEVOX:猫使アル
     character: chr-sora
     family: female-young
-    params: { f0Hz: 175, harmonics: [1.0, 0.4, 0.15], speedScale: 0.95 }
+    params: { f0Hz: 175, harmonics: [1.0, 0.4, 0.15], speedScale: 1.0 }
   # TASK-LEARNING-06 (Ch02 unit 02-2 — Kim): bright young female, highest pitch of
   # the cast (placeholder params; VOICEVOX casting for the future audio task —
   # speakerStyleId to be re-verified against the engine at generation time).
@@ -70,8 +82,8 @@ voices:
 # Pitch axis: |Δ semitones| between F0s (≥3 semitones required).
 # With real VOICEVOX speakers the pairs differ on pitch AND timbre (different
 # speaker identities — not the same voice pitch-shifted), so the matrix holds.
-# LESSON-UX P2 #201: the sora pairs re-derived for 東北きりたん (f0Hz 175 on the
-# placeholder scale; measured real F0 ≈ 250 Hz — see the casting note above).
+# FINAL-QUALITY CP-2: the sora pairs re-derived for 猫使アル (f0Hz 175 on the
+# legacy placeholder scale; measured real F0 ≈ 253 Hz — see the casting note).
 distinctness_matrix:
   - pair: [vv-female-01-normal, vv-male-02-normal]
     delta_semitones: 11.17

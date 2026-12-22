@@ -787,7 +787,14 @@ export function ExerciseSession({
         <p className="text-caption text-ink-soft">{skillLabel(ex)}</p>
       </header>
 
-      <p className="text-body font-medium">{ex.promptFa}</p>
+      {/* FINAL-QUALITY CP-3: the prompt is authored Persian that routinely
+          embeds Japanese fragments («この جمله چه می‌گوید؟», «جای خالی را پر
+          کن: «چینی است؟»») — it renders through the shared mixed-run engine so
+          the fragments are isolated islands and never scramble the Persian
+          flow (the raw render was the early-lesson RTL complaint). */}
+      <p className="ja-instruct text-body font-medium">
+        <SmartMixedFaJaText text={ex.promptFa} />
+      </p>
 
       {/* Addendum-5 §3 — a LISTENING question: the sound IS the question. It
           auto-plays at question start (see the effect above) and the replay
@@ -1120,8 +1127,11 @@ export function ExerciseSession({
             </p>
           )}
           {feedback.reveal && (
-            <p className="text-body text-ink-soft" dir="auto">
-              {feedback.reveal}
+            /* FINAL-QUALITY CP-3: the reveal can mix Persian with Japanese —
+               the shared engine isolates the runs (dir="auto" alone left
+               embedded fragments to the bidi algorithm's mercy). */
+            <p className="ja-instruct text-body text-ink-soft">
+              <SmartMixedFaJaText text={feedback.reveal} />
             </p>
           )}
           {/* TASK-LEARNING-10 §3/§5 — the compact replay control (small,
