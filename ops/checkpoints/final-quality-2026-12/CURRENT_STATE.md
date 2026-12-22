@@ -99,6 +99,13 @@ QA users may be reset/re-seeded; production data untouched; official release
 path only (GitHub Actions → GHCR → HTTPS apply); no SSH; VOICEVOX generation
 only in the sandbox/CI.
 
+## CP-1 status (2026-12-22) — DONE
+
+- SiteNav resolves the account door itself (async server component); the
+  mobile header gained the settings gear; the icon law is honest. The
+  owner's scenario re-run live: the journey header shows «حساب» after a
+  station completes. Unit 1952/1952 · typecheck/eslint/prettier green.
+
 ## Next step
 
-CP-1 (the header/auth fix) — the root cause is confirmed; implement + test.
+CP-2 (audio: the SW range fix + the Sora voice).
