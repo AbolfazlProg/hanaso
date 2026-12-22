@@ -1,0 +1,104 @@
+# FINAL QUALITY MISSION — CURRENT STATE (2026-12-22)
+
+> Single source of truth for the educational-quality / audio / auth / UX
+> mission (owner order 2026-12-22). If a session is interrupted, read THIS
+> file first, then CHECKPOINT_LOG.md, and resume from `## Next step`.
+
+## Mission (short) — priority order
+
+1. CP-1 The unwanted-logout illusion in the header (CRITICAL)
+2. CP-2 Audio playback chain + the Sora voice
+3. CP-3 RTL of mixed fa/ja/en text in the early lessons
+4. CP-4 The Final Chapter Gate (concept-based + instant feedback)
+5. CP-5 The daily-goal counting law
+6. CP-6 The station-completion seal's dark backdrop
+7. CP-7 Button & colour design-system quality
+8. CP-8 Final audit + regression + PR + release
+
+## Baseline (CP-0 audit, 2026-12-22)
+
+- Branch: `fix/final-quality` from main @ 054151e5 (release
+  `1.1.0-hanaso46-r01` — the FINAL UX PASS; production hanaso.ir healthy,
+  verified live). Unit 1948 / integration 126 at that head.
+- Fresh PG18 QA world rebuilt (migrate + seed + seed:curriculum), QA account
+  `qa_mission3` registered through the real API, real UI login performed.
+
+## Root causes found (each REPRODUCED live, not assumed)
+
+### CP-1 — the "logged out" illusion: CONFIRMED, code truth found
+
+- Real UI flow (login → walk `stn-kana-01-orientation` to completion → the
+  app's own «پایان درس و بازگشت به مسیر» → journey): the header shows
+  **«ورود» (the guest login door)** while `/api/auth/status` answers
+  `authenticated: true` — the session is intact. Reproduced and re-verified
+  after a full reload.
+- ROOT CAUSE: `app/learn/[chapter]/journey/page.tsx:96` renders
+  `<SiteNav active="learn" reviewDueCount={…} />` **without** the resolved
+  `accountHref/accountLabel` (the locked branch at line 62 DOES pass them) —
+  so `AuthNavLink` falls back to the guest LogIn icon on the page every
+  learner lands on after finishing a lesson.
+- Secondary gaps: no settings door in the mobile header (the gear is
+  md+ only); `not-found.tsx` also renders the guest door unconditionally.
+
+### CP-2 — audio: CONFIRMED, a service-worker root cause + a voice issue
+
+- Production audio assets verified present with correct MIME (m4a 200
+  `audio/mp4`, opus 200 `audio/ogg`, HEAD+Range 206) — the files are NOT
+  missing.
+- REPRODUCED on the live app (fresh browser): the dialogue player's
+  `play()` promise NEVER settles; a cold-cache **ranged** media request
+  (`Range: bytes=0-`) through the service worker fails with
+  `TypeError: Failed to fetch`.
+- ROOT CAUSE (sw.js `staleWhileRevalidate`): `fetch(req)` on a range request
+  answers **206**; `fresh.ok` is true for 2xx so the handler calls
+  `cache.put(req, fresh.clone())` — **`Cache.put` rejects 206 partial
+  responses** → the catch turns the whole network branch into `null` → the
+  handler returns `Response.error()` → the media element sees a network
+  error. A warm plain fetch (200) masks the bug, which is why the prepare
+  flow QA passed while real players (always ranged) fail.
+- Sora's voice: the character's lines are VOICEVOX-generated; the audit of
+  the voice assignment (speaker id / speed / pauses) is part of CP-2 — the
+  files exist, so this is a regeneration task with a different speaker, not
+  a player bug.
+
+### CP-4 — Final Gate: content + UX confirmed
+
+- The ACTIVE kana-chapter gate bank (25 items M1..M5) is concept-based
+  (recognition / decode / listening) — compliant.
+- The ACTIVE fm01 v3 gate bank contains the forbidden patterns:
+  `ex-fm01-v3-m5-1` (type `speaker-identify` — «گوینده کیست؟ سورا/یامادا/
+  میکی»), `ex-fm01-v3-m4-2` (listen-who-asked), `ex-fm01-v3-m5-2`
+  (recall Yamada's exact reaction) — memorization of the dialogue.
+- The gate UI (`components/curriculum/mastery-gate.tsx`) shows feedback ONLY
+  after submitting ALL answers; the pass verdict gates the next chapter
+  (`chapterAccessStatus` requires the prerequisite chapter `understood`).
+
+### CP-5 — daily goal: CONFIRMED logic bug
+
+- `components/dashboard/goal-card.tsx` reads `activity.todayReviews` — the
+  count of ALL review events today (every Again/Hard/Good/Easy button
+  press), not the owner's law (unique primary items whose post-review due
+  leaves the local day's review loop).
+
+### CP-6 — seal: the dark rectangle behind the stamp
+
+- The seal SVG itself has no rectangle; the celebration card is
+  `bg-card` (dark in dark mode) and the seal's square frame shows it as a
+  dark rectangle behind the round vermilion stamp. To be verified visually
+  (VLM on QA screenshots) and fixed at the design-system level.
+
+### CP-7 — buttons: flat/low-affordance states
+
+- Primary/secondary/ghost/disabled states need a design-system pass
+  (shared button module + tokens), plus the accent liveliness the owner
+  asked for (harmonized with the seal's vermilion).
+
+## Test data policy
+
+QA users may be reset/re-seeded; production data untouched; official release
+path only (GitHub Actions → GHCR → HTTPS apply); no SSH; VOICEVOX generation
+only in the sandbox/CI.
+
+## Next step
+
+CP-1 (the header/auth fix) — the root cause is confirmed; implement + test.
