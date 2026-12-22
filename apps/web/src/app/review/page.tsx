@@ -6,6 +6,7 @@ import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { countChapterVocabCoverage } from '@/modules/review/coverage';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
+import { OfflineReviewSetup } from './offline-setup';
 import Link from 'next/link';
 import { ArrowLeft, BookOpenText, Info, Layers } from 'lucide-react';
 
@@ -187,7 +188,7 @@ export default async function ReviewPage() {
                 {breakdown.map((b) => `${faNum(b.count)} ${b.label.replace(/^مرور /, '')}`).join(' · ')}
               </span>
             ) : null}
-            <span className="mt-3 flex w-fit items-center gap-2 rounded-md bg-paper px-5 py-2.5 text-body font-black text-indigo transition-colors group-hover:bg-white">
+            <span className="mt-3 flex w-fit items-center gap-2 rounded-md bg-paper px-5 py-2.5 text-body font-black text-indigo transition-colors group-hover:bg-card">
               {totalDue > 0 ? fa.reviewHub.reviewAllCta : fa.reviewHub.emptyNote}
               <ArrowLeft aria-hidden className="size-4" />
             </span>
@@ -258,6 +259,9 @@ export default async function ReviewPage() {
             <ArrowLeft aria-hidden className="size-5 shrink-0 text-indigo" />
           </Link>
         </div>
+
+        {/* ——— PHASE-3 CP-2: prepare an offline review deck + sync the queue ——— */}
+        <OfflineReviewSetup />
 
         {totalDue === 0 ? (
           <p className="mt-6 rounded-xl border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">

@@ -98,6 +98,8 @@ export interface IdiomSrsReviewCard {
   taskFa: string;
   /** Real per-button FSRS intervals in ms (absent → no sub-labels). */
   previewIntervalsMs?: Record<'again' | 'hard' | 'good' | 'easy', number>;
+  /** The item's ONE FSRS Card state (the offline pack's local preview source). */
+  schedule?: import('@/modules/fsrs/card-state').FsrsCardState;
   /** True when the idiom id is not in the content registry (an honest
    *  unrateable card — the kana/vocab unknown-card law). */
   unknown: boolean;
@@ -173,6 +175,7 @@ export function resolveIdiomSrsCard(
     dueAt: now.toISOString(),
     taskFa: IDIOM_SRS_MODE_TASK_FA[mode],
     ...(preview ? { previewIntervalsMs: preview } : {}),
+    ...(ctx.schedule ? { schedule: ctx.schedule } : {}),
     unknown: false,
   };
 }

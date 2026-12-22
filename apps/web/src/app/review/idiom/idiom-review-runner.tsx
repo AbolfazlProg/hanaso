@@ -1,4 +1,6 @@
 'use client';
+
+import { offlineFetch } from '@/modules/offline/fetch';
 /**
  * IdiomReviewRunner — IDIOM-SRS on the SHARED CARD ENGINE (IDIOM-REVIEW
  * mission 2026-12-19: «یک اصطلاح، یک Review Item، دو وجه، یک FSRS»).
@@ -105,16 +107,20 @@ export function IdiomReviewRunner({
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
             : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
-        const res = await fetch('/api/review/idiom', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            idiomId: card.idiomId,
-            mode: card.mode,
-            rating,
-            clientReviewId: id,
-          }),
-        });
+        const res = await offlineFetch(
+          '/api/review/idiom',
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              idiomId: card.idiomId,
+              mode: card.mode,
+              rating,
+              clientReviewId: id,
+            }),
+          },
+          { schedule: card.schedule, rating, label: card.idiomId },
+        );
         const json = (await res.json()) as {
           ok?: boolean;
           data?: { dueAfter?: string | null };

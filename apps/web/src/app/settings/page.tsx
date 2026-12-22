@@ -6,11 +6,15 @@ import { LearnerSettingsForm } from './settings-form';
 import { TimezoneSetting } from './timezone-setting';
 import { NotificationSetting } from './notification-setting';
 import { GoalReminderSettings } from './goal-reminder-settings';
+import { AppearanceSettings } from './appearance-settings';
 import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
 import { getVocabSrsStore, getLearnerPrefsStore } from '@/lib/poc/stores';
 import { hasPreviewAccess } from '@/lib/preview';
 import { resolveLearnerId } from '@/lib/learner/server';
 import { LEARNER_TZ_CHOICES } from '@/modules/dashboard/day-law';
+import { buildInfo } from '@/lib/build-info';
+import { Bug } from 'lucide-react';
+import { ReportBugButton } from './report-bug-button';
 
 /**
  * /settings — UX-AUDIT #144: the minimal product shell page (previously a
@@ -40,6 +44,7 @@ export default async function SettingsPage() {
      2026-12-11): the session page is about the card; the opt-in/out choices
      stay fully functional in Settings. */
   const vocabStore = getVocabSrsStore();
+  const build = buildInfo();
   const [vocabWriting, vocabSpeaking, vocabKanjiDisplay, learnerPrefs] = await Promise.all([
     vocabStore.writingEnabled(learnerId).catch(() => true),
     vocabStore.speakingEnabled(learnerId).catch(() => true),
@@ -71,6 +76,25 @@ export default async function SettingsPage() {
         <section className="flex flex-col gap-3 rounded-md border-2 border-indigo bg-card p-5" data-settings-profile>
           <h2 className="text-h3 font-bold text-indigo">{fa.settings.profileTitle}</h2>
           <LearnerSettingsForm />
+        </section>
+
+        {/* ---- PHASE-3 CP-3: appearance & accessibility (theme, type scale,
+         * reduced motion) — applied instantly + persisted per learner. ---- */}
+        <section
+          className="flex flex-col gap-4 rounded-md border-2 border-ink-faint bg-card p-5"
+          data-settings-appearance
+        >
+          <div className="flex flex-col gap-1">
+            <h2 className="text-h3 font-bold text-ink">{fa.appearance.title}</h2>
+            <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.appearance.lead}</p>
+          </div>
+          <AppearanceSettings
+            initial={{
+              theme: learnerPrefs?.theme ?? 'system',
+              fontScale: learnerPrefs?.fontScale ?? 'md',
+              reducedMotion: learnerPrefs?.reducedMotion ?? 'system',
+            }}
+          />
         </section>
 
         {/* ---- HOME-DASHBOARD CP-1: the day-law timezone (streak/goal/
@@ -154,6 +178,33 @@ export default async function SettingsPage() {
             </p>
           ) : null}
           <p className="leading-[var(--leading-fa)]">{fa.settings.learnerIdHint}</p>
+        </section>
+
+        {/* ---- PHASE-3 CP-5: the report-a-problem door ---- */}
+        <section
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md border-2 border-ink-faint bg-card p-5"
+          data-settings-report-bug
+        >
+          <div className="flex items-start gap-3">
+            <Bug aria-hidden className="mt-0.5 size-5 text-ink-soft" />
+            <div>
+              <h2 className="text-h3 font-bold text-ink">{fa.interact.reportBugTitle}</h2>
+              <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">{fa.interact.reportBugLead}</p>
+            </div>
+          </div>
+          <ReportBugButton />
+        </section>
+
+        {/* ---- PHASE-3 CP-1: the running version (the update bar's anchor) ---- */}
+        <section
+          className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-ink-faint bg-card p-4 text-small text-ink-soft"
+          data-app-version
+        >
+          <h2 className="text-small font-bold text-ink">{fa.pwa.versionTitle}</h2>
+          <p className="font-mono text-caption text-ink-soft" dir="ltr">
+            {build.version}
+            <span className="ms-2 text-ink-faint">({build.commitSha.slice(0, 12) || 'dev'})</span>
+          </p>
         </section>
 
         {previewActive ? (

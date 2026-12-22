@@ -17,7 +17,9 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { toast } from 'sonner';
+import { decideSwipeAxis, isTapRelease } from '@/modules/gestures/swipe';
+import { notify } from '@/lib/toast';
+import { hapticFeedback } from '@/lib/haptics';
 
 import { useViewportCardHeight } from '@/components/review-card/use-viewport-card-height';
 import { fa } from '@/messages/fa';
@@ -132,7 +134,7 @@ export function useCardEngine<C>(opts: {
   const [flipLock, setFlipLock] = useState(false); // clicks swallowed mid-flip
   const [swap, setSwap] = useState<SwapState>('idle');
   const [dragPx, setDragPx] = useState<number | null>(null);
-  const drag = useRef<{ startX: number; moved: boolean; id: number } | null>(null);
+  const drag = useRef<{ startX: number; startY: number; moved: boolean; id: number } | null>(null);
   const cardBodyRef = useRef<HTMLElement | null>(null);
 
   const resetDrag = useCallback(() => {
@@ -203,7 +205,7 @@ export function useCardEngine<C>(opts: {
      * ABOVE every component, out of the layout flow, and auto-dismisses after
      * a short hold. It never lives inside the card or a container that
      * unmounts on a card change, and mounting it never shifts the layout. */
-    toast(text, { duration: 2600 });
+    notify('info', text, { duration: 2600 });
   }, []);
 
   /* ————— THE HAND (directional — WRITING-UX-RESTORE §3) —————
@@ -223,7 +225,7 @@ export function useCardEngine<C>(opts: {
       if (node === cardBodyRef.current) return false; // reached the card body
       const tag = node.tagName;
       if (tag === 'BUTTON' || tag === 'A' || tag === 'CANVAS' || tag === 'INPUT' || tag === 'TEXTAREA') return true;
-      if (node.closest && node.closest('[data-no-flip]')) return true;
+      if (node.closest && (node.closest('[data-no-flip]') || node.closest('[data-writing-canvas]'))) return true;
     }
     return false;
   };
@@ -236,15 +238,25 @@ export function useCardEngine<C>(opts: {
     } catch {
       /* older browsers — the window listener below is the safety net */
     }
-    drag.current = { startX: e.clientX, moved: false, id: e.pointerId };
+    drag.current = { startX: e.clientX, startY: e.clientY, moved: false, id: e.pointerId };
   };
 
   const onCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.startX;
-    if (!d.moved && Math.abs(dx) < 8) return; // sub-threshold = (still) a click
-    if (!d.moved) d.moved = true;
+    const dy = e.clientY - d.startY;
+    if (!d.moved) {
+      const axis = decideSwipeAxis(dx, dy); // PHASE-3 CP-5: the dominant axis decides
+      if (axis === 'pending') return; // sub-threshold = (still) a click
+      if (axis === 'vertical') {
+        /* a vertical page scroll wins — the gesture is cancelled forever:
+         * the card never moves, and the release is NOT a flip. */
+        drag.current = null;
+        return;
+      }
+      d.moved = true;
+    }
     setDragPx(dx); // the card follows the pointer while it is held
   };
 
@@ -253,9 +265,13 @@ export function useCardEngine<C>(opts: {
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
     const dx = e.clientX - d.startX;
+    const dy = e.clientY - d.startY;
     if (!d.moved) {
-      resetDrag(); // a tap clears any sub-8px residue, then flips (BOTH ways)
-      reveal();
+      resetDrag(); // clears any sub-threshold residue
+      if (isTapRelease(dx, dy)) {
+        reveal(); // a real tap flips BOTH ways — a vertical nudge never does
+        hapticFeedback('light');
+      }
       return;
     }
     const cardW = cardBodyRef.current?.offsetWidth ?? 300;

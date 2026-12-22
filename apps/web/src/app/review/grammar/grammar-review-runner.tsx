@@ -1,4 +1,6 @@
 'use client';
+
+import { offlineFetch } from '@/modules/offline/fetch';
 /**
  * GrammarReviewRunner — GRAMMAR-SRS on the SHARED CARD ENGINE (GRAMMAR-REVIEW
  * mission 2026-12-16: the adaptive grammar review — «یک گرامر، یک کارت اصلی،
@@ -111,16 +113,20 @@ export function GrammarReviewRunner({
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
             : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
-        const res = await fetch('/api/review/grammar', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            grammarId: card.grammarId,
-            mode: card.mode,
-            rating,
-            clientReviewId: id,
-          }),
-        });
+        const res = await offlineFetch(
+          '/api/review/grammar',
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              grammarId: card.grammarId,
+              mode: card.mode,
+              rating,
+              clientReviewId: id,
+            }),
+          },
+          { schedule: card.schedule, rating, label: card.grammarId },
+        );
         const json = (await res.json()) as {
           ok?: boolean;
           data?: { dueAfter?: string | null };

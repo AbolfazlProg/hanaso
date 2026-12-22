@@ -1,4 +1,6 @@
 'use client';
+
+import { offlineFetch } from '@/modules/offline/fetch';
 /**
  * KanaReviewRunner — KANA-SRS v6 (KANA-REVIEW-V6, owner mission 2026-12-06).
  *
@@ -40,6 +42,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Ear, Eye, Mic, MicOff, PenLine, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
+import { CardShareButton } from '@/components/review-card/card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
@@ -289,34 +292,38 @@ export function KanaReviewRunner({
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
             : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
-        const res = await fetch('/api/review/kana', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            ...(embeddedRef.current ? { managed: 'unified' as const } : {}),
-            reviews: [
-              {
-                kanaId: card.kanaId,
-                dimension: card.dimension,
-                rating,
-                clientReviewId: id,
-                recorded: card.dimension === 'speaking' && recorder.state === 'recorded',
-                ...(card.dimension === 'writing' && writingResultsRef.current.length > 0
-                  ? {
-                      writingAttempt: writingResultsRef.current.map((r) => ({
-                        character: r.character,
-                        verdict: r.verdict,
-                        strokesTotal: r.strokesTotal,
-                        strokesFirstTry: r.strokesFirstTry,
-                        totalMistakes: r.totalMistakes,
-                        durationMs: r.durationMs,
-                      })),
-                    }
-                  : {}),
-              },
-            ],
-          }),
-        });
+        const res = await offlineFetch(
+          '/api/review/kana',
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              ...(embeddedRef.current ? { managed: 'unified' as const } : {}),
+              reviews: [
+                {
+                  kanaId: card.kanaId,
+                  dimension: card.dimension,
+                  rating,
+                  clientReviewId: id,
+                  recorded: card.dimension === 'speaking' && recorder.state === 'recorded',
+                  ...(card.dimension === 'writing' && writingResultsRef.current.length > 0
+                    ? {
+                        writingAttempt: writingResultsRef.current.map((r) => ({
+                          character: r.character,
+                          verdict: r.verdict,
+                          strokesTotal: r.strokesTotal,
+                          strokesFirstTry: r.strokesFirstTry,
+                          totalMistakes: r.totalMistakes,
+                          durationMs: r.durationMs,
+                        })),
+                      }
+                    : {}),
+                },
+              ],
+            }),
+          },
+          { schedule: card.schedule, rating, label: card.glyph },
+        );
         const json = (await res.json()) as {
           ok?: boolean;
           data?: { applied?: number; results?: { dueAfter?: string }[] };
@@ -603,6 +610,13 @@ export function KanaReviewRunner({
               <div className="flex items-center gap-2">
                 <DimensionIcon aria-hidden className="size-4 text-indigo-deep" />
                 <span className="text-caption font-bold text-indigo-deep">{DIMENSION_LABEL[card.dimension]}</span>
+                <CardShareButton
+                  className="ms-auto"
+                  content={{
+                    title: card.glyph,
+                    text: `${card.glyph} (${card.romaji}) — ${card.pronunciationFa ?? ''}`.trim(),
+                  }}
+                />
               </div>
 
               {/* 1 — THE ANSWER: glyph + romaji + pronunciation + replay */}

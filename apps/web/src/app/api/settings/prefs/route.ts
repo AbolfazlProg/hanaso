@@ -23,6 +23,10 @@ const patchSchema = z.object({
   dailyGoal: z.number().int().min(1).max(500).nullable().optional(),
   reminderEnabled: z.boolean().optional(),
   reminderHour: z.number().int().min(0).max(23).optional(),
+  /* PHASE-3 CP-3 — appearance & accessibility. */
+  theme: z.enum(['system', 'light', 'dark']).optional(),
+  fontScale: z.enum(['sm', 'md', 'lg']).optional(),
+  reducedMotion: z.enum(['system', 'reduce']).optional(),
 });
 
 export async function GET(req: Request): Promise<NextResponse> {
@@ -39,6 +43,9 @@ export async function GET(req: Request): Promise<NextResponse> {
           dailyGoal: prefs.dailyGoal,
           reminderEnabled: prefs.reminderEnabled,
           reminderHour: prefs.reminderHour,
+          theme: prefs.theme,
+          fontScale: prefs.fontScale,
+          reducedMotion: prefs.reducedMotion,
           tzChoices: LEARNER_TZ_CHOICES,
         },
       },
@@ -63,7 +70,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   const parsed = patchSchema.safeParse(body.body);
   if (!parsed.success) return validationFailed('settings-prefs', parsed.error.flatten());
 
-  const { timezone, dailyGoal, reminderEnabled, reminderHour } = parsed.data;
+  const { timezone, dailyGoal, reminderEnabled, reminderHour, theme, fontScale, reducedMotion } = parsed.data;
   if (timezone !== undefined && !isValidTimeZone(timezone)) {
     return validationFailed('settings-prefs', { timezone: ['منطقهٔ زمانی معتبر نیست.'] });
   }
@@ -76,6 +83,9 @@ export async function POST(req: Request): Promise<NextResponse> {
         ...(dailyGoal !== undefined ? { dailyGoal } : {}),
         ...(reminderEnabled !== undefined ? { reminderEnabled } : {}),
         ...(reminderHour !== undefined ? { reminderHour } : {}),
+        ...(theme !== undefined ? { theme } : {}),
+        ...(fontScale !== undefined ? { fontScale } : {}),
+        ...(reducedMotion !== undefined ? { reducedMotion } : {}),
       },
       new Date(),
     );
@@ -87,6 +97,9 @@ export async function POST(req: Request): Promise<NextResponse> {
           dailyGoal: prefs.dailyGoal,
           reminderEnabled: prefs.reminderEnabled,
           reminderHour: prefs.reminderHour,
+          theme: prefs.theme,
+          fontScale: prefs.fontScale,
+          reducedMotion: prefs.reducedMotion,
         },
       },
       200,

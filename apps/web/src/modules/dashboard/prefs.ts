@@ -11,12 +11,17 @@ import { eq } from 'drizzle-orm';
 import { getDbClient } from '@/db/client';
 import { learnerPrefs } from '../../../db/schema';
 import { DEFAULT_LEARNER_TZ, isValidTimeZone } from './day-law';
+import type { FontScaleChoice, ReducedMotionChoice, ThemeChoice } from '@/modules/appearance/types';
 
 export interface LearnerPrefs {
   timezone: string;
   dailyGoal: number | null;
   reminderEnabled: boolean;
   reminderHour: number;
+  /** PHASE-3 CP-3 — appearance & accessibility. */
+  theme: ThemeChoice;
+  fontScale: FontScaleChoice;
+  reducedMotion: ReducedMotionChoice;
 }
 
 export interface LearnerPrefsStore {
@@ -31,6 +36,9 @@ export const DEFAULT_LEARNER_PREFS: LearnerPrefs = {
   dailyGoal: null,
   reminderEnabled: false,
   reminderHour: 20,
+  theme: 'system',
+  fontScale: 'md',
+  reducedMotion: 'system',
 };
 
 /** Validate + normalize a prefs patch; returns an error string for bad input. */
@@ -50,6 +58,15 @@ export function validatePrefsPatch(patch: Partial<LearnerPrefs>): string | null 
   }
   if (patch.reminderEnabled !== undefined && typeof patch.reminderEnabled !== 'boolean') {
     return 'reminderEnabled must be boolean';
+  }
+  if (patch.theme !== undefined && !['system', 'light', 'dark'].includes(patch.theme)) {
+    return 'theme must be system, light or dark';
+  }
+  if (patch.fontScale !== undefined && !['sm', 'md', 'lg'].includes(patch.fontScale)) {
+    return 'fontScale must be sm, md or lg';
+  }
+  if (patch.reducedMotion !== undefined && !['system', 'reduce'].includes(patch.reducedMotion)) {
+    return 'reducedMotion must be system or reduce';
   }
   return null;
 }
@@ -76,6 +93,9 @@ export class PgLearnerPrefsStore implements LearnerPrefsStore {
         dailyGoal: merged.dailyGoal,
         reminderEnabled: merged.reminderEnabled,
         reminderHour: merged.reminderHour,
+        theme: merged.theme,
+        fontScale: merged.fontScale,
+        reducedMotion: merged.reducedMotion,
         updatedAt: now,
       })
       .onConflictDoUpdate({
@@ -85,6 +105,9 @@ export class PgLearnerPrefsStore implements LearnerPrefsStore {
           dailyGoal: merged.dailyGoal,
           reminderEnabled: merged.reminderEnabled,
           reminderHour: merged.reminderHour,
+          theme: merged.theme,
+          fontScale: merged.fontScale,
+          reducedMotion: merged.reducedMotion,
           updatedAt: now,
         },
       });
@@ -97,13 +120,23 @@ function rowToPrefs(row: {
   dailyGoal: number | null;
   reminderEnabled: boolean;
   reminderHour: number;
+  theme: string;
+  fontScale: string;
+  reducedMotion: string;
 }): LearnerPrefs {
   return {
     timezone: row.timezone,
     dailyGoal: row.dailyGoal,
     reminderEnabled: row.reminderEnabled,
     reminderHour: row.reminderHour,
+    theme: normalizeChoice<ThemeChoice>(row.theme, ['system', 'light', 'dark'], 'system'),
+    fontScale: normalizeChoice<FontScaleChoice>(row.fontScale, ['sm', 'md', 'lg'], 'md'),
+    reducedMotion: normalizeChoice<ReducedMotionChoice>(row.reducedMotion, ['system', 'reduce'], 'system'),
   };
+}
+
+function normalizeChoice<T extends string>(value: string, allowed: readonly T[], fallback: T): T {
+  return (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
 }
 
 /* ------------------------------------------------- in-memory twin (dev/test) */

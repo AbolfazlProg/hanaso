@@ -181,6 +181,8 @@ export interface KanjiSrsReviewCard {
   taskFa: string;
   /** Real per-button FSRS intervals in ms (absent → no sub-labels). */
   previewIntervalsMs?: Record<'again' | 'hard' | 'good' | 'easy', number>;
+  /** The item's ONE FSRS Card state (the offline pack's local preview source). */
+  schedule?: import('@/modules/fsrs/card-state').FsrsCardState;
   /** True when the kanji id is not in the content registry (an honest
    *  unrateable card — the kana/vocab unknown-card law). */
   unknown: boolean;
@@ -340,6 +342,7 @@ export function resolveKanjiSrsCard(
     dueAt: now.toISOString(),
     taskFa: KANJI_SRS_MODE_TASK_FA[facet],
     ...(preview ? { previewIntervalsMs: preview } : {}),
+    ...(ctx.schedule ? { schedule: ctx.schedule } : {}),
     unknown: false,
   };
 }

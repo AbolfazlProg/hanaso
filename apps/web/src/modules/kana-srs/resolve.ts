@@ -91,6 +91,8 @@ export interface KanaSrsReviewCard {
   dueAt: string;
   /** Real per-button FSRS intervals in ms (server-computed) — absent → no sub-labels. */
   previewIntervalsMs?: Record<'again' | 'hard' | 'good' | 'easy', number>;
+  /** The item's ONE FSRS Card state (the offline pack's local preview source). */
+  schedule?: import('@/modules/fsrs/card-state').FsrsCardState;
 }
 
 /** Host-word candidates for the back: the item's own host word plus any other
@@ -288,6 +290,7 @@ export function resolveKanaSrsCard(
         }
       : {}),
     ...(preview ? { previewIntervalsMs: preview } : {}),
+    ...(entry.schedule ? { schedule: entry.schedule } : {}),
     ...(strokeSheet ? { strokeSheet } : {}),
     strokes: strokeCount, // from the SAME writing-data asset the sheet came from
     taskFa: KANA_SRS_DIMENSION_TASK_FA[entry.dimension],

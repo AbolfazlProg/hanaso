@@ -54,6 +54,8 @@ export interface ResolvedReviewCard {
   anchorWords?: { term: string; readingKana: string; meaningFa: string }[];
   audio?: { opus: string; m4a: string } | null;
   note?: string;
+  /** The item's ONE FSRS Card state (the offline pack's local preview source). */
+  schedule?: import('@/modules/fsrs/card-state').FsrsCardState;
   /** The registry could not resolve this item — honest unknown card. */
   unknown?: boolean;
   /** ROOT-FIX §6 (Issue #247): real per-button FSRS intervals (ms), computed
@@ -140,7 +142,9 @@ export function resolveReviewCardWithContext(
   const card = resolveReviewCard(itemId, kind);
   if (card.unknown || !ctx.schedule) return card;
   const preview = previewKanaSrsIntervals(ctx.schedule, ctx.now ?? new Date(), ctx.profile ?? null);
-  return preview ? { ...card, previewIntervalsMs: preview } : card;
+  return preview
+    ? { ...card, previewIntervalsMs: preview, schedule: ctx.schedule }
+    : { ...card, schedule: ctx.schedule };
 }
 
 /**

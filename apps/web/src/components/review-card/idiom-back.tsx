@@ -23,6 +23,7 @@
  * exists — no misleading control, never the dialogue-line substitute.
  */
 import { fa } from '@/messages/fa';
+import { CardShareButton } from './card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { WordFormText } from '@/components/patterns/word-form-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
@@ -88,6 +89,12 @@ export function IdiomBack({ card, faceLabel }: { card: IdiomSrsReviewCard; faceL
       {/* 1 — the identity strip: the served face + the category + register */}
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         <span className="text-caption font-bold text-indigo-deep">{faceLabel}</span>
+        <CardShareButton
+          content={{
+            title: card.expressionJa,
+            text: `${card.expressionJa}（${card.readingKana}） — ${card.meaningFa}`,
+          }}
+        />
         <span className="rounded-full border border-ink-faint/50 bg-paper px-2 py-0.5 text-micro font-bold text-ink">
           {fa.idiomReview.categoryFa[card.category]}
         </span>

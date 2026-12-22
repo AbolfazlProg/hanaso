@@ -1,4 +1,6 @@
 'use client';
+
+import { offlineFetch } from '@/modules/offline/fetch';
 /**
  * VocabReviewRunner — VOCAB-SRS on the SHARED CARD ENGINE (REVIEW-UNIFY,
  * owner mission 2026-12-08: «سیستم Review کانا باید مرجع اصلی و الگوی عینی
@@ -311,33 +313,37 @@ export function VocabReviewRunner({
           typeof crypto.randomUUID === 'function'
             ? crypto.randomUUID()
             : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
-        const res = await fetch('/api/review/vocab', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            ...(embeddedRef.current ? { managed: 'unified' as const } : {}),
-            reviews: [
-              {
-                wordId: card.wordId,
-                facet: card.facet,
-                rating,
-                clientReviewId: id,
-                ...(card.facet === 'writing' && writingResults
-                  ? {
-                      writingAttempt: writingResults.map((r) => ({
-                        character: r.character,
-                        verdict: r.verdict,
-                        strokesTotal: r.strokesTotal,
-                        strokesFirstTry: r.strokesFirstTry,
-                        totalMistakes: r.totalMistakes,
-                        durationMs: r.durationMs,
-                      })),
-                    }
-                  : {}),
-              },
-            ],
-          }),
-        });
+        const res = await offlineFetch(
+          '/api/review/vocab',
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              ...(embeddedRef.current ? { managed: 'unified' as const } : {}),
+              reviews: [
+                {
+                  wordId: card.wordId,
+                  facet: card.facet,
+                  rating,
+                  clientReviewId: id,
+                  ...(card.facet === 'writing' && writingResults
+                    ? {
+                        writingAttempt: writingResults.map((r) => ({
+                          character: r.character,
+                          verdict: r.verdict,
+                          strokesTotal: r.strokesTotal,
+                          strokesFirstTry: r.strokesFirstTry,
+                          totalMistakes: r.totalMistakes,
+                          durationMs: r.durationMs,
+                        })),
+                      }
+                    : {}),
+                },
+              ],
+            }),
+          },
+          { schedule: card.schedule, rating, label: card.displayTerm },
+        );
         const json = (await res.json()) as {
           ok?: boolean;
           data?: { results?: { dueAfter?: string }[] };

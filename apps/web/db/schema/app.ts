@@ -843,9 +843,33 @@ export const learnerPrefs = app.table(
     reminderEnabled: boolean('reminder_enabled').notNull().default(false),
     /** Reminder hour in the LEARNER'S local time (0..23). */
     reminderHour: integer('reminder_hour').notNull().default(20),
+    /** PHASE-3 CP-3: appearance — system | light | dark. */
+    theme: text('theme').notNull().default('system'),
+    /** PHASE-3 CP-3: type scale — sm | md | lg. */
+    fontScale: text('font_scale').notNull().default('md'),
+    /** PHASE-3 CP-3: motion — system | reduce (never forced motion). */
+    reducedMotion: text('reduced_motion').notNull().default('system'),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('learner_prefs_updated_idx').on(t.updatedAt)],
+);
+
+/* -------------------------------------------------- support reports (phase-3 CP-5) */
+/** Learner bug reports — page + description + (ONLY with consent) the
+ * non-sensitive technical context. No personal data, no private content. */
+export const supportReports = app.table(
+  'support_reports',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    page: text('page').notNull(),
+    description: text('description').notNull(),
+    tech: jsonb('tech'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('support_reports_created_idx').on(t.createdAt), index('support_reports_user_idx').on(t.userId)],
 );
 
 /* --------------------------------------- push/reminder infra (home-dashboard CP-2) */
