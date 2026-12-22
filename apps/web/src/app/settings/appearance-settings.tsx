@@ -121,7 +121,6 @@ export function AppearanceSettings({
       if (saveTimer.current) clearTimeout(saveTimer.current);
     };
     // run once on mount: the initial props are the server's truth
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const update = (patch: Partial<AppearancePrefs>) => {
