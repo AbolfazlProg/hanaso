@@ -202,3 +202,34 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   the card engine).
 - Screenshots: fx-cp6-offline-session.png, fx-cp6-offline-card.png,
   fx-cp6-offline-ready.png.
+
+## CP-7 — 2026-12-22 — the categorized Settings (branch `fix/final-ux-pass`)
+
+- **The shell** (`app/settings/settings-shell.tsx`): five categories browsed by
+  a desktop side navigation or a mobile chip row — never one endless list.
+  The active category carries aria-current; every group's content stays in the
+  DOM (nothing is lost, nothing is duplicated).
+- **The five categories (the owner's proposal, every prior setting kept):**
+  - حساب و امنیت: the name (ProfileNameForm), the learner id, the security door
+  - ظاهر و دسترس‌پذیری: theme/type scale/reduced motion + the display defaults
+    (subtitle/audio speed — split out of the old combined form)
+  - یادگیری و مرور: timezone (the day law), the daily goal, the vocab review
+    options, the OFFLINE MODE (the same law the review hub renders)
+  - اعلان‌ها و یادآورها: the notification permission + web push + the reminder
+    (GoalReminderSettings split into GoalSettings + ReminderSettings; the
+    reminder keeps its live push gate)
+  - امکانات و تعاملات: the REAL shortcut list (the physical-key law) + the
+    palette door + the haptics toggle (moved out of appearance)
+- The version row + the review door + the preview exit stay global (below the
+  categories). `max-w-4xl` for the two-column shell.
+- **Tests**: new `settings-shell.test.tsx` (3: the five categories in order,
+  the panel switch keeps content, aria-current) + the appearance suite updated
+  for the haptics move (8 radios). Unit **1947/1947 (179 files)** ·
+  integration PG18 **126 passed + 8 skipped** · typecheck/eslint/prettier ✓.
+- **Real Chromium QA**: desktop 1280×900 — the five side-nav categories, every
+  panel's content verified live (learning: goal+tz+vocab+offline; interactions:
+  shortcuts+haptics; notifications: notif+reminder; appearance: theme+display);
+  mobile 390×844 — the scrollable chip row, NO horizontal page scroll, the
+  category switch works; setting the goal ۵ from the new panel wrote
+  learner_prefs.daily_goal=5 in PostgreSQL.
+  Screenshots: fx-cp7-settings-{desktop,learning,mobile}.png.

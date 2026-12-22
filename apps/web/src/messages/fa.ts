@@ -1481,6 +1481,7 @@ export const fa = {
     undo: 'بازگردانی',
     themeChanged: 'حالت نمایش عوض شد.',
     hapticsTitle: 'بازخورد لرزشی',
+    shortcutsTitle: 'میانبرهای کیبورد',
     hapticsOn: 'روشن',
     hapticsOff: 'خاموش',
     hapticsHint: 'در دستگاه‌های دارای قابلیت لرزش، بازخورد ظریف برای لحظه‌های مهم مثل ثبت ارزیابی کارت.',
@@ -1523,6 +1524,14 @@ export const fa = {
     statsHint: 'نمودارها و پیشرفت کامل',
     settingsHint: 'تنظیمات و ترجیحات',
     reportHint: 'گزارش یک مشکل به تیم هاناسو',
+  },
+  /* FINAL-UX CP-7 — the settings categories. */
+  settingsCategories: {
+    account: 'حساب و امنیت',
+    appearance: 'ظاهر و دسترس‌پذیری',
+    learning: 'یادگیری و مرور',
+    notifications: 'اعلان‌ها و یادآورها',
+    interactions: 'امکانات و تعاملات',
   },
   /* PHASE-3 CP-3 — appearance & accessibility. */
   appearance: {

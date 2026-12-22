@@ -97,6 +97,13 @@ GitHub Release manifest → the VPS applier (admin channel) → verify ONLY
   ratings, CDP-drag skip, exactly-once in PostgreSQL, the replay as
   duplicate). Unit 1944/1944 · integration 126 passed.
 
+## CP-7 status (2026-12-22) — DONE
+
+- Five categories (account/security, appearance, learning&review incl. offline
+  mode, notifications, interactions) in a desktop side-nav / mobile chip
+  shell; every prior setting kept, split into its true home. Unit 1947/1947,
+  integration 126 passed; desktop + mobile QA live.
+
 ## Next step
 
-CP-7 (Settings categorization).
+CP-8 (the shared scrollbar).

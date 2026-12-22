@@ -120,7 +120,7 @@ describe('appearance settings component', () => {
       <AppearanceSettings initial={{ theme: 'system', fontScale: 'md', reducedMotion: 'system' }} />,
     );
     /* 3 theme + 3 font + 2 motion + 2 haptics (CP-5) */
-    expect(getAllByRole('radio').length).toBe(10);
+    expect(getAllByRole('radio').length).toBe(8); // theme 3 + font 3 + motion 2 (haptics moved to its own CP-7 category)
     const dark = [...container.querySelectorAll('[role="radio"]')].find((b) =>
       b.textContent?.includes('تاریک'),
     ) as HTMLButtonElement;
