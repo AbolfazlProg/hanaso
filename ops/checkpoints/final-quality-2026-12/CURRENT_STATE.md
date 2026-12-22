@@ -176,6 +176,42 @@ only in the sandbox/CI.
   Screenshots: m3-cp6-seal-before.png, m3-cp6-seal-after-dark.png,
   m3-cp6-seal-after-light.png.
 
+## CP-7 status (2026-12-23) — DONE
+
+- THE BUTTONS-STATES DESIGN-SYSTEM PASS (module + tokens, the audit's ask):
+  - **primary**: the letterpress offset now rides a VERMILION UNDERSIDE
+    (`--shadow-primary-rest/hover/active` = hard offset + a 3px `--color-shu`
+    inset edge — the brand band's shu-edge motif, the accent liveliness the
+    owner asked for, harmonized with the seal's vermilion) + full
+    hover/press motion (lift on hover, press-in on active).
+  - **secondary**: the line button gets the SAME offset affordance (the
+    quieter `--shadow-line-*` letterpress), no longer a flat outline.
+  - **ghost**: a visible-but-quiet hover wash (`ai/12`, was the invisible
+    `ai/8`) + a press beat.
+  - **disabled fills**: read «unavailable» — the token file's own
+    disabled-chip surface (`surface-sunken` + faint ink), never a faded
+    still-clickable look.
+  - **the dark letterpress**: a new `--color-letterpress` ink token — the
+    light navy-grey offset was INVISIBLE on ink-navy (the reason dark
+    buttons read flat); the dark palette re-inks it black
+    (`rgba(0,0,0,0.5)`), so the letterpress survives both themes.
+- ADOPTION on the owner's daily path: the station-runner's ten hand-rolled
+  primaries (continue, both completion CTAs, the replay/recovery links, the
+  reply/scene/exercise actions), the settings save buttons and the home
+  hero + review CTAs now ride the shared module (the module's letterpress
+  was previously used by only 6 files while ~60 hand-rolled flat primaries
+  shipped).
+- Tests: 5 new state-law tests (primary states ride the tokens, secondary
+  affordance, ghost wash, the disabled sunken surface, the structural
+  token + dark re-ink pins). Unit **1979/1979** · typecheck/eslint/prettier
+  ✓ · build ✓.
+- Live verification: the hero renders the shu edge EXACTLY 3px (pixels
+  rgb(194,64,28)) + the 4px letterpress; dark mode shows the BLACK re-inked
+  letterpress (computed `rgba(0,0,0,.5)`); the migrated completion CTA is
+  48px/extrabold with both cues. VLM: «a distinctive, tactile affordance
+  that clearly signals pressable» — 8/10. Screenshots:
+  m3-cp7-primary-light.png, m3-cp7-primary-dark.png, m3-cp7-completion-cta.png.
+
 ## Next step
 
-CP-7 (button & colour design-system quality).
+CP-8 (final audit + regression + PR + release).

@@ -247,3 +247,42 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   VLM dark: «no square/rectangle», cream 藍染 carving, **8/10** (was 4/10);
   light mode unchanged (8/10). Screenshots: m3-cp6-seal-before.png,
   m3-cp6-seal-after-dark.png, m3-cp6-seal-after-light.png.
+
+## CP-7 — 2026-12-23 — the button & colour design-system pass (branch `fix/final-quality`)
+
+- **The evidence**: a live survey of the app's real buttons — almost every
+  primary action rendered FLAT (no shadow, no motion): ~60 files hand-roll
+  `bg-indigo px-5 text-paper hover:bg-indigo-deep` while the shared Button
+  module (the Aizen letterpress) was used by only 6. The audit's scope:
+  the states pass on the module + tokens, plus the accent liveliness
+  harmonized with the seal's vermilion.
+- **The states pass** (`button-variants.ts` + tokens): primary = the
+  letterpress + the VERMILION UNDERSIDE (`--shadow-primary-*`: hard offset
+  + a 3px `--color-shu` inset edge — the brand band's shu-edge motif
+  carried onto the primary fill) with full hover-lift/press-in motion;
+  secondary = the same offset affordance, quieter (`--shadow-line-*`);
+  ghost = a visible `ai/12` wash + a press beat; disabled fills = the
+  sunken disabled-chip surface + faint ink (never a faded clickable).
+- **The dark flatness root cause**: the light offset ink
+  `rgba(18,37,58,.25)` is INVISIBLE on the dark surfaces — dark buttons
+  could never read letterpressed. New `--color-letterpress` ink token,
+  re-inked black by the dark palette; every new shadow rides it.
+- **Adoption (the owner's daily path)**: the station-runner's ten
+  primaries (continue / both completion CTAs / the replay + prerequisite
+  recovery links / the reply-submit / scene-advance / exercise actions),
+  both settings save buttons, and the home hero + review CTAs now ride
+  the module or its server-safe `buttonVariants`.
+- **Tests**: +5 state-law tests (the primary states ride the tokens +
+  motion; the secondary affordance; the ghost wash; the disabled sunken
+  surface; the structural token/dark-re-ink pins). Unit **1979/1979 (181
+  files)** · typecheck ✓ · eslint ✓ · prettier ✓ · build ✓.
+- **Live verification**: the hero's computed shadow = the shu inset + the
+  4px letterpress; the pixels show EXACTLY 3 rows of rgb(194,64,28) under
+  the fill; dark mode's computed offset = rgba(0,0,0,0.5) (the re-ink
+  flows); the migrated completion CTA renders 48px/extrabold with both
+  cues. VLM: «a distinctive, tactile affordance that clearly signals
+  pressable» — 8/10. (Hover/active states are @media(hover)-gated by
+  Tailwind — verified in the compiled CSS + pinned by unit tests; the
+  headless browser cannot emulate hover media.) Screenshots:
+  m3-cp7-primary-light.png, m3-cp7-primary-dark.png,
+  m3-cp7-completion-cta.png.

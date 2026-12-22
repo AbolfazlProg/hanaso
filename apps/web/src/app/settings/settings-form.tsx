@@ -22,6 +22,7 @@ import {
   writeAudioSpeedDefault,
   type AudioSpeedDefault,
 } from '@/lib/learner/preferences';
+import { Button } from '@/components/ui/button';
 
 function SavedNote({ show }: { show: boolean }) {
   if (!show) return null;
@@ -59,16 +60,16 @@ export function ProfileNameForm() {
         />
         <span className="text-caption text-ink-soft">{fa.settings.nameHint}</span>
       </label>
-      <button
-        type="button"
+      <Button
+        variant="primary"
         onClick={() => {
           writeLearnerName(name);
           setSaved(true);
         }}
-        className="h-11 w-fit rounded-md bg-indigo px-5 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
+        className="w-fit"
       >
         {fa.common.save}
-      </button>
+      </Button>
       <SavedNote show={saved} />
     </div>
   );
@@ -149,13 +150,9 @@ export function DisplayDefaultsForm() {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => save(subtitle, speed)}
-        className="h-11 w-fit rounded-md bg-indigo px-5 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
-      >
+      <Button variant="primary" onClick={() => save(subtitle, speed)} className="w-fit">
         {fa.common.save}
-      </button>
+      </Button>
       <SavedNote show={saved} />
     </div>
   );
