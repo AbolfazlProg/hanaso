@@ -51,3 +51,34 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   download/fx-cp1-dark-{home,learn,review,settings,palette,library}.png +
   fx-cp1-light-library.png (light regression).
 - Changed code: `src/styles/appearance.css` + `tests/unit/dark-palette.test.ts`.
+
+## CP-2 — 2026-12-22 — Shortcuts on a Persian keyboard (branch `fix/final-ux-pass`)
+
+- **Root fix (modules/shortcuts/hotkeys.ts)**: the PHYSICAL-KEY law —
+  `event.code` is the primary matcher (`KeyG/KeyH/KeyR/KeyL/KeyS`, `Digit1..4`,
+  `Slash`), `event.key` only the fallback. On a Persian layout the same
+  physical keys report 'ل','ا','ق','م','س','ن' and ۱..۴ — `event.key` alone
+  silently killed every shortcut (the audited bug).
+- **New/extended guards**: `event.isComposing` (Persian/Japanese IME), held-key
+  repeats (`event.repeat`) refused for goto/palette/ratings, modifiers per OS
+  (Ctrl on Win/Linux, Meta on macOS), `?` help = Shift + the physical Slash
+  (US '?' / Persian '؟' — same muscle memory), `latinLetter` never treats a
+  layout character as a latin letter (no accidental matches).
+- **Review runners (6)**: reveal = `isRevealKey` (Space/Enter/NumpadEnter by
+  code), ratings = `ratingFromKey` (the physical digit row — Persian ۱..۴
+  included) — one shared law instead of six per-file `byKey` maps, plus the
+  IME/repeat guard.
+- **Tests**: new `shortcuts-persian-layout.test.tsx` (8: the REAL Persian
+  payloads key='ل'/code='KeyG' etc., both layouts, repeat + IME refusal,
+  the review digits, the goto component end-to-end on both layouts) —
+  1929/1929 unit, typecheck ✓ eslint ✓ prettier ✓.
+- **Real Chromium QA** (dispatched the exact event payloads a Persian Windows
+  layout produces — an OS layout switch is impossible in this Linux sandbox,
+  and the payload is the whole contract):
+  - g(ل)+h(ا) → `/` · g(ل)+r(ق) → `/review` · English g+l → `/learn`;
+  - Ctrl+K with the Persian payload (ن/KeyK) opens the palette;
+  - held-key repeat events do NOT navigate;
+  - a REAL card: Space reveals, the Persian digit ۳ (Digit3) rates Good →
+    «کارت ۲ از ۸» and exactly ONE new vocab_srs_revlogs row in PostgreSQL.
+- Changed: hotkeys.ts (rewritten), keyboard-goto.tsx, the 6 review runners,
+  + the new test. SHORTCUT_HELP copy normalized (G سپس R, Ctrl + K).

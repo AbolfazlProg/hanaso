@@ -167,7 +167,7 @@ describe('CommandPalette', () => {
     const { getByText } = render(<CommandPalette />);
     fireEvent(window, key({ key: 'k', ctrlKey: true }));
     await waitFor(() => expect(document.querySelector('[cmdk-root]')).toBeTruthy());
-    expect(getByText('g سپس r')).toBeTruthy();
+    expect(getByText('G سپس R')).toBeTruthy();
     fireEvent.click(getByText(/شروع مرور همه/));
     await waitFor(() => expect(push).toHaveBeenCalledWith('/review/all'));
     cleanup();

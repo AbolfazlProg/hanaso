@@ -60,6 +60,14 @@ GitHub Release manifest → the VPS applier (admin channel) → verify ONLY
 - Gates: unit 1921/1921, typecheck/lint/prettier ✓. Browser QA: journey
   done/current/locked distinct in dark; settings + palette verified.
 
+## CP-2 status (2026-12-22) — DONE
+
+- The physical-key law shipped: event.code primary + key fallback, IME +
+  repeat + modifier guards, one shared rating/reveal law in all 6 runners.
+- Unit 1929/1929 (8 new Persian-layout tests); Chromium QA with the real
+  Persian payloads: goto, palette, repeat-refusal, and a real card rated
+  with ۳ (one real revlog row).
+
 ## Next step
 
-CP-2 (shortcuts on a Persian keyboard layout — the physical-key law).
+CP-3 (the unified, actionable Command Palette).

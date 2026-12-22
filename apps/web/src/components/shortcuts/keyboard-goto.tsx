@@ -16,6 +16,7 @@ import {
   GOTO_PREFIX,
   GOTO_TIMEOUT_MS,
   isGotoTrigger,
+  latinLetter,
   resolveGoto,
   shouldIgnoreHotkey,
 } from '@/modules/shortcuts/hotkeys';
@@ -34,8 +35,11 @@ export function KeyboardGoto() {
 
     const onKey = (event: KeyboardEvent) => {
       if (shouldIgnoreHotkey(event)) return;
-      if (!isGotoTrigger(event)) return; // modifiers / long keys: the browser's business
-      const key = event.key.toLowerCase();
+      if (!isGotoTrigger(event)) return; // modifiers / repeats / long keys: the browser's
+      /* FINAL-UX CP-2 — the PHYSICAL key, so the shortcut survives a Persian
+       * (or any) OS layout: physical KeyG reports 'ل' on Persian layouts. */
+      const key = latinLetter(event);
+      if (!key) return;
 
       if (!armedRef.current) {
         if (key !== GOTO_PREFIX) return;
