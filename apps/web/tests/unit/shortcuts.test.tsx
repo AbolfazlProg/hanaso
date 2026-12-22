@@ -163,11 +163,18 @@ describe('CommandPalette', () => {
     cleanup();
   });
 
-  it('a navigation command routes; the help group lists the review keys', async () => {
+  it('ONE list: a row runs its command AND carries its own kbd hint; no separate help group', async () => {
     const { getByText } = render(<CommandPalette />);
     fireEvent(window, key({ key: 'k', ctrlKey: true }));
     await waitFor(() => expect(document.querySelector('[cmdk-root]')).toBeTruthy());
-    expect(getByText('G سپس R')).toBeTruthy();
+    /* the duplicate disabled help list is GONE — only runnable rows remain */
+    expect(document.querySelectorAll('[data-shortcut]')).toHaveLength(0);
+    expect(document.querySelectorAll('[cmdk-item][aria-disabled="true"]')).toHaveLength(0);
+    /* the review row itself carries the real shortcut hint */
+    const reviewRow = document.querySelector('[data-palette-command="review"]');
+    expect(reviewRow).toBeTruthy();
+    expect(reviewRow?.querySelector('[data-palette-kbd="G R"]')).toBeTruthy();
+    /* clicking a row runs the SAME command the shortcut would */
     fireEvent.click(getByText(/شروع مرور همه/));
     await waitFor(() => expect(push).toHaveBeenCalledWith('/review/all'));
     cleanup();

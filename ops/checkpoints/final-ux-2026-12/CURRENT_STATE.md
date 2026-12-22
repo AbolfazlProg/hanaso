@@ -68,6 +68,12 @@ GitHub Release manifest → the VPS applier (admin channel) → verify ONLY
   Persian payloads: goto, palette, repeat-refusal, and a real card rated
   with ۳ (one real revlog row).
 
+## CP-3 status (2026-12-22) — DONE
+
+- ONE actionable list: icon + label + description + in-row kbd hint, click =
+  the same command as the shortcut; the duplicate help list removed. Both
+  Persian and English search verified live. Unit 1929/1929.
+
 ## Next step
 
-CP-3 (the unified, actionable Command Palette).
+CP-4 (the daily goal settable from Home).

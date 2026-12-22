@@ -82,3 +82,24 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
     «کارت ۲ از ۸» and exactly ONE new vocab_srs_revlogs row in PostgreSQL.
 - Changed: hotkeys.ts (rewritten), keyboard-goto.tsx, the 6 review runners,
   + the new test. SHORTCUT_HELP copy normalized (G سپس R, Ctrl + K).
+
+## CP-3 — 2026-12-22 — ONE actionable Command Palette (branch `fix/final-ux-pass`)
+
+- **The duplicate list is GONE.** The palette is now a single command model:
+  every row = icon + label + a short description + ITS OWN kbd hint (only the
+  project's REAL shortcuts — G H / G L / G R / G S — no new keys invented), and
+  clicking the row RUNS the command. The old disabled `SHORTCUT_HELP` group
+  (a second, non-runnable list) is removed; the palette IS the help.
+- Two clean groups remain (صفحه‌ها / کارها); the conditional sync row renders
+  only when reviews are really queued; commands without a shortcut (مرور همه،
+  آفلاین، مخزن، آمار، تم، گزارش) are fully runnable rows.
+- **Real Chromium QA**: 10 runnable rows, 0 disabled, 0 help rows; the in-row
+  kbd hints render (DOM-verified at 1280×900); clicking «تنظیمات» routes to
+  /settings — the SAME destination as its g+s shortcut; ArrowDown+Enter on the
+  input runs the selected row; Persian search «تنظیم» → exactly the settings
+  row; English search 'stats' → exactly the stats row (cmdk 1.1 `keywords`);
+  Escape closes. Screenshot: download/fx-cp3-palette-unified.png.
+- Tests updated (the help-group assertion became the ONE-list contract):
+  disabled/help rows must be 0, the review row must carry its kbd hint, and
+  the click must route. Unit **1929/1929** · typecheck ✓ · eslint ✓ ·
+  prettier ✓.

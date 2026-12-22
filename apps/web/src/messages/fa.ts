@@ -1483,13 +1483,24 @@ export const fa = {
     lead: 'صفحه‌ها و کارهای پرکاربرد را سریع پیدا کن.',
     placeholder: 'جست‌وجو… (فارسی یا انگلیسی)',
     empty: 'چیزی پیدا نشد.',
-    goTo: 'رفتن به',
+    /* FINAL-UX CP-3 — the ONE list: every row is runnable and carries its own
+     * kbd hint; descriptions keep the rows self-explanatory. */
+    goTo: 'صفحه‌ها',
     actions: 'کارها',
-    help: 'میانبرها',
     reviewAll: 'شروع مرور همه',
     stats: 'آمار کامل',
     themeToggle: 'تغییر حالت روشن/تاریک',
+    themeToggleHint: 'روشن و تاریک را همین‌جا عوض کن',
     syncOffline: 'همگام‌سازی مرورهای آفلاین',
+    homeHint: 'داشبورد روزانهٔ تو',
+    journeyHint: 'فصل‌ها و ایستگاه‌های درس',
+    reviewHint: 'کارت‌های سرِ قرار با موتور FSRS',
+    reviewAllHint: 'مرور همهٔ کارت‌های سرِ قرار',
+    offlineHint: 'مرور کارت‌های آماده‌شدهٔ آفلاین',
+    libraryHint: 'مخزن همهٔ کارت‌ها',
+    statsHint: 'نمودارها و پیشرفت کامل',
+    settingsHint: 'تنظیمات و ترجیحات',
+    reportHint: 'گزارش یک مشکل به تیم هاناسو',
   },
   /* PHASE-3 CP-3 — appearance & accessibility. */
   appearance: {
