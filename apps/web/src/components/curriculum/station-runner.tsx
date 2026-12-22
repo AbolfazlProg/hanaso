@@ -1770,7 +1770,9 @@ function WritingPracticeBlock({
     <section className="flex flex-col gap-4" aria-label={fa.curriculum.writingBlockTitle}>
       <h3 className="text-h3 font-bold">{fa.curriculum.writingBlockTitle}</h3>
       {block.instructionsFa ? (
-        <p className="text-body leading-[var(--leading-fa)] text-ink-soft">{block.instructionsFa}</p>
+        <p className="ja-instruct text-body leading-[var(--leading-fa)] text-ink-soft">
+          <MixedFaJaText text={block.instructionsFa} />
+        </p>
       ) : null}
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-small text-ink-faint">{fa.curriculum.writingPickChar}</span>
@@ -2451,7 +2453,11 @@ function BlockView({
               <MixedFaJaText text={block.persianBridgeFa} />
             </p>
           )}
-          {block.honestyLabelFa && <p className="mt-2 text-caption text-ink-faint">{block.honestyLabelFa}</p>}
+          {block.honestyLabelFa && (
+            <p className="ja-instruct mt-2 text-caption text-ink-faint">
+              <MixedFaJaText text={block.honestyLabelFa} />
+            </p>
+          )}
         </section>
       );
 
@@ -2774,7 +2780,9 @@ function BlockView({
              * the fallback for blocks without authored text. */}
             {block.titleFa ?? fa.curriculum.listeningTaskTitle}
           </h3>
-          <p className="mt-3 text-body text-ink-soft">{block.bodyFa ?? fa.curriculum.listeningTaskBody}</p>
+          <p className="ja-instruct mt-3 text-body text-ink-soft">
+            <MixedFaJaText text={block.bodyFa ?? fa.curriculum.listeningTaskBody} />
+          </p>
         </section>
       );
 
@@ -2814,8 +2822,12 @@ function BlockView({
     case 'drill-menu':
       return (
         <section className="flex flex-col gap-4 rounded-md border-2 border-ai bg-card p-5" data-drill-menu>
-          <h3 className="text-h3 font-bold text-ink">{block.titleFa}</h3>
-          <p className="text-body leading-[var(--leading-fa)] text-ink-soft">{block.bodyFa}</p>
+          <h3 className="text-h3 font-bold text-ink">
+            <MixedFaJaText text={block.titleFa} />
+          </h3>
+          <p className="ja-instruct text-body leading-[var(--leading-fa)] text-ink-soft">
+            <MixedFaJaText text={block.bodyFa} />
+          </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {block.options.map((opt) => (
               <button
@@ -2862,7 +2874,9 @@ function BlockView({
     case 'wrap-up':
       return (
         <section className="rounded-md border-2 border-shu/60 bg-card p-5">
-          <h3 className="text-h3 font-bold text-shu">{block.titleFa}</h3>
+          <h3 className="text-h3 font-bold text-shu">
+            <MixedFaJaText text={block.titleFa} />
+          </h3>
           <ul className="mt-3 flex flex-col gap-2">
             {block.itemsFa.map((item, i) => (
               <li key={i} className="flex items-start gap-2 text-body">
@@ -3257,7 +3271,11 @@ function RuleContrastBlock({
   const { playing, playBoth } = useSequentialWordPlay();
   return (
     <section className="flex flex-col gap-4" data-rule-contrast>
-      {block.titleFa && <h3 className="text-h3 font-bold">{block.titleFa}</h3>}
+      {block.titleFa && (
+        <h3 className="text-h3 font-bold">
+          <MixedFaJaText text={block.titleFa} />
+        </h3>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <ContrastPanel word={block.a} urls={urlsA} />
         <ContrastPanel word={block.b} urls={urlsB} />

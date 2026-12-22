@@ -90,3 +90,31 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
 - Honest note: the VOICEVOX engine ran on the isolated sandbox CPU (never
   the VPS); the owner's ear makes the final voice call — 猫使アル was chosen
   by measurement (fluency + register + never-rejected status).
+
+## CP-3 — 2026-12-22 — the mixed-direction text law closed (branch `fix/final-quality`)
+
+- The product already HAS one engine for mixed Persian/Japanese/Latin text
+  (`lib/bidi-runs.ts` rendered by MixedFaJaText / SmartMixedFaJaText) — the
+  owner's early-lesson complaint was the surfaces that still rendered authored
+  mixed strings RAW. Fixed, all through the SAME engine (no per-page CSS):
+  - **The mastery gate's prompt** (`mastery-gate.tsx`) — the «この جمله چه
+    می‌گوید؟» family, the single most visible mixed line of the early lessons.
+  - **The exercise prompt + reveal** (`exercise-session.tsx`) — station prompts
+    and post-answer reveals that embed Japanese fragments.
+  - **The station walk's authored copy** (`station-runner.tsx`): drill-menu
+    title/body, wrap-up title, listening-task body, writing instructionsFa,
+    honestyLabelFa, rule-contrast titles.
+  - **The cards' Persian notes**: kana confusableNoteFa, idiom noteFa.
+- **Tests**: new `mixed-text-surfaces.test.ts` (5: the prompt/reveal law, the
+  station-walk fields, the gate prompt, the card notes, and the engine's run
+  isolation on a real lesson line). Unit **1957/1957 (181 files)** ·
+  typecheck ✓ · eslint ✓ · prettier ✓.
+- **Real Chromium QA** (390×844, chapter 02 unlocked for the QA learner by
+  seeding the prerequisite chain): the grammar station's mixed H1
+  «جملهٔ خبری — AはBです» renders with the Japanese fragment as ONE isolated
+  `bdi dir=ltr lang=ja` island (verified in the DOM); an eliminated exercise
+  option (せんせい + the Persian note) renders in separate isolated spans.
+  A VLM pass over the screenshot confirms: RTL order natural, no mirrored
+  punctuation, Japanese chips clean — «Layout is correct; no bidi fixes
+  needed». Screenshots: download/m3-cp3-grammar-mixed.png,
+  m3-cp3-cloze-mixed.png.

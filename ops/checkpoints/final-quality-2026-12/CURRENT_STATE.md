@@ -113,6 +113,12 @@ only in the sandbox/CI.
   猫使アル at natural pacing (9 lines regenerated, measured selection).
 - Cold-SW Chromium QA: play() resolves, lines advance, native 206s.
 
+## CP-3 status (2026-12-22) — DONE
+
+- Every authored mixed-text surface (gate prompt, exercise prompt/reveal,
+  station copy, card notes) renders through the one bidi engine; structural
+  tests pin the law; live DOM + VLM verification passed.
+
 ## Next step
 
-CP-3 (RTL of mixed fa/ja/en text).
+CP-4 (the Final Chapter Gate redesign).

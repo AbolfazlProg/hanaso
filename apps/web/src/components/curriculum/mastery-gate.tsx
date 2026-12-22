@@ -20,7 +20,7 @@ import { ArrowLeft, Ear, Loader2, Repeat2, RotateCcw, Volume2 } from 'lucide-rea
 import { fa } from '@/messages/fa';
 import type { ClientExercise } from '@/modules/curriculum/grading';
 import { JaBlock } from '@/components/patterns/ja-block';
-import { SmartJaText } from '@/components/patterns/smart-ja-text';
+import { SmartJaText, SmartMixedFaJaText } from '@/components/patterns/smart-ja-text';
 import { LineAudioButton } from './line-audio-button';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
 
@@ -261,7 +261,12 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
       </div>
 
       <section className="flex flex-col gap-4 rounded-md border border-ink-faint bg-card p-5">
-        <p className="text-body font-medium">{ex.promptFa}</p>
+        {/* FINAL-QUALITY CP-3: the gate's prompts mix Persian with Japanese
+            fragments («この جمله چه می‌گوید؟») — the shared mixed-run engine
+            isolates the runs (this raw render was the early-lesson RTL bug). */}
+        <p className="ja-instruct text-body font-medium">
+          <SmartMixedFaJaText text={ex.promptFa} />
+        </p>
 
         {/* TASK-HANASO-25 (BUG-001): the listening question's own sound — replay
             control always visible (auto-play happens on question change above).

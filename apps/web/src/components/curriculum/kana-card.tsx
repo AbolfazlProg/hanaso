@@ -608,7 +608,9 @@ export function KanaCard({
         ) : null}
       </div>
     ) : !mn?.pairGlyphs && confusableNoteFa ? (
-      <p className="kana-reveal kana-reveal-4 text-small text-ink-faint">{confusableNoteFa}</p>
+      <p className="kana-reveal kana-reveal-4 ja-instruct text-small text-ink-faint">
+        <MixedFaJaText text={confusableNoteFa} />
+      </p>
     ) : null;
 
   /**
