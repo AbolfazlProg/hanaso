@@ -122,6 +122,17 @@ jobs:
             NEXT_PUBLIC_BUILD_SHA=${{ inputs.target_sha }}
             NEXT_PUBLIC_APP_VERSION=${{ inputs.target_version }}
             NEXT_PUBLIC_ENV=production
+          # PHASE-3 (2026-12-22): single-manifest push — with buildx's default
+          # provenance/SBOM attestations the tag points at a nested INDEX
+          # (index -> attestation-wrapped amd64 index -> image manifest), and
+          # `docker pull` on the VPS records the INNERMOST manifest digest —
+          # never equal to the recorded index/manifest digests, so the
+          # applier's integrity gate failed closed twice. A single-manifest
+          # push makes the index digest, the recorded digest and the pulled
+          # RepoDigest all the SAME digest (the historical behavior every
+          # earlier release verified against).
+          provenance: false
+          sbom: false
           cache-from: |
             type=gha,scope=hanaso-web
           cache-to: |
