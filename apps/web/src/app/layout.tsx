@@ -5,6 +5,7 @@ import { Providers } from '@/components/providers';
 import { Toaster } from '@/components/ui/toast';
 import { PwaClient } from '@/components/pwa/pwa-client';
 import { OfflineAutoEngine } from '@/components/offline/offline-auto';
+import { OfflineAccountSync } from '@/components/offline/offline-account-sync';
 import { AppearanceScript } from '@/components/appearance/appearance-script';
 import { AppearanceSync } from '@/components/appearance/appearance-sync';
 import { CommandPalette } from '@/components/shortcuts/command-palette';
@@ -64,6 +65,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <AppearanceSync />
           {/* FINAL-UX CP-6 — auto-prepare + auto-sync (mode-gated). */}
           <OfflineAutoEngine />
+          {/* OFFLINE-FIRST CP-1 — the non-sensitive offline account marker
+              (scopes the offline stores; never a token or secret). */}
+          <OfflineAccountSync />
           {/* PHASE-3 CP-4 — global goto shortcuts + the command palette */}
           <KeyboardGoto />
           <CommandPalette />

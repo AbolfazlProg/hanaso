@@ -212,7 +212,67 @@ release path only (GitHub Actions → GHCR → HTTPS apply); no SSH.
 
 This audit. Unit 1979/1979 · integration 127+8 skipped at the baseline.
 
+## CP1 status (2026-12-23) — DONE
+
+The REAL offline app shell. All verified with the QA server STOPPED (the
+honest offline simulation — the production VPS was never touched):
+
+- **Service worker v7**: the fixed-name `hanaso-lessons` cache rides in the
+  activate keep-list (survives worker updates — verified live: the v6→v7
+  update kept the 3 prepared pages), navigations network-first with the
+  THREE-step offline fallback: exact cache hit → query-variant hit (the
+  map's `?s=` deep-links resolve to the cached plain page — verified: the
+  back-to-map link renders the full journey offline) → the `/offline`
+  shell (uncached pages like /settings and /stats show the honest offline
+  state, never a blank page or a raw browser error).
+- **The plan endpoint** (`/api/offline/lessons/plan`): account-gated (the
+  study-gate law — a guest gets an honest empty plan), resolves the
+  frontier + the next core station (the same `nextStation` selector home +
+  the map use; the «next» only when completing the frontier satisfies its
+  real prerequisites) + the chapter map; carries the release id.
+- **The lesson prepare door** (`modules/offline/lessons.ts`): fetches each
+  station page's own HTML (auth included) into `hanaso-lessons`, walks the
+  HTML for hashed chunks + the inline flight data's media URLs (both plain
+  and `\/`-escaped forms — 30 URLs found on the vowels station), prefetches
+  them skip-cached, records the metadata (release, bytes, asset count) in
+  IDB. RESILIENCE: an already-fresh lesson re-runs the asset pass over its
+  CACHED HTML — a browser-evicted media cache is re-populated (verified:
+  after deleting the media cache, the next online load restored all 27
+  assets).
+- **The offline home**: the precached `/offline` shell renders the prepared
+  LESSONS (title + minutes + size + «باز کردن درس»), the review-pack state,
+  the pending-sync count, the account marker's name («داده‌های محلی حساب
+  «qa_of_cp1» …»), and the honest server-dependent note.
+- **The account identity law** (`modules/offline/account.ts`): the MINIMAL
+  non-sensitive marker (userId + names + the browser-local id — no token,
+  no secret, pinned by test); `learnerKey` scopes every pack/op/lesson row
+  (two accounts on one browser never mix — the stranger-ops surface in
+  CP2); the shared single-flight marker check (bounded 3s) resolves BEFORE
+  the engine stamps (the login race — lesson rows now carry `user:` keys,
+  verified); the guest→account upgrade path reads the pre-signup local
+  key.
+- **IDB v2**: `lessons` store + packs re-keyed `${learnerKey}:${filter}` +
+  pending rows stamped (v1 rows migrate under `__legacy__` — never
+  auto-replayed).
+- **The engines re-run on route change** (login/logout are soft
+  navigations): the auto engine + the marker sync ride `usePathname`.
+- **REAL browser QA (offline, 390×844 + 1280×800)**: login → auto-prepare
+  (3 pages + 27 assets, `user:` keys) → server stopped → `/` opens the
+  offline home with the two lessons listed → lesson 1 opens, the dialogue
+  audio PLAYS (6 media requests answered 200 from the SW cache) → lesson 2
+  opens → back-to-map `?s=` renders the full journey → /settings + /stats
+  show the honest offline state. Screenshots:
+  `download/of-cp1-offline-home-mobile.png`, `of-cp1-offline-lesson1-mobile.png`,
+  `of-cp1-offline-audio-playing.png`, `of-cp1-offline-map-mobile.png`,
+  `of-cp1-offline-lesson2-desktop.png`.
+- Gates: unit **1992/1992** · typecheck ✓ eslint ✓ prettier ✓ · build ✓ ·
+  integration plan spec 3/3 (the full PG18 suite re-runs at CP3/CP9).
+- Honest limits (documented): the station WALK's graded exercises need the
+  server (the answer key never crosses to the client — the honest
+  «برای تصحیح این تمرین اینترنت لازم است»); completion sync is CP3;
+  the review-pack half for a fresh QA user is empty (honest).
+
 ## Next step
 
-CP1 — the offline app shell + the 2-lesson auto-prepare + the offline
-identity marker.
+CP2 — the offline modes with REAL behavioral difference + storage
+management.

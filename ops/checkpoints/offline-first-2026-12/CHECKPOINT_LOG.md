@@ -17,3 +17,26 @@
   dot, the mobile back law, the offline box design, the goal edge states,
   and the missing loading system.
 - Commit: (this commit)
+
+## CP1 — the real offline app shell (2026-12-23)
+
+- SW v7: `hanaso-lessons` fixed-name cache (survives worker updates —
+  verified v6→v7), 3-step navigation fallback (exact → query-variant →
+  shell).
+- `/api/offline/lessons/plan`: account-gated, frontier + next core station
+  (real prerequisites) + map, release id.
+- `modules/offline/lessons.ts`: HTML caching + chunk/media extraction from
+  the inline flight data + metadata + media-eviction resilience pass.
+- `modules/offline/account.ts`: the non-sensitive marker + learnerKey
+  scoping + the bounded single-flight check (login race fixed).
+- IDB v2: `lessons` store, packs re-keyed per learner, pending stamped.
+- The offline home (`/offline` + `offline-home-sections.tsx`): lessons,
+  review pack, pending count, account name, honest server note.
+- Engines re-run on route changes (`usePathname`).
+- Tests: 13 new (account 6, lessons 5, sync stranger-ops 1, contract 1);
+  unit **1992/1992**; integration plan spec 3/3; gates green.
+- REAL browser QA with the QA server STOPPED (production untouched):
+  offline home lists both lessons; lesson 1 opens + dialogue audio plays
+  from cache; lesson 2 opens; back-to-map `?s=` renders the journey;
+  /settings + /stats honestly offline. 5 screenshots in download/.
+- Commit: (this commit)

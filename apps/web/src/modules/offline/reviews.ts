@@ -1,13 +1,22 @@
 /**
- * HANASO — offline pack + pending review queue (Phase-3 CP-2).
+ * HANASO — offline pack + pending review queue (Phase-3 CP-2; OFFLINE-FIRST
+ * CP-1 — the account-isolation law).
  *
  * The pack is a snapshot of the SAME session view; the pending queue is the
  * replay log. Sync replays each operation verbatim (same endpoint, same body,
  * same clientReviewId) — the server's idempotency law makes a retry a no-op,
  * and the server's FSRS stays the single final scheduler (multi-device
  * conflicts resolve server-side, never by a local merge).
+ *
+ * OFFLINE-FIRST CP-1: every pack/op row carries the learnerKey of the
+ * identity that created it (account id when signed in, browser-local id
+ * otherwise). Reads and the sync replay are scoped to the CURRENT identity
+ * (+ this browser's pre-signup local key — the guest→account upgrade path).
+ * Another account's rows are never read or replayed — they stay queued and
+ * are surfaced for an explicit decision (listStrangerOps).
  */
 import { idbClear, idbCount, idbDelete, idbGet, idbGetAll, idbPut, PACK_STORE, PENDING_STORE } from './idb';
+import { replayableLearnerKeys, resolveLearnerKey } from './account';
 import type { OfflineReviewPack, PendingReviewOp, ReviewFilter, SyncResult, SyncStatus } from './types';
 
 const listeners = new Set<(status: SyncStatus) => void>();
@@ -32,7 +41,7 @@ function update(patch: Partial<SyncStatus>): void {
 /** Re-read the pending count from the DB (the UI's honest number). */
 export async function refreshPendingCount(): Promise<number> {
   try {
-    const count = await idbCount(PENDING_STORE);
+    const count = (await pendingReviews()).length;
     update({ pending: count });
     return count;
   } catch {
@@ -42,40 +51,81 @@ export async function refreshPendingCount(): Promise<number> {
 
 /* ------------------------------------------------------------- pack store */
 
-export async function savePack(pack: OfflineReviewPack): Promise<void> {
-  await idbPut(PACK_STORE, pack);
+function packKey(learnerKey: string, filter: string): string {
+  return `${learnerKey}:${filter}`;
 }
 
-export async function readPack(filter: ReviewFilter): Promise<OfflineReviewPack | null> {
-  return idbGet<OfflineReviewPack>(PACK_STORE, filter);
+export async function savePack(pack: OfflineReviewPack, learnerKey: string = resolveLearnerKey()): Promise<void> {
+  await idbPut(PACK_STORE, { ...pack, key: packKey(learnerKey, pack.filter), learnerKey });
 }
 
-export async function listPacks(): Promise<OfflineReviewPack[]> {
-  return idbGetAll<OfflineReviewPack>(PACK_STORE);
+export async function readPack(
+  filter: ReviewFilter,
+  learnerKey: string = resolveLearnerKey(),
+): Promise<OfflineReviewPack | null> {
+  const row = await idbGet<OfflineReviewPack & { key: string; learnerKey: string }>(
+    PACK_STORE,
+    packKey(learnerKey, filter),
+  );
+  return row ?? null;
 }
 
-export async function deletePack(filter: ReviewFilter): Promise<void> {
-  await idbDelete(PACK_STORE, filter);
+export async function listPacks(learnerKey: string = resolveLearnerKey()): Promise<OfflineReviewPack[]> {
+  const all = await idbGetAll<OfflineReviewPack & { learnerKey?: string }>(PACK_STORE);
+  return all.filter((pack) => pack.learnerKey === learnerKey);
 }
 
-export async function deleteAllPacks(): Promise<void> {
-  await idbClear(PACK_STORE);
+export async function deletePack(filter: ReviewFilter, learnerKey: string = resolveLearnerKey()): Promise<void> {
+  await idbDelete(PACK_STORE, packKey(learnerKey, filter));
+}
+
+export async function deleteAllPacks(learnerKey: string = resolveLearnerKey()): Promise<void> {
+  const packs = await listPacks(learnerKey);
+  await Promise.all(packs.map((pack) => idbDelete(PACK_STORE, packKey(learnerKey, pack.filter))));
 }
 
 /* --------------------------------------------------------- pending queue */
 
 export async function enqueueReview(op: PendingReviewOp): Promise<void> {
-  await idbPut(PENDING_STORE, op); // keyed by clientReviewId — a retry overwrites, never duplicates
+  const learnerKey = op.learnerKey ?? resolveLearnerKey();
+  await idbPut(PENDING_STORE, { ...op, learnerKey }); // keyed by clientReviewId — a retry overwrites, never duplicates
   await refreshPendingCount();
 }
 
-export async function pendingReviews(): Promise<PendingReviewOp[]> {
-  return idbGetAll<PendingReviewOp>(PENDING_STORE);
+/** The current identity's replayable ops (in insertion order — the queue's law). */
+export async function pendingReviews(learnerKeys: string[] = replayableLearnerKeys()): Promise<PendingReviewOp[]> {
+  const all = await idbGetAll<PendingReviewOp & { learnerKey?: string }>(PENDING_STORE);
+  return all.filter((op) => op.learnerKey && learnerKeys.includes(op.learnerKey)).sort((a, b) => a.at - b.at);
+}
+
+/** Ops from a DIFFERENT account (never auto-replayed; explicit UI decision). */
+export async function listStrangerOps(): Promise<PendingReviewOp[]> {
+  const keys = replayableLearnerKeys();
+  const all = await idbGetAll<PendingReviewOp & { learnerKey?: string }>(PENDING_STORE);
+  return all.filter((op) => !op.learnerKey || !keys.includes(op.learnerKey));
+}
+
+/** Explicit user action: re-stamp a stranger/legacy op to the CURRENT account. */
+export async function claimOpsAsCurrent(ids: string[]): Promise<void> {
+  const learnerKey = resolveLearnerKey();
+  for (const id of ids) {
+    const op = await idbGet<PendingReviewOp & { learnerKey?: string }>(PENDING_STORE, id);
+    if (op) await idbPut(PENDING_STORE, { ...op, learnerKey });
+  }
+  await refreshPendingCount();
+}
+
+/** Explicit user action: discard a stranger/legacy op (informed removal only). */
+export async function discardOps(ids: string[]): Promise<void> {
+  for (const id of ids) {
+    await idbDelete(PENDING_STORE, id);
+  }
+  await refreshPendingCount();
 }
 
 export async function pendingReviewCount(): Promise<number> {
   try {
-    return await idbCount(PENDING_STORE);
+    return (await pendingReviews()).length;
   } catch {
     return 0;
   }
@@ -97,6 +147,8 @@ export async function clearPending(): Promise<void> {
  * Replay the pending reviews. A pending op is deleted ONLY after its endpoint
  * answered 2xx + ok (an applied OR a duplicate idempotent replay) — a failed
  * or refused send keeps the op for the next attempt (no local data loss).
+ * OFFLINE-FIRST CP-1: only the CURRENT identity's ops replay (another
+ * account's rows stay untouched — listStrangerOps surfaces them).
  */
 export async function syncPendingReviews(): Promise<SyncResult> {
   let ops: PendingReviewOp[];
@@ -141,4 +193,13 @@ export async function syncPendingReviews(): Promise<SyncResult> {
     lastSyncAt: failed === 0 && remaining === 0 ? Date.now() : status.lastSyncAt,
   });
   return { sent, failed, remaining, offline: false };
+}
+
+/** Kept for the tests' raw-count door (legacy store reads). */
+export async function rawPendingCount(): Promise<number> {
+  try {
+    return await idbCount(PENDING_STORE);
+  } catch {
+    return 0;
+  }
 }

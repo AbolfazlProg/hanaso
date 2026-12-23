@@ -1481,6 +1481,20 @@ export const fa = {
     quotaFull: 'فضای دستگاه کافی نیست؛ کارت‌های کمتری آماده کن یا فایل‌های دیگر را پاک کن.',
     refreshCta: 'به‌روزرسانی بستهٔ آفلاین',
   },
+  /* OFFLINE-FIRST CP-1 — the offline home (the /offline shell's local sections). */
+  offlineHome: {
+    accountLine: (name: string) => `داده‌های محلی حساب «${name}» روی این دستگاه در دسترسند.`,
+    lessonsTitle: 'درس‌های آماده‌شده',
+    noLessons: 'هنوز درسی روی این دستگاه آماده نشده است. با اتصال اینترنت، حالت «خودکار» دو درس بعدی مسیرت را ذخیره می‌کند.',
+    minutes: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} دقیقه`,
+    openLesson: 'باز کردن درس',
+    openMap: 'نقشهٔ مسیر (آفلاین)',
+    reviewTitle: 'مرور آفلاین',
+    reviewReady: (n: string) => `${n} کارت برای مرور آفلاین آماده است.`,
+    noReview: 'هنوز کارتی برای مرور آفلاین آماده نشده است.',
+    serverDependent:
+      'بخش‌های آماری، تنظیمات حساب و تصحیح تمرین‌ها به سرور هاناسو وصل هستند و بدون اینترنت در دسترس نیستند — با وصل شدن اینترنت دوباره فعال می‌شوند.',
+  },
   /* PHASE-3 CP-5 — interactions: share, haptics, report, undo, back-to-top. */
   interact: {
     shareLabel: 'هم‌رسانی',

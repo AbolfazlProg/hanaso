@@ -15,6 +15,7 @@
  */
 import { localDueAfter } from './local-fsrs';
 import { enqueueReview } from './reviews';
+import { resolveLearnerKey } from './account';
 import type { FsrsCardState, PendingRating } from './types';
 
 const REVIEW_POST = /^\/api\/review(?:\/(?!all$)[a-z-]+)?$/;
@@ -92,7 +93,15 @@ export async function offlineFetch(
     const rating: PendingRating = context.rating ?? (readField(body, 'rating') as PendingRating | null) ?? 'good';
     const dueAfter = context.schedule ? localDueAfter(context.schedule, rating) : null;
     try {
-      await enqueueReview({ id, endpoint: pathname, body, rating, at: Date.now(), itemLabel: context.label });
+      await enqueueReview({
+        id,
+        endpoint: pathname,
+        body,
+        rating,
+        at: Date.now(),
+        itemLabel: context.label,
+        learnerKey: resolveLearnerKey(),
+      });
     } catch {
       /* Storage refused — the review could not be kept: honest failure. */
       return jsonResponse({ ok: false, error: { code: 'offline/queue-failed' } }, 500);

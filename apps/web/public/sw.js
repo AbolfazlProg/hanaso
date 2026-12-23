@@ -1,24 +1,32 @@
 /*
  * HANASO — the service worker (Phase-3 CP-1, 2026-12-21; push from
- * HOME-DASHBOARD CP-2, 2026-12-20).
+ * HOME-DASHBOARD CP-2, 2026-12-20; OFFLINE-FIRST CP-1, 2026-12-23).
  *
- * Dependency-free, same-origin (/sw.js), three responsibilities:
+ * Dependency-free, same-origin (/sw.js), four responsibilities:
  *  1. `push` → show the reminder notification (fa);
  *  2. `notificationclick` → focus an open HANASO tab or open the payload url;
- *  3. offline resilience (NEW — Phase-3 CP-1):
+ *  3. offline resilience:
  *     - precache the static offline shell + manifest + icons at install;
  *     - same-origin GET navigation: network first, offline shell on failure;
  *     - hashed static assets: cache-first; media (audio/writing data):
  *       stale-while-revalidate with a bounded cache;
  *     - `/api/*` is NEVER cached (user data + auth stay network-only —
- *       a cached review submission or session read would be a lie).
+ *       a cached review submission or session read would be a lie);
+ *     - the OFFLINE-FIRST lesson cache (`hanaso-lessons`) holds the prepared
+ *       station/map HTML (written by the page via Cache API while online);
+ *       a cached navigation answers for ITSELF offline (networkFirst), so
+ *       prepared lessons open with the network down.
  *     - `message` SKIP_WAITING → the explicit update action only (the new
  *       worker waits; the app never reloads the learner behind their back).
  */
-const VERSION = 'hanaso-pwa-v5';
+const VERSION = 'hanaso-pwa-v7';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
+/* Fixed (unversioned) on purpose: the page writes prepared-lesson HTML here
+ * across releases; staleness is tracked by the lesson record's release id
+ * (re-prepared online) — NOT by nuking the cache on every worker update. */
+const LESSONS_CACHE = 'hanaso-lessons';
 const MEDIA_CACHE_MAX = 80;
 const OFFLINE_URL = '/offline';
 const PRECACHE = [
@@ -93,7 +101,7 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((key) => key !== SHELL_CACHE && key !== STATIC_CACHE && key !== MEDIA_CACHE)
+          .filter((key) => key !== SHELL_CACHE && key !== STATIC_CACHE && key !== MEDIA_CACHE && key !== LESSONS_CACHE)
           .map((key) => caches.delete(key)),
       );
       await self.clients.claim();
@@ -142,10 +150,25 @@ async function networkFirstNavigation(req) {
   try {
     return await fetch(req);
   } catch {
-    /* A precached page (the offline review shell) answers for ITSELF; only
-     * an un-cached URL falls back to the generic offline page. */
+    /* A precached page (the offline review shell, a prepared lesson) answers
+     * for ITSELF; only an un-cached URL falls back to the generic offline
+     * page. */
     const own = await caches.match(req, { ignoreSearch: false });
     if (own) return own;
+    /* OFFLINE-FIRST CP-1 — a prepared page answers for its QUERY VARIANTS
+     * (the map's ?s= section deep-links, the ?block= anchors): the cached
+     * plain URL is the same page, a far better answer offline than the
+     * generic shell (an honest, documented degradation — the cached walk
+     * view serves; replay mode is an online nicety). */
+    try {
+      const url = new URL(req.url);
+      if (url.search) {
+        const byPath = await caches.match(url.origin + url.pathname, { ignoreSearch: false });
+        if (byPath) return byPath;
+      }
+    } catch {
+      /* not a parseable URL — fall through to the shell */
+    }
     const shell = await caches.match(OFFLINE_URL, { ignoreSearch: true });
     if (shell) return shell;
     return Response.error();

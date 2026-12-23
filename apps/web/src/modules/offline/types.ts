@@ -31,7 +31,10 @@ export interface OfflineReviewPack {
 
 export type PendingRating = 'again' | 'hard' | 'good' | 'easy';
 
-/** One locally-queued review — replayed verbatim (same idempotency key). */
+/** One locally-queued review — replayed verbatim (same idempotency key).
+ * OFFLINE-FIRST CP-1: `learnerKey` scopes the row to the identity that
+ * created it (account id / browser-local id) — two accounts on one browser
+ * never replay each other's events. */
 export interface PendingReviewOp {
   /** clientReviewId — the SAME uuid the online submit would carry. */
   id: string;
@@ -40,6 +43,7 @@ export interface PendingReviewOp {
   rating: PendingRating;
   at: number;
   itemLabel?: string;
+  learnerKey?: string;
 }
 
 export interface SyncResult {

@@ -102,4 +102,19 @@ describe('service worker — offline shell, cache policy, safe update', () => {
     expect(sw).toContain("addEventListener('notificationclick'");
     expect(sw).toContain('clients.openWindow');
   });
+
+  it('OFFLINE-FIRST CP-1: the prepared-lesson cache survives worker updates (keep-list) and a cached navigation answers for ITSELF', () => {
+    /* The lesson HTML cache is fixed-name and kept on every activate — the
+     * prepared lessons must not be nuked by a worker update; staleness is
+     * tracked by the lesson record's release id instead. */
+    expect(sw).toContain("const LESSONS_CACHE = 'hanaso-lessons'");
+    const activateBlock = sw.slice(sw.indexOf("addEventListener('activate'"), sw.indexOf('fetch policy'));
+    expect(activateBlock).toContain('key !== LESSONS_CACHE');
+    /* A cached navigation answers for ITSELF offline (the station pages the
+     * prepare flow stored) — the offline fallback only serves an UNcached URL. */
+    expect(sw).toMatch(/const own = await caches\.match\(req, \{ ignoreSearch: false \}\);\s*\n\s*if \(own\) return own;/);
+    /* Query variants (?s= section deep-links) resolve to the cached plain
+     * page BEFORE the generic shell. */
+    expect(sw).toContain('url.origin + url.pathname');
+  });
 });

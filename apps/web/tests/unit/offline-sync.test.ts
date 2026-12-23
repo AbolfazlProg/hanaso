@@ -17,8 +17,10 @@ const { memory } = vi.hoisted(() => ({
 vi.mock('@/modules/offline/idb', () => ({
   PACK_STORE: 'packs',
   PENDING_STORE: 'pending',
-  idbPut: vi.fn(async (store: string, value: { filter?: string; id?: string }) => {
-    const key = String(store === 'packs' ? value.filter : value.id);
+  LESSON_STORE: 'lessons',
+  LEGACY_LEARNER_KEY: '__legacy__',
+  idbPut: vi.fn(async (store: string, value: { key?: string; id?: string }) => {
+    const key = String(store === 'packs' ? value.key : value.id);
     (store === 'packs' ? memory.packs : memory.pending).set(key, value);
   }),
   idbGet: vi.fn(
@@ -39,6 +41,7 @@ import {
   clearPending,
   enqueueReview,
   listPacks,
+  listStrangerOps,
   pendingReviews,
   savePack,
   syncPendingReviews,
@@ -144,5 +147,20 @@ describe('offline queue + sync', () => {
     expect((await listPacks()).map((p) => p.filter)).toEqual(['vocab']);
     await clearPending();
     expect(await pendingReviews()).toEqual([]);
+  });
+
+  it("another account's ops never auto-replay (the isolation law)", async () => {
+    /* An op stamped with a DIFFERENT account's key stays queued — the
+     * current identity's sync never touches it. */
+    const stranger: PendingReviewOp = { ...op(ID_B), learnerKey: 'user:someone-else' };
+    (memory.pending as Map<string, unknown>).set(stranger.id, stranger);
+    await enqueueReview(op(ID_A));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockImplementation(() => Promise.resolve(okResponse())),
+    );
+    const result = await syncPendingReviews();
+    expect(result.sent).toBe(1); // ONLY the current learner's op
+    expect((await listStrangerOps()).map((o) => o.id)).toEqual([ID_B]);
   });
 });
