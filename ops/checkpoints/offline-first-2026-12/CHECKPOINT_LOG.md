@@ -356,6 +356,6 @@ contract (the manifest + the SW v11) · the cross-account isolation (a
 single learner's ids across all four IDB stores) · every other area
 carried from the CP1..CP8 live proofs.
 
-**Commit**: (recorded below after the push)
+**Commit**: `6e9fcd47` (pushed to `origin/fix/offline-first` immediately).
 
 **THE MISSION IS COMPLETE — READY FOR THE OWNER'S MERGE REVIEW.**
