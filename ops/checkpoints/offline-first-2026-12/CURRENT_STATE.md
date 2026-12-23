@@ -368,6 +368,39 @@ the production VPS never touched):
   «درس‌های وابسته به محتوای دانلودنشده قابل تکمیل آفلاین معرفی نشوند» in
   the answer-key direction); the graded exercises need the server.
 
+## CP4 status (2026-12-23) — DONE
+
+The wordmark dot IS the connection indicator (no new chrome, no new big
+text — the same dot, now honest):
+
+- **`modules/connection/status.ts`**: the three-state law — 'online' (the
+  SERVER answered /api/health, a bounded no-store probe with a 4s abort),
+  'offline' (the browser offline event OR a failed probe — deviceOffline
+  tells the tooltip WHICH: «اینترنت قطع است» vs «سرور هاناسو در دسترس
+  نیست»), 'syncing' (yellow — the sync engine's ACTIVITY: syncing or
+  queued events waiting; NEVER conflated with connectivity — pinned by
+  tests). The probe bound: mount + 'online' events (forced) + route
+  changes + at most every 30s while a page is VISIBLE — never a loop;
+  calls inside the window reuse the fresh-enough truth (pinned).
+- **`components/connection/connection-dot.tsx`**: the dot replaces the
+  decorative shu point in SiteNav's wordmark (renders on EVERY size — the
+  top bar exists on mobile too); hover (title) AND tap open the same short
+  explanation; aria-label always states the status in words (never color
+  alone); aria-expanded button + a pointer-dismiss popover.
+- **The SW write-through extended**: a successful ONLINE navigation to a
+  prepared lesson page refreshes the lessons cache entry — prepared pages
+  never serve a stale release's HTML offline (found live: the cached map
+  still rendered the pre-dot build until its first online visit).
+- **REAL browser QA (all four transitions)**: green online + the tooltip;
+  server STOPPED + reload → red with «سرور هاناسو در دسترس نیست» while
+  navigator.onLine=true (the probe's distinction, live); CDP device
+  offline → INSTANT red «اینترنت قطع است»; reconnect → green again (the
+  forced re-probe). Screenshots: `download/of-cp4-dot-green-online.png`,
+  `of-cp4-dot-green-tooltip.png`, `of-cp4-dot-offline-device.png`,
+  `of-cp4-dot-offline-server.png`.
+- Gates: unit **2009/2009** (5 new connection laws) · typecheck ✓ eslint ✓
+  prettier ✓ · build ✓.
+
 ## Next step
 
-CP4 — the header connection status dot.
+CP5 — the mobile back-button law.

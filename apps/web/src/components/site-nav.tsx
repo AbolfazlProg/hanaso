@@ -25,6 +25,7 @@ import Link from 'next/link';
 import { Home, LogIn, Map, Repeat2, Settings, UserRound } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { resolveAccount } from '@/lib/auth/server';
+import { ConnectionDot } from '@/components/connection/connection-dot';
 
 export type NavDestination = 'home' | 'learn' | 'review' | 'account' | 'settings';
 
@@ -100,7 +101,9 @@ export async function SiteNav({
       <header className="sticky top-0 z-30 border-b-2 border-indigo bg-paper/95 backdrop-blur">
         <nav aria-label={fa.nav.ariaLabel} className="mx-auto flex h-14 w-full max-w-3xl items-center gap-1 px-4">
           <span className="me-auto flex items-center gap-2 text-body font-black text-indigo">
-            <span aria-hidden className="inline-block size-2.5 rounded-full bg-shu" />
+            {/* OFFLINE-FIRST CP-4 — the wordmark dot IS the connection
+                indicator (green/red/yellow; tap for the explanation). */}
+            <ConnectionDot />
             هاناسو
           </span>
           {/* the destination links live on the TOP bar only ≥md — on phones the

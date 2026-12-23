@@ -1499,6 +1499,21 @@ export const fa = {
     serverDependent:
       'بخش‌های آماری، تنظیمات حساب و تصحیح تمرین‌ها به سرور هاناسو وصل هستند و بدون اینترنت در دسترس نیستند — با وصل شدن اینترنت دوباره فعال می‌شوند.',
   },
+  /* OFFLINE-FIRST CP-4 — the header connection dot. */
+  connection: {
+    onlineLabel: 'متصل به هاناسو',
+    onlineDetail: 'اتصال به سرور هاناسو برقرار است.',
+    offlineDeviceLabel: 'اینترنت قطع است',
+    offlineDeviceDetail: 'اتصال اینترنت دستگاه قطع است — درس‌ها و کارت‌های آماده‌شدهٔ قبلی همین‌جا کار می‌کنند و رویدادهای جدید تا وصل شدن اینترنت ذخیره می‌شوند.',
+    offlineServerLabel: 'سرور هاناسو در دسترس نیست',
+    offlineServerDetail: 'اینترنت دستگاه وصل است اما سرور هاناسو پاسخ نمی‌دهد — رویدادهای ثبت‌شده محفوظند و بعد از بازگشت سرور ارسال می‌شوند.',
+    syncingLabel: (count: string) => (count ? `در حال همگام‌سازی (${count} رویداد)` : 'در حال همگام‌سازی'),
+    syncingDetail: (count: string) =>
+      count
+        ? `${count} رویداد آفلاین در صف ارسال است و همین حالا همگام‌سازی می‌شود.`
+        : 'اتصال برقرار است و رویدادهای ذخیره‌شده همگام‌سازی می‌شوند.',
+    syncingEmptyDetail: 'اتصال برقرار است و رویدادهای ذخیره‌شده همگام‌سازی می‌شوند.',
+  },
   /* OFFLINE-FIRST CP-2 — the lessons manager + storage panel. */
   offlineLessons: {
     title: 'درس‌های آفلاین',

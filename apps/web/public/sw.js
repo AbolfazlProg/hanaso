@@ -161,6 +161,18 @@ async function networkFirstNavigation(req) {
         const cache = await caches.open(SHELL_CACHE);
         void cache.put(req, fresh.clone()).catch(() => undefined);
       }
+      /* OFFLINE-FIRST CP-4 — a PREPARED lesson page refreshes the same
+       * way: a successful online visit to a URL already in the lessons
+       * cache writes through, so prepared pages never serve a stale
+       * release's HTML offline (the release-id re-prepare covers the
+       * metadata; this covers every online visit in between). */
+      if (fresh && fresh.ok) {
+        const lessons = await caches.open(LESSONS_CACHE);
+        const existing = await lessons.match(url.origin + url.pathname, { ignoreSearch: false });
+        if (existing) {
+          void lessons.put(url.origin + url.pathname, fresh.clone()).catch(() => undefined);
+        }
+      }
     } catch {
       /* the refresh is best-effort — the response itself is already good */
     }

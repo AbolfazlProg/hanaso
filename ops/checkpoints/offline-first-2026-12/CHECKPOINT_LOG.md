@@ -71,3 +71,15 @@
   idempotent completion, server-computed dues.
 - Gates: unit 2004/2004, all green.
 - Commit: (this commit)
+
+## CP4 — the header connection dot (2026-12-23)
+
+- modules/connection/status.ts: 3-state law (online/offline/syncing, the
+  bounded 30s health probe, instant offline events, sync never conflated).
+- connection-dot.tsx in the SiteNav wordmark: tap/hover tooltip, aria-label
+  words, never color alone.
+- SW write-through extended to prepared lesson pages (stale-release guard).
+- Browser QA: green / server-down (device online) / device-offline /
+  reconnect — all four transitions live + 4 screenshots.
+- Gates: unit 2009/2009.
+- Commit: (this commit)
