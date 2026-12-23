@@ -371,11 +371,103 @@ real quota exhaustion cannot be forced in the QA browser —
 survival rides spec durability + the harness's state-restore for
 cookies/localStorage (noted above).
 
+## CP3 status (2026-12-23) — DONE
+
+**What shipped (the real offline sync — the sensitive checkpoint):**
+
+1. **The walk-event queue** (`modules/offline/walk-queue.ts` + IndexedDB v3's
+   `walks` store): the review pending queue's TWIN, on the same rails —
+   learner-scoped, chronological replay, delete-only-after-2xx+ok, unique
+   `clientWalkEventId` per event (a re-enqueue overwrites). What queues:
+   the offline walk's `enter`/`progress` anchors (server-side IDEMPOTENT
+   UPSERTS — a replay converges to the last position, exactly once) and the
+   walk `complete` (the server's `already: true` — a replay can never
+   double-register). What does NOT queue (the CP-1 law stands): exercise
+   `grade`/`grade-block` submissions — SKL-013 keeps the answer keys
+   server-side, so offline the question stays with the learner; nothing is
+   faked as graded. Skip records nothing (FSRS untouched by construction).
+2. **The COMPLETE dedup law** (found live in the forced test): the walk-end
+   panel's «ادامه» can re-fire `finishSession` — every re-fire would have
+   queued ANOTHER complete event. The queue holds ONE pending complete per
+   station (a new complete reuses the existing event's id — upsert, never
+   duplicate); different stations keep their own rows.
+3. **The seven-step walk sync** (`syncWalkEvents`, wired into the auto
+   engine after the review half — ONE engine, every mode): connection check
+   → IDB read (chronological) → in-order send → the server's own
+   idempotency answers → response read (2xx+ok = applied or duplicate) →
+   reconciliation (a registered `complete` clears that station's walk
+   snapshot) → ONLY THEN delete. A STRUCTURED 409/4xx (prerequisites /
+   criterion — PG's final answer) marks the event REFUSED: kept for the
+   record (never silently deleted), never re-fired, surfaced in the counts.
+   A 5xx/transport failure keeps the event for the next sync.
+4. **The runner's offline wiring**: `syncWalkPosition` queues offline
+   (instead of skipping); the walk end queues the complete (instead of
+   telling the learner to re-enter online). The offline completion panel
+   copy upgraded to the CP-3 truth: «پایان درس در صف ثبت است و با اتصال
+   به اینترنت، خودکار برایت ثبت می‌شود».
+5. **IndexedDB v3 + the shell/schema match law**: v3 adds `walks`
+   additively; the v1→v2 rekey is now GATED on `event.oldVersion < 2` (the
+   ungated version would have re-keyed an already-scoped v2 store to
+   `legacy` on every future upgrade — found while writing v3). LAW: every
+   DB_VERSION bump rides with a SW version bump (v8) — a precached shell
+   still carrying the OLD idb module fails to open the upgraded DB
+   (VersionError) and honestly-degrades to «not prepared». Found live in
+   the forced test; pinned by a contract test.
+6. **Surfaces**: the offline hub + the storage manager show the walk-event
+   pending count as PROTECTED data (never cleanup material); the storage
+   measurement counts it.
+
+**CP3 stage tests:** +10 unit laws — the walk queue (same-id overwrite,
+the COMPLETE dedup law, chronological order, G3 isolation), the sync
+(2xx+ok delete + snapshot clear, 409→refused kept-and-never-refired, 5xx
+keep, offline zero-send, mid-sync network failure keeps events), the
+refused-record law, the v3 contract (walks store + the oldVersion gate +
+the DB/SW bump-pair law). Unit **2028/2028** · typecheck/eslint ✓ ·
+production build ✓ · PG18 integration 127+8sk (the baseline, unchanged).
+
+**THE FORCED REAL TEST (the task's exact scenario, server KILLED — only
+the local QA server; no shared VPS service touched):**
+- online login → the lesson pre-downloaded (manual door; the auto engine
+  was proven in CP-2) + the review deck prepared (8 cards);
+- **real disconnect** (server killed, port verified closed) → the
+  pre-downloaded lesson OPENS → walked to the END (dialogue blocks,
+  kana cards, wrap-up) → the honest pending-registration panel
+  («درس را تا انتها رفتی! … پایان درس در صف ثبت است») → walk events
+  queued (enter/progress anchors + the complete);
+- **multi-card multi-rating offline**: سخت/آسان/خوب/دوباره on 4 cards →
+  4 pending events with unique ids (`f3ec5cac…` hard, `65aec741…` easy,
+  `bbdc66fa…` good, `42ccb113…` again);
+- **offline reload**: the page re-opens, 4 pending + 4 walk events
+  persist;
+- **reconnect → auto sync** (zero user action): both queues drained, the
+  walk snapshot cleared;
+- **PG verified — every event EXACTLY ONCE**: the 4 reviews with their
+  idempotency keys and honest due dates (hard→same day, easy→+8d,
+  good→same day, again→same day); the station completion registered ONCE
+  (score honestly null — no invented verdicts) + `station_entered` +
+  `unit_checkpoint_completed` cascaded;
+- **the three modes**: manual (the full forced test above) · off (CP-2's
+  `d1a87b48…` proof) · auto (a fresh offline rating `8ae68484…` registered
+  exactly once; the SECOND offline completion of the same station
+  replayed to the server's `already: true` — `station_completed` stayed
+  at 1, the strongest exactly-once evidence);
+- **bugs found by the forced test (both fixed + unit-pinned)**: (1) the
+  stale-shell/VersionError (the DB/SW bump-pair law); (2) the duplicate
+  complete events (the dedup law — re-walked live: exactly ONE complete
+  queued after the fix).
+Evidence: `download/cp3-offline-walk-end-panel.png`.
+
+**The honest limits:** exercise answers never queue (SKL-013 — the
+question stays with the learner offline; grading catches up on the online
+re-entry, the pre-CP-3 law). Multi-device conflicts resolve server-side
+(PG the final authority) — the single-device queue can never double-apply
+thanks to the idempotency laws above.
+
 ## Next step
 
-CP3 — the real offline sync (the sensitive checkpoint): locally persisted
-Again/Hard/Good/Easy ratings, the unique idempotency key per event, replay
-that never double-applies, per-item ordering, PG the final authority, the
-seven-step sync contract, and the FORCED real-device-style offline tests
-across all three modes (the CP-2 evidence — learner-scoped pending +
-chronological replay + exactly-once PG registration — is the foundation).
+CP4 — the header status dot: green = reachable, red/grey = unreachable,
+amber = reconnecting / pending sync. Online/offline events + a light
+health probe (never navigator.onLine alone, never over-polling), tooltip +
+accessible text, sync state never confused with connection. The CP-2/CP-3
+engine moments (mount/online + the sync results) are the natural probe
+anchors.

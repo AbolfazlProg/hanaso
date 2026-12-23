@@ -1453,11 +1453,14 @@ export const fa = {
     staleShort: 'نسخهٔ قدیمی',
     completionPendingTitle: 'درس را تا انتها رفتی!',
     completionPendingBody:
-      'پیشرفتت روی همین دستگاه ذخیره شده است. برای تصحیح تمرین‌ها و ثبت نتیجهٔ درس، پس از اتصال به اینترنت دوباره وارد این درس شو — از همان‌جایی که بودی ادامه می‌دهی.',
+      'پیشرفتت روی همین دستگاه ذخیره شده است. پایان درس در صف ثبت است و با اتصال به اینترنت، خودکار برایت ثبت می‌شود — تصحیح تمرین‌ها و کارت‌های جدید همین درس، پس از اتصال انجام می‌شود.',
     hubLessonsTitle: 'درس‌های آماده',
     hubReviewTitle: 'مرور آماده',
     hubEmptyLessons: 'هنوز درسی روی دستگاه ذخیره نشده است — با اتصال به اینترنت، درس‌های بعدی خودکار ذخیره می‌شوند.',
     hubOfflineNote: 'صفحه‌های دیگری که به سرور نیاز دارند، پس از اتصال در دسترس می‌شوند.',
+    /* OFFLINE-FIRST CP-3 — the walk events pending sync. */
+    hubWalkPending: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} رویداد درس در انتظار ثبت پس از اتصال`,
   },
   /* OFFLINE-FIRST CP-2 — the offline MANAGER (manual lesson door + storage). */
   offlineManage: {
@@ -1499,6 +1502,8 @@ export const fa = {
       `بستهٔ مرور: ${new Intl.NumberFormat('fa-IR').format(n)} کارت · ${size}`,
     storagePending: (n: number) =>
       `رویدادهای در انتظار همگام‌سازی: ${new Intl.NumberFormat('fa-IR').format(n)} (حذف نمی‌شوند)`,
+    storageWalkPending: (n: number) =>
+      `رویدادهای درس در انتظار ثبت: ${new Intl.NumberFormat('fa-IR').format(n)} (حذف نمی‌شوند)`,
     storageCache: (n: number, size: string) =>
       `فایل‌های ذخیره‌شدهٔ مرورگر: ${new Intl.NumberFormat('fa-IR').format(n)} فایل · ${size}`,
     storageDevice: (used: string, quota: string) => `کل فضای اختصاص‌یافته به هاناسو: ${used} از ${quota}`,

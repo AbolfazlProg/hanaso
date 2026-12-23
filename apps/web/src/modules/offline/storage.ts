@@ -35,6 +35,7 @@ export interface StorageMeasurement {
   lessonPacks: { count: number; bytes: number; staleCount: number };
   reviewDeck: { count: number; entries: number; bytes: number };
   pendingEvents: number;
+  walkEvents: number;
   caches: CacheMeasurement[];
   cacheBytes: number;
   device: { usage: number; quota: number } | null;
@@ -81,6 +82,16 @@ export async function measureOfflineStorage(): Promise<StorageMeasurement> {
     pendingEvents = 0;
   }
 
+  /* CP-3 — the walk events (protected like the review pending: never
+   * cleanup material, always displayed). */
+  let walkEvents = 0;
+  try {
+    const { walkEventCount } = await import('./walk-queue');
+    walkEvents = await walkEventCount(scope);
+  } catch {
+    walkEvents = 0;
+  }
+
   const deckBytes = decks.reduce((sum, pack) => sum + JSON.stringify(pack).length, 0);
   const deckEntries = decks.reduce((sum, pack) => sum + (pack.entries?.length ?? 0), 0);
   const lessonBytes = lessons.reduce((sum, pack) => sum + (pack.sizeEstimateBytes ?? 0), 0);
@@ -103,6 +114,7 @@ export async function measureOfflineStorage(): Promise<StorageMeasurement> {
     lessonPacks: { count: lessons.length, bytes: lessonBytes, staleCount },
     reviewDeck: { count: decks.length, entries: deckEntries, bytes: deckBytes },
     pendingEvents,
+    walkEvents,
     caches: cachesMeasured,
     cacheBytes: cachesMeasured.reduce((sum, c) => sum + c.bytes, 0),
     device,

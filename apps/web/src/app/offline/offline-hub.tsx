@@ -15,25 +15,29 @@ import { BookOpen, RefreshCw } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { listLessonPacks, isLessonPackFresh } from '@/modules/offline/lessons';
 import { listPacks, getSyncStatus, subscribeSyncStatus } from '@/modules/offline/reviews';
+import { walkEventCount } from '@/modules/offline/walk-queue';
 
 export function OfflineHub() {
   const [lessons, setLessons] = useState<Awaited<ReturnType<typeof listLessonPacks>> | null>(null);
   const [reviewCount, setReviewCount] = useState<number | null>(null);
   const [pending, setPending] = useState(0);
+  const [walkPending, setWalkPending] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     const unsubscribe = subscribeSyncStatus((status) => setPending(status.pending));
     (async () => {
       try {
-        const [packs, reviewPacks] = await Promise.all([
+        const [packs, reviewPacks, walkEvents] = await Promise.all([
           listLessonPacks().catch(() => [] as Awaited<ReturnType<typeof listLessonPacks>>),
           listPacks().catch(() => []),
+          walkEventCount().catch(() => 0),
         ]);
         if (cancelled) return;
         setLessons(packs);
         setReviewCount(reviewPacks.length > 0 ? (reviewPacks[0]?.entries.length ?? 0) : 0);
         setPending(getSyncStatus().pending);
+        setWalkPending(walkEvents);
       } catch {
         if (!cancelled) setLessons([]);
       }
@@ -100,6 +104,9 @@ export function OfflineHub() {
 
       {pending > 0 && (
         <p className="text-caption leading-[var(--leading-fa)] text-ink-faint">{fa.offlineReview.pendingCount(pending)}</p>
+      )}
+      {walkPending > 0 && (
+        <p className="text-caption leading-[var(--leading-fa)] text-ink-faint">{fa.offlineLesson.hubWalkPending(walkPending)}</p>
       )}
       <p className="text-caption leading-[var(--leading-fa)] text-ink-faint">{fa.offlineLesson.hubOfflineNote}</p>
     </section>

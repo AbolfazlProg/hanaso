@@ -25,6 +25,7 @@ import { useEffect } from 'react';
 
 import { prepareOfflinePack } from '@/modules/offline/prepare';
 import { pendingReviews, syncPendingReviews } from '@/modules/offline/reviews';
+import { syncWalkEvents } from '@/modules/offline/walk-queue';
 import {
   isAutoPreparedThisSession,
   markAutoPrepared,
@@ -62,6 +63,17 @@ export function OfflineAutoEngine() {
         }
       } catch {
         /* storage unavailable — nothing to sync */
+      }
+
+      /* CP-3 — the WALK half of the sync (EVERY mode, after the review
+       * half): the offline lesson events (progress anchors + the walk
+       * completion) replay through the same engine moment. Chronological,
+       * learner-scoped, idempotent server-side (upserts + `already: true`);
+       * a registered completion clears its walk snapshot; a structured 409
+       * marks the event refused (kept, never re-fired). */
+      if (navigator.onLine) {
+        await syncWalkEvents().catch(() => undefined);
+        if (cancelled) return;
       }
 
       /* The prepare half — AUTO only, once per browser session, and the

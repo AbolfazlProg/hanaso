@@ -157,3 +157,48 @@ Evidence: `download/cp2-manager-auto.png`,
 `download/cp2-offline-mode-change.png`, `download/cp2-storage-manager.png`.
 
 **Commit**: `084b4fd1` (pushed to `origin/fix/offline-first` immediately).
+
+---
+
+## CP3 — the real offline sync (2026-12-23)
+
+**Scope**: the sensitive checkpoint — the offline lesson events queue +
+replay with the review queue's exact laws (idempotency, ordering,
+delete-only-after-2xx, PG the final authority), the seven-step sync
+contract, and the FORCED real-device-style offline test in all three
+modes. Zero parallel systems: the walk queue rides the same IDB, the same
+engine moments, the same sync vocabulary.
+
+**Shipped (full detail in CURRENT_STATE.md §CP3):**
+- `modules/offline/walk-queue.ts` + IDB v3 `walks`: the walk-event queue
+  (enter/progress anchors + the complete; the exercise-answer law stays
+  — SKL-013, the question never leaves the learner offline);
+- the COMPLETE dedup law (ONE pending complete per station);
+- `syncWalkEvents()` — the seven-step walk sync in the ONE auto engine
+  (every mode): 2xx+ok → delete + snapshot reconciliation; a structured
+  409 → REFUSED (kept, never re-fired); outage → keep;
+- the runner's offline wiring (position anchors + completion queue; the
+  upgraded pending-registration panel copy);
+- IDB v3 upgrade safety (the oldVersion-gated rekey) + the DB/SW
+  bump-pair law (SW v8) — both found live in the forced test;
+- the hub + storage manager count the walk events as protected.
+
+**Tests (this stage):** +10 unit laws (queue + dedup + sync + the v3
+contract) — unit **2028/2028** · typecheck/eslint ✓ · production build ✓ ·
+PG18 integration **127+8sk** (the baseline).
+
+**THE FORCED REAL TEST (server killed; only the local QA server):**
+login → pre-download → real disconnect → the lesson opens → walked to
+the end (the pending-registration panel) → multi-card multi-rating
+offline (سخت/آسان/خوب/دوباره) → offline reload (all queues persist) →
+reconnect → auto sync drains everything → **PG: every event exactly
+once** (the 4 reviews with idempotency keys + honest due dates; the
+completion once + the unit checkpoint cascade; the second completion
+replayed to `already: true`). Three modes: manual (the full flow), off
+(CP-2's proof), auto (a fresh offline rating once + the already:true
+re-completion). Two live bugs found and fixed: the stale-shell
+VersionError (the DB/SW bump-pair law) and the duplicate completes (the
+dedup law — re-walked live). Evidence:
+`download/cp3-offline-walk-end-panel.png`.
+
+**Commit**: (recorded below after the push)

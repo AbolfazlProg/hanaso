@@ -25,8 +25,15 @@
  * (the only mode surface guaranteed reachable with no network — the settings
  * and review pages are dynamic RSC). The version bump re-scrapes the shell
  * so the precached hub carries the new island.
+ *
+ * OFFLINE-FIRST CP-3 (v8): the walk-event queue bumped IndexedDB v2 → v3
+ * (the `walks` store). LAW: every DB_VERSION bump rides with a SW version
+ * bump — a precached shell still carrying the OLD idb module would fail to
+ * open the upgraded DB (VersionError) and honestly-degrade to «not
+ * prepared». The bump re-scrapes all three shells so their client code
+ * always matches the schema they open.
  */
-const VERSION = 'hanaso-pwa-v7';
+const VERSION = 'hanaso-pwa-v8';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;

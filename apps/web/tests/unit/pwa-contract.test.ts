@@ -7,6 +7,7 @@
  * or session read would be a lie), and never auto-activate an update.
  */
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
@@ -71,13 +72,23 @@ describe('service worker — offline shell, cache policy, safe update', () => {
     /* The lesson shell is static (reads its pack from IndexedDB); its station
      * coordinates ride the query string, so the offline fallback must match
      * the precached page by PATH (ignoreSearch) — a strict match dead-ends
-     * /learn/offline?c=...&s=... into the generic offline page. v7: the hub
-     * gained the offline mode door (CP-2) — the bump re-scrapes the shell. */
+     * /learn/offline?c=...&s=... into the generic offline page. */
     expect(sw).toContain("'/learn/offline'");
-    expect(sw).toContain("const VERSION = 'hanaso-pwa-v7'");
     expect(sw).toContain('MEDIA_CACHE_MAX = 200');
     const nav = sw.slice(sw.indexOf('async function networkFirstNavigation'), sw.indexOf('async function cacheFirst'));
     expect(nav).toContain('ignoreSearch: true');
+  });
+
+  it('OFFLINE-FIRST CP-3 (v8): the DB_VERSION bump rides with a SW bump (the shell/schema match law)', () => {
+    /* The precached shells embed the idb module's DB_VERSION. A DB schema
+     * bump without a SW bump leaves stale shells opening the OLD version —
+     * a VersionError that honestly-degrades every offline lesson to «not
+     * prepared». Found live in the CP-3 forced test; the law: both bump
+     * together. */
+    const sw = readFileSync(join(process.cwd(), 'public/sw.js'), 'utf-8');
+    const idb = readFileSync(join(process.cwd(), 'src/modules/offline/idb.ts'), 'utf-8');
+    expect(sw).toContain("const VERSION = 'hanaso-pwa-v8'");
+    expect(idb).toContain('DB_VERSION = 3');
   });
 
   it('never caches /api/* (user data + auth stay network-only)', () => {

@@ -54,6 +54,7 @@ import {
   type ExerciseBlockProgress,
   type StationWalkSnapshot,
 } from '@/modules/curriculum/walk-persistence';
+import { enqueueWalkEvent } from '@/modules/offline/walk-queue';
 /* TASK-HANASO-17 §۸ — the same 7-day policy clocks the LOCAL walk snapshot
  * (never only localStorage AND never only the server — both layers agree). */
 import { resumeFreshness } from '@/modules/curriculum/resume-policy';
@@ -948,7 +949,29 @@ export function StationRunner(props: StationRunnerProps) {
        * OFFLINE-FIRST CP-1: offline the anchor write is SKIPPED — the local
        * snapshot (saved above, unconditionally) carries the walk; the online
        * resume flow refreshes the anchor when the learner is back. */
-      if (!offline) {
+      /* OFFLINE-FIRST CP-1 → CP-3: offline the anchor write is QUEUED (never
+       * fetched against a dead network). The queue is the walk-side twin of
+       * the review pending store — replayed by the SAME engine on reconnect
+       * (chronological; the server's enter/progress upserts make every replay
+       * converge to the LAST position, exactly once). The local snapshot
+       * (saved above, unconditionally) still owns the offline resume. */
+      if (offline) {
+        void enqueueWalkEvent({
+          kind: 'progress',
+          chapterSlug,
+          stationSlug: station.slug,
+          body: {
+            action: step === 0 ? 'enter' : 'progress',
+            chapterSlug,
+            stationSlug: station.slug,
+            currentBlockId: block.id,
+            stepIndex: step,
+          },
+        }).catch(() => {
+          /* storage refused — the local snapshot alone carries the walk; the
+           * online re-entry re-fires the anchor (the pre-CP-3 law) */
+        });
+      } else {
         inFlightSyncRef.current = syncWalkPosition(step === 0 ? 'enter' : 'progress', {
           chapterSlug,
           stationSlug: station.slug,
@@ -993,13 +1016,19 @@ export function StationRunner(props: StationRunnerProps) {
         completingRef.current = false;
         return;
       }
-      /* OFFLINE-FIRST CP-1: offline the completion POST is NOT attempted —
-       * no 3×transport retries against a dead network (the «no infinite
-       * loading» law). The walk snapshot is KEPT (never cleared — nothing
-       * registered), the honest offline panel explains that registration
-       * needs a connection, and back online the learner re-enters the lesson:
-       * the snapshot resumes the walk and the completion registers for real.
-       * PART1-FIX-1's law stands — nothing is ever faked as completed. */
+      /*
+       * OFFLINE-FIRST CP-1 → CP-3: offline the completion is QUEUED, not
+       * POSTed — no 3×transport retries against a dead network (the «no
+       * infinite loading» law). The queued event carries the walk's honest
+       * end state (score as earned, taskCompleted as walked — verdicts were
+       * never invented offline, SKL-013); the sync engine replays it AFTER
+       * this station's progress anchors (chronological order), the server's
+       * complete is idempotent (`already: true` — a replay can never
+       * double-register), and a structured 409 (prerequisites / criterion)
+       * marks the event REFUSED (kept for the record, never re-fired).
+       * PART1-FIX-1's law stands — nothing is faked as completed HERE: the
+       * panel says the registration is PENDING, and only the server's 2xx
+       * ever makes it real. */
       if (offline) {
         setSessionScore(score);
         completionFailedRef.current = true;
@@ -1007,6 +1036,20 @@ export function StationRunner(props: StationRunnerProps) {
         setCompletionFailed(true);
         setCompletionFailure({ kind: 'offline' });
         setOfflineCompletion(true);
+        void enqueueWalkEvent({
+          kind: 'complete',
+          chapterSlug,
+          stationSlug: station.slug,
+          body: {
+            action: 'complete',
+            chapterSlug,
+            stationSlug: station.slug,
+            score,
+            taskCompleted,
+          },
+        }).catch(() => {
+          /* storage refused — the pre-CP-3 law applies: re-enter online */
+        });
         completingRef.current = false;
         return;
       }

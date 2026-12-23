@@ -370,6 +370,9 @@ export function OfflineManager() {
             {measurement.pendingEvents > 0 ? (
               <p className="font-bold text-warning">{fa.offlineManage.storagePending(measurement.pendingEvents)}</p>
             ) : null}
+            {measurement.walkEvents > 0 ? (
+              <p className="font-bold text-warning">{fa.offlineManage.storageWalkPending(measurement.walkEvents)}</p>
+            ) : null}
             {measurement.device ? (
               <>
                 <p>{fa.offlineManage.storageDevice(formatBytes(measurement.device.usage), formatBytes(measurement.device.quota))}</p>
