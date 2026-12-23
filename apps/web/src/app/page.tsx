@@ -199,7 +199,7 @@ export default async function HomePage() {
          * concepts (استمرار ≠ هدف), both honest, never punitive. ---- */}
         <div className="grid gap-4 sm:grid-cols-2 sm:items-stretch">
           <StreakCard activity={activity} />
-          <GoalCard activity={activity} dailyGoal={dailyGoal} />
+          <GoalCard activity={activity} dailyGoal={dailyGoal} dueNow={forecast?.dueNow ?? null} />
         </div>
 
         {/* FINAL-UX CP-5 — the standalone «پیشرفت یادگیری» card is REMOVED

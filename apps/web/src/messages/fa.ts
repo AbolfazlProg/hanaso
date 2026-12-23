@@ -133,6 +133,10 @@ export const fa = {
       `${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(m)} پاسخ`,
     goalCardReach: 'هدف امروز کامل شد.',
     goalCardGo: 'برو سراغ مرور',
+    /* OFFLINE-FIRST CP-7 — the message laws (G8). */
+    goalCardExhausted:
+      'مرورهای آمادهٔ امروز را انجام دادی. امروز کارت بیشتری سرِ قرار نیست — شمارش همین‌جا می‌ماند و با رسیدن کارت‌های تازه، هدف دوباره فعال می‌شود.',
+    goalCardQuiet: 'امروز کارتی سرِ قرار نیست. با رسیدن کارت‌های جدید، هدف همین‌جا فعال می‌شود.',
     goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
     goalCardSetCta: 'تنظیم هدف',
     /* FINAL-UX CP-4 — the in-home goal editor (no Settings trip). */

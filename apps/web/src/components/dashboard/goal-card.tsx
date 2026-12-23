@@ -15,9 +15,20 @@
 import { Target } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import type { LearnerActivity } from '@/modules/dashboard/activity';
+import { goalMessageLaw } from '@/modules/dashboard/goal-message';
 import { GoalEditDialog } from './goal-edit';
 
-export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | null; dailyGoal: number | null }) {
+export function GoalCard({
+  activity,
+  dailyGoal,
+  dueNow = null,
+}: {
+  activity: LearnerActivity | null;
+  dailyGoal: number | null;
+  /** Reviewable cards right now (the forecast's dueNow) — the queue signal
+   * for the CP-7 message law (exhausted / quiet / reactivation). */
+  dueNow?: number | null;
+}) {
   if (!activity) return null; // outage → hidden, never faked
   if (dailyGoal === null) {
     return (
@@ -42,8 +53,17 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
   }
 
   const done = activity.todayGoalItems; // the CP-5 counting law (unique items out of today's loop)
-  const reached = done >= dailyGoal;
-  const pct = Math.min(Math.round((done / Math.max(dailyGoal, 1)) * 100), 100);
+  /* CP-7 — the message law: reached / go / exhausted / quiet (one pure
+   * function, unit-tested). The bar stays honest: an exhausted queue NEVER
+   * renders 100% unless the goal is truly met. */
+  const message = goalMessageLaw({
+    done,
+    dailyGoal,
+    dueNow,
+    todayReviews: activity.todayReviews,
+  });
+  const reached = message.kind === 'reached';
+  const pct = message.pct;
 
   return (
     <section
@@ -79,8 +99,11 @@ export function GoalCard({ activity, dailyGoal }: { activity: LearnerActivity | 
       >
         <div className={`h-full rounded-full ${reached ? 'bg-success' : 'bg-indigo'}`} style={{ width: `${pct}%` }} />
       </div>
-      <p className="mt-3 text-small leading-[var(--leading-fa)] text-ink-soft">
-        {reached ? fa.home.goalCardReach : fa.home.goalCardGo}
+      <p
+        className="mt-3 text-small leading-[var(--leading-fa)] text-ink-soft"
+        data-goal-message={message.kind}
+      >
+        {message.text}
       </p>
     </section>
   );

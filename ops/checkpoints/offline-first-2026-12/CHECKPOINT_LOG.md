@@ -287,3 +287,27 @@ mode, the mode switch live (local + server), 1280×800 desktop. Evidence:
 `download/cp6-box-final.png`, `download/cp6-settings-desktop.png`.
 
 **Commit**: `7fcc1b55` (pushed to `origin/fix/offline-first` immediately).
+
+
+---
+
+## CP7 — the daily-goal message laws (2026-12-23)
+
+**Scope**: G8 — the queue-exhausted positive message, the new-user
+neutral message, the same-day reactivation; the counting law (v47)
+untouched; the bar stays honest.
+
+**Shipped:** `modules/dashboard/goal-message.ts` (the pure four-state
+law: reached / go / exhausted / quiet + the reactivation + the outage
+degrade) + the GoalCard wiring (dueNow from the forecast,
+data-goal-message for the audit) + the two new fa messages.
+
+**Tests (this stage):** +7 unit laws — **2057/2057** · typecheck/eslint ✓
+· production build ✓.
+
+**Real-browser QA (live):** the queue drained through the online runner
+→ `exhausted` with the positive message + the bar at 80% (honest);
+`go` and `reached` verified live; `quiet` unit-proven on the same wiring.
+Evidence: `download/cp7-goal-exhausted.png`.
+
+**Commit**: (recorded below after the push)
