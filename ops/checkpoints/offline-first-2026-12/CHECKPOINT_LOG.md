@@ -156,4 +156,4 @@ Evidence: `download/cp2-manager-auto.png`,
 `download/cp2-manual-download-door.png`,
 `download/cp2-offline-mode-change.png`, `download/cp2-storage-manager.png`.
 
-**Commit**: (recorded below after the push)
+**Commit**: `084b4fd1` (pushed to `origin/fix/offline-first` immediately).
