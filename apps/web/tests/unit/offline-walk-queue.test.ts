@@ -176,10 +176,7 @@ describe('the offline walk-event queue (CP-3)', () => {
   });
 
   it('sync: 2xx+ok deletes, the complete clears the walk snapshot (reconciliation)', async () => {
-    memory.localStorage.set(
-      `hanaso.walk.v1.${LEARNER}.${CHAPTER}.${STATION}`,
-      JSON.stringify({ stepIndex: 3 }),
-    );
+    memory.localStorage.set(`hanaso.walk.v1.${LEARNER}.${CHAPTER}.${STATION}`, JSON.stringify({ stepIndex: 3 }));
     await enqueueWalkEvent({
       kind: 'progress',
       chapterSlug: CHAPTER,
@@ -326,11 +323,8 @@ describe('the idb v3 contract (the upgrade-safety law)', () => {
   it('v3 adds the walks store and gates the v1→v2 rekey on oldVersion', async () => {
     const { readFileSync } = await import('node:fs');
     const path = await import('node:path');
-    const src = readFileSync(
-      path.join(process.cwd(), 'src/modules/offline/idb.ts'),
-      'utf-8',
-    );
-    expect(src).toContain("DB_VERSION = 3");
+    const src = readFileSync(path.join(process.cwd(), 'src/modules/offline/idb.ts'), 'utf-8');
+    expect(src).toContain('DB_VERSION = 3');
     expect(src).toContain("WALK_STORE = 'walks'");
     /* the upgrade-safety gate: an already-scoped v2 store must never be
      * re-keyed to legacy on the v3 (or any future) upgrade. */

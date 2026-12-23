@@ -34,7 +34,8 @@ vi.mock('@/modules/offline/idb', () => {
     idbGet: vi.fn(async (name: string, key: string) => store(name).get(key) ?? null),
     idbGetAll: vi.fn(async (name: string) => [...store(name).values()]),
     idbGetAllByScope: vi.fn(async (name: string, learnerId: string) =>
-      [...store(name).values()].filter((v) => (v as { learnerId?: string }).learnerId === learnerId)),
+      [...store(name).values()].filter((v) => (v as { learnerId?: string }).learnerId === learnerId),
+    ),
     idbDelete: vi.fn(async (name: string, key: string) => {
       store(name).delete(key);
     }),
@@ -161,7 +162,7 @@ describe('offline queue + sync', () => {
 
   /* -------------------------------------------- OFFLINE-FIRST CP-1 laws */
 
-  it('the G3 law: another learner\'s pending ops are NEVER replayed under this session', async () => {
+  it("the G3 law: another learner's pending ops are NEVER replayed under this session", async () => {
     await enqueueReview(op(ID_A), 'learner-1');
     await enqueueReview(op(ID_B), 'learner-2');
     const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(okResponse()));
@@ -178,7 +179,7 @@ describe('offline queue + sync', () => {
     expect((await pendingReviews('learner-2')).map((p) => p.id)).toEqual([ID_B]);
   });
 
-  it('a legacy (pre-v2) op keeps today\'s law: replayed under the current session, deleted on ok', async () => {
+  it("a legacy (pre-v2) op keeps today's law: replayed under the current session, deleted on ok", async () => {
     await enqueueReview(op(ID_A), 'legacy');
     const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(okResponse()));
     vi.stubGlobal('fetch', fetchMock);
@@ -189,7 +190,7 @@ describe('offline queue + sync', () => {
     expect(await pendingReviews('learner-1')).toEqual([]);
   });
 
-  it('the replay order is CHRONOLOGICAL (the per-item ordering law\'s foundation)', async () => {
+  it("the replay order is CHRONOLOGICAL (the per-item ordering law's foundation)", async () => {
     const late = op(ID_A);
     late.at = Date.now() + 5000;
     await enqueueReview(late, 'learner-1');

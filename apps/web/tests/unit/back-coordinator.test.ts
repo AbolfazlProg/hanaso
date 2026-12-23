@@ -95,9 +95,12 @@ describe('the decision law (CP-5)', () => {
 describe('the dirty-form detector (CP-5)', () => {
   /* A minimal DOM stub (the unit env is node — no real document). */
   type Field = HTMLInputElement | HTMLTextAreaElement;
-  function fakeDoc(forms: Array<Array<{ type: string; value: string }>>): { querySelectorAll(sel: string): ArrayLike<{ querySelectorAll(sel: string): ArrayLike<Field> }> } {
+  function fakeDoc(forms: Array<Array<{ type: string; value: string }>>): {
+    querySelectorAll(sel: string): ArrayLike<{ querySelectorAll(sel: string): ArrayLike<Field> }>;
+  } {
     const formObjects = forms.map((fields) => ({
-      querySelectorAll: () => fields.filter((f) => f.type === 'password' || f.type === 'textarea') as unknown as Field[],
+      querySelectorAll: () =>
+        fields.filter((f) => f.type === 'password' || f.type === 'textarea') as unknown as Field[],
     }));
     return {
       querySelectorAll: (sel: string) => (sel === 'form' ? formObjects : []),

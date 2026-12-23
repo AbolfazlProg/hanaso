@@ -99,10 +99,7 @@ export function GoalCard({
       >
         <div className={`h-full rounded-full ${reached ? 'bg-success' : 'bg-indigo'}`} style={{ width: `${pct}%` }} />
       </div>
-      <p
-        className="mt-3 text-small leading-[var(--leading-fa)] text-ink-soft"
-        data-goal-message={message.kind}
-      >
+      <p className="mt-3 text-small leading-[var(--leading-fa)] text-ink-soft" data-goal-message={message.kind}>
         {message.text}
       </p>
     </section>

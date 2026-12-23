@@ -52,9 +52,11 @@ export function isHomePath(pathname: string): boolean {
 }
 
 /** A half-filled form warns before the back loses it (passwords + prose). */
-export function dirtyBackFormMessage(
-  doc: { querySelectorAll(selector: string): ArrayLike<{ querySelectorAll(selector: string): ArrayLike<HTMLInputElement | HTMLTextAreaElement> }> },
-): string | null {
+export function dirtyBackFormMessage(doc: {
+  querySelectorAll(
+    selector: string,
+  ): ArrayLike<{ querySelectorAll(selector: string): ArrayLike<HTMLInputElement | HTMLTextAreaElement> }>;
+}): string | null {
   for (const form of Array.from(doc.querySelectorAll('form'))) {
     const fields = Array.from(form.querySelectorAll('input[type=password], textarea'));
     for (const el of fields) {

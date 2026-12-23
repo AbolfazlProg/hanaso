@@ -55,7 +55,8 @@ interface PackStation {
   sizeEstimateBytes: number;
 }
 
-const parse = async (res: Response) => (await res.json()) as { ok: boolean; data?: { stations?: PackStation[]; learnerId?: string } };
+const parse = async (res: Response) =>
+  (await res.json()) as { ok: boolean; data?: { stations?: PackStation[]; learnerId?: string } };
 
 describe('GET /api/curriculum/lesson-pack', () => {
   beforeEach(() => resetStoresForTests());
@@ -130,7 +131,7 @@ describe('GET /api/curriculum/lesson-pack', () => {
     }
   });
 
-  it('the pack asset list is exactly the lesson\'s real static surfaces', async () => {
+  it("the pack asset list is exactly the lesson's real static surfaces", async () => {
     const res = await getLessonPack(authReq('/api/curriculum/lesson-pack'));
     const body = await parse(res);
     for (const station of body.data?.stations ?? []) {
@@ -143,9 +144,7 @@ describe('GET /api/curriculum/lesson-pack', () => {
   });
 
   it('a DRAFT chapter is never packable (preview-only by law)', async () => {
-    const res = await getLessonPack(
-      authReq('/api/curriculum/lesson-pack?chapter=n5-lesson-01&station=whatever'),
-    );
+    const res = await getLessonPack(authReq('/api/curriculum/lesson-pack?chapter=n5-lesson-01&station=whatever'));
     expect(res.status).toBe(404);
     const body = (await res.json()) as { error: { code: string } };
     expect(body.error.code).toBe('lesson-pack/draft_not_packable');

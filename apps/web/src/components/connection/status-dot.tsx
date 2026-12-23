@@ -35,10 +35,7 @@ export interface DotLabel {
 }
 
 /** The pure label law (unit-tested): the exact condition, never a guess. */
-export function labelForConnection(
-  status: ConnectionStatus,
-  pendingSync: number,
-): DotLabel {
+export function labelForConnection(status: ConnectionStatus, pendingSync: number): DotLabel {
   const amber = pendingSync > 0 && (status.state === 'online' || status.state === 'reconnecting');
   switch (status.state) {
     case 'online':

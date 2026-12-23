@@ -34,12 +34,7 @@ import {
   type DownloadableLesson,
   type LessonDownloadResult,
 } from '@/modules/offline/lesson-download';
-import {
-  listLessonPacks,
-  deleteLessonPack,
-  isLessonPackFresh,
-  type LessonPackRecord,
-} from '@/modules/offline/lessons';
+import { listLessonPacks, deleteLessonPack, isLessonPackFresh, type LessonPackRecord } from '@/modules/offline/lessons';
 import {
   measureOfflineStorage,
   cleanupRebuildableOfflineData,
@@ -62,7 +57,11 @@ export function OfflineManager() {
   const [doorLoading, setDoorLoading] = useState(false);
   const [doorError, setDoorError] = useState<string | null>(null);
   const [downloadingKey, setDownloadingKey] = useState<string | null>(null);
-  const [downloadResult, setDownloadResult] = useState<{ key: string; text: string; tone: 'ok' | 'warn' | 'err' } | null>(null);
+  const [downloadResult, setDownloadResult] = useState<{
+    key: string;
+    text: string;
+    tone: 'ok' | 'warn' | 'err';
+  } | null>(null);
   const [deletingKey, setDeletingKey] = useState<string | null>(null);
   const [deletedNote, setDeletedNote] = useState(false);
   const [measurement, setMeasurement] = useState<StorageMeasurement | null>(null);
@@ -119,7 +118,12 @@ export function OfflineManager() {
       if (result.ok && result.deduped) {
         setDownloadResult({ key, text: fa.offlineManage.dedupeNote, tone: 'ok' });
       } else if (result.ok) {
-        const parts: string[] = [fa.offlineManage.savedNote(result.assetsFetched + result.assetsSkipped, formatBytes(lesson.sizeEstimateBytes))];
+        const parts: string[] = [
+          fa.offlineManage.savedNote(
+            result.assetsFetched + result.assetsSkipped,
+            formatBytes(lesson.sizeEstimateBytes),
+          ),
+        ];
         if ((result.assetsMissing ?? 0) > 0) parts.push(fa.offlineManage.missingAssets(result.assetsMissing));
         setDownloadResult({ key, text: parts.join(' '), tone: (result.assetsMissing ?? 0) > 0 ? 'warn' : 'ok' });
       } else {
@@ -205,9 +209,7 @@ export function OfflineManager() {
                   <span
                     className={
                       'ms-2 rounded-full border px-2 py-0.5 text-caption font-bold ' +
-                      (isLessonPackFresh(row)
-                        ? 'border-success/50 text-success'
-                        : 'border-warning/50 text-warning')
+                      (isLessonPackFresh(row) ? 'border-success/50 text-success' : 'border-warning/50 text-warning')
                     }
                   >
                     {isLessonPackFresh(row) ? fa.offlineManage.lessonFresh : fa.offlineManage.lessonStale}
@@ -285,7 +287,8 @@ export function OfflineManager() {
                 const savedRow = saved?.find(
                   (p) => p.chapterSlug === lesson.chapterSlug && p.stationSlug === lesson.stationSlug,
                 );
-                const alreadyFresh = lesson.state === 'fresh' || (savedRow !== undefined && isLessonPackFresh(savedRow));
+                const alreadyFresh =
+                  lesson.state === 'fresh' || (savedRow !== undefined && isLessonPackFresh(savedRow));
                 const isStale = lesson.state === 'stale';
                 return (
                   <div
@@ -364,8 +367,15 @@ export function OfflineManager() {
           <p className="text-small text-ink-soft">{fa.offlineManage.measuring}</p>
         ) : (
           <div className="flex flex-col gap-1 text-small text-ink-soft" data-offline-storage>
-            <p>{fa.offlineManage.storageLessons(measurement.lessonPacks.count, formatBytes(measurement.lessonPacks.bytes))}</p>
-            <p>{fa.offlineManage.storageDeck(measurement.reviewDeck.entries, formatBytes(measurement.reviewDeck.bytes))}</p>
+            <p>
+              {fa.offlineManage.storageLessons(
+                measurement.lessonPacks.count,
+                formatBytes(measurement.lessonPacks.bytes),
+              )}
+            </p>
+            <p>
+              {fa.offlineManage.storageDeck(measurement.reviewDeck.entries, formatBytes(measurement.reviewDeck.bytes))}
+            </p>
             <p>{fa.offlineManage.storageCache(cacheEntries, formatBytes(measurement.cacheBytes))}</p>
             {measurement.pendingEvents > 0 ? (
               <p className="font-bold text-warning">{fa.offlineManage.storagePending(measurement.pendingEvents)}</p>
@@ -375,7 +385,12 @@ export function OfflineManager() {
             ) : null}
             {measurement.device ? (
               <>
-                <p>{fa.offlineManage.storageDevice(formatBytes(measurement.device.usage), formatBytes(measurement.device.quota))}</p>
+                <p>
+                  {fa.offlineManage.storageDevice(
+                    formatBytes(measurement.device.usage),
+                    formatBytes(measurement.device.quota),
+                  )}
+                </p>
                 <div
                   className="h-2 w-full overflow-hidden rounded-full bg-ink-faint/40"
                   role="progressbar"
@@ -383,7 +398,10 @@ export function OfflineManager() {
                   aria-valuemax={100}
                   aria-valuenow={devicePct ?? undefined}
                 >
-                  <div className="h-full rounded-full bg-indigo" style={{ width: `${Math.min(100, Math.max(devicePct ?? 0, 2))}%` }} />
+                  <div
+                    className="h-full rounded-full bg-indigo"
+                    style={{ width: `${Math.min(100, Math.max(devicePct ?? 0, 2))}%` }}
+                  />
                 </div>
               </>
             ) : null}

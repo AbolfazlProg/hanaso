@@ -32,14 +32,7 @@
  * A re-enqueue with the same id OVERWRITES (never duplicates) — same-key
  * upsert, exactly like the review queue's clientReviewId.
  */
-import {
-  idbDelete,
-  idbGetAllByScope,
-  idbPut,
-  scopedKey,
-  WALK_STORE,
-  LEGACY_SCOPE,
-} from './idb';
+import { idbDelete, idbGetAllByScope, idbPut, scopedKey, WALK_STORE, LEGACY_SCOPE } from './idb';
 import { fallbackScope } from './learner-scope';
 
 export type WalkEventKind = 'progress' | 'complete';
@@ -123,9 +116,7 @@ export async function pendingWalkEvents(learnerId?: string | null): Promise<Walk
   const scope = learnerId ?? fallbackScope();
   const own = await idbGetAllByScope<WalkEventRecord>(WALK_STORE, scope);
   const legacy = scope === LEGACY_SCOPE ? [] : await idbGetAllByScope<WalkEventRecord>(WALK_STORE, LEGACY_SCOPE);
-  return [...own, ...legacy]
-    .filter((e) => e.status !== 'refused')
-    .sort((a, b) => a.at - b.at);
+  return [...own, ...legacy].filter((e) => e.status !== 'refused').sort((a, b) => a.at - b.at);
 }
 
 /** ALL the learner's walk events (any status — the UI's honest count). */

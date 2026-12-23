@@ -1455,8 +1455,7 @@ export const fa = {
       'وقتی آنلاین هستی، درس‌های بعدی به‌طور خودکار روی دستگاه ذخیره می‌شوند؛ پس از آن بدون اینترنت همین‌جا باز می‌شوند.',
     backToHub: 'بازگشت به خانهٔ آفلاین',
     modeBadge: 'آفلاین',
-    staleNote:
-      'این نسخهٔ ذخیره‌شده قدیمی است — با اتصال به اینترنت، تازه‌ترین نسخهٔ درس جایگزین می‌شود.',
+    staleNote: 'این نسخهٔ ذخیره‌شده قدیمی است — با اتصال به اینترنت، تازه‌ترین نسخهٔ درس جایگزین می‌شود.',
     staleShort: 'نسخهٔ قدیمی',
     completionPendingTitle: 'درس را تا انتها رفتی!',
     completionPendingBody:
@@ -1466,8 +1465,7 @@ export const fa = {
     hubEmptyLessons: 'هنوز درسی روی دستگاه ذخیره نشده است — با اتصال به اینترنت، درس‌های بعدی خودکار ذخیره می‌شوند.',
     hubOfflineNote: 'صفحه‌های دیگری که به سرور نیاز دارند، پس از اتصال در دسترس می‌شوند.',
     /* OFFLINE-FIRST CP-3 — the walk events pending sync. */
-    hubWalkPending: (n: number) =>
-      `${new Intl.NumberFormat('fa-IR').format(n)} رویداد درس در انتظار ثبت پس از اتصال`,
+    hubWalkPending: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} رویداد درس در انتظار ثبت پس از اتصال`,
   },
   /* OFFLINE-FIRST CP-2 — the offline MANAGER (manual lesson door + storage). */
   offlineManage: {
@@ -1493,20 +1491,17 @@ export const fa = {
     downloaded: 'ذخیره شد',
     refreshPack: 'به‌روزرسانی',
     dedupeNote: 'این درس تازه روی دستگاه است؛ دوباره دانلود نشد.',
-    savedNote: (n: number, size: string) =>
-      `ذخیره شد: ${new Intl.NumberFormat('fa-IR').format(n)} فایل (${size}).`,
+    savedNote: (n: number, size: string) => `ذخیره شد: ${new Intl.NumberFormat('fa-IR').format(n)} فایل (${size}).`,
     missingAssets: (n: number) =>
       `${new Intl.NumberFormat('fa-IR').format(n)} فایل صوتی به‌خاطر کمبود فضا ذخیره نشد؛ درس بدون آن‌ها کار می‌کند.`,
     quotaFull: 'فضای دستگاه کافی نیست؛ فایل‌های دیگر را پاک کن و دوباره تلاش کن.',
     networkFailed: 'اینترنت قطع است؛ بعد از اتصال دوباره تلاش کن.',
-    offNote:
-      'آماده‌سازی و دانلود جدید متوقف است. درس‌ها و رویدادهای ذخیره‌شده حذف نمی‌شوند و همگام‌سازی ادامه دارد.',
+    offNote: 'آماده‌سازی و دانلود جدید متوقف است. درس‌ها و رویدادهای ذخیره‌شده حذف نمی‌شوند و همگام‌سازی ادامه دارد.',
     offSwitchHint: 'برای دانلود جدید، حالت را از «خودکار» یا «دستی» انتخاب کن.',
     storageTitle: 'فضای مصرفی',
     storageLessons: (n: number, size: string) =>
       `درس‌های آفلاین: ${new Intl.NumberFormat('fa-IR').format(n)} درس · ${size}`,
-    storageDeck: (n: number, size: string) =>
-      `بستهٔ مرور: ${new Intl.NumberFormat('fa-IR').format(n)} کارت · ${size}`,
+    storageDeck: (n: number, size: string) => `بستهٔ مرور: ${new Intl.NumberFormat('fa-IR').format(n)} کارت · ${size}`,
     storagePending: (n: number) =>
       `رویدادهای در انتظار همگام‌سازی: ${new Intl.NumberFormat('fa-IR').format(n)} (حذف نمی‌شوند)`,
     storageWalkPending: (n: number) =>

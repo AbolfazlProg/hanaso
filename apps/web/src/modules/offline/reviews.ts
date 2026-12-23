@@ -13,7 +13,16 @@
  * today's semantics (they replay under the current session — an unsynced
  * event is never dropped, never silently orphaned).
  */
-import { idbDelete, idbGetAll, idbGetAllByScope, idbPut, PACK_STORE, PENDING_STORE, scopedKey, LEGACY_SCOPE } from './idb';
+import {
+  idbDelete,
+  idbGetAll,
+  idbGetAllByScope,
+  idbPut,
+  PACK_STORE,
+  PENDING_STORE,
+  scopedKey,
+  LEGACY_SCOPE,
+} from './idb';
 import { fallbackScope } from './learner-scope';
 import type { OfflineReviewPack, PendingReviewOp, ReviewFilter, SyncResult, SyncStatus } from './types';
 
@@ -142,7 +151,8 @@ export async function pendingReviewCount(learnerId?: string | null): Promise<num
   try {
     const scope = learnerId ?? fallbackScope();
     const own = await idbGetAllByScope<ScopedPendingRecord>(PENDING_STORE, scope);
-    const legacy = scope === LEGACY_SCOPE ? [] : await idbGetAllByScope<ScopedPendingRecord>(PENDING_STORE, LEGACY_SCOPE);
+    const legacy =
+      scope === LEGACY_SCOPE ? [] : await idbGetAllByScope<ScopedPendingRecord>(PENDING_STORE, LEGACY_SCOPE);
     return own.length + legacy.length;
   } catch {
     return 0;

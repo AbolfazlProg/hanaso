@@ -9,11 +9,7 @@
  */
 export function SkeletonCard({ className = '' }: { className?: string }) {
   return (
-    <div
-      data-skeleton-card
-      className={`rounded-xl border border-ink-faint bg-card p-4 ${className}`}
-      aria-hidden
-    >
+    <div data-skeleton-card className={`rounded-xl border border-ink-faint bg-card p-4 ${className}`} aria-hidden>
       <div className="ink-shimmer h-4 w-1/3 rounded bg-surface-warm" />
       <div className="ink-shimmer mt-3 h-3 w-2/3 rounded bg-surface-warm" />
       <div className="ink-shimmer mt-2 h-3 w-1/2 rounded bg-surface-warm" />
@@ -34,7 +30,13 @@ export function SkeletonWideRow({ className = '' }: { className?: string }) {
 }
 
 export function SkeletonBar({ className = '' }: { className?: string }) {
-  return <div data-skeleton-bar className={`ink-shimmer h-2.5 w-full rounded-full bg-surface-warm ${className}`} aria-hidden />;
+  return (
+    <div
+      data-skeleton-bar
+      className={`ink-shimmer h-2.5 w-full rounded-full bg-surface-warm ${className}`}
+      aria-hidden
+    />
+  );
 }
 
 /** The page-level skeleton frame: a heading ghost + N card ghosts. */

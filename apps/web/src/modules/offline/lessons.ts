@@ -76,7 +76,11 @@ export async function readLessonPack(
   return idbGet<LessonPackRecord>(LESSON_STORE, lessonKey(scope, chapterSlug, stationSlug));
 }
 
-export async function deleteLessonPack(chapterSlug: string, stationSlug: string, learnerId: string | null = null): Promise<void> {
+export async function deleteLessonPack(
+  chapterSlug: string,
+  stationSlug: string,
+  learnerId: string | null = null,
+): Promise<void> {
   const scope = learnerId ?? fallbackScope();
   await idbDelete(LESSON_STORE, lessonKey(scope, chapterSlug, stationSlug));
 }

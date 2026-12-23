@@ -114,9 +114,7 @@ describe('the ONE mode door + reconcile (CP-2)', () => {
 
   it('a FRESH device adopts the server-persisted mode (G11)', async () => {
     /* no OFFLINE_MODE_KEY in localStorage — this device never chose */
-    const fetchMock = vi.fn().mockResolvedValue(
-      jsonResponse({ ok: true, data: { offlineMode: 'manual' } }),
-    );
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true, data: { offlineMode: 'manual' } }));
     vi.stubGlobal('fetch', fetchMock);
 
     await reconcileOfflineMode();

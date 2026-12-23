@@ -47,7 +47,9 @@ export function OfflineModeSettings() {
 
   const choose = (next: OfflineModeChoice) => {
     setMode(next);
-    void applyOfflineMode(next); /* the ONE door: local truth now, server copy best-effort (an offline change flushes on reconnect) */
+    void applyOfflineMode(
+      next,
+    ); /* the ONE door: local truth now, server copy best-effort (an offline change flushes on reconnect) */
   };
 
   return (

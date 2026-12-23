@@ -842,67 +842,67 @@ export function StationRunner(props: StationRunnerProps) {
     const consultServer = !offline;
     if (consultServer) {
       void fetchServerResume(chapterSlug, station.slug)
-      .then((resume) => {
-        if (!resume) return;
-        const emptyWalk =
-          localExpired ||
-          !snapshot ||
-          (snapshot.stepIndex === 0 &&
-            Object.keys(snapshot.blockResults ?? {}).length === 0 &&
-            Object.keys(snapshot.exerciseProgress ?? {}).length === 0 &&
-            Object.keys(snapshot.kanaCardStages ?? {}).length === 0);
-        /* TASK-HANASO-17 §۶ — replay mode: the server's completion record is
-         * expected here and must NOT wall off the replay walk; only a restart
-         * or an EXPIRED anchor redirects the walk to block 0. */
-        if (resume.kind === 'completed' && replayMode) {
-          return;
-        }
-        if (resume.kind === 'expired') {
-          /* §۸ — server-authoritative expiry: drop the local snapshot too and
-           * restart from the top with the neutral notice (a snapshot that is
-           * itself older than the TTL restores nothing). */
-          const stale = !snapshot || resumeFreshness(snapshot.updatedAt, Date.now()) !== 'fresh' ? true : false;
-          if (stale) {
-            clearWalkSnapshot(chapterSlug, station.slug);
-            setStep(0);
-            setBlockResults({});
-            setExerciseProgress({});
-            setKanaCardStages({});
+        .then((resume) => {
+          if (!resume) return;
+          const emptyWalk =
+            localExpired ||
+            !snapshot ||
+            (snapshot.stepIndex === 0 &&
+              Object.keys(snapshot.blockResults ?? {}).length === 0 &&
+              Object.keys(snapshot.exerciseProgress ?? {}).length === 0 &&
+              Object.keys(snapshot.kanaCardStages ?? {}).length === 0);
+          /* TASK-HANASO-17 §۶ — replay mode: the server's completion record is
+           * expected here and must NOT wall off the replay walk; only a restart
+           * or an EXPIRED anchor redirects the walk to block 0. */
+          if (resume.kind === 'completed' && replayMode) {
+            return;
+          }
+          if (resume.kind === 'expired') {
+            /* §۸ — server-authoritative expiry: drop the local snapshot too and
+             * restart from the top with the neutral notice (a snapshot that is
+             * itself older than the TTL restores nothing). */
+            const stale = !snapshot || resumeFreshness(snapshot.updatedAt, Date.now()) !== 'fresh' ? true : false;
+            if (stale) {
+              clearWalkSnapshot(chapterSlug, station.slug);
+              setStep(0);
+              setBlockResults({});
+              setExerciseProgress({});
+              setKanaCardStages({});
+              setRestartNotice(true);
+              window.setTimeout(() => setRestartNotice(false), 6000);
+            }
+            return;
+          }
+          if (resume.kind === 'completed') {
+            if (emptyWalk) {
+              setCompleted(true);
+              // TL-13 (A-1): the walk rail/counter must tell the truth on a
+              // completed station — the full walk is DONE, not «1 / n». The step
+              // pointer moves to the last authored block (the rail renders
+              // «n / n» with every segment filled).
+              setStep(Math.max(0, blocks.length - 1));
+              // heal a planted snapshot (also covers browsers that already
+              // carry the stale step-0 snapshot from BEFORE this fix)
+              clearWalkSnapshot(chapterSlug, station.slug);
+            }
+            return; // a snapshot WITH progress keeps its mid-review walk
+          }
+          if (snapshot) return; // a local walk exists — it owns the position
+          const target = stepOfBlock(blocks, resume.blockId);
+          if (target !== null && target > 0) {
+            setStep(target);
+            setResumedNotice(true);
+            window.setTimeout(() => setResumedNotice(false), 4000);
+            return;
+          }
+          if (localExpired) {
+            // §۸: the local snapshot expired AND the server holds no usable
+            // anchor — the neutral restart notice is now honest.
             setRestartNotice(true);
             window.setTimeout(() => setRestartNotice(false), 6000);
           }
-          return;
-        }
-        if (resume.kind === 'completed') {
-          if (emptyWalk) {
-            setCompleted(true);
-            // TL-13 (A-1): the walk rail/counter must tell the truth on a
-            // completed station — the full walk is DONE, not «1 / n». The step
-            // pointer moves to the last authored block (the rail renders
-            // «n / n» with every segment filled).
-            setStep(Math.max(0, blocks.length - 1));
-            // heal a planted snapshot (also covers browsers that already
-            // carry the stale step-0 snapshot from BEFORE this fix)
-            clearWalkSnapshot(chapterSlug, station.slug);
-          }
-          return; // a snapshot WITH progress keeps its mid-review walk
-        }
-        if (snapshot) return; // a local walk exists — it owns the position
-        const target = stepOfBlock(blocks, resume.blockId);
-        if (target !== null && target > 0) {
-          setStep(target);
-          setResumedNotice(true);
-          window.setTimeout(() => setResumedNotice(false), 4000);
-          return;
-        }
-        if (localExpired) {
-          // §۸: the local snapshot expired AND the server holds no usable
-          // anchor — the neutral restart notice is now honest.
-          setRestartNotice(true);
-          window.setTimeout(() => setRestartNotice(false), 6000);
-        }
-      })
-      .finally(() => setResumeSettled(true));
+        })
+        .finally(() => setResumeSettled(true));
     } else {
       setResumeSettled(true);
     }

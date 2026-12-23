@@ -136,7 +136,9 @@ describe('the loading contracts (CP-8)', () => {
     expect(css).toContain('.nav-progress-fade');
     /* the reduced-motion law: the slide + the fade collapse */
     const reduced = css.slice(css.indexOf('.nav-progress-bar'));
-    expect(reduced.slice(0, 1200)).toMatch(/prefers-reduced-motion[\s\S]{0,400}\.nav-progress-bar\s*\{\s*animation: none/);
+    expect(reduced.slice(0, 1200)).toMatch(
+      /prefers-reduced-motion[\s\S]{0,400}\.nav-progress-bar\s*\{\s*animation: none/,
+    );
   });
 
   it('every main route has a loading boundary (the structural skeletons)', () => {

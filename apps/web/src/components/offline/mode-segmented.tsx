@@ -49,9 +49,7 @@ export function OfflineModeSegmented({
               className={[
                 'flex min-h-11 flex-1 items-center justify-center gap-1.5 px-2 text-small font-bold transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ai',
                 index > 0 ? 'border-s border-ink-faint/60' : '',
-                selected
-                  ? 'bg-indigo text-paper'
-                  : 'bg-paper text-ink-soft hover:bg-surface-warm hover:text-ink',
+                selected ? 'bg-indigo text-paper' : 'bg-paper text-ink-soft hover:bg-surface-warm hover:text-ink',
               ].join(' ')}
             >
               {choice === 'auto' ? (

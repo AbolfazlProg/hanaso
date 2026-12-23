@@ -26,7 +26,12 @@ import { NextResponse } from 'next/server';
 import { jsonEnvelope, requireLearner } from '@/lib/api/guard';
 import { resolveAccountFromRequest } from '@/lib/auth/server';
 import { previewCookieValid } from '@/lib/preview';
-import { LEVELS_BY_CODE, chapterAccessStatus, isDraftChapter, resolveLearnerJourney } from '@/modules/curriculum/server';
+import {
+  LEVELS_BY_CODE,
+  chapterAccessStatus,
+  isDraftChapter,
+  resolveLearnerJourney,
+} from '@/modules/curriculum/server';
 import { resolveJourney } from '@/modules/curriculum/journey';
 import { composeStationRunnerData, collectStationAssetUrls } from '@/modules/curriculum/station-payload';
 
@@ -89,7 +94,10 @@ export async function GET(req: Request): Promise<NextResponse> {
     if (chapterParam && stationParam) {
       if (isDraft(chapterParam)) {
         return jsonEnvelope(
-          { ok: false, error: { code: 'lesson-pack/draft_not_packable', message: 'فصل پیش‌نویس قابل پیش‌دانلود نیست.' } },
+          {
+            ok: false,
+            error: { code: 'lesson-pack/draft_not_packable', message: 'فصل پیش‌نویس قابل پیش‌دانلود نیست.' },
+          },
           404,
         );
       }
@@ -99,7 +107,10 @@ export async function GET(req: Request): Promise<NextResponse> {
       const chapter = home.chapter;
       if (isDraft(chapter.slug)) {
         return jsonEnvelope(
-          { ok: false, error: { code: 'lesson-pack/draft_not_packable', message: 'فصل پیش‌نویس قابل پیش‌دانلود نیست.' } },
+          {
+            ok: false,
+            error: { code: 'lesson-pack/draft_not_packable', message: 'فصل پیش‌نویس قابل پیش‌دانلود نیست.' },
+          },
           404,
         );
       }

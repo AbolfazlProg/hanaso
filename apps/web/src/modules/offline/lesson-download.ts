@@ -117,9 +117,7 @@ export async function listDownloadableLessons(count = 2): Promise<LessonListOutc
   }
 
   const lessons: DownloadableLesson[] = pack.stations.map((station) => {
-    const saved = local.find(
-      (p) => p.chapterSlug === station.chapterSlug && p.stationSlug === station.stationSlug,
-    );
+    const saved = local.find((p) => p.chapterSlug === station.chapterSlug && p.stationSlug === station.stationSlug);
     return {
       chapterSlug: station.chapterSlug,
       stationSlug: station.stationSlug,
@@ -180,10 +178,7 @@ async function prefetchAndVerify(urls: string[]): Promise<{
  * call: `off` never prepares anything new — the learner must switch the mode
  * first (the mode law: off disables auto AND manual, it never deletes).
  */
-export async function downloadLessonPack(
-  chapterSlug: string,
-  stationSlug: string,
-): Promise<LessonDownloadResult> {
+export async function downloadLessonPack(chapterSlug: string, stationSlug: string): Promise<LessonDownloadResult> {
   if (readOfflineMode() === 'off') {
     return { ...EMPTY_RESULT, ok: false, reason: 'off-mode' };
   }
@@ -195,7 +190,9 @@ export async function downloadLessonPack(
     return { ok: true, deduped: true, assetsFetched: 0, assetsSkipped: existing.assetUrls.length, assetsMissing: 0 };
   }
 
-  const pack = await fetchPack(`?chapter=${encodeURIComponent(chapterSlug)}&station=${encodeURIComponent(stationSlug)}`);
+  const pack = await fetchPack(
+    `?chapter=${encodeURIComponent(chapterSlug)}&station=${encodeURIComponent(stationSlug)}`,
+  );
   if (!pack.ok) {
     return { ...EMPTY_RESULT, ok: false, reason: 'network' };
   }

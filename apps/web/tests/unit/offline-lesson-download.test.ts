@@ -158,9 +158,7 @@ describe('the manual lesson download door (CP-2)', () => {
 
     expect(result).toMatchObject({ ok: true, assetsFetched: 2, assetsSkipped: 0, assetsMissing: 0 });
     expect(fetchMock).toHaveBeenCalledTimes(3); // 1 pack API + 2 assets
-    expect(fetchMock.mock.calls[0]?.[0]).toBe(
-      `/api/curriculum/lesson-pack?chapter=${CHAPTER}&station=${STATION}`,
-    );
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(`/api/curriculum/lesson-pack?chapter=${CHAPTER}&station=${STATION}`);
     /* the pack record landed under the OWNING learner's scope */
     const record = memory.lessons.get(`learner-1:${CHAPTER}/${STATION}`) as { learnerId?: string };
     expect(record?.learnerId).toBe('learner-1');

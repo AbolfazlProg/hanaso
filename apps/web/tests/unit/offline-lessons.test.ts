@@ -78,7 +78,7 @@ describe('the offline lesson store', () => {
     expect((found?.data as { stationTitleFa: string }).stationTitleFa).toBe('خوش‌آمدی');
   });
 
-  it('the G3 law: another learner never sees another account\'s packs', async () => {
+  it("the G3 law: another learner never sees another account's packs", async () => {
     await saveLessonPack('learner-1', DATA);
     expect((await listLessonPacks('learner-2')).length).toBe(0);
     expect(await readLessonPack('kana-foundation-01', 'stn-kana-01-orientation', 'learner-2')).toBeNull();
@@ -98,7 +98,7 @@ describe('the offline lesson store', () => {
     expect((await listLessonPacks('learner-1')).length).toBe(1);
   });
 
-  it('deletes one pack; deleteAll sweeps ONLY the learner\'s own packs', async () => {
+  it("deletes one pack; deleteAll sweeps ONLY the learner's own packs", async () => {
     await saveLessonPack('learner-1', DATA);
     await saveLessonPack('learner-2', DATA);
     await deleteLessonPack('kana-foundation-01', 'stn-kana-01-orientation', 'learner-1');

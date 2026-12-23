@@ -103,10 +103,14 @@ export function OfflineHub() {
       </div>
 
       {pending > 0 && (
-        <p className="text-caption leading-[var(--leading-fa)] text-ink-faint">{fa.offlineReview.pendingCount(pending)}</p>
+        <p className="text-caption leading-[var(--leading-fa)] text-ink-faint">
+          {fa.offlineReview.pendingCount(pending)}
+        </p>
       )}
       {walkPending > 0 && (
-        <p className="text-caption leading-[var(--leading-fa)] text-ink-faint">{fa.offlineLesson.hubWalkPending(walkPending)}</p>
+        <p className="text-caption leading-[var(--leading-fa)] text-ink-faint">
+          {fa.offlineLesson.hubWalkPending(walkPending)}
+        </p>
       )}
       <p className="text-caption leading-[var(--leading-fa)] text-ink-faint">{fa.offlineLesson.hubOfflineNote}</p>
     </section>
