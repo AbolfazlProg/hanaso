@@ -18,6 +18,7 @@ import { fa } from '@/messages/fa';
 import { OfflineRetryButton } from './retry-button';
 import { OfflineHub } from './offline-hub';
 import { OfflineModeSettings } from '@/app/settings/offline-mode-settings';
+import { ConnectionStatusDot } from '@/components/connection/status-dot';
 
 export const metadata: Metadata = {
   title: `${fa.pwa.offlineTitle} — هاناسو`,
@@ -30,7 +31,14 @@ export default function OfflinePage() {
       <span aria-hidden className="grid size-16 place-items-center rounded-2xl bg-indigo text-h1 font-black text-paper">
         は
       </span>
-      <h1 className="text-h2 font-black text-indigo">{fa.pwa.offlineTitle}</h1>
+      <h1 className="flex items-center gap-2 text-h2 font-black text-indigo">
+        {fa.pwa.offlineTitle}
+        {/* OFFLINE-FIRST CP-4 — the offline home carries the connection truth
+            too: grey = no network, red = the server unreachable (the browser
+            IS online), amber = reconnecting / events awaiting sync. The
+            accessible label names the exact condition. */}
+        <ConnectionStatusDot />
+      </h1>
       <p className="max-w-md text-body leading-[var(--leading-fa)] text-ink-soft">{fa.pwa.offlineBody}</p>
       {/* CP-1: the offline home's LOCAL truth — lessons, review deck, pending
           sync (from IndexedDB, never a server call). */}

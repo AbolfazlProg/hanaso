@@ -25,6 +25,7 @@ import Link from 'next/link';
 import { Home, LogIn, Map, Repeat2, Settings, UserRound } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { resolveAccount } from '@/lib/auth/server';
+import { ConnectionStatusDot } from '@/components/connection/status-dot';
 
 export type NavDestination = 'home' | 'learn' | 'review' | 'account' | 'settings';
 
@@ -100,7 +101,12 @@ export async function SiteNav({
       <header className="sticky top-0 z-30 border-b-2 border-indigo bg-paper/95 backdrop-blur">
         <nav aria-label={fa.nav.ariaLabel} className="mx-auto flex h-14 w-full max-w-3xl items-center gap-1 px-4">
           <span className="me-auto flex items-center gap-2 text-body font-black text-indigo">
-            <span aria-hidden className="inline-block size-2.5 rounded-full bg-shu" />
+            {/* OFFLINE-FIRST CP-4: the brand mark's dot IS the connection
+             * status now (was a decorative bg-shu span — G5 closed). Green =
+             * reachable, grey = offline, red = unreachable, amber =
+             * reconnecting / pending sync; the tooltip + the accessible
+             * label always name the exact condition. */}
+            <ConnectionStatusDot />
             هاناسو
           </span>
           {/* the destination links live on the TOP bar only ≥md — on phones the
@@ -169,6 +175,12 @@ export async function SiteNav({
         data-site-nav-bottom
         className="fixed inset-x-0 bottom-0 z-30 bg-paper/97 backdrop-blur md:hidden"
       >
+        {/* OFFLINE-FIRST CP-4: the mobile bar's connection pip — the same
+         * honest dot as the header, pinned to the bar's top edge (never
+         * disturbing the three-tab grid). */}
+        <span className="absolute end-3 -top-1.5 z-10 flex h-3 items-center">
+          <ConnectionStatusDot />
+        </span>
         <ul className="mx-auto grid max-w-md grid-cols-3">
           {DESTINATIONS.map(({ key, href, label, Icon }) => (
             <li key={key}>

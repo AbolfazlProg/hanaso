@@ -1520,6 +1520,16 @@ export const fa = {
     cleanupNone: 'چیز قابل‌پاک‌سازی‌ای نبود؛ همه‌چیز به‌روز است.',
     measuring: 'در حال اندازه‌گیری…',
   },
+  /* OFFLINE-FIRST CP-4 — the connection status dot. */
+  connection: {
+    online: 'اتصال به هاناسو برقرار است',
+    onlinePending: (n: number) =>
+      `اتصال برقرار است · ${new Intl.NumberFormat('fa-IR').format(n)} رویداد در انتظار همگام‌سازی`,
+    offline: 'اینترنت قطع است',
+    unreachable: 'سرور هاناسو در دسترس نیست',
+    reconnecting: 'در حال برقراری اتصال…',
+    checking: 'در حال بررسی اتصال…',
+  },
   /* PHASE-3 CP-2 — offline review: prepare, review, sync. */
   offlineReview: {
     title: 'مرور آفلاین',

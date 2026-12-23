@@ -26,6 +26,7 @@ import { useEffect } from 'react';
 import { prepareOfflinePack } from '@/modules/offline/prepare';
 import { pendingReviews, syncPendingReviews } from '@/modules/offline/reviews';
 import { syncWalkEvents } from '@/modules/offline/walk-queue';
+import { markServerReachable, markServerUnreachable } from '@/modules/connection/health';
 import {
   isAutoPreparedThisSession,
   markAutoPrepared,
@@ -72,8 +73,25 @@ export function OfflineAutoEngine() {
        * a registered completion clears its walk snapshot; a structured 409
        * marks the event refused (kept, never re-fired). */
       if (navigator.onLine) {
-        await syncWalkEvents().catch(() => undefined);
+        const walkResult = await syncWalkEvents().catch(() => null);
         if (cancelled) return;
+        /* CP-4 — the engine's own results are FREE connection evidence:
+         * a fully-failed replay (every event failed) means the server is
+         * unreachable; any delivered event means it is reachable. The
+         * header dot updates without a single probe. */
+        if (walkResult && (walkResult.sent > 0 || walkResult.refused > 0)) markServerReachable();
+        else if (walkResult && walkResult.failed > 0 && walkResult.sent === 0 && walkResult.refused === 0) {
+          markServerUnreachable();
+        }
+      }
+
+      /* CP-4 — the sync-done ping: the status dot's pending-sync count
+       * refreshes the moment a sync pass finishes (the review store only
+       * notifies its own axis; the walk half needed a shared beat). */
+      try {
+        window.dispatchEvent(new CustomEvent('hanaso:offline-sync'));
+      } catch {
+        /* no CustomEvent — the next connection change re-reads */
       }
 
       /* The prepare half — AUTO only, once per browser session, and the

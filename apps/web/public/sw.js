@@ -32,8 +32,11 @@
  * open the upgraded DB (VersionError) and honestly-degrade to «not
  * prepared». The bump re-scrapes all three shells so their client code
  * always matches the schema they open.
+ *
+ * OFFLINE-FIRST CP-4 (v9): the /offline hub gained the connection status
+ * dot (the offline home is where the connection truth matters most).
  */
-const VERSION = 'hanaso-pwa-v8';
+const VERSION = 'hanaso-pwa-v9';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;

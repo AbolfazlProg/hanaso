@@ -463,11 +463,69 @@ re-entry, the pre-CP-3 law). Multi-device conflicts resolve server-side
 (PG the final authority) — the single-device queue can never double-apply
 thanks to the idempotency laws above.
 
+## CP4 status (2026-12-23) — DONE
+
+**What shipped (the header status dot — G5 closed):**
+
+1. **The connection truth** (`modules/connection/health.ts`): ONE store
+   behind the dot. The law (never navigator.onLine alone): the browser's
+   online/offline events set the floor (no network → grey, no probe); a
+   LIGHT health probe (`GET /api/health`, no-store, 6s abort) confirms
+   real reachability (the classic «online» lie with a dead server → RED
+   unreachable); `reconnecting` is the transitional truth (amber) between
+   the online event and the probe's answer; the ENGINE's own results are
+   free evidence (a delivered sync → reachable, a fully-failed one →
+   unreachable — zero extra probes). NEVER over-poll: the ADAPTIVE next
+   check is a 30s slow retry while unreachable, a 5-MINUTE heartbeat while
+   online (12 req/h — a long-lived PWA tab stays honest), nothing while
+   offline/transitional; the lazy-mount law means zero network before the
+   first subscriber.
+2. **The dot** (`components/connection/status-dot.tsx`): replaces the
+   decorative brand mark beside «هاناسو» on the top bar + a pip on the
+   mobile bottom bar + THE OFFLINE HUB's heading (the offline home is
+   where the truth matters most). Green = reachable, grey = browser
+   offline, red = server unreachable, amber = reconnecting OR pending
+   sync. NEVER color alone: `role="status"` + `aria-live="polite"` + the
+   Persian label + the hover tooltip all name the exact condition.
+3. **The two-axis law**: the connection state and the sync-pending count
+   are never confused — online + pending → amber with the label «اتصال
+   برقرار است · N رویداد در انتظار همگام‌سازی» (the connection still
+   stated as UP); offline + pending stays grey (the offline surfaces own
+   the pending story); unreachable is never softened to amber.
+4. **The sync-done ping** (`hanaso:offline-sync`, dispatched by the engine
+   after each sync pass): the dot's pending count refreshes the moment a
+   sync drains — found live (the walk half's drain left the count stale
+   for 8+ seconds before the fix).
+
+**CP4 stage tests:** +8 unit laws (the state machine: probe ok/fail, the
+ONE slow retry that fires only while unreachable and cancels on recovery,
+NO polling once online, the engine evidence with zero probes, subscriber
+lifecycle, lazy-mount zero network; the LABEL law: every state's exact
+text, the amber-with-count naming, grey-with-pending, red never softened).
+Unit **2036/2036** · typecheck/eslint ✓ · production build ✓.
+
+**Real-browser QA (the server killed for the red/amber states):**
+- GREEN: «online | اتصال به هاناسو برقرار است» (the dot beside the brand,
+  the accessible label + tooltip);
+- RED (online-but-server-dead — the task's «有网但服务器不可达»):
+  «unreachable | سرور هاناسو در دسترس نیست», the error-red dot on the
+  offline hub;
+- CHECKING: «unknown | در حال بررسی اتصال…» during the probe;
+- AMBER (pending sync): «pending-sync | اتصال برقرار است · ۴ رویداد در
+  انتظار همگام‌سازی» while 4 offline walk events awaited sync — then the
+  sync drained and the dot turned GREEN (the sync-done ping's live fix).
+Evidence: `download/cp4-dot-green.png`, `download/cp4-dot-amber.png`,
+`download/cp4-dot-unreachable.png`.
+
+**Honest limit:** the GREY browser-offline state is unit-proven (the
+sandbox's network interface never goes down — only the server dies); the
+mobile pip is placed but a real-device visual pass rides CP9's matrix.
+
 ## Next step
 
-CP4 — the header status dot: green = reachable, red/grey = unreachable,
-amber = reconnecting / pending sync. Online/offline events + a light
-health probe (never navigator.onLine alone, never over-polling), tooltip +
-accessible text, sync state never confused with connection. The CP-2/CP-3
-engine moments (mount/online + the sync results) are the natural probe
-anchors.
+CP5 — the mobile back fix: internal back steps inward (review card ←
+review page; site ← learning path; inner settings ← settings home), the
+home page's first back shows «برای خروج دوباره بازگشت را بزنید», the
+second back inside ~2s exits the installed app, NEVER a logout, the
+History API controlled (no loops). Zero back handling exists today (G6)
+— this checkpoint builds it from the ground up.
