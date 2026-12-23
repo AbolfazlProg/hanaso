@@ -39,6 +39,11 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@pgbouncer:6432/${POSTGRES_DB:?}
     networks: [hanaso-net]
+    extra_hosts:
+      # route the SMTP hostname to the docker bridge gateway where postfix
+      # submission (587) listens — so TLS validates against mail.hanaso.ir
+      - 'mail.hanaso.ir:172.18.0.1'
+
     expose: ['3000']
     # Loopback-only publish so host-side nginx/health gates reach the app
     # WITHOUT exposing it publicly (HAProxy/nginx remain the only public entry).
@@ -99,6 +104,7 @@ services:
       # pg_upgrade --link needs for future major upgrades).
       - hanaso-pgdata:/var/lib/postgresql
     networks: [hanaso-net]
+
     # NO ports section: docker-network only (never published to the host/internet).
     healthcheck:
       # TCP probe — NOT the default unix socket. During first-init the image's
@@ -151,6 +157,7 @@ services:
       MAX_PREPARED_STATEMENTS: '200'
       SERVER_RESET_QUERY: 'DISCARD ALL'
     networks: [hanaso-net]
+
     depends_on:
       postgres:
         condition: service_healthy
@@ -183,6 +190,11 @@ services:
     volumes:
       - hanaso-backups:/backups
     networks: [hanaso-net]
+    extra_hosts:
+      # route the SMTP hostname to the docker bridge gateway where postfix
+      # submission (587) listens — so TLS validates against mail.hanaso.ir
+      - 'mail.hanaso.ir:172.18.0.1'
+
     mem_limit: 384m
     cpus: 0.5
     depends_on:
@@ -222,6 +234,7 @@ services:
         'node apps/web/.tools/db-cli.mjs migrate && node apps/web/.tools/db-cli.mjs seed && node apps/web/.tools/db-cli.mjs seed:curriculum',
       ]
     networks: [hanaso-net]
+
     mem_limit: 512m
     cpus: 0.5
     depends_on:
