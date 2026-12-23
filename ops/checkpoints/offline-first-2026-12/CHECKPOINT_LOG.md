@@ -201,4 +201,4 @@ VersionError (the DB/SW bump-pair law) and the duplicate completes (the
 dedup law — re-walked live). Evidence:
 `download/cp3-offline-walk-end-panel.png`.
 
-**Commit**: (recorded below after the push)
+**Commit**: `96e17739` (pushed to `origin/fix/offline-first` immediately).
