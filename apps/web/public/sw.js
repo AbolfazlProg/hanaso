@@ -19,7 +19,7 @@
  *     - `message` SKIP_WAITING → the explicit update action only (the new
  *       worker waits; the app never reloads the learner behind their back).
  */
-const VERSION = 'hanaso-pwa-v7';
+const VERSION = 'hanaso-pwa-v8';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
@@ -148,7 +148,23 @@ self.addEventListener('fetch', (event) => {
 
 async function networkFirstNavigation(req) {
   try {
-    return await fetch(req);
+    const fresh = await fetch(req);
+    /* OFFLINE-FIRST CP-3 — the SHELF-REFRESHING shell: a successful online
+     * navigation to a precached shell page (/offline, /review/offline)
+     * writes through to the shell cache. Without this, a release that does
+     * not change sw.js's bytes would keep serving the OLD shell HTML (with
+     * its OLD chunk names) offline — the write-through keeps the offline
+     * shell current after every online visit, release discipline or not. */
+    try {
+      const url = new URL(req.url);
+      if (fresh && fresh.ok && (url.pathname === OFFLINE_URL || url.pathname === '/review/offline')) {
+        const cache = await caches.open(SHELL_CACHE);
+        void cache.put(req, fresh.clone()).catch(() => undefined);
+      }
+    } catch {
+      /* the refresh is best-effort — the response itself is already good */
+    }
+    return fresh;
   } catch {
     /* A precached page (the offline review shell, a prepared lesson) answers
      * for ITSELF; only an un-cached URL falls back to the generic offline

@@ -26,6 +26,7 @@
  * belong to the account that absorbed this browser's guest learner).
  */
 import { getOrCreateLearnerId } from '@/lib/learner/identity';
+import { idbGetByKey, idbPut, META_STORE } from './idb';
 
 export interface OfflineAccountMarker {
   userId: string;
@@ -67,6 +68,10 @@ export function saveOfflineAccount(input: Omit<OfflineAccountMarker, 'localId' |
       savedAt: Date.now(),
     };
     window.localStorage.setItem(MARKER_KEY, JSON.stringify(marker));
+    /* OFFLINE-FIRST CP-3 — the DURABLE home: a hard browser kill can lose
+     * the un-flushed localStorage; the IndexedDB commit survives and the
+     * marker self-heals from it (restoreAccountMarkerIfNeeded). */
+    void idbPut(META_STORE, { key: 'account', marker }).catch(() => undefined);
   } catch {
     /* blocked storage — offline identity simply stays unknown */
   }
@@ -78,6 +83,13 @@ export function clearOfflineAccount(): void {
   } catch {
     /* nothing to clear */
   }
+  /* the durable copy goes too (an explicit sign-out is a real decision) */
+  void idbDeleteMeta().catch(() => undefined);
+}
+
+async function idbDeleteMeta(): Promise<void> {
+  const { idbDelete } = await import('./idb');
+  await idbDelete(META_STORE, 'account');
 }
 
 /** The display name for offline surfaces (name → username → «حساب من»). */
@@ -116,6 +128,33 @@ export function replayableLearnerKeys(): string[] {
 /* ------------------------------------------------ the shared marker check */
 
 let inFlightCheck: Promise<void> | null = null;
+let restoreInFlight: Promise<void> | null = null;
+
+/**
+ * OFFLINE-FIRST CP-3 — the self-heal: when localStorage lost the marker (a
+ * hard browser kill skips its flush), restore it from the DURABLE IndexedDB
+ * copy and write it back to localStorage. Single-flight; never throws; runs
+ * OFFLINE too (the durable copy is local). Every async READ path
+ * (list/sync/prepare) awaits this before resolving a learnerKey.
+ */
+export function restoreAccountMarkerIfNeeded(): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve();
+  restoreInFlight ??= (async () => {
+    try {
+      if (window.localStorage.getItem(MARKER_KEY) !== null) return; // the fast path is alive
+      const row = await idbGetByKey<{ key: string; marker: OfflineAccountMarker }>(META_STORE, 'account');
+      if (!row?.marker?.userId) return;
+      window.localStorage.setItem(MARKER_KEY, JSON.stringify(row.marker));
+    } catch {
+      /* storage unavailable — the honest degraded state (anonymous offline) */
+    } finally {
+      setTimeout(() => {
+        restoreInFlight = null;
+      }, 0);
+    }
+  })();
+  return restoreInFlight;
+}
 
 /** The marker check never blocks its caller longer than this (a stalled
  * connection must not stall the offline prepare). */
@@ -135,6 +174,9 @@ export function ensureAccountMarkerChecked(): Promise<void> {
   if (typeof window === 'undefined') return Promise.resolve();
   inFlightCheck ??= (async () => {
     const work = (async () => {
+      /* the durable restore FIRST — it works offline (a crash-lost marker
+       * must not orphan the account's offline rows). */
+      await restoreAccountMarkerIfNeeded().catch(() => undefined);
       try {
         if (!navigator.onLine) return;
         const res = await fetch('/api/auth/status', { cache: 'no-store' });

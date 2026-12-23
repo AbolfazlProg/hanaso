@@ -25,7 +25,7 @@
  * silently: metadata is written only after the HTML is cached).
  */
 import { idbDelete, idbGetAll, idbPut, LESSON_STORE } from './idb';
-import { replayableLearnerKeys, resolveLearnerKey } from './account';
+import { replayableLearnerKeys, resolveLearnerKey, restoreAccountMarkerIfNeeded } from './account';
 import { parseDates } from './serialize';
 
 export interface LessonPlanStation {
@@ -161,6 +161,7 @@ async function prefetchAssets(urls: string[]): Promise<{ fetched: number; skippe
  * release re-downloads.
  */
 export async function prepareLessons(): Promise<PrepareLessonsOutcome> {
+  await restoreAccountMarkerIfNeeded().catch(() => undefined);
   const plan = await fetchPlan();
   if (!plan) return { ok: false, reason: 'network', lessons: [], assetsFetched: 0, assetsSkipped: 0 };
   if (plan.lessons.length === 0 && !plan.mapHref) {
@@ -322,6 +323,7 @@ export async function readCachedPageHtml(href: string): Promise<string | null> {
  * the post-login marker landed is still THIS browser's lesson. */
 export async function listPreparedLessons(): Promise<PreparedLesson[]> {
   try {
+    await restoreAccountMarkerIfNeeded().catch(() => undefined);
     const keys = replayableLearnerKeys();
     const all = await idbGetAll<PreparedLesson>(LESSON_STORE);
     return all

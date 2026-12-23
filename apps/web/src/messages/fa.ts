@@ -969,6 +969,9 @@ export const fa = {
     completionFailedBody:
       'پیشرفت تو از دست نرفته — فقط ثبتِ پایانی روی سرور انجام نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.',
     completionRetry: 'تلاش دوباره برای ثبت',
+    /* OFFLINE-FIRST CP-3 — the queued offline completion's honest note. */
+    completionQueuedOffline:
+      'پایان این درس روی دستگاه ثبت شد — با اتصال اینترنت، به‌صورت خودکار روی حساب‌ات هم ثبت می‌شود.',
     /* ---- TASK-HANASO-20 (BUG-004) — the 409 now explains itself: the server
      * says WHICH prerequisites are missing; the runner links straight to the
      * first unmet lesson instead of a dead retry loop. */
@@ -1485,7 +1488,8 @@ export const fa = {
   offlineHome: {
     accountLine: (name: string) => `داده‌های محلی حساب «${name}» روی این دستگاه در دسترسند.`,
     lessonsTitle: 'درس‌های آماده‌شده',
-    noLessons: 'هنوز درسی روی این دستگاه آماده نشده است. با اتصال اینترنت، حالت «خودکار» دو درس بعدی مسیرت را ذخیره می‌کند.',
+    noLessons:
+      'هنوز درسی روی این دستگاه آماده نشده است. با اتصال اینترنت، حالت «خودکار» دو درس بعدی مسیرت را ذخیره می‌کند.',
     minutes: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} دقیقه`,
     openLesson: 'باز کردن درس',
     openMap: 'نقشهٔ مسیر (آفلاین)',
@@ -1506,16 +1510,23 @@ export const fa = {
     ready: 'روی دستگاه آماده است',
     autoWillHandle: 'با حالت «خودکار» ذخیره می‌شود',
     notInPlan: 'این درس در مسیر آماده‌سازی فعلی نیست؛ درس‌های قفل‌شده یا تمام‌شده دانلود نمی‌شوند.',
-    nothingPreparable: 'درس قابل دانلودی در مسیر فعلی نیست — با جلو رفتن مسیر یادگیری، درس‌های بعدی این‌جا دیده می‌شوند.',
+    nothingPreparable:
+      'درس قابل دانلودی در مسیر فعلی نیست — با جلو رفتن مسیر یادگیری، درس‌های بعدی این‌جا دیده می‌شوند.',
     offNote: 'آماده‌سازی جدید انجام نمی‌شود؛ درس‌ها و کارت‌های آماده‌شدهٔ قبلی حذف نمی‌شوند.',
     planOffline: 'برای دیدن درس‌های قابل دانلود، اینترنت لازم است.',
     removeOne: 'حذف این درس از دستگاه',
-    strangerOps: (n: string) => `${n} رویداد همگام‌نشدهٔ حساب دیگری روی این دستگاه مانده است — با ورود همان حساب ارسال می‌شود.`,
+    strangerOps: (n: string) =>
+      `${n} رویداد همگام‌نشدهٔ حساب دیگری روی این دستگاه مانده است — با ورود همان حساب ارسال می‌شود.`,
+    /* OFFLINE-FIRST CP-3 — the surfaced server refusals. */
+    conflictTitle: (n: string) => `${n} رویداد آفلاین توسط سرور پذیرفته نشد:`,
+    conflictFallback: 'سرور این رویداد را نپذیرفت — وضعیت حساب روی سرور مرجع است.',
+    conflictDiscard: 'دور انداختن این رویدادها',
     storageTitle: 'فضای هاناسو روی این دستگاه',
     lessonBytes: (n: string, size: string) => `صفحات درس: ${n} صفحه، ${size}`,
     mediaBytes: (n: string, size: string) => `صداها و داده‌های نوشتار: ${n} فایل، ${size}`,
     deleteTitle: 'حذف محتوای دانلودشده',
-    deleteConfirm: 'درس‌های آماده‌شده و فایل‌های صوتی آن‌ها از این دستگاه حذف می‌شوند. رویدادهای ثبت‌شدهٔ شما هرگز حذف نمی‌شوند و بعد از اتصال اینترنت ارسال می‌شوند. مطمئنی؟',
+    deleteConfirm:
+      'درس‌های آماده‌شده و فایل‌های صوتی آن‌ها از این دستگاه حذف می‌شوند. رویدادهای ثبت‌شدهٔ شما هرگز حذف نمی‌شوند و بعد از اتصال اینترنت ارسال می‌شوند. مطمئنی؟',
     deleteCta: 'بله، حذف کن',
     deletedReport: (lessons: string, packs: string) => `محتوای آفلاین حذف شد (${lessons} درس، ${packs} بستهٔ مرور).`,
     /* the SEPARATE manual-sync opt-in (settings). */

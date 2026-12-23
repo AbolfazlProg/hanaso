@@ -16,7 +16,7 @@
  * are surfaced for an explicit decision (listStrangerOps).
  */
 import { idbClear, idbCount, idbDelete, idbGet, idbGetAll, idbPut, PACK_STORE, PENDING_STORE } from './idb';
-import { replayableLearnerKeys, resolveLearnerKey } from './account';
+import { replayableLearnerKeys, resolveLearnerKey, restoreAccountMarkerIfNeeded } from './account';
 import type { OfflineReviewPack, PendingReviewOp, ReviewFilter, SyncResult, SyncStatus } from './types';
 
 const listeners = new Set<(status: SyncStatus) => void>();
@@ -40,6 +40,7 @@ function update(patch: Partial<SyncStatus>): void {
 
 /** Re-read the pending count from the DB (the UI's honest number). */
 export async function refreshPendingCount(): Promise<number> {
+  await restoreAccountMarkerIfNeeded().catch(() => undefined);
   try {
     const count = (await pendingReviews()).length;
     update({ pending: count });
@@ -59,10 +60,9 @@ export async function savePack(pack: OfflineReviewPack, learnerKey: string = res
   await idbPut(PACK_STORE, { ...pack, key: packKey(learnerKey, pack.filter), learnerKey });
 }
 
-export async function readPack(
-  filter: ReviewFilter,
-  learnerKey: string = resolveLearnerKey(),
-): Promise<OfflineReviewPack | null> {
+export async function readPack(filter: ReviewFilter, learnerKeyArg?: string): Promise<OfflineReviewPack | null> {
+  await restoreAccountMarkerIfNeeded().catch(() => undefined);
+  const learnerKey = learnerKeyArg ?? resolveLearnerKey();
   const row = await idbGet<OfflineReviewPack & { key: string; learnerKey: string }>(
     PACK_STORE,
     packKey(learnerKey, filter),
@@ -70,17 +70,22 @@ export async function readPack(
   return row ?? null;
 }
 
-export async function listPacks(learnerKey: string = resolveLearnerKey()): Promise<OfflineReviewPack[]> {
+export async function listPacks(learnerKeyArg?: string): Promise<OfflineReviewPack[]> {
+  await restoreAccountMarkerIfNeeded().catch(() => undefined);
+  const learnerKey = learnerKeyArg ?? resolveLearnerKey();
   const all = await idbGetAll<OfflineReviewPack & { learnerKey?: string }>(PACK_STORE);
   return all.filter((pack) => pack.learnerKey === learnerKey);
 }
 
-export async function deletePack(filter: ReviewFilter, learnerKey: string = resolveLearnerKey()): Promise<void> {
+export async function deletePack(filter: ReviewFilter, learnerKeyArg?: string): Promise<void> {
+  await restoreAccountMarkerIfNeeded().catch(() => undefined);
+  const learnerKey = learnerKeyArg ?? resolveLearnerKey();
   await idbDelete(PACK_STORE, packKey(learnerKey, filter));
 }
 
-export async function deleteAllPacks(learnerKey: string = resolveLearnerKey()): Promise<void> {
-  const packs = await listPacks(learnerKey);
+export async function deleteAllPacks(learnerKeyArg?: string): Promise<void> {
+  const packs = await listPacks(learnerKeyArg);
+  const learnerKey = learnerKeyArg ?? resolveLearnerKey();
   await Promise.all(packs.map((pack) => idbDelete(PACK_STORE, packKey(learnerKey, pack.filter))));
 }
 
@@ -92,14 +97,37 @@ export async function enqueueReview(op: PendingReviewOp): Promise<void> {
   await refreshPendingCount();
 }
 
-/** The current identity's replayable ops (in insertion order — the queue's law). */
+/** The current identity's replayable ops (in insertion order — the queue's law).
+ * OFFLINE-FIRST CP-3: conflicted ops (a definitive server refusal) are
+ * terminal — they never replay again; they stay for the explicit UI decision. */
 export async function pendingReviews(learnerKeys: string[] = replayableLearnerKeys()): Promise<PendingReviewOp[]> {
-  const all = await idbGetAll<PendingReviewOp & { learnerKey?: string }>(PENDING_STORE);
-  return all.filter((op) => op.learnerKey && learnerKeys.includes(op.learnerKey)).sort((a, b) => a.at - b.at);
+  await restoreAccountMarkerIfNeeded().catch(() => undefined);
+  const all = await idbGetAll<PendingReviewOp & { learnerKey?: string; conflicted?: boolean }>(PENDING_STORE);
+  return all
+    .filter((op) => op.learnerKey && learnerKeys.includes(op.learnerKey) && !op.conflicted)
+    .sort((a, b) => a.at - b.at);
+}
+
+/** OFFLINE-FIRST CP-3 — the ops a definitive server answer REFUSED (kept for
+ * the explicit decision, never silently dropped, never retried). */
+export async function listConflictedOps(): Promise<
+  Array<PendingReviewOp & { conflicted?: boolean; conflictMessage?: string }>
+> {
+  try {
+    await restoreAccountMarkerIfNeeded().catch(() => undefined);
+    const keys = replayableLearnerKeys();
+    const all = await idbGetAll<
+      PendingReviewOp & { learnerKey?: string; conflicted?: boolean; conflictMessage?: string }
+    >(PENDING_STORE);
+    return all.filter((op) => op.conflicted && op.learnerKey && keys.includes(op.learnerKey));
+  } catch {
+    return [];
+  }
 }
 
 /** Ops from a DIFFERENT account (never auto-replayed; explicit UI decision). */
 export async function listStrangerOps(): Promise<PendingReviewOp[]> {
+  await restoreAccountMarkerIfNeeded().catch(() => undefined);
   const keys = replayableLearnerKeys();
   const all = await idbGetAll<PendingReviewOp & { learnerKey?: string }>(PENDING_STORE);
   return all.filter((op) => !op.learnerKey || !keys.includes(op.learnerKey));
@@ -143,16 +171,31 @@ export async function clearPending(): Promise<void> {
 
 /* --------------------------------------------------------------- sync */
 
+/** A definitive refusal status (the server's final structured answer). */
+function isDefinitiveRefusal(status: number): boolean {
+  /* 409 conflicts, 400 validation, 404 unknown item — the event can never
+   * succeed as-is. 5xx and network failures stay retryable (never data loss
+   * on a transient outage). */
+  return status === 409 || status === 400 || status === 404;
+}
+
 /**
- * Replay the pending reviews. A pending op is deleted ONLY after its endpoint
- * answered 2xx + ok (an applied OR a duplicate idempotent replay) — a failed
- * or refused send keeps the op for the next attempt (no local data loss).
+ * Replay the pending ops (reviews + walk actions, in `at` order). A pending
+ * op is deleted ONLY after its endpoint answered 2xx + ok (an applied OR a
+ * duplicate idempotent replay) — a failed or refused send keeps the op for
+ * the next attempt (no local data loss).
  * OFFLINE-FIRST CP-1: only the CURRENT identity's ops replay (another
  * account's rows stay untouched — listStrangerOps surfaces them).
+ * OFFLINE-FIRST CP-3: a DEFINITIVE refusal (409/400/404) marks the op
+ * `conflicted` with the server's own Persian message — it never silently
+ * disappears and never retries forever; the UI surfaces it with an
+ * explicit discard. The server remains the final truth (PostgreSQL + the
+ * server FSRS/progress logic are never locally merged).
  */
 export async function syncPendingReviews(): Promise<SyncResult> {
   let ops: PendingReviewOp[];
   try {
+    await restoreAccountMarkerIfNeeded().catch(() => undefined);
     ops = await pendingReviews();
   } catch {
     return { sent: 0, failed: 0, remaining: 0, offline: false };
@@ -174,10 +217,19 @@ export async function syncPendingReviews(): Promise<SyncResult> {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(op.body),
       });
-      const json = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: { message?: string } } | null;
       if (res.ok && json?.ok) {
         await idbDelete(PENDING_STORE, op.id);
         sent += 1;
+      } else if (isDefinitiveRefusal(res.status)) {
+        /* The server's final answer: keep the op, flag it, surface the reason —
+         * never a silent drop, never an infinite retry. */
+        await idbPut(PENDING_STORE, {
+          ...op,
+          conflicted: true,
+          conflictMessage: json?.error?.message ?? `server-refused-${res.status}`,
+        });
+        failed += 1;
       } else {
         failed += 1;
       }

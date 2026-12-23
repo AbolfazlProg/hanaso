@@ -32,7 +32,7 @@ import {
   type PreparedLesson,
 } from '@/modules/offline/lessons';
 import { storageBreakdown, deletePreparedContent, type StorageBreakdown } from '@/modules/offline/management';
-import { listStrangerOps } from '@/modules/offline/reviews';
+import { discardOps, listConflictedOps, listStrangerOps } from '@/modules/offline/reviews';
 
 const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
 
@@ -45,6 +45,12 @@ function formatBytes(bytes: number): string {
 
 type DownloadState = { stationSlug: string; state: 'downloading' | 'error' | 'done' } | null;
 
+interface ConflictedOp {
+  id: string;
+  conflictMessage?: string;
+  at: number;
+}
+
 export function OfflineLessonsManager() {
   const [mode, setMode] = useState<OfflineModeChoice>('auto');
   const [ready, setReady] = useState(false);
@@ -56,16 +62,19 @@ export function OfflineLessonsManager() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleteResult, setDeleteResult] = useState<string | null>(null);
   const [strangerCount, setStrangerCount] = useState(0);
+  const [conflicted, setConflicted] = useState<ConflictedOp[]>([]);
 
   const reload = useCallback(async () => {
-    const [lessons, breakdown, strangers] = await Promise.all([
+    const [lessons, breakdown, strangers, conflicts] = await Promise.all([
       listPreparedLessons().catch(() => [] as PreparedLesson[]),
       storageBreakdown().catch(() => null),
       listStrangerOps().catch(() => []),
+      listConflictedOps().catch(() => [] as Array<ConflictedOp & { conflicted?: boolean }>),
     ]);
     setPrepared(lessons);
     setStorage(breakdown);
     setStrangerCount(strangers.length);
+    setConflicted(conflicts as ConflictedOp[]);
   }, []);
 
   const loadPlan = useCallback(async () => {
@@ -103,6 +112,11 @@ export function OfflineLessonsManager() {
 
   const removeOne = async (lesson: PreparedLesson) => {
     await deletePreparedLesson(lesson.href).catch(() => undefined);
+    await reload();
+  };
+
+  const discardConflicts = async () => {
+    await discardOps(conflicted.map((op) => op.id)).catch(() => undefined);
     await reload();
   };
 
@@ -199,6 +213,31 @@ export function OfflineLessonsManager() {
         ) : null}
         {strangerCount > 0 ? (
           <p className="text-caption font-bold text-warning">{fa.offlineLessons.strangerOps(faNum(strangerCount))}</p>
+        ) : null}
+        {conflicted.length > 0 ? (
+          /* OFFLINE-FIRST CP-3 — the definitive server refusals: surfaced with
+           * the server's own Persian message, an explicit discard, never a
+           * silent drop, never an infinite retry. */
+          <div
+            className="flex flex-col gap-1.5 rounded-lg border border-warning/50 bg-surface-warm px-3 py-2"
+            data-offline-conflicts
+          >
+            <p className="text-caption font-bold text-warning">
+              {fa.offlineLessons.conflictTitle(faNum(conflicted.length))}
+            </p>
+            {conflicted.slice(0, 3).map((op) => (
+              <p key={op.id} className="text-caption leading-[var(--leading-fa)] text-ink-soft">
+                {op.conflictMessage ?? fa.offlineLessons.conflictFallback}
+              </p>
+            ))}
+            <button
+              type="button"
+              onClick={() => void discardConflicts()}
+              className="w-fit min-h-9 rounded-md border border-ink-faint px-3 text-caption font-bold text-ink-soft transition-colors hover:border-error hover:text-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+            >
+              {fa.offlineLessons.conflictDiscard}
+            </button>
+          </div>
         ) : null}
       </div>
 

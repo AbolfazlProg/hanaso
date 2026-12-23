@@ -17,7 +17,7 @@
  *    reports `quota`); here every removal is best-effort and reported.
  */
 import { idbGetAll, LESSON_STORE, PACK_STORE, PENDING_STORE } from './idb';
-import { resolveLearnerKey, replayableLearnerKeys } from './account';
+import { resolveLearnerKey, replayableLearnerKeys, restoreAccountMarkerIfNeeded } from './account';
 import { LESSONS_CACHE_NAME } from './lessons';
 import type { OfflineReviewPack, PendingReviewOp } from './types';
 
@@ -69,6 +69,7 @@ async function cacheBreakdown(name: string, label: 'lessons' | 'media'): Promise
 
 /** The honest device-truth snapshot for the storage panel. */
 export async function storageBreakdown(): Promise<StorageBreakdown> {
+  await restoreAccountMarkerIfNeeded().catch(() => undefined);
   const breakdown: StorageBreakdown = {
     caches: [],
     mediaBytes: 0,

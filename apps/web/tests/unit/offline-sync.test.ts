@@ -40,6 +40,7 @@ vi.mock('@/modules/offline/idb', () => ({
 import {
   clearPending,
   enqueueReview,
+  listConflictedOps,
   listPacks,
   listStrangerOps,
   pendingReviews,
@@ -147,6 +148,41 @@ describe('offline queue + sync', () => {
     expect((await listPacks()).map((p) => p.filter)).toEqual(['vocab']);
     await clearPending();
     expect(await pendingReviews()).toEqual([]);
+  });
+
+  it('OFFLINE-FIRST CP-3: a DEFINITIVE server refusal (409) is kept + flagged + never retried silently', async () => {
+    await enqueueReview(op(ID_A));
+    await enqueueReview(op(ID_B, 'easy'));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ ok: false, error: { code: 'station/no_graded_answers', message: 'پیام سرور' } }),
+          {
+            status: 409,
+          },
+        ),
+      )
+      .mockImplementationOnce(() => Promise.resolve(okResponse()));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await syncPendingReviews();
+    /* the refused op is NOT sent (kept, flagged) and the OTHER op sent fine */
+    expect(result.sent).toBe(1);
+    expect(result.failed).toBe(1);
+    const raw = memory.pending as Map<string, unknown>;
+    const refused = [...raw.values()].find((row) => (row as { conflicted?: boolean }).conflicted === true) as {
+      conflicted?: boolean;
+      conflictMessage?: string;
+    };
+    expect(refused).toBeTruthy();
+    expect(refused.conflictMessage).toBe('پیام سرور');
+    /* the conflicted op is terminal: the next sync never replays it */
+    vi.stubGlobal('fetch', vi.fn());
+    await syncPendingReviews();
+    const fetchAfter = vi.mocked(fetch);
+    expect(fetchAfter).not.toHaveBeenCalled();
+    expect((await listConflictedOps()).length).toBe(1);
   });
 
   it("another account's ops never auto-replay (the isolation law)", async () => {

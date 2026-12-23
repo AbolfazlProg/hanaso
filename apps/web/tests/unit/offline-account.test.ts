@@ -11,9 +11,26 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+/* The durable marker home — an in-memory IndexedDB twin. */
+const { metaMemory } = vi.hoisted(() => ({ metaMemory: new Map<string, unknown>() }));
+vi.mock('@/modules/offline/idb', () => ({
+  META_STORE: 'meta',
+  PACK_STORE: 'packs',
+  PENDING_STORE: 'pending',
+  LESSON_STORE: 'lessons',
+  idbPut: vi.fn(async (store: string, value: { key?: string }) => {
+    if (store === 'meta') metaMemory.set(String(value.key), value);
+  }),
+  idbGetByKey: vi.fn(async (store: string, key: string) => (store === 'meta' ? (metaMemory.get(key) ?? null) : null)),
+  idbDelete: vi.fn(async (store: string, key: string) => {
+    if (store === 'meta') metaMemory.delete(key);
+  }),
+}));
+
 import {
   clearOfflineAccount,
   ensureAccountMarkerChecked,
+  restoreAccountMarkerIfNeeded,
   offlineAccountName,
   readOfflineAccount,
   replayableLearnerKeys,
@@ -26,6 +43,7 @@ const MARKER_KEY = 'hanaso.offlineAccount.v1';
 describe('the offline account marker', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    metaMemory.clear();
   });
 
   it('stores only the non-sensitive facts — never a token or secret', () => {
@@ -68,6 +86,21 @@ describe('the offline account marker', () => {
     expect(resolveLearnerKey()).toMatch(/^local:/);
     window.localStorage.setItem(MARKER_KEY, JSON.stringify({ userId: 42 }));
     expect(readOfflineAccount()).toBeNull();
+  });
+
+  it('OFFLINE-FIRST CP-3: the marker self-heals from the durable IDB copy after a hard kill', async () => {
+    saveOfflineAccount({ userId: 'u-crash', displayName: null, username: 'crashy' });
+    /* the durable IDB write is async — let it land */
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    /* the hard-kill simulation: localStorage loses the marker, IDB survives */
+    window.localStorage.removeItem(MARKER_KEY);
+    expect(readOfflineAccount()).toBeNull();
+    await restoreAccountMarkerIfNeeded();
+    const healed = readOfflineAccount();
+    expect(healed?.userId).toBe('u-crash');
+    expect(healed?.username).toBe('crashy');
+    /* the learnerKey follows the restored account */
+    expect(resolveLearnerKey()).toBe('user:u-crash');
   });
 
   it('the shared marker check writes the account from /api/auth/status and is bounded', async () => {

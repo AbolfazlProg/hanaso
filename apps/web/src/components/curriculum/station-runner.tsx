@@ -82,6 +82,7 @@ import { transliterateKanaToFa } from '@/modules/curriculum/content/translit-sta
 import { WordPronunciation } from '@/components/curriculum/word-pronunciation';
 import { loadWritingCharData, writingAvailability } from '@/modules/writing';
 import { getCachedAudio, preloadAudio } from '@/modules/audio/client-cache';
+import { stationActionFetch } from '@/modules/offline/walk';
 
 const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
 
@@ -337,16 +338,23 @@ async function fetchServerResume(chapterSlug: string, stationSlug: string): Prom
 async function syncWalkPosition(
   action: 'enter' | 'progress',
   payload: { chapterSlug: string; stationSlug: string; currentBlockId: string; stepIndex: number },
+  stationHasExercises: boolean,
 ): Promise<void> {
   try {
-    await fetch('/api/curriculum/station', {
+    const init: RequestInit = {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ action, ...payload }),
       keepalive: action === 'progress', // survives a tab close mid-flight
+    };
+    await stationActionFetch(init, {
+      action,
+      chapterSlug: payload.chapterSlug,
+      stationSlug: payload.stationSlug,
+      stationHasExercises,
     });
   } catch {
-    /* offline: the LOCAL snapshot still carries the walk (mission §8.5) */
+    /* offline AND storage refused: the LOCAL snapshot still carries the walk */
   }
 }
 
@@ -558,6 +566,9 @@ export function StationRunner(props: StationRunnerProps) {
    * (from the complete response) — drives the honest wrap-up line.
    */
   const [enrolledCount, setEnrolledCount] = useState<number | null>(null);
+  /* OFFLINE-FIRST CP-3 — the completion was queued offline (a teaching-only
+   * station): the seal renders, the event replays at sync. */
+  const [completionQueuedOffline, setCompletionQueuedOffline] = useState(false);
 
   /*
    * TASK-HANASO-22 — the lesson's HONEST achievements (max 3, derived from the
@@ -909,12 +920,16 @@ export function StationRunner(props: StationRunnerProps) {
        * `complete` fires; the mission's ordering rule). Never blocks the walk:
        * the await in finishSession is bounded and syncWalkPosition never
        * rejects (its own catch keeps the walk offline-safe). */
-      inFlightSyncRef.current = syncWalkPosition(step === 0 ? 'enter' : 'progress', {
-        chapterSlug,
-        stationSlug: station.slug,
-        currentBlockId: block.id,
-        stepIndex: step,
-      });
+      inFlightSyncRef.current = syncWalkPosition(
+        step === 0 ? 'enter' : 'progress',
+        {
+          chapterSlug,
+          stationSlug: station.slug,
+          currentBlockId: block.id,
+          stepIndex: step,
+        },
+        station.blocks.some((b) => b.kind === 'exercise'),
+      );
     }
   }, [restoreChecked, step, blockResults, exerciseProgress, kanaCardStages, sessionScore]);
 
@@ -981,17 +996,33 @@ export function StationRunner(props: StationRunnerProps) {
             await new Promise((resolve) => setTimeout(resolve, attempt === 1 ? 1500 : 3000));
           }
           try {
-            const res = await fetch('/api/curriculum/station', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify({
+            /* OFFLINE-FIRST CP-3: the completion rides the queue-aware door.
+             * Online → the real Response untouched. Offline: a TEACHING-ONLY
+             * station (no exercise blocks) queues + answers a synthetic 200
+             * (the completion screen renders; the unique clientEventId op
+             * replays at sync — the server is idempotent: `already: true`).
+             * An EXERCISE station offline → the door throws (the server's
+             * integrity law needs server-graded answers) → this loop's null
+             * path → the honest offline completion panel below. */
+            const res = await stationActionFetch(
+              {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({
+                  action: 'complete',
+                  chapterSlug,
+                  stationSlug: station.slug,
+                  score,
+                  taskCompleted,
+                }),
+              },
+              {
                 action: 'complete',
                 chapterSlug,
                 stationSlug: station.slug,
-                score,
-                taskCompleted,
-              }),
-            });
+                stationHasExercises: station.blocks.some((b) => b.kind === 'exercise'),
+              },
+            );
             if (!res.ok && res.status >= 500) throw new Error(`transient ${res.status}`);
             return res; // 200 / 4xx — both are FINAL answers (not outages)
           } catch {
@@ -1020,15 +1051,18 @@ export function StationRunner(props: StationRunnerProps) {
            * seal without re-stamping — the completion is a persisted fact. */
           let already = false;
           let enrolledCount = 0;
+          let queuedOffline = false;
           try {
             const body = (await res.clone().json()) as {
-              data?: { already?: boolean; enrolledCount?: number };
+              data?: { already?: boolean; enrolledCount?: number; offlineQueued?: boolean };
             };
             already = body?.data?.already === true;
             enrolledCount = body?.data?.enrolledCount ?? 0;
+            queuedOffline = body?.data?.offlineQueued === true;
           } catch {
             /* unparseable success body → treat as fresh (the 200 is the fact) */
           }
+          setCompletionQueuedOffline(queuedOffline);
           setFreshCompletion(!already);
           /*
            * UX-AUDIT #135/#137 (root D — the wrap-up claim follows the REAL
@@ -1582,6 +1616,16 @@ export function StationRunner(props: StationRunnerProps) {
               <Link href="/review" className="text-ai font-bold underline underline-offset-4">
                 {fa.curriculum.reviewOpenCta}
               </Link>
+            </p>
+          ) : null}
+          {completionQueuedOffline ? (
+            /* OFFLINE-FIRST CP-3 — the honest queued-completion note. */
+            <p
+              role="status"
+              className="flex items-center justify-center gap-2 text-small font-bold text-ai"
+              data-completion-queued-offline
+            >
+              {fa.curriculum.completionQueuedOffline}
             </p>
           ) : null}
           <Button variant="primary" size="main" onClick={goCompletionDestination} className="w-fit">

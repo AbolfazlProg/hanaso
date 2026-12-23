@@ -313,7 +313,61 @@ The offline modes with REAL behavioral difference + storage management
 - Screenshots: `download/of-cp2-manual-perlesson-download.png`,
   `of-cp2-off-mode.png`, `of-cp2-delete-confirmed.png`.
 
+## CP3 status (2026-12-23) — DONE (the real offline sync)
+
+The walk queue + the conflict law + the durable identity — everything
+verified in the MANDATORY REAL e2e (the QA server process only stopped;
+the production VPS never touched):
+
+- **`modules/offline/walk.ts`** — the queue-aware station door: offline
+  `enter`/`progress` QUEUE verbatim (the walk position syncs; idempotent
+  server upserts); offline `complete` queues ONLY for teaching-only
+  stations (a synthetic 200 carries `offlineQueued: true` — the completion
+  screen renders + the honest note «پایان این درس روی دستگاه ثبت شد — با
+  اتصال اینترنت… ثبت می‌شود»); an EXERCISE station's offline completion
+  is refused honestly (the server's integrity law needs server-graded
+  answers — the answer key never crosses, SKL-013) → the runner's existing
+  offline completion panel; `grade`/`grade-block`/`hint`/`writing-practice`
+  NEVER queue (the server's verdict is the truth).
+- **The conflict law** (`reviews.ts`): a definitive server refusal
+  (409/400/404) marks the op `conflicted` with the server's own Persian
+  message — never silently dropped, never retried forever; surfaced in the
+  manager (`data-offline-conflicts`) with an explicit discard; 5xx +
+  network failures stay retryable (never data loss on a transient outage).
+- **IDB v3**: the DURABLE account-marker home (`meta` store) + the
+  self-heal (`restoreAccountMarkerIfNeeded`) — a hard browser kill (which
+  loses the un-flushed localStorage but NOT IndexedDB commits) can no
+  longer orphan the account's offline rows; every async read path restores
+  first, and the default-parameter key resolution moved INSIDE the bodies
+  (the call-time resolution bug — found live in the e2e).
+- **SW v8 + the shell write-through**: a successful online navigation to a
+  precached shell page refreshes the shell cache — a release that does not
+  change sw.js's bytes can no longer serve a stale offline shell with dead
+  chunk names (found live: the frozen v7 shell served DB_VERSION-2 code →
+  VersionError → empty lists).
+- **THE REAL E2E (all steps of the owner's mandatory scenario)**: login
+  online → auto-prepare (2 lessons + map + 8 review cards) → **Chrome
+  HARD-KILLED** → QA server stopped → Chrome relaunched (the same
+  persistent profile) → the PWA opens offline: the offline home shows the
+  account line (self-healed marker), both lessons and the review pack →
+  the orientation lesson opened, WALKED and COMPLETED offline (the queue
+  holds progress → progress → complete, account-stamped, unique ids) →
+  the offline review rated 4 cards with the FULL rating set
+  (again/hard/good/easy) → refresh + reopen offline (state persisted) →
+  internet restored → the auto-sync fired → pending 0.
+  **PostgreSQL verification**: exactly ONE station row (the replay hit the
+  idempotent `already: true` — no double completion); exactly ONE revlog
+  event per clientReviewId (the duplicate check returns empty); the
+  server-computed FSRS dues match the rating law (again → +1min, good →
+  +10min, hard → +6min, easy → +8 days). Screenshots:
+  `download/of-cp3-offline-lesson-open.png`, `of-cp3-offline-review-open.png`,
+  `of-cp3-offline-review-rated.png`, `of-cp3-after-sync-manager.png`.
+- Gates: unit **2004/2004** · typecheck ✓ eslint ✓ prettier ✓ · build ✓.
+- Honest limits (documented): an exercise station's offline completion is
+  refused by the server's own integrity law (surfaced honestly — the task's
+  «درس‌های وابسته به محتوای دانلودنشده قابل تکمیل آفلاین معرفی نشوند» in
+  the answer-key direction); the graded exercises need the server.
+
 ## Next step
 
-CP3 — the real offline sync (reviews + lesson completion), idempotent,
-conflict law, the real-disconnect e2e.
+CP4 — the header connection status dot.

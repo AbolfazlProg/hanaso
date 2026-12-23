@@ -33,11 +33,15 @@
  */
 
 const DB_NAME = 'hanaso-offline';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 export const PACK_STORE = 'packs';
 export const PENDING_STORE = 'pending';
 export const LESSON_STORE = 'lessons';
+/** v3 (OFFLINE-FIRST CP-3): the durable home for the account marker —
+ * localStorage is the sync fast path but can be lost on a hard browser
+ * kill; IndexedDB commits survive. The marker self-heals from here. */
+export const META_STORE = 'meta';
 
 /** The learner stamp for records written before v2 (never auto-replayed). */
 export const LEGACY_LEARNER_KEY = '__legacy__';
@@ -53,6 +57,11 @@ function openDb(): Promise<IDBDatabase> {
       const handle = req.result;
       const tx = req.transaction; // the version-change transaction
       const oldVersion = (event as IDBVersionChangeEvent).oldVersion;
+
+      /* OFFLINE-FIRST CP-3 — the durable marker home. */
+      if (!handle.objectStoreNames.contains(META_STORE)) {
+        handle.createObjectStore(META_STORE, { keyPath: 'key' });
+      }
 
       /* OFFLINE-FIRST CP-1 — the prepared-lesson catalog. */
       if (!handle.objectStoreNames.contains(LESSON_STORE)) {
@@ -149,6 +158,10 @@ export function idbGetAll<T>(store: string): Promise<T[]> {
 
 export function idbGetAllByIndex<T>(store: string, index: string, value: string): Promise<T[]> {
   return read<T[]>(store, (s) => s.index(index).getAll(value));
+}
+
+export function idbGetByKey<T>(store: string, key: string): Promise<T | null> {
+  return read<T | undefined>(store, (s) => s.get(key)).then((v) => v ?? null);
 }
 
 export function idbDelete(store: string, key: string): Promise<void> {

@@ -18,7 +18,7 @@ import Link from 'next/link';
 import { BookOpen, Map, Repeat2, WifiOff } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
-import { offlineAccountName } from '@/modules/offline/account';
+import { offlineAccountName, restoreAccountMarkerIfNeeded } from '@/modules/offline/account';
 import { listPreparedLessons, type PreparedLesson } from '@/modules/offline/lessons';
 import { getSyncStatus, listPacks, refreshPendingCount, subscribeSyncStatus } from '@/modules/offline/reviews';
 import type { SyncStatus } from '@/modules/offline/types';
@@ -38,7 +38,11 @@ export function OfflineHomeSections() {
   const [status, setStatus] = useState<SyncStatus>(getSyncStatus());
 
   useEffect(() => {
-    setAccount(offlineAccountName());
+    /* the durable marker restore FIRST (a hard browser kill can lose the
+     * localStorage copy — the IDB home self-heals it) — then every read. */
+    void restoreAccountMarkerIfNeeded()
+      .then(() => setAccount(offlineAccountName()))
+      .catch(() => undefined);
     void listPreparedLessons()
       .then((found) => setLessons(found))
       .catch(() => setLessons([]));

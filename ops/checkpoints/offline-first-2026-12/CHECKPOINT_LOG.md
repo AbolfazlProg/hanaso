@@ -56,3 +56,18 @@
   with the pending op surviving; mode + manualSync persisted to PG.
 - Gates: unit 1997/1997 · integration 130+8 skipped · all green.
 - Commit: (this commit)
+
+## CP3 — the real offline sync (2026-12-23)
+
+- modules/offline/walk.ts: the queue-aware station door (enter/progress/
+  complete queue; exercise completions refused honestly; graded actions
+  never queued).
+- The conflict law: 409/400/404 → kept + flagged + surfaced + explicit
+  discard; 5xx/network retry.
+- IDB v3: the durable account marker + self-heal (hard-kill safe); the
+  default-param key-resolution fix; SW v8 shell write-through.
+- The REAL e2e (hard browser kill, real disconnect): lesson completion
+  queued + 4 review ratings offline → auto-sync → PG: exactly-once events,
+  idempotent completion, server-computed dues.
+- Gates: unit 2004/2004, all green.
+- Commit: (this commit)
