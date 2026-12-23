@@ -359,3 +359,70 @@ carried from the CP1..CP8 live proofs.
 **Commit**: `6e9fcd47` (pushed to `origin/fix/offline-first` immediately).
 
 **THE MISSION IS COMPLETE — READY FOR THE OWNER'S MERGE REVIEW.**
+
+---
+
+## THE RELEASE — 2026-12-23 — v1.1.0-hanaso48-r02 LIVE on https://hanaso.ir (the owner-ordered merge + deploy, the usual SSH-free path)
+
+**The owner's order**: merge and deploy via the standing path — GitHub
+Actions, NO SSH. Every step below is the same channel v47 used.
+
+- **PR #316** (`fix/offline-first` → `main`): CI green after three
+  release-gate fixes (the checkpoints' local gates ran typecheck/eslint,
+  CI runs the full ladder — found honestly, fixed honestly, each with its
+  own commit on the branch):
+  1. `258214d0` — the prettier pass over the 24 mission files (the format
+     gate was the first red);
+  2. `ca81e9a6` — two unused imports in the CP-8 loading test (the lint
+     gate);
+  3. `b14cc70d` — the DB-less smoke contract rides the CP-8
+     streaming-shell law: the root `app/loading.tsx` boundary flushes the
+     shell (HTTP 200 + the structural skeleton) and the
+     assertProductionDatabase error aborts the stream — the gate now
+     requires the skeleton marker «در حال بارگذاری…» present AND the
+     home-data marker «قدم بعدیِ امروز آماده است» absent (the DEV-STORE
+     regression the gate exists for), with `/api/ready` 503 staying THE
+     refusal. Verified against the real DB-less body first.
+- **Squash-merge**: `5ff1a630` («feat: OFFLINE-FIRST — whole-site
+  offline, the three modes, the real sync, the status dot, the back law,
+  the loading system (#316)»).
+- **r01** (run 51403697545): image pushed, digest
+  `sha256:883722bdc01b…def976`, release `v1.1.0-hanaso48-r01` published,
+  apply **FAILED CLOSED** (nothing changed): `/opt/hanaso-src` carried a
+  LIVE-ONLY tracked patch — `extra_hosts: "mail.hanaso.ir:172.18.0.1"`
+  on web+worker (SMTP TLS through the postfix submission listener on the
+  docker bridge, patched on the VPS 2026-12-23 15:22 UTC, never
+  committed). The applier's own law decides the fix: every applied file
+  (compose included) comes from a git commit — so the patch was committed
+  (`5bfb1f18`), not stashed.
+- **r02** (run 51405404456): image
+  `ghcr.io/abolfazlprog/hanaso:5bfb1f18…`, digest
+  `sha256:d4badd15a59b…460e0`, release `v1.1.0-hanaso48-r02`
+  (`apply_sql: none` — the mission ships no PG migration; the client
+  bumps SW v11 + IDB v3 ride the release). The r01 tag stays published as
+  immutable evidence.
+- **The apply (the official No-SSH owner channel — the ttyd web terminal
+  at ops.hanaso.ir, driven by the sandbox `scripts/vps.mjs`)**: the
+  registry tag verified at the manifest digest BEFORE the run
+  (`docker manifest inspect -v` → `sha256:883722bd…`/r01 then the r02
+  tag → `sha256:d4badd15…`); the clone aligned to `5bfb1f18` (the live
+  patch discarded and re-materialized FROM git — tracked-clean); the
+  applier ran manifest verify → backup → digest-gated pull → migrate
+  (no SQL; last migration stays 0025) → staged swap web+worker → tier
+  gates. Zero downtime; postgres + pgbouncer + the shared msg-* stack
+  never touched; the previous image kept for rollback.
+- **production-verify** run 51408682040 → **PUBLIC OK**
+  (`https://hanaso.ir/api/health` = `1.1.0-hanaso48-r02` @ `5bfb1f18…`,
+  ok:true).
+- **The real-browser QA on hanaso.ir** (Chromium 390×844): the health
+  JSON `1.1.0-hanaso48-r02 @ 5bfb1f18a802…`; the home renders the
+  greeting + the goal card + the forecast + the quiet PWA install offer;
+  the live service worker is **`hanaso-pwa-v11`** (cache
+  `hanaso-pwa-v11-shell`) — the CP-9 version on production; `/offline`
+  is the real hub: the connection status dot label, the lesson/review
+  sections, the three-mode radiogroup («خودکار» checked default), the
+  retry door. Evidence: `download/v48-home-prod.png`,
+  `download/v48-offline-hub-prod.png`.
+
+**The OFFLINE-FIRST mission is COMPLETE and LIVE on
+https://hanaso.ir. Nothing pending.**

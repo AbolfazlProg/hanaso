@@ -607,9 +607,41 @@ screenshots. Evidence: `download/cp6-box-mobile-light.png`,
 `download/cp6-box-mobile-dark.png`, `download/cp6-box-final.png`,
 `download/cp6-settings-desktop.png`.
 
+## CP7/CP8/CP9 status (2026-12-23) — DONE (records in CHECKPOINT_LOG.md)
+
+- **CP7** `b36bb173` — the daily-goal message laws: the four-state law
+  (reached / go / exhausted-positive «مرورهای آماده امروز را انجام
+  دادی» / quiet) + the same-day reactivation copy; the counting LAW
+  (v47) untouched; the bar stays honest.
+- **CP8** `2bc94452` — the professional loading system: the anti-flash
+  top progress bar (visible→fading→gone, 12s cap) + 7 structural route
+  skeletons + the offline honest state + reduced-motion, zero new
+  libraries.
+- **CP9** `6e9fcd47` — the final audit + `RELEASE-READINESS.md` (the
+  16-area evidence matrix) + SW v11 (the final shell re-scrape).
+
+## RELEASED — 2026-12-23 — LIVE on production (nothing pending)
+
+- **`1.1.0-hanaso48-r02` @ `5bfb1f18a802…`** on https://hanaso.ir
+  (health ok:true) — the owner-ordered merge + deploy through the
+  standing SSH-free path: PR #316 squash-merged (`5ff1a630`), the
+  production-deploy pipeline (GHCR image + GitHub Release manifest),
+  the ttyd owner-terminal apply (manifest verify → backup →
+  digest-gated pull → staged swap → tier gates), production-verify
+  PUBLIC OK (run 51408682040).
+- The full release record — including the three CI gate fixes
+  (`258214d0` prettier, `ca81e9a6` unused imports, `b14cc70d` the
+  DB-less smoke contract on the CP-8 streaming-shell law) and the
+  live-only SMTP `extra_hosts` patch carried into git (`5bfb1f18`,
+  which made r02 after r01's fail-closed abort) — is the last section
+  of CHECKPOINT_LOG.md.
+- The real-browser QA on hanaso.ir verified: the home surfaces, the
+  goal card, the PWA install offer, the live `hanaso-pwa-v11` service
+  worker, and the `/offline` hub with the three-mode control.
+  Screenshots: `download/v48-home-prod.png`,
+  `download/v48-offline-hub-prod.png`.
+
 ## Next step
 
-CP7 — the daily-goal message laws (the counting LAW is live since v47):
-the queue-exhausted positive message («مرورهای آماده امروز را انجام
-دادی»), the new-user-no-due-cards neutral message, the same-day
-reactivation copy — the bar stays honest (<100% when exhausted).
+NONE — the mission is complete, merged, and live on production. The
+next owner order starts a new checkpoint file.
