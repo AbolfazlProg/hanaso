@@ -310,4 +310,4 @@ data-goal-message for the audit) + the two new fa messages.
 `go` and `reached` verified live; `quiet` unit-proven on the same wiring.
 Evidence: `download/cp7-goal-exhausted.png`.
 
-**Commit**: (recorded below after the push)
+**Commit**: `b36bb173` (pushed to `origin/fix/offline-first` immediately).
