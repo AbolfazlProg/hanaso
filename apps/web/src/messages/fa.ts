@@ -1455,6 +1455,7 @@ export const fa = {
     prepareFailed: 'آماده‌سازی ممکن نشد؛ دوباره تلاش کن.',
     pendingCount: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} مرور در انتظار همگام‌سازی`,
     syncCta: 'همگام‌سازی',
+    syncCtaDone: 'همگام شد',
     syncing: 'در حال همگام‌سازی…',
     syncDone: 'همگام‌سازی شد؛ همهٔ مرورها ثبت شدند. برای مرور آفلاین دوباره آماده‌سازی کن.',
     syncPartial: (sent: number, failed: number) =>

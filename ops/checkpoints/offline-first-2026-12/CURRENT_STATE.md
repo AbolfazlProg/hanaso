@@ -435,6 +435,29 @@ mounted in the root layout):
 - Gates: unit **2015/2015** (6 new back-guard laws) · typecheck ✓ eslint ✓
   prettier ✓ · build ✓.
 
+## CP6 status (2026-12-23) — DONE
+
+The offline review box redesign (VISUAL ONLY — the CP2 behavior laws
+untouched):
+
+- One compact card: `rounded-2xl border p-4` + the standard `mt-6` spacing
+  from its neighbors (no gluing); measured height 360px at 360×640 (the
+  old tall box shrank) with ZERO horizontal scroll.
+- The mode control is a proper SEGMENTED control (one row, three equal
+  segments — خودکار/دستی/غیرفعال — never wraps; the active segment rides
+  the indigo fill).
+- The prepared status is ONE line («۳ کارت برای مرور آفلاین آماده است
+  (تازه)»); the pending-sync badge rides the header row; the storage
+  estimate is a quiet sub-row under a hairline divider.
+- The action hierarchy is honest: the primary prepare/refresh (the shared
+  button module's letterpress tokens), the secondary sync (the line
+  affordance), the tertiary «شروع مرور آفلاین» as a quiet link.
+- Token-driven light + dark (no hardcoded colors); the manual filter is a
+  compact inline select (manual mode only).
+- Screenshots: `download/of-cp6-box-360-light.png`, `of-cp6-box-360-dark.png`,
+  `of-cp6-box-desktop.png` (all non-blank, verified).
+- Gates: unit 2015/2015 · typecheck ✓ eslint ✓ prettier ✓ · build ✓.
+
 ## Next step
 
-CP6 — the offline review box redesign.
+CP7 — the daily-goal law refinements.

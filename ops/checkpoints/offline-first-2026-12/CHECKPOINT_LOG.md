@@ -95,3 +95,11 @@
 - Browser QA (360x640): exit toast, allowed exit, runner→hub, station→map.
 - Gates: unit 2015/2015.
 - Commit: (this commit)
+
+## CP6 — the offline box redesign (2026-12-23)
+
+- offline-setup.tsx: the compact card (mt-6 spacing, 360px height at
+  360x640, no horizontal scroll), the segmented mode control, one-line
+  status, storage sub-row, the 3-level action hierarchy, light+dark.
+- Behavior unchanged (CP2 laws); unit 2015/2015.
+- Commit: (this commit)
