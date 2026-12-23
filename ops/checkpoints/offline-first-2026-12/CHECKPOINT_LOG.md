@@ -53,3 +53,59 @@ goal message laws (G8), and the route-level-empty loading system (G9).
 ships changes + that stage's tests + its own commit + docs + push.
 
 **Commit**: `7aa0b5a` (pushed to `origin/fix/offline-first` immediately).
+
+---
+
+## CP1 — the real whole-site offline foundation (2026-12-23)
+
+**Scope**: offline App Shell + account state kept + the automatic
+future-lesson pre-download + coexistence with the existing offline review
+engine — the four sub-goals of the checkpoint, with the KEEP list untouched
+(Review Queue / FSRS / Facet Selector / review sync NOT rebuilt).
+
+**Shipped (full detail in CURRENT_STATE.md §CP1):**
+
+- `composeStationRunnerData()` — ONE shared, answer-stripped composer for
+  the online station page + the new `GET /api/curriculum/lesson-pack`
+  (study-gate enforced: accounts + owner preview only; guest → 401
+  `lesson-pack/no_account`; the frontier from the REAL journey resolvers;
+  completed/locked/optional/draft never packed; `?count` 1..2; no-store).
+- IndexedDB v2: `lessons` store + learner-scoped rekeying of
+  `packs`/`pending` (G3 closed). The v1→v2 migration preserves every
+  record under `legacy` — no unsynced event is ever dropped by the schema
+  change; pending replay is learner-isolated + chronological.
+- `components/offline/lesson-preloader.tsx` — the auto pre-download engine
+  (once/session, fresh-skip dedupe, EXACT asset prefetch, scope mirror).
+- `/learn/offline` — the force-static lesson shell rendering the SAME
+  StationRunner with the honest offline degrade (`offline` prop): local
+  snapshots own the walk, no dead-network POST attempts, grading/hints/
+  completion degrade with connection-specific copy, the honest
+  offline-completion panel (nothing faked as registered — PART1-FIX-1
+  stands; the real queue-and-replay completion is CP-3's).
+- The `/offline` HUB (local truth: lessons + review deck + pending count).
+- SW v6: `/learn/offline` precached + `ignoreSearch` navigation matching
+  + MEDIA_CACHE_MAX 200.
+
+**Bugs found by the REAL tests (fixed in this checkpoint):** (1) a strict
+cache match dead-ended `/learn/offline?c=&s=` into the generic offline
+page — fixed with ignoreSearch navigation matching; (2) the standalone
+QA-server run lacked the static assets (the Docker copy steps replicated
+locally; `next start` is the sandbox QA path); (3) the guest pre-download
+leak — a signed guest cookie passed `requireLearner` and pre-downloaded a
+pack nobody owns — closed with the study-gate law on the route.
+
+**Tests (this stage):** +19 unit laws (11 lesson-pack route, 5
+lesson-store, 3 sync-engine, 1 SW-contract) — unit **1998/1998** ·
+typecheck/eslint ✓ · production build ✓ (`○ /learn/offline`).
+
+**Real-browser QA (the server KILLED — port verified closed):** the
+preloader saved the account-scoped pack + 7 cached assets while online;
+offline: `/` → the hub lists the lesson → the lesson OPENS (full runner,
+dialogue audio PLAYS from cache, walk advances, honest offline completion
+panel, offline reload works) → `/review/offline` intact → un-cached
+dynamic pages fall to the hub (no white screen) → the v1→v2 migration run
+live preserved the legacy pending op. Evidence:
+`download/cp1-offline-hub.png`, `download/cp1-offline-lesson-playing.png`,
+`download/cp1-offline-completion-panel.png`.
+
+**Commit**: (recorded below after the push)

@@ -93,6 +93,9 @@ export interface InlineDialoguePlayerProps {
    * Never auto-plays: the learner's own «پخش» press is the user-gesture chain.
    */
   startAtLine?: string | null;
+  /** OFFLINE-FIRST CP-1: the local-pack render mode — the prediction grading
+   *  is server-only (SKL-013); offline the honest note replaces the verdict. */
+  offline?: boolean;
 }
 
 export function InlineDialoguePlayer({
@@ -104,6 +107,7 @@ export function InlineDialoguePlayer({
   firstListen = false,
   itemLabels,
   startAtLine = null,
+  offline = false,
 }: InlineDialoguePlayerProps) {
   const prediction = block.prediction;
   const [picked, setPicked] = useState<string | null>(null);
@@ -114,6 +118,14 @@ export function InlineDialoguePlayer({
   const pick = async (optionId: string) => {
     if (picked !== null) return;
     setPicked(optionId);
+    /* OFFLINE-FIRST CP-1: no round-trip against a dead network — the honest
+     * connection note replaces the verdict (the same UX the 12s-abort path
+     * produces, without the wait). */
+    if (offline) {
+      setCorrect(null);
+      setRevealFa(fa.curriculum.gradingOfflineNote);
+      return;
+    }
     // PART1-FIX-6 (owner field report 2026-12-05): time-boxed POST — an
     // unbounded fetch on a stalled connection left the prediction UI frozen
     // with no feedback (page refresh was the only recovery).

@@ -152,6 +152,16 @@ export interface StationRunnerProps {
   station: ClientStation;
   chapter: Pick<Chapter, 'words' | 'expressions' | 'idioms'>;
   /**
+   * OFFLINE-FIRST CP-1: true when this runner renders from a local lesson
+   * pack (the /learn/offline shell). The walk stays fully local (snapshots
+   * own the position, no server anchor fetch, no enter/progress POSTs);
+   * grading, hints and completion degrade HONESTLY — «نیازمند اتصال» — and
+   * never fake a server registration (PART1-FIX-1's law stands: no escape
+   * past an ungraded question, no offline completion). The real
+   * queue-and-replay completion lands in CP-3.
+   */
+  offline?: boolean;
+  /**
    * TASK-LEARNING-10 §6 — the next CORE station on the learning map after this
    * one (server-resolved from the real chapter data, same core-path ordering
    * the island map uses). Drives the completion CTA: present → «رفتن به
@@ -271,13 +281,20 @@ export interface StationRunnerProps {
 }
 
 /** Grading round-trip for one block interaction. */
-async function gradeBlock(payload: {
-  chapterSlug: string;
-  stationSlug: string;
-  blockId: string;
-  stepIndex?: number;
-  answer: { kind: string; optionId?: string; orderedIds?: string[]; chipOrder?: string[]; nameValue?: string };
-}): Promise<{ correct: boolean; feedbackFa: string } | null> {
+async function gradeBlock(
+  payload: {
+    chapterSlug: string;
+    stationSlug: string;
+    blockId: string;
+    stepIndex?: number;
+    answer: { kind: string; optionId?: string; orderedIds?: string[]; chipOrder?: string[]; nameValue?: string };
+  },
+  offline = false,
+): Promise<{ correct: boolean; feedbackFa: string } | null> {
+  /* OFFLINE-FIRST CP-1: block grading is server-side (SKL-013) — offline no
+   * round-trip is attempted (the null outcome is the honest answer; the site
+   * shows the connection-specific copy and the ask stays re-answerable). */
+  if (offline) return null;
   try {
     const res = await fetch('/api/curriculum/station', {
       method: 'POST',
@@ -519,6 +536,7 @@ export function StationRunner(props: StationRunnerProps) {
     hostWordAudioByKanaId,
     exampleAudioByWord,
     chapterSlug,
+    offline = false,
   } = props;
   const router = useRouter();
   /*
@@ -614,8 +632,12 @@ export function StationRunner(props: StationRunnerProps) {
   const [completionFailure, setCompletionFailure] = useState<
     | { kind: 'prerequisites'; prerequisites: { slug: string; titleFa: string }[] }
     | { kind: 'criterion'; threshold: number | null; score: number | null }
+    | { kind: 'offline' }
     | null
   >(null);
+  /** OFFLINE-FIRST CP-1 — the walk finished offline: the honest pending panel
+   *  (nothing registered; the local snapshot carries the walk back online). */
+  const [offlineCompletion, setOfflineCompletion] = useState(false);
   /**
    * Issue #102: earned exercise results per block id — they live OUTSIDE the
    * current step, so stepping back (and forward again) never loses them. A
@@ -749,13 +771,20 @@ export function StationRunner(props: StationRunnerProps) {
       clearWalkSnapshot(chapterSlug, station.slug);
       setRestartNotice(true);
       window.setTimeout(() => setRestartNotice(false), 6000);
-      void fetchServerResume(chapterSlug, station.slug)
-        .then((resume) => {
-          // only the server's completion record still matters after a restart
-          // (the station may have been finished on another device meanwhile)
-          if (resume?.kind === 'completed') setCompleted(true);
-        })
-        .finally(() => setResumeSettled(true));
+      /* OFFLINE-FIRST CP-1: no server round-trip offline — the local snapshot
+       * law owns the walk; the completion verdict can only come from the
+       * server (an offline fetch would fail fast and settle null anyway). */
+      if (!offline) {
+        void fetchServerResume(chapterSlug, station.slug)
+          .then((resume) => {
+            // only the server's completion record still matters after a restart
+            // (the station may have been finished on another device meanwhile)
+            if (resume?.kind === 'completed') setCompleted(true);
+          })
+          .finally(() => setResumeSettled(true));
+      } else {
+        setResumeSettled(true);
+      }
       return;
     }
     let snapshot = loadWalkSnapshot(chapterSlug, station.slug);
@@ -807,7 +836,11 @@ export function StationRunner(props: StationRunnerProps) {
     // completion.
     // TL-10 §6: `completed` → the station re-renders its completion state
     // (refresh/re-visit never loses it, and the walk never silently restarts).
-    void fetchServerResume(chapterSlug, station.slug)
+    // OFFLINE-FIRST CP-1: offline there is no server to consult — the local
+    // snapshot IS the walk (its 7-day TTL still applies above).
+    const consultServer = !offline;
+    if (consultServer) {
+      void fetchServerResume(chapterSlug, station.slug)
       .then((resume) => {
         if (!resume) return;
         const emptyWalk =
@@ -869,6 +902,9 @@ export function StationRunner(props: StationRunnerProps) {
         }
       })
       .finally(() => setResumeSettled(true));
+    } else {
+      setResumeSettled(true);
+    }
     /* Part-2 ط (?block= deep link): the validated block id from the URL moves
      * the walk pointer AFTER the restore machinery — it is the deepest
      * override (the anchor-dialogue CTA's return path), pointer-only. */
@@ -877,9 +913,9 @@ export function StationRunner(props: StationRunnerProps) {
       if (target !== null) setStep(target);
     }
     // restore + fallback run exactly once per mount (deps limited on purpose;
-    // replayMode/restartRequested are per-mount URL props — stable for the
+    // replayMode/restartRequested/offline are per-mount URL props — stable for the
     // mount, and restoreChecked already guarantees a single execution).
-  }, [replayMode, restartRequested]);
+  }, [replayMode, restartRequested, offline]);
 
   /* ---------------- WP-5: persist + sync on every meaningful transition ------ */
   const persistedRef = useRef<StationWalkSnapshot | null>(null);
@@ -908,13 +944,18 @@ export function StationRunner(props: StationRunnerProps) {
        * completion POST waits for it (pending progress is persisted BEFORE
        * `complete` fires; the mission's ordering rule). Never blocks the walk:
        * the await in finishSession is bounded and syncWalkPosition never
-       * rejects (its own catch keeps the walk offline-safe). */
-      inFlightSyncRef.current = syncWalkPosition(step === 0 ? 'enter' : 'progress', {
-        chapterSlug,
-        stationSlug: station.slug,
-        currentBlockId: block.id,
-        stepIndex: step,
-      });
+       * rejects (its own catch keeps the walk offline-safe).
+       * OFFLINE-FIRST CP-1: offline the anchor write is SKIPPED — the local
+       * snapshot (saved above, unconditionally) carries the walk; the online
+       * resume flow refreshes the anchor when the learner is back. */
+      if (!offline) {
+        inFlightSyncRef.current = syncWalkPosition(step === 0 ? 'enter' : 'progress', {
+          chapterSlug,
+          stationSlug: station.slug,
+          currentBlockId: block.id,
+          stepIndex: step,
+        });
+      }
     }
   }, [restoreChecked, step, blockResults, exerciseProgress, kanaCardStages, sessionScore]);
 
@@ -949,6 +990,23 @@ export function StationRunner(props: StationRunnerProps) {
       if (replayMode || localReplay) {
         setReplayEnded(true);
         clearWalkSnapshot(chapterSlug, station.slug);
+        completingRef.current = false;
+        return;
+      }
+      /* OFFLINE-FIRST CP-1: offline the completion POST is NOT attempted —
+       * no 3×transport retries against a dead network (the «no infinite
+       * loading» law). The walk snapshot is KEPT (never cleared — nothing
+       * registered), the honest offline panel explains that registration
+       * needs a connection, and back online the learner re-enters the lesson:
+       * the snapshot resumes the walk and the completion registers for real.
+       * PART1-FIX-1's law stands — nothing is ever faked as completed. */
+      if (offline) {
+        setSessionScore(score);
+        completionFailedRef.current = true;
+        setCompleting(false);
+        setCompletionFailed(true);
+        setCompletionFailure({ kind: 'offline' });
+        setOfflineCompletion(true);
         completingRef.current = false;
         return;
       }
@@ -1112,6 +1170,8 @@ export function StationRunner(props: StationRunnerProps) {
   /** TL-13 (A-3): the retry button re-submits the last earned payload. */
   const retryCompletion = useCallback(() => {
     const { score, taskCompleted } = lastCompletionRef.current;
+    setOfflineCompletion(false);
+    setCompletionFailure(null);
     void finishSession(score, taskCompleted);
   }, [finishSession]);
 
@@ -1423,6 +1483,7 @@ export function StationRunner(props: StationRunnerProps) {
             );
           }}
           relatedExamplesByKanaId={relatedExamplesByKanaId}
+          offline={offline}
           onKanaProgress={(progress: { stage: string }) => {
             if (block.kind !== 'kana-card') return;
             setKanaCardStages((prev) =>
@@ -1697,6 +1758,26 @@ export function StationRunner(props: StationRunnerProps) {
           </button>
         </div>
       )}
+      {/*
+       * OFFLINE-FIRST CP-1 — the honest OFFLINE completion panel: the walk
+       * finished, NOTHING registered (the server is the only registrar —
+       * PART1-FIX-1's law), the local snapshot keeps the walk, and the
+       * recovery is re-entering the lesson once online (the snapshot resumes;
+       * the completion then registers for real). Positive tone — the study
+       * time is real work, never an error state.
+       */}
+      {offlineCompletion && !completed && !completing && (
+        <div
+          role="status"
+          data-completion-offline
+          className="flex flex-col gap-2 rounded-md border border-ai bg-card p-4"
+        >
+          <p className="text-body font-bold text-ai">{fa.offlineLesson.completionPendingTitle}</p>
+          <p className="text-small leading-[var(--leading-fa)] text-ink-soft">
+            {fa.offlineLesson.completionPendingBody}
+          </p>
+        </div>
+      )}
       {completionFailed && !completed && !completing && !completionFailure && (
         <div
           role="alert"
@@ -1941,6 +2022,7 @@ function BlockView({
   onWritingDone,
   relatedExamplesByKanaId,
   taughtKana,
+  offline = false,
 }: {
   block: ClientTeachingBlock;
   stationSlug: string;
@@ -1980,6 +2062,9 @@ function BlockView({
   exampleAudioByWord?: Record<string, { opus: string; m4a: string } | null>;
   /** True on the last authored block (drives the skip-panel CTA label). */
   isLastBlock: boolean;
+  /** OFFLINE-FIRST CP-1: the local-pack render mode (honest degrade of the
+   *  server-graded surfaces; see StationRunnerProps.offline). */
+  offline?: boolean;
   /**
    * Issue #102: the block's already-earned exercise score (null = not completed
    * yet — render the live ExerciseSession). Only meaningful for exercise blocks.
@@ -2045,6 +2130,7 @@ function BlockView({
             bundle={dialogueScene}
             firstListen={dialogueFirstListen === true}
             itemLabels={dialogueItemLabels}
+            offline={offline}
           />
         );
       }
@@ -2350,6 +2436,7 @@ function BlockView({
           audioByLine={audioByLine}
           audioFallbackByLine={audioFallbackByLine}
           audioAvailable={audioAvailable}
+          offline={offline}
         />
       );
 
@@ -2363,6 +2450,7 @@ function BlockView({
           audioByLine={audioByLine}
           audioFallbackByLine={audioFallbackByLine}
           audioAvailable={audioAvailable}
+          offline={offline}
         />
       );
 
@@ -2589,6 +2677,7 @@ function BlockView({
           chapterSlug={chapterSlug}
           stationSlug={stationSlug}
           exampleAudioByWord={exampleAudioByWord}
+          offline={offline}
         />
       );
 
@@ -2645,7 +2734,13 @@ function BlockView({
           {block.miniTable && <RuleTableView table={block.miniTable} dir={block.miniTable.dir} />}
           {block.ask && (
             <div className="mt-4">
-              <MicroAskPanel chapterSlug={chapterSlug} stationSlug={stationSlug} blockId={block.id} ask={block.ask} />
+              <MicroAskPanel
+                chapterSlug={chapterSlug}
+                stationSlug={stationSlug}
+                blockId={block.id}
+                ask={block.ask}
+                offline={offline}
+              />
             </div>
           )}
         </section>
@@ -2751,6 +2846,7 @@ function BlockView({
             onReturnToBlock={onReturnToBlock}
             initialProgress={exerciseInitialProgress}
             onProgress={onExerciseProgress}
+            offline={offline}
           />
         </section>
       );
@@ -2779,6 +2875,7 @@ function BlockView({
           chapterSlug={chapterSlug}
           speakers={speakers}
           onSceneDone={onSceneDone}
+          offline={offline}
         />
       );
 
@@ -2915,6 +3012,7 @@ function BlockView({
             firstListen={dialogueFirstListen === true}
             itemLabels={dialogueItemLabels}
             startAtLine={dialogueStartAtLine ?? null}
+            offline={offline}
           />
         );
       }
@@ -3164,11 +3262,13 @@ function MicroAskPanel({
   stationSlug,
   blockId,
   ask,
+  offline = false,
 }: {
   chapterSlug: string;
   stationSlug: string;
   blockId: string;
   ask: { questionFa: string; options: { id: string; label: string }[] };
+  offline?: boolean;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string } | null>(null);
@@ -3183,12 +3283,15 @@ function MicroAskPanel({
     setPicked(optionId);
     setBusy(true);
     setSendFailed(false);
-    const result = await gradeBlock({
-      chapterSlug,
-      stationSlug,
-      blockId,
-      answer: { kind: 'option', optionId },
-    });
+    const result = await gradeBlock(
+      {
+        chapterSlug,
+        stationSlug,
+        blockId,
+        answer: { kind: 'option', optionId },
+      },
+      offline,
+    );
     if (result) setOutcome(result);
     else setSendFailed(true);
     setBusy(false);
@@ -3220,7 +3323,7 @@ function MicroAskPanel({
       </div>
       {sendFailed && outcome === null && (
         <p role="alert" className="mt-3 rounded-md border border-error bg-card p-3 text-small text-ink">
-          {fa.curriculum.gradingUnavailable}
+          {offline ? fa.curriculum.gradingOfflineNote : fa.curriculum.gradingUnavailable}
         </p>
       )}
       {outcome && (
@@ -3245,11 +3348,13 @@ function RuleContrastBlock({
   chapterSlug,
   stationSlug,
   exampleAudioByWord,
+  offline = false,
 }: {
   block: Extract<ClientTeachingBlock, { kind: 'rule-contrast' }>;
   chapterSlug: string;
   stationSlug: string;
   exampleAudioByWord?: Record<string, { opus: string; m4a: string } | null>;
+  offline?: boolean;
 }) {
   const urlsA = exampleAudioByWord?.[block.a.ja] ?? null;
   const urlsB = exampleAudioByWord?.[block.b.ja] ?? null;
@@ -3278,7 +3383,13 @@ function RuleContrastBlock({
         </button>
       )}
       {block.ask && (
-        <MicroAskPanel chapterSlug={chapterSlug} stationSlug={stationSlug} blockId={block.id} ask={block.ask} />
+        <MicroAskPanel
+          chapterSlug={chapterSlug}
+          stationSlug={stationSlug}
+          blockId={block.id}
+          ask={block.ask}
+          offline={offline}
+        />
       )}
     </section>
   );
@@ -3292,6 +3403,7 @@ function DiscoveryBlock({
   audioByLine,
   audioFallbackByLine,
   audioAvailable,
+  offline = false,
 }: {
   block:
     | Extract<ClientTeachingBlock, { kind: 'guided-discovery' }>
@@ -3302,6 +3414,7 @@ function DiscoveryBlock({
   audioByLine: Record<string, string>;
   audioFallbackByLine?: Record<string, string>;
   audioAvailable: boolean;
+  offline?: boolean;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string } | null>(null);
@@ -3314,12 +3427,15 @@ function DiscoveryBlock({
     setPicked(optionId);
     setBusy(true);
     setSendFailed(false);
-    const result = await gradeBlock({
-      chapterSlug,
-      stationSlug,
-      blockId: block.id,
-      answer: { kind: 'option', optionId },
-    });
+    const result = await gradeBlock(
+      {
+        chapterSlug,
+        stationSlug,
+        blockId: block.id,
+        answer: { kind: 'option', optionId },
+      },
+      offline,
+    );
     if (result) setOutcome(result);
     else setSendFailed(true);
     setBusy(false);
@@ -3386,7 +3502,7 @@ function DiscoveryBlock({
       </div>
       {sendFailed && outcome === null && (
         <p role="alert" className="rounded-md border border-error bg-card p-3 text-small text-ink">
-          {fa.curriculum.gradingUnavailable}
+          {offline ? fa.curriculum.gradingOfflineNote : fa.curriculum.gradingUnavailable}
         </p>
       )}
       {outcome && (
@@ -3406,12 +3522,14 @@ function CharacterSceneBlock({
   chapterSlug,
   speakers,
   onSceneDone,
+  offline = false,
 }: {
   block: Extract<ClientTeachingBlock, { kind: 'character-scene' }>;
   stationSlug: string;
   chapterSlug: string;
   speakers: Record<string, string>;
   onSceneDone: () => void;
+  offline?: boolean;
 }) {
   const [stepIndex, setStepIndex] = useState(0);
   const [reply, setReply] = useState<Record<number, { ok: boolean }>>({});
@@ -3443,13 +3561,16 @@ function CharacterSceneBlock({
     } else {
       answer = { kind: 'build', chipOrder: built, nameValue };
     }
-    const result = await gradeBlock({
-      chapterSlug,
-      stationSlug,
-      blockId: block.id,
-      stepIndex,
-      answer,
-    });
+    const result = await gradeBlock(
+      {
+        chapterSlug,
+        stationSlug,
+        blockId: block.id,
+        stepIndex,
+        answer,
+      },
+      offline,
+    );
     /* PART1-FIX-1: on a transport failure the step is NOT marked answered —
      * the reply panel stays open (the «ادامه» gate needs a real registration). */
     if (result) setReply((r) => ({ ...r, [stepIndex]: { ok: result.correct } }));
@@ -3575,7 +3696,7 @@ function CharacterSceneBlock({
             )}
             {sendFailed && i === stepIndex && !answered && (
               <p role="alert" className="mt-3 rounded-md border border-error bg-card p-3 text-small text-ink">
-                {fa.curriculum.gradingUnavailable}
+                {offline ? fa.curriculum.gradingOfflineNote : fa.curriculum.gradingUnavailable}
               </p>
             )}
             {answered && (

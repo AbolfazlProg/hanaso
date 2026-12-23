@@ -190,7 +190,86 @@
 QA users may be reset/re-seeded; production data untouched; builds run
 in the sandbox / GitHub Actions.
 
+## CP1 status (2026-12-23) — DONE
+
+**What shipped (the real whole-site offline foundation):**
+
+1. **ONE shared composer** — `src/modules/curriculum/station-payload.ts`:
+   `composeStationRunnerData()` extracted verbatim from the station page; the
+   online page and the pack API now compose the SAME answer-stripped payload
+   (SKL-013 pinned by a JSON-parity unit test). `collectStationAssetUrls()`
+   lists exactly the lesson's real static assets.
+2. **`GET /api/curriculum/lesson-pack`** — the study-gate law enforced
+   (account or owner-preview; a signed GUEST identity is 401
+   `lesson-pack/no_account` — pre-download happens after an online LOGIN);
+   the frontier comes from `resolveLearnerJourney` + `resolveJourney` (the
+   SAME resolver the home/map use — completed/locked/optional stations are
+   never packed; draft chapters never packable); `?count` bounded 1..2;
+   `no-store`.
+3. **IndexedDB v2 — learner scoping (G3 closed)**: `hanaso-offline` v2 adds
+   the `lessons` store and rekeys `packs`/`pending` under
+   `${learnerId}:…` keys. The v1→v2 migration PRESERVES every record under
+   the `legacy` scope (verified live in the browser: a legacy pending op
+   survived with its clientReviewId intact). Pending ops replay ONLY under
+   their own learner's session; legacy ops keep today's semantics (replay
+   under the current session — never dropped). Replay is now chronological
+   (`at`-sorted — CP-3's per-item ordering foundation). Explicit logout
+   still deletes NOTHING (the task law).
+4. **The lesson pre-download engine** — `components/offline/lesson-preloader.tsx`
+   (root layout, beside the review engine): auto mode + online + once per
+   browser session; skips fresh (<24h) packs (no duplicate downloads);
+   prefetches EXACTLY `assetUrls` skipping what the SW cache already holds;
+   the learner scope mirror (`hanaso.learnerId.v1`) rides the pack envelope.
+   Honest frontier note: with the linear kana prerequisite chain the
+   actionable set is ONE station at a time (locked = never pre-downloaded —
+   the task law); branching chapters can pack two.
+5. **`/learn/offline`** — a force-static shell (SW-precached, `○` in the
+   build output) that reads `?c=&s=` packs from IndexedDB and renders the
+   SAME StationRunner with the new `offline` prop.
+6. **The honest offline degrade** (PART1-FIX-1's law stands — nothing is
+   faked as graded/completed): no server-resume fetch, no enter/progress
+   POSTs (the LOCAL walk snapshot owns the position — it survives reload
+   offline and resumes online); grade/grade-block/hint/completion never
+   attempt the dead network (no 3×backoff/12s-abort hangs — the
+   no-infinite-loading law) and show the connection-specific copy
+   («بررسی پاسخ به اینترنت نیاز دارد…»); the walk-end panel is the honest
+   pending state («پیشرفتت روی همین دستگاه ذخیره شده…»).
+7. **The offline hub** — `/offline` upgraded from a bare message to the
+   local-truth home: pre-downloaded lessons (deep links), the review deck +
+   pending sync count, honest needs-connection notes.
+8. **SW v6** — `/learn/offline` precached; navigations match precached
+   pages with `ignoreSearch` (the ?c=&s= coordinates — found and fixed by
+   the REAL offline test); MEDIA_CACHE_MAX 80→200 (lesson audio shares the
+   cache with the review deck).
+
+**CP1 stage tests:** 11 lesson-pack route laws (auth/count/frontier/
+path-movement/SKL-013/assets/draft/no-store/parity), 5 lesson-store laws
+(scoping/TTL/delete), 3 new sync-engine laws (G3 isolation, legacy
+preservation, chronological order), 1 SW-contract law (v6 precache +
+ignoreSearch navigation) — unit **1998/1998** · typecheck/eslint ✓ ·
+production build ✓ (`○ /learn/offline` static).
+
+**Real-browser QA (server KILLED — real offline, not emulation):**
+- register/login a fresh learner through the real API/UI → the preloader
+  saved the frontier pack under the ACCOUNT scope + 7 assets in the media
+  cache;
+- server killed (port verified closed) → `/` answers the offline HUB with
+  the lesson listed → opening it renders the full StationRunner (dialogue
+  player, walk) → the dialogue AUDIO PLAYS from the pre-downloaded cache
+  («خط 2 از 3 · در حال پخش») → the walk advances block-by-block → the
+  walk-end shows the honest offline completion panel → offline RELOAD
+  still works;
+- `/review/offline` still opens offline (coexistence intact);
+- `/learn` (un-cached dynamic) falls to the hub — no white screen;
+- the v1→v2 IDB migration run live: the legacy pending op preserved and
+  rekeyed (`legacy:…`, clientReviewId intact).
+Evidence: `download/cp1-offline-hub.png`,
+`download/cp1-offline-lesson-playing.png`,
+`download/cp1-offline-completion-panel.png`.
+
 ## Next step
 
-CP1 — the offline App Shell + local valid data + lesson pre-download
-design, building on the KEEP list above.
+CP2 — the three modes with real behavioral differences + the storage
+management surfaces (per-lesson download button + size display for the
+manual door, storage usage/quota/limits honesty, safe cleanup with
+confirmation), building on the CP1 preloader + lessons store.

@@ -1,12 +1,13 @@
 /*
  * HANASO — the service worker (Phase-3 CP-1, 2026-12-21; push from
- * HOME-DASHBOARD CP-2, 2026-12-20).
+ * HOME-DASHBOARD CP-2, 2026-12-20; OFFLINE-FIRST CP-1, 2026-12-23).
  *
  * Dependency-free, same-origin (/sw.js), three responsibilities:
  *  1. `push` → show the reminder notification (fa);
  *  2. `notificationclick` → focus an open HANASO tab or open the payload url;
- *  3. offline resilience (NEW — Phase-3 CP-1):
- *     - precache the static offline shell + manifest + icons at install;
+ *  3. offline resilience (Phase-3 CP-1, hardened in FINAL-QUALITY CP-2):
+ *     - precache the static offline shell + the offline lesson shell + the
+ *       offline review shell + manifest + icons at install;
  *     - same-origin GET navigation: network first, offline shell on failure;
  *     - hashed static assets: cache-first; media (audio/writing data):
  *       stale-while-revalidate with a bounded cache;
@@ -14,17 +15,25 @@
  *       a cached review submission or session read would be a lie).
  *     - `message` SKIP_WAITING → the explicit update action only (the new
  *       worker waits; the app never reloads the learner behind their back).
+ *
+ * OFFLINE-FIRST CP-1 (v6): the MEDIA bound rises 80 → 200 — the lesson
+ * pre-download shares this cache with the review deck (a station carries
+ * ~30–60 audio pairs; the old bound would evict the review deck's audio the
+ * moment two lessons landed). Still FIFO-bounded, still quota-respectful.
  */
-const VERSION = 'hanaso-pwa-v5';
+const VERSION = 'hanaso-pwa-v6';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
-const MEDIA_CACHE_MAX = 80;
+const MEDIA_CACHE_MAX = 200;
 const OFFLINE_URL = '/offline';
 const PRECACHE = [
   OFFLINE_URL,
   /* PHASE-3 CP-2 — the offline review shell (static, no server data). */
   '/review/offline',
+  /* OFFLINE-FIRST CP-1 — the offline LESSON shell (static, reads the pack
+   * from IndexedDB; the precached page answers for itself while offline). */
+  '/learn/offline',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -49,12 +58,12 @@ self.addEventListener('install', (event) => {
 /**
  * The offline pages are server-rendered shells whose client chunks are hashed
  * per build. The HTML links them, so the worker reads those links (and the
- * CSS font/media URLs) at install and caches exactly what the two shells need
- * — nothing speculative, and a missing chunk never fails the install.
+ * CSS font/media URLs) at install and caches exactly what the THREE shells
+ * need — nothing speculative, and a missing chunk never fails the install.
  */
 async function precacheShellAssets(cache) {
   const urls = new Set();
-  for (const page of [OFFLINE_URL, '/review/offline']) {
+  for (const page of [OFFLINE_URL, '/review/offline', '/learn/offline']) {
     try {
       const response = await fetch(page);
       if (!response.ok) continue;
@@ -142,9 +151,12 @@ async function networkFirstNavigation(req) {
   try {
     return await fetch(req);
   } catch {
-    /* A precached page (the offline review shell) answers for ITSELF; only
-     * an un-cached URL falls back to the generic offline page. */
-    const own = await caches.match(req, { ignoreSearch: false });
+    /* A precached page (the offline lesson/review shells) answers for
+     * ITSELF — with ignoreSearch, because the offline lesson shell carries
+     * its station coordinates in ?c=&s= (the static page reads them from
+     * IndexedDB, never from the network); only an un-cached URL falls back
+     * to the generic offline page. */
+    const own = await caches.match(req, { ignoreSearch: true });
     if (own) return own;
     const shell = await caches.match(OFFLINE_URL, { ignoreSearch: true });
     if (shell) return shell;

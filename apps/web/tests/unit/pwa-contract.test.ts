@@ -67,6 +67,18 @@ describe('service worker — offline shell, cache policy, safe update', () => {
     expect(sw).toContain('cache.addAll(PRECACHE)');
   });
 
+  it('OFFLINE-FIRST CP-1 (v6): the offline LESSON shell is precached and navigations match it ignoring ?c=&s=', () => {
+    /* The lesson shell is static (reads its pack from IndexedDB); its station
+     * coordinates ride the query string, so the offline fallback must match
+     * the precached page by PATH (ignoreSearch) — a strict match dead-ends
+     * /learn/offline?c=...&s=... into the generic offline page. */
+    expect(sw).toContain("'/learn/offline'");
+    expect(sw).toContain('const VERSION = \'hanaso-pwa-v6\'');
+    expect(sw).toContain('MEDIA_CACHE_MAX = 200');
+    const nav = sw.slice(sw.indexOf('async function networkFirstNavigation'), sw.indexOf('async function cacheFirst'));
+    expect(nav).toContain('ignoreSearch: true');
+  });
+
   it('never caches /api/* (user data + auth stay network-only)', () => {
     expect(sw).toContain("url.pathname.startsWith('/api/')");
     expect(sw).toMatch(/if \(url\.pathname\.startsWith\('\/api\/'\)\) return;/);

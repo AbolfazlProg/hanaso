@@ -11,29 +11,40 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { memory } = vi.hoisted(() => ({
-  memory: { packs: new Map<string, unknown>(), pending: new Map<string, unknown>() },
+  memory: {
+    packs: new Map<string, unknown>(),
+    pending: new Map<string, unknown>(),
+    lessons: new Map<string, unknown>(),
+  },
 }));
 
-vi.mock('@/modules/offline/idb', () => ({
-  PACK_STORE: 'packs',
-  PENDING_STORE: 'pending',
-  idbPut: vi.fn(async (store: string, value: { filter?: string; id?: string }) => {
-    const key = String(store === 'packs' ? value.filter : value.id);
-    (store === 'packs' ? memory.packs : memory.pending).set(key, value);
-  }),
-  idbGet: vi.fn(
-    async (store: string, key: string) => (store === 'packs' ? memory.packs : memory.pending).get(key) ?? null,
-  ),
-  idbGetAll: vi.fn(async (store: string) => [...(store === 'packs' ? memory.packs : memory.pending).values()]),
-  idbDelete: vi.fn(async (store: string, key: string) => {
-    (store === 'packs' ? memory.packs : memory.pending).delete(key);
-  }),
-  idbClear: vi.fn(async (store: string) => {
-    (store === 'packs' ? memory.packs : memory.pending).clear();
-  }),
-  idbCount: vi.fn(async (store: string) => (store === 'packs' ? memory.packs : memory.pending).size),
-  idbClose: vi.fn(async () => undefined),
-}));
+vi.mock('@/modules/offline/idb', () => {
+  const store = (name: string): Map<string, unknown> =>
+    name === 'packs' ? memory.packs : name === 'pending' ? memory.pending : memory.lessons;
+  return {
+    PACK_STORE: 'packs',
+    PENDING_STORE: 'pending',
+    LESSON_STORE: 'lessons',
+    LEGACY_SCOPE: 'legacy',
+    scopedKey: (learnerId: string, id: string) => `${learnerId}:${id}`,
+    idbPut: vi.fn(async (name: string, value: { key?: string; filter?: string; id?: string }) => {
+      const key = String(value.key ?? (name === 'packs' ? value.filter : value.id));
+      store(name).set(key, value);
+    }),
+    idbGet: vi.fn(async (name: string, key: string) => store(name).get(key) ?? null),
+    idbGetAll: vi.fn(async (name: string) => [...store(name).values()]),
+    idbGetAllByScope: vi.fn(async (name: string, learnerId: string) =>
+      [...store(name).values()].filter((v) => (v as { learnerId?: string }).learnerId === learnerId)),
+    idbDelete: vi.fn(async (name: string, key: string) => {
+      store(name).delete(key);
+    }),
+    idbClear: vi.fn(async (name: string) => {
+      store(name).clear();
+    }),
+    idbCount: vi.fn(async (name: string) => store(name).size),
+    idbClose: vi.fn(async () => undefined),
+  };
+});
 
 import {
   clearPending,
@@ -140,9 +151,52 @@ describe('offline queue + sync', () => {
       preparedAt: '2026-12-21T09:00:00.000Z',
       expiresAt: '2026-12-28T09:00:00.000Z',
     };
-    await savePack(pack);
-    expect((await listPacks()).map((p) => p.filter)).toEqual(['vocab']);
+    await savePack('learner-1', pack);
+    expect((await listPacks('learner-1')).map((p) => p.filter)).toEqual(['vocab']);
+    /* The G3 law: another learner's scope never sees this pack. */
+    expect(await listPacks('learner-2')).toEqual([]);
     await clearPending();
     expect(await pendingReviews()).toEqual([]);
+  });
+
+  /* -------------------------------------------- OFFLINE-FIRST CP-1 laws */
+
+  it('the G3 law: another learner\'s pending ops are NEVER replayed under this session', async () => {
+    await enqueueReview(op(ID_A), 'learner-1');
+    await enqueueReview(op(ID_B), 'learner-2');
+    const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(okResponse()));
+    vi.stubGlobal('fetch', fetchMock);
+    /* learner-1's view: ONLY their own op is eligible. */
+    const mine = await pendingReviews('learner-1');
+    expect(mine.map((p) => p.id)).toEqual([ID_A]);
+    /* The legacy-scope session (no mirror): no eligible ops → nothing sent,
+     * nothing lost — the two ops stay queued for their own learners. */
+    const result = await syncPendingReviews();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(result).toEqual({ sent: 0, failed: 0, remaining: 0, offline: false });
+    expect((await pendingReviews('learner-1')).map((p) => p.id)).toEqual([ID_A]);
+    expect((await pendingReviews('learner-2')).map((p) => p.id)).toEqual([ID_B]);
+  });
+
+  it('a legacy (pre-v2) op keeps today\'s law: replayed under the current session, deleted on ok', async () => {
+    await enqueueReview(op(ID_A), 'legacy');
+    const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(okResponse()));
+    vi.stubGlobal('fetch', fetchMock);
+    const mine = await pendingReviews('learner-1');
+    expect(mine.map((p) => p.id)).toEqual([ID_A]); // legacy rides along
+    const result = await syncPendingReviews(); // 'legacy' scope replays legacy ops
+    expect(result.sent).toBe(1);
+    expect(await pendingReviews('learner-1')).toEqual([]);
+  });
+
+  it('the replay order is CHRONOLOGICAL (the per-item ordering law\'s foundation)', async () => {
+    const late = op(ID_A);
+    late.at = Date.now() + 5000;
+    await enqueueReview(late, 'learner-1');
+    const early = op(ID_B);
+    early.at = Date.now() - 5000;
+    await enqueueReview(early, 'learner-1');
+    const ops = await pendingReviews('learner-1');
+    expect(ops.map((p) => p.id)).toEqual([ID_B, ID_A]);
   });
 });

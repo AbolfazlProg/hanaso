@@ -1018,6 +1018,11 @@ export const fa = {
     wordTranslitLabel: 'آوانویسی',
     gradingUnavailable: 'ارتباط با سرور برقرار نشد — نمره‌گذاری فعلاً در دسترس نیست؛ بعداً دوباره تلاش کن.',
     gradingUnavailableTitle: 'نمره‌گذاری در دسترس نیست',
+    /* OFFLINE-FIRST CP-1: the connection-specific copy — the offline lesson
+     * honestly names the cause (no network) and the recovery (send again
+     * once online). Never a fake verdict. */
+    gradingOfflineNote:
+      'بررسی پاسخ به اینترنت نیاز دارد — پاسخت همین‌جا می‌ماند؛ پس از اتصال با «تلاش دوبارهٔ ارسال» ثبت می‌شود.',
     /* PART1-FIX-1: the unregistered-attempt re-send — the SAME answer goes back
      * at the SAME attempt number (the ladder is not consumed by an outage). */
     gradingRetrySend: 'تلاش دوبارهٔ ارسال',
@@ -1433,6 +1438,26 @@ export const fa = {
     guestDoorLoginCta: 'ورود به حساب',
     guestDoorSignupCta: 'ساخت حساب رایگان',
     guestDoorBack: 'بازگشت به فهرست درس‌ها',
+  },
+  /* OFFLINE-FIRST CP-1 — the offline lesson pack surfaces. */
+  offlineLesson: {
+    title: 'درس آفلاین',
+    lead: 'درس‌های پیش‌دانلودشده بدون اینترنت، همین‌جا خوانده و شنیده می‌شوند.',
+    emptyTitle: 'این درس روی دستگاه آماده نشده است',
+    emptyBody:
+      'وقتی آنلاین هستی، درس‌های بعدی به‌طور خودکار روی دستگاه ذخیره می‌شوند؛ پس از آن بدون اینترنت همین‌جا باز می‌شوند.',
+    backToHub: 'بازگشت به خانهٔ آفلاین',
+    modeBadge: 'آفلاین',
+    staleNote:
+      'این نسخهٔ ذخیره‌شده قدیمی است — با اتصال به اینترنت، تازه‌ترین نسخهٔ درس جایگزین می‌شود.',
+    staleShort: 'نسخهٔ قدیمی',
+    completionPendingTitle: 'درس را تا انتها رفتی!',
+    completionPendingBody:
+      'پیشرفتت روی همین دستگاه ذخیره شده است. برای تصحیح تمرین‌ها و ثبت نتیجهٔ درس، پس از اتصال به اینترنت دوباره وارد این درس شو — از همان‌جایی که بودی ادامه می‌دهی.',
+    hubLessonsTitle: 'درس‌های آماده',
+    hubReviewTitle: 'مرور آماده',
+    hubEmptyLessons: 'هنوز درسی روی دستگاه ذخیره نشده است — با اتصال به اینترنت، درس‌های بعدی خودکار ذخیره می‌شوند.',
+    hubOfflineNote: 'صفحه‌های دیگری که به سرور نیاز دارند، پس از اتصال در دسترس می‌شوند.',
   },
   /* PHASE-3 CP-2 — offline review: prepare, review, sync. */
   offlineReview: {
