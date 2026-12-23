@@ -65,7 +65,14 @@ vi.mock('@/modules/offline/reviews', () => ({
 }));
 
 import { OfflineAutoEngine } from '@/components/offline/offline-auto';
-import { normalizeOfflineMode, OFFLINE_MODE_KEY, OFFLINE_MODE_CHOICES } from '@/modules/offline/mode';
+import {
+  normalizeOfflineMode,
+  OFFLINE_MANUAL_SYNC_KEY,
+  OFFLINE_MODE_KEY,
+  OFFLINE_MODE_CHOICES,
+  readOfflineManualSync,
+  writeOfflineManualSync,
+} from '@/modules/offline/mode';
 import { validatePrefsPatch } from '@/modules/dashboard/prefs';
 
 describe('the offline mode — pure laws', () => {
@@ -84,6 +91,18 @@ describe('the offline mode — pure laws', () => {
     expect(validatePrefsPatch({ offlineMode: 'manual' })).toBeNull();
     expect(validatePrefsPatch({ offlineMode: 'off' })).toBeNull();
     expect(validatePrefsPatch({ offlineMode: 'sometimes' as unknown as 'auto' })).toContain('offlineMode');
+  });
+
+  it('OFFLINE-FIRST CP-2: the manual-sync opt-in defaults OFF and round-trips', () => {
+    expect(readOfflineManualSync()).toBe(false);
+    window.localStorage.setItem(OFFLINE_MANUAL_SYNC_KEY, '1');
+    expect(readOfflineManualSync()).toBe(true);
+    writeOfflineManualSync(false);
+    expect(readOfflineManualSync()).toBe(false);
+    writeOfflineManualSync(true);
+    expect(readOfflineManualSync()).toBe(true);
+    expect(validatePrefsPatch({ offlineManualSync: true })).toBeNull();
+    expect(validatePrefsPatch({ offlineManualSync: 'yes' as unknown as boolean })).toContain('offlineManualSync');
   });
 });
 
@@ -145,6 +164,19 @@ describe('the AUTO engine', () => {
       unmount();
       cleanup();
     }
+  });
+
+  it('OFFLINE-FIRST CP-2: the manual-sync opt-in stops ONLY the automatic send (events stay queued)', async () => {
+    window.localStorage.setItem(OFFLINE_MODE_KEY, 'auto');
+    window.localStorage.setItem(OFFLINE_MANUAL_SYNC_KEY, '1');
+    window.sessionStorage.removeItem('hanaso.offline.autoPrepared.v1');
+    render(<OfflineAutoEngine />);
+    await vi.waitFor(() => expect(prepareOfflinePack).toHaveBeenCalledTimes(1));
+    await new Promise((resolve) => setTimeout(resolve, 15));
+    /* the sync NEVER fired automatically — the learner's button sends; no
+     * pack retirement either (nothing was consumed) */
+    expect(syncPendingReviews).not.toHaveBeenCalled();
+    expect(deleteAllPacks).not.toHaveBeenCalled();
   });
 
   it('an offline device never prepares', async () => {

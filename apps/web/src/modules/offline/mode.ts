@@ -43,6 +43,36 @@ export function writeOfflineMode(mode: OfflineModeChoice): void {
   }
 }
 
+/* ---------------------------------------------------- the manual-sync opt-in */
+
+/**
+ * OFFLINE-FIRST CP-2 — the SEPARATE manual-sync setting (default FALSE):
+ * in download mode «manual», review-event SYNC stays AUTOMATIC unless the
+ * learner explicitly opts in here. The setting NEVER deletes or risks
+ * queued events — it only stops the AUTOMATIC send; the manual sync button
+ * (and any future online send) still replays them.
+ */
+export const OFFLINE_MANUAL_SYNC_KEY = 'hanaso.offlineManualSync.v1';
+
+export function readOfflineManualSync(): boolean {
+  try {
+    if (typeof window === 'undefined') return false;
+    return window.localStorage.getItem(OFFLINE_MANUAL_SYNC_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function writeOfflineManualSync(value: boolean): void {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(OFFLINE_MANUAL_SYNC_KEY, value ? '1' : '0');
+    }
+  } catch {
+    /* blocked storage — the server copy still persists */
+  }
+}
+
 /** Once-per-browser-session marker for the AUTO prepare (no repeat storms). */
 export const AUTO_PREPARED_FLAG = 'hanaso.offline.autoPrepared.v1';
 

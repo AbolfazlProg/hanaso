@@ -29,6 +29,8 @@ const patchSchema = z.object({
   reducedMotion: z.enum(['system', 'reduce']).optional(),
   /* FINAL-UX CP-6 — offline review mode. */
   offlineMode: z.enum(['auto', 'manual', 'off']).optional(),
+  /* OFFLINE-FIRST CP-2 — the SEPARATE manual-sync opt-in. */
+  offlineManualSync: z.boolean().optional(),
 });
 
 export async function GET(req: Request): Promise<NextResponse> {
@@ -49,6 +51,7 @@ export async function GET(req: Request): Promise<NextResponse> {
           fontScale: prefs.fontScale,
           reducedMotion: prefs.reducedMotion,
           offlineMode: prefs.offlineMode,
+          offlineManualSync: prefs.offlineManualSync,
           tzChoices: LEARNER_TZ_CHOICES,
         },
       },
@@ -73,8 +76,17 @@ export async function POST(req: Request): Promise<NextResponse> {
   const parsed = patchSchema.safeParse(body.body);
   if (!parsed.success) return validationFailed('settings-prefs', parsed.error.flatten());
 
-  const { timezone, dailyGoal, reminderEnabled, reminderHour, theme, fontScale, reducedMotion, offlineMode } =
-    parsed.data;
+  const {
+    timezone,
+    dailyGoal,
+    reminderEnabled,
+    reminderHour,
+    theme,
+    fontScale,
+    reducedMotion,
+    offlineMode,
+    offlineManualSync,
+  } = parsed.data;
   if (timezone !== undefined && !isValidTimeZone(timezone)) {
     return validationFailed('settings-prefs', { timezone: ['منطقهٔ زمانی معتبر نیست.'] });
   }
@@ -91,6 +103,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         ...(fontScale !== undefined ? { fontScale } : {}),
         ...(reducedMotion !== undefined ? { reducedMotion } : {}),
         ...(offlineMode !== undefined ? { offlineMode } : {}),
+        ...(offlineManualSync !== undefined ? { offlineManualSync } : {}),
       },
       new Date(),
     );
@@ -106,6 +119,7 @@ export async function POST(req: Request): Promise<NextResponse> {
           fontScale: prefs.fontScale,
           reducedMotion: prefs.reducedMotion,
           offlineMode: prefs.offlineMode,
+          offlineManualSync: prefs.offlineManualSync,
         },
       },
       200,

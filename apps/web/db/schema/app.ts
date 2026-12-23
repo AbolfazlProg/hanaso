@@ -851,6 +851,9 @@ export const learnerPrefs = app.table(
     reducedMotion: text('reduced_motion').notNull().default('system'),
     /** FINAL-UX CP-6: offline review — auto | manual | off. */
     offlineMode: text('offline_mode').notNull().default('auto'),
+    /** OFFLINE-FIRST CP-2: the SEPARATE manual-sync opt-in (download mode
+     * «manual» still syncs automatically unless this is true). */
+    offlineManualSync: boolean('offline_manual_sync').notNull().default(false),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('learner_prefs_updated_idx').on(t.updatedAt)],

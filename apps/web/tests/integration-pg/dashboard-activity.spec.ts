@@ -256,6 +256,7 @@ describe('learner prefs (real PostgreSQL)', () => {
       fontScale: 'md',
       reducedMotion: 'system',
       offlineMode: 'auto',
+      offlineManualSync: false,
     });
   });
 });

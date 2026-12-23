@@ -166,7 +166,47 @@ export async function prepareLessons(): Promise<PrepareLessonsOutcome> {
   if (plan.lessons.length === 0 && !plan.mapHref) {
     return { ok: true, reason: 'guest', lessons: [], assetsFetched: 0, assetsSkipped: 0 };
   }
+  const targets: Array<LessonPlanStation | { href: string; titleFa: string; role: 'map' }> = [];
+  if (plan.mapHref) targets.push({ href: plan.mapHref, titleFa: plan.mapTitle ?? '', role: 'map' });
+  for (const lesson of plan.lessons) targets.push(lesson);
+  return prepareTargets(plan, targets);
+}
 
+/**
+ * Prepare ONE specific lesson (the MANUAL mode's per-lesson download door).
+ * Refuses honestly when the station is not in the learner's current plan
+ * (a locked / completed / prerequisite-unmet station is never downloadable —
+ * the server-computed plan is the gate). The chapter map rides along when it
+ * is not yet cached (the offline lesson path needs the map too).
+ */
+export async function prepareSingleLesson(
+  chapterSlug: string,
+  stationSlug: string,
+): Promise<{ ok: boolean; reason?: 'not-in-plan' | 'network' | 'quota' | 'unknown'; lesson?: PreparedLesson }> {
+  const plan = await fetchPlan();
+  if (!plan) return { ok: false, reason: 'network' };
+  const target = plan.lessons.find(
+    (lesson) => lesson.chapterSlug === chapterSlug && lesson.stationSlug === stationSlug,
+  );
+  if (!target) return { ok: false, reason: 'not-in-plan' };
+  const targets: Array<LessonPlanStation | { href: string; titleFa: string; role: 'map' }> = [target];
+  if (plan.mapHref && !(await hasCachedPage(plan.mapHref))) {
+    targets.unshift({ href: plan.mapHref, titleFa: plan.mapTitle ?? '', role: 'map' });
+  }
+  const outcome = await prepareTargets(plan, targets);
+  const found = outcome.lessons.find((lesson) => lesson.href === target.href);
+  return found ? { ok: true, lesson: found } : { ok: false, reason: outcome.reason === 'quota' ? 'quota' : 'unknown' };
+}
+
+/** The plan fetch shared by the auto engine and the manual UI. */
+export async function fetchLessonPlan(): Promise<LessonPlan | null> {
+  return fetchPlan();
+}
+
+async function prepareTargets(
+  plan: LessonPlan,
+  targets: Array<LessonPlanStation | { href: string; titleFa: string; role: 'map' }>,
+): Promise<PrepareLessonsOutcome> {
   const learnerKey = resolveLearnerKey();
   const prepared: PreparedLesson[] = [];
   let assetsFetched = 0;
@@ -175,10 +215,6 @@ export async function prepareLessons(): Promise<PrepareLessonsOutcome> {
 
   const existing = await listPreparedLessons().catch(() => [] as PreparedLesson[]);
   const byHref = new Map(existing.map((lesson) => [lesson.href, lesson]));
-
-  const targets: Array<LessonPlanStation | { href: string; titleFa: string; role: 'map' }> = [];
-  if (plan.mapHref) targets.push({ href: plan.mapHref, titleFa: plan.mapTitle ?? '', role: 'map' });
-  for (const lesson of plan.lessons) targets.push(lesson);
 
   for (const target of targets) {
     const prior = byHref.get(target.href);

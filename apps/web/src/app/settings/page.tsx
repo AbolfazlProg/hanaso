@@ -10,6 +10,7 @@ import { DisplayDefaultsForm, ProfileNameForm } from './settings-form';
 import { HapticsSettings } from './haptics-settings';
 import { ShortcutsSettings } from './shortcuts-settings';
 import { OfflineModeSettings } from './offline-mode-settings';
+import { OfflineLessonsManager } from '@/components/offline/offline-lessons-manager';
 import { SettingsShell, type SettingsGroup } from './settings-shell';
 import { VocabPrefsBar } from '@/app/review/vocab/vocab-prefs-bar';
 import { getVocabSrsStore, getLearnerPrefsStore } from '@/lib/poc/stores';
@@ -142,6 +143,9 @@ export default async function SettingsPage() {
           </Card>
           <Card data-settings-offline>
             <OfflineModeSettings />
+          </Card>
+          <Card data-settings-offline-lessons>
+            <OfflineLessonsManager />
           </Card>
         </>
       ),

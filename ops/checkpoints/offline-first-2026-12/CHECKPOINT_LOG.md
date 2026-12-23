@@ -40,3 +40,19 @@
   from cache; lesson 2 opens; back-to-map `?s=` renders the journey;
   /settings + /stats honestly offline. 5 screenshots in download/.
 - Commit: (this commit)
+
+## CP2 — modes with real behavior + storage management (2026-12-23)
+
+- Migration 0026: offline_manual_sync (the SEPARATE manual-sync opt-in,
+  default false) + prefs schema/API/localStorage mirror.
+- prepareSingleLesson + fetchLessonPlan: the per-lesson download door
+  (plan-gated — locked/completed stations refuse honestly).
+- modules/offline/management.ts + offline-lessons-manager.tsx (Settings):
+  the storage panel + the confirm-gated explicit removal (pending ops
+  NEVER touched).
+- The auto engine's sync gate: manualSync on → only the button sends.
+- Browser-verified: manual reload prepares nothing; per-lesson remove +
+  download round-trip; off keeps everything; delete clears lessons/media
+  with the pending op surviving; mode + manualSync persisted to PG.
+- Gates: unit 1997/1997 · integration 130+8 skipped · all green.
+- Commit: (this commit)

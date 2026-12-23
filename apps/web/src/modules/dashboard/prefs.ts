@@ -25,6 +25,9 @@ export interface LearnerPrefs {
   reducedMotion: ReducedMotionChoice;
   /** FINAL-UX CP-6 — offline review: auto | manual | off. */
   offlineMode: OfflineModeChoice;
+  /** OFFLINE-FIRST CP-2 — the SEPARATE manual-sync opt-in (download mode
+   * «manual» still syncs automatically unless this is true). */
+  offlineManualSync: boolean;
 }
 
 export interface LearnerPrefsStore {
@@ -43,6 +46,7 @@ export const DEFAULT_LEARNER_PREFS: LearnerPrefs = {
   fontScale: 'md',
   reducedMotion: 'system',
   offlineMode: 'auto',
+  offlineManualSync: false,
 };
 
 /** Validate + normalize a prefs patch; returns an error string for bad input. */
@@ -75,6 +79,9 @@ export function validatePrefsPatch(patch: Partial<LearnerPrefs>): string | null 
   if (patch.offlineMode !== undefined && !['auto', 'manual', 'off'].includes(patch.offlineMode)) {
     return 'offlineMode must be auto, manual or off';
   }
+  if (patch.offlineManualSync !== undefined && typeof patch.offlineManualSync !== 'boolean') {
+    return 'offlineManualSync must be boolean';
+  }
   return null;
 }
 
@@ -104,6 +111,7 @@ export class PgLearnerPrefsStore implements LearnerPrefsStore {
         fontScale: merged.fontScale,
         reducedMotion: merged.reducedMotion,
         offlineMode: merged.offlineMode,
+        offlineManualSync: merged.offlineManualSync,
         updatedAt: now,
       })
       .onConflictDoUpdate({
@@ -117,6 +125,7 @@ export class PgLearnerPrefsStore implements LearnerPrefsStore {
           fontScale: merged.fontScale,
           reducedMotion: merged.reducedMotion,
           offlineMode: merged.offlineMode,
+          offlineManualSync: merged.offlineManualSync,
           updatedAt: now,
         },
       });
@@ -133,6 +142,7 @@ function rowToPrefs(row: {
   fontScale: string;
   reducedMotion: string;
   offlineMode: string;
+  offlineManualSync: boolean;
 }): LearnerPrefs {
   return {
     timezone: row.timezone,
@@ -143,6 +153,7 @@ function rowToPrefs(row: {
     fontScale: normalizeChoice<FontScaleChoice>(row.fontScale, ['sm', 'md', 'lg'], 'md'),
     reducedMotion: normalizeChoice<ReducedMotionChoice>(row.reducedMotion, ['system', 'reduce'], 'system'),
     offlineMode: normalizeChoice<OfflineModeChoice>(row.offlineMode, ['auto', 'manual', 'off'], 'auto'),
+    offlineManualSync: row.offlineManualSync === true,
   };
 }
 

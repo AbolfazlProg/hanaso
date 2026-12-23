@@ -272,7 +272,48 @@ honest offline simulation — the production VPS was never touched):
   «برای تصحیح این تمرین اینترنت لازم است»); completion sync is CP3;
   the review-pack half for a fresh QA user is empty (honest).
 
+## CP2 status (2026-12-23) — DONE
+
+The offline modes with REAL behavioral difference + storage management
+(all verified live in the real browser):
+
+- **خودکار (auto, default)**: the review pack + the next TWO lessons + the
+  map auto-prepare once per online session (CP1's engine); refresh on pack
+  retirement; auto-sync on reconnect. Verified: after the explicit delete,
+  restoring auto mode re-prepared everything (3 pages + 27 media) on the
+  next page load.
+- **دستی (manual)**: NO auto downloads (verified: reload with the session
+  flag cleared → zero prepare calls, cached count unchanged); the
+  PER-LESSSON download door — every preparable station in the plan carries
+  its own «دانلود» button with the prepared state + size (verified: removed
+  the vowels lesson → its page left the cache → pressed «دانلود» → the
+  page + assets returned); per-lesson removal; sync STAYS automatic.
+- **غیرفعال (off)**: no new preparation (no download buttons render);
+  normal online features work; NOTHING is deleted — verified: switching to
+  off kept all 3 prepared lessons + media, the honest note renders.
+- **The SEPARATE manual-sync opt-in** (`offlineManualSync`, migration
+  0026 + learner_prefs + the prefs API + localStorage mirror): default
+  FALSE — sync stays automatic in every mode; opted-in → the auto engine's
+  send never fires (verified in test: syncPendingReviews never called, no
+  pack retirement) — the events stay queued and safe; the learner's sync
+  button sends. Persisted: localStorage + the PG row (verified
+  `offline_mode=manual, offline_manual_sync=t` in hanaso_runtime_qa).
+- **Storage management** (`modules/offline/management.ts` +
+  `components/offline/offline-lessons-manager.tsx`, mounted on Settings):
+  the honest per-cache rows («صفحات درس: ۳ صفحه، ۳۱۴ کیلوبایت» /
+  «صداها و داده‌های نوشتار: ۲۹ فایل، ۲۱۶ کیلوبایت»), the pending count,
+  the browser estimate; the EXPLICIT confirm-gated «حذف محتوای
+  دانلودشده» — verified live: lessons 3→0, media caches cleared, and the
+  seeded PENDING OP SURVIVED (the law: unsynced events are never
+  collateral damage); quota errors classified by the prepare flow.
+- Stranger-ops surfacing: ops from another account on this browser show an
+  honest warning row (never auto-replayed).
+- Gates: unit **1997/1997** · integration **130 passed + 8 skipped** ·
+  typecheck ✓ eslint ✓ prettier ✓ · build ✓.
+- Screenshots: `download/of-cp2-manual-perlesson-download.png`,
+  `of-cp2-off-mode.png`, `of-cp2-delete-confirmed.png`.
+
 ## Next step
 
-CP2 — the offline modes with REAL behavioral difference + storage
-management.
+CP3 — the real offline sync (reviews + lesson completion), idempotent,
+conflict law, the real-disconnect e2e.

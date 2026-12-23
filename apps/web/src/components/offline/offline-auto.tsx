@@ -31,7 +31,12 @@ import { usePathname } from 'next/navigation';
 
 import { prepareOfflinePack } from '@/modules/offline/prepare';
 import { pendingReviews, syncPendingReviews } from '@/modules/offline/reviews';
-import { isAutoPreparedThisSession, markAutoPrepared, readOfflineMode } from '@/modules/offline/mode';
+import {
+  isAutoPreparedThisSession,
+  markAutoPrepared,
+  readOfflineManualSync,
+  readOfflineMode,
+} from '@/modules/offline/mode';
 import { prepareLessons } from '@/modules/offline/lessons';
 import { ensureAccountMarkerChecked } from '@/modules/offline/account';
 
@@ -53,21 +58,26 @@ export function OfflineAutoEngine() {
        * post-login marker lands would carry the guest key). */
       await ensureAccountMarkerChecked().catch(() => undefined);
       const mode = readOfflineMode();
-      /* The sync half — EVERY mode (unsynced events are never optional). */
-      try {
-        const pending = await pendingReviews();
-        if (pending.length > 0 && navigator.onLine) {
-          const result = await syncPendingReviews();
-          if (cancelled) return;
-          if (result.failed === 0 && result.remaining === 0 && result.sent > 0) {
-            /* the pack is a consumed snapshot — retirement lets the auto
-             * prepare below build a fresh deck immediately. */
-            const { deleteAllPacks } = await import('@/modules/offline/reviews');
-            await deleteAllPacks().catch(() => undefined);
+      /* The sync half — EVERY mode (unsynced events are never optional)…
+       * EXCEPT the explicit manual-sync opt-in (OFFLINE-FIRST CP-2): the
+       * learner chose to send ONLY from the sync button. The events stay
+       * queued and safe; nothing is lost — only the automatic send waits. */
+      if (!readOfflineManualSync()) {
+        try {
+          const pending = await pendingReviews();
+          if (pending.length > 0 && navigator.onLine) {
+            const result = await syncPendingReviews();
+            if (cancelled) return;
+            if (result.failed === 0 && result.remaining === 0 && result.sent > 0) {
+              /* the pack is a consumed snapshot — retirement lets the auto
+               * prepare below build a fresh deck immediately. */
+              const { deleteAllPacks } = await import('@/modules/offline/reviews');
+              await deleteAllPacks().catch(() => undefined);
+            }
           }
+        } catch {
+          /* storage unavailable — nothing to sync */
         }
-      } catch {
-        /* storage unavailable — nothing to sync */
       }
 
       /* The prepare half — AUTO only, once per browser session, and the

@@ -183,6 +183,13 @@
       "when": 1801750000000,
       "tag": "0025_offline_mode",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1801836000000,
+      "tag": "0026_offline_manual_sync",
+      "breakpoints": true
     }
   ]
 }
