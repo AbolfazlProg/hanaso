@@ -15,6 +15,7 @@
 import { collectPackAssets } from './assets';
 import { parseDates } from './serialize';
 import { savePack } from './reviews';
+import { writeLearnerScope } from './learner-scope';
 import type { OfflineReviewPack } from './types';
 
 export interface PrepareOutcome {
@@ -27,13 +28,13 @@ export interface PrepareOutcome {
 }
 
 export async function prepareOfflinePack(filter: string, limit = 50): Promise<PrepareOutcome> {
-  let pack: OfflineReviewPack & { count?: number };
+  let pack: OfflineReviewPack & { count?: number; learnerId?: string };
   try {
     const res = await fetch(`/api/review/offline-pack?filter=${filter}&limit=${limit}`);
     const raw = await res.text();
     const json = parseDates<{
       ok: boolean;
-      data?: OfflineReviewPack & { count: number };
+      data?: OfflineReviewPack & { count: number; learnerId?: string };
       error?: { message?: string };
     }>(raw);
     if (!res.ok || !json.ok || !json.data) {
@@ -53,7 +54,13 @@ export async function prepareOfflinePack(filter: string, limit = 50): Promise<Pr
   }
 
   try {
-    await savePack(pack);
+    /* The pack carries its owner (the offline scope — a namespace, never a
+     * credential); the mirror keeps the offline pages scoped without a
+     * server round-trip. */
+    if (typeof pack.learnerId === 'string' && pack.learnerId.length > 0) {
+      writeLearnerScope(pack.learnerId);
+    }
+    await savePack(pack.learnerId ?? 'legacy', pack);
   } catch (err) {
     const name = (err as { name?: string })?.name ?? '';
     const message = String((err as Error)?.message ?? '');

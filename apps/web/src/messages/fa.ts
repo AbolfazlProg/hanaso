@@ -38,6 +38,9 @@ export const fa = {
     library: 'مخزن کارت‌ها',
     settings: 'تنظیمات',
     ariaLabel: 'ناوبری اصلی',
+    /* OFFLINE-FIRST CP-5 — the mobile back law. */
+    backExitHint: 'برای خروج دوباره بازگشت را بزنید',
+    backUnsavedConfirm: 'فرم نیمه‌پر داری؛ با رفتن، نوشته‌های همین فرم پاک می‌شوند. ادامه می‌دهی؟',
   },
   /* TASK-HANASO-22 — Practice Hub + session copy (honest, no pass/fail) */
   practice: {
@@ -130,6 +133,10 @@ export const fa = {
       `${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(m)} پاسخ`,
     goalCardReach: 'هدف امروز کامل شد.',
     goalCardGo: 'برو سراغ مرور',
+    /* OFFLINE-FIRST CP-7 — the message laws (G8). */
+    goalCardExhausted:
+      'مرورهای آمادهٔ امروز را انجام دادی. امروز کارت بیشتری سرِ قرار نیست — شمارش همین‌جا می‌ماند و با رسیدن کارت‌های تازه، هدف دوباره فعال می‌شود.',
+    goalCardQuiet: 'امروز کارتی سرِ قرار نیست. با رسیدن کارت‌های جدید، هدف همین‌جا فعال می‌شود.',
     goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
     goalCardSetCta: 'تنظیم هدف',
     /* FINAL-UX CP-4 — the in-home goal editor (no Settings trip). */
@@ -1018,6 +1025,11 @@ export const fa = {
     wordTranslitLabel: 'آوانویسی',
     gradingUnavailable: 'ارتباط با سرور برقرار نشد — نمره‌گذاری فعلاً در دسترس نیست؛ بعداً دوباره تلاش کن.',
     gradingUnavailableTitle: 'نمره‌گذاری در دسترس نیست',
+    /* OFFLINE-FIRST CP-1: the connection-specific copy — the offline lesson
+     * honestly names the cause (no network) and the recovery (send again
+     * once online). Never a fake verdict. */
+    gradingOfflineNote:
+      'بررسی پاسخ به اینترنت نیاز دارد — پاسخت همین‌جا می‌ماند؛ پس از اتصال با «تلاش دوبارهٔ ارسال» ثبت می‌شود.',
     /* PART1-FIX-1: the unregistered-attempt re-send — the SAME answer goes back
      * at the SAME attempt number (the ladder is not consumed by an outage). */
     gradingRetrySend: 'تلاش دوبارهٔ ارسال',
@@ -1433,6 +1445,92 @@ export const fa = {
     guestDoorLoginCta: 'ورود به حساب',
     guestDoorSignupCta: 'ساخت حساب رایگان',
     guestDoorBack: 'بازگشت به فهرست درس‌ها',
+  },
+  /* OFFLINE-FIRST CP-1 — the offline lesson pack surfaces. */
+  offlineLesson: {
+    title: 'درس آفلاین',
+    lead: 'درس‌های پیش‌دانلودشده بدون اینترنت، همین‌جا خوانده و شنیده می‌شوند.',
+    emptyTitle: 'این درس روی دستگاه آماده نشده است',
+    emptyBody:
+      'وقتی آنلاین هستی، درس‌های بعدی به‌طور خودکار روی دستگاه ذخیره می‌شوند؛ پس از آن بدون اینترنت همین‌جا باز می‌شوند.',
+    backToHub: 'بازگشت به خانهٔ آفلاین',
+    modeBadge: 'آفلاین',
+    staleNote: 'این نسخهٔ ذخیره‌شده قدیمی است — با اتصال به اینترنت، تازه‌ترین نسخهٔ درس جایگزین می‌شود.',
+    staleShort: 'نسخهٔ قدیمی',
+    completionPendingTitle: 'درس را تا انتها رفتی!',
+    completionPendingBody:
+      'پیشرفتت روی همین دستگاه ذخیره شده است. پایان درس در صف ثبت است و با اتصال به اینترنت، خودکار برایت ثبت می‌شود — تصحیح تمرین‌ها و کارت‌های جدید همین درس، پس از اتصال انجام می‌شود.',
+    hubLessonsTitle: 'درس‌های آماده',
+    hubReviewTitle: 'مرور آماده',
+    hubEmptyLessons: 'هنوز درسی روی دستگاه ذخیره نشده است — با اتصال به اینترنت، درس‌های بعدی خودکار ذخیره می‌شوند.',
+    hubOfflineNote: 'صفحه‌های دیگری که به سرور نیاز دارند، پس از اتصال در دسترس می‌شوند.',
+    /* OFFLINE-FIRST CP-3 — the walk events pending sync. */
+    hubWalkPending: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} رویداد درس در انتظار ثبت پس از اتصال`,
+  },
+  /* OFFLINE-FIRST CP-2 — the offline MANAGER (manual lesson door + storage). */
+  offlineManage: {
+    title: 'مدیریت آفلاین',
+    lead: 'درس‌های ذخیره‌شده، فضای مصرفی و پاک‌سازی امن — همه از همین‌جا.',
+    lessonsTitle: 'درس‌های ذخیره‌شده روی دستگاه',
+    lessonsEmpty: 'هنوز درسی ذخیره نشده است.',
+    lessonFresh: 'آماده',
+    lessonStale: 'قدیمی',
+    lessonDelete: 'حذف از دستگاه',
+    lessonDeleteConfirm: 'مطمئنی؟',
+    lessonDeleteCancel: 'انصراف',
+    lessonDeleted: 'درس از دستگاه حذف شد؛ رویدادهای همگام‌نشده دست‌نخورده می‌مانند.',
+    doorTitle: 'دانلود درس جدید',
+    doorHint:
+      'دو درس بعدیِ مسیر واقعی یادگیری‌ات، با حجم تقریبی هرکدام. در حالت دستی، دانلود فقط با دکمهٔ خودت انجام می‌شود.',
+    doorShow: 'نمایش درس‌های بعدی',
+    doorLoading: 'در حال دریافت فهرست…',
+    doorNone: 'الان درس قابل دانلودی روی مسیرت نیست.',
+    doorFailed: 'گرفتن فهرست ممکن نشد؛ دوباره تلاش کن.',
+    downloadCta: 'دانلود',
+    downloading: 'در حال دانلود…',
+    downloaded: 'ذخیره شد',
+    refreshPack: 'به‌روزرسانی',
+    dedupeNote: 'این درس تازه روی دستگاه است؛ دوباره دانلود نشد.',
+    savedNote: (n: number, size: string) => `ذخیره شد: ${new Intl.NumberFormat('fa-IR').format(n)} فایل (${size}).`,
+    missingAssets: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} فایل صوتی به‌خاطر کمبود فضا ذخیره نشد؛ درس بدون آن‌ها کار می‌کند.`,
+    quotaFull: 'فضای دستگاه کافی نیست؛ فایل‌های دیگر را پاک کن و دوباره تلاش کن.',
+    networkFailed: 'اینترنت قطع است؛ بعد از اتصال دوباره تلاش کن.',
+    offNote: 'آماده‌سازی و دانلود جدید متوقف است. درس‌ها و رویدادهای ذخیره‌شده حذف نمی‌شوند و همگام‌سازی ادامه دارد.',
+    offSwitchHint: 'برای دانلود جدید، حالت را از «خودکار» یا «دستی» انتخاب کن.',
+    storageTitle: 'فضای مصرفی',
+    storageLessons: (n: number, size: string) =>
+      `درس‌های آفلاین: ${new Intl.NumberFormat('fa-IR').format(n)} درس · ${size}`,
+    storageDeck: (n: number, size: string) => `بستهٔ مرور: ${new Intl.NumberFormat('fa-IR').format(n)} کارت · ${size}`,
+    storagePending: (n: number) =>
+      `رویدادهای در انتظار همگام‌سازی: ${new Intl.NumberFormat('fa-IR').format(n)} (حذف نمی‌شوند)`,
+    storageWalkPending: (n: number) =>
+      `رویدادهای درس در انتظار ثبت: ${new Intl.NumberFormat('fa-IR').format(n)} (حذف نمی‌شوند)`,
+    storageCache: (n: number, size: string) =>
+      `فایل‌های ذخیره‌شدهٔ مرورگر: ${new Intl.NumberFormat('fa-IR').format(n)} فایل · ${size}`,
+    storageDevice: (used: string, quota: string) => `کل فضای اختصاص‌یافته به هاناسو: ${used} از ${quota}`,
+    storageApprox: 'اندازه‌ها تقریبی هستند.',
+    cleanupTitle: 'پاک‌سازی امن',
+    cleanupHint:
+      'فقط نسخه‌های قدیمی درس‌ها و فایل‌های بدون‌استفادهٔ قابل‌دانلود مجدد حذف می‌شوند. رویدادهای همگام‌نشده، کارت‌ها و درس‌های آماده دست‌نخورده می‌مانند.',
+    cleanupCta: 'پاک‌سازی فایل‌های اضافی',
+    cleanupConfirm: 'پاک‌سازی را تأیید می‌کنم',
+    cleanupCancel: 'انصراف',
+    cleanupRunning: 'در حال پاک‌سازی…',
+    cleanupDone: (packs: number, files: number, size: string) =>
+      `${new Intl.NumberFormat('fa-IR').format(packs)} درس قدیمی و ${new Intl.NumberFormat('fa-IR').format(files)} فایل آزاد شد (${size}).`,
+    cleanupNone: 'چیز قابل‌پاک‌سازی‌ای نبود؛ همه‌چیز به‌روز است.',
+    measuring: 'در حال اندازه‌گیری…',
+  },
+  /* OFFLINE-FIRST CP-4 — the connection status dot. */
+  connection: {
+    online: 'اتصال به هاناسو برقرار است',
+    onlinePending: (n: number) =>
+      `اتصال برقرار است · ${new Intl.NumberFormat('fa-IR').format(n)} رویداد در انتظار همگام‌سازی`,
+    offline: 'اینترنت قطع است',
+    unreachable: 'سرور هاناسو در دسترس نیست',
+    reconnecting: 'در حال برقراری اتصال…',
+    checking: 'در حال بررسی اتصال…',
   },
   /* PHASE-3 CP-2 — offline review: prepare, review, sync. */
   offlineReview: {

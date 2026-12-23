@@ -11,7 +11,8 @@
  *  - private: valid `hanaso_lid` session cookie; guest → 401
  *  - `?filter=` all|kana|vocab|kanji|grammar|idiom|phrases (default all)
  *  - `?limit=` 1..100 (default 50) — the prepared deck is a bounded snapshot
- *  - `data`: { filter, entries[], primaryOrder[], primaryTotal,
+ *  - `data`: { learnerId (the offline scope — a namespace, never a
+ *             credential), filter, entries[], primaryOrder[], primaryTotal,
  *             absoluteIndices[], preparedAt, expiresAt (7 days) }
  *  - `cache-control: no-store` (the pack is a personal snapshot)
  */
@@ -79,6 +80,7 @@ export async function GET(req: Request): Promise<NextResponse> {
     const preparedAt = new Date();
     const entries = view.entries.slice(0, limit);
     const pack = {
+      learnerId: guard.userId,
       filter: filterRaw,
       entries,
       primaryOrder: view.primaryOrder.slice(0, limit),

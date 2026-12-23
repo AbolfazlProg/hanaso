@@ -1,7 +1,8 @@
 'use client';
 
 /**
- * HANASO — the AUTO offline engine (FINAL-UX CP-6).
+ * HANASO — the AUTO offline engine (FINAL-UX CP-6; OFFLINE-FIRST CP-2 adds
+ * the mode reconcile pass).
  *
  * Mounted once in the root layout. When the mode is «auto» (the default):
  *  - after login, while ONLINE, it prepares the review deck WITHOUT any
@@ -14,12 +15,24 @@
  *  - a fully successful sync retires the pack (single-use law), which makes
  *    the next auto check prepare a FRESH deck.
  * Modes manual/off: only the sync half runs; no download is ever started.
+ *
+ * CP-2 — the reconcile pass rides the same mount/online moments (cheap by
+ * law — zero network when there is nothing to do): a mode change made while
+ * OFFLINE is flushed to the server the moment the network returns, and a
+ * FRESH device adopts the server-persisted mode (G11).
  */
 import { useEffect } from 'react';
 
 import { prepareOfflinePack } from '@/modules/offline/prepare';
 import { pendingReviews, syncPendingReviews } from '@/modules/offline/reviews';
-import { isAutoPreparedThisSession, markAutoPrepared, readOfflineMode } from '@/modules/offline/mode';
+import { syncWalkEvents } from '@/modules/offline/walk-queue';
+import { markServerReachable, markServerUnreachable } from '@/modules/connection/health';
+import {
+  isAutoPreparedThisSession,
+  markAutoPrepared,
+  readOfflineMode,
+  reconcileOfflineMode,
+} from '@/modules/offline/mode';
 
 export function OfflineAutoEngine() {
   useEffect(() => {
@@ -27,6 +40,15 @@ export function OfflineAutoEngine() {
 
     const run = async () => {
       const mode = readOfflineMode();
+
+      /* CP-2 — the mode reconcile pass (every mode, every mount/online): an
+       * offline mode change reaches the server; a fresh device adopts the
+       * server copy. Zero network when neither is pending. */
+      if (navigator.onLine) {
+        await reconcileOfflineMode().catch(() => undefined);
+        if (cancelled) return;
+      }
+
       /* The sync half — EVERY mode (unsynced events are never optional). */
       try {
         const pending = await pendingReviews();
@@ -42,6 +64,34 @@ export function OfflineAutoEngine() {
         }
       } catch {
         /* storage unavailable — nothing to sync */
+      }
+
+      /* CP-3 — the WALK half of the sync (EVERY mode, after the review
+       * half): the offline lesson events (progress anchors + the walk
+       * completion) replay through the same engine moment. Chronological,
+       * learner-scoped, idempotent server-side (upserts + `already: true`);
+       * a registered completion clears its walk snapshot; a structured 409
+       * marks the event refused (kept, never re-fired). */
+      if (navigator.onLine) {
+        const walkResult = await syncWalkEvents().catch(() => null);
+        if (cancelled) return;
+        /* CP-4 — the engine's own results are FREE connection evidence:
+         * a fully-failed replay (every event failed) means the server is
+         * unreachable; any delivered event means it is reachable. The
+         * header dot updates without a single probe. */
+        if (walkResult && (walkResult.sent > 0 || walkResult.refused > 0)) markServerReachable();
+        else if (walkResult && walkResult.failed > 0 && walkResult.sent === 0 && walkResult.refused === 0) {
+          markServerUnreachable();
+        }
+      }
+
+      /* CP-4 — the sync-done ping: the status dot's pending-sync count
+       * refreshes the moment a sync pass finishes (the review store only
+       * notifies its own axis; the walk half needed a shared beat). */
+      try {
+        window.dispatchEvent(new CustomEvent('hanaso:offline-sync'));
+      } catch {
+        /* no CustomEvent — the next connection change re-reads */
       }
 
       /* The prepare half — AUTO only, once per browser session, and the

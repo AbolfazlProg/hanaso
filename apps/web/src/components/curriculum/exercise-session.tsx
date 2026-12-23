@@ -52,6 +52,14 @@ export interface ExerciseSessionProps {
   /** Fires after the whole set finishes with the first-try score (0..1). */
   onSessionDone?: (score: number, graded: number) => void;
   /**
+   * OFFLINE-FIRST CP-1: the local-pack render mode. Grading/hints are
+   * server-only (SKL-013) — offline the grade attempt is NOT made (no 3×
+   * backoff against a dead network): the question stays with the learner
+   * with the honest «نیازمند اتصال» note, and «ارسال دوباره» (which shows
+   * for ungraded answers) becomes the one-click send once back online.
+   */
+  offline?: boolean;
+  /**
    * Issue #106 (F4): the host runner's «بازگشت به آموزش» handler — jumps the
    * walk back to the authored teaching block the server named. Absent = the
    * button stays hidden (e.g. hosts without a block order).
@@ -165,6 +173,7 @@ export function ExerciseSession({
   onReturnToBlock,
   initialProgress,
   onProgress,
+  offline = false,
 }: ExerciseSessionProps) {
   const [index, setIndex] = useState(() =>
     initialProgress ? Math.min(Math.max(0, initialProgress.index), Math.max(0, exercises.length - 1)) : 0,
@@ -509,6 +518,20 @@ export function ExerciseSession({
       gradingRef.current = true;
       setBusy(true);
       lastAnswerRef.current = payload;
+      /* OFFLINE-FIRST CP-1: offline the grade POST is NOT attempted — no
+       * bounded 3×backoff/12s-abort round-trips against a dead network (the
+       * «no infinite loading» law). The honest state is the SAME one a
+       * transport outage produces (ungraded, question stays with the
+       * learner) but with the connection-specific copy; «ارسال دوباره» —
+       * the retry the ungraded state already offers — becomes the one-click
+       * send once the learner is back online. NOTHING is faked as graded. */
+      if (offline) {
+        setUngraded(true);
+        setFeedback({ correct: false, level: 0, feedbackFa: fa.curriculum.gradingOfflineNote });
+        gradingRef.current = false;
+        setBusy(false);
+        return null;
+      }
       /*
        * PART1-FIX-1 (the p3 4-minute lock + the m1 500s): the grade POST now
        * carries a BOUNDED SAFE-RETRY — the server contract (structured 503
@@ -617,7 +640,7 @@ export function ExerciseSession({
         setBusy(false);
       }
     },
-    [attemptNo, chapterSlug, ex, scheduleAutoNext, startOutcomeAudio, stationSlug],
+    [attemptNo, chapterSlug, ex, offline, scheduleAutoNext, startOutcomeAudio, stationSlug],
   );
 
   /**
@@ -628,6 +651,12 @@ export function ExerciseSession({
    */
   const showHint = useCallback(async () => {
     if (!ex || hintLoading || hintFa !== null) return;
+    /* OFFLINE-FIRST CP-1: the hint is a server-side redaction (SKL-013) —
+     * offline it is honestly unavailable, no round-trip attempted. */
+    if (offline) {
+      setHintFa(null);
+      return;
+    }
     setHintLoading(true);
     try {
       const res = await fetch('/api/curriculum/station', {
@@ -647,7 +676,7 @@ export function ExerciseSession({
     } finally {
       setHintLoading(false);
     }
-  }, [chapterSlug, ex, hintFa, hintLoading, stationSlug]);
+  }, [chapterSlug, ex, hintFa, hintLoading, offline, stationSlug]);
 
   const check = useCallback(async () => {
     if (!ex) return;
