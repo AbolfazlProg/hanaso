@@ -262,3 +262,28 @@ password SURVIVING the declined back ✓, the session survived every
 dance ✓. Evidence: `download/cp5-back-exit-toast.png`.
 
 **Commit**: `8de30753` (pushed to `origin/fix/offline-first` immediately).
+
+
+---
+
+## CP6 — the offline box redesign (2026-12-23)
+
+**Scope**: G7 — UI ONLY (spacing, height, control hierarchy, storage
+compactness, sync clarity); every data-* hook, the radiogroup semantics,
+and the three-mode behavior stay byte-identical.
+
+**Shipped (full detail in CURRENT_STATE.md §CP6):** the shared segmented
+mode control (three surfaces, one component, the semantics preserved),
+the compact review box with the primary/secondary hierarchy, the settings
+mode box; the session surface audited as already meeting the bars. The
+no-emoji gate caught one arrow glyph (fixed to a lucide icon).
+
+**Tests (this stage):** the suite is the behavior gate — **2050/2050** ·
+typecheck/eslint ✓ · production build ✓.
+
+**Real-browser QA:** 360×640 (no h-scroll, box 343px, hooks intact), dark
+mode, the mode switch live (local + server), 1280×800 desktop. Evidence:
+`download/cp6-box-mobile-light.png`, `download/cp6-box-mobile-dark.png`,
+`download/cp6-box-final.png`, `download/cp6-settings-desktop.png`.
+
+**Commit**: (recorded below after the push)

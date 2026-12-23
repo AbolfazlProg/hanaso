@@ -17,7 +17,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { CloudDownload, CloudOff, RefreshCw } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { prepareOfflinePack, storageEstimate } from '@/modules/offline/prepare';
@@ -29,13 +29,13 @@ import {
   syncPendingReviews,
 } from '@/modules/offline/reviews';
 import {
-  OFFLINE_MODE_CHOICES,
   OFFLINE_MODE_EVENT,
   normalizeOfflineMode,
   readOfflineMode,
   applyOfflineMode,
   type OfflineModeChoice,
 } from '@/modules/offline/mode';
+import { OfflineModeSegmented } from '@/components/offline/mode-segmented';
 import type { OfflineReviewPack, SyncResult, SyncStatus } from '@/modules/offline/types';
 
 const FILTER_OPTIONS: Array<{
@@ -147,64 +147,31 @@ export function OfflineReviewSetup() {
 
   return (
     <section
-      className="flex flex-col gap-4 rounded-2xl border-2 border-indigo/30 bg-card p-5 shadow-card"
+      className="flex flex-col gap-3 rounded-xl border border-indigo/30 bg-card p-4 shadow-card"
       data-offline-review-setup
     >
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-0.5">
         <h2 className="text-h3 font-black text-ink">{fa.offlineReview.title}</h2>
-        <p className="text-small leading-[var(--leading-fa)] text-ink-soft">{fa.offlineReview.lead}</p>
+        <p className="text-caption leading-[var(--leading-fa)] text-ink-soft">{fa.offlineReview.lead}</p>
       </div>
 
-      {/* ---- the mode (FINAL-UX CP-6) ---- */}
-      <div role="radiogroup" aria-label={fa.offlineReview.modeTitle} className="flex flex-wrap gap-2">
-        {OFFLINE_MODE_CHOICES.map((choice) => (
-          <button
-            key={choice}
-            type="button"
-            role="radio"
-            aria-checked={mode === choice}
-            onClick={() => changeMode(choice)}
-            data-offline-mode={choice}
-            className={[
-              'flex min-h-11 items-center gap-2 rounded-md border-2 px-4 text-small font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai',
-              mode === choice
-                ? 'border-indigo bg-indigo-wash text-indigo'
-                : 'border-ink-faint bg-card text-ink-soft hover:border-ink-soft hover:text-ink',
-            ].join(' ')}
-          >
-            {choice === 'auto' ? (
-              <CloudDownload aria-hidden className="size-4" />
-            ) : choice === 'manual' ? (
-              <RefreshCw aria-hidden className="size-4" />
-            ) : (
-              <CloudOff aria-hidden className="size-4" />
-            )}
-            {choice === 'auto'
-              ? fa.offlineReview.modeAuto
-              : choice === 'manual'
-                ? fa.offlineReview.modeManual
-                : fa.offlineReview.modeOff}
-          </button>
-        ))}
-      </div>
-      <p className="-mt-2 text-caption leading-[var(--leading-fa)] text-ink-soft">
-        {mode === 'auto'
-          ? fa.offlineReview.modeAutoHint
-          : mode === 'manual'
-            ? fa.offlineReview.modeManualHint
-            : fa.offlineReview.modeOffHint}
-      </p>
+      {/* ---- the mode (the CP-6 shared segmented control; every
+              radiogroup semantic + data-offline-mode hook is identical) ---- */}
+      <OfflineModeSegmented mode={mode} onChoose={changeMode} />
 
-      {/* ---- the honest status rows ---- */}
-      <div className="flex flex-col gap-1 text-small text-ink-soft" data-offline-status>
-        <p>
+      {/* ---- the honest status rows (compact: one line each, the storage
+              line folded to a caption) ---- */}
+      <div className="flex flex-col gap-0.5 text-small leading-[var(--leading-fa)] text-ink-soft" data-offline-status>
+        <p className="truncate">
           {newestPack
             ? fa.offlineReview.statusPrepared(newestPack.entries.length, packAgeHours ?? 0)
             : fa.offlineReview.statusNone}
         </p>
-        {status.pending > 0 ? <p>{fa.offlineReview.pendingCount(status.pending)}</p> : null}
+        {status.pending > 0 ? (
+          <p className="font-bold text-warning">{fa.offlineReview.pendingCount(status.pending)}</p>
+        ) : null}
         {storage ? (
-          <p className="text-caption text-ink-faint">
+          <p className="truncate text-caption text-ink-faint">
             {fa.offlineReview.storageUsed(formatBytes(storage.usage), formatBytes(storage.quota))}
           </p>
         ) : null}
@@ -213,10 +180,10 @@ export function OfflineReviewSetup() {
       {/* ---- the manual controls (auto: a refresh door; manual: the main
               prepare button; off: no new preparation, data kept) ---- */}
       {mode !== 'off' ? (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2.5">
           {mode === 'manual' ? (
             <label className="flex flex-col gap-1">
-              <span className="text-small font-bold text-ink">{fa.offlineReview.filterLabel}</span>
+              <span className="text-caption font-bold text-ink-soft">{fa.offlineReview.filterLabel}</span>
               <select
                 value={filter}
                 onChange={(e) => setFilter(e.target.value as typeof filter)}
@@ -230,12 +197,15 @@ export function OfflineReviewSetup() {
               </select>
             </label>
           ) : null}
+          {/* CP-6: the primary/secondary hierarchy — the prepare door is the
+                  one filled action; sync is the quiet outline; the offline
+                  start is a plain text link. */}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => void prepare()}
               disabled={preparing}
-              className="min-h-11 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-colors hover:bg-indigo-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-11 rounded-lg bg-indigo px-4 text-small font-bold text-paper transition-colors hover:bg-indigo-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai disabled:cursor-not-allowed disabled:opacity-60"
             >
               {preparing
                 ? fa.offlineReview.preparing
@@ -247,16 +217,17 @@ export function OfflineReviewSetup() {
               type="button"
               onClick={() => void syncNow()}
               disabled={syncing || status.pending === 0}
-              className="min-h-11 rounded-md border-2 border-indigo px-4 text-small font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-11 rounded-lg border border-indigo px-3 text-small font-bold text-indigo transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai disabled:cursor-not-allowed disabled:opacity-60"
             >
               {syncing ? fa.offlineReview.syncing : fa.offlineReview.syncCta}
             </button>
             {packs.length > 0 ? (
               <Link
                 href="/review/offline"
-                className="min-h-11 rounded-md border-2 border-ink-faint px-4 py-2 text-small font-bold text-ink-soft transition-colors hover:border-indigo hover:text-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai"
+                className="flex min-h-11 items-center gap-1 rounded-lg px-2 text-small font-bold text-indigo transition-colors hover:text-indigo-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-ai"
               >
                 {fa.offlineReview.startOffline}
+                <ArrowLeft aria-hidden className="size-4" />
               </Link>
             ) : null}
           </div>

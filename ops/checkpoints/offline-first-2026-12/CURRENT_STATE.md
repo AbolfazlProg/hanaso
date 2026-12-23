@@ -566,10 +566,50 @@ real-device behavior — this tab's history has non-app entries) · the
 dirty form → the confirm BLOCKED the back, the typed password survived
 the dismissal ✓ · the session (qa_phase3) survived everything ✓.
 
+## CP6 status (2026-12-23) — DONE
+
+**What shipped (the offline box redesign — UI ONLY, G7):**
+
+1. **The shared segmented mode control**
+   (`components/offline/mode-segmented.tsx`): ONE compact three-segment
+   radiogroup used by the review box, the settings category, and the
+   offline hub — one row, a lighter visual weight (border-1, the filled
+   selected segment), the same 44px touch targets. EVERY semantic hook is
+   byte-identical: `role=radiogroup` / `role=radio` / `aria-checked` /
+   `data-offline-mode={choice}` / the labels / the hints / the same
+   changeMode contract.
+2. **The review box** (`offline-setup.tsx`): standard spacing (gap-3,
+   p-4, rounded-xl, border-1), the caption lead, the compact honest
+   status rows (the pending count in warning weight, the storage line
+   folded to a truncated caption), and the primary/secondary hierarchy
+   (the prepare door = the ONE filled action; sync = the quiet outline;
+   the offline start = a plain link with a lucide arrow).
+3. **The settings mode box** (`offline-mode-settings.tsx`): the shared
+   control (the title + the control, nothing else).
+4. **The offline review session surface**: audited against the CP-6 bars
+   (spacing/hierarchy/sync clarity/no-h-scroll) — it already meets them
+   (the compact header + the pending chip + the outline sync door); left
+   as-is to keep the change risk minimal.
+5. The three-mode BEHAVIOR: untouched (the CP-2 laws — verified live by
+   switching modes through the redesigned control: local + server copies
+   moved correctly).
+
+**CP6 stage tests:** the existing suite IS the behavior gate —
+**2050/2050** (including the no-emoji gate, which caught the one arrow
+glyph in the redesign — fixed to a lucide icon) · typecheck/eslint ✓ ·
+production build ✓.
+
+**Real-browser QA (360×640 mobile + 390×844 + 1280×800 desktop):** no
+horizontal scroll (scrollWidth == clientWidth) · the box height 343px on
+mobile (was ~500+) · all three radios with the intact semantics · the
+mode switch through the new control updated local + server · light + dark
+screenshots. Evidence: `download/cp6-box-mobile-light.png`,
+`download/cp6-box-mobile-dark.png`, `download/cp6-box-final.png`,
+`download/cp6-settings-desktop.png`.
+
 ## Next step
 
-CP6 — the offline review box redesign (UI ONLY: spacing, height,
-control hierarchy, storage compactness, sync clarity across
-offline-setup / offline-mode-settings / offline-review-session) — every
-data-* hook, the radiogroup semantics, and the three-mode behavior stay
-byte-identical.
+CP7 — the daily-goal message laws (the counting LAW is live since v47):
+the queue-exhausted positive message («مرورهای آماده امروز را انجام
+دادی»), the new-user-no-due-cards neutral message, the same-day
+reactivation copy — the bar stays honest (<100% when exhausted).
