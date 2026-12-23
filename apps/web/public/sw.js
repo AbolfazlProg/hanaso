@@ -42,8 +42,12 @@
  * OFFLINE-FIRST CP-6..CP-9 (v11): the shells picked up the CP-6 box
  * redesign, the CP-7 goal messages, and the CP-8 loading chrome (the
  * layout-level progress bar) — the final release bump re-scrapes them.
+ *
+ * UX/OFFLINE/PERF/REVIEW CP-2 (v12): THE TAB LAW — notificationclick now
+ * only FOCUSES an existing window (never client.navigate, never a second
+ * window while one is open; openWindow stays the cold-start fallback).
  */
-const VERSION = 'hanaso-pwa-v11';
+const VERSION = 'hanaso-pwa-v12';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
@@ -286,18 +290,23 @@ self.addEventListener('notificationclick', (event) => {
   const url = (event.notification.data && event.notification.data.url) || '/review';
   event.waitUntil(
     (async () => {
+      /* CP-2 (UX/OFFLINE/PERF/REVIEW 2026-12-24) — THE TAB LAW:
+       * a notification tap must NEVER yank the learner's current page away
+       * (client.navigate() used to force-navigate whatever lesson/writing
+       * page was open to /review behind their back — the owner's «تب‌ها یا
+       * پنجره‌های اضافه باز می‌شوند» report) and must never open a SECOND
+       * window while one is open. The law:
+       *   1. ANY open HANASO window is focused — nothing else;
+       *   2. only when NO window exists at all does openWindow() start one
+       *      (the honest cold-start case).
+       * The payload url stays on the notification's data — the focused app
+       * decides where to land; the deep link itself is a future, explicit
+       * opt-in, never a silent navigation. */
       const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const client of clientList) {
         if (client.url.includes(self.location.origin) && 'focus' in client) {
           await client.focus();
-          if ('navigate' in client && client.url !== self.location.origin + url) {
-            try {
-              await client.navigate(url);
-            } catch {
-              /* already navigating — fine */
-            }
-          }
-          return;
+          return; // one window exists → focus it; NO navigate, NO new tab
         }
       }
       await self.clients.openWindow(url);

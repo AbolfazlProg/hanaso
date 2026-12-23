@@ -105,7 +105,36 @@
   one-frame theme flash + console warning). Recorded as a backlog item —
   NOT silently ignored, out of this mission's CP scope.
 
+## CP2 status (2026-12-24) — DONE
+
+- **Root-cause verified by exhaustive scan**: the app source has ZERO
+  `window.open` and (after this fix) ZERO `target="_blank"`. The ONLY
+  real new-tab paths were (a) the SW's `notificationclick` —
+  `client.navigate()` force-navigated the learner's OPEN page (any
+  lesson/writing) to `/review` on a notification tap, and `openWindow()`
+  as the fallback; (b) the ONE `target="_blank"` in
+  `kana-card.tsx` — an INTERNAL same-origin license link opening a tab.
+- **THE TAB LAW (sw.js v12)**: notificationclick only FOCUSES an existing
+  HANASO window — never navigates it, never opens a second one;
+  `openWindow` remains only the cold-start fallback (no window at all).
+  SW version bumped v11→v12 (the shell re-scrape law rides the release
+  path as before).
+- The internal license link is a normal in-window link now.
+- **Static laws pinned**: `tests/unit/tab-law.test.ts` (4 tests) — no
+  `window.open` in any source file, no `target="_blank"` anywhere, the SW
+  handler contains no `client.navigate` (comments stripped — code only),
+  `openWindow` appears exactly once, focus-before-openWindow ordering.
+- **The E2E monitor** (`scripts/cp2-tab-monitor.py`): the owner's exact
+  scenario — register, walk Home ↔ learn ↔ station ↔ review ↔ stats ↔
+  settings ↔ library (goto AND real link clicks), 20s idle with the app
+  open (the suspected delayed machinery: health probe, sync engine, PWA),
+  a `window.open` in-page trap, and a context page-creation listener.
+  Result (`download/cp2-tab-monitor.json`): **popups 0 · pages_created 0 ·
+  window.open calls 0 · final page count 1 — PASS** (13 journey steps).
+- Unit: 2074/2074 (192 files) · tsc 0.
+
 ## Next step
 
-CP2 — the multi-tab root fix (the notificationclick law, the internal
-license link, the E2E tab monitor).
+CP3 — offline answer registration (the pack gains the exercise answer
+key; offline grading via the same pure functions; idempotent grade-event
+replay with the additive dedupe table; hints stay honest).

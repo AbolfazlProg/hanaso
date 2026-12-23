@@ -65,3 +65,22 @@
   scheme is dark (self-corrected by the appearance sync; possible 1-frame
   theme flash in production dark-mode users).
 - Commit + push (this entry).
+
+## CP2 — 2026-12-24 — the TAB LAW — DONE
+
+- Exhaustive scan: zero `window.open`, and after the fix zero
+  `target="_blank"` in the app source. The two real new-window paths were
+  the SW notificationclick's `client.navigate`/`openWindow` and the ONE
+  internal license link (`kana-card.tsx`) that opened a same-origin file
+  in a new tab.
+- sw.js v12: notificationclick = focus-only (never navigate a live
+  client; openWindow only when NO window exists — the cold start). The
+  internal license link is a plain in-window link.
+- `tests/unit/tab-law.test.ts` (4 static laws, comment-stripped code
+  checks) + the pwa-contract version pin updated to v12.
+- `scripts/cp2-tab-monitor.py` — the E2E proof of the owner's scenario
+  (goto + link-click journeys + 20s idle + window.open trap +
+  context.on('page')): 0 popups, 0 new pages, 0 open calls, 1 final page.
+  Evidence: `download/cp2-tab-monitor.json`.
+- Unit 2074/2074 (192 files) · tsc 0.
+- Commit + push (this entry).

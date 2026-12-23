@@ -79,7 +79,7 @@ describe('service worker — offline shell, cache policy, safe update', () => {
     expect(nav).toContain('ignoreSearch: true');
   });
 
-  it('OFFLINE-FIRST CP-3 (v8) → CP-4 (v9): the DB_VERSION bump rides with a SW bump (the shell/schema match law)', () => {
+  it('OFFLINE-FIRST CP-3 (v8) → CP-2 v12: the DB_VERSION bump rides with a SW bump (the shell/schema match law)', () => {
     /* The precached shells embed the idb module's DB_VERSION. A DB schema
      * bump without a SW bump leaves stale shells opening the OLD version —
      * a VersionError that honestly-degrades every offline lesson to «not
@@ -87,7 +87,7 @@ describe('service worker — offline shell, cache policy, safe update', () => {
      * together. */
     const sw = readFileSync(join(process.cwd(), 'public/sw.js'), 'utf-8');
     const idb = readFileSync(join(process.cwd(), 'src/modules/offline/idb.ts'), 'utf-8');
-    expect(sw).toContain("const VERSION = 'hanaso-pwa-v11'");
+    expect(sw).toContain("const VERSION = 'hanaso-pwa-v12'");
     expect(idb).toContain('DB_VERSION = 3');
   });
 
