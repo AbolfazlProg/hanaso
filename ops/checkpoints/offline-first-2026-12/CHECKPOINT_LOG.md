@@ -261,4 +261,4 @@ home toast + the exit sequence ✓, the dirty form blocked with the typed
 password SURVIVING the declined back ✓, the session survived every
 dance ✓. Evidence: `download/cp5-back-exit-toast.png`.
 
-**Commit**: (recorded below after the push)
+**Commit**: `8de30753` (pushed to `origin/fix/offline-first` immediately).
