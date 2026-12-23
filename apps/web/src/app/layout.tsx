@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toast';
 import { PwaClient } from '@/components/pwa/pwa-client';
 import { OfflineAutoEngine } from '@/components/offline/offline-auto';
 import { OfflineAccountSync } from '@/components/offline/offline-account-sync';
+import { BackGuard } from '@/components/navigation/back-guard';
 import { AppearanceScript } from '@/components/appearance/appearance-script';
 import { AppearanceSync } from '@/components/appearance/appearance-sync';
 import { CommandPalette } from '@/components/shortcuts/command-palette';
@@ -68,6 +69,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {/* OFFLINE-FIRST CP-1 — the non-sensitive offline account marker
               (scopes the offline stores; never a token or secret). */}
           <OfflineAccountSync />
+          {/* OFFLINE-FIRST CP-5 — the mobile back-button law (parent-route
+              fallbacks + the double-back exit; NEVER logout). */}
+          <BackGuard />
           {/* PHASE-3 CP-4 — global goto shortcuts + the command palette */}
           <KeyboardGoto />
           <CommandPalette />

@@ -83,3 +83,15 @@
   reconnect — all four transitions live + 4 screenshots.
 - Gates: unit 2009/2009.
 - Commit: (this commit)
+
+## CP5 — the mobile back law (2026-12-23)
+
+- back-guard.tsx: parent-route fallbacks for direct entries, the home
+  double-back-to-exit toast, never-logout (pure navigation).
+- Fixed live: the SWC minifier's folded null-assignment miscompile
+  (takeSentinel boundary) + the popstate push race (deferred redirect).
+- The app's notify() door for the toast (a direct sonner import rides a
+  duplicated module store).
+- Browser QA (360x640): exit toast, allowed exit, runner→hub, station→map.
+- Gates: unit 2015/2015.
+- Commit: (this commit)

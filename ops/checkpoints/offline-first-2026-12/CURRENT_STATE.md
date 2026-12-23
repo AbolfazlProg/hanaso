@@ -401,6 +401,40 @@ text — the same dot, now honest):
 - Gates: unit **2009/2009** (5 new connection laws) · typecheck ✓ eslint ✓
   prettier ✓ · build ✓.
 
+## CP5 status (2026-12-23) — DONE
+
+The Android back-button law (`components/navigation/back-guard.tsx`,
+mounted in the root layout):
+
+- **Direct-entry internal pages → the PARENT route** (never an unexplained
+  exit): a fresh document load of /review/all, a station, /settings/security
+  … arms ONE sentinel history entry; the hardware back consumes it → the
+  guard soft-navigates to the parent (the task's mapping — card → hub,
+  station → map, settings sub → settings main, lesson → its map; UNKNOWN
+  surfaces fall back to the browser default). In-app soft navigations
+  carry real history — the default back just works (no re-arm, no traps:
+  pinned by tests).
+- **Home double-back-to-exit**: the first back toasts «برای خروج، دوباره
+  بازگشت را بزن» (the app's ONE toast door — `notify`; a direct sonner
+  import rides a duplicated module store and never renders — found live)
+  + re-arms; a second back within ~2s ALLOWS the exit (the standalone app
+  closes / the tab's own default — never force-closed); a later press
+  starts the prompt over.
+- **Back NEVER logs out**: the guard is pure navigation — no cookie, no
+  session, no account API anywhere in it (pinned by the code law + tests).
+- Two REAL compilation/runtime bugs found live and fixed: (1) the SWC
+  minifier folds `sentinel = null` INTO the adjacent property read
+  (`(l=null).kind` → TypeError) — the takeSentinel() function boundary
+  stops it; (2) a synchronous `router.push` inside popstate is overridden
+  by Next's own popstate re-sync — the redirect is deferred 120ms.
+- **REAL browser QA (360×640, the mobile viewport)**: home first back →
+  the toast renders + re-armed (no console errors); second back → the
+  exit allowed; a DIRECT /review/all load → back → /review (the hub); a
+  DIRECT station load → back → its map. Screenshots:
+  `download/of-cp5-exit-toast.png`, `of-cp5-parent-redirect.png`.
+- Gates: unit **2015/2015** (6 new back-guard laws) · typecheck ✓ eslint ✓
+  prettier ✓ · build ✓.
+
 ## Next step
 
-CP5 — the mobile back-button law.
+CP6 — the offline review box redesign.

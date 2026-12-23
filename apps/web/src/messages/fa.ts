@@ -39,6 +39,10 @@ export const fa = {
     settings: 'تنظیمات',
     ariaLabel: 'ناوبری اصلی',
   },
+  /* OFFLINE-FIRST CP-5 — the mobile back-button law. */
+  navigation: {
+    exitToast: 'برای خروج، دوباره بازگشت را بزن',
+  },
   /* TASK-HANASO-22 — Practice Hub + session copy (honest, no pass/fail) */
   practice: {
     title: 'تمرین',
@@ -1504,9 +1508,11 @@ export const fa = {
     onlineLabel: 'متصل به هاناسو',
     onlineDetail: 'اتصال به سرور هاناسو برقرار است.',
     offlineDeviceLabel: 'اینترنت قطع است',
-    offlineDeviceDetail: 'اتصال اینترنت دستگاه قطع است — درس‌ها و کارت‌های آماده‌شدهٔ قبلی همین‌جا کار می‌کنند و رویدادهای جدید تا وصل شدن اینترنت ذخیره می‌شوند.',
+    offlineDeviceDetail:
+      'اتصال اینترنت دستگاه قطع است — درس‌ها و کارت‌های آماده‌شدهٔ قبلی همین‌جا کار می‌کنند و رویدادهای جدید تا وصل شدن اینترنت ذخیره می‌شوند.',
     offlineServerLabel: 'سرور هاناسو در دسترس نیست',
-    offlineServerDetail: 'اینترنت دستگاه وصل است اما سرور هاناسو پاسخ نمی‌دهد — رویدادهای ثبت‌شده محفوظند و بعد از بازگشت سرور ارسال می‌شوند.',
+    offlineServerDetail:
+      'اینترنت دستگاه وصل است اما سرور هاناسو پاسخ نمی‌دهد — رویدادهای ثبت‌شده محفوظند و بعد از بازگشت سرور ارسال می‌شوند.',
     syncingLabel: (count: string) => (count ? `در حال همگام‌سازی (${count} رویداد)` : 'در حال همگام‌سازی'),
     syncingDetail: (count: string) =>
       count
