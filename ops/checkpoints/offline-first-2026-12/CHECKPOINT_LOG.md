@@ -335,4 +335,4 @@ nav click (phases captured); the skeletons' boundaries verified
 structurally (the local server + prefetch hide the natural window —
 noted honestly). Evidence: `download/cp8-progress-bar.png`.
 
-**Commit**: (recorded below after the push)
+**Commit**: `2bc94452` (pushed to `origin/fix/offline-first` immediately).
