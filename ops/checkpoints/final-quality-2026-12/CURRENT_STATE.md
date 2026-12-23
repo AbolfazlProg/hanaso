@@ -247,3 +247,24 @@ only in the sandbox/CI.
    (the vermilion underside, the line affordance, the disabled surface,
    the dark letterpress re-ink) + adoption on the owner's daily path.
 8. **CP-8** this final audit + regression + PR.
+
+## APPLIED — 2026-12-23 — production runs 1.1.0-hanaso47-r01 @ 5db05bc9
+
+- https://hanaso.ir/api/health: `1.1.0-hanaso47-r01` @ `5db05bc9…`,
+  ok:true — applied through the official No-SSH channel (ttyd owner
+  terminal), digest gate VERIFIED (`sha256:643431b7…16f5b`), migrate
+  ok (no SQL in r01), production-verify run 51203067462 **PUBLIC OK
+  after 10s**.
+- The registry race (ci.yml's docker job re-pushing the release SHA tag
+  ~6 min after publish) was found BEFORE the apply, repaired by
+  re-pointing the tag to the attested digest, and root-caused away by
+  **PR #315** (CI now tags ci-<sha>).
+- The real-browser QA on hanaso.ir (learner qa_v47) verified every
+  mission surface: CP-1 the account door after a completed station,
+  CP-2 play() + SW v5 + ranged 206 on the re-cast Sora file, CP-3 the
+  bidi bdi/ltr/ja isolation, CP-4 the live grade action on the replaced
+  gate item + zero forbidden items in the production DB, CP-5 «۰ از ۵
+  پاسخ» (press-cycle proof lives on the QA world, noted honestly),
+  CP-6 the pixel-exact seal in dark, CP-7 the letterpress + shu
+  underside in both themes. Screenshots: download/p47-*.png.
+- The mission is COMPLETE and LIVE. Nothing pending.
