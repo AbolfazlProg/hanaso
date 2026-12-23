@@ -521,11 +521,55 @@ Evidence: `download/cp4-dot-green.png`, `download/cp4-dot-amber.png`,
 sandbox's network interface never goes down — only the server dies); the
 mobile pip is placed but a real-device visual pass rides CP9's matrix.
 
+## CP5 status (2026-12-23) — DONE
+
+**What shipped (the mobile back law — G6 closed, built from zero):**
+
+1. **The always-on-top boundary guard** (`modules/nav/back-coordinator.ts`
+   + `components/nav/back-navigator.tsx`, mounted in the root layout):
+   a guard entry (a copy of the current Next history state + the
+   `__hanasoGuard` marker, SAME URL) is seeded on every pathname change —
+   exactly one on top at any moment. Every back press pops the guard and
+   lands on the SAME page (a same-URL no-op for Next — the page and its
+   forms never unmount), then the coordinator applies THE BACK LAW.
+2. **The back law** (the task's table — the back IS the inward step):
+   /review/&lt;category&gt; → /review (review card ← the review page);
+   /learn/&lt;chapter&gt;/journey/&lt;station&gt; → /learn (station ← the
+   learning path); /settings/&lt;inner&gt; → /settings; any other
+   non-home surface → / (the never-exit fallback); HOME runs the
+   double-back exit: the first back shows «برای خروج دوباره بازگشت را
+   بزنید» (~2s window), the second inside the window jumps to the
+   history's first entry and steps out (the installed-PWA close — the
+   environment-conditional exit).
+3. **The dirty-form guard**: a half-filled password/textarea is asked
+   FIRST (window.confirm); declining keeps the page AND the typed values
+   intact (the same-URL pop never unmounted the form — verified live:
+   the typed password survived the declined back).
+4. **NEVER a logout** (structural + live): the coordinator makes zero
+   session/API calls — the session survived every back dance.
+5. **No loops**: one guard per press, the inward target always differs
+   from the current path, the exit sequence only inside the window. The
+   deferred `router.push` (a synchronous push inside a popstate handler
+   is swallowed by Next's in-flight transition — found live, fixed).
+
+**CP5 stage tests:** +14 unit laws (the routing table, the decision law:
+hint/exit/inward/blocked-form/no-self-target, the dirty detector, the
+never-logout structural law). Unit **2050/2050** · typecheck/eslint ✓ ·
+production build ✓.
+
+**Real-browser QA (live back presses):** deep-linked /review/vocab →
+back → /review ✓ · the station page → back → /learn ✓ ·
+/settings/security → back → /settings ✓ · home: the first back → the
+toast (screenshot `cp5-back-exit-toast.png`) · the second inside 2s →
+the exit sequence (the jump + the step-out; the real PWA close is the
+real-device behavior — this tab's history has non-app entries) · the
+dirty form → the confirm BLOCKED the back, the typed password survived
+the dismissal ✓ · the session (qa_phase3) survived everything ✓.
+
 ## Next step
 
-CP5 — the mobile back fix: internal back steps inward (review card ←
-review page; site ← learning path; inner settings ← settings home), the
-home page's first back shows «برای خروج دوباره بازگشت را بزنید», the
-second back inside ~2s exits the installed app, NEVER a logout, the
-History API controlled (no loops). Zero back handling exists today (G6)
-— this checkpoint builds it from the ground up.
+CP6 — the offline review box redesign (UI ONLY: spacing, height,
+control hierarchy, storage compactness, sync clarity across
+offline-setup / offline-mode-settings / offline-review-session) — every
+data-* hook, the radiogroup semantics, and the three-mode behavior stay
+byte-identical.

@@ -235,3 +235,30 @@ production build ✓.
 `download/cp4-dot-unreachable.png`.
 
 **Commit**: `0890c171` (pushed to `origin/fix/offline-first` immediately).
+
+
+---
+
+## CP5 — the mobile back law (2026-12-23)
+
+**Scope**: G6 (zero back handling) closed from the ground up — the
+internal-back routing, the home double-back exit, the dirty-form guard,
+never a logout, no loops.
+
+**Shipped (full detail in CURRENT_STATE.md §CP5):** the always-on-top
+boundary guard (`__hanasoGuard`, a copied Next state + the same URL —
+every back lands on the SAME page so forms never unmount) + the back-law
+table (review card → /review, station → /learn, inner settings →
+/settings, anything else → /, home → the double-back exit) + the
+dirty-form confirm + the deferred router.push (the swallowed-push fix)
++ the exit toast. SW v10 (the shells carry the navigator).
+
+**Tests (this stage):** +14 unit laws — **2050/2050** · typecheck/eslint
+✓ · production build ✓.
+
+**Real-browser QA:** all three routing laws ✓ (live back presses), the
+home toast + the exit sequence ✓, the dirty form blocked with the typed
+password SURVIVING the declined back ✓, the session survived every
+dance ✓. Evidence: `download/cp5-back-exit-toast.png`.
+
+**Commit**: (recorded below after the push)

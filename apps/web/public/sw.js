@@ -35,8 +35,11 @@
  *
  * OFFLINE-FIRST CP-4 (v9): the /offline hub gained the connection status
  * dot (the offline home is where the connection truth matters most).
+ *
+ * OFFLINE-FIRST CP-5 (v10): the root layout gained the BackNavigator (the
+ * mobile back law) — every precached shell carries it too.
  */
-const VERSION = 'hanaso-pwa-v9';
+const VERSION = 'hanaso-pwa-v10';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;

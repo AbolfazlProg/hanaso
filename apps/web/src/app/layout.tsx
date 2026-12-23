@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toast';
 import { PwaClient } from '@/components/pwa/pwa-client';
 import { OfflineAutoEngine } from '@/components/offline/offline-auto';
 import { LessonPreloader } from '@/components/offline/lesson-preloader';
+import { BackNavigator } from '@/components/nav/back-navigator';
 import { AppearanceScript } from '@/components/appearance/appearance-script';
 import { AppearanceSync } from '@/components/appearance/appearance-sync';
 import { CommandPalette } from '@/components/shortcuts/command-palette';
@@ -66,6 +67,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {/* FINAL-UX CP-6 — auto-prepare + auto-sync (mode-gated). */}
           <OfflineAutoEngine />
           <LessonPreloader />
+          {/* OFFLINE-FIRST CP-5 — the mobile back law: internal back steps
+              inward, home runs the double-back exit, NEVER a logout, the
+              History API controlled (no loops). */}
+          <BackNavigator />
           {/* PHASE-3 CP-4 — global goto shortcuts + the command palette */}
           <KeyboardGoto />
           <CommandPalette />

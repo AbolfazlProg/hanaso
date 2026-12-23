@@ -38,6 +38,9 @@ export const fa = {
     library: 'مخزن کارت‌ها',
     settings: 'تنظیمات',
     ariaLabel: 'ناوبری اصلی',
+    /* OFFLINE-FIRST CP-5 — the mobile back law. */
+    backExitHint: 'برای خروج دوباره بازگشت را بزنید',
+    backUnsavedConfirm: 'فرم نیمه‌پر داری؛ با رفتن، نوشته‌های همین فرم پاک می‌شوند. ادامه می‌دهی؟',
   },
   /* TASK-HANASO-22 — Practice Hub + session copy (honest, no pass/fail) */
   practice: {
