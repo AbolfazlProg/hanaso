@@ -52,4 +52,4 @@ goal message laws (G8), and the route-level-empty loading system (G9).
 **Mission law reaffirmed**: nothing is rebuilt from scratch; every CP
 ships changes + that stage's tests + its own commit + docs + push.
 
-**Commit**: (recorded after the commit below)
+**Commit**: `7aa0b5a` (pushed to `origin/fix/offline-first` immediately).
