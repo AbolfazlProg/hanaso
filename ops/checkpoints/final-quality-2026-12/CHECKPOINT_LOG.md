@@ -346,3 +346,93 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   apply (`infra/deploy/apply-release.sh`, the digest-verified pull); a
   re-dispatch of `production-verify.yml` (target 5db05bc9 /
   1.1.0-hanaso47-r01) confirms the landing whenever the applier runs.
+
+## The APPLY — 2026-12-23 — v1.1.0-hanaso47-r01 landed on production (the owner-ordered deploy)
+
+**Pre-apply audit (all eight fixes verified IN the release):** the tag
+`v1.1.0-hanaso47-r01` → `5db05bc9` (the PR #314 squash — all eight CP
+commits); the manifest.json asset (commit 5db05bc9, version r01, image
+`ghcr.io/abolfazlprog/hanaso:5db05bc9…`, digest
+`sha256:643431b7…16f5b`, apply_sql none); the eight fixes verified at the
+commit itself (SiteNav self-resolving door, sw.js v5 range guard + 19
+re-cast Sora audio files inside the same commit, bidi-runs engine, the
+replaced M5 gate items + the grade action, the todayGoalItems law, the
+clipped seal grain + --color-seal-paper, the button tokens + adoption).
+
+**THE REGISTRY RACE (found and repaired BEFORE the apply).** The tag
+`:5db05bc9` resolved to digest `sha256:b48ba13c…` — NOT the manifest's
+`643431b7…`. Timeline (all from the GHA API): ci.yml run 51191236445
+started 22:52:54 (the merge push), the deploy pipeline pushed
+`643431b7` + published the release at 22:56:10, then **ci.yml's `docker`
+job — which pushes the SAME bare-SHA tag with different build args
+(APP_VERSION=main) — finished at 23:02:47 and silently re-pointed the
+release tag**. The applier's digest gate would have failed closed (this
+is exactly the #309–#312 era hazard). Repair: the r01 manifest still
+existed in GHCR (content-addressed); the tag was re-pointed to the
+attested digest through the OCI registry API (GET by digest — body
+sha256 == 643431b7… byte-verified — then PUT at the tag, HTTP 201),
+verified independently from the sandbox and from the VPS
+(`docker manifest inspect` → 643431b7…). Root cause removed: **PR #315**
+— the CI job now pushes `ci-<sha>` and never the release tag.
+
+**The apply (the official No-SSH owner channel — the ttyd web terminal
+at ops.hanaso.ir, the same one the browser uses):** worktree at 5db05bc9
+→ `apply-release.sh`: manifest verify ✓ → backup (.env snapshot +
+pg_dump -Fc 490788 bytes, verified) → image pull with **digest VERIFIED
+sha256:643431b7…** (367 MB amd64) → env switch → migrate on the new
+image (`ok:true` applied + seeds idempotent — **r01 ships no SQL**;
+last migration remains 0025) → staged swap web+worker → **tier-1 OK
+after ~20s** (`1.1.0-hanaso47-r01 @ 5db05bc9 ok:true`) → tier-2a OK
+(local ingress, real SNI) → tier-2b OK (public self-probe) →
+`REPORT: APPLIED 1.1.0-hanaso47-r01 @ 5db05bc9` (23:57:06 UTC, zero
+downtime — the previous image kept for rollback). Pre/post data counts
+identical (lessons=104, station_progress=337, kana_srs_cards=86).
+
+**production-verify** run 51203067462 → **PUBLIC OK after 10s**
+(`https://hanaso.ir/api/health` = 1.1.0-hanaso47-r01 @ 5db05bc9, ok:true).
+
+**The real-browser QA on https://hanaso.ir** (Chromium 390×844, learner
+`qa_v47` registered through the real UI — every claim a DOM/API fact):
+
+- **CP-1 (Session)** — the owner's exact scenario re-run: station walked
+  to completion → «پایان درس و بازگشت به مسیر» → journey header shows
+  «حساب» + «تنظیمات» (never the guest «ورود») while
+  `/api/auth/status` = authenticated:true, activeSessions:1.
+  (p47-cp1-journey-header.png)
+- **CP-2 (sound)** — the dialogue player's play() resolves (button →
+  «توقف موقت», zero page errors); the live service worker is
+  `hanaso-pwa-v5` with the range guard; a cold **ranged** media request
+  through the page answers **HTTP 206 `bytes 0-20244/20245`** — on the
+  re-cast Sora line itself (20245 bytes = the regenerated file). The
+  old failure (`TypeError: Failed to fetch` on ranged reads) is gone.
+- **CP-3 (RTL)** — the transcript's Japanese carries its own isolation:
+  `こんにちは` renders inside `<bdi dir="ltr" lang="ja">` (the one bidi
+  engine), mixed fa/ja lines render correctly on the dialogue + teaching
+  surfaces.
+- **CP-4 (Final Gate)** — the instant-feedback door live: the grade
+  action on the REPLACED item `ex-fm01-v3-m5-1` (the polite-denial
+  transfer) answers `{correct:true|false, correctLabel:"わたしは
+  にほんじんでは ありません。", explainFa}`; the production content DB
+  carries ZERO speaker-identify / listen-who-asked / reaction-recall
+  items (count=0 across every content jsonb); the replacements are
+  concept-transfer (response-select) items.
+- **CP-5 (goal law)** — the goal set through the in-home editor (5);
+  the card reads **«۰ از ۵ پاسخ»** (the cleared-items format, not the
+  raw press count). Honest scope note: the full press-cycle e2e
+  (dedupe + in-loop Again never counts — «۲ از ۵» with 5 raw presses)
+  was executed and DB-verified on the QA world at mission time
+  (qa_cp5); on production it was not re-run — review cards require
+  walking the full 12-step writing station (from-memory strokes).
+- **CP-6 (seal)** — dark-mode pixel check on the live completion card:
+  every sampled point OUTSIDE the seal disc (all four corners + edge
+  midpoints + far outside) reads EXACTLY the card color rgb(23,33,44) —
+  diff 0, no dark rectangle behind the stamp; light mode unchanged.
+  (p47-cp6-seal-dark.png / p47-cp6-seal-light.png)
+- **CP-7 (buttons)** — the hero CTA live in BOTH themes: light carries
+  the shu inset edge `rgb(194,64,28) 0 -3px inset` + the 4px letterpress
+  `rgba(18,37,58,.25)`; dark carries the RE-INKED black offset
+  `rgba(0,0,0,.5)` (the reason dark buttons previously read flat).
+  (p47-cp7-hero-light.png / p47-cp7-hero-dark.png)
+
+Production serves `1.1.0-hanaso47-r01` — the FINAL QUALITY mission is
+live on https://hanaso.ir.
