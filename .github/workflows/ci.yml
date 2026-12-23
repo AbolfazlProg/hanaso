@@ -146,7 +146,15 @@ jobs:
           echo "smoke (DB-less contract): ALL GREEN"
 
   docker:
-    name: image → GHCR (tag = SHA)
+    # FINAL-QUALITY release-record follow-up (2026-12-23): this job used to push
+    # the BARE SHA tag (:<sha>) — the SAME tag production-deploy.yml publishes
+    # its verified release image under. On the v47-r01 release the CI run for
+    # the merge landed its docker push ~6 minutes AFTER the pipeline published
+    # the release manifest, silently re-pointing the tag at a CI build (version
+    # "main", different digest) and breaking the applier's digest gate. CI
+    # images are diagnostics only — they must NEVER collide with release tags:
+    # they now push ci-<sha> and bake that label as the version.
+    name: image → GHCR (tag = ci-SHA)
     needs: [verify, compose-smoke]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -162,14 +170,14 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
           docker build -f infra/docker/Dockerfile \
             --build-arg NEXT_PUBLIC_BUILD_SHA=${{ github.sha }} \
-            --build-arg NEXT_PUBLIC_APP_VERSION=${{ github.ref_name }} \
-            -t "$IMAGE:${{ github.sha }}" .
+            --build-arg NEXT_PUBLIC_APP_VERSION=ci-${{ github.sha }} \
+            -t "$IMAGE:ci-${{ github.sha }}" .
 
-      - name: Push image (immutable SHA tag)
+      - name: Push image (ci- prefixed tag — never the release SHA tag)
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:ci-${{ github.sha }}"
 
   compose-smoke:
     # PR #74 review r2/S2: the production connection path (PgBouncer transaction
