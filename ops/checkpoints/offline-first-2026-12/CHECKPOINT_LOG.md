@@ -109,3 +109,51 @@ live preserved the legacy pending op. Evidence:
 `download/cp1-offline-completion-panel.png`.
 
 **Commit**: `9fb6eee` (pushed to `origin/fix/offline-first` immediately).
+
+---
+
+## CP2 — the three modes + the storage management (2026-12-23)
+
+**Scope**: real behavioral differences for auto/manual/off, the per-lesson
+download door with size display (G4), the storage manager (G10), mode
+persistence across refresh/re-login/offline changes (G11) — building on the
+CP-1 rails (pack API, lessons store, preloader), zero parallel systems.
+
+**Shipped (full detail in CURRENT_STATE.md §CP2):**
+- The ONE mode door `applyOfflineMode()` + `reconcileOfflineMode()` (the
+  auto engine's mount/online moments): instant local truth, pending server
+  flush for offline changes, fresh-device server adopt (G11), the
+  `hanaso:offline-mode` event for open surfaces.
+- `modules/offline/lesson-download.ts` — the manual door: frontier list
+  with local state merge (dedupe at the LIST), explicit-station download,
+  OFF refused before ANY network call, asset landing verification, honest
+  quota/network classification.
+- `modules/offline/storage.ts` + `components/offline/offline-manager.tsx`
+  (mounted on /review): the measurement (packs, deck, protected pending,
+  per-cache bytes, device quota bar) + the SAFE CLEANUP (stale packs +
+  unreferenced media only; pending/fresh/shell never touched) behind a
+  two-step confirmation.
+- The `/offline` hub mode door (the only offline-reachable mode surface) +
+  SW v7 (version bump; v6 caches retired per the release law).
+
+**Tests (this stage):** +18 unit laws (8 mode, 6 download, 4 storage) —
+unit **2016/2016** · typecheck/eslint ✓ · production build ✓ · PG18
+integration **127 passed + 8 skipped** (the CP0 baseline, unchanged).
+
+**Real-browser QA (server KILLED for every offline step — only the local
+test server; no shared VPS service touched):** the A/B/C mode proof — the
+SAME actionable setup (empty lessons store, cleared session flags, online
+reload): auto downloaded (7 assets), manual downloaded NOTHING (0 fetches,
+review deck preparedAt unchanged), off downloaded NOTHING with the door
+client-refused; the sync law — an offline rating queued in manual
+(`7221bf52…`) and another in off (`d1a87b48…`) each registered EXACTLY
+ONCE in PG after reconnect (clientReviewId intact); the offline mode
+change (hub door, server dead) flushed to the server on reconnect;
+persistence across refresh / logout-relogin / browser close-reopen (state
+restore) / fresh-device adopt; the storage manager cleanup freed a live-aged
+stale pack + a planted orphan (۴۳۳ کیلوبایت) with the kept set intact.
+Evidence: `download/cp2-manager-auto.png`,
+`download/cp2-manual-download-door.png`,
+`download/cp2-offline-mode-change.png`, `download/cp2-storage-manager.png`.
+
+**Commit**: (recorded below after the push)

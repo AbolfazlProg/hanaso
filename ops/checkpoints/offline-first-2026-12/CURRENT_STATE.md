@@ -267,9 +267,115 @@ Evidence: `download/cp1-offline-hub.png`,
 `download/cp1-offline-lesson-playing.png`,
 `download/cp1-offline-completion-panel.png`.
 
+## CP2 status (2026-12-23) — DONE
+
+**What shipped (the three modes with REAL behavioral differences + the
+storage management):**
+
+1. **The ONE mode door + the reconcile law** (`modules/offline/mode.ts`):
+   `applyOfflineMode()` — every surface (review box, settings, the offline
+   hub) changes the mode through ONE function: the localStorage truth lands
+   INSTANTLY (offline included), the server copy posts best-effort, and a
+   FAILED post (the offline case) records a PENDING FLUSH
+   (`hanaso.offlineMode.pendingServerSync.v1`) the auto engine replays on
+   the next online moment. `reconcileOfflineMode()` rides the engine's
+   mount/online moments: a pending flush is replayed (cleared on success,
+   kept on failure); a FRESH device (no localStorage copy) ADOPTS the
+   server-persisted mode (G11 closed — the server copy finally reads back).
+   Open surfaces re-render through the `hanaso:offline-mode` event.
+2. **The manual lesson download door** (G4 — `modules/offline/lesson-download.ts`
+   + `components/offline/offline-manager.tsx`): `listDownloadableLessons()`
+   merges the server frontier (the SAME pack API) with the LOCAL state
+   (fresh/stale/none) — the duplicate-download prevention starts at the
+   LIST; `downloadLessonPack(chapter, station)` uses the CP-1 explicit
+   single-station pack contract, refuses OFF before ANY network call (off
+   stops new downloads cold — not a hidden button), dedupes a fresh pack
+   (no fetch, no re-save), classifies quota/network honestly, and VERIFIES
+   every asset actually landed in the cache (a quota-refused SW write is
+   counted as `assetsMissing`, never silently half-saved).
+3. **The storage manager** (G10 — `modules/offline/storage.ts` +
+   the OfflineManager surface on /review): the honest measurement (lesson
+   packs + their size estimates, the review deck + measured payload bytes,
+   the PENDING count shown as protected, every Cache Storage cache with
+   measured bytes, the browser usage/quota bar) and the SAFE CLEANUP behind
+   an explicit two-step confirmation: stale lesson packs (expired TTL,
+   re-downloadable) + media-cache entries no kept pack references are the
+   ONLY removal material. NEVER touched: pending events (the store is never
+   opened for writing), fresh packs, the review deck, non-media caches (the
+   app shell).
+4. **The offline hub mode door**: `/offline` (the one mode surface
+   guaranteed reachable with no network — settings/review are dynamic RSC)
+   gained the mode radios; SW v7 (version bump — the install re-scrapes the
+   shell; v6 caches retired per the release law).
+5. **Manual-mode review sync stays automatic** (the task law): the sync half
+   of the auto engine was already mode-independent — CP-2 proved it LIVE in
+   manual AND off (below).
+
+**CP2 stage tests:** +18 unit laws — 8 mode-door/reconcile laws (instant
+local truth, offline flush record/replay/keep-on-failure, fresh-device
+adopt, already-chose-zero-network, never-chose-default), 6 download-door
+laws (off-refusal with ZERO fetch calls, fresh dedupe, explicit-station
+save + asset verify, quota classification, frontier state merge, network
+honesty), 4 storage laws (measurement math, the protected set, pending
+NEVER opened for deletion, honest zero-result) — unit **2016/2016** ·
+typecheck/eslint ✓ · production build ✓ · PG18 integration 127+8sk (the
+baseline, unchanged).
+
+**Real-browser QA (the server KILLED for every offline step — port
+verified closed; only the local test server, no shared service touched):**
+- **Auto (A-side proofs):** cleared session flags + reload online → the
+  lesson pack saved itself (station 1, 7 assets, 207KB) AND the review deck
+  prepared itself (8 cards, `preparedAt` T1) with zero user action.
+- **Manual (B-side proofs):** same setup (pack deleted, flags cleared) +
+  reload + 10s online → ZERO downloads (lessons empty, media unchanged,
+  no fetch) — then the door: «نمایش درس‌های بعدی» listed the frontier
+  (title + ۲۰۷ کیلوبایت size), the دانلود button saved the pack + status
+  «ذخیره شد: ۷ فایل (۲۰۷ کیلوبایت)» with the button becoming «ذخیره شد»;
+  a SECOND download of the fresh pack deduped (no network call). The review
+  deck was NOT re-prepared in manual (preparedAt stayed EXACTLY T1 after
+  reload+9s). **Sync in manual:** an offline rating queued
+  (learner-scoped `7221bf52…`) → after the server restart + online reload
+  it drained to 0 and registered EXACTLY ONCE in PG (clientReviewId intact,
+  due 2026-12-25).
+- **Off (C-side proofs):** same actionable setup + reload online → NO
+  download; the manager shows the off-note and the download door is
+  client-refused; **the counterfactual** — switching the SAME setup to auto
+  downloaded the pack (A/B/C complete). **Sync in off:** an offline rating
+  (`d1a87b48…`) queued while mode=off → after reconnect it drained and
+  registered EXACTLY ONCE in PG. **Nothing deleted:** switching modes never
+  touched the saved lessons/pending events (verified after every switch).
+- **Mode change while OFFLINE:** with the server dead, the hub's mode door
+  switched manual→off — localStorage instant, flush marker recorded, data
+  intact — after reconnect the flush LANDED on the server (GET prefs = off,
+  marker cleared).
+- **Persistence:** refresh (dozens of reloads) ✓ · logout → re-login ✓
+  (local + server copies agree) · full browser close → reopen with state
+  restore ✓ (session + mode survive; the harness's close wipes the profile —
+  IndexedDB durability across a REAL browser restart is covered by spec +
+  the unit laws + the live reload/server-restart survival) · fresh device
+  (localStorage mode key removed) → the reconcile ADOPTED the server's mode
+  (G11 live).
+- **Storage manager live:** the measurement rows (۱ درس · ۲۰۷ کیلوبایت /
+  بستهٔ مرور / ۶۷ فایل · ۷۳۱ کیلوبایت / the device quota bar), the cleanup
+  with confirm freed ۱ درس قدیمی + ۲۲ فایل (۴۳۳ کیلوبایت) — a stale pack
+  (aged live) + an orphan cache entry (planted live) — the kept set intact.
+- **Duplicate-download prevention live:** re-downloading a lesson whose 7
+  assets were already cached fetched 0 files (all skipped).
+Evidence: `download/cp2-manager-auto.png`,
+`download/cp2-manual-download-door.png`,
+`download/cp2-offline-mode-change.png`, `download/cp2-storage-manager.png`.
+
+**Honest limits recorded:** quota-error classification is unit-proven (a
+real quota exhaustion cannot be forced in the QA browser —
+`navigator.storage.estimate` reports 10GB free); the browser-restart IDB
+survival rides spec durability + the harness's state-restore for
+cookies/localStorage (noted above).
+
 ## Next step
 
-CP2 — the three modes with real behavioral differences + the storage
-management surfaces (per-lesson download button + size display for the
-manual door, storage usage/quota/limits honesty, safe cleanup with
-confirmation), building on the CP1 preloader + lessons store.
+CP3 — the real offline sync (the sensitive checkpoint): locally persisted
+Again/Hard/Good/Easy ratings, the unique idempotency key per event, replay
+that never double-applies, per-item ordering, PG the final authority, the
+seven-step sync contract, and the FORCED real-device-style offline tests
+across all three modes (the CP-2 evidence — learner-scoped pending +
+chronological replay + exactly-once PG registration — is the foundation).

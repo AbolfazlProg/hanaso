@@ -20,8 +20,13 @@
  * pre-download shares this cache with the review deck (a station carries
  * ~30–60 audio pairs; the old bound would evict the review deck's audio the
  * moment two lessons landed). Still FIFO-bounded, still quota-respectful.
+ *
+ * OFFLINE-FIRST CP-2 (v7): the /offline hub gained the offline MODE door
+ * (the only mode surface guaranteed reachable with no network — the settings
+ * and review pages are dynamic RSC). The version bump re-scrapes the shell
+ * so the precached hub carries the new island.
  */
-const VERSION = 'hanaso-pwa-v6';
+const VERSION = 'hanaso-pwa-v7';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;

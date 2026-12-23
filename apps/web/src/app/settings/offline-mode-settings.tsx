@@ -14,8 +14,10 @@ import { useEffect, useState } from 'react';
 import { fa } from '@/messages/fa';
 import {
   OFFLINE_MODE_CHOICES,
+  OFFLINE_MODE_EVENT,
+  normalizeOfflineMode,
   readOfflineMode,
-  writeOfflineMode,
+  applyOfflineMode,
   type OfflineModeChoice,
 } from '@/modules/offline/mode';
 
@@ -26,18 +28,19 @@ export function OfflineModeSettings() {
   useEffect(() => {
     setMode(readOfflineMode());
     setReady(true);
+    /* CP-2 — keep the radios in step with the ONE door (a change on the
+     * review box, or the fresh-device server adopt, updates this box too). */
+    const onModeEvent = (e: Event) => {
+      const detail = (e as CustomEvent<{ mode?: OfflineModeChoice }>).detail;
+      if (detail?.mode) setMode(normalizeOfflineMode(detail.mode));
+    };
+    window.addEventListener(OFFLINE_MODE_EVENT, onModeEvent);
+    return () => window.removeEventListener(OFFLINE_MODE_EVENT, onModeEvent);
   }, []);
 
   const choose = (next: OfflineModeChoice) => {
     setMode(next);
-    writeOfflineMode(next);
-    void fetch('/api/settings/prefs', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ offlineMode: next }),
-    }).catch(() => {
-      /* the local choice is already applied; the server copy retries later */
-    });
+    void applyOfflineMode(next); /* the ONE door: local truth now, server copy best-effort (an offline change flushes on reconnect) */
   };
 
   return (

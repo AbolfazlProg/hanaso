@@ -1459,6 +1459,62 @@ export const fa = {
     hubEmptyLessons: 'هنوز درسی روی دستگاه ذخیره نشده است — با اتصال به اینترنت، درس‌های بعدی خودکار ذخیره می‌شوند.',
     hubOfflineNote: 'صفحه‌های دیگری که به سرور نیاز دارند، پس از اتصال در دسترس می‌شوند.',
   },
+  /* OFFLINE-FIRST CP-2 — the offline MANAGER (manual lesson door + storage). */
+  offlineManage: {
+    title: 'مدیریت آفلاین',
+    lead: 'درس‌های ذخیره‌شده، فضای مصرفی و پاک‌سازی امن — همه از همین‌جا.',
+    lessonsTitle: 'درس‌های ذخیره‌شده روی دستگاه',
+    lessonsEmpty: 'هنوز درسی ذخیره نشده است.',
+    lessonFresh: 'آماده',
+    lessonStale: 'قدیمی',
+    lessonDelete: 'حذف از دستگاه',
+    lessonDeleteConfirm: 'مطمئنی؟',
+    lessonDeleteCancel: 'انصراف',
+    lessonDeleted: 'درس از دستگاه حذف شد؛ رویدادهای همگام‌نشده دست‌نخورده می‌مانند.',
+    doorTitle: 'دانلود درس جدید',
+    doorHint:
+      'دو درس بعدیِ مسیر واقعی یادگیری‌ات، با حجم تقریبی هرکدام. در حالت دستی، دانلود فقط با دکمهٔ خودت انجام می‌شود.',
+    doorShow: 'نمایش درس‌های بعدی',
+    doorLoading: 'در حال دریافت فهرست…',
+    doorNone: 'الان درس قابل دانلودی روی مسیرت نیست.',
+    doorFailed: 'گرفتن فهرست ممکن نشد؛ دوباره تلاش کن.',
+    downloadCta: 'دانلود',
+    downloading: 'در حال دانلود…',
+    downloaded: 'ذخیره شد',
+    refreshPack: 'به‌روزرسانی',
+    dedupeNote: 'این درس تازه روی دستگاه است؛ دوباره دانلود نشد.',
+    savedNote: (n: number, size: string) =>
+      `ذخیره شد: ${new Intl.NumberFormat('fa-IR').format(n)} فایل (${size}).`,
+    missingAssets: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} فایل صوتی به‌خاطر کمبود فضا ذخیره نشد؛ درس بدون آن‌ها کار می‌کند.`,
+    quotaFull: 'فضای دستگاه کافی نیست؛ فایل‌های دیگر را پاک کن و دوباره تلاش کن.',
+    networkFailed: 'اینترنت قطع است؛ بعد از اتصال دوباره تلاش کن.',
+    offNote:
+      'آماده‌سازی و دانلود جدید متوقف است. درس‌ها و رویدادهای ذخیره‌شده حذف نمی‌شوند و همگام‌سازی ادامه دارد.',
+    offSwitchHint: 'برای دانلود جدید، حالت را از «خودکار» یا «دستی» انتخاب کن.',
+    storageTitle: 'فضای مصرفی',
+    storageLessons: (n: number, size: string) =>
+      `درس‌های آفلاین: ${new Intl.NumberFormat('fa-IR').format(n)} درس · ${size}`,
+    storageDeck: (n: number, size: string) =>
+      `بستهٔ مرور: ${new Intl.NumberFormat('fa-IR').format(n)} کارت · ${size}`,
+    storagePending: (n: number) =>
+      `رویدادهای در انتظار همگام‌سازی: ${new Intl.NumberFormat('fa-IR').format(n)} (حذف نمی‌شوند)`,
+    storageCache: (n: number, size: string) =>
+      `فایل‌های ذخیره‌شدهٔ مرورگر: ${new Intl.NumberFormat('fa-IR').format(n)} فایل · ${size}`,
+    storageDevice: (used: string, quota: string) => `کل فضای اختصاص‌یافته به هاناسو: ${used} از ${quota}`,
+    storageApprox: 'اندازه‌ها تقریبی هستند.',
+    cleanupTitle: 'پاک‌سازی امن',
+    cleanupHint:
+      'فقط نسخه‌های قدیمی درس‌ها و فایل‌های بدون‌استفادهٔ قابل‌دانلود مجدد حذف می‌شوند. رویدادهای همگام‌نشده، کارت‌ها و درس‌های آماده دست‌نخورده می‌مانند.',
+    cleanupCta: 'پاک‌سازی فایل‌های اضافی',
+    cleanupConfirm: 'پاک‌سازی را تأیید می‌کنم',
+    cleanupCancel: 'انصراف',
+    cleanupRunning: 'در حال پاک‌سازی…',
+    cleanupDone: (packs: number, files: number, size: string) =>
+      `${new Intl.NumberFormat('fa-IR').format(packs)} درس قدیمی و ${new Intl.NumberFormat('fa-IR').format(files)} فایل آزاد شد (${size}).`,
+    cleanupNone: 'چیز قابل‌پاک‌سازی‌ای نبود؛ همه‌چیز به‌روز است.',
+    measuring: 'در حال اندازه‌گیری…',
+  },
   /* PHASE-3 CP-2 — offline review: prepare, review, sync. */
   offlineReview: {
     title: 'مرور آفلاین',

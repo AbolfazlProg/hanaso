@@ -30,9 +30,10 @@ import {
 } from '@/modules/offline/reviews';
 import {
   OFFLINE_MODE_CHOICES,
+  OFFLINE_MODE_EVENT,
   normalizeOfflineMode,
   readOfflineMode,
-  writeOfflineMode,
+  applyOfflineMode,
   type OfflineModeChoice,
 } from '@/modules/offline/mode';
 import type { OfflineReviewPack, SyncResult, SyncStatus } from '@/modules/offline/types';
@@ -82,6 +83,13 @@ export function OfflineReviewSetup() {
     void refreshPendingCount();
     void storageEstimate().then(setStorage);
     const unsubscribe = subscribeSyncStatus(setStatus);
+    /* CP-2 — the ONE mode door's event keeps an open box in step with a
+     * change made in the settings page (or a fresh-device server adopt). */
+    const onModeEvent = (e: Event) => {
+      const detail = (e as CustomEvent<{ mode?: OfflineModeChoice }>).detail;
+      if (detail?.mode) setMode(normalizeOfflineMode(detail.mode));
+    };
+    window.addEventListener(OFFLINE_MODE_EVENT, onModeEvent);
     const onOnline = () => {
       void refreshPendingCount();
       reloadPacks();
@@ -89,20 +97,14 @@ export function OfflineReviewSetup() {
     window.addEventListener('online', onOnline);
     return () => {
       unsubscribe();
+      window.removeEventListener(OFFLINE_MODE_EVENT, onModeEvent);
       window.removeEventListener('online', onOnline);
     };
   }, [reloadPacks]);
 
   const changeMode = (next: OfflineModeChoice) => {
     setMode(next);
-    writeOfflineMode(next);
-    void fetch('/api/settings/prefs', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ offlineMode: next }),
-    }).catch(() => {
-      /* the local choice is already applied; the server copy retries later */
-    });
+    void applyOfflineMode(next); /* the ONE door: local truth now, server copy best-effort */
   };
 
   const prepare = useCallback(async () => {

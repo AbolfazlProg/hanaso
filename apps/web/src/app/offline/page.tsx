@@ -17,6 +17,7 @@ import type { Metadata } from 'next';
 import { fa } from '@/messages/fa';
 import { OfflineRetryButton } from './retry-button';
 import { OfflineHub } from './offline-hub';
+import { OfflineModeSettings } from '@/app/settings/offline-mode-settings';
 
 export const metadata: Metadata = {
   title: `${fa.pwa.offlineTitle} — هاناسو`,
@@ -34,6 +35,12 @@ export default function OfflinePage() {
       {/* CP-1: the offline home's LOCAL truth — lessons, review deck, pending
           sync (from IndexedDB, never a server call). */}
       <OfflineHub />
+      {/* CP-2: the mode door ON the offline hub — the ONE surface guaranteed
+          reachable with no network (the settings/review pages are dynamic).
+          Changing the mode here is safe by the CP-2 door law: the local truth
+          applies instantly; the server copy records a pending flush and lands
+          on the next online pass. */}
+      <OfflineModeSettings />
       <p className="max-w-md text-small leading-[var(--leading-fa)] text-ink-faint">{fa.pwa.offlineReviewHint}</p>
       <OfflineRetryButton />
     </main>
