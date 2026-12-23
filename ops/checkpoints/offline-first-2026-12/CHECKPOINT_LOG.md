@@ -286,4 +286,4 @@ mode, the mode switch live (local + server), 1280×800 desktop. Evidence:
 `download/cp6-box-mobile-light.png`, `download/cp6-box-mobile-dark.png`,
 `download/cp6-box-final.png`, `download/cp6-settings-desktop.png`.
 
-**Commit**: (recorded below after the push)
+**Commit**: `7fcc1b55` (pushed to `origin/fix/offline-first` immediately).
