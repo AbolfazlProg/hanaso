@@ -108,4 +108,4 @@ live preserved the legacy pending op. Evidence:
 `download/cp1-offline-hub.png`, `download/cp1-offline-lesson-playing.png`,
 `download/cp1-offline-completion-panel.png`.
 
-**Commit**: (recorded below after the push)
+**Commit**: `9fb6eee` (pushed to `origin/fix/offline-first` immediately).
