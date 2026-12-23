@@ -1,8 +1,10 @@
 /**
- * OFFLINE-FIRST CP-8 — the stats skeleton: the stat cards grid.
+ * OFFLINE-FIRST CP-8 + CP-1 (UX/PERF/REVIEW 2026-12-24): the stats
+ * skeleton — the FIDELITY ghost (page head, the Section cards, the bar
+ * chart + the stat chips).
  */
-import { SkeletonPage } from '@/components/loading/skeletons';
+import { StatsRouteSkeleton } from '@/components/loading/route-skeletons';
 
 export default function Loading() {
-  return <SkeletonPage cards={4} />;
+  return <StatsRouteSkeleton />;
 }

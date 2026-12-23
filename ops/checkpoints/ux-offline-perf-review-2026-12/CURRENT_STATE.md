@@ -67,9 +67,45 @@
 - Baseline tests recorded above; the branch created; this checkpoint
   committed + pushed.
 
+## CP1 status (2026-12-24) — DONE
+
+- **THE ROUTE-FIDELITY SKELETONS** (`components/loading/route-skeletons.tsx`):
+  one skeleton per key route, each derived from its page's REAL class
+  strings (the same main containers, card shells, radii, borders, grids,
+  tab pills, search bar, progress segments, speaker rows, bottom-nav
+  reserve). All 7 route `loading.tsx` files now render their FIDELITY
+  skeleton instead of the generic `SkeletonPage` (which stays exported for
+  the old API but is no longer used by any route).
+- The COMPOSITE-KANA skeleton geometry bug killed: the old
+  `aspect-square` big-square placeholder is now the REAL composite row
+  (`flex w-full max-w-[26rem] flex-nowrap items-end justify-center
+  gap-[2%]` + the 58%/40% part fractions) — no layout jump, no floating
+  box (`components/writing/kana-writing-canvas.tsx`).
+- **Visual proof (the owner's criterion)**: `scripts/cp1-skeleton-fidelity.py`
+  — a REAL slow-server simulation (CDP download throttling; the browser
+  paints the flushed skeleton while the content bytes crawl — byte-faithful
+  to the 1-core VPS mid-load). Pairs under `download/cp1-skeletons/`
+  (390×844 mobile): VLM geometry verdicts — home **8/10 MIRROR**, learn
+  **8/10 MIRROR** (chapter card + tabs + station panel rows), review hub
+  **9/10 MIRROR**, station **8/10 MIRROR** (walk header + progress
+  segments + dialogue speaker rows + controls), stats **7/10** structural
+  mirror, library — the skeleton mirrors the POPULATED repository (rows +
+  search + chips); the QA account's EMPTY state differs by data, not by
+  design (honest note, not a design claim).
+- Unit laws: `tests/unit/loading-system.test.tsx` +4 tests — every route
+  renders its FIDELITY skeleton (never the generic frame), each skeleton
+  carries the REAL page's main classes, the composite-kana skeleton is the
+  row (never the aspect-square container).
+- Regression at this head: unit **2070/2070** (191 files) · tsc 0 · eslint
+  clean on every touched file.
+- A dev-only hydration warning was found while QA-ing (the appearance
+  pre-paint script resolving `system→dark` under a dark-scheme headless
+  browser vs the server's static `data-theme="light"` — attribute-level,
+  self-corrected by the appearance sync; production impact = a possible
+  one-frame theme flash + console warning). Recorded as a backlog item —
+  NOT silently ignored, out of this mission's CP scope.
+
 ## Next step
 
-CP1 — the per-route skeleton fidelity pass
-(`components/loading/skeletons.tsx` → per-route twin components reusing
-the real layout classes; the composite-kana skeleton geometry fix; the
-class-law unit tests).
+CP2 — the multi-tab root fix (the notificationclick law, the internal
+license link, the E2E tab monitor).

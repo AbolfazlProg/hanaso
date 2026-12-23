@@ -38,3 +38,30 @@
   `chrk`→«عبارت» taxonomy (は = واژه by nature).
 - Branch `fix/ux-offline-perf-review` created from main @ b84d8ff4;
   commit + push (this entry).
+
+## CP1 — 2026-12-24 — the ROUTE-FIDELITY skeletons — DONE
+
+- New module `src/components/loading/route-skeletons.tsx`: Home /
+  Learn / Station / ReviewHub / Library / Stats / Settings skeletons, each
+  a GHOST OF THE REAL PAGE (the pages' own main classes, card shells,
+  radii, tab pills, search bar, walk progress, speaker rows, bottom-nav
+  reserve + top bar). All 7 route loading.tsx boundaries switched to them.
+- The composite-kana skeleton bug: `aspect-square` floating square → the
+  REAL composite row with the 58%/40% part fractions
+  (`components/writing/kana-writing-canvas.tsx`).
+- The visual proof harness `scripts/cp1-skeleton-fidelity.py`: CDP
+  download throttling (~2KB/s) reproduces the slow-server mid-load
+  byte-faithfully (the skeleton is the FIRST flush — verified at byte
+  ~4.1KB of a 171KB document); CDP Page.captureScreenshot avoids the
+  fonts-wait hang. Pairs in `download/cp1-skeletons/*-{skeleton,loaded}.png`.
+  VLM verdicts: home 8/10, learn 8/10, review 9/10, station 8/10, stats
+  7/10 (all MIRROR); library mirrors the populated repository (the QA
+  account's empty state is a data difference, noted honestly).
+- 4 new unit laws (route fidelity skeleton per route; real main classes;
+  the composite row law; no SkeletonPage in any route boundary).
+  Unit 2070/2070 (191 files) · tsc 0 · eslint clean.
+- Backlog found (NOT this mission's scope, recorded): dev-only hydration
+  attribute warning from the appearance pre-paint script when the OS
+  scheme is dark (self-corrected by the appearance sync; possible 1-frame
+  theme flash in production dark-mode users).
+- Commit + push (this entry).

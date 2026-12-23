@@ -1,10 +1,11 @@
 /**
- * OFFLINE-FIRST CP-8 — the ROOT (home) route skeleton: the greeting line,
- * the next-step card, the goal + streak row — the structural match of the
- * home dashboard, never a blank spinner.
+ * OFFLINE-FIRST CP-8 + CP-1 (UX/PERF/REVIEW 2026-12-24): the ROOT (home)
+ * route skeleton — the FIDELITY ghost of the real dashboard (the same
+ * primary-card / review-row / streak+goal-grid geometry, never a generic
+ * box layout). See components/loading/route-skeletons.tsx.
  */
-import { SkeletonPage } from '@/components/loading/skeletons';
+import { HomeRouteSkeleton } from '@/components/loading/route-skeletons';
 
 export default function Loading() {
-  return <SkeletonPage cards={2} rows={3} />;
+  return <HomeRouteSkeleton />;
 }
