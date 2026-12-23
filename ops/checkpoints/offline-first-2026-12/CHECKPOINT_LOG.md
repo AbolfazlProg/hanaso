@@ -202,3 +202,36 @@ dedup law — re-walked live). Evidence:
 `download/cp3-offline-walk-end-panel.png`.
 
 **Commit**: `96e17739` (pushed to `origin/fix/offline-first` immediately).
+
+---
+
+## CP4 — the header status dot (2026-12-23)
+
+**Scope**: G5 — the decorative brand mark becomes the honest connection
+dot; the connection truth module; the two-axis law (connection never
+confused with pending sync); never navigator.onLine alone; never
+over-polling.
+
+**Shipped (full detail in CURRENT_STATE.md §CP4):**
+- `modules/connection/health.ts` — the ONE connection store: browser
+  events + a light health probe + the engine's free evidence + the
+  adaptive next-check (30s while unreachable, 5min heartbeat while
+  online, zero network before the first subscriber);
+- `components/connection/status-dot.tsx` — the dot (green/grey/red/amber,
+  never color alone: role=status + aria-live + the Persian label +
+  tooltip) in the top bar's brand mark, the mobile bottom bar's pip, and
+  the offline hub's heading; SW v9;
+- the `hanaso:offline-sync` ping (the dot's pending count refreshes the
+  moment a sync drains — the live-found staleness fix).
+
+**Tests (this stage):** +8 unit laws — **2036/2036** · typecheck/eslint ✓ ·
+production build ✓.
+
+**Real-browser QA (server killed for the red/amber states):** GREEN
+«اتصال به هاناسو برقرار است» · RED unreachable (online-but-server-dead)
+· CHECKING during the probe · AMBER pending-sync «اتصال برقرار است · ۴
+رویداد در انتظار همگام‌سازی» → drained → GREEN. Evidence:
+`download/cp4-dot-green.png`, `download/cp4-dot-amber.png`,
+`download/cp4-dot-unreachable.png`.
+
+**Commit**: `0890c171` (pushed to `origin/fix/offline-first` immediately).
