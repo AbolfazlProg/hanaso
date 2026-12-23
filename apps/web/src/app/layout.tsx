@@ -7,6 +7,7 @@ import { PwaClient } from '@/components/pwa/pwa-client';
 import { OfflineAutoEngine } from '@/components/offline/offline-auto';
 import { LessonPreloader } from '@/components/offline/lesson-preloader';
 import { BackNavigator } from '@/components/nav/back-navigator';
+import { TopProgressBar } from '@/components/loading/top-progress';
 import { AppearanceScript } from '@/components/appearance/appearance-script';
 import { AppearanceSync } from '@/components/appearance/appearance-sync';
 import { CommandPalette } from '@/components/shortcuts/command-palette';
@@ -71,6 +72,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
               inward, home runs the double-back exit, NEVER a logout, the
               History API controlled (no loops). */}
           <BackNavigator />
+          {/* OFFLINE-FIRST CP-8 — the top navigation progress bar (the
+              prefetch={false} nav links' visible feedback). */}
+          <TopProgressBar />
           {/* PHASE-3 CP-4 — global goto shortcuts + the command palette */}
           <KeyboardGoto />
           <CommandPalette />

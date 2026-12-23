@@ -311,3 +311,28 @@ data-goal-message for the audit) + the two new fa messages.
 Evidence: `download/cp7-goal-exhausted.png`.
 
 **Commit**: `b36bb173` (pushed to `origin/fix/offline-first` immediately).
+
+
+---
+
+## CP8 — the professional loading system (2026-12-23)
+
+**Scope**: G9 — the top progress bar + the structural skeletons + the
+loading honesty, zero new libraries, the REAL main routes.
+
+**Shipped (full detail in CURRENT_STATE.md §CP8):** the link-armed
+indeterminate top bar (anti-flash ~150ms, the 300ms soft fade, the 12s
+cap, reduced-motion static) + the 7 structural loading boundaries over
+the shared skeleton component set (ink-shimmer, the honest aria label).
+A live-found bug (the bar rendered during `pending` — a flash) was
+caught by the unit law and fixed.
+
+**Tests (this stage):** +9 laws — **2066/2066** · typecheck/eslint ✓ ·
+production build ✓.
+
+**Real-browser QA:** the bar's visible→fading→gone lifecycle on a real
+nav click (phases captured); the skeletons' boundaries verified
+structurally (the local server + prefetch hide the natural window —
+noted honestly). Evidence: `download/cp8-progress-bar.png`.
+
+**Commit**: (recorded below after the push)
