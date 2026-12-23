@@ -87,7 +87,7 @@ describe('service worker — offline shell, cache policy, safe update', () => {
      * together. */
     const sw = readFileSync(join(process.cwd(), 'public/sw.js'), 'utf-8');
     const idb = readFileSync(join(process.cwd(), 'src/modules/offline/idb.ts'), 'utf-8');
-    expect(sw).toContain("const VERSION = 'hanaso-pwa-v10'");
+    expect(sw).toContain("const VERSION = 'hanaso-pwa-v11'");
     expect(idb).toContain('DB_VERSION = 3');
   });
 

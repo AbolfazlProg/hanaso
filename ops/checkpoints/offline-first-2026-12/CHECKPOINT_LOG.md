@@ -336,3 +336,26 @@ structurally (the local server + prefetch hide the natural window —
 noted honestly). Evidence: `download/cp8-progress-bar.png`.
 
 **Commit**: `2bc94452` (pushed to `origin/fix/offline-first` immediately).
+
+
+---
+
+## CP9 — the final audit + the release-readiness report (2026-12-23)
+
+**Scope**: the consolidated real-browser audit per area + SW v11 (the
+final shell re-scrape) + the release-readiness report (NO merge, NO
+deploy — the owner's order).
+
+**The audit verdicts (the full matrix with citations lives in
+RELEASE-READINESS.md):** the responsive matrix 20/20 (5 viewports × 4
+routes, zero h-scroll) · the consolidated offline pass on the final
+build (auto pre-download of the next 2 stations → the server killed →
+the lesson opens/walks/queues → the reconnect sync drains → PG holds
+the station-2 anchor + the session alive) · the PWA installability
+contract (the manifest + the SW v11) · the cross-account isolation (a
+single learner's ids across all four IDB stores) · every other area
+carried from the CP1..CP8 live proofs.
+
+**Commit**: (recorded below after the push)
+
+**THE MISSION IS COMPLETE — READY FOR THE OWNER'S MERGE REVIEW.**

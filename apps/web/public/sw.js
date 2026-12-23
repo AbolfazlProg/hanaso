@@ -38,8 +38,12 @@
  *
  * OFFLINE-FIRST CP-5 (v10): the root layout gained the BackNavigator (the
  * mobile back law) — every precached shell carries it too.
+ *
+ * OFFLINE-FIRST CP-6..CP-9 (v11): the shells picked up the CP-6 box
+ * redesign, the CP-7 goal messages, and the CP-8 loading chrome (the
+ * layout-level progress bar) — the final release bump re-scrapes them.
  */
-const VERSION = 'hanaso-pwa-v10';
+const VERSION = 'hanaso-pwa-v11';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
