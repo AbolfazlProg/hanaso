@@ -132,14 +132,32 @@ jobs:
           # TASK-HANASO-29 (Nov 13) the honest expectations there are:
           #   /api/health -> ok:true (boot proof)
           #   /api/ready  -> 503 ok:false (production refuses DATABASE-less readiness)
-          #   /           -> 500 assertProductionDatabase (home render needs the
-          #                   progress store; covered WITH a DB by compose-smoke
-          #                   and the VPS updater gates instead)
+          #   /           -> the OFFLINE-FIRST CP-8 streaming-shell law (2026-12-23):
+          #                   the root app/loading.tsx boundary flushes the shell
+          #                   (HTTP 200) + the structural skeleton, and the
+          #                   assertProductionDatabase error aborts the stream —
+          #                   the data-driven home content (greeting/lead/CTA from
+          #                   the progress store) NEVER renders DB-less. The legacy
+          #                   pre-CP-8 answer was a plain 500; BOTH are the honest
+          #                   refusal — what is NEVER acceptable is real home
+          #                   data (the in-memory DEV-STORE regression this gate
+          #                   exists for). So: 500 passes; 200 passes ONLY with
+          #                   the skeleton marker present AND the home-data
+          #                   marker absent; anything else fails.
           READY_CODE=$(curl -s -o /tmp/ready.json -w '%{http_code}' http://127.0.0.1:3100/api/ready)
           [ "$READY_CODE" = "503" ] || { echo "::error::/api/ready expected honest 503 without DATABASE_URL, got $READY_CODE"; exit 1; }
           grep -q '"ok":false' /tmp/ready.json || { echo "::error::/api/ready body must be ok:false"; cat /tmp/ready.json; exit 1; }
-          HOME_CODE=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3100/)
-          [ "$HOME_CODE" = "500" ] || { echo "::error::home expected honest 500 (assertProductionDatabase) without DATABASE_URL, got $HOME_CODE"; exit 1; }
+          HOME_CODE=$(curl -s -o /tmp/home.html -w '%{http_code}' http://127.0.0.1:3100/)
+          case "$HOME_CODE" in
+            500) echo "home: honest legacy 500 (full refusal)" ;;
+            200)
+              grep -q 'در حال بارگذاری…' /tmp/home.html || { echo "::error::home 200 without DATABASE_URL must be the CP-8 skeleton shell (aria label «در حال بارگذاری…» missing)"; exit 1; }
+              if grep -q 'قدم بعدیِ امروز آماده است' /tmp/home.html; then
+                echo "::error::home served REAL home data without DATABASE_URL (the DEV-STORE regression)"; exit 1
+              fi
+              echo "home: honest CP-8 skeleton shell (200), no home data" ;;
+            *) echo "::error::home without DATABASE_URL must be 500 (legacy) or 200 (CP-8 skeleton shell), got $HOME_CODE"; exit 1 ;;
+          esac
           health=$(curl -fsS http://127.0.0.1:3100/api/health)
           echo "$health" | grep -q '"ok":true' || { echo "health not ok"; exit 1; }
           echo "$health" | grep -q '"service":"hanaso-web"' || { echo "wrong service"; exit 1; }
