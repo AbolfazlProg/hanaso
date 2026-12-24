@@ -1,11 +1,16 @@
 /**
- * /review/phrases — the Phrases view of the ONE review queue (REVIEW-WRITING §3).
- * The legacy s-line/chrk cards are a filter of the same session as Review All.
+ * /review/phrases — GONE (CP8, the two-label law 2026-12-24).
+ *
+ * The learner-visible taxonomy is ONLY واژه / اصطلاح: single-word legacy
+ * expression cards (はい) classify as واژه and are served by /review/vocab;
+ * multi-word expressions (よろしく おねがいします) and dialogue lines
+ * classify as اصطلاح and are served by /review/idiom. The old «عبارت»
+ * category no longer exists — this route redirects its door permanently.
  */
-import { ReviewSessionPage } from '../review-session-page';
+import { permanentRedirect } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
-export default async function PhrasesReviewPage() {
-  return <ReviewSessionPage filter="phrases" />;
+export default function PhrasesReviewPage(): never {
+  permanentRedirect('/review/idiom');
 }

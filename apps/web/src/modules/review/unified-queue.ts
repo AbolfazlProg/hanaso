@@ -26,6 +26,7 @@
  * split and makes every counter agree by construction.
  */
 import { buildReviewAllQueue, reviewAllRefKey, type ReviewAllQueueEntry, type ReviewAllQueueRef } from './all-queue';
+import { resolveReviewCard } from '@/modules/fsrs/item-registry';
 import { grammarIdOfLegacyItem } from '@/modules/grammar-srs/resolve';
 
 /** The canonical review categories. `legacy` is the honest bucket for an
@@ -42,7 +43,11 @@ export interface UnifiedReviewEntry extends ReviewAllQueueEntry {
   category: ReviewCategory;
 }
 
-/** Classify one legacy FSRS card kind into its canonical category. */
+/** Classify one legacy FSRS card kind into its canonical category. NOTE
+ *  (CP8, 2026-12-24): `chrk`/`s-line` are NOT classified here — their
+ *  learner-visible category is TERM-AWARE (see `categoryOfLegacyItem`):
+ *  a single-word expression (はい) is a واژه; a multi-word one
+ *  (よろしく おねがいします) is an اصطلاح. */
 export function categoryOfLegacyKind(kind: string | null | undefined): ReviewCategory {
   switch (kind) {
     case 'kn':
@@ -57,12 +62,39 @@ export function categoryOfLegacyKind(kind: string | null | undefined): ReviewCat
       return 'kanji';
     case 'gr':
       return 'grammar';
-    case 's-line':
-    case 'chrk':
-      return 'phrases';
     default:
       return 'legacy';
   }
+}
+
+/* ── CP8 (2026-12-24) — THE TWO-LABEL LAW (واژه/اصطلاح) ────────────────────
+ * The learner sees ONLY واژه / اصطلاح for the word-like legacy cards:
+ *   - a `chrk` whose authored term has NO space → واژه (vocab);
+ *   - a multi-word `chrk` or an `s-line` dialogue line → اصطلاح (idiom).
+ * Internal kinds (`chrk`, `s-line`) stay internal — the classification is a
+ * display/queue-level law; the engines, stores and persisted refs NEVER
+ * change. Memoized: the content registry is static content. */
+const legacyItemCategory = new Map<string, ReviewCategory>();
+
+export function categoryOfLegacyItem(itemId: string, kind: string | null | undefined): ReviewCategory {
+  if (kind !== 'chrk' && kind !== 's-line') return categoryOfLegacyKind(kind);
+  if (kind === 's-line') return 'idiom'; // a dialogue line — multi-word by nature
+  const cached = legacyItemCategory.get(itemId);
+  if (cached) return cached;
+  let category: ReviewCategory = 'legacy';
+  try {
+    const resolved = resolveReviewCard(itemId, 'chrk');
+    /* the authored spacing IS the authoring law: multi-word expressions
+     * carry a space (よろしく おねがいします), single words do not (はい).
+     * Unresolvable content (term empty) → the honest `legacy` bucket. */
+    const term = resolved?.term ?? '';
+    if (!term) category = 'legacy';
+    else category = /\s/.test(term) ? 'idiom' : 'vocab';
+  } catch {
+    category = 'legacy';
+  }
+  legacyItemCategory.set(itemId, category);
+  return category;
 }
 
 /** Classify a persistable queue ref (kana-srs / vocab-srs / kanji-srs /
@@ -73,7 +105,7 @@ export function categoryOfRef(ref: ReviewAllQueueRef): ReviewCategory {
   if (ref.kind === 'kanji') return 'kanji';
   if (ref.kind === 'grammar') return 'grammar';
   if (ref.kind === 'idiom') return 'idiom';
-  return categoryOfLegacyKind(ref.slot ?? '');
+  return categoryOfLegacyItem(ref.id, ref.slot ?? '');
 }
 
 /** The logical primary key — one per kana / word / legacy card. */

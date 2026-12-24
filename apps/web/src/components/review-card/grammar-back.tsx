@@ -51,7 +51,7 @@ function FaceAnswer({ card }: { card: GrammarSrsReviewCard }) {
   if (card.mode === 'translation' && card.translation) {
     return (
       <div className="flex w-full flex-col items-center gap-1" data-grammar-back-answer="translation">
-        <JaBlock className="text-lead font-black leading-relaxed text-ink">
+        <JaBlock className="text-lead font-medium leading-relaxed text-ink">
           <Ja text={card.translation.ja} />
         </JaBlock>
         {card.translation.altJa.length > 0 ? (
@@ -73,7 +73,7 @@ function FaceAnswer({ card }: { card: GrammarSrsReviewCard }) {
     return (
       <div className="flex w-full flex-col items-center gap-1" data-grammar-back-answer="fill-blank">
         <p className="text-caption font-bold text-indigo-deep">{fa.grammarReview.filledSentence}</p>
-        <JaBlock className="text-lead font-black leading-relaxed text-ink">
+        <JaBlock className="text-lead font-medium leading-relaxed text-ink">
           {before ? <Ja text={before} /> : null}
           <span className="rounded bg-indigo-wash px-0.5 text-indigo-deep" data-grammar-fill-answer>
             {answer}
@@ -90,7 +90,7 @@ function FaceAnswer({ card }: { card: GrammarSrsReviewCard }) {
   /* recall (and the honest fallback): the PATTERN is the answer. */
   return (
     <div className="flex w-full flex-col items-center gap-1" data-grammar-back-answer="pattern">
-      <JaBlock className="text-hero-ja font-black leading-tight text-ink" data-grammar-pattern>
+      <JaBlock className="text-hero-ja font-medium leading-tight text-ink" data-grammar-pattern>
         <Ja text={card.pattern} />
       </JaBlock>
     </div>
@@ -122,7 +122,7 @@ export function GrammarBack({ card, faceLabel }: { card: GrammarSrsReviewCard; f
       {card.mode !== 'recall' && card.pattern ? (
         <div className="flex flex-col items-center gap-0.5" data-grammar-back-pattern>
           <p className="text-caption font-bold text-indigo-deep">{fa.grammarReview.patternSection}</p>
-          <JaBlock className="text-body font-black text-ink">
+          <JaBlock className="text-body font-medium text-ink">
             <Ja text={card.pattern} />
           </JaBlock>
         </div>

@@ -39,7 +39,7 @@ import { OfflineModeSegmented } from '@/components/offline/mode-segmented';
 import type { OfflineReviewPack, SyncResult, SyncStatus } from '@/modules/offline/types';
 
 const FILTER_OPTIONS: Array<{
-  value: 'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases';
+  value: 'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom';
   label: string;
 }> = [
   { value: 'all', label: 'همهٔ کارت‌ها' },
@@ -48,7 +48,8 @@ const FILTER_OPTIONS: Array<{
   { value: 'kanji', label: 'کانجی' },
   { value: 'grammar', label: 'گرامر' },
   { value: 'idiom', label: 'اصطلاحات' },
-  { value: 'phrases', label: 'عبارت‌ها' },
+  /* CP8: «عبارت‌ها» is GONE (the two-label law) — the legacy expression
+   * cards ride the واژگان/اصطلاحات filters by their own term law. */
 ];
 
 const PACK_LIMIT = 50;
@@ -61,7 +62,7 @@ function formatBytes(bytes: number): string {
 
 export function OfflineReviewSetup() {
   const [mode, setMode] = useState<OfflineModeChoice>('auto');
-  const [filter, setFilter] = useState<'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases'>('all');
+  const [filter, setFilter] = useState<'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom'>('all');
   const [preparing, setPreparing] = useState(false);
   const [prepared, setPrepared] = useState<{ count: number } | null>(null);
   const [error, setError] = useState<string | null>(null);

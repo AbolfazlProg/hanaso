@@ -205,3 +205,43 @@
   user buttons).
 - Evidence: unit **2060/2060** (187 files) · tsc 0 · eslint clean on
   every touched file.
+
+## CP8 — kanji medium weight + the two-label taxonomy (2026-12-24) — DONE
+
+- THE GLYPH-WEIGHT LAW: 23 Japanese glyph surfaces in the review cards
+  moved font-black (900) → font-medium (500) — vocab-back term+kana
+  reading, kanji-back reading/answer/back glyphs, grammar-back
+  answer/fill-blank/pattern rows, idiom-back expression rows,
+  writing-stepper trace-slot/reading/final-reveal, the vocab/kana/idiom
+  runner fronts, the legacy glyph/term/kj-wri reveal fronts and backs.
+  Persian text (meanings, prompts, buttons, titles) keeps font-black —
+  size/leading unchanged everywhere. Applied via
+  scripts/cp8-kanji-medium.py (deterministic file:line).
+- THE TWO-LABEL LAW (واژه/اصطلاح): `categoryOfLegacyItem` (NEW,
+  memoized) — a `chrk` whose authored term has NO space → واژه (vocab);
+  multi-word (よろしく おねがいします) → اصطلاح (idiom); `s-line` →
+  اصطلاح; unresolvable → the honest `legacy`. The authored spacing IS
+  the authoring law. `categoryOfRef` is term-aware; internal kinds stay
+  internal; engines/stores/persisted refs untouched.
+- The hub's «مرور عبارت‌ها و اصطلاحات» door REMOVED (the breakdown now
+  vocab/idiom/…); `/review/phrases` permanent-redirects to
+  `/review/idiom`; the all-runner badge never shows «عبارت» (defensive
+  phrases → اصطلاح); stats attribute legacy chrk rows to vocab/idiom
+  totals (phrases.total = 0); the offline-pack FILTERS drop 'phrases'
+  (a stale request gets the honest 400); the offline-setup dropdown
+  drops the option.
+- The library: the «عبارت‌ها» tab is GONE — the legacy rows split by
+  their own law: multi-word + dialogue lines join the اصطلاحات tab's
+  rows; single-word lesson words (はい، いいえ…) browse under the
+  واژگان tab as their own honest section («واژه‌های کاربردی درس» —
+  generic rows, the same read-only list; the tab count carries both).
+- Tests: `review-taxonomy-two-labels.test.ts` (11 NEW) — the space law
+  on the owner's own examples, s-line → اصطلاح, the CONTENT AUDIT
+  (every authored expression classifies واژه/اصطلاح — none
+  unclassified, none «عبارت»), the romaji law (the word-form resolver
+  never returns a Latin form; the registry term is はい never "hai"),
+  the glyph-weight static laws (font-medium present; NO JaBlock carries
+  font-black; the kana big glyphs + the trace slot medium).
+  Updated old-law tests: review-unified-queue (kind map + the chrk-hai
+  category/count), ja-typography (the hero glyph font-medium).
+- Evidence: unit **2071/2071** (188 files) · tsc 0 · eslint clean.

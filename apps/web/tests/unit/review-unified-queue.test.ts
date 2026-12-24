@@ -59,8 +59,12 @@ describe('categoryOfLegacyKind — the REAL category, not the store', () => {
     expect(categoryOfLegacyKind('kj-rec')).toBe('kanji');
     expect(categoryOfLegacyKind('kj-wri')).toBe('kanji');
     expect(categoryOfLegacyKind('gr')).toBe('grammar');
-    expect(categoryOfLegacyKind('chrk')).toBe('phrases');
-    expect(categoryOfLegacyKind('s-line')).toBe('phrases');
+    /* CP8 (2026-12-24) — the two-label law: chrk/s-line are ITEM-aware
+     * (single-word chrk → واژه, multi-word → اصطلاح — see
+     * review-taxonomy-two-labels.test.ts); the pure-kind function cannot
+     * see the term, so it never classifies them on its own. */
+    expect(categoryOfLegacyKind('chrk')).toBe('legacy');
+    expect(categoryOfLegacyKind('s-line')).toBe('legacy');
     expect(categoryOfLegacyKind('something-else')).toBe('legacy');
   });
 });
@@ -120,14 +124,14 @@ describe('buildUnifiedReviewQueue — the ONE queue across the stores', () => {
     expect(queue.filter((e) => e.category === 'vocab').length).toBeGreaterThan(0);
     expect(queue.some((e) => e.id === 'gr-desu-identity' && e.category === 'grammar')).toBe(true);
     expect(queue.some((e) => e.id === 'kj-rec-kj-4eba' && e.category === 'kanji')).toBe(true);
-    expect(queue.some((e) => e.id === 'chrk-fm01-hai' && e.category === 'phrases')).toBe(true);
+    expect(queue.some((e) => e.id === 'chrk-fm01-hai' && e.category === 'vocab')).toBe(true);
 
     const counts = countByCategory(queue, NOW, NOW);
     expect(counts.kana.dueCards).toBe(1); // ONE primary kana
-    expect(counts.vocab.dueCards).toBe(1);
+    expect(counts.vocab.dueCards).toBe(2); // the vocab-srs word + the lesson word はい (CP8: واژه)
     expect(counts.kanji.dueCards).toBe(1);
     expect(counts.grammar.dueCards).toBe(1);
-    expect(counts.phrases.dueCards).toBe(1);
+    expect(counts.phrases.dueCards).toBe(0); // the two-label law — no «عبارت» cards
     expect(counts.total.dueCards).toBe(5);
     /* ONE QUEUE LAW (2026-12-14): ONE entry per primary item — turns ==
      * cards; the served method rides the entry, it is not a turn of its own. */

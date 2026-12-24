@@ -7,7 +7,9 @@
  *   /review/kana   → 'kana'
  *   /review/kanji  → 'kanji'
  *   /review/grammar→ 'grammar'
- *   /review/phrases→ 'phrases'
+ *   /review/idiom  → 'idiom'
+ *   (/review/phrases is GONE — CP8's two-label law: its cards live under
+ *    واژه/اصطلاح and the route permanent-redirects to /review/idiom.)
  * Every view reads the SAME pinned session, the SAME unified queue, the SAME
  * counters and the SAME card engine. There is no per-category runner, queue,
  * scheduler or session any more.

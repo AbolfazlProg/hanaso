@@ -484,7 +484,7 @@ export function KanaReviewRunner({
                 body owns the whole face. */}
 
               {card.dimension === 'recognition' ? (
-                <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]" data-kana-front="glyph">
+                <JaBlock className="text-[64px] font-medium leading-none sm:text-[84px]" data-kana-front="glyph">
                   {card.glyph}
                 </JaBlock>
               ) : null}
@@ -534,7 +534,7 @@ export function KanaReviewRunner({
 
               {card.dimension === 'speaking' ? (
                 <div className="flex flex-col items-center gap-3" data-no-flip>
-                  <JaBlock className="text-[64px] font-black leading-none sm:text-[84px]">{card.glyph}</JaBlock>
+                  <JaBlock className="text-[64px] font-medium leading-none sm:text-[84px]">{card.glyph}</JaBlock>
                   <p className="text-small text-ink-soft">{fa.kanaReview.speakPrompt}</p>
                   {/* ROOT-FIX §3 (Issue #247) — ONE uniform action-button size on
                     this card: same height/min-width/padding/font/touch area. */}
@@ -622,7 +622,7 @@ export function KanaReviewRunner({
 
               {/* 1 — THE ANSWER: glyph + romaji + pronunciation + replay */}
               <div className="flex items-center justify-center gap-3">
-                <JaBlock className="text-[40px] font-black leading-none sm:text-[48px]">{card.glyph}</JaBlock>
+                <JaBlock className="text-[40px] font-medium leading-none sm:text-[48px]">{card.glyph}</JaBlock>
                 <div className="flex flex-col items-start gap-0.5">
                   <p className="text-lead font-bold text-ink" dir="ltr">
                     {card.romaji}

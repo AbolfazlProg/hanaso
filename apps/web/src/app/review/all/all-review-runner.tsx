@@ -497,7 +497,9 @@ export function AllReviewRunner({
             ? fa.idiomReview.kindIdiom
             : fa.vocabReview.kindLegacy;
 
-  /** The view's filter badge — the ONLY difference between the views. */
+  /** The view's filter badge — the ONLY difference between the views. CP8:
+   *  the two-label law — no «عبارت» badge exists (a stale phrases ref
+   *  defensively reads اصطلاح, its home under the new taxonomy). */
   const categoryLabel = (c: ReviewCategory | 'all'): string =>
     c === 'kana'
       ? fa.vocabReview.kindKana
@@ -507,11 +509,9 @@ export function AllReviewRunner({
           ? 'کانجی'
           : c === 'grammar'
             ? 'گرامر'
-            : c === 'idiom'
+            : c === 'idiom' || c === 'phrases'
               ? 'اصطلاح'
-              : c === 'phrases'
-                ? 'عبارت'
-                : fa.vocabReview.kindLegacy;
+              : fa.vocabReview.kindLegacy;
 
   /* The unified deck transition state — DIRECTION-PASS: the swap state is
    * applied via the stylesheet (`data-all-swap` on the section → transform

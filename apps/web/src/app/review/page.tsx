@@ -63,8 +63,9 @@ export default async function ReviewPage() {
 
   const totalDue = stats.totalDue ?? 0;
   /* REVIEW-WRITING §3 — the Review All count is the SUM of the category
-   * counts from ONE unified snapshot; the breakdown makes the ۸/۱۴/۰ split
-   * explainable (۸ واژه + ۶ کارت کانجی/گرامر/عبارت). */
+   * counts from ONE unified snapshot; the breakdown makes the split
+   * explainable. CP8 (2026-12-24): the two-label law — the word-like legacy
+   * cards live under واژه/اصطلاح now, the «عبارت» bucket is GONE. */
   const breakdown = (
     [
       ['kana', fa.reviewHub.kanaTitle, stats.kana.dueCards],
@@ -72,7 +73,6 @@ export default async function ReviewPage() {
       ['kanji', 'مرور کانجی', stats.kanji.dueCards],
       ['grammar', 'مرور گرامر', stats.grammar.dueCards],
       ['idiom', 'مرور اصطلاحات', stats.idiom.dueCards],
-      ['phrases', 'مرور عبارت‌ها', stats.phrases.dueCards],
       ['legacy', 'سایر', stats.legacy.dueCards],
     ] as const
   )
@@ -136,15 +136,6 @@ export default async function ReviewPage() {
       enabled: true,
       dueCards: stats.idiom.dueCards,
       cardsTotal: stats.idiom.cardsTotal,
-    },
-    {
-      key: 'phrases',
-      href: '/review/phrases',
-      title: 'مرور عبارت‌ها و اصطلاحات',
-      lead: fa.reviewHub.phrasesLead,
-      enabled: true,
-      dueCards: stats.phrases.dueCards,
-      cardsTotal: stats.phrases.cardsTotal,
     },
   ];
 

@@ -25,7 +25,10 @@ import { PACK_TTL_MS } from '@/modules/offline/types';
 
 export const dynamic = 'force-dynamic';
 
-const FILTERS = ['all', 'kana', 'vocab', 'kanji', 'grammar', 'idiom', 'phrases'] as const;
+/* CP8 (2026-12-24): 'phrases' is GONE — the two-label law (single-word →
+ * واژه, multi-word + dialogue lines → اصطلاح). The UI no longer offers it;
+ * a stale request gets the honest 400 below. */
+const FILTERS = ['all', 'kana', 'vocab', 'kanji', 'grammar', 'idiom'] as const;
 type PackFilter = (typeof FILTERS)[number];
 
 function isPackFilter(value: string): value is PackFilter {
