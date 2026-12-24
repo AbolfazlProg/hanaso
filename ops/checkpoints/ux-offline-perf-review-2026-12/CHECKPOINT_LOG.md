@@ -84,3 +84,26 @@
   Evidence: `download/cp2-tab-monitor.json`.
 - Unit 2074/2074 (192 files) · tsc 0.
 - Commit + push (this entry).
+
+## CP3 — offline answer registration (2026-12-24) — DONE
+
+- `composeOfflineAnswerKey` + `collectAnswerKeyAssetUrls` (station-payload):
+  the pack's own answer key (exercise key fields + block keys + reveal
+  material); the ONLINE page payload never carries it (SKL-013 byte-checked).
+- `grade-key.ts`: GradableExercise (the pure grader's field subset) +
+  OfflineBlockKey + gradeOfflineBlock (the route's comparator, moved verbatim
+  — one home). `gradeExerciseAnswer` widened to the subset: offline verdicts
+  are byte-equal to the server's (test-pinned across the type space).
+- lesson-pack route attaches `answerKey`; LessonPackRecord/lesson-download/
+  lesson-preloader carry it; offline-lesson-session threads it into the
+  runner; exercise-session grades offline with the SAME post-grade flow
+  (score/elimination/reveal-audio/auto-next) + provisional badge;
+  station-runner's gradeBlock grades offline + queues grade-block events.
+- Walk queue: `grade`/`grade-block` kinds (fresh id per attempt, chronological
+  — grades ride before the station's complete).
+- Migration 0026 `app.station_client_events` (UNIQUE(user_id, client_event_id),
+  additive) + repository `recordStationClientEvent` (InMemory + Pg,
+  INSERT..ON CONFLICT DO NOTHING) + the route's dedupe: first replay applies,
+  duplicates answer `already: true` without side effects.
+- Evidence: unit 2087/2087 (+13 new) · integration-pg 3/3 NEW on real PG18 ·
+  tsc 0 · eslint clean.

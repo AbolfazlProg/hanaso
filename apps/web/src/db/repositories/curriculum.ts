@@ -15,7 +15,7 @@
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import type { ChapterState, StationState } from '@/modules/curriculum/types';
 import type { StationProgressRepository, ChapterProgressRepository } from '@/modules/curriculum/repository';
-import { chapterProgress, lessons, stationProgress } from '../../../db/schema';
+import { chapterProgress, lessons, stationClientEvents, stationProgress } from '../../../db/schema';
 import type { DbClient } from '../client';
 
 /* ------------------------------------------------------------------ station rows */
@@ -170,6 +170,26 @@ export class PgStationProgressRepository implements StationProgressRepository {
       })
       .returning({ attemptCount: stationProgress.attemptCount });
     return row!.attemptCount;
+  }
+
+  /**
+   * CP-3 (offline grade dedupe): INSERT ... ON CONFLICT DO NOTHING — the
+   * FIRST replay of a client event id applies its side effects; every later
+   * replay of the same id is a spent no-op (returns false).
+   */
+  async recordStationClientEvent(
+    userId: string,
+    clientEventId: string,
+    chapterSlug: string,
+    stationSlug: string,
+    action: 'grade' | 'grade-block',
+  ): Promise<boolean> {
+    const inserted = await this.client.db
+      .insert(stationClientEvents)
+      .values({ userId, clientEventId, chapterSlug, stationSlug, action })
+      .onConflictDoNothing({ target: [stationClientEvents.userId, stationClientEvents.clientEventId] })
+      .returning({ id: stationClientEvents.id });
+    return inserted.length > 0;
   }
 }
 

@@ -13,6 +13,7 @@
  */
 import { idbGetAllByScope, idbDelete, idbClear, idbPut, idbGet, LESSON_STORE, scopedKey } from './idb';
 import type { StationRunnerData } from '@/modules/curriculum/station-payload';
+import type { OfflineAnswerKey } from '@/modules/curriculum/grade-key';
 
 import { fallbackScope } from './learner-scope';
 
@@ -24,6 +25,13 @@ export interface LessonPackRecord {
   stationSlug: string;
   /** The composed runner payload (answer-stripped, audio URLs resolved). */
   data: StationRunnerData;
+  /**
+   * CP-3: the pack's own ANSWER KEY (same-pack exception — auth-gated,
+   * learner-scoped, no-store). Optional: packs saved BEFORE CP-3 lack it and
+   * degrade honestly (no offline grading, the v48 behavior — never a fake
+   * verdict); re-downloading the pack fills it in.
+   */
+  answerKey?: OfflineAnswerKey;
   /** Every static asset the lesson needs offline (audio + writing-data). */
   assetUrls: string[];
   /** The pack's byte budget (the payload + assets the server measured). */

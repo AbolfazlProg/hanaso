@@ -84,6 +84,7 @@ export function LessonPreloader() {
         chapterSlug: string;
         stationSlug: string;
         data: Parameters<typeof saveLessonPack>[1]['data'];
+        answerKey?: Parameters<typeof saveLessonPack>[1]['answerKey'];
         assetUrls: string[];
         sizeEstimateBytes: number;
       }[] = [];
@@ -129,6 +130,7 @@ export function LessonPreloader() {
             chapterSlug: station.chapterSlug,
             stationSlug: station.stationSlug,
             data: station.data,
+            ...(station.answerKey ? { answerKey: station.answerKey } : {}),
             assetUrls: station.assetUrls,
             sizeEstimateBytes: station.sizeEstimateBytes,
           });

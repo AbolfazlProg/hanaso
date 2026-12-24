@@ -958,3 +958,29 @@ export const kanaSrsSessions = app.table(
   },
   (t) => [index('kana_srs_sessions_updated_idx').on(t.updatedAt)],
 );
+
+/* ------------------------------------------------- station_client_events (CP-3 offline grades) */
+/**
+ * The OFFLINE GRADE dedupe table (UX/OFFLINE/PERF/REVIEW CP-3): every
+ * replayed walk grade/grade-block event carries a client-generated id
+ * (clientWalkEventId); UNIQUE(learner, client_event_id) makes a replay count
+ * its attempt EXACTLY ONCE — the vocab/kana revlog idempotency law, verbatim,
+ * for station grades. Additive-only: no existing row or table is touched.
+ */
+export const stationClientEvents = app.table(
+  'station_client_events',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    userId: text('user_id').notNull(),
+    /** The client's idempotency key (clientWalkEventId). */
+    clientEventId: text('client_event_id').notNull(),
+    chapterSlug: text('chapter_slug').notNull(),
+    stationSlug: text('station_slug').notNull(),
+    /** 'grade' | 'grade-block' — what the event replayed. */
+    action: text('action').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('station_client_events_dedupe_idx').on(t.userId, t.clientEventId)],
+);

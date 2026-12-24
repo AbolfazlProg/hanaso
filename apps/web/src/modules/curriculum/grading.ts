@@ -12,6 +12,7 @@
  */
 import type { Chapter, Exercise, LevelPolicy, Station } from './types';
 import { computeMastery, type MasteryResult } from '@/modules/mastery';
+import type { GradableExercise } from './grade-key';
 
 export type ExerciseAnswerPayload =
   | { kind: 'option'; optionId: string }
@@ -74,8 +75,19 @@ export interface GradeOutcome {
   selfCheck?: { modelAnswerJa: string; modelAnswerFa: string; checklistFa: string[] };
 }
 
-/** Grade one answer at a given attempt number (1-based) against the ladder. */
-export function gradeExerciseAnswer(ex: Exercise, answer: ExerciseAnswerPayload, attemptNo = 1): GradeOutcome {
+/**
+ * Grade one answer at a given attempt number (1-based) against the ladder.
+ *
+ * CP-3 (the offline twin): the signature accepts the GradableExercise field
+ * subset so the OFFLINE pack's answer-key entries feed the SAME pure law the
+ * server runs — an offline verdict is byte-equal to the server's. The full
+ * server `Exercise` still satisfies it; no behavior changed.
+ */
+export function gradeExerciseAnswer(
+  ex: GradableExercise,
+  answer: ExerciseAnswerPayload,
+  attemptNo = 1,
+): GradeOutcome {
   const correct = isCorrect(ex, answer);
   if (correct) {
     if (ex.type === 'open-production') {
@@ -131,13 +143,13 @@ export function gradeExerciseAnswer(ex: Exercise, answer: ExerciseAnswerPayload,
  * to remove) crossed to the client pre-reveal even though the verdict path
  * masked it. Pure function over the exercise — no per-chapter logic.
  */
-export function redactExerciseAnswerKeys(ex: Exercise, text: string): string {
+export function redactExerciseAnswerKeys(ex: GradableExercise, text: string): string {
   const redact = redactKeysFn(ex);
   return redact(text) ?? text;
 }
 
 /** Build the redaction closure over an exercise's key texts. */
-function redactKeysFn(ex: Exercise): (s: string | undefined) => string | undefined {
+function redactKeysFn(ex: GradableExercise): (s: string | undefined) => string | undefined {
   const keyTexts = correctKeyTexts(ex);
   return (s) => {
     if (typeof s !== 'string') return s;
@@ -150,7 +162,7 @@ function redactKeysFn(ex: Exercise): (s: string | undefined) => string | undefin
 }
 
 /** The correct answer's display texts (the leak-detection corpus for F1/F2). */
-function correctKeyTexts(ex: Exercise): string[] {
+function correctKeyTexts(ex: GradableExercise): string[] {
   const texts: string[] = [];
   const correctOption = ex.options?.find((o) => o.id === ex.correctOptionId);
   if (correctOption) texts.push(correctOption.label);
@@ -172,7 +184,7 @@ function correctKeyTexts(ex: Exercise): string[] {
 
 /** Assemble the WRONG outcome (ladder fields + elimination + F4 pointer). */
 function finalizeWrong(
-  ex: Exercise,
+  ex: GradableExercise,
   answer: ExerciseAnswerPayload,
   level: 1 | 2 | 3,
   feedbackFa: string,
@@ -195,7 +207,7 @@ function finalizeWrong(
   return { correct: false, level, feedbackFa, reveal, eliminateOptionIds, referenceBlockId, distractorRationaleFa };
 }
 
-function isCorrect(ex: Exercise, answer: ExerciseAnswerPayload): boolean {
+function isCorrect(ex: GradableExercise, answer: ExerciseAnswerPayload): boolean {
   switch (ex.type) {
     case 'meaning-select':
     case 'audio-meaning':
@@ -227,7 +239,7 @@ function isCorrect(ex: Exercise, answer: ExerciseAnswerPayload): boolean {
   }
 }
 
-function revealText(ex: Exercise): string {
+function revealText(ex: GradableExercise): string {
   switch (ex.type) {
     case 'word-order':
     case 'dialogue-order':

@@ -23,6 +23,19 @@ export interface StationProgressRepository {
    *  without N point-reads. */
   listForUser(userId: string): Promise<StationState[]>;
   incrementAttempts(userId: string, stationSlug: string): Promise<number>;
+  /**
+   * CP-3 (offline grade dedupe): record a replayed grade/grade-block walk
+   * event's client id ONCE — INSERT ... ON CONFLICT DO NOTHING semantics.
+   * Returns TRUE the first time (the side effects — attempt increments,
+   * learning events — apply), FALSE on a duplicate (the replay is spent).
+   */
+  recordStationClientEvent(
+    userId: string,
+    clientEventId: string,
+    chapterSlug: string,
+    stationSlug: string,
+    action: 'grade' | 'grade-block',
+  ): Promise<boolean>;
 }
 
 export interface ChapterProgressRepository {
@@ -103,6 +116,26 @@ export class InMemoryStationProgressRepository implements StationProgressReposit
     };
     this.rows.set(key, next);
     return next.attemptCount;
+  }
+
+  /** CP-3: the in-memory dedupe twin (first time = true, duplicate = false).
+   * The slug/action params keep the PG twin's signature (its audit columns
+   * persist them) — the shared interface law. */
+  private readonly clientEvents = new Set<string>();
+  async recordStationClientEvent(
+    userId: string,
+    clientEventId: string,
+    chapterSlug: string,
+    stationSlug: string,
+    action: 'grade' | 'grade-block',
+  ): Promise<boolean> {
+    void chapterSlug;
+    void stationSlug;
+    void action; // dev twin: the PG row carries these; memory needs only the key
+    const key = `${userId}::${clientEventId}`;
+    if (this.clientEvents.has(key)) return false;
+    this.clientEvents.add(key);
+    return true;
   }
 }
 

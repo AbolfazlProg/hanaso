@@ -16,7 +16,8 @@
  */
 import { loadChapterBundle } from '@/modules/curriculum/server';
 import { sectionOfStation } from '@/modules/curriculum/journey';
-import { toClientExercise, toClientStation, splitKanjiWritingBlocks } from '@/modules/curriculum';
+import { toClientExercise, toClientStation, splitKanjiWritingBlocks, findBlockAnswer } from '@/modules/curriculum';
+import type { GradableExercise, OfflineAnswerKey, OfflineBlockKey } from '@/modules/curriculum/grade-key';
 import {
   wordAudioUrls,
   kanaAudioUrls,
@@ -28,10 +29,10 @@ import { resolveExerciseAudioBinding } from '@/modules/curriculum/audio-contract
 import { resolveSpeaker } from '@/modules/character';
 import { KANJI_ITEMS_BY_ID } from '@/modules/curriculum/kanji';
 import type { KanjiCardData } from '@/components/curriculum/kanji-card';
-import { KANA_ITEMS_BY_ID } from '@/modules/curriculum/content/kana-items';
+import { KANA_ITEMS_BY_ID, KANA_ITEMS } from '@/modules/curriculum/content/kana-items';
 import { getChapter } from '@/modules/curriculum/content';
 import type { ClientExercise } from '@/modules/curriculum/grading';
-import type { Chapter } from '@/modules/curriculum/types';
+import type { Chapter, Exercise } from '@/modules/curriculum/types';
 import type { ClientStation } from '@/modules/curriculum/client-transport';
 import type { Dialogue, CharacterRef } from '@/modules/dialogue';
 import type { DialogueAudioManifest } from '@/modules/audio/server';
@@ -360,6 +361,148 @@ export function composeStationRunnerData(
 }
 
 /* ------------------------------------------------------------------ assets */
+
+/* ------------------------------------------------------------------ offline answer key (CP-3) */
+
+/** Pick ONLY the fields the pure grader reads — the pack key never carries
+ * assessment roles, analytics fields or any other server-only material. */
+function toGradableExerciseKey(ex: Exercise): GradableExercise {
+  return {
+    id: ex.id,
+    type: ex.type,
+    ...(ex.options ? { options: ex.options } : {}),
+    ...(ex.correctOptionId ? { correctOptionId: ex.correctOptionId } : {}),
+    ...(ex.correctOrder ? { correctOrder: ex.correctOrder } : {}),
+    ...(ex.chunks ? { chunks: ex.chunks } : {}),
+    ...(ex.chips ? { chips: ex.chips } : {}),
+    ...(ex.acceptedChipOrder ? { acceptedChipOrder: ex.acceptedChipOrder } : {}),
+    ...(ex.production ? { production: ex.production } : {}),
+    feedback: ex.feedback,
+    ...(ex.distractorRationaleFa ? { distractorRationaleFa: ex.distractorRationaleFa } : {}),
+    ...(ex.referenceBlockId ? { referenceBlockId: ex.referenceBlockId } : {}),
+  };
+}
+
+/** The route's authored-Persian-reading law, moved verbatim (one home). */
+const persianReadingCache = new Map<string, Map<string, string>>();
+export function persianReadingByKana(chapter: Chapter): Map<string, string> {
+  const cached = persianReadingCache.get(chapter.slug);
+  if (cached) return cached;
+  const map = new Map<string, string>();
+  for (const ex of Object.values(chapter.exercises)) {
+    if (ex.type !== 'kana-recognition' || !ex.targetConcept || map.has(ex.targetConcept)) continue;
+    const correct = ex.options?.find((o) => o.id === ex.correctOptionId);
+    const label = correct?.label?.replace(/[«»]/g, '').trim();
+    if (label) map.set(ex.targetConcept, label);
+  }
+  persianReadingCache.set(chapter.slug, map);
+  return map;
+}
+
+/**
+ * Compose ONE station's OFFLINE ANSWER KEY (CP-3 — the same-pack exception;
+ * the ONLINE page payload NEVER includes this). Auth-gated, learner-scoped,
+ * no-store — the lesson-pack route attaches it to the pack entry only.
+ */
+export function composeOfflineAnswerKey(chapterSlug: string, stationSlug: string): OfflineAnswerKey | null {
+  let bundle;
+  try {
+    bundle = loadChapterBundle(chapterSlug);
+  } catch {
+    return null;
+  }
+  const chapter = bundle!.chapter;
+  const station = chapter.stations.find((s) => s.slug === stationSlug);
+  if (!station) return null;
+
+  const exerciseKey: Record<string, GradableExercise> = {};
+  const reveal: OfflineAnswerKey['reveal'] = {};
+  for (const block of station.blocks) {
+    if (block.kind !== 'exercise') continue;
+    for (const id of block.exerciseIds) {
+      const ex = chapter.exercises[id];
+      if (!ex) continue;
+      exerciseKey[id] = toGradableExerciseKey(ex);
+      /* The reveal material — the same attachments the online grade route
+       * adds at reveal time (correct or ladder-exhausted). The client applies
+       * the SAME gating rule; nothing here leaks pre-answer because the key
+       * rides only inside the offline pack. */
+      if (ex.type === 'kana-recognition' || ex.type === 'kana-recall' || ex.type === 'kana-listening') {
+        const item = KANA_ITEMS.find((k) => k.kanaId === ex.targetConcept);
+        const urls = item ? kanaAudioUrls(`kn-${item.kanaId}`) : null;
+        if (item && urls) {
+          reveal[id] = {
+            correctAudio: { what: item.glyph, ...urls },
+            correctReading: {
+              glyph: item.glyph,
+              fa: persianReadingByKana(chapter).get(item.kanaId) ?? '',
+              latin: item.romaji,
+            },
+          };
+        }
+      } else if ((ex.type === 'kana-decode' || ex.type === 'rule-listening') && ex.promptJa) {
+        const urls = hostWordAudioUrls(ex.promptJa);
+        if (urls) {
+          reveal[id] = {
+            correctAudio: { what: ex.promptJa, ...urls },
+            correctReading: { glyph: ex.promptJa, fa: ex.promptJaReading ?? '', latin: '' },
+          };
+        }
+      }
+    }
+  }
+
+  const blockKey: Record<string, OfflineBlockKey> = {};
+  for (const block of station.blocks) {
+    if (block.kind === 'character-scene') {
+      /* Per-step userReply — keyed `${blockId}@${stepIndex}` (the offline
+       * runner's composite key). */
+      block.steps.forEach((step, i) => {
+        if (!step.userReply) return;
+        blockKey[`${block.id}@${i}`] = {
+          blockKind: 'userReply',
+          ...(step.userReply.correctOptionId ? { correctOptionId: step.userReply!.correctOptionId } : {}),
+          ...(step.userReply.acceptedOrders ? { acceptedOrders: step.userReply!.acceptedOrders } : {}),
+          ...(step.userReply.nameSlotChipId ? { nameSlotChipId: step.userReply!.nameSlotChipId } : {}),
+        };
+      });
+      continue;
+    }
+    const found = findBlockAnswer(station, block.id);
+    if (!found) continue;
+    /* Normalize the union — the OfflineBlockKey carries every field optional
+     * except blockKind (gradeOfflineBlock switches on it, exactly like the
+     * route's grade-block action did over the raw finding). */
+    blockKey[block.id] =
+      found.blockKind === 'userReply'
+        ? {
+            blockKind: 'userReply',
+            ...(found.correctOptionId ? { correctOptionId: found.correctOptionId } : {}),
+            ...(found.acceptedOrders ? { acceptedOrders: found.acceptedOrders } : {}),
+            ...(found.nameSlotChipId ? { nameSlotChipId: found.nameSlotChipId } : {}),
+          }
+        : {
+            blockKind: found.blockKind,
+            ...(found.correctOptionId ? { correctOptionId: found.correctOptionId } : {}),
+            ...(found.explainFa ? { explainFa: found.explainFa } : {}),
+          };
+  }
+
+  return { exerciseKey, blockKey, reveal };
+}
+
+/** Every static asset the answer key can request offline (reveal audio). */
+export function collectAnswerKeyAssetUrls(key: OfflineAnswerKey | null): string[] {
+  if (!key) return [];
+  const urls = new Set<string>();
+  for (const material of Object.values(key.reveal)) {
+    if (material.correctAudio) {
+      urls.add(material.correctAudio.opus);
+      urls.add(material.correctAudio.m4a);
+    }
+  }
+  return [...urls];
+}
 
 /**
  * Every static asset URL the composed payload may request while offline

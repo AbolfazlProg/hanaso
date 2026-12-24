@@ -1030,6 +1030,10 @@ export const fa = {
      * once online). Never a fake verdict. */
     gradingOfflineNote:
       'بررسی پاسخ به اینترنت نیاز دارد — پاسخت همین‌جا می‌ماند؛ پس از اتصال با «تلاش دوبارهٔ ارسال» ثبت می‌شود.',
+    /* CP-3: the provisional verdict badge — the offline pack's own key graded
+     * this answer locally with the SAME law the server runs; the queued event
+     * re-registers it authoritatively on the next connection. */
+    gradingOfflineProvisional: 'ثبت موقت — با اتصال، نهایی می‌شود',
     /* PART1-FIX-1: the unregistered-attempt re-send — the SAME answer goes back
      * at the SAME attempt number (the ladder is not consumed by an outage). */
     gradingRetrySend: 'تلاش دوبارهٔ ارسال',

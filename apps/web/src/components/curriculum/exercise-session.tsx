@@ -34,6 +34,10 @@ import { EXPERIENCE } from '@/config/experience';
 import { fa } from '@/messages/fa';
 import type { ClientExercise } from '@/modules/curriculum/grading';
 import { mergeEliminated } from '@/modules/curriculum/station-walk';
+import { gradeExerciseAnswer } from '@/modules/curriculum/grading';
+import type { ExerciseAnswerPayload } from '@/modules/curriculum/grading';
+import type { OfflineAnswerKey } from '@/modules/curriculum/grade-key';
+import { enqueueWalkEvent } from '@/modules/offline/walk-queue';
 import { readLearnerName, writeLearnerName } from '@/lib/learner/preferences';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { SmartJaText, SmartMixedFaJaText } from '@/components/patterns/smart-ja-text';
@@ -57,8 +61,16 @@ export interface ExerciseSessionProps {
    * backoff against a dead network): the question stays with the learner
    * with the honest «نیازمند اتصال» note, and «ارسال دوباره» (which shows
    * for ungraded answers) becomes the one-click send once back online.
+   *
+   * CP-3: when the offline runner ALSO passes `offlineAnswerKey` (the pack's
+   * own key), offline grading happens LOCALLY — the SAME pure grader the
+   * server runs, the verdict marked provisional, and a `grade` walk event
+   * queued for the authoritative server re-grade on replay. Without the key
+   * (a pre-CP-3 pack), the honest CP-1 degradation stands.
    */
   offline?: boolean;
+  /** CP-3: the offline pack's own answer key (see the offline doc above). */
+  offlineAnswerKey?: OfflineAnswerKey;
   /**
    * Issue #106 (F4): the host runner's «بازگشت به آموزش» handler — jumps the
    * walk back to the authored teaching block the server named. Absent = the
@@ -100,6 +112,10 @@ interface GradeResponse {
     distractorRationaleFa?: string;
     /** HANASO-PEDAGOGICAL-STANDARD §3.7 — the open-production self-check. */
     selfCheck?: { modelAnswerJa: string; modelAnswerFa: string; checklistFa: string[] };
+    /** CP-3: true when the verdict was graded LOCALLY by the offline pack's
+     *  own key (provisional — the queued walk event re-grades on the server
+     *  authoritatively on replay). */
+    provisional?: boolean;
   };
 }
 
@@ -174,6 +190,7 @@ export function ExerciseSession({
   initialProgress,
   onProgress,
   offline = false,
+  offlineAnswerKey,
 }: ExerciseSessionProps) {
   const [index, setIndex] = useState(() =>
     initialProgress ? Math.min(Math.max(0, initialProgress.index), Math.max(0, exercises.length - 1)) : 0,
@@ -526,6 +543,63 @@ export function ExerciseSession({
        * the retry the ungraded state already offers — becomes the one-click
        * send once the learner is back online. NOTHING is faked as graded. */
       if (offline) {
+        /* CP-3: with the pack's own key the offline answer IS graded — by
+         * the SAME pure grader the server runs, so the ladder, the reveal and
+         * the self-check are identical to the online flow. The verdict is
+         * PROVISIONAL (the badge says so) and a `grade` walk event is queued;
+         * the server re-grades authoritatively on replay (exactly once — the
+         * clientWalkEventId dedupe law). Without a key: the honest CP-1 state. */
+        const key = offlineAnswerKey?.exerciseKey[ex!.id];
+        if (key) {
+          const local = gradeExerciseAnswer(key, payload as ExerciseAnswerPayload, attemptNo);
+          /* The reveal-material gating law — the route's own rule (correct or
+           * ladder-exhausted), applied to the pack's pre-resolved material. */
+          const revealAnswer = local.correct || local.level >= 3;
+          const material = offlineAnswerKey?.reveal[ex!.id];
+          const outcome = {
+            ...local,
+            ...(revealAnswer && material ? material : {}),
+            provisional: true,
+          };
+          /* The walk event — a fresh id per answer attempt; the server's
+           * authoritative re-grade on replay (clientWalkEventId dedupe). */
+          void enqueueWalkEvent({
+            kind: 'grade',
+            chapterSlug,
+            stationSlug,
+            body: {
+              action: 'grade',
+              chapterSlug,
+              stationSlug,
+              exerciseId: ex!.id,
+              attemptNo,
+              answer: payload,
+            },
+          }).catch(() => undefined);
+          /* The SAME post-grading flow the online path runs (parity — the
+           * offline learner loses nothing): score, elimination, audio, auto-next. */
+          setUngraded(false);
+          setFeedback(outcome);
+          if (outcome.correct && attemptNo === 1) {
+            setFirstTryCorrect((n) => n + 1);
+            firstTryCorrectRef.current += 1;
+          }
+          if (outcome.eliminateOptionIds && outcome.eliminateOptionIds.length > 0) {
+            const ids = outcome.eliminateOptionIds;
+            setEliminated((cur) => mergeEliminated(cur, ids));
+            setSelected((sel) => (sel !== null && ids.includes(sel) ? null : sel));
+          }
+          if (outcome.correct && ex!.type === 'open-production') {
+            // The self-check is the point — never auto-advance past it.
+          } else if (outcome.correct && outcome.correctAudio) {
+            startOutcomeAudio(outcome.correctAudio, true);
+          } else if (outcome.correct) {
+            scheduleAutoNext(attemptNo === 1);
+          } else if (outcome.reveal && outcome.correctAudio) {
+            startOutcomeAudio(outcome.correctAudio, false);
+          }
+          return outcome;
+        }
         setUngraded(true);
         setFeedback({ correct: false, level: 0, feedbackFa: fa.curriculum.gradingOfflineNote });
         gradingRef.current = false;
@@ -640,7 +714,7 @@ export function ExerciseSession({
         setBusy(false);
       }
     },
-    [attemptNo, chapterSlug, ex, offline, scheduleAutoNext, startOutcomeAudio, stationSlug],
+    [attemptNo, chapterSlug, ex, offline, offlineAnswerKey, scheduleAutoNext, startOutcomeAudio, stationSlug],
   );
 
   /**
@@ -1104,6 +1178,11 @@ export function ExerciseSession({
                 <CircleAlert aria-hidden className="size-5 text-error" />
                 {fa.curriculum.incorrect}
               </>
+            )}
+            {feedback.provisional && (
+              <span className="ms-auto rounded-full border border-ai/50 bg-indigo-wash px-2.5 py-1 text-caption font-bold text-ai">
+                {fa.curriculum.gradingOfflineProvisional}
+              </span>
             )}
           </p>
           {/* TASK-LEARNING-10 §3 — the answer card: the character at a readable

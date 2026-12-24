@@ -9,16 +9,18 @@
  *    treats them as IDEMPOTENT UPSERTS (StationState.currentBlock), so a
  *    replay can never double-apply: PG's station state converges to the
  *    walk's LAST position (the chronological replay's final write wins).
+ *  - `grade` / `grade-block` — CP-3: an OFFLINE-graded answer (the pack's
+ *    own answer key, the SAME pure grader). The replay re-grades
+ *    authoritatively server-side; the clientWalkEventId dedupe table
+ *    (app.station_client_events) makes each event count its attempt
+ *    EXACTLY ONCE. Chronological order lands every grade BEFORE its
+ *    station's `complete`, so the no_graded_answers guard passes.
  *  - `complete` — the offline walk's end (score + taskCompleted as the walk
- *    honestly earned them; exercise verdicts are NEVER invented offline —
- *    SKL-013). The server's complete is idempotent (`already: true` on a
- *    re-complete) and guarded (prerequisites / no_graded_answers / the
- *    criterion) — a replay can never double-register a completion.
- *
- * What does NOT queue (the CP-1 law stands): exercise `grade`/`grade-block`
- * submissions — the answer keys are server-only, so offline the question
- * STAYS with the learner (re-answerable; nothing is faked as graded). Skip
- * records nothing (FSRS untouched by construction).
+ *    honestly earned them — the exercise verdicts were graded by the SAME
+ *    pure law, provisional offline, authoritative on replay). The server's
+ *    complete is idempotent (`already: true` on a re-complete) and guarded
+ *    (prerequisites / no_graded_answers / the criterion) — a replay can
+ *    never double-register a completion.
  *
  * Terminal states (the honest vocabulary):
  *  - `pending`  — replayable (the default);
@@ -35,7 +37,7 @@
 import { idbDelete, idbGetAllByScope, idbPut, scopedKey, WALK_STORE, LEGACY_SCOPE } from './idb';
 import { fallbackScope } from './learner-scope';
 
-export type WalkEventKind = 'progress' | 'complete';
+export type WalkEventKind = 'progress' | 'grade' | 'grade-block' | 'complete';
 export type WalkEventStatus = 'pending' | 'refused';
 
 export interface WalkEventRecord {
