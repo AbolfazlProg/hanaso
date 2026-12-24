@@ -245,3 +245,73 @@
   Updated old-law tests: review-unified-queue (kind map + the chrk-hai
   category/count), ja-typography (the hero glyph font-medium).
 - Evidence: unit **2071/2071** (188 files) · tsc 0 · eslint clean.
+
+## CP9 — the full regression + the REAL-browser offline walk + the sync round-trip (2026-12-24) — DONE
+
+- **THE REGRESSION at this head**: unit **2146/2146** (199 files, incl. the
+  NEW offline-latch law below) · PG18 integration **132 passed + 8 skipped**
+  (port-5433 portable PG18, `hanaso_runtime_qa`) · tsc **0 errors** · eslint
+  clean on every touched file.
+- **THE E2E BATTERY** (`scripts/cp9-e2e-battery.py`, evidence
+  `evidence/cp9/cp9-e2e.json` + screenshots `download/cp9-e2e/`), a real
+  390×844 headless-Chrome journey on the production build (PORT 3100):
+  - **PHASE A — the CP7/CP8 session laws (9/9)**: register → the vocab
+    station walked via the real station API → the hub backfill enrolls →
+    no «عبارت» label anywhere → /review/phrases 301s to /review/idiom →
+    the all-runner session: first card دوباره, the rest خوب → the honest
+    WAITING STATE (countdown + «الان جلو برو», never «مرور تمام شد») →
+    «الان جلو برو» reload rebuilds the session → the Again'd card SERVES
+    AGAIN with the «جلوتر از موعد» badge.
+  - **PHASE B — the offline walk + the sync round-trip (22/22)**:
+    1. **The FRONTIER-DRIVEN journey** (no hardcoded station list): loop
+       `GET /api/curriculum/lesson-pack?count=1` and walk every returned
+       station via the real station API (the pack's own answer key grades
+       each exercise, `complete` with taskCompleted) — when a chapter
+       drains, pass its MASTERY GATE the way a learner does (the
+       per-question grade action's post-answer feedback reveals the key —
+       CP-4's own law — then the full submission). **80 stations walked,
+       both kana gates passed** (kana-foundation-01 + kana-expansion-01)
+       → the frontier serves `stn-fm01-23-kanji`.
+    2. **The download via the app's own door**: /review → the offline
+       manager's door (`data-offline-door-open`) → the frontier list
+       (incl. کانجی 人) → the download button → the pack lands in
+       IndexedDB **with its CP-3 answer key** (4 entries) + assets.
+    3. **CDP OFFLINE** → `/offline` hub renders «درس‌های آماده» (SW-served)
+       → the kanji lesson opens → the SAME StationRunner renders.
+    4. **The FULL UI walk** (every block, real clicks): the kanji-card →
+       the 4 exercises answered with the PACK'S OWN KEY (radio +
+       «بررسی پاسخ», offline-graded byte-equal, provisional) → the
+       example-set → **the WRITING card**: intro pass → «شروع تمرین
+       نوشتن» → GUIDED trace (both 人 strokes drawn + accepted) → FREE
+       recall (drawn again) → auto-advance → the wrap-up → **the honest
+       offline completion panel «درس را تا انتها رفتی!»** (nothing
+       faked as completed — the queue holds it).
+    5. **The queue in IndexedDB**: progress anchors + 4 grade events +
+       the one completion — captured by reading the `walks` store
+       in-page.
+    6. **The OFFLINE reload keeps everything** (nothing lost; the
+       re-entered walk honestly appends a fresh progress anchor) + the
+       hub still lists the lesson.
+    7. **Back ONLINE → the sync engine replays**: the queue drains to 0.
+    8. **The exactly-once PG proof**: `app.station_client_events` gained
+       EXACTLY the captured IDB grade ids (byte-for-byte set match,
+       zero duplicates, zero missing) · `app.station_progress` = the
+       kanji station **completed** · `app.kanji_srs_cards` = exactly ONE
+       kj-4eba card enrolled at this station.
+- **A REAL PRODUCT BUG found by the browser (fixed + law-pinned)**: the
+  CP-3 offline-with-key grade path returned WITHOUT releasing the
+  busy/gradingRef latches the online path releases in its `finally` —
+  the FIRST offline exercise graded fine, then every exercise after it
+  kept «بررسی پاسخ» permanently disabled (busy=true) and the grade
+  handler no-oped (gradingRef) — a multi-exercise offline block died
+  mid-block. Fix: release both latches exactly like the online finally
+  (`exercise-session.tsx`); regression law:
+  `tests/unit/ui/exercise-offline-latch.test.tsx` (the next question
+  stays answerable + the second grade event really fires).
+- Harness notes (the honest record): the writing surface is an **SVG**
+  (`[data-writing-canvas]`, pointer events — NOT a `<canvas>` tag); a
+  rebuilt server does NOT invalidate a persistent profile's SW cache
+  (unregister + caches.delete, then an online reload re-scrapes the new
+  shell — `scripts/cp9-sw-reset.py`); a resumed walk starts mid-station,
+  so the battery matches questions by their VISIBLE OPTION SET, never by
+  position.

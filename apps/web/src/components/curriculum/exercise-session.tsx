@@ -598,6 +598,18 @@ export function ExerciseSession({
           } else if (outcome.reveal && outcome.correctAudio) {
             startOutcomeAudio(outcome.correctAudio, false);
           }
+          /*
+           * CP-9 FIX (2026-12-24, found by the real-browser offline walk):
+           * the offline-with-key path returned WITHOUT releasing the
+           * busy/gradingRef latches the online path releases in its finally —
+           * the FIRST offline exercise graded fine, but every exercise after
+           * it in the same session kept «بررسی پاسخ» permanently disabled
+           * (busy=true) and the grade handler no-oped (gradingRef). The
+           * offline walk of a multi-exercise block died mid-block. Release
+           * the latches exactly like the online finally, right here.
+           */
+          gradingRef.current = false;
+          setBusy(false);
           return outcome;
         }
         setUngraded(true);

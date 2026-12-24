@@ -135,11 +135,32 @@
 
 ## Next step
 
-CP8 — kanji glyph weight → medium (500) on every Japanese glyph surface;
-the visible taxonomy collapses to واژه/اصطلاح (single-word `chrk` → واژه,
-multi-word → اصطلاح — internal kinds stay internal); the `/review/phrases`
-door relabels honestly; the content audit (no mixed classification, no
-romaji where kana/kanji is expected).
+The mission's engineering checkpoints (CP0–CP9) are ALL DONE — see
+CHECKPOINT_LOG.md for CP1–CP9. The release candidate stands on branch
+`fix/ux-offline-perf-review` (never deployed — the owner's gate).
+
+**The NEXT mission** (per the owner's final order): the AUTH work —
+Email OTP (production SMTP hardening, the Nodemailer/turbopack
+runtime fix made permanent in source) + Google Sign-In (PKCE/JWKS,
+the account merge audit, the login UI) — then the ONE unified release
+(PR → CI → GHCR → Apply Release for BOTH missions on hanaso.ir).
+
+## CP9 status (2026-12-24) — DONE (the mission's own CP0..CP9 is COMPLETE)
+
+- The full regression at this head: unit **2146/2146** (199 files) ·
+  PG18 integration **132 passed + 8 skipped** · tsc 0 · eslint clean.
+- The REAL-browser E2E battery: Phase A **9/9** (the CP7 Again-flow +
+  waiting state + the CP8 label/redirect laws) · Phase B **22/22** (the
+  frontier-driven journey with mastery gates → the offline download
+  door → CDP offline → the FULL UI walk incl. the WRITING card → the
+  honest offline completion → the offline reload keeps the queue → back
+  online the sync drains → the exactly-once PG proof: station_client_events
+  == the captured IDB ids byte-for-byte, the station completed, the kanji
+  SRS card enrolled once).
+- A REAL product bug found by the walk — the offline grade latch leak —
+  FIXED + law-pinned (`exercise-offline-latch.test.tsx`).
+- Evidence: `evidence/cp9/cp9-e2e.json` + screenshots under
+  `download/cp9-e2e/` (the battery itself: `evidence/cp9/cp9-e2e-battery.py`).
 
 ## Post-log note (2026-12-24, CP3–CP7 landed — see CHECKPOINT_LOG.md)
 

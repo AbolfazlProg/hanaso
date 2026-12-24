@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "check": "B1 user B registered (reused prepared profile)",
+      "ok": true,
+      "detail": "01a2a8ad-f958-7794-9007-d39cb77c927d"
+    },
+    {
+      "check": "B2 the real learning path already at the kanji frontier (prepared profile)",
+      "ok": true,
+      "detail": "reused"
+    },
+    {
+      "check": "B3 the offline download door reachable (pack already prepared)",
+      "ok": true,
+      "detail": "reused"
+    },
+    {
+      "check": "B3b the frontier list (pack already prepared)",
+      "ok": true,
+      "detail": "reused"
+    },
+    {
+      "check": "B3c the kanji station (pack already prepared)",
+      "ok": true,
+      "detail": "reused"
+    },
+    {
+      "check": "B4 the frontier packs downloaded (pack already prepared)",
+      "ok": true,
+      "detail": "reused"
+    },
+    {
+      "check": "B4b the kanji pack is in IDB with its offline answer key",
+      "ok": true,
+      "detail": "packs=2 keyEntries=4"
+    },
+    {
+      "check": "B4c the answer key derived from the pack (per-exercise option sets)",
+      "ok": true,
+      "detail": "exercises=['انسان / شخص', 'じん', 'じん', 'にほんじん']"
+    },
+    {
+      "check": "B5 the offline hub loads OFFLINE with the prepared lessons",
+      "ok": true,
+      "detail": "は\nاینترنت قطع است\n\nدرس‌ها و همگام‌سازی مرورها به اینترنت نیاز دارند؛ کارت‌هایی که از قبل آماده کرده باشی را می‌توانی همین‌جا مرور کنی.\n\nدرس‌های آماده\n"
+    },
+    {
+      "check": "B6 the kanji lesson is openable from the offline hub",
+      "ok": true,
+      "detail": "links=2"
+    },
+    {
+      "check": "B6b the offline lesson session renders the station runner",
+      "ok": true,
+      "detail": "http://127.0.0.1:3100/learn/offline?c=first-meeting-01&s=stn-fm01-23-kanji"
+    },
+    {
+      "check": "B7 the OFFLINE walk completed through the UI (incl. the Writing card)",
+      "ok": true,
+      "detail": "{\"saw_writing_free\": true, \"answers_submitted\": 4}"
+    },
+    {
+      "check": "B8 the offline completion panel is honest (pending registration)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "B8b the walk events queued in IDB (grades + the completion)",
+      "ok": true,
+      "detail": "kinds={'progress': 7, 'complete': 1, 'grade': 4}"
+    },
+    {
+      "check": "B9 the offline reload keeps the pending queue (nothing lost)",
+      "ok": true,
+      "detail": "12→13 lost=0"
+    },
+    {
+      "check": "B9b the offline hub still lists the lessons after the reload",
+      "ok": true,
+      "detail": "は\nاینترنت قطع است\n\nدرس‌ها و همگام‌سازی مرورها به اینترنت نیاز دارند؛ کارت‌هایی که از قبل آماده کرده باشی را می‌توانی همی"
+    },
+    {
+      "check": "B10 back online the sync engine replayed the queue (drained)",
+      "ok": true,
+      "detail": "remaining=0"
+    },
+    {
+      "check": "B11 the replayed grade events are in PG — exactly the captured IDB ids",
+      "ok": true,
+      "detail": "freshPg=4 idb=4 baseline=13"
+    },
+    {
+      "check": "B11b every grade event recorded EXACTLY ONCE (no duplicates)",
+      "ok": true,
+      "detail": "dupes=0"
+    },
+    {
+      "check": "B11c the PG id set == the IDB grade event id set (byte-for-byte match)",
+      "ok": true,
+      "detail": "onlyIdb=0 onlyPg=0"
+    },
+    {
+      "check": "B12 the kanji station is COMPLETED in PG (exactly one completion row)",
+      "ok": true,
+      "detail": "completed"
+    },
+    {
+      "check": "B13 the kanji SRS card enrolled EXACTLY ONCE from this station",
+      "ok": true,
+      "detail": "cards=1 station=stn-fm01-23-kanji"
+    }
+  ],
+  "phaseA": null,
+  "phaseB": true,
+  "ts": 1798129298
+}
