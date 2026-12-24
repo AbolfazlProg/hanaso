@@ -116,3 +116,50 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   pinned by sweep (no romaji inside a JaBlock, no hero-size romaji row;
   the kana reading is primary, romaji is aux/question only).
 - Pinned by `cp8-taxonomy-and-weight.test.ts` (16 tests).
+
+## CP6 — 2026-12-24 — measured performance (unit 2025/2025 · typecheck ✓ · eslint ✓ · integration 5 specs green)
+
+### A. Production bundles — route-by-route First Load JS ( gzip), main @ 37aea439 (production) vs this branch (Next 16.4.5, `next build` ×2, full tables in evidence/cp6-bundle-*.json):
+
+- Baseline shared payload 87.5 → 88.1 kB (SW v6 durable-cache law + the
+  offline card law — the +0.6 kB shared-chunk growth every route pays).
+- `learn/[chapter]/journey/[station]` +13.9 kB (231.8 → 245.7): the offline
+  station banner + queueable station events + the retry wiring (CP3).
+- `/offline/manage` NEW at 92.1 kB (the CP3/CP5 manage surface).
+- `/review/phrases` 150.5 → 88.1 (CP8: the retired category is a redirect stub — the biggest single-route saving).
+- Home `.` +2.0 (the ONE compact offline card). Everything else ≤ +0.9.
+- Font budget gate ALL GREEN: fa 1,586,728 B / cap 1,740,800 · ja-ui 649,152 /
+  cap 71,6800 · serif 1,146,896 / cap 1,228,800 · TOTAL 1,954,720 / cap 2,355,200.
+- Rendering/prefetch state (unchanged by design: force-dynamic RSC +`prefetch={false}`
+  on every nav link (the offline-safe law; CP0 audit holds) — no client
+  suspense, no route-level lazy-loading debt found.
+
+### B. Home query fan-out — MEASURED on real PG18 (evidence/cp6-home-fanout.json):
+
+- BEFORE (the shipped serial composition home→backfill→stats→forecast):
+  **60 queries / 75.8 ms warm**, and the vocab writing-prefs row read **10×**
+  (enroll/coverage/queue/forecast each read writing+speaking separately).
+- AFTER (loadHomeData: backfill first — the write path precedes every count
+  read — then home ∥ stats ∥ accountDoor in one
+  fan, forecast chained off home's timezone; resolveHome fans internally):
+  **49 queries / 40.9 ms warm** — **-46 % wall time, -11 queries**, the
+  prefs row 10× → 1× (2s write-through memo, invalidated by every
+  setter).
+- Correctness closed too: the old order resolved home BEFORE backfill, so
+  home's own dueCount was pre-backfill while the badge read post-backfill
+  (a first-visit count disagreement); backfill-first unifies them. Per-group
+  error semantics preserved exactly.
+  (countDue catch→0, prefs/activity catch→null, journey/station-states
+  still reject on outage).
+- Guards: `integration-pg/home-perf.spec.ts` — query ceiling ≤55,
+  composition overlap ≥3 concurrent, pref-row reads ≤2, full-render
+  assertions; the fixture = 6 completed stations + 10 vocab + 10 kana + 3
+  legacy cards + prefs.
+
+### C. Slow queries — none found
+
+- The slowest query in the measured Home load is an INSERT (learning_events,
+  backfill's audit rows) at 15.7 ms cold-local; every read ≤ 15.8 ms on the
+  seeded learner. No route needs a query-level fix; the win is the
+  fan-out + duplicate elimination above. The offline prepare path rides the
+  same session loader (offline-pack spec green, 422 ms — measured in CP4's run).

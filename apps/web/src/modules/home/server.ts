@@ -19,6 +19,10 @@ import { parseActivityAt } from '@/modules/curriculum/resume-policy';
 import { resolveLearnerActivity, type LearnerActivity } from '@/modules/dashboard/activity';
 import { DEFAULT_LEARNER_TZ } from '@/modules/dashboard/day-law';
 import { resolveHomeView, faDateLine, type HomeView, type HomeCourseFacts, type HomeReviewFacts } from './home-view';
+import { backfillReviewEnrollments } from '@/modules/review/backfill';
+import { resolveReviewStats, type ReviewStats } from '@/modules/review/stats';
+import { resolveReviewForecast, type ReviewForecast } from '@/modules/dashboard/forecast';
+import { resolveAccountDoor } from '@/components/site-nav';
 
 /** Terminal walk states (completed / soft-passed / skipped) — island §۹. */
 const TERMINAL = new Set(['completed', 'needs_retry', 'skipped']);
@@ -42,10 +46,53 @@ export interface HomeRender {
 
 export async function resolveHome(userId: string): Promise<HomeRender> {
   const chapters = courseOrder(listChapters());
+  const stationStore = getStationProgressStore();
 
-  /* ---- the ACTIVE chapter's journey (reveal + resolved walk — same server
-   * call the /learn page uses; the chapter is extracted FROM PROGRESS). ---- */
-  const journeyHome = await resolveLearnerJourney(userId);
+  /* ---- CP6 (2026-12-24) — THE PARALLEL HOME READ: the journey resolve, the
+   * per-chapter station-state reads (Promise.all — was a serial for-loop),
+   * the due count and the prefs→activity chain share NO data dependency
+   * (chapters is a static list), so they all run at once. The four groups
+   * keep their EXACT per-group error semantics (below). ---- */
+  const [journeyHome, chapterStateLists, reviewDueCount, activityRead] = (await Promise.all([
+    /* the ACTIVE chapter's journey (reveal + resolved walk — same server
+     * call the /learn page uses; the chapter is extracted FROM PROGRESS). */
+    resolveLearnerJourney(userId),
+    /* whole-course facts — every chapter's station states in ONE parallel
+     * fan (was: serial awaits in a for-loop). */
+    Promise.all(
+      chapters.map((chapter) => stationStore.listForUnit(userId, chapter.stations.map((s) => s.slug))),
+    ),
+    /* review facts — LIVE (owner-pass 2026-11-19): the FSRS engine is
+     * integrated and the due count is REAL; an empty queue stays an honest 0.
+     * A review-store outage must never fail the whole dashboard. */
+    getFsrsReviewStore()
+      .countDue(userId, new Date())
+      .catch(() => 0),
+    /* HOME-DASHBOARD CP-1: the real-activity law (streak + calendar +
+     * today's counts) under the learner's OWN timezone. Best-effort: an
+     * outage hides the streak card — it never breaks the dashboard. */
+    (async () => {
+      try {
+        const prefs = await getLearnerPrefsStore().get(userId);
+        const activity = await resolveLearnerActivity(
+          userId,
+          prefs.timezone,
+          new Date(),
+          getDashboardActivityStore(),
+          14,
+        );
+        return { timezone: prefs.timezone, dailyGoal: prefs.dailyGoal, activity };
+      } catch {
+        return { timezone: DEFAULT_LEARNER_TZ, dailyGoal: null as number | null, activity: null };
+      }
+    })(),
+  ])) as [
+    Awaited<ReturnType<typeof resolveLearnerJourney>>,
+    Array<Awaited<ReturnType<typeof stationStore.listForUnit>>>,
+    number,
+    { timezone: string; dailyGoal: number | null; activity: LearnerActivity | null },
+  ];
+
   const nodes = journeyHome.sections
     .flatMap((s) => s.rows.map((r) => r.node))
     .sort((a, b) => a.station.order - b.station.order);
@@ -86,13 +133,8 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
   };
 
   /* ---- whole-course facts (archive + honest totals) ---- */
-  const stationStore = getStationProgressStore();
   let stationsCompletedTotal = 0;
-  for (const chapter of chapters) {
-    const states = await stationStore.listForUnit(
-      userId,
-      chapter.stations.map((s) => s.slug),
-    );
+  for (const states of chapterStateLists) {
     stationsCompletedTotal += states.filter((row) => TERMINAL.has(row.status)).length;
   }
 
@@ -106,40 +148,13 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
     lastChapterTitleFa: chapters.length > 0 ? chapters[chapters.length - 1]!.titleFa : null,
   };
 
-  /* ---- review facts — LIVE (owner-pass 2026-11-19): the FSRS engine is
-   * integrated and the due count is REAL; an empty queue stays an honest 0. ---- */
-  let reviewDueCount = 0;
-  try {
-    reviewDueCount = await getFsrsReviewStore().countDue(userId, new Date());
-  } catch {
-    // A review-store outage must never fail the whole dashboard — the view
-    // degrades to the queue-pending note (still no fake number).
-    reviewDueCount = 0;
-  }
   const reviewFacts: HomeReviewFacts = {
     fsrsActive: fsrsPort.status === 'integrated',
     dueCount: reviewDueCount,
   };
 
   const nowMs = Date.now();
-  const now = new Date(nowMs);
-
-  /* ---- HOME-DASHBOARD CP-1: the real-activity law (streak + calendar +
-   * today's counts) under the learner's OWN timezone. Best-effort: an
-   * outage hides the streak card — it never breaks the dashboard. ---- */
-  let timezone = DEFAULT_LEARNER_TZ;
-  let activity: LearnerActivity | null = null;
-  let dailyGoal: number | null = null;
-  try {
-    const prefs = await getLearnerPrefsStore().get(userId);
-    timezone = prefs.timezone;
-    dailyGoal = prefs.dailyGoal;
-    activity = await resolveLearnerActivity(userId, timezone, now, getDashboardActivityStore(), 14);
-  } catch {
-    timezone = DEFAULT_LEARNER_TZ;
-    activity = null;
-    dailyGoal = null;
-  }
+  const { timezone, dailyGoal, activity } = activityRead;
 
   return {
     view: resolveHomeView({
@@ -153,4 +168,57 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
     timezone,
     dailyGoal,
   };
+}
+
+export interface HomeData {
+  /** The home view facts (resolveHome's render). */
+  home: HomeRender;
+  /** The UNIFIED review stats — the same single source the nav badge, hub and
+   * sessions read (ROOT-FIX §۵). */
+  stats: ReviewStats;
+  /** The account door (login/logout label + href). */
+  accountDoor: { href: string; label: string };
+  /** The upcoming-reviews forecast over the REAL FSRS dues — the learner's
+   * own timezone draws the day lines; null ONLY on a store outage. */
+  forecast: ReviewForecast | null;
+}
+
+/**
+ * CP6 (2026-12-24) — THE ONE HOME COMPOSITION, measured.
+ *
+ * The old page body awaited a SERIAL chain (home → backfill → stats →
+ * accountDoor → forecast — measured on real PG18: 60 queries / 75.8 ms warm,
+ * with the vocab writing-prefs row read 10×). The measured composition:
+ *
+ *   1. backfill FIRST — it is the WRITE path; every count read (home's
+ *      dueCount, the stats, the forecast) must see the post-backfill truth.
+ *      (The old order resolved home BEFORE backfill, so home's own review
+ *      count was pre-backfill while the badge was post-backfill — the counts
+ *      could disagree on a first visit; this also closes that.)
+ *   2. home (internally parallel — see resolveHome) ∥ stats (already a
+ *      parallel fan) ∥ accountDoor — no shared dependency.
+ *   3. forecast LAST — it needs home.timezone; it runs while nothing else
+ *      waits, and its failure degrades to null (never a fake forecast).
+ */
+export async function loadHomeData(learnerId: string): Promise<HomeData> {
+  /* the controlled, idempotent backfill (ROOT-FIX §7, Issue #247) — best
+   * effort: an outage never blocks the dashboard. */
+  await backfillReviewEnrollments(learnerId).catch(() => undefined);
+
+  const homePromise = resolveHome(learnerId);
+  const statsPromise = resolveReviewStats(learnerId);
+  const accountDoorPromise = resolveAccountDoor();
+  /* the forecast needs the learner's timezone (from home) — it chains off
+   * home while stats + the door are still in flight. */
+  const forecastPromise = homePromise.then((home) =>
+    resolveReviewForecast(learnerId, home.timezone).catch(() => null),
+  );
+
+  const [home, stats, accountDoor, forecast] = await Promise.all([
+    homePromise,
+    statsPromise,
+    accountDoorPromise,
+    forecastPromise,
+  ]);
+  return { home, stats, accountDoor, forecast };
 }

@@ -1,0 +1,182 @@
+{
+ "/.": {
+  "chunk_count": 14,
+  "gzip_bytes": 91897,
+  "raw_bytes": 306368
+ },
+ "/_global-error": {
+  "chunk_count": 7,
+  "gzip_bytes": 3522,
+  "raw_bytes": 14000
+ },
+ "/_not-found": {
+  "chunk_count": 14,
+  "gzip_bytes": 89591,
+  "raw_bytes": 299018
+ },
+ "/auth/login": {
+  "chunk_count": 15,
+  "gzip_bytes": 97528,
+  "raw_bytes": 319653
+ },
+ "/auth/recover": {
+  "chunk_count": 15,
+  "gzip_bytes": 98878,
+  "raw_bytes": 324360
+ },
+ "/auth/signup": {
+  "chunk_count": 16,
+  "gzip_bytes": 102680,
+  "raw_bytes": 333568
+ },
+ "/learn": {
+  "chunk_count": 14,
+  "gzip_bytes": 98002,
+  "raw_bytes": 325178
+ },
+ "/learn/[chapter]": {
+  "chunk_count": 15,
+  "gzip_bytes": 92744,
+  "raw_bytes": 306233
+ },
+ "/learn/[chapter]/assessment": {
+  "chunk_count": 16,
+  "gzip_bytes": 102496,
+  "raw_bytes": 335930
+ },
+ "/learn/[chapter]/complete": {
+  "chunk_count": 15,
+  "gzip_bytes": 90855,
+  "raw_bytes": 301544
+ },
+ "/learn/[chapter]/dialogue": {
+  "chunk_count": 17,
+  "gzip_bytes": 143265,
+  "raw_bytes": 476049
+ },
+ "/learn/[chapter]/journey": {
+  "chunk_count": 15,
+  "gzip_bytes": 99266,
+  "raw_bytes": 327704
+ },
+ "/learn/[chapter]/journey/[station]": {
+  "chunk_count": 19,
+  "gzip_bytes": 237321,
+  "raw_bytes": 876439
+ },
+ "/library": {
+  "chunk_count": 19,
+  "gzip_bytes": 145325,
+  "raw_bytes": 475979
+ },
+ "/offline": {
+  "chunk_count": 15,
+  "gzip_bytes": 90040,
+  "raw_bytes": 299652
+ },
+ "/poc/assessment": {
+  "chunk_count": 15,
+  "gzip_bytes": 96816,
+  "raw_bytes": 317497
+ },
+ "/poc/dialogue": {
+  "chunk_count": 16,
+  "gzip_bytes": 143300,
+  "raw_bytes": 476156
+ },
+ "/poc/lesson": {
+  "chunk_count": 15,
+  "gzip_bytes": 93793,
+  "raw_bytes": 308671
+ },
+ "/poc/practice": {
+  "chunk_count": 15,
+  "gzip_bytes": 99581,
+  "raw_bytes": 324783
+ },
+ "/poc/t2-eval": {
+  "chunk_count": 15,
+  "gzip_bytes": 92407,
+  "raw_bytes": 305361
+ },
+ "/poc/ui": {
+  "chunk_count": 16,
+  "gzip_bytes": 121689,
+  "raw_bytes": 400528
+ },
+ "/practice": {
+  "chunk_count": 14,
+  "gzip_bytes": 89591,
+  "raw_bytes": 299018
+ },
+ "/profile": {
+  "chunk_count": 14,
+  "gzip_bytes": 89591,
+  "raw_bytes": 299018
+ },
+ "/review": {
+  "chunk_count": 14,
+  "gzip_bytes": 91911,
+  "raw_bytes": 305972
+ },
+ "/review/all": {
+  "chunk_count": 19,
+  "gzip_bytes": 154070,
+  "raw_bytes": 510378
+ },
+ "/review/grammar": {
+  "chunk_count": 19,
+  "gzip_bytes": 154070,
+  "raw_bytes": 510378
+ },
+ "/review/idiom": {
+  "chunk_count": 19,
+  "gzip_bytes": 154070,
+  "raw_bytes": 510378
+ },
+ "/review/kana": {
+  "chunk_count": 19,
+  "gzip_bytes": 154070,
+  "raw_bytes": 510378
+ },
+ "/review/kanji": {
+  "chunk_count": 19,
+  "gzip_bytes": 154070,
+  "raw_bytes": 510378
+ },
+ "/review/legacy": {
+  "chunk_count": 16,
+  "gzip_bytes": 117030,
+  "raw_bytes": 380934
+ },
+ "/review/offline": {
+  "chunk_count": 20,
+  "gzip_bytes": 158808,
+  "raw_bytes": 523934
+ },
+ "/review/phrases": {
+  "chunk_count": 19,
+  "gzip_bytes": 154070,
+  "raw_bytes": 510378
+ },
+ "/review/vocab": {
+  "chunk_count": 19,
+  "gzip_bytes": 154070,
+  "raw_bytes": 510378
+ },
+ "/settings": {
+  "chunk_count": 15,
+  "gzip_bytes": 100041,
+  "raw_bytes": 336132
+ },
+ "/settings/security": {
+  "chunk_count": 14,
+  "gzip_bytes": 103424,
+  "raw_bytes": 341747
+ },
+ "/stats": {
+  "chunk_count": 14,
+  "gzip_bytes": 89591,
+  "raw_bytes": 299018
+ }
+}

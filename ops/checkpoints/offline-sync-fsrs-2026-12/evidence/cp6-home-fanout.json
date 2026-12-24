@@ -1,0 +1,44 @@
+{
+  "mission": "CP6 — Home loader query fan-out, measured on real PostgreSQL 18 (local portable install, port 5433)",
+  "measuredAt": "2026-12-24",
+  "learnerFixture": "6 completed ch01 stations + 10 due vocab + 10 due kana + 3 due legacy cards + prefs(timezone,dailyGoal)",
+  "before": {
+    "composition": "serial (page.tsx as shipped pre-CP6): resolveHome → backfill → resolveReviewStats → resolveReviewForecast",
+    "totalMs": 75.8,
+    "phases": [
+      { "phase": "resolveHome", "ms": 8.1 },
+      { "phase": "backfill", "ms": 34.6 },
+      { "phase": "stats", "ms": 25.8 },
+      { "phase": "forecast", "ms": 7.3 }
+    ],
+    "queryCount": 60,
+    "maxConcurrent": 27,
+    "duplicates": {
+      "vocab_writing_prefs_row_reads": 10,
+      "note": "enroll/coverage/queue/forecast each read writing+speaking separately; the queue adds kanji-display"
+    }
+  },
+  "after": {
+    "composition": "loadHomeData (parallel): backfill → [resolveHome ∥ resolveReviewStats ∥ resolveAccountDoor] → forecast(home.timezone); resolveHome fans internally (journey ∥ per-chapter states ∥ countDue ∥ prefs→activity)",
+    "totalMs": 40.9,
+    "queryCount": 49,
+    "maxConcurrent": 28,
+    "duplicates": {
+      "vocab_writing_prefs_row_reads": 1,
+      "note": "the 2s write-through memo (invalidateWritingPrefs on every setter)"
+    }
+  },
+  "deltas": {
+    "wallTime": "75.8ms → 40.9ms (-46%, warm local PG18; larger behind production RTT)",
+    "queries": "60 → 49 (-11)",
+    "serialPhases": "4 serial phases → 1 write phase + one parallel fan + one chained read"
+  },
+  "correctnessNotes": [
+    "backfill moved FIRST — every count read (home dueCount, stats, forecast) now sees post-backfill truth; the old order resolved home BEFORE backfill so home's own review count was pre-backfill while the badge was post-backfill (first-visit count disagreement closed)",
+    "per-group error semantics preserved exactly (countDue catch→0; prefs/activity catch→null; journey/station-states still reject on outage)",
+    "settings setters are write-through: invalidateWritingPrefs(userId) on set{Writing,Speaking,KanjiDisplay}Enabled"
+  ],
+  "guards": [
+    "tests/integration-pg/home-perf.spec.ts — query ceiling ≤55, composition overlap ≥3, pref-row reads ≤2, full render assertions"
+  ]
+}

@@ -19,7 +19,8 @@
   **DONE** (0079de1e).
 - CP5 Home: ONE compact offline card (manage + review doors). **DONE** (2d569f1a).
 - CP6 measured performance (before/after numbers, no fire-and-forget saves).
-  **PENDING — the next step.**
+  **DONE** (commit follows: bundles main-vs-branch + fonts green; Home fan-out
+  measured 60q/75.8ms → 49q/40.9ms with loadHomeData; no slow queries).
 - CP7 FSRS/Anki audit (Learning/Relearning queue loop, learn-ahead, honest
   "session complete") — PRESERVE the architecture law: one Main Review Item +
   one FSRS schedule per concept; facets never independent cards; only
@@ -163,25 +164,22 @@
 QA users may be reset/re-seeded; production data untouched; official release
 path only (GitHub Actions → GHCR → HTTPS apply); no SSH.
 
-## Progress after CP8 (all committed + pushed to origin/fix/offline-sync-fsrs)
+## Progress after CP6 (all committed + pushed to origin/fix/offline-sync-fsrs)
 
 - CP0 d5321c60 · CP1 553ee3a3 · CP2 d943d8ba · CP3+CP5 2d569f1a ·
-  CP4 0079de1e · CP7 d4775128 · CP8 687b1143.
-- Full unit suite after CP8: **2025/2025 (187 files)** · typecheck ✓ ·
-  eslint ✓ (the CP8 law suite: `cp8-taxonomy-and-weight.test.ts`, 16 tests).
-- The CP6 baseline numbers are still UNMEASURED (bundle sizes, Home API
-  fan-out, save-path timing, prefetch state, font budget check).
+  CP4 0079de1e · CP7 d4775128 · CP8 687b1143 · CP6 (this commit).
+- After CP6: unit **2025/2025 (187 files)** · typecheck ✓ · eslint ✓ ·
+  affected integration specs 10/10 green (vocab/offline×2/dashboard×2) +
+  home-perf 2/2.
+- CP6 evidence: `evidence/cp6-bundle-main-baseline.json` + `cp6-bundle-branch.json`
+  (route-by-route First Load JS, both builds) + `evidence/cp6-home-fanout.json`
+  (the measured before/after + guards).
 
 ## Next step
 
-CP6 — produce the measured performance numbers:
-1. Production bundle measurement (`next build` → route-by-route First Load
-   JS vs the baseline; `check:fonts` budget gate).
-2. Home API fan-out audit (parallel vs serial awaits in `page.tsx` +
-   `resolveReviewStats`; fix any serial waterfall that shows in numbers).
-3. The offline prepare path timing (50-card pack) and the SW cache sizes.
-4. Slow-query check on the review session loader (pinned PG18, if the
-   integration harness is available).
-Then CP9: full regression (unit + integration + typecheck + lint) and the
-9-part final report (Persian, in ops/checkpoints/…/FINAL-REPORT.fa.md + the
-owner's download copy). NO release apply before the report is confirmed.
+CP9 — the full regression + the 9-part final report:
+1. Full unit run + typecheck + lint (done after CP6 — re-run on the final tree).
+2. The FULL integration suite against PG18 (all spec files, single runner).
+3. The 9-part final report (Persian) — ops/checkpoints/…/FINAL-REPORT.fa.md +
+   the owner's download copy.
+NO release apply before the report is confirmed.
