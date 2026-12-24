@@ -203,3 +203,41 @@ at those commits (the log is the record). CP7's summary:
   review-mode-engine, adaptive-scheduler ۳/۱۲, kana-srs-api ④,
   grammar/idiom ⑦) — they pinned the bug as behavior.
 - Evidence: unit **2060/2060** (187 files) · tsc 0 · eslint clean.
+
+## RELEASED — 2026-12-24 — LIVE on production (nothing pending)
+
+- **`1.1.0-hanaso49-r02` @ `08d151de25c3…`** on https://hanaso.ir — the
+  unified release (this mission CP0–CP9 + the AUTH mission) through the
+  standing SSH-free path:
+  - **PR #318** — CI **green on the first run** (run 51629998737: format,
+    lint, typecheck, unit 2146/2146, EQA, PG18 integration 132+8, build,
+    audit, the DB-less smoke, the docker image, the compose smoke) after
+    the pre-pushed release-gate commits (`c59bb030` the sw.js
+    unused-catch lint fix, `f6a23e9e` the prettier pass with the
+    hygiene-waiver).
+  - Squash-merge → `08d151de25c3`.
+  - **r01** (run 51632280754): image + manifest published, the applier
+    FAILED CLOSED before any swap — my `apply_sql` input wrongly listed
+    `0026_station_client_events.sql` (a DRIZZLE migration, auto-applied by
+    the migrate step, not an ops/sql data file). Zero impact (the abort
+    is the applier's own integrity law working).
+  - **r02** (run 51635475610, `apply_sql: none`): applied cleanly —
+    manifest verify → backup (`.env` + `hanaso-2026-12-24-17-24-24.dump`)
+    → digest-gated pull → migrate (drizzle 0026 + seeds, idempotent) →
+    staged swap web+worker → tier-1 OK (`1.1.0-hanaso49-r02 @
+    08d151de`) → tier-2a OK (local ingress) → tier-2b OK
+    (https://hanaso.ir serves `08d151de25c3`). The previous image kept
+    for rollback.
+  - **production-verify run 51638091384 → PUBLIC OK.**
+- **The real-browser QA on hanaso.ir**: health `ok:true ·
+  1.1.0-hanaso49-r02 @ 08d151de25c3` · the login page renders the
+  password form + the honest «ورود با گوگل هنوز فعال نشده است» notice ·
+  the live service worker is **`hanaso-pwa-v13`** (activated) · `/offline`
+  renders «درس‌های آماده». Evidence: `download/v49-{home,login,offline}-prod.png`
+  + `download/v49-prod-qa.json`.
+- The production SMTP bridge verified from the new container:
+  `mail.hanaso.ir:587 REACHABLE` + `EMAIL_TRANSPORT/SMTP_HOST/SMTP_PORT/
+  EMAIL_FROM` set (see the AUTH mission's record for the full email
+  state).
+
+**The mission is COMPLETE and LIVE. Nothing pending.**

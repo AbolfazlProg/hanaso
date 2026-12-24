@@ -110,3 +110,39 @@ CP-16..CP-18 — the unified release (pre-authorized by the owner):
    network — unreachable from the sandbox by design, the owner's Postfix
    binds the docker bridge);
 5. the final report (the 15 items) + the owner's Google Cloud actions.
+
+## RELEASED — 2026-12-24 — LIVE on production
+
+- `1.1.0-hanaso49-r02 @ 08d151de25c3` on https://hanaso.ir (PR #318, the
+  unified release with the UX/OFFLINE/PERF/REVIEW mission — the full
+  record is in that mission's CURRENT_STATE).
+- **The auth state on production** (verified live):
+  - `/api/auth/status` → `featureState: { email: true, google: false,
+    sms: false }` — **the Email OTP transport is LIVE** on the real
+    SMTP (EMAIL_TRANSPORT/SMTP_HOST/SMTP_PORT/EMAIL_FROM all set in the
+    image's runtime; `mail.hanaso.ir:587` reachable from the
+    `hanaso-web` container through the docker bridge — the exact path
+    `sendViaSmtp` uses; the durable `outputFileTracingIncludes` fix
+    rides this image, no VPS patch).
+  - Google is **honestly unconfigured** until the owner sets the real
+    credentials — the login page renders the honest notice (browser-
+    verified on production); setting `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`
+    in the deployment env flips the button live with NO code change.
+- **THE OWNER'S REMAINING ACTIONS (Google Sign-In activation)**:
+  1. Google Cloud Console → project `hanaso-518616` → APIs & Services →
+     Credentials → **Create OAuth client ID** (type: **Web application**).
+  2. **Authorized JavaScript Origins**: `https://hanaso.ir` (add
+     `http://localhost:3100` only if you want local-dev testing).
+  3. **Authorized Redirect URIs**:
+     `https://hanaso.ir/api/auth/google/callback` (add
+     `http://localhost:3100/api/auth/google/callback` for local dev).
+  4. Set the deployment env `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`
+     (the .env on the VPS / compose env — then restart the web
+     container or let the next apply pick it up). Scope is pinned to
+     `openid email profile` in the code.
+  5. While the OAuth consent screen stays in **Testing**, add the real
+     test users; publish it when ready.
+- Until those are done, nothing on the site claims Google login works —
+  the honest-state law.
+
+**The mission is COMPLETE and LIVE. Nothing pending on my side.**
