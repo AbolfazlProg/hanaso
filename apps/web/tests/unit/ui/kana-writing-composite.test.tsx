@@ -120,6 +120,49 @@ describe('partOfStroke — the global index maps to its own part', () => {
   });
 });
 
+describe('KanaWritingCanvas — CP1 skeleton parity (loading IS the row)', () => {
+  it('the skeleton is the SAME structure as the loaded row: LTR flex row, two cells at 58%/40%, frames on the children — no single aspect-square box, no layout jump', () => {
+    const { container } = render(<KanaWritingCanvas glyph="りゃ" mode="guided" />);
+    // loading state paints BEFORE the async availability resolves
+    const skeleton = container.querySelector('[data-kana-writing-skeleton]') as HTMLElement;
+    expect(skeleton).toBeTruthy();
+    // the row's geometry law is IDENTICAL to the loaded row: same container
+    // classes, same LTR island — so width AND height match from the first paint
+    expect(skeleton.getAttribute('dir')).toBe('ltr');
+    expect(skeleton.style.unicodeBidi).toBe('isolate');
+    expect(skeleton.classList.contains('flex-nowrap')).toBe(true);
+    expect(skeleton.classList.contains('gap-[2%]')).toBe(true);
+    // the OLD bug: ONE aspect-square box on the container (height = width,
+    // ~1.7× the real row) — must never return
+    expect(skeleton.classList.contains('aspect-square')).toBe(false);
+    // the real row's per-part widths, on wrapper divs exactly like the loaded state
+    const cells = [...container.querySelectorAll('[data-kana-writing-skeleton-part]')] as HTMLElement[];
+    expect(cells).toHaveLength(2);
+    const wrappers = [...skeleton.querySelectorAll(':scope > div')] as HTMLElement[];
+    expect(wrappers.map((w) => w.style.width)).toEqual(['58%', '40%']);
+    // each cell is the SAME framed square the real canvas renders: aspect +
+    // radius + frame, frames on the CHILDREN (the old skeleton framed the container)
+    for (const cell of cells) {
+      expect(cell.classList.contains('aspect-square')).toBe(true);
+      expect(cell.classList.contains('rounded-lg')).toBe(true);
+      expect(cell.classList.contains('frame-ink')).toBe(true);
+    }
+  });
+
+  it('the skeleton and the loaded row share ONE class law (same container classes verbatim)', async () => {
+    const { container } = render(<KanaWritingCanvas glyph="りゃ" mode="reference" />);
+    const skeleton = container.querySelector('[data-kana-writing-skeleton]') as HTMLElement;
+    const skeletonClasses = [...skeleton.classList].sort().join(' ');
+    await waitFor(() => expect(container.querySelectorAll('[data-testid="canvas"]')).toHaveLength(2));
+    const loaded = container.querySelector(
+      '[data-kana-writing-composite]:not([data-kana-writing-skeleton])',
+    ) as HTMLElement;
+    expect(loaded).toBeTruthy();
+    // one shared geometry law — the loaded row keeps the identical class set
+    expect([...loaded.classList].sort().join(' ')).toBe(skeletonClasses);
+  });
+});
+
 describe('KanaWritingCanvas — りゃ is two independent glyphs', () => {
   it('reference mode renders り then ゃ in an LTR island, base bigger, small kana smaller', async () => {
     const { container } = render(<KanaWritingCanvas glyph="りゃ" mode="reference" />);

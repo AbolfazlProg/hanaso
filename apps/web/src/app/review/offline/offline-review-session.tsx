@@ -102,9 +102,28 @@ export function OfflineReviewSession() {
   const pending = status.pending;
 
   if (state === 'loading') {
+    /* CP1 (SKELETON PARITY): loading is the SAME structure as the ready
+     * session — the same full-height grid, the same header row, the same
+     * card box — with calm pulse placeholders. The old one-line centered
+     * «در حال بارگذاری…» made the whole page jump when the pack loaded. */
     return (
-      <main className="flex min-h-dvh items-center justify-center p-6">
-        <p className="text-small text-ink-soft">{fa.common.loading}</p>
+      <main className="mx-auto grid h-[100dvh] w-full max-w-2xl grid-rows-[auto_1fr] gap-2 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
+        <header className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-col gap-1.5" aria-hidden>
+            <div className="h-5 w-28 animate-pulse rounded bg-indigo-wash" data-offline-loading-title />
+            <div className="h-3.5 w-44 animate-pulse rounded bg-indigo-wash" />
+          </div>
+        </header>
+        <div className="flex min-h-0 flex-col gap-2">
+          <div
+            className="min-h-0 flex-1 animate-pulse rounded-2xl border-2 border-ink-faint/30 bg-card"
+            data-offline-loading-card
+            aria-hidden
+          />
+        </div>
+        <span className="sr-only" role="status">
+          {fa.common.loading}
+        </span>
       </main>
     );
   }

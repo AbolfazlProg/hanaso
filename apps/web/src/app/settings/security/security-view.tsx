@@ -292,7 +292,23 @@ export function SecurityView() {
   }
 
   if (!data) {
-    return <p className="text-small text-ink-soft">{fa.common.loading}</p>;
+    /* CP1 (SKELETON PARITY): loading mirrors the LOADED column — the same
+     * `flex flex-col gap-8` stack with pulse cards where the sections
+     * render. The old one-line «در حال بارگذاری…» collapsed the whole
+     * settings column and jumped when the account data landed. */
+    return (
+      <div
+        className="flex flex-col gap-8"
+        data-security-loading
+        role="status"
+        aria-busy="true"
+        aria-label={fa.common.loading}
+      >
+        <div className="h-14 animate-pulse rounded-md border border-ink-faint bg-card" aria-hidden />
+        <div className="h-44 animate-pulse rounded-md border border-ink-faint bg-card" aria-hidden />
+        <span className="sr-only">{fa.common.loading}</span>
+      </div>
+    );
   }
 
   const has = (provider: string) => data.methods.some((m) => m.provider === provider);

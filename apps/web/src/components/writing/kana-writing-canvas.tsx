@@ -43,6 +43,40 @@ export interface KanaWritingCanvasProps {
 /** The small kana's share of the row (the base keeps the standard size). */
 const SMALL_PART_FRACTION = '40%';
 
+/** CP1 (SKELETON PARITY, 2026-12-24): the row's EXACT geometry law — the
+ * container classes AND the per-part width fractions live here, shared by
+ * the loaded row AND its skeleton. Loading and loaded must be the SAME
+ * structure (same flex row, same child widths, frames on the children): the
+ * old single `aspect-square` box was ~1.7× taller than the real 58/40 row
+ * (height = width vs height ≈ 58% of width) and jumped the layout when the
+ * stroke data landed — the exact pattern ROOT-FIX §2A deleted from
+ * `writing-canvas.tsx`, ported here. */
+const COMPOSITE_ROW_CLASSES =
+  'flex w-full max-w-[26rem] flex-nowrap items-end justify-center gap-[2%] @min-[42rem]:max-w-[44rem]';
+
+/** Part i's width fraction of the row (base = 58%, every small kana = 40%). */
+function compositePartWidth(i: number): string {
+  return i === 0 ? '58%' : SMALL_PART_FRACTION;
+}
+
+/** One skeleton cell — the SAME framed square the real child canvas renders
+ * (`frame-ink rounded-lg bg-paper shadow-card`), with the same calm ink pulse
+ * the single-glyph canvas skeleton plays. Static frame + pulsing ink circle:
+ * the border never breathes, only the glyph-to-come does. */
+function CompositeSkeletonCell({ partIndex }: { partIndex: number }) {
+  return (
+    <div
+      className="relative aspect-square w-full overflow-hidden rounded-lg bg-paper shadow-card frame-ink"
+      data-kana-writing-skeleton-part={partIndex}
+    >
+      <div
+        className="ink-shimmer absolute left-1/2 top-1/2 size-[58%] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-ink/30"
+        aria-hidden
+      />
+    </div>
+  );
+}
+
 /** Prefix sums of the parts' stroke counts — the GLOBAL stroke numbering. */
 function offsetsOf(parts: WritingCharData[]): number[] {
   const out = [0];
@@ -247,12 +281,25 @@ export function KanaWritingCanvas({
   }
 
   if (availability === 'loading') {
+    /* CP1 — the skeleton IS the row: same container, same dir, same child
+     * widths (58/40), frames on the children exactly like the loaded state.
+     * The height therefore matches the real row from the first paint — no
+     * jump when the data lands. */
     return (
       <div
-        className={`aspect-square w-full max-w-[26rem] animate-pulse rounded-lg bg-paper shadow-card @min-[42rem]:max-w-[44rem] ${className ?? ''}`}
+        className={`${COMPOSITE_ROW_CLASSES} ${className ?? ''}`}
+        dir="ltr"
+        style={{ unicodeBidi: 'isolate' }}
         data-kana-writing-skeleton
+        data-kana-writing-composite={parts.join('')}
         aria-hidden
-      />
+      >
+        {parts.map((part, i) => (
+          <div key={`${glyph}-${part}`} className="min-w-0" style={{ width: compositePartWidth(i) }}>
+            <CompositeSkeletonCell partIndex={i} />
+          </div>
+        ))}
+      </div>
     );
   }
   if (availability === 'data_missing' || !partsData) {
@@ -280,7 +327,7 @@ export function KanaWritingCanvas({
      * the small kana's 40% + the 2% gap fill the row exactly), so the glyphs sit
      * side by side — base 58% on the left, small 40% on the right. */
     <div
-      className={`flex w-full max-w-[26rem] flex-nowrap items-end justify-center gap-[2%] @min-[42rem]:max-w-[44rem] ${className ?? ''}`}
+      className={`${COMPOSITE_ROW_CLASSES} ${className ?? ''}`}
       dir="ltr"
       style={{ unicodeBidi: 'isolate' }}
       data-kana-writing-composite={parts.join('')}
@@ -295,7 +342,7 @@ export function KanaWritingCanvas({
         // part, and both parts in reference mode, rest in soft ink.
         const showGlyph = isReference || isReplaying || (isActive && (isIntro || isPractice)) || i < activePart;
         const partMode: WritingMode = isReference ? 'reference' : isActive ? mode : 'reference';
-        const width = i === 0 ? '58%' : SMALL_PART_FRACTION;
+        const width = compositePartWidth(i);
         return (
           <div
             key={`${glyph}-${i}-${restartSignal}`}
