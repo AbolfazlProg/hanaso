@@ -106,11 +106,18 @@ export function RatingButtons({
     },
   ];
   return (
-    <>
+    /* POST-RELEASE CP11 — ONE grid item: the buttons row + the next-due line
+     * wrapped together so the runner sections' `grid-rows-[auto_1fr_auto]`
+     * never grows an implicit 4th row (each extra grid child costs a gap of
+     * slack and shaves the card's stage). */
+    <div className="flex flex-col gap-1" data-rating-block>
       {/* ROOT-FIX §5 (Issue #247) — the four buttons sit in ONE row on every
           breakpoint (the old grid-cols-2 stacked them 2×2 on mobile). Compact,
           equal cells: same width, same height, the REAL FSRS interval under
-          each label, a comfortable touch target. */}
+          each label, a comfortable touch target.
+          POST-RELEASE CP11 — the buttons stay COMPACT (py-1 + min-h-11): the
+          freed vertical space belongs to the CARD, never to the buttons; the
+          44px minimum keeps the touch target honest (WCAG 2.2). */}
       <div className="grid grid-cols-4 gap-1.5 sm:gap-2" data-anki-buttons>
         {ANKI_BUTTONS.map((b) => (
           <button
@@ -121,7 +128,7 @@ export function RatingButtons({
               hapticFeedback('medium');
               onRate(b.value);
             }}
-            className={`flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-lg border-2 bg-card px-1 py-1.5 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 sm:min-h-12 ${b.tone}`}
+            className={`flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-md border-2 bg-card px-1 py-1 text-center transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-50 sm:min-h-11 ${b.tone}`}
             data-rating={b.value}
           >
             <span className="flex items-center gap-1 text-caption font-black sm:text-small">
@@ -141,6 +148,6 @@ export function RatingButtons({
           {fa.kanaReview.nextDue(dueLabel(nextDue))}
         </p>
       ) : null}
-    </>
+    </div>
   );
 }

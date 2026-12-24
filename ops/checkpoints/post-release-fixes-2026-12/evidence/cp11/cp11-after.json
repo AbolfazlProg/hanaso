@@ -1,0 +1,37 @@
+[
+ {
+  "check": "register + Home",
+  "ok": true,
+  "detail": "http://127.0.0.1:3100/"
+ },
+ {
+  "check": "stations walked (cards enroll)",
+  "ok": true,
+  "detail": "{\"prereqStatus\": 200, \"status\": 200}"
+ },
+ {
+  "check": "hub shows review cards (backfill)",
+  "ok": true,
+  "detail": "مرور\n\nچیزی که امروز سرِ قرار یادآوری‌اش است — نوع مرور را خودت انتخاب کن.\n\nمرور همه\n۴ کارت سرِ قرار\nیک چرخهٔ هوشمند روی "
+ },
+ {
+  "check": "rating button compact (44 ≤ h ≤ 50, touch-safe)",
+  "ok": true,
+  "detail": "48px"
+ },
+ {
+  "check": "rating row compact (≤ 64px)",
+  "ok": true,
+  "detail": "48px"
+ },
+ {
+  "check": "card radius is the design system 4px",
+  "ok": true,
+  "detail": "4px"
+ },
+ {
+  "check": "card gets the freed space (≥ 560px on 844 phone, was 576)",
+  "ok": true,
+  "detail": "612px"
+ }
+]

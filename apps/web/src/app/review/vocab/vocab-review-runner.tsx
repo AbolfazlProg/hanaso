@@ -515,7 +515,7 @@ export function VocabReviewRunner({
 
       {card.facet === 'contextual' && card.contextualMode === 'situational' && card.situational ? (
         <div className="flex w-full flex-col items-center gap-2">
-          <p className="max-w-sm rounded-xl border border-indigo/25 bg-indigo-wash/40 px-4 py-3 text-body leading-relaxed text-ink">
+          <p className="max-w-sm rounded-lg border border-indigo/25 bg-indigo-wash/40 px-4 py-3 text-body leading-relaxed text-ink">
             {card.situational.situationFa}
           </p>
         </div>

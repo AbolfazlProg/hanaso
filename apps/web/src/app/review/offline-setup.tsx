@@ -148,7 +148,7 @@ export function OfflineReviewSetup() {
 
   return (
     <section
-      className="flex flex-col gap-3 rounded-xl border border-indigo/30 bg-card p-4 shadow-card"
+      className="flex flex-col gap-3 rounded-lg border border-indigo/30 bg-card p-4 shadow-card"
       data-offline-review-setup
     >
       <div className="flex flex-col gap-0.5">

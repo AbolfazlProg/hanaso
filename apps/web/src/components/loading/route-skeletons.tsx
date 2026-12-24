@@ -269,7 +269,7 @@ export function StationRouteSkeleton() {
 
 /* ---------------------------------------------------- REVIEW HUB — app/review/page.tsx */
 
-/** Mirrors the review hub: the «مرور همه» primary door (rounded-2xl
+/** Mirrors the review hub: the «مرور همه» primary door (rounded-lg
  *  border-2 border-indigo bg-indigo p-5), the category door rows, the
  *  library row, the offline box, the FSRS explainer. */
 export function ReviewHubRouteSkeleton() {
@@ -280,8 +280,8 @@ export function ReviewHubRouteSkeleton() {
         <Line className="h-4 w-64" />
       </header>
       <div className="flex flex-col gap-3">
-        {/* the primary door — the real one is the indigo rounded-2xl card */}
-        <div className="relative overflow-hidden rounded-2xl border-2 border-indigo bg-indigo p-5">
+        {/* the primary door — the real one is the indigo rounded-lg card */}
+        <div className="relative overflow-hidden rounded-lg border-2 border-indigo bg-indigo p-5">
           <span className="flex items-center justify-between gap-2">
             <Line className="h-6 w-32" />
             <Box className="h-7 w-20 rounded-full" />
@@ -291,7 +291,7 @@ export function ReviewHubRouteSkeleton() {
         </div>
         {/* the category doors */}
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={`cat-${i}`} className="flex flex-col gap-1 rounded-2xl border-2 border-indigo/30 bg-card p-5">
+          <div key={`cat-${i}`} className="flex flex-col gap-1 rounded-lg border-2 border-indigo/30 bg-card p-5">
             <span className="flex items-center justify-between gap-2">
               <Line className="h-6 w-24" />
               <Box className="h-6 w-16 rounded-full" />
@@ -301,9 +301,9 @@ export function ReviewHubRouteSkeleton() {
           </div>
         ))}
         {/* the library door */}
-        <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-ink-faint/50 bg-card p-5">
+        <div className="flex items-center justify-between gap-3 rounded-lg border-2 border-ink-faint/50 bg-card p-5">
           <span className="flex items-center gap-3">
-            <Box className="size-11 rounded-xl" />
+            <Box className="size-11 rounded-md" />
             <span className="flex flex-col gap-1">
               <Line className="h-5 w-24" />
               <Line className="h-3 w-32" />
@@ -312,7 +312,7 @@ export function ReviewHubRouteSkeleton() {
           <Box className="size-5 rounded" />
         </div>
         {/* the offline box */}
-        <div className="flex flex-col gap-3 rounded-2xl border-2 border-indigo/30 bg-card p-5">
+        <div className="flex flex-col gap-3 rounded-lg border-2 border-indigo/30 bg-card p-5">
           <Line className="h-5 w-36" />
           <div className="flex flex-wrap gap-2">
             <Box className="h-11 w-24 rounded-md" />
@@ -329,7 +329,7 @@ export function ReviewHubRouteSkeleton() {
 /* ------------------------------------------------------- LIBRARY — app/library/page.tsx */
 
 /** Mirrors the library: the title row, the tab pills, the search bar + the
- *  filter chip row, then the repository rows (rounded-xl cards). */
+ *  filter chip row, then the repository rows (rounded-lg cards). */
 export function LibraryRouteSkeleton() {
   return (
     <PageFrame mainClass="mx-auto flex w-full max-w-2xl flex-col px-4 pb-nav-safe pt-4 sm:pt-6 md:pb-16">
@@ -342,9 +342,9 @@ export function LibraryRouteSkeleton() {
           <Box key={`tab-${i}`} className="h-8 w-24 rounded-full" />
         ))}
       </nav>
-      {/* the search bar (rounded-xl border-2) + the filter chips */}
+      {/* the search bar (rounded-lg border-2) + the filter chips */}
       <div className="mb-3 flex flex-col gap-2">
-        <Box className="flex h-11 items-center rounded-xl border-2 border-ink-faint/50 bg-card px-3" />
+        <Box className="flex h-11 items-center rounded-lg border-2 border-ink-faint/50 bg-card px-3" />
         <div className="flex flex-wrap gap-2">
           <Box className="h-9 w-24 rounded-full" />
           <Box className="h-9 w-20 rounded-full" />
@@ -362,7 +362,7 @@ export function LibraryRouteSkeleton() {
         {Array.from({ length: 3 }).map((_, i) => (
           <li
             key={`lib-${i}`}
-            className="flex w-full flex-col gap-1 rounded-xl border-2 border-ink-faint/30 bg-card p-4"
+            className="flex w-full flex-col gap-1 rounded-lg border-2 border-ink-faint/30 bg-card p-4"
           >
             <span className="flex w-full items-center justify-between gap-2">
               <span className="flex min-w-0 flex-col gap-0.5">

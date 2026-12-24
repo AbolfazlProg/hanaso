@@ -5,6 +5,49 @@
 
 ---
 
+## CP11 — 2026-12-25 — Review mobile UI + radius unification
+
+- **Root cause (the tall buttons — measured, not guessed)**: in embedded
+  mode EVERY /review/* session page wraps a surface runner inside
+  AllReviewRunner, and the runner's `SessionHeader hidden` rendered
+  `display:none` — a display:none element is NOT a grid item, so the
+  section's `grid-rows-[auto_1fr_auto]` (header / card stage / rating)
+  re-assigned rows: the CARD STAGE fell into the `auto` row and THE RATING
+  ROW inherited `1fr`, stretching the four buttons to swallow every spare
+  pixel (84px vs their 52px content on a 390×844 phone — clone-in-isolation
+  proved 52px). The card could never grow into the free space. SECOND bug of
+  the same class: the all-runner's transient sync-notice `<p>` was a
+  conditional sibling that became its own grid row mid-session.
+- **Fixes**:
+  - `session-frame.tsx` SessionHeader: when hidden, keep a zero-height SLOT
+    (h-0) instead of display:none — the row mapping stays [header auto 0 /
+    stage 1fr / rating auto] in every state.
+  - `rating-buttons.tsx`: the buttons row + next-due line wrapped as ONE
+    grid item (no implicit 4th row); buttons compacted (py-1.5→py-1,
+    sm:min-h-12→min-h-11) — 44px touch floor kept (WCAG 2.2); radius
+    rounded-lg→rounded-md (3px — the button token).
+  - `all-review-runner.tsx`: header + sync-notice in ONE row-1 block.
+  - Radius unification to the design system (cards/panels → rounded-lg 4px,
+    buttons → rounded-md, icon tiles → rounded-md, the skip pill → md):
+    card-engine.tsx (THE card), session-frame.tsx, review hub page.tsx,
+    all-runner, vocab-runner, offline-review-session, offline-setup,
+    offline-manager.tsx (the hub's offline box — found by the QA probe),
+    route-skeletons.tsx (hub + library skeletons — Loading/Loaded parity),
+    plus the doc comments.
+- **Measured (real browser, 390×844, QA script
+  `scripts/cp11-mobile-qa.py`)**: buttons 84→**48px** (−43%), rating row
+  84→**48px**, card 576→**612px** (+36px to the card), card radius
+  16→**4px**, hub door radius 16→**4px**. VLM before/after side-by-side:
+  **ACCEPT** (buttons visibly shorter, card taller with breathing room,
+  corners sharper, no defects).
+- **Tests**: review unit suites 113/113 (geometry, shared-engine, kana/
+  grammar/idiom SRS, vocab library preview) · tsc clean · eslint clean.
+- **Product behavior changed**: layout only — no scheduler, no rating flow,
+  no data writes touched (the CP7 architecture laws are intact).
+- **Commit / push**: see below.
+
+---
+
 ## CP10 — 2026-12-25 — The real logo + visual identity
 
 - **Root cause**: the product never had a designed mark — the header brand

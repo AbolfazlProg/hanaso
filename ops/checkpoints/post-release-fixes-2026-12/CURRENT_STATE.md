@@ -114,7 +114,7 @@
 - [x] CP0 — start state pinned, branch created, committed + pushed (see
       CHECKPOINT_LOG.md for SHA).
 - [x] CP10 — logo + visual identity — **DONE 2026-12-25** (see log entry).
-- [ ] CP11 — review mobile UI + radius unification
+- [x] CP11 — review mobile UI + radius unification — **DONE 2026-12-25** (see log entry).
 - [ ] CP12 — account/settings/security skeletons
 - [ ] CP13 — notification system
 - [ ] CP14 — email design + real Gmail send
@@ -151,7 +151,7 @@
 
 ## Next step
 
-CP11 — Review UI on mobile: shorter answer buttons, the card gets the freed
-vertical space, honest touch targets, radius unified with the sharp design
-system (Loading skeleton included — Loading and Loaded must not differ
-geometrically).
+CP12 — Account/Settings/Security skeletons that MIRROR the real pages (same
+cards, same count, same geometry; no floating cards; no layout jump;
+responsive) — see the mission's acceptance: the loading state must be an
+accurate preview of the loaded page.

@@ -35,12 +35,19 @@ export function SessionHeader({
   extraBadge?: string | null;
   hidden?: boolean;
 }) {
+  /* POST-RELEASE CP11 — the ROW-SLOT LAW. The runner sections lay out as
+   * `grid-rows-[auto_1fr_auto]` (header / card stage / rating row) and rely
+   * on DOM order for row placement. `display:none` (the old `hidden`) REMOVES
+   * the item from the grid, so in embedded mode (every /review/* session page
+   * embeds a runner inside AllReviewRunner) the card stage slid into the
+   * `auto` row and THE RATING ROW inherited `1fr` — the four buttons
+   * stretched to swallow every spare pixel (measured 84px on a 390×844 phone
+   * vs their 52px content) and the card could never grow into the free
+   * space. Keeping a zero-height slot preserves the row mapping: header
+   * =auto(0), stage =1fr (the card grows), rating =auto (its natural ~48px). */
+  if (hidden) return <div className="h-0" aria-hidden data-session-header />;
   return (
-    <div
-      className={hidden ? 'hidden' : 'flex flex-wrap items-center justify-end gap-2'}
-      aria-live="polite"
-      data-session-header
-    >
+    <div className="flex flex-wrap items-center justify-end gap-2" aria-live="polite" data-session-header>
       <p className="text-micro font-bold text-ink-faint">
         {counter}
         {preview ? (
@@ -76,7 +83,7 @@ export function DoneScreen({
   return (
     <div
       role="status"
-      className="flex flex-col gap-4 rounded-2xl border-2 border-success bg-card p-8 text-center shadow-card"
+      className="flex flex-col gap-4 rounded-lg border-2 border-success bg-card p-8 text-center shadow-card"
       data-review-done
     >
       <p className="text-h3 font-black text-success">
@@ -111,7 +118,7 @@ export function DoneScreen({
 /** The honest empty queue (nothing due today). */
 export function EmptyQueue() {
   return (
-    <p className="rounded-xl border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
+    <p className="rounded-lg border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
       {fa.home.reviewEmpty}
     </p>
   );
@@ -120,7 +127,7 @@ export function EmptyQueue() {
 /** The load-failure alert. */
 export function LoadFailed() {
   return (
-    <div role="alert" className="rounded-xl border border-error bg-card p-5 text-body text-ink">
+    <div role="alert" className="rounded-lg border border-error bg-card p-5 text-body text-ink">
       {fa.kanaReview.loadFailed}
     </div>
   );
