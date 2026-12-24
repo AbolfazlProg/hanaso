@@ -73,9 +73,9 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
 
 ## CP4 — 2026-12-24 — reliable sync (0079de1e, unit 2002/2002 · integration 129+8skipped on real PG18)
 
-- Background Sync registration (`sync` tag `hanaso-outbox`) + SW-side
-  replay for closed pages; foreground backoff ladder (5s/15s/60s/5min,
-  jitter) for when BG Sync is unavailable.
+- Background Sync registration (`sync` tag `hanaso-sync`) + SW-side
+  replay for closed pages; foreground backoff ladder (15s→30s→60s→120s,
+  5-min cap) for when BG Sync is unavailable.
 - The honest 5-state sync surface: pending / syncing / synced / failed /
   offline — one chip, one derived law (`syncStateOf`).
 - The offline deck position survives refresh (IDB-backed).
@@ -163,3 +163,20 @@ Format: UTC date — branch/commit — what was proven, what changed, push state
   seeded learner. No route needs a query-level fix; the win is the
   fan-out + duplicate elimination above. The offline prepare path rides the
   same session loader (offline-pack spec green, 422 ms — measured in CP4's run).
+
+## CP9 — 2026-12-24 — the full regression + the 9-part final report
+
+- Final tree (after CP6, a06d5d0b): unit **2025/2025 (187 files)** ·
+  typecheck 0 · **eslint 0 (full repo)** · **integration on real PG18:
+  131 passed + 8 skipped (26 files)** — the 8 skips are pre-existing,
+  externally-gated (real SMS/email etc.), consistent with CP4's 129+8.
+- The 9-part final report (Persian) written: `FINAL-REPORT.fa.md` — one
+  section per mission area (skeleton parity · window law · offline-first ·
+  sync · Home card · measured performance · FSRS/Anki audit · weight +
+  taxonomy + romaji · full regression) + the release law: production
+  UNTOUCHED until the owner confirms.
+- Owner copy delivered in the download folder
+  (HANASO-OFFLINE-SYNC-FSRS-FINAL-REPORT.fa.md).
+- The main-baseline worktree (used for the CP6 bundle comparison) removed;
+  `git worktree list` clean.
+- **NO release applied** — v1.1.0-hanaso47-r01 still live on production.

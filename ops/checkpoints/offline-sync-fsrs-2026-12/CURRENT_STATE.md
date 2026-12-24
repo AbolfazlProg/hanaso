@@ -29,7 +29,10 @@
   «واژه»/«اصطلاح»; はい misclassification; romaji never replaces kana/kanji.
   **DONE** (687b1143).
 - CP9 full regression + the 9-part final report. **No release apply before the
-  report is confirmed.**
+  report is confirmed.** **DONE (the report)**: FINAL-REPORT.fa.md (9
+  sections, Persian) in this dir + the owner's download copy.
+  **Production untouched — v1.1.0-hanaso47-r01 still live; awaiting the
+  owner's confirmation before any release apply.**
 
 ## Baseline (CP0 audit, 2026-12-24)
 
@@ -177,9 +180,22 @@ path only (GitHub Actions → GHCR → HTTPS apply); no SSH.
 
 ## Next step
 
-CP9 — the full regression + the 9-part final report:
-1. Full unit run + typecheck + lint (done after CP6 — re-run on the final tree).
-2. The FULL integration suite against PG18 (all spec files, single runner).
-3. The 9-part final report (Persian) — ops/checkpoints/…/FINAL-REPORT.fa.md +
-   the owner's download copy.
-NO release apply before the report is confirmed.
+**The mission's code work is COMPLETE** — all checkpoints CP0–CP9 delivered on
+`origin/fix/offline-sync-fsrs` (9 commits, each with its own tests green):
+
+- CP0 d5321c60 · CP1 553ee3a3 · CP2 d943d8ba · CP3+CP5 2d569f1a ·
+  CP4 0079de1e · CP7 d4775128 · CP8 687b1143 · CP6 a06d5d0b · CP9 (docs).
+- Final regression (CP9): unit **2025/2025 (187 files)** · typecheck 0 ·
+  eslint 0 (full repo) · **integration on real PG18 131 passed + 8 skipped
+  (26 files)** · fonts budget ALL GREEN · production build green ×2.
+- The 9-part final report: `FINAL-REPORT.fa.md` (this dir) + the owner's
+copy in the download folder.
+
+**AWAITING THE OWNER:** read the report; on confirmation, the release goes
+through the official path (GitHub Actions → GHCR → HTTPS apply). Until then
+NO Apply Release and NO production change (the mission's law).
+
+If the session resumes after confirmation: proceed with the official release
+path from `main` after merging this branch — the same flow FINAL-QUALITY used
+(PR → CI with PG18 integration → GHCR image → backup → pull → migrate →
+swap → health gate).
