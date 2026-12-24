@@ -132,3 +132,19 @@
   nothing-prepared state); the sync-beat re-reads.
 - Mounted on Home after the streak/goal grid (page.tsx); fa.offlineHome.
 - Evidence: unit 2108/2108 (+6 NEW) · tsc 0 · eslint clean.
+
+## CP6 — measured performance (2026-12-24) — DONE
+
+- loadHomeData (modules/home/server.ts): the parallel composition (backfill
+  first → home ∥ stats ∥ accountDoor → forecast chained off home.timezone);
+  resolveHome's internal fan (journey ∥ per-chapter states ∥ countDue ∥
+  prefs); page.tsx runs the ONE composition.
+- The vocab writing-prefs 3-in-1 read + the 2 s write-through memo (the
+  setters invalidate) — the 11× duplicate row reads die.
+- scripts/cp6-route-bundles.py + evidence/cp6-bundle-main-baseline.json +
+  cp6-bundle-branch.json + cp6-home-fanout.json (the measured table).
+- tests/integration-pg/home-perf.spec.ts: the permanent measured ceilings
+  (≤55 queries, overlap ≥3, pref reads ≤2) on real PG18.
+- Measured: Home 55q/36.0ms/11×prefs/24-conc → 49q/35.9ms/0 prefs/28-conc;
+  route bundles gzip: home +2.3, station +3.3, others ≤ +1.0 kB.
+- Evidence: unit 2108/2108 · home-perf 2/2 NEW · tsc 0 · eslint clean.

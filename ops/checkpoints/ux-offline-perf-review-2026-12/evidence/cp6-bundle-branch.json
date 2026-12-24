@@ -1,0 +1,590 @@
+{
+ "/": {
+  "chunks": 8,
+  "chunks_measured": 8,
+  "gzip_bytes": 100526,
+  "raw_bytes": 337995
+ },
+ "/_global-error": {
+  "chunks": 1,
+  "chunks_measured": 1,
+  "gzip_bytes": 3522,
+  "raw_bytes": 14000
+ },
+ "/_not-found": {
+  "chunks": 8,
+  "chunks_measured": 8,
+  "gzip_bytes": 97006,
+  "raw_bytes": 325547
+ },
+ "/api/attempts": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/account/username": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/email/request": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/email/verify": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/google/callback": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/google/start": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/login": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/methods": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/methods/unlink": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/mnemonic/enroll": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/mnemonic/phrase": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/mnemonic/prepare": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/mnemonic/verify": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/password/change": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/recover/email/request": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/recover/email/verify": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/recover/phrase": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/register": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/session/end": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/session/end-all": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/sms/request": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/auth/status": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/curriculum/journey": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/curriculum/learner-ja": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/curriculum/lesson-pack": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/curriculum/mastery": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/curriculum/station": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/dashboard/forecast": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/dialogues/[slug]": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/events": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/health": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/me/learning-summary": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/practice": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/progress": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/push/subscribe": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/push/test": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/push/vapid": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/ready": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/all": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/backfill": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/grammar": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/idiom": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/kana": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/kana/library": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/kana/library/history": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/kana/optimize": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/kanji": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/offline-pack": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/queue": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/vocab": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/vocab/kanji": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/vocab/library": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/vocab/library/history": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/vocab/speaking": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/review/vocab/writing": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/settings/prefs": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/api/support/report": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/auth/login": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 104943,
+  "raw_bytes": 346182
+ },
+ "/auth/recover": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 106293,
+  "raw_bytes": 350889
+ },
+ "/auth/signup": {
+  "chunks": 10,
+  "chunks_measured": 10,
+  "gzip_bytes": 110095,
+  "raw_bytes": 360097
+ },
+ "/learn": {
+  "chunks": 8,
+  "chunks_measured": 8,
+  "gzip_bytes": 105233,
+  "raw_bytes": 351742
+ },
+ "/learn/[chapter]": {
+  "chunks": 10,
+  "chunks_measured": 10,
+  "gzip_bytes": 103439,
+  "raw_bytes": 340627
+ },
+ "/learn/[chapter]/assessment": {
+  "chunks": 11,
+  "chunks_measured": 11,
+  "gzip_bytes": 113191,
+  "raw_bytes": 370324
+ },
+ "/learn/[chapter]/complete": {
+  "chunks": 10,
+  "chunks_measured": 10,
+  "gzip_bytes": 101550,
+  "raw_bytes": 335938
+ },
+ "/learn/[chapter]/dialogue": {
+  "chunks": 12,
+  "chunks_measured": 12,
+  "gzip_bytes": 154432,
+  "raw_bytes": 511139
+ },
+ "/learn/[chapter]/journey": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 106497,
+  "raw_bytes": 354268
+ },
+ "/learn/[chapter]/journey/[station]": {
+  "chunks": 14,
+  "chunks_measured": 14,
+  "gzip_bytes": 250884,
+  "raw_bytes": 920543
+ },
+ "/learn/offline": {
+  "chunks": 13,
+  "chunks_measured": 13,
+  "gzip_bytes": 251729,
+  "raw_bytes": 925023
+ },
+ "/library": {
+  "chunks": 13,
+  "chunks_measured": 13,
+  "gzip_bytes": 152871,
+  "raw_bytes": 502508
+ },
+ "/offline": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 103322,
+  "raw_bytes": 342562
+ },
+ "/poc/assessment": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 104231,
+  "raw_bytes": 344026
+ },
+ "/poc/dialogue": {
+  "chunks": 10,
+  "chunks_measured": 10,
+  "gzip_bytes": 151187,
+  "raw_bytes": 503381
+ },
+ "/poc/lesson": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 101208,
+  "raw_bytes": 335200
+ },
+ "/poc/practice": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 106996,
+  "raw_bytes": 351312
+ },
+ "/poc/t2-eval": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 99822,
+  "raw_bytes": 331890
+ },
+ "/poc/ui": {
+  "chunks": 10,
+  "chunks_measured": 10,
+  "gzip_bytes": 129104,
+  "raw_bytes": 427057
+ },
+ "/practice": {
+  "chunks": 8,
+  "chunks_measured": 8,
+  "gzip_bytes": 97006,
+  "raw_bytes": 325547
+ },
+ "/preview/enter": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/preview/exit": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/preview/locks": {
+  "chunks": 0,
+  "chunks_measured": 0,
+  "gzip_bytes": 0,
+  "raw_bytes": 0
+ },
+ "/profile": {
+  "chunks": 8,
+  "chunks_measured": 8,
+  "gzip_bytes": 97006,
+  "raw_bytes": 325547
+ },
+ "/review": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 104531,
+  "raw_bytes": 352865
+ },
+ "/review/all": {
+  "chunks": 13,
+  "chunks_measured": 13,
+  "gzip_bytes": 161060,
+  "raw_bytes": 536907
+ },
+ "/review/grammar": {
+  "chunks": 13,
+  "chunks_measured": 13,
+  "gzip_bytes": 161060,
+  "raw_bytes": 536907
+ },
+ "/review/idiom": {
+  "chunks": 13,
+  "chunks_measured": 13,
+  "gzip_bytes": 161060,
+  "raw_bytes": 536907
+ },
+ "/review/kana": {
+  "chunks": 13,
+  "chunks_measured": 13,
+  "gzip_bytes": 161060,
+  "raw_bytes": 536907
+ },
+ "/review/kanji": {
+  "chunks": 13,
+  "chunks_measured": 13,
+  "gzip_bytes": 161060,
+  "raw_bytes": 536907
+ },
+ "/review/legacy": {
+  "chunks": 10,
+  "chunks_measured": 10,
+  "gzip_bytes": 124054,
+  "raw_bytes": 407463
+ },
+ "/review/offline": {
+  "chunks": 14,
+  "chunks_measured": 14,
+  "gzip_bytes": 166223,
+  "raw_bytes": 550463
+ },
+ "/review/phrases": {
+  "chunks": 13,
+  "chunks_measured": 13,
+  "gzip_bytes": 161060,
+  "raw_bytes": 536907
+ },
+ "/review/vocab": {
+  "chunks": 13,
+  "chunks_measured": 13,
+  "gzip_bytes": 161060,
+  "raw_bytes": 536907
+ },
+ "/settings": {
+  "chunks": 9,
+  "chunks_measured": 9,
+  "gzip_bytes": 108130,
+  "raw_bytes": 364079
+ },
+ "/settings/security": {
+  "chunks": 8,
+  "chunks_measured": 8,
+  "gzip_bytes": 110696,
+  "raw_bytes": 368276
+ },
+ "/stats": {
+  "chunks": 8,
+  "chunks_measured": 8,
+  "gzip_bytes": 97006,
+  "raw_bytes": 325547
+ }
+}
