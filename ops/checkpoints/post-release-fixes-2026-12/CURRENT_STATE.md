@@ -1,0 +1,133 @@
+# POST-RELEASE UX/SECURITY FIXES — CURRENT STATE (2026-12-25)
+
+> Single source of truth for the owner mission «مأموریت اصلاحات پس از انتشار
+> Production» (CP0 + CP10..CP20). If a session is interrupted, read THIS file
+> first, then CHECKPOINT_LOG.md, and resume from `## Next step`.
+
+## Mission (short) — checkpoint order
+
+- **CP0** THIS FILE + the start-state record + the mission branch + the first
+  commit/push. Baseline facts pinned below. NOTHING from the old missions is
+  re-run.
+- **CP10** A real, custom HANASO logo + visual identity (symbol + wordmark),
+  shipped as SVG/PNG/favicon/PWA/header/email assets, used consistently.
+- **CP11** Review UI on mobile: shorter answer buttons, the card gets the
+  freed vertical space, honest touch targets, radius unified with the main
+  design system (including the loading skeleton — Loading and Loaded must not
+  differ geometrically).
+- **CP12** Account/Settings/Security skeletons that MIRROR the real page
+  (same cards, same count, same geometry; no floating unrelated cards; no
+  layout jump; responsive).
+- **CP13** A professional, unified notification system (brand icon, RTL,
+  dark/light, entry/exit animation, per-category visual distinction,
+  product-wired events: review reminder, streak risk/record, daily goal,
+  lesson/station events, sync/offline errors, security + recovery events;
+  dedupe; per-category opt-out; local-time reminders; permission only on
+  user action; in-app notifications keep working without push permission).
+- **CP14** Professional HANASO emails (new logo, Persian RTL, readable
+  typography, prominent copyable OTP with validity window, short security
+  note, responsive, Gmail/Outlook-compatible, plain-text alternative) — sent
+  via the SAME self-hosted SMTP. A real Gmail send + inbox check is the
+  acceptance gate.
+- **CP15** Daily-goal root fix: honest math on UNIQUE main review items that
+  EXIT the same-day loop (Again-then-Good = one; Hard alone ≠ exit; Skip/
+  Refresh never count; FSRS untouched; no fake cards). Zero-cards / fewer-
+  than-goal (message «مرورهای در دسترس امروز تکمیل شده‌اند», honest goal
+  status, same-day new-dues supported) / equal / more — all tested incl.
+  timezone day-rollover.
+- **CP16** Lesson conversation explanation: short summary first + explicit
+  «نمایش بیشتر» toggle (expand/collapse), RTL right-aligned Persian,
+  readable font/line-height, proper padding — for every lesson using the
+  component.
+- **CP17** Chapter-2 exercise flow unified with chapter-1's WORKING flow:
+  select → confirm button → check → feedback → auto-advance (reuse the same
+  component/logic, not a new system). Wrong-answer/retry matches ch1.
+- **CP18** Account & Security: (a) method cards act or honestly show status
+  (clickable → navigate/scroll to the form; informational → no button look);
+  (b) FULL recovery-email path (front→back→DB; validate → OTP to that email
+  → confirm → persist; refresh-safe; change/remove; duplicate-ownership
+  handling; rate limit; login email and recovery email keep separate roles);
+  (c) «خروج از تمام دستگاه‌های دیگر» — revoke all OTHER sessions server-side
+  (current device survives), confirm-first, tokens unusable after refresh —
+  proven with two browsers.
+- **CP19** Regression + Browser QA (unit, integration, typecheck, eslint,
+  browser E2E, mobile+desktop, RTL, dark/light, loading/loaded, real email,
+  real notifications, all daily-goal scenarios, ch2 flow, recovery email,
+  other-device logout, regression for Review/FSRS/Offline/Sync/Login). Old
+  CP0–CP9 tests are NOT redeveloped — only run for regression.
+- **CP20** Release: all CPs committed+pushed → PR → full CI → final build →
+  GHCR → Apply Release → https://hanaso.ir health + browser QA. Messenger /
+  Minecraft / Horizon untouched.
+
+## START STATE (pinned 2026-12-25, CP0)
+
+- **Production reference**: https://hanaso.ir runs **`1.1.0-hanaso49-r02` @
+  `08d151de25c3fc8f9f6a082f33c4de74d10c4d8a`** — the unified release (old
+  mission CP0–CP9 + AUTH mission: Email OTP + Google) via PR #318
+  (squash-merge), CI green (run 51629998737), applied by run 51635475610
+  (apply_sql: none; migrate drizzle 0026 + seeds idempotent), tier-1/2a/2b
+  OK, production-verify run 51638091384 PUBLIC OK, real-browser QA done
+  (health `ok:true · 1.1.0-hanaso49-r02 @ 08d151de25c3`, SW `hanaso-pwa-v13`
+  activated). See `ops/checkpoints/ux-offline-perf-review-2026-12/CURRENT_STATE.md`
+  (§RELEASED) for the full release record.
+- **Git at CP0**: `origin/main` HEAD = `2d3b77f7` (release-record docs commit
+  on top of the release). Local `main` fast-forwarded to it — the working
+  tree is CLEAN (no unstaged/staged changes, no stashes; `core.fileMode
+  false` pinned). Previous local mission branches left untouched.
+- **Mission branch**: `fix/post-release-ux-2026-12` created from `origin/main`
+  (`2d3b77f7`). This branch is the base for CP10..CP20.
+- **CP0–CP9 + AUTH presence confirmed in this tree**: `apps/web/src/modules/
+  offline/*` (idb/sync/lesson-download/local-fsrs/prepare/walk-queue…),
+  `apps/web/src/modules/auth/*` (email-otp, google, merge, session, rate-limit,
+  recover…), `apps/web/public/sw.js` = `hanaso-pwa-v13`, offline pack APIs
+  (`/api/review/offline-pack`, `/api/curriculum/lesson-pack`,
+  `/api/curriculum/station`), PWA manifest. No regression observed at CP0 —
+  this mission only fixes the NEW issues listed below.
+- **New issues this mission fixes** (from the owner's real production use):
+  logo is not a real custom mark (CP10); review answer buttons too tall on
+  mobile + review radius inconsistent with the site's sharper geometry
+  (CP11); account/settings/security skeletons don't match the loaded pages
+  (CP12); notifications lack brand identity and product wiring (CP13);
+  emails are plain system templates (CP14); daily goal shows failure /
+  "must review" when zero or fewer-than-goal cards exist (CP15); lesson
+  conversation explanations too long/dense/small-font (CP16); chapter-2
+  exercise doesn't follow the working chapter-1 select→confirm flow (CP17);
+  security method cards click-dead + recovery email incomplete + no
+  "logout other devices" (CP18).
+
+## Standing laws (carried over — still binding)
+
+- Release pipeline: GitHub → Actions CI → GHCR → Apply Release. NO direct
+  SSH/VPS edits. Heavy work in Actions/sandbox only.
+- Email infra is PROTECTED: Postfix, OpenDKIM + key
+  `/etc/opendkim/keys/hanaso.ir/hanaso.private`, TLS/Certbot, SPF/DKIM/
+  DMARC, PTR, SMTP credentials, `mail.hanaso.ir` @ `45.135.242.140` — none
+  removed/reset/uninstalled/replaced. No third-party email service.
+- No user data, progress, review history, or FSRS state is ever deleted or
+  reset. QA and production stay isolated.
+- Messenger / Minecraft / Horizon untouched.
+- Per-CP independent commit + push + this file updated. No uncommitted
+  work left behind. Real regressions in old areas get minimal fixes only.
+
+## Progress
+
+- [x] CP0 — start state pinned, branch created, committed + pushed (see
+      CHECKPOINT_LOG.md for SHA).
+- [ ] CP10 — logo + visual identity
+- [ ] CP11 — review mobile UI + radius unification
+- [ ] CP12 — account/settings/security skeletons
+- [ ] CP13 — notification system
+- [ ] CP14 — email design + real Gmail send
+- [ ] CP15 — daily-goal root fix
+- [ ] CP16 — conversation explanation
+- [ ] CP17 — ch2 exercise flow = ch1
+- [ ] CP18 — account & security (cards / recovery email / other-device logout)
+- [ ] CP19 — regression + browser QA
+- [ ] CP20 — production release
+
+## Next step
+
+CP10 — produce the real HANASO logo + identity assets. Use the image
+generation tool, then convert to final assets (SVG, hi-res PNG, favicon,
+PWA icons, header, email). Verify in a browser at real sizes before
+acceptance.
