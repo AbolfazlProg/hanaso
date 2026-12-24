@@ -810,7 +810,10 @@ describe('KanaCard v4 — Addendum-2 final correction (§1 success sample · §2
     expect(text).toContain('KanjiVG');
     expect(text).toContain('CC BY-SA 3.0');
     expect(text).toContain('VOICEVOX:ぞん子');
-    expect(details!.querySelector('a[href="/writing-data/licenses/README-KanjiVG.md"]')).not.toBeNull();
+    // CP2 (2026-12-24): the license door is the INLINE fold — never a
+    // blank-tab anchor (in-site navigation stays in this window)
+    expect(details!.querySelector('a')).toBeNull();
+    expect(details!.querySelector('details[data-license-fold]')).not.toBeNull();
     // the privacy sentence and the technical romaji line moved out (A3 §12)
     expect(text).not.toContain('مسیر قلم شما هرگز');
     expect(text).not.toContain('romaji:');

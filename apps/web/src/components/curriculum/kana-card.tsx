@@ -64,6 +64,7 @@ import { standardWordReadingFa } from '@/modules/curriculum/content/translit-sta
 import type { KanaItem } from '@/modules/curriculum/types';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
+import { KanjiVgLicenseFold } from '@/components/curriculum/license-fold';
 import { KanaPairCompare } from '@/components/curriculum/kana-pair-compare';
 import { ExampleAudioButton } from '@/components/curriculum/example-audio-button';
 import { KanaWritingCanvas, partOfStroke } from '@/components/writing/kana-writing-canvas';
@@ -1072,15 +1073,7 @@ export function KanaCard({
       <details className="border-t border-ink-faint pt-2 text-micro text-ink-faint">
         <summary className="cursor-pointer select-none">منابع</summary>
         <p className="mt-1 leading-[var(--leading-fa)]">
-          دادهٔ ضربه‌ها: KanjiVG (CC BY-SA 3.0) —{' '}
-          <a
-            href="/writing-data/licenses/README-KanjiVG.md"
-            className="text-ai underline"
-            target="_blank"
-            rel="noreferrer"
-          >
-            مجوز
-          </a>
+          دادهٔ ضربه‌ها: KanjiVG (CC BY-SA 3.0) — <KanjiVgLicenseFold />
           {' · '}صدا: <MixedFaJaText text="VOICEVOX:ぞん子" />
         </p>
       </details>

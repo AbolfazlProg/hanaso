@@ -253,18 +253,32 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil(
     (async () => {
       const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      /* CP2 (2026-12-24) — the navigation law: an existing HANASO window is
+       * ALWAYS reused (focus), never duplicated. openWindow fires ONLY when
+       * no same-origin window exists at all (the notification opened the
+       * first one). The old exact-string compare (`client.url !== origin +
+       * url`) was almost always true (query strings), so every click also
+       * hijacked the learner's current page even when it was ALREADY the
+       * target — now the target PATH decides, and a window already on the
+       * target path is only focused. */
+      const target = new URL(url, self.location.origin);
       for (const client of clientList) {
-        if (client.url.includes(self.location.origin) && 'focus' in client) {
-          await client.focus();
-          if ('navigate' in client && client.url !== self.location.origin + url) {
-            try {
-              await client.navigate(url);
-            } catch {
-              /* already navigating — fine */
-            }
-          }
-          return;
+        if (!client.url.startsWith(self.location.origin)) continue;
+        let path = null;
+        try {
+          path = new URL(client.url).pathname;
+        } catch {
+          path = null;
         }
+        if ('focus' in client) await client.focus();
+        if (path !== null && 'navigate' in client && path !== target.pathname) {
+          try {
+            await client.navigate(url);
+          } catch {
+            /* already navigating — fine */
+          }
+        }
+        return;
       }
       await self.clients.openWindow(url);
     })(),

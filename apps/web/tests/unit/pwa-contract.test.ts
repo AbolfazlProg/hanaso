@@ -100,6 +100,14 @@ describe('service worker — offline shell, cache policy, safe update', () => {
     expect(sw).toContain("addEventListener('push'");
     expect(sw).toContain("tag: 'hanaso-daily-reminder'");
     expect(sw).toContain("addEventListener('notificationclick'");
+    /* CP2 (2026-12-24) — the window-reuse law: an existing same-origin window
+     * is ALWAYS focused (never duplicated); the target is compared by PATH
+     * (the old exact-string compare hijacked a window already on target);
+     * openWindow stays ONLY as the no-window-at-all last resort. */
     expect(sw).toContain('clients.openWindow');
+    expect(sw).toContain('startsWith(self.location.origin)');
+    expect(sw).toContain('path !== target.pathname');
+    // the old hijack compare must never return
+    expect(sw).not.toContain('client.url !== self.location.origin + url');
   });
 });

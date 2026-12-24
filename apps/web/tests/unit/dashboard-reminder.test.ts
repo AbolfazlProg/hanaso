@@ -211,9 +211,11 @@ describe('reminder — the service worker contract (structural)', () => {
     expect(sw).toContain("tag: 'hanaso-daily-reminder'");
   });
 
-  it('handles notificationclick → focus/open the review url', () => {
+  it('handles notificationclick → focus an existing window first, openWindow only when none exists (CP2 law)', () => {
     expect(sw).toContain("addEventListener('notificationclick'");
     expect(sw).toContain('clients.openWindow');
+    // reuse, never duplicate: an existing same-origin window is always focused
+    expect(sw).toContain('startsWith(self.location.origin)');
   });
 
   it('keeps caching out of the push handlers (offline caching is the CP-1 contract)', () => {
