@@ -137,6 +137,7 @@ function OfflineLessonSessionInner() {
           returnToStationHref={data.returnToStationHref}
           taughtKanaBeforeStation={data.taughtKanaBeforeStation}
           offline
+          offlineAnswerKey={pack.answerKey}
         />
       </div>
     </main>

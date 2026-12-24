@@ -50,7 +50,7 @@ function FaceAnswer({ card }: { card: IdiomSrsReviewCard }) {
             WordFormText (kana until every kanji is taught; the kanji form
             with the tap-to-toggle ruby after — identical to every word
             surface on the site). */}
-        <JaBlock className="text-lead font-black leading-relaxed text-ink">
+        <JaBlock className="text-lead font-medium leading-relaxed text-ink">
           <WordFormText
             term={card.expressionJa}
             readingKana={card.readingKana}
@@ -113,7 +113,7 @@ export function IdiomBack({ card, faceLabel }: { card: IdiomSrsReviewCard; faceL
       {card.mode !== 'meaning-ja' ? (
         <div className="flex flex-col items-center gap-0.5" data-idiom-back-expression>
           {/* THE WORD LAW — the same shared renderer as the answer row. */}
-          <JaBlock className="text-body font-black text-ink">
+          <JaBlock className="text-body font-medium text-ink">
             <WordFormText
               term={card.expressionJa}
               readingKana={card.readingKana}

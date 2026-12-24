@@ -74,6 +74,9 @@ export interface ReviewAllQueueEntry extends ReviewAllQueueRef {
   dueAt: string;
   isFocus: boolean;
   state: number;
+  /** CP7: the learning-band entry entered through the learn-ahead window
+   *  (served early when the runnable deck drains — Anki's law). */
+  early?: boolean;
   /** The item's ONE underlying FSRS Card (per-button interval previews). */
   schedule?: unknown;
   /** The served method (kana dimension / vocab facet / kanji mode). */
@@ -161,6 +164,7 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
       dueAt: e.dueAt,
       isFocus: e.isFocus,
       state: e.state,
+      ...(e.early ? { early: true } : {}),
       schedule: e.schedule,
     });
   }
@@ -174,6 +178,7 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
       dueAt: e.dueAt,
       isFocus: e.isFocus,
       state: e.state,
+      ...(e.early ? { early: true } : {}),
       schedule: e.schedule,
     });
   }
@@ -186,6 +191,7 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
       dueAt: e.dueAt,
       isFocus: e.isFocus,
       state: e.state,
+      ...(e.early ? { early: true } : {}),
       schedule: e.schedule,
     });
   }
@@ -201,6 +207,7 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
       dueAt: e.dueAt,
       isFocus: e.isFocus,
       state: e.state,
+      ...(e.early ? { early: true } : {}),
       schedule: e.schedule,
     });
   }
@@ -216,6 +223,7 @@ export async function buildReviewAllQueue(learnerId: string, now: Date, limit = 
       dueAt: e.dueAt,
       isFocus: e.isFocus,
       state: e.state,
+      ...(e.early ? { early: true } : {}),
       schedule: e.schedule,
     });
   }

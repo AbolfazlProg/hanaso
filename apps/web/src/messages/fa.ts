@@ -263,7 +263,6 @@ export const fa = {
     kanaLead: 'هر نویسه یک کارت با چند جنبه — تشخیص، شنیداری، نوشتن، گفتاری.',
     kanjiLead: 'کارت‌های کانجیِ درس‌داده‌شده — تشخیص و نوشتن، از همان صف واحد.',
     grammarLead: 'الگوهای گرامریِ درس‌داده‌شده — از همان صف واحد مرور.',
-    phrasesLead: 'عبارت‌های کاربردی و خطوط مکالمه — از همان صف واحد مرور.',
     idiomLead: 'اصطلاحات ژاپنی درس‌داده‌شده — معنی و بازیابی عبارت، از همان صف واحد.',
     vocabTitle: 'مرور واژگان',
     vocabLead: 'واژه‌هایی که واقعاً درس داده‌ای — تشخیص، شنیداری، یادآوری، جمله، نوشتن.',
@@ -278,6 +277,15 @@ export const fa = {
       'یک چرخهٔ هوشمند روی همهٔ دسته‌های فعال — مرورِ اصلی و پیش‌فرض هاناسو. ترتیب کارت‌ها را زمان‌بند FSRS از بین کانا، واژگان و کارت‌های درس‌های قبلی تعیین می‌کند.',
     reviewAllCta: 'شروع مرور همه',
     reviewAllEmpty: 'همهٔ کارت‌های امروز مرور شده‌اند — دوباره برگرد!',
+    /* CP7 (2026-12-24) — the honest learning-loop law (Anki's learn-ahead):
+     * when the runnable deck drains but learning/relearning cards remain
+     * (their minute-step still in the future), the runner shows the WAITING
+     * STATE instead of the done screen — the card stays in the session. */
+    learningLoopTitle: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت در حلقهٔ یادگیری است`,
+    learningLoopNext: (m: number) =>
+      `قدم بعدی تا ${new Intl.NumberFormat('fa-IR').format(m)} دقیقهٔ دیگر سر می‌رسد — طبق قانون آنکی، این کارت‌ها داخل همین جلسه می‌مانند.`,
+    learningLoopGoNow: 'الان جلو برو',
+    earlyBadge: 'جلوتر از موعد',
     vocabCoverage: (done: number, total: number) =>
       `${new Intl.NumberFormat('fa-IR').format(done)} واژه از ${new Intl.NumberFormat('fa-IR').format(total)} واژهٔ فصل‌های تمام‌شده‌ات در مرور است — باقی وقتی بخش واژگانشان را کامل کنی اضافه می‌شود.`,
     categoryComingSoon: 'به‌زودی',
@@ -1030,6 +1038,10 @@ export const fa = {
      * once online). Never a fake verdict. */
     gradingOfflineNote:
       'بررسی پاسخ به اینترنت نیاز دارد — پاسخت همین‌جا می‌ماند؛ پس از اتصال با «تلاش دوبارهٔ ارسال» ثبت می‌شود.',
+    /* CP-3: the provisional verdict badge — the offline pack's own key graded
+     * this answer locally with the SAME law the server runs; the queued event
+     * re-registers it authoritatively on the next connection. */
+    gradingOfflineProvisional: 'ثبت موقت — با اتصال، نهایی می‌شود',
     /* PART1-FIX-1: the unregistered-attempt re-send — the SAME answer goes back
      * at the SAME attempt number (the ladder is not consumed by an outage). */
     gradingRetrySend: 'تلاش دوبارهٔ ارسال',
@@ -1123,7 +1135,12 @@ export const fa = {
     tabVocab: 'واژگان',
     tabKanji: 'کانجی',
     tabGrammar: 'گرامر',
-    tabPhrases: 'عبارت‌ها',
+    /* CP8 (2026-12-24) — the two-label law: the «عبارت‌ها» tab is gone;
+     * its rows split into واژه (this tab's lesson-word section) and
+     * اصطلاح (the idiom tab). */
+    lessonWordsSection: 'واژه‌های کاربردی درس',
+    lessonWordFacet: 'واژهٔ کاربردی',
+    lessonIdiomFacet: 'اصطلاح',
     /* PRE-RELEASE 2026-12-19 — the idiom engine's own tab in the Card
      * Repository (the registry-driven tab list). */
     tabIdiom: 'اصطلاحات',
@@ -1533,6 +1550,24 @@ export const fa = {
     checking: 'در حال بررسی اتصال…',
   },
   /* PHASE-3 CP-2 — offline review: prepare, review, sync. */
+
+  /* UX/OFFLINE/PERF/REVIEW CP-5 — the ONE offline box on Home: the two
+   * direct doors + the honest status line (the CP-4 derivation law). */
+  offlineHome: {
+    title: 'آفلاین',
+    manageCta: 'مدیریت محتوای آفلاین',
+    reviewCta: 'مرور آفلاین',
+    stateOffline: (n: number) =>
+      n > 0
+        ? `اینترنت نیست؛ ${new Intl.NumberFormat('fa-IR').format(n)} رویداد همین‌جا می‌ماند و با اتصال، خودکار ارسال می‌شود.`
+        : 'اینترنت نیست؛ داده‌های آفلاین همین دستگاه می‌ماند.',
+    stateSyncing: 'در حال همگام‌سازی…',
+    stateError: (n: number) =>
+      `همگام‌سازی کامل نشد؛ ${new Intl.NumberFormat('fa-IR').format(n)} رویداد برای تلاش بعدی ماند.`,
+    statePending: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} رویداد در انتظار همگام‌سازی است.`,
+    stateSynced: 'همهٔ رویدادها ثبت شده است.',
+    stateNothing: 'هنوز محتوای آفلاینی آماده نشده است.',
+  },
   offlineReview: {
     title: 'مرور آفلاین',
     lead: 'وقتی اینترنت داری کارت‌ها را آماده کن؛ بعد از قطع اینترنت همین‌جا مرورشان کن.',

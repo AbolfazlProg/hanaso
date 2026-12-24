@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "check": "E1 no session → the honest 401 (codes serve linking, not login)",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "check": "E2 register → 201 + a live session",
+      "ok": true,
+      "detail": "201 session=True"
+    },
+    {
+      "check": "E3 an invalid email → 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "check": "E4 request a code → 202 + the mail really left via SMTP (the standalone runtime)",
+      "ok": true,
+      "detail": "202 mails=4"
+    },
+    {
+      "check": "E5 the mail carries the 6-digit code + the honest Persian lead + the right envelope",
+      "ok": true,
+      "detail": "code=729658 to=['qa_auth_30645@example.com']"
+    },
+    {
+      "check": "E6 a wrong code → 401 otp_wrong_code",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "check": "E7 the RIGHT code → 200 linked",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "check": "E7b /api/auth/status lists the email method on the account",
+      "ok": true,
+      "detail": "methods=['password', 'email']"
+    },
+    {
+      "check": "E8 the ONE-TIME law — the consumed code never works again",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "check": "E9 the rate limit — the second request inside the window → 429",
+      "ok": true,
+      "detail": "429"
+    },
+    {
+      "check": "E10a the second account registered + session live",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "check": "E10 the anti-takeover — another account linking the SAME email → 409",
+      "ok": true,
+      "detail": "409 codeIssued=True"
+    },
+    {
+      "check": "G1 /start → 302 to Google with the FULL defense set",
+      "ok": true,
+      "detail": "307 redirect_uri=http://127.0.0.1:3110/api/auth/google/callback"
+    },
+    {
+      "check": "G2 the oauth_states row (purpose=login, nonce + the verifier hash, single-use)",
+      "ok": true,
+      "detail": "login|sChRIk89f2aiv3KfDXPA8APRWgDjWMA8|371b4b94173c4bc608bf4b0e5161c02703fb792329787c74e4d8adccf63487fd"
+    },
+    {
+      "check": "G3 the signed httpOnly hanaso_oauth_tx cookie (path-scoped to the google route)",
+      "ok": true,
+      "detail": "hanaso_oauth_tx=OFIioikvhtu_IOO62UsIH4ZxbvhYDWBp2Nf-BukA8Js.GNrzkUq9UZywOevU24sU8wDTJxBfTsYd2zL90wdiezSsxXw0Ljxqyj-JNdp_"
+    },
+    {
+      "check": "G4 the callback WITHOUT the pairing cookie → invalid_state",
+      "ok": true,
+      "detail": "http://127.0.0.1:3110/auth/login?google=invalid_state"
+    },
+    {
+      "check": "G5 a forged state → invalid_state (no row, no exchange)",
+      "ok": true,
+      "detail": "http://127.0.0.1:3110/auth/login?google=invalid_state"
+    }
+  ],
+  "ts": 1798130707,
+  "pass": true
+}

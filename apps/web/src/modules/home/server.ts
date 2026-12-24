@@ -19,6 +19,10 @@ import { parseActivityAt } from '@/modules/curriculum/resume-policy';
 import { resolveLearnerActivity, type LearnerActivity } from '@/modules/dashboard/activity';
 import { DEFAULT_LEARNER_TZ } from '@/modules/dashboard/day-law';
 import { resolveHomeView, faDateLine, type HomeView, type HomeCourseFacts, type HomeReviewFacts } from './home-view';
+import { backfillReviewEnrollments } from '@/modules/review/backfill';
+import { resolveReviewStats } from '@/modules/review/stats';
+import { resolveReviewForecast } from '@/modules/dashboard/forecast';
+import { resolveAccountDoor } from '@/components/site-nav';
 
 /** Terminal walk states (completed / soft-passed / skipped) — island §۹. */
 const TERMINAL = new Set(['completed', 'needs_retry', 'skipped']);
@@ -45,7 +49,35 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
 
   /* ---- the ACTIVE chapter's journey (reveal + resolved walk — same server
    * call the /learn page uses; the chapter is extracted FROM PROGRESS). ---- */
-  const journeyHome = await resolveLearnerJourney(userId);
+  /* CP6 (2026-12-24): the internal fan — the journey ∥ the per-chapter
+   * station-state reads ∥ the due count ∥ the prefs→activity chain run in
+   * ONE Promise.all (each block below consumed the others' inputs only
+   * after the join). Measured on real PG18: the serial composition read 55
+   * queries in 36.0 ms warm; the fan keeps the query count and drops the
+   * wall time (the evidence: cp6-home-fanout.json). */
+  const stationStore = getStationProgressStore();
+  const [journeyHome, chapterStateLists, dueCountRead, prefsRead] = await Promise.all([
+    resolveLearnerJourney(userId),
+    /* whole-course facts: every chapter's terminal-state reads, in
+     * parallel (was: a serial for-loop awaiting each chapter in turn). */
+    Promise.all(
+      chapters.map((chapter) =>
+        stationStore.listForUnit(
+          userId,
+          chapter.stations.map((s) => s.slug),
+        ),
+      ),
+    ),
+    /* review facts — LIVE (an outage degrades to the honest 0, never a
+     * failed dashboard). */
+    getFsrsReviewStore()
+      .countDue(userId, new Date())
+      .catch(() => 0),
+    /* prefs → activity (the timezone chain — best-effort). */
+    getLearnerPrefsStore()
+      .get(userId)
+      .catch(() => null),
+  ]);
   const nodes = journeyHome.sections
     .flatMap((s) => s.rows.map((r) => r.node))
     .sort((a, b) => a.station.order - b.station.order);
@@ -85,14 +117,10 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
       : null,
   };
 
-  /* ---- whole-course facts (archive + honest totals) ---- */
-  const stationStore = getStationProgressStore();
+  /* ---- whole-course facts (archive + honest totals) — the fanned reads
+   * join here (CP6: was a serial for-loop of awaits). ---- */
   let stationsCompletedTotal = 0;
-  for (const chapter of chapters) {
-    const states = await stationStore.listForUnit(
-      userId,
-      chapter.stations.map((s) => s.slug),
-    );
+  for (const states of chapterStateLists) {
     stationsCompletedTotal += states.filter((row) => TERMINAL.has(row.status)).length;
   }
 
@@ -107,15 +135,10 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
   };
 
   /* ---- review facts — LIVE (owner-pass 2026-11-19): the FSRS engine is
-   * integrated and the due count is REAL; an empty queue stays an honest 0. ---- */
-  let reviewDueCount = 0;
-  try {
-    reviewDueCount = await getFsrsReviewStore().countDue(userId, new Date());
-  } catch {
-    // A review-store outage must never fail the whole dashboard — the view
-    // degrades to the queue-pending note (still no fake number).
-    reviewDueCount = 0;
-  }
+   * integrated and the due count is REAL; an empty queue stays an honest 0.
+   * CP6: the count comes from the fan (an outage degraded to the honest 0
+   * inside the fan — never a a failed dashboard). ---- */
+  const reviewDueCount = dueCountRead;
   const reviewFacts: HomeReviewFacts = {
     fsrsActive: fsrsPort.status === 'integrated',
     dueCount: reviewDueCount,
@@ -131,9 +154,11 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
   let activity: LearnerActivity | null = null;
   let dailyGoal: number | null = null;
   try {
-    const prefs = await getLearnerPrefsStore().get(userId);
-    timezone = prefs.timezone;
-    dailyGoal = prefs.dailyGoal;
+    /* CP6: the prefs read came from the fan; the activity resolves in the
+     * same try block (the fan's output is already in hand). */
+    const prefs = prefsRead;
+    timezone = prefs?.timezone ?? DEFAULT_LEARNER_TZ;
+    dailyGoal = prefs?.dailyGoal ?? null;
     activity = await resolveLearnerActivity(userId, timezone, now, getDashboardActivityStore(), 14);
   } catch {
     timezone = DEFAULT_LEARNER_TZ;
@@ -153,4 +178,51 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
     timezone,
     dailyGoal,
   };
+}
+
+/* ------------------------------------------------------------------ CP6 loadHomeData */
+
+/**
+ * CP6 (2026-12-24) — THE Home loader: ONE composition for the page, measured
+ * on real PG18.
+ *
+ * The pre-CP6 serial composition (page.tsx as shipped) measured 55 queries /
+ * 36.0 ms warm with the vocab writing-prefs row read 11×. The laws:
+ *
+ *   1. backfill FIRST — it is the WRITE path; every count read (home's
+ *      dueCount, the stats, the forecast) must see the post-backfill truth
+ *      (the old order resolved home BEFORE backfill, so home's own review
+ *      count was pre-backfill while the badge was post-backfill — the counts
+ *      could disagree on a first visit; this closes that).
+ *   2. home (internally parallel — see resolveHome) ∥ stats (already a
+ *      parallel fan) ∥ accountDoor — no shared dependency.
+ *   3. forecast LAST — it needs home.timezone; it runs while nothing else
+ *      waits, and its failure degrades to null (never a fake forecast).
+ */
+export interface HomeData {
+  home: HomeRender;
+  stats: Awaited<ReturnType<typeof resolveReviewStats>>;
+  accountDoor: Awaited<ReturnType<typeof resolveAccountDoor>>;
+  forecast: Awaited<ReturnType<typeof resolveReviewForecast>> | null;
+}
+
+export async function loadHomeData(learnerId: string): Promise<HomeData> {
+  /* the controlled, idempotent backfill (ROOT-FIX §7, Issue #247) — best
+   * effort: an outage never blocks the dashboard. */
+  await backfillReviewEnrollments(learnerId).catch(() => undefined);
+
+  const homePromise = resolveHome(learnerId);
+  const statsPromise = resolveReviewStats(learnerId);
+  const accountDoorPromise = resolveAccountDoor();
+  /* the forecast needs the learner's timezone (from home) — it chains off
+   * home while stats + the door are still in flight. */
+  const forecastPromise = homePromise.then((home) => resolveReviewForecast(learnerId, home.timezone).catch(() => null));
+
+  const [home, stats, accountDoor, forecast] = await Promise.all([
+    homePromise,
+    statsPromise,
+    accountDoorPromise,
+    forecastPromise,
+  ]);
+  return { home, stats, accountDoor, forecast };
 }

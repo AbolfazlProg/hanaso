@@ -21,9 +21,25 @@ import { z } from 'zod';
 
 import { jsonEnvelope, readJson, requireLearner, validationFailed } from '@/lib/api/guard';
 import { getReviewAllSessionStore } from '@/lib/poc/stores';
+import { summarizeEarlyQueue } from '@/modules/review/unified-queue';
 import { fail } from '@/modules/shared';
 
 export const dynamic = 'force-dynamic';
+
+/**
+ * CP7 (2026-12-24) — GET /api/review/all: the drained-deck learning-loop
+ * summary. The runner asks THIS exactly once when the runnable deck drains:
+ * do learning/relearning cards remain (their minute-step still in the
+ * future)? `early: null` → the honest done screen; `early: {count,
+ * nextDueAt}` → the waiting state (Anki's learn-ahead law: the card stays
+ * in the session). READ-ONLY — no session mutation.
+ */
+export async function GET(req: Request): Promise<NextResponse> {
+  const guard = await requireLearner(req);
+  if (!guard.ok) return guard.response;
+  const early = await summarizeEarlyQueue(guard.userId, new Date()).catch(() => null);
+  return jsonEnvelope({ ok: true, data: { early } }, 200);
+}
 
 const actionSchema = z.object({
   action: z.enum(['advance', 'advanceTo', 'back', 'skip', 'reveal', 'clear']),

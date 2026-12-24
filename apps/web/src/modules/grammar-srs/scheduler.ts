@@ -336,6 +336,8 @@ export interface GrammarSrsQueueEntry {
   rank: number;
   weakness: number;
   reason: GrammarSrsQueueReason;
+  /** CP7: the learning-band entry entered through the learn-ahead window. */
+  early?: boolean;
 }
 
 export function grammarSrsPriority(e: { band?: GrammarSrsBand; rank?: number }): number[] {
@@ -387,6 +389,7 @@ export function buildGrammarSrsQueueWithCount(
     rank: e.rank,
     weakness: e.weakness,
     reason: e.reason,
+    ...(e.early ? { early: true } : {}),
   }));
   return { entries, dueCount };
 }

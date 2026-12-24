@@ -272,12 +272,24 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         {tab === 'kana' ? (
           <KanaLibraryList initialItems={items} previews={previews} />
         ) : tab === 'vocab' ? (
-          <VocabLibraryList
-            initialItems={vocabItems}
-            previews={vocabPreviews}
-            chapters={[...new Set([...vocabChapters].filter(Boolean))]}
-            kanjiDisplayEnabled={kanjiDisplayOn}
-          />
+          <>
+            <VocabLibraryList
+              initialItems={vocabItems}
+              previews={vocabPreviews}
+              chapters={[...new Set([...vocabChapters].filter(Boolean))]}
+              kanjiDisplayEnabled={kanjiDisplayOn}
+            />
+            {/* CP8 — the two-label law: the old «عبارت‌ها» tab's single-word
+                rows (はい، いいえ…) are واژه — they browse under THIS tab as
+                their own honest section (generic rows, the same read-only
+                list). Nothing is dropped, nothing mislabeled. */}
+            {(itemsByKey.get('vocab') ?? []).length > 0 ? (
+              <section className="mt-6 flex flex-col gap-2" data-library-lesson-words>
+                <h2 className="text-body font-black text-indigo">{fa.library.lessonWordsSection}</h2>
+                <GenericLibraryList items={itemsByKey.get('vocab') ?? []} categoryKey="lesson-words" />
+              </section>
+            ) : null}
+          </>
         ) : (
           /* the shared generic browse list — one component, every engine. */
           <GenericLibraryList items={itemsByKey.get(tab) ?? []} categoryKey={tab} />

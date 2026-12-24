@@ -32,7 +32,7 @@ import {
 import { buildKanaSrsQueueWithCount, KANA_SRS_DIMENSIONS, type KanaSrsCard } from '@/modules/kana-srs/scheduler';
 import {
   buildUnifiedReviewQueue,
-  categoryOfLegacyKind,
+  categoryOfLegacyItem,
   countByCategory,
   type UnifiedReviewEntry,
 } from './unified-queue';
@@ -335,10 +335,10 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     let vocabLegacy = 0;
     let kanjiLegacy = 0;
     let grammarLegacy = 0;
-    let phrasesLegacy = 0;
+    let idiomLegacy = 0; // CP8: multi-word chrk + s-line lines
     let otherLegacy = 0;
     for (const c of legacyCards) {
-      switch (categoryOfLegacyKind(c.kind)) {
+      switch (categoryOfLegacyItem(c.itemId, c.kind)) {
         case 'kana':
           kanaLegacy += 1;
           break;
@@ -351,8 +351,8 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
         case 'grammar':
           grammarLegacy += 1;
           break;
-        case 'phrases':
-          phrasesLegacy += 1;
+        case 'idiom':
+          idiomLegacy += 1;
           break;
         default:
           otherLegacy += 1;
@@ -362,10 +362,11 @@ export async function resolveReviewStats(learnerId: string, now: Date = new Date
     vocab.cardsTotal = (vocab.cardsTotal ?? 0) + vocabLegacy;
     kanji.cardsTotal = kanjiLegacy;
     grammar.cardsTotal = grammarLegacy + (grammarCards?.length ?? 0);
-    phrases.cardsTotal = phrasesLegacy;
+    phrases.cardsTotal = 0; // the two-label law: no card classifies as «عبارت» any more
     legacy.cardsTotal = otherLegacy;
+    idiom.cardsTotal = (idiom.cardsTotal ?? 0) + idiomLegacy;
   }
-  if (idiomCards) idiom.cardsTotal = idiomCards.length;
+  if (idiomCards) idiom.cardsTotal = (idiom.cardsTotal ?? 0) + idiomCards.length;
 
   // ——— today's submitted reviews (revlog rows) ———
   kana.todayReviewed = kanaReviewed;

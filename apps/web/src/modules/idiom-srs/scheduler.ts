@@ -320,6 +320,8 @@ export interface IdiomSrsQueueEntry {
   rank: number;
   weakness: number;
   reason: IdiomSrsQueueReason;
+  /** CP7: the learning-band entry entered through the learn-ahead window. */
+  early?: boolean;
 }
 
 export function idiomSrsPriority(e: { band?: IdiomSrsBand; rank?: number }): number[] {
@@ -371,6 +373,7 @@ export function buildIdiomSrsQueueWithCount(
     rank: e.rank,
     weakness: e.weakness,
     reason: e.reason,
+    ...(e.early ? { early: true } : {}),
   }));
   return { entries, dueCount };
 }

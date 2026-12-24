@@ -55,6 +55,7 @@ import {
   type StationWalkSnapshot,
 } from '@/modules/curriculum/walk-persistence';
 import { enqueueWalkEvent } from '@/modules/offline/walk-queue';
+import { gradeOfflineBlock, type OfflineAnswerKey, type OfflineBlockKey } from '@/modules/curriculum/grade-key';
 /* TASK-HANASO-17 §۸ — the same 7-day policy clocks the LOCAL walk snapshot
  * (never only localStorage AND never only the server — both layers agree). */
 import { resumeFreshness } from '@/modules/curriculum/resume-policy';
@@ -162,6 +163,16 @@ export interface StationRunnerProps {
    * queue-and-replay completion lands in CP-3.
    */
   offline?: boolean;
+  /**
+   * CP-3: the OFFLINE PACK's own answer key (the same-pack exception). Present
+   * ONLY in the offline runner (the /learn/offline shell reads it from the
+   * saved pack); the online page never passes it (SKL-013). With the key, an
+   * offline answer is graded LOCALLY by the SAME pure grader the server runs,
+   * shown as provisional, and queued (grade / grade-block walk events) for the
+   * authoritative server re-grade on replay — the walk can complete offline.
+   * Absent (pre-CP-3 packs): the honest v48 degradation stands.
+   */
+  offlineAnswerKey?: OfflineAnswerKey;
   /**
    * TASK-LEARNING-10 §6 — the next CORE station on the learning map after this
    * one (server-resolved from the real chapter data, same core-path ordering
@@ -291,11 +302,33 @@ async function gradeBlock(
     answer: { kind: string; optionId?: string; orderedIds?: string[]; chipOrder?: string[]; nameValue?: string };
   },
   offline = false,
-): Promise<{ correct: boolean; feedbackFa: string } | null> {
-  /* OFFLINE-FIRST CP-1: block grading is server-side (SKL-013) — offline no
-   * round-trip is attempted (the null outcome is the honest answer; the site
-   * shows the connection-specific copy and the ask stays re-answerable). */
-  if (offline) return null;
+  offlineKey?: OfflineBlockKey,
+): Promise<{ correct: boolean; feedbackFa: string; provisional?: boolean } | null> {
+  /* CP-3: OFFLINE + the pack's own key → the SAME pure comparator grades
+   * locally, the verdict is marked provisional, and a grade-block walk event
+   * is queued (clientWalkEventId dedupe — the server re-grades
+   * authoritatively on replay, exactly once). Without a key (a pre-CP-3
+   * pack) the honest v48 degradation stands (no fake verdict). */
+  if (offline) {
+    if (!offlineKey) return null;
+    const local = gradeOfflineBlock(offlineKey, payload.answer);
+    /* queue the grade-block event (a fresh id per answer attempt — each
+     * attempt is its own event, unlike `complete`'s one-per-station law). */
+    void enqueueWalkEvent({
+      kind: 'grade-block',
+      chapterSlug: payload.chapterSlug,
+      stationSlug: payload.stationSlug,
+      body: {
+        action: 'grade-block',
+        chapterSlug: payload.chapterSlug,
+        stationSlug: payload.stationSlug,
+        ...(payload.stepIndex !== undefined ? { stepIndex: payload.stepIndex } : {}),
+        blockId: payload.blockId,
+        answer: payload.answer,
+      },
+    }).catch(() => undefined);
+    return { ...local, provisional: true };
+  }
   try {
     const res = await fetch('/api/curriculum/station', {
       method: 'POST',
@@ -538,6 +571,7 @@ export function StationRunner(props: StationRunnerProps) {
     exampleAudioByWord,
     chapterSlug,
     offline = false,
+    offlineAnswerKey,
   } = props;
   const router = useRouter();
   /*
@@ -1527,6 +1561,7 @@ export function StationRunner(props: StationRunnerProps) {
           }}
           relatedExamplesByKanaId={relatedExamplesByKanaId}
           offline={offline}
+          offlineAnswerKey={offlineAnswerKey}
           onKanaProgress={(progress: { stage: string }) => {
             if (block.kind !== 'kana-card') return;
             setKanaCardStages((prev) =>
@@ -2066,6 +2101,7 @@ function BlockView({
   relatedExamplesByKanaId,
   taughtKana,
   offline = false,
+  offlineAnswerKey,
 }: {
   block: ClientTeachingBlock;
   stationSlug: string;
@@ -2108,6 +2144,8 @@ function BlockView({
   /** OFFLINE-FIRST CP-1: the local-pack render mode (honest degrade of the
    *  server-graded surfaces; see StationRunnerProps.offline). */
   offline?: boolean;
+  /** CP-3: the offline pack's answer key (threaded to the graded panels). */
+  offlineAnswerKey?: OfflineAnswerKey;
   /**
    * Issue #102: the block's already-earned exercise score (null = not completed
    * yet — render the live ExerciseSession). Only meaningful for exercise blocks.
@@ -2480,6 +2518,7 @@ function BlockView({
           audioFallbackByLine={audioFallbackByLine}
           audioAvailable={audioAvailable}
           offline={offline}
+          offlineAnswerKey={offlineAnswerKey}
         />
       );
 
@@ -2494,6 +2533,7 @@ function BlockView({
           audioFallbackByLine={audioFallbackByLine}
           audioAvailable={audioAvailable}
           offline={offline}
+          offlineAnswerKey={offlineAnswerKey}
         />
       );
 
@@ -2783,6 +2823,7 @@ function BlockView({
                 blockId={block.id}
                 ask={block.ask}
                 offline={offline}
+                offlineAnswerKey={offlineAnswerKey}
               />
             </div>
           )}
@@ -2890,6 +2931,7 @@ function BlockView({
             initialProgress={exerciseInitialProgress}
             onProgress={onExerciseProgress}
             offline={offline}
+            offlineAnswerKey={offlineAnswerKey}
           />
         </section>
       );
@@ -2919,6 +2961,7 @@ function BlockView({
           speakers={speakers}
           onSceneDone={onSceneDone}
           offline={offline}
+          offlineAnswerKey={offlineAnswerKey}
         />
       );
 
@@ -3306,15 +3349,17 @@ function MicroAskPanel({
   blockId,
   ask,
   offline = false,
+  offlineAnswerKey,
 }: {
   chapterSlug: string;
   stationSlug: string;
   blockId: string;
   ask: { questionFa: string; options: { id: string; label: string }[] };
   offline?: boolean;
+  offlineAnswerKey?: OfflineAnswerKey;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
-  const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string } | null>(null);
+  const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string; provisional?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   /** PART1-FIX-1: a transport failure must NOT lock the ask (the old
    * `outcome ?? {correct:false, …}` disabled every option with a fake wrong
@@ -3334,6 +3379,7 @@ function MicroAskPanel({
         answer: { kind: 'option', optionId },
       },
       offline,
+      offlineAnswerKey?.blockKey[blockId],
     );
     if (result) setOutcome(result);
     else setSendFailed(true);
@@ -3379,6 +3425,9 @@ function MicroAskPanel({
               <MixedFaJaText text={outcome.feedbackFa} />
             </p>
           )}
+          {outcome.provisional && (
+            <p className="mt-1 text-caption font-bold text-ai">{fa.curriculum.gradingOfflineProvisional}</p>
+          )}
         </div>
       )}
     </div>
@@ -3392,12 +3441,14 @@ function RuleContrastBlock({
   stationSlug,
   exampleAudioByWord,
   offline = false,
+  offlineAnswerKey,
 }: {
   block: Extract<ClientTeachingBlock, { kind: 'rule-contrast' }>;
   chapterSlug: string;
   stationSlug: string;
   exampleAudioByWord?: Record<string, { opus: string; m4a: string } | null>;
   offline?: boolean;
+  offlineAnswerKey?: OfflineAnswerKey;
 }) {
   const urlsA = exampleAudioByWord?.[block.a.ja] ?? null;
   const urlsB = exampleAudioByWord?.[block.b.ja] ?? null;
@@ -3432,6 +3483,7 @@ function RuleContrastBlock({
           blockId={block.id}
           ask={block.ask}
           offline={offline}
+          offlineAnswerKey={offlineAnswerKey}
         />
       )}
     </section>
@@ -3447,6 +3499,7 @@ function DiscoveryBlock({
   audioFallbackByLine,
   audioAvailable,
   offline = false,
+  offlineAnswerKey,
 }: {
   block:
     | Extract<ClientTeachingBlock, { kind: 'guided-discovery' }>
@@ -3458,9 +3511,10 @@ function DiscoveryBlock({
   audioFallbackByLine?: Record<string, string>;
   audioAvailable: boolean;
   offline?: boolean;
+  offlineAnswerKey?: OfflineAnswerKey;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
-  const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string } | null>(null);
+  const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string; provisional?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   /** PART1-FIX-1: a transport failure keeps the question open (no fake verdict,
    * no lockout) — the answer must reach the server before the block advances. */
@@ -3478,6 +3532,7 @@ function DiscoveryBlock({
         answer: { kind: 'option', optionId },
       },
       offline,
+      offlineAnswerKey?.blockKey[block.id],
     );
     if (result) setOutcome(result);
     else setSendFailed(true);
@@ -3552,6 +3607,9 @@ function DiscoveryBlock({
         <div role="status" aria-live="polite" className="rounded-md bg-surface-warm p-3 text-body">
           {outcome.correct && <p className="font-bold text-success">{fa.curriculum.correct}</p>}
           {outcome.feedbackFa && <p className="mt-1">{outcome.feedbackFa}</p>}
+          {outcome.provisional && (
+            <p className="mt-1 text-caption font-bold text-ai">{fa.curriculum.gradingOfflineProvisional}</p>
+          )}
         </div>
       )}
     </section>
@@ -3566,6 +3624,7 @@ function CharacterSceneBlock({
   speakers,
   onSceneDone,
   offline = false,
+  offlineAnswerKey,
 }: {
   block: Extract<ClientTeachingBlock, { kind: 'character-scene' }>;
   stationSlug: string;
@@ -3573,6 +3632,7 @@ function CharacterSceneBlock({
   speakers: Record<string, string>;
   onSceneDone: () => void;
   offline?: boolean;
+  offlineAnswerKey?: OfflineAnswerKey;
 }) {
   const [stepIndex, setStepIndex] = useState(0);
   const [reply, setReply] = useState<Record<number, { ok: boolean }>>({});
@@ -3613,6 +3673,7 @@ function CharacterSceneBlock({
         answer,
       },
       offline,
+      offlineAnswerKey?.blockKey[`${block.id}@${stepIndex}`],
     );
     /* PART1-FIX-1: on a transport failure the step is NOT marked answered —
      * the reply panel stays open (the «ادامه» gate needs a real registration). */

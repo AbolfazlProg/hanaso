@@ -82,6 +82,18 @@ export function emptyModePerf(): ModePerf {
  *  از ضعف‌های قدیمی و اصلاح‌شده باشند». */
 export const MODE_WEAK_DECAY_HALF_LIFE_DAYS = 14;
 
+/**
+ * CP7 (2026-12-24) — THE LEARN-AHEAD LIMIT: Anki's default (20 minutes).
+ * Learning (state 1) / Relearning (state 3) cards whose next step is due
+ * within this window ENTER the review session even when not yet due —
+ * when the runnable deck drains, the session serves them early instead of
+ * ending (Anki's learn-ahead law; the old `dueMs > now → skip` gate is
+ * exactly how a 10-minute Again card vanished from the live session).
+ * Review-state (2) cards stay strictly due — the window is a LEARNING-band
+ * law only, never an early-review law.
+ */
+export const LEARN_AHEAD_LIMIT_MS = 20 * 60 * 1000;
+
 /** Normalize an old persisted perf row — never invents a rating, only fills
  *  structural defaults. */
 export function normalizeModePerf(perf: Partial<ModePerf> | undefined): ModePerf {
@@ -440,9 +452,9 @@ export function predictNextMode<M extends string>(
 
 /* ------------------------------------------------------------------ the queue */
 
-/** The session bands. `steps` = a Learning/Relearning repeat that is due now;
- *  `coverage` = a coverage encounter; `adaptive` = a due item measured by the
- *  Mode Selector. */
+/** The session bands. `steps` = a Learning/Relearning repeat that is due now
+ *  (or within the learn-ahead window — CP7); `coverage` = a coverage
+ *  encounter; `adaptive` = a due item measured by the Mode Selector. */
 export type ModeBand = 'steps' | 'coverage' | 'adaptive';
 export type ModeQueueReason = 'coverage-first' | 'coverage-second' | 'adaptive';
 
@@ -455,6 +467,10 @@ export interface ModeQueueEntry<M extends string> {
   dueAt: string;
   isFocus: boolean;
   state: number;
+  /** CP7: the entry entered through the learn-ahead window (a Learning/
+   *  Relearning card whose step is still in the future — served early when
+   *  the runnable deck drains, Anki's law). */
+  early?: boolean;
   /** The item's ONE underlying FSRS Card. */
   schedule: Card;
   band: ModeBand;
@@ -516,7 +532,13 @@ export function buildModeQueue<M extends string>(
     const valid = core.validModes ?? modes;
     if (valid.length === 0) continue;
     const dueMs = core.card.due.getTime();
-    if (dueMs > now.getTime()) continue; // FSRS owns WHEN — coverage included
+    /* CP7 — the learning-loop band: state 1/3 cards whose step is due within
+     * the learn-ahead window stay in the session (Anki's law — the runnable
+     * deck drains, the learning card is served early). Everything else stays
+     * strictly due: FSRS owns WHEN. */
+    const state0 = Number(core.card.state);
+    const learning0 = state0 === 1 || state0 === 3;
+    if (dueMs > now.getTime() && !(learning0 && dueMs <= now.getTime() + LEARN_AHEAD_LIMIT_MS)) continue;
     const mode = predict(core, valid, modeIndex, now);
     if (!mode) continue;
     const state = Number(core.card.state);
@@ -533,6 +555,10 @@ export function buildModeQueue<M extends string>(
       state,
       schedule: core.card,
       band: learning ? 'steps' : phase,
+      /* CP7: the learning-band member entered through the learn-ahead window
+       * (its step is still in the future) — the runner can show the honest
+       * early/waiting state. */
+      early: dueMs > now.getTime(),
       rank: 0,
       weakness: modeWeakness(core, mode),
       reason,

@@ -317,15 +317,94 @@ describe('the offline walk-event queue (CP-3)', () => {
     const kept = await listWalkEvents();
     expect(kept.length).toBe(1); // refused events are never deleted
   });
+
+  /* ------------------------------ CP-3 (UX/OFFLINE/PERF/REVIEW): grade events */
+
+  it('CP-3: offline grade events queue with a FRESH id per answer attempt and replay BEFORE the station complete', async () => {
+    // two graded answers (each its own event), then the completion
+    await enqueueWalkEvent({
+      kind: 'grade',
+      chapterSlug: CHAPTER,
+      stationSlug: STATION,
+      body: {
+        action: 'grade',
+        chapterSlug: CHAPTER,
+        stationSlug: STATION,
+        exerciseId: 'ex-1',
+        attemptNo: 1,
+        answer: { kind: 'option', optionId: 'opt-a' },
+      },
+    });
+    await enqueueWalkEvent({
+      kind: 'grade-block',
+      chapterSlug: CHAPTER,
+      stationSlug: STATION,
+      body: {
+        action: 'grade-block',
+        chapterSlug: CHAPTER,
+        stationSlug: STATION,
+        blockId: 'blk-9',
+        stepIndex: 0,
+        answer: { kind: 'option', optionId: 'r-2' },
+      },
+    });
+    await enqueueWalkEvent({
+      kind: 'complete',
+      chapterSlug: CHAPTER,
+      stationSlug: STATION,
+      body: { action: 'complete', chapterSlug: CHAPTER, stationSlug: STATION, score: 0.75 },
+    });
+
+    const events = await pendingWalkEvents();
+    expect(events.length).toBe(3);
+    // fresh ids per attempt — never a shared id between two grade events
+    expect(events[0]!.id).not.toBe(events[1]!.id);
+    // chronological: both grades ride BEFORE the complete (the
+    // no_graded_answers guard passes on replay)
+    expect(events[0]!.kind).toBe('grade');
+    expect(events[1]!.kind).toBe('grade-block');
+    expect(events[2]!.kind).toBe('complete');
+  });
+
+  it('CP-3: the replayed grade body carries the server dedupe key (clientWalkEventId) and deletes only after 2xx+ok', async () => {
+    await enqueueWalkEvent({
+      kind: 'grade',
+      chapterSlug: CHAPTER,
+      stationSlug: STATION,
+      body: {
+        action: 'grade',
+        chapterSlug: CHAPTER,
+        stationSlug: STATION,
+        exerciseId: 'ex-1',
+        attemptNo: 1,
+        answer: { kind: 'option', optionId: 'opt-a' },
+      },
+      id: 'grade-evt-1',
+    });
+
+    const calls: { body: Record<string, unknown> }[] = [];
+    globalThis.fetch = vi.fn(async (_url: unknown, init?: { body?: string }) => {
+      calls.push({ body: JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown> });
+      return jsonResponse({ ok: true, data: { outcome: { correct: true } } });
+    }) as unknown as typeof fetch;
+
+    const result = await syncWalkEvents();
+    expect(result.sent).toBe(1);
+    expect(result.remaining).toBe(0);
+    // the dedupe key rides the replayed body
+    expect((calls[0]!.body as { clientWalkEventId?: string }).clientWalkEventId).toBe('grade-evt-1');
+    expect((calls[0]!.body as { action?: string }).action).toBe('grade');
+  });
 });
 
-describe('the idb v3 contract (the upgrade-safety law)', () => {
-  it('v3 adds the walks store and gates the v1→v2 rekey on oldVersion', async () => {
+describe('the idb v3/v4 contract (the upgrade-safety law)', () => {
+  it('the walks store (v3) + the meta store (v4) ride additively and the v1→v2 rekey stays gated on oldVersion', async () => {
     const { readFileSync } = await import('node:fs');
     const path = await import('node:path');
     const src = readFileSync(path.join(process.cwd(), 'src/modules/offline/idb.ts'), 'utf-8');
-    expect(src).toContain('DB_VERSION = 3');
+    expect(src).toContain('DB_VERSION = 4');
     expect(src).toContain("WALK_STORE = 'walks'");
+    expect(src).toContain("META_STORE = 'meta'");
     /* the upgrade-safety gate: an already-scoped v2 store must never be
      * re-keyed to legacy on the v3 (or any future) upgrade. */
     expect(src).toContain('const needsV2Rekey = oldVersion < 2;');

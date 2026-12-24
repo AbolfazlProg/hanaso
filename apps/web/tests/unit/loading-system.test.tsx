@@ -152,12 +152,101 @@ describe('the loading contracts (CP-8)', () => {
       'src/app/settings/loading.tsx',
     ];
     for (const route of routes) {
-      expect(readFileSync(join(process.cwd(), route), 'utf-8')).toContain('SkeletonPage');
+      expect(readFileSync(join(process.cwd(), route), 'utf-8')).toContain('Skeleton');
     }
   });
 
   it('the top progress bar is mounted in the root layout', () => {
     const layout = readFileSync(join(process.cwd(), 'src/app/layout.tsx'), 'utf-8');
     expect(layout).toContain('TopProgressBar');
+  });
+});
+
+/* ================================================================ */
+/* CP-1 (UX/OFFLINE/PERF/REVIEW 2026-12-24) — the ROUTE-FIDELITY law:
+ * every route's loading boundary renders ITS OWN fidelity skeleton (the
+ * ghost of the real page), never the generic SkeletonPage frame. The
+ * skeleton's root <main> must carry the REAL page's main classes. */
+describe('the route-fidelity skeletons (CP-1)', () => {
+  afterEach(cleanup);
+
+  const ROUTE_MAINS: Array<[string, string, string]> = [
+    [
+      'src/app/loading.tsx',
+      'HomeRouteSkeleton',
+      'mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 pb-nav-safe pt-6',
+    ],
+    [
+      'src/app/learn/loading.tsx',
+      'LearnRouteSkeleton',
+      'mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-6 px-4 pb-nav-safe pt-10',
+    ],
+    [
+      'src/app/learn/[chapter]/journey/[station]/loading.tsx',
+      'StationRouteSkeleton',
+      'mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-6',
+    ],
+    [
+      'src/app/review/loading.tsx',
+      'ReviewHubRouteSkeleton',
+      'mx-auto min-h-dvh w-full max-w-2xl px-4 pb-nav-safe pt-10',
+    ],
+    [
+      'src/app/library/loading.tsx',
+      'LibraryRouteSkeleton',
+      'mx-auto flex w-full max-w-2xl flex-col px-4 pb-nav-safe pt-4',
+    ],
+    [
+      'src/app/stats/loading.tsx',
+      'StatsRouteSkeleton',
+      'mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-nav-safe pt-6',
+    ],
+    [
+      'src/app/settings/loading.tsx',
+      'SettingsRouteSkeleton',
+      'mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-nav-safe pt-6',
+    ],
+  ];
+
+  it('every route loading boundary renders its FIDELITY skeleton (not the generic frame)', () => {
+    for (const [route, component] of ROUTE_MAINS) {
+      const source = readFileSync(join(process.cwd(), route), 'utf-8');
+      expect(source, route).toContain(component);
+      expect(source, route).not.toContain('SkeletonPage');
+    }
+  });
+
+  it('each fidelity skeleton frame carries the REAL page main classes (the geometry mirror)', () => {
+    const skeletons = readFileSync(join(process.cwd(), 'src/components/loading/route-skeletons.tsx'), 'utf-8');
+    for (const [, , mainClass] of ROUTE_MAINS) {
+      /* PageFrame routes carry mainClass="..."; the station skeleton renders
+       * its own <main className="..."> (no site nav — immersive). Either way
+       * the REAL page's main classes must appear verbatim. */
+      const viaFrame = skeletons.includes(`mainClass="${mainClass}`);
+      const viaMain = skeletons.includes(`<main className="${mainClass}`);
+      expect(viaFrame || viaMain, mainClass).toBe(true);
+    }
+  });
+
+  it('the skeletons use the calm ink-shimmer and the honest aria label', () => {
+    const skeletons = readFileSync(join(process.cwd(), 'src/components/loading/route-skeletons.tsx'), 'utf-8');
+    expect(skeletons).toContain('ink-shimmer');
+    expect(skeletons).toContain('در حال بارگذاری');
+  });
+
+  it('the composite-kana skeleton mirrors the REAL composite row (no aspect-square box)', () => {
+    const canvas = readFileSync(join(process.cwd(), 'src/components/writing/kana-writing-canvas.tsx'), 'utf-8');
+    const skeletonBlock = canvas.slice(
+      canvas.indexOf('data-kana-writing-skeleton'),
+      canvas.indexOf('data-kana-writing-composite'),
+    );
+    /* the skeleton's container is the REAL composite row (flex + the same gap law) */
+    expect(skeletonBlock).toContain('flex w-full max-w-[26rem] flex-nowrap items-end justify-center gap-[2%]');
+    /* the OLD floating square (an aspect-square CONTAINER) is gone — the
+     * aspect ratio now lives only on the inner part boxes, exactly like the
+     * real composite */
+    expect(skeletonBlock).not.toMatch(/className=\{?`aspect-square w-full/);
+    /* the real composite keeps its law unchanged */
+    expect(canvas).toContain('data-kana-writing-composite');
   });
 });

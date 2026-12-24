@@ -1,9 +1,10 @@
 /**
- * OFFLINE-FIRST CP-8 — the review hub skeleton: the primary «مرور همه»
- * door + the category doors + the offline box (the structural match).
+ * OFFLINE-FIRST CP-8 + CP-1 (UX/PERF/REVIEW 2026-12-24): the review hub
+ * skeleton — the FIDELITY ghost (the indigo «مرور همه» door, the category
+ * doors, the library row, the offline box).
  */
-import { SkeletonPage } from '@/components/loading/skeletons';
+import { ReviewHubRouteSkeleton } from '@/components/loading/route-skeletons';
 
 export default function Loading() {
-  return <SkeletonPage cards={4} rows={3} />;
+  return <ReviewHubRouteSkeleton />;
 }

@@ -282,35 +282,64 @@ const GRADE_NUM: Record<'again' | 'hard' | 'good' | 'easy', 1 | 2 | 3 | 4> = {
   easy: 4,
 };
 
-async function writingEnabledRow(userId: string): Promise<boolean> {
+/* ------------------------------------------------------------- CP6 (2026-12-24)
+ * THE PREF-ROW DE-DUPE: one Home load read the SAME vocab_writing_prefs row
+ * up to 11× (enroll / coverage / queue / forecast / stats each read writing
+ * + speaking separately, the queue adds kanji-display). The row is
+ * per-LEARNER display state, so a process-local 2-second memo collapses a
+ * page load to ONE read; the setters are write-through (they invalidate),
+ * so a settings flip is visible immediately on THIS process and within 2s
+ * on any other. */
+interface VocabWritingPrefsRead {
+  enabled: boolean;
+  speakingEnabled: boolean;
+  kanjiDisplayEnabled: boolean;
+  expiresAt: number;
+}
+
+const VOCAB_PREFS_TTL_MS = 2_000;
+const vocabPrefsMemo = new Map<string, VocabWritingPrefsRead>();
+
+async function readWritingPrefsRow(userId: string): Promise<VocabWritingPrefsRead> {
+  const hit = vocabPrefsMemo.get(userId);
+  if (hit && hit.expiresAt > Date.now()) return hit;
   const { db } = getDbClient();
   const [row] = await db
-    .select({ enabled: vocabWritingPrefs.enabled })
+    .select({
+      enabled: vocabWritingPrefs.enabled,
+      speakingEnabled: vocabWritingPrefs.speakingEnabled,
+      kanjiDisplayEnabled: vocabWritingPrefs.kanjiDisplayEnabled,
+    })
     .from(vocabWritingPrefs)
     .where(eq(vocabWritingPrefs.userId, userId))
     .limit(1);
-  return row ? row.enabled : true;
+  const value: VocabWritingPrefsRead = {
+    enabled: row?.enabled ?? true,
+    speakingEnabled: row?.speakingEnabled ?? true,
+    kanjiDisplayEnabled: row?.kanjiDisplayEnabled ?? true,
+    expiresAt: Date.now() + VOCAB_PREFS_TTL_MS,
+  };
+  if (vocabPrefsMemo.size > 5_000) vocabPrefsMemo.clear();
+  vocabPrefsMemo.set(userId, value);
+  return value;
+}
+
+/** The settings setters invalidate the memo (write-through). */
+function invalidateWritingPrefs(userId: string): void {
+  vocabPrefsMemo.delete(userId);
+}
+
+async function writingEnabledRow(userId: string): Promise<boolean> {
+  return (await readWritingPrefsRow(userId)).enabled;
 }
 
 async function speakingEnabledRow(userId: string): Promise<boolean> {
-  const { db } = getDbClient();
-  const [row] = await db
-    .select({ enabled: vocabWritingPrefs.speakingEnabled })
-    .from(vocabWritingPrefs)
-    .where(eq(vocabWritingPrefs.userId, userId))
-    .limit(1);
-  return row ? row.enabled : true;
+  return (await readWritingPrefsRow(userId)).speakingEnabled;
 }
 
 /** WRITING-UX §7 — display-only choice (default ON: the personalized form). */
 async function kanjiDisplayEnabledRow(userId: string): Promise<boolean> {
-  const { db } = getDbClient();
-  const [row] = await db
-    .select({ enabled: vocabWritingPrefs.kanjiDisplayEnabled })
-    .from(vocabWritingPrefs)
-    .where(eq(vocabWritingPrefs.userId, userId))
-    .limit(1);
-  return row ? row.enabled : true;
+  return (await readWritingPrefsRow(userId)).kanjiDisplayEnabled;
 }
 
 /* ------------------------------------------------- in-memory (DEV/TEST) */
@@ -1394,6 +1423,7 @@ export class PgVocabSrsStore implements VocabSrsStore {
       .insert(vocabWritingPrefs)
       .values({ userId, enabled, updatedAt: now })
       .onConflictDoUpdate({ target: vocabWritingPrefs.userId, set: { enabled, updatedAt: now } });
+    invalidateWritingPrefs(userId); // CP6: write-through
   }
 
   async speakingEnabled(userId: string): Promise<boolean> {
@@ -1406,6 +1436,7 @@ export class PgVocabSrsStore implements VocabSrsStore {
       .insert(vocabWritingPrefs)
       .values({ userId, speakingEnabled: enabled, updatedAt: now })
       .onConflictDoUpdate({ target: vocabWritingPrefs.userId, set: { speakingEnabled: enabled, updatedAt: now } });
+    invalidateWritingPrefs(userId); // CP6: write-through
   }
 
   async kanjiDisplayEnabled(userId: string): Promise<boolean> {
@@ -1418,6 +1449,7 @@ export class PgVocabSrsStore implements VocabSrsStore {
       .insert(vocabWritingPrefs)
       .values({ userId, kanjiDisplayEnabled: enabled, updatedAt: now })
       .onConflictDoUpdate({ target: vocabWritingPrefs.userId, set: { kanjiDisplayEnabled: enabled, updatedAt: now } });
+    invalidateWritingPrefs(userId); // CP6: write-through
   }
 }
 

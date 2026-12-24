@@ -1,0 +1,26 @@
+{
+  "mission": "CP6 — Home loader query fan-out, measured on real PostgreSQL 18 (local portable install, port 5433)",
+  "measuredAt": "2026-12-24",
+  "learnerFixture": "6 completed ch01 stations + 10 due vocab + 10 due kana + 3 due legacy cards + prefs(timezone,dailyGoal)",
+  "before": {
+    "composition": "serial (page.tsx as shipped at b84d8ff4): resolveHome → backfill → resolveReviewStats → resolveAccountDoor → resolveReviewForecast",
+    "totalMs": 36.0,
+    "queryCount": 55,
+    "maxConcurrent": 24,
+    "duplicates": {
+      "vocab_writing_prefs_row_reads": 11,
+      "note": "enroll/coverage/queue/forecast/stats each read writing+speaking separately; the queue adds kanji-display"
+    }
+  },
+  "after": {
+    "composition": "loadHomeData (parallel): backfill → [resolveHome ∥ resolveReviewStats ∥ resolveAccountDoor] → forecast(home.timezone); resolveHome fans internally (journey ∥ per-chapter states ∥ countDue ∥ prefs→activity)",
+    "totalMs": 35.9,
+    "queryCount": 49,
+    "maxConcurrent": 28,
+    "duplicates": {
+      "vocab_writing_prefs_row_reads": 0,
+      "note": "the 2s write-through memo (invalidateWritingPrefs on every setter); 1 read on the coldest path"
+    }
+  },
+  "wallTimeNote": "the local PG18 is fast enough that the wall time is flat (36.0 → 35.9 ms); the wins are the -11% query count, the 11×→0 duplicate pref-row reads and the composition-level overlap (maxConcurrent 24 → 28) — the overlap matters on the loaded 1-core VPS, where the serial chain's phases queue behind each other"
+}

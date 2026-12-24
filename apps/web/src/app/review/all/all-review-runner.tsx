@@ -95,6 +95,52 @@ export interface AllRunnerEntry {
   /** WRITING-UX §7: the learner's kanji-display choice rides the entry so
    *  the embedded vocab runner's fronts match /review/vocab exactly. */
   vocabKanjiDisplay?: boolean;
+  /** CP7 (2026-12-24): the learning/relearning card entered the session
+   *  through the learn-ahead window (its minute-step was still in the
+   *  future at build time — Anki's law: the card stays in the session
+   *  when the runnable deck drains). The header shows the honest
+   *  «جلوتر از موعد» badge. */
+  early?: boolean;
+}
+
+/** CP7 — the drained-deck learning-loop summary (GET /api/review/all →
+ *  `early`): the learning/relearning cards whose minute-step is still in
+ *  the future. `null` = nothing remains → the honest done screen. */
+interface LearningLoopSummary {
+  count: number;
+  nextDueAt: string;
+}
+
+/** The waiting state — the honest drain screen (CP7, Anki's learn-ahead
+ *  law): the runnable deck is empty but learning-loop cards remain; the
+ *  countdown ticks live and «الان جلو برو» re-enters the session (the
+ *  rebuild serves the learning cards early — the same law Anki applies
+ *  when its queue drains). */
+function LearningLoopWait({ early, onGoNow }: { early: LearningLoopSummary; onGoNow: () => void }) {
+  const dueMs = Date.parse(early.nextDueAt);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const t = window.setInterval(() => setNowMs(Date.now()), 15_000);
+    return () => window.clearInterval(t);
+  }, []);
+  const minutes = Math.max(0, Math.ceil((dueMs - nowMs) / 60_000));
+  return (
+    <div role="status" className="flex flex-col gap-3 rounded-2xl border-2 border-indigo/40 bg-card p-8 text-center">
+      <p className="text-h3 font-black text-indigo-deep">{fa.reviewHub.earlyBadge}</p>
+      <p className="text-body font-bold text-ink">{fa.reviewHub.learningLoopTitle(early.count)}</p>
+      <p className="text-small text-ink-soft">{fa.reviewHub.learningLoopNext(minutes)}</p>
+      <div className="mt-2 flex flex-wrap justify-center gap-3">
+        <button
+          type="button"
+          onClick={onGoNow}
+          className="flex h-12 w-fit items-center gap-2 rounded-lg bg-indigo px-6 text-body font-bold text-paper transition-colors hover:bg-indigo-deep"
+        >
+          {fa.reviewHub.learningLoopGoNow}
+          <ArrowRight aria-hidden className="size-4" />
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export function AllReviewRunner({
@@ -330,6 +376,59 @@ export function AllReviewRunner({
 
   const done = entries.length === 0 || index >= entries.length;
 
+  /* CP7 — the honest drain state: when the runnable deck drains, the runner
+   *  asks the server ONCE whether learning/relearning cards remain (their
+   *  minute-step still in the future — they entered nothing because the deck
+   *  was non-empty at build time, or they re-stepped during this session's
+   *  ratings). If they exist, the WAITING STATE replaces the done screen
+   *  (Anki's learn-ahead law). Offline/local sessions and a failed fetch fall
+   *  back to the plain done screen — never a fake wait. */
+  const [earlyInfo, setEarlyInfo] = useState<LearningLoopSummary | null>(null);
+  const [earlyChecked, setEarlyChecked] = useState(false);
+  useEffect(() => {
+    if (!done || offline) {
+      setEarlyInfo(null);
+      setEarlyChecked(false);
+      return;
+    }
+    let cancelled = false;
+    setEarlyChecked(false);
+    fetch('/api/review/all', { cache: 'no-store' })
+      .then(async (res) => (res.ok ? await res.json() : null))
+      .then((body) => {
+        if (cancelled) return;
+        const early =
+          body &&
+          typeof body === 'object' &&
+          'data' in body &&
+          body.data &&
+          typeof body.data === 'object' &&
+          'early' in body.data
+            ? ((body.data as { early?: LearningLoopSummary | null }).early ?? null)
+            : null;
+        setEarlyInfo(early);
+        setEarlyChecked(true);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setEarlyInfo(null);
+          setEarlyChecked(true);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [done, offline]);
+
+  /* «الان جلو برو» — the learn-ahead re-entry: an EXPLICIT user action (never
+   *  the forced-reload law's target — that law is about sync machinery): the
+   *  page reload re-runs the server load; the pinned session (finished —
+   *  pointer at the end) REBUILDS from the live queue, and the learning cards
+   *  within the window re-enter and are served early. */
+  const goNow = useCallback(() => {
+    window.location.reload();
+  }, []);
+
   if (loadFailed) {
     return (
       <div role="alert" className="rounded-2xl border-2 border-error/40 bg-card p-6 text-center">
@@ -342,6 +441,31 @@ export function AllReviewRunner({
   }
 
   if (done) {
+    /* CP7 — the honest drain: learning-loop cards remain → the WAITING
+     *  STATE, not the done screen (their minute-step is still in the
+     *  future; Anki's law keeps them in the session). `earlyChecked` gates
+     *  the fetch-in-flight moment so the done screen never flashes first. */
+    if (!offline && earlyChecked && earlyInfo && earlyInfo.count > 0) {
+      return (
+        <div className="flex flex-col gap-3">
+          <LearningLoopWait early={earlyInfo} onGoNow={() => void goNow()} />
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/review"
+              className="flex h-12 w-fit items-center gap-2 rounded-lg border border-ink px-6 text-body font-bold text-ink transition-colors hover:bg-indigo-wash"
+            >
+              {fa.vocabReview.backToReview}
+            </Link>
+            <Link
+              href="/"
+              className="flex h-12 w-fit items-center gap-2 rounded-lg border border-ink/30 px-6 text-body font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+            >
+              {fa.kanaReview.backHome}
+            </Link>
+          </div>
+        </div>
+      );
+    }
     return (
       <div role="status" className="flex flex-col gap-3 rounded-2xl border-2 border-success/50 bg-card p-8 text-center">
         <p className="text-h3 font-black text-success">{fa.reviewHub.reviewAllEmpty}</p>
@@ -378,7 +502,9 @@ export function AllReviewRunner({
             ? fa.idiomReview.kindIdiom
             : fa.vocabReview.kindLegacy;
 
-  /** The view's filter badge — the ONLY difference between the views. */
+  /** The view's filter badge — the ONLY difference between the views. CP8:
+   *  the two-label law — no «عبارت» badge exists (a stale phrases ref
+   *  defensively reads اصطلاح, its home under the new taxonomy). */
   const categoryLabel = (c: ReviewCategory | 'all'): string =>
     c === 'kana'
       ? fa.vocabReview.kindKana
@@ -388,11 +514,9 @@ export function AllReviewRunner({
           ? 'کانجی'
           : c === 'grammar'
             ? 'گرامر'
-            : c === 'idiom'
+            : c === 'idiom' || c === 'phrases'
               ? 'اصطلاح'
-              : c === 'phrases'
-                ? 'عبارت'
-                : fa.vocabReview.kindLegacy;
+              : fa.vocabReview.kindLegacy;
 
   /* The unified deck transition state — DIRECTION-PASS: the swap state is
    * applied via the stylesheet (`data-all-swap` on the section → transform
@@ -421,7 +545,13 @@ export function AllReviewRunner({
           button: the card owns the space and skipping is a swipe. */}
       <SessionHeader
         counter={fa.vocabReview.counter((primaryOrder?.[index] ?? index + 1) - 1, primaryTotal ?? entries.length)}
-        extraBadge={filter === 'all' ? kindLabel : categoryLabel(filter)}
+        extraBadge={
+          entry.early
+            ? `${filter === 'all' ? kindLabel : categoryLabel(filter)} · ${fa.reviewHub.earlyBadge}`
+            : filter === 'all'
+              ? kindLabel
+              : categoryLabel(filter)
+        }
       />
 
       {advanceErr ? (

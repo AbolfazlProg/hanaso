@@ -1,8 +1,9 @@
 /**
- * OFFLINE-FIRST CP-8 — the library skeleton: the card repository rows.
+ * OFFLINE-FIRST CP-8 + CP-1 (UX/PERF/REVIEW 2026-12-24): the library
+ * skeleton — the FIDELITY ghost (title row, tab pills, repository rows).
  */
-import { SkeletonPage } from '@/components/loading/skeletons';
+import { LibraryRouteSkeleton } from '@/components/loading/route-skeletons';
 
 export default function Loading() {
-  return <SkeletonPage cards={1} rows={6} />;
+  return <LibraryRouteSkeleton />;
 }

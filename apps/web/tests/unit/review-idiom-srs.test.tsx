@@ -349,7 +349,11 @@ describe('⑦ the whole idiom carries exactly ONE FSRS schedule', () => {
       NOW,
     );
     expect(res.outcome).toBe('applied');
-    expect(await store.listDueQueue(USER, NOW, 50)).toHaveLength(0);
+    // the ONE schedule advanced: the card's 10m step is in the future — CP7's
+    // learn-ahead law keeps it in the SESSION (marked early), never a due serve
+    const afterRating = await store.listDueQueue(USER, NOW, 50);
+    expect(afterRating).toHaveLength(1);
+    expect(afterRating[0]!.early).toBe(true);
     const cards = await store.listCards(USER);
     expect(cards[0]!.card.reps).toBe(1);
     expect(Object.keys(cards[0]!.modeStats)).toEqual([before.mode]);

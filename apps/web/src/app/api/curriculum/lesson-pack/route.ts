@@ -33,7 +33,12 @@ import {
   resolveLearnerJourney,
 } from '@/modules/curriculum/server';
 import { resolveJourney } from '@/modules/curriculum/journey';
-import { composeStationRunnerData, collectStationAssetUrls } from '@/modules/curriculum/station-payload';
+import {
+  composeStationRunnerData,
+  collectStationAssetUrls,
+  composeOfflineAnswerKey,
+  collectAnswerKeyAssetUrls,
+} from '@/modules/curriculum/station-payload';
 
 export const dynamic = 'force-dynamic';
 
@@ -147,11 +152,16 @@ export async function GET(req: Request): Promise<NextResponse> {
       if (isDraft(t.chapterSlug)) continue; // never packable, even explicitly
       const data = composeStationRunnerData(t.chapterSlug, t.stationSlug);
       if (!data) continue;
-      const assetUrls = collectStationAssetUrls(data);
+      /* CP-3: the pack's ANSWER KEY — the same-pack exception (the offline
+       * review deck's resolved cards). The ONLINE page payload NEVER carries
+       * this (SKL-013); only this auth-gated, no-store pack does, so the
+       * pack's exercises can be graded offline by the SAME pure grader. */
+      const answerKey = composeOfflineAnswerKey(t.chapterSlug, t.stationSlug);
+      const assetUrls = [...new Set([...collectStationAssetUrls(data), ...collectAnswerKeyAssetUrls(answerKey)])];
       /* The honest size estimate: the payload JSON + the audio assets the
        * preloader will fetch (measured, not guessed — the manual door shows
        * THIS number before downloading). */
-      const payloadBytes = JSON.stringify(data).length;
+      const payloadBytes = JSON.stringify(data).length + JSON.stringify(answerKey ?? {}).length;
       const assetBytes = assetUrls.length * 24 * 1024; // ~24KB mean per audio/asset
       stations.push({
         chapterSlug: t.chapterSlug,
@@ -159,6 +169,7 @@ export async function GET(req: Request): Promise<NextResponse> {
         stationTitleFa: data.stationTitleFa,
         chapterTitleFa: data.chapterTitleFa,
         data,
+        answerKey,
         assetUrls,
         sizeEstimateBytes: payloadBytes + assetBytes,
       });

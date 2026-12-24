@@ -24,6 +24,7 @@ import { readLessonPack, saveLessonPack, isLessonPackFresh, type LessonPackRecor
 import { writeLearnerScope } from './learner-scope';
 import { readOfflineMode } from './mode';
 import type { StationRunnerData } from '@/modules/curriculum/station-payload';
+import type { OfflineAnswerKey } from '@/modules/curriculum/grade-key';
 
 export type LessonDownloadState = 'none' | 'fresh' | 'stale';
 
@@ -57,6 +58,7 @@ interface PackStation {
   stationTitleFa?: string;
   chapterTitleFa?: string;
   data: StationRunnerData;
+  answerKey?: OfflineAnswerKey | null;
   assetUrls: string[];
   sizeEstimateBytes: number;
 }
@@ -209,6 +211,7 @@ export async function downloadLessonPack(chapterSlug: string, stationSlug: strin
       chapterSlug: station.chapterSlug,
       stationSlug: station.stationSlug,
       data: station.data,
+      ...(station.answerKey ? { answerKey: station.answerKey } : {}),
       assetUrls: station.assetUrls,
       sizeEstimateBytes: station.sizeEstimateBytes,
     });

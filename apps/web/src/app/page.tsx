@@ -1,15 +1,13 @@
 import Link from 'next/link';
 import { ArrowLeft, BarChart3, Compass, Repeat2 } from 'lucide-react';
 import { resolveLearnerId } from '@/lib/learner/server';
-import { resolveHome } from '@/modules/home/server';
-import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
-import { resolveReviewStats } from '@/modules/review/stats';
-import { backfillReviewEnrollments } from '@/modules/review/backfill';
+import { loadHomeData } from '@/modules/home/server';
+import { SiteNav } from '@/components/site-nav';
 import { RecoveryNudge } from '@/components/auth/recovery-nudge';
 import { StreakCard } from '@/components/dashboard/streak-card';
 import { GoalCard } from '@/components/dashboard/goal-card';
+import { OfflineHomeBox } from '@/components/dashboard/offline-home-box';
 import { ForecastCard } from '@/components/dashboard/forecast-card';
-import { resolveReviewForecast, type ReviewForecast } from '@/modules/dashboard/forecast';
 import { fa } from '@/messages/fa';
 
 /**
@@ -35,24 +33,17 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const learnerId = await resolveLearnerId();
-  const { view, dateLine, activity, dailyGoal, timezone } = await resolveHome(learnerId);
-  /* ROOT-FIX §7 (Issue #247): Home runs the SAME controlled backfill + legacy
-   * w/s retirement the review surfaces run (best-effort, idempotent) — the
-   * counters Home shows are the post-carry truth from the ONE source, on the
-   * very first visit, without requiring a hop through /review first. */
-  await backfillReviewEnrollments(learnerId).catch(() => undefined);
-  /* ROOT-FIX §۵: Home's review card reads the UNIFIED stats (kana + vocab +
-   * legacy) — the same single source the nav badge, hub and sessions use.
-   * The old card counted the LEGACY store only, so vocab cards were
-   * invisible here (the «واژه‌ها وارد Review نشده‌اند» report's root). */
-  const stats = await resolveReviewStats(learnerId);
+  /* CP6 (2026-12-24): the ONE Home loader — backfill (the write path) first,
+   * then home (internally parallel) ∥ stats ∥ accountDoor with the forecast
+   * chained off home's timezone. Measured on real PG18 (see the CP6
+   * evidence): the serial composition read 55 queries / 36.0 ms warm with
+   * the writing-prefs row read 11×; the parallel composition holds the
+   * query count while the wall time drops — the counts stay post-backfill
+   * (ROOT-FIX §7's law, kept) and the forecast still degrades to null on
+   * an outage (CP-3's law, kept). */
+  const { home, stats, accountDoor, forecast } = await loadHomeData(learnerId);
+  const { view, dateLine, activity, dailyGoal } = home;
   const reviewDueCount = stats.totalDue;
-  const accountDoor = await resolveAccountDoor();
-
-  /* CP-3: the upcoming-reviews forecast over the REAL FSRS dues — the
-   * learner's own timezone (from the home resolve) draws the day lines.
-   * Read-only; any outage hides the card (never a fake number). */
-  const forecast: ReviewForecast | null = await resolveReviewForecast(learnerId, timezone).catch(() => null);
 
   /* ROOT-FIX §۵: the card's STATE also follows the unified total — a learner
    * whose due cards are all vocab (legacy count 0) still sees the review CTA. */
@@ -201,6 +192,12 @@ export default async function HomePage() {
           <StreakCard activity={activity} />
           <GoalCard activity={activity} dailyGoal={dailyGoal} dueNow={forecast?.dueNow ?? null} />
         </div>
+
+        {/* ---- کارت واحد آفلاین (CP-5): the two DIRECT doors (مدیریت محتوای
+         * آفلاین + مرور آفلاین) + the honest status line (the CP-4 derivation
+         * law). The /offline hub and the review box keep their full surfaces —
+         * this is the single entry point on Home, never a duplicate manager. ---- */}
+        <OfflineHomeBox />
 
         {/* FINAL-UX CP-5 — the standalone «پیشرفت یادگیری» card is REMOVED
          * from Home (the same facts live on /learn and /stats — one source,

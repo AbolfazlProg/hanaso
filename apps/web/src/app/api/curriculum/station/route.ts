@@ -11,6 +11,7 @@ import {
   gradeExerciseAnswer,
   redactExerciseAnswerKeys,
   findBlockAnswer,
+  gradeOfflineBlock,
   type ExerciseAnswerPayload,
 } from '@/modules/curriculum';
 /* KANJI-WRITE-FIX §۱ — the walk view of a station (kanji writing decks travel
@@ -25,8 +26,8 @@ import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc
 import { isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 import { resumeFreshness, parseActivityAt } from '@/modules/curriculum/resume-policy';
 import { completeStationWalk } from '@/lib/poc/completions';
+import { persianReadingByKana } from '@/modules/curriculum/station-payload';
 import type { StationState } from '@/modules/curriculum/types';
-import type { Chapter } from '@/modules/curriculum/types';
 
 /**
  * POST /api/curriculum/station — island station walk events (TASK-LEARNING-01).
@@ -58,6 +59,8 @@ const answerSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('text'), text: z.string().min(1).max(4000) }),
 ]);
 
+const clientEventIdSchema = z.string().min(8).max(80);
+
 const bodySchema = z.discriminatedUnion('action', [
   z.object({
     action: z.literal('grade'),
@@ -66,6 +69,10 @@ const bodySchema = z.discriminatedUnion('action', [
     exerciseId: z.string().min(1),
     attemptNo: z.number().int().min(1).max(3),
     answer: answerSchema,
+    /* CP-3: the offline replay's idempotency key (clientWalkEventId) — a
+     * replayed grade event counts its attempt EXACTLY ONCE (the dedupe
+     * table). Absent on the normal online path — behavior unchanged. */
+    clientWalkEventId: clientEventIdSchema.optional(),
   }),
   z.object({
     /** Block-interaction grading (guided-discovery / prediction / integrate replies):
@@ -76,6 +83,7 @@ const bodySchema = z.discriminatedUnion('action', [
     blockId: z.string().min(1),
     stepIndex: z.number().int().min(0).optional(),
     answer: answerSchema,
+    clientWalkEventId: clientEventIdSchema.optional(),
   }),
   z.object({
     action: z.literal('enter'),
@@ -141,28 +149,6 @@ const bodySchema = z.discriminatedUnion('action', [
     durationMs: z.number().int().min(0).max(3_600_000),
   }),
 ]);
-
-/**
- * TASK-LEARNING-10 §3 — authored Persian reading per kana id, derived from the
- * chapter's recognition exercises (their correct option label IS the authored
- * Persian reading — «»-stripped for a clean feedback display). First authored
- * label wins (stable order). Cached per chapter slug: the bank is static
- * in-process, so repeated grade calls never rescan it.
- */
-const persianReadingCache = new Map<string, Map<string, string>>();
-function persianReadingByKana(chapter: Chapter): Map<string, string> {
-  const cached = persianReadingCache.get(chapter.slug);
-  if (cached) return cached;
-  const map = new Map<string, string>();
-  for (const ex of Object.values(chapter.exercises)) {
-    if (ex.type !== 'kana-recognition' || !ex.targetConcept || map.has(ex.targetConcept)) continue;
-    const correct = ex.options?.find((o) => o.id === ex.correctOptionId);
-    const label = correct?.label?.replace(/[«»]/g, '').trim();
-    if (label) map.set(ex.targetConcept, label);
-  }
-  persianReadingCache.set(chapter.slug, map);
-  return map;
-}
 
 export async function POST(req: Request) {
   /*
@@ -399,6 +385,24 @@ async function handleStationPost(req: Request): Promise<Response> {
     }
     const outcome = gradeExerciseAnswer(exercise, payload.answer as ExerciseAnswerPayload, payload.attemptNo);
     /*
+     * CP-3 (offline grade dedupe): a replayed offline grade event carries
+     * its clientWalkEventId — the FIRST replay applies the side effects
+     * (attempt increment + learning events); a duplicate is a spent no-op
+     * that still answers with the (pure, identical) outcome + already:true
+     * so the sync engine can delete the event. The online path (no id)
+     * behaves exactly as before.
+     */
+    let freshEvent = true;
+    if (payload.clientWalkEventId) {
+      freshEvent = await store.recordStationClientEvent(
+        userId,
+        payload.clientWalkEventId,
+        payload.chapterSlug,
+        station.slug,
+        'grade',
+      );
+    }
+    /*
      * TASK-HANASO-22 (owner feedback redesign): the answer's audio + reading
      * card attach ONLY to a CORRECT outcome or a REVEAL (ladder level ≥ 3 —
      * attempt 3, where the answer is intentionally shown). Attaching them at
@@ -460,31 +464,35 @@ async function handleStationPost(req: Request): Promise<Response> {
         latin: '',
       };
     }
-    await store.incrementAttempts(userId, station.slug);
-    // TASK-LEARNING-06: analytics contract (in-memory store — pipeline = M6) +
-    // weak-point signal when the F-ladder is exhausted (#106/F4).
-    recordLearningEvent(
-      'exercise_answered',
-      {
-        exercise_id: exercise.id,
-        type: exercise.type,
-        correct: outcome.correct,
-        attempt_no: payload.attemptNo,
-      },
-      userId,
-    );
-    if (!outcome.correct && outcome.level >= 3) {
+    if (freshEvent) {
+      await store.incrementAttempts(userId, station.slug);
+      // TASK-LEARNING-06: analytics contract (in-memory store — pipeline = M6) +
+      // weak-point signal when the F-ladder is exhausted (#106/F4).
       recordLearningEvent(
-        'exercise_weak_point',
+        'exercise_answered',
         {
           exercise_id: exercise.id,
-          station_id: station.slug,
-          ...(exercise.referenceBlockId ? { reference_block_id: exercise.referenceBlockId } : {}),
+          type: exercise.type,
+          correct: outcome.correct,
+          attempt_no: payload.attemptNo,
         },
         userId,
       );
+      if (!outcome.correct && outcome.level >= 3) {
+        recordLearningEvent(
+          'exercise_weak_point',
+          {
+            exercise_id: exercise.id,
+            station_id: station.slug,
+            ...(exercise.referenceBlockId ? { reference_block_id: exercise.referenceBlockId } : {}),
+          },
+          userId,
+        );
+      }
     }
-    return NextResponse.json(ok({ outcome }), { headers: { 'cache-control': 'no-store' } });
+    return NextResponse.json(ok({ outcome, ...(!freshEvent ? { already: true } : {}) }), {
+      headers: { 'cache-control': 'no-store' },
+    });
   }
 
   if (payload.action === 'grade-block') {
@@ -495,39 +503,28 @@ async function handleStationPost(req: Request): Promise<Response> {
         { status: 404 },
       );
     }
-    let correct = false;
-    if (found.blockKind === 'userReply') {
-      const ans = payload.answer as ExerciseAnswerPayload;
-      if (ans.kind === 'option' && found.correctOptionId) correct = ans.optionId === found.correctOptionId;
-      if (ans.kind === 'build') {
-        const orderOk =
-          found.acceptedOrders?.some(
-            (o) => o.length === ans.chipOrder.length && o.every((id, i) => ans.chipOrder[i] === id),
-          ) ?? true;
-        const nameOk = found.nameSlotChipId ? (ans.nameValue ?? '').trim().length > 0 : true;
-        correct = orderOk && nameOk;
-      }
-    } else {
-      correct = payload.answer.kind === 'option' && payload.answer.optionId === found.correctOptionId;
+    /* CP-3: the comparator now lives in ONE place — gradeOfflineBlock
+     * (modules/curriculum/grade-key) serves the offline pack AND this route
+     * with the SAME pure law, byte-equal (moved verbatim from the previous
+     * inline logic — predictions/rule-slide asks keep their unscored
+     * warm-up semantics: the reveal teaches in BOTH outcomes). */
+    const { correct, feedbackFa } = gradeOfflineBlock(found, payload.answer as ExerciseAnswerPayload);
+    /* CP-3 (offline grade dedupe): the grade twin's law, verbatim. */
+    let freshBlockEvent = true;
+    if (payload.clientWalkEventId) {
+      freshBlockEvent = await store.recordStationClientEvent(
+        userId,
+        payload.clientWalkEventId,
+        payload.chapterSlug,
+        station.slug,
+        'grade-block',
+      );
     }
-    // Predictions are unscored warm-ups (COMPOSITION §۳-۲): the reveal is
-    // educational in BOTH outcomes, so return it regardless of correctness
-    // (TASK-LEARNING-02 — anchor prediction now server-graded).
-    // TASK-LEARNING-14: rule-slide micro-questions (rule-step/rule-contrast ask)
-    // follow the SAME prediction semantics — pretesting guesses are never
-    // punished; the reveal teaches either way.
-    const explainFa =
-      found.blockKind === 'userReply'
-        ? ''
-        : found.blockKind === 'prediction' || found.blockKind === 'rule-slide-ask'
-          ? found.explainFa
-          : correct
-            ? ''
-            : found.explainFa;
-    await store.incrementAttempts(userId, station.slug);
-    return NextResponse.json(ok({ outcome: { correct, level: 0 as const, feedbackFa: explainFa } }), {
-      headers: { 'cache-control': 'no-store' },
-    });
+    if (freshBlockEvent) await store.incrementAttempts(userId, station.slug);
+    return NextResponse.json(
+      ok({ outcome: { correct, level: 0 as const, feedbackFa }, ...(!freshBlockEvent ? { already: true } : {}) }),
+      { headers: { 'cache-control': 'no-store' } },
+    );
   }
 
   if (payload.action === 'writing-practice') {

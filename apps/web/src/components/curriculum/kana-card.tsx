@@ -1073,12 +1073,10 @@ export function KanaCard({
         <summary className="cursor-pointer select-none">منابع</summary>
         <p className="mt-1 leading-[var(--leading-fa)]">
           دادهٔ ضربه‌ها: KanjiVG (CC BY-SA 3.0) —{' '}
-          <a
-            href="/writing-data/licenses/README-KanjiVG.md"
-            className="text-ai underline"
-            target="_blank"
-            rel="noreferrer"
-          >
+          {/* CP-2 (2026-12-24): an INTERNAL same-origin document — a normal
+           * link, never a new-tab target (the tab law: internal links stay
+           * in the app window). */}
+          <a href="/writing-data/licenses/README-KanjiVG.md" className="text-ai underline">
             مجوز
           </a>
           {' · '}صدا: <MixedFaJaText text="VOICEVOX:ぞん子" />

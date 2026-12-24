@@ -247,12 +247,27 @@ export function KanaWritingCanvas({
   }
 
   if (availability === 'loading') {
+    /* CP-1 (2026-12-24): the composite skeleton mirrors the REAL composite
+     * row — the same flex-nowrap row, the same max-w, the same 58%/40% part
+     * fractions — so the load swap never changes the geometry (the old
+     * aspect-square square was a floating box that did not match the
+     * content and jumped the layout on arrival). */
     return (
       <div
-        className={`aspect-square w-full max-w-[26rem] animate-pulse rounded-lg bg-paper shadow-card @min-[42rem]:max-w-[44rem] ${className ?? ''}`}
+        className={`flex w-full max-w-[26rem] flex-nowrap items-end justify-center gap-[2%] @min-[42rem]:max-w-[44rem] ${className ?? ''}`}
+        dir="ltr"
+        style={{ unicodeBidi: 'isolate' }}
         data-kana-writing-skeleton
         aria-hidden
-      />
+      >
+        {parts.map((part, i) => (
+          <span
+            key={`skeleton-${part}-${i}`}
+            className="ink-shimmer block aspect-square rounded-lg bg-surface-warm"
+            style={{ width: i === 0 ? '58%' : SMALL_PART_FRACTION }}
+          />
+        ))}
+      </div>
     );
   }
   if (availability === 'data_missing' || !partsData) {

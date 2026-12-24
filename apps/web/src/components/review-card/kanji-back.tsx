@@ -111,7 +111,7 @@ function FacetAnswer({ card }: { card: KanjiSrsReviewCard }) {
         <ul className="flex w-full flex-col items-center gap-1">
           {card.readingWords.map((w) => (
             <li key={w.wordId} className="flex flex-wrap items-baseline justify-center gap-x-2" dir="ltr" lang="ja">
-              <JaBlock className="text-h3 font-black text-ink">
+              <JaBlock className="text-h3 font-medium text-ink">
                 <SmartJaText tokens={[{ surface: w.term, reading: w.readingKana }]} />
               </JaBlock>
               <span className="text-caption text-ink-soft" dir="rtl">
@@ -128,7 +128,7 @@ function FacetAnswer({ card }: { card: KanjiSrsReviewCard }) {
     return (
       <div className="flex w-full flex-col items-center gap-1" data-kanji-back-answer="writing">
         <p className="text-caption font-bold text-indigo-deep">{fa.kanjiReview.writingAnswerLabel}</p>
-        <JaBlock className="text-h1 font-black leading-none text-ink" data-kanji-answer-glyph>
+        <JaBlock className="text-h1 font-medium leading-none text-ink" data-kanji-answer-glyph>
           {card.literal}
         </JaBlock>
         <p className="text-caption text-ink-soft">
@@ -157,7 +157,7 @@ export function KanjiBack({ card, facetLabel }: { card: KanjiSrsReviewCard; face
     <div className="flex w-full min-h-0 flex-col items-center gap-2 text-center" data-kanji-back>
       {/* row 1 — THE GLYPH + the main meaning + the stroke count */}
       <div className="flex w-full items-center justify-center gap-3">
-        <JaBlock className="text-h1 font-black leading-none text-ink" data-kanji-back-glyph>
+        <JaBlock className="text-h1 font-medium leading-none text-ink" data-kanji-back-glyph>
           {card.literal}
         </JaBlock>
         <div className="flex flex-col items-start gap-0.5">

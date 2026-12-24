@@ -43,8 +43,12 @@ import { resolveWordDisplayForm } from '@/modules/vocab-srs/word-form';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { fa } from '@/messages/fa';
 
-/** The Repository's tab keys — the review engines' own categories. */
-export type LibraryTabKey = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases';
+/** The Repository's tab keys — the review engines' own categories. CP8
+ *  (the two-label law): the `phrases` tab is GONE — its legacy rows split
+ *  by the item's own law (single-word → واژه rides with the vocab tab's
+ *  lesson-word section; multi-word + dialogue lines → اصطلاح, the idiom
+ *  tab's rows). */
+export type LibraryTabKey = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom';
 
 /** The ONE place a future review engine registers its library presence. */
 export const LIBRARY_TABS: ReadonlyArray<{
@@ -58,7 +62,6 @@ export const LIBRARY_TABS: ReadonlyArray<{
   { key: 'kanji', label: fa.library.tabKanji, rich: false },
   { key: 'grammar', label: fa.library.tabGrammar, rich: false },
   { key: 'idiom', label: fa.library.tabIdiom, rich: false },
-  { key: 'phrases', label: fa.library.tabPhrases, rich: false },
 ];
 
 /** One browse row of the generic list (kanji/grammar/idiom/phrases). */
@@ -277,37 +280,54 @@ async function loadIdioms(learnerId: string): Promise<GenericLibraryItem[]> {
   });
 }
 
-/** The legacy phrase cards (chrk / s-line) — the phrases category's rows. */
-async function loadPhrases(learnerId: string): Promise<GenericLibraryItem[]> {
+/** The legacy expression/sentence cards (chrk / s-line) — CP8: split by the
+ *  two-label law. Multi-word expressions + dialogue lines join the IDIOM
+ *  rows; single-word ones (はい) are واژه — the vocab tab's lesson-word
+ *  section (fa.library.lessonWords* labels). */
+async function loadLegacyExpressionRows(learnerId: string): Promise<{
+  words: GenericLibraryItem[];
+  idioms: GenericLibraryItem[];
+}> {
   const [cards, learnerKanji] = await Promise.all([
     getFsrsReviewStore().listCards(learnerId),
     loadVocabLearnerKanji(learnerId),
   ]);
-  return cards
-    .filter((c) => c.kind === 'chrk' || c.kind === 's-line')
-    .map((c) => {
-      const resolved = resolveReviewCard(c.itemId, c.kind);
-      return {
-        id: c.itemId,
-        category: 'phrases' as const,
-        title: lawTitleOf(resolved?.term ?? c.itemId, resolved?.readingKana, learnerKanji),
-        subtitle: resolved?.meaningFa ?? '',
-        reading: resolved?.readingKana,
-        chapter: '',
-        state: c.state,
-        stateLabel: stateLabelOf(c.state),
-        dueAt: c.due.toISOString(),
-        reps: 0,
-        enrolledStation: null,
-        facets: [{ key: 'phrase', label: 'عبارت کاربردی', introduced: true, isFocus: false }],
-        previews: {
-          phrase: {
-            front: resolved?.term ?? c.itemId,
-            back: `${resolved?.meaningFa ?? ''}${resolved?.readingKana ? ` (${resolved.readingKana})` : ''}`,
-          },
+  const words: GenericLibraryItem[] = [];
+  const idioms: GenericLibraryItem[] = [];
+  for (const c of cards) {
+    if (c.kind !== 'chrk' && c.kind !== 's-line') continue;
+    const resolved = resolveReviewCard(c.itemId, c.kind);
+    const singleWord = c.kind === 'chrk' && resolved?.term != null && !/\s/.test(resolved.term);
+    const bucket = singleWord ? words : idioms;
+    bucket.push({
+      id: c.itemId,
+      category: singleWord ? ('vocab' as const) : ('idiom' as const),
+      title: lawTitleOf(resolved?.term ?? c.itemId, resolved?.readingKana, learnerKanji),
+      subtitle: resolved?.meaningFa ?? '',
+      reading: resolved?.readingKana,
+      chapter: '',
+      state: c.state,
+      stateLabel: stateLabelOf(c.state),
+      dueAt: c.due.toISOString(),
+      reps: 0,
+      enrolledStation: null,
+      facets: [
+        {
+          key: 'expression',
+          label: singleWord ? fa.library.lessonWordFacet : fa.library.lessonIdiomFacet,
+          introduced: true,
+          isFocus: false,
         },
-      };
+      ],
+      previews: {
+        expression: {
+          front: resolved?.term ?? c.itemId,
+          back: `${resolved?.meaningFa ?? ''}${resolved?.readingKana ? ` (${resolved.readingKana})` : ''}`,
+        },
+      },
     });
+  }
+  return { words, idioms };
 }
 
 /**
@@ -323,20 +343,28 @@ export async function loadLibraryCategories(learnerId: string): Promise<LibraryC
       return [];
     }
   };
-  const [kanaCount, vocabCount, kanji, grammar, idioms, phrases] = await Promise.all([
+  const [kanaCount, vocabCount, kanji, grammar, idioms, legacyRows] = await Promise.all([
     safe(() => getKanaSrsStore().listCards(learnerId)).then((c) => c.length),
     safe(() => getVocabSrsStore().listCards(learnerId)).then((c) => c.length),
     safe(() => loadKanji(learnerId)),
     safe(() => loadGrammar(learnerId)),
     safe(() => loadIdioms(learnerId)),
-    safe(() => loadPhrases(learnerId)),
+    loadLegacyExpressionRows(learnerId).catch(() => ({ words: [], idioms: [] })),
   ]);
+  /* the idiom tab carries the engine's idioms + the multi-word legacy
+   * rows; the vocab tab's COUNT carries the lesson words (its section rides
+   * the tab — see the library page). */
+  const idiomItems = [...idioms, ...legacyRows.idioms];
   return [
     { key: 'kana', label: fa.library.tabKana, count: kanaCount, items: [] },
-    { key: 'vocab', label: fa.library.tabVocab, count: vocabCount, items: [] },
+    {
+      key: 'vocab',
+      label: fa.library.tabVocab,
+      count: vocabCount + legacyRows.words.length,
+      items: legacyRows.words,
+    },
     { key: 'kanji', label: fa.library.tabKanji, count: kanji.length, items: kanji },
     { key: 'grammar', label: fa.library.tabGrammar, count: grammar.length, items: grammar },
-    { key: 'idiom', label: fa.library.tabIdiom, count: idioms.length, items: idioms },
-    { key: 'phrases', label: fa.library.tabPhrases, count: phrases.length, items: phrases },
+    { key: 'idiom', label: fa.library.tabIdiom, count: idiomItems.length, items: idiomItems },
   ];
 }
