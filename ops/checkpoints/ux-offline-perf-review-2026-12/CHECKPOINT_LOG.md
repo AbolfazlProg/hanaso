@@ -148,3 +148,60 @@
 - Measured: Home 55q/36.0ms/11×prefs/24-conc → 49q/35.9ms/0 prefs/28-conc;
   route bundles gzip: home +2.3, station +3.3, others ≤ +1.0 kB.
 - Evidence: unit 2108/2108 · home-perf 2/2 NEW · tsc 0 · eslint clean.
+
+## CP7 — the Anki-law review loop (2026-12-24) — DONE
+
+- THE LEARN-AHEAD WINDOW: `LEARN_AHEAD_LIMIT_MS = 20 min` (Anki's default)
+  in mode-engine — state 1/3 cards whose minute-step is due within the
+  window ENTER the review session (the owner's bug: the old
+  `if (dueMs > now) continue` gate dropped every future-step
+  learning/relearning card, so an Again'd card vanished behind
+  «مرور تمام شد»). Review-state (2) cards stay strictly due — the window
+  is a learning-band law only, never an early-review law.
+- `early` threads the whole chain: buildModeQueue → the five scheduler
+  queue entries → buildReviewAllQueue → buildUnifiedReviewQueue → the
+  session view (`AllRunnerEntry.early`) → the header badge
+  «جلوتر از موعد» on the current card.
+- THE HONEST DRAIN: new read-only `GET /api/review/all` →
+  `summarizeEarlyQueue` (unified-queue) → the runner, when the deck
+  drains, shows the WAITING STATE (count + a live 15s-ticking countdown
+  to the next step + «الان جلو برو» = an explicit user reload → the
+  finished pinned session REBUILDS from the live queue → the learning
+  cards re-enter and are served early) INSTEAD of the done screen; the
+  plain done screen appears only when nothing remains inside the session
+  window. Offline/local sessions and a failed fetch fall back to the plain
+  done screen — never a fake wait.
+- SCHEDULER VALIDATION (`tests/unit/fsrs-parity-28day.test.ts`): 5 rating
+  ladders (all-Good, Again-then-Good, Hard, Easy, lapse) driven through
+  HANASO's applyModeReview AND raw ts-fsrs — byte-equal card snapshots
+  (due/stability/difficulty/state/reps/lapses/last_review); the parameter
+  set pinned as Anki's FSRS-6 defaults (request_retention 0.9, learning
+  steps ["1m","10m"], relearning ["10m"], maximum_interval 36500, 21
+  weights, fuzz OFF); the profile engine differs only by
+  retention/weights (also byte-equal at 0.95).
+- THE 28-DAY PROOF (computed, deterministic, pinned in tests): graduate
+  (Good on the 10m step) → 2 days; 1st review-state Good → 11 days; 2nd
+  review-state Good → 46 days; a Hard first review → 8 days then Good →
+  26 days. The owner's observed ~4-week interval is the engine's own
+  honest 3–5 week band for that history (retrievability at due ≈ 0.9 by
+  construction) — the ENGINE IS RIGHT, nothing changed.
+- THE FIVE-SCENARIO MATRIX (`tests/unit/review-learn-ahead.test.ts`, 14
+  tests): (1) sub-day learning steps stay in-session; (2) daily-due
+  serves at the instant, never early; (3) relearning re-enters the same
+  law (state 3, 10m step, early inside the window, ONE lapse on the SAME
+  card); (4) graduating → a day-scale interval (≥1 day, ≤36500); (5)
+  only-future-due-left → the honest empty queue + summarizeEarlyQueue
+  null vs the early entry + {count, nextDueAt}. Plus the window law
+  (+5m in / +25m out / review-card-never / past-step-serve) and the
+  architecture laws: skip moves the queue ONLY (no FSRS write), a page
+  refresh reconciles idempotently with NO FSRS write, one item = one
+  FSRS card, facets never schedule.
+- Six old-law tests updated (they had pinned the BUG as behavior):
+  kana-srs-scheduler (second round), review-mode-engine (§2 the
+  not-due word → the REVIEW-state version), adaptive-scheduler ۳ and ۱۲,
+  kana-srs-api ④, review-grammar-srs ⑦, review-idiom-srs ⑦.
+- The runner's `goNow` is `window.location.reload()` (an EXPLICIT user
+  action — the CP4 no-forced-reload law is about sync machinery, not
+  user buttons).
+- Evidence: unit **2060/2060** (187 files) · tsc 0 · eslint clean on
+  every touched file.

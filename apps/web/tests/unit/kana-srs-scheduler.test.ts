@@ -100,11 +100,19 @@ describe('KANA-SRS word-level scheduler', () => {
     for (const dimension of KANA_SRS_DIMENSIONS) {
       card = applyKanaSrsReview(card, { kanaId: 'hira-a', dimension, rating: 'hard' }, NOW).card;
     }
-    // all four need a second encounter, but the kana card is not due yet
-    expect(buildKanaSrsQueue([card], NOW, 10)).toEqual([]);
+    /* CP7 (2026-12-24) — the learn-ahead law (Anki): the card sits in the
+     * Learning band with its next step a few minutes away; inside the
+     * 20-minute window it is served EARLY and marked `early: true`, never
+     * hidden («چند کارت را دوباره زدم… دیگر نشان داده نشدند» was exactly
+     * this drop). Beyond the window it would stay out — the window is a
+     * learning-band law only. */
+    const nowQueue = buildKanaSrsQueue([card], NOW, 10);
+    expect(nowQueue).toHaveLength(1);
+    expect(nowQueue[0]!.early).toBe(true);
     const later = LATER(6);
     const second = buildKanaSrsQueue([card], later, 10);
     expect(second).toHaveLength(1);
+    expect(second[0]!.early).toBeUndefined(); // past its step time → an honest due serve
     expect(second[0]!.reason).toBe('coverage-second');
     expect(second[0]!.band).toBe('steps');
     // serving it with Good completes THAT mode's coverage (max two)

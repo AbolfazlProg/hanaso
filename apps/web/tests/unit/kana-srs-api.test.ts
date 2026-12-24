@@ -190,17 +190,22 @@ describe('KANA-SRS — the mission criteria through the real API', () => {
     const card = (await store.listCards(UUID_A)).find((c) => c.kanaId === 'hira-a')!;
     expect(card.dimensionStats.listening!.lastRating).toBe('again');
     expect(card.card.state).toBe(1); // the KANA card is in Learning
-    // before the minute step is due, the same mode does not repeat
+    /* CP7 (2026-12-24) — the learn-ahead law (Anki): the minute step is still
+     * in the future, but inside the 20-minute window the card STAYS in the
+     * session, served EARLY and marked honestly — never hidden (the owner's
+     * vanished-cards bug was exactly this gate). */
     const nowQueue = await store.listDueQueue(UUID_A, new Date(), 50);
-    expect(nowQueue.some((e) => e.kanaId === 'hira-a' && e.dimension === 'listening' && e.band === 'steps')).toBe(
-      false,
-    );
-    // at the due instant, the listening learning step re-enters the queue
+    const early = nowQueue.find((e) => e.kanaId === 'hira-a' && e.dimension === 'listening');
+    expect(early).toBeDefined();
+    expect(early!.band).toBe('steps');
+    expect(early!.early).toBe(true);
+    // at the due instant, the listening learning step is an honest due serve
     const later = new Date(Date.now() + 2 * 60_000);
     const laterQueue = await store.listDueQueue(UUID_A, later, 50);
     const step = laterQueue.find((e) => e.kanaId === 'hira-a' && e.dimension === 'listening');
     expect(step).toBeDefined();
     expect(step!.band).toBe('steps');
+    expect(step!.early).toBeUndefined();
   });
 
   it('⑤ coverage entry — all four modes are available from the start', async () => {

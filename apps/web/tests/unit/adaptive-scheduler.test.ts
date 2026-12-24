@@ -122,13 +122,19 @@ describe('WORD-LEVEL SRS — Issue: the fifteen mandatory scenarios', () => {
     for (const facet of VOCAB_SRS_FACETS) {
       await store.submit(USER, { wordId: WORD, facet, rating: 'hard', clientReviewId: `h-${facet}` }, NOW);
     }
-    // All six need a second encounter, but the word's FSRS card is not due
-    // yet (Learning step ≈ 5.5 min) — no second-round turn is invented.
-    expect((await store.listDueQueueWithCount(USER, NOW, 50)).entries).toHaveLength(0);
-    // When the real FSRS step arrives: exactly ONE second-round turn.
+    // All six need a second encounter; the word's FSRS card sits in the
+    // Learning band with its step ~5.5 min away — CP7's learn-ahead law
+    // (Anki): inside the 20-minute window the card STAYS in the session,
+    // served EARLY and marked honestly — never hidden.
+    const earlyRound = await store.listDueQueueWithCount(USER, NOW, 50);
+    expect(earlyRound.entries).toHaveLength(1);
+    expect(earlyRound.entries[0]!.early).toBe(true);
+    // When the real FSRS step arrives: exactly ONE second-round turn, an
+    // honest due serve (no early mark).
     const later = new Date(NOW.getTime() + 6 * 60_000);
     const second = await store.listDueQueueWithCount(USER, later, 50);
     expect(second.entries).toHaveLength(1);
+    expect(second.entries[0]!.early).toBeUndefined();
     expect(second.entries[0]!.reason).toBe('coverage-second');
     expect(second.entries[0]!.band).toBe('steps');
     expect(second.dueCount).toBe(1);
@@ -325,7 +331,7 @@ describe('WORD-LEVEL SRS — Issue: the fifteen mandatory scenarios', () => {
 
   /* ---------------------------------------------------------- ۱۲ */
 
-  it('۱۲ — Again / minute-level Relearning stay in the day cycle, never served early', async () => {
+  it('۱۲ — Again / minute-level Relearning STAY IN the session (CP7 learn-ahead), served early inside the window', async () => {
     await store.enroll(USER, [WORD], 'stn-x', NOW);
     const out = await store.submit(
       USER,
@@ -334,14 +340,20 @@ describe('WORD-LEVEL SRS — Issue: the fifteen mandatory scenarios', () => {
     );
     expect(out.stateAfter).toBe(1);
     expect(out.requeued).toBe(true);
-    // NOT due yet: the same mode must not repeat immediately.
+    // The minute step is still in the future — inside the learn-ahead window
+    // the card STAYS in the session, served EARLY (Anki's law — the owner's
+    // «دیگر نشان داده نشدند» was exactly this gate). Marked honestly.
     const nowQueue = await store.listDueQueue(USER, NOW, 50);
-    expect(nowQueue.some((e) => e.facet === 'recognition')).toBe(false);
-    // When the real minute step arrives, it re-enters the day's queue.
+    const early = nowQueue.find((e) => e.wordId === WORD && e.facet === 'recognition');
+    expect(early).toBeDefined();
+    expect(early!.early).toBe(true);
+    expect(early!.band).toBe('steps');
+    // When the real minute step arrives, it is an honest due serve.
     const later = new Date(NOW.getTime() + 2 * 60_000);
     const laterQueue = await store.listDueQueue(USER, later, 50);
     const step = laterQueue.find((e) => e.wordId === WORD && e.facet === 'recognition');
     expect(step).toBeDefined();
+    expect(step!.early).toBeUndefined();
     expect(step!.band).toBe('steps');
     expect(new Date(step!.dueAt).getTime()).toBeLessThanOrEqual(later.getTime());
   });

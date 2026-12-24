@@ -170,6 +170,33 @@ export async function buildUnifiedReviewQueue(
   return dedupeUnifiedEntries(raw).map((e) => ({ ...e, category: categoryOfRef(e) }));
 }
 
+/** CP7 (2026-12-24) — the drained-deck learning-loop summary: the
+ * learning/relearning cards that entered the fresh build through the
+ * learn-ahead window (their minute-step is still in the future). READ-ONLY.
+ * `null` → nothing remains in the session window → the honest done screen. */
+export interface LearningLoopSummary {
+  count: number;
+  /** The EARLIEST step time among the early entries (ISO). */
+  nextDueAt: string;
+}
+
+export async function summarizeEarlyQueue(
+  learnerId: string,
+  now: Date,
+): Promise<LearningLoopSummary | null> {
+  let raw: ReviewAllQueueEntry[];
+  try {
+    raw = await buildReviewAllQueue(learnerId, now, 200);
+  } catch {
+    return null; // the runner falls back to the plain done screen
+  }
+  const early = dedupeUnifiedEntries(raw).filter((e) => e.early === true);
+  if (early.length === 0) return null;
+  let nextDueAt = early[0]!.dueAt;
+  for (const e of early) if (e.dueAt < nextDueAt) nextDueAt = e.dueAt;
+  return { count: early.length, nextDueAt };
+}
+
 /** A pure filter — no scheduler, no session, no counting logic. */
 export function filterReviewEntries(
   entries: UnifiedReviewEntry[],

@@ -421,8 +421,12 @@ describe('⑦ the whole grammar carries exactly ONE FSRS schedule', () => {
       NOW,
     );
     expect(res.outcome).toBe('applied');
-    // the ONE schedule advanced: the card is not due now, exactly ONE revlog row
-    expect(await store.listDueQueue(USER, NOW, 50)).toHaveLength(0);
+    // the ONE schedule advanced: the card's 10m step is in the future — CP7's
+    // learn-ahead law keeps it in the SESSION (marked early), never a due
+    // serve — exactly ONE revlog row either way
+    const afterRating = await store.listDueQueue(USER, NOW, 50);
+    expect(afterRating).toHaveLength(1);
+    expect(afterRating[0]!.early).toBe(true);
     expect(await store.listCardHistory(USER, GRAMMAR_ID)).toHaveLength(1);
     // a replayed submit is a duplicate — the schedule advanced exactly ONCE
     const dup = await store.submit(

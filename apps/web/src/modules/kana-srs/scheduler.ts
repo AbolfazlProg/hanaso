@@ -346,6 +346,8 @@ export interface KanaSrsQueueEntry {
   weakness: number;
   /** Why this turn exists — observability and tests. */
   reason: KanaSrsQueueReason;
+  /** CP7: the learning-band entry entered through the learn-ahead window. */
+  early?: boolean;
 }
 
 /** The scheduler's TOTAL order over queue entries — [band, rank]. Exported so
@@ -407,6 +409,7 @@ export function buildKanaSrsQueueWithCount(
     rank: e.rank,
     weakness: e.weakness,
     reason: e.reason,
+    ...(e.early ? { early: true } : {}),
   }));
   // ONE entry per kana → the due count IS the due-item count (never inflated
   // by uncovered methods, never capped by the runner's slice).

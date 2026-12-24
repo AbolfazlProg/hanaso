@@ -75,15 +75,23 @@ describe('the generic law — one primary card, one FSRS, one method per occasio
     expect(predictNextFacet({ ...next }, NOW)).toBe('listening');
   });
 
-  it('a NOT-due word serves nothing — FSRS owns WHEN, coverage included', () => {
-    const card = applyVocabSrsReview(
-      createVocabSrsCard(WORD, null, NOW),
-      { wordId: WORD, facet: 'recognition', rating: 'good' },
-      NOW,
-    ).card;
+  it('a REVIEW-state word serves nothing before its day-scale due — FSRS owns WHEN', () => {
+    /* CP7 (2026-12-24): the never-early law belongs to REVIEW-state cards. A
+     * Learning-state card inside the learn-ahead window IS served early
+     * (Anki's law — see review-learn-ahead.test.ts). Here the card is
+     * graduated (state 2) with a day-scale due → one second before due it
+     * serves NOTHING. */
+    let card = createVocabSrsCard(WORD, null, NOW);
+    card = applyVocabSrsReview(card, { wordId: WORD, facet: 'recognition', rating: 'good' }, NOW).card;
+    card = applyVocabSrsReview(
+      card,
+      { wordId: WORD, facet: 'listening', rating: 'good' },
+      new Date(card.card.due.getTime() + 1_000), // at the 10m step
+    ).card; // Good on the last learning step → graduated (state 2), day-scale due
+    expect(Number(card.card.state)).toBe(2);
     const dueAt = new Date(card.card.due.getTime() - 1_000); // one second before due
     const { entries } = buildVocabSrsQueueWithCount([card], dueAt, 50);
-    expect(entries).toHaveLength(0); // never served early — no coverage bypass
+    expect(entries).toHaveLength(0); // a review card is never served early
   });
 });
 

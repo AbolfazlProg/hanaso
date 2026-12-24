@@ -135,6 +135,50 @@
 
 ## Next step
 
-CP3 — offline answer registration (the pack gains the exercise answer
-key; offline grading via the same pure functions; idempotent grade-event
-replay with the additive dedupe table; hints stay honest).
+CP8 — kanji glyph weight → medium (500) on every Japanese glyph surface;
+the visible taxonomy collapses to واژه/اصطلاح (single-word `chrk` → واژه,
+multi-word → اصطلاح — internal kinds stay internal); the `/review/phrases`
+door relabels honestly; the content audit (no mixed classification, no
+romaji where kana/kanji is expected).
+
+## Post-log note (2026-12-24, CP3–CP7 landed — see CHECKPOINT_LOG.md)
+
+CP3 (offline answer registration + idempotent grade replay), CP4 (the
+three-trigger sync + the one status law), CP5 (the ONE offline Home box)
+and CP6 (the measured Home performance) are DONE — their evidence lives in
+CHECKPOINT_LOG.md; this file's per-CP sections below were not re-extended
+at those commits (the log is the record). CP7's summary:
+
+**CP7 — the Anki-law review loop — DONE (2026-12-24)**
+- `LEARN_AHEAD_LIMIT_MS` (20 min — Anki's default) in mode-engine: state
+  1/3 cards whose step is due within the window ENTER the session (the
+  owner's «چند کارت را Again زدم… دیگر نشان داده نشدند» bug — the old
+  `dueMs > now → skip` gate dropped every future-step learning card);
+  review-state cards stay strictly due — the window is a learning-band
+  law, never an early-review law.
+- The `early` flag threads mode-engine → the five schedulers →
+  `buildReviewAllQueue` → `buildUnifiedReviewQueue` → the session view →
+  `AllRunnerEntry` (the header badge «جلوتر از موعد»).
+- The honest drain: `GET /api/review/all` (new, read-only) →
+  `summarizeEarlyQueue` → the runner's WAITING STATE (count + live
+  countdown + «الان جلو برو» = reload → the finished session rebuilds and
+  serves the learning cards early) replaces the done screen when
+  learning-loop cards remain; the plain done screen appears only when
+  nothing remains in the session window. Offline/local sessions and a
+  failed fetch fall back to the plain done screen — never a fake wait.
+- Scheduler validation: `fsrs-parity-28day.test.ts` — 5 rating ladders
+  byte-equal HANASO's `applyModeReview` vs raw ts-fsrs; the parameter set
+  pinned as Anki's FSRS-6 defaults (retention 0.9, steps 1m/10m,
+  relearning 10m, max interval 36500, 21 weights, fuzz off); the profile
+  engine differs only by retention/weights.
+- The 28-day proof (computed + pinned): graduate → 2d; 1st review Good →
+  11d; 2nd review Good → 46d; a Hard then Good → 8d/26d — the owner's
+  observed ~4 weeks is the engine's own honest band, R(due) ≈ 0.9 by
+  construction. NOT changed — the engine is right.
+- The five-scenario matrix + the window law + the architecture laws (skip
+  never writes; refresh never writes; one item = one FSRS card; facets
+  never schedule) pinned in `review-learn-ahead.test.ts` (14 tests).
+- Six old-law tests updated to the new law (kana-srs-scheduler,
+  review-mode-engine, adaptive-scheduler ۳/۱۲, kana-srs-api ④,
+  grammar/idiom ⑦) — they pinned the bug as behavior.
+- Evidence: unit **2060/2060** (187 files) · tsc 0 · eslint clean.

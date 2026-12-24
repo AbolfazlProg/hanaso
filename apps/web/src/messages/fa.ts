@@ -278,6 +278,16 @@ export const fa = {
       'یک چرخهٔ هوشمند روی همهٔ دسته‌های فعال — مرورِ اصلی و پیش‌فرض هاناسو. ترتیب کارت‌ها را زمان‌بند FSRS از بین کانا، واژگان و کارت‌های درس‌های قبلی تعیین می‌کند.',
     reviewAllCta: 'شروع مرور همه',
     reviewAllEmpty: 'همهٔ کارت‌های امروز مرور شده‌اند — دوباره برگرد!',
+    /* CP7 (2026-12-24) — the honest learning-loop law (Anki's learn-ahead):
+     * when the runnable deck drains but learning/relearning cards remain
+     * (their minute-step still in the future), the runner shows the WAITING
+     * STATE instead of the done screen — the card stays in the session. */
+    learningLoopTitle: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} کارت در حلقهٔ یادگیری است`,
+    learningLoopNext: (m: number) =>
+      `قدم بعدی تا ${new Intl.NumberFormat('fa-IR').format(m)} دقیقهٔ دیگر سر می‌رسد — طبق قانون آنکی، این کارت‌ها داخل همین جلسه می‌مانند.`,
+    learningLoopGoNow: 'الان جلو برو',
+    earlyBadge: 'جلوتر از موعد',
     vocabCoverage: (done: number, total: number) =>
       `${new Intl.NumberFormat('fa-IR').format(done)} واژه از ${new Intl.NumberFormat('fa-IR').format(total)} واژهٔ فصل‌های تمام‌شده‌ات در مرور است — باقی وقتی بخش واژگانشان را کامل کنی اضافه می‌شود.`,
     categoryComingSoon: 'به‌زودی',

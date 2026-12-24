@@ -117,7 +117,7 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
           now,
           profile,
         );
-        return { kind: 'kana', refKey, kanaCard: resolved ?? undefined };
+        return { kind: 'kana', refKey, kanaCard: resolved ?? undefined, ...(fresh?.early ? { early: true } : {}) };
       }
       if (ref.kind === 'vocab') {
         const resolved = resolveVocabSrsCardWithContext(
@@ -130,7 +130,13 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
           },
           { profile, learnerKanji, now },
         );
-        return { kind: 'vocab', refKey, vocabCard: resolved.card, vocabKanjiDisplay };
+        return {
+          kind: 'vocab',
+          refKey,
+          vocabCard: resolved.card,
+          vocabKanjiDisplay,
+          ...(fresh?.early ? { early: true } : {}),
+        };
       }
       if (ref.kind === 'kanji') {
         /* KANJI-REVIEW 2026-12-18: the kanji's ONE card for the SERVED facet
@@ -150,6 +156,7 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
           refKey,
           kanjiCard: resolved,
           kanjiContext: { kanjiId: ref.id, mode },
+          ...(fresh?.early ? { early: true } : {}),
         };
       }
       if (ref.kind === 'grammar') {
@@ -163,6 +170,7 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
           refKey,
           grammarCard: resolved,
           grammarContext: { grammarId: ref.id, mode },
+          ...(fresh?.early ? { early: true } : {}),
         };
       }
       if (ref.kind === 'idiom') {
@@ -176,6 +184,7 @@ export async function loadReviewSessionView(learnerId: string, filter: ReviewFil
           refKey,
           idiomCard: resolved,
           idiomContext: { idiomId: ref.id, mode },
+          ...(fresh?.early ? { early: true } : {}),
         };
       }
       const legacyResolved = resolveReviewCardWithContext(
