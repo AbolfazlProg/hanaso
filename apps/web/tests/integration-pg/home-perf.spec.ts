@@ -98,8 +98,16 @@ async function seedLearner(): Promise<string> {
   }
 
   const vocabWords = [
-    'voc-watashi', 'voc-san', 'voc-nihonjin', 'voc-chuugokujin', 'voc-daigaku',
-    'voc-sensei', 'voc-gakusei', 'voc-kaishain', 'voc-ryuugakusei', 'voc-hito',
+    'voc-watashi',
+    'voc-san',
+    'voc-nihonjin',
+    'voc-chuugokujin',
+    'voc-daigaku',
+    'voc-sensei',
+    'voc-gakusei',
+    'voc-kaishain',
+    'voc-ryuugakusei',
+    'voc-hito',
   ];
   await getVocabSrsStore().enroll(userId, vocabWords, 'stn-fm01-02-vocab', now);
   await getKanaSrsStore().enroll(

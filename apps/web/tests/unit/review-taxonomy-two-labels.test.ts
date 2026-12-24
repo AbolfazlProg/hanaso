@@ -28,7 +28,7 @@ import { resolve } from 'node:path';
 /* ─────────────────────── §1 — the classification law ─────────────────────── */
 
 describe('the two-label law — every authored expression classifies honestly', () => {
-  it('a single-word chrk is a واژه (vocab) — はい is the owner\'s own example', () => {
+  it("a single-word chrk is a واژه (vocab) — はい is the owner's own example", () => {
     expect(categoryOfLegacyItem('chrk-fm01-hai', 'chrk')).toBe('vocab');
     expect(categoryOfLegacyItem('chrk-fm01-iie', 'chrk')).toBe('vocab');
   });
@@ -135,10 +135,7 @@ describe('the glyph-weight law — font-medium (500) on every Japanese glyph sur
     expect(bigGlyphs.length).toBeGreaterThanOrEqual(3);
     for (const g of bigGlyphs) expect(g).toBe(g.replace('font-black', 'font-medium')); // all medium
     expect(bigGlyphs.every((g) => g.includes('font-medium'))).toBe(true);
-    const stepper = readFileSync(
-      resolve(process.cwd(), 'src/components/review-card/writing-stepper.tsx'),
-      'utf8',
-    );
+    const stepper = readFileSync(resolve(process.cwd(), 'src/components/review-card/writing-stepper.tsx'), 'utf8');
     expect(stepper).toContain('text-h3 font-medium'); // the trace slot itself
   });
 });

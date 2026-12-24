@@ -106,44 +106,40 @@ function renderOfflineSession() {
 }
 
 describe('ExerciseSession offline — the CP-9 latch law (busy/gradingRef release)', () => {
-  it(
-    'after the first offline-graded answer the NEXT question stays answerable',
-    async () => {
-      renderOfflineSession();
+  it('after the first offline-graded answer the NEXT question stays answerable', async () => {
+    renderOfflineSession();
 
-      /* Q1 — select the key's correct option and grade it (offline, the
-       * pack's own key): the first grade worked even before the fix. */
-      fireEvent.click(screen.getByRole('radio', { name: /انسان \/ شخص/ }));
-      fireEvent.click(screen.getByRole('button', { name: 'بررسی پاسخ' }));
-      await waitFor(() => {
-        expect(enqueueWalkEvent).toHaveBeenCalledTimes(1);
-      });
+    /* Q1 — select the key's correct option and grade it (offline, the
+     * pack's own key): the first grade worked even before the fix. */
+    fireEvent.click(screen.getByRole('radio', { name: /انسان \/ شخص/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'بررسی پاسخ' }));
+    await waitFor(() => {
+      expect(enqueueWalkEvent).toHaveBeenCalledTimes(1);
+    });
 
-      /* the auto-advance lands Q2 by itself (correct answer, no audio) */
-      await waitFor(
-        () => {
-          expect(screen.getByRole('radio', { name: /ひと/ })).toBeTruthy();
-        },
-        { timeout: EXPERIENCE.autoNextDelayMsCorrect + 2500 },
-      );
+    /* the auto-advance lands Q2 by itself (correct answer, no audio) */
+    await waitFor(
+      () => {
+        expect(screen.getByRole('radio', { name: /ひと/ })).toBeTruthy();
+      },
+      { timeout: EXPERIENCE.autoNextDelayMsCorrect + 2500 },
+    );
 
-      /* Q2 — THE FIX: the check button is NOT still disabled (busy must be
-       * released by the offline grade path exactly like the online one). */
-      fireEvent.click(screen.getByRole('radio', { name: /じん/ }));
-      const check = screen.getByRole('button', { name: 'بررسی پاسخ' }) as HTMLButtonElement;
-      expect(check.disabled).toBe(false);
+    /* Q2 — THE FIX: the check button is NOT still disabled (busy must be
+     * released by the offline grade path exactly like the online one). */
+    fireEvent.click(screen.getByRole('radio', { name: /じん/ }));
+    const check = screen.getByRole('button', { name: 'بررسی پاسخ' }) as HTMLButtonElement;
+    expect(check.disabled).toBe(false);
 
-      /* and the grade really fires (not a gradingRef no-op): the second
-       * walk event queues. */
-      fireEvent.click(check);
-      await waitFor(() => {
-        expect(enqueueWalkEvent).toHaveBeenCalledTimes(2);
-      });
-      expect(enqueueWalkEvent.mock.calls[1]![0]).toMatchObject({
-        kind: 'grade',
-        body: { action: 'grade', exerciseId: 'ex-kj25-reading' },
-      });
-    },
-    12000,
-  );
+    /* and the grade really fires (not a gradingRef no-op): the second
+     * walk event queues. */
+    fireEvent.click(check);
+    await waitFor(() => {
+      expect(enqueueWalkEvent).toHaveBeenCalledTimes(2);
+    });
+    expect(enqueueWalkEvent.mock.calls[1]![0]).toMatchObject({
+      kind: 'grade',
+      body: { action: 'grade', exerciseId: 'ex-kj25-reading' },
+    });
+  }, 12000);
 });

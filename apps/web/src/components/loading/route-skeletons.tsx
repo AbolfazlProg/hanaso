@@ -48,7 +48,10 @@ function PageFrame({ mainClass, children }: { mainClass: string; children: React
 /** The mobile bottom tab bar the loaded page reserves (pb-nav-safe mirror). */
 function BottomBarGhost() {
   return (
-    <div aria-hidden className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-indigo bg-paper/95 pb-nav-safe md:hidden">
+    <div
+      aria-hidden
+      className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-indigo bg-paper/95 pb-nav-safe md:hidden"
+    >
       <div className="mx-auto flex h-14 max-w-3xl items-center justify-around px-4">
         <Box className="size-6 rounded-md" />
         <Box className="size-6 rounded-md" />
@@ -390,7 +393,10 @@ export function StatsRouteSkeleton() {
         <Line className="h-3 w-2/3" />
       </header>
       {Array.from({ length: 3 }).map((_, i) => (
-        <section key={`stat-${i}`} className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5 sm:p-6">
+        <section
+          key={`stat-${i}`}
+          className="flex flex-col gap-3 rounded-md border-2 border-ink-faint bg-card p-5 sm:p-6"
+        >
           <div className="flex items-center justify-between gap-3">
             <Line className="h-5 w-32" />
             <Line className="h-3 w-16" />

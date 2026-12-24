@@ -101,9 +101,9 @@ export function gradeOfflineBlock(
     key.blockKind === 'userReply'
       ? ''
       : key.blockKind === 'prediction' || key.blockKind === 'rule-slide-ask'
-        ? key.explainFa ?? ''
+        ? (key.explainFa ?? '')
         : correct
           ? ''
-          : key.explainFa ?? '';
+          : (key.explainFa ?? '');
   return { correct, feedbackFa };
 }

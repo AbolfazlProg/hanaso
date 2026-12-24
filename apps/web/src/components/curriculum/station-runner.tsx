@@ -3359,9 +3359,7 @@ function MicroAskPanel({
   offlineAnswerKey?: OfflineAnswerKey;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
-  const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string; provisional?: boolean } | null>(
-    null,
-  );
+  const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string; provisional?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   /** PART1-FIX-1: a transport failure must NOT lock the ask (the old
    * `outcome ?? {correct:false, …}` disabled every option with a fake wrong
@@ -3516,9 +3514,7 @@ function DiscoveryBlock({
   offlineAnswerKey?: OfflineAnswerKey;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
-  const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string; provisional?: boolean } | null>(
-    null,
-  );
+  const [outcome, setOutcome] = useState<{ correct: boolean; feedbackFa: string; provisional?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   /** PART1-FIX-1: a transport failure keeps the question open (no fake verdict,
    * no lockout) — the answer must reach the server before the block advances. */

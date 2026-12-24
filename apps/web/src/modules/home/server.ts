@@ -60,7 +60,14 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
     resolveLearnerJourney(userId),
     /* whole-course facts: every chapter's terminal-state reads, in
      * parallel (was: a serial for-loop awaiting each chapter in turn). */
-    Promise.all(chapters.map((chapter) => stationStore.listForUnit(userId, chapter.stations.map((s) => s.slug)))),
+    Promise.all(
+      chapters.map((chapter) =>
+        stationStore.listForUnit(
+          userId,
+          chapter.stations.map((s) => s.slug),
+        ),
+      ),
+    ),
     /* review facts — LIVE (an outage degrades to the honest 0, never a
      * failed dashboard). */
     getFsrsReviewStore()
@@ -209,9 +216,7 @@ export async function loadHomeData(learnerId: string): Promise<HomeData> {
   const accountDoorPromise = resolveAccountDoor();
   /* the forecast needs the learner's timezone (from home) — it chains off
    * home while stats + the door are still in flight. */
-  const forecastPromise = homePromise.then((home) =>
-    resolveReviewForecast(learnerId, home.timezone).catch(() => null),
-  );
+  const forecastPromise = homePromise.then((home) => resolveReviewForecast(learnerId, home.timezone).catch(() => null));
 
   const [home, stats, accountDoor, forecast] = await Promise.all([
     homePromise,

@@ -55,7 +55,7 @@ function outcomesEqual(a: GradeOutcome, b: GradeOutcome): boolean {
 /* --------------------------------------------------- 1. the same-pack exception */
 
 describe('CP-3 composeOfflineAnswerKey — the pack key law', () => {
-  it('keys EVERY exercise of the station\'s exercise blocks', () => {
+  it("keys EVERY exercise of the station's exercise blocks", () => {
     const key = composeOfflineAnswerKey('first-meeting-01', 'stn-fm01-02-vocab');
     expect(key).not.toBeNull();
     expect(Object.keys(key!.exerciseKey).length).toBeGreaterThan(0);
@@ -93,9 +93,7 @@ describe('CP-3 composeOfflineAnswerKey — the pack key law', () => {
     const key = composeOfflineAnswerKey('first-meeting-01', 'stn-fm01-02-vocab');
     for (const [id, material] of Object.entries(key!.reveal)) {
       const ex = key!.exerciseKey[id]!;
-      expect(['kana-recognition', 'kana-recall', 'kana-listening', 'kana-decode', 'rule-listening']).toContain(
-        ex.type,
-      );
+      expect(['kana-recognition', 'kana-recall', 'kana-listening', 'kana-decode', 'rule-listening']).toContain(ex.type);
       expect(material.correctAudio?.opus ?? material.correctReading?.glyph).toBeTruthy();
     }
   });
@@ -217,7 +215,14 @@ describe('CP-3 gradeOfflineBlock — the route comparator, verbatim', () => {
   });
 
   it('userReply build: accepted orders + the name-slot law', () => {
-    const key = { blockKind: 'userReply', acceptedOrders: [['a', 'b'], ['b', 'a']], nameSlotChipId: 'n1' };
+    const key = {
+      blockKind: 'userReply',
+      acceptedOrders: [
+        ['a', 'b'],
+        ['b', 'a'],
+      ],
+      nameSlotChipId: 'n1',
+    };
     expect(gradeOfflineBlock(key, { kind: 'build', chipOrder: ['b', 'a'], nameValue: 'علی' }).correct).toBe(true);
     expect(gradeOfflineBlock(key, { kind: 'build', chipOrder: ['a', 'b'], nameValue: '' }).correct).toBe(false);
     expect(gradeOfflineBlock(key, { kind: 'build', chipOrder: ['a'], nameValue: 'علی' }).correct).toBe(false);

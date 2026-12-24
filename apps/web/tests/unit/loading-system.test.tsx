@@ -171,13 +171,41 @@ describe('the route-fidelity skeletons (CP-1)', () => {
   afterEach(cleanup);
 
   const ROUTE_MAINS: Array<[string, string, string]> = [
-    ['src/app/loading.tsx', 'HomeRouteSkeleton', 'mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 pb-nav-safe pt-6'],
-    ['src/app/learn/loading.tsx', 'LearnRouteSkeleton', 'mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-6 px-4 pb-nav-safe pt-10'],
-    ['src/app/learn/[chapter]/journey/[station]/loading.tsx', 'StationRouteSkeleton', 'mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-6'],
-    ['src/app/review/loading.tsx', 'ReviewHubRouteSkeleton', 'mx-auto min-h-dvh w-full max-w-2xl px-4 pb-nav-safe pt-10'],
-    ['src/app/library/loading.tsx', 'LibraryRouteSkeleton', 'mx-auto flex w-full max-w-2xl flex-col px-4 pb-nav-safe pt-4'],
-    ['src/app/stats/loading.tsx', 'StatsRouteSkeleton', 'mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-nav-safe pt-6'],
-    ['src/app/settings/loading.tsx', 'SettingsRouteSkeleton', 'mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-nav-safe pt-6'],
+    [
+      'src/app/loading.tsx',
+      'HomeRouteSkeleton',
+      'mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 pb-nav-safe pt-6',
+    ],
+    [
+      'src/app/learn/loading.tsx',
+      'LearnRouteSkeleton',
+      'mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-6 px-4 pb-nav-safe pt-10',
+    ],
+    [
+      'src/app/learn/[chapter]/journey/[station]/loading.tsx',
+      'StationRouteSkeleton',
+      'mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-6',
+    ],
+    [
+      'src/app/review/loading.tsx',
+      'ReviewHubRouteSkeleton',
+      'mx-auto min-h-dvh w-full max-w-2xl px-4 pb-nav-safe pt-10',
+    ],
+    [
+      'src/app/library/loading.tsx',
+      'LibraryRouteSkeleton',
+      'mx-auto flex w-full max-w-2xl flex-col px-4 pb-nav-safe pt-4',
+    ],
+    [
+      'src/app/stats/loading.tsx',
+      'StatsRouteSkeleton',
+      'mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-nav-safe pt-6',
+    ],
+    [
+      'src/app/settings/loading.tsx',
+      'SettingsRouteSkeleton',
+      'mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-nav-safe pt-6',
+    ],
   ];
 
   it('every route loading boundary renders its FIDELITY skeleton (not the generic frame)', () => {
@@ -208,7 +236,10 @@ describe('the route-fidelity skeletons (CP-1)', () => {
 
   it('the composite-kana skeleton mirrors the REAL composite row (no aspect-square box)', () => {
     const canvas = readFileSync(join(process.cwd(), 'src/components/writing/kana-writing-canvas.tsx'), 'utf-8');
-    const skeletonBlock = canvas.slice(canvas.indexOf('data-kana-writing-skeleton'), canvas.indexOf('data-kana-writing-composite'));
+    const skeletonBlock = canvas.slice(
+      canvas.indexOf('data-kana-writing-skeleton'),
+      canvas.indexOf('data-kana-writing-composite'),
+    );
     /* the skeleton's container is the REAL composite row (flex + the same gap law) */
     expect(skeletonBlock).toContain('flex w-full max-w-[26rem] flex-nowrap items-end justify-center gap-[2%]');
     /* the OLD floating square (an aspect-square CONTAINER) is gone — the
@@ -219,4 +250,3 @@ describe('the route-fidelity skeletons (CP-1)', () => {
     expect(canvas).toContain('data-kana-writing-composite');
   });
 });
-

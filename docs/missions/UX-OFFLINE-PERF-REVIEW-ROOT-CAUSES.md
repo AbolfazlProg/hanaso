@@ -176,7 +176,7 @@ composition. Known suspects from code reading (to be confirmed with
 numbers):
 
 1. `app/page.tsx` resolves `resolveHome → backfillReviewEnrollments →
-   resolveReviewStats → resolveReviewForecast` SERIALLY (4 blocking DB
+resolveReviewStats → resolveReviewForecast` SERIALLY (4 blocking DB
    round-trip chains; forecast can run parallel to stats; backfill only
    needs to precede stats).
 2. `station-runner.tsx` is a 3,900-line client island shipped on every

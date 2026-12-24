@@ -326,13 +326,27 @@ describe('the offline walk-event queue (CP-3)', () => {
       kind: 'grade',
       chapterSlug: CHAPTER,
       stationSlug: STATION,
-      body: { action: 'grade', chapterSlug: CHAPTER, stationSlug: STATION, exerciseId: 'ex-1', attemptNo: 1, answer: { kind: 'option', optionId: 'opt-a' } },
+      body: {
+        action: 'grade',
+        chapterSlug: CHAPTER,
+        stationSlug: STATION,
+        exerciseId: 'ex-1',
+        attemptNo: 1,
+        answer: { kind: 'option', optionId: 'opt-a' },
+      },
     });
     await enqueueWalkEvent({
       kind: 'grade-block',
       chapterSlug: CHAPTER,
       stationSlug: STATION,
-      body: { action: 'grade-block', chapterSlug: CHAPTER, stationSlug: STATION, blockId: 'blk-9', stepIndex: 0, answer: { kind: 'option', optionId: 'r-2' } },
+      body: {
+        action: 'grade-block',
+        chapterSlug: CHAPTER,
+        stationSlug: STATION,
+        blockId: 'blk-9',
+        stepIndex: 0,
+        answer: { kind: 'option', optionId: 'r-2' },
+      },
     });
     await enqueueWalkEvent({
       kind: 'complete',
@@ -357,7 +371,14 @@ describe('the offline walk-event queue (CP-3)', () => {
       kind: 'grade',
       chapterSlug: CHAPTER,
       stationSlug: STATION,
-      body: { action: 'grade', chapterSlug: CHAPTER, stationSlug: STATION, exerciseId: 'ex-1', attemptNo: 1, answer: { kind: 'option', optionId: 'opt-a' } },
+      body: {
+        action: 'grade',
+        chapterSlug: CHAPTER,
+        stationSlug: STATION,
+        exerciseId: 'ex-1',
+        attemptNo: 1,
+        answer: { kind: 'option', optionId: 'opt-a' },
+      },
       id: 'grade-evt-1',
     });
 

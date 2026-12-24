@@ -52,7 +52,7 @@ function graduatedCard(): VocabSrsCard {
 }
 
 describe('the learn-ahead window law (buildModeQueue)', () => {
-  it('LEARN_AHEAD_LIMIT_MS is Anki\'s default — 20 minutes', () => {
+  it("LEARN_AHEAD_LIMIT_MS is Anki's default — 20 minutes", () => {
     expect(LEARN_AHEAD_LIMIT_MS).toBe(20 * 60 * 1000);
   });
 
@@ -108,7 +108,7 @@ describe('the learn-ahead window law (buildModeQueue)', () => {
 });
 
 describe('the five owner scenarios (Anki-equivalent)', () => {
-  it('1. sub-day learning steps — the Again\'d card STAYS in the session', () => {
+  it("1. sub-day learning steps — the Again'd card STAYS in the session", () => {
     /* The owner's exact reproduction: several cards rated Again vanished
      * behind the done screen. The Again'd card's next step (1m) is in the
      * future — inside the window it is served early, never hidden. */

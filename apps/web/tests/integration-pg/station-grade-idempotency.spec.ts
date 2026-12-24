@@ -85,7 +85,7 @@ beforeAll(async () => {
   const anchor = await json<{ ok: boolean }>(
     await postStation(
       post({ action: 'complete', chapterSlug: CHAPTER, stationSlug: 'stn-fm01-01-anchor', taskCompleted: true }),
-    )
+    ),
   );
   expect(anchor.ok).toBe(true);
 });
@@ -189,9 +189,11 @@ describe('the offline walk replay — grades dedupe, completion registers once',
       { action: 'complete', chapterSlug: CHAPTER, stationSlug: STATION, score: 1, taskCompleted: true },
     ];
     for (const event of walk) {
-      const res = await json<GradeEnvelope & { data?: { stationSlug?: string; state?: { status?: string; attemptCount?: number }; already?: boolean } }>(
-        await postStation(post(event)),
-      );
+      const res = await json<
+        GradeEnvelope & {
+          data?: { stationSlug?: string; state?: { status?: string; attemptCount?: number }; already?: boolean };
+        }
+      >(await postStation(post(event)));
       expect(res.ok).toBe(true);
     }
 

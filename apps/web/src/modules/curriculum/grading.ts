@@ -83,11 +83,7 @@ export interface GradeOutcome {
  * server runs — an offline verdict is byte-equal to the server's. The full
  * server `Exercise` still satisfies it; no behavior changed.
  */
-export function gradeExerciseAnswer(
-  ex: GradableExercise,
-  answer: ExerciseAnswerPayload,
-  attemptNo = 1,
-): GradeOutcome {
+export function gradeExerciseAnswer(ex: GradableExercise, answer: ExerciseAnswerPayload, attemptNo = 1): GradeOutcome {
   const correct = isCorrect(ex, answer);
   if (correct) {
     if (ex.type === 'open-production') {

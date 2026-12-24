@@ -212,10 +212,7 @@ export interface LearningLoopSummary {
   nextDueAt: string;
 }
 
-export async function summarizeEarlyQueue(
-  learnerId: string,
-  now: Date,
-): Promise<LearningLoopSummary | null> {
+export async function summarizeEarlyQueue(learnerId: string, now: Date): Promise<LearningLoopSummary | null> {
   let raw: ReviewAllQueueEntry[];
   try {
     raw = await buildReviewAllQueue(learnerId, now, 200);

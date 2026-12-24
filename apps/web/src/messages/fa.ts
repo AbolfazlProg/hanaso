@@ -281,8 +281,7 @@ export const fa = {
      * when the runnable deck drains but learning/relearning cards remain
      * (their minute-step still in the future), the runner shows the WAITING
      * STATE instead of the done screen — the card stays in the session. */
-    learningLoopTitle: (n: number) =>
-      `${new Intl.NumberFormat('fa-IR').format(n)} کارت در حلقهٔ یادگیری است`,
+    learningLoopTitle: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} کارت در حلقهٔ یادگیری است`,
     learningLoopNext: (m: number) =>
       `قدم بعدی تا ${new Intl.NumberFormat('fa-IR').format(m)} دقیقهٔ دیگر سر می‌رسد — طبق قانون آنکی، این کارت‌ها داخل همین جلسه می‌مانند.`,
     learningLoopGoNow: 'الان جلو برو',
@@ -1565,8 +1564,7 @@ export const fa = {
     stateSyncing: 'در حال همگام‌سازی…',
     stateError: (n: number) =>
       `همگام‌سازی کامل نشد؛ ${new Intl.NumberFormat('fa-IR').format(n)} رویداد برای تلاش بعدی ماند.`,
-    statePending: (n: number) =>
-      `${new Intl.NumberFormat('fa-IR').format(n)} رویداد در انتظار همگام‌سازی است.`,
+    statePending: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} رویداد در انتظار همگام‌سازی است.`,
     stateSynced: 'همهٔ رویدادها ثبت شده است.',
     stateNothing: 'هنوز محتوای آفلاینی آماده نشده است.',
   },

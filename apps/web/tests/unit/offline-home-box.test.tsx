@@ -118,7 +118,10 @@ describe('CP-5 the box — the two direct doors, nothing else', () => {
   });
 
   it('offline with queued events names the count honestly (offline ≠ error)', async () => {
-    memory.reviews = [{ at: 1, learnerId: 'u1' }, { at: 2, learnerId: 'u1' }];
+    memory.reviews = [
+      { at: 1, learnerId: 'u1' },
+      { at: 2, learnerId: 'u1' },
+    ];
     memory.walks = [{ at: 3, status: 'pending' }];
     vi.stubGlobal('navigator', { onLine: false });
     render(<OfflineHomeBox />);

@@ -398,7 +398,12 @@ export function AllReviewRunner({
       .then((body) => {
         if (cancelled) return;
         const early =
-          body && typeof body === 'object' && 'data' in body && body.data && typeof body.data === 'object' && 'early' in body.data
+          body &&
+          typeof body === 'object' &&
+          'data' in body &&
+          body.data &&
+          typeof body.data === 'object' &&
+          'early' in body.data
             ? ((body.data as { early?: LearningLoopSummary | null }).early ?? null)
             : null;
         setEarlyInfo(early);

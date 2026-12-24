@@ -124,7 +124,11 @@ export function OfflineHomeBox() {
           role="status"
           className={[
             'text-small leading-[var(--leading-fa)]',
-            state === 'error' ? 'font-bold text-warning' : state === 'offline' || state === 'pending' ? 'font-bold text-ink' : 'text-ink-soft',
+            state === 'error'
+              ? 'font-bold text-warning'
+              : state === 'offline' || state === 'pending'
+                ? 'font-bold text-ink'
+                : 'text-ink-soft',
           ].join(' ')}
         >
           {statusLine}
