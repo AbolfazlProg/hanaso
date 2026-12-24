@@ -314,7 +314,6 @@ self.addEventListener('notificationclick', (event) => {
   );
 });
 
-
 /* -------------------------------------- background sync (UX/OFFLINE/PERF/REVIEW CP-4, v13) */
 
 const SYNC_TAG = 'hanaso-sync';
@@ -349,7 +348,9 @@ async function replayPendingFromWorker() {
   try {
     var reviewOps = await idbReadScoped('pending', scope);
     var legacyOps = scope === 'legacy' ? [] : await idbReadScoped('pending', 'legacy');
-    var ops = reviewOps.concat(legacyOps).sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    var ops = reviewOps.concat(legacyOps).sort(function (a, b) {
+      return (a.at || 0) - (b.at || 0);
+    });
     for (var i = 0; i < ops.length; i += 1) {
       var op = ops[i];
       try {
@@ -361,18 +362,18 @@ async function replayPendingFromWorker() {
         var json = null;
         try {
           json = await res.json();
-        } catch (e) {
+        } catch {
           json = null;
         }
         if (res.ok && json && json.ok) {
           /* deleted ONLY after 2xx + ok (the page twin's law) */
           await idbDeleteKey('pending', op.key);
         }
-      } catch (e) {
+      } catch {
         /* still offline — the sync event (or the page) retries */
       }
     }
-  } catch (e) {
+  } catch {
     /* IDB unavailable in this context — the page path owns the replay */
   }
   /* 2) the WALK events (the same learner law; the body replays verbatim —
@@ -381,7 +382,9 @@ async function replayPendingFromWorker() {
   try {
     var walkOps = await idbReadScoped('walks', scope);
     var legacyWalks = scope === 'legacy' ? [] : await idbReadScoped('walks', 'legacy');
-    var events = walkOps.concat(legacyWalks).sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    var events = walkOps.concat(legacyWalks).sort(function (a, b) {
+      return (a.at || 0) - (b.at || 0);
+    });
     for (var j = 0; j < events.length; j += 1) {
       var ev = events[j];
       if (!ev || ev.status === 'refused') continue;
@@ -394,17 +397,17 @@ async function replayPendingFromWorker() {
         var wjson = null;
         try {
           wjson = await wres.json();
-        } catch (e2) {
+        } catch {
           wjson = null;
         }
         if (wres.ok && wjson && wjson.ok) {
           await idbDeleteKey('walks', ev.key);
         }
-      } catch (e2) {
+      } catch {
         /* still offline — the sync event (or the page) retries */
       }
     }
-  } catch (e) {
+  } catch {
     /* IDB unavailable — the page path owns it */
   }
   await notifyPagesPendingSynced();
@@ -417,7 +420,7 @@ async function notifyPagesPendingSynced() {
     for (var i = 0; i < clientsList.length; i += 1) {
       clientsList[i].postMessage({ type: 'hanaso:pending-synced' });
     }
-  } catch (e) {
+  } catch {
     /* no clients — the next page load re-reads the honest counts */
   }
 }
@@ -427,7 +430,7 @@ async function notifyPagesPendingSynced() {
 function idbOpenHanaso() {
   return new Promise(function (resolve, reject) {
     var req = indexedDB.open('hanaso-offline', 4);
-    req.onupgradeneeded = function (event) {
+    req.onupgradeneeded = function () {
       /* the versionchange may create the meta store (the page's v4 upgrade
        * owns the full law; the worker only ever READS). */
       var handle = req.result;
@@ -435,8 +438,12 @@ function idbOpenHanaso() {
         handle.createObjectStore('meta', { keyPath: 'key' });
       }
     };
-    req.onsuccess = function () { resolve(req.result); };
-    req.onerror = function () { reject(req.error); };
+    req.onsuccess = function () {
+      resolve(req.result);
+    };
+    req.onerror = function () {
+      reject(req.error);
+    };
   });
 }
 
@@ -446,10 +453,16 @@ function idbMetaGet(key) {
       try {
         var tx = db.transaction('meta', 'readonly');
         var req = tx.objectStore('meta').get(key);
-        req.onsuccess = function () { resolve(req.result ? req.result.value : null); };
-        req.onerror = function () { reject(req.error); };
-        tx.oncomplete = function () { db.close(); };
-      } catch (e) {
+        req.onsuccess = function () {
+          resolve(req.result ? req.result.value : null);
+        };
+        req.onerror = function () {
+          reject(req.error);
+        };
+        tx.oncomplete = function () {
+          db.close();
+        };
+      } catch {
         reject(e);
       }
     });
@@ -457,7 +470,9 @@ function idbMetaGet(key) {
 }
 
 function metaReadCurrentLearner() {
-  return idbMetaGet(META_CURRENT_LEARNER).catch(function () { return null; });
+  return idbMetaGet(META_CURRENT_LEARNER).catch(function () {
+    return null;
+  });
 }
 
 function idbReadScoped(storeName, learnerId) {
@@ -476,9 +491,13 @@ function idbReadScoped(storeName, learnerId) {
             }),
           );
         };
-        req.onerror = function () { reject(req.error); };
-        tx.oncomplete = function () { db.close(); };
-      } catch (e) {
+        req.onerror = function () {
+          reject(req.error);
+        };
+        tx.oncomplete = function () {
+          db.close();
+        };
+      } catch {
         reject(e);
       }
     });
@@ -491,10 +510,16 @@ function idbDeleteKey(storeName, key) {
       try {
         var tx = db.transaction(storeName, 'readwrite');
         var req = tx.objectStore(storeName).delete(key);
-        req.onsuccess = function () { resolve(true); };
-        req.onerror = function () { reject(req.error); };
-        tx.oncomplete = function () { db.close(); };
-      } catch (e) {
+        req.onsuccess = function () {
+          resolve(true);
+        };
+        req.onerror = function () {
+          reject(req.error);
+        };
+        tx.oncomplete = function () {
+          db.close();
+        };
+      } catch {
         reject(e);
       }
     });
