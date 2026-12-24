@@ -67,6 +67,24 @@ export async function deleteAllPacks(): Promise<void> {
 export async function enqueueReview(op: PendingReviewOp): Promise<void> {
   await idbPut(PENDING_STORE, op); // keyed by clientReviewId — a retry overwrites, never duplicates
   await refreshPendingCount();
+  /* CP4 — ask the browser for a Background Sync wake-up: when connectivity
+   * returns (even with every HANASO page closed) the service worker's
+   * `sync` handler replays the queue. Feature-detected — Safari ignores it
+   * and the foreground path (engine mount / online event / backoff timer)
+   * still owns the retry. */
+  try {
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      void navigator.serviceWorker.ready
+        .then((reg) => {
+          const sync = (reg as ServiceWorkerRegistration & { sync?: { register(tag: string): Promise<void> } }).sync;
+          if (sync) return sync.register('hanaso-sync');
+          return undefined;
+        })
+        .catch(() => undefined);
+    }
+  } catch {
+    /* never let the wake-up registration break the queue write */
+  }
 }
 
 export async function pendingReviews(): Promise<PendingReviewOp[]> {

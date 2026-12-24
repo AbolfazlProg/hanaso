@@ -25,6 +25,7 @@ import {
   PlayCircle,
   RotateCcw,
   Sparkles,
+  WifiOff,
 } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { AizenSeal } from '@/components/curriculum/aizen-seal';
@@ -57,6 +58,7 @@ import {
 /* TASK-HANASO-17 §۸ — the same 7-day policy clocks the LOCAL walk snapshot
  * (never only localStorage AND never only the server — both layers agree). */
 import { resumeFreshness } from '@/modules/curriculum/resume-policy';
+import { offlineFetch } from '@/modules/offline/fetch';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { MixedFaJaText } from './mixed-fa-ja-text';
 import { NameKatakana } from '@/components/curriculum/name-katakana';
@@ -339,7 +341,9 @@ async function syncWalkPosition(
   payload: { chapterSlug: string; stationSlug: string; currentBlockId: string; stepIndex: number },
 ): Promise<void> {
   try {
-    await fetch('/api/curriculum/station', {
+    /* CP3: the walk position is queueable offline (idempotent upsert) — the
+     * walk continues with no connection and the anchor syncs on reconnect. */
+    await offlineFetch('/api/curriculum/station', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ action, ...payload }),
@@ -352,8 +356,10 @@ async function syncWalkPosition(
 
 /**
  * TASK-LEARNING-07 (DD-105/DD-111): record a handwriting practice summary.
- * Structured summary only — raw pen paths never leave the browser. Best-effort:
- * analytics must never break the practice flow.
+ * Structured summary only — raw pen paths never leave the browser.
+ * CP3 (2026-12-24): best-effort offline TOO — the summary joins the
+ * idempotent outbox (clientEventId) and replays when connectivity returns;
+ * the practice verdict shown to the learner never depended on it.
  */
 async function recordWritingPractice(payload: {
   chapterSlug: string;
@@ -370,10 +376,14 @@ async function recordWritingPractice(payload: {
   durationMs: number;
 }): Promise<void> {
   try {
-    await fetch('/api/curriculum/station', {
+    const clientEventId =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    await offlineFetch('/api/curriculum/station', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ action: 'writing-practice', ...payload }),
+      body: JSON.stringify({ action: 'writing-practice', clientEventId, ...payload }),
     });
   } catch {
     /* honest best-effort — the practice verdict is already shown to the user */
@@ -544,6 +554,14 @@ export function StationRunner(props: StationRunnerProps) {
   const [sessionScore, setSessionScore] = useState<number | null>(null);
   const [completing, setCompleting] = useState(false);
   const [completed, setCompleted] = useState(false);
+  /*
+   * CP3 (2026-12-24) — the honest offline state: teaching content, writing
+   * practice and the walk position work offline (SW-cached page + local
+   * snapshot + the queueable walk events); grading and completion honestly
+   * need the server (SKL-013 — the answer key never leaves it). The banner
+   * says exactly that; nothing is faked.
+   */
+  const [online, setOnline] = useState(true);
   /**
    * TASK-HANASO-21 — the AIZEN seal's ceremonial stamp plays ONLY for a FRESH
    * completion response (200, not `already`). A revisit/refresh of a completed
@@ -1115,6 +1133,28 @@ export function StationRunner(props: StationRunnerProps) {
     void finishSession(score, taskCompleted);
   }, [finishSession]);
 
+  /*
+   * CP3 — connectivity tracking + the online auto-retry: a completion that
+   * failed on a TRANSPORT outage (completionFailedRef) is re-sent once when
+   * connectivity returns — no manual re-tap needed, no forced reload (the
+   * learner stays exactly where they are; the server's `already: true` keeps
+   * the resend idempotent). A structured rejection (criterion) NEVER retries.
+   */
+  useEffect(() => {
+    setOnline(navigator.onLine);
+    const goOnline = () => {
+      setOnline(true);
+      if (completionFailedRef.current) retryCompletion();
+    };
+    const goOffline = () => setOnline(false);
+    window.addEventListener('online', goOnline);
+    window.addEventListener('offline', goOffline);
+    return () => {
+      window.removeEventListener('online', goOnline);
+      window.removeEventListener('offline', goOffline);
+    };
+  }, [retryCompletion]);
+
   /**
    * TASK-HANASO-21 — the criterion recovery path: redo ONLY the final exercise
    * block. The earned walk is kept (every earlier result, the position, the
@@ -1314,6 +1354,24 @@ export function StationRunner(props: StationRunnerProps) {
           <span>
             <b>{fa.curriculum.walkResumedTitle}. </b>
             {fa.curriculum.walkResumedBody}
+          </span>
+        </p>
+      )}
+
+      {/* CP3 — the honest offline banner: WHAT works offline (teaching
+          content, writing practice, the walk position) and WHAT honestly
+          needs a connection (grading + the completion record). Never a fake
+          grade, never a lost walk. */}
+      {!online && (
+        <p
+          role="status"
+          className="flex items-start gap-2 rounded-md border border-warning/50 bg-surface-warm px-4 py-2 text-small leading-[var(--leading-fa)] text-ink"
+          data-station-offline
+        >
+          <WifiOff aria-hidden className="mt-0.5 size-4 shrink-0 text-ink-soft" />
+          <span>
+            <b>{fa.curriculum.stationOfflineTitle}. </b>
+            {fa.curriculum.stationOfflineBody}
           </span>
         </p>
       )}

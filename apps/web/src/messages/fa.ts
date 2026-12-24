@@ -931,6 +931,11 @@ export const fa = {
     /* TASK-LEARNING-08 WP-5: walk resume notice (owner feedback E) */
     walkResumedTitle: 'از همان‌جا ادامه دادی',
     walkResumedBody: 'موقعیت قبلی‌ات در همین ایستگاه ذخیره شده بود و بازگردانده شد.',
+    /* CP3 (2026-12-24) — the honest offline banner: what continues offline and
+       what honestly needs a connection. */
+    stationOfflineTitle: 'اینترنت قطع است',
+    stationOfflineBody:
+      'محتوای درس، تمرین نوشتن و موقعیت تو آفلاین هم ادامه دارد؛ فقط تصحیح تمرین‌ها و ثبت پایان درس وقتی اینترنت وصل شود انجام می‌شود — چیزی از دست نمی‌رود.',
     checkAnswer: 'بررسی پاسخ',
     tryAgain: 'دوباره تلاش کن',
     correct: 'درست!',
@@ -1480,6 +1485,28 @@ export const fa = {
     storageUsed: (used: string, quota: string) => `فضای استفاده‌شدهٔ هاناسو روی این دستگاه: ${used} از ${quota}`,
     quotaFull: 'فضای دستگاه کافی نیست؛ کارت‌های کمتری آماده کن یا فایل‌های دیگر را پاک کن.',
     refreshCta: 'به‌روزرسانی بستهٔ آفلاین',
+    /* OFFLINE-ROOT CP3/CP5 (2026-12-24) — the lessons side + the compact home card. */
+    stationPrepareTitle: 'آماده‌سازی درس‌ها برای آفلاین',
+    stationPrepareBody:
+      'صفحات درس‌ها به همراه تمرین نوشتن و صدا روی همین دستگاه ذخیره می‌شوند تا بدون اینترنت بازشان کنی. تصحیح تمرین‌ها و ثبت پایان درس به اتصال نیاز دارد — بقیهٔ درس آفلاین ادامه دارد.',
+    stationPrepareCta: 'آماده‌سازی فصل',
+    stationPreparing: 'در حال آماده‌سازی…',
+    stationPreparedStatus: (n: number, hours: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} درس آماده است${
+        hours > 0 ? ` (حدود ${new Intl.NumberFormat('fa-IR').format(hours)} ساعت پیش)` : ' (تازه)'
+      }.`,
+    stationPrepareFailed: 'آماده‌سازی ممکن نشد؛ دوباره تلاش کن.',
+    stationPrepareNone: 'هنوز درسی برای آفلاین آماده نشده است.',
+    homeCardTitle: 'آفلاین',
+    homeCardManage: 'مدیریت محتوای آفلاین',
+    homeCardReview: 'مرور آفلاین',
+    homeCardStatus: (decks: number, lessons: number, pending: number) => {
+      const parts: string[] = [];
+      if (decks > 0) parts.push(`${new Intl.NumberFormat('fa-IR').format(decks)} بستهٔ مرور`);
+      if (lessons > 0) parts.push(`${new Intl.NumberFormat('fa-IR').format(lessons)} فصل درس`);
+      if (pending > 0) parts.push(`${new Intl.NumberFormat('fa-IR').format(pending)} در انتظار همگام‌سازی`);
+      return parts.length > 0 ? parts.join(' · ') : 'هنوز محتوایی برای آفلاین آماده نشده است.';
+    },
   },
   /* PHASE-3 CP-5 — interactions: share, haptics, report, undo, back-to-top. */
   interact: {

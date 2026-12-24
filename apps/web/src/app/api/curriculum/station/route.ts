@@ -21,7 +21,7 @@ import { kanaAudioUrls } from '@/modules/audio/kana-audio';
 import { hostWordAudioUrls } from '@/modules/audio/hostword-audio';
 import { recordLearningEvent } from '@/modules/curriculum/events';
 import { listChapterCards, fsrsPort, grammarClustersOfStation } from '@/modules/fsrs/integration';
-import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { getFsrsReviewStore, getKanaSrsStore, getVocabSrsStore, getLearningEventsStore } from '@/lib/poc/stores';
 import { isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 import { resumeFreshness, parseActivityAt } from '@/modules/curriculum/resume-policy';
 import { completeStationWalk } from '@/lib/poc/completions';
@@ -125,6 +125,11 @@ const bodySchema = z.discriminatedUnion('action', [
      * sends ONLY the structured summary (raw pen paths never leave the browser);
      * the character must belong to this station's writing content — a summary for
      * an arbitrary character is rejected (no fabricated practice records).
+     *
+     * CP4 (2026-12-24): `clientEventId` makes the record IDEMPOTENT — the
+     * offline outbox replays the same operation verbatim, and a replay of an
+     * already-recorded event answers `duplicate` instead of recording it
+     * twice (the same law the review revlogs carry via clientReviewId).
      */
     action: z.literal('writing-practice'),
     chapterSlug: z.string().min(1),
@@ -139,6 +144,7 @@ const bodySchema = z.discriminatedUnion('action', [
     hintsShown: z.number().int().min(0).max(999),
     completed: z.boolean(),
     durationMs: z.number().int().min(0).max(3_600_000),
+    clientEventId: z.string().min(8).max(80).optional(),
   }),
 ]);
 
@@ -531,6 +537,28 @@ async function handleStationPost(req: Request): Promise<Response> {
   }
 
   if (payload.action === 'writing-practice') {
+    /* CP4 — idempotent replay: the offline outbox resends the SAME operation
+     * (same clientEventId) when connectivity returns; an event already
+     * recorded answers `duplicate` and is never written twice (bounded
+     * recent-events lookup — a replay always lands within a learner's last
+     * few events, and a missing id simply records, as before). */
+    if (payload.clientEventId) {
+      try {
+        const recent = await getLearningEventsStore().listForUser(userId, 100);
+        const seen = recent.some(
+          (e) =>
+            e.name === 'writing_practice_completed' &&
+            (e.props as { clientEventId?: unknown }).clientEventId === payload.clientEventId,
+        );
+        if (seen) {
+          return NextResponse.json(ok({ recorded: true, duplicate: true }), {
+            headers: { 'cache-control': 'no-store' },
+          });
+        }
+      } catch {
+        /* the lookup is an idempotency guard — an outage records (as before) */
+      }
+    }
     // Validate the practiced character belongs to THIS station's writing content:
     // a writing-practice block's characters / focus pairs, or a kana-card glyph
     // (registry id → glyph). Summaries for arbitrary characters are rejected —
@@ -572,6 +600,8 @@ async function handleStationPost(req: Request): Promise<Response> {
         hints_shown: payload.hintsShown,
         completed: payload.completed,
         duration_ms: payload.durationMs,
+        /* CP4 — the replay-dedupe key rides the event itself */
+        ...(payload.clientEventId ? { clientEventId: payload.clientEventId } : {}),
       },
       userId,
     );

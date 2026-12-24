@@ -9,6 +9,7 @@ import { RecoveryNudge } from '@/components/auth/recovery-nudge';
 import { StreakCard } from '@/components/dashboard/streak-card';
 import { GoalCard } from '@/components/dashboard/goal-card';
 import { ForecastCard } from '@/components/dashboard/forecast-card';
+import { OfflineHomeCard } from '@/components/dashboard/offline-card';
 import { resolveReviewForecast, type ReviewForecast } from '@/modules/dashboard/forecast';
 import { fa } from '@/messages/fa';
 
@@ -213,6 +214,12 @@ export default async function HomePage() {
          * Item counted once; today's backlog kept OUT of the future buckets;
          * read-only; hidden (never faked) on a store outage. ---- */}
         {forecast ? <ForecastCard forecast={forecast} /> : null}
+
+        {/* ---- OFFLINE-ROOT CP5 (2026-12-24) — the ONE compact offline card:
+         * two doors (manage content / review offline) + one honest status
+         * line. The big management surfaces live behind the doors — Home
+         * stays calm. ---- */}
+        <OfflineHomeCard />
 
         {/* ---- درِ آمار کامل (CP-5, the owner's final item): the quiet closing
          * link — home keeps the SUMMARY, the detailed charts live on /stats.

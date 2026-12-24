@@ -83,10 +83,14 @@ describe('service worker — offline shell, cache policy, safe update', () => {
     /* The production audio outage: media elements issue ranged reads (the
      * server answers 206) and Cache.put REJECTS partial responses — the old
      * handler caught that throw and collapsed into Response.error(), so
-     * every first-listen play() promise never settled. */
+     * every first-listen play() promise never settled. (The law is scoped
+     * to the MEDIA handler — the station-visit prefetch may await its put:
+     * it runs fully detached (`void …catch`) AFTER the learner already
+     * received the page, so a cache failure still cannot break a visit.) */
     expect(sw).toContain("req.headers.has('range')");
     expect(sw).toContain('fresh.status === 200');
-    expect(sw).not.toMatch(/caches\.open[\s\S]{0,80}await cache\.put/);
+    const swrBlock = sw.slice(sw.indexOf('async function staleWhileRevalidate'));
+    expect(swrBlock).not.toMatch(/caches\.open[\s\S]{0,80}await cache\.put/);
   });
 
   it('does NOT auto-activate an update (the learner taps the update bar)', () => {
@@ -109,5 +113,38 @@ describe('service worker — offline shell, cache policy, safe update', () => {
     expect(sw).toContain('path !== target.pathname');
     // the old hijack compare must never return
     expect(sw).not.toContain('client.url !== self.location.origin + url');
+  });
+
+  it('CP3 v6: user-prepared caches are DURABLE (a deploy never wipes them)', () => {
+    /* The v5 bug: every cache name carried the VERSION, so each release's
+     * activate wiped the prepared media + station pages — a "prepared" deck
+     * silently lost its assets. Durable caches carry stable names; only the
+     * SHELL cache stays versioned. */
+    expect(sw).toContain("const STATIC_CACHE = 'hanaso-static'");
+    expect(sw).toContain("const MEDIA_CACHE = 'hanaso-media'");
+    expect(sw).toContain("const STATION_CACHE = 'hanaso-stations'");
+    const activateBlock = sw.slice(sw.indexOf("addEventListener('activate'"), sw.indexOf("addEventListener('fetch'"));
+    expect(activateBlock).toContain('new Set([SHELL_CACHE, STATIC_CACHE, MEDIA_CACHE, STATION_CACHE])');
+  });
+
+  it('CP3: visited /learn pages are cached and re-served offline (stationNavigation)', () => {
+    expect(sw).toContain('stationNavigation(req, url)');
+    expect(sw).toContain("url.pathname === '/learn' || url.pathname.startsWith('/learn/')");
+    expect(sw).toContain('cacheStationVisit');
+    expect(sw).toContain('collectDocumentAssets');
+    /* the offline fallback chain: cached page → loose match → offline shell */
+    expect(sw).toMatch(/const loose = await caches\.match\(req, \{ ignoreSearch: true \}\)/);
+  });
+
+  it('CP4: Background Sync replays the pending queue from the worker', () => {
+    expect(sw).toContain("addEventListener('sync'");
+    expect(sw).toContain('event.tag !== SYNC_TAG');
+    expect(sw).toContain('replayPendingFromWorker');
+    /* the worker replays the SAME idempotent operations and deletes only on
+     * 2xx + ok — the same law as the page's syncPendingReviews */
+    const replayBlock = sw.slice(sw.indexOf('async function replayPendingFromWorker'));
+    expect(replayBlock).toContain('const json = await res.json().catch(() => null)');
+    expect(replayBlock).toContain('if (res.ok && json && json.ok)');
+    expect(replayBlock).toContain('idbDeletePending(op.id)');
   });
 });

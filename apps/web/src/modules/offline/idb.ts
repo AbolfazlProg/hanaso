@@ -1,11 +1,14 @@
 /**
- * HANASO — IndexedDB for offline review (Phase-3 CP-2).
+ * HANASO — IndexedDB for offline learning (Phase-3 CP-2; CP3/CP4 v2).
  *
- * Dependency-free, promise-based, same-origin. Two object stores:
- *  - `packs`   (key = filter) — the prepared decks;
- *  - `pending` (key = clientReviewId) — the queued review operations.
- * The pending queue survives a restart: a review accepted offline is never
- * lost because the browser was closed before the sync.
+ * Dependency-free, promise-based, same-origin. Three object stores:
+ *  - `packs`        (key = filter) — the prepared review decks;
+ *  - `pending`      (key = clientReviewId / clientEventId) — the queued
+ *                    review + station operations;
+ *  - `stationPacks` (key = chapter — CP3 v2) — the prepared chapter packs.
+ * The pending queue survives a restart: an operation accepted offline is
+ * never lost because the browser was closed before the sync (the service
+ * worker replays it on Background Sync even with every page closed).
  *
  * SSR-safe by refusal: every helper throws `indexeddb-unavailable` when
  * called outside a browser (the callers degrade honestly — they never fake a
@@ -17,10 +20,11 @@
  */
 
 const DB_NAME = 'hanaso-offline';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 export const PACK_STORE = 'packs';
 export const PENDING_STORE = 'pending';
+export const STATION_PACK_STORE = 'stationPacks';
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -33,6 +37,9 @@ function openDb(): Promise<IDBDatabase> {
       const handle = req.result;
       if (!handle.objectStoreNames.contains(PACK_STORE)) handle.createObjectStore(PACK_STORE, { keyPath: 'filter' });
       if (!handle.objectStoreNames.contains(PENDING_STORE)) handle.createObjectStore(PENDING_STORE, { keyPath: 'id' });
+      /* CP3 (v2): the prepared chapter (station) packs — key = chapter slug */
+      if (!handle.objectStoreNames.contains(STATION_PACK_STORE))
+        handle.createObjectStore(STATION_PACK_STORE, { keyPath: 'chapter' });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error ?? new Error('indexeddb-open-failed'));
@@ -73,7 +80,10 @@ async function read<T>(storeName: string, makeRequest: (store: IDBObjectStore) =
   });
 }
 
-export function idbPut<T extends { filter: string } | { id: string }>(store: string, value: T): Promise<void> {
+export function idbPut<T extends { filter: string } | { id: string } | { chapter: string }>(
+  store: string,
+  value: T,
+): Promise<void> {
   return write(store, (s) => s.put(value));
 }
 
