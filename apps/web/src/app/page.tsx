@@ -8,6 +8,7 @@ import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { RecoveryNudge } from '@/components/auth/recovery-nudge';
 import { StreakCard } from '@/components/dashboard/streak-card';
 import { GoalCard } from '@/components/dashboard/goal-card';
+import { OfflineHomeBox } from '@/components/dashboard/offline-home-box';
 import { ForecastCard } from '@/components/dashboard/forecast-card';
 import { resolveReviewForecast, type ReviewForecast } from '@/modules/dashboard/forecast';
 import { fa } from '@/messages/fa';
@@ -201,6 +202,12 @@ export default async function HomePage() {
           <StreakCard activity={activity} />
           <GoalCard activity={activity} dailyGoal={dailyGoal} dueNow={forecast?.dueNow ?? null} />
         </div>
+
+        {/* ---- کارت واحد آفلاین (CP-5): the two DIRECT doors (مدیریت محتوای
+         * آفلاین + مرور آفلاین) + the honest status line (the CP-4 derivation
+         * law). The /offline hub and the review box keep their full surfaces —
+         * this is the single entry point on Home, never a duplicate manager. ---- */}
+        <OfflineHomeBox />
 
         {/* FINAL-UX CP-5 — the standalone «پیشرفت یادگیری» card is REMOVED
          * from Home (the same facts live on /learn and /stats — one source,

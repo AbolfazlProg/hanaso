@@ -1537,6 +1537,25 @@ export const fa = {
     checking: 'در حال بررسی اتصال…',
   },
   /* PHASE-3 CP-2 — offline review: prepare, review, sync. */
+
+  /* UX/OFFLINE/PERF/REVIEW CP-5 — the ONE offline box on Home: the two
+   * direct doors + the honest status line (the CP-4 derivation law). */
+  offlineHome: {
+    title: 'آفلاین',
+    manageCta: 'مدیریت محتوای آفلاین',
+    reviewCta: 'مرور آفلاین',
+    stateOffline: (n: number) =>
+      n > 0
+        ? `اینترنت نیست؛ ${new Intl.NumberFormat('fa-IR').format(n)} رویداد همین‌جا می‌ماند و با اتصال، خودکار ارسال می‌شود.`
+        : 'اینترنت نیست؛ داده‌های آفلاین همین دستگاه می‌ماند.',
+    stateSyncing: 'در حال همگام‌سازی…',
+    stateError: (n: number) =>
+      `همگام‌سازی کامل نشد؛ ${new Intl.NumberFormat('fa-IR').format(n)} رویداد برای تلاش بعدی ماند.`,
+    statePending: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} رویداد در انتظار همگام‌سازی است.`,
+    stateSynced: 'همهٔ رویدادها ثبت شده است.',
+    stateNothing: 'هنوز محتوای آفلاینی آماده نشده است.',
+  },
   offlineReview: {
     title: 'مرور آفلاین',
     lead: 'وقتی اینترنت داری کارت‌ها را آماده کن؛ بعد از قطع اینترنت همین‌جا مرورشان کن.',

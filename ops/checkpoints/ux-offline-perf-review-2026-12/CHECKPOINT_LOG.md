@@ -123,3 +123,12 @@
   → beat) driven by mount/online/visibility/backoff, one pass at a time, no
   forced reload; enqueues in reviews.ts + walk-queue.ts register the tag.
 - Evidence: unit 2102/2102 (+15 NEW) · tsc 0 · eslint clean.
+
+## CP5 — the ONE offline Home box (2026-12-24) — DONE
+
+- components/dashboard/offline-home-box.tsx: the two direct doors
+  (/offline + /review/offline) + the honest status line (the CP-4
+  syncStateOf law over the real IDB facts; five states + the
+  nothing-prepared state); the sync-beat re-reads.
+- Mounted on Home after the streak/goal grid (page.tsx); fa.offlineHome.
+- Evidence: unit 2108/2108 (+6 NEW) · tsc 0 · eslint clean.
