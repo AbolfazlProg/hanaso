@@ -20,12 +20,28 @@ import {
   deleteAllPacks,
   listPacks,
   refreshPendingCount,
+  savePack,
   subscribeSyncStatus,
   syncPendingReviews,
 } from '@/modules/offline/reviews';
-import type { OfflineReviewPack, SyncResult, SyncStatus } from '@/modules/offline/types';
+import {
+  syncStateOf,
+  type OfflineReviewPack,
+  type SyncResult,
+  type SyncState,
+  type SyncStatus,
+} from '@/modules/offline/types';
 
 type LoadState = 'loading' | 'ready' | 'empty' | 'synced' | 'error';
+
+/* CP4 — the 5-state chip's honest fa labels. */
+const SYNC_STATE_LABEL: Record<SyncState, string> = {
+  idle: '—',
+  pending: 'در انتظار همگام‌سازی',
+  syncing: 'در حال همگام‌سازی…',
+  failed: 'همگام‌سازی ناموفق بود؛ دوباره تلاش می‌شود',
+  synced: 'همه‌چیز ثبت شده است',
+};
 
 export function OfflineReviewSession() {
   const [state, setState] = useState<LoadState>('loading');
@@ -40,6 +56,17 @@ export function OfflineReviewSession() {
     setPacks(found);
     setPack(found[0] ?? null);
     setState(found.length > 0 ? 'ready' : 'empty');
+  }, []);
+
+  /* CP4 — persist the deck's position into the pack record (the offline
+   * session is the local queue; a refresh resumes the SAME card). */
+  const persistPosition = useCallback((index: number) => {
+    setPack((current) => {
+      if (!current) return current;
+      const next = { ...current, position: Math.min(index, current.entries.length) };
+      void savePack(next).catch(() => undefined);
+      return next;
+    });
   }, []);
 
   const syncAndRetire = useCallback(async () => {
@@ -183,6 +210,12 @@ export function OfflineReviewSession() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <span
+            className="rounded-full border border-ink-faint bg-surface-sunken px-3 py-1 text-caption font-bold text-ink-soft"
+            data-offline-sync-state={syncStateOf(status)}
+          >
+            {SYNC_STATE_LABEL[syncStateOf(status)]}
+          </span>
           {packs.length > 1 ? (
             <select
               value={pack.filter}
@@ -251,7 +284,9 @@ export function OfflineReviewSession() {
             filter={pack.filter}
             canReveal={false}
             initialRevealed={false}
+            initialIndex={pack.position ?? 0}
             offline
+            onPositionChange={persistPosition}
           />
         </div>
       </div>

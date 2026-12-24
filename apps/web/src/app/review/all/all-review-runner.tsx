@@ -108,6 +108,7 @@ export function AllReviewRunner({
   initialRevealed = false,
   canReveal = true,
   offline = false,
+  onPositionChange,
 }: {
   entries: AllRunnerEntry[];
   loadFailed: boolean;
@@ -131,8 +132,12 @@ export function AllReviewRunner({
    *  pointer's current card may persist/apply a reveal. */
   canReveal?: boolean;
   /** PHASE-3 CP-2: the offline session — the local queue IS the session, so
-   *  the server pointer/reveal POSTs are skipped (the pack is the snapshot). */
+   *  the server pointer/reveal POSTs are skipped (the pack is the snapshot).
+   *  CP4: the pack's POSITION is reported upward on every move so the deck
+   *  survives a refresh/restart at the same card (the pack record persists). */
   offline?: boolean;
+  /** CP4 — the offline deck's position reporter (fire-and-forget). */
+  onPositionChange?: (index: number) => void;
 }) {
   const [index, setIndex] = useState(initialIndex);
   const [advanceErr, setAdvanceErr] = useState(false);
@@ -179,6 +184,16 @@ export function AllReviewRunner({
     setPrimaryOrder(initialPrimaryOrder);
     setAbsoluteIndices(initialAbsoluteIndices);
   }, [initialEntries, initialPrimaryOrder, initialAbsoluteIndices]);
+
+  /* CP4 — the offline deck's position is reported on every move (advance /
+   * skip / back) so the pack record persists it; a refresh resumes the SAME
+   * card instead of restarting the deck at 0. */
+  const positionRef = useRef(onPositionChange);
+  positionRef.current = onPositionChange;
+  useEffect(() => {
+    if (!offline) return;
+    positionRef.current?.(index);
+  }, [index, offline]);
 
   const entry = entries[index];
 

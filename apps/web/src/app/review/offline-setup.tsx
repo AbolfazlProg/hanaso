@@ -35,7 +35,8 @@ import {
   writeOfflineMode,
   type OfflineModeChoice,
 } from '@/modules/offline/mode';
-import type { OfflineReviewPack, SyncResult, SyncStatus } from '@/modules/offline/types';
+import type { OfflineReviewPack, SyncResult, SyncState, SyncStatus } from '@/modules/offline/types';
+import { syncStateOf } from '@/modules/offline/types';
 
 const FILTER_OPTIONS: Array<{
   value: 'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases';
@@ -51,6 +52,15 @@ const FILTER_OPTIONS: Array<{
 ];
 
 const PACK_LIMIT = 50;
+
+/* CP4 — the 5-state chip's honest fa labels (shared with the offline session). */
+const SYNC_STATE_LABEL: Record<SyncState, string> = {
+  idle: '—',
+  pending: 'در انتظار همگام‌سازی',
+  syncing: 'در حال همگام‌سازی…',
+  failed: 'همگام‌سازی ناموفق؛ دوباره تلاش می‌شود',
+  synced: 'همه‌چیز ثبت شده است',
+};
 
 function formatBytes(bytes: number): string {
   const mb = bytes / (1024 * 1024);
@@ -196,6 +206,12 @@ export function OfflineReviewSetup() {
       {/* ---- the honest status rows ---- */}
       <div className="flex flex-col gap-1 text-small text-ink-soft" data-offline-status>
         <p>
+          <span
+            className="me-2 inline-block rounded-full border border-ink-faint bg-surface-sunken px-2.5 py-0.5 text-caption font-bold text-ink-soft"
+            data-offline-sync-state={syncStateOf(status)}
+          >
+            {SYNC_STATE_LABEL[syncStateOf(status)]}
+          </span>
           {newestPack
             ? fa.offlineReview.statusPrepared(newestPack.entries.length, packAgeHours ?? 0)
             : fa.offlineReview.statusNone}

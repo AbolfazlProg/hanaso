@@ -27,6 +27,9 @@ export interface OfflineReviewPack {
   preparedAt: string;
   /** A pack is a snapshot, not a promise — honest staleness after this date. */
   expiresAt: string;
+  /** CP4 — the deck's position survives a refresh/restart (the offline session
+   * is the local queue; without this a refresh restarted the deck at card 0). */
+  position?: number;
 }
 
 export type PendingRating = 'again' | 'hard' | 'good' | 'easy';
@@ -54,6 +57,25 @@ export interface SyncStatus {
   syncing: boolean;
   lastError: string | null;
   lastSyncAt: number | null;
+}
+
+/* -------------------------------------------------- CP4 — the 5 sync states
+ *
+ * The learner-facing truth, derived (never stored separately):
+ *  - 'syncing' — a replay is in flight right now;
+ *  - 'failed'  — ops REMAIN queued after a failed replay (backoff retries);
+ *  - 'pending' — ops queued, waiting for connectivity / the next attempt;
+ *  - 'synced'  — everything flushed, the server confirmed it all;
+ *  - 'idle'    — nothing queued and nothing has ever needed a flush.
+ * An op is NEVER marked synced before the SERVER confirmed it (2xx + ok). */
+export type SyncState = 'idle' | 'pending' | 'syncing' | 'failed' | 'synced';
+
+export function syncStateOf(status: SyncStatus): SyncState {
+  if (status.syncing) return 'syncing';
+  if (status.pending > 0 && status.lastError) return 'failed';
+  if (status.pending > 0) return 'pending';
+  if (status.lastSyncAt !== null) return 'synced';
+  return 'idle';
 }
 
 export const PACK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
