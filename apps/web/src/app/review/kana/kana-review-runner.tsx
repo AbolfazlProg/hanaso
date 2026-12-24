@@ -43,6 +43,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Ear, Eye, Mic, MicOff, PenLine, Play, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
+import { advanceInfoOfDueAfter, type OnAdvance } from '@/modules/review/learning-requeue';
 import { CardShareButton } from '@/components/review-card/card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { getCachedAudio, reportPlaybackError } from '@/modules/audio/client-cache';
@@ -153,7 +154,7 @@ export function KanaReviewRunner({
    *  an applied rating or a skip it hands control back via onAdvance — the
    *  MIXED session's pointer is the one that moves. */
   embedded?: boolean;
-  onAdvance?: (outcome: 'rated' | 'skipped') => void;
+  onAdvance?: OnAdvance;
   /** WRITING-UX-RESTORE §3: EMBEDDED rewind — the unified runner plays the
    *  previous-card animation and moves the ONE session's pointer. */
   onBack?: () => void;
@@ -338,7 +339,7 @@ export function KanaReviewRunner({
         /* ROOT-FIX §۶: in the Review-All embedded mode the card advance is the
          * MIXED session's business — hand control back, never move locally. */
         if (embeddedRef.current) {
-          onAdvanceRef.current?.('rated');
+          onAdvanceRef.current?.('rated', advanceInfoOfDueAfter(due));
           return;
         }
         if (index + 1 >= deck.length) {

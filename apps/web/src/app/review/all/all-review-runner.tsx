@@ -52,6 +52,7 @@ import { ArrowRight } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { SessionHeader } from '@/components/review-card/session-frame';
 import { SWAP_MS, SWAP_IN_MS } from '@/components/review-card/card-engine';
+import { shouldRequeueLearningStep, type AdvanceInfo } from '@/modules/review/learning-requeue';
 import { KanaReviewRunner } from '@/app/review/kana/kana-review-runner';
 import { VocabReviewRunner } from '@/app/review/vocab/vocab-review-runner';
 import { GrammarReviewRunner } from '@/app/review/grammar/grammar-review-runner';
@@ -197,35 +198,97 @@ export function AllReviewRunner({
 
   const entry = entries[index];
 
-  /** §3 — the forward transition: out to the LEFT, content swap, in from the RIGHT. */
-  const advance = useCallback(() => {
-    if (swappingRef.current) return; // one transition at a time
-    swappingRef.current = true;
-    const absolute = absoluteIndices?.[index];
-    // the server pointer follows (best-effort — reconcile repairs drift)
-    if (!offlineRef.current)
-      void fetch('/api/review/all', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(absolute === undefined ? { action: 'advance' } : { action: 'advanceTo', index: absolute }),
-      })
-        .then(() => setAdvanceErr(false))
-        .catch(() => setAdvanceErr(true));
-    setSwap('out');
-    swapTimers.current.push(
-      window.setTimeout(() => {
-        setIndex((i) => i + 1); // the content swaps here — the old card is gone
-        setServeSeq((s) => s + 1); // a BRAND-NEW embedded runner
-        setSwap('in');
-        swapTimers.current.push(
-          window.setTimeout(() => {
-            swappingRef.current = false;
-            setSwap('idle');
-          }, SWAP_IN_MS),
-        );
-      }, SWAP_MS),
-    );
-  }, [absoluteIndices, index]);
+  /** §3 — the forward transition: out to the LEFT, content swap, in from the RIGHT.
+   *
+   * CP7 (FSRS/Anki audit — the learning-queue law): a rated card whose new
+   * due instant is still inside the learning window (an Again / a short Hard
+   * step: +1..10 minutes) REJOINS the session's tail instead of leaving it —
+   * the session can never report «همهٔ کارت‌های امروز مرور شده‌اند» while a
+   * step is pending (Anki keeps learning cards in today's loop). Queue-only,
+   * exactly like a skip: the rating already moved FSRS through its own
+   * endpoint; this move never touches a schedule. */
+  const advance = useCallback(
+    (info?: AdvanceInfo) => {
+      if (swappingRef.current) return; // one transition at a time
+      swappingRef.current = true;
+      const absolute = absoluteIndices?.[index];
+      const requeue = shouldRequeueLearningStep(info?.dueAfterMs);
+      /* 1) the LOCAL queue: the graded learning card moves to the END (the
+       * same pure move as a skip — the next card slides into this slot). */
+      if (requeue) {
+        const graded = entries[index];
+        if (graded) {
+          setEntries((prev) => [...prev.slice(0, index), ...prev.slice(index + 1), graded]);
+          setPrimaryOrder((prev) => {
+            const base = prev ?? [];
+            return [...base.slice(0, index), ...base.slice(index + 1), base[index] ?? index + 1];
+          });
+          setAbsoluteIndices((prev) => {
+            const base = prev ?? [];
+            return [
+              ...base.slice(0, index),
+              ...base.slice(index + 1).map((a) => (a === undefined ? undefined : Math.max(a - 1, 0))),
+              undefined,
+            ];
+          });
+        }
+      }
+      /* 2) the SERVER queue: requeue (the splice law) or the plain pointer
+       *    move. Best-effort — reconcile repairs drift. */
+      if (!offlineRef.current)
+        void fetch('/api/review/all', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(
+            requeue
+              ? { action: 'requeue', index: absolute }
+              : absolute === undefined
+                ? { action: 'advance' }
+                : { action: 'advanceTo', index: absolute },
+          ),
+        })
+          .then(async (res) => {
+            setAdvanceErr(false);
+            if (requeue) {
+              const json = (await res.json().catch(() => null)) as {
+                data?: { session?: { queue?: unknown[] } };
+              } | null;
+              return json?.data?.session?.queue?.length ?? null;
+            }
+            return null;
+          })
+          .then((queueLen) => {
+            if (typeof queueLen === 'number') {
+              setAbsoluteIndices((prev) => {
+                const next = [...(prev ?? [])];
+                if (next.length > 0) next[next.length - 1] = queueLen - 1;
+                return next;
+              });
+            }
+          })
+          .catch(() => setAdvanceErr(true));
+      setSwap('out');
+      swapTimers.current.push(
+        window.setTimeout(() => {
+          /* a requeue keeps the pointer where it is — the next card (or the
+           * requeued card itself, when nothing else remains) slides into this
+           * slot, exactly like a skip. Anki's learn-ahead law: a learning
+           * step is served when the session has nothing else, and our steps
+           * (1m/10m) are always inside its default 20-minute limit. */
+          if (!requeue) setIndex((i) => i + 1); // the content swaps here — the old card is gone
+          setServeSeq((s) => s + 1); // a BRAND-NEW embedded runner
+          setSwap('in');
+          swapTimers.current.push(
+            window.setTimeout(() => {
+              swappingRef.current = false;
+              setSwap('idle');
+            }, SWAP_IN_MS),
+          );
+        }, SWAP_MS),
+      );
+    },
+    [absoluteIndices, entries, index],
+  );
 
   /** SKIP (owner mission §5): the skipped card moves to the END of the same
    *  session's queue — server AND local view — and must be served again before
@@ -468,7 +531,7 @@ export function AllReviewRunner({
             loadFailed={false}
             embedded
             initialRevealed={index === 0 ? initialRevealed : false}
-            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
+            onAdvance={(outcome, info) => void (outcome === 'skipped' ? skipCard() : advance(info))}
             onBack={() => goBack()}
             onReveal={(r) => void reveal(r)}
           />
@@ -481,7 +544,7 @@ export function AllReviewRunner({
             kanjiDisplayEnabled={entry.vocabKanjiDisplay ?? true}
             embedded
             initialRevealed={index === 0 ? initialRevealed : false}
-            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
+            onAdvance={(outcome, info) => void (outcome === 'skipped' ? skipCard() : advance(info))}
             onBack={() => goBack()}
             onReveal={(r) => void reveal(r)}
           />
@@ -493,7 +556,7 @@ export function AllReviewRunner({
             loadFailed={false}
             embedded
             initialRevealed={index === 0 ? initialRevealed : false}
-            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
+            onAdvance={(outcome, info) => void (outcome === 'skipped' ? skipCard() : advance(info))}
             onBack={() => goBack()}
             onReveal={(r) => void reveal(r)}
           />
@@ -505,7 +568,7 @@ export function AllReviewRunner({
             loadFailed={false}
             embedded
             initialRevealed={index === 0 ? initialRevealed : false}
-            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
+            onAdvance={(outcome, info) => void (outcome === 'skipped' ? skipCard() : advance(info))}
             onBack={() => goBack()}
             onReveal={(r) => void reveal(r)}
           />
@@ -517,7 +580,7 @@ export function AllReviewRunner({
             loadFailed={false}
             embedded
             initialRevealed={index === 0 ? initialRevealed : false}
-            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
+            onAdvance={(outcome, info) => void (outcome === 'skipped' ? skipCard() : advance(info))}
             onBack={() => goBack()}
             onReveal={(r) => void reveal(r)}
           />
@@ -529,7 +592,7 @@ export function AllReviewRunner({
             loadFailed={false}
             embedded
             initialRevealed={index === 0 ? initialRevealed : false}
-            onAdvance={(outcome) => void (outcome === 'skipped' ? skipCard() : advance())}
+            onAdvance={(outcome, info) => void (outcome === 'skipped' ? skipCard() : advance(info))}
             onBack={() => goBack()}
           />
         ) : null}

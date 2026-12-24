@@ -30,6 +30,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
+import { advanceInfoOfDueAfter, type OnAdvance } from '@/modules/review/learning-requeue';
 import { faNum, ReviewCardShell, useCardEngine, type Rating } from '@/components/review-card/card-engine';
 import { RatingButtons } from '@/components/review-card/rating-buttons';
 import { DoneScreen, EmptyQueue, LoadFailed, SessionHeader } from '@/components/review-card/session-frame';
@@ -58,7 +59,7 @@ export function IdiomReviewRunner({
   embedded?: boolean;
   /** The pinned face for the current card (refresh). */
   initialRevealed?: boolean;
-  onAdvance?: (outcome: 'rated' | 'skipped') => void;
+  onAdvance?: OnAdvance;
   /** EMBEDDED rewind — the unified runner plays the previous-card animation. */
   onBack?: () => void;
   /** The reveal heartbeat reports the face HERE (the ONE session's flag). */
@@ -132,7 +133,7 @@ export function IdiomReviewRunner({
         }
         setNextDue(json.data?.dueAfter ?? null);
         if (embeddedRef.current) {
-          onAdvanceRef.current?.('rated');
+          onAdvanceRef.current?.('rated', advanceInfoOfDueAfter(json.data?.dueAfter));
           return;
         }
         if (index + 1 >= deck.length) {
