@@ -16,6 +16,7 @@ import { AtSign, BadgeCheck, KeyRound, Laptop, Mail, ShieldCheck, TriangleAlert 
 import { Button } from '@/components/ui/button';
 import { AUTH_INPUT_BASE, AuthBanner, AuthField, PasswordField } from '@/components/auth/auth-fields';
 import { PhraseBackupPanel } from '@/components/auth/phrase-backup-panel';
+import { SecuritySectionsGhost } from './security-ghost';
 import { fa } from '@/messages/fa';
 import { validatePassword, validateUsername } from '@/modules/auth/password-policy';
 
@@ -292,7 +293,23 @@ export function SecurityView() {
   }
 
   if (!data) {
-    return <p className="text-small text-ink-soft">{fa.common.loading}</p>;
+    /* POST-RELEASE CP12 — two honest loading states:
+     *  - the fetch is IN FLIGHT → the structural ghost (security-ghost.tsx,
+     *    the same one the route phase renders — never a floating text line);
+     *  - the fetch FAILED → the honest error + retry, never an eternal
+     *    ghost (the old code left a vanished-API user staring at shimmer
+     *    forever — the ghost had no way out). */
+    if (error) {
+      return (
+        <div className="flex flex-col gap-3">
+          <AuthBanner tone="error">{error}</AuthBanner>
+          <Button type="button" size="main" onClick={() => void load()} className="w-fit">
+            {fa.auth.retryLoad}
+          </Button>
+        </div>
+      );
+    }
+    return <SecuritySectionsGhost />;
   }
 
   const has = (provider: string) => data.methods.some((m) => m.provider === provider);

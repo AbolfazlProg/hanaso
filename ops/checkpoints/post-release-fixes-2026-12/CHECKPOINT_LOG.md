@@ -5,6 +5,52 @@
 
 ---
 
+## CP12 — 2026-12-25 — Account/Settings/Security skeletons
+
+- **Root causes (three, all measured on the real app)**:
+  1. /settings/security had NO loading.tsx at all — the parent /settings
+     skeleton (three generic floating cards) showed during the route phase;
+  2. SecurityView's client phase (`!data`) rendered a single floating text
+     line «در حال بارگذاری…» — NOTHING like the loaded page, a full layout
+     jump on load;
+  3. the /settings skeleton itself was three generic cards — not the
+     categorized shell the real page renders (chips nav + account panel).
+  BONUS BUG found while testing: when /api/auth/methods FAILED, `!data`
+  rendered the ghost FOREVER — a vanished-API user stared at shimmer with
+  no way out (no error, no retry).
+- **Fixes**:
+  - NEW `app/settings/security/security-ghost.tsx` — the ONE shared ghost
+    (section-for-section mirror of the loaded SecurityView: password →
+    username → the 5 method rows → the mnemonic/email/google panels →
+    devices; real section titles from the same fa.auth strings — drift is
+    impossible). Used by BOTH the route phase AND the client phase.
+  - NEW `app/settings/security/loading.tsx` — the route skeleton (page
+    frame + the back-link + h1 + lead + the shared ghost).
+  - SecurityView: `!data` → the ghost; `error` → the honest retry state
+    (new fa.auth.retryLoad «تلاش دوباره»).
+  - `SettingsRouteSkeleton` REWRITTEN — the real categorized shell: the
+    five REAL category chips (fa.settingsCategories — shared source), the
+    account panel h2 + the THREE real cards (profile form with input+save,
+    learner id, security door), the version section, the CTA — same main
+    geometry (max-w-4xl, gap-6, pt-10, pb-nav-safe).
+  - PageFrame (all route skeletons): the brand slot now mirrors the CP10
+    header (mark box + wordmark + pip).
+- **Tests**: NEW tests/unit/settings-skeleton-fidelity.test.tsx — 8/8: the
+  chips are the real fa titles, the 3 cards carry the real Card classes,
+  the ghost's section order = the loaded view's, the shells byte-match the
+  real classes (rounded-md border-2 …), shimmer density floors. Real
+  browser QA (`scripts/cp12-skeleton-qa.py`): the client ghost verified
+  live (7 sections/4 h2/46 shimmer ≅ loaded 8/5 — the delta is the
+  CONDITIONAL recovery-warning), the failed-API retry state, the loaded
+  pages (5 chips + 3 visible account cards). tsc 0 · eslint 0.
+  (The route phase is sub-second on a warm server — the durable proof is
+  the structural test + the shared-source ghosts.)
+- **Product behavior changed**: the failed-API state is now honest (was an
+  eternal ghost). No data flows changed.
+- **Commit / push**: see below.
+
+---
+
 ## CP11 — 2026-12-25 — Review mobile UI + radius unification
 
 - **Root cause (the tall buttons — measured, not guessed)**: in embedded

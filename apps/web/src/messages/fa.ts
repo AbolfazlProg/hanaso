@@ -1449,6 +1449,7 @@ export const fa = {
     emailNotConfigured: 'بازیابی و تأیید ایمیل هنوز فعال نشده — سرویس ارسال در حال آماده‌سازی است.',
     smsSoon: 'بازیابی با پیامک هنوز آماده نیست — به‌زودی در دسترس می‌شود.',
     genericError: 'چیزی درست پیش نرفت — دوباره تلاش کن.',
+    retryLoad: 'تلاش دوباره',
     rateLimited: 'تلاش‌ها بیش از حد مجاز بود — کمی بعد دوباره امتحان کن.',
     /* the guest study door (owner 2026-11-25: browsing and lesson LISTS are
      * open to everyone; STARTING a lesson requires an account) */

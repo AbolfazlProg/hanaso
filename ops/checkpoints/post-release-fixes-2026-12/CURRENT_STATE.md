@@ -115,7 +115,7 @@
       CHECKPOINT_LOG.md for SHA).
 - [x] CP10 — logo + visual identity — **DONE 2026-12-25** (see log entry).
 - [x] CP11 — review mobile UI + radius unification — **DONE 2026-12-25** (see log entry).
-- [ ] CP12 — account/settings/security skeletons
+- [x] CP12 — account/settings/security skeletons — **DONE 2026-12-25** (see log entry).
 - [ ] CP13 — notification system
 - [ ] CP14 — email design + real Gmail send
 - [ ] CP15 — daily-goal root fix
@@ -151,7 +151,9 @@
 
 ## Next step
 
-CP12 — Account/Settings/Security skeletons that MIRROR the real pages (same
-cards, same count, same geometry; no floating cards; no layout jump;
-responsive) — see the mission's acceptance: the loading state must be an
-accurate preview of the loaded page.
+CP13 — the professional notification system (brand icon, RTL, dark/light,
+entry/exit animation, per-category visual distinction, the product-wired
+events: review reminder, streak risk/record, daily goal, lesson/station
+events, sync/offline errors, security + recovery events; dedupe; per-category
+opt-out; local-time reminders; permission only on user action; in-app
+notifications keep working without push permission).
