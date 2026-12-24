@@ -273,7 +273,7 @@ export function GrammarReviewRunner({
           <p className="text-caption font-bold text-indigo-deep">
             {fa.grammarReview.faceLabel}: {faceLabel}
           </p>
-          <JaBlock className="max-w-full text-h2 font-black leading-loose break-words text-ink">
+          <JaBlock className="max-w-full text-h2 font-medium leading-loose break-words text-ink">
             {/* THE SHARED SENTENCE LAW (pre-release audit 2026-12-19): the
                 cloze template's runs render through SmartJaText — never
                 raw text (an untaught kanji keeps its law-aware ruby). */}

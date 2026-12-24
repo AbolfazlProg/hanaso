@@ -299,7 +299,7 @@ export function ReviewRunner({
         </div>
       ) : card.glyph ? (
         /* kn / kn-disc / kj-rec — the glyph IS the question (hear its sound). */
-        <JaBlock className="text-hero-ja font-black" data-legacy-front="glyph">
+        <JaBlock className="text-hero-ja font-medium" data-legacy-front="glyph">
           {card.glyph}
         </JaBlock>
       ) : card.term ? (
@@ -312,7 +312,7 @@ export function ReviewRunner({
           </p>
         ) : (
           <JaBlock
-            className={`${legacyTermSizeClass(card.term)} max-w-full font-black leading-tight break-words`}
+            className={`${legacyTermSizeClass(card.term)} max-w-full font-medium leading-tight break-words`}
             data-legacy-front="term"
           >
             {/* the learner-aware ruby law rides the untaught kanji; inspecting
@@ -346,7 +346,7 @@ export function ReviewRunner({
       {/* THE ANSWER: the biggest row on the back */}
       {card.unknown ? null : card.kind === 'kj-wri' ? (
         <div className="flex flex-col items-center gap-2" data-kanji-writing-reveal>
-          <JaBlock className="text-hero-ja font-black">{card.glyph}</JaBlock>
+          <JaBlock className="text-hero-ja font-medium">{card.glyph}</JaBlock>
           <p className="text-small text-ink-soft">
             {faNum(card.strokeCount ?? 0)} ضرب — {fa.review.kanjiStrokeNote}
           </p>
@@ -405,7 +405,7 @@ export function ReviewRunner({
           {card.kind === 'w-p' || card.kind === 's' ? (
             /* production / from-sound — the WORD is the answer */
             <JaBlock
-              className={`${legacyTermSizeClass(card.term ?? '')} font-black leading-none break-words`}
+              className={`${legacyTermSizeClass(card.term ?? '')} font-medium leading-none break-words`}
               data-legacy-back="term"
             >
               <SmartJaText tokens={[{ surface: card.term ?? '', reading: card.readingKana }]} />

@@ -43,7 +43,12 @@ import { resolveWordDisplayForm } from '@/modules/vocab-srs/word-form';
 import { loadVocabLearnerKanji } from '@/modules/vocab-srs/learner-view';
 import { fa } from '@/messages/fa';
 
-/** The Repository's tab keys — the review engines' own categories. */
+/** The Repository's tab keys — the review engines' own categories.
+ *
+ * CP8: the learner-visible word taxonomy is واژه and اصطلاح ONLY — the
+ * practical conversational chunks (the internal chrk / s-line kinds) are
+ * WORDS: no own tab, they render INSIDE the vocab tab (the 'phrases' key
+ * stays a valid internal category for filters/URLs, just never a tab). */
 export type LibraryTabKey = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases';
 
 /** The ONE place a future review engine registers its library presence. */
@@ -58,7 +63,6 @@ export const LIBRARY_TABS: ReadonlyArray<{
   { key: 'kanji', label: fa.library.tabKanji, rich: false },
   { key: 'grammar', label: fa.library.tabGrammar, rich: false },
   { key: 'idiom', label: fa.library.tabIdiom, rich: false },
-  { key: 'phrases', label: fa.library.tabPhrases, rich: false },
 ];
 
 /** One browse row of the generic list (kanji/grammar/idiom/phrases). */
@@ -277,7 +281,8 @@ async function loadIdioms(learnerId: string): Promise<GenericLibraryItem[]> {
   });
 }
 
-/** The legacy phrase cards (chrk / s-line) — the phrases category's rows. */
+/** The legacy practical-word cards (chrk / s-line) — CP8: these rows live
+ * INSIDE the vocab tab (they are WORDS — واژه), never a third category. */
 async function loadPhrases(learnerId: string): Promise<GenericLibraryItem[]> {
   const [cards, learnerKanji] = await Promise.all([
     getFsrsReviewStore().listCards(learnerId),
@@ -289,7 +294,7 @@ async function loadPhrases(learnerId: string): Promise<GenericLibraryItem[]> {
       const resolved = resolveReviewCard(c.itemId, c.kind);
       return {
         id: c.itemId,
-        category: 'phrases' as const,
+        category: 'vocab' as const,
         title: lawTitleOf(resolved?.term ?? c.itemId, resolved?.readingKana, learnerKanji),
         subtitle: resolved?.meaningFa ?? '',
         reading: resolved?.readingKana,
@@ -299,7 +304,7 @@ async function loadPhrases(learnerId: string): Promise<GenericLibraryItem[]> {
         dueAt: c.due.toISOString(),
         reps: 0,
         enrolledStation: null,
-        facets: [{ key: 'phrase', label: 'عبارت کاربردی', introduced: true, isFocus: false }],
+        facets: [{ key: 'phrase', label: 'واژه — کاربردی', introduced: true, isFocus: false }],
         previews: {
           phrase: {
             front: resolved?.term ?? c.itemId,
@@ -331,12 +336,14 @@ export async function loadLibraryCategories(learnerId: string): Promise<LibraryC
     safe(() => loadIdioms(learnerId)),
     safe(() => loadPhrases(learnerId)),
   ]);
+  /* CP8: the practical words COUNT inside واژگان — the tab total includes
+   * them, so the badge never lies about what the tab renders. */
+  const vocabPhrases = phrases;
   return [
     { key: 'kana', label: fa.library.tabKana, count: kanaCount, items: [] },
-    { key: 'vocab', label: fa.library.tabVocab, count: vocabCount, items: [] },
+    { key: 'vocab', label: fa.library.tabVocab, count: vocabCount + vocabPhrases.length, items: vocabPhrases },
     { key: 'kanji', label: fa.library.tabKanji, count: kanji.length, items: kanji },
     { key: 'grammar', label: fa.library.tabGrammar, count: grammar.length, items: grammar },
     { key: 'idiom', label: fa.library.tabIdiom, count: idioms.length, items: idioms },
-    { key: 'phrases', label: fa.library.tabPhrases, count: phrases.length, items: phrases },
   ];
 }

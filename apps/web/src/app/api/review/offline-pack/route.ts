@@ -9,7 +9,10 @@
  *
  * Contract:
  *  - private: valid `hanaso_lid` session cookie; guest → 401
- *  - `?filter=` all|kana|vocab|kanji|grammar|idiom|phrases (default all)
+ *  - `?filter=` all|kana|vocab|kanji|grammar|idiom (default all)
+ *    (CP8: 'phrases' is still ACCEPTED for an already-stored pack's key but
+ *     always yields an empty deck — chrk/s-line map to 'vocab' now; the
+ *     prepare UI never offers it)
  *  - `?limit=` 1..100 (default 50) — the prepared deck is a bounded snapshot
  *  - `data`: { filter, entries[], primaryOrder[], primaryTotal,
  *             absoluteIndices[], preparedAt, expiresAt (7 days) }

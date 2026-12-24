@@ -3,7 +3,8 @@
  * 2026-12-14 «یک کارت اصلی، یک FSRS، یک Session Engine»).
  *
  * THE ONE LOADER every review surface reads: Review All AND its filtered views
- * (Vocabulary / Kana / Kanji / Grammar / Phrases) call this function with a
+ * (Vocabulary / Kana / Kanji / Grammar — CP8: Phrases retired, the chrk
+ * words ride the vocab filter) call this function with a
  * different `filter`. It:
  *   1. ensures/reconciles the ONE pinned session (`review_all_sessions`) whose
  *      queue is the unified mixed queue (kana-srs + vocab-srs + kanji-srs +

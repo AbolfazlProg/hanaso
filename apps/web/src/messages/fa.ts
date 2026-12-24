@@ -256,7 +256,6 @@ export const fa = {
     kanaLead: 'هر نویسه یک کارت با چند جنبه — تشخیص، شنیداری، نوشتن، گفتاری.',
     kanjiLead: 'کارت‌های کانجیِ درس‌داده‌شده — تشخیص و نوشتن، از همان صف واحد.',
     grammarLead: 'الگوهای گرامریِ درس‌داده‌شده — از همان صف واحد مرور.',
-    phrasesLead: 'عبارت‌های کاربردی و خطوط مکالمه — از همان صف واحد مرور.',
     idiomLead: 'اصطلاحات ژاپنی درس‌داده‌شده — معنی و بازیابی عبارت، از همان صف واحد.',
     vocabTitle: 'مرور واژگان',
     vocabLead: 'واژه‌هایی که واقعاً درس داده‌ای — تشخیص، شنیداری، یادآوری، جمله، نوشتن.',
@@ -1116,7 +1115,8 @@ export const fa = {
     tabVocab: 'واژگان',
     tabKanji: 'کانجی',
     tabGrammar: 'گرامر',
-    tabPhrases: 'عبارت‌ها',
+    /* CP8 — the «عبارت‌ها» tab key is RETIRED: the practical conversational
+     * words render inside واژگان (tabVocab), never a third category. */
     /* PRE-RELEASE 2026-12-19 — the idiom engine's own tab in the Card
      * Repository (the registry-driven tab list). */
     tabIdiom: 'اصطلاحات',

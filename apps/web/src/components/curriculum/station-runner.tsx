@@ -2193,7 +2193,7 @@ function BlockView({
                   restored kana-until-taught law + the furigana toggle), the
                   same renderer as every review surface; it flips live when a
                   kanji station completes (the provider's invalidation). */}
-              <JaBlock className="mt-2 text-word-hero font-bold leading-snug">
+              <JaBlock className="mt-2 text-word-hero font-medium leading-snug">
                 <WordFormText
                   term={word.term}
                   readingKana={word.readingKana}
@@ -2530,7 +2530,7 @@ function BlockView({
                   decoration. */}
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                   {/* SMART-RUBY §۲ — examples ride the learner-aware law. */}
-                  <JaBlock className="text-word-hero font-bold leading-snug text-ink">
+                  <JaBlock className="text-word-hero font-medium leading-snug text-ink">
                     <SmartJaText text={example.ja} />
                   </JaBlock>
                   {/* Addendum-4 §7 — every example word gets its OWN playable
@@ -2679,7 +2679,7 @@ function BlockView({
                   <HighlightedJa
                     ja={block.word.ja}
                     highlight={block.word.highlight}
-                    className="text-word-hero font-bold leading-snug text-ink"
+                    className="text-word-hero font-medium leading-snug text-ink"
                   />
                   {block.word.beats != null && (
                     <div className="mt-2">
@@ -3197,7 +3197,7 @@ function ContrastPanel({
         <HighlightedJa
           ja={word.ja}
           highlight={word.highlight}
-          className="text-word-hero font-bold leading-snug text-ink"
+          className="text-word-hero font-medium leading-snug text-ink"
         />
         <ExampleAudioButton word={word.ja} urls={urls} />
       </div>

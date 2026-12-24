@@ -173,7 +173,7 @@ function FrontTerm({ card, marker, useKanji }: { card: VocabSrsReviewCard; marke
           kanaFallback={card.kanaForm || card.readingKana}
           forceKana={!useKanji}
           surface={marker}
-          className={`${jaTermSizeClass(card.wordForm.form)} max-w-full font-black leading-tight break-words text-ink`}
+          className={`${jaTermSizeClass(card.wordForm.form)} max-w-full font-medium leading-tight break-words text-ink`}
         />
       </div>
     </div>

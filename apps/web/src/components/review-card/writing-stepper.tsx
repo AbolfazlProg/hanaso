@@ -282,7 +282,7 @@ export function WritingReviewStepper({
   );
 
   const slotClass = (i: number) =>
-    `grid place-items-center rounded-lg border-2 text-h3 font-black ${slotSizeClass} ${
+    `grid place-items-center rounded-lg border-2 text-h3 font-medium ${slotSizeClass} ${
       i < index || wordCompleted
         ? 'border-success/60 bg-indigo-wash/60 text-indigo-deep'
         : i === index
@@ -302,7 +302,7 @@ export function WritingReviewStepper({
         data-write-prompt
         data-vocab-front="write-prompt"
       >
-        <p className="max-w-full truncate text-body font-black leading-snug text-ink">{promptFa}</p>
+        <p className="max-w-full truncate text-body font-medium leading-snug text-ink">{promptFa}</p>
         {audioAvailable && onPlayAudio ? (
           <button
             type="button"
@@ -322,7 +322,7 @@ export function WritingReviewStepper({
         readingShown ? (
           <div className="flex items-baseline gap-2" data-vocab-front="write-reading">
             <span className="text-caption font-bold text-indigo-deep">{fa.vocabReview.readingSection}</span>
-            <JaBlock className="text-h3 font-black leading-none text-ink" data-vocab-reading-text>
+            <JaBlock className="text-h3 font-medium leading-none text-ink" data-vocab-reading-text>
               {reading}
             </JaBlock>
           </div>
@@ -358,7 +358,7 @@ export function WritingReviewStepper({
       {wordCompleted ? (
         <div className="flex flex-col items-center gap-2 py-2" data-vocab-write-complete>
           <span className="text-caption font-bold text-success">{doneLabelFa}</span>
-          <JaBlock className="text-h2 font-black leading-none tracking-wide text-indigo-deep" data-vocab-write-final>
+          <JaBlock className="text-h2 font-medium leading-none tracking-wide text-indigo-deep" data-vocab-write-final>
             {units.map((u) => u.char).join('')}
           </JaBlock>
         </div>

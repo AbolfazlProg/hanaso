@@ -73,7 +73,7 @@ export function KanjiCard({ kanji, noteFa }: { kanji: KanjiCardData; noteFa?: st
               own taught state (never a guess — the per-learner view). */}
           <SmartJaText
             lang="ja"
-            className="mt-1 block text-[length:var(--text-word-hero)] font-bold leading-[1.15] text-ink"
+            className="mt-1 block text-[length:var(--text-word-hero)] font-medium leading-[1.15] text-ink"
             tokens={[{ surface: kanji.literal }]}
           />
         </div>

@@ -59,8 +59,10 @@ describe('categoryOfLegacyKind — the REAL category, not the store', () => {
     expect(categoryOfLegacyKind('kj-rec')).toBe('kanji');
     expect(categoryOfLegacyKind('kj-wri')).toBe('kanji');
     expect(categoryOfLegacyKind('gr')).toBe('grammar');
-    expect(categoryOfLegacyKind('chrk')).toBe('phrases');
-    expect(categoryOfLegacyKind('s-line')).toBe('phrases');
+    /* CP8 — the learner-visible taxonomy: واژه and اصطلاح only. The practical
+     * conversational chunks (chrk) and sentence lines (s-line) are WORDS. */
+    expect(categoryOfLegacyKind('chrk')).toBe('vocab');
+    expect(categoryOfLegacyKind('s-line')).toBe('vocab');
     expect(categoryOfLegacyKind('something-else')).toBe('legacy');
   });
 });
@@ -120,14 +122,16 @@ describe('buildUnifiedReviewQueue — the ONE queue across the stores', () => {
     expect(queue.filter((e) => e.category === 'vocab').length).toBeGreaterThan(0);
     expect(queue.some((e) => e.id === 'gr-desu-identity' && e.category === 'grammar')).toBe(true);
     expect(queue.some((e) => e.id === 'kj-rec-kj-4eba' && e.category === 'kanji')).toBe(true);
-    expect(queue.some((e) => e.id === 'chrk-fm01-hai' && e.category === 'phrases')).toBe(true);
+    expect(queue.some((e) => e.id === 'chrk-fm01-hai' && e.category === 'vocab')).toBe(true);
 
     const counts = countByCategory(queue, NOW, NOW);
     expect(counts.kana.dueCards).toBe(1); // ONE primary kana
-    expect(counts.vocab.dueCards).toBe(1);
+    /* CP8 — the chrk word ('chrk-fm01-hai') now counts inside واژگان: the
+     * practical words and the vocab cards share the ONE learner category. */
+    expect(counts.vocab.dueCards).toBe(2);
     expect(counts.kanji.dueCards).toBe(1);
     expect(counts.grammar.dueCards).toBe(1);
-    expect(counts.phrases.dueCards).toBe(1);
+    expect(counts.phrases.dueCards).toBe(0); // the third category is GONE
     expect(counts.total.dueCards).toBe(5);
     /* ONE QUEUE LAW (2026-12-14): ONE entry per primary item — turns ==
      * cards; the served method rides the entry, it is not a turn of its own. */

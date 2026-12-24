@@ -69,7 +69,9 @@ describe('W-B — no raw sizes on the audited learner surfaces', () => {
   it('the review glyph front carries ONE size utility (text-hero-ja alone)', () => {
     const src = read('app/review/review-runner.tsx');
     expect(src).not.toMatch(/text-h1[^"]*text-hero-ja|text-hero-ja[^"]*text-h1/);
-    expect(src).toMatch(/text-hero-ja font-black/);
+    /* CP8 — the glyph weight law: Medium (500), never Black (900). */
+    expect(src).toMatch(/text-hero-ja font-medium/);
+    expect(src).not.toMatch(/text-hero-ja font-black/);
   });
 
   it('no raw 10px/11px/13px text sizes in the product UI', () => {

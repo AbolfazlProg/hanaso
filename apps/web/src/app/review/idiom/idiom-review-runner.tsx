@@ -248,7 +248,7 @@ export function IdiomReviewRunner({
               expression is a WORD display — the shared WordFormText renders
               it on its kana reading until EVERY kanji of the expression is
               taught, then the kanji form with the tap-to-toggle ruby. */}
-          <JaBlock className="max-w-full text-hero-ja font-black leading-relaxed text-ink">
+          <JaBlock className="max-w-full text-hero-ja font-medium leading-relaxed text-ink">
             <WordFormText
               term={card.expressionJa}
               readingKana={card.readingKana}

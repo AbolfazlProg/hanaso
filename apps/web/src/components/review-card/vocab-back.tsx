@@ -80,7 +80,7 @@ export function BackTerm({ card, onPlayAudio }: { card: VocabBackCard; onPlayAud
         <WordFormText
           wordForm={card.wordForm}
           surface="vocab-back"
-          className={`${jaTermSizeClass(card.displayTerm || card.term)} max-w-full font-black leading-none break-words text-ink`}
+          className={`${jaTermSizeClass(card.displayTerm || card.term)} max-w-full font-medium leading-none break-words text-ink`}
         />
         {card.audio ? (
           <button
@@ -147,7 +147,7 @@ export function VocabBack({
           (romaji + the Persian aid — helpers, never the answer). */}
       <div className="flex w-full flex-col items-center gap-1">
         {card.readingKana ? (
-          <JaBlock className="text-lead font-black leading-none text-ink" data-vocab-back="kana-reading" lang="ja">
+          <JaBlock className="text-lead font-medium leading-none text-ink" data-vocab-back="kana-reading" lang="ja">
             {card.readingKana}
           </JaBlock>
         ) : null}

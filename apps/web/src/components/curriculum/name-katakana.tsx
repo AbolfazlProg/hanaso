@@ -167,7 +167,7 @@ export function NameKatakana({
           <div className="flex flex-wrap items-center gap-2 rounded-md bg-surface-warm p-4">
             {suggestion.morae.map((m, i) => (
               <span key={i} className="flex flex-col items-center gap-1">
-                <JaBlock className="text-h3 font-black">{m.kana}</JaBlock>
+                <JaBlock className="text-h3 font-medium">{m.kana}</JaBlock>
                 <span className="text-caption text-ink-faint" dir="auto">
                   {m.from || '—'}
                 </span>
@@ -211,7 +211,7 @@ export function NameKatakana({
             ) : (
               <div className="flex flex-wrap gap-2">
                 {built.map((k, i) => (
-                  <JaBlock key={`${k}-${i}`} className="text-h3 font-black">
+                  <JaBlock key={`${k}-${i}`} className="text-h3 font-medium">
                     {k}
                   </JaBlock>
                 ))}
@@ -295,7 +295,7 @@ export function NameKatakana({
           {reveal ? (
             <div className="rounded-md bg-surface-warm p-4">
               <p className="text-caption text-ink-faint">{fa.curriculum.nameSuggestNote}</p>
-              <JaBlock className="mt-2 text-h3 font-black">
+              <JaBlock className="mt-2 text-h3 font-medium">
                 {suggestion ? suggestion.morae.map((m) => m.kana).join('') : ''}
               </JaBlock>
             </div>

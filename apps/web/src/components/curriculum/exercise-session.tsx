@@ -888,7 +888,7 @@ export function ExerciseSession({
                (was text-lead/18px — far too small for the subject of the
                question). */
             <span className="flex justify-center py-2" lang="ja" dir="ltr">
-              <JaBlock className="text-[length:var(--text-glyph-hero)] font-bold leading-[1.15] text-ink">
+              <JaBlock className="text-[length:var(--text-glyph-hero)] font-medium leading-[1.15] text-ink">
                 {ex.promptJa}
               </JaBlock>
             </span>
@@ -1085,7 +1085,7 @@ export function ExerciseSession({
               className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-md border border-ink-faint bg-surface-warm px-4 py-3"
               data-feedback-reading
             >
-              <JaBlock className="text-[length:var(--text-glyph-display)] font-bold leading-[1.15] text-ink">
+              <JaBlock className="text-[length:var(--text-glyph-display)] font-medium leading-[1.15] text-ink">
                 {feedback.correctReading.glyph}
               </JaBlock>
               <p className="flex flex-wrap items-baseline gap-x-2">

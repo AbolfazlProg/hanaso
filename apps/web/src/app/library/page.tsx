@@ -272,12 +272,23 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         {tab === 'kana' ? (
           <KanaLibraryList initialItems={items} previews={previews} />
         ) : tab === 'vocab' ? (
-          <VocabLibraryList
-            initialItems={vocabItems}
-            previews={vocabPreviews}
-            chapters={[...new Set([...vocabChapters].filter(Boolean))]}
-            kanjiDisplayEnabled={kanjiDisplayOn}
-          />
+          <>
+            <VocabLibraryList
+              initialItems={vocabItems}
+              previews={vocabPreviews}
+              chapters={[...new Set([...vocabChapters].filter(Boolean))]}
+              kanjiDisplayEnabled={kanjiDisplayOn}
+            />
+            {/* CP8 — the practical conversational WORDS (chrk / s-line) live
+                inside واژگان, never a third «عبارت» tab. Rendered under the
+                word list with the same generic browse rows. */}
+            {(itemsByKey.get('vocab') ?? []).length > 0 ? (
+              <section className="mt-4 flex flex-col gap-2" data-library-practical-words>
+                <h2 className="text-small font-black text-ink">واژه‌های کاربردی</h2>
+                <GenericLibraryList items={itemsByKey.get('vocab') ?? []} categoryKey="vocab" />
+              </section>
+            ) : null}
+          </>
         ) : (
           /* the shared generic browse list — one component, every engine. */
           <GenericLibraryList items={itemsByKey.get(tab) ?? []} categoryKey={tab} />

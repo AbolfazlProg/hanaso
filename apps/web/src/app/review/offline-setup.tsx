@@ -38,8 +38,12 @@ import {
 import type { OfflineReviewPack, SyncResult, SyncState, SyncStatus } from '@/modules/offline/types';
 import { syncStateOf } from '@/modules/offline/types';
 
+/* CP8 — the learner-visible taxonomy is واژه and اصطلاح ONLY: the practical
+ * conversational words (chrk / s-line) prepare inside the واژگان pack
+ * (categoryOfLegacyKind maps them to vocab), so there is NO «عبارت‌ها»
+ * prepare option any more. */
 const FILTER_OPTIONS: Array<{
-  value: 'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases';
+  value: 'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom';
   label: string;
 }> = [
   { value: 'all', label: 'همهٔ کارت‌ها' },
@@ -48,7 +52,6 @@ const FILTER_OPTIONS: Array<{
   { value: 'kanji', label: 'کانجی' },
   { value: 'grammar', label: 'گرامر' },
   { value: 'idiom', label: 'اصطلاحات' },
-  { value: 'phrases', label: 'عبارت‌ها' },
 ];
 
 const PACK_LIMIT = 50;
@@ -70,7 +73,7 @@ function formatBytes(bytes: number): string {
 
 export function OfflineReviewSetup() {
   const [mode, setMode] = useState<OfflineModeChoice>('auto');
-  const [filter, setFilter] = useState<'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases'>('all');
+  const [filter, setFilter] = useState<'all' | 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom'>('all');
   const [preparing, setPreparing] = useState(false);
   const [prepared, setPrepared] = useState<{ count: number } | null>(null);
   const [error, setError] = useState<string | null>(null);

@@ -1,11 +1,15 @@
 /**
- * /review/phrases — the Phrases view of the ONE review queue (REVIEW-WRITING §3).
- * The legacy s-line/chrk cards are a filter of the same session as Review All.
+ * /review/phrases — RETIRED (CP8, 2026-12-24).
+ *
+ * The learner-visible taxonomy is واژه and اصطلاح ONLY: the practical
+ * conversational chunks (chrk / s-line) are WORDS — they live inside the
+ * واژگان view (`categoryOfLegacyKind` maps them to 'vocab'), so this filter
+ * door no longer exists. An old bookmark lands on /review/vocab with a 308.
  */
-import { ReviewSessionPage } from '../review-session-page';
+import { permanentRedirect } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
-export default async function PhrasesReviewPage() {
-  return <ReviewSessionPage filter="phrases" />;
+export default function PhrasesReviewPage() {
+  permanentRedirect('/review/vocab');
 }

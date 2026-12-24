@@ -212,7 +212,7 @@ export function WordWall({ block, audioByWord }: { block: WordWallBlock; audioBy
             <div className="flex flex-wrap items-center justify-between gap-2">
               {/* THE WORD LAW — the wall's words are WORD displays through
                   the ONE shared renderer (kana until all kanji taught). */}
-              <JaBlock className="text-word-hero font-bold leading-snug text-ink">
+              <JaBlock className="text-word-hero font-medium leading-snug text-ink">
                 <WordFormText term={w.ja} surface="wall-word" />
               </JaBlock>
               <ExampleAudioButton word={w.ja} urls={audioByWord[w.ja] ?? null} />

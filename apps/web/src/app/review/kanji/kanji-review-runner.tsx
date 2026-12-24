@@ -261,7 +261,7 @@ export function KanjiReviewRunner({
           <p className="text-caption font-bold text-indigo-deep">
             {fa.kanjiReview.facetLabel}: {facetLabel}
           </p>
-          <JaBlock className="text-hero-ja font-black leading-none text-ink" data-kanji-meaning-glyph>
+          <JaBlock className="text-hero-ja font-medium leading-none text-ink" data-kanji-meaning-glyph>
             {card.literal}
           </JaBlock>
           <p className="max-w-md text-small text-ink-soft" dir="rtl">
@@ -280,7 +280,7 @@ export function KanjiReviewRunner({
           </p>
           <ul className="flex flex-col items-center gap-1.5" dir="ltr" lang="ja" data-kanji-reading-words>
             {card.readingWords.map((w) => (
-              <li key={w.wordId} className="text-h2 font-black leading-relaxed text-ink">
+              <li key={w.wordId} className="text-h2 font-medium leading-relaxed text-ink">
                 {w.segments.map((s, i) =>
                   s.isTarget ? (
                     <span key={i} className="rounded-sm bg-indigo-wash px-0.5 text-indigo-deep" data-kanji-target>
@@ -324,7 +324,7 @@ export function KanjiReviewRunner({
           <ul className="flex flex-col items-center gap-1" dir="ltr" lang="ja" data-kanji-writing-clues>
             {card.writingClues.map((c) => (
               <li key={c.wordId} className="text-body font-bold text-ink">
-                <span lang="ja" className="font-black">
+                <span lang="ja" className="font-medium">
                   {c.kana}
                 </span>
                 <span className="text-caption text-ink-soft" dir="rtl">

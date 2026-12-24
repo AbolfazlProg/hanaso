@@ -9,7 +9,7 @@
  *     → the mixed, scheduler-ordered queue across every ACTIVE store
  *       (kana-srs + vocab-srs + the legacy FSRS cards)
  *     → every entry carries its canonical CATEGORY (kana / vocab / kanji /
- *       grammar / phrases) derived from its store and kind
+ *       grammar / idiom) derived from its store and kind
  *     → cross-store duplicates are removed (a legacy `kn` card whose kana
  *       already lives in kana-srs is the SAME primary card; a legacy `w`/`s`
  *       word already in vocab-srs is the SAME word)
@@ -32,8 +32,12 @@ import { grammarIdOfLegacyItem } from '@/modules/grammar-srs/resolve';
  *  unknown kind — never silently merged into a real category. */
 export type ReviewCategory = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'idiom' | 'phrases' | 'legacy';
 
-/** The categories the hub exposes as filter doors (legacy has no door). */
-export const REVIEW_CATEGORY_DOORS = ['kana', 'vocab', 'kanji', 'grammar', 'idiom', 'phrases'] as const;
+/** The categories the hub exposes as filter doors (legacy has no door).
+ * CP8 — the learner-visible taxonomy is واژه and اصطلاح ONLY: 'phrases' is
+ * NOT a door (chrk / s-line are WORDS and ride the vocab door), so it is
+ * absent here even though the internal ReviewCategory union still admits
+ * it (an always-empty bucket for old pack keys). */
+export const REVIEW_CATEGORY_DOORS = ['kana', 'vocab', 'kanji', 'grammar', 'idiom'] as const;
 export type ReviewDoorCategory = (typeof REVIEW_CATEGORY_DOORS)[number];
 
 /** The one mixed entry every surface renders. `category` is derived, never
@@ -51,15 +55,18 @@ export function categoryOfLegacyKind(kind: string | null | undefined): ReviewCat
     case 'w':
     case 's':
     case 'w-p':
+    /* CP8 (the learner-visible taxonomy law): the practical conversational
+     * chunks (chrk) and sentence lines (s-line) are WORDS to the learner —
+     * واژه — never a third «عبارت» category (the internal kinds stay internal;
+     * はい is a word, exactly like the owner read it). */
+    case 's-line':
+    case 'chrk':
       return 'vocab';
     case 'kj-rec':
     case 'kj-wri':
       return 'kanji';
     case 'gr':
       return 'grammar';
-    case 's-line':
-    case 'chrk':
-      return 'phrases';
     default:
       return 'legacy';
   }

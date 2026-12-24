@@ -110,7 +110,10 @@ export const REVIEW_TEMPLATES: Record<FsrsCardKind, ReviewTemplateSpec> = {
   },
   chrk: {
     kind: 'chrk',
-    typeFa: 'عبارت کاربردی',
+    /* CP8 — the learner-visible taxonomy: واژه and اصطلاح only; the internal
+     * kind (chrk = practical conversational word) never surfaces as a third
+     * «عبارت» category. */
+    typeFa: 'واژه — کاربردی',
     front: 'term',
     reveal: 'meaning+reading',
     structure: 'recall-chunk',

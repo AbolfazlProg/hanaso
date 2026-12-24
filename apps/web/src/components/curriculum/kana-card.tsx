@@ -637,7 +637,7 @@ export function KanaCard({
         {ex.isHost ? (
           /* the anchor word keeps the v5 hero (a real <p> with the ja-block
              LTR island class) + the staggered char-by-char reveal */
-          <p className="ja-block font-jp text-h2 font-bold text-ink" lang="ja" dir="ltr">
+          <p className="ja-block font-jp text-h2 font-medium text-ink" lang="ja" dir="ltr">
             {Array.from(ex.ja).map((ch, i) => (
               <span
                 key={`${ch}-${i}`}
@@ -649,7 +649,7 @@ export function KanaCard({
             ))}
           </p>
         ) : (
-          <JaBlock className="text-word-hero font-bold leading-snug text-ink">
+          <JaBlock className="text-word-hero font-medium leading-snug text-ink">
             {Array.from(ex.ja).map((ch, i) => (
               <span
                 key={`${ch}-${i}`}

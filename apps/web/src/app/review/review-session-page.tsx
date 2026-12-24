@@ -7,7 +7,8 @@
  *   /review/kana   → 'kana'
  *   /review/kanji  → 'kanji'
  *   /review/grammar→ 'grammar'
- *   /review/phrases→ 'phrases'
+ * (CP8: /review/phrases is retired — a 308 to /review/vocab; the chrk
+ *  words ride the 'vocab' filter.)
  * Every view reads the SAME pinned session, the SAME unified queue, the SAME
  * counters and the SAME card engine. There is no per-category runner, queue,
  * scheduler or session any more.
