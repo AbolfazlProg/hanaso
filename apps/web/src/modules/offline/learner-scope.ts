@@ -28,6 +28,12 @@ export function writeLearnerScope(learnerId: string): void {
   try {
     if (typeof window !== 'undefined' && typeof learnerId === 'string' && learnerId.length > 0) {
       window.localStorage.setItem(LEARNER_SCOPE_KEY, learnerId);
+      /* CP-4: the IDB meta mirror — the service worker's Background Sync
+       * replay is NOT localStorage-reachable; the meta store is its only
+       * view of the current learner (fire-and-forget, never blocking). */
+      void import('./idb')
+        .then(({ metaPut, META_CURRENT_LEARNER }) => metaPut(META_CURRENT_LEARNER, learnerId))
+        .catch(() => undefined);
     }
   } catch {
     /* blocked storage — the scoped stores degrade to the legacy law */

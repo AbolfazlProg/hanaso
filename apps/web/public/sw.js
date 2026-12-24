@@ -47,7 +47,7 @@
  * only FOCUSES an existing window (never client.navigate, never a second
  * window while one is open; openWindow stays the cold-start fallback).
  */
-const VERSION = 'hanaso-pwa-v12';
+const VERSION = 'hanaso-pwa-v13';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
@@ -313,3 +313,190 @@ self.addEventListener('notificationclick', (event) => {
     })(),
   );
 });
+
+
+/* -------------------------------------- background sync (UX/OFFLINE/PERF/REVIEW CP-4, v13) */
+
+const SYNC_TAG = 'hanaso-sync';
+const META_CURRENT_LEARNER = 'current-learner';
+
+self.addEventListener('sync', (event) => {
+  if (event.tag !== SYNC_TAG) return;
+  /* The waitUntil keeps the browser retrying the tag while the replay fails
+   * (still offline) — the browser's own backoff rides with the tag. */
+  event.waitUntil(replayPendingFromWorker());
+});
+
+/**
+ * The CLOSED-PAGE replay — the page twin lives in
+ * modules/offline/reviews.ts + walk-queue.ts (the same endpoints, the same
+ * idempotent keys: clientReviewId / clientWalkEventId — the server's
+ * dedupe laws make a concurrent double replay harmless).
+ *
+ * The learner law (G3): ONLY the current learner's events (the meta-store
+ * mirror of the scope) + the legacy scope replay under the current session —
+ * an event owned by a DIFFERENT learner is never replayed under this
+ * session's cookie. No current-learner fact → nothing to replay (the page
+ * path owns it when it opens).
+ */
+async function replayPendingFromWorker() {
+  var scope = await metaReadCurrentLearner();
+  if (!scope) {
+    await notifyPagesPendingSynced();
+    return;
+  }
+  /* 1) the pending REVIEW ops (the current learner's + the legacy ones). */
+  try {
+    var reviewOps = await idbReadScoped('pending', scope);
+    var legacyOps = scope === 'legacy' ? [] : await idbReadScoped('pending', 'legacy');
+    var ops = reviewOps.concat(legacyOps).sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    for (var i = 0; i < ops.length; i += 1) {
+      var op = ops[i];
+      try {
+        var res = await fetch(op.endpoint, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(op.body),
+        });
+        var json = null;
+        try {
+          json = await res.json();
+        } catch (e) {
+          json = null;
+        }
+        if (res.ok && json && json.ok) {
+          /* deleted ONLY after 2xx + ok (the page twin's law) */
+          await idbDeleteKey('pending', op.key);
+        }
+      } catch (e) {
+        /* still offline — the sync event (or the page) retries */
+      }
+    }
+  } catch (e) {
+    /* IDB unavailable in this context — the page path owns the replay */
+  }
+  /* 2) the WALK events (the same learner law; the body replays verbatim —
+   * the route adds clientWalkEventId to nothing: the queue's replay body
+   * carries it; the worker mirrors the page twin's shape). */
+  try {
+    var walkOps = await idbReadScoped('walks', scope);
+    var legacyWalks = scope === 'legacy' ? [] : await idbReadScoped('walks', 'legacy');
+    var events = walkOps.concat(legacyWalks).sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    for (var j = 0; j < events.length; j += 1) {
+      var ev = events[j];
+      if (!ev || ev.status === 'refused') continue;
+      try {
+        var wres = await fetch('/api/curriculum/station', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(Object.assign({}, ev.body, { clientWalkEventId: ev.id })),
+        });
+        var wjson = null;
+        try {
+          wjson = await wres.json();
+        } catch (e2) {
+          wjson = null;
+        }
+        if (wres.ok && wjson && wjson.ok) {
+          await idbDeleteKey('walks', ev.key);
+        }
+      } catch (e2) {
+        /* still offline — the sync event (or the page) retries */
+      }
+    }
+  } catch (e) {
+    /* IDB unavailable — the page path owns it */
+  }
+  await notifyPagesPendingSynced();
+}
+
+/** Tell any open page the worker replayed (its pending badge re-reads). */
+async function notifyPagesPendingSynced() {
+  try {
+    var clientsList = await self.clients.matchAll({ includeUncontrolled: true });
+    for (var i = 0; i < clientsList.length; i += 1) {
+      clientsList[i].postMessage({ type: 'hanaso:pending-synced' });
+    }
+  } catch (e) {
+    /* no clients — the next page load re-reads the honest counts */
+  }
+}
+
+/* ---- the worker's raw IDB helpers (the meta + scoped reads) ---- */
+
+function idbOpenHanaso() {
+  return new Promise(function (resolve, reject) {
+    var req = indexedDB.open('hanaso-offline', 4);
+    req.onupgradeneeded = function (event) {
+      /* the versionchange may create the meta store (the page's v4 upgrade
+       * owns the full law; the worker only ever READS). */
+      var handle = req.result;
+      if (!handle.objectStoreNames.contains('meta')) {
+        handle.createObjectStore('meta', { keyPath: 'key' });
+      }
+    };
+    req.onsuccess = function () { resolve(req.result); };
+    req.onerror = function () { reject(req.error); };
+  });
+}
+
+function idbMetaGet(key) {
+  return idbOpenHanaso().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var tx = db.transaction('meta', 'readonly');
+        var req = tx.objectStore('meta').get(key);
+        req.onsuccess = function () { resolve(req.result ? req.result.value : null); };
+        req.onerror = function () { reject(req.error); };
+        tx.oncomplete = function () { db.close(); };
+      } catch (e) {
+        reject(e);
+      }
+    });
+  });
+}
+
+function metaReadCurrentLearner() {
+  return idbMetaGet(META_CURRENT_LEARNER).catch(function () { return null; });
+}
+
+function idbReadScoped(storeName, learnerId) {
+  return idbOpenHanaso().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var tx = db.transaction(storeName, 'readonly');
+        var req = tx.objectStore(storeName).getAll();
+        req.onsuccess = function () {
+          var rows = req.result || [];
+          /* EXACT scope only — the caller concats the legacy rows itself
+           * (never a double-read of the legacy ops). */
+          resolve(
+            rows.filter(function (r) {
+              return r.learnerId === learnerId;
+            }),
+          );
+        };
+        req.onerror = function () { reject(req.error); };
+        tx.oncomplete = function () { db.close(); };
+      } catch (e) {
+        reject(e);
+      }
+    });
+  });
+}
+
+function idbDeleteKey(storeName, key) {
+  return idbOpenHanaso().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var tx = db.transaction(storeName, 'readwrite');
+        var req = tx.objectStore(storeName).delete(key);
+        req.onsuccess = function () { resolve(true); };
+        req.onerror = function () { reject(req.error); };
+        tx.oncomplete = function () { db.close(); };
+      } catch (e) {
+        reject(e);
+      }
+    });
+  });
+}

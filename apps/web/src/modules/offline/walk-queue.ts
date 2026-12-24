@@ -36,6 +36,7 @@
  */
 import { idbDelete, idbGetAllByScope, idbPut, scopedKey, WALK_STORE, LEGACY_SCOPE } from './idb';
 import { fallbackScope } from './learner-scope';
+import { notifySyncEnqueued } from './sync-scheduler';
 
 export type WalkEventKind = 'progress' | 'grade' | 'grade-block' | 'complete';
 export type WalkEventStatus = 'pending' | 'refused';
@@ -110,6 +111,9 @@ export async function enqueueWalkEvent(
   };
   record.key = scopedKey(learnerId, record.id);
   await idbPut(WALK_STORE, record);
+  /* CP-4: the enqueue registers the Background Sync tag (the closed-page
+   * replay path); the foreground triggers own the open-page path. */
+  notifySyncEnqueued();
   return record;
 }
 

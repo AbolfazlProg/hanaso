@@ -40,12 +40,18 @@
  */
 
 const DB_NAME = 'hanaso-offline';
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 export const PACK_STORE = 'packs';
 export const PENDING_STORE = 'pending';
 export const LESSON_STORE = 'lessons';
 export const WALK_STORE = 'walks';
+/**
+ * CP-4 (v4): the small `meta` store — worker-readable session facts the
+ * service worker's Background Sync replay needs (localStorage is NOT
+ * worker-reachable). Additive: no existing record moves.
+ */
+export const META_STORE = 'meta';
 
 /** The scope pre-v2 records migrate under (never deleted; replay law kept). */
 export const LEGACY_SCOPE = 'legacy';
@@ -62,6 +68,12 @@ function openDb(): Promise<IDBDatabase> {
       const tx = req.transaction;
       if (!tx) return;
       const oldVersion = event.oldVersion ?? 0;
+
+      /* v4 — the meta store (CP-4: the worker-side BG-sync replay's learner
+       * scope mirror). Additive; the v3 law pattern continues. */
+      if (!handle.objectStoreNames.contains(META_STORE)) {
+        handle.createObjectStore(META_STORE, { keyPath: 'key' });
+      }
 
       /* v3 — the walk-event queue (additive; no existing record moves). */
       if (!handle.objectStoreNames.contains(WALK_STORE)) {
@@ -204,3 +216,29 @@ export async function idbGetAllByScope<T>(store: string, learnerId: string): Pro
 export async function idbGetScoped<T>(store: string, learnerId: string, id: string): Promise<T | null> {
   return idbGet<T & ScopedRecord>(store, scopedKey(learnerId, id)).then((v) => (v as T | null) ?? null);
 }
+
+/* ------------------------------------------------------- the meta store (CP-4) */
+
+export interface MetaRecord {
+  key: string;
+  value: string;
+}
+
+/** Write one meta fact (a plain keyed record — no learner scoping). */
+export function metaPut(key: string, value: string): Promise<void> {
+  return write(META_STORE, (s) => s.put({ key, value } satisfies MetaRecord));
+}
+
+/** Read one meta fact (null when absent or IDB unavailable). */
+export async function metaGet(key: string): Promise<string | null> {
+  try {
+    const record = await idbGet<MetaRecord>(META_STORE, key);
+    return record?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** The meta key holding the CURRENT learner scope (the BG-sync worker twin
+ * of learner-scope's localStorage mirror). */
+export const META_CURRENT_LEARNER = 'current-learner';

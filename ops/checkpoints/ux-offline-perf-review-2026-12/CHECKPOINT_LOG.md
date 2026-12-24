@@ -107,3 +107,19 @@
   duplicates answer `already: true` without side effects.
 - Evidence: unit 2087/2087 (+13 new) · integration-pg 3/3 NEW on real PG18 ·
   tsc 0 · eslint clean.
+
+## CP4 — sync hardening (2026-12-24) — DONE
+
+- `sync-scheduler.ts` (NEW): SYNC_BACKOFF_STEPS_S 15→900s ladder (reset on
+  full success), registerBackgroundSync/notifySyncEnqueued (guarded tag
+  registration), wireVisibilityRetry (throttled ≥30s), syncStateOf (the one
+  status-derivation law: offline/syncing/error/pending/synced).
+- SW v12→v13: the `sync` handler + the worker-side replay (pending reviews +
+  walks; same idempotent keys; delete only after 2xx+ok; the learner law via
+  the meta current-learner + legacy; the `hanaso:pending-synced` page beat).
+- idb v3→v4 (additive `meta` store + metaPut/metaGet; the pwa-contract v-bump
+  law updated); learner-scope mirrors the scope into the meta store.
+- offline-auto.tsx restructured: the ONE sync pass (reviews → walks → health
+  → beat) driven by mount/online/visibility/backoff, one pass at a time, no
+  forced reload; enqueues in reviews.ts + walk-queue.ts register the tag.
+- Evidence: unit 2102/2102 (+15 NEW) · tsc 0 · eslint clean.

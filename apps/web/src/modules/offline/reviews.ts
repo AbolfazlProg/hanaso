@@ -25,6 +25,7 @@ import {
 } from './idb';
 import { fallbackScope } from './learner-scope';
 import type { OfflineReviewPack, PendingReviewOp, ReviewFilter, SyncResult, SyncStatus } from './types';
+import { notifySyncEnqueued } from './sync-scheduler';
 
 /** The persisted shape of a pack (v2: scope fields + the pack itself). */
 export type ScopedPackRecord = OfflineReviewPack & { key: string; learnerId: string };
@@ -128,6 +129,10 @@ export async function enqueueReview(op: PendingReviewOp, learnerId?: string | nu
   };
   await idbPut(PENDING_STORE, record);
   await refreshPendingCount(scope);
+  /* CP-4: the enqueue registers the Background Sync tag — the browser
+   * replays it when the network returns (even with every page closed);
+   * unsupported browsers fall through to the foreground triggers. */
+  notifySyncEnqueued();
 }
 
 /**

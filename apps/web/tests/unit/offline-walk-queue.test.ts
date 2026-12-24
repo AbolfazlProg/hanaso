@@ -376,13 +376,14 @@ describe('the offline walk-event queue (CP-3)', () => {
   });
 });
 
-describe('the idb v3 contract (the upgrade-safety law)', () => {
-  it('v3 adds the walks store and gates the v1→v2 rekey on oldVersion', async () => {
+describe('the idb v3/v4 contract (the upgrade-safety law)', () => {
+  it('the walks store (v3) + the meta store (v4) ride additively and the v1→v2 rekey stays gated on oldVersion', async () => {
     const { readFileSync } = await import('node:fs');
     const path = await import('node:path');
     const src = readFileSync(path.join(process.cwd(), 'src/modules/offline/idb.ts'), 'utf-8');
-    expect(src).toContain('DB_VERSION = 3');
+    expect(src).toContain('DB_VERSION = 4');
     expect(src).toContain("WALK_STORE = 'walks'");
+    expect(src).toContain("META_STORE = 'meta'");
     /* the upgrade-safety gate: an already-scoped v2 store must never be
      * re-keyed to legacy on the v3 (or any future) upgrade. */
     expect(src).toContain('const needsV2Rekey = oldVersion < 2;');
