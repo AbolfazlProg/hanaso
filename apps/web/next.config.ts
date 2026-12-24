@@ -20,6 +20,24 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   reactCompiler: true,
+  /*
+   * AUTH (Email OTP) — the DURABLE Nodemailer tracing fix (2026-12-24).
+   *
+   * The ONLY reference to nodemailer in server code is a DYNAMIC
+   * `await import('nodemailer')` (modules/auth/email.ts sendViaSmtp), and
+   * the Turbopack output-file tracer does NOT follow it into the
+   * standalone bundle — verified on the real build: .next/standalone
+   * carried pg (statically reachable) but NO nodemailer, so every SMTP
+   * send died at runtime with ERR_MODULE_NOT_FOUND. The previous
+   * mission's answer was a VPS-side compiled-function patch carried
+   * outside git; this config entry makes the fix PERMANENT IN SOURCE:
+   * the email auth routes force-include nodemailer (+ its transitive
+   * deps via the glob) in the standalone trace. The Docker image and
+   * the Apply Release path then need no hand patching at all.
+   */
+  outputFileTracingIncludes: {
+    '/api/auth/email/**': ['./node_modules/nodemailer/**'],
+  },
   // TASK-LEARNING-09: sandbox live-preview hosts (agent browser 127.0.0.1 +
   // the platform preview gateway) must reach dev resources (HMR websocket,
   // fonts) — Next 16 blocks cross-origin dev requests by default.
