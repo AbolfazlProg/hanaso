@@ -26,6 +26,7 @@ import { Home, LogIn, Map, Repeat2, Settings, UserRound } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { resolveAccount } from '@/lib/auth/server';
 import { ConnectionStatusDot } from '@/components/connection/status-dot';
+import { HanasoMark } from '@/components/brand/hanaso-mark';
 
 export type NavDestination = 'home' | 'learn' | 'review' | 'account' | 'settings';
 
@@ -101,13 +102,15 @@ export async function SiteNav({
       <header className="sticky top-0 z-30 border-b-2 border-indigo bg-paper/95 backdrop-blur">
         <nav aria-label={fa.nav.ariaLabel} className="mx-auto flex h-14 w-full max-w-3xl items-center gap-1 px-4">
           <span className="me-auto flex items-center gap-2 text-body font-black text-indigo">
-            {/* OFFLINE-FIRST CP-4: the brand mark's dot IS the connection
-             * status now (was a decorative bg-shu span — G5 closed). Green =
+            {/* POST-RELEASE CP10 — the real brand mark leads the wordmark
+             * (the vermilion seal: 話 + the speech tail). The connection
+             * pip stays beside the brand (OFFLINE-FIRST CP-4: green =
              * reachable, grey = offline, red = unreachable, amber =
              * reconnecting / pending sync; the tooltip + the accessible
-             * label always name the exact condition. */}
-            <ConnectionStatusDot />
+             * label always name the exact condition). */}
+            <HanasoMark className="size-8 shrink-0" />
             هاناسو
+            <ConnectionStatusDot />
           </span>
           {/* the destination links live on the TOP bar only ≥md — on phones the
            * bottom tab bar is the navigation (never two competing menus). */}

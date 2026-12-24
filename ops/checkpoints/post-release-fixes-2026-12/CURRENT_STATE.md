@@ -113,7 +113,7 @@
 
 - [x] CP0 — start state pinned, branch created, committed + pushed (see
       CHECKPOINT_LOG.md for SHA).
-- [ ] CP10 — logo + visual identity
+- [x] CP10 — logo + visual identity — **DONE 2026-12-25** (see log entry).
 - [ ] CP11 — review mobile UI + radius unification
 - [ ] CP12 — account/settings/security skeletons
 - [ ] CP13 — notification system
@@ -125,9 +125,33 @@
 - [ ] CP19 — regression + browser QA
 - [ ] CP20 — production release
 
+## The brand (CP10 result — the reference for every later CP)
+
+- **The mark**: a vermilion (`#C2401C` shu) hanko-style seal (sharp geometry,
+  rx ≈ 4%) carrying 話 (hanasu — "to speak") in paper (`#FAF7EF`) negative
+  space, with a speech-bubble tail — the stamp and the spoken word fused in
+  ONE solid silhouette (the tail subpath is winding-matched to the seal:
+  nonzero fill-rule keeps the union solid — an opposite winding punches a
+  hole where they overlap; that bug was caught and fixed at the source).
+- **Bilingual lockup**: the mark + هاناسو (Vazirmatn Black, indigo #173049)
+  + はなそう (Zen Kaku Gothic New Black, vermilion) centered under the
+  wordmark. Reversed variant for indigo bands. Mono-ink variant for print.
+- **Assets**: `apps/web/public/brand/` (SVG masters + hi-res PNGs + the
+  560px email header) · `apps/web/public/icons/*` REPLACED in place
+  (favicon-16/32, apple-180, icon-192/512, maskable-512 — same filenames,
+  zero reference churn) · `apps/web/src/components/brand/hanaso-mark.tsx`
+  (the self-contained inline SVG React component — tokens-aware colors).
+- **Integrated**: site header (`site-nav.tsx`: mark + هاناسو + the honest
+  connection pip), auth shell brand (`auth-shell.tsx` AuthBrand). Emails
+  adopt the 560px header in CP14.
+- **Glyph sources**: the kanji/wordmark/accent outlines are EXTRACTED from
+  the product's own brand fonts (Noto Serif JP 900 / Vazirmatn 900 /
+  Zen Kaku Gothic New Black) via HarfBuzz + fontTools — the logo is
+  pixel-identical everywhere and needs no fonts to render.
+
 ## Next step
 
-CP10 — produce the real HANASO logo + identity assets. Use the image
-generation tool, then convert to final assets (SVG, hi-res PNG, favicon,
-PWA icons, header, email). Verify in a browser at real sizes before
-acceptance.
+CP11 — Review UI on mobile: shorter answer buttons, the card gets the freed
+vertical space, honest touch targets, radius unified with the sharp design
+system (Loading skeleton included — Loading and Loaded must not differ
+geometrically).

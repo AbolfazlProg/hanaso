@@ -17,6 +17,7 @@
  */
 import type { ReactNode } from 'react';
 import { fa } from '@/messages/fa';
+import { HanasoMark } from '@/components/brand/hanaso-mark';
 
 export interface AuthShellProps {
   /** The page H1 (also the card's context). */
@@ -29,13 +30,13 @@ export interface AuthShellProps {
   backLink?: ReactNode;
 }
 
-/** The brand mark: the vermilion dot + هاناسو, on indigo or on paper. */
+/** The brand mark: the real seal logo + هاناسو, on indigo or on paper. */
 export function AuthBrand({ onIndigo = true }: { onIndigo?: boolean }) {
   return (
     <span
       className={['flex items-center gap-2 text-body font-black', onIndigo ? 'text-paper' : 'text-indigo'].join(' ')}
     >
-      <span aria-hidden className="inline-block size-2.5 rounded-full bg-shu" />
+      <HanasoMark className="size-7 shrink-0" />
       {fa.auth.brandTitle}
     </span>
   );
