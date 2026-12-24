@@ -8,19 +8,25 @@
 ## Mission (short) — checkpoint order
 
 - CP0 audit: reproduce + root-cause every reported problem; record git/test
-  status; commit the checkpoint. **DONE.**
+  status; commit the checkpoint. **DONE** (d5321c60).
 - CP1 skeleton↔content parity (no layout jump, shared structure).
+  **DONE** (553ee3a3).
 - CP2 in-site navigation never spawns tabs/windows (only external links may).
+  **DONE** (d943d8ba).
 - CP3 true offline-first for every station type — Writing included.
+  **DONE** (2d569f1a, together with CP5).
 - CP4 reliable sync (IndexedDB outbox, idempotent replay, 5-state UI, backoff).
-- CP5 Home: ONE compact offline card (manage + review doors).
+  **DONE** (0079de1e).
+- CP5 Home: ONE compact offline card (manage + review doors). **DONE** (2d569f1a).
 - CP6 measured performance (before/after numbers, no fire-and-forget saves).
+  **PENDING — the next step.**
 - CP7 FSRS/Anki audit (Learning/Relearning queue loop, learn-ahead, honest
   "session complete") — PRESERVE the architecture law: one Main Review Item +
   one FSRS schedule per concept; facets never independent cards; only
-  Again/Hard/Good/Easy touch FSRS; Skip/Refresh never do.
+  Again/Hard/Good/Easy touch FSRS; Skip/Refresh never do. **DONE** (d4775128).
 - CP8 kanji weight → Regular/Medium; learner-visible category only
   «واژه»/«اصطلاح»; はい misclassification; romaji never replaces kana/kanji.
+  **DONE** (687b1143).
 - CP9 full regression + the 9-part final report. **No release apply before the
   report is confirmed.**
 
@@ -157,9 +163,25 @@
 QA users may be reset/re-seeded; production data untouched; official release
 path only (GitHub Actions → GHCR → HTTPS apply); no SSH.
 
+## Progress after CP8 (all committed + pushed to origin/fix/offline-sync-fsrs)
+
+- CP0 d5321c60 · CP1 553ee3a3 · CP2 d943d8ba · CP3+CP5 2d569f1a ·
+  CP4 0079de1e · CP7 d4775128 · CP8 687b1143.
+- Full unit suite after CP8: **2025/2025 (187 files)** · typecheck ✓ ·
+  eslint ✓ (the CP8 law suite: `cp8-taxonomy-and-weight.test.ts`, 16 tests).
+- The CP6 baseline numbers are still UNMEASURED (bundle sizes, Home API
+  fan-out, save-path timing, prefetch state, font budget check).
+
 ## Next step
 
-CP1 — port the ROOT-FIX §2A law into the `KanaWritingCanvas` composite
-skeleton (two child placeholders at 58%/40%, frames on the children), +
-geometry test. Then CP2 (license link same-window + SW notificationclick
-focus-first law + contract tests).
+CP6 — produce the measured performance numbers:
+1. Production bundle measurement (`next build` → route-by-route First Load
+   JS vs the baseline; `check:fonts` budget gate).
+2. Home API fan-out audit (parallel vs serial awaits in `page.tsx` +
+   `resolveReviewStats`; fix any serial waterfall that shows in numbers).
+3. The offline prepare path timing (50-card pack) and the SW cache sizes.
+4. Slow-query check on the review session loader (pinned PG18, if the
+   integration harness is available).
+Then CP9: full regression (unit + integration + typecheck + lint) and the
+9-part final report (Persian, in ops/checkpoints/…/FINAL-REPORT.fa.md + the
+owner's download copy). NO release apply before the report is confirmed.
