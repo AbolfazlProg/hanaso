@@ -123,7 +123,9 @@
 - [x] CP15 — daily-goal root fix — **DONE 2026-12-25** (the completion
       framing pinned to the owner's exact order; the full scenario matrix
       unit-tested; the zero-card state browser-verified — evidence/cp15).
-- [ ] CP16 — conversation explanation
+- [x] CP16 — conversation explanation — **DONE 2026-12-25** (the ONE shared
+      SceneIntro card, both render paths, the pure fold law; 6 unit +
+      35/35 browser checks + VLM ACCEPT — evidence/cp16).
 - [ ] CP17 — ch2 exercise flow = ch1
 - [ ] CP18 — account & security (cards / recovery email / other-device logout)
 - [ ] CP19 — regression + browser QA
@@ -201,9 +203,9 @@
 
 ## Next step
 
-CP16 — the lesson conversation explanation: short summary first + explicit
-«نمایش بیشتر» (expand/collapse), RTL right-aligned Persian, readable
-font/line-height, proper padding — for every lesson using the component.
+CP17 — unify the chapter-2 exercise flow with chapter-1's WORKING flow:
+select → confirm button → check → feedback → auto-advance (reuse the SAME
+component/logic, not a new system); wrong-answer/retry matches ch1.
 Also carried: at the release gate, run the REAL production email-OTP send
 to the owner's Gmail + inbox check (CP14's production leg — the sandbox's
 outbound SMTP ports are blocked, the sink battery proved the wire, the

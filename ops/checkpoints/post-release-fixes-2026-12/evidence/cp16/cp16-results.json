@@ -1,0 +1,21 @@
+{
+  "checkpoint": "CP16",
+  "date": "2026-12-25",
+  "pass": 35,
+  "fail": 0,
+  "checks": {
+    "grouped_card_renders": true,
+    "fold_summary_complete_sentence": true,
+    "expand_full_text_nothing_deleted": true,
+    "collapse_back": true,
+    "aria_expanded_honest": true,
+    "type_law_16px_leading_fa_p5": true,
+    "rtl_right_aligned": true,
+    "touch_target_44px": true,
+    "mobile_fits": true,
+    "standalone_card_folds": true,
+    "title_renders_once": true,
+    "dark_re_inked": true,
+    "short_scene_no_fold_whole": true
+  }
+}

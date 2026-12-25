@@ -58,6 +58,7 @@ import { enqueueWalkEvent } from '@/modules/offline/walk-queue';
 import { gradeOfflineBlock, type OfflineAnswerKey, type OfflineBlockKey } from '@/modules/curriculum/grade-key';
 import { notify } from '@/modules/notifications/emit';
 import { clientLocalDayKey } from '@/modules/notifications/local-time';
+import { SceneIntro } from '@/components/curriculum/scene-intro';
 /* TASK-HANASO-17 §۸ — the same 7-day policy clocks the LOCAL walk snapshot
  * (never only localStorage AND never only the server — both layers agree). */
 import { resumeFreshness } from '@/modules/curriculum/resume-policy';
@@ -2248,10 +2249,14 @@ function BlockView({
             <Sparkles aria-hidden className="size-5" />
             <MixedFaJaText text={block.titleFa} />
           </h2>
+          {/* POST-RELEASE CP16 — the ONE shared SceneIntro card for the
+              lesson-start conversation explanation (summary-first + the
+              «نمایش بیشتر» fold, text-body, the fa leading, breathing
+              padding) — the same component the InlineDialoguePlayer uses. */}
           {block.bodyFa ? (
-            <p className="ja-instruct mt-3 text-body leading-[var(--leading-fa)] text-ink">
-              <MixedFaJaText text={block.bodyFa} />
-            </p>
+            <div className="mt-3">
+              <SceneIntro titleFa="" bodyFa={block.bodyFa} />
+            </div>
           ) : null}
           {linkedLine ? (
             <div className="mt-4 rounded-md bg-surface-warm p-4" data-conversation-link>

@@ -33,7 +33,7 @@
 import { useState } from 'react';
 import { MessageCircleQuestion, PlayCircle } from 'lucide-react';
 import { fa } from '@/messages/fa';
-import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
+import { SceneIntro } from '@/components/curriculum/scene-intro';
 import type { CharacterRef, Dialogue } from '@/modules/dialogue';
 import type { ClientTeachingBlock } from '@/modules/curriculum/client-transport';
 import { DialogueScene } from '@/app/poc/dialogue/dialogue-scene';
@@ -172,19 +172,12 @@ export function InlineDialoguePlayer({
   return (
     <section className="flex flex-col gap-4" aria-label={fa.curriculum.dialogueSectionTitle}>
       {/* the scene intro of the grouped leading scene block — compact, part of
-          the SAME section (context preparation, not an intermediate step) */}
-      {scene && (
-        <div className="rounded-md border border-ink-faint bg-surface-warm px-4 py-3">
-          {/* JOURNEY-FIX 2026-11-23 §۱: scene title/body render through the shared
-              mixed-direction renderer (a scene title may embed a Japanese run). */}
-          <p className="text-small font-bold text-ink">
-            <MixedFaJaText text={scene.titleFa} />
-          </p>
-          <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">
-            <MixedFaJaText text={scene.bodyFa} />
-          </p>
-        </div>
-      )}
+          the SAME section (context preparation, not an intermediate step).
+          POST-RELEASE CP16: the ONE shared SceneIntro card (summary-first +
+          «نمایش بیشتر», text-body, the fa leading, breathing padding) — the
+          lesson-start conversation explanation, the same component for every
+          chapter. */}
+      {scene && <SceneIntro titleFa={scene.titleFa} bodyFa={scene.bodyFa} />}
 
       {/* section heading — the dialogue IS the lesson's first real section */}
       <h3 className="flex items-center gap-2 text-h3 font-bold text-ai">

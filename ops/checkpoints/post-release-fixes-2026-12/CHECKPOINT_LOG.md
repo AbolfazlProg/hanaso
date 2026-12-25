@@ -5,7 +5,54 @@
 
 ---
 
-## CP12 — 2026-12-25 — Account/Settings/Security skeletons
+## CP16 — 2026-12-25 — The lesson conversation explanation (summary-first + «نمایش بیشتر»)
+
+- **What**: the owner's defect list for the lesson-start conversation
+  explanation («متن زیاد و شلوغ»، «فونت ریز حتی با Medium»، «ارتفاع خط
+  نامناسب»، «پدینگ کم»، «راست‌چینی غلط») — fixed by ONE shared component,
+  every chapter, both render paths.
+- **The component** (`components/curriculum/scene-intro.tsx`): the card
+  renders a SHORT SUMMARY first (the last complete sentence boundary inside
+  the ~160-char window — never a mid-word cut) + an explicit «نمایش بیشتر»
+  toggle; «نمایش کمتر» folds back; text-body (16px — never text-small),
+  the fa leading (1.8 → 28.8px), p-5 breathing padding, RTL right-aligned
+  (the JP runs ride MixedFaJaText's own direction islands), `ja-instruct`
+  keeps embedded kana pairs at the 17px JP floor, aria-expanded honest,
+  min-h-11 touch target. The fold law is a PURE exported function
+  (`sceneIntroSummary`) — unit-tested.
+- **Both paths wired**: the GROUPED pair (the anchor scene inside
+  InlineDialoguePlayer — every chapter-1-style lesson start) and the
+  STANDALONE scene block (the walk's own section — title once in the
+  section heading, the card carries NO duplicate title). Educational
+  content is NEVER deleted — the full text is one tap away.
+- **Unit** (`tests/unit/scene-intro-fold.test.ts` — 6 tests): short renders
+  whole (no button, no ellipsis) · exactly-at-threshold renders whole ·
+  folds at the LAST sentence end inside the window (complete sentence +
+  honest «…», strict prefix, ≤ threshold+1) · no sentence end → last SPACE
+  (never mid-word) · the fold NEVER deletes (the original is the expand
+  target) · whitespace trimmed.
+- **Browser QA (real Chromium, PG-backed — evidence/cp16, 35/35 OK)**:
+  fresh signup → the FIRST lesson (stn-kana-01): card renders, folded =
+  complete first sentence + «…» (122 chars), «نمایش بیشتر» → the WHOLE
+  227/227-char body with the ending intact, «نمایش کمتر» folds back,
+  aria-expanded honest both ways; the type law measured (16px / 28.8px /
+  p-5=20px / rtl / start-aligned); mobile 390px fits + 44px touch target;
+  preview → stn-kana-05 (standalone, 291 chars): folds, expands 291/291,
+  title renders ONCE (1 <p> in the card); dark re-inks the card surface
+  (rgb(28,39,51) ≠ page rgb(15,21,29)) + the fold survives reload;
+  stn-kana-29 (126 chars): NO fold button, the whole text as-is. VLM
+  verdict **ACCEPT** (`vlm-cp16-accept.json`; the two cosmetic dark notes
+  — nested-box consistency = the standalone path's designed section-in-
+  section, identical in both themes — recorded, non-blocking).
+- **Tests**: full suite 2217 green (6 new) + tsc + eslint clean.
+- **QA tooling**: `scripts/cp16-scene-map.ts` (the scene inventory:
+  grouped/standalone + fold lengths across all chapters);
+  `evidence/cp16/cp16-browser-qa.sh` (the PG-backed QA battery).
+- **Commit / push**: see below.
+
+---
+
+## CP15 — 2026-12-25 — The daily-goal root fix (the completion framing + the full matrix)
 
 - **Root causes (three, all measured on the real app)**:
   1. /settings/security had NO loading.tsx at all — the parent /settings

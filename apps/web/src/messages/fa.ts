@@ -807,6 +807,11 @@ export const fa = {
     /* ---- owner order 2026-11-21 — the inline anchor dialogue section ---- */
     dialogueSectionTitle: 'مکالمهٔ فصل',
     dialogueInlineNote: 'همین‌جا در درس گوش کن و ببین — بعد به بخش بعدی همین درس ادامه می‌دهی.',
+    /* POST-RELEASE CP16 — the scene-intro fold: the lesson-start
+     * conversation explanation renders a SHORT summary first; the full
+     * text is one tap away, never deleted. */
+    sceneShowMore: 'نمایش بیشتر',
+    sceneShowLess: 'نمایش کمتر',
     /* ---- owner order 2026-11-22 «نمایش بخش منتخب مکالمه» — the focused-line
      * teaching view (ENGINE-REFORM §۳): only the lesson's own dialogue lines
      * render, never the whole conversation. ---- */
