@@ -185,7 +185,10 @@ export function NotificationHost() {
             <div className="flex items-start gap-2.5">
               {/* the brand — the product's voice before the words */}
               <HanasoMark aria-hidden className="mt-0.5 size-8 shrink-0" />
-              <span aria-hidden className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-md ${TONE_BADGE[n.tone]}`}>
+              <span
+                aria-hidden
+                className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-md ${TONE_BADGE[n.tone]}`}
+              >
                 <Icon className="size-4.5" strokeWidth={2.2} />
               </span>
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">

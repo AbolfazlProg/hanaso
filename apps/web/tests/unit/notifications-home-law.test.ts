@@ -15,7 +15,11 @@
  *    local day is the emit door's contract).
  */
 import { describe, expect, it } from 'vitest';
-import { homeNotificationDecisions, STREAK_RISK_START_HOUR, type HomeNotificationFacts } from '@/modules/notifications/home-law';
+import {
+  homeNotificationDecisions,
+  STREAK_RISK_START_HOUR,
+  type HomeNotificationFacts,
+} from '@/modules/notifications/home-law';
 
 function facts(overrides: Partial<HomeNotificationFacts> = {}): HomeNotificationFacts {
   return {

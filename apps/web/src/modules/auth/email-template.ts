@@ -94,7 +94,14 @@ export function buildHanasoEmail(input: FrameInput): { html: string; text: strin
     '</html>',
   ].join('\n');
 
-  const text = [...input.bodyText, '', '—', 'هاناسو — مسیر درستِ یادگیری زبان ژاپنی', `https://hanaso.ir`, 'این ایمیل خودکار است؛ لطفاً به آن پاسخ ندهید.'].join('\n');
+  const text = [
+    ...input.bodyText,
+    '',
+    '—',
+    'هاناسو — مسیر درستِ یادگیری زبان ژاپنی',
+    `https://hanaso.ir`,
+    'این ایمیل خودکار است؛ لطفاً به آن پاسخ ندهید.',
+  ].join('\n');
   return { html, text };
 }
 
@@ -118,7 +125,11 @@ const OTP_CONTEXT: Record<OtpPurpose, string> = {
  * The OTP email (login + link + password recovery share the frame; only the
  * lead/context differ). The code is REAL selectable text — copyable by law.
  */
-export function otpEmailBody(code: string, purpose: OtpPurpose, ttlMinutes: number): {
+export function otpEmailBody(
+  code: string,
+  purpose: OtpPurpose,
+  ttlMinutes: number,
+): {
   subject: string;
   text: string;
   html: string;

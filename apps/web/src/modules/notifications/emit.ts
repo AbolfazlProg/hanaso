@@ -64,7 +64,12 @@ function ackPeers(key: string, scope: DedupeScope, dayKey: string): void {
 /** The peer side of the ack (wired once by the notification host). */
 export function handlePeerAck(message: unknown): void {
   const data = message as { type?: string; key?: string; scope?: DedupeScope; dayKey?: string } | null;
-  if (data?.type === 'shown' && typeof data.key === 'string' && (data.scope === 'day' || data.scope === 'session') && typeof data.dayKey === 'string') {
+  if (
+    data?.type === 'shown' &&
+    typeof data.key === 'string' &&
+    (data.scope === 'day' || data.scope === 'session') &&
+    typeof data.dayKey === 'string'
+  ) {
     markNotificationShownByPeer(data.key, data.scope, data.dayKey);
   }
 }

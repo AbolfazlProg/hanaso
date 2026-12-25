@@ -3706,9 +3706,7 @@ function DiscoveryBlock({
             <CircleAlert aria-hidden className="size-4" />
             {fa.curriculum.incorrect}
           </p>
-          {lastWrongFa && (
-            <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">{lastWrongFa}</p>
-          )}
+          {lastWrongFa && <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">{lastWrongFa}</p>}
           <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">{askWrongCopy(wrongCount)}</p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             {wrongCount < ASK_MAX_ATTEMPTS ? (
@@ -3729,7 +3727,12 @@ function DiscoveryBlock({
         </div>
       )}
       {outcome && (
-        <div role="status" aria-live="polite" data-discovery-correct className="rounded-md bg-surface-warm p-3 text-body">
+        <div
+          role="status"
+          aria-live="polite"
+          data-discovery-correct
+          className="rounded-md bg-surface-warm p-3 text-body"
+        >
           {outcome.correct && <p className="font-bold text-success">{fa.curriculum.correct}</p>}
           {outcome.feedbackFa && <p className="mt-1">{outcome.feedbackFa}</p>}
           {outcome.provisional && (

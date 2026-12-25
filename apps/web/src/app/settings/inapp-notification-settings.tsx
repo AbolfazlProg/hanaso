@@ -39,7 +39,10 @@ export function InAppNotificationSettings() {
         {NOTIFICATION_CATEGORIES.map((category) => {
           const on = settings?.[category] ?? true;
           return (
-            <li key={category} className="flex items-center justify-between gap-3 rounded-md border-2 border-ink-faint bg-card p-3">
+            <li
+              key={category}
+              className="flex items-center justify-between gap-3 rounded-md border-2 border-ink-faint bg-card p-3"
+            >
               <label htmlFor={`notif-${category}`} className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-small font-bold text-ink">{fa.inAppNotifications.categoryNames[category]}</span>
                 <span className="text-caption leading-[var(--leading-fa)] text-ink-soft">
@@ -60,7 +63,9 @@ export function InAppNotificationSettings() {
                   }}
                   className={[
                     'flex min-h-11 items-center gap-2 rounded-md border-2 px-4 text-small font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai',
-                    on ? 'border-indigo bg-indigo-wash text-indigo' : 'border-ink-faint bg-card text-ink-soft hover:border-ink-soft hover:text-ink',
+                    on
+                      ? 'border-indigo bg-indigo-wash text-indigo'
+                      : 'border-ink-faint bg-card text-ink-soft hover:border-ink-soft hover:text-ink',
                   ].join(' ')}
                 >
                   {on ? 'روشن' : 'خاموش'}

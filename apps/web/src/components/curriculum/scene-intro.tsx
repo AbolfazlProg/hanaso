@@ -69,37 +69,38 @@ export function SceneIntro({ titleFa, bodyFa }: { titleFa?: string; bodyFa: stri
   const [expanded, setExpanded] = useState(false);
   const { summary, foldable } = sceneIntroSummary(bodyFa);
 
-  const body: ReactNode = foldable && !expanded && summary ? (
-    <>
-      <MixedFaJaText text={summary} />{' '}
-      <button
-        type="button"
-        onClick={() => setExpanded(true)}
-        aria-expanded={false}
-        data-scene-fold="more"
-        className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-md text-body font-bold text-ai transition-colors hover:text-ai-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
-      >
-        {fa.curriculum.sceneShowMore}
-        <ChevronDown aria-hidden className="size-4" />
-      </button>
-    </>
-  ) : (
-    <>
-      <MixedFaJaText text={bodyFa} />
-      {foldable ? (
+  const body: ReactNode =
+    foldable && !expanded && summary ? (
+      <>
+        <MixedFaJaText text={summary} />{' '}
         <button
           type="button"
-          onClick={() => setExpanded(false)}
-          aria-expanded
-          data-scene-fold="less"
+          onClick={() => setExpanded(true)}
+          aria-expanded={false}
+          data-scene-fold="more"
           className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-md text-body font-bold text-ai transition-colors hover:text-ai-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
         >
-          {fa.curriculum.sceneShowLess}
-          <ChevronUp aria-hidden className="size-4" />
+          {fa.curriculum.sceneShowMore}
+          <ChevronDown aria-hidden className="size-4" />
         </button>
-      ) : null}
-    </>
-  );
+      </>
+    ) : (
+      <>
+        <MixedFaJaText text={bodyFa} />
+        {foldable ? (
+          <button
+            type="button"
+            onClick={() => setExpanded(false)}
+            aria-expanded
+            data-scene-fold="less"
+            className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-md text-body font-bold text-ai transition-colors hover:text-ai-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+          >
+            {fa.curriculum.sceneShowLess}
+            <ChevronUp aria-hidden className="size-4" />
+          </button>
+        ) : null}
+      </>
+    );
 
   return (
     <div className="rounded-md border border-ink-faint bg-surface-warm p-5" data-scene-intro>

@@ -45,9 +45,7 @@ export function useAskAutoAdvance(onAdvance: () => void) {
 
   const arm = useCallback((wasFirstTry: boolean) => {
     if (timerRef.current !== null) clearTimeout(timerRef.current);
-    const delay = wasFirstTry
-      ? EXPERIENCE.autoNextDelayMsCorrect
-      : EXPERIENCE.autoNextDelayMsCorrectAfterRetry;
+    const delay = wasFirstTry ? EXPERIENCE.autoNextDelayMsCorrect : EXPERIENCE.autoNextDelayMsCorrectAfterRetry;
     timerRef.current = setTimeout(
       () => {
         timerRef.current = null;

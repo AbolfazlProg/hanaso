@@ -579,10 +579,14 @@ describe('email — the REAL transport path (link + recovery, no fake sends)', (
      * 500'd on the (user_id, provider) unique key — the CP18 fix moves the
      * account's ONE email identity row to the new address in place. */
     const email2 = 'parisa.new@example.com';
-    const linkReq = await emailRequestRoute(post(`${BASE}/auth/email/request`, { email: email2, purpose: 'link' }, cookie));
+    const linkReq = await emailRequestRoute(
+      post(`${BASE}/auth/email/request`, { email: email2, purpose: 'link' }, cookie),
+    );
     expect(linkReq.status).toBe(202);
     const right = await json<{ ok: boolean; data: { linked: boolean } }>(
-      await emailVerifyRoute(post(`${BASE}/auth/email/verify`, { email: email2, code: sentCode, purpose: 'link' }, cookie)),
+      await emailVerifyRoute(
+        post(`${BASE}/auth/email/verify`, { email: email2, code: sentCode, purpose: 'link' }, cookie),
+      ),
     );
     expect(right.ok).toBe(true);
     expect(right.data.linked).toBe(true);
@@ -602,10 +606,14 @@ describe('email — the REAL transport path (link + recovery, no fake sends)', (
      * email-identifier login + the recovery door below) — relink it through
      * the real verify flow (the same address re-enables its row). */
     await clearRateLedger();
-    const linkReq2 = await emailRequestRoute(post(`${BASE}/auth/email/request`, { email: 'parisa@example.com', purpose: 'link' }, cookie));
+    const linkReq2 = await emailRequestRoute(
+      post(`${BASE}/auth/email/request`, { email: 'parisa@example.com', purpose: 'link' }, cookie),
+    );
     expect(linkReq2.status).toBe(202);
     const right2 = await json<{ ok: boolean; data: { linked: boolean } }>(
-      await emailVerifyRoute(post(`${BASE}/auth/email/verify`, { email: 'parisa@example.com', code: sentCode, purpose: 'link' }, cookie)),
+      await emailVerifyRoute(
+        post(`${BASE}/auth/email/verify`, { email: 'parisa@example.com', code: sentCode, purpose: 'link' }, cookie),
+      ),
     );
     expect(right2.ok).toBe(true);
   });

@@ -203,8 +203,20 @@ describe('CP15 — the local-day rollover (the tz law)', () => {
   it('the same history re-derived under UTC attributes honestly (one history, two readings)', async () => {
     const ev = review(new Date('2026-12-20T19:50:00Z'), 'vocab\u0000w', new Date('2026-12-20T20:35:00Z'));
     const lateNight = new Date('2026-12-20T20:20:00Z');
-    const tehran = await resolveLearnerActivity('u1', 'Asia/Tehran', lateNight, new InMemoryDashboardActivityStore([() => [ev]]), 7);
-    const utc = await resolveLearnerActivity('u1', 'UTC', lateNight, new InMemoryDashboardActivityStore([() => [ev]]), 7);
+    const tehran = await resolveLearnerActivity(
+      'u1',
+      'Asia/Tehran',
+      lateNight,
+      new InMemoryDashboardActivityStore([() => [ev]]),
+      7,
+    );
+    const utc = await resolveLearnerActivity(
+      'u1',
+      'UTC',
+      lateNight,
+      new InMemoryDashboardActivityStore([() => [ev]]),
+      7,
+    );
     expect(tehran.todayGoalItems).toBe(1); /* the due landed after Tehran midnight */
     expect(utc.todayGoalItems).toBe(0); /* the same due is still the 20th in UTC */
   });
@@ -215,7 +227,9 @@ describe('CP15 — the FSRS architecture is untouched (read-only law)', () => {
     /* the counting law derives from the events it is GIVEN (a pure read);
      * the store's public surface is exactly the reader — no write, no
      * schedule, no card mutation anywhere on the prototype. */
-    const proto = Object.getOwnPropertyNames(InMemoryDashboardActivityStore.prototype).filter((n) => n !== 'constructor');
+    const proto = Object.getOwnPropertyNames(InMemoryDashboardActivityStore.prototype).filter(
+      (n) => n !== 'constructor',
+    );
     expect(proto.sort()).toEqual(['listActivity']);
   });
 

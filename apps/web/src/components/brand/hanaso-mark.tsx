@@ -44,20 +44,9 @@ export interface HanasoMarkProps extends Omit<SVGProps<SVGSVGElement>, 'children
  * The seal mark. Size via className (e.g. `size-8`). The glyph transform
  * centers 話 optically at the seal's own center (256, 236).
  */
-export function HanasoMark({
-  className,
-  sealColor,
-  glyphColor,
-  ...rest
-}: HanasoMarkProps) {
+export function HanasoMark({ className, sealColor, glyphColor, ...rest }: HanasoMarkProps) {
   return (
-    <svg
-      viewBox="0 0 512 512"
-      aria-hidden
-      className={className}
-      role="presentation"
-      {...rest}
-    >
+    <svg viewBox="0 0 512 512" aria-hidden className={className} role="presentation" {...rest}>
       <path d={SEAL_D} fill={sealColor ?? 'var(--color-shu, #c2401c)'} />
       <g transform="translate(113.93 343.86) scale(0.28272)">
         <path d={HANASHI_D} fill={glyphColor ?? 'var(--color-paper, #faf7ef)'} />

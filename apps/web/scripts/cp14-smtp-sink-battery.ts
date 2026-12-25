@@ -47,7 +47,12 @@ await new Promise<void>((resolve, reject) => {
 const { sendEmail } = await import('@/modules/auth/email');
 const { otpEmailBody, securityChangeEmailBody } = await import('@/modules/auth/email-template');
 
-const cases: Array<{ name: string; to: string; email: { subject: string; text: string; html: string }; asserts: string[] }> = [
+const cases: Array<{
+  name: string;
+  to: string;
+  email: { subject: string; text: string; html: string };
+  asserts: string[];
+}> = [
   {
     name: 'otp-login',
     to: 'qa.hanaso.cp14@gmail.com',
@@ -162,7 +167,10 @@ for (const c of cases) {
     check(`${c.name}: wire contains «${needle.slice(0, 24)}»`, mail.decoded.includes(needle));
   }
   if (c.name.startsWith('otp')) {
-    check(`${c.name}: the logo header URL in the HTML`, mail.decoded.includes('https://hanaso.ir/brand/logo-email-560.png'));
+    check(
+      `${c.name}: the logo header URL in the HTML`,
+      mail.decoded.includes('https://hanaso.ir/brand/logo-email-560.png'),
+    );
     check(`${c.name}: the RTL markers`, mail.decoded.includes('dir="rtl"'));
     check(`${c.name}: multipart alternative (both parts)`, mail.body.toLowerCase().includes('multipart/alternative'));
   }

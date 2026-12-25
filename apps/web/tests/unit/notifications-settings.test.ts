@@ -75,10 +75,7 @@ describe('CP13 — the category settings', () => {
 
   it('an old stored map never mutes a NEW category (defaults merge)', () => {
     /* a stored map from a version without `recovery` */
-    state.local.set(
-      INAPP_SETTINGS_KEY,
-      JSON.stringify({ 'review-reminder': false, 'streak-risk': true }),
-    );
+    state.local.set(INAPP_SETTINGS_KEY, JSON.stringify({ 'review-reminder': false, 'streak-risk': true }));
     expect(isCategoryEnabled('review-reminder')).toBe(false); // the stored choice holds
     for (const category of NOTIFICATION_CATEGORIES) {
       if (category === 'review-reminder') continue;

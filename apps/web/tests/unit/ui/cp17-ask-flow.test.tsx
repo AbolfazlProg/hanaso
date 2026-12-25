@@ -111,7 +111,7 @@ function renderStation(stationSlug: string, initialBlockId?: string) {
 }
 
 describe('CP17 — the pure ask law (askWrongCopy / ASK_MAX_ATTEMPTS)', () => {
-  it('the ladder bound is 3 (ch1\'s attempt bound)', () => {
+  it("the ladder bound is 3 (ch1's attempt bound)", () => {
     expect(ASK_MAX_ATTEMPTS).toBe(3);
   });
 
