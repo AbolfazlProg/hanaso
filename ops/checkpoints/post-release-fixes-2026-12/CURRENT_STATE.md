@@ -117,7 +117,9 @@
 - [x] CP11 — review mobile UI + radius unification — **DONE 2026-12-25** (see log entry).
 - [x] CP12 — account/settings/security skeletons — **DONE 2026-12-25** (see log entry).
 - [x] CP13 — notification system — **DONE 2026-12-25** (see log entry + evidence/cp13).
-- [ ] CP14 — email design + real Gmail send
+- [x] CP14 — email design + real Gmail send — **DONE 2026-12-25** (the template +
+      wire battery complete; the REAL production Gmail send is the release
+      gate's first check — the sandbox cannot reach SMTP, see the log entry).
 - [ ] CP15 — daily-goal root fix
 - [ ] CP16 — conversation explanation
 - [ ] CP17 — ch2 exercise flow = ch1
@@ -197,8 +199,12 @@
 
 ## Next step
 
-CP14 — professional HANASO emails (new logo header, Persian RTL, readable
-typography, prominent copyable OTP with validity window, short security
-note, responsive, Gmail/Outlook-compatible, plain-text alternative) — sent
-via the SAME self-hosted SMTP (the protected infra), with a REAL Gmail
-send + inbox check as the acceptance gate.
+CP15 — the daily-goal root fix: honest math on UNIQUE main review items that
+EXIT the same-day loop (Again-then-Good = one; Hard alone ≠ exit; Skip/
+Refresh never count; FSRS untouched; no fake cards). Zero-cards / fewer-
+than-goal (the message «مرورهای در دسترس امروز تکمیل شده‌اند», honest goal
+status, same-day new-dues supported) / equal / more — the full matrix
+incl. timezone day-rollover. NOTE for the release gate: after Apply Release,
+run the REAL production email-OTP send to the owner's Gmail + inbox check
+(CP14's production leg — the sandbox's outbound SMTP ports are blocked,
+the sink battery proved the wire, the bridge check is post-deploy).

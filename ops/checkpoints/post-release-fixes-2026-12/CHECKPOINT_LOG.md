@@ -94,6 +94,56 @@
 
 ---
 
+## CP14 — 2026-12-25 — Professional HANASO emails (the branded template + the wire battery)
+
+- **What**: ONE professional email identity for every HANASO email — the
+  CP10 brand (the bilingual lockup image header, absolute URL) + the Aizen
+  palette (paper bg, white card, indigo headings, vermilion OTP digits) +
+  Persian RTL + Gmail/Outlook-safe engineering (table-based, inline styles,
+  role=presentation, NO web fonts, the only `<style>` block is the mobile
+  media query) + the plain-text twin for every kind.
+- **The kinds**: the three OTP purposes (login / email link / password
+  recovery — honest leads, the code as REAL selectable text in a bordered
+  indigo card, the Persian TTL + the one-time law, the short security note)
+  + a NEW security-change notice (password set/changed → the account's
+  VERIFIED email, best-effort, never blocking; wired into
+  `/api/auth/password/change`).
+- **Files**: NEW `src/modules/auth/email-template.ts` (the frame +
+  `otpEmailBody` + `securityChangeEmailBody`) · `email.ts` re-exports
+  (the callers' surface unchanged) · `api/auth/password/change/route.ts`
+  (the notice send) · `scripts/cp14-render-emails.ts` (the visual renders)
+  · `scripts/cp14-smtp-sink-battery.ts` (the wire battery) ·
+  `tests/unit/email-template.test.ts` (15 tests).
+- **Browser-engineering notes (both caught by review, fixed at source)**:
+  r1 — the 560px fixed-width table overflowed at 375px (a `width:560px`
+  + max-width:100% inside an auto table never shrinks); the canonical
+  responsive-email pattern (fluid `width:100%` + `max-width:560px`) fixed
+  it — measured scrollWidth 375 = viewport 375, VLM then ACCEPT. r2 — the
+  battery's MIME decoder: RFC 2047 words carry per-word base64 padding
+  (never concatenatable — decode each word, join the decoded strings) and
+  nodemailer's boundary is random per message (parse it, don't guess).
+- **Tests**: UNIT 15 new (RTL/logo/tables/code-selectable/TTL/security
+  note/plain-twin/frame contract) + the full unit suite 193 files / 2120
+  tests green + tsc + eslint clean. WIRE: the SMTP sink battery **35/35**
+  — the REAL `sendEmail()` path (EMAIL_TRANSPORT=smtp → nodemailer → the
+  AUTH mission's local sink) sending all four kinds; the decoded wire
+  proves from/to/subject, multipart/alternative with BOTH parts, the code
+  as real text, the logo URL, the RTL markers. VISUAL: browser renders at
+  375px + 800px — VLM **ACCEPT** (evidence: `evidence/cp14/` — the four
+  HTML+TXT renders, visual-*.png, vlm-email-accept.json).
+- **The REAL Gmail send — honest sequencing**: the sandbox's outbound SMTP
+  ports (25/465/587/2525 to mail.hanaso.ir) are network-blocked (probed;
+  the AUTH mission shipped the same way). The wire battery + visual QA
+  prove the template; the REAL production send (the owner's Gmail inbox
+  check) runs at the RELEASE gate right after Apply Release — the same
+  post-deploy bridge verification the AUTH mission recorded
+  («mail.hanaso.ir:587 REACHABLE» from the production container). The
+  protected self-hosted SMTP infra is untouched: no Postfix/OpenDKIM/
+  TLS/DNS/PTR change, no third-party service.
+- **Commit / push**: see below.
+
+---
+
 ## CP13 — 2026-12-25 — The professional unified notification system (the in-app track)
 
 - **What**: The branded, product-wired IN-APP notification track — a NEW

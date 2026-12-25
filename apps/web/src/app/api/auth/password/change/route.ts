@@ -17,6 +17,7 @@ import { hasPassword, setPassword, verifyPassword, getUsername } from '@/modules
 import { getUserById, resolveSession, revokeAllSessions, revokeOtherSessions } from '@/modules/auth/session';
 import { validatePassword } from '@/modules/auth/password-policy';
 import { RATE_BUCKETS, recordRateEvent, tooManyEvents } from '@/modules/auth/rate-limit';
+import { sendEmail, securityChangeEmailBody, emailTransportInfo } from '@/modules/auth/email';
 import { fail, ok } from '@/modules/shared';
 
 export const dynamic = 'force-dynamic';
@@ -110,5 +111,20 @@ export async function POST(req: Request) {
     await revokeAllSessions(account.userId);
   }
   console.info(`[auth] password ${had ? 'change' : 'set'} user=${account.userId} otherSessionsRevoked=true`);
+
+  /* CP14 (2026-12-25) — the important-security-change notice: a VERIFIED
+   * contact email gets the professional branded notice (best-effort — a
+   * missing/failed send NEVER blocks or fails the change itself). */
+  if (user?.email) {
+    try {
+      if (emailTransportInfo().configured) {
+        const notice = securityChangeEmailBody(had ? 'password_changed' : 'password_set');
+        await sendEmail({ to: user.email, ...notice });
+      }
+    } catch {
+      /* the notice is a courtesy — never a failure mode */
+    }
+  }
+
   return authNoStore(NextResponse.json(ok({ changed: true, firstCredential: !had, otherSessionsRevoked: true })));
 }

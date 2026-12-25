@@ -14,6 +14,7 @@
  *  - The OTP itself lives in otp_codes hashed (scrypt) — see email-otp.ts.
  */
 import type { SendResult } from './email-otp';
+import { otpEmailBody } from './email-template';
 
 export type EmailTransportKind = 'none' | 'resend' | 'smtp';
 
@@ -49,38 +50,12 @@ export function emailFrom(): string {
   return process.env.EMAIL_FROM ?? 'HANASO <no-reply@hanaso.ir>';
 }
 
-/** The 6-digit code email (login + link + password recovery share the template, only the lead differs). */
-export function otpEmailBody(
-  code: string,
-  purpose: 'login' | 'link' | 'password_reset',
-  ttlMinutes: number,
-): { subject: string; text: string; html: string } {
-  const lead =
-    purpose === 'login'
-      ? 'کد ورود شما به هاناسو'
-      : purpose === 'password_reset'
-        ? 'کد بازیابی رمز عبور هاناسو'
-        : 'کد تأیید اتصال ایمیل به حساب هاناسو';
-  const ttlFa = new Intl.NumberFormat('fa-IR').format(ttlMinutes);
-  const subject = `هاناسو — ${lead}`;
-  const text = [
-    `${lead}:`,
-    '',
-    `کد یک‌بارمصرف: ${code}`,
-    '',
-    `این کد ${ttlFa} دقیقه اعتبار دارد و فقط یک بار قابل استفاده است.`,
-    'اگر خودتان این درخواست را نداده‌اید، این پیام را نادیده بگیرید؛ حساب شما امن است.',
-  ].join('\n');
-  const html = [
-    '<div dir="rtl" lang="fa" style="font-family:Vazirmatn,Tahoma,sans-serif;max-width:480px;margin:0 auto;color:#1c2430">',
-    `<h2 style="margin:0 0 12px">${lead}</h2>`,
-    `<p style="font-size:28px;font-weight:800;letter-spacing:6px;direction:ltr;text-align:center;margin:16px 0">${code}</p>`,
-    `<p style="font-size:14px">این کد ${ttlFa} دقیقه اعتبار دارد و فقط یک بار قابل استفاده است.</p>`,
-    '<p style="font-size:12px;color:#5a6472">اگر خودتان این درخواست را نداده‌اید، این پیام را نادیده بگیرید؛ حساب شما امن است.</p>',
-    '</div>',
-  ].join('\n');
-  return { subject, text, html };
-}
+/* CP14 (2026-12-25): the professional branded templates live in
+ * email-template.ts — one frame (logo header + Aizen palette + RTL +
+ * Gmail/Outlook-safe tables + plain-text twin) for every email kind.
+ * This re-export keeps the callers' import surface unchanged. */
+export { otpEmailBody };
+export { securityChangeEmailBody, type OtpPurpose, type SecurityChangeKind } from './email-template';
 
 /**
  * Send one email through the configured transport.
