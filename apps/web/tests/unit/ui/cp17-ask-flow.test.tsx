@@ -161,10 +161,10 @@ describe('CP17 — DiscoveryBlock (structured-input): select NEVER submits', () 
       expect(gradeCalls).toHaveLength(1);
       expect(wrongOption.disabled, 'a wrong verdict re-opens the ask (retry law)').toBe(false);
       expect(screen.getByText('پاسخ درست نبود — انتخاب دیگری را امتحان کن.')).toBeTruthy();
-      expect(screen.getByRole('button', { name: 'دوباره تلاش کن', exact: false })).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'دوباره تلاش کن' })).toBeTruthy();
 
       /* 4. the retry clears the panel; the ladder count survives. */
-      fireEvent.click(screen.getByRole('button', { name: 'دوباره تلاش کن', exact: false }));
+      fireEvent.click(screen.getByRole('button', { name: 'دوباره تلاش کن' }));
       await waitFor(() => {
         expect(screen.queryByText('نادرست')).toBeNull();
       });
@@ -173,7 +173,7 @@ describe('CP17 — DiscoveryBlock (structured-input): select NEVER submits', () 
        * retry (every attempt was server-registered). */
       fireEvent.click(check);
       await waitFor(() => expect(screen.getByText('نادرست')).toBeTruthy());
-      fireEvent.click(screen.getByRole('button', { name: 'دوباره تلاش کن', exact: false }));
+      fireEvent.click(screen.getByRole('button', { name: 'دوباره تلاش کن' }));
       await waitFor(() => expect(screen.queryByText('نادرست')).toBeNull());
       fireEvent.click(check);
       await waitFor(() => {
@@ -269,7 +269,7 @@ describe('CP17 — CharacterSceneBlock: the honest wrong verdict', () => {
       expect(stillOpen.disabled).toBe(false);
       /* the honest retry copy + the button. */
       expect(screen.getByText('پاسخ درست نبود — انتخاب دیگری را امتحان کن.')).toBeTruthy();
-      fireEvent.click(screen.getByRole('button', { name: 'دوباره تلاش کن', exact: false }));
+      fireEvent.click(screen.getByRole('button', { name: 'دوباره تلاش کن' }));
 
       /* now the correct answer (the mock flips): auto-advance closes the scene. */
       gradePolicy = 'always-correct';

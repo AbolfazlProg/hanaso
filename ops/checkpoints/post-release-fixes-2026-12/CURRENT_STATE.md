@@ -130,7 +130,11 @@
       ask-flow law: select never submits → «بررسی» → honest verdicts →
       auto-advance; the honest-wrong root fix; 5 new unit + 33/33 browser
       + VLM ACCEPT — evidence/cp17).
-- [ ] CP18 — account & security (cards / recovery email / other-device logout)
+- [x] CP18 — account & security — **DONE 2026-12-25** (the acting method
+      cards, the full recovery-email chain against a real SMTP sink
+      incl. the change-path 500 fix, and «خروج از تمام دستگاه‌های دیگر»
+      with the current device surviving — two real browsers; 21/21 browser
+      checks + VLM ACCEPT — evidence/cp18).
 - [ ] CP19 — regression + browser QA
 - [ ] CP20 — production release
 
@@ -206,14 +210,13 @@
 
 ## Next step
 
-CP18 — Account & Security: (a) method cards act or honestly show status
-(clickable → navigate/scroll to the form; informational → no button look);
-(b) the FULL recovery-email path (front→back→DB; validate → OTP to that
-email → confirm → persist; refresh-safe; change/remove; duplicate-ownership
-handling; rate limit; login email and recovery email keep separate roles);
-(c) «خروج از تمام دستگاه‌های دیگر» — revoke all OTHER sessions server-side
-(the current device survives), confirm-first, tokens unusable after refresh —
-proven with two browsers.
+CP19 — the regression + browser QA sweep across every NEW CP (CP10–CP18)
++ the related OLD areas: unit + integration + typecheck + eslint, real
+browser E2E (mobile + desktop, RTL, dark/light, loading vs loaded), the
+real notification system, all daily-goal scenarios, the ch2 ask flow, the
+recovery-email path, the other-device logout, and the regression for
+Review/FSRS/Offline/Sync/Login. Old CP0–CP9 tests are only RUN for
+regression, never redeveloped.
 Also carried: at the release gate, run the REAL production email-OTP send
 to the owner's Gmail + inbox check (CP14's production leg — the sandbox's
 outbound SMTP ports are blocked, the sink battery proved the wire, the

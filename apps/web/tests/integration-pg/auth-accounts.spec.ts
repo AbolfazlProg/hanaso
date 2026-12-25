@@ -303,23 +303,37 @@ describe('login — username/email + password (THE primary way in)', () => {
     await clearRateLedger();
   });
 
-  it('logout revokes the session; logout-all kills EVERY device', async () => {
+  it('logout revokes the session; «end-all» kills every OTHER device, the caller SURVIVES (CP18)', async () => {
     const t1 = await loginCookie(USERNAME, pw());
     const t2 = await loginCookie(USERNAME, pw());
+    const t3 = await loginCookie(USERNAME, pw());
     expect(
       (await methodsRoute(new Request(`${BASE}/auth/methods`, { headers: { cookie: `${SESSION_COOKIE_NAME}=${t1}` } })))
         .status,
     ).toBe(200);
+    /* POST-RELEASE CP18 — the owner's exact semantics («خروج از تمام
+     * دستگاه‌های دیگر»): the OTHER devices' tokens die; the CURRENT
+     * (calling) session stays live — its cookie is never cleared. */
     const res = await endAllRoute(post(`${BASE}/auth/session/end-all`, {}, `${SESSION_COOKIE_NAME}=${t1}`));
     expect(res.status).toBe(200);
     expect(
       (await methodsRoute(new Request(`${BASE}/auth/methods`, { headers: { cookie: `${SESSION_COOKIE_NAME}=${t1}` } })))
         .status,
-    ).toBe(401);
+    ).toBe(200);
     expect(
       (await methodsRoute(new Request(`${BASE}/auth/methods`, { headers: { cookie: `${SESSION_COOKIE_NAME}=${t2}` } })))
         .status,
     ).toBe(401);
+    expect(
+      (await methodsRoute(new Request(`${BASE}/auth/methods`, { headers: { cookie: `${SESSION_COOKIE_NAME}=${t3}` } })))
+        .status,
+    ).toBe(401);
+    /* the surviving session can still act (a real authenticated call) */
+    const methods = await methodsRoute(
+      new Request(`${BASE}/auth/methods`, { headers: { cookie: `${SESSION_COOKIE_NAME}=${t1}` } }),
+    );
+    const json = (await methods.json()) as { ok: boolean };
+    expect(json.ok).toBe(true);
   });
 });
 
@@ -551,6 +565,49 @@ describe('email — the REAL transport path (link + recovery, no fake sends)', (
     const identities = await db.select().from(authIdentities).where(eq(authIdentities.provider, 'email'));
     expect(identities).toHaveLength(1);
     expect(identities[0]!.userId).toBe(u1());
+  });
+
+  it('POST-RELEASE CP18 — the CHANGE path: unlink the email → link a NEW address (no 500, one identity, moved)', async () => {
+    vi.stubGlobal('fetch', resendStub());
+    await clearRateLedger();
+    const cookie = `${GUEST_COOKIE}; ${SESSION_COOKIE_NAME}=${await loginCookie(USERNAME, pw())}`;
+    /* unlink the current email (parisa@example.com — attached by the link
+     * flow above): the identity row is DISABLED, not deleted. */
+    const un = await unlinkRoute(post(`${BASE}/auth/methods/unlink`, { provider: 'email' }, cookie));
+    expect(un.status).toBe(200);
+    /* link a NEW verified address: the OLD code INSERTed a second row and
+     * 500'd on the (user_id, provider) unique key — the CP18 fix moves the
+     * account's ONE email identity row to the new address in place. */
+    const email2 = 'parisa.new@example.com';
+    const linkReq = await emailRequestRoute(post(`${BASE}/auth/email/request`, { email: email2, purpose: 'link' }, cookie));
+    expect(linkReq.status).toBe(202);
+    const right = await json<{ ok: boolean; data: { linked: boolean } }>(
+      await emailVerifyRoute(post(`${BASE}/auth/email/verify`, { email: email2, code: sentCode, purpose: 'link' }, cookie)),
+    );
+    expect(right.ok).toBe(true);
+    expect(right.data.linked).toBe(true);
+    const { db } = getDbClient();
+    const identities = await db.select().from(authIdentities).where(eq(authIdentities.provider, 'email'));
+    expect(identities).toHaveLength(1);
+    expect(identities[0]!.userId).toBe(u1());
+    expect(identities[0]!.providerAccountId).toBe(email2);
+    expect(identities[0]!.disabledAt).toBeNull();
+    /* the OLD address is free again (no row squats it) */
+    const oldRows = await db
+      .select()
+      .from(authIdentities)
+      .where(eq(authIdentities.providerAccountId, 'parisa@example.com'));
+    expect(oldRows).toHaveLength(0);
+    /* restore the parisa@example.com identity for the LATER tests (the
+     * email-identifier login + the recovery door below) — relink it through
+     * the real verify flow (the same address re-enables its row). */
+    await clearRateLedger();
+    const linkReq2 = await emailRequestRoute(post(`${BASE}/auth/email/request`, { email: 'parisa@example.com', purpose: 'link' }, cookie));
+    expect(linkReq2.status).toBe(202);
+    const right2 = await json<{ ok: boolean; data: { linked: boolean } }>(
+      await emailVerifyRoute(post(`${BASE}/auth/email/verify`, { email: 'parisa@example.com', code: sentCode, purpose: 'link' }, cookie)),
+    );
+    expect(right2.ok).toBe(true);
   });
 
   it('login with the EMAIL identifier + password (the verified email routes)', async () => {

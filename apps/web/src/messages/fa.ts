@@ -1367,7 +1367,9 @@ export const fa = {
     noAccount: 'حساب نداری؟',
     signupCta: 'ساخت حساب',
     logout: 'خروج',
-    logoutAll: 'خروج از همه دستگاه‌ها',
+    /* POST-RELEASE CP18 — the owner's exact wording: the OTHER devices die,
+     * THIS device stays signed in. */
+    logoutAll: 'خروج از تمام دستگاه‌های دیگر',
     logoutOk: 'از حساب خارج شدی.',
     loginRequired: 'برای این کار باید وارد حساب‌ات شده باشی.',
     /* signup */
@@ -1492,6 +1494,11 @@ export const fa = {
     methodRemoveLastError: 'این تنها روش فعال است — برای حذفش، اول روش دیگری را فعال کن.',
     methodRemoved: 'روش حذف شد.',
     methodPrimaryHint: 'رمز عبور از این‌جا عوض می‌شود، نه حذف.',
+    /* POST-RELEASE CP18 — the inactive method cards ACT: the action leads
+     * to the method's own form section (no click-dead rows). */
+    methodCardSetupPassword: 'تعیین رمز عبور',
+    methodCardEnroll: 'ساخت عبارت بازیابی',
+    methodCardLink: 'اتصال',
     mnemonicMissing: 'عبارت بازیابی نداری',
     mnemonicMissingBody:
       'پیشنهاد می‌کنیم عبارت بازیابی بسازی و ذخیره کنی — اگر رمزت را فراموش کنی، این کلید پشتیبان مستقیم خودت است.',
@@ -1519,8 +1526,8 @@ export const fa = {
     devicesTitle: 'دستگاه‌های متصل',
     deviceCurrent: 'همین دستگاه',
     deviceLastSeen: (d: string) => `آخرین فعالیت ${d}`,
-    logoutAllConfirm: 'از همه دستگاه‌ها خارج می‌شوی — مطمئنی؟',
-    logoutAllOk: 'از همه دستگاه‌ها خارج شدی.',
+    logoutAllConfirm: 'از تمام دستگاه‌های دیگر خارج می‌شوی و همین دستگاه وارد می‌ماند — مطمئنی؟',
+    logoutAllOk: 'از تمام دستگاه‌های دیگر خارج شدی — همین دستگاه همچنان وارد است.',
     /* honest states */
     emailNotConfigured: 'بازیابی و تأیید ایمیل هنوز فعال نشده — سرویس ارسال در حال آماده‌سازی است.',
     smsSoon: 'بازیابی با پیامک هنوز آماده نیست — به‌زودی در دسترس می‌شود.',

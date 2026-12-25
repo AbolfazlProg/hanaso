@@ -173,6 +173,19 @@ export async function attachGoogleIdentity(input: {
   return { ok: true };
 }
 
+/** The account's OWN email identity row — ANY address, enabled or disabled
+ * (the (user_id, provider) unique key means at most one; the change path
+ * needs to find it whatever address it currently carries). */
+async function findOwnEmailIdentity(userId: string) {
+  const { db } = getDbClient();
+  const rows = await db
+    .select()
+    .from(authIdentities)
+    .where(and(eq(authIdentities.userId, userId), eq(authIdentities.provider, 'email')))
+    .limit(1);
+  return rows[0] ?? null;
+}
+
 /** Attach a VERIFIED email method to an account (the OTP link purpose atom). */
 export async function attachEmailIdentity(input: {
   userId: string;
@@ -187,12 +200,30 @@ export async function attachEmailIdentity(input: {
       .set({ verifiedAt: new Date(), disabledAt: null, lastUsedAt: new Date() })
       .where(eq(authIdentities.id, existing.id));
   } else {
-    await db.insert(authIdentities).values({
-      userId: input.userId,
-      provider: 'email',
-      providerAccountId: input.email,
-      verifiedAt: new Date(),
-    });
+    /* POST-RELEASE CP18 — the CHANGE path: the account already carries an
+     * email identity row (its old address, possibly just unlinked) — the
+     * NEWLY verified address REPLACES it in place. The unique
+     * (user_id, provider) key is the design law: ONE email method per
+     * account; a second insert used to 500 the verify route. */
+    const own = await findOwnEmailIdentity(input.userId);
+    if (own) {
+      await db
+        .update(authIdentities)
+        .set({
+          providerAccountId: input.email,
+          verifiedAt: new Date(),
+          disabledAt: null,
+          lastUsedAt: new Date(),
+        })
+        .where(eq(authIdentities.id, own.id));
+    } else {
+      await db.insert(authIdentities).values({
+        userId: input.userId,
+        provider: 'email',
+        providerAccountId: input.email,
+        verifiedAt: new Date(),
+      });
+    }
   }
   await refreshAccountEmail(input.userId, input.email);
   return { ok: true };

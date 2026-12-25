@@ -5,6 +5,55 @@
 
 ---
 
+## CP18 — 2026-12-25 — Account & Security: acting cards, the recovery-email chain, «خروج از تمام دستگاه‌های دیگر»
+
+- **What**: the owner's three orders — (a) the security method cards ACT
+  (no click-dead rows), (b) the FULL recovery-email path really works
+  front→back→DB→mailbox, (c) «خروج از تمام دستگاه‌های دیگر» keeps THIS
+  device signed in and kills every OTHER session.
+- **(a) The acting cards** (`security-view.tsx`): every INACTIVE method
+  row (password/mnemonic/google/email) now carries its own action —
+  «تعیین رمز عبور» / «ساخت عبارت بازیابی» / «اتصال» — that scrolls to the
+  method's own form section (the new `data-security-section` anchors);
+  active rows keep their hint/remove links, sms stays honestly «به‌زودی».
+- **(b) The recovery-email chain**: browser-QA'd END-TO-END against a real
+  local SMTP sink (the CP14 pattern): request → the OTP really leaves on
+  the wire → the code extracted from the real MIME body → «تأیید و
+  اتصال» → persisted, refresh-safe; the 1/min per-destination rate limit
+  fires; DUPLICATE-OWNERSHIP rejected honestly («این ایمیل به حساب دیگری
+  متصل است.»); the CHANGE path (unlink → link a new address) — **the QA
+  found a real 500**: `attachEmailIdentity` INSERTed a second email row
+  and died on the `(user_id, provider)` unique key. **Fix** (`identities.ts`):
+  the account's ONE email identity row MOVES to the newly verified address
+  in place (the old address is freed); pinned by a new integration test
+  (39/39 in auth-accounts).
+- **(c) «خروج از تمام دستگاه‌های دیگر»** (`end-all/route.ts`): the route
+  now uses `revokeOtherSessions(userId, currentSessionId)` — the OTHER
+  devices' tokens die, THIS browser's cookie/session STAYS (it used to kill
+  every session incl. the caller's). The honest copy in the owner's exact
+  wording (button, confirm, success). Pinned by the updated integration
+  test (3 tokens: the caller survives + still authenticated, the other
+  two 401).
+- **Browser QA (real Chromium × TWO sessions — evidence/cp18, 21/21 OK)**:
+  signup → the 3 acting cards → the «اتصال» click scrolls to the section;
+  the full email chain through the real sink; the rate limit; the
+  duplicate rejection; unlink + the new address (the change path, now
+  green); the two-browser proof: both sessions listed, the dismissed
+  confirm does NOTHING (confirm-first), the accepted action → the honest
+  banner + only the current device listed + dev1 still signed in while
+  dev2's token is dead (redirected). VLM verdict **ACCEPT**
+  (vlm-cp18-accept.json — the banner + cards states verified; the noted
+  PWA install banner is the pre-existing dismissible pattern, out of
+  scope).
+- **Tests**: unit 2222 green + integration 132 green (1 new: the change
+  path; 1 updated: end-all) + tsc + eslint clean.
+- **QA tooling**: `evidence/cp18/cp18-browser-qa.sh` (the two-session
+  battery) + `cp18-otp-extract.py` (the real-MIME OTP extractor) +
+  `cp18-reshoot.sh` (the banner-focused captures).
+- **Commit / push**: see below.
+
+---
+
 ## CP17 — 2026-12-25 — Chapter-2 asks unified with chapter-1's working flow
 
 - **What**: the owner's order — ch2's exercise interactions must follow

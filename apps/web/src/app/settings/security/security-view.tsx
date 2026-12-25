@@ -341,6 +341,16 @@ export function SecurityView() {
   }
 
   const has = (provider: string) => data.methods.some((m) => m.provider === provider);
+
+  /* POST-RELEASE CP18 — the method cards ACT: an INACTIVE method's card
+   * carries the action that leads to its form (the owner's order — no
+   * click-dead rows). The sections below carry the matching
+   * data-security-section anchors. */
+  const scrollToMethodSection = (provider: string) => {
+    document
+      .querySelector(`[data-security-section="${provider}"]`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
   /* Recovery readiness: a password alone cannot save a forgotten password —
    * the owner's rule: nudge until at least ONE recovery door is active. */
   const recoveryReady = has('mnemonic') || has('email') || has('google');
@@ -366,7 +376,7 @@ export function SecurityView() {
       ) : null}
 
       {/* ---- password: change or set ---- */}
-      <section className="flex flex-col gap-3">
+      <section className="flex flex-col gap-3" data-security-section="password">
         <h2 className="flex items-center gap-2 text-lead font-black text-ink">
           <KeyRound aria-hidden className="size-5 text-indigo" />
           {fa.auth.passwordSectionTitle}
@@ -517,7 +527,23 @@ export function SecurityView() {
                   </button>
                 ) : disabledRow ? (
                   <span className="text-caption text-ink-soft">{fa.auth.smsSoon}</span>
-                ) : null}
+                ) : (
+                  /* POST-RELEASE CP18 — the INACTIVE card ACTS: the action
+                   * leads to the method's own form section (the owner's
+                   * order: no click-dead rows). */
+                  <button
+                    type="button"
+                    data-method-card-action={provider}
+                    onClick={() => scrollToMethodSection(provider)}
+                    className="cursor-pointer rounded-sm text-caption font-bold text-ai underline decoration-2 underline-offset-4 transition-colors hover:text-ai-deep focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-shu"
+                  >
+                    {provider === 'password'
+                      ? fa.auth.methodCardSetupPassword
+                      : provider === 'mnemonic'
+                        ? fa.auth.methodCardEnroll
+                        : fa.auth.methodCardLink}
+                  </button>
+                )}
               </div>
             );
           })}
@@ -526,7 +552,10 @@ export function SecurityView() {
 
       {/* ---- the mnemonic activation prompt (never mandatory) ---- */}
       {!has('mnemonic') && !wizard && (
-        <section className="flex flex-col gap-3 rounded-md border-2 border-indigo/40 bg-indigo-wash px-4 py-4">
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-indigo/40 bg-indigo-wash px-4 py-4"
+          data-security-section="mnemonic"
+        >
           <h3 className="flex items-center gap-2 text-body font-black text-indigo">
             <ShieldCheck aria-hidden className="size-5 shrink-0" />
             {fa.auth.mnemonicMissing}
@@ -600,7 +629,10 @@ export function SecurityView() {
 
       {/* ---- linking: email ---- */}
       {!has('email') && (
-        <section className="flex flex-col gap-3 rounded-md border-2 border-indigo/25 px-4 py-4">
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-indigo/25 px-4 py-4"
+          data-security-section="email"
+        >
           <h3 className="text-body font-black text-ink">{fa.auth.emailLinkTitle}</h3>
           <p className="text-small leading-relaxed text-ink-soft">
             {data.featureState.email ? fa.auth.emailLinkBody : fa.auth.emailNotConfigured}
@@ -646,7 +678,10 @@ export function SecurityView() {
 
       {/* ---- linking: google ---- */}
       {!has('google') && (
-        <section className="flex flex-col gap-3 rounded-md border-2 border-indigo/25 px-4 py-4">
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-indigo/25 px-4 py-4"
+          data-security-section="google"
+        >
           <h3 className="text-body font-black text-ink">{fa.auth.googleLinkTitle}</h3>
           <p className="text-small leading-relaxed text-ink-soft">
             {data.featureState.google ? fa.auth.googleLinkBody : fa.auth.googleUnconfigured}
