@@ -1,0 +1,29 @@
+# CHECKPOINT_LOG — prod-remaining-fixes (Wave CP21–CP27)
+
+Branch: `fix/prod-remaining-fixes` · Base: `main` @ `d5291c74` · Started: 2026-12-26
+
+| CP | Scope | Commit | Pushed | Result |
+|----|-------|--------|--------|--------|
+| CP21 | Wave checkpoint: prod baseline recorded (v1.1.0-hanaso50-r02 @ e7e86fc6, health OK), main ff'd to d5291c74, tree clean, branch created, state files written | (this commit) | yes | OK |
+
+## Rules of this log
+
+1. Every CP gets its own commit + push immediately upon completion.
+2. Long sections get intermediate checkpoints (never leave major work uncommitted).
+3. No destructive git commands (`reset --hard`, `clean` are forbidden).
+4. Status file `CURRENT_STATE.md` updated together with each CP entry.
+
+## CP21 detail (2026-12-26)
+
+- Live production verified before any code change:
+  `GET https://hanaso.ir/api/health` →
+  `{"ok":true,"status":"ok","version":"1.1.0-hanaso50-r02","commit":"e7e86fc6…"}`
+  HTTP 200 on the site root.
+- Git: local `main` was 8 commits behind `origin/main` (stale sandbox);
+  fetched and fast-forwarded (`--ff-only`, zero local changes existed —
+  the 2376 "modified" entries were pure file-mode noise, resolved by
+  `core.fileMode false`, no content diff). Owner-named commits `e7e86fc6`
+  and `d5291c74` confirmed present and preserved.
+- Branch `fix/prod-remaining-fixes` created from the synced `main`.
+- This checkpoint directory created with `CURRENT_STATE.md` (wave scope +
+  constraints) and this log. Initial commit + push follow immediately.
