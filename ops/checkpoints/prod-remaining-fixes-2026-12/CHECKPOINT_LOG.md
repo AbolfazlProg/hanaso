@@ -4,7 +4,8 @@ Branch: `fix/prod-remaining-fixes` · Base: `main` @ `d5291c74` · Started: 2026
 
 | CP | Scope | Commit | Pushed | Result |
 |----|-------|--------|--------|--------|
-| CP21 | Wave checkpoint: prod baseline recorded (v1.1.0-hanaso50-r02 @ e7e86fc6, health OK), main ff'd to d5291c74, tree clean, branch created, state files written | (this commit) | yes | OK |
+| CP21 | Wave checkpoint: prod baseline recorded (v1.1.0-hanaso50-r02 @ e7e86fc6, health OK), main ff'd to d5291c74, tree clean, branch created, state files written | 4567d185 | yes | OK |
+| CP22 | The ONE compact offline box on /review (merge of the two sections; offline-setup.tsx + offline-manager.tsx deleted) + Home offline lifeline (DOM-removed when genuinely online — the health probe law) | ec15cd4f | yes | OK — 17 new laws green, full suite 2242 passed, tsc clean, eslint clean |
 
 ## Rules of this log
 
