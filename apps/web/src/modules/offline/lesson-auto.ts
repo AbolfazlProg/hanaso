@@ -149,7 +149,10 @@ export async function runAutoLessonDownload(trigger: AutoLessonTrigger): Promise
     return { ...IDLE, skippedBy: 'session' };
   }
   /* the completion-family throttle — one pass per window */
-  if ((trigger === 'completion' || trigger === 'walk-sync') && Date.now() - lastCompletionPass < COMPLETION_THROTTLE_MS) {
+  if (
+    (trigger === 'completion' || trigger === 'walk-sync') &&
+    Date.now() - lastCompletionPass < COMPLETION_THROTTLE_MS
+  ) {
     return { ...IDLE, skippedBy: 'throttle' };
   }
   /* the single-flight lock — two triggers must never run the same pass */

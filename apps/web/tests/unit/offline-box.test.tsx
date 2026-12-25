@@ -106,15 +106,18 @@ vi.mock('@/modules/offline/lesson-download', () => ({
 }));
 
 vi.mock('@/modules/offline/storage', () => ({
-  measureOfflineStorage: vi.fn(async () => memory.measurement ?? {
-    lessonPacks: { count: 0, bytes: 0 },
-    reviewDeck: { entries: 0, bytes: 0 },
-    caches: [],
-    cacheBytes: 0,
-    pendingEvents: 0,
-    walkEvents: 0,
-    device: null,
-  }),
+  measureOfflineStorage: vi.fn(
+    async () =>
+      memory.measurement ?? {
+        lessonPacks: { count: 0, bytes: 0 },
+        reviewDeck: { entries: 0, bytes: 0 },
+        caches: [],
+        cacheBytes: 0,
+        pendingEvents: 0,
+        walkEvents: 0,
+        device: null,
+      },
+  ),
   cleanupRebuildableOfflineData: vi.fn(async () => {
     memory.cleanupCalls += 1;
     return { stalePacksRemoved: 0, cacheEntriesRemoved: 0, bytesFreed: 0 };
@@ -200,7 +203,9 @@ describe('CP22 — both capabilities inside the ONE container', () => {
     render(<OfflineBox />);
     const box = document.querySelector('[data-offline-box]');
     expect(box?.querySelector('[data-offline-filter]')).not.toBeNull();
-    expect(box?.querySelector('[data-offline-box-review]')?.contains(box?.querySelector('[data-offline-filter]') as Node)).toBe(true);
+    expect(
+      box?.querySelector('[data-offline-box-review]')?.contains(box?.querySelector('[data-offline-filter]') as Node),
+    ).toBe(true);
   });
 
   it('the download door loads the frontier ONLY on an explicit press (manual law)', async () => {

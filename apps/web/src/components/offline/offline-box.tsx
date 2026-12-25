@@ -220,7 +220,10 @@ export function OfflineBox() {
         setDownloadResult({ key, text: fa.offlineManage.dedupeNote, tone: 'ok' });
       } else if (result.ok) {
         const parts: string[] = [
-          fa.offlineManage.savedNote(result.assetsFetched + result.assetsSkipped, formatBytes(lesson.sizeEstimateBytes)),
+          fa.offlineManage.savedNote(
+            result.assetsFetched + result.assetsSkipped,
+            formatBytes(lesson.sizeEstimateBytes),
+          ),
         ];
         if ((result.assetsMissing ?? 0) > 0) parts.push(fa.offlineManage.missingAssets(result.assetsMissing));
         setDownloadResult({ key, text: parts.join(' '), tone: (result.assetsMissing ?? 0) > 0 ? 'warn' : 'ok' });
@@ -330,7 +333,11 @@ export function OfflineBox() {
             data-offline-prepare
           >
             <RefreshCw aria-hidden className="size-3.5" />
-            {preparing ? fa.offlineReview.preparing : mode === 'manual' ? fa.offlineReview.prepareCta : fa.offlineReview.refreshCta}
+            {preparing
+              ? fa.offlineReview.preparing
+              : mode === 'manual'
+                ? fa.offlineReview.prepareCta
+                : fa.offlineReview.refreshCta}
           </button>
           <button
             type="button"
@@ -423,7 +430,8 @@ export function OfflineBox() {
                 const savedRow = saved?.find(
                   (p) => p.chapterSlug === lesson.chapterSlug && p.stationSlug === lesson.stationSlug,
                 );
-                const alreadyFresh = lesson.state === 'fresh' || (savedRow !== undefined && isLessonPackFresh(savedRow));
+                const alreadyFresh =
+                  lesson.state === 'fresh' || (savedRow !== undefined && isLessonPackFresh(savedRow));
                 const isStale = lesson.state === 'stale';
                 return (
                   <div

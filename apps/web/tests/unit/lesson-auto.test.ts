@@ -68,14 +68,20 @@ vi.mock('@/modules/offline/mode', () => ({
   readOfflineMode: () => memory.mode,
 }));
 
-vi.stubGlobal('fetch', vi.fn(async (url: string) => {
-  memory.fetchCalls.push(String(url));
-  if (!memory.windowOnline) throw new Error('network dropped');
-  return {
-    ok: true,
-    json: async () => ({ ok: true, data: { learnerId: memory.fetchResponse.learnerId, stations: memory.fetchResponse.stations } }),
-  } as unknown as Response;
-}));
+vi.stubGlobal(
+  'fetch',
+  vi.fn(async (url: string) => {
+    memory.fetchCalls.push(String(url));
+    if (!memory.windowOnline) throw new Error('network dropped');
+    return {
+      ok: true,
+      json: async () => ({
+        ok: true,
+        data: { learnerId: memory.fetchResponse.learnerId, stations: memory.fetchResponse.stations },
+      }),
+    } as unknown as Response;
+  }),
+);
 
 vi.stubGlobal('caches', { match: vi.fn(async () => null) });
 
@@ -115,7 +121,11 @@ describe('CP23 — the auto lesson engine (the ≥5 + the REAL-trigger laws)', (
     memory.packs = [];
     memory.saved = [];
     memory.fetchCalls = [];
-    memory.fetchResponse = { ok: true, stations: [station(1), station(2), station(3), station(4), station(5)], learnerId: 'learner-1' };
+    memory.fetchResponse = {
+      ok: true,
+      stations: [station(1), station(2), station(3), station(4), station(5)],
+      learnerId: 'learner-1',
+    };
     memory.quotaOnStations = new Set();
     memory.existing = [];
     memory.windowOnline = true;

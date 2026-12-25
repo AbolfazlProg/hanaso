@@ -29,7 +29,14 @@ const TEST_ROUTE = readFileSync('src/app/api/push/test/route.ts', 'utf8');
 
 describe('CP25 — the SW push handler: feature detection + honest fallback', () => {
   it('detects EVERY modern capability before enabling it', () => {
-    for (const capability of ["'badge' in Notification.prototype", "'image' in Notification.prototype", "'renotify' in Notification.prototype", "'requireInteraction' in Notification.prototype", "'vibrate' in Notification.prototype", "'actions' in Notification.prototype"]) {
+    for (const capability of [
+      "'badge' in Notification.prototype",
+      "'image' in Notification.prototype",
+      "'renotify' in Notification.prototype",
+      "'requireInteraction' in Notification.prototype",
+      "'vibrate' in Notification.prototype",
+      "'actions' in Notification.prototype",
+    ]) {
       expect(SW).toContain(capability);
     }
     /* the detection lives inside a guard — a glitch must never kill the card */
@@ -49,7 +56,7 @@ describe('CP25 — the SW push handler: feature detection + honest fallback', ()
     expect(SW).toContain("streak: '/icons/notify-streak-192.png'");
     expect(SW).toContain("security: '/icons/notify-security-192.png'");
     expect(SW).toContain("lesson: '/icons/notify-lesson-192.png'");
-    expect(SW).toContain("tag: `hanaso-${category}`");
+    expect(SW).toContain('tag: `hanaso-${category}`');
   });
 
   it('the badge is the monochrome brand H', () => {
@@ -64,7 +71,13 @@ describe('CP25 — the SW push handler: feature detection + honest fallback', ()
   });
 
   it('the icon files exist on disk', () => {
-    for (const file of ['notify-192.png', 'notify-streak-192.png', 'notify-security-192.png', 'notify-lesson-192.png', 'badge-72.png']) {
+    for (const file of [
+      'notify-192.png',
+      'notify-streak-192.png',
+      'notify-security-192.png',
+      'notify-lesson-192.png',
+      'badge-72.png',
+    ]) {
       expect(() => readFileSync(`public/icons/${file}`)).not.toThrow();
     }
   });

@@ -35,11 +35,7 @@ import { fa } from '@/messages/fa';
 import { listPacks, getSyncStatus, subscribeSyncStatus, pendingReviews } from '@/modules/offline/reviews';
 import { listWalkEvents } from '@/modules/offline/walk-queue';
 import { listLessonPacks } from '@/modules/offline/lessons';
-import {
-  getConnectionStatus,
-  subscribeConnectionStatus,
-  type ConnectionStatus,
-} from '@/modules/connection/health';
+import { getConnectionStatus, subscribeConnectionStatus, type ConnectionStatus } from '@/modules/connection/health';
 
 interface LocalFacts {
   pendingReviews: number;
@@ -131,11 +127,7 @@ export function OfflineHomeBox() {
           </span>
           <h2 className="text-h3 font-black text-ink">{fa.offlineHome.title}</h2>
         </div>
-        <p
-          role="status"
-          className="text-small leading-[var(--leading-fa)] font-bold text-ink"
-          data-offline-status
-        >
+        <p role="status" className="text-small leading-[var(--leading-fa)] font-bold text-ink" data-offline-status>
           {statusLine}
         </p>
       </div>

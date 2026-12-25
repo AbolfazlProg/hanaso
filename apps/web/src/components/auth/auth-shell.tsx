@@ -38,10 +38,7 @@ export function AuthBrand({ onIndigo = true }: { onIndigo?: boolean }) {
     <span
       className={['flex items-center gap-2 text-body font-black', onIndigo ? 'text-paper' : 'text-indigo'].join(' ')}
     >
-      <HanasoMark
-        className="size-7 shrink-0"
-        inkColor={onIndigo ? 'var(--color-paper, #faf7ef)' : undefined}
-      />
+      <HanasoMark className="size-7 shrink-0" inkColor={onIndigo ? 'var(--color-paper, #faf7ef)' : undefined} />
       {fa.auth.brandTitle}
     </span>
   );

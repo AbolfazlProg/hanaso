@@ -68,7 +68,9 @@ const METHODS_BODY = {
     user: { username: 'tester', email: null },
     featureState: { email: true, google: true, sms: false },
     methods: [{ provider: 'password', addedAt: '2026-01-01T00:00:00Z' }],
-    sessions: [{ id: 's1', deviceLabel: 'این دستگاه', method: 'password', current: true, lastSeenAt: new Date().toISOString() }],
+    sessions: [
+      { id: 's1', deviceLabel: 'این دستگاه', method: 'password', current: true, lastSeenAt: new Date().toISOString() },
+    ],
   },
 };
 
@@ -112,8 +114,12 @@ describe('CP24 — per-action independent loading on /settings/security', () => 
     const view = await renderLoaded();
 
     /* fill a valid new password + submit */
-    const newPassword = view.container.querySelector('input[type="password"][autocomplete="new-password"]') as HTMLInputElement;
-    const newConfirm = view.container.querySelectorAll('input[type="password"][autocomplete="new-password"]')[1] as HTMLInputElement;
+    const newPassword = view.container.querySelector(
+      'input[type="password"][autocomplete="new-password"]',
+    ) as HTMLInputElement;
+    const newConfirm = view.container.querySelectorAll(
+      'input[type="password"][autocomplete="new-password"]',
+    )[1] as HTMLInputElement;
     await act(async () => {
       fireEvent.change(newPassword, { target: { value: 'StrongPass!42' } });
       fireEvent.change(newConfirm, { target: { value: 'StrongPass!42' } });
@@ -124,7 +130,9 @@ describe('CP24 — per-action independent loading on /settings/security', () => 
     });
 
     /* the password button is busy… */
-    const pwButton = view.container.querySelector('[data-security-section="password"] button[type="submit"]') as HTMLButtonElement;
+    const pwButton = view.container.querySelector(
+      '[data-security-section="password"] button[type="submit"]',
+    ) as HTMLButtonElement;
     expect(pwButton.getAttribute('aria-busy')).toBe('true');
     expect(pwButton.disabled).toBe(true);
 
@@ -154,8 +162,12 @@ describe('CP24 — per-action independent loading on /settings/security', () => 
   it('a re-submit of the SAME action while in flight fires exactly ONE request', async () => {
     const hold = holdOpen();
     const view = await renderLoaded();
-    const newPassword = view.container.querySelector('input[type="password"][autocomplete="new-password"]') as HTMLInputElement;
-    const newConfirm = view.container.querySelectorAll('input[type="password"][autocomplete="new-password"]')[1] as HTMLInputElement;
+    const newPassword = view.container.querySelector(
+      'input[type="password"][autocomplete="new-password"]',
+    ) as HTMLInputElement;
+    const newConfirm = view.container.querySelectorAll(
+      'input[type="password"][autocomplete="new-password"]',
+    )[1] as HTMLInputElement;
     await act(async () => {
       fireEvent.change(newPassword, { target: { value: 'StrongPass!42' } });
       fireEvent.change(newConfirm, { target: { value: 'StrongPass!42' } });
@@ -181,8 +193,12 @@ describe('CP24 — per-action independent loading on /settings/security', () => 
     const view = await renderLoaded();
 
     /* start the password change (held open)… */
-    const newPassword = view.container.querySelector('input[type="password"][autocomplete="new-password"]') as HTMLInputElement;
-    const newConfirm = view.container.querySelectorAll('input[type="password"][autocomplete="new-password"]')[1] as HTMLInputElement;
+    const newPassword = view.container.querySelector(
+      'input[type="password"][autocomplete="new-password"]',
+    ) as HTMLInputElement;
+    const newConfirm = view.container.querySelectorAll(
+      'input[type="password"][autocomplete="new-password"]',
+    )[1] as HTMLInputElement;
     await act(async () => {
       fireEvent.change(newPassword, { target: { value: 'StrongPass!42' } });
       fireEvent.change(newConfirm, { target: { value: 'StrongPass!42' } });
@@ -213,8 +229,12 @@ describe('CP24 — per-action independent loading on /settings/security', () => 
       throw new Error('network dropped');
     });
     const view = await renderLoaded();
-    const newPassword = view.container.querySelector('input[type="password"][autocomplete="new-password"]') as HTMLInputElement;
-    const newConfirm = view.container.querySelectorAll('input[type="password"][autocomplete="new-password"]')[1] as HTMLInputElement;
+    const newPassword = view.container.querySelector(
+      'input[type="password"][autocomplete="new-password"]',
+    ) as HTMLInputElement;
+    const newConfirm = view.container.querySelectorAll(
+      'input[type="password"][autocomplete="new-password"]',
+    )[1] as HTMLInputElement;
     await act(async () => {
       fireEvent.change(newPassword, { target: { value: 'StrongPass!42' } });
       fireEvent.change(newConfirm, { target: { value: 'StrongPass!42' } });
@@ -224,7 +244,9 @@ describe('CP24 — per-action independent loading on /settings/security', () => 
       await vi.waitFor(() => expect(screen.getByText(fa.auth.networkError)).toBeTruthy());
     });
     /* the button restored its state after the failure */
-    const pwButton = view.container.querySelector('[data-security-section="password"] button[type="submit"]') as HTMLButtonElement;
+    const pwButton = view.container.querySelector(
+      '[data-security-section="password"] button[type="submit"]',
+    ) as HTMLButtonElement;
     expect(pwButton.disabled).toBe(false);
   });
 
@@ -247,7 +269,9 @@ describe('CP24 — per-action independent loading on /settings/security', () => 
     const emailSubmit = emailInput.closest('form')?.querySelector('button[type="submit"]') as HTMLButtonElement;
     expect(emailSubmit.getAttribute('aria-busy')).toBe('true');
     /* …but the password submit is NOT (the old shared-busy bug) */
-    const pwButton = view.container.querySelector('[data-security-section="password"] button[type="submit"]') as HTMLButtonElement;
+    const pwButton = view.container.querySelector(
+      '[data-security-section="password"] button[type="submit"]',
+    ) as HTMLButtonElement;
     expect(pwButton.disabled).toBe(false);
     expect(pwButton.getAttribute('aria-busy')).toBeNull();
 
