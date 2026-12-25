@@ -18,6 +18,47 @@ import { otpEmailBody } from './email-template';
 
 export type EmailTransportKind = 'none' | 'resend' | 'smtp';
 
+/** The nodemailer transport options for the SMTP leg — a pure law (unit-
+ * pinned): the TCP target, the implicit-TLS switch, and the TLS identity.
+ *
+ * POST-RELEASE CP20 — nodemailer ≥10 resolves hostnames with dns.resolve4/6
+ * FIRST (public DNS) and only falls back to dns.lookup (/etc/hosts) when DNS
+ * itself fails. The production bridge route (extra_hosts
+ * `mail.hanaso.ir:172.18.0.1` → the host's Postfix, which never listens on
+ * the public interface) therefore never applies to the real send path: the
+ * connection goes to the PUBLIC mail.hanaso.ir IP and is refused
+ * (ECONNREFUSED — proven live on production, 2026-12-25). SMTP_CONNECT_HOST
+ * (deployment-only, e.g. 172.18.0.1) pins the TCP target while
+ * tls.servername keeps the TLS identity on SMTP_HOST (the mail.hanaso.ir
+ * certificate still validates). Unset → the previous behavior (QA sinks and
+ * local dev use IP hosts, which nodemailer never re-resolves). */
+export function smtpTransportOptions(env: {
+  SMTP_HOST?: string;
+  SMTP_CONNECT_HOST?: string;
+  SMTP_PORT?: string;
+  SMTP_USER?: string;
+  SMTP_PASS?: string;
+}): {
+  host: string;
+  port: number;
+  secure: boolean;
+  tls?: { servername: string };
+  auth: { user: string; pass: string };
+} {
+  const port = Number(env.SMTP_PORT);
+  const host = env.SMTP_HOST ?? '';
+  const connectHost = env.SMTP_CONNECT_HOST || host;
+  const connectHostIsIp = /^(?:\d{1,3}\.){3}\d{1,3}$/.test(connectHost);
+  const pinServername = host !== '' && connectHost !== host && connectHostIsIp;
+  return {
+    host: connectHost,
+    port,
+    secure: port === 465,
+    ...(pinServername ? { tls: { servername: host } } : {}),
+    auth: { user: env.SMTP_USER ?? '', pass: env.SMTP_PASS ?? '' },
+  };
+}
+
 export interface EmailTransportInfo {
   readonly kind: EmailTransportKind;
   readonly configured: boolean;
@@ -103,14 +144,16 @@ async function sendViaResend(input: { to: string; subject: string; text: string;
 }
 
 async function sendViaSmtp(input: { to: string; subject: string; text: string; html: string }): Promise<SendResult> {
-  const port = Number(process.env.SMTP_PORT);
   const nodemailer = await import('nodemailer');
-  const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port,
-    secure: port === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-  });
+  const transport = nodemailer.createTransport(
+    smtpTransportOptions({
+      SMTP_HOST: process.env.SMTP_HOST,
+      SMTP_CONNECT_HOST: process.env.SMTP_CONNECT_HOST,
+      SMTP_PORT: process.env.SMTP_PORT,
+      SMTP_USER: process.env.SMTP_USER,
+      SMTP_PASS: process.env.SMTP_PASS,
+    }),
+  );
   await transport.sendMail({
     from: emailFrom(),
     to: input.to,
