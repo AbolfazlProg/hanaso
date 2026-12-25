@@ -1534,6 +1534,10 @@ export const fa = {
     emailNotConfigured: 'بازیابی و تأیید ایمیل هنوز فعال نشده — سرویس ارسال در حال آماده‌سازی است.',
     smsSoon: 'بازیابی با پیامک هنوز آماده نیست — به‌زودی در دسترس می‌شود.',
     genericError: 'چیزی درست پیش نرفت — دوباره تلاش کن.',
+    /* PROD-REMAINING CP24 — the network failure's own honest vocabulary: a
+     * dead network is never silence (the un-caught fetch bug left buttons
+     * unlocking with NO feedback at all). */
+    networkError: 'ارتباط با سرور برقرار نشد؛ اینترنت را چک کن و دوباره تلاش کن.',
     retryLoad: 'تلاش دوباره',
     rateLimited: 'تلاش‌ها بیش از حد مجاز بود — کمی بعد دوباره امتحان کن.',
     /* the guest study door (owner 2026-11-25: browsing and lesson LISTS are

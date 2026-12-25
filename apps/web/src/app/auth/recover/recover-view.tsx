@@ -99,7 +99,8 @@ export function RecoverView({
       router.refresh();
       setTimeout(() => router.push('/'), 1200);
     } catch {
-      setError(fa.auth.genericError);
+      /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
+      setError(fa.auth.networkError);
     } finally {
       setBusy(false);
     }
@@ -117,7 +118,8 @@ export function RecoverView({
       setCodeSent(true);
       setOk(fa.auth.recoverEmailSent);
     } catch {
-      setError(fa.auth.genericError);
+      /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
+      setError(fa.auth.networkError);
     } finally {
       setBusy(false);
     }
@@ -142,7 +144,8 @@ export function RecoverView({
       router.refresh();
       setTimeout(() => router.push('/'), 1200);
     } catch {
-      setError(fa.auth.genericError);
+      /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
+      setError(fa.auth.networkError);
     } finally {
       setBusy(false);
     }

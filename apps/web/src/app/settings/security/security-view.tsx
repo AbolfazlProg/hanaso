@@ -10,7 +10,7 @@
  */
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AtSign, BadgeCheck, KeyRound, Laptop, Mail, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -54,12 +54,48 @@ const PROVIDER_LABEL: Record<string, string> = {
 
 const faDate = (iso: string) => new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' }).format(new Date(iso));
 
+/* PROD-REMAINING CP24 — the per-action keys: each button on this page owns
+ * exactly one; concurrent different actions run at the same time, a
+ * re-submit of the same operation is refused while in flight. */
+type SecurityAction =
+  | 'password'
+  | 'username'
+  | 'unlink:email'
+  | 'unlink:google'
+  | 'logout'
+  | 'logout-all'
+  | 'enroll'
+  | 'verify-enroll'
+  | 'email-code'
+  | 'email-verify';
+
 export function SecurityView() {
   const router = useRouter();
   const [data, setData] = useState<MethodsData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  /* PROD-REMAINING CP24 — per-action independent loading: EVERY action key
+   * owns its own busy flag. The REF owns the synchronous truth (a rapid
+   * double-click before any re-render must NEVER fire twice — the state
+   * alone is too slow), the STATE mirrors it for rendering. Concurrent
+   * DIFFERENT actions all run; a re-submit of the SAME action is refused
+   * while it is in flight; a finish restores ONLY its own button — the old
+   * shared `busy` locked every button on the page at once, the exact
+   * reported bug). */
+  const busyRef = useRef<Set<SecurityAction>>(new Set());
+  const [busyActions, setBusyActions] = useState<ReadonlySet<SecurityAction>>(new Set());
+  const beginAction = (key: SecurityAction): boolean => {
+    if (busyRef.current.has(key)) return false; // duplicate submit of the SAME operation
+    busyRef.current.add(key);
+    setBusyActions(new Set(busyRef.current));
+    return true;
+  };
+  const endAction = (key: SecurityAction) => {
+    if (!busyRef.current.has(key)) return;
+    busyRef.current.delete(key);
+    setBusyActions(new Set(busyRef.current));
+  };
+  const busy = (key: SecurityAction) => busyActions.has(key);
 
   /* password change/set */
   const [currentPassword, setCurrentPassword] = useState('');
@@ -133,7 +169,7 @@ export function SecurityView() {
       return;
     }
     setPwError(null);
-    setBusy(true);
+    if (!beginAction('password')) return;
     setError(null);
     setOk(null);
     try {
@@ -158,8 +194,12 @@ export function SecurityView() {
         dedupe: { key: 'password-changed', scope: 'session', dayKey: clientLocalDayKey() },
       });
       await load();
+    } catch {
+      /* CP24 — a dead network is NEVER silence (the old un-caught fetch
+       * left the button unlocking with zero feedback). */
+      setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('password');
     }
   }
 
@@ -178,7 +218,7 @@ export function SecurityView() {
       return;
     }
     setUsernameError(null);
-    setBusy(true);
+    if (!beginAction('username')) return;
     setError(null);
     setOk(null);
     try {
@@ -189,13 +229,16 @@ export function SecurityView() {
       }
       setOk(fa.auth.usernameSetOk);
       await load();
+    } catch {
+      setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('username');
     }
   }
 
   async function unlink(provider: string) {
-    setBusy(true);
+    const key = `unlink:${provider}` as SecurityAction;
+    if (!beginAction(key)) return;
     setError(null);
     setOk(null);
     try {
@@ -206,14 +249,17 @@ export function SecurityView() {
       }
       setOk(fa.auth.methodRemoved);
       await load();
+    } catch {
+      setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction(key);
     }
   }
 
   async function logout(all: boolean) {
     if (all && !window.confirm(fa.auth.logoutAllConfirm)) return;
-    setBusy(true);
+    const key: SecurityAction = all ? 'logout-all' : 'logout';
+    if (!beginAction(key)) return;
     try {
       await call(`/api/auth/session/${all ? 'end-all' : 'end'}`, {});
       if (all) {
@@ -228,13 +274,15 @@ export function SecurityView() {
         });
       } else router.push('/');
       router.refresh();
+    } catch {
+      setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction(key);
     }
   }
 
   async function startEnroll() {
-    setBusy(true);
+    if (!beginAction('enroll')) return;
     setError(null);
     try {
       const { res, json } = await call('/api/auth/mnemonic/enroll', {});
@@ -250,14 +298,16 @@ export function SecurityView() {
       setWizardStep('phrase');
       setConfirmed(false);
       setAnswers({});
+    } catch {
+      setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('enroll');
     }
   }
 
   async function verifyEnroll() {
     if (!wizard) return;
-    setBusy(true);
+    if (!beginAction('verify-enroll')) return;
     setError(null);
     try {
       const payload = wizard.positions.map((position) => ({ position, word: answers[position] ?? '' }));
@@ -280,13 +330,15 @@ export function SecurityView() {
         dedupe: { key: 'recovery-phrase', scope: 'session', dayKey: clientLocalDayKey() },
       });
       await load();
+    } catch {
+      setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('verify-enroll');
     }
   }
 
   async function requestLinkCode() {
-    setBusy(true);
+    if (!beginAction('email-code')) return;
     setError(null);
     setOk(null);
     try {
@@ -297,13 +349,15 @@ export function SecurityView() {
       }
       setCodeSent(true);
       setOk('کد به ایمیلت رفت — پوشهٔ هرزنامه را هم چک کن.');
+    } catch {
+      setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('email-code');
     }
   }
 
   async function verifyLinkCode() {
-    setBusy(true);
+    if (!beginAction('email-verify')) return;
     setError(null);
     try {
       const { res, json } = await call('/api/auth/email/verify', { email, code, purpose: 'link' });
@@ -315,8 +369,10 @@ export function SecurityView() {
       setCode('');
       setOk(fa.auth.emailLinkOk);
       await load();
+    } catch {
+      setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('email-verify');
     }
   }
 
@@ -416,7 +472,7 @@ export function SecurityView() {
             onChange={(e) => setNewConfirm(e.target.value)}
           />
           {pwError ? <AuthBanner tone="error">{pwError}</AuthBanner> : null}
-          <Button type="submit" variant="cta" size="main" loading={busy} className="w-full sm:w-auto">
+          <Button type="submit" variant="cta" size="main" loading={busy('password')} className="w-full sm:w-auto">
             {has('password') ? fa.auth.passwordChangeCta : fa.auth.passwordSetCta}
           </Button>
         </form>
@@ -452,7 +508,7 @@ export function SecurityView() {
               onChange={(e) => setUsername(e.target.value)}
             />
             {usernameError ? <AuthBanner tone="error">{usernameError}</AuthBanner> : null}
-            <Button type="submit" size="main" loading={busy} className="w-full sm:w-auto">
+            <Button type="submit" size="main" loading={busy('username')} className="w-full sm:w-auto">
               {fa.auth.usernameSetCta}
             </Button>
           </form>
@@ -511,7 +567,7 @@ export function SecurityView() {
                   <button
                     type="button"
                     onClick={() => void startEnroll()}
-                    disabled={busy || wizard !== null}
+                    disabled={busy('enroll') || wizard !== null}
                     className="cursor-pointer rounded-sm text-caption font-bold text-ai underline decoration-2 underline-offset-4 transition-colors hover:text-ai-deep focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-shu disabled:opacity-50"
                   >
                     {fa.auth.phraseRegenerateCta}
@@ -520,7 +576,7 @@ export function SecurityView() {
                   <button
                     type="button"
                     onClick={() => void unlink(provider)}
-                    disabled={busy}
+                    disabled={busy(`unlink:${provider}` as SecurityAction)}
                     className="cursor-pointer text-caption font-bold text-shu underline decoration-2 underline-offset-4 disabled:opacity-50"
                   >
                     {fa.auth.methodRemove}
@@ -565,7 +621,7 @@ export function SecurityView() {
             variant="secondary"
             size="sm"
             onClick={() => void startEnroll()}
-            loading={busy}
+            loading={busy('enroll')}
             className="self-start"
           >
             {fa.auth.mnemonicEnrollCta}
@@ -619,7 +675,7 @@ export function SecurityView() {
                   spellCheck={false}
                 />
               ))}
-              <Button size="sm" variant="cta" loading={busy} onClick={() => void verifyEnroll()}>
+              <Button size="sm" variant="cta" loading={busy('verify-enroll')} onClick={() => void verifyEnroll()}>
                 {fa.auth.signupQuizSubmit}
               </Button>
             </>
@@ -668,7 +724,12 @@ export function SecurityView() {
                   onChange={(e) => setCode(e.target.value)}
                 />
               ) : null}
-              <Button type="submit" size="sm" className="self-start" loading={busy}>
+              <Button
+                type="submit"
+                size="sm"
+                className="self-start"
+                loading={busy(codeSent ? 'email-verify' : 'email-code')}
+              >
                 {codeSent ? 'تأیید و اتصال' : fa.auth.emailLinkCta}
               </Button>
             </form>
@@ -722,10 +783,10 @@ export function SecurityView() {
           ))}
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" onClick={() => void logout(false)} loading={busy}>
+          <Button variant="outline" size="sm" onClick={() => void logout(false)} loading={busy('logout')}>
             {fa.auth.logout}
           </Button>
-          <Button variant="outline" size="sm" onClick={() => void logout(true)} loading={busy}>
+          <Button variant="outline" size="sm" onClick={() => void logout(true)} loading={busy('logout-all')}>
             {fa.auth.logoutAll}
           </Button>
         </div>

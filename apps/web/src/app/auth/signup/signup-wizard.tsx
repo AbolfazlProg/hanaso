@@ -112,7 +112,8 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
       setStep('phrase-offer');
       router.refresh();
     } catch {
-      setError(fa.auth.genericError);
+      /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
+      setError(fa.auth.networkError);
     } finally {
       setBusy(false);
     }
@@ -136,7 +137,8 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
       setConfirmed(false);
       setStep('phrase');
     } catch {
-      setError(fa.auth.genericError);
+      /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
+      setError(fa.auth.networkError);
     } finally {
       setBusy(false);
     }
@@ -179,7 +181,8 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
       setStep('done');
       router.refresh();
     } catch {
-      setError(fa.auth.genericError);
+      /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
+      setError(fa.auth.networkError);
     } finally {
       setBusy(false);
     }

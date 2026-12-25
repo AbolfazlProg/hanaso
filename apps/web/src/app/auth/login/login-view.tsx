@@ -51,7 +51,8 @@ export function LoginView({
       router.refresh();
       router.push(next ?? '/');
     } catch {
-      setError(fa.auth.genericError);
+      /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
+      setError(fa.auth.networkError);
     } finally {
       setBusy(false);
     }
