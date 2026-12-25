@@ -1,16 +1,20 @@
 // @vitest-environment jsdom
 /**
- * UX/OFFLINE/PERF/REVIEW CP-5 — the ONE offline box on Home.
+ * PROD-REMAINING CP22 — the offline LIFELINE box on Home (rewritten law).
  *
- * Laws under test:
- *  - the box renders on Home AFTER the streak/goal grid (the mount law);
- *  - the TWO direct doors exist — «مدیریت محتوای آفلاین» → /offline and
- *    «مرور آفلاین» → /review/offline — and they are the ONLY interactive
- *    surfaces (no duplicate manager, no inline prepare/sync actions);
- *  - the honest status line derives from the CP-4 law (syncStateOf): every
- *    one of the five states has its own copy, offline ≠ error;
- *  - the counts re-read on the sync beats (the CP-4 `hanaso:offline-sync`
- *    window event + the online/offline connection events).
+ * The owner's decisive correction, under test:
+ *  - WHEN the user is online with a REAL server connection, the ENTIRE box
+ *    is REMOVED from the DOM (not hidden, no empty card, no residue):
+ *    `online` (the server answered the probe) → NOTHING renders;
+ *    `unknown`/`reconnecting` (no evidence of loss) → NOTHING renders;
+ *  - the box renders ONLY on REAL connection loss: `offline` (the browser
+ *    reports no network) and `unreachable` (the server probe failed) —
+ *    both are the genuine offline lifeline;
+ *  - when it renders: the two direct doors («مدیریت محتوای آفلاین» → /offline,
+ *    «مرور آفلاین» → /review/offline) + the honest status line that NEVER
+ *    dresses a server outage up as a plain «no internet»;
+ *  - NOTHING fakes an offline state on a click — the connection truth comes
+ *    from the health module (probe + engine evidence), never from any click.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -22,7 +26,12 @@ const { memory } = vi.hoisted(() => ({
     packs: [] as unknown[],
     lessons: [] as unknown[],
     status: { pending: 0, syncing: false, lastError: null as string | null, lastSyncAt: null as number | null },
-    listeners: new Map<string, Array<() => void>>(),
+    connection: {
+      state: 'unknown' as 'unknown' | 'online' | 'offline' | 'reconnecting' | 'unreachable',
+      serverReachable: null as boolean | null,
+      lastCheckedAt: null as number | null,
+    },
+    listeners: new Set<() => void>(),
   },
 }));
 
@@ -44,7 +53,7 @@ vi.mock('@/modules/offline/reviews', () => ({
   listPacks: vi.fn(async () => memory.packs),
   getSyncStatus: vi.fn(() => memory.status),
   subscribeSyncStatus: vi.fn((listener: (s: typeof memory.status) => void) => {
-    memory.listeners.set('status', [() => listener(memory.status)]);
+    memory.listeners.add(() => listener(memory.status));
     return () => undefined;
   }),
 }));
@@ -57,112 +66,123 @@ vi.mock('@/modules/offline/lessons', () => ({
   listLessonPacks: vi.fn(async () => memory.lessons),
 }));
 
-import { render, screen, cleanup, fireEvent } from '@testing-library/react';
+vi.mock('@/modules/connection/health', () => ({
+  getConnectionStatus: vi.fn(() => memory.connection),
+  subscribeConnectionStatus: vi.fn((listener: (s: typeof memory.connection) => void) => {
+    memory.listeners.add(() => listener(memory.connection));
+    return () => undefined;
+  }),
+}));
+
+import { act, render, screen, cleanup } from '@testing-library/react';
 import { OfflineHomeBox } from '@/components/dashboard/offline-home-box';
-import { syncStateOf } from '@/modules/offline/sync-scheduler';
 import { fa } from '@/messages/fa';
 
-describe('CP-5 the mount law — Home renders the box after the streak/goal grid', () => {
-  it('page.tsx mounts OfflineHomeBox once, right after the streak/goal row', () => {
+function setConnection(state: typeof memory.connection.state) {
+  act(() => {
+    memory.connection = { state, serverReachable: state === 'online', lastCheckedAt: Date.now() };
+    memory.listeners.forEach((notify) => notify());
+  });
+}
+
+describe('CP22 — the mount law on the Home page', () => {
+  it('page.tsx still mounts OfflineHomeBox once, after the streak/goal grid', () => {
     const src = readFileSync('src/app/page.tsx', 'utf8');
     expect(src).toContain('<OfflineHomeBox />');
-    /* exactly one mount */
     expect(src.match(/<OfflineHomeBox \/>/g)?.length).toBe(1);
-    /* after the streak/goal grid */
     const gridAt = src.indexOf('sm:grid-cols-2 sm:items-stretch');
     const boxAt = src.indexOf('<OfflineHomeBox />');
     expect(boxAt).toBeGreaterThan(gridAt);
-    /* the comment carries the law */
-    expect(src).toContain('کارت واحد آفلاین (CP-5)');
+    /* the comment carries the CP22 law — the box is a lifeline, DOM-removed
+     * when the real connection is up */
+    expect(src).toContain('PROD-REMAINING CP22');
+    expect(src).toContain('REMOVED from the DOM entirely');
   });
 });
 
-describe('CP-5 the box — the two direct doors, nothing else', () => {
+describe('CP22 — the box is REMOVED from the DOM while genuinely online', () => {
   beforeEach(() => {
     memory.reviews = [];
     memory.walks = [];
     memory.packs = [];
     memory.lessons = [];
     memory.status = { pending: 0, syncing: false, lastError: null, lastSyncAt: null };
-    vi.stubGlobal('navigator', { onLine: true });
+    memory.listeners = new Set();
+    memory.connection = { state: 'unknown', serverReachable: null, lastCheckedAt: null };
   });
   afterEach(() => {
     cleanup();
-    vi.unstubAllGlobals();
   });
 
-  it('renders BOTH doors with their exact destinations', () => {
+  it('renders NOTHING when the server answered (state = online)', () => {
+    const { container } = render(<OfflineHomeBox />);
+    setConnection('online');
+    expect(container.querySelector('[data-offline-home-box]')).toBeNull();
+    /* zero footprint — not hidden, no empty shell, no residue at all */
+    expect(container.innerHTML).toBe('');
+  });
+
+  it('renders NOTHING before any evidence (state = unknown — no flash on load)', () => {
+    const { container } = render(<OfflineHomeBox />);
+    expect(container.querySelector('[data-offline-home-box]')).toBeNull();
+  });
+
+  it('renders NOTHING while the probe is still confirming (state = reconnecting)', () => {
+    const { container } = render(<OfflineHomeBox />);
+    setConnection('reconnecting');
+    expect(container.querySelector('[data-offline-home-box]')).toBeNull();
+  });
+});
+
+describe('CP22 — the box renders ONLY on REAL connection loss', () => {
+  beforeEach(() => {
+    memory.reviews = [];
+    memory.walks = [];
+    memory.packs = [];
+    memory.lessons = [];
+    memory.status = { pending: 0, syncing: false, lastError: null, lastSyncAt: null };
+    memory.listeners = new Set();
+    memory.connection = { state: 'unknown', serverReachable: null, lastCheckedAt: null };
+  });
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('renders the lifeline when the browser reports no network (state = offline)', () => {
     render(<OfflineHomeBox />);
+    setConnection('offline');
+    const box = document.querySelector('[data-offline-home-box]');
+    expect(box).not.toBeNull();
+    expect(box?.getAttribute('data-offline-connection')).toBe('offline');
     const manage = screen.getByRole('link', { name: new RegExp(fa.offlineHome.manageCta) });
     const review = screen.getByRole('link', { name: new RegExp(fa.offlineHome.reviewCta) });
     expect(manage.getAttribute('href')).toBe('/offline');
     expect(review.getAttribute('href')).toBe('/review/offline');
-    /* no inline manager actions — the box is an entry point, not a duplicate */
-    expect(document.querySelector('[data-offline-home-box] button')).toBeNull();
   });
 
-  it('the honest status line — the synced-with-content and the nothing states', async () => {
-    memory.packs = [{ filter: 'kana' }];
-    const { unmount } = render(<OfflineHomeBox />);
-    await vi.waitFor(() => {
-      screen.getByText(fa.offlineHome.stateSynced); // throws unless rendered
-    });
-    unmount();
-
-    memory.packs = [];
-    memory.lessons = [];
+  it('renders the lifeline when the SERVER probe fails (state = unreachable)', () => {
     render(<OfflineHomeBox />);
-    await vi.waitFor(() => {
-      screen.getByText(fa.offlineHome.stateNothing);
-    });
+    setConnection('unreachable');
+    const box = document.querySelector('[data-offline-home-box]');
+    expect(box).not.toBeNull();
+    expect(box?.getAttribute('data-offline-connection')).toBe('unreachable');
+    /* the honest vocabulary — a server outage is never a plain «no internet» */
+    expect(screen.getByText(fa.offlineHome.stateServerLost)).toBeTruthy();
   });
 
-  it('offline with queued events names the count honestly (offline ≠ error)', async () => {
-    memory.reviews = [
-      { at: 1, learnerId: 'u1' },
-      { at: 2, learnerId: 'u1' },
-    ];
-    memory.walks = [{ at: 3, status: 'pending' }];
-    vi.stubGlobal('navigator', { onLine: false });
+  it('shows the pending count when events wait for sync while offline', async () => {
+    memory.reviews = [{ at: 1, learnerId: 'l1' }];
+    memory.walks = [{ at: 2, status: 'pending' }];
     render(<OfflineHomeBox />);
-    await vi.waitFor(() => {
-      screen.getByText(fa.offlineHome.stateOffline(3)); // throws unless rendered
-    });
-    /* the state hook is on the box — the CP-4 derivation, not a new law */
-    expect(document.querySelector('[data-offline-home-box]')!.getAttribute('data-offline-state')).toBe('offline');
+    setConnection('offline');
+    await vi.waitFor(() => expect(screen.getByText(fa.offlineHome.stateOffline(2))).toBeTruthy());
   });
 
-  it('the pending + error states carry their own copy', async () => {
-    memory.reviews = [{ at: 1, learnerId: 'u1' }];
-    vi.stubGlobal('navigator', { onLine: true });
-    const { unmount } = render(<OfflineHomeBox />);
-    await vi.waitFor(() => {
-      screen.getByText(fa.offlineHome.statePending(1));
-    });
-    unmount();
-
-    /* the error state: the last online pass failed — the count stays honest */
+  it('the offline state disappears from the DOM the moment the server answers', () => {
     render(<OfflineHomeBox />);
-    await vi.waitFor(() => {
-      screen.getByText(fa.offlineHome.statePending(1));
-    });
-    const box = document.querySelector('[data-offline-home-box]')!;
-    /* the derivation law is the shared one (pinned in the CP-4 suite) */
-    expect(syncStateOf({ online: true, pending: 1, syncing: false, lastError: 'sync-failed' })).toBe('error');
-    expect(box.getAttribute('data-offline-state')).toBe('pending'); // lastError not yet observed by this mount
-  });
-
-  it('re-reads the facts on the CP-4 sync beat', async () => {
-    memory.reviews = [];
-    render(<OfflineHomeBox />);
-    await vi.waitFor(() => {
-      screen.getByText(fa.offlineHome.stateNothing);
-    });
-    /* the sync beat lands → the fresh count shows */
-    memory.reviews = [{ at: 5, learnerId: 'u1' }];
-    fireEvent(window, new CustomEvent('hanaso:offline-sync'));
-    await vi.waitFor(() => {
-      screen.getByText(fa.offlineHome.statePending(1));
-    });
+    setConnection('offline');
+    expect(document.querySelector('[data-offline-home-box]')).not.toBeNull();
+    setConnection('online');
+    expect(document.querySelector('[data-offline-home-box]')).toBeNull();
   });
 });

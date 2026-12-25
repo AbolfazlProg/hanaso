@@ -1653,6 +1653,14 @@ export const fa = {
     statePending: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} رویداد در انتظار همگام‌سازی است.`,
     stateSynced: 'همهٔ رویدادها ثبت شده است.',
     stateNothing: 'هنوز محتوای آفلاینی آماده نشده است.',
+    /* PROD-REMAINING CP22 — the offline-lifeline copy (the box exists ONLY
+     * when the real connection is gone): the server-unreachable truth is
+     * never dressed up as a plain «no internet». */
+    stateServerPending: (n: number) =>
+      `سرور هاناسو در دسترس نیست؛ ${new Intl.NumberFormat('fa-IR').format(n)} رویداد همین‌جا می‌ماند و با بازگشت اتصال، خودکار ارسال می‌شود.`,
+    stateServerLost: 'سرور هاناسو در دسترس نیست؛ محتوای آفلاین همین دستگاه در دسترس است.',
+    stateOfflineIdle: 'اینترنت نیست؛ درس‌ها و کارت‌های آماده‌شده روی همین دستگاه در دسترس‌اند.',
+    stateOfflineNothing: 'اینترنت نیست؛ هنوز محتوای آفلاینی روی این دستگاه آماده نشده است.',
   },
   offlineReview: {
     title: 'مرور آفلاین',
@@ -1699,6 +1707,27 @@ export const fa = {
     storageUsed: (used: string, quota: string) => `فضای استفاده‌شدهٔ هاناسو روی این دستگاه: ${used} از ${quota}`,
     quotaFull: 'فضای دستگاه کافی نیست؛ کارت‌های کمتری آماده کن یا فایل‌های دیگر را پاک کن.',
     refreshCta: 'به‌روزرسانی بستهٔ آفلاین',
+  },
+  /* PROD-REMAINING CP22 — the ONE compact offline box on /review: both
+   * capabilities (the review deck + the lesson downloads + the storage
+   * line) inside a single small container, NOT two big sections. */
+  offlineBox: {
+    title: 'آفلاین',
+    /* the ONE status line — deck · lessons · pending, dot-separated */
+    statusLine: (deck: number, lessons: number, pending: number) => {
+      const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
+      const parts: string[] = [];
+      parts.push(deck > 0 ? `${faNum(deck)} کارت آماده` : 'کارت آماده نیست');
+      parts.push(lessons > 0 ? `${faNum(lessons)} درس ذخیره` : 'درسی ذخیره نیست');
+      if (pending > 0) parts.push(`${faNum(pending)} رویداد در انتظار همگام‌سازی`);
+      return parts.join(' · ');
+    },
+    reviewDoorTitle: 'مرور آفلاین',
+    lessonsDoorTitle: 'درس‌های آینده',
+    savedDoorTitle: (n: number) =>
+      `درس‌های ذخیره‌شده روی دستگاه${n > 0 ? ` (${new Intl.NumberFormat('fa-IR').format(n)})` : ''}`,
+    storageLine: (used: string, quota: string) => `فضای هاناسو: ${used} از ${quota}`,
+    storageShort: (used: string) => `فضا: ${used}`,
   },
   /* PHASE-3 CP-5 — interactions: share, haptics, report, undo, back-to-top. */
   interact: {

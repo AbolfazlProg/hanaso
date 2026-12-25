@@ -1,18 +1,31 @@
 'use client';
 
 /**
- * HANASO — the ONE offline box on Home (UX/OFFLINE/PERF/REVIEW CP-5).
+ * HANASO — the offline lifeline box on Home (UX/OFFLINE/PERF/REVIEW CP-5 →
+ * PROD-REMAINING CP22, 2026-12-26 — the owner's binding correction).
  *
- * The order: «در Home یک باکس جمع‌وجور داشته باش که هر دو قابلیت را در
- * دسترس قرار دهد: مدیریت محتوای آفلاین + مرور آفلاین. هر گزینه باید
- * مستقیم به بخش خودش برود. وضعیت فعلی Offline نیز حفظ شود.»
+ * THE LAW (this wave, decisive): when the user is online with a REAL server
+ * connection, the ENTIRE offline box is REMOVED from Home — not hidden with
+ * CSS, not an empty card, zero DOM footprint. The box exists ONLY when the
+ * connection to HANASO is genuinely lost:
+ *  - the truth source is the connection module (OFFLINE-FIRST CP-4) — the
+ *    REAL health probe + the engine's own evidence, never navigator.onLine
+ *    alone and never a click on anything;
+ *  - `offline` (the browser reports no network) and `unreachable` (the
+ *    server probe failed — the site cannot sync) both mean genuinely
+ *    offline: the offline capabilities are the lifeline, the box shows;
+ *  - `online` (the server ANSWERED) → no box, by law. `unknown`/`reconnecting`
+ *    (no evidence of loss yet) → no box either: the box only ever appears
+ *    on EVIDENCE that the connection is gone — it never flashes on load;
+ *  - NOTHING in this box (or anywhere) fakes an offline state on click.
+ *    The mode segmented control on the review page is a PREPARATION choice,
+ *    never a connection cut.
  *
- * ONE compact card (never a duplicate manager): the two DIRECT doors
- * («مدیریت محتوای آفلاین» → /offline، «مرور آفلاین» → /review/offline)
- * + ONE honest status line — the CP-4 derivation law (syncStateOf) over the
- * REAL local facts (pending review events + queued walk events + lesson
- * packs), re-read on every sync beat + the connection events. The /offline
- * hub and the review box keep their full surfaces; this is the entry point.
+ * What shows when the connection is genuinely lost: the essential offline
+ * interface — the honest status line (offline vs server-unreachable copy,
+ * the pending count) + the two DIRECT doors (مدیریت محتوای آفلاین → /offline،
+ * مرور آفلاین → /review/offline). The sync engine keeps running in every
+ * state (its beats re-read the facts).
  */
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -22,7 +35,11 @@ import { fa } from '@/messages/fa';
 import { listPacks, getSyncStatus, subscribeSyncStatus, pendingReviews } from '@/modules/offline/reviews';
 import { listWalkEvents } from '@/modules/offline/walk-queue';
 import { listLessonPacks } from '@/modules/offline/lessons';
-import { syncStateOf, type SyncState } from '@/modules/offline/sync-scheduler';
+import {
+  getConnectionStatus,
+  subscribeConnectionStatus,
+  type ConnectionStatus,
+} from '@/modules/connection/health';
 
 interface LocalFacts {
   pendingReviews: number;
@@ -32,10 +49,10 @@ interface LocalFacts {
 }
 
 export function OfflineHomeBox() {
+  /* the REAL connection truth — the health module's probe + engine evidence */
+  const [connection, setConnection] = useState<ConnectionStatus>(getConnectionStatus);
   const [facts, setFacts] = useState<LocalFacts | null>(null);
-  const [online, setOnline] = useState(true);
   const [syncing, setSyncing] = useState(false);
-  const [lastError, setError] = useState<string | null>(null);
 
   const reRead = async () => {
     try {
@@ -57,59 +74,54 @@ export function OfflineHomeBox() {
   };
 
   useEffect(() => {
-    setOnline(navigator.onLine);
+    /* the CP-4 connection law: subscribe mounts the REAL probe; the box only
+     * ever renders on evidence of a LOST connection (offline/unreachable). */
+    const unsubscribeConnection = subscribeConnectionStatus(setConnection);
     void reRead();
-    const onOnline = () => {
-      setOnline(true);
-      void reRead();
-    };
-    const onOffline = () => {
-      setOnline(false);
-    };
-    /* the CP-4 beats: every sync pass + the SW worker replay re-read the facts */
     const onSyncBeat = () => {
       const status = getSyncStatus();
       setSyncing(status.syncing);
-      setError(status.lastError);
       void reRead();
     };
     const unsubscribe = subscribeSyncStatus((status) => {
       setSyncing(status.syncing);
-      setError(status.lastError);
     });
-    window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
     window.addEventListener('hanaso:offline-sync', onSyncBeat);
     return () => {
+      unsubscribeConnection();
       unsubscribe();
-      window.removeEventListener('online', onOnline);
-      window.removeEventListener('offline', onOffline);
       window.removeEventListener('hanaso:offline-sync', onSyncBeat);
     };
   }, []);
 
+  /* THE LAW — the box exists in the DOM ONLY when the connection to the
+   * server is genuinely lost. online / unknown / reconnecting → NOTHING. */
+  const offline = connection.state === 'offline' || connection.state === 'unreachable';
+  if (!offline) return null;
+
   const pendingTotal = facts ? facts.pendingReviews + facts.pendingWalks : 0;
-  const state: SyncState = syncStateOf({ online, pending: pendingTotal, syncing, lastError });
   const hasAnyOfflineContent = facts !== null && (facts.reviewPacks > 0 || facts.lessonPacks > 0);
 
+  /* the honest status line — the server-unreachable case never masquerades
+   * as a plain «no internet» (the CP-4 connection vocabulary). */
   const statusLine =
-    state === 'offline'
-      ? fa.offlineHome.stateOffline(pendingTotal)
-      : state === 'syncing'
-        ? fa.offlineHome.stateSyncing
-        : state === 'error'
-          ? fa.offlineHome.stateError(pendingTotal)
-          : state === 'pending'
-            ? fa.offlineHome.statePending(pendingTotal)
-            : hasAnyOfflineContent
-              ? fa.offlineHome.stateSynced
-              : fa.offlineHome.stateNothing;
+    connection.state === 'unreachable'
+      ? pendingTotal > 0
+        ? fa.offlineHome.stateServerPending(pendingTotal)
+        : fa.offlineHome.stateServerLost
+      : pendingTotal > 0
+        ? fa.offlineHome.stateOffline(pendingTotal)
+        : syncing
+          ? fa.offlineHome.stateSyncing
+          : hasAnyOfflineContent
+            ? fa.offlineHome.stateOfflineIdle
+            : fa.offlineHome.stateOfflineNothing;
 
   return (
     <section
       aria-label={fa.offlineHome.title}
       data-offline-home-box
-      data-offline-state={state}
+      data-offline-connection={connection.state}
       className="rounded-md border-2 border-ink-faint bg-card p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -119,23 +131,16 @@ export function OfflineHomeBox() {
           </span>
           <h2 className="text-h3 font-black text-ink">{fa.offlineHome.title}</h2>
         </div>
-        {/* ONE honest status line — the CP-4 derivation law, never a spin */}
         <p
           role="status"
-          className={[
-            'text-small leading-[var(--leading-fa)]',
-            state === 'error'
-              ? 'font-bold text-warning'
-              : state === 'offline' || state === 'pending'
-                ? 'font-bold text-ink'
-                : 'text-ink-soft',
-          ].join(' ')}
+          className="text-small leading-[var(--leading-fa)] font-bold text-ink"
+          data-offline-status
         >
           {statusLine}
         </p>
       </div>
 
-      {/* the two DIRECT doors — one row, compact */}
+      {/* the two DIRECT doors — the essential offline interface, one row */}
       <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
         <Link
           href="/offline"

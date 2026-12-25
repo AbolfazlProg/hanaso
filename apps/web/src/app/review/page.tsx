@@ -6,8 +6,7 @@ import { backfillReviewEnrollments } from '@/modules/review/backfill';
 import { countChapterVocabCoverage } from '@/modules/review/coverage';
 import { SiteNav, resolveAccountDoor } from '@/components/site-nav';
 import { fa } from '@/messages/fa';
-import { OfflineReviewSetup } from './offline-setup';
-import { OfflineManager } from '@/components/offline/offline-manager';
+import { OfflineBox } from '@/components/offline/offline-box';
 import Link from 'next/link';
 import { ArrowLeft, BookOpenText, Info, Layers } from 'lucide-react';
 
@@ -252,11 +251,11 @@ export default async function ReviewPage() {
           </Link>
         </div>
 
-        {/* ——— PHASE-3 CP-2: prepare an offline review deck + sync the queue ——— */}
-        <OfflineReviewSetup />
-
-        {/* ——— OFFLINE-FIRST CP-2: the lesson download door + storage manager ——— */}
-        <OfflineManager />
+        {/* ——— PROD-REMAINING CP22: the ONE compact offline box — the review
+         * deck + the lesson downloads + the storage line inside a single
+         * small container (NOT two big sections). The /offline hub keeps
+         * the full management surfaces. ——— */}
+        <OfflineBox />
 
         {totalDue === 0 ? (
           <p className="mt-6 rounded-lg border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
