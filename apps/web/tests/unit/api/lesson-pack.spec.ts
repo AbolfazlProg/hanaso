@@ -5,9 +5,12 @@
  * Direct route-handler invocation with a signed learner cookie (the repo's
  * established pattern — learning-api.spec.ts):
  *  - a GUEST never receives lesson material (the study-gate law — 401);
- *  - `?count` is bounded (1..2 — the pre-download budget);
- *  - a fresh learner's pack carries the REAL next stations from the live
- *    journey (the first two actionable core stations, in walk order);
+ *  - `?count` is bounded (1..10 — PROD-REMAINING CP23: the ≥5-lesson
+ *    pre-download budget, default 5);
+ *  - a fresh learner's pack carries the next FIVE stations of the REAL
+ *    learning path in walk order — INCLUDING still-locked ones (the whole
+ *    point of preparing five ahead); a completed station drops OFF the
+ *    frontier and the fifth-next joins it (the completion law);
  *  - the pack payload is the SAME answer-stripped composition the online
  *    page renders (SKL-013 — no correctOptionId/feedback/production models);
  *  - an explicit DRAFT chapter is never packable (preview-only by law);
@@ -77,33 +80,44 @@ describe('GET /api/curriculum/lesson-pack', () => {
     expect(body.error.code).toBe('lesson-pack/no_account');
   });
 
-  it('bounds the count parameter (the 1..2 pre-download budget)', async () => {
-    for (const bad of ['0', '3', '9', 'abc']) {
+  it('bounds the count parameter (the 1..10 pre-download budget, CP23)', async () => {
+    for (const bad of ['0', '11', 'abc']) {
       const res = await getLessonPack(authReq(`/api/curriculum/lesson-pack?count=${bad}`));
       expect(res.status).toBe(400);
+    }
+    /* CP23: 3..10 are VALID now — the ≥5-lesson budget */
+    for (const good of ['1', '3', '5', '9', '10']) {
+      const res = await getLessonPack(authReq(`/api/curriculum/lesson-pack?count=${good}`));
+      expect(res.status).toBe(200);
     }
     const res = await getLessonPack(authReq('/api/curriculum/lesson-pack?count=1'));
     expect(res.status).toBe(200);
   });
 
-  it('packs the REAL next stations of the live journey (walk order, core, actionable)', async () => {
-    const res = await getLessonPack(authReq('/api/curriculum/lesson-pack?count=2'));
+  it('packs the REAL next stations of the live journey (walk order, core, the five-ahead frontier)', async () => {
+    const res = await getLessonPack(authReq('/api/curriculum/lesson-pack?count=5'));
     expect(res.status).toBe(200);
     const body = await parse(res);
     expect(body.ok).toBe(true);
     const stations = body.data?.stations ?? [];
-    /* The task law — completed/LOCKED stations are never pre-downloaded: a
-     * fresh learner has exactly ONE actionable core station (the second is
-     * locked behind it), so the honest pack carries one. */
-    expect(stations.map((s) => s.stationSlug)).toEqual(['stn-kana-01-orientation']);
+    /* CP23 — the five-ahead frontier: a fresh learner gets the first
+     * INCOMPLETE station plus the four LOCKED ones behind it (the real
+     * future path — the offline days continue through them). Completed /
+     * optional stations are never packed. */
+    expect(stations.map((s) => s.stationSlug)).toEqual([
+      'stn-kana-01-orientation',
+      'stn-kana-02-hira-vowels',
+      'stn-kana-03-hira-ka',
+      'stn-kana-04-hira-sa',
+      'stn-kana-05-review-aks',
+    ]);
     /* The preview door remaps the learner into the pv- namespace (the owner's
      * QA space — the account path itself is covered by the live browser QA). */
     expect(body.data?.learnerId).toBe(`pv-${UUID}`);
 
-    /* The path moved: station 1 completes → the pack follows the frontier
-     * (station 2). Station 3 stays LOCKED behind station 2 (the linear
-     * prerequisite chain) — locked lessons are NEVER pre-downloaded (the
-     * task law), so the honest pack carries the actionable frontier only. */
+    /* The completion law: station 1 completes → the frontier SLIDES — the
+     * completed station drops off, the fifth-next joins. The walk order
+     * and the REAL path never change. */
     await getStationProgressStore().upsert(`pv-${UUID}`, 'stn-kana-01-orientation', {
       stationSlug: 'stn-kana-01-orientation',
       status: 'completed',
@@ -112,9 +126,15 @@ describe('GET /api/curriculum/lesson-pack', () => {
       currentBlock: null,
       lastActivityAt: new Date().toISOString(),
     });
-    const res2 = await getLessonPack(authReq('/api/curriculum/lesson-pack?count=2'));
+    const res2 = await getLessonPack(authReq('/api/curriculum/lesson-pack?count=5'));
     const body2 = await parse(res2);
-    expect((body2.data?.stations ?? []).map((s) => s.stationSlug)).toEqual(['stn-kana-02-hira-vowels']);
+    expect((body2.data?.stations ?? []).map((s) => s.stationSlug)).toEqual([
+      'stn-kana-02-hira-vowels',
+      'stn-kana-03-hira-ka',
+      'stn-kana-04-hira-sa',
+      'stn-kana-05-review-aks',
+      'stn-kana-06-hira-ta',
+    ]);
   });
 
   it('SKL-013: the pack payload carries NO answer material', async () => {
@@ -140,6 +160,10 @@ describe('GET /api/curriculum/lesson-pack', () => {
       for (const url of station.assetUrls) {
         expect(url.startsWith('/audio/') || url.startsWith('/writing-data/')).toBe(true);
       }
+      /* CP23 — the FULL run-package law: the completion seal's SFX pair
+       * rides every pack (the fresh-completion stamp must sound offline). */
+      expect(station.assetUrls).toContain('/audio/sfx/aizen-stamp.opus');
+      expect(station.assetUrls).toContain('/audio/sfx/aizen-stamp.m4a');
     }
   });
 

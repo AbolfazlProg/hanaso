@@ -59,8 +59,9 @@ import {
 } from '@/modules/offline/storage';
 import type { OfflineReviewPack, SyncResult, SyncStatus } from '@/modules/offline/types';
 
-/** The next-lessons the download door lists (CP23 raises this to 5). */
-export const FRONTIER_COUNT = 2;
+/** The next-lessons the download door lists — CP23: at least FIVE future
+ * lessons on the real learning path (the API owns the walk-order frontier). */
+export const FRONTIER_COUNT = 5;
 
 const PACK_LIMIT = 50;
 

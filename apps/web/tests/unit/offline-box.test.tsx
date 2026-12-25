@@ -223,6 +223,8 @@ describe('CP22 — both capabilities inside the ONE container', () => {
     expect(door).not.toBeNull();
     fireEvent.click(door as HTMLElement);
     await vi.waitFor(() => expect(memory.doorCalls).toHaveLength(1));
+    /* CP23 — the door asks for the FIVE-lesson budget */
+    expect(memory.doorCalls[0]).toBe(5);
     await vi.waitFor(() => expect(document.querySelector('[data-offline-downloadable]')).not.toBeNull());
     /* and the download button fires the pack download through the ONE rail */
     fireEvent.click(document.querySelector('[data-offline-lesson-download]') as HTMLElement);

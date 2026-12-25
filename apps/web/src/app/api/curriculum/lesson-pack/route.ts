@@ -10,9 +10,13 @@
  * Contract:
  *  - private: valid learner session; guest → 401 (the study-gate law —
  *    the pack never ships lesson material to a logged-out visitor);
- *  - `?count=1..2` (default 2) — the next actionable core stations
- *    (walk order, `available`/`in_progress` only — completed/locked/optional
- *    stations are never pre-downloaded);
+ *  - `?count=1..10` (default 5 — PROD-REMAINING CP23: the ≥5-lesson
+ *    offline budget): the next core stations on the learner's REAL learning
+ *    path in WALK ORDER, starting at the first INCOMPLETE one — INCLUDING
+ *    stations still locked behind prerequisites (the whole point of
+ *    preparing five ahead is that the offline days can continue through
+ *    them); completed/skipped/optional stations are never packed; a locked
+ *    CHAPTER still never serves its lessons (the chapter law stands);
  *  - `?chapter=&station=` — an EXPLICIT single-station pack (the manual
  *    door; the same composition + the same gates);
  *  - draft chapters are NEVER packable (preview-only by law);
@@ -74,14 +78,14 @@ export async function GET(req: Request): Promise<NextResponse> {
 
   const url = new URL(req.url);
   const countRaw = url.searchParams.get('count');
-  let count = 2;
+  let count = 5; // CP23: the ≥5-lesson offline budget
   if (countRaw !== null) {
     const n = Number(countRaw);
-    if (!Number.isInteger(n) || n < 1 || n > 2) {
+    if (!Number.isInteger(n) || n < 1 || n > 10) {
       return jsonEnvelope(
         {
           ok: false,
-          error: { code: 'lesson-pack/invalid_count', message: 'تعداد درس آفلاین ۱ یا ۲ است.' },
+          error: { code: 'lesson-pack/invalid_count', message: 'تعداد درس آفلاین باید بین ۱ تا ۱۰ باشد.' },
         },
         400,
       );
@@ -130,12 +134,18 @@ export async function GET(req: Request): Promise<NextResponse> {
       }
       const level = LEVELS_BY_CODE[chapter.levelCode]!;
       const journey = resolveJourney(chapter, level, home.stationStates, home.chapterState);
-      /* The frontier: the next actionable CORE stations in walk order —
-       * completed / skipped / locked / optional stations are never packed. */
-      const candidates = journey.nodes.filter(
-        (n) => n.station.core && (n.availability === 'available' || n.availability === 'in_progress'),
+      /* CP23 — the REAL future path: the next `count` core stations in WALK
+       * ORDER starting at the first INCOMPLETE one (in_progress first, then
+       * available, then LOCKED — the locked ones are exactly the lessons the
+       * offline days will need). Completed/skipped stations are behind the
+       * learner; optional stations are never pre-downloaded. */
+      const pathOrder = journey.nodes.filter((n) => n.station.core);
+      const firstIncomplete = pathOrder.findIndex(
+        (n) => n.availability === 'in_progress' || n.availability === 'available',
       );
-      for (const n of candidates.slice(0, count)) {
+      const start = firstIncomplete === -1 ? pathOrder.findIndex((n) => n.availability === 'locked') : firstIncomplete;
+      const candidates = start === -1 ? [] : pathOrder.slice(start, start + count);
+      for (const n of candidates) {
         targets.push({ chapterSlug: chapter.slug, stationSlug: n.station.slug });
       }
     }

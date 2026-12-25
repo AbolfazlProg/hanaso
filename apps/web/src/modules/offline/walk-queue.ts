@@ -198,6 +198,7 @@ export async function syncWalkEvents(): Promise<WalkSyncResult> {
   let sent = 0;
   let failed = 0;
   let refused = 0;
+  let completedConfirmed = 0; // CP23: the frontier only moves on a server-confirmed completion
   for (const event of events) {
     try {
       const res = await fetch('/api/curriculum/station', {
@@ -212,6 +213,7 @@ export async function syncWalkEvents(): Promise<WalkSyncResult> {
         sent += 1;
         if (event.kind === 'complete') {
           clearWalkSnapshotFor(event.chapterSlug, event.stationSlug);
+          completedConfirmed += 1;
         }
       } else if (res.status >= 400 && res.status < 500 && json && !json.ok) {
         /* a STRUCTURED refusal (409 prerequisites/criterion, 4xx validation):
@@ -229,5 +231,14 @@ export async function syncWalkEvents(): Promise<WalkSyncResult> {
     }
   }
   const remaining = await walkEventCount();
+  /* PROD-REMAINING CP23 — a confirmed offline completion just moved the
+   * server's frontier: the auto engine downloads the NEXT five lessons
+   * (fire-and-forget; the engine's own mode/throttle/lock guards own the
+   * rest — a refused/offline pass is an honest skip, never an error). */
+  if (completedConfirmed > 0) {
+    void import('./lesson-auto')
+      .then(({ runAutoLessonDownload }) => runAutoLessonDownload('walk-sync'))
+      .catch(() => undefined);
+  }
   return { sent, failed, refused, remaining, offline: false };
 }
