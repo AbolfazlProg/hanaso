@@ -1,0 +1,267 @@
+{
+ "release": "1.1.0-hanaso50-r02",
+ "commit": "e7e86fc6f037531fc298adcf57c7a7e402df1201",
+ "base": "https://hanaso.ir",
+ "user": "qa_v50_7014",
+ "tests": {},
+ "checks": [
+  {
+   "test": "p01",
+   "check": "/api/health serves 1.1.0-hanaso50-r02 @ e7e86fc6",
+   "ok": true,
+   "detail": "{'ok': True, 'status': 'ok', 'service': 'hanaso-web', 'version': '1.1.0-hanaso50-r02', 'commit': 'e7e86fc6f037531fc298adcf57c7a7e402df1201', 'env': 'production', 'uptimeSec': 1187, 'timestamp': '2026-12-25T18:18:06.073Z'}"
+  },
+  {
+   "test": "p01",
+   "check": "the auth featureState: email LIVE (google/sms honest)",
+   "ok": true,
+   "detail": "{'authenticated': False, 'featureState': {'email': True, 'google': False, 'sms': False}}"
+  },
+  {
+   "test": "p01",
+   "check": "unauthenticated on a fresh context (honest guest)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p02",
+   "check": "the landing renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p02",
+   "check": "the HANASO seal (inline SVG brand mark) leads the header",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p02",
+   "check": "the هاناسو wordmark renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p02",
+   "check": "the favicon link resolves (the new seal icon)",
+   "ok": true,
+   "detail": "/icons/favicon-32.png"
+  },
+  {
+   "test": "p02",
+   "check": "the favicon asset answers 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "p03",
+   "check": "register qa_v50_7014 → 201",
+   "ok": true,
+   "detail": "{'status': 201}"
+  },
+  {
+   "test": "p03",
+   "check": "the session is authenticated after register",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p03",
+   "check": "the account is the QA learner",
+   "ok": true,
+   "detail": "{'id': '01a2ae6c-bc63-7249-95dc-ccfad3842075', 'username': 'qa_v50_7014', 'displayName': None, 'email': None, 'emailVerifiedAt': None, 'createdAt': '2026-12-25T18:18:11.426Z'}"
+  },
+  {
+   "test": "p05",
+   "check": "the notification host is mounted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p04",
+   "check": "the goal card renders (fresh account → the set-goal door)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p05",
+   "check": "the in-home goal editor door exists",
+   "ok": true,
+   "detail": "triggers=1"
+  },
+  {
+   "test": "p05",
+   "check": "the editor dialog opens with the custom input",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p05",
+   "check": "the save button is the dialog's submit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p05",
+   "check": "the goal save shows the unified toast (هدف ذخیره شد)",
+   "ok": true,
+   "detail": "toasts=1"
+  },
+  {
+   "test": "p04",
+   "check": "the goal now reads ۰ از ۷ (honest, Persian digits)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p04",
+   "check": "zero cards + goal 7 → the COMPLETION framing (kind=quiet)",
+   "ok": true,
+   "detail": "مرورهای در دسترس امروز تکمیل شده‌اند — کارتی برای مرور امروز در صف نبود. با رسیدن کارت‌های جدید، هدف همین‌جا فعال می‌شود."
+  },
+  {
+   "test": "p04",
+   "check": "the honest 0/7 — the bar never fakes 100%",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p06",
+   "check": "the first station lesson loads",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p06",
+   "check": "the long intro carries «نمایش بیشتر» (summary-first)",
+   "ok": true,
+   "detail": "fold button count=1"
+  },
+  {
+   "test": "p06",
+   "check": "the fold expands the FULL text (nothing deleted)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p06",
+   "check": "«نمایش کمتر» folds back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p07",
+   "check": "the ch2 ask panel renders its options (preview deep-link)",
+   "ok": true,
+   "detail": "ask panels=0 options=3"
+  },
+  {
+   "test": "p07",
+   "check": "the exercise uses «بررسی پاسخ» (select ≠ submit)",
+   "ok": true,
+   "detail": "check button count=1"
+  },
+  {
+   "test": "p07",
+   "check": "selecting never submits (options stay, no verdict, waiting for «بررسی پاسخ»)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p08",
+   "check": "the inactive method rows carry their own actions",
+   "ok": true,
+   "detail": "action rows=3"
+  },
+  {
+   "test": "p08",
+   "check": "«خروج از تمام دستگاه‌های دیگر» present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p09",
+   "check": "the OTP request through the app API → ok (202 Accepted, the email really sent)",
+   "ok": true,
+   "detail": "{'status': 202, 'body': {'ok': True, 'data': {'sentTo': 'aboliam47@gmail.com', 'purpose': 'link', 'expiresAt': '2026-12-25T18:28:43.024Z'}}}"
+  },
+  {
+   "test": "p09",
+   "check": "the sent state copy shows on the page (کد به ایمیلت رفت)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p10",
+   "check": "home at 390px: no horizontal overflow",
+   "ok": true,
+   "detail": "overflow=0px"
+  },
+  {
+   "test": "p10",
+   "check": "the review hub renders honestly (zero cards → the honest state)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p10",
+   "check": "review hub at 390px: no horizontal overflow",
+   "ok": true,
+   "detail": "overflow=0px"
+  },
+  {
+   "test": "p11",
+   "check": "the categorized settings shell renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p11",
+   "check": "the notifications category door exists",
+   "ok": true,
+   "detail": "doors=1"
+  },
+  {
+   "test": "p11",
+   "check": "the in-app notifications category card mounts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p11",
+   "check": "the 8 per-category toggles render",
+   "ok": true,
+   "detail": "switches=8"
+  },
+  {
+   "test": "p11",
+   "check": "the toggle persists across reload",
+   "ok": true,
+   "detail": "true->false"
+  },
+  {
+   "test": "p12",
+   "check": "dark scheme renders a dark surface",
+   "ok": true,
+   "detail": "rgb(15, 21, 29)"
+  },
+  {
+   "test": "p13",
+   "check": "the security page offers «خروج»",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "p13",
+   "check": "after logout the session is honestly gone",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "tests_total": 13,
+ "tests_passed": 13,
+ "checks_total": 42,
+ "checks_passed": 42,
+ "checks_failed": 0,
+ "verdict": "PASS"
+}

@@ -144,7 +144,90 @@
       Learning (state 1, due +1min, in the day's loop) → Good → graduation
       (state 2), the honest waiting state, the goal counting law «۵ از ۵»;
       evidence/cp19).
-- [ ] CP20 — production release
+- [x] CP20 — production release — **DONE 2026-12-25** (two waves — see the
+      log entry + `## THE RELEASE` below): **r01 `1.1.0-hanaso50-r01` @
+      `d15b8b7a`** (PR #319 — CP10–CP19 unified) applied cleanly; the
+      post-apply production QA then found the REAL SMTP production bug
+      (nodemailer ≥10 bypasses /etc/hosts — ECONNREFUSED on the OTP send)
+      and was interrupted honestly; **r02 `1.1.0-hanaso50-r02` @ `e7e86fc6`**
+      (PR #320 — the SMTP bridge fix) applied cleanly with the deployment
+      registration `SMTP_CONNECT_HOST=172.18.0.1`; the REAL Gmail OTP
+      send delivered (`250 2.0.0 OK` from gsmtp, status=sent, queue empty);
+      production-verify PUBLIC OK; the real-browser production QA
+      **13/13 tests, 42/42 checks PASS** — evidence/cp20).
+
+## THE RELEASE (CP20 — LIVE on production, 2026-12-25)
+
+- **r01** `1.1.0-hanaso50-r01 @ d15b8b7a` — PR #319 (the mission CP10–CP19
+  unified release; main CI run 51796712607 green), deploy run 51796736405,
+  applied 2026-12-25 (before the 16:20 UTC production-verify run
+  51813546091 PUBLIC OK). The real-browser production QA started (p01–p10
+  walked) and at p09 surfaced the REAL SMTP production bug below — the
+  QA record honestly incomplete, superseded by r02.
+- **THE SMTP PRODUCTION BUG (root-caused live, from inside `hanaso-web`)**:
+  nodemailer **≥ 10 resolves the SMTP hostname with `dns.resolve4/6` FIRST
+  — public DNS — and only falls back to `dns.lookup` (/etc/hosts, Docker
+  `extra_hosts`) when DNS itself fails** (verified in the installed
+  10.6.1 source). The production bridge route
+  (`extra_hosts mail.hanaso.ir:172.18.0.1` → the host's self-hosted
+  Postfix, which never listens on the public interface) therefore never
+  applies to the app's send path: `dns.resolve4` → `45.135.242.140` →
+  **ECONNREFUSED** (probed live), while `172.18.0.1:587/465` answers
+  `220 mail.hanaso.ir ESMTP HANASO` and implicit-TLS/STARTTLS on the
+  bridge **verifies strict** (`servername=mail.hanaso.ir`, CN
+  `mail.hanaso.ir`, TLSv1.3, authorized:true).
+- **The fix — PR #320 (squash `e7e86fc6`)**: `smtpTransportOptions()` — a
+  pure unit-pinned law. `SMTP_CONNECT_HOST` (deployment-only) pins the TCP
+  target (an IP short-circuits nodemailer's DNS entirely); `tls.servername`
+  stays `SMTP_HOST` on BOTH TLS legs (implicit 465 — production's port —
+  and STARTTLS 587); **TLS validation is NEVER weakened** (no
+  `rejectUnauthorized` — the pinned shape carries ONLY the servername,
+  unit-asserted); unset → the previous behavior exactly. UNIT +6 ·
+  INTEGRATION +3 (a REAL local SMTP+STARTTLS sink with a per-run CA chain;
+  the REAL `sendEmail()` → nodemailer path in a child process —
+  deliver/validate/never-bypass) · gates: tsc 0 · eslint clean · unit
+  **2231/2231** (207 files) · PG18 integration **133+8** · CI run
+  51824101031 green on the first run (the PR branch; main CI 51825007740
+  green).
+- **r02** `1.1.0-hanaso50-r02 @ e7e86fc6` — deploy run 51825036457 (image
+  digest `sha256:a3206c32…`, apply_sql: none), applied through the owner
+  terminal: `.env` + database backup → digest-gated pull → migrate → staged
+  swap web+worker → **tier-1 OK · tier-2a OK · tier-2b OK** (rollback image
+  r01 retained). The ONLY new environment variable
+  **`SMTP_CONNECT_HOST=172.18.0.1`** registered in the VPS deploy `.env`
+  (`/opt/hanaso-src/infra/deploy/learn-kotodama/.env`); the compose
+  `env_file` passes it to BOTH containers — verified live
+  (`docker exec hanaso-web|hanaso-worker printenv`). Postfix, OpenDKIM,
+  the DKIM key, DNS/PTR/TLS/Certbot and the SMTP credentials untouched.
+- **THE REAL PRODUCTION EMAIL (the CP14 release-gate leg, owner-authorized)**:
+  the app's real route `POST /api/auth/email/request` → **202 ok:true**
+  (`sentTo: aboliam47@gmail.com`) → the Postfix wire:
+  `to=<aboliam47@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.131.27],
+  delay=2.4, dsn=2.0.0, status=sent (250 2.0.0 OK … - gsmtp)` — **Gmail
+  ACCEPTED the mail** (Google's own 250 OK; queue empty). Outlook: the
+  CP14 template is Gmail/Outlook-compatible (multipart/alternative, both
+  parts, table-based — wire-proven 35/35); a REAL Outlook delivery check
+  needs an owner-controlled Outlook address (left to the owner).
+- **production-verify run 51826910347 → PUBLIC OK.**
+- **The real-browser production QA (r02)**: **13/13 tests, 42/42 checks
+  PASS** — health/version · the CP10 brand + favicon · a fresh QA learner
+  through the real register/session · the CP15 zero-card completion
+  framing («تکمیل», honest ۰ از ۷) · the goal editor + the unified save
+  toast · the CP16 fold («نمایش بیشتر/کمتر») · the CP17 ask flow
+  (select ≠ submit, «بررسی پاسخ», preview deep-link) · the CP18 acting
+  security cards + «خروج از تمام دستگاه‌های دیگر» · **the CP14 REAL OTP
+  send (202 + the Gmail delivery above)** · the CP11 mobile geometry (no
+  horizontal overflow at 390px) · the CP12/CP13 settings shell + the 8
+  per-category toggles with persistence · dark mode · the honest logout.
+  Evidence: `evidence/cp20/` (cp20-prod-qa.json + 10 screenshots + the
+  battery + the SMTP probes). Harness honesty (QA-world fixes, ZERO
+  product-code changes): the OTP success status is 202; the orientation
+  station has NO ask exercise (its blocks are scene/dialogue/scene/
+  wrap-up) — the ask law is verified via the preview deep-link; the
+  settings notifications card sits behind its category door (open it);
+  the goal-SAVE feedback is the unified toast (the in-app track fires on
+  goal-REACHED/streak/reminder — the no-misleading law); the status shape
+  is `data.user`; a fresh account renders the SET-GOAL door.
 
 ## The brand (CP10 result — the reference for every later CP)
 
@@ -218,14 +301,10 @@
 
 ## Next step
 
-CP20 — the production release: the mission branch
-(`fix/post-release-ux-2026-12` @ the CP19 commit) → PR → full CI → the
-docker build → GHCR → the production-deploy workflow (target_sha = the
-merged main SHA, version label `1.1.0-hanaso50-r01`, apply_sql: none — no
-migrations shipped this mission) → the owner's Apply Release path on
-https://hanaso.ir → production-verify → the real-browser production QA.
-The release authorization was pre-granted by the owner. The REAL
-production email-OTP send to the owner's Gmail + the inbox check (CP14's
-production leg — the sandbox's outbound SMTP ports are blocked, the sink
-battery proved the wire) runs right after Apply Release, together with
-the post-deploy SMTP bridge check.
+**NOTHING — the mission is COMPLETE and LIVE.** CP0 + CP10..CP20 all done;
+production https://hanaso.ir serves `1.1.0-hanaso50-r02 @ e7e86fc6`
+(PR #319 + PR #320, production-verify PUBLIC OK, the REAL Gmail OTP send
+delivered — Google's own `250 2.0.0 OK`). The only optional follow-up left
+to the owner: a REAL Outlook delivery check needs an owner-controlled
+Outlook address (the CP14 template's Outlook compatibility is already
+wire-proven 35/35).
