@@ -30,13 +30,18 @@ export interface AuthShellProps {
   backLink?: ReactNode;
 }
 
-/** The brand mark: the real seal logo + هاناسو, on indigo or on paper. */
+/** The brand mark: the Ascending H + هاناسو, on indigo or on paper.
+ * CP26 note: the mark's default ink is indigo — INVISIBLE on the indigo
+ * band. On indigo the REVERSED variant renders (cream H + vermilion point). */
 export function AuthBrand({ onIndigo = true }: { onIndigo?: boolean }) {
   return (
     <span
       className={['flex items-center gap-2 text-body font-black', onIndigo ? 'text-paper' : 'text-indigo'].join(' ')}
     >
-      <HanasoMark className="size-7 shrink-0" />
+      <HanasoMark
+        className="size-7 shrink-0"
+        inkColor={onIndigo ? 'var(--color-paper, #faf7ef)' : undefined}
+      />
       {fa.auth.brandTitle}
     </span>
   );
