@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. Truncated — body text continues under the pill; last fully readable line \"فقط همین دستگاه مت...\" is cut mid-word (likely \"متصل\"). Visible text: \"نشست همهٔ دستگاه‌های دیگر باطل شد؛\"\n2. Red \"1 Issue\" pill overlaps the card's bottom-left corner, covering part of the last body line and a magnifier search element.\n3. Rounded corners, thin gray border, white surface.\n4. X is at the top-left of the card, left of the title/text block (correct for RTL mirror layout).\n5. Defect: the pill occludes/truncates the body text — text clipped behind overlay.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798185603,
+  "id": "20261225155957541c60652e3f49a2",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261225155957541c60652e3f49a2",
+  "usage": {
+    "completion_tokens": 141,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 978,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1119
+  }
+}

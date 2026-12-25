@@ -116,7 +116,7 @@
 - [x] CP10 — logo + visual identity — **DONE 2026-12-25** (see log entry).
 - [x] CP11 — review mobile UI + radius unification — **DONE 2026-12-25** (see log entry).
 - [x] CP12 — account/settings/security skeletons — **DONE 2026-12-25** (see log entry).
-- [ ] CP13 — notification system
+- [x] CP13 — notification system — **DONE 2026-12-25** (see log entry + evidence/cp13).
 - [ ] CP14 — email design + real Gmail send
 - [ ] CP15 — daily-goal root fix
 - [ ] CP16 — conversation explanation
@@ -149,11 +149,56 @@
   Zen Kaku Gothic New Black) via HarfBuzz + fontTools — the logo is
   pixel-identical everywhere and needs no fonts to render.
 
+## The CP13 result (the notification architecture — the reference for later CPs)
+
+- **Two DISTINCT tracks, never blurred**: (1) **Web-Push** (server → browser,
+  closed-page, VAPID + reminder_log + push_subscriptions — HOME-DASHBOARD
+  CP-2's infrastructure, untouched, its own settings section); (2) **IN-APP**
+  (`src/modules/notifications/` — zero permission, inside the open tab, the
+  branded product voice). Nothing in CP13 claims push delivery or asks for a
+  browser permission.
+- **The module** (`apps/web/src/modules/notifications/`): `types.ts` (the 8
+  categories) · `dedup.ts` (persistent dedupe: localStorage day-scope +
+  sessionStorage session-scope + memory twin for blocked storage; cross-tab
+  Web-Locks `withClaimLock`; peer 'shown' ack) · `settings.ts` (per-category
+  on/off, defaults-ON, 3-transport change ping) · `emit.ts` (the ONE
+  `notify()` door: settings → claim → bus → ack) · `home-law.ts` (the pure
+  decision matrix) · `local-time.ts` · `bus.ts`.
+- **The UI** (`components/notifications/notification-host.tsx`, layout-mounted
+  once): the HANASO seal leads every card + a category icon in a tone-tinted
+  square (info/success/warning/error — color + icon + text, never color
+  alone), RTL, all-token colors (dark auto-re-inks), `--dur-fast`
+  entry/exit (auto-zero under reduced motion), auto-dismiss by tone with
+  pause-on-hover/focus, ONE honest action, max 3, sits ABOVE the back-to-top
+  footprint (mobile 118px / desktop 76px — the VLM-caught corner collision
+  fixed at the source).
+- **The wiring (all REAL product events)**: home (goal reached / streak
+  risk / the chosen-hour review reminder — `home-notifications.tsx`, the
+  same server facts the cards render; outage = silence) · sync fail/recover
+  (`offline-auto.tsx` — once per local day, recovery closes the loop) ·
+  station fresh completion (`station-runner.tsx` — revisit never re-announces)
+  · password change + logout-all (`security-view.tsx`) · recovery-phrase
+  enroll (`security-view.tsx`). The reminder NEVER fires with dueNow=0 or
+  outage (the no-misleading law, home-law.ts).
+- **Settings**: the new «اعلان‌های درون‌برنامه‌ای» card in Settings → اعلان‌ها
+  (8 toggles + a live preview button), separate from the Web-Push section.
+- **Home server** now also exposes reminderEnabled/reminderHour
+  (`home/server.ts` HomeRender).
+- **Evidence**: `evidence/cp13/` — cp13-results.json (23 checks all OK),
+  the QA script, light/dark/mobile/security screenshots, vlm-final-accept
+  (ACCEPT; the r1 REJECT caught the real back-to-top collision → fixed →
+  re-verified). UNIT: 33 new tests + the full 2179 suite green.
+- **Local PG18 for QA**: the portable install at `/home/z/my-project/pg18`
+  (Zonky debs; `LD_LIBRARY_PATH` needs
+  `root/usr/lib/x86_64-linux-gnu`), data at `data-cp13`, port 54329;
+  `apps/web/scripts/cp13-pg-setup.ts` re-creates a fresh migrated+seeded QA
+  database (the same migrate/seed code paths production uses). The
+  PG-backed dev server is how the REAL security events were tested.
+
 ## Next step
 
-CP13 — the professional notification system (brand icon, RTL, dark/light,
-entry/exit animation, per-category visual distinction, the product-wired
-events: review reminder, streak risk/record, daily goal, lesson/station
-events, sync/offline errors, security + recovery events; dedupe; per-category
-opt-out; local-time reminders; permission only on user action; in-app
-notifications keep working without push permission).
+CP14 — professional HANASO emails (new logo header, Persian RTL, readable
+typography, prominent copyable OTP with validity window, short security
+note, responsive, Gmail/Outlook-compatible, plain-text alternative) — sent
+via the SAME self-hosted SMTP (the protected infra), with a REAL Gmail
+send + inbox check as the acceptance gate.

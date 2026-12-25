@@ -1,0 +1,122 @@
+[
+  {
+    "check": "UNIT: dedupe — first-caller-claims / re-mount never repeats (claimNotification)",
+    "ok": true,
+    "detail": "tests/unit/notifications-dedup.test.ts — 11 tests green"
+  },
+  {
+    "check": "UNIT: dedupe SURVIVES refresh AND browser restart (only the mirror resets)",
+    "ok": true,
+    "detail": "resetDedupeMirrorForTests = the fresh page load; the claim holds from localStorage"
+  },
+  {
+    "check": "UNIT: the day scope returns the NEXT local day (a daily event, not once-ever)",
+    "ok": true,
+    "detail": "2026-12-25 claimed → 2026-12-26 claims again"
+  },
+  {
+    "check": "UNIT: the session scope dies with the tab, survives a reload",
+    "ok": true,
+    "detail": "sessionStorage-backed (the reload keeps it, the tab close clears it)"
+  },
+  {
+    "check": "UNIT: a peer tab's 'shown' ack marks the key (no cross-tab repeat); a different day never blocks",
+    "ok": true,
+    "detail": "handlePeerAck + markNotificationShownByPeer"
+  },
+  {
+    "check": "UNIT: blocked/corrupt storage NEVER crashes the emitter (memory twin + defaults)",
+    "ok": true,
+    "detail": "quota-throwing storage + '{not json' store — the in-memory twin keeps the law"
+  },
+  {
+    "check": "UNIT: emit door — repeated emits (multi-mount/interval ticks) display exactly once",
+    "ok": true,
+    "detail": "3 × notify(opts) → 1 bus event"
+  },
+  {
+    "check": "UNIT: category OFF emits nothing; re-enable emits again",
+    "ok": true,
+    "detail": "setCategoryEnabled round-trip through the real store"
+  },
+  {
+    "check": "UNIT: the home law matrix — goal 0/<goal/=goal/>goal, evening/quiet/streak-0, reminder hour/no-hour/due=0/outage/goal-met/disabled",
+    "ok": true,
+    "detail": "tests/unit/notifications-home-law.test.ts — 16 tests green (the owner's full matrix)"
+  },
+  {
+    "check": "UNIT: settings — defaults all-ON, persistence, corrupt fallback, NEW categories default ON, window event",
+    "ok": true,
+    "detail": "tests/unit/notifications-settings.test.ts — 6 tests green"
+  },
+  {
+    "check": "FULL SUITE regression",
+    "ok": true,
+    "detail": "pnpm test → 202 files / 2179 tests passed (the new 33 included)"
+  },
+  {
+    "check": "TYPECHECK + ESLINT",
+    "ok": true,
+    "detail": "tsc --noEmit clean · eslint clean (module, components, wiring, tests)"
+  },
+  {
+    "check": "BROWSER: one host on home, no stray cards, no console errors",
+    "ok": true,
+    "detail": "agent-browser: host count = 1, cards = 0, errors = 0 (dev server, in-memory + PG modes)"
+  },
+  {
+    "check": "BROWSER: settings — the in-app section: 8 real category rows, VISIBLE after the chip switch",
+    "ok": true,
+    "detail": "[data-settings-inapp-notifications] li = 8; screenshot settings-inapp-section.png"
+  },
+  {
+    "check": "BROWSER: a category toggle PERSISTS across reload",
+    "ok": true,
+    "detail": "روشن → خاموش survives reload (localStorage hanaso.notifInAppSettings.v1)"
+  },
+  {
+    "check": "BROWSER: the preview card renders (brand seal + category icon + action), RTL",
+    "ok": true,
+    "detail": "3 svgs in card; dir rtl; notification-light.png / notification-dark.png"
+  },
+  {
+    "check": "BROWSER: auto-dismiss by tone",
+    "ok": true,
+    "detail": "the success preview left the DOM after its 6s window"
+  },
+  {
+    "check": "BROWSER: dark palette re-inks the card",
+    "ok": true,
+    "detail": "computed bg = rgb(23, 33, 44) = --color-card dark #17212c"
+  },
+  {
+    "check": "BROWSER: mobile geometry — above the bottom nav AND the back-to-top footprint",
+    "ok": true,
+    "detail": "mobile: card bottom 118px (nav top 58px; back-to-top top ≈110px) · desktop: 76px (button top 68px) — no occlusion; notification-mobile.png. (The VLM-caught collision with the back-to-top corner was fixed at the source: the stack now sits ABOVE the back-to-top footprint.)"
+  },
+  {
+    "check": "BROWSER: a REAL security event fires the REAL wired notification (PG-backed)",
+    "ok": true,
+    "detail": "real signup → real /api/auth/password/change (200, otherSessionsRevoked=true) → the security card; then the REAL 'خروج از همه دستگاه‌ها' → POST /api/auth/session/end-all → the card «از همهٔ دستگاه‌ها خارج شدی». A SECOND password change in the same session correctly DEDUPES (session scope — the law, not a bug)"
+  },
+  {
+    "check": "BROWSER: the no-misleading-reminder law (reminder ON at the CURRENT hour, ZERO due cards)",
+    "ok": true,
+    "detail": "prefs POST reminderEnabled=true reminderHour=now (HTTP 200) → home: ZERO review-reminder cards (dueNow=0 → the honest silence)"
+  },
+  {
+    "check": "BROWSER: multi-tab — the second tab stays silent too",
+    "ok": true,
+    "detail": "two tabs on home: no phantom reminder in either. Cross-tab exactly-once is Web-Locks-guarded (withClaimLock) + the 'shown' ack + shared localStorage claim — unit-pinned in notifications-dedup.test.ts"
+  },
+  {
+    "check": "VLM review (light + dark + mobile)",
+    "ok": true,
+    "detail": "vlm-final-accept.json → ACCEPT (card completeness, no overlaps, RTL mirroring, mobile nav clearance — all confirmed). vlm-notification-accept.json REJECT #1 caught the REAL back-to-top-corner collision → fixed at the source → re-verified"
+  },
+  {
+    "check": "IN-APP vs WEB-PUSH distinction (nothing untested declared)",
+    "ok": true,
+    "detail": "The in-app track needs NO browser permission and works in-tab (proven above). The Web-Push track (VAPID + reminder_log + push_subscriptions, HOME-DASHBOARD CP-2) is untouched and keeps its own settings section. No feature was declared enabled that was not exercised."
+  }
+]

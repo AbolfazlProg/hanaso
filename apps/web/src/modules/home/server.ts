@@ -42,6 +42,11 @@ export interface HomeRender {
   /** CP-2: the learner's daily review goal (null = off — the goal card
    *  then shows its quiet «set a goal» hint). */
   dailyGoal: number | null;
+  /** CP13 (2026-12-25): the reminder prefs for the IN-APP daily reminder —
+   *  the same learner choice the server-side web-push job honors (the
+   *  in-app track fires at the same chosen local hour while a tab is open). */
+  reminderEnabled: boolean;
+  reminderHour: number;
 }
 
 export async function resolveHome(userId: string): Promise<HomeRender> {
@@ -153,12 +158,16 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
   let timezone = DEFAULT_LEARNER_TZ;
   let activity: LearnerActivity | null = null;
   let dailyGoal: number | null = null;
+  let reminderEnabled = false;
+  let reminderHour = 20;
   try {
     /* CP6: the prefs read came from the fan; the activity resolves in the
      * same try block (the fan's output is already in hand). */
     const prefs = prefsRead;
     timezone = prefs?.timezone ?? DEFAULT_LEARNER_TZ;
     dailyGoal = prefs?.dailyGoal ?? null;
+    reminderEnabled = prefs?.reminderEnabled ?? false;
+    reminderHour = prefs?.reminderHour ?? 20;
     activity = await resolveLearnerActivity(userId, timezone, now, getDashboardActivityStore(), 14);
   } catch {
     timezone = DEFAULT_LEARNER_TZ;
@@ -177,6 +186,8 @@ export async function resolveHome(userId: string): Promise<HomeRender> {
     activity,
     timezone,
     dailyGoal,
+    reminderEnabled,
+    reminderHour,
   };
 }
 

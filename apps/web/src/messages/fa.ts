@@ -1243,6 +1243,65 @@ export const fa = {
     exitPreview: 'خروج از حالت پیش‌نمایش مالک',
     backHome: 'بازگشت به خانه',
   },
+  /*
+   * اعلان‌های درون‌برنامه‌ای (POST-RELEASE CP13) — مسیر مستقل از Web-Push:
+   * بدون هیچ مجوز مرورگر، داخل همان تبِ باز. هر دسته جداگانه قابل
+   * خاموش‌کردن است؛ پیام‌ها صادق‌اند (یادآور مرور فقط وقتی کارت واقعی
+   * در دسترس باشد).
+   */
+  inAppNotifications: {
+    /* the host (a11y + control) */
+    dismiss: 'بستن اعلان',
+    /* category copy — title/body pairs used by the wiring */
+    reminderTitle: 'وقت مرور هاناسو',
+    reminderBody: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} کارت مرور امروز در دسترس است — چند دقیقه کافی است.`,
+    reminderAction: 'شروع مرور',
+    streakRiskTitle: 'زنجیرهٔ استمرارت در خطر است',
+    streakRiskBody: (n: number) =>
+      `زنجیرهٔ ${new Intl.NumberFormat('fa-IR').format(n)} روزه‌ات امروز هنوز ثبت نشده — یک مرور یا یک درس کافی است تا ادامه پیدا کند.`,
+    streakRiskAction: 'شروع مرور',
+    goalReachedTitle: 'هدف امروز کامل شد',
+    goalReachedBody: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} مرور امروز کامل شد — کارت‌های فردا از همین‌جا شروع می‌شوند.`,
+    lessonTitle: 'ایستگاه کامل شد',
+    lessonBody: (title: string) => `«${title}» با موفقیت تمام شد — مسیر یادگیری به‌روز شد.`,
+    lessonAction: 'ادامهٔ مسیر',
+    syncFailTitle: 'همگام‌سازی ناتمام ماند',
+    syncFailBody: 'چند رویداد آفلاین هنوز روی سرور ثبت نشده‌اند. اتصال برقرار شود دوباره تلاش می‌کنیم — چیزی از دست نمی‌رود.',
+    syncRecoveredTitle: 'همگام‌سازی کامل شد',
+    syncRecoveredBody: 'همهٔ رویدادهای آفلاین با موفقیت روی سرور ثبت شدند.',
+    securityPasswordTitle: 'رمز عبور تغییر کرد',
+    securityPasswordBody: 'رمز جدید از همین لحظه اعمال است. اگر این کار مال تو نبود، همین حالا رمز را عوض کن.',
+    securityLogoutAllTitle: 'از همهٔ دستگاه‌ها خارج شدی',
+    securityLogoutAllBody: 'نشست همهٔ دستگاه‌های دیگر باطل شد؛ فقط همین دستگاه متصل ماند.',
+    recoveryTitle: 'روش بازیابی فعال شد',
+    recoveryBody: 'یک راه بازگشت به حساب کاربری اضافه شد — یادت نرود در جایی امن نگهش داری.',
+    /* the settings section (per-category toggles) */
+    settingsTitle: 'اعلان‌های درون‌برنامه‌ای',
+    settingsLead: 'اعلان‌های درون‌برنامه‌ای داخل خودِ هاناسو نمایش داده می‌شوند و به هیچ مجوز مرورگر نیاز ندارند. هر دسته را جداگانه روشن یا خاموش کن.',
+    settingsPreview: 'نمایش نمونه',
+    categoryNames: {
+      'review-reminder': 'یادآور مرور روزانه',
+      'streak-risk': 'هشدار خطر استمرار',
+      'streak-kept': 'تثبیت استمرار',
+      'goal-reached': 'کامل‌شدن هدف روزانه',
+      lesson: 'رویدادهای درس و ایستگاه',
+      sync: 'وضعیت همگام‌سازی',
+      security: 'امنیت حساب',
+      recovery: 'بازیابی حساب',
+    } as Record<string, string>,
+    categoryHints: {
+      'review-reminder': 'در ساعت انتخابی یادآور، فقط وقتی کارت مرور واقعاً در دسترس باشد.',
+      'streak-risk': 'عصرِ روزی که زنجیره‌ات هنوز ثبت نشده، یک هشدار.',
+      'streak-kept': 'وقتی زنجیرهٔ استمرار امروز تثبیت می‌شود.',
+      'goal-reached': 'جشن رسیدن به هدف روزانه — فقط یک بار در روز.',
+      lesson: 'تکمیل ایستگاه‌ها و رویدادهای مهم درس.',
+      sync: 'خطاها و بازیابیِ همگام‌سازی آفلاین.',
+      security: 'تغییر رمز، خروج از دستگاه‌ها و رویدادهای امنیتی.',
+      recovery: 'فعال‌کردن روش‌های بازیابی حساب.',
+    } as Record<string, string>,
+  },
   /* Web-Push payloads + the goal card (HOME-DASHBOARD CP-2) */
   push: {
     reminderTitle: 'وقت مرور هاناسو',

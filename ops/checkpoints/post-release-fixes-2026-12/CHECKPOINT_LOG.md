@@ -94,6 +94,61 @@
 
 ---
 
+## CP13 — 2026-12-25 — The professional unified notification system (the in-app track)
+
+- **What**: The branded, product-wired IN-APP notification track — a NEW
+  `src/modules/notifications/` module + ONE layout-mounted host + real event
+  wiring + per-category settings. Deliberately DISTINCT from the existing
+  Web-Push track (VAPID/reminder_log — untouched; the in-app track needs
+  zero browser permission and claims nothing it did not exercise).
+- **The module**: `types.ts` (8 categories) · `dedup.ts` (persistent
+  dedupe — localStorage DAY scope surviving refresh/restart, sessionStorage
+  SESSION scope surviving reload, in-memory twin for blocked storage,
+  cross-tab Web-Locks `withClaimLock` + the peer 'shown' ack + storage
+  events) · `settings.ts` (per-category opt-out, defaults ON, unknown/new
+  categories never muted, 3-transport change ping) · `emit.ts` (the ONE
+  `notify()` door: settings → claim → bus → ack) · `home-law.ts` (the pure
+  decision matrix: goal 0/<goal/=/>goal, streak risk evening/quiet/chain,
+  the no-misleading-reminder law — reminder ONLY at the chosen local hour
+  with real due cards and the goal pending; outage = silence) ·
+  `local-time.ts` · `bus.ts`.
+- **The UI**: `components/notifications/notification-host.tsx` — the HANASO
+  seal leads every card, a category icon in a tone-tinted square (4 tones:
+  color + icon + text), Persian RTL, all design tokens (dark palette
+  re-inks), `--dur-fast` entry/exit (reduced-motion-safe), auto-dismiss by
+  tone (6–12s) with pause-on-hover/focus, ONE honest action, explicit
+  close, max 3 visible, `aria-live` + `role=alert` for errors.
+- **The wiring (REAL product events)**: home goal/streak/reminder
+  (`home-notifications.tsx` + `home/server.ts` now exposes
+  reminderEnabled/reminderHour) · sync fail/recovery (`offline-auto.tsx`)
+  · station fresh completion (`station-runner.tsx`) · password change +
+  logout-all + recovery-phrase enroll (`security-view.tsx`) · the new
+  settings card «اعلان‌های درون‌برنامه‌ای» (`inapp-notification-settings.tsx`).
+- **Browser-engineering note (the VLM-caught bug)**: the host's first
+  position sat exactly on the back-to-top button's corner (`end-4
+  bottom-6`) — the VLM review r1 REJECTED the overlap. Fixed at the
+  source: the stack now sits ABOVE the back-to-top footprint (measured:
+  mobile card-bottom 118px vs nav top 58px; desktop 76px vs button top
+  68px) — no occlusion of any interactive element.
+- **Tests**: UNIT 33 new tests green (dedupe survival/multi-mount/day-rollover/
+  peer-ack/blocked-storage, emit door, settings laws, the full home-law
+  matrix) + the FULL suite 202 files / 2179 tests passed + tsc + eslint
+  clean. BROWSER (real Chromium + the dev server): the 23 checks in
+  `evidence/cp13/cp13-results.json` — all OK, including a REAL signup →
+  password change → the security notification, a REAL logout-all → its
+  notification, the no-misleading-reminder law with a REAL prefs POST
+  (reminder ON at the current hour, zero due cards → honest silence), the
+  toggle persistence across reload, dark re-inking, mobile geometry, and
+  the multi-tab silence. VLM final verdict **ACCEPT** (evidence:
+  `vlm-final-accept.json`).
+- **Product behavior changed**: the home page, settings page, security
+  page, station runner and the offline engine gained the notification
+  wiring (additive; every path is deduped and category-opt-out-able). No
+  existing behavior removed; the Web-Push track and its settings untouched.
+- **Commit / push**: see below.
+
+---
+
 ## CP10 — 2026-12-25 — The real logo + visual identity
 
 - **Root cause**: the product never had a designed mark — the header brand

@@ -48,11 +48,18 @@ import {
   reconcileOfflineMode,
 } from '@/modules/offline/mode';
 import { armSyncBackoff, clearSyncBackoff, wireVisibilityRetry } from '@/modules/offline/sync-scheduler';
+import { notify } from '@/modules/notifications/emit';
+import { clientLocalDayKey } from '@/modules/notifications/local-time';
+import { fa } from '@/messages/fa';
 
 export function OfflineAutoEngine() {
   useEffect(() => {
     let cancelled = false;
     let passRunning = false;
+    /* POST-RELEASE CP13 — the sync notification state: a failure is
+     * announced ONCE per local day (the backoff ladder retries silently);
+     * the recovery is announced once per shown failure. */
+    let syncFailureShown = false;
 
     /** The one sync pass — reviews + walks + the health evidence + the beat. */
     const runSyncPass = async (): Promise<{ failed: boolean; active: boolean }> => {
@@ -132,6 +139,32 @@ export function OfflineAutoEngine() {
         if (pass.failed && navigator.onLine) armSyncBackoff(() => void run());
         else clearSyncBackoff();
 
+        /* POST-RELEASE CP13 — the sync track's honest voice: a pass that
+         * still fails while ONLINE is the server-side trouble worth one
+         * notification per local day (never per backoff step — the ladder
+         * is the retry, not a drumbeat); a full recovery after a shown
+         * failure closes the loop once. A pass that fails while OFFLINE is
+         * not an error at all (the offline law) — no notification. */
+        if (pass.failed && navigator.onLine) {
+          const dayKey = clientLocalDayKey();
+          notify({
+            category: 'sync',
+            title: fa.inAppNotifications.syncFailTitle,
+            body: fa.inAppNotifications.syncFailBody,
+            dedupe: { key: 'sync-fail', scope: 'day', dayKey },
+          });
+          syncFailureShown = true;
+        } else if (!pass.failed && syncFailureShown) {
+          syncFailureShown = false;
+          notify({
+            category: 'sync',
+            tone: 'success',
+            title: fa.inAppNotifications.syncRecoveredTitle,
+            body: fa.inAppNotifications.syncRecoveredBody,
+            dedupe: { key: 'sync-recovered', scope: 'session', dayKey: clientLocalDayKey() },
+          });
+        }
+
         /* The prepare half — AUTO only, once per browser session, and the
          * session flag is EARNED BY SUCCESS: a guest visit (401) or an
          * offline attempt retries after login / on the next online page
@@ -153,7 +186,6 @@ export function OfflineAutoEngine() {
         passRunning = false;
       }
     };
-
     const onOnline = () => {
       void run();
     };

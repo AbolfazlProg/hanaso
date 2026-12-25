@@ -56,6 +56,8 @@ import {
 } from '@/modules/curriculum/walk-persistence';
 import { enqueueWalkEvent } from '@/modules/offline/walk-queue';
 import { gradeOfflineBlock, type OfflineAnswerKey, type OfflineBlockKey } from '@/modules/curriculum/grade-key';
+import { notify } from '@/modules/notifications/emit';
+import { clientLocalDayKey } from '@/modules/notifications/local-time';
 /* TASK-HANASO-17 §۸ — the same 7-day policy clocks the LOCAL walk snapshot
  * (never only localStorage AND never only the server — both layers agree). */
 import { resumeFreshness } from '@/modules/curriculum/resume-policy';
@@ -1165,6 +1167,20 @@ export function StationRunner(props: StationRunnerProps) {
             /* unparseable success body → treat as fresh (the 200 is the fact) */
           }
           setFreshCompletion(!already);
+          /* POST-RELEASE CP13 — the station completion reaches the in-app
+           * notification track ONLY on a FRESH completion (the seal's own
+           * idempotency law: a revisit/refresh/replay never re-announces).
+           * Day-scoped dedupe on the station — one announcement per station
+           * per local day. */
+          if (!already) {
+            notify({
+              category: 'lesson',
+              title: fa.inAppNotifications.lessonTitle,
+              body: fa.inAppNotifications.lessonBody(station.titleFa),
+              action: { label: fa.inAppNotifications.lessonAction, href: '/learn' },
+              dedupe: { key: `lesson:${chapterSlug}:${station.slug}`, scope: 'day', dayKey: clientLocalDayKey() },
+            });
+          }
           /*
            * UX-AUDIT #135/#137 (root D — the wrap-up claim follows the REAL
            * operation): the completion panel states the enrollment fact FROM

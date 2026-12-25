@@ -19,6 +19,8 @@ import { PhraseBackupPanel } from '@/components/auth/phrase-backup-panel';
 import { SecuritySectionsGhost } from './security-ghost';
 import { fa } from '@/messages/fa';
 import { validatePassword, validateUsername } from '@/modules/auth/password-policy';
+import { notify } from '@/modules/notifications/emit';
+import { clientLocalDayKey } from '@/modules/notifications/local-time';
 
 interface MethodRow {
   provider: string;
@@ -146,6 +148,15 @@ export function SecurityView() {
       setNewPassword('');
       setNewConfirm('');
       setOk(hasNow ? fa.auth.passwordChangeOk : fa.auth.passwordSetOk);
+      /* POST-RELEASE CP13 — the security event reaches the in-app track
+       * right after the REAL success (session-scoped: the confirmation
+       * belongs to THIS act, not to the day). */
+      notify({
+        category: 'security',
+        title: fa.inAppNotifications.securityPasswordTitle,
+        body: fa.inAppNotifications.securityPasswordBody,
+        dedupe: { key: 'password-changed', scope: 'session', dayKey: clientLocalDayKey() },
+      });
       await load();
     } finally {
       setBusy(false);
@@ -205,8 +216,17 @@ export function SecurityView() {
     setBusy(true);
     try {
       await call(`/api/auth/session/${all ? 'end-all' : 'end'}`, {});
-      if (all) setOk(fa.auth.logoutAllOk);
-      else router.push('/');
+      if (all) {
+        setOk(fa.auth.logoutAllOk);
+        /* POST-RELEASE CP13 — the other-devices logout is a security event
+         * the learner chose to hear about (session-scoped confirmation). */
+        notify({
+          category: 'security',
+          title: fa.inAppNotifications.securityLogoutAllTitle,
+          body: fa.inAppNotifications.securityLogoutAllBody,
+          dedupe: { key: 'logout-all', scope: 'session', dayKey: clientLocalDayKey() },
+        });
+      } else router.push('/');
       router.refresh();
     } finally {
       setBusy(false);
@@ -251,6 +271,14 @@ export function SecurityView() {
       }
       setWizard(null);
       setOk(fa.auth.phraseEnrollOk);
+      /* POST-RELEASE CP13 — a recovery door became active: the recovery
+       * event family speaks once per successful enrollment. */
+      notify({
+        category: 'recovery',
+        title: fa.inAppNotifications.recoveryTitle,
+        body: fa.inAppNotifications.recoveryBody,
+        dedupe: { key: 'recovery-phrase', scope: 'session', dayKey: clientLocalDayKey() },
+      });
       await load();
     } finally {
       setBusy(false);
