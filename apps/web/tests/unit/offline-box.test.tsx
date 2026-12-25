@@ -124,9 +124,8 @@ vi.mock('@/modules/offline/storage', () => ({
   }),
 }));
 
-import { render, screen, cleanup, fireEvent } from '@testing-library/react';
+import { render, cleanup, fireEvent } from '@testing-library/react';
 import { OfflineBox } from '@/components/offline/offline-box';
-import { fa } from '@/messages/fa';
 
 describe('CP22 — the review page mounts ONE shared offline container', () => {
   it('page.tsx renders OfflineBox once and NEVER the old two sections', () => {
