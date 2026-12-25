@@ -5,6 +5,62 @@
 
 ---
 
+## CP17 — 2026-12-25 — Chapter-2 asks unified with chapter-1's working flow
+
+- **What**: the owner's order — ch2's exercise interactions must follow
+  ch1's WORKING select→confirm→feedback→auto-advance law (the same
+  component/logic, not a new system). Root findings on the real tree:
+  1. **DiscoveryBlock** (guided-discovery/structured-input): clicking an
+     option GRADED IMMEDIATELY (selection = submission, no confirm), then
+     locked the options after any outcome (no retry).
+  2. **CharacterSceneBlock** (the integrate scenes, both chapters): had the
+     confirm step, but the feedback rendered «درست!» for EVERY registered
+     outcome — a WRONG answer wore the success line (the honest-feedback
+     root bug), closed the ask (no retry), and never auto-advanced.
+- **The shared law** (`components/curriculum/ask-flow.ts` — ONE module, both
+  hosts): selecting NEVER submits; «بررسی پاسخ» confirms (the exact ch1
+  button treatment); CORRECT = honest «درست!» + AUTO-ADVANCE on the same
+  EXPERIENCE constants ch1 uses (1500ms first try / 2200ms after retry,
+  capped 4000ms — one config, not per-component tuning), no manual «ادامه»
+  next to the automatic advance; WRONG = the honest «نادرست» + retry (the
+  ask re-opens, the pick may change); after the 3rd graded wrong the
+  «ادامه» escape unlocks (SKL-013 keeps the key server-side — the escape
+  never fakes a reveal it cannot show). `ASK_MAX_ATTEMPTS` = ch1's bound.
+- **The walk**: the structured-input/guided-discovery blocks join the
+  exercise/scene exceptions — the walk's own «ادامه» no longer renders for
+  them (the block owns its forward motion via `onBlockAdvance` → the same
+  `next()` routing); a narration-only scene step keeps its manual «ادامه»
+  (ISSUE #147's law intact); the position-sync effect rides every step
+  change, auto-advance included.
+- **Escaped steps keep their honest wrong marker** (never «درست» in the
+  scene history); the offline provisional verdict still carries its note.
+- **Unit**: new `tests/unit/ui/cp17-ask-flow.test.tsx` (5 tests — the pick
+  never grades; wrong = نادرست + explain + retry re-opens; the 3-wrong
+  escape; correct auto-advances; the scene's wrong NEVER «درست») + the
+  pure `askWrongCopy`/`ASK_MAX_ATTEMPTS` law; the 3 existing
+  character-scene walk tests UPDATED to the new law (they pinned the old
+  manual-forward + the removed finished branch).
+- **Browser QA (real Chromium, PG-backed — evidence/cp17, 33/33 OK)**:
+  stn-fm01-03 (blk-g4-structured): pick → NO verdict (the root pin),
+  «بررسی» disabled→enabled, wrong → «نادرست» + the authored explain +
+  retry → panel clears → correct → «درست!» + the walk auto-advanced on
+  its own; no walk «ادامه» for the block. stn-fm01-09 (blk-i11-greeting):
+  wrong → «نادرست» NEVER «درست» (the root-bug pin) → retry → correct →
+  auto-advance. stn-fm01-18 (blk-i24-correction): 3 graded wrongs → the
+  exhausted copy + the «ادامه» escape unlocked → advances. VLM verdict
+  **ACCEPT** (vlm-cp17-accept.json — the noted "stray red stripe" is the
+  brand's intentional vermilion-underside letterpress on primary buttons;
+  the generic scene retry copy is the comparator's honest fallback —
+  scene replies carry no authored per-step explain).
+- **Tests**: full suite 2222 green (5 new + 3 updated) + tsc + eslint clean.
+- **QA tooling**: `scripts/cp17-pg-setup.ts` (the FULL curriculum seed —
+  91 station lesson rows; the station_progress FK needs them — the CP13
+  base seed carried only the PoC unit); `evidence/cp17/cp17-browser-qa.sh`
+  + `cp17-reshoot.sh` (the scrolled-into-view VLM captures).
+- **Commit / push**: see below.
+
+---
+
 ## CP16 — 2026-12-25 — The lesson conversation explanation (summary-first + «نمایش بیشتر»)
 
 - **What**: the owner's defect list for the lesson-start conversation

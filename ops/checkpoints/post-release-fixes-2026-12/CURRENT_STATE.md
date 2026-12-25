@@ -126,7 +126,10 @@
 - [x] CP16 — conversation explanation — **DONE 2026-12-25** (the ONE shared
       SceneIntro card, both render paths, the pure fold law; 6 unit +
       35/35 browser checks + VLM ACCEPT — evidence/cp16).
-- [ ] CP17 — ch2 exercise flow = ch1
+- [x] CP17 — ch2 exercise flow = ch1 — **DONE 2026-12-25** (the shared
+      ask-flow law: select never submits → «بررسی» → honest verdicts →
+      auto-advance; the honest-wrong root fix; 5 new unit + 33/33 browser
+      + VLM ACCEPT — evidence/cp17).
 - [ ] CP18 — account & security (cards / recovery email / other-device logout)
 - [ ] CP19 — regression + browser QA
 - [ ] CP20 — production release
@@ -203,9 +206,14 @@
 
 ## Next step
 
-CP17 — unify the chapter-2 exercise flow with chapter-1's WORKING flow:
-select → confirm button → check → feedback → auto-advance (reuse the SAME
-component/logic, not a new system); wrong-answer/retry matches ch1.
+CP18 — Account & Security: (a) method cards act or honestly show status
+(clickable → navigate/scroll to the form; informational → no button look);
+(b) the FULL recovery-email path (front→back→DB; validate → OTP to that
+email → confirm → persist; refresh-safe; change/remove; duplicate-ownership
+handling; rate limit; login email and recovery email keep separate roles);
+(c) «خروج از تمام دستگاه‌های دیگر» — revoke all OTHER sessions server-side
+(the current device survives), confirm-first, tokens unusable after refresh —
+proven with two browsers.
 Also carried: at the release gate, run the REAL production email-OTP send
 to the owner's Gmail + inbox check (CP14's production leg — the sandbox's
 outbound SMTP ports are blocked, the sink battery proved the wire, the

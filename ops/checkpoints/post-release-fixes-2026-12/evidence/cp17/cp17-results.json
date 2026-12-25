@@ -1,0 +1,22 @@
+{
+  "checkpoint": "CP17",
+  "date": "2026-12-25",
+  "pass": 33,
+  "fail": 0,
+  "checks": {
+    "discovery_pick_never_submits": true,
+    "discovery_check_disabled_then_enabled": true,
+    "discovery_wrong_honest_nadrast": true,
+    "discovery_wrong_never_dorost": true,
+    "discovery_wrong_authored_explain": true,
+    "discovery_retry_reopens_ask": true,
+    "discovery_correct_auto_advance": true,
+    "walk_continue_hidden_for_ask_blocks": true,
+    "scene_narration_manual_continue": true,
+    "scene_pick_never_grades": true,
+    "scene_wrong_never_dorost_root_bug": true,
+    "scene_retry_then_correct_auto_advance": true,
+    "ladder_three_graded_wrongs": true,
+    "ladder_escape_unlocked_and_advances": true
+  }
+}

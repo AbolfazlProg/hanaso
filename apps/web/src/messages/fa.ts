@@ -960,6 +960,13 @@ export const fa = {
     tryAgain: 'دوباره تلاش کن',
     correct: 'درست!',
     incorrect: 'نادرست',
+    /* POST-RELEASE CP17 — the shared block-ask law (ch1's flow, every
+     * chapter): the honest wrong-answer copy for the character-scene
+     * replies and the discovery/structured-input asks (the block
+     * comparator carries no F-ladder copy of its own). */
+    askWrongRetry: 'پاسخ درست نبود — انتخاب دیگری را امتحان کن.',
+    askWrongExhausted:
+      'این‌بار پاسخ درست را پیدا نکردی؛ با «ادامه» از این گام رد شو — در تمرین‌های بعدی دوباره به آن برمی‌گردی.',
     showHint: 'سرنخ',
     /* TASK-HANASO-25 (BUG-023): the hint button's loading label */
     hintLoading: 'سرنخ می‌آید…',
