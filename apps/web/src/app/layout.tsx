@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { Providers } from '@/components/providers';
 import { Toaster } from '@/components/ui/toast';
+import { NotificationHost } from '@/components/notifications/notification-host';
 import { PwaClient } from '@/components/pwa/pwa-client';
 import { OfflineAutoEngine } from '@/components/offline/offline-auto';
 import { LessonPreloader } from '@/components/offline/lesson-preloader';
@@ -82,6 +83,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <BackToTop />
           <ReportBug />
           <Toaster />
+          {/* POST-RELEASE CP13 — the ONE in-app notification surface (the
+              product's branded voice; mounted once, nothing else renders
+              notifications). */}
+          <NotificationHost />
         </Providers>
       </body>
     </html>

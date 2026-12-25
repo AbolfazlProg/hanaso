@@ -1,0 +1,513 @@
+{
+ "checkpoint": "CP19",
+ "date": "2026-12-25",
+ "user": "qa_cp19_v5_1327",
+ "browser_tests_total": 19,
+ "browser_tests_passed": 19,
+ "browser_tests_failed": 0,
+ "verdict": {
+  "t01": true,
+  "t02": true,
+  "t03": true,
+  "t04": true,
+  "t05": true,
+  "t06": true,
+  "t07": true,
+  "t08": true,
+  "t09": true,
+  "t10": true,
+  "t11": true,
+  "t12": true,
+  "t13": true,
+  "t14": true,
+  "t15": true,
+  "t16": true,
+  "t17": true,
+  "t18": true,
+  "t19": true
+ },
+ "checks_total": 80,
+ "checks_passed": 80,
+ "checks": [
+  {
+   "test": "t01",
+   "check": "register via the app API → 201 + Home renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t01",
+   "check": "the signed-in home renders the journey",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t01",
+   "check": "the security page offers «خروج» (logout)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t01",
+   "check": "logout lands on the login surface",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t01",
+   "check": "the real login form signs back in",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t01",
+   "check": "the QA walk account registers (201)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t02",
+   "check": "the header renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t02",
+   "check": "the brand mark (inline SVG) leads the header",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t02",
+   "check": "the هاناسو wordmark renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t02",
+   "check": "the mark renders on mobile too",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t03",
+   "check": "the goal card renders its message law",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t03",
+   "check": "zero cards, no reviews → the QUIET completion framing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t03",
+   "check": "the copy is «مرورهای در دسترس امروز تکمیل شده‌اند»",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t03",
+   "check": "the honest bar stays at 0% (never a fake 100%)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t04",
+   "check": "Settings carries «اعلان‌های درون‌برنامه‌ای»",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t04",
+   "check": "the branded in-app notification appears (goal-reached)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t04",
+   "check": "dark mode re-inks the notification",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t05",
+   "check": "per-category toggles render (8 categories)",
+   "ok": true,
+   "detail": "['یادآور مرور روزانه', 'هشدار خطر استمرار', 'تثبیت استمرار']"
+  },
+  {
+   "test": "t05",
+   "check": "the opt-out persists across reload (honest «خاموش»)",
+   "ok": true,
+   "detail": "یادآور مرور روزانه → خاموش"
+  },
+  {
+   "test": "t06",
+   "check": "/settings renders its real content («اعلان»)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t06",
+   "check": "/settings/security renders its real content («رمز عبور»)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t06",
+   "check": "/settings/security renders its real content («دستگاه‌های متصل»)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t06",
+   "check": "the security method cards render (3 inactive for a password account)",
+   "ok": true,
+   "detail": "cards=3"
+  },
+  {
+   "test": "t07",
+   "check": "stn-kana-02 without stn-kana-01 → the honest LOCK notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t07",
+   "check": "the notice deep-links to the prerequisite station",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t07",
+   "check": "the walk API refuses entry to the locked station",
+   "ok": true,
+   "detail": "status=409"
+  },
+  {
+   "test": "t08",
+   "check": "the lesson pack serves stn-kana-01 (the answer-stripped payload)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t08",
+   "check": "stn-kana-01-orientation COMPLETED through the real UI",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t08",
+   "check": "PG: stn-kana-01 status = completed",
+   "ok": true,
+   "detail": "completed"
+  },
+  {
+   "test": "t09",
+   "check": "the lesson pack serves stn-kana-02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t09",
+   "check": "stn-kana-02-hira-vowels COMPLETED through the real UI (293s)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t09",
+   "check": "PG: stn-kana-02 status = completed",
+   "ok": true,
+   "detail": "completed"
+  },
+  {
+   "test": "t10",
+   "check": "PG: the 5 vowel kana cards enrolled LIVE at completion",
+   "ok": true,
+   "detail": "cards=5"
+  },
+  {
+   "test": "t10",
+   "check": "exactly あ-row (a,i,u,e,o)",
+   "ok": true,
+   "detail": "hira-a,hira-e,hira-i,hira-o,hira-u"
+  },
+  {
+   "test": "t10",
+   "check": "the review hub shows the Kana door",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t10",
+   "check": "the hub shows the honest due count (۵ کارت سرِ قرار)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t11",
+   "check": "backfill run 1: the completed stations are scanned",
+   "ok": true,
+   "detail": "{\"scannedStations\": 2, \"completedWithCards\": 0, \"vocabEnrolled\": [], \"vocabAlready\": 0, \"kanaEnrolled\": [], \"kanaAlready\": 0, \"kanjiEnrolled\": [], \"kanjiAlready\": 0, \"grammarEnrolled\": [], \"grammarAlr"
+  },
+  {
+   "test": "t11",
+   "check": "backfill run 1: NOTHING new enrolls (the live completion enrolled the kana; the R4 scope law keeps the kana chapter out of the backfill's kana sweep)",
+   "ok": true,
+   "detail": "enrolled=0"
+  },
+  {
+   "test": "t11",
+   "check": "the CARD-teaching station (stn-kana-02) is never skipped by the backfill",
+   "ok": true,
+   "detail": "skipped=['stn-kana-01-orientation']"
+  },
+  {
+   "test": "t11",
+   "check": "any skip mentions only the card-less orientation station (a diagnostic nit, not a functional bug)",
+   "ok": true,
+   "detail": "skipped=['stn-kana-01-orientation']"
+  },
+  {
+   "test": "t11",
+   "check": "backfill run 2: still zero new enrollments (idempotent)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t11",
+   "check": "PG after ×2: STILL 5 kana cards — no duplicates",
+   "ok": true,
+   "detail": "cards=5"
+  },
+  {
+   "test": "t11",
+   "check": "PG after the hub's own backfill pass: STILL 5",
+   "ok": true,
+   "detail": "cards=5"
+  },
+  {
+   "test": "t12",
+   "check": "the offline review pack serves the real kana queue",
+   "ok": true,
+   "detail": "{'status': 200, 'entries': 5}"
+  },
+  {
+   "test": "t12",
+   "check": "the kana session starts (the first card front)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t12",
+   "check": "the fresh card starts UNFLIPPED",
+   "ok": true,
+   "detail": "false"
+  },
+  {
+   "test": "t12",
+   "check": "clicking the card flips it (the answer)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t12",
+   "check": "REFRESH-SAFE: the same card returns STILL revealed (pinned session)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t13",
+   "check": "the session serves a card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t13",
+   "check": "the Again (دوباره) button renders once revealed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t13",
+   "check": "PG: the revlog records rating=again",
+   "ok": true,
+   "detail": "again|1|2026-12-25 13:35:19.967+00"
+  },
+  {
+   "test": "t13",
+   "check": "PG: the card state is LEARNING (state 1)",
+   "ok": true,
+   "detail": "again|1|2026-12-25 13:35:19.967+00"
+  },
+  {
+   "test": "t13",
+   "check": "PG: the Again step stays INSIDE the day's loop (minutes, not days)",
+   "ok": true,
+   "detail": "1.0 min"
+  },
+  {
+   "test": "t14",
+   "check": "the honest WAITING state (learning cards stay in the session)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t14",
+   "check": "the deck drained with real Good ratings (10 presses)",
+   "ok": true,
+   "detail": "rated=10"
+  },
+  {
+   "test": "t14",
+   "check": "PG: every real rating wrote its FSRS revlog (5 presses ≥ 5 rows)",
+   "ok": true,
+   "detail": "revlogs=11"
+  },
+  {
+   "test": "t14",
+   "check": "PG: the Good ladder GRADUATED cards out of Learning (state 2 = Review)",
+   "ok": true,
+   "detail": "graduated=5"
+  },
+  {
+   "test": "t14",
+   "check": "PG: the dues advanced beyond the immediate minute-steps",
+   "ok": true,
+   "detail": "2026-12-25 13:35:19.967+00"
+  },
+  {
+   "test": "t14",
+   "check": "the home goal counts honestly (X of 5, unique items)",
+   "ok": true,
+   "detail": "هدف امروز  ۵ از ۵ پاسخ  تغییر هدف  هدف امروز کامل شد."
+  },
+  {
+   "test": "t15",
+   "check": "the rating row renders on mobile",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t15",
+   "check": "the rating row is compact (≤ 64px — CP11's law)",
+   "ok": true,
+   "detail": "48.09375px"
+  },
+  {
+   "test": "t15",
+   "check": "each answer button is the 48px touch law (44–50)",
+   "ok": true,
+   "detail": "48.09375px"
+  },
+  {
+   "test": "t15",
+   "check": "the card gets the freed space (≥ 560px on a 844 phone)",
+   "ok": true,
+   "detail": "604px"
+  },
+  {
+   "test": "t16",
+   "check": "the explanation starts FOLDED («نمایش بیشتر»)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t16",
+   "check": "«نمایش کمتر» appears after expanding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t16",
+   "check": "the expanded body reveals MORE text",
+   "ok": true,
+   "detail": "134→237"
+  },
+  {
+   "test": "t16",
+   "check": "collapsing folds it back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t17",
+   "check": "the ch2 ask renders its options",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t17",
+   "check": "selecting an option NEVER submits (no verdict yet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t17",
+   "check": "«بررسی پاسخ» confirms the pick",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t17",
+   "check": "the honest verdict appears after confirm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t18",
+   "check": "the recovery-email request leaves the app (the real API)",
+   "ok": true,
+   "detail": "status=202"
+  },
+  {
+   "test": "t18",
+   "check": "the OTP code REALLY left on the SMTP wire (the sink mailbox)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t18",
+   "check": "the extracted code verifies + the email links",
+   "ok": true,
+   "detail": "status=200"
+  },
+  {
+   "test": "t18",
+   "check": "PG: the recovery email persisted (auth identity)",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "test": "t19",
+   "check": "the devices list renders with BOTH live sessions (≥2)",
+   "ok": true,
+   "detail": "rows=2"
+  },
+  {
+   "test": "t19",
+   "check": "the «خروج از تمام دستگاه‌های دیگر» button renders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t19",
+   "check": "the in-app security notification announced it (the real product event)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "t19",
+   "check": "the CURRENT device stays signed in (the section still renders)",
+   "ok": true,
+   "detail": "rows=2"
+  },
+  {
+   "test": "t19",
+   "check": "the OTHER device's session DIED (its devices list is gone / redirected to login)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

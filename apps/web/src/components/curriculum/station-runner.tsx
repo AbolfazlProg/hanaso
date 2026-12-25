@@ -17,6 +17,7 @@ import {
   Award,
   BookOpenText,
   CheckCircle2,
+  CircleAlert,
   Ear,
   Eye,
   MessageCircleQuestion,
@@ -56,6 +57,10 @@ import {
 } from '@/modules/curriculum/walk-persistence';
 import { enqueueWalkEvent } from '@/modules/offline/walk-queue';
 import { gradeOfflineBlock, type OfflineAnswerKey, type OfflineBlockKey } from '@/modules/curriculum/grade-key';
+import { notify } from '@/modules/notifications/emit';
+import { clientLocalDayKey } from '@/modules/notifications/local-time';
+import { SceneIntro } from '@/components/curriculum/scene-intro';
+import { ASK_MAX_ATTEMPTS, askWrongCopy, useAskAutoAdvance } from '@/components/curriculum/ask-flow';
 /* TASK-HANASO-17 §۸ — the same 7-day policy clocks the LOCAL walk snapshot
  * (never only localStorage AND never only the server — both layers agree). */
 import { resumeFreshness } from '@/modules/curriculum/resume-policy';
@@ -1165,6 +1170,20 @@ export function StationRunner(props: StationRunnerProps) {
             /* unparseable success body → treat as fresh (the 200 is the fact) */
           }
           setFreshCompletion(!already);
+          /* POST-RELEASE CP13 — the station completion reaches the in-app
+           * notification track ONLY on a FRESH completion (the seal's own
+           * idempotency law: a revisit/refresh/replay never re-announces).
+           * Day-scoped dedupe on the station — one announcement per station
+           * per local day. */
+          if (!already) {
+            notify({
+              category: 'lesson',
+              title: fa.inAppNotifications.lessonTitle,
+              body: fa.inAppNotifications.lessonBody(station.titleFa),
+              action: { label: fa.inAppNotifications.lessonAction, href: '/learn' },
+              dedupe: { key: `lesson:${chapterSlug}:${station.slug}`, scope: 'day', dayKey: clientLocalDayKey() },
+            });
+          }
           /*
            * UX-AUDIT #135/#137 (root D — the wrap-up claim follows the REAL
            * operation): the completion panel states the enrollment fact FROM
@@ -1598,6 +1617,10 @@ export function StationRunner(props: StationRunnerProps) {
             if (step < blocks.length - 1) setStep((s) => s + 1);
             else void finishSession(null, true);
           }}
+          /* POST-RELEASE CP17 — the block-ask kinds' forward motion (the
+           * discovery/structured-input auto-advance + escape): the SAME
+           * routing the walk's own «ادامه» uses (the block owns its flow). */
+          onBlockAdvance={() => next()}
         />
       )}
 
@@ -1607,6 +1630,10 @@ export function StationRunner(props: StationRunnerProps) {
        * writing gate (writing is required — no skipping past a kana card OR a
        * kanji writing slide by button until its free-writing stage completes;
        * the card owns its CTA and auto-advances via onWritingDone).
+       * POST-RELEASE CP17 — the discovery/structured-input asks join the
+       * exercise/scene exceptions: the block owns its own forward motion
+       * (select → «بررسی» → auto-advance / the ladder-bound escape) — a walk
+       * «ادامه» next to that automatic advance read as duplication.
        */}
       {!completed &&
         !replayEnded &&
@@ -1615,6 +1642,8 @@ export function StationRunner(props: StationRunnerProps) {
             block.kind !== 'exercise' &&
             block.kind !== 'character-scene' &&
             block.kind !== 'kana-card' &&
+            block.kind !== 'structured-input' &&
+            block.kind !== 'guided-discovery' &&
             !isKanjiWritingDeck(block.kind === 'writing-practice' ? block : null))) && (
           <div className="flex items-center gap-3">
             {step > 0 && (
@@ -1631,6 +1660,8 @@ export function StationRunner(props: StationRunnerProps) {
               block.kind !== 'exercise' &&
               block.kind !== 'character-scene' &&
               block.kind !== 'kana-card' &&
+              block.kind !== 'structured-input' &&
+              block.kind !== 'guided-discovery' &&
               !isKanjiWritingDeck(block.kind === 'writing-practice' ? block : null) && (
                 <Button variant="primary" onClick={next} disabled={completing}>
                   {/* TL-10 §6/§7: a plain forward action — a status text is never
@@ -2093,6 +2124,7 @@ function BlockView({
   onNameDone,
   onExerciseDone,
   onSceneDone,
+  onBlockAdvance,
   kanaCardStage,
   onKanaProgress,
   kanjiWritingStages,
@@ -2167,6 +2199,11 @@ function BlockView({
   onNameDone: () => void;
   onExerciseDone: (score: number) => void;
   onSceneDone: () => void;
+  /** POST-RELEASE CP17 — the walk's forward motion for the block-ask kinds
+   * that own their own flow (the discovery/structured-input auto-advance +
+   * the ladder-exhausted escape — exactly like the exercise blocks' own
+   * onExerciseDone forward path). */
+  onBlockAdvance: () => void;
   /** #117 §10: restored kana-card stage for this block (undefined = fresh). */
   kanaCardStage?: string;
   /** #117 §10: stage persistence reporter. */
@@ -2232,10 +2269,14 @@ function BlockView({
             <Sparkles aria-hidden className="size-5" />
             <MixedFaJaText text={block.titleFa} />
           </h2>
+          {/* POST-RELEASE CP16 — the ONE shared SceneIntro card for the
+              lesson-start conversation explanation (summary-first + the
+              «نمایش بیشتر» fold, text-body, the fa leading, breathing
+              padding) — the same component the InlineDialoguePlayer uses. */}
           {block.bodyFa ? (
-            <p className="ja-instruct mt-3 text-body leading-[var(--leading-fa)] text-ink">
-              <MixedFaJaText text={block.bodyFa} />
-            </p>
+            <div className="mt-3">
+              <SceneIntro titleFa="" bodyFa={block.bodyFa} />
+            </div>
           ) : null}
           {linkedLine ? (
             <div className="mt-4 rounded-md bg-surface-warm p-4" data-conversation-link>
@@ -2517,6 +2558,7 @@ function BlockView({
           audioByLine={audioByLine}
           audioFallbackByLine={audioFallbackByLine}
           audioAvailable={audioAvailable}
+          onAdvance={onBlockAdvance}
           offline={offline}
           offlineAnswerKey={offlineAnswerKey}
         />
@@ -2532,6 +2574,7 @@ function BlockView({
           audioByLine={audioByLine}
           audioFallbackByLine={audioFallbackByLine}
           audioAvailable={audioAvailable}
+          onAdvance={onBlockAdvance}
           offline={offline}
           offlineAnswerKey={offlineAnswerKey}
         />
@@ -3498,6 +3541,7 @@ function DiscoveryBlock({
   audioByLine,
   audioFallbackByLine,
   audioAvailable,
+  onAdvance,
   offline = false,
   offlineAnswerKey,
 }: {
@@ -3510,6 +3554,11 @@ function DiscoveryBlock({
   audioByLine: Record<string, string>;
   audioFallbackByLine?: Record<string, string>;
   audioAvailable: boolean;
+  /** POST-RELEASE CP17 — the walk's forward motion for the AUTO-ADVANCE /
+   * the ladder-exhausted escape (the block owns its flow now, exactly like
+   * ch1's exercise blocks — the walk's own «ادامه» no longer renders for
+   * these kinds). */
+  onAdvance: () => void;
   offline?: boolean;
   offlineAnswerKey?: OfflineAnswerKey;
 }) {
@@ -3519,9 +3568,20 @@ function DiscoveryBlock({
   /** PART1-FIX-1: a transport failure keeps the question open (no fake verdict,
    * no lockout) — the answer must reach the server before the block advances. */
   const [sendFailed, setSendFailed] = useState(false);
+  /* POST-RELEASE CP17 — ch1's ask law (the owner's order): selecting an
+   * option NEVER submits (the old flow graded ON CLICK); «بررسی پاسخ"
+   * confirms; correct = honest feedback + AUTO-ADVANCE; wrong = honest
+   * verdict + retry (the ladder bound unlocks the «ادامه» escape). */
+  const [wrongCount, setWrongCount] = useState(0);
+  const [wrongShown, setWrongShown] = useState(false);
+  /* the wrong verdict's authored explain (the comparator returns it only on
+   * the wrong path for structured-input) — kept for the panel while the
+   * outcome itself clears so the pick re-enables (the retry law). */
+  const [lastWrongFa, setLastWrongFa] = useState<string | null>(null);
+  const { arm: armAutoAdvance } = useAskAutoAdvance(onAdvance);
 
-  const answer = async (optionId: string) => {
-    setPicked(optionId);
+  const check = async () => {
+    if (picked === null || busy) return;
     setBusy(true);
     setSendFailed(false);
     const result = await gradeBlock(
@@ -3529,13 +3589,24 @@ function DiscoveryBlock({
         chapterSlug,
         stationSlug,
         blockId: block.id,
-        answer: { kind: 'option', optionId },
+        answer: { kind: 'option', optionId: picked },
       },
       offline,
       offlineAnswerKey?.blockKey[block.id],
     );
-    if (result) setOutcome(result);
-    else setSendFailed(true);
+    if (result) {
+      if (result.correct) {
+        setOutcome(result);
+        armAutoAdvance(wrongCount === 0);
+      } else {
+        /* the ask stays OPEN: the honest wrong verdict + the retry ladder —
+         * the old flow locked the options after any outcome. */
+        setOutcome(null);
+        setLastWrongFa(result.feedbackFa || null);
+        setWrongCount((n) => n + 1);
+        setWrongShown(true);
+      }
+    } else setSendFailed(true);
     setBusy(false);
   };
 
@@ -3587,8 +3658,12 @@ function DiscoveryBlock({
             type="button"
             role="radio"
             aria-checked={picked === opt.id}
-            disabled={busy || (outcome !== null && !sendFailed)}
-            onClick={() => void answer(opt.id)}
+            /* POST-RELEASE CP17 — the pick NEVER submits: the option only
+             * SELECTS (the old flow graded ON CLICK); «بررسی پاسخ» below
+             * confirms. Locked only while busy or after the CORRECT verdict
+             * (the wrong path re-enables the pick — the retry law). */
+            disabled={busy || outcome !== null}
+            onClick={() => setPicked(opt.id)}
             className={[
               'min-h-11 rounded-md border px-4 py-3 text-start text-body transition-colors',
               picked === opt.id ? 'border-ai bg-indigo-wash font-bold' : 'border-ink-faint bg-card hover:border-ai',
@@ -3598,18 +3673,73 @@ function DiscoveryBlock({
           </button>
         ))}
       </div>
+      {/* ch1's confirm step: select first, «بررسی پاسخ» second — the exact
+       * button treatment ExerciseSession uses (disabled without a pick or
+       * while grading). */}
+      {!outcome && (
+        <button
+          type="button"
+          onClick={() => void check()}
+          disabled={picked === null || busy}
+          data-discovery-check
+          className="h-11 min-w-28 w-fit cursor-pointer rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai disabled:cursor-not-allowed disabled:opacity-45"
+        >
+          {fa.curriculum.checkAnswer}
+        </button>
+      )}
       {sendFailed && outcome === null && (
         <p role="alert" className="rounded-md border border-error bg-card p-3 text-small text-ink">
           {offline ? fa.curriculum.gradingOfflineNote : fa.curriculum.gradingUnavailable}
         </p>
       )}
+      {/* the WRONG verdict + the retry ladder (ch1's law): the honest
+          «نادرست» (never a silent lock), the authored explain, the retry
+          button, and — at the ladder bound — the «ادامه» escape instead. */}
+      {wrongShown && !outcome && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-discovery-wrong={wrongCount}
+          className="rounded-md border border-error/60 bg-card p-3"
+        >
+          <p className="flex items-center gap-1.5 text-body font-bold text-error">
+            <CircleAlert aria-hidden className="size-4" />
+            {fa.curriculum.incorrect}
+          </p>
+          {lastWrongFa && <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">{lastWrongFa}</p>}
+          <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">{askWrongCopy(wrongCount)}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            {wrongCount < ASK_MAX_ATTEMPTS ? (
+              <button
+                type="button"
+                data-discovery-retry
+                onClick={() => setWrongShown(false)}
+                className="h-11 min-w-28 cursor-pointer rounded-md border border-ai px-5 text-body font-bold text-ai transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+              >
+                {fa.curriculum.tryAgain}
+              </button>
+            ) : (
+              <Button variant="primary" onClick={onAdvance} className="w-fit" data-discovery-escape>
+                {fa.curriculum.continueBlock}
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
       {outcome && (
-        <div role="status" aria-live="polite" className="rounded-md bg-surface-warm p-3 text-body">
+        <div
+          role="status"
+          aria-live="polite"
+          data-discovery-correct
+          className="rounded-md bg-surface-warm p-3 text-body"
+        >
           {outcome.correct && <p className="font-bold text-success">{fa.curriculum.correct}</p>}
           {outcome.feedbackFa && <p className="mt-1">{outcome.feedbackFa}</p>}
           {outcome.provisional && (
             <p className="mt-1 text-caption font-bold text-ai">{fa.curriculum.gradingOfflineProvisional}</p>
           )}
+          {/* the AUTO-ADVANCE owns the forward motion (ch1's law — no manual
+              «ادامه» next to an automatic advance). */}
         </div>
       )}
     </section>
@@ -3643,16 +3773,28 @@ function CharacterSceneBlock({
   /** PART1-FIX-1: a failed registration is NOT an answered step — the reply
    * stays open for a retry instead of advancing unregistered. */
   const [sendFailed, setSendFailed] = useState(false);
+  /* POST-RELEASE CP17 — the ch1 ask law for the scene replies: the honest
+   * per-step wrong verdict (NEVER «درست» for a wrong answer) + the retry
+   * ladder bound. `wrong[stepIndex]` = graded wrong attempts so far (the
+   * ladder count — never reset by the retry); `wrongShown` = the panel's
+   * visibility (the «تلاش دوباره» clears it, exactly like ch1's retry). */
+  const [wrong, setWrong] = useState<Record<number, number>>({});
+  const [wrongShown, setWrongShown] = useState<Record<number, boolean>>({});
+  const [provisional, setProvisional] = useState(false);
+  const { arm: armAutoAdvance, cancel: cancelAutoAdvance } = useAskAutoAdvance(advance);
 
   const visible = block.steps.slice(0, stepIndex + 1);
   const current = block.steps[stepIndex];
   const replySpec = current?.userReply;
-  const finished = stepIndex === block.steps.length - 1 && reply[stepIndex];
+  /* POST-RELEASE CP17 — `finished` is gone: the answered gate is now the
+   * ask's own law (correct = auto-advance; wrong = retry/escape inside the
+   * ask panel; narration keeps its manual «ادامه»). */
 
-  const advance = () => {
+  function advance() {
+    cancelAutoAdvance();
     if (stepIndex < block.steps.length - 1) setStepIndex(stepIndex + 1);
     else onSceneDone();
-  };
+  }
 
   const submitReply = async () => {
     if (!replySpec) return;
@@ -3677,9 +3819,32 @@ function CharacterSceneBlock({
     );
     /* PART1-FIX-1: on a transport failure the step is NOT marked answered —
      * the reply panel stays open (the «ادامه» gate needs a real registration). */
-    if (result) setReply((r) => ({ ...r, [stepIndex]: { ok: result.correct } }));
-    else setSendFailed(true);
+    if (result) {
+      if (result.correct) {
+        /* POST-RELEASE CP17 — ch1's law: a CORRECT reply = the honest
+         * «درست» + AUTO-ADVANCE on the shared EXPERIENCE delay (a first-try
+         * correct is quicker; a correct after retries holds the longer
+         * read beat). No manual «ادامه» on the correct path — the system
+         * advances, exactly like ExerciseSession. */
+        setReply((r) => ({ ...r, [stepIndex]: { ok: true } }));
+        armAutoAdvance((wrong[stepIndex] ?? 0) === 0);
+      } else {
+        /* WRONG: never «درست», never a closed ask — the honest verdict +
+         * the retry ladder (the escape unlocks at the bound). */
+        setWrong((w) => ({ ...w, [stepIndex]: (w[stepIndex] ?? 0) + 1 }));
+        setWrongShown((s) => ({ ...s, [stepIndex]: true }));
+      }
+      setProvisional(result.provisional === true);
+    } else setSendFailed(true);
     setBusy(false);
+  };
+
+  /* The ladder-exhausted escape (ch1's attempt-3 «ادامه»): the server saw
+   * every graded attempt; the step is left answered-wrong and the walk
+   * continues (SKL-013 keeps the key server-side — no faked reveal). */
+  const escapeStep = () => {
+    setReply((r) => (r[stepIndex] ? r : { ...r, [stepIndex]: { ok: false } }));
+    advance();
   };
 
   return (
@@ -3796,6 +3961,47 @@ function CharacterSceneBlock({
                 >
                   {fa.curriculum.checkAnswer}
                 </Button>
+                {/* POST-RELEASE CP17 — the honest WRONG verdict + ch1's retry
+                    ladder: NEVER «درست» for a wrong answer (the old render
+                    showed the success line for every registered outcome);
+                    the ask stays open — change the selection and «بررسی»
+                    again; at the ladder bound the «ادامه» escape replaces the
+                    retry (every attempt was server-registered). */}
+                {wrongShown[i] && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    data-scene-wrong={wrong[i] ?? 0}
+                    className="rounded-md border border-error/60 bg-card p-3"
+                  >
+                    <p className="flex items-center gap-1.5 text-body font-bold text-error">
+                      <CircleAlert aria-hidden className="size-4" />
+                      {fa.curriculum.incorrect}
+                    </p>
+                    <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">
+                      {askWrongCopy(wrong[i] ?? 1)}
+                    </p>
+                    {provisional && (
+                      <p className="mt-1 text-caption font-bold text-ai">{fa.curriculum.gradingOfflineProvisional}</p>
+                    )}
+                    <div className="mt-2 flex flex-wrap items-center gap-3">
+                      {(wrong[i] ?? 0) < ASK_MAX_ATTEMPTS ? (
+                        <button
+                          type="button"
+                          data-scene-retry
+                          onClick={() => setWrongShown((w) => ({ ...w, [i]: false }))}
+                          className="h-11 min-w-28 cursor-pointer rounded-md border border-ai px-5 text-body font-bold text-ai transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+                        >
+                          {fa.curriculum.tryAgain}
+                        </button>
+                      ) : (
+                        <Button variant="primary" onClick={escapeStep} className="w-fit" data-scene-escape>
+                          {fa.curriculum.continueBlock}
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
             {sendFailed && i === stepIndex && !answered && (
@@ -3803,31 +4009,37 @@ function CharacterSceneBlock({
                 {offline ? fa.curriculum.gradingOfflineNote : fa.curriculum.gradingUnavailable}
               </p>
             )}
-            {answered && (
+            {answered && answered.ok && (
               <p role="status" aria-live="polite" className="mt-3 flex items-center gap-1.5 text-body text-success">
                 <CheckCircle2 aria-hidden className="size-4" />
                 {fa.curriculum.correct}
+                {provisional && i === stepIndex && (
+                  <span className="text-caption font-bold text-ai"> — {fa.curriculum.gradingOfflineProvisional}</span>
+                )}
+              </p>
+            )}
+            {answered && !answered.ok && (
+              /* the ESCAPED step keeps its honest wrong marker — the verdict
+               * stays visible in the scene history (never «درست»). */
+              <p role="status" className="mt-3 flex items-center gap-1.5 text-body font-bold text-ink-soft">
+                <CircleAlert aria-hidden className="size-4" />
+                {fa.curriculum.incorrect}
               </p>
             )}
           </article>
         );
       })}
 
-      {/* ISSUE #147: a step WITHOUT a userReply (pure narration beat) must still
-          be advanceable — its «ادامه» renders immediately, because there is
-          nothing to answer. A reply-bearing step keeps the answered gate: the
-          scene advances only on a real registration (PART1-FIX-1). Without
-          this, a multi-step scene whose early steps are narration-only locks at
-          its first step forever (stn-fm01-09-integrate / blk-i1-scene). */}
-      {(reply[stepIndex] || !current?.userReply) && !finished && (
+      {/* ISSUE #147: a step WITHOUT a userReply (pure narration beat) keeps
+          its manual «ادامه» — there is nothing to grade, so the button must
+          render immediately (never a lock at a narration-only step).
+          POST-RELEASE CP17 — ch1's law: after a CORRECT reply there is NO
+          manual «ادامه» — the AUTO-ADVANCE owns the forward motion (a manual
+          button next to an automatic advance read as duplication/confusion;
+          a wrong reply keeps its own retry/escape inside the ask panel). The
+          last step's advance() routes to onSceneDone() the same way. */}
+      {!current?.userReply && (
         <Button variant="primary" onClick={advance} className="w-fit">
-          {fa.curriculum.continueBlock}
-        </Button>
-      )}
-      {finished && (
-        <Button variant="primary" onClick={onSceneDone} className="w-fit">
-          {/* TL-10 §6/§7: a plain forward action — never a status text posed as
-             a button, and a normal action is never red. */}
           {fa.curriculum.continueBlock}
         </Button>
       )}

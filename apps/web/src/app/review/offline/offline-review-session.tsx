@@ -114,7 +114,7 @@ export function OfflineReviewSession() {
       <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center gap-4 px-6 pb-nav-safe">
         <span
           aria-hidden
-          className="grid size-14 place-items-center rounded-2xl bg-indigo text-h2 font-black text-paper"
+          className="grid size-14 place-items-center rounded-md bg-indigo text-h2 font-black text-paper"
         >
           は
         </span>

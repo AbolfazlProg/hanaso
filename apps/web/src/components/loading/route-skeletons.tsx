@@ -15,6 +15,8 @@
  */
 import type { ReactNode } from 'react';
 
+import { fa } from '@/messages/fa';
+
 /** One shimmer line — the universal placeholder unit. */
 function Line({ className = '' }: { className?: string }) {
   return <span aria-hidden className={`ink-shimmer block rounded bg-surface-warm ${className}`} />;
@@ -29,12 +31,15 @@ function Box({ className = '' }: { className?: string }) {
 function PageFrame({ mainClass, children }: { mainClass: string; children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col" role="status" aria-label="در حال بارگذاری…">
-      {/* the nav the loaded page renders — same top bar geometry */}
+      {/* the nav the loaded page renders — same top bar geometry. The brand
+       * slot mirrors the REAL header since CP10: the seal mark + هاناسو +
+       * the connection pip (a mark-size box, a wordmark line, a dot). */}
       <header className="sticky top-0 z-30 border-b-2 border-indigo bg-paper/95">
         <nav className="mx-auto flex h-14 w-full max-w-3xl items-center gap-1 px-4">
           <span className="me-auto flex items-center gap-2">
-            <span aria-hidden className="ink-shimmer inline-block size-2.5 rounded-full bg-surface-warm" />
+            <span aria-hidden className="ink-shimmer inline-block size-8 rounded-sm bg-surface-warm" />
             <Line className="h-4 w-12" />
+            <span aria-hidden className="ink-shimmer inline-block size-2.5 rounded-full bg-surface-warm" />
           </span>
           <Line className="h-4 w-14" />
           <Line className="h-4 w-14" />
@@ -269,7 +274,7 @@ export function StationRouteSkeleton() {
 
 /* ---------------------------------------------------- REVIEW HUB — app/review/page.tsx */
 
-/** Mirrors the review hub: the «مرور همه» primary door (rounded-2xl
+/** Mirrors the review hub: the «مرور همه» primary door (rounded-lg
  *  border-2 border-indigo bg-indigo p-5), the category door rows, the
  *  library row, the offline box, the FSRS explainer. */
 export function ReviewHubRouteSkeleton() {
@@ -280,8 +285,8 @@ export function ReviewHubRouteSkeleton() {
         <Line className="h-4 w-64" />
       </header>
       <div className="flex flex-col gap-3">
-        {/* the primary door — the real one is the indigo rounded-2xl card */}
-        <div className="relative overflow-hidden rounded-2xl border-2 border-indigo bg-indigo p-5">
+        {/* the primary door — the real one is the indigo rounded-lg card */}
+        <div className="relative overflow-hidden rounded-lg border-2 border-indigo bg-indigo p-5">
           <span className="flex items-center justify-between gap-2">
             <Line className="h-6 w-32" />
             <Box className="h-7 w-20 rounded-full" />
@@ -291,7 +296,7 @@ export function ReviewHubRouteSkeleton() {
         </div>
         {/* the category doors */}
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={`cat-${i}`} className="flex flex-col gap-1 rounded-2xl border-2 border-indigo/30 bg-card p-5">
+          <div key={`cat-${i}`} className="flex flex-col gap-1 rounded-lg border-2 border-indigo/30 bg-card p-5">
             <span className="flex items-center justify-between gap-2">
               <Line className="h-6 w-24" />
               <Box className="h-6 w-16 rounded-full" />
@@ -301,9 +306,9 @@ export function ReviewHubRouteSkeleton() {
           </div>
         ))}
         {/* the library door */}
-        <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-ink-faint/50 bg-card p-5">
+        <div className="flex items-center justify-between gap-3 rounded-lg border-2 border-ink-faint/50 bg-card p-5">
           <span className="flex items-center gap-3">
-            <Box className="size-11 rounded-xl" />
+            <Box className="size-11 rounded-md" />
             <span className="flex flex-col gap-1">
               <Line className="h-5 w-24" />
               <Line className="h-3 w-32" />
@@ -312,7 +317,7 @@ export function ReviewHubRouteSkeleton() {
           <Box className="size-5 rounded" />
         </div>
         {/* the offline box */}
-        <div className="flex flex-col gap-3 rounded-2xl border-2 border-indigo/30 bg-card p-5">
+        <div className="flex flex-col gap-3 rounded-lg border-2 border-indigo/30 bg-card p-5">
           <Line className="h-5 w-36" />
           <div className="flex flex-wrap gap-2">
             <Box className="h-11 w-24 rounded-md" />
@@ -329,7 +334,7 @@ export function ReviewHubRouteSkeleton() {
 /* ------------------------------------------------------- LIBRARY — app/library/page.tsx */
 
 /** Mirrors the library: the title row, the tab pills, the search bar + the
- *  filter chip row, then the repository rows (rounded-xl cards). */
+ *  filter chip row, then the repository rows (rounded-lg cards). */
 export function LibraryRouteSkeleton() {
   return (
     <PageFrame mainClass="mx-auto flex w-full max-w-2xl flex-col px-4 pb-nav-safe pt-4 sm:pt-6 md:pb-16">
@@ -342,9 +347,9 @@ export function LibraryRouteSkeleton() {
           <Box key={`tab-${i}`} className="h-8 w-24 rounded-full" />
         ))}
       </nav>
-      {/* the search bar (rounded-xl border-2) + the filter chips */}
+      {/* the search bar (rounded-lg border-2) + the filter chips */}
       <div className="mb-3 flex flex-col gap-2">
-        <Box className="flex h-11 items-center rounded-xl border-2 border-ink-faint/50 bg-card px-3" />
+        <Box className="flex h-11 items-center rounded-lg border-2 border-ink-faint/50 bg-card px-3" />
         <div className="flex flex-wrap gap-2">
           <Box className="h-9 w-24 rounded-full" />
           <Box className="h-9 w-20 rounded-full" />
@@ -362,7 +367,7 @@ export function LibraryRouteSkeleton() {
         {Array.from({ length: 3 }).map((_, i) => (
           <li
             key={`lib-${i}`}
-            className="flex w-full flex-col gap-1 rounded-xl border-2 border-ink-faint/30 bg-card p-4"
+            className="flex w-full flex-col gap-1 rounded-lg border-2 border-ink-faint/30 bg-card p-4"
           >
             <span className="flex w-full items-center justify-between gap-2">
               <span className="flex min-w-0 flex-col gap-0.5">
@@ -427,30 +432,85 @@ export function StatsRouteSkeleton() {
 
 /* ------------------------------------------------------ SETTINGS — app/settings/page.tsx */
 
-/** Mirrors /settings: the category cards (flex flex-col gap-4 rounded-md
- *  border-2 border-ink-faint bg-card p-5) with the icon+title row and the
- *  settings rows inside. */
+/** Mirrors /settings (POST-RELEASE CP12 — the FIDELITY rewrite): the real
+ *  page is the categorized shell (FINAL-UX CP-7) — the category chips (real
+ *  titles from the SAME fa.settingsCategories strings the loaded page uses)
+ *  + the active panel (its h2 + the account category's THREE cards:
+ *  profile form, learner id, security door) + the version section + the
+ *  review CTA. Desktop mirrors the side-nav layout (md:w-56 + panel). */
 export function SettingsRouteSkeleton() {
+  const categories = [
+    fa.settingsCategories.account,
+    fa.settingsCategories.appearance,
+    fa.settingsCategories.learning,
+    fa.settingsCategories.notifications,
+    fa.settingsCategories.interactions,
+  ];
   return (
-    <PageFrame mainClass="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 pb-nav-safe pt-6 sm:px-6 md:pb-10">
-      <header className="flex flex-col gap-1">
-        <Line className="h-8 w-24" />
-        <Line className="h-3 w-64" />
+    <PageFrame mainClass="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 pb-nav-safe pt-10 md:pb-12">
+      {/* the page header — h1 + lead */}
+      <header className="flex flex-col gap-2">
+        <Line className="h-8 w-32" />
+        <Line className="h-4 w-72" />
       </header>
-      {Array.from({ length: 3 }).map((_, i) => (
-        <section key={`set-${i}`} className="flex flex-col gap-4 rounded-md border-2 border-ink-faint bg-card p-5">
-          <span className="flex items-center gap-2">
-            <Box className="size-4 rounded" />
-            <Line className="h-4 w-28" />
-          </span>
-          {Array.from({ length: 2 }).map((_, j) => (
-            <div key={`row-${i}-${j}`} className="flex flex-col gap-1.5">
-              <Line className="h-4 w-24" />
-              <Line className="h-3 w-2/3" />
-            </div>
+
+      {/* the categorized shell — nav chips + the active panel */}
+      <div className="flex flex-col gap-6 md:flex-row md:items-start">
+        <nav
+          aria-hidden
+          className="flex shrink-0 gap-2 overflow-x-auto pb-1 md:sticky md:top-20 md:w-56 md:flex-col md:pb-0"
+        >
+          {categories.map((title, i) => (
+            <span
+              key={`cat-${i}`}
+              className={[
+                'flex min-h-11 shrink-0 items-center gap-2 rounded-md px-4 text-small font-bold md:w-full md:justify-start',
+                i === 0 ? 'bg-indigo-wash text-indigo' : 'text-ink-soft',
+              ].join(' ')}
+            >
+              <Box className="size-4 rounded" />
+              {title}
+            </span>
           ))}
-        </section>
-      ))}
+        </nav>
+        <div className="min-w-0 flex-1">
+          {/* the active panel: its h2 + the account category's real cards */}
+          <div className="flex flex-col gap-4">
+            <h2 className="flex items-center gap-2 text-h3 font-black text-indigo">
+              <Box className="size-4 rounded" />
+              {categories[0]}
+            </h2>
+            {/* card 1 — the profile form: name label + input + save button */}
+            <section className="flex flex-col gap-4 rounded-md border-2 border-ink-faint bg-card p-5">
+              <span className="flex flex-col gap-1.5">
+                <Line className="h-3 w-20" />
+                <span className="ink-shimmer block h-11 w-full rounded-md bg-surface-warm" />
+              </span>
+              <span className="ink-shimmer block h-11 w-28 rounded-md bg-surface-warm" />
+            </section>
+            {/* card 2 — the learner id: title + mono id + hint */}
+            <section className="flex flex-col gap-4 rounded-md border-2 border-ink-faint bg-card p-5">
+              <Line className="h-4 w-24" />
+              <Line className="h-3 w-40" />
+              <Line className="h-3 w-2/3" />
+            </section>
+            {/* card 3 — the security door: title + hint + the door button */}
+            <section className="flex flex-col gap-4 rounded-md border-2 border-ink-faint bg-card p-5">
+              <Line className="h-4 w-20" />
+              <Line className="h-3 w-2/3" />
+              <span className="ink-shimmer block h-11 w-32 rounded-md bg-surface-warm" />
+            </section>
+          </div>
+        </div>
+      </div>
+
+      {/* the version section */}
+      <section className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-ink-faint bg-card p-4">
+        <Line className="h-4 w-20" />
+        <Line className="h-3 w-36" />
+      </section>
+      {/* the review CTA */}
+      <span className="ink-shimmer block h-11 w-28 rounded-md bg-surface-warm" />
       <BottomBarGhost />
     </PageFrame>
   );

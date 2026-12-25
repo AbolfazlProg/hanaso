@@ -1,0 +1,19 @@
+{
+  "checkpoint": "CP18",
+  "date": "2026-12-25",
+  "pass": 21,
+  "fail": 0,
+  "checks": {
+    "method_cards_act_scrolls": true,
+    "recovery_email_full_chain_real_smtp": true,
+    "otp_extracted_from_real_mail": true,
+    "link_persisted_refresh_safe": true,
+    "rate_limit_1_per_min": true,
+    "duplicate_ownership_rejected": true,
+    "unlink_then_new_email_change": true,
+    "two_real_browsers_sessions": true,
+    "confirm_first_dismiss_noop": true,
+    "other_device_token_died": true,
+    "current_device_survives": true
+  }
+}

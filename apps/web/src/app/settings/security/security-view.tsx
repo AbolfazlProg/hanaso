@@ -16,8 +16,11 @@ import { AtSign, BadgeCheck, KeyRound, Laptop, Mail, ShieldCheck, TriangleAlert 
 import { Button } from '@/components/ui/button';
 import { AUTH_INPUT_BASE, AuthBanner, AuthField, PasswordField } from '@/components/auth/auth-fields';
 import { PhraseBackupPanel } from '@/components/auth/phrase-backup-panel';
+import { SecuritySectionsGhost } from './security-ghost';
 import { fa } from '@/messages/fa';
 import { validatePassword, validateUsername } from '@/modules/auth/password-policy';
+import { notify } from '@/modules/notifications/emit';
+import { clientLocalDayKey } from '@/modules/notifications/local-time';
 
 interface MethodRow {
   provider: string;
@@ -145,6 +148,15 @@ export function SecurityView() {
       setNewPassword('');
       setNewConfirm('');
       setOk(hasNow ? fa.auth.passwordChangeOk : fa.auth.passwordSetOk);
+      /* POST-RELEASE CP13 — the security event reaches the in-app track
+       * right after the REAL success (session-scoped: the confirmation
+       * belongs to THIS act, not to the day). */
+      notify({
+        category: 'security',
+        title: fa.inAppNotifications.securityPasswordTitle,
+        body: fa.inAppNotifications.securityPasswordBody,
+        dedupe: { key: 'password-changed', scope: 'session', dayKey: clientLocalDayKey() },
+      });
       await load();
     } finally {
       setBusy(false);
@@ -204,8 +216,17 @@ export function SecurityView() {
     setBusy(true);
     try {
       await call(`/api/auth/session/${all ? 'end-all' : 'end'}`, {});
-      if (all) setOk(fa.auth.logoutAllOk);
-      else router.push('/');
+      if (all) {
+        setOk(fa.auth.logoutAllOk);
+        /* POST-RELEASE CP13 — the other-devices logout is a security event
+         * the learner chose to hear about (session-scoped confirmation). */
+        notify({
+          category: 'security',
+          title: fa.inAppNotifications.securityLogoutAllTitle,
+          body: fa.inAppNotifications.securityLogoutAllBody,
+          dedupe: { key: 'logout-all', scope: 'session', dayKey: clientLocalDayKey() },
+        });
+      } else router.push('/');
       router.refresh();
     } finally {
       setBusy(false);
@@ -250,6 +271,14 @@ export function SecurityView() {
       }
       setWizard(null);
       setOk(fa.auth.phraseEnrollOk);
+      /* POST-RELEASE CP13 — a recovery door became active: the recovery
+       * event family speaks once per successful enrollment. */
+      notify({
+        category: 'recovery',
+        title: fa.inAppNotifications.recoveryTitle,
+        body: fa.inAppNotifications.recoveryBody,
+        dedupe: { key: 'recovery-phrase', scope: 'session', dayKey: clientLocalDayKey() },
+      });
       await load();
     } finally {
       setBusy(false);
@@ -292,10 +321,36 @@ export function SecurityView() {
   }
 
   if (!data) {
-    return <p className="text-small text-ink-soft">{fa.common.loading}</p>;
+    /* POST-RELEASE CP12 — two honest loading states:
+     *  - the fetch is IN FLIGHT → the structural ghost (security-ghost.tsx,
+     *    the same one the route phase renders — never a floating text line);
+     *  - the fetch FAILED → the honest error + retry, never an eternal
+     *    ghost (the old code left a vanished-API user staring at shimmer
+     *    forever — the ghost had no way out). */
+    if (error) {
+      return (
+        <div className="flex flex-col gap-3">
+          <AuthBanner tone="error">{error}</AuthBanner>
+          <Button type="button" size="main" onClick={() => void load()} className="w-fit">
+            {fa.auth.retryLoad}
+          </Button>
+        </div>
+      );
+    }
+    return <SecuritySectionsGhost />;
   }
 
   const has = (provider: string) => data.methods.some((m) => m.provider === provider);
+
+  /* POST-RELEASE CP18 — the method cards ACT: an INACTIVE method's card
+   * carries the action that leads to its form (the owner's order — no
+   * click-dead rows). The sections below carry the matching
+   * data-security-section anchors. */
+  const scrollToMethodSection = (provider: string) => {
+    document
+      .querySelector(`[data-security-section="${provider}"]`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
   /* Recovery readiness: a password alone cannot save a forgotten password —
    * the owner's rule: nudge until at least ONE recovery door is active. */
   const recoveryReady = has('mnemonic') || has('email') || has('google');
@@ -321,7 +376,7 @@ export function SecurityView() {
       ) : null}
 
       {/* ---- password: change or set ---- */}
-      <section className="flex flex-col gap-3">
+      <section className="flex flex-col gap-3" data-security-section="password">
         <h2 className="flex items-center gap-2 text-lead font-black text-ink">
           <KeyRound aria-hidden className="size-5 text-indigo" />
           {fa.auth.passwordSectionTitle}
@@ -472,7 +527,23 @@ export function SecurityView() {
                   </button>
                 ) : disabledRow ? (
                   <span className="text-caption text-ink-soft">{fa.auth.smsSoon}</span>
-                ) : null}
+                ) : (
+                  /* POST-RELEASE CP18 — the INACTIVE card ACTS: the action
+                   * leads to the method's own form section (the owner's
+                   * order: no click-dead rows). */
+                  <button
+                    type="button"
+                    data-method-card-action={provider}
+                    onClick={() => scrollToMethodSection(provider)}
+                    className="cursor-pointer rounded-sm text-caption font-bold text-ai underline decoration-2 underline-offset-4 transition-colors hover:text-ai-deep focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-shu"
+                  >
+                    {provider === 'password'
+                      ? fa.auth.methodCardSetupPassword
+                      : provider === 'mnemonic'
+                        ? fa.auth.methodCardEnroll
+                        : fa.auth.methodCardLink}
+                  </button>
+                )}
               </div>
             );
           })}
@@ -481,7 +552,10 @@ export function SecurityView() {
 
       {/* ---- the mnemonic activation prompt (never mandatory) ---- */}
       {!has('mnemonic') && !wizard && (
-        <section className="flex flex-col gap-3 rounded-md border-2 border-indigo/40 bg-indigo-wash px-4 py-4">
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-indigo/40 bg-indigo-wash px-4 py-4"
+          data-security-section="mnemonic"
+        >
           <h3 className="flex items-center gap-2 text-body font-black text-indigo">
             <ShieldCheck aria-hidden className="size-5 shrink-0" />
             {fa.auth.mnemonicMissing}
@@ -555,7 +629,10 @@ export function SecurityView() {
 
       {/* ---- linking: email ---- */}
       {!has('email') && (
-        <section className="flex flex-col gap-3 rounded-md border-2 border-indigo/25 px-4 py-4">
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-indigo/25 px-4 py-4"
+          data-security-section="email"
+        >
           <h3 className="text-body font-black text-ink">{fa.auth.emailLinkTitle}</h3>
           <p className="text-small leading-relaxed text-ink-soft">
             {data.featureState.email ? fa.auth.emailLinkBody : fa.auth.emailNotConfigured}
@@ -601,7 +678,10 @@ export function SecurityView() {
 
       {/* ---- linking: google ---- */}
       {!has('google') && (
-        <section className="flex flex-col gap-3 rounded-md border-2 border-indigo/25 px-4 py-4">
+        <section
+          className="flex flex-col gap-3 rounded-md border-2 border-indigo/25 px-4 py-4"
+          data-security-section="google"
+        >
           <h3 className="text-body font-black text-ink">{fa.auth.googleLinkTitle}</h3>
           <p className="text-small leading-relaxed text-ink-soft">
             {data.featureState.google ? fa.auth.googleLinkBody : fa.auth.googleUnconfigured}

@@ -125,7 +125,7 @@ function LearningLoopWait({ early, onGoNow }: { early: LearningLoopSummary; onGo
   }, []);
   const minutes = Math.max(0, Math.ceil((dueMs - nowMs) / 60_000));
   return (
-    <div role="status" className="flex flex-col gap-3 rounded-2xl border-2 border-indigo/40 bg-card p-8 text-center">
+    <div role="status" className="flex flex-col gap-3 rounded-lg border-2 border-indigo/40 bg-card p-8 text-center">
       <p className="text-h3 font-black text-indigo-deep">{fa.reviewHub.earlyBadge}</p>
       <p className="text-body font-bold text-ink">{fa.reviewHub.learningLoopTitle(early.count)}</p>
       <p className="text-small text-ink-soft">{fa.reviewHub.learningLoopNext(minutes)}</p>
@@ -431,7 +431,7 @@ export function AllReviewRunner({
 
   if (loadFailed) {
     return (
-      <div role="alert" className="rounded-2xl border-2 border-error/40 bg-card p-6 text-center">
+      <div role="alert" className="rounded-lg border-2 border-error/40 bg-card p-6 text-center">
         <p className="text-body font-bold text-error">{fa.kanaReview.loadFailed}</p>
         <Link href="/review" className="mt-4 inline-block text-small font-bold text-indigo underline">
           {fa.vocabReview.backToReview}
@@ -467,7 +467,7 @@ export function AllReviewRunner({
       );
     }
     return (
-      <div role="status" className="flex flex-col gap-3 rounded-2xl border-2 border-success/50 bg-card p-8 text-center">
+      <div role="status" className="flex flex-col gap-3 rounded-lg border-2 border-success/50 bg-card p-8 text-center">
         <p className="text-h3 font-black text-success">{fa.reviewHub.reviewAllEmpty}</p>
         <p className="text-small text-ink-soft">{fa.vocabReview.writingDoneBody}</p>
         <div className="mt-2 flex flex-wrap justify-center gap-3">
@@ -543,22 +543,28 @@ export function AllReviewRunner({
           SAME compact corner counter as every other review surface, plus a
           tiny deck tag (functional in a mixed queue). No title, no skip
           button: the card owns the space and skipping is a swipe. */}
-      <SessionHeader
-        counter={fa.vocabReview.counter((primaryOrder?.[index] ?? index + 1) - 1, primaryTotal ?? entries.length)}
-        extraBadge={
-          entry.early
-            ? `${filter === 'all' ? kindLabel : categoryLabel(filter)} · ${fa.reviewHub.earlyBadge}`
-            : filter === 'all'
-              ? kindLabel
-              : categoryLabel(filter)
-        }
-      />
-
-      {advanceErr ? (
-        <p className="text-center text-caption text-amber-700" role="status">
-          وضعیت سرور با تأخیر هم‌گام می‌شود — نگران نباش، پاسخ تو ثبت شده است.
-        </p>
-      ) : null}
+      {/* POST-RELEASE CP11 — the header AND the transient sync-notice live in
+          ONE row-1 block: the section is `grid-rows-[auto_1fr_auto]` and a
+          conditional <p> sibling would become its OWN grid row when it
+          appears, shifting the card stage out of the 1fr row mid-session.
+          One wrapper, stable rows in every state. */}
+      <div className="flex flex-col gap-1">
+        <SessionHeader
+          counter={fa.vocabReview.counter((primaryOrder?.[index] ?? index + 1) - 1, primaryTotal ?? entries.length)}
+          extraBadge={
+            entry.early
+              ? `${filter === 'all' ? kindLabel : categoryLabel(filter)} · ${fa.reviewHub.earlyBadge}`
+              : filter === 'all'
+                ? kindLabel
+                : categoryLabel(filter)
+          }
+        />
+        {advanceErr ? (
+          <p className="text-center text-caption text-amber-700" role="status">
+            وضعیت سرور با تأخیر هم‌گام می‌شود — نگران نباش، پاسخ تو ثبت شده است.
+          </p>
+        ) : null}
+      </div>
 
       {/* the card — rendered by its OWN surface's runner in embedded mode.
        * The KANJI branch reuses the legacy runner's renderer (the kj face
@@ -657,13 +663,13 @@ export function AllReviewRunner({
         !entry.kanjiCard &&
         !entry.grammarCard &&
         !entry.idiomCard ? (
-          <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-ink-faint/50 bg-card p-6 text-center">
+          <div className="flex flex-col items-center gap-3 rounded-lg border-2 border-dashed border-ink-faint/50 bg-card p-6 text-center">
             <p className="text-small text-ink-soft">{fa.review.unknownCard}</p>
             <p className="text-caption text-ink-faint">{fa.review.unknownCardNote}</p>
             <button
               type="button"
               onClick={() => void advance()}
-              className="rounded-full border border-ink/30 px-4 py-1.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
+              className="rounded-md border border-ink/30 px-4 py-1.5 text-caption font-bold text-ink-soft transition-colors hover:bg-indigo-wash"
             >
               {fa.vocabReview.skip}
             </button>

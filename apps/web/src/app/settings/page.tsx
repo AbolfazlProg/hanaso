@@ -4,6 +4,7 @@ import { SiteNav, resolveReviewDueCount, resolveAccountDoor } from '@/components
 import { fa } from '@/messages/fa';
 import { TimezoneSetting } from './timezone-setting';
 import { NotificationSetting } from './notification-setting';
+import { InAppNotificationSettings } from './inapp-notification-settings';
 import { GoalSettings, ReminderSettings } from './goal-reminder-settings';
 import { AppearanceSettings } from './appearance-settings';
 import { DisplayDefaultsForm, ProfileNameForm } from './settings-form';
@@ -155,6 +156,13 @@ export default async function SettingsPage() {
           <Card data-settings-notifications-section>
             <h3 className="text-small font-bold text-ink">{fa.settings.notifTitle}</h3>
             <NotificationSetting />
+          </Card>
+          {/* POST-RELEASE CP13 — the in-app track's own home: eight event
+              families, each independently toggleable (separate from the
+              Web-Push permission above). */}
+          <Card data-settings-inapp-notifications>
+            <h3 className="text-small font-bold text-ink">{fa.inAppNotifications.settingsTitle}</h3>
+            <InAppNotificationSettings />
           </Card>
           <Card data-settings-reminder>
             <ReminderSettings

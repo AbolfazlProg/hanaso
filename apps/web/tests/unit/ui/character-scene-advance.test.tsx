@@ -16,6 +16,13 @@
  * answered-only gate (PART1-FIX-1: a reply step advances on a real
  * registration, never unregistered).
  *
+ * POST-RELEASE CP17 — THE ASK LAW CHANGED (the owner's order: ch2's scene
+ * replies follow ch1's WORKING exercise flow): a CORRECT reply now
+ * AUTO-ADVANCES (the shared EXPERIENCE delay — 1500ms first try) with NO
+ * manual «ادامه» on the correct path; a WRONG reply keeps the ask open with
+ * the honest «نادرست» (never «درست» for a wrong answer) + the retry ladder
+ * (escape at the 3rd attempt). The tests below pin the NEW law.
+ *
  * This test drives the REAL StationRunner with the REAL chapter content
  * (first-meeting-01 → stn-fm01-09-integrate) end-to-end: narration steps
  * advance, the name sentence is built and graded, the wrap-up is reached and
@@ -161,15 +168,18 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
       expect(gradeCalls).toHaveLength(1);
       expect(gradeCalls[0]).toMatchObject({ blockId: 'blk-i11-greeting', stepIndex: 1 });
 
-      // Answered final step → the forward action closes the scene.
-      const finalForward = forward();
-      expect(finalForward, 'the answered final step forwards out of the scene').not.toBeNull();
-      fireEvent.click(finalForward!);
-      // The scene block is done; the station continues to the open-production
-      // block (its own renderer is covered by the open-production tests).
-      await waitFor(() => {
-        expect(screen.queryByText('برای پاسخ به سلام، کدام عبارت مناسب است؟')).toBeNull();
-      });
+      /* CP17 — the correct reply AUTO-ADVANCES (ch1's law): there is NO manual
+       * «ادامه» on the correct path anymore; the scene closes on its own after
+       * the shared EXPERIENCE delay (1500ms first try, capped 4000ms). */
+      expect(forward(), 'no manual «ادامه» next to the automatic advance').toBeNull();
+      await waitFor(
+        () => {
+          /* The scene block is done; the station continues to the open-production
+           * block (its own renderer is covered by the open-production tests). */
+          expect(screen.queryByText('برای پاسخ به سلام، کدام عبارت مناسب است؟')).toBeNull();
+        },
+        { timeout: 6000 },
+      );
     },
   );
 
@@ -211,11 +221,13 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
     });
     expect(gradeCalls[0]).toMatchObject({ blockId: 'blk-i24-correction', stepIndex: 1 });
 
-    // answered → forward closes the scene
-    fireEvent.click(screen.getByRole('button', { name: /^ادامه$/ }));
-    await waitFor(() => {
-      expect(screen.queryByText('برای رد مؤدبانهٔ این حدس، با چه واژه‌ای شروع می‌کنی؟')).toBeNull();
-    });
+    /* CP17 — the correct reply AUTO-ADVANCES; the scene closes on its own. */
+    await waitFor(
+      () => {
+        expect(screen.queryByText('برای رد مؤدبانهٔ این حدس، با چه واژه‌ای شروع می‌کنی؟')).toBeNull();
+      },
+      { timeout: 6000 },
+    );
   });
 
   it(
@@ -276,6 +288,11 @@ describe('StationRunner — ISSUE #147: narration-only scene steps are advanceab
       for (let guard = 0; guard < 48 && !capstone(); guard += 1) {
         const action = await nextAction();
         if (!action) {
+          /* CP17: nextAction ALSO returns null when the capstone appears
+           * mid-wait (the miki scene's correct reply AUTO-ADVANCES into the
+           * name-katakana block — nothing left to click). That is SUCCESS,
+           * not a stall. */
+          if (capstone()) break;
           throw new Error(`k13 walk stalled at guard=${guard}; scene-miki reply registered=${gradeCalls.length}`);
         }
         if (action.radio && action.check) {

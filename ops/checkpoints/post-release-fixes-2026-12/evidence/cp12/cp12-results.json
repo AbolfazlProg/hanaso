@@ -1,0 +1,27 @@
+[
+ {
+  "check": "security client ghost: the stable structure (≥7 sections, ≥4 h2)",
+  "ok": true,
+  "detail": "{'sections': 7, 'h2s': 4, 'ghostLines': 46, 'text': 'تنظیمات و پروفایل\\nامنیت حساب\\n\\nرمز، نام کاربری و راه\\u200cهای بازیابی حساب\\u200cات را از ای'}"
+ },
+ {
+  "check": "security client ghost: shimmer present",
+  "ok": true,
+  "detail": "46"
+ },
+ {
+  "check": "security failed-API: honest error + retry (no eternal ghost)",
+  "ok": true,
+  "detail": "{'retry': True, 'ghostGone': True, 'text': 'تنظیمات و پروفایل\\nامنیت حساب\\n\\nرمز، نام کاربری و راه\\u200cهای بازیابی حساب\\u200cات را از این\\u200cجا مدیری'}"
+ },
+ {
+  "check": "security loaded: the real structure (≥7 sections, ≥5 h2, ≥1 form)",
+  "ok": true,
+  "detail": "{'sections': 8, 'h2s': 5, 'forms': 1}"
+ },
+ {
+  "check": "settings loaded: 5 nav chips + 3 VISIBLE account cards",
+  "ok": true,
+  "detail": "{'navItems': 5, 'cards': 3}"
+ }
+]

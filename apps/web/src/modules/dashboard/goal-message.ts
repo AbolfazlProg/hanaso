@@ -1,10 +1,12 @@
 /**
- * HANASO — the daily-goal MESSAGE law (OFFLINE-FIRST CP-7, 2026-12-23).
+ * HANASO — the daily-goal MESSAGE law (OFFLINE-FIRST CP-7, 2026-12-23;
+ * POST-RELEASE CP15 refines the framing to the owner's exact order).
  *
  * The counting LAW is live since v47 (FINAL-QUALITY CP-5:
  * `activity.todayGoalItems` — today's unique primary items whose
- * post-review due left the local day). CP-7 closes the MESSAGE gaps
- * (G8) — one pure function, four honest states:
+ * post-review due left the local day). CP-7 closed the MESSAGE gaps
+ * (G8); CP15 pins the ZERO-CARD and FEWER-THAN-GOAL framings — one pure
+ * function, four honest states:
  *
  *  - `reached`   — done ≥ goal: the soft «کامل شد» (unchanged);
  *  - `go`        — the queue still has reviewable cards (dueNow > 0):
@@ -14,13 +16,15 @@
  *                  itself (the goal is live again);
  *  - `exhausted` — done < goal, the queue is EMPTY (dueNow = 0), and the
  *                  learner DID review today (todayReviews > 0): the
- *                  POSITIVE message «مرورهای آماده امروز را انجام دادی»
- *                  — the actual count stays honest, the bar never jumps
- *                  to 100%, no failure framing;
+ *                  COMPLETION framing «مرورهای در دسترس امروز تکمیل شد»
+ *                  (CP15) — the day's AVAILABLE cards were completed; the
+ *                  missing count to the goal is never a blame, the count
+ *                  stays honest, the bar never jumps to 100%;
  *  - `quiet`     — done < goal, the queue is empty, and nothing happened
  *                  today (a new user with no due cards, or a day with
- *                  nothing scheduled): the NEUTRAL message — never a
- *                  failure state.
+ *                  nothing scheduled): ALSO completion-framed (CP15) —
+ *                  «مرورهای در دسترس امروز تکمیل شده‌اند» — a zero-card
+ *                  day is never a failure state.
  *
  * The bar law (already live, pinned here): progress = done/goal — a
  * queue-exhausted day NEVER renders 100% unless the goal is truly met.

@@ -6,6 +6,7 @@ import { SiteNav } from '@/components/site-nav';
 import { RecoveryNudge } from '@/components/auth/recovery-nudge';
 import { StreakCard } from '@/components/dashboard/streak-card';
 import { GoalCard } from '@/components/dashboard/goal-card';
+import { HomeNotifications } from '@/components/notifications/home-notifications';
 import { OfflineHomeBox } from '@/components/dashboard/offline-home-box';
 import { ForecastCard } from '@/components/dashboard/forecast-card';
 import { fa } from '@/messages/fa';
@@ -42,7 +43,7 @@ export default async function HomePage() {
    * (ROOT-FIX §7's law, kept) and the forecast still degrades to null on
    * an outage (CP-3's law, kept). */
   const { home, stats, accountDoor, forecast } = await loadHomeData(learnerId);
-  const { view, dateLine, activity, dailyGoal } = home;
+  const { view, dateLine, activity, dailyGoal, reminderEnabled, reminderHour, timezone } = home;
   const reviewDueCount = stats.totalDue;
 
   /* ROOT-FIX §۵: the card's STATE also follows the unified total — a learner
@@ -70,6 +71,19 @@ export default async function HomePage() {
         accountLabel={accountDoor.label}
         active="home"
         reviewDueCount={reviewDueCount}
+      />
+
+      {/* POST-RELEASE CP13 — the home's REAL facts wired to the in-app
+       * notification track (goal reached / streak risk / the chosen-hour
+       * review reminder). The pure law + the dedupe door live in the
+       * module; an outage fires nothing. */}
+      <HomeNotifications
+        activity={activity}
+        dailyGoal={dailyGoal}
+        dueNow={forecast?.dueNow ?? null}
+        reminderEnabled={reminderEnabled}
+        reminderHour={reminderHour}
+        timezone={timezone}
       />
 
       {/* OWNER UI/UX PASS (2026-12-20): pb-nav-safe reserves the REAL bottom

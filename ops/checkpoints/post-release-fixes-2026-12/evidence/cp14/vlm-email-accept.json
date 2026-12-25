@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Shot 1 — Mobile 375px (OTP):** Clean single-column flow; no horizontal overflow visible. Logo lockup (vermilion hanko seal with 話, هاناسو, はなそう) renders crisply. RTL correct — heading, body, and footer all right-aligned; bilingual em-dash footer reads naturally. OTP box is bordered, high-contrast vermilion digits with generous letter-spacing; make sure it's a selectable/plain-text code (text, not image). Typography legible, comfortable line length, whitespace consistent.\n\n**Shot 2 — Desktop 800px (OTP):** Card scales well; padding stays balanced, OTP box keeps proportions without becoming overly wide. Indigo heading, cream canvas, quiet footer consistent with mobile. No layout breakage; RTL ordering of numerals and Persian text correct (\"۱۰ دقیقه\" renders properly). Digits remain letter-spaced and readable. Consider a max-width constraint — already appears enforced (~600px card).\n\n**Shot 3 — Desktop (security-change notice):** Consistent design system; heading, divider, and fine-print paragraph hierarchy matches the OTP template. Text wraps correctly RTL with proper punctuation placement. Footer identical across shots — good brand consistency. No orphaned lines or misordered Latin segments (\"hanaso.ir\" sits correctly in context).\n\nMinor notes: ensure digits use Western numerals consistently (4 9 3 0 2 1) even in RTL context, and verify the OTP is copy-selectable (inline text with user-select, not inside a styled button).\n\n**ACCEPT**",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798186709,
+  "id": "20261225161820febd074c69214692",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261225161820febd074c69214692",
+  "usage": {
+    "completion_tokens": 327,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2443,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2770
+  }
+}

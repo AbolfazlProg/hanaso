@@ -133,10 +133,15 @@ export const fa = {
       `${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(m)} پاسخ`,
     goalCardReach: 'هدف امروز کامل شد.',
     goalCardGo: 'برو سراغ مرور',
-    /* OFFLINE-FIRST CP-7 — the message laws (G8). */
+    /* OFFLINE-FIRST CP-7 — the message laws (G8). POST-RELEASE CP15: the
+     * fewer-than-goal framing follows the owner's exact order — completing
+     * the day's AVAILABLE cards IS completing today's reviews; the missing
+     * count to an arbitrary goal number is never a failure, and the bar
+     * never fakes 100%. */
     goalCardExhausted:
-      'مرورهای آمادهٔ امروز را انجام دادی. امروز کارت بیشتری سرِ قرار نیست — شمارش همین‌جا می‌ماند و با رسیدن کارت‌های تازه، هدف دوباره فعال می‌شود.',
-    goalCardQuiet: 'امروز کارتی سرِ قرار نیست. با رسیدن کارت‌های جدید، هدف همین‌جا فعال می‌شود.',
+      'مرورهای در دسترس امروز تکمیل شد — همهٔ کارت‌های آماده را انجام دادی. کارت بیشتری برای امروز نیست؛ با رسیدن کارت‌های تازه، هدف دوباره فعال می‌شود.',
+    goalCardQuiet:
+      'مرورهای در دسترس امروز تکمیل شده‌اند — کارتی برای مرور امروز در صف نبود. با رسیدن کارت‌های جدید، هدف همین‌جا فعال می‌شود.',
     goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
     goalCardSetCta: 'تنظیم هدف',
     /* FINAL-UX CP-4 — the in-home goal editor (no Settings trip). */
@@ -802,6 +807,11 @@ export const fa = {
     /* ---- owner order 2026-11-21 — the inline anchor dialogue section ---- */
     dialogueSectionTitle: 'مکالمهٔ فصل',
     dialogueInlineNote: 'همین‌جا در درس گوش کن و ببین — بعد به بخش بعدی همین درس ادامه می‌دهی.',
+    /* POST-RELEASE CP16 — the scene-intro fold: the lesson-start
+     * conversation explanation renders a SHORT summary first; the full
+     * text is one tap away, never deleted. */
+    sceneShowMore: 'نمایش بیشتر',
+    sceneShowLess: 'نمایش کمتر',
     /* ---- owner order 2026-11-22 «نمایش بخش منتخب مکالمه» — the focused-line
      * teaching view (ENGINE-REFORM §۳): only the lesson's own dialogue lines
      * render, never the whole conversation. ---- */
@@ -950,6 +960,13 @@ export const fa = {
     tryAgain: 'دوباره تلاش کن',
     correct: 'درست!',
     incorrect: 'نادرست',
+    /* POST-RELEASE CP17 — the shared block-ask law (ch1's flow, every
+     * chapter): the honest wrong-answer copy for the character-scene
+     * replies and the discovery/structured-input asks (the block
+     * comparator carries no F-ladder copy of its own). */
+    askWrongRetry: 'پاسخ درست نبود — انتخاب دیگری را امتحان کن.',
+    askWrongExhausted:
+      'این‌بار پاسخ درست را پیدا نکردی؛ با «ادامه» از این گام رد شو — در تمرین‌های بعدی دوباره به آن برمی‌گردی.',
     showHint: 'سرنخ',
     /* TASK-HANASO-25 (BUG-023): the hint button's loading label */
     hintLoading: 'سرنخ می‌آید…',
@@ -1243,6 +1260,67 @@ export const fa = {
     exitPreview: 'خروج از حالت پیش‌نمایش مالک',
     backHome: 'بازگشت به خانه',
   },
+  /*
+   * اعلان‌های درون‌برنامه‌ای (POST-RELEASE CP13) — مسیر مستقل از Web-Push:
+   * بدون هیچ مجوز مرورگر، داخل همان تبِ باز. هر دسته جداگانه قابل
+   * خاموش‌کردن است؛ پیام‌ها صادق‌اند (یادآور مرور فقط وقتی کارت واقعی
+   * در دسترس باشد).
+   */
+  inAppNotifications: {
+    /* the host (a11y + control) */
+    dismiss: 'بستن اعلان',
+    /* category copy — title/body pairs used by the wiring */
+    reminderTitle: 'وقت مرور هاناسو',
+    reminderBody: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} کارت مرور امروز در دسترس است — چند دقیقه کافی است.`,
+    reminderAction: 'شروع مرور',
+    streakRiskTitle: 'زنجیرهٔ استمرارت در خطر است',
+    streakRiskBody: (n: number) =>
+      `زنجیرهٔ ${new Intl.NumberFormat('fa-IR').format(n)} روزه‌ات امروز هنوز ثبت نشده — یک مرور یا یک درس کافی است تا ادامه پیدا کند.`,
+    streakRiskAction: 'شروع مرور',
+    goalReachedTitle: 'هدف امروز کامل شد',
+    goalReachedBody: (n: number) =>
+      `${new Intl.NumberFormat('fa-IR').format(n)} مرور امروز کامل شد — کارت‌های فردا از همین‌جا شروع می‌شوند.`,
+    lessonTitle: 'ایستگاه کامل شد',
+    lessonBody: (title: string) => `«${title}» با موفقیت تمام شد — مسیر یادگیری به‌روز شد.`,
+    lessonAction: 'ادامهٔ مسیر',
+    syncFailTitle: 'همگام‌سازی ناتمام ماند',
+    syncFailBody:
+      'چند رویداد آفلاین هنوز روی سرور ثبت نشده‌اند. اتصال برقرار شود دوباره تلاش می‌کنیم — چیزی از دست نمی‌رود.',
+    syncRecoveredTitle: 'همگام‌سازی کامل شد',
+    syncRecoveredBody: 'همهٔ رویدادهای آفلاین با موفقیت روی سرور ثبت شدند.',
+    securityPasswordTitle: 'رمز عبور تغییر کرد',
+    securityPasswordBody: 'رمز جدید از همین لحظه اعمال است. اگر این کار مال تو نبود، همین حالا رمز را عوض کن.',
+    securityLogoutAllTitle: 'از همهٔ دستگاه‌ها خارج شدی',
+    securityLogoutAllBody: 'نشست همهٔ دستگاه‌های دیگر باطل شد؛ فقط همین دستگاه متصل ماند.',
+    recoveryTitle: 'روش بازیابی فعال شد',
+    recoveryBody: 'یک راه بازگشت به حساب کاربری اضافه شد — یادت نرود در جایی امن نگهش داری.',
+    /* the settings section (per-category toggles) */
+    settingsTitle: 'اعلان‌های درون‌برنامه‌ای',
+    settingsLead:
+      'اعلان‌های درون‌برنامه‌ای داخل خودِ هاناسو نمایش داده می‌شوند و به هیچ مجوز مرورگر نیاز ندارند. هر دسته را جداگانه روشن یا خاموش کن.',
+    settingsPreview: 'نمایش نمونه',
+    categoryNames: {
+      'review-reminder': 'یادآور مرور روزانه',
+      'streak-risk': 'هشدار خطر استمرار',
+      'streak-kept': 'تثبیت استمرار',
+      'goal-reached': 'کامل‌شدن هدف روزانه',
+      lesson: 'رویدادهای درس و ایستگاه',
+      sync: 'وضعیت همگام‌سازی',
+      security: 'امنیت حساب',
+      recovery: 'بازیابی حساب',
+    } as Record<string, string>,
+    categoryHints: {
+      'review-reminder': 'در ساعت انتخابی یادآور، فقط وقتی کارت مرور واقعاً در دسترس باشد.',
+      'streak-risk': 'عصرِ روزی که زنجیره‌ات هنوز ثبت نشده، یک هشدار.',
+      'streak-kept': 'وقتی زنجیرهٔ استمرار امروز تثبیت می‌شود.',
+      'goal-reached': 'جشن رسیدن به هدف روزانه — فقط یک بار در روز.',
+      lesson: 'تکمیل ایستگاه‌ها و رویدادهای مهم درس.',
+      sync: 'خطاها و بازیابیِ همگام‌سازی آفلاین.',
+      security: 'تغییر رمز، خروج از دستگاه‌ها و رویدادهای امنیتی.',
+      recovery: 'فعال‌کردن روش‌های بازیابی حساب.',
+    } as Record<string, string>,
+  },
   /* Web-Push payloads + the goal card (HOME-DASHBOARD CP-2) */
   push: {
     reminderTitle: 'وقت مرور هاناسو',
@@ -1291,7 +1369,9 @@ export const fa = {
     noAccount: 'حساب نداری؟',
     signupCta: 'ساخت حساب',
     logout: 'خروج',
-    logoutAll: 'خروج از همه دستگاه‌ها',
+    /* POST-RELEASE CP18 — the owner's exact wording: the OTHER devices die,
+     * THIS device stays signed in. */
+    logoutAll: 'خروج از تمام دستگاه‌های دیگر',
     logoutOk: 'از حساب خارج شدی.',
     loginRequired: 'برای این کار باید وارد حساب‌ات شده باشی.',
     /* signup */
@@ -1416,6 +1496,11 @@ export const fa = {
     methodRemoveLastError: 'این تنها روش فعال است — برای حذفش، اول روش دیگری را فعال کن.',
     methodRemoved: 'روش حذف شد.',
     methodPrimaryHint: 'رمز عبور از این‌جا عوض می‌شود، نه حذف.',
+    /* POST-RELEASE CP18 — the inactive method cards ACT: the action leads
+     * to the method's own form section (no click-dead rows). */
+    methodCardSetupPassword: 'تعیین رمز عبور',
+    methodCardEnroll: 'ساخت عبارت بازیابی',
+    methodCardLink: 'اتصال',
     mnemonicMissing: 'عبارت بازیابی نداری',
     mnemonicMissingBody:
       'پیشنهاد می‌کنیم عبارت بازیابی بسازی و ذخیره کنی — اگر رمزت را فراموش کنی، این کلید پشتیبان مستقیم خودت است.',
@@ -1443,12 +1528,13 @@ export const fa = {
     devicesTitle: 'دستگاه‌های متصل',
     deviceCurrent: 'همین دستگاه',
     deviceLastSeen: (d: string) => `آخرین فعالیت ${d}`,
-    logoutAllConfirm: 'از همه دستگاه‌ها خارج می‌شوی — مطمئنی؟',
-    logoutAllOk: 'از همه دستگاه‌ها خارج شدی.',
+    logoutAllConfirm: 'از تمام دستگاه‌های دیگر خارج می‌شوی و همین دستگاه وارد می‌ماند — مطمئنی؟',
+    logoutAllOk: 'از تمام دستگاه‌های دیگر خارج شدی — همین دستگاه همچنان وارد است.',
     /* honest states */
     emailNotConfigured: 'بازیابی و تأیید ایمیل هنوز فعال نشده — سرویس ارسال در حال آماده‌سازی است.',
     smsSoon: 'بازیابی با پیامک هنوز آماده نیست — به‌زودی در دسترس می‌شود.',
     genericError: 'چیزی درست پیش نرفت — دوباره تلاش کن.',
+    retryLoad: 'تلاش دوباره',
     rateLimited: 'تلاش‌ها بیش از حد مجاز بود — کمی بعد دوباره امتحان کن.',
     /* the guest study door (owner 2026-11-25: browsing and lesson LISTS are
      * open to everyone; STARTING a lesson requires an account) */

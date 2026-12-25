@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**QA Review — SceneIntro conversation-explanation card**\n\n**(a) Folded summary with ellipsis** — ✅ State 1: short single-line summary ending in «…» followed by the toggle; not a wall of text. State 3 (mobile) also wraps to 3 lines and ends with «…». State 4 (dark) also ends with «…». Pass.\n\n**(b) «نمایش بیشتر» button** — ✅ Visible in all folded states, teal/blue accent color, right-aligned with the text (RTL), with a ▾ chevron indicating expandability. Clearly tappable size on mobile too. Pass.\n\n**(c) Expanded state** — ✅ State 2 shows the full two-sentence text ending with «…پایان این فصل» and «نمایش کمتر ⌃» toggle present. Ellipsis correctly removed when expanded. Pass.\n\n**(d) RTL typography** — ✅ Right-aligned Persian throughout, comfortable line height, generous card padding, ~16px body text — legible in all states. Pass.\n\n**(e) Dark mode (State 4)** — ⚠️ Mostly OK: text is readable light-on-dark, no broken/inverted colors, border and toggle visible. Minor notes:\n- The card background is very close to the page background; only a thin border separates them — the card feels visually flat compared to the light-mode beige card. Not a break, but reduced affordance.\n- The dark card renders as a *nested* box (an inner bordered container inside the outer card) that doesn't appear in light mode — inconsistent card structure between themes.\n\n**(f) Mobile (State 3)** — ✅ No horizontal overflow, no clipped text, no overlap with the audio-player bar or dialogue card below. The \"1 Issue\" badge overlaps only as a dev-tools overlay, not app UI. Pass.\n\n**Other observations (minor, non-blocking):**\n- State 4 shows a different lesson («مروا — سه ردیف نکست») than States 1–3, so dark-mode *expanded* state was not verifiable — assume parity.\n- In State 1, the ellipsis sits immediately before the toggle («نمی‌نشت… نمایش بیشتر») — reads fine but a line break before the toggle would look cleaner.\n\n**Verdict: ACCEPT** (with two cosmetic dark-mode notes: weak card/page background contrast and inconsistent nested-box structure vs. light theme).",
+        "reasoning_content": "Report findings per checks. Note issues: State 1 folded summary ends \"نمایش بیشتر\" with ellipsis before it — ok. State 4 dark: text appears lower-contrast gray on dark, but readable; the inner box nested oddly, but not broken. State 4 is a different lesson (نکست) but folded card OK. Mobile fine.\n\nDefects: State 2 expanded — no ellipsis, «نمایش کمتر» present. Ellipsis placement: folded summary ends with \"…\" mid-sentence before button — acceptable. Dark mode: card background nearly same as page, thin border; inner nested box seems unnecessary but not a break. Minor: dark mode folded card looks like a nested box; text contrast slightly low. Mobile: no overflow.\n\nAccept with minor notes.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798190984,
+  "id": "20261225172926e05d8b9895234cd3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261225172926e05d8b9895234cd3",
+  "usage": {
+    "completion_tokens": 676,
+    "completion_tokens_details": {
+      "reasoning_tokens": 166
+    },
+    "prompt_tokens": 4717,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5393
+  }
+}

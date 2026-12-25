@@ -176,7 +176,7 @@ export function OfflineManager() {
 
   return (
     <section
-      className="mt-4 flex flex-col gap-4 rounded-2xl border-2 border-indigo/30 bg-card p-5 shadow-card"
+      className="mt-4 flex flex-col gap-4 rounded-lg border-2 border-indigo/30 bg-card p-5 shadow-card"
       data-offline-manager
     >
       <div className="flex flex-col gap-1">

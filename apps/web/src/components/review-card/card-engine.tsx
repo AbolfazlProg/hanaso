@@ -391,7 +391,7 @@ export function ReviewCardShell({
          * plus a FIXED height per breakpoint. Content never resizes the card:
          * a very short and a very long card occupy the SAME box; long content
          * scrolls inside its face (one scroll), the frame stays constant. */
-        className="grid touch-none select-none rounded-2xl border border-ink-faint/25 bg-card shadow-[var(--shadow-raised)]"
+        className="grid touch-none select-none rounded-lg border border-ink-faint/25 bg-card shadow-[var(--shadow-raised)]"
         data-review-card
         {...(surface === 'kana'
           ? { 'data-kana-card': true }

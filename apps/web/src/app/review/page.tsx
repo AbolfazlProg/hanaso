@@ -157,7 +157,7 @@ export default async function ReviewPage() {
           {/* ——— مرور همه: the PRIMARY path (mission §۶) ——— */}
           <Link
             href="/review/all"
-            className="group relative overflow-hidden rounded-2xl border-2 border-indigo bg-indigo p-5 text-paper shadow-card transition-colors hover:bg-indigo-deep"
+            className="group relative overflow-hidden rounded-lg border-2 border-indigo bg-indigo p-5 text-paper shadow-card transition-colors hover:bg-indigo-deep"
             data-review-hub="all"
           >
             <span
@@ -193,7 +193,7 @@ export default async function ReviewPage() {
               <Link
                 key={cat.key}
                 href={cat.href ?? '/review'}
-                className="group flex flex-col gap-1 rounded-2xl border-2 border-indigo/30 bg-card p-5 shadow-card transition-colors hover:border-indigo hover:bg-indigo-wash"
+                className="group flex flex-col gap-1 rounded-lg border-2 border-indigo/30 bg-card p-5 shadow-card transition-colors hover:border-indigo hover:bg-indigo-wash"
                 data-review-hub={cat.key}
               >
                 <span className="flex items-center justify-between gap-2">
@@ -217,7 +217,7 @@ export default async function ReviewPage() {
               <div
                 key={cat.key}
                 aria-disabled
-                className="flex flex-col gap-1 rounded-2xl border-2 border-dashed border-ink-faint/40 bg-surface-warm p-5 opacity-75"
+                className="flex flex-col gap-1 rounded-lg border-2 border-dashed border-ink-faint/40 bg-surface-warm p-5 opacity-75"
                 data-review-hub={`${cat.key}-soon`}
               >
                 <span className="flex items-center justify-between gap-2">
@@ -234,11 +234,11 @@ export default async function ReviewPage() {
           {/* ——— مخزن کارت‌ها: the always-findable library door (mission §۳ج) ——— */}
           <Link
             href="/library"
-            className="group flex items-center justify-between gap-3 rounded-2xl border-2 border-ink-faint/50 bg-card p-5 shadow-card transition-colors hover:border-indigo hover:bg-indigo-wash"
+            className="group flex items-center justify-between gap-3 rounded-lg border-2 border-ink-faint/50 bg-card p-5 shadow-card transition-colors hover:border-indigo hover:bg-indigo-wash"
             data-review-hub="library"
           >
             <span className="flex items-center gap-3">
-              <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-indigo-wash text-indigo-deep">
+              <span aria-hidden className="grid size-11 place-items-center rounded-md bg-indigo-wash text-indigo-deep">
                 <BookOpenText className="size-5" />
               </span>
               <span className="flex flex-col">
@@ -259,14 +259,14 @@ export default async function ReviewPage() {
         <OfflineManager />
 
         {totalDue === 0 ? (
-          <p className="mt-6 rounded-xl border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
+          <p className="mt-6 rounded-lg border border-success/50 bg-card px-4 py-3 text-small text-ink-soft">
             {fa.reviewHub.emptyNote}
           </p>
         ) : null}
 
         {/* ——— §۷: the REAL FSRS logic, honestly explained (PRE-RELEASE
             2026-12-19 — the owner-approved text, structured for mobile) ——— */}
-        <details className="mt-8 rounded-2xl border border-ink-faint/40 bg-card px-5 py-4" data-fsrs-explainer>
+        <details className="mt-8 rounded-lg border border-ink-faint/40 bg-card px-5 py-4" data-fsrs-explainer>
           <summary className="flex cursor-pointer items-center gap-2 text-body font-bold text-indigo-deep">
             <Info aria-hidden className="size-4" />
             {fa.reviewHub.explainTitle}
