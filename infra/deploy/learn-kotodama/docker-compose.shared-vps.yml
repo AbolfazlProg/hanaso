@@ -42,6 +42,11 @@ services:
     extra_hosts:
       # route the SMTP hostname to the docker bridge gateway where postfix
       # submission (587) listens — so TLS validates against mail.hanaso.ir
+      # (CP20 note: nodemailer >= 10 resolves hostnames via dns.resolve4/6
+      # FIRST, which bypasses /etc/hosts — set SMTP_CONNECT_HOST=172.18.0.1
+      # in .env so the app's SMTP transport also targets the bridge; the
+      # extra_hosts entry keeps non-nodemailer resolution (curl, probes)
+      # working. TLS stays strict on the mail.hanaso.ir identity.)
       - 'mail.hanaso.ir:172.18.0.1'
 
     expose: ['3000']
@@ -193,6 +198,8 @@ services:
     extra_hosts:
       # route the SMTP hostname to the docker bridge gateway where postfix
       # submission (587) listens — so TLS validates against mail.hanaso.ir
+      # (CP20: also set SMTP_CONNECT_HOST=172.18.0.1 in .env — see the web
+      # service note above; nodemailer bypasses /etc/hosts.)
       - 'mail.hanaso.ir:172.18.0.1'
 
     mem_limit: 384m

@@ -11,12 +11,21 @@
  *  - the OTP email template carries the code + honest TTL line and a Persian RTL body.
  */
 import { describe, expect, it, beforeEach } from 'vitest';
-import { emailFrom, emailTransportInfo, otpEmailBody, sendEmail } from '@/modules/auth/email';
+import { emailFrom, emailTransportInfo, otpEmailBody, sendEmail, smtpTransportOptions } from '@/modules/auth/email';
 import { OTP_TTL_MS, generateOtpCode } from '@/modules/auth/email-otp';
 import { normalizePhone, sendSmsCode, smsTransportInfo } from '@/modules/auth/sms';
 
 beforeEach(() => {
-  const keys = ['EMAIL_TRANSPORT', 'RESEND_API_KEY', 'EMAIL_FROM', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS'];
+  const keys = [
+    'EMAIL_TRANSPORT',
+    'RESEND_API_KEY',
+    'EMAIL_FROM',
+    'SMTP_HOST',
+    'SMTP_CONNECT_HOST',
+    'SMTP_PORT',
+    'SMTP_USER',
+    'SMTP_PASS',
+  ];
   for (const k of keys) delete process.env[k];
 });
 
@@ -71,6 +80,76 @@ describe('otpEmailBody', () => {
   it('the link variant names the linking purpose', () => {
     const { subject } = otpEmailBody('654321', 'link', 10);
     expect(subject).toContain('اتصال ایمیل');
+  });
+});
+
+describe('smtpTransportOptions — the CP20 bridge-routing law (nodemailer ≥10 dns.resolve4 bypasses /etc/hosts)', () => {
+  it('no SMTP_CONNECT_HOST → the previous behavior exactly (host, port, secure, auth)', () => {
+    const opts = smtpTransportOptions({
+      SMTP_HOST: 'mail.hanaso.ir',
+      SMTP_PORT: '465',
+      SMTP_USER: 'u',
+      SMTP_PASS: 'p',
+    });
+    expect(opts.host).toBe('mail.hanaso.ir');
+    expect(opts.port).toBe(465);
+    expect(opts.secure).toBe(true);
+    expect(opts.tls).toBeUndefined();
+    expect(opts.auth).toEqual({ user: 'u', pass: 'p' });
+  });
+  it('SMTP_CONNECT_HOST (IP) → the TCP target is the bridge IP + the TLS identity pinned to SMTP_HOST', () => {
+    const opts = smtpTransportOptions({
+      SMTP_HOST: 'mail.hanaso.ir',
+      SMTP_CONNECT_HOST: '172.18.0.1',
+      SMTP_PORT: '465',
+      SMTP_USER: 'u',
+      SMTP_PASS: 'p',
+    });
+    expect(opts.host).toBe('172.18.0.1');
+    expect(opts.secure).toBe(true);
+    expect(opts.tls).toEqual({ servername: 'mail.hanaso.ir' });
+  });
+  it('587 keeps STARTTLS (secure:false) under the same pinning', () => {
+    const opts = smtpTransportOptions({
+      SMTP_HOST: 'mail.hanaso.ir',
+      SMTP_CONNECT_HOST: '172.18.0.1',
+      SMTP_PORT: '587',
+      SMTP_USER: 'u',
+      SMTP_PASS: 'p',
+    });
+    expect(opts.secure).toBe(false);
+    expect(opts.tls).toEqual({ servername: 'mail.hanaso.ir' });
+  });
+  it('a NON-IP SMTP_CONNECT_HOST never pins the servername (no broken SNI on hostname targets)', () => {
+    const opts = smtpTransportOptions({
+      SMTP_HOST: 'mail.hanaso.ir',
+      SMTP_CONNECT_HOST: 'smtp-relay.example.com',
+      SMTP_PORT: '465',
+      SMTP_USER: 'u',
+      SMTP_PASS: 'p',
+    });
+    expect(opts.host).toBe('smtp-relay.example.com');
+    expect(opts.tls).toBeUndefined();
+  });
+  it('the QA sink / local dev shape (IP as SMTP_HOST, no connect host) is untouched', () => {
+    const opts = smtpTransportOptions({
+      SMTP_HOST: '127.0.0.1',
+      SMTP_PORT: '3025',
+      SMTP_USER: 'sink',
+      SMTP_PASS: 'sink',
+    });
+    expect(opts.host).toBe('127.0.0.1');
+    expect(opts.tls).toBeUndefined();
+  });
+  it('TLS is NEVER weakened — the pinned shape carries ONLY the servername (no rejectUnauthorized, no insecure overrides)', () => {
+    const opts = smtpTransportOptions({
+      SMTP_HOST: 'mail.hanaso.ir',
+      SMTP_CONNECT_HOST: '172.18.0.1',
+      SMTP_PORT: '587',
+      SMTP_USER: 'u',
+      SMTP_PASS: 'p',
+    });
+    expect(Object.keys(opts.tls ?? {})).toEqual(['servername']); // certificate validation stays default-strict
   });
 });
 
