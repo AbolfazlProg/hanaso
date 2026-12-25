@@ -133,10 +133,15 @@ export const fa = {
       `${new Intl.NumberFormat('fa-IR').format(n)} از ${new Intl.NumberFormat('fa-IR').format(m)} پاسخ`,
     goalCardReach: 'هدف امروز کامل شد.',
     goalCardGo: 'برو سراغ مرور',
-    /* OFFLINE-FIRST CP-7 — the message laws (G8). */
+    /* OFFLINE-FIRST CP-7 — the message laws (G8). POST-RELEASE CP15: the
+     * fewer-than-goal framing follows the owner's exact order — completing
+     * the day's AVAILABLE cards IS completing today's reviews; the missing
+     * count to an arbitrary goal number is never a failure, and the bar
+     * never fakes 100%. */
     goalCardExhausted:
-      'مرورهای آمادهٔ امروز را انجام دادی. امروز کارت بیشتری سرِ قرار نیست — شمارش همین‌جا می‌ماند و با رسیدن کارت‌های تازه، هدف دوباره فعال می‌شود.',
-    goalCardQuiet: 'امروز کارتی سرِ قرار نیست. با رسیدن کارت‌های جدید، هدف همین‌جا فعال می‌شود.',
+      'مرورهای در دسترس امروز تکمیل شد — همهٔ کارت‌های آماده را انجام دادی. کارت بیشتری برای امروز نیست؛ با رسیدن کارت‌های تازه، هدف دوباره فعال می‌شود.',
+    goalCardQuiet:
+      'مرورهای در دسترس امروز تکمیل شده‌اند — کارتی برای مرور امروز در صف نبود. با رسیدن کارت‌های جدید، هدف همین‌جا فعال می‌شود.',
     goalCardSetHint: 'هدفی برای امروز تعیین نکرده‌ای.',
     goalCardSetCta: 'تنظیم هدف',
     /* FINAL-UX CP-4 — the in-home goal editor (no Settings trip). */

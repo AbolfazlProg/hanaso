@@ -120,7 +120,9 @@
 - [x] CP14 — email design + real Gmail send — **DONE 2026-12-25** (the template +
       wire battery complete; the REAL production Gmail send is the release
       gate's first check — the sandbox cannot reach SMTP, see the log entry).
-- [ ] CP15 — daily-goal root fix
+- [x] CP15 — daily-goal root fix — **DONE 2026-12-25** (the completion
+      framing pinned to the owner's exact order; the full scenario matrix
+      unit-tested; the zero-card state browser-verified — evidence/cp15).
 - [ ] CP16 — conversation explanation
 - [ ] CP17 — ch2 exercise flow = ch1
 - [ ] CP18 — account & security (cards / recovery email / other-device logout)
@@ -199,12 +201,10 @@
 
 ## Next step
 
-CP15 — the daily-goal root fix: honest math on UNIQUE main review items that
-EXIT the same-day loop (Again-then-Good = one; Hard alone ≠ exit; Skip/
-Refresh never count; FSRS untouched; no fake cards). Zero-cards / fewer-
-than-goal (the message «مرورهای در دسترس امروز تکمیل شده‌اند», honest goal
-status, same-day new-dues supported) / equal / more — the full matrix
-incl. timezone day-rollover. NOTE for the release gate: after Apply Release,
-run the REAL production email-OTP send to the owner's Gmail + inbox check
-(CP14's production leg — the sandbox's outbound SMTP ports are blocked,
-the sink battery proved the wire, the bridge check is post-deploy).
+CP16 — the lesson conversation explanation: short summary first + explicit
+«نمایش بیشتر» (expand/collapse), RTL right-aligned Persian, readable
+font/line-height, proper padding — for every lesson using the component.
+Also carried: at the release gate, run the REAL production email-OTP send
+to the owner's Gmail + inbox check (CP14's production leg — the sandbox's
+outbound SMTP ports are blocked, the sink battery proved the wire, the
+bridge check is post-deploy).

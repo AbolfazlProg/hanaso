@@ -8,10 +8,11 @@
  *    REACTIVATION state — an exhausted queue that receives new cards
  *    returns here by itself);
  *  - exhausted: done < goal + the queue EMPTY + the learner reviewed
- *    today → the POSITIVE «مرورهای آمادهٔ امروز را انجام دادی» — the
- *    count stays honest and the bar NEVER reaches 100%;
+ *    today → the CP15 COMPLETION framing «مرورهای در دسترس امروز تکمیل
+ *    شد» — the count stays honest and the bar NEVER reaches 100%;
  *  - quiet: done < goal + the queue empty + nothing happened today (the
- *    new user / the quiet day) → the NEUTRAL message, never a failure;
+ *    new user / the quiet day) → ALSO completion-framed (CP15) — never
+ *    a failure;
  *  - the bar law: the percent is done/goal, capped at 100 — a
  *    queue-exhausted day renders < 100% unless truly reached.
  */
@@ -38,17 +39,22 @@ describe('the goal message law (CP-7)', () => {
   it('exhausted: the POSITIVE message — honest count, the bar NEVER 100%', () => {
     const m = goalMessageLaw({ done: 4, dailyGoal: 10, dueNow: 0, todayReviews: 9 });
     expect(m.kind).toBe('exhausted');
-    expect(m.text).toContain('مرورهای آمادهٔ امروز را انجام دادی');
-    expect(m.text).not.toContain('کامل شد');
+    /* POST-RELEASE CP15 — the owner's exact framing: completing the day's
+     * AVAILABLE cards IS completing today's reviews. */
+    expect(m.text).toContain('مرورهای در دسترس امروز تکمیل شد');
+    expect(m.text).not.toContain('هدف امروز کامل شد');
     expect(m.pct).toBe(40); /* < 100 — the honest bar */
     expect(m.pct).toBeLessThan(100);
   });
 
-  it('quiet: the new-user / quiet-day NEUTRAL message (never a failure)', () => {
+  it('quiet: the zero-card day is COMPLETION-framed (never a failure)', () => {
     const m = goalMessageLaw({ done: 0, dailyGoal: 10, dueNow: 0, todayReviews: 0 });
     expect(m.kind).toBe('quiet');
-    expect(m.text).toContain('کارتی سرِ قرار نیست');
-    expect(m.text).not.toContain('انجام دادی'); /* no false accomplishment */
+    /* POST-RELEASE CP15 — the owner's exact order: a zero-card day shows
+     * «مرورهای در دسترس امروز تکمیل شده‌اند», never a failure state. */
+    expect(m.text).toContain('مرورهای در دسترس امروز تکمیل شده‌اند');
+    expect(m.text).not.toContain('ناتمام'); /* no failure framing */
+    expect(m.text).not.toContain('هدف امروز کامل شد'); /* no fake goal-met either */
     expect(m.pct).toBe(0);
   });
 

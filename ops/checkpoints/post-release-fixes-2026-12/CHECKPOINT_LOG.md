@@ -94,6 +94,47 @@
 
 ---
 
+## CP15 — 2026-12-25 — The daily-goal root fix (the completion framing + the full matrix)
+
+- **What**: The owner's three scenarios pinned to the letter. The COUNTING
+  law was already correct and heavily tested (CP-5: unique MAIN items whose
+  post-review due LEFT the local day's loop — Again in-loop never counts,
+  Again-then-Good counts once, two dimensions are one item, skip writes
+  nothing, FSRS untouched, no fake cards). CP15's real work: the MESSAGE
+  framing for the two honest non-goal states.
+- **The framing change** (`goal-message.ts` doc + `fa.ts` copy): the
+  zero-card day (`quiet`) is now COMPLETION-framed exactly as ordered —
+  «مرورهای در دسترس امروز تکمیل شده‌اند — کارتی برای مرور امروز در صف
+  نبود. با رسیدن کارت‌های جدید، هدف همین‌جا فعال می‌شود.» (never a
+  failure state); the fewer-than-goal day (`exhausted`) — «مرورهای در دسترس
+  امروز تکمیل شد — همهٔ کارت‌های آماده را انجام دادی. کارت بیشتری برای
+  امروز نیست؛ با رسیدن کارت‌های تازه، هدف دوباره فعال می‌شود.» (no blame
+  for the absent cards, the bar never fakes 100%).
+- **The matrix (new `tests/unit/goal-law-matrix.test.ts` — 17 tests)**:
+  every scenario chains the REAL laws (the counting law → the message
+  law): zero cards → completion framing + 0% honest bar · 7 of 20 done →
+  «تکمیل» + 35% (never 100%) · = goal → «کامل شد» + 100% · > goal →
+  capped · Again-then-Good same day → ONE item · Hard in-loop → not a
+  completion (a Hard whose due really exits DOES count) · skip → nothing
+  (no event at all) · same-day new dues → reactivation with the count
+  carried + the new review counted (8 unique) · the tz rollover
+  (yesterday's exit never counts today; the 23:50 Tehran near-midnight
+  law; one history, two honest tz readings) · the read-only law (the
+  store's surface is exactly the reader) · no fake cards (count ≤ real
+  items). Plus the 7 goal-message tests updated to the new copy and the
+  existing 35 counting tests untouched and green.
+- **Browser (PG-backed, real Chromium)**: goal set to 20 on a zero-card
+  account → the home card renders the exact completion framing + an
+  honest «۰ از ۲۰ پاسخ» + a 0% bar (screenshot:
+  `evidence/cp15/goal-zero-cards.png`).
+- **Tests**: 194 files / 2137 tests green (17 new) + tsc + eslint clean.
+- **Product behavior changed**: ONLY the two message texts (the quiet and
+  exhausted framings) — the counting law, the FSRS architecture, the bar
+  law and every other surface untouched.
+- **Commit / push**: see below.
+
+---
+
 ## CP14 — 2026-12-25 — Professional HANASO emails (the branded template + the wire battery)
 
 - **What**: ONE professional email identity for every HANASO email — the
