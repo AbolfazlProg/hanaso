@@ -1327,6 +1327,8 @@ export const fa = {
     reminderBody: 'مرورهای امروز منتظر تو هستند — چند دقیقه کافی است.',
     testTitle: 'اعلان آزمایشی هاناسو',
     testBody: 'اگر این را می‌بینی، اعلان‌ها درست کار می‌کنند.',
+    /* CP25 — the test notification's quick action (the final design's door) */
+    testAction: 'شروع مرور',
   },
   /*
    * M2 · AUTH-PASSWORD (owner revision 2026-11-24) — username+password is
