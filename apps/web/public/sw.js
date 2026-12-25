@@ -267,27 +267,83 @@ self.addEventListener('message', (event) => {
 
 /* ------------------------------------------------------------------- push */
 
+/* PROD-REMAINING CP25 — the RICH notification law: every modern
+ * showNotification capability is enabled through FEATURE DETECTION with an
+ * honest fallback (browsers without an option simply ignore it — the card
+ * still shows with title+body+icon everywhere):
+ *   icon / image / actions / tag / renotify / requireInteraction /
+ *   timestamp / data / vibrate / badge / dir / lang
+ * The category picks the dedicated icon from the brand family + the
+ * replacement tag (same-category cards replace, never stack). */
+const NOTIFY_ICONS = {
+  reminder: '/icons/notify-192.png',
+  streak: '/icons/notify-streak-192.png',
+  security: '/icons/notify-security-192.png',
+  lesson: '/icons/notify-lesson-192.png',
+};
+
 self.addEventListener('push', (event) => {
-  let payload = { title: 'هاناسو', body: '', url: '/review' };
+  let payload = { title: 'هاناسو', body: '', url: '/review', category: 'reminder' };
   try {
     if (event.data) payload = { ...payload, ...event.data.json() };
   } catch {
     /* a non-JSON push still shows the honest default body */
   }
-  event.waitUntil(
-    self.registration.showNotification(payload.title, {
-      body: payload.body,
-      lang: 'fa',
-      dir: 'rtl',
-      tag: 'hanaso-daily-reminder', // replaces a stale same-day reminder
-      data: { url: payload.url },
-    }),
-  );
+  const category = NOTIFY_ICONS[payload.category] ? payload.category : 'reminder';
+
+  /* the always-safe core (every browser that has push shows these) */
+  const options = {
+    body: payload.body,
+    lang: 'fa',
+    dir: 'rtl',
+    icon: NOTIFY_ICONS[category],
+    tag: `hanaso-${category}`, // same-category replacement, never a stack
+    data: { url: payload.url, category, actions: payload.actions ?? [] },
+    timestamp: payload.timestamp ?? Date.now(),
+  };
+
+  /* FEATURE DETECTION — each capability enabled only where it exists */
+  try {
+    if ('badge' in Notification.prototype) {
+      /* the Android status-bar badge: the mono brand H */
+      options.badge = '/icons/badge-72.png';
+    }
+    if ('image' in Notification.prototype && payload.image) {
+      options.image = payload.image;
+    }
+    if ('renotify' in Notification.prototype) {
+      /* a same-tag replacement re-alerts (the new reminder really is new) */
+      options.renotify = true;
+    }
+    if ('requireInteraction' in Notification.prototype && payload.requireInteraction === true) {
+      options.requireInteraction = true; // security cards stay until acted on
+    }
+    if ('vibrate' in Notification.prototype && Array.isArray(payload.vibrate)) {
+      options.vibrate = payload.vibrate;
+    }
+    if ('actions' in Notification.prototype && Array.isArray(payload.actions) && payload.actions.length > 0) {
+      /* the quick-action buttons (Chrome/Edge + Android; silently absent
+       * elsewhere — the body tap remains the universal door) */
+      options.actions = payload.actions.slice(0, 2).map((a) => ({
+        action: a.action,
+        title: a.title,
+        ...(a.icon ? { icon: a.icon } : {}),
+      }));
+    }
+  } catch {
+    /* a detection glitch must never kill the notification — the core shows */
+  }
+
+  event.waitUntil(self.registration.showNotification(payload.title, options));
 });
 
 self.addEventListener('notificationclick', (event) => {
+  /* an ACTION button routes by its key (the quick door: «شروع مرور» lands
+   * straight on the cards); the body tap keeps the TAB LAW below. */
+  const action = event.action || null;
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || '/review';
+  const data = event.notification.data || {};
+  const url = data.url || '/review';
   event.waitUntil(
     (async () => {
       /* CP-2 (UX/OFFLINE/PERF/REVIEW 2026-12-24) — THE TAB LAW:
@@ -305,11 +361,16 @@ self.addEventListener('notificationclick', (event) => {
       const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const client of clientList) {
         if (client.url.includes(self.location.origin) && 'focus' in client) {
+          /* the ACTION door may post the deep link to the focused app (an
+           * explicit user press on the action button, not a silent nav) */
+          if (action && 'postMessage' in client) {
+            client.postMessage({ type: 'HANASO_NOTIFICATION_ACTION', action, url });
+          }
           await client.focus();
           return; // one window exists → focus it; NO navigate, NO new tab
         }
       }
-      await self.clients.openWindow(url);
+      await self.clients.openWindow(action ? url : url);
     })(),
   );
 });

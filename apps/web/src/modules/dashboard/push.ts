@@ -158,16 +158,40 @@ let processCache: VapidKeys | null = null;
 
 /* ------------------------------------------------------------------ sending */
 
+/* PROD-REMAINING CP25 — the rich notification payload: every field is
+ * OPTIONAL for the SW (feature detection there degrades honestly); the
+ * categories map to the dedicated icon family + the per-category tags. */
+export type PushCategory = 'reminder' | 'streak' | 'security' | 'lesson';
+
 export interface PushPayload {
   title: string;
   body: string;
   /** Deep link opened on click. */
   url: string;
+  /** The category — picks the icon + the replacement tag (default reminder). */
+  category?: PushCategory;
+  /** A big landscape image (shown by Chrome/Firefox trays when supported). */
+  image?: string;
+  /** Keep the card until the learner acts (desktop Chrome/Edge only). */
+  requireInteraction?: boolean;
+  /** Android vibration rhythm in ms (ignored everywhere else). */
+  vibrate?: number[];
+  /** Epoch ms — older clients sort by this. */
+  timestamp?: number;
+  /** The quick actions (Chrome/Edge + Android only; graceful elsewhere). */
+  actions?: Array<{ action: string; title: string; icon?: string }>;
 }
 
 /** The reminder payload (fa — the learners' language). */
 export function reminderPayload(fa: { title: string; body: string }): PushPayload {
-  return { ...fa, url: '/review' };
+  return {
+    ...fa,
+    url: '/review',
+    category: 'reminder',
+    /* the quick door straight into today's cards */
+    actions: [{ action: 'review-now', title: 'شروع مرور' }],
+    vibrate: [80, 40, 80],
+  };
 }
 
 export interface PushSendReport {

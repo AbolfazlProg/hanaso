@@ -1327,6 +1327,8 @@ export const fa = {
     reminderBody: 'مرورهای امروز منتظر تو هستند — چند دقیقه کافی است.',
     testTitle: 'اعلان آزمایشی هاناسو',
     testBody: 'اگر این را می‌بینی، اعلان‌ها درست کار می‌کنند.',
+    /* CP25 — the test notification's quick action (the final design's door) */
+    testAction: 'شروع مرور',
   },
   /*
    * M2 · AUTH-PASSWORD (owner revision 2026-11-24) — username+password is
@@ -1534,6 +1536,10 @@ export const fa = {
     emailNotConfigured: 'بازیابی و تأیید ایمیل هنوز فعال نشده — سرویس ارسال در حال آماده‌سازی است.',
     smsSoon: 'بازیابی با پیامک هنوز آماده نیست — به‌زودی در دسترس می‌شود.',
     genericError: 'چیزی درست پیش نرفت — دوباره تلاش کن.',
+    /* PROD-REMAINING CP24 — the network failure's own honest vocabulary: a
+     * dead network is never silence (the un-caught fetch bug left buttons
+     * unlocking with NO feedback at all). */
+    networkError: 'ارتباط با سرور برقرار نشد؛ اینترنت را چک کن و دوباره تلاش کن.',
     retryLoad: 'تلاش دوباره',
     rateLimited: 'تلاش‌ها بیش از حد مجاز بود — کمی بعد دوباره امتحان کن.',
     /* the guest study door (owner 2026-11-25: browsing and lesson LISTS are
@@ -1584,7 +1590,7 @@ export const fa = {
     lessonDeleted: 'درس از دستگاه حذف شد؛ رویدادهای همگام‌نشده دست‌نخورده می‌مانند.',
     doorTitle: 'دانلود درس جدید',
     doorHint:
-      'دو درس بعدیِ مسیر واقعی یادگیری‌ات، با حجم تقریبی هرکدام. در حالت دستی، دانلود فقط با دکمهٔ خودت انجام می‌شود.',
+      'پنج درس بعدیِ مسیر واقعی یادگیری‌ات، با حجم تقریبی هرکدام. در حالت دستی، دانلود فقط با دکمهٔ خودت انجام می‌شود.',
     doorShow: 'نمایش درس‌های بعدی',
     doorLoading: 'در حال دریافت فهرست…',
     doorNone: 'الان درس قابل دانلودی روی مسیرت نیست.',
@@ -1653,6 +1659,14 @@ export const fa = {
     statePending: (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} رویداد در انتظار همگام‌سازی است.`,
     stateSynced: 'همهٔ رویدادها ثبت شده است.',
     stateNothing: 'هنوز محتوای آفلاینی آماده نشده است.',
+    /* PROD-REMAINING CP22 — the offline-lifeline copy (the box exists ONLY
+     * when the real connection is gone): the server-unreachable truth is
+     * never dressed up as a plain «no internet». */
+    stateServerPending: (n: number) =>
+      `سرور هاناسو در دسترس نیست؛ ${new Intl.NumberFormat('fa-IR').format(n)} رویداد همین‌جا می‌ماند و با بازگشت اتصال، خودکار ارسال می‌شود.`,
+    stateServerLost: 'سرور هاناسو در دسترس نیست؛ محتوای آفلاین همین دستگاه در دسترس است.',
+    stateOfflineIdle: 'اینترنت نیست؛ درس‌ها و کارت‌های آماده‌شده روی همین دستگاه در دسترس‌اند.',
+    stateOfflineNothing: 'اینترنت نیست؛ هنوز محتوای آفلاینی روی این دستگاه آماده نشده است.',
   },
   offlineReview: {
     title: 'مرور آفلاین',
@@ -1699,6 +1713,27 @@ export const fa = {
     storageUsed: (used: string, quota: string) => `فضای استفاده‌شدهٔ هاناسو روی این دستگاه: ${used} از ${quota}`,
     quotaFull: 'فضای دستگاه کافی نیست؛ کارت‌های کمتری آماده کن یا فایل‌های دیگر را پاک کن.',
     refreshCta: 'به‌روزرسانی بستهٔ آفلاین',
+  },
+  /* PROD-REMAINING CP22 — the ONE compact offline box on /review: both
+   * capabilities (the review deck + the lesson downloads + the storage
+   * line) inside a single small container, NOT two big sections. */
+  offlineBox: {
+    title: 'آفلاین',
+    /* the ONE status line — deck · lessons · pending, dot-separated */
+    statusLine: (deck: number, lessons: number, pending: number) => {
+      const faNum = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
+      const parts: string[] = [];
+      parts.push(deck > 0 ? `${faNum(deck)} کارت آماده` : 'کارت آماده نیست');
+      parts.push(lessons > 0 ? `${faNum(lessons)} درس ذخیره` : 'درسی ذخیره نیست');
+      if (pending > 0) parts.push(`${faNum(pending)} رویداد در انتظار همگام‌سازی`);
+      return parts.join(' · ');
+    },
+    reviewDoorTitle: 'مرور آفلاین',
+    lessonsDoorTitle: 'درس‌های آینده',
+    savedDoorTitle: (n: number) =>
+      `درس‌های ذخیره‌شده روی دستگاه${n > 0 ? ` (${new Intl.NumberFormat('fa-IR').format(n)})` : ''}`,
+    storageLine: (used: string, quota: string) => `فضای هاناسو: ${used} از ${quota}`,
+    storageShort: (used: string) => `فضا: ${used}`,
   },
   /* PHASE-3 CP-5 — interactions: share, haptics, report, undo, back-to-top. */
   interact: {

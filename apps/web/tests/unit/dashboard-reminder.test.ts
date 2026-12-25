@@ -208,7 +208,8 @@ describe('reminder — the service worker contract (structural)', () => {
   it('handles push → showNotification with the fa body', () => {
     expect(sw).toContain("addEventListener('push'");
     expect(sw).toContain('showNotification');
-    expect(sw).toContain("tag: 'hanaso-daily-reminder'");
+    /* CP25 — the per-category replacement tag (same-category cards replace, never stack) */
+    expect(sw).toContain('tag: `hanaso-${category}`');
   });
 
   it('handles notificationclick → focus/open the review url', () => {

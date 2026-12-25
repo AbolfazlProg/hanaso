@@ -32,6 +32,7 @@ import { AizenSeal } from '@/components/curriculum/aizen-seal';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { invalidateLearnerJa } from '@/components/patterns/learner-ja-provider';
+import { runAutoLessonDownload } from '@/modules/offline/lesson-auto';
 import type { ClientExercise } from '@/modules/curriculum/grading';
 import type { ClientStation, ClientTeachingBlock } from '@/modules/curriculum/client-transport';
 import type { Chapter, Station } from '@/modules/curriculum/types';
@@ -1183,6 +1184,12 @@ export function StationRunner(props: StationRunnerProps) {
               action: { label: fa.inAppNotifications.lessonAction, href: '/learn' },
               dedupe: { key: `lesson:${chapterSlug}:${station.slug}`, scope: 'day', dayKey: clientLocalDayKey() },
             });
+            /* PROD-REMAINING CP23 — a FRESH completion moved the frontier:
+             * the auto engine downloads the NEXT five lessons right now
+             * (fire-and-forget; the engine's mode/throttle/lock guards own
+             * the rest). An `already: true` re-complete never re-fires —
+             * the frontier did not move. */
+            void runAutoLessonDownload('completion').catch(() => undefined);
           }
           /*
            * UX-AUDIT #135/#137 (root D — the wrap-up claim follows the REAL

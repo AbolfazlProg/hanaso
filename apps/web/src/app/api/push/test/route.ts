@@ -19,7 +19,19 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (!guard.ok) return guard.response;
 
   try {
-    const payload = { title: fa.push.testTitle, body: fa.push.testBody, url: '/review' };
+    /* CP25 — the TEST notification uses the FINAL production design: the
+     * same rich payload the reminder job sends (the category icon + the
+     * quick action + the vibration), so what the learner tests is EXACTLY
+     * what production delivers. */
+    const payload = {
+      title: fa.push.testTitle,
+      body: fa.push.testBody,
+      url: '/review',
+      category: 'reminder' as const,
+      actions: [{ action: 'review-now', title: fa.push.testAction }],
+      vibrate: [80, 40, 80],
+      timestamp: Date.now(),
+    };
     const report = await sendPushToUser(guard.userId, payload, new PgDashboardPushStore());
     if (report.attempted === 0) {
       return jsonEnvelope(

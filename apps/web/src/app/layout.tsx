@@ -23,8 +23,33 @@ import '@/styles/globals.css';
 
 export const metadata: Metadata = {
   title: 'هاناسو — HANASO',
-  description: 'وب‌سایت آموزش زبان ژاپنی برای فارسی‌زبانان — مکالمه‌محور و مبتنی بر FSRS (در حال ساخت)',
+  description: 'وب‌سایت آموزش زبان ژاپنی برای فارسی‌زبانان — مکالمه‌محور و مبتنی بر FSRS',
   applicationName: 'هاناسو',
+  /* PROD-REMAINING CP25 — the professional link preview: Open Graph +
+   * Twitter Card with the dedicated 1200×630 brand image (the final logo
+   * lockup + the Persian headline, rendered by a real browser engine). */
+  openGraph: {
+    title: 'هاناسو — HANASO',
+    description: 'یادگیری زبان ژاپنی، مکالمه‌محور و بر پایهٔ سیستم مرور هوشمند FSRS.',
+    url: 'https://hanaso.ir',
+    siteName: 'هاناسو',
+    images: [
+      {
+        url: 'https://hanaso.ir/brand/og-1200x630.png',
+        width: 1200,
+        height: 630,
+        alt: 'هاناسو — آموزش مکالمه‌محور زبان ژاپنی برای فارسی‌زبانان',
+      },
+    ],
+    locale: 'fa_IR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'هاناسو — HANASO',
+    description: 'یادگیری زبان ژاپنی، مکالمه‌محور و بر پایهٔ سیستم مرور هوشمند FSRS.',
+    images: ['https://hanaso.ir/brand/og-1200x630.png'],
+  },
   /* PHASE-3 CP-1 — the PWA surface: manifest + icons + standalone display. */
   manifest: '/manifest.webmanifest',
   icons: {

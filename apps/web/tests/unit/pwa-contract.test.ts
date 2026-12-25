@@ -122,7 +122,8 @@ describe('service worker — offline shell, cache policy, safe update', () => {
 
   it('keeps the reminder push + notificationclick contract (CP-2 law)', () => {
     expect(sw).toContain("addEventListener('push'");
-    expect(sw).toContain("tag: 'hanaso-daily-reminder'");
+    /* CP25 — the per-category replacement tag (same-category cards replace, never stack) */
+    expect(sw).toContain('tag: `hanaso-${category}`');
     expect(sw).toContain("addEventListener('notificationclick'");
     expect(sw).toContain('clients.openWindow');
   });

@@ -1,0 +1,136 @@
+{
+  "base": "http://localhost:3123",
+  "at": "2026-12-25T22:51:09.178Z",
+  "results": [
+    {
+      "item": "CP22: Home — the offline box is NOT in the DOM while genuinely online",
+      "ok": true,
+      "note": "0 boxes found"
+    },
+    {
+      "item": "CP26: the NEW logo (Ascending H) renders in the header",
+      "ok": true,
+      "note": "1 marks"
+    },
+    {
+      "item": "CP25: OG meta — image + title present",
+      "ok": true,
+      "note": "https://hanaso.ir/brand/og-1200x630.png · هاناسو — HANASO"
+    },
+    {
+      "item": "CP25: Twitter Card meta present",
+      "ok": true,
+      "note": "summary_large_image"
+    },
+    {
+      "item": "CP25/26: OG 1200×630 serves 200",
+      "ok": true,
+      "note": "HTTP 200"
+    },
+    {
+      "item": "CP25/26: favicon-16 serves 200",
+      "ok": true,
+      "note": "HTTP 200"
+    },
+    {
+      "item": "CP25/26: icon-192 serves 200",
+      "ok": true,
+      "note": "HTTP 200"
+    },
+    {
+      "item": "CP25/26: maskable-512 serves 200",
+      "ok": true,
+      "note": "HTTP 200"
+    },
+    {
+      "item": "CP25/26: notify-192 serves 200",
+      "ok": true,
+      "note": "HTTP 200"
+    },
+    {
+      "item": "CP25/26: badge-72 serves 200",
+      "ok": true,
+      "note": "HTTP 200"
+    },
+    {
+      "item": "QA account: signup flow completed (logged-in, no login door in nav)",
+      "ok": true,
+      "note": "0 login links"
+    },
+    {
+      "item": "CP22: /review — exactly ONE offline box",
+      "ok": true,
+      "note": "1 boxes"
+    },
+    {
+      "item": "CP22: the review capability is INSIDE the box",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "CP22: the lessons capability is INSIDE the box",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "CP22/23: the Auto/Manual/Off mode control is inside the box",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "CP23: the download door lists the 5-lesson frontier",
+      "ok": true,
+      "note": "5 lessons"
+    },
+    {
+      "item": "CP24: the password button shows ITS OWN loading",
+      "ok": true,
+      "note": "aria-busy=true"
+    },
+    {
+      "item": "CP24: the logout buttons stay ENABLED while the password change is in flight",
+      "ok": true,
+      "note": "disabled=false"
+    },
+    {
+      "item": "CP24: after completion ONLY the password button restores",
+      "ok": true,
+      "note": "aria-busy=null"
+    },
+    {
+      "item": "CP24: a dead network shows the honest network banner",
+      "ok": true,
+      "note": "1 banners"
+    },
+    {
+      "item": "CP25: the notification settings surface renders",
+      "ok": true,
+      "note": "7 mentions"
+    },
+    {
+      "item": "CP25: the service worker registers on the app",
+      "ok": true,
+      "note": "registered"
+    },
+    {
+      "item": "QA: no uncaught page errors on the desktop pass",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "CP22 (mobile): Home — no offline box in the DOM while online",
+      "ok": true,
+      "note": "0 boxes"
+    },
+    {
+      "item": "CP26 (mobile): the header + new logo render on the mobile viewport",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "CP22 (mobile): /review — ONE compact offline box, no horizontal overflow",
+      "ok": true,
+      "note": "boxes=1 overflow=false"
+    }
+  ]
+}

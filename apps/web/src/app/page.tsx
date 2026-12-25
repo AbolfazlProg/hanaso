@@ -207,10 +207,12 @@ export default async function HomePage() {
           <GoalCard activity={activity} dailyGoal={dailyGoal} dueNow={forecast?.dueNow ?? null} />
         </div>
 
-        {/* ---- کارت واحد آفلاین (CP-5): the two DIRECT doors (مدیریت محتوای
-         * آفلاین + مرور آفلاین) + the honest status line (the CP-4 derivation
-         * law). The /offline hub and the review box keep their full surfaces —
-         * this is the single entry point on Home, never a duplicate manager. ---- */}
+        {/* ---- کارت واحد آفلاین (CP-5 → PROD-REMAINING CP22): the offline
+         * LIFELINE — rendered ONLY when the REAL connection to the server is
+         * lost (the health probe + engine evidence, never a click). When the
+         * user is genuinely online the component itself returns null: the
+         * box is REMOVED from the DOM entirely (not hidden, no empty card).
+         * The /offline hub keeps its full surfaces. ---- */}
         <OfflineHomeBox />
 
         {/* FINAL-UX CP-5 — the standalone «پیشرفت یادگیری» card is REMOVED

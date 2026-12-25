@@ -510,7 +510,14 @@ export function collectAnswerKeyAssetUrls(key: OfflineAnswerKey | null): string[
  * (nothing speculative), and the pack's size estimate is its byte budget.
  */
 export function collectStationAssetUrls(data: StationRunnerData): string[] {
-  const urls = new Set<string>(['/writing-data/index.json']);
+  /* PROD-REMAINING CP23 — the FULL run-package law: the completion seal's
+   * SFX pair (SEAL_SFX_SOURCES in station-runner.tsx) is part of REALLY
+   * running the lesson offline — the fresh-completion stamp must sound. */
+  const urls = new Set<string>([
+    '/writing-data/index.json',
+    '/audio/sfx/aizen-stamp.opus',
+    '/audio/sfx/aizen-stamp.m4a',
+  ]);
   const chars = new Set<string>();
 
   for (const block of data.station.blocks) {
