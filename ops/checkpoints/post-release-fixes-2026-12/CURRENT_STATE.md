@@ -135,7 +135,15 @@
       incl. the change-path 500 fix, and «خروج از تمام دستگاه‌های دیگر»
       with the current device surviving — two real browsers; 21/21 browser
       checks + VLM ACCEPT — evidence/cp18).
-- [ ] CP19 — regression + browser QA
+- [x] CP19 — regression + browser QA — **DONE 2026-12-25** (static gates
+      green: tsc 0 · eslint · unit 2222/2222 · PG18 integration 133+8; the
+      real-browser battery **19/19 tests, 80/80 checks** — the Kana path
+      closed through the REAL product flow: stn-kana-01 + stn-kana-02
+      walked in the real UI, 5 kana cards enrolled LIVE at completion, the
+      backfill run ×2 + the hub pass prove ZERO duplicate cards, Again →
+      Learning (state 1, due +1min, in the day's loop) → Good → graduation
+      (state 2), the honest waiting state, the goal counting law «۵ از ۵»;
+      evidence/cp19).
 - [ ] CP20 — production release
 
 ## The brand (CP10 result — the reference for every later CP)
@@ -210,14 +218,14 @@
 
 ## Next step
 
-CP19 — the regression + browser QA sweep across every NEW CP (CP10–CP18)
-+ the related OLD areas: unit + integration + typecheck + eslint, real
-browser E2E (mobile + desktop, RTL, dark/light, loading vs loaded), the
-real notification system, all daily-goal scenarios, the ch2 ask flow, the
-recovery-email path, the other-device logout, and the regression for
-Review/FSRS/Offline/Sync/Login. Old CP0–CP9 tests are only RUN for
-regression, never redeveloped.
-Also carried: at the release gate, run the REAL production email-OTP send
-to the owner's Gmail + inbox check (CP14's production leg — the sandbox's
-outbound SMTP ports are blocked, the sink battery proved the wire, the
-bridge check is post-deploy).
+CP20 — the production release: the mission branch
+(`fix/post-release-ux-2026-12` @ the CP19 commit) → PR → full CI → the
+docker build → GHCR → the production-deploy workflow (target_sha = the
+merged main SHA, version label `1.1.0-hanaso50-r01`, apply_sql: none — no
+migrations shipped this mission) → the owner's Apply Release path on
+https://hanaso.ir → production-verify → the real-browser production QA.
+The release authorization was pre-granted by the owner. The REAL
+production email-OTP send to the owner's Gmail + the inbox check (CP14's
+production leg — the sandbox's outbound SMTP ports are blocked, the sink
+battery proved the wire) runs right after Apply Release, together with
+the post-deploy SMTP bridge check.

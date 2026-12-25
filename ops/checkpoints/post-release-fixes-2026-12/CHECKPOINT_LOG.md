@@ -5,6 +5,82 @@
 
 ---
 
+## CP19 — 2026-12-25 — The full regression + browser QA sweep: 19/19 green
+
+- **What**: the mission's regression gate — every NEW CP (CP10–CP18)
+  re-verified in ONE real-browser battery + the four static gates, plus the
+  two remaining Kana-path tests the previous session left open. The
+  battery is `evidence/cp19/cp19-e2e-battery.py` (runner: `cp19-run.sh`);
+  the per-check record is `evidence/cp19/cp19-results.json`.
+- **Static gates at this head**: tsc **0 errors** · eslint clean · unit
+  **2222/2222** (206 files) · PG18 integration **133 passed + 8 skipped**
+  (26 files, the portable PG18 on :54329, fresh `hanaso_cp19` world created
+  through the same migrate+curriculum-seed code paths production uses).
+- **THE KANA PATH (the previously-open pair — closed with the REAL product
+  path, never a lock bypass)**: the previous session's harness hit
+  stn-kana-02's honest prerequisite lock. The lock IS the product's law
+  (t07 pins BOTH faces: the notice deep-links the prerequisite, and the walk
+  API refuses entry 409). The correct independent path walked the real UI:
+  - **t08**: `stn-kana-01-orientation` COMPLETED through the real UI
+    (narration/dialogue/wrap-up «ادامه» walk → the completion CTA) —
+    PG `station_progress = completed`.
+  - **t09**: `stn-kana-02-hira-vowels` COMPLETED through the real UI in
+    ~293s — the five kana-card writing timelines (intro → «شروع تمرین
+    نوشتن» → guided strokes → free strokes → auto-advance; the strokes
+    drawn along the app's own KanjiVG medians), the retrieval/recall/
+    listening exercises answered with the PACK'S OWN answer key
+    (select → «بررسی پاسخ» → verdict → auto-advance), the kana drill
+    deck, the reading examples, the wrap-up → PG `completed`.
+- **The live enrollment + the backfill (t10/t11)**: exactly 5 kana cards
+  (あ-row) enrolled LIVE at completion; the review hub shows the Kana door
+  with «۵ کارت سرِ قرار». `POST /api/review/backfill` run TWICE + the
+  hub's own best-effort pass: **zero new enrollments, zero duplicate
+  cards every time (PG still 5)**. Honest finding recorded: the backfill's
+  R4 scope law keeps the kana chapter out of its kana sweep (the live
+  completion owns it) and `skippedUnknownStations` also lists the card-less
+  orientation station — a diagnostic-accuracy nit in a non-user-facing
+  field, deliberately NOT "fixed" (the owner's rule: no product behavior
+  change without a reason).
+- **Review/FSRS/Learning/Relearning (t12–t14)**: the offline review pack
+  serves the real queue (5 entries); the pinned session survives refresh
+  (the same card returns still revealed); **Again** → PG revlog
+  `rating=again, state=1 (Learning), due +1min` (the card stays in the
+  day's loop — never a second card); **Good** drained the deck through
+  the honest WAITING state («کارت در حلقهٔ یادگیری است» + «الان جلو برو»
+  = the learn-ahead law) to graduation (`state=2 Review`); the home goal
+  counted UNIQUE items honestly («۵ از ۵» after the graduation — not the
+  raw press count).
+- **The other 15 regression tests**: t01 the real signup/logout/login
+  form; t02 the brand mark in the header (desktop+mobile); t03 the
+  zero-card goal law («مرورهای در دسترس امروز تکمیل شده‌اند», bar 0%);
+  t04 the in-app notification preview (light + dark re-ink); t05 the 8
+  per-category toggles + persistence across reload; t06 the settings
+  pages' loaded content (3 method cards); t15 the mobile review geometry
+  (rating row 48px ≤64, card 604px ≥560 — CP11's law); t16 the lesson
+  explanation fold («نمایش بیشتر/کمثر», 134→237 chars, folded back);
+  t17 the ch2 ask flow (select NEVER submits → «بررسی پاسخ» → the honest
+  verdict — CP17's law, replayed through the preview key); t18 the
+  recovery-email chain against the real SMTP sink (202 → the OTP on the
+  wire → extracted from the real MIME → verified → persisted in
+  `auth_identities`); t19 «خروج از تمام دستگاه‌های دیگر» through the
+  REAL UI button (confirm-first, the security notification, the current
+  device survives, the other browser's token dies).
+- **Harness honesty notes** (QA-world artifacts, NOT product bugs): the
+  battery's ~20 logins exhausted the real `login:ip` 40/hour protection —
+  the QA run clears that bucket (`auth_rate_events`, QA DB only) and the
+  product law is untouched; the listening card's centered play button is
+  a deliberate `data-no-flip` zone (the battery taps the card edges like
+  a human); the settings notifications card sits behind its category tab.
+  Zero product-code changes were needed for CP19 — the branch rode
+  CP10–CP18 as-is.
+- **Evidence**: `evidence/cp19/` (the battery + the runner +
+  cp19-results.json: 19/19, 80/80 checks) + 22 screenshots under
+  `download/cp19-e2e/` (the per-test story, incl. the lock notice, the
+  walk completions, the hub's honest door, the waiting state, the
+  two-logout browsers).
+- **Commit / push**: see below.
+
+
 ## CP18 — 2026-12-25 — Account & Security: acting cards, the recovery-email chain, «خروج از تمام دستگاه‌های دیگر»
 
 - **What**: the owner's three orders — (a) the security method cards ACT
