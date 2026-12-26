@@ -86,7 +86,11 @@ export async function POST(req: Request) {
         ? 'کد منقضی شده است — کد تازه بگیر.'
         : verified.outcome === 'too_many_attempts'
           ? 'تلاش‌های ناموفق زیاد است — کد تازه بگیر.'
-          : 'کد درست نیست — دوباره بررسی کن.';
+          : verified.outcome === 'already_used'
+            ? 'این کد قبلاً استفاده شده است — کد تازه بگیر.'
+            : verified.outcome === 'no_active_code'
+              ? 'کدی برای این ایمیل صادر نشده است — ابتدا کد بگیر.'
+              : 'کد درست نیست — دوباره بررسی کن.';
     return authNoStore(NextResponse.json(fail({ code: 'auth/otp_rejected', message }), { status: 401 }));
   }
   const userId = await findUserIdByVerifiedEmail(email);

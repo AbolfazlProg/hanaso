@@ -149,3 +149,52 @@ web-push mocked: breaker trip/cooldown/prune-neutrality/host-isolation, the
 `dashboard-reminder.test.ts` mocks updated for the report shape. Full related
 runs green, `tsc` clean, ESLint clean. The PG-backed ladder numbers execute in
 the CP9 QA battery (tests/integration-pg).
+
+---
+
+## CP3 — 2026-12-26 — email/auth error handling: the scenario matrix + the race laws
+
+**The owner's report**: on a wrong email or an already-taken one, the user
+could not understand what happened or why the operation failed.
+
+**The audit**: the API's Persian envelope was already strong (format → 400
+«نشانی ایمیل معتبر نیست.»; conflict → 409 «این ایمیل به حساب دیگری متصل
+است…» honest on the AUTHENTICATED account page; wrong/expired/capped OTP
+each distinct; send-failure → 502 with the code row retired; transport
+unconfigured → the honest 503). THREE real gaps were found and fixed:
+
+1. **THE OTP REUSE RACE (also CP7 #18 Concurrent OTP Verification)** — the
+   consume was read-then-write: two parallel verifications of the SAME
+   code could BOTH succeed (TOCTOU). Now `UPDATE … WHERE consumed_at IS
+   NULL RETURNING` — the loser gets the honest `already_used`, never a
+   second session. The attempt bump is likewise capped in the WHERE
+   clause (parallel wrong guesses cannot outrun the 5-attempt cap).
+2. **«کد قبلاً استفاده شده» was indistinguishable from «no code issued»**
+   — a consumed row now answers its own outcome + its own Persian
+   sentence on BOTH verify surfaces (link + recover).
+3. **The email-link errors landed in a distant top banner** — now
+   field-level: the OTP family beside the CODE field, the conflict beside
+   the EMAIL field, transport/rate/session stay form-level; client-side
+   fail-fast (bad format / non-6-digit never pay a round-trip); the
+   entered values are NEVER wiped by an error path (only success clears).
+
+**The full scenario coverage verified** (the owner's 13): bad format ✓
+(client+server), already-on-this-account ✓ (re-verify path, verifiedAt
+refresh), belongs-to-another ✓ (409, account-page-only honesty — the PUBLIC
+forms stay enumeration-neutral: login keeps the identical 'invalid'
+answer; the email request/verify never confirm account existence),
+previously-verified ✓, wrong OTP ✓, expired OTP ✓ («مهلت اعتبار کد تمام
+شده است — کد جدید درخواست کن.»), reused OTP ✓ (NEW), rate-limited ✓
+(request 1/min+5/h destination, 10/h IP; verify 10/h), send failure ✓,
+offline ✓ (`fa.auth.networkError` — the client never shows a fake success),
+session expired ✓ (401 with routing sentences), unexpected response ✓
+(genericError fallback), DB error ✓ (500 envelope, no internals).
+
+**Files**: `email-otp.ts` (atomic consume + capped bump + already_used),
+`email/verify/route.ts` + `recover/email/verify/route.ts` (the new
+sentences), `security-view.tsx` (field-level wiring + fail-fast).
+
+**Tests**: `tests/unit/auth-email-errors.test.ts` (NEW, 14 laws — the
+scenario matrix, the no-internals scan over every user-facing message, the
+race laws, the field law, anti-enumeration) + `auth-email-sms.test.ts`
+(20) + `account-door.test.tsx` (4) all green; `tsc` clean; ESLint clean.

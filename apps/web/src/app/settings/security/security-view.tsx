@@ -111,6 +111,11 @@ export function SecurityView() {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [codeSent, setCodeSent] = useState(false);
+  /* CP3 — FIELD-LEVEL errors: the message lands beside the exact field it
+   * is about, the invalid field is marked, and the entered values are
+   * NEVER wiped by a temporary error (only success clears them). */
+  const [emailFieldError, setEmailFieldError] = useState<string | null>(null);
+  const [codeFieldError, setCodeFieldError] = useState<string | null>(null);
 
   /* mnemonic enroll wizard */
   const [wizard, setWizard] = useState<{ registrationId: string; words: string[]; positions: number[] } | null>(null);
@@ -338,15 +343,27 @@ export function SecurityView() {
   }
 
   async function requestLinkCode() {
+    /* CP3 — fail fast: a bad format never pays a round-trip */
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setEmailFieldError('فرمت ایمیل واردشده صحیح نیست.');
+      return;
+    }
+    setEmailFieldError(null);
+    setCodeFieldError(null);
     if (!beginAction('email-code')) return;
     setError(null);
     setOk(null);
     try {
-      const { res, json } = await call('/api/auth/email/request', { email, purpose: 'link' });
+      const { res, json } = await call('/api/auth/email/request', { email: normalizedEmail, purpose: 'link' });
       if (!res.ok || !json.ok) {
-        setError(json.error?.message ?? fa.auth.genericError);
+        const apiCode = (json as { error?: { code?: string } }).error?.code;
+        /* field-level: about the ADDRESS; form-level: transport/rate/session */
+        if (apiCode === 'auth/validation_failed') setEmailFieldError('فرمت ایمیل واردشده صحیح نیست.');
+        else setError(json.error?.message ?? fa.auth.genericError);
         return;
       }
+      setEmail(normalizedEmail);
       setCodeSent(true);
       setOk('کد به ایمیلت رفت — پوشهٔ هرزنامه را هم چک کن.');
     } catch {
@@ -357,16 +374,37 @@ export function SecurityView() {
   }
 
   async function verifyLinkCode() {
+    const normalizedCode = code.trim();
+    if (!/^\d{6}$/.test(normalizedCode)) {
+      setCodeFieldError('کد باید ۶ رقم باشد.');
+      return;
+    }
+    setCodeFieldError(null);
     if (!beginAction('email-verify')) return;
     setError(null);
     try {
-      const { res, json } = await call('/api/auth/email/verify', { email, code, purpose: 'link' });
+      const { res, json } = await call('/api/auth/email/verify', {
+        email: email.trim().toLowerCase(),
+        code: normalizedCode,
+        purpose: 'link',
+      });
       if (!res.ok || !json.ok) {
-        setError(json.error?.message ?? fa.auth.genericError);
+        const apiCode = (json as { error?: { code?: string } }).error?.code;
+        /* CP3 — the OTP family lands beside the CODE field; ownership beside
+         * the EMAIL field; transport/rate/session stay form-level */
+        if (apiCode?.startsWith('auth/otp_') || apiCode === 'auth/validation_failed') {
+          setCodeFieldError(json.error?.message ?? fa.auth.genericError);
+        } else if (apiCode === 'auth/email_owned_by_other') {
+          setEmailFieldError(json.error?.message ?? fa.auth.genericError);
+        } else {
+          setError(json.error?.message ?? fa.auth.genericError);
+        }
         return;
       }
+      /* success clears; an error path NEVER wiped the user's input */
       setCodeSent(false);
       setCode('');
+      setEmail('');
       setOk(fa.auth.emailLinkOk);
       await load();
     } catch {
@@ -709,7 +747,11 @@ export function SecurityView() {
                 autoComplete="email"
                 placeholder="you@example.com"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                error={emailFieldError ?? undefined}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (emailFieldError) setEmailFieldError(null);
+                }}
               />
               {codeSent ? (
                 <AuthField
@@ -721,7 +763,11 @@ export function SecurityView() {
                   autoComplete="one-time-code"
                   placeholder={fa.auth.recoverEmailCodePlaceholder}
                   value={code}
-                  onChange={(e) => setCode(e.target.value)}
+                  error={codeFieldError ?? undefined}
+                  onChange={(e) => {
+                    setCode(e.target.value);
+                    if (codeFieldError) setCodeFieldError(null);
+                  }}
                 />
               ) : null}
               <Button
