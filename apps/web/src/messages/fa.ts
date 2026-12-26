@@ -1262,6 +1262,12 @@ export const fa = {
     notifEnabledOk: 'اعلان‌ها فعال شدند.',
     notifTesting: 'در حال ارسال…',
     notifDisabling: 'در حال خاموش‌کردن…',
+    /* CP5 — the REAL copy button on the web OTP verify page (the email can
+     * never have one — clients block JS/Clipboard; the guidance line there
+     * is the honest substitute). */
+    otpCopyCode: 'کپی کد',
+    otpCopyDone: 'کپی شد.',
+    otpCopyManual: 'کپی خودکار ممکن نشد — کد را دستی انتخاب و کپی کن.',
     notifOff: 'خاموش‌کردن اعلان‌ها',
     notifTest: 'ارسال اعلان آزمایشی',
     notifTestSent: 'اعلان آزمایشی فرستاده شد.',

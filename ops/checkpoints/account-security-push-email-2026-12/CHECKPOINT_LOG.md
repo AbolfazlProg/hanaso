@@ -234,3 +234,53 @@ restores ONLY its own button.
 **Tests**: `tests/unit/independent-loading.test.ts` (NEW, 7 laws — every
 surface's registry, the no-shared-busy scan, the ref-guard pattern, the
 no-cross-disable scan) green; `tsc` clean; ESLint clean.
+
+---
+
+## CP5 — 2026-12-26 — the OTP email: the clipped logo root-fixed + the honest copy story
+
+**The owner's report**: the email template is beautiful BUT the logo is cut
+from the top (the attached screenshot).
+
+**THE ROOT CAUSE (measured, not guessed)** — the wordmark glyph paths live
+in NEGATIVE y (baseline 0, cap top −208), and the lockup generator centered
+them with `WORD_Y = 256 − CAP/2 = 152` — a SIGN FLIP. The glyphs rendered at
+y −56..155: **the cap top sat 56 units ABOVE the viewBox**, clipped in every
+derived asset. Pixel audit of the shipped `logo-email-560.png`: light
+strokes started at **row 0 of 137** (top margin 0px vs 28px bottom) — the
+exact «بریده از بالا».
+
+**The fix**:
+
+- `logo-final2.py` — THE SIGN LAW: `WORD_Y = 256 + CAP/2 = 360` (glyphs
+  y 152..361, even ~150-unit margins), the standalone wordmark twins
+  regenerated with the same centering, ALL brand SVGs re-written + the
+  rasters re-rendered (favicons/PWA icons unaffected — mark-only assets;
+  re-rendered identically).
+- **Verified by measurement**: `logo-email-560.png` now 28px/28px even
+  margins (was 0/28); lockup-1370 68/68; a REAL Chromium render of the
+  exact template at the email's 220px display size shows 11px/11px
+  clearance — the clip is gone (evidence/cp5/: renders + the element
+  audit + desktop/mobile screenshots).
+- `email-template.ts` — the header image carries BOTH `width="220"` and
+  `height="54"` (Outlook's Word engine resamples without them), the
+  header cell breathes 20px above/24px below, and `color-scheme: light`
+  hints forced-dark clients to keep the card colors.
+- **THE COPY LAW**: no fake copy button in the email (clients block
+  JS/Clipboard — the guidance line «روی کد بزن و نگه‌دار تا انتخاب شود…»
+  is the honest substitute). The digits stay RAW text with pure
+  letter-spacing — deliberately NO separator characters (a thin-space
+  between digits would ride along on copy and break the 6-digit paste —
+  caught during implementation and reverted).
+- The REAL copy button on the WEB verify page: `lib/clipboard.ts` (the
+  Clipboard API → legacy execCommand → honest-false ladder) wired beside
+  the OTP field in the security email form («کپی کد» → «کپی شد.» /
+  the manual hint), with the new fa.settings copy family.
+
+**Tests**: `tests/unit/email-template.test.ts` extended — 22 laws green
+(the SIGN LAW pinned on the SVG sources so the clip can NEVER regress, the
+width+height law, the no-button-in-email law, the raw-digits law, the
+light-scheme hint, the real-copy ladder); `tsc` clean; ESLint clean.
+
+**NOT claimed**: the real Gmail/Outlook inbox check — the owner's checklist
+(evidence/cp5/owner-email-check.md) is the final word after the release.

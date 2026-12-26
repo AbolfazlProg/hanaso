@@ -11,8 +11,22 @@
  *  - Gmail/Outlook compatibility: table-based layout, inline styles only,
  *    role="presentation", width attributes + max-width, absolute image URLs,
  *    a <style> block ONLY for the mobile media query;
- *  - the OTP: REAL selectable text (never an image — copyable by design),
- *    dir="ltr", generous letter-spacing, in a bordered indigo card;
+ *  - CP5 (account-security-push-email) — THE LOGO LAW: the header image
+ *    carries BOTH width and height attributes (Outlook's Word engine needs
+ *    them to avoid resampling) and the real proportions are baked into the
+ *    asset itself (even 28px top/bottom margins inside the navy band — the
+ *    old asset had 0px top margin and looked clipped from above in every
+ *    client); the header cell breathes 20px above + 24px below;
+ *  - CP5 — THE COPY LAW: email clients block JavaScript and the Clipboard
+ *    API, so NO fake copy button ever ships in the email — instead the code
+ *    is REAL selectable text in its own clearly-bordered block with pure
+ *    letter-spacing separation (NEVER literal separator characters — a
+ *    thin-space between digits would ride along on copy and break the
+ *    6-digit paste), plus a short Persian guidance line («انتخاب و کپی
+ *    کن») — the REAL copy button lives on the HANASO web verify page where
+ *    the Clipboard API actually works;
+ *  - the OTP: selectable text, dir="ltr", generous letter-spacing, in a
+ *    bordered indigo card;
  *  - the validity window in Persian digits + the one-time law + the short
  *    security note;
  *  - EVERY template ships BOTH html and plain text (the dual-version law).
@@ -63,14 +77,20 @@ export function buildHanasoEmail(input: FrameInput): { html: string; text: strin
     '<style>',
     '@media only screen and (max-width:600px){.h-card{padding:20px 16px !important}.h-otp{font-size:26px !important;letter-spacing:6px !important}}',
     '</style>',
+    /* CP5 — a light-scheme hint: forced-dark clients (Gmail app) keep the
+     * card's explicit colors instead of guessing; the image header is a
+     * navy band that reads identically on light and dark. */
+    '<meta name="color-scheme" content="light">',
+    '<meta name="supported-color-schemes" content="light">',
     '</head>',
     `<body style="margin:0;padding:0;background-color:${COLORS.paper};">`,
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${COLORS.paper};">`,
     '<tr><td align="center" style="padding:24px 12px;">',
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">`,
-    /* the brand header — the CP10 bilingual lockup */
-    `<tr><td align="center" style="padding:8px 0 20px 0;">`,
-    `<img src="${assetBase()}/brand/logo-email-560.png" width="220" alt="هاناسو" style="display:block;width:220px;max-width:80%;height:auto;border:0;">`,
+    /* the brand header — the CP10 bilingual lockup (CP5: even-margins asset,
+     * BOTH width+height attributes for Outlook, breathing room above) */
+    `<tr><td align="center" style="padding:20px 0 24px 0;">`,
+    `<img src="${assetBase()}/brand/logo-email-560.png" width="220" height="54" alt="هاناسو" style="display:block;width:220px;max-width:80%;height:auto;border:0;">`,
     '</td></tr>',
     /* the card */
     '<tr><td>',
@@ -140,11 +160,17 @@ export function otpEmailBody(
 
   const bodyHtml = [
     `<p style="margin:0 0 20px 0;font-size:15px;line-height:2;color:${COLORS.ink};">${OTP_CONTEXT[purpose]}</p>`,
-    /* the OTP card — bordered, centered, copyable */
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px 0;"><tr>`,
+    /* the OTP card — bordered, centered, copyable; the digit separation is
+     * pure letter-spacing (CP5: NO literal separator characters — a
+     * thin-space would ride along on copy and break the 6-digit paste; the
+     * 10px tracking at 30px font never glues) */
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px 0;"><tr>`,
     `<td align="center" style="background-color:${COLORS.paperTint};border:2px solid ${COLORS.indigo};border-radius:4px;padding:18px 12px;">`,
     `<div class="h-otp" dir="ltr" style="font-family:${FONT};font-size:30px;font-weight:800;letter-spacing:10px;color:${COLORS.shu};text-align:center;">${code}</div>`,
     '</td></tr></table>',
+    /* CP5 — THE COPY LAW: no fake copy button in email (JS/Clipboard blocked);
+     * instead the honest guidance for selecting + copying the code */
+    `<p style="margin:0 0 20px 0;font-size:12px;line-height:1.9;color:${COLORS.inkSoft};text-align:center;">برای کپی‌کردن، روی کد بزن و نگه‌دار تا انتخاب شود — بعد کپی کن و در هاناسو واردش کن.</p>`,
     `<p style="margin:0 0 24px 0;font-size:14px;line-height:2;color:${COLORS.ink};">این کد <b>${ttlFa} دقیقه</b> اعتبار دارد و فقط <b>یک بار</b> قابل استفاده است.</p>`,
     `<hr style="border:0;border-top:1px solid ${COLORS.border};margin:0 0 16px 0;">`,
     `<p style="margin:0;font-size:12px;line-height:2;color:${COLORS.inkSoft};">اگر خودتان این درخواست را نداده‌اید، این پیام را نادیده بگیرید؛ حساب شما امن است و نیازی به کار دیگری نیست.</p>`,

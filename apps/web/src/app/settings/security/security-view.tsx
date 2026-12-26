@@ -15,6 +15,7 @@ import { useRouter } from 'next/navigation';
 import { AtSign, BadgeCheck, KeyRound, Laptop, Mail, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AUTH_INPUT_BASE, AuthBanner, AuthField, PasswordField } from '@/components/auth/auth-fields';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { PhraseBackupPanel } from '@/components/auth/phrase-backup-panel';
 import { SecuritySectionsGhost } from './security-ghost';
 import { fa } from '@/messages/fa';
@@ -340,6 +341,22 @@ export function SecurityView() {
     } finally {
       endAction('verify-enroll');
     }
+  }
+
+  /* CP5 — the REAL copy button on the web verify page (the Clipboard API
+   * ladder with an honest fallback — see lib/clipboard.ts; the EMAIL can
+   * never have one because clients block JS). */
+  const [codeCopied, setCodeCopied] = useState<'idle' | 'copied' | 'manual'>('idle');
+
+  async function copyCode() {
+    const normalized = code.trim();
+    if (!/^\d{6}$/.test(normalized)) {
+      setCodeFieldError('کد باید ۶ رقم باشد.');
+      return;
+    }
+    const ok = await copyTextToClipboard(normalized);
+    setCodeCopied(ok ? 'copied' : 'manual');
+    setTimeout(() => setCodeCopied('idle'), 2200);
   }
 
   async function requestLinkCode() {
@@ -754,21 +771,44 @@ export function SecurityView() {
                 }}
               />
               {codeSent ? (
-                <AuthField
-                  label={fa.auth.recoverEmailCodeLabel}
-                  latin
-                  required
-                  inputMode="numeric"
-                  pattern="\d{6}"
-                  autoComplete="one-time-code"
-                  placeholder={fa.auth.recoverEmailCodePlaceholder}
-                  value={code}
-                  error={codeFieldError ?? undefined}
-                  onChange={(e) => {
-                    setCode(e.target.value);
-                    if (codeFieldError) setCodeFieldError(null);
-                  }}
-                />
+                <>
+                  <AuthField
+                    label={fa.auth.recoverEmailCodeLabel}
+                    latin
+                    required
+                    inputMode="numeric"
+                    pattern="\d{6}"
+                    autoComplete="one-time-code"
+                    placeholder={fa.auth.recoverEmailCodePlaceholder}
+                    value={code}
+                    error={codeFieldError ?? undefined}
+                    onChange={(e) => {
+                      setCode(e.target.value);
+                      if (codeFieldError) setCodeFieldError(null);
+                      if (codeCopied !== 'idle') setCodeCopied('idle');
+                    }}
+                  />
+                  <div className="flex items-center gap-2" data-otp-copy-row>
+                    <button
+                      type="button"
+                      onClick={() => void copyCode()}
+                      disabled={busy('email-verify')}
+                      className="cursor-pointer rounded-sm text-caption font-bold text-ai underline decoration-2 underline-offset-4 transition-colors hover:text-ai-deep focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-shu disabled:opacity-50"
+                    >
+                      {fa.settings.otpCopyCode}
+                    </button>
+                    {codeCopied === 'copied' ? (
+                      <span role="status" className="text-caption font-bold text-success">
+                        {fa.settings.otpCopyDone}
+                      </span>
+                    ) : null}
+                    {codeCopied === 'manual' ? (
+                      <span role="status" className="text-caption text-ink-soft">
+                        {fa.settings.otpCopyManual}
+                      </span>
+                    ) : null}
+                  </div>
+                </>
               ) : null}
               <Button
                 type="submit"
