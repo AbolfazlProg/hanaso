@@ -284,3 +284,57 @@ light-scheme hint, the real-copy ladder); `tsc` clean; ESLint clean.
 
 **NOT claimed**: the real Gmail/Outlook inbox check — the owner's checklist
 (evidence/cp5/owner-email-check.md) is the final word after the release.
+
+---
+
+## CP6 — 2026-12-26 — the logo on light + dark, every surface
+
+**The owner's ask**: the logo must fit BOTH themes everywhere — the dark
+mark never unprotected on dark; consistent padding; maskable PWA; favicon
+legibility; the site's own theme drives the app.
+
+**The audit (measured — evidence/cp6/contrast-audit.json)** found TWO real
+defects:
+
+1. **THE AUTH BAND IN DARK MODE** — the band rode the theme tokens: in dark
+   it became a mid-blue band (#4d7399) with DARK cream-turned-navy brand
+   text (the old combination measured 3.69:1 and broke the brand: a washed
+   band drowned in the dark page). **THE BAND LAW**: the identity band is
+   theme-independent brand ART (the seal's precedent) — the navy gradient +
+   the cream + the band edge are PINNED literals; the text utilities inside
+   the band are pinned cream/mist; the reversed mark is the pinned cream +
+   the BRIGHT dot.
+2. **THE DOT ON NAVY** — the vermilion point #c2401c on the navy
+   band/tiles measured **2.60:1** (below the 3:1 graphics bar). Fixed with
+   the brighter tint of the same hue (#e06a45 → 4.06:1 on the band,
+   4.67:1 on the deep end): the auth band, the PWA tiles (192/512/
+   maskable/notify), and the email band logo all regenerated; the mark
+   component gained `--color-brand-point` (light #c2401c 4.85:1 / dark
+   #e06a45 5.52:1).
+
+**The full surface map** (header/auth/account ✓ via the new
+`--color-brand-mark` token: navy 12.61:1 on light paper, mist 11.04:1 on
+dark paper; favicon ✓ the ADAPTIVE SVG favicon — `prefers-color-scheme`
+inside the SVG asks the BROWSER's theme, the only honest signal for the
+tab strip, which page code cannot detect; the PNG fallbacks stay; PWA ✓
+navy tiles with cream marks + the bright dot; maskable ✓ the glyph's
+farthest point 161px vs the 205px safe circle; apple-touch ✓ cream tile;
+notification icon+badge ✓ white-on-navy reads on both trays; email ✓ the
+CP5 fixed band; OG ✓ static, bounded navy; splash ✓ background_color
+#faf7ef + theme_color #173049; the browser-UI note honored: the app follows
+ITS OWN data-theme, the favicon follows the browser's scheme).
+
+**Verification**: the measured audit — 14 pairs ALL PASS (the report JSON
+carries every ratio); a REAL Chromium harness render of the true
+stylesheets screenshot in BOTH themes — the band renders identically
+(cream strokes + bright dot at the same rows) in light and dark.
+
+**Files**: `tokens.css` + `appearance.css` (the brand-mark/brand-point
+tokens), `globals.css` (THE BAND LAW pins + a pre-existing stylelint
+use-logical fix), `hanaso-mark.tsx` (the tokens), `auth-shell.tsx` (the
+pinned band mark), `layout.tsx` + `public/icons/favicon-adaptive.svg` (NEW),
+the regenerated rasters (logo-rasters.py + logo-final2.py in the sandbox
+tooling).
+
+**Tests**: `tests/unit/brand-theme.test.ts` (NEW, 10 laws) green; full
+related runs green; `tsc`, ESLint, stylelint all clean.

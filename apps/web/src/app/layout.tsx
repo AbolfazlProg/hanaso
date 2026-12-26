@@ -56,6 +56,11 @@ export const metadata: Metadata = {
     icon: [
       { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
       { url: '/icons/favicon-16.png', sizes: '16x16', type: 'image/png' },
+      /* CP6 — the ADAPTIVE favicon: the SVG asks the browser's own
+       * prefers-color-scheme (the tab strip follows the browser/OS theme —
+       * undetectable from page code), navy glyph on light strips, cream on
+       * dark. Browsers without SVG favicons fall back to the PNGs above. */
+      { url: '/icons/favicon-adaptive.svg', type: 'image/svg+xml', sizes: 'any' },
       { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
