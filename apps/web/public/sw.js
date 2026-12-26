@@ -47,7 +47,7 @@
  * only FOCUSES an existing window (never client.navigate, never a second
  * window while one is open; openWindow stays the cold-start fallback).
  */
-const VERSION = 'hanaso-pwa-v14';
+const VERSION = 'hanaso-pwa-v15';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
@@ -73,13 +73,35 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(SHELL_CACHE);
-      await cache.addAll(PRECACHE);
+      /* PROD-BUGS CP2 — the install is FAULT-TOLERANT: the old
+       * `cache.addAll(PRECACHE)` was ALL-OR-NOTHING — one missing/quota-
+       * failed URL rejected the whole install, `serviceWorker.ready` never
+       * settled and the enable-push button hung into «موقتاً با مشکل مواجه
+       * شد». Now every URL is cached in its own try/catch (exactly like
+       * precacheShellAssets below); a missing asset retries on the next
+       * install/activation and can never kill the worker. */
+      await precacheEach(cache, PRECACHE);
       await precacheShellAssets(cache);
     })(),
   );
   /* NO skipWaiting here — an updated worker waits until the learner taps
    * «به‌روزرسانی» (the update bar posts SKIP_WAITING). */
 });
+
+/**
+ * Tolerant precache: each URL rides its own try/catch, `cache: 'reload'`
+ * bypasses any stale HTTP cache, and a failed URL NEVER fails the install.
+ */
+async function precacheEach(cache, urls) {
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, { cache: 'reload' });
+      if (response.ok) await cache.put(url, response);
+    } catch {
+      /* one failed URL must not fail the install (retried next install) */
+    }
+  }
+}
 
 /**
  * The offline pages are server-rendered shells whose client chunks are hashed
@@ -140,7 +162,7 @@ self.addEventListener('activate', (event) => {
       const stillThere = await shell.match(OFFLINE_URL, { ignoreSearch: true });
       if (!stillThere) {
         try {
-          await shell.addAll(PRECACHE);
+          await precacheEach(shell, PRECACHE);
           await precacheShellAssets(shell);
         } catch {
           /* offline at activation — the next install/activation retries */
@@ -570,8 +592,12 @@ function idbMetaGet(key) {
         tx.oncomplete = function () {
           db.close();
         };
-      } catch {
-        reject(e);
+      } catch (err) {
+        /* PROD-BUGS CP2 — the pre-fix bare `catch {}` left `e` UNBOUND, so
+         * this very handler threw ReferenceError and mis-settled the
+         * Promise (the background-sync replay path could hang). The error
+         * is now actually delivered to the reject. */
+        reject(err);
       }
     });
   });
@@ -605,8 +631,8 @@ function idbReadScoped(storeName, learnerId) {
         tx.oncomplete = function () {
           db.close();
         };
-      } catch {
-        reject(e);
+      } catch (err) {
+        reject(err);
       }
     });
   });
@@ -627,8 +653,8 @@ function idbDeleteKey(storeName, key) {
         tx.oncomplete = function () {
           db.close();
         };
-      } catch {
-        reject(e);
+      } catch (err) {
+        reject(err);
       }
     });
   });
