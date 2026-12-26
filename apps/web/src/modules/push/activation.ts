@@ -97,6 +97,10 @@ export type PushFailureKind =
   | 'vapid-unavailable'
   /** the browser refused subscribe() despite granted permission (gesture lost / policy) */
   | 'subscribe-refused'
+  /** the device is ONLINE but the browser's PUSH SERVICE (FCM) was unreachable —
+   * the real Iranian-network case: general internet works, the push endpoint
+   * does not answer without a VPN. The honest message names the connection. */
+  | 'push-service-unreachable'
   /** saving the subscription failed for account reasons (session gone) */
   | 'account-unavailable'
   /** saving failed server-side */
@@ -109,6 +113,10 @@ export interface ActivationOutcome {
   failure?: PushFailureKind;
   /** the permission prompt WAS answered (granted) — for the UI's honest state */
   permissionGranted?: boolean;
+  /** PROD-BUGS CP2 — THE ERROR-ID LAW: a short, safe, random correlation id
+   * minted for every FAILURE (never on success; carries no user data —
+   * just enough for the owner to match a user's screenshot to the logs). */
+  errorId?: string;
 }
 
 /* ------------------------------------------------------------- the engine */
@@ -126,6 +134,11 @@ export function urlBase64ToUint8Array(base64: string): Uint8Array {
 export interface PushSubscriptionLike {
   endpoint: string;
   keys?: { p256dh?: string; auth?: string };
+  /** the key this subscription was BOUND to — present on Chrome/Safari;
+   * the reuse law needs it to know whether to REUSE or ROTATE. */
+  applicationServerKey?: ArrayBuffer | Uint8Array | null;
+  /** the browser's own unsubscribe (used by the ROTATE half of the law) */
+  unsubscribe?(): Promise<boolean>;
   toJSON?(): { endpoint?: string; keys?: { p256dh?: string; auth?: string } };
 }
 
@@ -138,18 +151,49 @@ export interface ActivationDeps {
   fetchVapidKey(): Promise<string | null>;
   registerServiceWorker(): Promise<unknown>;
   requestPermission(): Promise<'default' | 'granted' | 'denied'>;
+  /** the browser's existing subscription for THIS registration (null = none) */
+  getSubscription(registration: unknown): Promise<PushSubscriptionLike | null>;
+  /** drop an existing subscription (the ROTATE half of the reuse law) */
+  unsubscribe(subscription: PushSubscriptionLike): Promise<boolean>;
   subscribe(registration: unknown, applicationServerKey: Uint8Array): Promise<PushSubscriptionLike>;
   saveSubscription(subscription: PushSubscriptionLike): Promise<{ ok: boolean; status: number }>;
 }
 
 /** Map a subscribe() DOMException to an honest failure kind. */
-export function classifySubscribeError(err: unknown): PushFailureKind {
+export function classifySubscribeError(err: unknown, ctx: { online?: boolean } = {}): PushFailureKind {
   const name = (err as { name?: string })?.name ?? '';
   if (name === 'NotAllowedError') return 'subscribe-refused';
   if (name === 'AbortError') return 'temporary'; // gesture lost mid-flow
   if (name === 'InvalidStateError' || name === 'InvalidCharacterError') return 'temporary';
-  if (err instanceof TypeError) return 'offline'; // fetch-level network failure
+  if (err instanceof TypeError) {
+    /* fetch-level network failure INSIDE subscribe: the device itself is
+     * online (step 3 already answered 'offline' for a truly offline
+     * device), so this is the PUSH SERVICE being unreachable — the real
+     * Iranian-network case (FCM often needs a VPN). */
+    return ctx.online === false ? 'offline' : 'push-service-unreachable';
+  }
   return 'temporary';
+}
+
+/** THE ERROR-ID LAW — a short, safe, random correlation id (HP-XXXXXX).
+ * Random only (never derived from user data); rendered next to the Persian
+ * message so a screenshot maps 1:1 onto the owner's logs. */
+export function mintPushErrorId(random: () => number = Math.random): string {
+  const hex = '0123456789abcdef';
+  let out = '';
+  for (let i = 0; i < 6; i += 1) out += hex[Math.floor(random() * 16) % 16];
+  return `HP-${out}`;
+}
+
+/** Same key? Raw-byte compare of the subscription's bound
+ * applicationServerKey against the LIVE VAPID key (missing → false → rotate). */
+export function isSameApplicationServerKey(subscription: PushSubscriptionLike, liveKey: Uint8Array): boolean {
+  const bound = subscription.applicationServerKey;
+  if (!bound) return false;
+  const bytes = bound instanceof Uint8Array ? bound : new Uint8Array(bound);
+  if (bytes.length !== liveKey.length) return false;
+  for (let i = 0; i < bytes.length; i += 1) if (bytes[i] !== liveKey[i]) return false;
+  return true;
 }
 
 /**
@@ -162,24 +206,24 @@ export async function activatePush(deps: ActivationDeps): Promise<ActivationOutc
   const p = deps.platform;
 
   /* 1 — support floor: SW + PushManager + Notification API */
-  if (!p.pushSupported) return { ok: false, failure: 'unsupported' };
+  if (!p.pushSupported) return { ok: false, failure: 'unsupported', errorId: mintPushErrorId() };
 
   /* 2 — platform install requirement (iOS: push lives ONLY in the installed PWA) */
-  if (p.ios && !p.standalone) return { ok: false, failure: 'install-required' };
+  if (p.ios && !p.standalone) return { ok: false, failure: 'install-required', errorId: mintPushErrorId() };
 
   /* 3 — offline before any prompt (an offline prompt is a dead end) */
-  if (!p.online) return { ok: false, failure: 'offline' };
+  if (!p.online) return { ok: false, failure: 'offline', errorId: mintPushErrorId() };
 
   /* 4 — permission: a pre-denied permission is a SETTINGS block (the prompt
    *     cannot appear); only 'default' can honestly prompt now. */
   const before = deps.currentPermission();
-  if (before === 'denied') return { ok: false, failure: 'permission-blocked' };
-  if (before === 'unsupported') return { ok: false, failure: 'unsupported' };
+  if (before === 'denied') return { ok: false, failure: 'permission-blocked', errorId: mintPushErrorId() };
+  if (before === 'unsupported') return { ok: false, failure: 'unsupported', errorId: mintPushErrorId() };
 
   const perm = before === 'granted' ? 'granted' : await deps.requestPermission();
   if (perm !== 'granted') {
     /* 'denied' after a real prompt = the user rejected it here and now */
-    return { ok: false, failure: 'permission-denied' };
+    return { ok: false, failure: 'permission-denied', errorId: mintPushErrorId() };
   }
   const granted = true;
 
@@ -188,7 +232,7 @@ export async function activatePush(deps: ActivationDeps): Promise<ActivationOutc
   try {
     registration = await deps.registerServiceWorker();
   } catch {
-    return { ok: false, failure: 'temporary', permissionGranted: granted };
+    return { ok: false, failure: 'temporary', permissionGranted: granted, errorId: mintPushErrorId() };
   }
 
   /* 6 — the VAPID key: preloaded in the normal path (THE GESTURE LAW). The
@@ -201,14 +245,65 @@ export async function activatePush(deps: ActivationDeps): Promise<ActivationOutc
       key = null;
     }
   }
-  if (!key) return { ok: false, failure: 'vapid-unavailable', permissionGranted: granted };
+  if (!key) return { ok: false, failure: 'vapid-unavailable', permissionGranted: granted, errorId: mintPushErrorId() };
 
-  /* 7 — subscribe, immediately, inside the gesture window */
-  let sub: PushSubscriptionLike;
+  const liveKey = urlBase64ToUint8Array(key);
+
+  /* 7 — THE EXISTING-SUBSCRIPTION LAW (PROD-BUGS CP2): reuse > rotate > subscribe.
+   *     A browser that EVER subscribed with a DIFFERENT key makes subscribe()
+   *     reject with InvalidStateError — the pre-fix flow never checked
+   *     getSubscription() first, so this exact case rendered as the owner's
+   *     live symptom «موقتاً با مشکل مواجه شد».
+   *     - bound to the LIVE key → REUSE it as-is (zero push-service network —
+   *       also the kindest path on Iranian networks);
+   *     - bound to another key (or the key is unreadable) → unsubscribe()
+   *       ONCE, then subscribe fresh with the live key;
+   *     - subscribe still hits InvalidStateError (rotation race) → unsubscribe
+   *       once more and retry subscribe ONE time. */
+  let existing: PushSubscriptionLike | null = null;
   try {
-    sub = await deps.subscribe(registration, urlBase64ToUint8Array(key));
-  } catch (err) {
-    return { ok: false, failure: classifySubscribeError(err), permissionGranted: granted };
+    existing = await deps.getSubscription(registration);
+  } catch {
+    existing = null; // an unreadable state is treated as "none" — subscribe decides
+  }
+
+  let sub: PushSubscriptionLike;
+  if (existing && isSameApplicationServerKey(existing, liveKey)) {
+    sub = existing; // REUSE — the still-live subscription, no FCM round-trip
+  } else {
+    if (existing) {
+      try {
+        await deps.unsubscribe(existing);
+      } catch {
+        /* the stale subscription is already gone server-side; subscribe below is the recovery */
+      }
+    }
+    /* 7b — subscribe, immediately, inside the gesture window; ONE rotation retry. */
+    try {
+      sub = await deps.subscribe(registration, liveKey);
+    } catch (err) {
+      if ((err as { name?: string })?.name === 'InvalidStateError') {
+        try {
+          const stale = await deps.getSubscription(registration);
+          if (stale) await deps.unsubscribe(stale);
+          sub = await deps.subscribe(registration, liveKey);
+        } catch (retryErr) {
+          return {
+            ok: false,
+            failure: classifySubscribeError(retryErr, { online: p.online }),
+            permissionGranted: granted,
+            errorId: mintPushErrorId(),
+          };
+        }
+      } else {
+        return {
+          ok: false,
+          failure: classifySubscribeError(err, { online: p.online }),
+          permissionGranted: granted,
+          errorId: mintPushErrorId(),
+        };
+      }
+    }
   }
 
   /* 8 — save to the server; the response is verified (a granted permission
@@ -217,13 +312,13 @@ export async function activatePush(deps: ActivationDeps): Promise<ActivationOutc
   try {
     saved = await deps.saveSubscription(sub);
   } catch {
-    return { ok: false, failure: 'offline', permissionGranted: granted };
+    return { ok: false, failure: 'offline', permissionGranted: granted, errorId: mintPushErrorId() };
   }
   if (saved.status === 401 || saved.status === 403) {
-    return { ok: false, failure: 'account-unavailable', permissionGranted: granted };
+    return { ok: false, failure: 'account-unavailable', permissionGranted: granted, errorId: mintPushErrorId() };
   }
   if (!saved.ok || saved.status >= 400) {
-    return { ok: false, failure: 'save-failed', permissionGranted: granted };
+    return { ok: false, failure: 'save-failed', permissionGranted: granted, errorId: mintPushErrorId() };
   }
 
   return { ok: true };

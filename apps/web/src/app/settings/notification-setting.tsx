@@ -53,6 +53,7 @@ export const PUSH_FAILURE_MESSAGE: Record<PushFailureKind, string> = {
   offline: fa.settings.notifOffline,
   'vapid-unavailable': fa.settings.notifTemporary,
   'subscribe-refused': fa.settings.notifSubscribeRefused,
+  'push-service-unreachable': fa.settings.notifPushServiceUnreachable,
   'account-unavailable': fa.settings.notifAccount,
   'save-failed': fa.settings.notifTemporary,
   temporary: fa.settings.notifTemporary,
@@ -174,6 +175,15 @@ export function NotificationSetting() {
           return reg;
         },
         requestPermission: () => Notification.requestPermission(),
+        /* CP2 (prod-bugs) — THE EXISTING-SUBSCRIPTION LAW: the engine asks for
+         * the browser's current subscription BEFORE subscribe() — a still-live
+         * subscription bound to the live VAPID key is REUSED (no FCM
+         * round-trip), a stale one (old key / rotated) is unsubscribed once
+         * and re-created, and an InvalidStateError triggers exactly one
+         * rotate-and-retry. This was the owner's live symptom on the phone. */
+        getSubscription: async (registration) =>
+          (registration as ServiceWorkerRegistration | null)?.pushManager?.getSubscription?.() ?? null,
+        unsubscribe: async (subscription) => (await subscription.unsubscribe?.()) ?? true,
         subscribe: (registration, applicationServerKey) =>
           (registration as ServiceWorkerRegistration).pushManager.subscribe({
             userVisibleOnly: true,
@@ -195,10 +205,13 @@ export function NotificationSetting() {
         setNoteTone('success');
         setNote(fa.settings.notifEnabledOk);
       } else {
-        /* an honest per-kind message; a granted-but-unsaved permission still
-         * shows the default state — never the enabled lie */
+        /* an honest per-kind message + the safe correlation id (HP-XXXXXX —
+         * random, no user data; a screenshot maps 1:1 onto the logs); a
+         * granted-but-unsaved permission still shows the default state —
+         * never the enabled lie */
         setNoteTone('error');
-        setNote(PUSH_FAILURE_MESSAGE[outcome.failure ?? 'temporary']);
+        const message = PUSH_FAILURE_MESSAGE[outcome.failure ?? 'temporary'];
+        setNote(outcome.errorId ? `${message} (${fa.settings.notifErrorId}: ${outcome.errorId})` : message);
         void probe();
       }
     } finally {

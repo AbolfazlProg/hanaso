@@ -1,0 +1,75 @@
+{
+  "battery": "PROD-BUGS CP4 — email/auth 8-scenario runtime regression",
+  "at": "2026-12-26T21:31:46.202Z",
+  "steps": [
+    {
+      "scenario": "1. wrong email (invalid format)",
+      "expected": "400 auth/validation_failed «نشانی ایمیل معتبر نیست.»",
+      "got": "400 auth/validation_failed «نشانی ایمیل معتبر نیست.»",
+      "pass": true
+    },
+    {
+      "scenario": "2. expired/absent session",
+      "expected": "401 auth/no_session «کد ایمیل فقط برای تأیید اتصال صادر می‌شود …»",
+      "got": "401 auth/no_session «کد ایمیل فقط برای تأیید اتصال صادر می‌شود — برای ورود، از فرم نام کاربری و رمز عبور استفاده کن؛ رمزت را فراموش کرده‌ای از «بازیابی رمز عبور» ادامه بده.»",
+      "pass": true
+    },
+    {
+      "scenario": "3. SMTP failure (dead transport)",
+      "expected": "502 auth/email_send_failed «ارسال ایمیل موفق نشد — کمی بعد دوباره تلاش کن.»",
+      "got": "502 auth/email_send_failed «ارسال ایمیل موفق نشد — کمی بعد دوباره تلاش کن.»",
+      "pass": true
+    },
+    {
+      "scenario": "CONTROL. request issues a code over the real wire (202)",
+      "expected": "202 ok + the 6-digit code visible in the sink capture",
+      "got": "202 {\"sentTo\":\"qa.cp4.one.my4xps3j@example.com\",\"purpose\":\"link\",\"expiresAt\":\"2026-12-26T21:41:44.789Z\"} code=368612",
+      "pass": true
+    },
+    {
+      "scenario": "4. wrong OTP code",
+      "expected": "401 auth/otp_wrong_code «کد واردشده صحیح نیست. دوباره بررسی کن.»",
+      "got": "401 auth/otp_wrong_code «کد واردشده صحیح نیست. دوباره بررسی کن.»",
+      "pass": true
+    },
+    {
+      "scenario": "5. expired OTP",
+      "expected": "401 auth/otp_expired «مهلت اعتبار کد تمام شده است — کد جدید درخواست کن.»",
+      "got": "202→ 401 auth/otp_expired «مهلت اعتبار کد تمام شده است — کد جدید درخواست کن.»",
+      "pass": true
+    },
+    {
+      "scenario": "6. race — concurrent verify of the same code",
+      "expected": "exactly ONE 200 ok + the other 401 auth/otp_already_used «این کد قبلاً استفاده شده است — کد جدید بگیر.»",
+      "got": "[200 ok] [401 auth/otp_already_used]",
+      "pass": true
+    },
+    {
+      "scenario": "7. duplicate email (owned by another account)",
+      "expected": "409 auth/email_owned_by_other «این ایمیل به حساب دیگری متصل است — برای مدیریت آن وارد همان حساب شو.»",
+      "got": "202→ 409 auth/email_owned_by_other «این ایمیل به حساب دیگری متصل است — برای مدیریت آن وارد همان حساب شو.»",
+      "pass": true
+    },
+    {
+      "scenario": "8. rate limit — a burst on the same destination",
+      "expected": "first 202 + second 429 auth/rate_limited «درخواست کد بیش از حد مجاز است — کمی صبر کن و دوباره تلاش کن.»",
+      "got": "first=202 second=429 auth/rate_limited «درخواست کد بیش از حد مجاز است — کمی صبر کن و دوباره تلاش کن.»",
+      "pass": true
+    },
+    {
+      "scenario": "bonus. verify with no issued code",
+      "expected": "401 auth/otp_no_active_code «کدی برای این ایمیل صادر نشده است — ابتدا درخواست کد بده.»",
+      "got": "401 auth/otp_no_active_code «کدی برای این ایمیل صادر نشده است — ابتدا درخواست کد بده.»",
+      "pass": true
+    },
+    {
+      "scenario": "security. cross-origin request refused",
+      "expected": "403 auth/csrf «درخواست از مبدا غیرمجاز رد شد.»",
+      "got": "403 auth/csrf «درخواست از مبدا غیرمجاز رد شد.»",
+      "pass": true
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "total": 11
+}
