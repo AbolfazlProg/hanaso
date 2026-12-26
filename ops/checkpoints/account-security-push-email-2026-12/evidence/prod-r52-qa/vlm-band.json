@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **بله** — نوار سرمه‌ای با نشان/textually کرم در هر دو حالت وجود دارد (باند بالای دسکتاپ با «藍染» باریک‌شده و متن کرم؛ باند موبایل با همان نشان کرم روی سرمه‌ای، مستقل از تم).\n\n2) **بله** — نقطه‌ی نارنجی-شنگرفی روی نشان لوگو در هر دو تصویر دیده می‌شود؛ در موبایل همچنین یک نوار باریک نارنجی لبه‌ی پایین باند دارد که هویت را تقویت می‌کند.\n\n3) **عیب‌ها:**\n- در موبایل، محتوا پایین صفحه ناقص بریده شده (کادر یادداشت و بخش «حساب ندارید؟» خارج از قاب‌اند) — اگر اسکرول موجود باشد طبیعی است، وگرنه برش است.\n- باند موبایل کمی فشرده‌تر است و «藍染» واترمارک کم‌رنگ‌تر/ناقص‌تر از دسکتاپ به نظر می‌رسد.\n- هیچ سرریز افقی، چیدمان شکسته یا متن ناخوانا وجود ندارد؛ RTL و تایپوگرافی فارسی سالم است.\n\nSCORE: 9/10",
+        "reasoning_content": "Check navy band with cream text: desktop yes (藍染 watermark, cream text). Mobile: navy band at top with cream text — yes. Orange dot: in mobile? The dot — desktop logo has vermilion dot on ハ mark; mobile too. But question: orange dot visible — there's an orange strip below band on mobile; dot? Desktop logo has small red dot. I'll answer yes.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1798297090,
+  "id": "20261226225800b24f64e56a184da6",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261226225800b24f64e56a184da6",
+  "usage": {
+    "completion_tokens": 390,
+    "completion_tokens_details": {
+      "reasoning_tokens": 84
+    },
+    "prompt_tokens": 1899,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2289
+  }
+}

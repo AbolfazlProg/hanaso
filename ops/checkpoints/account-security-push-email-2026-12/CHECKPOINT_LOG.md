@@ -537,3 +537,86 @@ ftyp + the 1.5MB Telegram budget, the meta-url↔file map) + the CP25 OG
 pins updated to the new contract in `rich-notifications.test.ts`. Full
 suite **219 files / 2356 tests — ALL PASS** · `tsc --noEmit` clean ·
 ESLint clean · prettier clean.
+
+---
+
+## CP10 — 2026-12-26 — the final release — `1.1.0-hanaso52-r02` LIVE on production
+
+**The gates, in order, all real**:
+
+1. **The wave's last local gates** at `6c8236e6`: unit **219 files / 2356
+   ALL PASS** · `tsc` 0 · ESLint clean · **prettier: the 15-file sweep**
+   (the CP1–CP9 heads shipped tsc+eslint+vitest clean; the formatter was
+   the missing gate — found before CI could catch it) · production `build`
+   PASS.
+2. **PR #324** (squash) → **main `13b8cae9`** — branch CI run 51956984677
+   **GREEN on the first run** · main CI run 51957822323 **GREEN**.
+3. **The r52-r01 dispatch failed HONESTLY before any apply**: the release
+   workflow's tag check queried api.github.com ANONYMOUSLY and the shared
+   runner-IP quota answered HTTP 403 → the check's own could-not-check
+   branch failed the run (a FALSE refusal — the tag was free). **PR #325**
+   (CI run 51959633312 green → squash → main `ed38b390`) made the check
+   ride `GITHUB_TOKEN` like the publish step already does. The
+   2026-12-26 dispatch died on that same class of quota once before (the
+   r52 timeline is the record).
+4. **r01's apply ALSO failed-closed BEFORE the swap** — my own dispatch
+   error: `apply_sql: 'none'` (the string) instead of the empty list; the
+   applier correctly refused `ops/sql/none not found` — zero impact
+   (production kept running r51; the migrate+seeds that DID run were
+   idempotent no-ops — this wave has no new migrations). Re-dispatched
+   correctly as **r02**.
+5. **`v1.1.0-hanaso52-r02`** (run 51962618678 success): image
+   `ghcr.io/abolfazlprog/hanaso:13b8cae9…` digest
+   `sha256:e7af76fa90ff…df580`, manifest published, GHCR smoke OK.
+6. **THE APPLY — 2026-12-26 14:47–14:52Z** through the owner terminal
+   (ops.hanaso.ir, the CURRENT ttyd protocol; the r51 record's protocol
+   decode held — one worktree hiccup resolved: the stale `/tmp/hanaso-apply`
+   entry needed `worktree remove --force` + `prune` before the re-add):
+   applier integrity (pipeline `ed38b390` / target `13b8cae9`) → manifest
+   verify (digest match) → source pinned → **backup (.env + database)** →
+   digest-verified pull → migrate (idempotent) → **staged swap web+worker
+   (postgres + pgbouncer NEVER stopped)** → **tier-1 OK** (r52 on :3100) →
+   **tier-2a OK** (local SNI) → **tier-2b OK** (`https://hanaso.ir` serves
+   `13b8cae9`) → `REPORT: APPLIED 1.1.0-hanaso52-r02 @ 13b8cae9b029`; the
+   r51 image kept for rollback.
+7. **production-verify run 51963695583 — PUBLIC OK after 10s**:
+   `https://hanaso.ir/api/health` → `{"ok":true,"version":
+   "1.1.0-hanaso52-r02","commit":"13b8cae9b029…"}` (also verified directly
+   from outside the VPS).
+8. **THE REAL-BROWSER PRODUCTION QA — 31/31 PASS**
+   (`evidence/prod-r52-qa/`, fresh `qa_v52_*` learners, desktop + mobile
+   390px fa-IR, DOM/API/byte facts + VLM): health r52 · the CP7 security
+   headers on every response · **CP11: the full animated-preview contract
+   live** (og:image → og-animated-frame.png, og:video + og:video:secure_url
+   + og:video:type video/mp4 + 1200×630, twitter:image → the GIF) · **the
+   three carriers served with real bytes** (mp4 200 video/mp4 within the
+   1.5MB budget, the frame really 1200×630, the GIF really 480×252) · the
+   login form + the honest Google door · register 201 through the REAL
+   in-page route + login + the authenticated session · the security page's
+   email + password forms · **CP3's honest wrong-OTP 401 with the Persian
+   sentence** (zero sends — a code that was never issued to the probe
+   address) · the settings page · no uncaught page errors · mobile: no
+   horizontal overflow + **CP6's band-indigo identity band in dark** —
+   VLM 9/10 («the navy band with cream in both themes; the orange dot
+   visible; RTL typography healthy»).
+   The battery's own three iterations are part of the record — each FAIL
+   it surfaced was the HARNESS's wrong pattern (a raw out-of-page POST
+   rightly refused 403 auth/csrf by CP2/CP7's same-origin law; a wrong
+   field name; a wrong route; a fixed sleep where the streaming login
+   island needed a selector wait), each verified against the real code
+   before fixing. No app defect was found on r52.
+
+**The owner's four manual checklists remain the final word**: CP1 the
+mobile push checklist (`evidence/cp1/mobile-manual-test.md`) · CP5 the
+real Gmail inbox check (`evidence/cp5/owner-email-check.md`) · CP8 the
+Google console table + the Client ID/Secret ask
+(`evidence/cp8/google-integration.md`) · CP11 the messenger verification
+(`evidence/cp11/share-manual-test.md`).
+
+**Red lines held through the whole release**: SMTP/Postfix/OpenDKIM/
+DKIM/TLS/Certbot untouched · no third-party email service · no user/
+FSRS/outbox data touched (the QA battery's only mutation: its own fresh
+qa_v52_* accounts) · production DB never manipulated (the applier's
+backup + pre/post counts are the record) · Messenger + both Minecraft
+worlds untouched · the release went only through GitHub → CI → GHCR →
+the verified manifest → the owner-terminal apply.

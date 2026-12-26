@@ -1,0 +1,168 @@
+{
+  "release": "1.1.0-hanaso52-r02",
+  "commit": "13b8cae9b029e7d50f0b624c54c0bc5c93f18522",
+  "base": "https://hanaso.ir",
+  "user": "qa_v52_4724",
+  "results": [
+    {
+      "item": "p01: /api/health serves 1.1.0-hanaso52-r02 @ 13b8cae9",
+      "ok": true,
+      "note": "1.1.0-hanaso52-r02 @ 13b8cae9b029"
+    },
+    {
+      "item": "p02: x-content-type-options: nosniff",
+      "ok": true,
+      "note": "nosniff"
+    },
+    {
+      "item": "p02: x-frame-options: deny",
+      "ok": true,
+      "note": "DENY"
+    },
+    {
+      "item": "p02: referrer-policy: strict-origin-when-cross-origin",
+      "ok": true,
+      "note": "strict-origin-when-cross-origin"
+    },
+    {
+      "item": "p02: permissions-policy present (mic allowed same-origin)",
+      "ok": true,
+      "note": "camera=(), microphone=(self), geolocation=(), payment=()"
+    },
+    {
+      "item": "p03: og:image → og-animated-frame.png (the NEW url)",
+      "ok": true,
+      "note": "https://hanaso.ir/brand/og-animated-frame.png"
+    },
+    {
+      "item": "p03: og:image:width/height 1200/630",
+      "ok": true,
+      "note": "the width/height pair"
+    },
+    {
+      "item": "p03: og:video → og-animated.mp4",
+      "ok": true,
+      "note": "https://hanaso.ir/brand/og-animated.mp4"
+    },
+    {
+      "item": "p03: og:video:secure_url → og-animated.mp4",
+      "ok": true,
+      "note": "https://hanaso.ir/brand/og-animated.mp4"
+    },
+    {
+      "item": "p03: og:video:type video/mp4 + 1200x630",
+      "ok": true,
+      "note": "video/mp4"
+    },
+    {
+      "item": "p03: twitter:card summary_large_image",
+      "ok": true,
+      "note": "summary_large_image"
+    },
+    {
+      "item": "p03: twitter:image → the dedicated GIF",
+      "ok": true,
+      "note": "https://hanaso.ir/brand/og-animated.gif"
+    },
+    {
+      "item": "p04: og-animated.mp4 answers 200 video/mp4",
+      "ok": true,
+      "note": "200 video/mp4"
+    },
+    {
+      "item": "p04: the mp4 is h264-in-mp4 within the 1.5MB animated-preview budget",
+      "ok": true,
+      "note": "76 KB"
+    },
+    {
+      "item": "p04: og-animated-frame.png answers 200 image/png",
+      "ok": true,
+      "note": "200 image/png"
+    },
+    {
+      "item": "p04: og-animated-frame.png is really 1200×630",
+      "ok": true,
+      "note": "(1200, 630)"
+    },
+    {
+      "item": "p04: og-animated.gif answers 200 image/gif",
+      "ok": true,
+      "note": "200 image/gif"
+    },
+    {
+      "item": "p04: og-animated.gif is really 480×252",
+      "ok": true,
+      "note": "(480, 252)"
+    },
+    {
+      "item": "p05: the login form renders (identifier + password)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "p05: the Google door is honest (configured link OR the honest notice)",
+      "ok": true,
+      "note": "door=0 notice=1"
+    },
+    {
+      "item": "p06: the register route answers 201",
+      "ok": true,
+      "note": "{'status': 201}"
+    },
+    {
+      "item": "p06: the fresh learner logs in through the real route",
+      "ok": true,
+      "note": "{'status': 200}"
+    },
+    {
+      "item": "p06: the session is authenticated",
+      "ok": true,
+      "note": "{'authenticated': True, 'user': {'id': '01a2b2db-89de-783f-aa19-299099e2f333', 'username': 'qa_v52_4724', 'displayName': None, 'email': None, 'emailVerifiedAt': None, 'createdAt': '2026-12-26T14:57:41.854Z'}, 'methods': [{'provider': 'password', 'providerAccountId': '01a2b2db-89de-783f-aa19-299099e2f333', 'verifiedAt': '2026-12-26T14:57:41.933Z', 'createdAt': '2026-12-26T14:57:41.934Z', 'lastUsedA"
+    },
+    {
+      "item": "p07: the security page renders the email form",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "p07: the password-change form renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "p08: the wrong code (no pending) answers the honest 401",
+      "ok": true,
+      "note": "{'status': 401, 'body': {'ok': False, 'error': {'code': 'auth/otp_no_active_code', 'message': 'کدی برای این ایمیل صادر نشده است — ابتدا درخواست کد بده.'}}}"
+    },
+    {
+      "item": "p08: the error is a Persian sentence (never internals)",
+      "ok": true,
+      "note": "{\"ok\": false, \"error\": {\"code\": \"auth/otp_no_active_code\", \"message\": \"کدی برای این ایمیل صادر نشده است — ابتدا درخواست کد بده.\"}}"
+    },
+    {
+      "item": "p09: the settings page renders",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "item": "p10: no uncaught page errors in the whole battery",
+      "ok": true,
+      "note": "[]"
+    },
+    {
+      "item": "m01: no horizontal overflow on the login page (390px)",
+      "ok": true,
+      "note": "0px"
+    },
+    {
+      "item": "m01: the identity band renders in dark (THE BAND LAW surface)",
+      "ok": true,
+      "note": "1"
+    }
+  ],
+  "summary": {
+    "pass": 31,
+    "fail": 0
+  },
+  "verdict": "PASS"
+}

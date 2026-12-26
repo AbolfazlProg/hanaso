@@ -149,10 +149,15 @@ via GitHub → CI → GHCR → Apply Release.
 - [x] CP11 — the animated share preview (the Ascending-H loop: mp4 76KB +
       the 480px GIF + the composed frame; og:video wired; asset laws +
       VLM 8/10; the owner's messenger checklist written)
-- [ ] CP10 — the final release: per-CP commits pushed → PR → CI → GHCR →
-      the official Apply Release to https://hanaso.ir → health + prod QA →
-      then the owner's four manual checklists (mobile push CP1, Gmail
-      CP5, Google CP8, messengers CP11).
+- [x] CP10 — **THE FINAL RELEASE — `1.1.0-hanaso52-r02` @ `13b8cae9`
+      LIVE on https://hanaso.ir** (PR #324 + the PR #325 release-tag-check
+      fix · CI green at every stage · the owner-terminal apply: tier-1/2a/2b
+      OK, production-verify PUBLIC OK · **the real-browser prod QA 31/31
+      PASS** + VLM 9/10 · the r51 image kept for rollback).
 
-One commit per CP (CP11's engineering rode before CP10's release — the
-release carries everything; see CHECKPOINT_LOG.md).
+**The wave is COMPLETE and LIVE.** The four owner manual checklists remain
+the final word where a real device/inbox/messenger is the only honest
+proof: CP1 mobile push (`evidence/cp1/mobile-manual-test.md`) · CP5 the
+real Gmail check (`evidence/cp5/owner-email-check.md`) · CP8 Google
+(`evidence/cp8/google-integration.md` — the Client ID/Secret ask) · CP11
+messengers (`evidence/cp11/share-manual-test.md`).
