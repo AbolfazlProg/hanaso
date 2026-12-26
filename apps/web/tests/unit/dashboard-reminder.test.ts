@@ -192,7 +192,13 @@ describe('reminder — the scan (injected stores)', () => {
     const d = mkDeps([]);
     await seedLearner(d, { userId: 'u-retry', reminderHour: 15 });
     const goodSend = d.send;
-    d.send = async () => ({ attempted: 1, delivered: 0, pruned: [], errors: ['x → network-error'], skippedByBreaker: 0 });
+    d.send = async () => ({
+      attempted: 1,
+      delivered: 0,
+      pruned: [],
+      errors: ['x → network-error'],
+      skippedByBreaker: 0,
+    });
     const r1 = await runDailyReminderScan(NOW, d, FA);
     expect(r1.sent).toBe(0);
     // the retry 15 minutes later (same hour) still can send

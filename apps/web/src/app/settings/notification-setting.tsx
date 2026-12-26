@@ -31,12 +31,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BellOff, BellRing, CircleCheck } from 'lucide-react';
 import { fa } from '@/messages/fa';
-import {
-  activatePush,
-  detectPushPlatform,
-  type PushFailureKind,
-  type PushPlatform,
-} from '@/modules/push/activation';
+import { activatePush, detectPushPlatform, type PushFailureKind, type PushPlatform } from '@/modules/push/activation';
 
 type NotifState = 'unsupported' | 'install-required' | 'denied' | 'default' | 'subscribed';
 type NotifAction = 'enable' | 'test' | 'disable';
@@ -161,9 +156,7 @@ export function NotificationSetting() {
         window,
         Notification: typeof Notification === 'undefined' ? undefined : Notification,
         matchMediaStandalone:
-          typeof window.matchMedia === 'function'
-            ? window.matchMedia('(display-mode: standalone)').matches
-            : false,
+          typeof window.matchMedia === 'function' ? window.matchMedia('(display-mode: standalone)').matches : false,
       });
       const outcome = await activatePush({
         platform,
@@ -318,9 +311,7 @@ export function NotificationSetting() {
               : 'text-small leading-[var(--leading-fa)] text-shu'
           }
         >
-          {noteTone === 'success' ? (
-            <CircleCheck aria-hidden className="size-4 shrink-0" />
-          ) : null}
+          {noteTone === 'success' ? <CircleCheck aria-hidden className="size-4 shrink-0" /> : null}
           {note}
         </p>
       ) : null}

@@ -59,7 +59,7 @@ describe('CP7 — THE HEADERS LAW: the baseline security set rides every respons
 
 describe('CP7 — the verified pre-existing proofs (the regression pins)', () => {
   it('the session cookie law: httpOnly + Secure + Lax + real revocation', () => {
-    expect(SESSION).toContain("httpOnly: true");
+    expect(SESSION).toContain('httpOnly: true');
     expect(SESSION).toContain("sameSite: 'lax' as const");
     expect(SESSION).toContain("secure: process.env.NODE_ENV === 'production'");
     expect(SESSION).toContain('isNull(sessions.revokedAt)'); /* a revoked session never resolves */
@@ -71,7 +71,7 @@ describe('CP7 — the verified pre-existing proofs (the regression pins)', () =>
     expect(GOOGLE).toContain("url.searchParams.set('code_challenge', input.codeChallenge)");
     expect(GOOGLE).toContain("url.searchParams.set('nonce', input.nonce)");
     expect(GOOGLE).toContain("if (header.alg !== 'RS256')");
-    expect(GOOGLE).toContain("payload.aud !== clientId");
+    expect(GOOGLE).toContain('payload.aud !== clientId');
     expect(GOOGLE).toContain('payload.nonce !== expectedNonce');
     expect(GOOGLE).toContain('payload.email_verified === true');
     expect(GOOGLE).toContain("const GOOGLE_ISSUERS = new Set(['https://accounts.google.com', 'accounts.google.com'])");

@@ -103,7 +103,11 @@ describe('CP2 — the circuit breaker', () => {
   });
 
   it('the cooldown refuses the NEXT run too (no infinite retries)', async () => {
-    const subs = [{ endpoint: 'https://fcm.googleapis.com/fcm/send/x' }, { endpoint: 'https://fcm.googleapis.com/fcm/send/y' }, { endpoint: 'https://fcm.googleapis.com/fcm/send/z' }];
+    const subs = [
+      { endpoint: 'https://fcm.googleapis.com/fcm/send/x' },
+      { endpoint: 'https://fcm.googleapis.com/fcm/send/y' },
+      { endpoint: 'https://fcm.googleapis.com/fcm/send/z' },
+    ];
     for (const s of subs) sendState.fail.set(s.endpoint, 503);
     await sendPushToUser('user-1', PAYLOAD, subStore(subs));
     /* second run — everything to the tripped host skips */

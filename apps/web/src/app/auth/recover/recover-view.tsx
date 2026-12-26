@@ -318,7 +318,13 @@ export function RecoverView({
               />
             </>
           ) : null}
-          <Button type="submit" variant="cta" size="main" loading={busy(codeSent ? 'email-verify' : 'email-request')} className="w-full">
+          <Button
+            type="submit"
+            variant="cta"
+            size="main"
+            loading={busy(codeSent ? 'email-verify' : 'email-request')}
+            className="w-full"
+          >
             {codeSent ? fa.auth.recoverEmailSubmit : fa.auth.recoverEmailRequestCta}
           </Button>
         </form>

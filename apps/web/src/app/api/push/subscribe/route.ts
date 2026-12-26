@@ -54,7 +54,10 @@ export async function POST(req: Request): Promise<NextResponse> {
     return jsonEnvelope(
       {
         ok: false,
-        error: { code: 'push/subscribe_rate_limited', message: 'به دلیل درخواست‌های زیاد، کمی صبر کن و دوباره تلاش کن.' } as never,
+        error: {
+          code: 'push/subscribe_rate_limited',
+          message: 'به دلیل درخواست‌های زیاد، کمی صبر کن و دوباره تلاش کن.',
+        } as never,
       },
       429,
     );
@@ -84,8 +87,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     /* CP1 — ownership before any rebind. */
     const existing = await store.getSubscriptionByEndpoint(parsed.data.endpoint);
     if (existing && existing.userId !== guard.userId) {
-      const sameBrowser =
-        existing.p256dh === parsed.data.keys.p256dh && existing.auth === parsed.data.keys.auth;
+      const sameBrowser = existing.p256dh === parsed.data.keys.p256dh && existing.auth === parsed.data.keys.auth;
       if (!sameBrowser) {
         /* a foreign endpoint WITHOUT its keys — a theft attempt, refused */
         return jsonEnvelope(

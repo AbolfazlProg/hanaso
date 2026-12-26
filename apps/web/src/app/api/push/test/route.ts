@@ -37,10 +37,7 @@ export const dynamic = 'force-dynamic';
 const TOO_MANY_MESSAGE = 'به دلیل درخواست‌های زیاد، کمی صبر کن و دوباره تلاش کن.';
 
 function tooMany(): NextResponse {
-  return jsonEnvelope(
-    { ok: false, error: { code: 'push/rate_limited', message: TOO_MANY_MESSAGE } } as never,
-    429,
-  );
+  return jsonEnvelope({ ok: false, error: { code: 'push/rate_limited', message: TOO_MANY_MESSAGE } } as never, 429);
 }
 
 export async function POST(req: Request): Promise<NextResponse> {

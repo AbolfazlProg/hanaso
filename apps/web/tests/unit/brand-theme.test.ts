@@ -53,7 +53,7 @@ describe('CP6 — THE BAND LAW: the identity band is theme-independent art', () 
     expect(AUTH_SHELL).toContain("inkColor={onIndigo ? '#faf7ef' : undefined}");
     expect(AUTH_SHELL).toContain("pointColor={onIndigo ? '#e06a45' : undefined}");
     /* the old token-flip bug is gone */
-    expect(AUTH_SHELL).not.toContain("var(--color-paper, #faf7ef)");
+    expect(AUTH_SHELL).not.toContain('var(--color-paper, #faf7ef)');
   });
 });
 

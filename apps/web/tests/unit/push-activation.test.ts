@@ -116,9 +116,7 @@ describe('CP1 — subscribe error classification', () => {
 
 type Rec = string[];
 
-function makeDeps(
-  overrides: Partial<ActivationDeps> & { platform?: PushPlatform } = {},
-): {
+function makeDeps(overrides: Partial<ActivationDeps> & { platform?: PushPlatform } = {}): {
   deps: ActivationDeps;
   calls: Rec;
 } {
@@ -195,7 +193,7 @@ describe('CP1 — activatePush: the order law + the gesture law', () => {
     expect(calls).toEqual([]);
   });
 
-  it('a rejected prompt is the user\'s own «نه» — permission-denied', async () => {
+  it("a rejected prompt is the user's own «نه» — permission-denied", async () => {
     const { deps } = makeDeps({ requestPermission: async () => 'denied' });
     expect(await activatePush(deps)).toEqual({ ok: false, failure: 'permission-denied' });
   });
@@ -287,7 +285,7 @@ describe('CP1 — THE MESSAGE LAW: one human Persian sentence per failure kind',
 describe('CP1 — the SW renews rotated subscriptions', () => {
   it('pushsubscriptionchange exists and re-POSTs with replacesEndpoint', () => {
     expect(SW).toContain("self.addEventListener('pushsubscriptionchange'");
-    expect(SW).toContain("replacesEndpoint: oldEndpoint");
+    expect(SW).toContain('replacesEndpoint: oldEndpoint');
     expect(SW).toContain("'/api/push/subscribe'");
     expect(SW).toContain("const VERSION = 'hanaso-pwa-v14'");
   });

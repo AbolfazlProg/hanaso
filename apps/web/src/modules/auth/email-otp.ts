@@ -71,13 +71,7 @@ export async function issueOtp(input: {
   return { id: rows[0]?.id ?? '', code, expiresAt };
 }
 
-export type VerifyOutcome =
-  | 'ok'
-  | 'no_active_code'
-  | 'wrong_code'
-  | 'expired'
-  | 'too_many_attempts'
-  | 'already_used';
+export type VerifyOutcome = 'ok' | 'no_active_code' | 'wrong_code' | 'expired' | 'too_many_attempts' | 'already_used';
 
 /**
  * Verify a code for a destination+purpose. On success the row is consumed and

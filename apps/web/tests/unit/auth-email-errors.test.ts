@@ -77,7 +77,7 @@ describe('CP3 — THE RACE LAW: the atomic consume', () => {
   });
 
   it('a consumed row answers already_used — the honest «کد قبلاً استفاده شده» scenario', () => {
-    expect(OTP).toContain('if (row.consumedAt) return { outcome: \'already_used\' }');
+    expect(OTP).toContain("if (row.consumedAt) return { outcome: 'already_used' }");
   });
 });
 
@@ -94,13 +94,13 @@ describe('CP3 — THE FIELD LAW: errors land beside their field', () => {
     expect(SECURITY_VIEW).toContain('کد باید ۶ رقم باشد.');
   });
 
-  it('an error NEVER wipes the user\'s input (only the success path clears)', () => {
+  it("an error NEVER wipes the user's input (only the success path clears)", () => {
     /* the clears live strictly after the `if (!res.ok || !json.ok) return;` guards */
     const verify = SECURITY_VIEW.slice(SECURITY_VIEW.indexOf('async function verifyLinkCode'));
     const guardIdx = verify.indexOf('if (!res.ok || !json.ok)');
     const setCodeIdx = verify.indexOf("setCode('')");
     expect(setCodeIdx).toBeGreaterThan(guardIdx);
-    expect(verify).toContain('/* success clears; an error path NEVER wiped the user\'s input */');
+    expect(verify).toContain("/* success clears; an error path NEVER wiped the user's input */");
   });
 
   it('the OTP-family error codes route beside the CODE field; the conflict beside the EMAIL field', () => {
@@ -111,11 +111,11 @@ describe('CP3 — THE FIELD LAW: errors land beside their field', () => {
 
 describe('CP3 — ANTI-ENUMERATION: the public forms stay neutral', () => {
   it('the login decision table keeps not-found == no-password == wrong-password', () => {
-    expect(LOGIN).toContain("identical answer — which check failed is never leaked");
+    expect(LOGIN).toContain('identical answer — which check failed is never leaked');
     expect(LOGIN).toContain("{ kind: 'invalid' }");
   });
 
-  it('the email request route never confirms or denies an address\' existence', () => {
+  it("the email request route never confirms or denies an address' existence", () => {
     /* the 202/401/503 answers are session/transport truths, not account
      * existence — the route sends to any well-formed address without
      * revealing whether an account owns it */

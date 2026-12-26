@@ -57,7 +57,12 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [email, setEmail] = useState('');
-  const [fieldErrors, setFieldErrors] = useState<{ username?: string; password?: string; confirm?: string; email?: string }>({});
+  const [fieldErrors, setFieldErrors] = useState<{
+    username?: string;
+    password?: string;
+    confirm?: string;
+    email?: string;
+  }>({});
   const [error, setError] = useState<string | null>(null);
   const [emailNote, setEmailNote] = useState<string | null>(null);
   /* CP4 — the ref owns the synchronous truth (a rapid double-click before any

@@ -9,10 +9,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { otpEmailBody } from '@/modules/auth/email-template';
 
-const OUT = resolve(
-  process.cwd(),
-  '../../ops/checkpoints/account-security-push-email-2026-12/evidence/cp5',
-);
+const OUT = resolve(process.cwd(), '../../ops/checkpoints/account-security-push-email-2026-12/evidence/cp5');
 mkdirSync(OUT, { recursive: true });
 
 /* the ABSOLUTE production asset URLs — the render is exactly what Gmail

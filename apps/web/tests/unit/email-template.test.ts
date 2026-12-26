@@ -192,7 +192,7 @@ describe('account-security-push-email CP5 — the logo + copy laws', () => {
   });
 
   it('the REAL copy button lives on the WEB verify page — the Clipboard ladder with the honest fallback', () => {
-    expect(SECURITY_VIEW).toContain("onClick={() => void copyCode()}");
+    expect(SECURITY_VIEW).toContain('onClick={() => void copyCode()}');
     expect(SECURITY_VIEW).toContain('data-otp-copy-row');
     expect(SECURITY_VIEW).toContain('fa.settings.otpCopyCode');
     /* the ladder: modern API first, the legacy dance second, false → manual hint */
