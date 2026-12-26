@@ -159,12 +159,40 @@ commands (fast-forward + branches only).
 ## Progress
 
 - [x] CP0 — this checkpoint: baseline re-probed, branch opened, state files
-      written, committed and pushed (SHA in CHECKPOINT_LOG).
-- [ ] CP1 — link preview: UA-aware animated GIF for Telegram/X + static PNG
-      fallback + missing tags + canonical + cache-bust + real crawler proof.
-- [ ] CP2 — push: sw.js install tolerance + IDB catch fixes + existing-subscription
-      reuse/rotation law + push-service-unreachable message + Error IDs.
-- [ ] CP3 — Google: the exact console table + credentials placement + real
-      login test (with the owner).
-- [ ] CP4 — email/auth regression battery (isolated) + independent loading.
-- [ ] CP5 — full test suite + release via PR/CI/GHCR/Apply + production QA.
+      written, committed and pushed (`17aeacb4`).
+- [x] CP1 — link preview: UA-aware animated GIF for Telegram/X + static PNG
+      fallback + missing tags + canonical + cache-bust (`4e8ed82b`);
+      production proof below.
+- [x] CP2 — push: sw.js IDB catch fixes + tolerant install + the
+      existing-subscription reuse/rotation law + push-service-unreachable
+      message + Error IDs (`248e1cd6`).
+- [x] CP3 — Google: source-verified + the exact console walkthrough
+      (`7eb46162`, CP3-GOOGLE-OAUTH-SETUP.md); completion awaits the
+      owner's credentials + a real login.
+- [x] CP4 — email/auth runtime battery 11/11 (`e588da70`).
+- [x] CP5 — released: PR #326 → main `8033242b` (CI 52012630018 green) →
+      `v1.1.0-hanaso53-r01` (deploy run 52014143169) → APPLIED on
+      production via the owner terminal (tier 1/2a/2b OK) →
+      production-verify 52015010261 PUBLIC OK → the live crawler battery
+      (Telegram/X → GIF; Facebook/WhatsApp/browser → static card) + the
+      live sw.js v15/VAPID/messages proof. **`1.1.0-hanaso53-r01` is LIVE
+      on https://hanaso.ir.**
+
+## RELEASE STATE — 2026-12-26 22:00Z
+
+- **Production**: `1.1.0-hanaso53-r01` @ `8033242b45a85455665e6c8575a80d0fc136c285`
+  (image digest `sha256:74bcb94cb525…7456973`; the r52 image kept for
+  rollback on the VPS).
+- **Owner-only steps that remain** (cannot be done from here):
+  1. **Telegram**: send `https://hanaso.ir` to @WebpageBot → Update (one
+     time — flushes Telegram's per-URL preview cache), then share the link
+     in a fresh chat → the preview must be the ANIMATED GIF.
+  2. **Push**: the real installed-PWA test on the phone — Settings →
+     Notifications → activate → test notification; any failure now names
+     its exact cause + an `HP-XXXXXX` error id for the logs.
+  3. **Google**: register the OAuth client per
+     `CP3-GOOGLE-OAUTH-SETUP.md` (project `hanaso-518616`, redirect
+     `https://hanaso.ir/api/auth/google/callback`) and put
+     `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` in the VPS `.env` → the
+     real login test. Until then the login page honestly shows
+     «ورود با گوگل هنوز فعال نشده است».
