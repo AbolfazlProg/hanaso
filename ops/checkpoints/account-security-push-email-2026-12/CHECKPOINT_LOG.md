@@ -384,3 +384,44 @@ make abuse observable), the per-identifier lockout as a bounded DoS vector
 **Tests**: `tests/unit/security-audit-laws.test.ts` (NEW, 7 laws — the
 timing equalizer measured + pinned, the headers, the session/OAuth/redirect
 proof pins) green; `tsc` + ESLint clean.
+
+---
+
+## CP8 — 2026-12-26 — Google Sign-In: complete + the exact console table
+
+**The code was already complete** (the M1 mandate: Authorization Code +
+PKCE S256 + one-time state + nonce + live-JWKS id_token verification + the
+email_verified gate + the linking guards). This CP's job: extract the REAL
+values from the code (no guessing), QA the whole flow in a real browser,
+and hand the owner the exact table.
+
+**The extracted truth** (evidence/cp8/google-integration.md):
+
+- Production callback: `https://hanaso.ir/api/auth/google/callback` (server-
+  fixed from the request origin — the client can never steer it); local:
+  `http://localhost:3000/api/auth/google/callback`.
+- Origins: `https://hanaso.ir` (+ localhost:3000 for dev).
+- Env: `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`.
+- Production secret location: the VPS deploy-dir `.env` (the file carrying
+  `HANASO_WEB_IMAGE`, wired via `env_file: .env`) — never git.
+- Scopes: `openid email profile` — the floor, nothing extra.
+- Test-user + publish steps (Testing → add aboliam47@gmail.com; PUBLISH
+  APP — our scopes need no Google verification).
+
+**The QA battery** (real Chromium + curl, the local PG18 QA database with
+migrations + the auth tables): A1/A2 the honest-unconfigured path (the
+notice renders, no dead button); B1 the configured start → the REAL
+authorization URL with every defense parameter (curl-verified param by
+param; the browser confirmed the actual hop to accounts.google.com — the
+"client not found" error for the fake id is the expected stop);
+B2 a fabricated code + the real state + the signed cookie → the honest
+`google=exchange_failed`, the row consumed; B3 the replay →
+`google=invalid_state` (single-use proven).
+
+**The one honest gap**: the real Google round-trip needs the owner's
+Client ID/Secret — the ONLY ask (evidence/cp8 lists it).
+
+**Tests**: `tests/unit/google-signin-contract.test.ts` (NEW, 6 contract
+pins — the exact callbacks, the env names, the scope floor, the PKCE
+shape, the start honesty + rate limit, the callback ladder) +
+`auth-google.test.ts` (16) all green; `tsc` + ESLint clean.
