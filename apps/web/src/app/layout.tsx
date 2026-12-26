@@ -26,8 +26,14 @@ export const metadata: Metadata = {
   description: 'وب‌سایت آموزش زبان ژاپنی برای فارسی‌زبانان — مکالمه‌محور و مبتنی بر FSRS',
   applicationName: 'هاناسو',
   /* PROD-REMAINING CP25 — the professional link preview: Open Graph +
-   * Twitter Card with the dedicated 1200×630 brand image (the final logo
-   * lockup + the Persian headline, rendered by a real browser engine). */
+   * Twitter Card with the dedicated 1200×630 brand image.
+   * ACCOUNT-SECURITY CP11 — the ANIMATED share preview: the composed frame
+   * (og-animated-frame.png — the animation's end state, a NEW url so
+   * messengers' cached stale previews are busted) + og:video carrying
+   * og-animated.mp4 (h264/yuv420p, no audio, ≤1.5MB — Telegram + Discord
+   * render it as a looping animated preview) + the dedicated GIF as the
+   * Twitter image (X animates GIFs in the timeline). Static fallbacks: any
+   * messenger without og:video shows og:image — the composed brand card. */
   openGraph: {
     title: 'هاناسو — HANASO',
     description: 'یادگیری زبان ژاپنی، مکالمه‌محور و بر پایهٔ سیستم مرور هوشمند FSRS.',
@@ -35,10 +41,19 @@ export const metadata: Metadata = {
     siteName: 'هاناسو',
     images: [
       {
-        url: 'https://hanaso.ir/brand/og-1200x630.png',
+        url: 'https://hanaso.ir/brand/og-animated-frame.png',
         width: 1200,
         height: 630,
         alt: 'هاناسو — آموزش مکالمه‌محور زبان ژاپنی برای فارسی‌زبانان',
+      },
+    ],
+    videos: [
+      {
+        url: 'https://hanaso.ir/brand/og-animated.mp4',
+        secureUrl: 'https://hanaso.ir/brand/og-animated.mp4',
+        type: 'video/mp4',
+        width: 1200,
+        height: 630,
       },
     ],
     locale: 'fa_IR',
@@ -48,7 +63,10 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'هاناسو — HANASO',
     description: 'یادگیری زبان ژاپنی، مکالمه‌محور و بر پایهٔ سیستم مرور هوشمند FSRS.',
-    images: ['https://hanaso.ir/brand/og-1200x630.png'],
+    /* CP11 — the dedicated GIF (480px, 12fps, infinite loop): X renders
+     * twitter:image GIFs as animated cards; every other consumer falls
+     * back to the og:image composed frame. */
+    images: ['https://hanaso.ir/brand/og-animated.gif'],
   },
   /* PHASE-3 CP-1 — the PWA surface: manifest + icons + standalone display. */
   manifest: '/manifest.webmanifest',
@@ -56,6 +74,11 @@ export const metadata: Metadata = {
     icon: [
       { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
       { url: '/icons/favicon-16.png', sizes: '16x16', type: 'image/png' },
+      /* CP6 — the ADAPTIVE favicon: the SVG asks the browser's own
+       * prefers-color-scheme (the tab strip follows the browser/OS theme —
+       * undetectable from page code), navy glyph on light strips, cream on
+       * dark. Browsers without SVG favicons fall back to the PNGs above. */
+      { url: '/icons/favicon-adaptive.svg', type: 'image/svg+xml', sizes: 'any' },
       { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],

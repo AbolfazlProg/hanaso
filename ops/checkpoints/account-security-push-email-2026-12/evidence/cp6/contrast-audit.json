@@ -1,0 +1,104 @@
+{
+  "overall": "PASS",
+  "pairs": [
+    {
+      "mark": "mark ink on light (—brand-mark light)",
+      "surface": "light paper",
+      "ratio": 12.61,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "mark ink on light (—brand-mark light)",
+      "surface": "light card",
+      "ratio": 13.5,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "mark ink on dark (—brand-mark dark = indigo-mist)",
+      "surface": "dark paper (data-theme=dark)",
+      "ratio": 11.04,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "mark ink on dark (—brand-mark dark = indigo-mist)",
+      "surface": "dark card",
+      "ratio": 9.79,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "reversed mark on the band (pinned cream)",
+      "surface": "pinned identity band",
+      "ratio": 12.61,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "reversed mark on the band (pinned cream)",
+      "surface": "pinned band gradient end",
+      "ratio": 14.51,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "vermilion point (light)",
+      "surface": "light paper",
+      "ratio": 4.85,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "vermilion point (dark, favicon brightened)",
+      "surface": "dark paper (data-theme=dark)",
+      "ratio": 5.52,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "vermilion point bright (on-navy family)",
+      "surface": "pinned identity band",
+      "ratio": 4.06,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "vermilion point bright (on-navy family)",
+      "surface": "pinned band gradient end",
+      "ratio": 4.67,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "vermilion point light (header, dark theme)",
+      "surface": "dark paper (data-theme=dark)",
+      "ratio": 3.53,
+      "bar": 3.0,
+      "pass": true
+    },
+    {
+      "mark": "THE OLD BUG (measured for the record)",
+      "surface": "dark --color-paper mark on dark --color-indigo band (the pre-CP6 auth band in dark mode)",
+      "ratio": 3.69,
+      "bar": 3.0,
+      "pass": true,
+      "note": "the pinned band (this wave) removes this combination entirely"
+    },
+    {
+      "mark": "maskable-512 glyph containment",
+      "surface": "safe circle r=205px, farthest glyph 161px",
+      "ratio": null,
+      "bar": "containment",
+      "pass": true
+    },
+    {
+      "mark": "email band logo margins (CP5 asset)",
+      "surface": "top 28px / bottom 28px of 137px",
+      "ratio": null,
+      "bar": ">=10px each",
+      "pass": true
+    }
+  ]
+}

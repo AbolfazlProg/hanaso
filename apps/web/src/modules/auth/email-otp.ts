@@ -71,12 +71,23 @@ export async function issueOtp(input: {
   return { id: rows[0]?.id ?? '', code, expiresAt };
 }
 
-export type VerifyOutcome = 'ok' | 'no_active_code' | 'wrong_code' | 'expired' | 'too_many_attempts';
+export type VerifyOutcome = 'ok' | 'no_active_code' | 'wrong_code' | 'expired' | 'too_many_attempts' | 'already_used';
 
 /**
  * Verify a code for a destination+purpose. On success the row is consumed and
  * its target user (link purpose) is returned; on failure the attempt counter
  * is incremented. Never throws on bad input.
+ *
+ * account-security-push-email CP3/CP7 — THE RACE LAWS:
+ *  - the consume is ATOMIC (`UPDATE … WHERE consumed_at IS NULL RETURNING`):
+ *    two concurrent verifications of the same code can never both win — the
+ *    loser gets 'already_used', not a second session (the old read-then-write
+ *    was a TOCTOU);
+ *  - the attempt bump is conditional (`WHERE attempts < MAX`): the 5-attempt
+ *    cap cannot be outrun by parallel wrong guesses;
+ *  - a consumed row (recently used code) answers 'already_used' — the honest
+ *    «کد قبلاً استفاده شده است» scenario — instead of pretending no code
+ *    was ever issued.
  */
 export async function verifyOtp(input: {
   channel: 'email' | 'sms';
@@ -93,13 +104,13 @@ export async function verifyOtp(input: {
         eq(otpCodes.channel, input.channel),
         eq(otpCodes.destination, input.destination),
         eq(otpCodes.purpose, input.purpose),
-        isNull(otpCodes.consumedAt),
       ),
     )
     .orderBy(desc(otpCodes.createdAt))
     .limit(1);
   const row = rows[0];
   if (!row) return { outcome: 'no_active_code' };
+  if (row.consumedAt) return { outcome: 'already_used' };
   if (row.expiresAt.getTime() <= Date.now()) return { outcome: 'expired' };
   if (row.attempts >= OTP_MAX_ATTEMPTS) return { outcome: 'too_many_attempts' };
   if (typeof input.code !== 'string' || !/^\d{6}$/.test(input.code)) {
@@ -110,16 +121,23 @@ export async function verifyOtp(input: {
     await bumpAttempts(row.id);
     return { outcome: 'wrong_code' };
   }
-  await db.update(otpCodes).set({ consumedAt: new Date() }).where(eq(otpCodes.id, row.id));
+  /* THE ATOMIC CONSUME — single-use enforced under concurrency */
+  const consumed = await db
+    .update(otpCodes)
+    .set({ consumedAt: new Date() })
+    .where(and(eq(otpCodes.id, row.id), isNull(otpCodes.consumedAt)))
+    .returning({ id: otpCodes.id });
+  if (!consumed[0]) return { outcome: 'already_used' }; // a concurrent verify won the race
   return { outcome: 'ok', userId: row.userId };
 }
 
+/** Race-safe bump: `attempts = attempts+1` only while under the cap. */
 async function bumpAttempts(id: string): Promise<void> {
   const { db } = getDbClient();
   await db
     .update(otpCodes)
     .set({ attempts: sql`${otpCodes.attempts} + 1` })
-    .where(eq(otpCodes.id, id));
+    .where(and(eq(otpCodes.id, id), sql`${otpCodes.attempts} < ${OTP_MAX_ATTEMPTS}`));
 }
 
 /** Retire a code (send-failure cleanup — never leave a usable orphan row). */

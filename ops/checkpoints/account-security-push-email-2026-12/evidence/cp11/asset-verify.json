@@ -1,0 +1,30 @@
+{
+  "mp4": {
+    "codec": "h264",
+    "profile": "Main",
+    "pix_fmt": "yuv420p",
+    "width": 1200,
+    "height": 630,
+    "nb_frames": 150,
+    "duration_s": 5.0,
+    "has_audio": false,
+    "size_kb": 76
+  },
+  "gif": {
+    "width": 480,
+    "height": 252,
+    "frames": 60,
+    "loop": 0,
+    "size_kb": 267
+  },
+  "frame": {
+    "width": 1200,
+    "height": 630
+  },
+  "fidelity_vs_shipped_static_og": {
+    "mean_pixel_diff": 7.11,
+    "pct_pixels_diff_over_20": 4.68
+  },
+  "bright_dot_pixels_found": 84,
+  "verdict": "PASS"
+}

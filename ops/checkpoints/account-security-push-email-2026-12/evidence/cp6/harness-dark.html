@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head><meta charset="utf-8"><style>
+/* ============================================================================
+   HANASO — Design Tokens (Tailwind 4 `@theme` port — AIZEN art direction)
+   ----------------------------------------------------------------------------
+   Source of truth: KB DD-084 (Confirmed — owner decision 2026-11-02):
+   «مسیر هنری نهایی = Aizen آی‌زِن (藍染)» — direction B of TASK-DESIGN-04.
+   Canonical references (KB main):
+     - design-lab/visual-direction/02-art-directions.md  (§مسیر ب — palette+contrast)
+     - design-lab/visual-direction/styleboards/direction-b-aizen.html (exact CSS)
+   Partial supersede of DD-067 VALUES (its numeric-lock method persists):
+   every Aizen pair was pre-computed in the KB (contrast_d04.py — 0 FAIL).
+   Rules:
+   - Raw hex/px/ms values in components are FORBIDDEN — tokens only (KB ADR-004 L6).
+   - This file is a coordination point: sequential changes only, announced in
+     AGENT_PROGRESS.md; any change must originate in the KB (spec-gap), never here.
+   - Font stacks resolve the `*-loaded` CSS variables that next/font/local writes
+     onto <html> (see src/styles/fonts.ts). If the webfont layer is absent, each
+     stack degrades to the same system-font chain the KB defines — no raw values
+     leave this file.
+   Aizen key contrast pairs (computed, KB RUN-20261101-04):
+     ink/paper-b 13.39:1 · paper/indigo 12.61:1 · paper/indigo-deep 14.51:1
+     indigo-mist/indigo 9.27:1 · white/shu 4.85:1 · spk-light/indigo ≥7.1:1
+   ========================================================================== */
+
+@theme {
+  /* -- ۱. رنگ: پالت «Aizen — نیلیِ ساختاری» (DD-084) ---------------------- */
+
+  /* سطوح روشن */
+  --color-paper: #faf7ef; /* paper-b — main background (ink 13.39:1) */
+  --color-card: #ffffff; /* card — panels/sentence cards on paper */
+  --color-surface-warm: #f0ebdf; /* sand — art panels/secondary surfaces */
+  --color-surface-muted: #f0ebdf; /* sand — separators/secondary bg */
+  --color-surface-sunken: #e8e2d4; /* toolbars/disabled chips (one step deeper) */
+
+  /* نیلی ساختاری — لنگر ترکیب‌بندی (هیرو/قاب صحنه/فوتر/دکمهٔ اصلی) */
+  --color-indigo: #173049; /* paper on it 12.61:1 */
+  --color-indigo-deep: #12253a; /* header/frame/gradient end — paper 14.51:1 */
+  --color-indigo-mist: #c9d8e4; /* secondary text ON indigo — 9.27:1 */
+  --color-indigo-wash: #e8eef3; /* hover wash for line-style controls */
+  --color-brand-mark: #173049; /* CP6 — the mark's ink on paper: light navy (dark theme re-inks it) */
+  --color-brand-point: #c2401c; /* CP6 — the vermilion point on light (4.85:1) */
+
+  /* مرکب */
+  --color-ink: #2b2a28; /* sumi — body text (AAA) */
+  --color-ink-soft: #5a5852; /* captions/furigana (6.4:1) */
+  --color-ink-faint: #8a8578; /* hairline — non-text only (3.6:1) */
+
+  /* لهجه‌ها */
+  --color-ai: #1d4e70; /* traditional indigo — links/accents (AAA 8.0:1) */
+  --color-ai-deep: #16324a; /* hover/chart text (11.9:1) */
+  --color-shu: #c2401c; /* vermilion — CTA/seal/critical focus (white 4.85:1) */
+  --color-shu-deep: #a33317; /* CTA hover */
+
+  /* وضعیت (دوکاناله همیشه: رنگ + آیکون + متن — WCAG 1.4.1) */
+  --color-success: #3d6b4f;
+  --color-error: #b3402a;
+  --color-warning: #7a6119;
+  --color-info: #1d4e70; /* KB: var(--ai) — Tailwind @theme needs a literal */
+
+  /* رنگ گوینده‌ها — دو مجموعه (DD-084):
+     تیره روی سطوح روشن (≥4.5 متن) · روشن روی نیلی (≥7.1) */
+  --color-speaker-1: #2e5f7a;
+  --color-speaker-2: #7a4e26;
+  --color-speaker-3: #5a6b3a;
+  --color-speaker-4: #6b4a7a; /* TASK-LEARNING-06 — chr-kim (violet-blue) */
+  --color-speaker-1-l: #8fc3e8; /* light — on indigo scenes */
+  --color-speaker-2-l: #e5b483;
+  --color-speaker-3-l: #b7cc93;
+  --color-speaker-4-l: #c9aede;
+
+  /* طیف تحلیلی ai — نمودارهای admin (متن فقط پله‌های ۱–۳) */
+  --color-chart-1: #16324a;
+  --color-chart-2: #1d4e70;
+  --color-chart-3: #35688c;
+  --color-chart-4: #5a87a8; /* فقط غیرمتنی (۳٫۵:۱) */
+  --color-chart-5: #6791ae; /* فقط پُر/ستون (۳٫۰:۱) */
+
+  /* شفافیت‌های معنادار */
+  --color-scrim: rgba(43, 42, 40, 0.4); /* modal backdrop */
+  --color-overlay-audio: rgba(250, 247, 239, 0.86); /* audio-only vignette */
+
+  /* -- ۲. تایپوگرافی (ALREQ/JLREQ + درام پوستری Aizen) ------------------- */
+
+  /* فونت‌ها: مقدار واقعی را next/font در متغیر *-loaded روی <html> می‌نویسد؛
+     زنجیرهٔ fallback همان زنجیرهٔ KB است (fonts.ts + DD-084 وزن‌های ۸۰۰/۹۰۰/Black). */
+  --font-fa: var(--font-fa-loaded, 'Vazirmatn'), 'Estedad', 'Segoe UI', Tahoma, sans-serif;
+  --font-ja-ui:
+    var(--font-ja-ui-loaded, 'Zen Kaku Gothic New'), 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-ja-serif: var(--font-ja-serif-loaded, 'Noto Serif JP'), 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-ja-ud:
+    'BIZ UDPGothic', 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; /* بارگذاری: تسک مؤخر (بودجهٔ §۶-۲ اسپایک M0-07) */
+  /* ENGINE-NEXTGEN W-B: --font-jp was referenced by 6 components as a no-op
+     (no token behind it — the JP font never actually applied on the kana
+     picker buttons). Defining it as the JP UI stack makes `font-jp` a real
+     utility with the SAME canonical stack as --font-ja-ui (one source). */
+  --font-jp: var(--font-ja-ui-loaded, 'Zen Kaku Gothic New'), 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+
+  /* مقیاس (rem — ریشه 16px؛ body فارسی ≥16) */
+  --text-caption: 0.75rem; /* 12 — furigana floor/micro meta */
+  --text-small: 0.875rem; /* 14 — chips/secondary buttons */
+  --text-body: 1rem; /* 16 — Persian body */
+  --text-lead: 1.125rem; /* 18 — JP body/intro */
+  --text-ja: 1.0625rem; /* 17 — JP body (FEAT-109 adjustable 0.9–1.3×) */
+  --text-h3: 1.375rem; /* 22 — subsection */
+  --text-h2: 1.75rem; /* 28 — section heading */
+  --text-h1: 2rem; /* 32 — page heading */
+  --text-display: 2.5rem; /* 40 — editorial big numbers */
+  --text-hero-fa: clamp(2.5rem, 5.6vw, 4.375rem);
+  /* TASK-28: the big kana-glyph display sizes (was raw clamp() in components) */
+  --text-glyph-display: clamp(2.75rem, 11vw, 4rem);
+  --text-glyph-hero: clamp(3.25rem, 14vw, 5rem); /* Aizen hero — Vazirmatn 900 (40→70) */
+  --text-hero-ja: clamp(1.75rem, 3.4vw, 2.625rem); /* Aizen JA hero — Zen Kaku 900 (28→42) */
+  /* ENGINE-NEXTGEN W-B (JP typography standard — the word-hero roles that had
+     raw clamp() in five components, now one content-role token each):
+     word hero = one TARGET WORD studied as a hero (rule/contrast/example) */
+  --text-word-hero: clamp(1.75rem, 7vw, 2.35rem); /* 28→37.6 word hero */
+  --text-word-hero-lg: clamp(2rem, 9vw, 3rem); /* 32→48 rule-prereq glyph hero */
+  /* micro badges/counts — non-learner meta ONLY (JP text never goes here;
+     the token definition also un-noops the 7 pre-existing text-micro uses) */
+  --text-micro: 0.625rem; /* 10 — nav badge/chips */
+  /* aizen seal art glyphs (SVG <text> font shorthand) */
+  --text-seal-glyph: 2.0625rem; /* 33px — 藍/染 seal */
+
+  --leading-fa: 1.8; /* ALREQ */
+  --leading-ja: 1.9; /* JLREQ — ruby-bearing lines */
+  --tracking-ja-heading: 0.05em;
+  --tracking-poster: 0.22em; /* Aizen — CJK poster letter-spacing (signboard language) */
+  --tracking-fa-display: -0.015em; /* Aizen — compact Persian display setting */
+
+  /* Furigana: نسبت ۵۵٪ + کف ۱۴px خوانا (اصلاح R4-V7 + KANJI-TYPO 2026-11-24 —
+     کفِ ۱۲ پیکسلی در عمل ریز و ناخوانا بود؛ ارتفاع کف به ۱۴ و نسبت به ۵۵٪
+     برداشته شد تا فوریگانا در همهٔ والد‌ها خوانا بماند) */
+  --furigana-size: max(0.55em, 14px);
+
+  /* -- ۳. فاصله: مقیاس 4px — همان مقیاس پیش‌فرض Tailwind 4 (p-1=4px … p-24=96px) */
+
+  /* -- ۴. شعاع («چاپ ستونی» — تیزتر از v1؛ DD-084) ------------------------ */
+  --radius-sm: 2px; /* chip/label */
+  --radius-md: 3px; /* button/input */
+  --radius-lg: 4px; /* main card/panel/sheet */
+  --radius-full: 9999px; /* badge/avatar only */
+
+  /* -- ۵. سایه (Aizen: نرم ظریف + آفستِ سخت لترپرس/چاپ ستونی) ------------- */
+  --shadow-card: 0 1px 3px rgba(18, 37, 58, 0.1);
+  --shadow-raised: 0 4px 10px rgba(18, 37, 58, 0.12), 0 14px 34px rgba(18, 37, 58, 0.14);
+  /* آفست سخت — امضای Aizen (فقط تعامل؛ زیر reduced-motion مقدار duration صفر است) */
+  --shadow-offset-cta: 4px 4px 0 var(--color-indigo); /* shu CTA resting */
+  --shadow-offset-cta-hover: 5px 5px 0 var(--color-indigo);
+  --shadow-offset-cta-active: 1px 1px 0 var(--color-indigo);
+  --shadow-offset-indigo: 4px 4px 0 rgba(18, 37, 58, 0.25); /* indigo button resting */
+  --shadow-offset-indigo-hover: 5px 5px 0 rgba(18, 37, 58, 0.25);
+  --shadow-offset-indigo-active: 1px 1px 0 rgba(18, 37, 58, 0.25);
+  /* FINAL-QUALITY CP-7 — the PRIMARY's letterpress + the VERMILION UNDERSIDE:
+     the brand band's shu-edge motif (DD-084 --band-edge) on the primary fill —
+     the accent liveliness the owner asked for, harmonized with the seal's
+     vermilion (the same --color-shu the hanko rides). Referenced through
+     arbitrary var() utilities so the dark palette's letterpress re-ink flows
+     at runtime. */
+  --shadow-primary-rest: inset 0 -3px 0 var(--color-shu), 4px 4px 0 var(--color-letterpress);
+  --shadow-primary-hover: inset 0 -3px 0 var(--color-shu), 5px 5px 0 var(--color-letterpress);
+  --shadow-primary-active: inset 0 -2px 0 var(--color-shu), 1px 1px 0 var(--color-letterpress);
+  /* the LINE button's quiet lift (secondary) — the same letterpress, softer */
+  --shadow-line-rest: 3px 3px 0 var(--color-letterpress);
+  --shadow-line-hover: 4px 4px 0 var(--color-letterpress);
+  --shadow-line-active: 1px 1px 0 var(--color-letterpress);
+  --shadow-focus-input: 4px 4px 0 rgba(194, 64, 28, 0.35); /* input focus — shu ghost */
+  /* سایهٔ رنگی/گلو ممنوع (art-direction §۷) */
+
+  /* -- ۶. حرکت (توکن‌های ease در @theme تا utility ها هم منحنی DD-067 بگیرند) -- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* -- ۷. لایه‌بندی (مقدارها با @utility در globals.css به z-* وصل می‌شوند) -- */
+  --z-sticky: 10; /* reader toolbar/sticky player */
+  --z-drawer: 40; /* «در مکالمه ببین» panel */
+  --z-fab: 50; /* floating review button */
+  --z-toast: 60;
+  --z-modal: 70;
+}
+
+/* Runtime-referenced palette (S1 fix — visual review #1): Tailwind 4 tree-shakes
+   `@theme` variables that only appear inside dynamic `var(--color-speaker-${i})`
+   string interpolations. These `:root` copies guarantee the speaker colors, hover
+   deep, shu and the Aizen indigo/light-speaker set are ALWAYS emitted for runtime
+   consumption (bubble rings, names, placeholder renderer, focus accents,
+   dark-scene rendering). Values = DD-084 Aizen set, 1:1. */
+:root {
+  --color-speaker-1: #2e5f7a;
+  --color-speaker-2: #7a4e26;
+  --color-speaker-3: #5a6b3a;
+  --color-speaker-4: #6b4a7a; /* TASK-LEARNING-06 — chr-kim (violet-blue) */
+  --color-speaker-1-l: #8fc3e8;
+  --color-speaker-2-l: #e5b483;
+  --color-speaker-3-l: #b7cc93;
+  --color-speaker-4-l: #c9aede;
+  --color-ai-deep: #16324a;
+  --color-shu: #c2401c;
+  --color-shu-deep: #a33317;
+  /* FINAL-QUALITY CP-6 — the hanko's carved face: a THEME-STABLE art token.
+     A stamp impression is always vermilion-on-paper whatever the learner's
+     theme; the dark palette re-inks SURFACES (--color-paper) but must never
+     re-ink the carving, so appearance.css deliberately does NOT override it. */
+  --color-seal-paper: #faf7ef;
+  /* FINAL-QUALITY CP-7 — the LETTERPRESS INK of the Aizen offset shadows
+     (a shadow is a surface decision, so the dark palette re-inks it —
+     the light navy-grey offset is invisible on ink-navy surfaces). */
+  --color-letterpress: rgba(18, 37, 58, 0.25);
+  --color-indigo: #173049;
+  --color-indigo-deep: #12253a;
+  --color-indigo-mist: #c9d8e4;
+}
+
+/* Non-utility tokens (frames/motion/measures) — Aizen frames + verbatim KB motion.
+   @theme emits the utility-generating subset; these shorthand/measure tokens are
+   consumed via var() from globals.css and components. */
+:root {
+  /* خط و قاب — زبان newspaper-grid (DD-084) */
+  --hairline: 1px solid var(--color-ink-faint);
+  --hairline-soft: 1px solid rgba(138, 133, 120, 0.55);
+  --frame-ink: 2px solid var(--color-ink); /* کارت/قاب اصلی */
+  --frame-ink-thin: 1.5px solid var(--color-ink); /* چیپ */
+  --rule-indigo: 2px solid var(--color-indigo); /* زیر برچسب بخش/فوتر */
+  --band-edge: 6px; /* نوار شنگرف/کاغذ پای نوار نیلی */
+
+  /* حرکت (معنادار؛ همه تابع prefers-reduced-motion) — easeها در @theme بالا */
+  --dur-micro: 120ms; /* touch feedback / button state */
+  --dur-fast: 200ms; /* panel/card — ease-out */
+  --dur-phase: 250ms; /* A→B→C→D phase transition */
+  --dur-ceremonial: 1200ms; /* comprehension seal — once */
+  --dur-shimmer: 1400ms; /* skeleton loop — stops under reduced motion (AC-907) */
+  --dur-spin: 800ms; /* button spinner — same rule */
+  --dur-shake: 320ms; /* TASK-28: locked-row shake — collapses under reduced motion */
+
+  /* ابعاد مرجع */
+  --touch-min: 44px; /* WCAG 2.5.8 + our policy floor */
+  --touch-main: 48px; /* primary touch action / answer button */
+  --frame-scene-w: 1024px; /* desktop scene frame (16:9) */
+  --focus-ring: 3px solid var(--color-shu); /* focus ring ≥3:1 (4.85 on paper) */
+
+  /* OWNER UI/UX PASS (2026-12-20) — the mobile bottom tab bar's REAL height
+     law. ONE source for the bar AND every page's bottom reserve (the old
+     pb-24/pb-28 guesses left cards behind the bar on inset devices):
+       --bottom-nav-row    the tab row (min-h-14 = 3.5rem)
+       --bottom-nav-border the bar's top border (2px)
+       --bottom-nav-h      the bar itself (3.625rem — the same figure the
+                           review-card geometry tokens already assume)
+       --safe-area-bottom  the DEVICE's home-indicator inset
+     The bar consumes --bottom-nav-row/--bottom-nav-border via
+     [data-site-nav-bottom] (globals.css) and every bottom-nav page reserves
+     via the pb-nav-safe utility — bar and reserve can never drift apart. */
+  --bottom-nav-row: 3.5rem;
+  --bottom-nav-border: 2px;
+  --bottom-nav-h: calc(var(--bottom-nav-row) + var(--bottom-nav-border));
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --bottom-nav-reserve: calc(var(--bottom-nav-h) + var(--safe-area-bottom));
+
+  /* ابعاد کارت مرور — REVIEW-STABILITY (2026-12-09): ONE measure for EVERY
+     review card (kana + vocab, every facet, both faces) — the kana reference
+     card. Width = the kana reference (26rem → sm 28rem → md 32rem, unchanged);
+     height is FIXED per breakpoint and content-INDEPENDENT: very short and
+     very long content render inside the SAME box — long content scrolls
+     INSIDE the face area, the frame and the rating row never move or resize
+     (mission §2: «ابعاد کارت نباید با محتوا تغییر کند»). */
+  /* CARD-GEOMETRY (Issue #264, 2026-12-10): the tarot-style VERTICAL card.
+     Width = height × 0.72 (ratio 0.70–0.75 band); height = the REAL remaining
+     viewport space — 100dvh minus the chrome the page actually stacks above
+     and below the card: site header (3.625rem) + page header + prefs bar
+     (~5.5rem) + rating row (~3.25rem) + bottom nav (3.625rem) + paddings.
+     The card NEVER exceeds its width ladder (no over-widening) and always
+     fills the free vertical space (no dead band under the buttons). */
+  --review-card-w: clamp(18rem, 100dvh * 0.72 - 6.5rem, 26rem);
+  --review-card-h: clamp(21rem, 100dvh - 13rem, 36rem);
+}
+
+/* CARD-GEOMETRY follow-up (owner 2026-12-10): the card's face is the ONE
+   scroll area, but its RAIL must never show — a visible scrollbar gutter on
+   the card's left edge looks broken on a framed flashcard. Scrolling itself
+   stays (wheel/touch/pan-y); the indicator is purely cosmetic. */
+[data-review-front],
+[data-review-back] {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge */
+}
+[data-review-front]::-webkit-scrollbar,
+[data-review-back]::-webkit-scrollbar {
+  display: none; /* Chromium/Safari */
+}
+
+/* CARD-LAYOUT §2 (owner 2026-12-10): on a very short viewport (phone
+   landscape) the decorative page title and the tall prefs pills would eat the
+   card's height. Keep the site nav and every control visible, but compact the
+   chrome: no page title, smaller prefs pills and rating cells, tighter page
+   padding. The card keeps the vertical ratio and the rating row stays on
+   screen. */
+@media (max-height: 560px) {
+  [data-review-page-title] {
+    display: none;
+  }
+  [data-review-page] {
+    padding-block-start: 0.5rem;
+  }
+  [data-vocab-prefs-bar] {
+    gap: 0.25rem;
+  }
+  [data-vocab-prefs-bar] button {
+    block-size: 2rem;
+    padding-inline: 0.5rem;
+    font-size: 0.65rem;
+  }
+  [data-anki-buttons] button {
+    min-block-size: 2.25rem;
+  }
+  [data-session-header] p {
+    font-size: 0.65rem;
+  }
+  /* The essential answer (term + meaning) fits the tiny landscape card; the
+     secondary example/note boxes and the romaji/pronunciation aids would force
+     an internal scroll. Hide them ONLY on this very short viewport. */
+  [data-review-back] .rounded-lg.border,
+  [data-review-back] .text-small,
+  [data-review-back] .text-caption,
+  [data-review-back] .text-micro {
+    display: none;
+  }
+  [data-review-back] {
+    gap: 0.2rem;
+    padding: 0.3rem 0.5rem;
+  }
+  /* the term stays readable but no longer needs 44px on a 200px card */
+  [data-review-back] .fg {
+    font-size: 1.5rem !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* CARD-LAYOUT §2b: a laptop/tablet-landscape window (≤800px tall) has no room
+   for a decorative page title above the prefs; drop it and give the card the
+   height. The site nav, prefs and rating row all remain visible. */
+@media (max-height: 800px) {
+  [data-review-page-title] {
+    display: none;
+  }
+}
+
+/* CARD-LAYOUT §2c: narrow phones — three prefs pills do not fit one row at the
+   regular size; compact them so the bar stays ONE row (the old two-row bar ate
+   ~44px of card height). */
+@media (max-width: 480px) {
+  [data-vocab-prefs-bar] {
+    gap: 0.25rem;
+  }
+  [data-vocab-prefs-bar] button {
+    block-size: 2rem;
+    padding-inline: 0.5rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* CARD-GEOMETRY: the breakpoint ladder — the vertical ratio HOLDS on every
+   breakpoint (w = h × 0.72); the height still uses the real remaining space
+   so short windows shrink the card instead of overflowing it. */
+@media (min-width: 40rem) {
+  :root {
+    --review-card-w: clamp(20rem, 100dvh * 0.72 - 4rem, 28rem);
+    --review-card-h: clamp(24rem, 100dvh - 12.5rem, 38.9rem);
+  }
+}
+@media (min-width: 48rem) {
+  :root {
+    /* the width DERIVES from the height (w = h × 0.72, capped at 32rem) so a
+       SHORT desktop window (1280×800) keeps the tarot ratio at ~450px width
+       instead of a fixed 512px card standing squat. */
+    --review-card-w: clamp(21.5rem, calc(100dvh - 11rem) * 0.72, 32rem);
+    --review-card-h: clamp(26rem, 100dvh - 11rem, 44.5rem);
+  }
+}
+
+/* کاهش حرکت: مقدار مؤثر = سیستم OR کلید درون‌برنامه‌ای (FEAT-109) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-fast: 0ms;
+    --dur-phase: 0ms;
+    --dur-ceremonial: 0ms; /* seal → simple fade via components.css contract */
+    --dur-shimmer: 0ms; /* loops stop too — AC-907 (review P2 fix) */
+    --dur-spin: 0ms;
+    --dur-shake: 0ms; /* TASK-28: shake stops too — the vermilion flash stays as color-only feedback */
+  }
+}
+
+/* ============================================================================
+   HANASO — APPEARANCE (Phase-3 CP-3, 2026-12-21)
+   ----------------------------------------------------------------------------
+   Three learner choices, applied on <html> by the pre-paint script:
+     data-theme         light | dark
+     data-font-scale    sm | md | lg
+     data-reduced-motion system | reduce
+
+   DARK PALETTE — a designed dark theme, NOT an inversion: deep ink-navy
+   surfaces, warm cream text, the structural indigo kept dark for FILLS
+   (buttons keep their cream text) while TEXT accents get light tints. The
+   light theme is untouched (the cream/navy HANASO identity law).
+   ========================================================================== */
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* surfaces */
+  --color-paper: #0f151d;
+  --color-card: #17212c;
+  --color-surface-warm: #1c2733;
+  --color-surface-muted: #1c2733;
+  --color-surface-sunken: #0a1017;
+
+  /* the structural indigo — fills stay dark so cream text keeps its contrast */
+  --color-indigo: #4d7399;
+  --color-indigo-deep: #38587d;
+  --color-indigo-mist: #b9cbdc;
+  --color-indigo-wash: #2a4259;
+  /* CP6 — the brand mark's ink on the dark paper: the mist tint (the plain
+     indigo fill token goes MID-blue here — strong enough for cream-text
+     buttons but weak as a glyph color on ink-navy, 3.8:1; the mist gives
+     the Ascending H its full presence on dark, 8.6:1) */
+  --color-brand-mark: #b9cbdc;
+  /* CP6 — the point brightens on the dark paper (5.52:1 vs the light shu's 3.53) */
+  --color-brand-point: #e06a45;
+
+  /* ink — TEXT goes light; solid ink FILLS are pinned below */
+  --color-ink: #ece7db;
+  --color-ink-soft: #c3bbae;
+  --color-ink-faint: #98a2ae;
+
+  /* accents — fills keep enough depth for cream; text tints are overridden */
+  --color-ai: #2a5c80;
+  --color-ai-deep: #1c425f;
+  --color-shu: #c2401c;
+  --color-shu-deep: #a33317;
+
+  /* NOTE — FINAL-QUALITY CP-6: --color-seal-paper (the hanko's carved face)
+     is deliberately NOT overridden here. The seal is theme-independent ART
+     (an impression is always vermilion-on-paper); re-inking its carving with
+     the dark surface token is the «dark stamp on a dark card» bug. */
+
+  /* FINAL-QUALITY CP-7 — the letterpress ink re-inks BLACK on the dark
+     surfaces: the light navy-grey offset (18,37,58 at 25%) is invisible on
+     ink-navy, which is why dark-mode buttons read flat. Every Aizen offset
+     shadow rides this token, so the letterpress survives both themes. */
+  --color-letterpress: rgba(0, 0, 0, 0.5);
+
+  /* states — light enough to READ as text on the dark paper */
+  --color-success: #8cc7a5;
+  --color-error: #f0a08c;
+  --color-warning: #e3c26f;
+  --color-info: #9cc0dc;
+
+  --color-scrim: rgba(0, 0, 0, 0.6);
+  --color-overlay-audio: rgba(10, 15, 21, 0.86);
+}
+
+/* -- text accents: readable on the dark surfaces (the tokens above stay dark
+   enough to be FILLS with cream text) ------------------------------------- */
+html[data-theme='dark'] .text-indigo,
+html[data-theme='dark'] .group-hover\:text-indigo,
+html[data-theme='dark'] .group-hover\:text-indigo-deep,
+html[data-theme='dark'] .hover\:text-indigo,
+html[data-theme='dark'] .hover\:text-indigo-deep {
+  color: #b9d2ea;
+}
+html[data-theme='dark'] .text-indigo-deep,
+html[data-theme='dark'] .text-indigo-mist {
+  color: #c4d8e8;
+}
+html[data-theme='dark'] .text-ai,
+html[data-theme='dark'] .hover\:text-ai {
+  color: #9cc0dc;
+}
+html[data-theme='dark'] .text-ai-deep,
+html[data-theme='dark'] .hover\:text-ai-deep {
+  color: #b9d5ea;
+}
+html[data-theme='dark'] .text-shu,
+html[data-theme='dark'] .text-shu-deep {
+  color: #f08a63;
+}
+
+/* -- solid fills that must keep their depth (cream text on them) ------------ */
+html[data-theme='dark'] .bg-ink {
+  background-color: #2b2a28;
+}
+html[data-theme='dark'] .bg-ink\/40 {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+html[data-theme='dark'] .bg-success {
+  background-color: #3d8462;
+}
+html[data-theme='dark'] .bg-error {
+  background-color: #b34e36;
+}
+html[data-theme='dark'] .bg-warning {
+  background-color: #7a6220;
+}
+
+/* -- focus rings must stay visible on the dark surfaces -------------------- */
+
+/* -- the disabled law: a disabled control must never read as enabled ---------
+   WCAG exempts disabled controls from contrast minimums; the design problem
+   was the opposite — they LOOKED ready. One global rule dims + desaturates
+   every disabled control so the state is unmistakable (the enabled button
+   keeps its full-saturation fill). */
+html[data-theme='dark'] button:disabled,
+html[data-theme='dark'] select:disabled,
+html[data-theme='dark'] input:disabled,
+html[data-theme='dark'] [aria-disabled='true'] {
+  opacity: 0.55;
+  filter: saturate(0.35);
+  cursor: not-allowed;
+}
+html[data-theme='dark'] .outline-ai,
+html[data-theme='dark'] .focus-visible\:outline-ai,
+html[data-theme='dark'] .focus\:outline-ai {
+  outline-color: #9cc0dc;
+}
+
+/* --------------------------------------------------------------------------
+   TYPE SCALE — a root rem scale: every rem token (text, spacing, card sizes)
+   scales together, so cards/buttons keep their proportions. Japanese,
+   furigana and the Writing Canvas keep their relative sizes.
+   -------------------------------------------------------------------------- */
+html[data-font-scale='sm'] {
+  font-size: 93.75%;
+}
+html[data-font-scale='lg'] {
+  font-size: 112.5%;
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION — the manual choice collapses CSS durations/transitions while
+   every functional feedback (state change, toast, aria live, canvas result)
+   still happens instantly. The OS `prefers-reduced-motion` blocks remain for
+   the «system» choice; JS surfaces read `lib/appearance/motion.ts`, which
+   honors this attribute too.
+   -------------------------------------------------------------------------- */
+html[data-reduced-motion='reduce'] *,
+html[data-reduced-motion='reduce'] *::before,
+html[data-reduced-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@import 'tailwindcss';
+@import './tokens.css';
+@import './appearance.css';
+@import './scrollbar.css';
+
+/* HANASO base — Persian-first, RTL-safe, WCAG 2.2 AA.
+   Japanese text always lives inside explicit `lang="ja" dir="ltr"` blocks.
+   Tokens only — no raw hex/px/ms in components (KB ADR-004 L6). */
+
+html {
+  color-scheme: light; /* v1 is Light-only (DD-023) */
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-fa);
+  font-size: var(--text-body);
+  line-height: var(--leading-fa); /* ALREQ */
+  min-block-size: 100dvh;
+}
+
+/* -- Aizen ::selection — شنگرفِ باوقاحت (DD-084) -------------------------- */
+::selection {
+  background-color: var(--color-shu);
+  color: var(--color-card);
+}
+
+/* -- Aizen امضاها (DD-084) -------------------------------------------------
+   نوار نیلی ساختاری با موتیف青海波 (خطوط ۱px، شفافیت ~۱۰٪ — ارزان: یک SVG
+   data-URI تکرارشونده + گرادیان؛ بدون افکت سنگین — الزام پرفورمنس مالک). */
+.band-indigo {
+  /* CP6 (account-security-push-email) — THE BAND LAW: the identity band is
+   * theme-independent brand ART (the seal's precedent: never re-inked by the
+   * dark palette). The gradient + the cream are PINNED to the light identity
+   * values — in dark mode the auth pages keep the navy signature band with
+   * the cream reversed mark, instead of a mid-blue band drowned in the dark
+   * page with dark-on-dark brand text. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23FAF7EF' stroke-opacity='0.10' stroke-width='1.1'%3E%3Cpath d='M0 28 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0'/%3E%3Cpath d='M-14 14 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0'/%3E%3Cpath d='M-28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0'/%3E%3Cpath d='M-42 -14 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg, #173049 0%, #12253a 100%);
+  color: #faf7ef;
+  position: relative;
+}
+
+/* نوار پایانی نوار نیلی: شنگرف ۳۴٪ + کاغذ — امضای برش پوستی (PINNED) */
+.band-indigo::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--band-edge);
+  background: linear-gradient(90deg, #c2401c 0 34%, #faf7ef 34% 100%);
+}
+
+/* CP6 — inside the pinned band the text utilities stay CREAM/MIST whatever
+ * the theme does to their tokens (the dark palette's --color-paper is
+ * ink-navy — dark-on-navy text on the identity band was the bug). */
+.band-indigo .text-paper {
+  color: #faf7ef;
+}
+.band-indigo .text-indigo-mist {
+  color: #c9d8e4;
+}
+
+/* قاب مشکی newspaper-grid — روی کارت‌ها/فرگمنت‌ها */
+.frame-ink {
+  border: var(--frame-ink);
+}
+
+/* روبی روی سطوح نیلی: تلفظ‌نویسی باید روشن باشد (indigo-mist — 9.27:1) */
+.band-indigo .fg rt {
+  color: var(--color-indigo-mist);
+}
+
+/* پرشدن راه‌راه مورب (hatching) — نوار پیشرفت Aizen (دوکاناله با متن همیشه) */
+.hatch-fill {
+  background: repeating-linear-gradient(-45deg, var(--color-indigo) 0 8px, var(--color-ai) 8px 16px);
+}
+
+/* مُهر دایره‌ای فهم — لحظهٔ آیینی D (فقط آن‌جا؛ DD-070/DD-084) */
+.seal-round {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 88px;
+  block-size: 88px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-shu);
+  color: var(--color-card);
+  font-family: var(--font-ja-serif);
+  font-weight: 700;
+  line-height: 1.5;
+  writing-mode: vertical-rl;
+  transform: rotate(6deg);
+  box-shadow:
+    0 4px 12px color-mix(in srgb, var(--color-shu-deep) 40%, transparent),
+    inset 0 0 0 3px color-mix(in srgb, var(--color-card) 90%, transparent),
+    inset 0 0 0 7px var(--color-shu);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal-round {
+    transform: none; /* آیین → حالت ساکن (قرارداد components.css) */
+  }
+}
+
+/* -- لایه‌بندی z-index — توکن‌محور (بررسی r1-F1: namespace ای برای z در Tailwind 4
+   نیست؛ کلاس‌های z-modal/z-drawer/... بدون این @utility ها CSS تولید نمی‌کردند) -- */
+@utility z-sticky {
+  z-index: var(--z-sticky);
+}
+@utility z-drawer {
+  z-index: var(--z-drawer);
+}
+@utility z-fab {
+  z-index: var(--z-fab);
+}
+@utility z-toast {
+  z-index: var(--z-toast);
+}
+@utility z-modal {
+  z-index: var(--z-modal);
+}
+
+/*
+ * OWNER UI/UX PASS (2026-12-20) — the bottom-nav RESERVATION law.
+ *
+ * Every page that renders the fixed mobile tab bar reserves the bar's
+ * REAL height — the token-derived --bottom-nav-reserve (row + border +
+ * the device's safe-area inset, see tokens.css) plus one breathing
+ * room — instead of a guessed Tailwind rem constant (the old pb-24/
+ * pb-28 left the last cards behind the bar on inset devices).
+ *
+ * Mobile-only BY CONSTRUCTION: below md the utility owns the padding;
+ * at md+ its media query goes quiet and the page's own md:pb-* stands,
+ * so desktop layouts stay pixel-identical (no regression law).
+ * Usage: `pb-nav-safe md:pb-24` (the md value = what the page had).
+ */
+@utility pb-nav-safe {
+  @media (max-width: 47.99rem) {
+    padding-block-end: calc(var(--bottom-nav-reserve) + 1rem);
+  }
+}
+
+/*
+ * The bar's own geometry consumes the SAME tokens (anti-drift): the
+ * tab row height, the top border and the safe-area padding all come
+ * from --bottom-nav-*, never from utility classes that could drift
+ * away from the reserve above.
+ */
+[data-site-nav-bottom] {
+  border-block-start: var(--bottom-nav-border) solid var(--color-indigo);
+  padding-block-end: var(--safe-area-bottom);
+}
+[data-site-nav-bottom] a {
+  min-block-size: var(--bottom-nav-row);
+}
+
+/* -- انیمیشن‌های پایه (بررسی r3-F2: keyframes تعریف‌نشده = انیمیشن مرده) -------
+   همه با توکن dur/ease؛ زیر prefers-reduced-motion مقدارها صفرند → بی‌حرکت. */
+@keyframes hanaso-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * TASK-HANASO-22 — the gentle in-place feedback entrance (owner feedback
+ * redesign): the wrong-answer panel settles into the question's own space
+ * with a soft rise+fade instead of snapping the layout. Duration/ease come
+ * from the motion tokens (reduced-motion collapses it to a plain fade).
+ */
+@keyframes hanaso-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.feedback-in {
+  animation: hanaso-feedback-in var(--dur-fast, 200ms) var(--ease-out-soft, ease-out) both;
+}
+
+/* -- Seigaiha wave (青海波) — the ONE definition; consumers use .seigaiha ----
+ * TASK-28 hygiene: was duplicated as a data-URI in section-journey.tsx. */
+.seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23c9d8e4' stroke-width='1'%3E%3Cpath d='M0 28a14 14 0 0 1 28 0 14 14 0 0 1 28 0'/%3E%3Cpath d='M-14 14a14 14 0 0 1 28 0 14 14 0 0 1 28 0 14 14 0 0 1 28 0'/%3E%3Cpath d='M0 0a14 14 0 0 1 28 0 14 14 0 0 1 28 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 28px;
+}
+
+/*
+ * TASK-HANASO-22 — the locked-row click feedback (journey §10.3): a short
+ * shake + a vermilion pulse on the row's access marker — the click ALWAYS
+ * answers, never dead. Reduced-motion collapses to the color flash only.
+ */
+@keyframes hanaso-locked-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+.locked-shake {
+  animation: hanaso-locked-shake var(--dur-shake, 320ms) var(--ease-out-soft, ease-out) both;
+}
+@keyframes hanaso-locked-flash {
+  0% {
+    border-color: var(--color-shu);
+    color: var(--color-shu);
+  }
+  100% {
+    border-color: var(--color-ink-faint);
+    color: var(--color-ink-faint);
+  }
+}
+.locked-flash {
+  animation: hanaso-locked-flash 900ms var(--ease-out-soft, ease-out) both;
+}
+/* TASK-28: the promise the 22 comment made — reduced motion = flash only, no shake */
+@media (prefers-reduced-motion: reduce) {
+  .locked-shake {
+    animation: none;
+  }
+}
+
+/* -- JaBlock — جزیرهٔ LTR برای هر متن ژاپنی (KB components.css) ------------- */
+.ja-block {
+  direction: ltr;
+  font-family: var(--font-ja-ui);
+  line-height: var(--leading-ja); /* JLREQ */
+  text-align: start; /* داخل جزیرهٔ ltr → همان left؛ logical برای دروازهٔ use-logical */
+  unicode-bidi: isolate;
+}
+.ja-block.serif {
+  font-family: var(--font-ja-serif);
+}
+.ja-block.ud {
+  font-family: var(--font-ja-ud);
+}
+
+/*
+ * HANASO-KANA-UI-REMEDIATION-03 (UI-03 / AUD-008) — instructional inline kana.
+ * Distinction glyphs embedded in TEACHING sentences (ぬ vs め، あ vs お…) used
+ * to inherit text-small (14px/400) from their Persian parent — too small to
+ * actually tell the pair apart. This companion class floors every inline
+ * Japanese run at the project's own JP body token (--text-ja, 17px) with a
+ * medium weight, without touching the Persian scale around it. It only ever
+ * ENLARGES (min, not fixed) so larger parents keep their hierarchy.
+ */
+.ja-instruct .ja-block,
+.ja-block.ja-instruct {
+  font-size: max(1em, var(--text-ja));
+  font-weight: 500;
+}
+
+/* -- FuriganaText (spike M0-08 §6-2 — verbatim contract) ------------------- */
+.fg {
+  /* ریشهٔ FuriganaText — جزیرهٔ LTR اجباری (شرط صحت، نه سلیقه) */
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-ja-ui);
+}
+.fg.serif {
+  font-family: var(--font-ja-serif);
+}
+.fg ruby {
+  ruby-position: over;
+  ruby-align: center; /* group-ruby only; Chrome 128+; safe default otherwise */
+}
+.fg[data-position='under'] ruby {
+  ruby-position: under;
+}
+.fg rt {
+  font-size: var(--furigana-size); /* 55% + 14px floor (KB token, KANJI-TYPO 2026-11-24) */
+  font-weight: 500; /* thin kana strokes at annotation size were unreadable (owner audit) */
+  letter-spacing: 0;
+  line-height: 1.15; /* a hair of air — dakuten/handakuten must not clip */
+  /* 17px box → ~14px; less bleed into previous line */
+  color: var(--color-ink-soft);
+  user-select: none; /* clean copy — text output must come from `base`s */
+}
+/* قاعدهٔ ≥۲ برای بلوک روبی‌دار (spike M0-08 §۴: 1.4 = ink collision, 2.0 clean) */
+.fg-block,
+:has(> .fg) {
+  line-height: 2;
+}
+
+/*
+ * KANJI-TYPO 2026-11-24 — فاصله‌گذاری جزیره‌های ژاپنی در نثرِ ترکیبی: a hair of
+ * breathing room around every Japanese run embedded in Persian prose (the
+ * owner's «فاصله‌ها رعایت نشده» audit) — 0.08em inline padding, scoped to the
+ * MIXED renderers (.mixed-ja roots) only, so pure-Japanese surfaces (dialogue
+ * boards, vocab cards) never grow seams between their runs.
+ */
+.mixed-ja .fg,
+.mixed-ja .ja-block {
+  padding-inline: 0.08em;
+}
+
+/*
+ * REVIEW SWAP — DIRECTION-PASS (2026-12-14, owner mission §۲/§۳).
+ * The unified review runner's card exchange, applied to the CARD STAGE ONLY:
+ * the rating buttons and every evaluation control live OUTSIDE
+ * [data-review-stage] and therefore never move or animate with the card.
+ * The owner's carousel contract:
+ *   - LEFT throw (next): the current card exits LEFT (−115%) and the next
+ *     card enters from the RIGHT (+115% → 0) — the content flows LEFTWARD.
+ *   - RIGHT throw (back): the exact mirror — exit RIGHT (+115%), the previous
+ *     card re-enters from the LEFT (−115% → 0).
+ * Choreography: 'out'/'back-out' slide the card out fully OPAQUE (no opacity
+ * crossfade — the direction must read); 'in'/'back-in' PARK the card
+ * instantly off-screen at the entry edge (transition: none — the jump
+ * between two off-screen edges is invisible); 'idle' plays the entry slide.
+ * Durations/easing come from the JS constants via --swap-ms/--swap-in-ms set
+ * on the runner section (card-engine's SWAP_MS/SWAP_IN_MS) so the stylesheet
+ * and the JS lock timers can never drift apart.
+ */
+[data-all-swap] [data-review-stage] {
+  will-change: transform;
+}
+[data-all-swap='out'] [data-review-stage] {
+  transform: translateX(-115%);
+  transition: transform var(--swap-ms, 240ms) cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+[data-all-swap='back-out'] [data-review-stage] {
+  transform: translateX(115%);
+  transition: transform var(--swap-ms, 240ms) cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+[data-all-swap='in'] [data-review-stage] {
+  transform: translateX(115%);
+  transition: none; /* the instant off-screen park at the RIGHT entry edge */
+}
+[data-all-swap='back-in'] [data-review-stage] {
+  transform: translateX(-115%);
+  transition: none; /* the instant off-screen park at the LEFT entry edge */
+}
+[data-all-swap='idle'] [data-review-stage] {
+  transform: translateX(0);
+  transition: transform var(--swap-ms, 240ms) cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-all-swap] [data-review-stage] {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* -- Focus visibility (WCAG 2.4.7 / 2.5.8) --------------------------------- */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* TASK-LEARNING-08 phase 2 (#117 §6): ورود تدریجی محتوای آموزشی با حس جوهر.
+   Addendum-2 §5 (owner: حس چاپ شدن حروف با ماشین تحریر قدیمی روی کاغذ — ظریف
+   و حرفه‌ای): هر بلوک مثل حروفی که با فشار مهر روی کاغذ می‌نشینند، از سمت
+   راستِ جهت خواندنِ فارسی «چاپ» می‌شود — پاکِ سریع + محوِ کوتاه + کمی
+   فرورفتگی که راست می‌شود (جوهر نشسته). سریع و خوانا، بدون معطلی.
+   ترتیب پله‌ای با تأخیرهای kana-reveal-2..5 (پس از عنصر اول). */
+@keyframes kana-ink-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+    filter: blur(2px);
+    clip-path: inset(0 0 0 100%);
+  }
+  60% {
+    filter: blur(0.4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+.kana-reveal {
+  animation: kana-ink-in 420ms cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.kana-reveal-2 {
+  animation: kana-ink-in 420ms cubic-bezier(0.2, 0.6, 0.2, 1) 220ms both;
+}
+.kana-reveal-3 {
+  animation: kana-ink-in 420ms cubic-bezier(0.2, 0.6, 0.2, 1) 460ms both;
+}
+.kana-reveal-4 {
+  animation: kana-ink-in 420ms cubic-bezier(0.2, 0.6, 0.2, 1) 700ms both;
+}
+.kana-reveal-5 {
+  animation: kana-ink-in 420ms cubic-bezier(0.2, 0.6, 0.2, 1) 940ms both;
+}
+
+/* TASK-LEARNING-08 v4 (owner §3 مرحلهٔ چهارم): واژهٔ نمونه حرف‌به‌حرف و به
+   ترتیب صحیح خواندن ژاپنی ظاهر می‌شود — هر کاراکتر با تأخیر پله‌ای خودش
+   (استایل درون‌خطی)، معنی پس از آخرین حرف. حس جوهر، نه تایپ ماشینی. */
+.word-char-in {
+  animation: kana-ink-in 420ms cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.word-meaning-in {
+  animation: kana-ink-in 520ms cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kana-reveal,
+  .kana-reveal-2,
+  .kana-reveal-3,
+  .kana-reveal-4,
+  .kana-reveal-5,
+  .word-char-in,
+  .word-meaning-in {
+    animation: none;
+  }
+}
+
+/* TASK-LEARNING-08 Addendum-3 §3: اسکلتون کاغذیِ بوم نوشتن — همان قاب، همان
+   مربع، یک نبضِ جوهریِ ملایم؛ نه جعبهٔ متنی که Layout را بلرزد و نه محتوای
+   قدیمی که چشمک بزند. (با prefetch §10 معمولاً هرگز دیده نمی‌شود.) */
+@keyframes ink-shimmer-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.04);
+  }
+}
+.ink-shimmer {
+  animation: ink-shimmer-pulse 1.4s ease-in-out infinite;
+}
+
+/* respects the reduced-motion preference for the calm skeleton pulse */
+@media (prefers-reduced-motion: reduce) {
+  .ink-shimmer {
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
+/* OFFLINE-FIRST CP-8 — the top navigation progress bar (indeterminate, the
+   accent indigo; a soft fade on completion; zero motion under
+   reduced-motion). A thin 3px line under the top bar — never a blocking
+   overlay. */
+@keyframes nav-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+.nav-progress-bar {
+  animation: nav-progress-slide 1.1s ease-in-out infinite;
+}
+.nav-progress-fade {
+  transition: opacity 300ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress-bar {
+    animation: none;
+    transform: none;
+    width: 100%;
+  }
+  .nav-progress-fade {
+    transition: none;
+  }
+}
+
+/* TASK-LEARNING-09 §۶/§۸ — کارت‌های «نمونه‌های قابل‌خواندن» در یک شبکهٔ تطبیقی:
+   ستون‌ها براساس عرض واقعیِ در دسترس جاری می‌شوند (۱ → ۲ → ۳ ستون؛ حداقلِ
+   کارت ۱۹.۵rem = خوانایی تضمین‌شدهٔ کارت در تبلت). auto-fit یعنی هیچ ستونِ
+   کاملاً خالیِ رزروشده‌ای باقی نمی‌ماند — کارت آخرِ تنها، عرض ردیف را پر
+   می‌کند. ارتفاع ردیف‌ها براساس محتوای واقعی است (بدون min-height ساختگی). */
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr));
+  gap: 0.75rem;
+}
+
+/* -- TASK-HANASO-21 — مهر تکمیل ایچن (Aizen completion seal) ------------------
+   لحظهٔ Ceremonial ثبت واقعی درس: ورود → فرود و چرخش → فشار مهر → اسکواش →
+   پخش‌شدن هالهٔ مرکب → نشست نهایی. کل توالی از توکن --dur-ceremonial
+   (۱۲۰۰ms — «comprehension seal — once») تغذیه می‌شود؛ زیر prefers-reduced-motion
+   کل توالی به همان «simple fade»ی که قرارداد توکن‌ها وعده داده فرو می‌ریزد
+   (توکن‌ها صفرند → ظهور بی‌حرکت). مهر فقط با پاسخ تازهٔ سرور می‌زند — نه در
+   رفرش ایستگاه کامل‌شده، نه در پایان مرور (هیچ‌چیز دوباره ثبت نمی‌شود). */
+@keyframes aizen-seal-stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.75rem) scale(1.6) rotate(-26deg);
+  }
+  32% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02) rotate(-8deg);
+  }
+  /* برخورد مهر با کاغذ */
+  42% {
+    transform: scale(0.92) rotate(-8deg);
+  }
+  /* اسکواشِ مرکبِ زیر فشار */
+  54% {
+    transform: scale(1.05, 0.95) rotate(-8deg);
+  }
+  68% {
+    transform: scale(0.985, 1.015) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+@keyframes aizen-seal-ink-halo {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  38% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.aizen-seal-art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  transform: rotate(-8deg); /* امضای طبیعی مهر — حتی در حالت ساکن */
+}
+.aizen-seal-stamp {
+  animation: aizen-seal-stamp calc(var(--dur-ceremonial) + 320ms) cubic-bezier(0.22, 0.61, 0.21, 1) both;
+}
+.aizen-seal-halo {
+  position: absolute;
+  inset: -16%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    var(--color-shu) 0%,
+    color-mix(in srgb, var(--color-shu) 42%, transparent) 46%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.aizen-seal-halo:not(.aizen-seal-halo-idle) {
+  animation: aizen-seal-ink-halo calc(var(--dur-ceremonial) + 520ms) ease-out both;
+}
+/*
+ * TASK-HANASO-28 — the ink-ring EXPAND beat: a second concentric ring that
+ * bursts outward exactly at the stamp's press moment (42% of the sequence),
+ * like ink pressed through washi. Pure CSS, layered under the rotating ring.
+ */
+@keyframes aizen-seal-ink-ring-expand {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+.aizen-seal-ink-ring {
+  position: absolute;
+  inset: -16%;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, var(--color-shu) 62%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: aizen-seal-ink-ring-expand 420ms ease-out both;
+  animation-delay: calc((var(--dur-ceremonial) + 320ms) * 0.42);
+}
+@media (prefers-reduced-motion: reduce) {
+  .aizen-seal-ink-ring {
+    animation: none;
+    opacity: 0;
+  }
+}
+/*
+ * TASK-HANASO-22 — the rotating ink ring + shimmer sweep (seal upgrade).
+ * The ring turns slowly around the settled impression (60s/turn — ceremonial,
+ * never busy); a short arc rides ahead of it. Under reduced-motion both stop.
+ */
+@keyframes aizen-seal-ring-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.aizen-seal-ring {
+  position: absolute;
+  inset: -16%;
+  animation: aizen-seal-ring-turn 64s linear infinite;
+}
+.aizen-seal-ring-settled {
+  animation: none;
+}
+@keyframes aizen-seal-shimmer-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-130px);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(200px);
+  }
+}
+.aizen-seal-shimmer {
+  animation: aizen-seal-shimmer-sweep 1.6s ease-in-out 0.9s 2 both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aizen-seal-ring,
+  .aizen-seal-ring-settled {
+    animation: none;
+  }
+  .aizen-seal-shimmer {
+    animation: none;
+    opacity: 0;
+  }
+}
+.aizen-seal-halo-idle {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aizen-seal-stamp {
+    animation: hanaso-fade-in var(--dur-fast) both;
+  }
+  .aizen-seal-halo:not(.aizen-seal-halo-idle) {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+body { margin: 0; font-family: Tahoma, sans-serif; }
+.stage { background: var(--color-paper); min-height: 200px; padding: 16px; }
+.hdr { display: flex; align-items: center; gap: 8px; font-weight: 900; color: var(--color-ink); }
+.hdr svg { width: 32px; height: 32px; }
+.band { margin-top: 14px; padding: 20px; display: flex; align-items: center; gap: 8px; color: #faf7ef; font-weight: 900; }
+.band svg { width: 28px; height: 28px; }
+</style></head>
+<body>
+  <div class="stage">
+    <div class="hdr">
+<svg viewBox="0 0 512 512" width="32" height="32">
+  <g fill="var(--color-brand-mark)"><rect x="104" y="104" width="60" height="304" rx="30"/><rect x="348" y="200" width="60" height="208" rx="30"/><rect x="104" y="268" width="304" height="60" rx="30"/></g>
+  <circle cx="258" cy="186" r="42" fill="var(--color-brand-point)"/>
+</svg> هاناسو — سربرگ</div>
+    <div class="band band-indigo">
+<svg viewBox="0 0 512 512" width="32" height="32">
+  <g fill="#faf7ef"><rect x="104" y="104" width="60" height="304" rx="30"/><rect x="348" y="200" width="60" height="208" rx="30"/><rect x="104" y="268" width="304" height="60" rx="30"/></g>
+  <circle cx="258" cy="186" r="42" fill="#e06a45"/>
+</svg> هاناسو — نوار هویت</div>
+  </div>
+</body></html>

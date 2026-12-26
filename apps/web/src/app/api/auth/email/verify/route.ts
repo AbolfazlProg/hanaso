@@ -75,10 +75,12 @@ export async function POST(req: Request) {
       result.outcome === 'no_active_code'
         ? 'کدی برای این ایمیل صادر نشده است — ابتدا درخواست کد بده.'
         : result.outcome === 'expired'
-          ? 'کد منقضی شده است — دوباره کد بگیر.'
+          ? 'مهلت اعتبار کد تمام شده است — کد جدید درخواست کن.'
           : result.outcome === 'too_many_attempts'
             ? 'تلاش‌های ناموفق این کد بیش از حد مجاز بود — کد جدید بگیر.'
-            : 'کد واردشده درست نیست.';
+            : result.outcome === 'already_used'
+              ? 'این کد قبلاً استفاده شده است — کد جدید بگیر.'
+              : 'کد واردشده صحیح نیست. دوباره بررسی کن.';
     return authNoStore(NextResponse.json(fail({ code: `auth/otp_${result.outcome}`, message }), { status: 401 }));
   }
 

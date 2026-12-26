@@ -13,6 +13,7 @@
  *  - no external fonts, no web-font dependency (clients strip them);
  *  - the template is deterministic — snapshot-able for the visual QA.
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { otpEmailBody, securityChangeEmailBody, buildHanasoEmail } from '@/modules/auth/email-template';
 
@@ -131,5 +132,72 @@ describe('buildHanasoEmail — the frame contract', () => {
     expect(html).toContain('متن آزمون');
     expect(text).toContain('متن آزمون');
     expect(html).toContain('هاناسو — مسیر درستِ یادگیری زبان ژاپنی');
+  });
+});
+
+describe('account-security-push-email CP5 — the logo + copy laws', () => {
+  /* THE ROOT CAUSE of the owner's screenshot: the wordmark glyph paths live
+   * in NEGATIVE y (cap top -208) and the lockup translate was 152 — putting
+   * the cap top 56 units ABOVE the viewBox: clipped from above in every
+   * client. The fixed geometry (translate y=360) centers the wordmark at
+   * y 152..361 with even ~150-unit margins, verified in the raster. */
+  const LOCKUP_REV = readFileSync('public/brand/logo-lockup-reversed.svg', 'utf8');
+  const LOCKUP = readFileSync('public/brand/logo-lockup.svg', 'utf8');
+  const WORDMARK = readFileSync('public/brand/wordmark.svg', 'utf8');
+  const WORDMARK_REV = readFileSync('public/brand/wordmark-reversed.svg', 'utf8');
+  const SECURITY_VIEW = readFileSync('src/app/settings/security/security-view.tsx', 'utf8');
+  const CLIPBOARD = readFileSync('src/lib/clipboard.ts', 'utf8');
+
+  it('THE SIGN LAW — the lockup wordmark translate centers the glyphs INSIDE the box', () => {
+    /* glyphs span translate_y-208 .. translate_y+2.95; the mark spans
+     * 104..408; even centering needs translate_y = 360 (not 152 — that put
+     * the cap top at -56, above the viewBox: the clipped logo). */
+    for (const svg of [LOCKUP_REV, LOCKUP]) {
+      expect(svg).toMatch(/transform="translate\(622 360\)"/);
+      expect(svg).not.toMatch(/transform="translate\(622 152\)"/);
+    }
+  });
+
+  it('the standalone wordmark twins carry the centering translate (never a bare negative-y group)', () => {
+    for (const svg of [WORDMARK, WORDMARK_REV]) {
+      expect(svg).toMatch(/transform="translate\(0 360(\.0)?\)"/);
+    }
+  });
+
+  it('the email header image carries BOTH width and height (Outlook resamples without them)', () => {
+    const email = otpEmailBody('123456', 'login', 10);
+    expect(email.html).toMatch(/<img[^>]*width="220"[^>]*height="54"/);
+    expect(email.html).toContain('padding:20px 0 24px 0');
+  });
+
+  it('THE COPY LAW — no fake copy button in the email; the honest guidance line instead', () => {
+    const email = otpEmailBody('654321', 'login', 10);
+    expect(email.html).not.toContain('<button');
+    expect(email.html).not.toContain('onclick');
+    expect(email.html).toContain('روی کد بزن و نگه‌دار تا انتخاب شود');
+  });
+
+  it('the digits never glue — pure letter-spacing, NO separator characters (copy stays clean)', () => {
+    const email = otpEmailBody('493021', 'login', 10);
+    /* the code block carries the RAW code — a copy yields exactly 6 digits */
+    expect(email.html).toContain('>493021<');
+    expect(email.html).toContain('letter-spacing:10px');
+    /* no literal separator characters between digits (they would ride on copy) */
+    expect(email.html).not.toMatch(/49[\u2009\u00a0 ]30/);
+  });
+
+  it('the light-scheme hint rides along (forced-dark clients keep the card colors)', () => {
+    const email = otpEmailBody('123456', 'login', 10);
+    expect(email.html).toContain('<meta name="color-scheme" content="light">');
+  });
+
+  it('the REAL copy button lives on the WEB verify page — the Clipboard ladder with the honest fallback', () => {
+    expect(SECURITY_VIEW).toContain('onClick={() => void copyCode()}');
+    expect(SECURITY_VIEW).toContain('data-otp-copy-row');
+    expect(SECURITY_VIEW).toContain('fa.settings.otpCopyCode');
+    /* the ladder: modern API first, the legacy dance second, false → manual hint */
+    expect(CLIPBOARD).toContain('navigator.clipboard?.writeText');
+    expect(CLIPBOARD).toContain("document.execCommand('copy')");
+    expect(CLIPBOARD).toContain('return false;');
   });
 });

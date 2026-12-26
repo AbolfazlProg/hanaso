@@ -1247,6 +1247,27 @@ export const fa = {
     notifDenied: 'اعلان‌ها برای این سایت رد شده‌اند — از تنظیمات مرورگر می‌توانی فعالش کنی.',
     notifUnsupported: 'این مرورگر از اعلان پشتیبانی نمی‌کند.',
     notifSubscribeFailed: 'فعال‌سازی اعلان ناموفق بود.',
+    /* CP1 (account-security-push-email) — THE MESSAGE LAW: one simple,
+     * human, actable sentence per failure kind; never internals. */
+    notifInstallRequired:
+      'در آیفون و آیپد، اعلان فقط داخل اپ نصب‌شدهٔ هاناسو کار می‌کند. از مرورگر Safari دکمهٔ اشتراک‌گذاری را بزن و «Add to Home Screen» را انتخاب کن، بعد از داخل اپ دوباره فعالش کن.',
+    notifPermRejected: 'مجوز اعلان را رد کردی. دوباره دکمهٔ فعال‌سازی را بزن و این بار اجازه بده.',
+    notifPermBlocked:
+      'مجوز اعلان در تنظیمات مرورگر مسدود شده است. از تنظیمات مرورگر، اعلان‌های هاناسو را مجاز کن و دوباره تلاش کن.',
+    notifOffline: 'ارتباط اینترنت قطع است. وقتی اتصال برقرار شد، دوباره دکمهٔ فعال‌سازی را بزن.',
+    notifTemporary: 'فعال‌سازی موقتاً با مشکل مواجه شد. چند لحظه بعد دوباره تلاش کن.',
+    notifSubscribeRefused:
+      'فعال‌سازی اعلان ناموفق شد. از تنظیمات مرورگر اعلان‌های هاناسو را مجاز کن و دوباره دکمه را بزن؛ اگر تکرار شد، اپ را یک بار ببند و باز کن.',
+    notifAccount: 'اتصال اعلان به حساب فعلی ممکن نشد. یک بار از حساب خارج شو و دوباره وارد شو.',
+    notifEnabledOk: 'اعلان‌ها فعال شدند.',
+    notifTesting: 'در حال ارسال…',
+    notifDisabling: 'در حال خاموش‌کردن…',
+    /* CP5 — the REAL copy button on the web OTP verify page (the email can
+     * never have one — clients block JS/Clipboard; the guidance line there
+     * is the honest substitute). */
+    otpCopyCode: 'کپی کد',
+    otpCopyDone: 'کپی شد.',
+    otpCopyManual: 'کپی خودکار ممکن نشد — کد را دستی انتخاب و کپی کن.',
     notifOff: 'خاموش‌کردن اعلان‌ها',
     notifTest: 'ارسال اعلان آزمایشی',
     notifTestSent: 'اعلان آزمایشی فرستاده شد.',

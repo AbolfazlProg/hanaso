@@ -42,7 +42,8 @@ const MARK_PATHS = (
 export interface HanasoMarkProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
   /** Decorative by default — the adjacent text carries the name (a11y). */
   'aria-hidden'?: boolean;
-  /** The H color (default: the design token --color-indigo). */
+  /** The H color (default: the theme token --color-brand-mark — navy on
+   * light, the mist tint on dark; CP6: never a dark mark on dark paper). */
   inkColor?: string;
   /** The vermilion point's color (default: the design token --color-shu). */
   pointColor?: string;
@@ -55,8 +56,8 @@ export interface HanasoMarkProps extends Omit<SVGProps<SVGSVGElement>, 'children
 export function HanasoMark({ className, inkColor, pointColor, ...rest }: HanasoMarkProps) {
   return (
     <svg viewBox="0 0 512 512" aria-hidden className={className} role="presentation" {...rest}>
-      <g fill={inkColor ?? 'var(--color-indigo, #173049)'}>{MARK_PATHS}</g>
-      <circle cx="258" cy="186" r="42" fill={pointColor ?? 'var(--color-shu, #c2401c)'} />
+      <g fill={inkColor ?? 'var(--color-brand-mark, var(--color-indigo, #173049))'}>{MARK_PATHS}</g>
+      <circle cx="258" cy="186" r="42" fill={pointColor ?? 'var(--color-brand-point, var(--color-shu, #c2401c))'} />
     </svg>
   );
 }

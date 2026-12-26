@@ -31,6 +31,13 @@ html[data-theme='dark'] {
   --color-indigo-deep: #38587d;
   --color-indigo-mist: #b9cbdc;
   --color-indigo-wash: #2a4259;
+  /* CP6 — the brand mark's ink on the dark paper: the mist tint (the plain
+     indigo fill token goes MID-blue here — strong enough for cream-text
+     buttons but weak as a glyph color on ink-navy, 3.8:1; the mist gives
+     the Ascending H its full presence on dark, 8.6:1) */
+  --color-brand-mark: #b9cbdc;
+  /* CP6 — the point brightens on the dark paper (5.52:1 vs the light shu's 3.53) */
+  --color-brand-point: #e06a45;
 
   /* ink — TEXT goes light; solid ink FILLS are pinned below */
   --color-ink: #ece7db;

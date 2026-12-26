@@ -36,6 +36,8 @@
   --color-indigo-deep: #12253a; /* header/frame/gradient end — paper 14.51:1 */
   --color-indigo-mist: #c9d8e4; /* secondary text ON indigo — 9.27:1 */
   --color-indigo-wash: #e8eef3; /* hover wash for line-style controls */
+  --color-brand-mark: #173049; /* CP6 — the mark's ink on paper: light navy (dark theme re-inks it) */
+  --color-brand-point: #c2401c; /* CP6 — the vermilion point on light (4.85:1) */
 
   /* مرکب */
   --color-ink: #2b2a28; /* sumi — body text (AAA) */

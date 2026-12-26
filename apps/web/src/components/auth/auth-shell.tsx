@@ -32,13 +32,20 @@ export interface AuthShellProps {
 
 /** The brand mark: the Ascending H + هاناسو, on indigo or on paper.
  * CP26 note: the mark's default ink is indigo — INVISIBLE on the indigo
- * band. On indigo the REVERSED variant renders (cream H + vermilion point). */
+ * band. On indigo the REVERSED variant renders (cream H + vermilion point).
+ * CP6 note: the band ink is the PINNED cream literal #faf7ef — the theme
+ * token --color-paper turns ink-navy in dark mode (dark mark on the navy
+ * band was the bug); the identity band is theme-independent art. */
 export function AuthBrand({ onIndigo = true }: { onIndigo?: boolean }) {
   return (
     <span
       className={['flex items-center gap-2 text-body font-black', onIndigo ? 'text-paper' : 'text-indigo'].join(' ')}
     >
-      <HanasoMark className="size-7 shrink-0" inkColor={onIndigo ? 'var(--color-paper, #faf7ef)' : undefined} />
+      <HanasoMark
+        className="size-7 shrink-0"
+        inkColor={onIndigo ? '#faf7ef' : undefined}
+        pointColor={onIndigo ? '#e06a45' : undefined}
+      />
       {fa.auth.brandTitle}
     </span>
   );

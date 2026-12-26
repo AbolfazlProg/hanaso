@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  /* HANASO — THE ASCENDING H brand loop (1200x630, the OG canvas).
+   * THE STORY: the mark is born CENTER STAGE (large) — the stems rise, the
+   * bar extends, the growth dot pops with a pulse — then the mark takes its
+   * place in the lockup and the message settles around it. The END STATE is
+   * EXACTLY the shipped static OG composition (og-image.js) — the animated
+   * preview settles onto the og:image card.
+   * Deterministic: window.__render(t) drives every element from t seconds
+   * (no wall-clock CSS animations) so the capture is frame-exact. */
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('file:///home/z/my-project/hanaso-repo/apps/web/src/styles/woff2/vazirmatn-fd-900.woff2') format('woff2');
+    font-weight: 900;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('file:///home/z/my-project/hanaso-repo/apps/web/src/styles/woff2/vazirmatn-fd-500.woff2') format('woff2');
+    font-weight: 500;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #0e1e2f; }
+  .frame {
+    width: 1200px; height: 630px;
+    background: linear-gradient(135deg, #12253a 0%, #173049 62%, #1d4e70 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 0 88px; position: relative;
+  }
+  /* the quiet grid — fades in and drifts home (the Japanese precision) */
+  .grid {
+    position: absolute; inset: -20px 0 0 -20px; opacity: 0;
+    background-image: linear-gradient(rgba(250,247,239,0.045) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(250,247,239,0.045) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .lockup { display: flex; align-items: center; gap: 30px; margin-bottom: 34px; position: relative; }
+  .lockup svg { width: 128px; height: 128px; overflow: visible; will-change: transform; }
+  .lockup .name { display: flex; flex-direction: column; gap: 2px; }
+  .lockup .fa { font-family: 'Vazirmatn'; font-weight: 900; font-size: 66px; color: #faf7ef; line-height: 1.15; }
+  .lockup .en { font-family: 'Vazirmatn', sans-serif; font-weight: 500; font-size: 24px; color: #c9d8e4; letter-spacing: 0.34em; line-height: 1; margin-top: 6px; }
+  h1 {
+    font-family: 'Vazirmatn'; font-weight: 900; font-size: 44px; line-height: 1.6;
+    color: #faf7ef; position: relative; max-width: 900px;
+  }
+  h1 .accent { color: #e8b493; }
+  p.tagline {
+    font-family: 'Vazirmatn'; font-weight: 500; font-size: 26px; line-height: 1.8;
+    color: #c9d8e4; margin-top: 18px; position: relative; max-width: 860px;
+  }
+  .url {
+    position: absolute; bottom: 52px; inset-inline-start: 88px;
+    font-family: 'Vazirmatn', sans-serif; font-weight: 500; font-size: 22px; color: #faf7ef;
+    letter-spacing: 0.02em; opacity: 0.92;
+  }
+  .url b { color: #e0512e; font-weight: 900; }
+
+  /* animated elements — initial states; __render(t) overrides transform/opacity */
+  .stem1, .stem2, .bar, .dot, .ring { opacity: 0; }
+  .wordfa, .worden, .headline, .tagline, .url { opacity: 0; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="grid" id="grid"></div>
+    <div class="lockup">
+      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" id="mark">
+        <!-- THE ASCENDING H: stems rise, the bar extends (RTL stroke), the
+             growth dot pops with a pulse ring — the logo's own story. -->
+        <rect class="stem1" id="stem1" x="104" y="104" width="60" height="304" rx="30" fill="#faf7ef"/>
+        <rect class="stem2" id="stem2" x="348" y="200" width="60" height="208" rx="30" fill="#faf7ef"/>
+        <rect class="bar" id="bar" x="104" y="268" width="304" height="60" rx="30" fill="#faf7ef"/>
+        <!-- CP6's BAND LAW: the vermilion point on navy is the bright tint
+             (#e06a45, 4.06:1) — never #c2401c on dark. -->
+        <circle class="dot" id="dot" cx="258" cy="186" r="42" fill="#e06a45"/>
+        <circle class="ring" id="ring" cx="258" cy="186" r="42" fill="none" stroke="#e06a45" stroke-width="10"/>
+      </svg>
+      <div class="name">
+        <span class="wordfa" id="wordfa">هاناسو</span>
+        <span class="worden" id="worden">HANASO</span>
+      </div>
+    </div>
+    <h1 class="headline" id="headline">یادگیری زبان ژاپنی،<br/><span class="accent">مکالمه‌محور</span> و بر پایهٔ سیستم مرور هوشمند</h1>
+    <p class="tagline" id="tagline">از کانا تا مکالمهٔ واقعی — مسیر یادگیری‌ات را هوشمند می‌سازیم و مرورها را دقیقاً سرِ وقت یادت می‌آوریم.</p>
+    <div class="url" id="url">hanaso<b>.ir</b></div>
+  </div>
+
+  <script>
+    // ————— the deterministic timeline (seconds) —————
+    // grid 0.00–0.90 fade + drift home · CENTER STAGE (mark 2.2× at canvas
+    // center): stem1 0.20–1.05 rise · stem2 0.70–1.45 rise · bar 1.30–2.00
+    // extend (right→left, the RTL stroke) · dot 1.90–2.40 pop · pulse ring
+    // 2.35–2.95 · FLY HOME 2.75–3.40 (scale→1, translate→0, easeInOutCubic)
+    // · هاناسو 3.10–3.70 · HANASO 3.25–3.80 · headline 3.50–4.25 (RTL wipe)
+    // · tagline 3.90–4.55 · url 4.20–4.75 · hold to 5.00
+    const clamp01 = (x) => Math.min(1, Math.max(0, x));
+    const phase = (t, a, b) => clamp01((t - a) / (b - a));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const easeOutBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+    // the fly-home geometry, resolved once at t=0 (the final, untransformed
+    // svg position → where the mark must land)
+    let FLY = null;
+    window.__init = function () {
+      const svg = document.getElementById('mark');
+      const r = svg.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      FLY = { dx: 600 - cx, dy: 315 - cy, scale: 2.2 }; // center stage, 2.2×
+    };
+
+    window.__render = function (t) {
+      if (!FLY) window.__init();
+
+      // the grid breathes in and drifts home (-16px → 0)
+      const g = easeOutCubic(phase(t, 0.0, 0.9));
+      const grid = document.getElementById('grid');
+      grid.style.opacity = g.toFixed(4);
+      grid.style.transform = `translate(${((1 - g) * 16).toFixed(2)}px, ${((1 - g) * 16).toFixed(2)}px)`;
+
+      // ——— the mark: built center stage, then flown home ———
+      const fly = easeInOutCubic(phase(t, 2.75, 3.40));
+      const k = 1 - fly; // 1 = center stage, 0 = home
+      const svg = document.getElementById('mark');
+      svg.style.transformOrigin = 'center';
+      svg.style.transform = `translate(${(FLY.dx * k).toFixed(2)}px, ${(FLY.dy * k).toFixed(2)}px) scale(${(1 + (FLY.scale - 1) * k).toFixed(4)})`;
+
+      // stem1 — the tall stem rises from its base (SVG userspace)
+      const s1 = easeOutCubic(phase(t, 0.20, 1.05));
+      const e1 = document.getElementById('stem1');
+      e1.style.transformOrigin = '134px 408px';
+      e1.style.transform = `scaleY(${s1.toFixed(4)})`;
+      e1.style.opacity = phase(t, 0.20, 0.35).toFixed(4);
+
+      // stem2 — the short stem rises
+      const s2 = easeOutCubic(phase(t, 0.70, 1.45));
+      const e2 = document.getElementById('stem2');
+      e2.style.transformOrigin = '378px 408px';
+      e2.style.transform = `scaleY(${s2.toFixed(4)})`;
+      e2.style.opacity = phase(t, 0.70, 0.85).toFixed(4);
+
+      // the bar — extends from the right (RTL writing direction)
+      const b = easeOutCubic(phase(t, 1.30, 2.00));
+      const eb = document.getElementById('bar');
+      eb.style.transformOrigin = '408px 298px';
+      eb.style.transform = `scaleX(${b.toFixed(4)})`;
+      eb.style.opacity = phase(t, 1.30, 1.45).toFixed(4);
+
+      // the dot — the growth point pops (overshoot) + the pulse ring
+      const d = phase(t, 1.90, 2.40);
+      const ed = document.getElementById('dot');
+      ed.style.transformOrigin = '258px 186px';
+      ed.style.transform = `scale(${easeOutBack(d).toFixed(4)})`;
+      ed.style.opacity = clamp01(d * 3).toFixed(4);
+      const pr = phase(t, 2.35, 2.95);
+      const er = document.getElementById('ring');
+      er.setAttribute('r', (42 + 60 * easeOutCubic(pr)).toFixed(1));
+      er.setAttribute('stroke-width', (10 * (1 - pr)).toFixed(2));
+      er.style.opacity = (0.55 * (1 - pr)).toFixed(4);
+
+      // ——— the words settle beside the landed mark ———
+      const fa = easeOutCubic(phase(t, 3.10, 3.70));
+      const efa = document.getElementById('wordfa');
+      efa.style.opacity = fa.toFixed(4);
+      efa.style.transform = `translateY(${((1 - fa) * 12).toFixed(2)}px)`;
+      const en = easeOutCubic(phase(t, 3.25, 3.80));
+      const een = document.getElementById('worden');
+      een.style.opacity = en.toFixed(4);
+      een.style.transform = `translateY(${((1 - en) * 8).toFixed(2)}px)`;
+
+      // ——— the message surfaces ———
+      const h = easeOutCubic(phase(t, 3.50, 4.25));
+      const eh = document.getElementById('headline');
+      eh.style.opacity = clamp01(h * 1.6).toFixed(4);
+      eh.style.clipPath = `inset(-4px 0px -4px ${((1 - h) * 100).toFixed(2)}%)`; // RTL wipe
+      const tg = easeOutCubic(phase(t, 3.90, 4.55));
+      const etg = document.getElementById('tagline');
+      etg.style.opacity = tg.toFixed(4);
+      etg.style.transform = `translateY(${((1 - tg) * 8).toFixed(2)}px)`;
+      const u = easeOutCubic(phase(t, 4.20, 4.75));
+      const eu = document.getElementById('url');
+      eu.style.opacity = (0.92 * u).toFixed(4);
+      eu.style.transform = `translateY(${((1 - u) * 6).toFixed(2)}px)`;
+    };
+    window.__init();
+    window.__render(0);
+  </script>
+</body>
+</html>

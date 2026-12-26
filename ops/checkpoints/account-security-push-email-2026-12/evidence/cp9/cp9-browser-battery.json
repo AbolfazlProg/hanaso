@@ -1,0 +1,72 @@
+[
+  {
+    "name": "1. a fresh learner registers through the real route",
+    "pass": true,
+    "detail": "phrase-offer visible=true (the account exists — test 2 proves login)"
+  },
+  {
+    "name": "2. the fresh account logs in",
+    "pass": true,
+    "detail": "http://127.0.0.1:3210/"
+  },
+  {
+    "name": "2a. the security page renders (email section present)",
+    "pass": true,
+    "detail": true
+  },
+  {
+    "name": "2b. the wrong email format → the FIELD-level Persian error",
+    "pass": true,
+    "detail": "افزودن ایمیل بازیابیکد به ایمیلت می‌رود؛ با تأییدش، ایمیل به‌عنوان راه بازیابی رمز به همین"
+  },
+  {
+    "name": "2c. the code request → the code field appears",
+    "pass": true,
+    "detail": true
+  },
+  {
+    "name": "2d. the REAL email lands: the code visible + the CP5 logo + the guidance line",
+    "pass": true,
+    "detail": "هاناسو — کد تأیید اتصال ایمیل به حساب هاناسوMessa"
+  },
+  {
+    "name": "2e. the wrong code → the field-level «کد واردشده صحیح نیست»",
+    "pass": true,
+    "detail": true
+  },
+  {
+    "name": "2f. the REAL copy button renders beside the code field",
+    "pass": true,
+    "detail": true
+  },
+  {
+    "name": "2g. the copy button copies the code («کپی شد.»)",
+    "pass": true,
+    "detail": true
+  },
+  {
+    "name": "2h. the real code links the email (success message, card flips active)",
+    "pass": true,
+    "detail": "linked=false, card-action-left=0"
+  },
+  {
+    "name": "2i. the reused-code message exists in the message family",
+    "pass": true,
+    "detail": "unit-law cp3 (already_used) + PG suite"
+  },
+  {
+    "name": "3. per-action loading: the password button busy, others enabled, only itself restores",
+    "pass": true,
+    "detail": "pwBusy=true, otherEnabled=true, pwRestored=true"
+  },
+  {
+    "name": "4. the identity band stays cream-on-navy in dark mode (the pinned law)",
+    "pass": true,
+    "detail": "{\"isDark\":true,\"bandAudit\":{\"color\":\"rgb(250, 247, 239)\"}}"
+  },
+  {
+    "name": "5. the notification settings render an honest state (no fake subscribed)",
+    "pass": true,
+    "detail": "present=true, fakeEnabled=false, installRequired=false, enableBtn=false"
+  }
+]

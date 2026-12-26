@@ -21,6 +21,11 @@
  *   'username:change'       + <userId>      → 5 sets / hour (M2)
  *   'quiz:verify:fail'      + <registrationId> → 5 fails / 15 min (M3 — quiz brute-force cap)
  *
+ * account-security-push-email CP2 (ADR — the notification-abuse wave):
+ *   'push:test:user'      + <userId>    → 1 / 10s (dedup) AND 3 / hour AND 10 / day
+ *   'push:test:ip'        + <ipPrefix>  → 10 / hour
+ *   'push:subscribe:user' + <userId>    → 30 / hour (subscribe-spam = DB-write abuse)
+ *
  * Sweeping: the expired-rows sweep lives in the same cleanup pass as OTP/pending
  * registrations (see sweep.ts) — old events age out of every window anyway.
  */
@@ -42,6 +47,10 @@ export const RATE_BUCKETS = {
   passwordChange: 'password:change',
   usernameSet: 'username:change',
   quizVerifyFail: 'quiz:verify:fail',
+  /* account-security-push-email CP2 — the notification-abuse ladder */
+  pushTestUser: 'push:test:user',
+  pushTestIp: 'push:test:ip',
+  pushSubscribeUser: 'push:subscribe:user',
 } as const;
 
 /** One event — recorded at the moment the throttled action is ATTEMPTED/FAILED. */

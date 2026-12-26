@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!--
+    HANASO — the ADAPTIVE favicon (account-security-push-email CP6).
+
+    The browser's tab strip follows the BROWSER/OS theme, which web code
+    cannot reliably detect — but the SVG itself CAN ask:
+    `prefers-color-scheme` inside an SVG favicon matches the environment the
+    browser renders it in. Light: the navy glyph on the light tab strip.
+    Dark: the cream glyph (and the slightly brightened vermilion) on the
+    dark tab strip. The 16px geometry is the pixel-aligned dedicated glyph
+    (2px stems, 3px dot, 1.5px gutters — crisp, no antialiasing mush).
+  -->
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .glyph { fill: #faf7ef; }
+      .dot { fill: #e06a45; }
+    }
+  </style>
+  <g class="glyph" fill="#173049">
+    <rect x="3" y="3" width="2" height="11"/>
+    <rect x="11" y="6" width="2" height="8"/>
+    <rect x="3" y="9" width="10" height="2"/>
+  </g>
+  <circle class="dot" cx="8" cy="6" r="1.5" fill="#c2401c"/>
+</svg>

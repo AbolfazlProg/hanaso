@@ -15,6 +15,7 @@ import { useRouter } from 'next/navigation';
 import { AtSign, BadgeCheck, KeyRound, Laptop, Mail, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AUTH_INPUT_BASE, AuthBanner, AuthField, PasswordField } from '@/components/auth/auth-fields';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { PhraseBackupPanel } from '@/components/auth/phrase-backup-panel';
 import { SecuritySectionsGhost } from './security-ghost';
 import { fa } from '@/messages/fa';
@@ -111,6 +112,11 @@ export function SecurityView() {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [codeSent, setCodeSent] = useState(false);
+  /* CP3 — FIELD-LEVEL errors: the message lands beside the exact field it
+   * is about, the invalid field is marked, and the entered values are
+   * NEVER wiped by a temporary error (only success clears them). */
+  const [emailFieldError, setEmailFieldError] = useState<string | null>(null);
+  const [codeFieldError, setCodeFieldError] = useState<string | null>(null);
 
   /* mnemonic enroll wizard */
   const [wizard, setWizard] = useState<{ registrationId: string; words: string[]; positions: number[] } | null>(null);
@@ -337,16 +343,44 @@ export function SecurityView() {
     }
   }
 
+  /* CP5 — the REAL copy button on the web verify page (the Clipboard API
+   * ladder with an honest fallback — see lib/clipboard.ts; the EMAIL can
+   * never have one because clients block JS). */
+  const [codeCopied, setCodeCopied] = useState<'idle' | 'copied' | 'manual'>('idle');
+
+  async function copyCode() {
+    const normalized = code.trim();
+    if (!/^\d{6}$/.test(normalized)) {
+      setCodeFieldError('کد باید ۶ رقم باشد.');
+      return;
+    }
+    const ok = await copyTextToClipboard(normalized);
+    setCodeCopied(ok ? 'copied' : 'manual');
+    setTimeout(() => setCodeCopied('idle'), 2200);
+  }
+
   async function requestLinkCode() {
+    /* CP3 — fail fast: a bad format never pays a round-trip */
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setEmailFieldError('فرمت ایمیل واردشده صحیح نیست.');
+      return;
+    }
+    setEmailFieldError(null);
+    setCodeFieldError(null);
     if (!beginAction('email-code')) return;
     setError(null);
     setOk(null);
     try {
-      const { res, json } = await call('/api/auth/email/request', { email, purpose: 'link' });
+      const { res, json } = await call('/api/auth/email/request', { email: normalizedEmail, purpose: 'link' });
       if (!res.ok || !json.ok) {
-        setError(json.error?.message ?? fa.auth.genericError);
+        const apiCode = (json as { error?: { code?: string } }).error?.code;
+        /* field-level: about the ADDRESS; form-level: transport/rate/session */
+        if (apiCode === 'auth/validation_failed') setEmailFieldError('فرمت ایمیل واردشده صحیح نیست.');
+        else setError(json.error?.message ?? fa.auth.genericError);
         return;
       }
+      setEmail(normalizedEmail);
       setCodeSent(true);
       setOk('کد به ایمیلت رفت — پوشهٔ هرزنامه را هم چک کن.');
     } catch {
@@ -357,16 +391,37 @@ export function SecurityView() {
   }
 
   async function verifyLinkCode() {
+    const normalizedCode = code.trim();
+    if (!/^\d{6}$/.test(normalizedCode)) {
+      setCodeFieldError('کد باید ۶ رقم باشد.');
+      return;
+    }
+    setCodeFieldError(null);
     if (!beginAction('email-verify')) return;
     setError(null);
     try {
-      const { res, json } = await call('/api/auth/email/verify', { email, code, purpose: 'link' });
+      const { res, json } = await call('/api/auth/email/verify', {
+        email: email.trim().toLowerCase(),
+        code: normalizedCode,
+        purpose: 'link',
+      });
       if (!res.ok || !json.ok) {
-        setError(json.error?.message ?? fa.auth.genericError);
+        const apiCode = (json as { error?: { code?: string } }).error?.code;
+        /* CP3 — the OTP family lands beside the CODE field; ownership beside
+         * the EMAIL field; transport/rate/session stay form-level */
+        if (apiCode?.startsWith('auth/otp_') || apiCode === 'auth/validation_failed') {
+          setCodeFieldError(json.error?.message ?? fa.auth.genericError);
+        } else if (apiCode === 'auth/email_owned_by_other') {
+          setEmailFieldError(json.error?.message ?? fa.auth.genericError);
+        } else {
+          setError(json.error?.message ?? fa.auth.genericError);
+        }
         return;
       }
+      /* success clears; an error path NEVER wiped the user's input */
       setCodeSent(false);
       setCode('');
+      setEmail('');
       setOk(fa.auth.emailLinkOk);
       await load();
     } catch {
@@ -695,6 +750,7 @@ export function SecurityView() {
           </p>
           {data.featureState.email && (
             <form
+              noValidate
               className="flex flex-col gap-2"
               onSubmit={(e) => {
                 e.preventDefault();
@@ -709,20 +765,51 @@ export function SecurityView() {
                 autoComplete="email"
                 placeholder="you@example.com"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                error={emailFieldError ?? undefined}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (emailFieldError) setEmailFieldError(null);
+                }}
               />
               {codeSent ? (
-                <AuthField
-                  label={fa.auth.recoverEmailCodeLabel}
-                  latin
-                  required
-                  inputMode="numeric"
-                  pattern="\d{6}"
-                  autoComplete="one-time-code"
-                  placeholder={fa.auth.recoverEmailCodePlaceholder}
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                />
+                <>
+                  <AuthField
+                    label={fa.auth.recoverEmailCodeLabel}
+                    latin
+                    required
+                    inputMode="numeric"
+                    pattern="\d{6}"
+                    autoComplete="one-time-code"
+                    placeholder={fa.auth.recoverEmailCodePlaceholder}
+                    value={code}
+                    error={codeFieldError ?? undefined}
+                    onChange={(e) => {
+                      setCode(e.target.value);
+                      if (codeFieldError) setCodeFieldError(null);
+                      if (codeCopied !== 'idle') setCodeCopied('idle');
+                    }}
+                  />
+                  <div className="flex items-center gap-2" data-otp-copy-row>
+                    <button
+                      type="button"
+                      onClick={() => void copyCode()}
+                      disabled={busy('email-verify')}
+                      className="cursor-pointer rounded-sm text-caption font-bold text-ai underline decoration-2 underline-offset-4 transition-colors hover:text-ai-deep focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-shu disabled:opacity-50"
+                    >
+                      {fa.settings.otpCopyCode}
+                    </button>
+                    {codeCopied === 'copied' ? (
+                      <span role="status" className="text-caption font-bold text-success">
+                        {fa.settings.otpCopyDone}
+                      </span>
+                    ) : null}
+                    {codeCopied === 'manual' ? (
+                      <span role="status" className="text-caption text-ink-soft">
+                        {fa.settings.otpCopyManual}
+                      </span>
+                    ) : null}
+                  </div>
+                </>
               ) : null}
               <Button
                 type="submit"
