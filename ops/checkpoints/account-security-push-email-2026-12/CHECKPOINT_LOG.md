@@ -97,3 +97,55 @@ files.
 (`evidence/cp1/mobile-manual-test.md`, sections A–F: Android browser+PWA,
 iOS Safari gate, iOS installed PWA, desktop, honest failure paths) is the
 final word; no success is declared before it.
+
+---
+
+## CP2 — 2026-12-26 — the notification-abuse protections (server-side)
+
+**The threat**: the «ارسال اعلان آزمایشی» endpoint, subscribable from any
+session, could be hammered by a user or a robot (server resources, push-service
+abuse, DB-write spam). The protection must live in the BACKEND, never in a
+disabled button.
+
+**The 14-point coverage** (the owner's list, each closed):
+
+1. Test send is authenticated (`requireLearner`) — robots get the canonical 401.
+2. Per-user quota: **1/10s (dedup) + 3/hour + 10/day** on `/api/push/test`.
+3. Rate limit per user AND per IP (10/hour per IP — shared-IP farming closed).
+4. CSRF: SameSite=Lax cookie + JSON-only mutating APIs (the middleware's model —
+   a cross-site form can never carry the cookie; full audit in CP7).
+5. Idempotency/dedup: the 10s window + the client's per-action busy flag.
+6. Payload validation: the payload is SERVER-AUTHORED (fa copy + the fixed
+   category design) — no user input can reach any payload.
+7. A regular user can never text arbitrary/unlimited content to other users:
+   the test route sends only to the user's OWN subscriptions; the only
+   broadcast surface is the server-initiated reminder scan.
+8. VAPID private key stays server-side (system_kv / env — audited in CP1).
+9. Subscription ownership (CP1's rebinding protection — `push/subscription_conflict`).
+10. Cross-user view/manage is impossible (every store query is user-scoped).
+11. Queue cap + concurrency: `sendPushToUser` is capped at 5 in-flight POSTs.
+12. **THE CIRCUIT BREAKER**: ≥3 non-prunable failures to one push-service host
+    → 60s process-wide cooldown → remaining sends SKIP (no infinite retries,
+    a failing service never eats the queue); 404/410 prunes never trip it.
+13. Dead subscriptions are purged on the push service's REAL 404/410 answers.
+14. No arbitrary admin/broadcast route exists; abuse is observable through
+    the structured per-run `[dashboard/push] send report` metric line (no user
+    content, hosts only) + the DB rate ledger.
+
+**Step-up policy**: per the owner's rule, NO captcha for normal users — the
+quota ladder is designed so an honest learner never hits it; the 429 answers
+with the calm Persian sentence «به دلیل درخواست‌های زیاد، کمی صبر کن و دوباره
+تلاش کن.». A step-up challenge is deliberately reserved for observed farming
+(metrics exist now to detect it).
+
+**Files**: `rate-limit.ts` (+3 DB-ledger buckets with the ADR note), `push.ts`
+(breaker + bounded concurrency + the report line + `skippedByBreaker` +
+test-reset), `push/test/route.ts` (the ladder), `push/subscribe/route.ts`
+(30/hour per user — DB-write abuse).
+
+**Tests**: `tests/unit/push-abuse.test.ts` (NEW, 10 laws — behavioral with
+web-push mocked: breaker trip/cooldown/prune-neutrality/host-isolation, the
+≤5 in-flight concurrency law, the ladder + payload-law structural pins) +
+`dashboard-reminder.test.ts` mocks updated for the report shape. Full related
+runs green, `tsc` clean, ESLint clean. The PG-backed ladder numbers execute in
+the CP9 QA battery (tests/integration-pg).

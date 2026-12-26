@@ -26,6 +26,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 
 import { jsonEnvelope, readJson, requireLearner, validationFailed } from '@/lib/api/guard';
+import { RATE_BUCKETS, recordRateEvent, tooManyEvents } from '@/modules/auth/rate-limit';
 import { isAllowedPushEndpoint, PgDashboardPushStore } from '@/modules/dashboard/push';
 
 export const dynamic = 'force-dynamic';
@@ -45,6 +46,20 @@ const subscribeSchema = z.object({
 export async function POST(req: Request): Promise<NextResponse> {
   const guard = await requireLearner(req);
   if (!guard.ok) return guard.response;
+
+  /* CP2 — subscribe spam is DB-write abuse: 30 / hour per user. The honest
+   * learner (one browser, a re-subscribe after renewal) never touches it. */
+  const subscribeBucket = `${RATE_BUCKETS.pushSubscribeUser}:${guard.userId}`;
+  if (await tooManyEvents(subscribeBucket, 3_600_000, 30)) {
+    return jsonEnvelope(
+      {
+        ok: false,
+        error: { code: 'push/subscribe_rate_limited', message: 'به دلیل درخواست‌های زیاد، کمی صبر کن و دوباره تلاش کن.' } as never,
+      },
+      429,
+    );
+  }
+  await recordRateEvent(subscribeBucket);
 
   const body = await readJson(req);
   if (!body.ok) return body.response;

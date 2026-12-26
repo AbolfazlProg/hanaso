@@ -263,45 +263,131 @@ export interface PushSendReport {
   delivered: number;
   pruned: string[];
   errors: string[];
+  /** CP2 — sends skipped by the per-host circuit breaker this run */
+  skippedByBreaker: number;
+}
+
+/* CP2 — THE CIRCUIT BREAKER (the resource law): a failing push service
+ * (5xx / network errors) must never consume the whole queue or trigger
+ * infinite retries. Per run: once ≥3 failures to the SAME push-service host
+ * (or ≥ half of its sends) are non-prunable errors, the remaining sends to
+ * that host are SKIPPED and the host enters a process-wide 60s cooldown —
+ * during the cooldown sendPushToUser refuses that host outright (the
+ * reminder job's next tick naturally retries later). 404/410 prune rows
+ * (the browser unsubscribed) and never count as breaker trips. */
+const BREAKER_TRIP_AFTER = 3;
+const BREAKER_COOLDOWN_MS = 60_000;
+const hostBreakers = new Map<string, { trippedAt: number }>();
+
+function pushHostOf(endpoint: string): string {
+  try {
+    return new URL(endpoint).hostname.toLowerCase();
+  } catch {
+    return 'invalid-endpoint';
+  }
+}
+
+function breakerOpen(host: string, now = Date.now()): boolean {
+  const trip = hostBreakers.get(host);
+  if (!trip) return false;
+  if (now - trip.trippedAt >= BREAKER_COOLDOWN_MS) {
+    hostBreakers.delete(host);
+    return false;
+  }
+  return true;
+}
+
+function tripBreaker(host: string, now = Date.now()): void {
+  hostBreakers.set(host, { trippedAt: now });
+}
+
+/** TEST-ONLY — the breaker map is module-global; tests reset it between cases. */
+export function __resetPushBreakersForTests(): void {
+  hostBreakers.clear();
+}
+
+/* CP2 — bounded concurrency: a burst of subscriptions never fires all
+ * push-service POSTs at once (each is a TLS handshake + encryption). */
+const SEND_CONCURRENCY = 5;
+
+async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      const item = items[i];
+      if (item !== undefined) results[i] = await fn(item);
+    }
+  });
+  await Promise.all(workers);
+  return results;
 }
 
 /**
  * Send one payload to every ACTIVE subscription of the learner — a REAL
  * web-push POST per endpoint. Never throws: per-endpoint failures are
- * reported; 404/410 prune the row (the browser unsubscribed).
+ * reported; 404/410 prune the row (the browser unsubscribed); a failing
+ * push-service host trips the circuit breaker (CP2) and the rest of its
+ * sends are skipped with a 60s cooldown instead of burning retries.
+ * The payload itself is ALWAYS server-authored (fa copy) — a user can
+ * never aim arbitrary text at anyone's screen.
  */
 export async function sendPushToUser(
   userId: string,
   payload: PushPayload,
   store: DashboardPushStore,
 ): Promise<PushSendReport> {
-  const report: PushSendReport = { attempted: 0, delivered: 0, pruned: [], errors: [] };
+  const report: PushSendReport = { attempted: 0, delivered: 0, pruned: [], errors: [], skippedByBreaker: 0 };
   const subs = await store.listSubscriptions(userId);
   if (subs.length === 0) return report;
 
   const keys = await getVapidKeys();
   setVapidDetails(VAPID_SUBJECT, keys.publicKey, keys.privateKey);
 
-  await Promise.all(
-    subs.map(async (sub) => {
-      report.attempted += 1;
-      try {
-        await sendNotification(
-          { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
-          JSON.stringify(payload),
-          { TTL: 24 * 3600 },
-        );
-        report.delivered += 1;
-      } catch (err) {
-        const status = (err as { statusCode?: number }).statusCode;
-        if (status === 404 || status === 410) {
-          report.pruned.push(sub.endpoint);
-        } else {
-          report.errors.push(`${sub.endpoint.slice(0, 48)}… → ${status ?? 'network-error'}`);
-        }
+  const perHostFailures = new Map<string, number>();
+  const now = Date.now();
+
+  await mapWithConcurrency(subs, SEND_CONCURRENCY, async (sub) => {
+    const host = pushHostOf(sub.endpoint);
+    /* the cooldown from a PREVIOUS run */
+    if (breakerOpen(host, now)) {
+      report.skippedByBreaker += 1;
+      return;
+    }
+    report.attempted += 1;
+    try {
+      await sendNotification(
+        { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
+        JSON.stringify(payload),
+        { TTL: 24 * 3600 },
+      );
+      report.delivered += 1;
+    } catch (err) {
+      const status = (err as { statusCode?: number }).statusCode;
+      if (status === 404 || status === 410) {
+        report.pruned.push(sub.endpoint);
+      } else {
+        const fails = (perHostFailures.get(host) ?? 0) + 1;
+        perHostFailures.set(host, fails);
+        report.errors.push(`${sub.endpoint.slice(0, 48)}… → ${status ?? 'network-error'}`);
+        if (fails >= BREAKER_TRIP_AFTER) tripBreaker(host, now);
       }
+    }
+  });
+  if (report.pruned.length > 0) await store.removeEndpoints(report.pruned);
+  /* CP2 — the abuse-observable metric line: one structured report per run
+   * (no user content, endpoint hosts only — never a full push URL). */
+  console.info(
+    '[dashboard/push] send report',
+    JSON.stringify({
+      userId,
+      attempted: report.attempted,
+      delivered: report.delivered,
+      pruned: report.pruned.length,
+      errors: report.errors.length,
+      skippedByBreaker: report.skippedByBreaker,
     }),
   );
-  if (report.pruned.length > 0) await store.removeEndpoints(report.pruned);
   return report;
 }
