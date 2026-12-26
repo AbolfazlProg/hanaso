@@ -211,9 +211,7 @@ export function NotificationSetting() {
          * never the enabled lie */
         setNoteTone('error');
         const message = PUSH_FAILURE_MESSAGE[outcome.failure ?? 'temporary'];
-        setNote(
-          outcome.errorId ? `${message} (${fa.settings.notifErrorId}: ${outcome.errorId})` : message,
-        );
+        setNote(outcome.errorId ? `${message} (${fa.settings.notifErrorId}: ${outcome.errorId})` : message);
         void probe();
       }
     } finally {

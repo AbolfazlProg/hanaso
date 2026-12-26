@@ -119,7 +119,9 @@ describe('CP1 — subscribe error classification', () => {
     expect(mintPushErrorId(() => 0)).toBe('HP-000000');
     expect(mintPushErrorId(() => 0.999)).toBe('HP-ffffff');
     /* two mints differ (random, never a fixed counter) */
-    expect(new Set([mintPushErrorId(), mintPushErrorId(), mintPushErrorId(), mintPushErrorId()]).size).toBeGreaterThan(1);
+    expect(new Set([mintPushErrorId(), mintPushErrorId(), mintPushErrorId(), mintPushErrorId()]).size).toBeGreaterThan(
+      1,
+    );
   });
 
   it('urlBase64ToUint8Array decodes a VAPID key (base64url, unpadded)', () => {
@@ -131,8 +133,15 @@ describe('CP1 — subscribe error classification', () => {
 
   it('CP2 — isSameApplicationServerKey: byte-exact, missing → rotate', () => {
     const key = urlBase64ToUint8Array('AAAAAAAA');
-    expect(isSameApplicationServerKey({ endpoint: 'e', applicationServerKey: key.slice().buffer as ArrayBuffer }, key)).toBe(true);
-    expect(isSameApplicationServerKey({ endpoint: 'e', applicationServerKey: new Uint8Array(key).buffer as ArrayBuffer }, key)).toBe(true);
+    expect(
+      isSameApplicationServerKey({ endpoint: 'e', applicationServerKey: key.slice().buffer as ArrayBuffer }, key),
+    ).toBe(true);
+    expect(
+      isSameApplicationServerKey(
+        { endpoint: 'e', applicationServerKey: new Uint8Array(key).buffer as ArrayBuffer },
+        key,
+      ),
+    ).toBe(true);
     expect(
       isSameApplicationServerKey(
         { endpoint: 'e', applicationServerKey: urlBase64ToUint8Array('BBBBBBBB').buffer as ArrayBuffer },
@@ -259,7 +268,11 @@ describe('CP1 — activatePush: the order law + the gesture law', () => {
     const { deps } = makeDeps({
       subscribe: () => Promise.reject(Object.assign(new Error('no'), { name: 'NotAllowedError' })),
     });
-    expect(await activatePush(deps)).toMatchObject({ ok: false, failure: 'subscribe-refused', permissionGranted: true });
+    expect(await activatePush(deps)).toMatchObject({
+      ok: false,
+      failure: 'subscribe-refused',
+      permissionGranted: true,
+    });
   });
 
   it('CP2 — subscribe TypeError while ONLINE → push-service-unreachable (the Iranian-network honest branch)', async () => {
@@ -273,7 +286,11 @@ describe('CP1 — activatePush: the order law + the gesture law', () => {
 
   it('save 401 → account-unavailable; save 500 → save-failed; save throw → offline', async () => {
     const a = makeDeps({ saveSubscription: async () => ({ ok: false, status: 401 }) });
-    expect(await activatePush(a.deps)).toMatchObject({ ok: false, failure: 'account-unavailable', permissionGranted: true });
+    expect(await activatePush(a.deps)).toMatchObject({
+      ok: false,
+      failure: 'account-unavailable',
+      permissionGranted: true,
+    });
     const b = makeDeps({ saveSubscription: async () => ({ ok: false, status: 500 }) });
     expect(await activatePush(b.deps)).toMatchObject({ ok: false, failure: 'save-failed', permissionGranted: true });
     const c = makeDeps({ saveSubscription: () => Promise.reject(new TypeError('dead network')) });

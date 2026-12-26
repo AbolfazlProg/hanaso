@@ -1255,7 +1255,8 @@ export const fa = {
     notifPermBlocked:
       'مجوز اعلان در تنظیمات مرورگر مسدود شده است. از تنظیمات مرورگر، اعلان‌های هاناسو را مجاز کن و دوباره تلاش کن.',
     notifOffline: 'ارتباط اینترنت قطع است. وقتی اتصال برقرار شد، دوباره دکمهٔ فعال‌سازی را بزن.',
-    notifTemporary: 'فعال‌سازی موقتاً با مشکل مواجه شد. چند لحظه بعد دوباره تلاش کن و اگر ادامه داشت، اتصال اینترنت خود را بررسی کن.',
+    notifTemporary:
+      'فعال‌سازی موقتاً با مشکل مواجه شد. چند لحظه بعد دوباره تلاش کن و اگر ادامه داشت، اتصال اینترنت خود را بررسی کن.',
     /* CP2 (prod-bugs) — the honest Iranian-network branch: the device is
      * online but the browser's push service (FCM) does not answer — the
      * honest message names the connection/VPN instead of a generic retry. */

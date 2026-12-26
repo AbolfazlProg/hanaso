@@ -160,10 +160,7 @@ export interface ActivationDeps {
 }
 
 /** Map a subscribe() DOMException to an honest failure kind. */
-export function classifySubscribeError(
-  err: unknown,
-  ctx: { online?: boolean } = {},
-): PushFailureKind {
+export function classifySubscribeError(err: unknown, ctx: { online?: boolean } = {}): PushFailureKind {
   const name = (err as { name?: string })?.name ?? '';
   if (name === 'NotAllowedError') return 'subscribe-refused';
   if (name === 'AbortError') return 'temporary'; // gesture lost mid-flow

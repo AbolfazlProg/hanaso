@@ -132,8 +132,7 @@ async function codeFromSink(email: string, afterCount: number): Promise<string> 
     for (const line of recent) {
       const rec = JSON.parse(line) as { to: string[]; body: string };
       if (rec.to.some((t) => t.toLowerCase().includes(email.toLowerCase()))) {
-        const m =
-          rec.body.match(/h-otp[^>]*>(\d{6})</) ?? rec.body.match(/کد یک‌بارمصرف:\s*(\d{6})/);
+        const m = rec.body.match(/h-otp[^>]*>(\d{6})</) ?? rec.body.match(/کد یک‌بارمصرف:\s*(\d{6})/);
         if (m) return m[1]!;
       }
     }
@@ -235,16 +234,12 @@ async function main() {
     console.log('[battery] accounts A and B registered with live sessions.');
 
     const request = (base: string, email: string, sessionCookie: string | null | undefined, origin = true) =>
-      http(
-        base,
-        '/api/auth/email/request',
-        {
-          method: 'POST',
-          body: JSON.stringify({ email, purpose: 'link' }),
-          ...(sessionCookie ? { sessionCookie } : {}),
-          origin,
-        },
-      );
+      http(base, '/api/auth/email/request', {
+        method: 'POST',
+        body: JSON.stringify({ email, purpose: 'link' }),
+        ...(sessionCookie ? { sessionCookie } : {}),
+        origin,
+      });
     const verify = (email: string, code: string, sessionCookie: string) =>
       http(GOOD, '/api/auth/email/verify', {
         method: 'POST',

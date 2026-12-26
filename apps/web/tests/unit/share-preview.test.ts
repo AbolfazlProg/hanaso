@@ -31,7 +31,9 @@ describe('CP1 — classifyShareCrawler (the UA → family law)', () => {
   });
 
   it('classifies Facebook / WhatsApp / Discord / plain browsers / unknown bots as static', () => {
-    expect(classifyShareCrawler('facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)')).toBe('static');
+    expect(classifyShareCrawler('facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)')).toBe(
+      'static',
+    );
     expect(classifyShareCrawler('WhatsApp/2.23.24.20')).toBe('static');
     expect(classifyShareCrawler('Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)')).toBe('static');
     expect(
