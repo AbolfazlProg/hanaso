@@ -7,6 +7,14 @@ name: Production Probe via owner terminal (read-only)
 #
 # READ-ONLY CONTRACT: no writes, no restarts, no builds — docker ps / df / env
 # key NAMES (values never printed) / file listings / git log of the deploy clone.
+#
+# PROTOCOL (2026-12-26, post the owner's ttyd restart): the served ttyd speaks
+# the CURRENT client protocol (verified from the live web UI bundle):
+#   GET /token (basic auth) -> {token}; connect with subprotocol "tty"; the
+#   FIRST frame must be the init JSON {AuthToken, columns, rows}; stdin is
+#   prefixed '0' (NOT '1' — '1' is resize); stdout frames are '0'+data.
+# The old probe (raw ws, '1'-prefixed input, no init) connects but receives
+# ZERO frames against this server — never again misread that as "ttyd down".
 
 on:
   workflow_dispatch:
@@ -37,15 +45,26 @@ jobs:
       - name: Probe the production host through the owner terminal
         run: |
           python3 - << 'PYEOF'
-          import base64, os, sys, time
+          import base64, json, os, sys, time
+          import urllib.request
           import websocket
 
           auth = os.environ['TTYD_AUTH'].strip()
           if not auth:
               auth = base64.b64encode(b'agent:7baf7ceab8a401b0e1bf5964618caf35af49dcb0').decode()
+
+          # 1) the token (basic auth at the HTTP layer)
+          req = urllib.request.Request('https://ops.hanaso.ir/token',
+                                       headers={'Authorization': 'Basic ' + auth})
+          token = json.load(urllib.request.urlopen(req, timeout=15)).get('token', '')
+
+          # 2) connect with the tty subprotocol
           ws = websocket.create_connection('wss://ops.hanaso.ir/ws',
-              header=['Authorization: Basic ' + auth], timeout=6)
+              header=['Authorization: Basic ' + auth], subprotocols=['tty'], timeout=6)
           ws.settimeout(3)
+
+          # 3) the init frame (REQUIRED — the pty only spawns after it)
+          ws.send_binary(json.dumps({'AuthToken': token, 'columns': 120, 'rows': 30}).encode())
 
           out = []
           def drain(sec=2.5):
@@ -60,12 +79,17 @@ jobs:
                       break
 
           def send(s):
-              ws.send_binary(b'1' + s.encode())
+              ws.send_binary(b'0' + s.encode())   # '0' = stdin ('1' is resize!)
 
-          drain(4)
+          drain(6)
+          if not out:
+              print('::error::ttyd accepted the socket but delivered ZERO frames after the init — server-side spawn failure (NOT a protocol gap)')
+              sys.exit(1)
+          out.clear()
           send('echo __BEGIN__')
           time.sleep(0.4)
           drain(3)
+          out.clear()
           cmd = r'''
           echo "=== host ==="; hostname; uptime; df -h / | tail -1
           echo "=== docker ==="; docker ps --format "{{.Names}} | {{.Image}} | {{.Status}}"

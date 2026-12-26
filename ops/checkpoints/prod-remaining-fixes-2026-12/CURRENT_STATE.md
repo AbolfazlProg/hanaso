@@ -1,7 +1,8 @@
 # CURRENT_STATE — prod-remaining-fixes (Wave CP21–CP27)
 
 **Branch**: `fix/prod-remaining-fixes` (squash-merged to `main` as **PR #321 → `eb13ee2c`**)
-**Release**: **`v1.1.0-hanaso51-r01`** — published, verified manifest, **awaiting the VPS apply** (see THE RELEASE below)
+**Release**: **`v1.1.0-hanaso51-r01`** — **LIVE on production** (applied
+2026-12-26, see THE RELEASE below)
 
 ## THE WAVE — what shipped (all in `eb13ee2c`)
 
@@ -49,7 +50,7 @@
   verdict + six VLM-verified visual captures). The full suite 2269 green,
   tsc + eslint + prettier clean.
 
-## THE RELEASE — `1.1.0-hanaso51-r01`
+## THE RELEASE — `1.1.0-hanaso51-r01` — **APPLIED · PUBLIC OK · PROD QA 38/38**
 
 - PR #321 (squash) → **`eb13ee2cc67bc2fcc95cc660b39c1a48add747a8`**.
 - Branch CI run 51862989422 **GREEN** · main CI run 51863789680 **GREEN**.
@@ -60,27 +61,44 @@
   https://github.com/AbolfazlProg/hanaso/releases/tag/v1.1.0-hanaso51-r01
   (apply_sql: **none** — this wave has no ops/sql; drizzle migrations +
   seeds are idempotent and unchanged).
-- **THE APPLY — blocked on the owner terminal (server-side, pre-existing):**
-  `wss://ops.hanaso.ir/ws` completes the handshake but ttyd delivers NO
-  frames — reproduced from the GitHub runner (probe runs 51866612252 +
-  51867287410: zero terminal output) AND from the sandbox. This is the
-  same server-side condition RUN-20261121 recorded (ttyd's spawn fails).
-  Production still serves `1.1.0-hanaso50-r02 @ e7e86fc6`.
-- **The owner's one path** (from the release notes): on the VPS admin
-  terminal, restart the ttyd service (or use the physical console), then:
-
-  ```bash
-  git -C /opt/hanaso-src fetch origin
-  git -C /opt/hanaso-src worktree add --detach /tmp/hanaso-apply eb13ee2cc67bc2fcc95cc660b39c1a48add747a8
-  HANASO_TARGET_SHA=eb13ee2cc67bc2fcc95cc660b39c1a48add747a8 \
-  HANASO_TARGET_VERSION=1.1.0-hanaso51-r01 \
-  bash /tmp/hanaso-apply/infra/deploy/apply-release.sh
-  ```
-
-  Then dispatch **production-verify** (target_sha `eb13ee2c…`,
-  target_version `1.1.0-hanaso51-r01`) for the PUBLIC verdict + the
-  production browser QA. No claim of production success is made until
-  then — the honesty law.
+- **THE APPLY — EXECUTED 2026-12-26 09:16Z** (the owner restarted ttyd; the
+  terminal then answered). The ttyd restart brought a NEWER ttyd protocol —
+  the old probe (raw ws, `'1'`-prefixed input, no init frame) silently
+  receives ZERO frames against it; the CURRENT protocol (verified from the
+  live UI bundle) needs `GET /token`, the `tty` subprotocol, the init JSON
+  `{AuthToken,columns,rows}` as the first frame, and `'0'`-prefixed stdin.
+  `ttyd-probe.yml` was fixed to speak it (the "zero frames" of the past is
+  never again misread as "ttyd down"). Through the working terminal:
+  `fetch` + worktree `/tmp/hanaso-apply @ eb13ee2c` (the r02 leftover
+  worktree removed first) + the official
+  `HANASO_TARGET_SHA=eb13ee2c… HANASO_TARGET_VERSION=1.1.0-hanaso51-r01
+  bash /tmp/hanaso-apply/infra/deploy/apply-release.sh` (log
+  `/root/apply-r51.log`, detached PID 2072667). All stages green: applier
+  integrity → manifest verify (digest match) → source pinned → .env +
+  database backup → digest-verified pull → migrate (idempotent) → staged
+  swap web+worker → **tier-1 OK** (r51 on :3100) → **tier-2a OK** (local
+  SNI) → **tier-2b OK** (`https://hanaso.ir` serves `eb13ee2cc67b`);
+  `REPORT: APPLIED 1.1.0-hanaso51-r01 @ eb13ee2cc67b`; the r02 image kept
+  for rollback; disk 2.2G free after.
+- **production-verify run 51927170520 — PUBLIC OK after 10s**:
+  `https://hanaso.ir/api/health` →
+  `{"ok":true,"version":"1.1.0-hanaso51-r01","commit":"eb13ee2cc67bc2fcc95cc660b39c1a48add747a8","env":"production"}`.
+- **The real-browser production QA (`evidence/prod-r51-qa/`) — 38/38 PASS**
+  (fresh `qa_v51_*` learners through the real register route; mobile
+  390px fa-IR + desktop; DOM facts + VLM-verified captures): health r51 ·
+  the new Ascending-H logo in the header + every brand asset 200 (OG
+  1200×630, favicon-16, icon-192, maskable-512, notify-192, badge-72,
+  apple-180) · OG + Twitter card meta exact · **CP22: Home has ZERO
+  offline boxes in the DOM while genuinely online (desktop + mobile)** ·
+  **CP22: /review exactly ONE compact offline box** with the review
+  capability, the lessons capability and the خودکار/دستی/غیرفعال mode
+  control all INSIDE it · **CP23: the manual door lists the 5-lesson
+  frontier** (VLM: 5 rows, fresh/download states) · **CP24: per-action
+  security loading** (the password button `aria-busy` in flight, the other
+  buttons enabled, only the password button restores, honest wrong-password
+  error) · CP24: the login form's honest wrong-credentials error · CP25:
+  the notification settings surface · no uncaught page errors anywhere ·
+  mobile: ONE box, no horizontal overflow.
 
 ## The owner's remaining manual checks
 
@@ -88,8 +106,9 @@
    evidence/cp25/mobile-manual-test.md — 12 items (permission, SW,
    subscription, foreground, background, vibration, tap routing, action
    routing, tag replacement, badge, installed-PWA receive + open).
-2. **The apply** (above) + production-verify + a fresh look at the new
-   brand (header, favicon, login band, share preview).
+2. A fresh look at the new brand on production (header, favicon, login
+   band, share preview) — the QA verified them live; the owner's eye is the
+   final word.
 
 ## Red lines honored
 

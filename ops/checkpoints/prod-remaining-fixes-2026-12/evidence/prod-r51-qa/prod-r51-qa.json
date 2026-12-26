@@ -1,0 +1,199 @@
+{
+ "release": "1.1.0-hanaso51-r01",
+ "commit": "eb13ee2cc67bc2fcc95cc660b39c1a48add747a8",
+ "base": "https://hanaso.ir",
+ "user": "qa_v51_5931",
+ "results": [
+  {
+   "item": "p01: /api/health serves 1.1.0-hanaso51-r01 @ eb13ee2c",
+   "ok": true,
+   "note": "{'ok': True, 'status': 'ok', 'service': 'hanaso-web', 'version': '1.1.0-hanaso51-r01', 'commit': 'eb13ee2cc67bc2fcc95cc660b39c1a48add747a8', 'env': 'production', 'uptimeSec': 540, 'timestamp': '2026-12-26T09:26:24.435Z'}"
+  },
+  {
+   "item": "p02: the landing renders",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "item": "p02: the هاناسو wordmark renders",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "item": "p02: the Ascending H SVG mark leads the header",
+   "ok": true,
+   "note": "4 svg"
+  },
+  {
+   "item": "p02: the favicon answers 200",
+   "ok": true,
+   "note": "200 /icons/favicon-32.png"
+  },
+  {
+   "item": "p03: register qa_v51_5931 -> 201",
+   "ok": true,
+   "note": "{'status': 201}"
+  },
+  {
+   "item": "p03: the session is authenticated after register",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "item": "p04: og:image is the 1200x630 asset",
+   "ok": true,
+   "note": "https://hanaso.ir/brand/og-1200x630.png"
+  },
+  {
+   "item": "p04: og:title carries the product name",
+   "ok": true,
+   "note": "هاناسو — HANASO"
+  },
+  {
+   "item": "p04: twitter:card is summary_large_image",
+   "ok": true,
+   "note": "summary_large_image"
+  },
+  {
+   "item": "p05: og-1200x630 answers 200",
+   "ok": true,
+   "note": "200"
+  },
+  {
+   "item": "p05: favicon-16 answers 200",
+   "ok": true,
+   "note": "200"
+  },
+  {
+   "item": "p05: icon-192 answers 200",
+   "ok": true,
+   "note": "200"
+  },
+  {
+   "item": "p05: maskable-512 answers 200",
+   "ok": true,
+   "note": "200"
+  },
+  {
+   "item": "p05: notify-192 answers 200",
+   "ok": true,
+   "note": "200"
+  },
+  {
+   "item": "p05: badge-72 answers 200",
+   "ok": true,
+   "note": "200"
+  },
+  {
+   "item": "p05: apple-180 answers 200",
+   "ok": true,
+   "note": "200"
+  },
+  {
+   "item": "CP22: Home — the offline box is REMOVED from the DOM while genuinely online",
+   "ok": true,
+   "note": "0 boxes"
+  },
+  {
+   "item": "CP22: /review — exactly ONE offline box",
+   "ok": true,
+   "note": "1 boxes"
+  },
+  {
+   "item": "CP22: the review capability is INSIDE the box",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "item": "CP22: the lessons capability is INSIDE the box",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "item": "CP22/23: the Auto/Manual/Off mode control is inside the box",
+   "ok": true,
+   "note": "3 options"
+  },
+  {
+   "item": "CP23: the manual download door exists (the explicit-action law)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "item": "CP23: the download door lists the 5-lesson frontier",
+   "ok": true,
+   "note": "5 lessons"
+  },
+  {
+   "item": "CP24: the password section renders",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "item": "CP24: the password button shows ITS OWN loading during flight",
+   "ok": true,
+   "note": "aria-busy=true"
+  },
+  {
+   "item": "CP24: the logout/others stay ENABLED while the password change is in flight",
+   "ok": true,
+   "note": "[{'text': 'خروج', 'busy': None, 'disabled': False}, {'text': 'خروج از تمام دستگاه\\u200cهای دیگر', 'busy': None, 'disabled': False}]"
+  },
+  {
+   "item": "CP24: after completion ONLY the password button restores",
+   "ok": true,
+   "note": "aria-busy=None"
+  },
+  {
+   "item": "CP24: the wrong current password shows the honest error banner",
+   "ok": true,
+   "note": "رمز عبور فعلی درست نیست. | هیچ راه بازیابی فعالی نداریاگر رمزت را فراموش کنی و هیچ راه بازیابی (عبارت، ایمیل یا گوگل) فع"
+  },
+  {
+   "item": "CP25: the notification settings surface renders",
+   "ok": true,
+   "note": "7 mentions"
+  },
+  {
+   "item": "CP24: the login form shows the honest error for wrong credentials",
+   "ok": true,
+   "note": "نام کاربری/ایمیل یا رمز عبور درست نیست."
+  },
+  {
+   "item": "p12: no uncaught page errors on the desktop pass",
+   "ok": true,
+   "note": "[]"
+  },
+  {
+   "item": "p12: no uncaught page errors on the login pass",
+   "ok": true,
+   "note": "[]"
+  },
+  {
+   "item": "mobile: the fresh QA learner registers",
+   "ok": true,
+   "note": "{'status': 201}"
+  },
+  {
+   "item": "CP22 (mobile): Home — no offline box in the DOM while online",
+   "ok": true,
+   "note": "0 boxes"
+  },
+  {
+   "item": "CP26 (mobile): the header + the new logo render",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "item": "CP22 (mobile): /review — ONE compact box, no horizontal overflow",
+   "ok": true,
+   "note": "boxes=1 overflow=False"
+  },
+  {
+   "item": "mobile: no uncaught page errors",
+   "ok": true,
+   "note": "[]"
+  }
+ ],
+ "verdict": "38/38 PASS"
+}
