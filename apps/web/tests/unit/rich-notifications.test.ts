@@ -103,16 +103,20 @@ describe('CP25 — the rich payload + the final-design test notification', () =>
   });
 });
 
-describe('CP25 — the Open Graph + Twitter Card preview', () => {
-  it('the layout metadata carries OG + Twitter with the 1200×630 image', () => {
-    expect(LAYOUT).toContain("url: 'https://hanaso.ir/brand/og-1200x630.png'");
+describe('CP25 + CP11 — the Open Graph + Twitter Card preview', () => {
+  it('the layout metadata carries OG + Twitter with the animated-preview contract', () => {
+    expect(LAYOUT).toContain("url: 'https://hanaso.ir/brand/og-animated-frame.png'");
     expect(LAYOUT).toContain('width: 1200');
     expect(LAYOUT).toContain('height: 630');
+    expect(LAYOUT).toContain("url: 'https://hanaso.ir/brand/og-animated.mp4'");
+    expect(LAYOUT).toContain("secureUrl: 'https://hanaso.ir/brand/og-animated.mp4'");
+    expect(LAYOUT).toContain("type: 'video/mp4'");
+    expect(LAYOUT).toContain("images: ['https://hanaso.ir/brand/og-animated.gif']");
     expect(LAYOUT).toContain("card: 'summary_large_image'");
     expect(LAYOUT).toContain("locale: 'fa_IR'");
   });
 
-  it('the OG image file exists with the real dimensions', async () => {
+  it('the legacy static OG image file stays on disk as the fallback asset', async () => {
     const stat = await import('node:fs/promises').then((fs) => fs.stat('public/brand/og-1200x630.png'));
     expect(stat.size).toBeGreaterThan(50_000); // a real designed image, not a stub
   });

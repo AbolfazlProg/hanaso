@@ -130,4 +130,29 @@ via GitHub → CI → GHCR → Apply Release.
 ## Progress
 
 - [x] CP0 — baseline + branch + state files (this commit)
-- [ ] CP1 … CP11 — see CHECKPOINT_LOG.md as the wave advances.
+- [x] CP1 — the mobile PWA push-activation root fix (the iOS gesture law,
+      the ordered activation engine, 8 honest Persian messages, SW renewal,
+      ownership + the SSRF allowlist)
+- [x] CP2 — the notification-abuse laws (the quota ladder, the circuit
+      breaker, bounded concurrency, server-authored payloads)
+- [x] CP3 — the email error-handling wave (the atomic OTP consume, the
+      field-level Persian errors, anti-enumeration)
+- [x] CP4 — independent per-button loading everywhere
+- [x] CP5 — the clipped logo root-fixed + the honest copy story + the real
+      web Copy button
+- [x] CP6 — the theme-adaptive logo (THE BAND LAW, all surfaces measured)
+- [x] CP7 — the comprehensive security audit (+ the timing oracle closed,
+      + the security headers)
+- [x] CP8 — Google Sign-In complete + the exact console table
+- [x] CP9 — the full isolated battery (unit 2351 + PG 133 + SMTP 35 +
+      browser 14/14 + API security 7/7)
+- [x] CP11 — the animated share preview (the Ascending-H loop: mp4 76KB +
+      the 480px GIF + the composed frame; og:video wired; asset laws +
+      VLM 8/10; the owner's messenger checklist written)
+- [ ] CP10 — the final release: per-CP commits pushed → PR → CI → GHCR →
+      the official Apply Release to https://hanaso.ir → health + prod QA →
+      then the owner's four manual checklists (mobile push CP1, Gmail
+      CP5, Google CP8, messengers CP11).
+
+One commit per CP (CP11's engineering rode before CP10's release — the
+release carries everything; see CHECKPOINT_LOG.md).

@@ -480,3 +480,60 @@ every response.
 band renders) + `evidence/cp9-smtp-wire.jsonl` (the raw wire) + the
 scripts (`cp9-browser-battery.js`, `cp9-api-battery.js` in the sandbox
 tooling).
+
+---
+
+## CP11 — 2026-12-26 — the animated share preview (engineered + gated)
+
+**The owner's ask**: sharing `https://hanaso.ir` in Telegram etc. must show
+a professional ANIMATED preview of HANASO's identity — not just meta tags
+that claim it, and a quality static fallback for every consumer that never
+renders animation.
+
+**THE ANIMATION — «the Ascending H is born center-stage, then takes its
+place»** (`evidence/cp11/brand-loop.html`, the deterministic timeline —
+`window.__render(t)`, frame-exact, no wall-clock CSS): the grid breathes
+in and drifts home → the mark builds CENTER STAGE at 2.2× (stem1 rises →
+stem2 rises → the bar extends right-to-left — the RTL stroke → the growth
+dot pops with a pulse ring) → the mark FLIES HOME into its lockup
+(easeInOutCubic) → هاناسو/HANASO settle beside it → the headline reveals
+with an RTL wipe → the tagline → hanaso.ir. **The END STATE is EXACTLY
+the shipped static OG composition** (og-image.js, the live r51 card) — the
+animated preview settles onto the og:image card; pixel-proven (mean
+per-pixel diff 6.59/255 vs the shipped og-1200x630.png, the only changed
+block being the dot's CP6 band-law bright tint #e06a45, 4.67% of pixels).
+
+**The three carriers** (captured at a real Chromium, 30fps master,
+`evidence/cp11/capture-loop.js`):
+
+1. `og-animated.mp4` — h264 Main/yuv420p, 1200×630, 5.0s, NO audio,
+   faststart, **76 KB** (the og:video carrier — Telegram/Discord render it
+   as a looping silent preview; budget ≤1.5MB, ours is 20× under).
+2. `og-animated.gif` — 480×252, 60 frames, infinite loop, 267 KB (the
+   dedicated GIF the owner asked for; X renders twitter:image GIFs as
+   animated cards).
+3. `og-animated-frame.png` — the composed 1200×630 end state (the NEW
+   og:image url — the rename itself busts the messengers' stale cached
+   previews; the old og-1200x630.png stays on disk as the fallback asset).
+
+**The metadata contract** (`layout.tsx`): `openGraph.images` → the new
+frame; `openGraph.videos` → the mp4 with `secureUrl`/`type: video/mp4`/
+1200×630 (verified against Next 16.4.5's own emitter — all five
+`og:video*` tags); `twitter.images` → the GIF. Every consumer without
+og:video support falls back to og:image — the same composed card.
+
+**Verification**: `evidence/cp11/asset-verify.json` — **15/15 PASS**
+(codec/pix_fmt/dimensions/no-audio/budget/loop/animated/fidelity/dot-laws);
+VLM visual gates: the storyboard story «birth → completion → placement →
+message» confirmed clear, no clipping/overlap/artifacts; the composed card
+**8/10** with product context (the prior sessions' visual bar). The
+owner's messenger checklist: `evidence/cp11/share-manual-test.md` — the
+real Telegram/WhatsApp/Discord/X verification is the final word, never
+claimed from the sandbox.
+
+**Tests**: `tests/unit/share-preview.test.ts` (NEW, 5 binary-level asset
+laws — PNG IHDR dims, GIF LSD dims + the animated multi-frame decode, MP4
+ftyp + the 1.5MB Telegram budget, the meta-url↔file map) + the CP25 OG
+pins updated to the new contract in `rich-notifications.test.ts`. Full
+suite **219 files / 2356 tests — ALL PASS** · `tsc --noEmit` clean ·
+ESLint clean · prettier clean.
