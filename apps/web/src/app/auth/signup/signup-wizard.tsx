@@ -57,7 +57,7 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [email, setEmail] = useState('');
-  const [fieldErrors, setFieldErrors] = useState<{ username?: string; password?: string; confirm?: string }>({});
+  const [fieldErrors, setFieldErrors] = useState<{ username?: string; password?: string; confirm?: string; email?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [emailNote, setEmailNote] = useState<string | null>(null);
   /* CP4 — the ref owns the synchronous truth (a rapid double-click before any
@@ -99,12 +99,19 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
 
   async function register() {
     // 1:1 with the server rules — fail fast, no round-trip
-    const next: { username?: string; password?: string; confirm?: string } = {};
+    const next: { username?: string; password?: string; confirm?: string; email?: string } = {};
     const usernameCheck = validateUsername(username);
     if (!usernameCheck.ok) next.username = USERNAME_MESSAGES[usernameCheck.reason];
     const passwordCheck = validatePassword(password, { username, email });
     if (!passwordCheck.ok) next.password = PASSWORD_HINTS[passwordCheck.reason] ?? fa.auth.strengthNeeds;
     if (confirm !== password) next.confirm = fa.auth.passwordsDontMatch;
+    /* CP3/CP9 — the optional email: our own Persian format check (the
+     * browser's built-in bubble speaks the browser's language, not ours;
+     * noValidate on the form makes THIS the only gate) */
+    const emailWanted = email.trim().length > 0;
+    if (emailWanted && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim().toLowerCase())) {
+      next.email = 'فرمت ایمیل واردشده صحیح نیست.';
+    }
     setFieldErrors(next);
     if (Object.keys(next).length > 0) return;
 
@@ -215,6 +222,7 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
 
       {step === 'form' && (
         <form
+          noValidate
           className="flex flex-col gap-4"
           onSubmit={(e) => {
             e.preventDefault();
@@ -261,6 +269,7 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
               type="email"
               name="email"
               autoComplete="email"
+              error={fieldErrors.email}
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}

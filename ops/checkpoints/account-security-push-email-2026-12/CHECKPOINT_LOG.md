@@ -425,3 +425,58 @@ Client ID/Secret — the ONLY ask (evidence/cp8 lists it).
 pins — the exact callbacks, the env names, the scope floor, the PKCE
 shape, the start honesty + rate limit, the callback ladder) +
 `auth-google.test.ts` (16) all green; `tsc` + ESLint clean.
+
+---
+
+## CP9 — 2026-12-26 — the full regression + security battery (ISOLATED QA)
+
+**The environment** (never production — the owner's law): a fresh local
+PG18 QA database (initdb + every committed migration + seed), the
+PRODUCTION BUILD (`next build` + `next start`) wired to it, and a local
+SMTP sink for the real email path.
+
+**The gates**:
+
+| Gate | Result |
+|------|--------|
+| `pnpm` full unit suite | **218 files / 2351 tests — ALL PASS** |
+| PG integration suite (`TEST_DATABASE_URL` → the local PG18) | **26 files / 133 pass** (8 conditional skips) |
+| The SMTP sink battery (the REAL sendEmail wire bytes) | **35/35 PASS** |
+| The production build | **PASS** (twice — also proved the `HANASO_SESSION_SECRET` boot guard honestly refuses to start without it) |
+| `tsc --noEmit` / ESLint | clean |
+
+**THE BROWSER BATTERY — 14/14 PASS** (real Chromium, mobile 390px, the
+production build): a fresh learner registers through the REAL route →
+logs in → the security page: the wrong email format → the FIELD-level
+Persian error; the code request → the code field; **the REAL email lands
+in the sink with the CP5 logo + the guidance line (the full MIME decoder)**;
+the wrong code → the field-level «کد واردشده صحیح نیست»; the REAL copy
+button copies («کپی شد.»); **the real code LINKS the email (the method
+card flips active)**; per-action loading (the password button `aria-busy`
+in flight while the other buttons stay enabled, only itself restores —
+proven with a held request); the identity band stays cream-on-navy in dark
+mode; the notification settings render an honest state (never a fake
+subscribed).
+
+**THE API SECURITY BATTERY — 7/7 PASS** (the isolated server): cross-origin
+auth POST → 403; the 6th failed login → the lockout 429; the second code
+request inside the cooldown → 429; a wrong OTP → the honest 401; the push
+test endpoint authenticated-only (401); the baseline security headers on
+every response.
+
+**TWO app fixes surfaced by the battery (both shipped)**:
+
+1. **The browser's built-in email bubble pre-empted OUR Persian
+   field errors** — the `type="email"` inputs made the browser block the
+   submit with its own UI-language bubble before our validation ran. The
+   email forms now carry `noValidate` and OUR Persian format check is the
+   only gate (the security email form + the signup's optional email, with
+   the new field-level error rendering).
+2. The dev-mode hydration noise was ruled out as a dev-only artifact —
+   the production build showed NO reload loop (a long-window measurement:
+   all navigations inside second 0, then 20s of complete stability).
+
+**Evidence**: `evidence/cp9/` (the browser battery JSON + the light/dark
+band renders) + `evidence/cp9-smtp-wire.jsonl` (the raw wire) + the
+scripts (`cp9-browser-battery.js`, `cp9-api-battery.js` in the sandbox
+tooling).
