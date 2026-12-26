@@ -15,6 +15,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { authNoStore, clientContext, establishSession, sameOriginOk } from '@/lib/auth/api';
 import { findLoginCandidate, loginWithPassword, parseLoginIdentifier } from '@/modules/auth/login';
+import { hashSecret, verifySecret } from '@/modules/auth/credentials';
 import { touchPasswordUsage } from '@/modules/auth/password';
 import { RATE_BUCKETS, recordRateEvent, tooManyEvents } from '@/modules/auth/rate-limit';
 import { fail, ok } from '@/modules/shared';
@@ -27,6 +28,19 @@ const loginSchema = z.object({
 });
 
 const GENERIC_INVALID = 'نام کاربری/ایمیل یا رمز عبور درست نیست.';
+
+/* account-security-push-email CP7 — TIMING EQUALIZATION (the enumeration
+ * side channel): an UNKNOWN identifier used to reject in ~1ms (no scrypt),
+ * while a WRONG password cost ~40ms (scrypt) — a remote attacker could
+ * distinguish "identifier exists" from "doesn't" by response time alone.
+ * The unknown-identifier path now burns the SAME scrypt work against a
+ * fixed dummy hash before answering the identical generic 401: the two
+ * paths are computationally indistinguishable. The dummy is derived at
+ * module load from a fixed constant (never a user value). */
+const DUMMY_PASSWORD_HASH = hashSecret('hanaso:timing-equalizer:v1');
+function burnDummyPasswordWork(password: string): boolean {
+  return verifySecret(password, DUMMY_PASSWORD_HASH);
+}
 
 export async function POST(req: Request) {
   if (!sameOriginOk(req)) {
@@ -82,6 +96,9 @@ export async function POST(req: Request) {
 
   const candidate = await findLoginCandidate(identifier);
   if (!candidate) {
+    /* CP7 — burn the SAME scrypt work the wrong-password path burns, then
+     * answer the identical generic 401 (timing-indistinguishable). */
+    burnDummyPasswordWork(parsed.data.password);
     await recordRateEvent(failBucket);
     return authNoStore(
       NextResponse.json(fail({ code: 'auth/invalid_credentials', message: GENERIC_INVALID }), { status: 401 }),

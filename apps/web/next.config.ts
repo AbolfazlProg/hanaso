@@ -44,6 +44,24 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1', 'localhost', 'preview-chat-7136d8b9-b732-4cbc-9520-cec5d6a587f1.space-z.ai'],
   async headers() {
     return [
+      /* account-security-push-email CP7 — the baseline security headers
+       * (OWASP secure-headers set; the app records SPEECH by design, so the
+       * microphone stays allowed for same-origin — Permissions-Policy:
+       * microphone=(self)):
+       *  - nosniff kills MIME confusion on uploads/assets;
+       *  - DENY framing kills clickjacking (the app is never a frame);
+       *  - strict-origin-when-cross-origin keeps referrers off the URL tail.
+       * A full CSP needs the pre-paint theme script + inline styles moved to
+       * a nonce pipeline — recorded as a follow-up in the security report. */
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=(), payment=()' },
+        ],
+      },
       // §10 — pre-generated audio assets (opus + m4a twins)
       {
         source: '/audio/:path*',

@@ -338,3 +338,49 @@ tooling).
 
 **Tests**: `tests/unit/brand-theme.test.ts` (NEW, 10 laws) green; full
 related runs green; `tsc`, ESLint, stylelint all clean.
+
+---
+
+## CP7 — 2026-12-26 — the comprehensive login/account security audit
+
+**The deliverable**: the threat model (6 surfaces), the 30-vector table with
+severity/scenario/impact/fix/proof, the sources WITH versions+dates, and the
+honest residual list — `evidence/cp7/security-audit.md`.
+
+**The research (live, versions+dates recorded)**: OWASP AuthN + Session
+Management + Password Storage + CSRF cheat sheets (retrieved 2026-12-26);
+OSV queried for next@16.4.5, zod@4.6.7, nodemailer@10.6.1, web-push@4.0.0,
+drizzle-orm@0.45.4 — **all clean**; the 2026 Next.js advisory timeline
+confirmed **16.4.5 = the November 2026 security release carrying every 2026
+fix** (React2Shell included); the Node base is `node:24-alpine` — the
+Brotli2Shell note (≥24.22.1) is a build-time property verified at apply.
+
+**The code audit** (line-by-line: session/google/merge/recover/password/
+credentials/login/middleware/preview/push/email): the architecture is
+strong — scrypt (N=2^15) with fresh salts + constant-time verify, 256-bit
+opaque session tokens stored only as SHA-256, real revocable rows, PKCE+
+state+nonce+live-JWKS OAuth, the verified-email linking gate, sanitized
+redirects, same-origin guards, the inert-SMS honesty, the namespaced
+env-keyed preview.
+
+**TWO real findings, both fixed in this commit**:
+
+1. **THE LOGIN TIMING ORACLE (medium → fixed)** — an unknown identifier
+   rejected in ~1ms while a wrong password cost ~40ms of scrypt: a remote
+   attacker could enumerate valid identifiers by response time. The
+   unknown-identifier path now burns the SAME scrypt against a fixed dummy
+   hash before the identical generic 401.
+2. **NO SECURITY HEADERS (low → fixed)** — X-Content-Type-Options,
+   X-Frame-Options, Referrer-Policy, Permissions-Policy (mic stays allowed
+   same-origin — the speech recording uses it) now ride every response.
+
+**The honest residuals** (documented, not promised away): no CSP yet (the
+nonce pipeline is the recorded follow-up), no HSTS at the app layer (the
+proxy's job — ops note), no breached-password screening / step-up challenge
+(deliberate per the owner's «فقط در شرایط مشکوک» rule; the CP2 metrics now
+make abuse observable), the per-identifier lockout as a bounded DoS vector
+(accepted with rationale), SMS inert. **No claim that everything is closed.**
+
+**Tests**: `tests/unit/security-audit-laws.test.ts` (NEW, 7 laws — the
+timing equalizer measured + pinned, the headers, the session/OAuth/redirect
+proof pins) green; `tsc` + ESLint clean.
