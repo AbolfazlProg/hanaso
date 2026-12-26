@@ -202,11 +202,18 @@ jobs:
           exit 1
 
       - name: Refuse to reuse an existing release tag (bump target_version instead)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           TAG="v${{ inputs.target_version }}"
-          # public repo: releases are readable anonymously — no token needed here
+          # AUTHENTICATED check: the anonymous api.github.com quota is shared
+          # per runner-IP and gets exhausted (r52's dispatch died with HTTP 403
+          # — "could not check", a false refusal). GITHUB_TOKEN rides the
+          # runner's own 1000/h budget; the repository is public either way.
           CODE="$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/releases/tags/$TAG")"
           if [ "$CODE" = "200" ]; then
             echo "::error::release tag $TAG already exists — the manifest is immutable evidence. Bump target_version (e.g. -r02) and re-dispatch."
