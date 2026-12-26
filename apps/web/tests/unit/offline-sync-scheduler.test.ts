@@ -144,7 +144,7 @@ describe('CP-4 the sw.js v13 contract (the closed-page replay)', () => {
   const sw = readFileSync(join(process.cwd(), 'public/sw.js'), 'utf8');
 
   it('is v13 and owns the sync handler for the hanaso-sync tag', () => {
-    expect(sw).toContain("const VERSION = 'hanaso-pwa-v13'");
+    expect(sw).toContain("const VERSION = 'hanaso-pwa-v14'");
     expect(sw).toContain("const SYNC_TAG = 'hanaso-sync'");
     expect(sw).toMatch(/addEventListener\('sync'/);
   });

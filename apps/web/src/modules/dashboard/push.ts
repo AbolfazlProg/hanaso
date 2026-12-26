@@ -34,6 +34,8 @@ export interface DashboardPushStore {
   removeSubscription(userId: string, endpoint: string): Promise<boolean>;
   /** Drop dead endpoints (404/410) after a failed send. */
   removeEndpoints(endpoints: string[]): Promise<void>;
+  /** CP1 — the row behind one endpoint (ownership check before a rebind). */
+  getSubscriptionByEndpoint(endpoint: string): Promise<(PushSubscriptionRow & { userId: string }) | null>;
 }
 
 /* -------------------------------------------------------------- Pg twin */
@@ -82,6 +84,21 @@ export class PgDashboardPushStore implements DashboardPushStore {
       await db.delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, endpoint));
     }
   }
+
+  async getSubscriptionByEndpoint(endpoint: string): Promise<(PushSubscriptionRow & { userId: string }) | null> {
+    const { db } = getDbClient();
+    const [row] = await db
+      .select({
+        userId: pushSubscriptions.userId,
+        endpoint: pushSubscriptions.endpoint,
+        p256dh: pushSubscriptions.p256dh,
+        auth: pushSubscriptions.auth,
+      })
+      .from(pushSubscriptions)
+      .where(eq(pushSubscriptions.endpoint, endpoint))
+      .limit(1);
+    return row ?? null;
+  }
 }
 
 /* ------------------------------------------------- in-memory twin (dev/test) */
@@ -108,6 +125,12 @@ export class InMemoryDashboardPushStore implements DashboardPushStore {
 
   async removeEndpoints(endpoints: string[]): Promise<void> {
     for (const endpoint of endpoints) this.rows.delete(endpoint);
+  }
+
+  async getSubscriptionByEndpoint(endpoint: string): Promise<(PushSubscriptionRow & { userId: string }) | null> {
+    const row = this.rows.get(endpoint);
+    if (!row) return null;
+    return { endpoint: row.endpoint, p256dh: row.p256dh, auth: row.auth, userId: row.userId };
   }
 }
 
@@ -157,6 +180,47 @@ export async function getVapidKeys(): Promise<VapidKeys> {
 let processCache: VapidKeys | null = null;
 
 /* ------------------------------------------------------------------ sending */
+
+/* CP2 — THE ENDPOINT ALLOWLIST (SSRF law): the subscription endpoint is
+ * user-supplied input; the server POSTs pushes to it, so it may only ever
+ * be a KNOWN push service over https. Browsers never hand out anything
+ * else, and a forged endpoint aiming the server at arbitrary hosts (or
+ * private IPs) is rejected here before web-push ever runs. Ops can extend
+ * the list for future push services with PUSH_EXTRA_ENDPOINT_HOSTS
+ * (comma-separated) — no release needed. */
+const KNOWN_PUSH_HOSTS = new Set<string>([
+  'fcm.googleapis.com', // Chrome + Android + Edge + Chromium embedders
+  'fcm.googleapis.com.', // DNS-normalized form some stacks produce
+  'android.googleapis.com', // legacy Android endpoints
+  'updates.push.services.mozilla.com', // Firefox (current)
+  'push.services.mozilla.com', // Firefox (legacy)
+  'web.push.apple.com', // Safari / installed iOS+iPadOS PWAs
+  'push.samsungosp.com', // Samsung Internet
+  'push.samsungosp.com:443',
+  'exp.push.apple.com', // Apple sandbox/debug builds
+]);
+for (const host of (process.env.PUSH_EXTRA_ENDPOINT_HOSTS ?? '')
+  .split(',')
+  .map((h) => h.trim().toLowerCase())
+  .filter(Boolean)) {
+  KNOWN_PUSH_HOSTS.add(host);
+}
+
+/** CP2 — true only for https URLs on a known push-service host. */
+export function isAllowedPushEndpoint(raw: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== 'https:') return false;
+  const host = url.hostname.toLowerCase();
+  /* no userinfo tricks, no ports other than the default (443) */
+  if (url.port && url.port !== '443') return false;
+  if (url.username || url.password) return false;
+  return KNOWN_PUSH_HOSTS.has(host);
+}
 
 /* PROD-REMAINING CP25 — the rich notification payload: every field is
  * OPTIONAL for the SW (feature detection there degrades honestly); the

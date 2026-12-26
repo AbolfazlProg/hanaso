@@ -47,7 +47,7 @@
  * only FOCUSES an existing window (never client.navigate, never a second
  * window while one is open; openWindow stays the cold-start fallback).
  */
-const VERSION = 'hanaso-pwa-v13';
+const VERSION = 'hanaso-pwa-v14';
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const MEDIA_CACHE = `${VERSION}-media`;
@@ -335,6 +335,53 @@ self.addEventListener('push', (event) => {
   }
 
   event.waitUntil(self.registration.showNotification(payload.title, options));
+});
+
+/* ------------------------------------------------- subscription renewal (CP1) */
+
+/* account-security-push-email CP1 — `pushsubscriptionchange`: the push
+ * service expired/rotated our subscription (the browser fires this on its
+ * own). Without a handler the learner silently went UNNOTIFIED forever
+ * (the server kept POSTing to a dead endpoint until it 404-pruned).
+ * The renewal: read the server's VAPID public key → resubscribe → re-POST
+ * the fresh subscription to /api/push/subscribe (with `replacesEndpoint`
+ * so the server drops the dead row in the same write). Best-effort by
+ * design: a renewal failure must never crash the worker — the next
+ * settings-page activation rebuilds everything honestly. */
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        const keyRes = await fetch('/api/push/vapid');
+        const keyJson = await keyRes.json();
+        const publicKey = keyJson?.data?.publicKey;
+        if (!publicKey) return;
+        const padding = '='.repeat((4 - (publicKey.length % 4)) % 4);
+        const b64 = (publicKey + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const raw = atob(b64);
+        const applicationServerKey = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i += 1) applicationServerKey[i] = raw.charCodeAt(i);
+        const oldEndpoint = self.registration.pushManager.getSubscription
+          ? (await self.registration.pushManager.getSubscription())?.endpoint
+          : null;
+        const sub = await self.registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey,
+        });
+        await fetch('/api/push/subscribe', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            endpoint: sub.endpoint,
+            keys: sub.keys,
+            ...(oldEndpoint && oldEndpoint !== sub.endpoint ? { replacesEndpoint: oldEndpoint } : {}),
+          }),
+        });
+      } catch {
+        /* the next settings-page activation rebuilds honestly */
+      }
+    })(),
+  );
 });
 
 self.addEventListener('notificationclick', (event) => {
