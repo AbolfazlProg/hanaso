@@ -103,17 +103,20 @@ describe('CP25 — the rich payload + the final-design test notification', () =>
   });
 });
 
-describe('CP25 + CP11 — the Open Graph + Twitter Card preview', () => {
-  it('the layout metadata carries OG + Twitter with the animated-preview contract', () => {
-    expect(LAYOUT).toContain("url: 'https://hanaso.ir/brand/og-animated-frame.png'");
-    expect(LAYOUT).toContain('width: 1200');
-    expect(LAYOUT).toContain('height: 630');
-    expect(LAYOUT).toContain("url: 'https://hanaso.ir/brand/og-animated.mp4'");
-    expect(LAYOUT).toContain("secureUrl: 'https://hanaso.ir/brand/og-animated.mp4'");
-    expect(LAYOUT).toContain("type: 'video/mp4'");
-    expect(LAYOUT).toContain("images: ['https://hanaso.ir/brand/og-animated.gif']");
-    expect(LAYOUT).toContain("card: 'summary_large_image'");
-    expect(LAYOUT).toContain("locale: 'fa_IR'");
+describe('CP25 + CP11 → PROD-BUGS CP1 — the per-messenger share preview', () => {
+  /* CP1: the static metadata contract moved into the UA-aware law
+   * (modules/share/preview.ts, unit-pinned by share-preview.test.ts —
+   * Telegram/X get the animated GIF, everyone else the static card).
+   * This block now pins the LAYOUT WIRING: the root layout must classify
+   * the crawler server-side and compose from the shared law. */
+  it('the layout wires the UA-aware share-preview law (generateMetadata + headers)', () => {
+    expect(LAYOUT).toContain("import { buildSharePreviewMetadata } from '@/modules/share/preview'");
+    expect(LAYOUT).toContain('export async function generateMetadata');
+    expect(LAYOUT).toContain('await headers()');
+    expect(LAYOUT).toContain("headerList.get('user-agent')");
+    /* the force-static offline shells keep their shells — no force-dynamic
+     * leak from the metadata read (empty headers → the safe static family). */
+    expect(LAYOUT).not.toContain('force-dynamic');
   });
 
   it('the legacy static OG image file stays on disk as the fallback asset', async () => {
