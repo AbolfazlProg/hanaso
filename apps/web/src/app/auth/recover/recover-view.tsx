@@ -6,7 +6,7 @@
  */
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BadgeCheck, KeyRound, Mail, MessageSquare, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,11 @@ import { fa } from '@/messages/fa';
 import { validatePassword } from '@/modules/auth/password-policy';
 
 type Door = 'phrase' | 'email' | 'google' | 'sms';
+
+/** CP4 — per-action independent loading: the three network operations each
+ * own their flag, so switching doors NEVER locks another door's button (the
+ * old shared `busy` could leave a busy state bleeding across doors). */
+type RecoverAction = 'phrase-recover' | 'email-request' | 'email-verify';
 
 const DOORS: { key: Door; label: string; hint: string; Icon: typeof ShieldCheck; disabled?: boolean }[] = [
   { key: 'phrase', label: fa.auth.recoverMethodPhrase, hint: fa.auth.recoverMethodPhraseHint, Icon: KeyRound },
@@ -44,7 +49,23 @@ export function RecoverView({
   const [identifier, setIdentifier] = useState('');
   const [code, setCode] = useState('');
   const [codeSent, setCodeSent] = useState(false);
-  const [busy, setBusy] = useState(false);
+  /* CP4 — the ref owns the synchronous truth (a rapid double-click before
+   * any re-render must never fire twice); the state mirrors it for
+   * rendering; DIFFERENT actions run concurrently. */
+  const busyRef = useRef<Set<RecoverAction>>(new Set());
+  const [busyActions, setBusyActions] = useState<ReadonlySet<RecoverAction>>(new Set());
+  const beginAction = (key: RecoverAction): boolean => {
+    if (busyRef.current.has(key)) return false;
+    busyRef.current.add(key);
+    setBusyActions(new Set(busyRef.current));
+    return true;
+  };
+  const endAction = (key: RecoverAction) => {
+    if (!busyRef.current.has(key)) return;
+    busyRef.current.delete(key);
+    setBusyActions(new Set(busyRef.current));
+  };
+  const busy = (key: RecoverAction) => busyActions.has(key);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<string | null>(null);
@@ -87,7 +108,7 @@ export function RecoverView({
 
   async function recoverWithPhrase() {
     if (!checkNewPassword()) return;
-    setBusy(true);
+    if (!beginAction('phrase-recover')) return;
     setError(null);
     try {
       const { res, json } = await call('/api/auth/recover/phrase', { phrase, newPassword });
@@ -102,12 +123,12 @@ export function RecoverView({
       /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
       setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('phrase-recover');
     }
   }
 
   async function requestCode() {
-    setBusy(true);
+    if (!beginAction('email-request')) return;
     setError(null);
     try {
       const { res, json } = await call('/api/auth/recover/email/request', { identifier });
@@ -121,7 +142,7 @@ export function RecoverView({
       /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
       setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('email-request');
     }
   }
 
@@ -132,7 +153,7 @@ export function RecoverView({
       setError('نشانی ایمیل را کامل بنویس.');
       return;
     }
-    setBusy(true);
+    if (!beginAction('email-verify')) return;
     setError(null);
     try {
       const { res, json } = await call('/api/auth/recover/email/verify', { email, code, newPassword });
@@ -147,7 +168,7 @@ export function RecoverView({
       /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
       setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('email-verify');
     }
   }
 
@@ -237,7 +258,7 @@ export function RecoverView({
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
           />
-          <Button type="submit" variant="cta" size="main" loading={busy} className="w-full">
+          <Button type="submit" variant="cta" size="main" loading={busy('phrase-recover')} className="w-full">
             {fa.auth.recoverPhraseSubmit}
           </Button>
         </form>
@@ -297,7 +318,7 @@ export function RecoverView({
               />
             </>
           ) : null}
-          <Button type="submit" variant="cta" size="main" loading={busy} className="w-full">
+          <Button type="submit" variant="cta" size="main" loading={busy(codeSent ? 'email-verify' : 'email-request')} className="w-full">
             {codeSent ? fa.auth.recoverEmailSubmit : fa.auth.recoverEmailRequestCta}
           </Button>
         </form>

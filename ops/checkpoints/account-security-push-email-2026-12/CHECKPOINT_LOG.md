@@ -198,3 +198,39 @@ sentences), `security-view.tsx` (field-level wiring + fail-fast).
 scenario matrix, the no-internals scan over every user-facing message, the
 race laws, the field law, anti-enumeration) + `auth-email-sms.test.ts`
 (20) + `account-door.test.tsx` (4) all green; `tsc` clean; ESLint clean.
+
+---
+
+## CP4 — 2026-12-26 — independent per-button loading, everywhere
+
+**The owner's report**: pressing «تأیید ایمیل» put OTHER buttons into
+Loading/Disabled.
+
+**The audit of ALL auth/security forms**:
+
+- ✅ Security page — already per-action (CP24's Set-of-keys + ref-guard,
+  10 actions) — baseline intact.
+- ❌ **The push settings** — enable/test/disable shared ONE `busy`
+  (pressing «ارسال اعلان آزمایشی» disabled «خاموش‌کردن») — fixed in CP1's
+  rewrite; verified here.
+- ❌ **The signup wizard** — `refetchPhrase` shared `busy` with `verify`
+  («نمایش دوبارهٔ عبارت» spun the quiz's «تأیید» button — the EXACT
+  reported pattern) → split into `'register' | 'enroll' | 'refetch' |
+  'verify'`.
+- ❌ **The recover view** — one shared `busy` across the three network
+  operations, bleeding state across door switches → split into
+  `'phrase-recover' | 'email-request' | 'email-verify'`.
+- ✅ Login — a single submit owns its flag; Google is a plain link (no
+  flag to share); the password/username/logout family — already per-action.
+
+**The pattern law (every surface)**: the REF owns the synchronous truth (a
+rapid double-click before any re-render can never fire twice), the state
+mirrors it for rendering, DIFFERENT actions run concurrently, a finish
+restores ONLY its own button.
+
+**Files**: `signup-wizard.tsx`, `recover-view.tsx` (the splits);
+`notification-setting.tsx` shipped with CP1.
+
+**Tests**: `tests/unit/independent-loading.test.ts` (NEW, 7 laws — every
+surface's registry, the no-shared-busy scan, the ref-guard pattern, the
+no-cross-disable scan) green; `tsc` clean; ESLint clean.

@@ -17,7 +17,7 @@
  */
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { KeyRound, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -27,6 +27,11 @@ import { fa } from '@/messages/fa';
 import { validatePassword, validateUsername } from '@/modules/auth/password-policy';
 
 type Step = 'form' | 'phrase-offer' | 'phrase' | 'quiz' | 'done';
+
+/** CP4 — per-action independent loading: the wizard's four operations each
+ * own their flag. The OLD shared `busy` made «نمایش دوبارهٔ عبارت» spin the
+ * quiz's «تأیید» button (and vice versa) — the exact reported bug. */
+type WizardAction = 'register' | 'enroll' | 'refetch' | 'verify';
 
 interface WizardData {
   registrationId: string;
@@ -55,7 +60,23 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
   const [fieldErrors, setFieldErrors] = useState<{ username?: string; password?: string; confirm?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [emailNote, setEmailNote] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  /* CP4 — the ref owns the synchronous truth (a rapid double-click before any
+   * re-render must never fire twice); the state mirrors it for rendering;
+   * DIFFERENT actions run concurrently (register/enroll/refetch/verify). */
+  const busyRef = useRef<Set<WizardAction>>(new Set());
+  const [busyActions, setBusyActions] = useState<ReadonlySet<WizardAction>>(new Set());
+  const beginAction = (key: WizardAction): boolean => {
+    if (busyRef.current.has(key)) return false;
+    busyRef.current.add(key);
+    setBusyActions(new Set(busyRef.current));
+    return true;
+  };
+  const endAction = (key: WizardAction) => {
+    if (!busyRef.current.has(key)) return;
+    busyRef.current.delete(key);
+    setBusyActions(new Set(busyRef.current));
+  };
+  const busy = (key: WizardAction) => busyActions.has(key);
   const [data, setData] = useState<WizardData | null>(null);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [confirmed, setConfirmed] = useState(false);
@@ -87,7 +108,7 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
     setFieldErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    setBusy(true);
+    if (!beginAction('register')) return;
     setError(null);
     try {
       const payload: Record<string, string> = { username, password };
@@ -115,12 +136,12 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
       /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
       setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('register');
     }
   }
 
   async function startEnroll() {
-    setBusy(true);
+    if (!beginAction('enroll')) return;
     setError(null);
     try {
       const { res, json } = await call('/api/auth/mnemonic/enroll', {});
@@ -140,13 +161,13 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
       /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
       setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('enroll');
     }
   }
 
   async function refetchPhrase() {
     if (!data) return;
-    setBusy(true);
+    if (!beginAction('refetch')) return;
     try {
       const { res, json } = await call('/api/auth/mnemonic/phrase', { registrationId: data.registrationId });
       if (res.ok && json.ok && json.data?.words) {
@@ -155,13 +176,13 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
     } catch {
       /* the window may have closed — verify will say so honestly */
     } finally {
-      setBusy(false);
+      endAction('refetch');
     }
   }
 
   async function verify() {
     if (!data) return;
-    setBusy(true);
+    if (!beginAction('verify')) return;
     setError(null);
     try {
       const payload = data.positions.map((position) => ({ position, word: answers[position] ?? '' }));
@@ -184,7 +205,7 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
       /* CP24 — the fetch only throws on a dead network: the honest message, never a vague generic */
       setError(fa.auth.networkError);
     } finally {
-      setBusy(false);
+      endAction('verify');
     }
   }
 
@@ -246,7 +267,7 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
             />
           ) : null}
 
-          <Button type="submit" variant="cta" size="main" loading={busy} className="mt-1 w-full">
+          <Button type="submit" variant="cta" size="main" loading={busy('register')} className="mt-1 w-full">
             {fa.auth.signupSubmit}
           </Button>
         </form>
@@ -273,7 +294,7 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
             <Button
               variant="cta"
               size="main"
-              loading={busy}
+              loading={busy('enroll')}
               onClick={() => void startEnroll()}
               className="w-full sm:flex-1"
             >
@@ -299,7 +320,7 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
         <div className="flex flex-col gap-4">
           <h2 className="text-h3 font-black text-ink">{fa.auth.signupStepPhraseTitle}</h2>
           <p className="text-small leading-relaxed text-ink-soft">{fa.auth.signupStepPhraseBody}</p>
-          <PhraseBackupPanel words={data.words} onRefetch={() => void refetchPhrase()} refetchBusy={busy} />
+          <PhraseBackupPanel words={data.words} onRefetch={() => void refetchPhrase()} refetchBusy={busy('refetch')} />
           <label className="flex items-start gap-2 text-small text-ink">
             <input
               type="checkbox"
@@ -333,7 +354,7 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
               />
             </label>
           ))}
-          <Button variant="cta" size="main" loading={busy} onClick={() => void verify()} className="w-full">
+          <Button variant="cta" size="main" loading={busy('verify')} onClick={() => void verify()} className="w-full">
             {fa.auth.signupQuizSubmit}
           </Button>
           <button
