@@ -59,3 +59,29 @@
   - CP-M5: بهینه‌سازی حافظه/سواپ + تأیید سلامت هر دو دنیا.
   - CP-M6: گزارش نهایی (پنل/Release/منابع/دنیاها).
 - این کامیت صرفاً سند است؛ هیچ تغییری در کد/سرور نداده است.
+
+## CP-M1 (2026-12-28 ~17:01–17:10 UTC) — merge + release رسمی + apply — r55 LIVE
+
+- **Merge**: PR #328 با merge_method=squash ادغام شد → main @
+  `f67c24b14d785f24e033c7f987aec4661acfe4b2`
+  (قبلاً: mergeable=True/clean؛ CI روی head f4b14b53 کامل سبز).
+- **Release رسمی**: production-deploy.yml dispatch شد (run 52141726713) →
+  همه استپ‌ها سبز: build+push image با tag تغییرناکپذیر f67c24b1… → smoke
+  boot-check روی image واقعی → انتشار GitHub Release
+  `v1.1.0-hanaso55-r01` با manifest.json (digest
+  `sha256:7b2daf2b…084b4`، ops/sql = none).
+- **Apply روی VPS** (owner terminal، بدون SSH): worktree تازه‌سازی شد
+  (worktree remove/add روی f67c24b1)؛ apply-release.sh:
+  manifest digest verify ✓ → backup .env + `hanaso-2026-12-27-17-06-40.dump`
+  (pg_dump -Fc، verified) → pull با digest gate ✓ → **migrate سبز
+  (drizzle، `applied:true`)** → swap مرحله‌ای web+worker → tier-1 ✓
+  (اول-try، commit==target) → tier-2a ✓ (ingress واقعی) → **tier-2b ✓
+  (https://hanaso.ir عمومی serves f67c24b14d78)**. rollback anchor:
+  image قبلی 4056cbfc حفظ شد.
+- **Migration 0027 زنده در دیتابیس production** (راستی‌آزمایی فقط‌خواندنی):
+  journal جدیدترین ردیف + جدول‌های `app.admin_audit_log`،
+  `app.announcements`، `app.announcement_deliveries` موجود؛ ستون
+  `app.users.suspended_at` برقرار.
+- production-verify.yml dispatch شد (target f67c24b1 / 1.1.0-hanaso55-r01).
+- پنل همچنان خاموش (HANASO_ADMIN_KEY هنوز تنظیم نشده) — فعال‌سازی در
+  CP-M2 انجام می‌شود؛ تأثیر صفر روی کاربر عادی.
