@@ -99,3 +99,40 @@
 
 - PR → CI → merge → dispatch production-deploy (1.1.0-hanaso54-r01) →
   apply-release.sh on the VPS (ttyd) → live crawler verification.
+
+## CP-F (13:44 UTC) — the release + the live verification
+
+- PR #327 (branch fix/og-reachability-and-horizon-2026-12, 2 commits):
+  CI green first-run after one prettier fix (2156e308) —
+  format/lint/typecheck/test/integration(PG18)/build/audit/smoke ✓ +
+  compose smoke ✓. Squash-merged to main as **4056cbfc**.
+- production-deploy.yml dispatched (run 52116648235) → **success**:
+  image pushed (digest sha256:f7e6d0b2…e854), release
+  v1.1.0-hanaso54-r01 published.
+- The applier's honest first refusal (target commit not yet fetched) fixed
+  by `git fetch origin main` in /opt/hanaso-src, then re-run.
+  **APPLIED 1.1.0-hanaso54-r01 @ 4056cbfc** (apply-r54.log): manifest
+  digest verified → .env + pg_dump backup → migrate ok (no new SQL) →
+  staged swap → tier-1 ✓ (health commit == target) → tier-2a ✓ →
+  tier-2b ✓ (public, https://hanaso.ir serves 4056cbfc). Previous image
+  kept for rollback.
+- **Live verification (the real crawler view, not a build claim):**
+  - `GET /api/health` → 1.1.0-hanaso54-r01 @ 4056cbfc.
+  - TelegramBot UA: `og:image = /brand/og-animated.gif?v=r54`,
+    `og:image:width=600`, `:height=315`, `:type=image/gif`.
+  - `GET /brand/og-animated.gif?v=r54` → 200 `image/gif` 353,854 B,
+    `Cache-Control: public, max-age=31536000, immutable`, NO Set-Cookie.
+  - facebookexternalhit UA: og:image = the 1200×630 PNG (v=r54) +
+    og:video mp4.
+  - `GET /brand/og-animated-frame.png?v=r54` → 200 `image/png`
+    104,636 B, immutable, NO Set-Cookie.
+- **The owner's remaining steps (the part no deploy can do):**
+  1. Put an international CDN edge in front of hanaso.ir (DNS →
+     Cloudflare proxy, or an Iranian CDN with international PoPs) — until
+     the messenger crawlers can fetch the page, no preview can ever
+     render; after the switch,
+  2. send `https://hanaso.ir` to @WebpageBot (Telegram re-crawl + the
+     definitive reply),
+  3. developers.facebook.com/tools/debug → Scrape Again (the
+     Instagram/Facebook preview cache),
+  4. re-send the link in a FRESH Telegram/Instagram chat.
