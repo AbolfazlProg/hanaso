@@ -10,9 +10,12 @@
  *  - `authNoStore()` — every auth response is no-store (never cached).
  */
 import { NextResponse } from 'next/server';
+import { eq } from 'drizzle-orm';
 import { deviceLabelFromUserAgent, ipPrefixOf, createSession, setSessionCookie } from '@/modules/auth/session';
 import { mergeGuestProgress } from '@/modules/auth/merge';
 import { resolveLearnerIdFromRequest } from '@/lib/learner/server';
+import { getDbClient } from '@/db/client';
+import { users } from '../../../db/schema';
 
 /** The mutating-auth CSRF gate: false → answer the ready 403 envelope. */
 export function sameOriginOk(req: Request): boolean {
@@ -61,17 +64,36 @@ export function clientContext(req: Request): { deviceLabel: string; ipPrefix: st
  * session row, set the httpOnly cookie, and migrate the browser's guest
  * progress rows into the account (mission §۳ — exactly once, ledger-guarded).
  * Returns the session row facts for logging (never the token).
+ *
+ * OWNER ADMIN PANEL (2026-12-27): a SUSPENDED account never reaches session
+ * creation — every login path funnels through this atom, so the honest 403
+ * («حساب شما تعلیق شده است») is answered here, once, for all methods.
  */
 export async function establishSession(
   response: NextResponse,
   req: Request,
   userId: string,
   method: string,
-): Promise<{ mergedGuest: boolean }> {
+): Promise<{ mergedGuest: boolean; suspended: false } | { suspended: true }> {
+  const { db } = getDbClient();
+  const [user] = await db
+    .select({ suspendedAt: users.suspendedAt })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  if (!user || user.suspendedAt !== null) return { suspended: true };
+
   const { deviceLabel, ipPrefix } = clientContext(req);
   const { token, expiresAt } = await createSession({ userId, method, deviceLabel, ipPrefix });
   setSessionCookie(response, token, expiresAt);
   const guestId = await resolveLearnerIdFromRequest(req);
   const outcome = await mergeGuestProgress(guestId, userId);
-  return { mergedGuest: outcome.merged };
+  return { mergedGuest: outcome.merged, suspended: false };
 }
+
+/** The one honest answer for a suspended login attempt (all methods). */
+export const SUSPENDED_LOGIN_RESPONSE = {
+  status: 403 as const,
+  code: 'auth/account_suspended',
+  message: 'این حساب موقتاً تعلیق شده است. در صورت فکر می‌کنید اشتباهی رخ داده، با پشتیبانی تماس بگیرید.',
+};

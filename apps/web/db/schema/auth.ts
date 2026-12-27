@@ -62,6 +62,14 @@ export const users = app.table(
     phoneVerifiedAt: timestamp('phone_verified_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    /**
+     * OWNER ADMIN PANEL (2026-12-27): suspension is ACCOUNT ACCESS ONLY —
+     * login + live sessions are blocked (reason mandatory, audit-logged);
+     * every progress/FSRS/events row stays intact and unsuspension restores
+     * access. NULL = active.
+     */
+    suspendedAt: timestamp('suspended_at', { withTimezone: true }),
+    suspensionReason: text('suspension_reason'),
   },
   (t) => [uniqueIndex('users_email_key').on(t.email), uniqueIndex('users_username_key').on(t.username)],
 );

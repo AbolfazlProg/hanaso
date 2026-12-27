@@ -13,6 +13,7 @@ import { completeEmailReset, findUserIdByVerifiedEmail } from '@/modules/auth/re
 import { validatePassword } from '@/modules/auth/password-policy';
 import { RATE_BUCKETS, recordRateEvent, tooManyEvents } from '@/modules/auth/rate-limit';
 import { fail, ok } from '@/modules/shared';
+import { fa } from '@/messages/fa';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,7 +106,14 @@ export async function POST(req: Request) {
 
   await completeEmailReset(userId, parsed.data.newPassword);
   const response = NextResponse.json(ok({ userId, method: 'password', allSessionsRevoked: true }));
-  const { mergedGuest } = await establishSession(response, req, userId, 'password');
-  console.info(`[auth] password reset via email-otp user=${userId} mergedGuest=${mergedGuest}`);
+  const established = await establishSession(response, req, userId, 'password');
+  if (established.suspended) {
+    return authNoStore(
+      NextResponse.json(fail({ code: 'auth/account_suspended', message: fa.auth.accountSuspended }), {
+        status: 403,
+      }),
+    );
+  }
+  console.info(`[auth] password reset via email-otp user=${userId} mergedGuest=${established.mergedGuest}`);
   return authNoStore(response);
 }

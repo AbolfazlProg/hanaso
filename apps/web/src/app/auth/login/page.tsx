@@ -24,6 +24,7 @@ const GOOGLE_MESSAGES: Record<string, string> = {
   unconfigured: fa.auth.googleUnconfigured,
   cancelled: fa.auth.googleCancelled,
   login_ok: fa.auth.googleLoginOk,
+  suspended: fa.auth.googleSuspended,
   invalid_state: fa.auth.googleError,
   expired: fa.auth.googleError,
   exchange_failed: fa.auth.googleError,

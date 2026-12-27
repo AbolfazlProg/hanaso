@@ -145,7 +145,10 @@ export async function GET(req: NextRequest) {
   }
 
   const response = NextResponse.redirect(`${origin}${destination}?google=login_ok`);
-  const { mergedGuest } = await establishSession(response, req, userId, 'google');
-  console.info(`[auth] google login user=${userId} mergedGuest=${mergedGuest}`);
+  const established = await establishSession(response, req, userId, 'google');
+  if (established.suspended) {
+    return NextResponse.redirect(`${origin}/auth/login?google=suspended`);
+  }
+  console.info(`[auth] google login user=${userId} mergedGuest=${established.mergedGuest}`);
   return response;
 }

@@ -14,6 +14,7 @@ import { GUEST_LEARNER_ID, resolveLearnerIdFromRequest } from '@/lib/learner/ser
 import { completeWizard } from '@/modules/auth/mnemonic-signup';
 import { RATE_BUCKETS, recordRateEvent, tooManyEvents } from '@/modules/auth/rate-limit';
 import { fail, ok } from '@/modules/shared';
+import { fa } from '@/messages/fa';
 
 export const dynamic = 'force-dynamic';
 
@@ -87,8 +88,16 @@ export async function POST(req: Request) {
         ok({ userId: outcome.userId, newAccount: outcome.newAccount, method: 'mnemonic' }),
         { status: 201 },
       );
-      const { mergedGuest } = await establishSession(response, req, outcome.userId, 'mnemonic');
-      console.info(`[auth] mnemonic login established user=${outcome.userId} mergedGuest=${mergedGuest}`);
+      const established = await establishSession(response, req, outcome.userId, 'mnemonic');
+      if (established.suspended) {
+        return authNoStore(
+          NextResponse.json(
+            fail({ code: 'auth/account_suspended', message: fa.auth.accountSuspended }),
+            { status: 403 },
+          ),
+        );
+      }
+      console.info(`[auth] mnemonic login established user=${outcome.userId} mergedGuest=${established.mergedGuest}`);
       return authNoStore(response);
     }
     case 'wrong':

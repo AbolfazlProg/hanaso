@@ -19,6 +19,7 @@ import { resetPasswordWithPhrase } from '@/modules/auth/recover';
 import { validatePassword } from '@/modules/auth/password-policy';
 import { RATE_BUCKETS, recordRateEvent, tooManyEvents } from '@/modules/auth/rate-limit';
 import { fail, ok } from '@/modules/shared';
+import { fa } from '@/messages/fa';
 
 export const dynamic = 'force-dynamic';
 
@@ -111,9 +112,16 @@ export async function POST(req: Request) {
   }
 
   const response = NextResponse.json(ok({ userId: reset.userId, method: 'password', allSessionsRevoked: true }));
-  const { mergedGuest } = await establishSession(response, req, reset.userId, 'password');
+  const established = await establishSession(response, req, reset.userId, 'password');
+  if (established.suspended) {
+    return authNoStore(
+      NextResponse.json(fail({ code: 'auth/account_suspended', message: fa.auth.accountSuspended }), {
+        status: 403,
+      }),
+    );
+  }
   console.info(
-    `[auth] password reset via phrase user=${reset.userId} phrase=${redactPhrase(phrase)} mergedGuest=${mergedGuest}`,
+    `[auth] password reset via phrase user=${reset.userId} phrase=${redactPhrase(phrase)} mergedGuest=${established.mergedGuest}`,
   );
   return authNoStore(response);
 }

@@ -70,6 +70,9 @@ export async function createSession(input: {
 /**
  * Resolve a raw cookie token → the live session (unrevoked, unexpired).
  * Unknown/expired/revoked/garbage → null (the caller falls back to guest).
+ * OWNER ADMIN PANEL (2026-12-27): the SAME query now also reads the account's
+ * suspension stamp — a suspended account's sessions resolve to null at once
+ * (access dies mid-session; progress rows are never touched by this check).
  * Also performs the rolling touch (≤1/hour) — failures are non-fatal.
  */
 export async function resolveSession(token: string | null | undefined): Promise<AccountSession | null> {
@@ -83,12 +86,14 @@ export async function resolveSession(token: string | null | undefined): Promise<
       method: sessions.method,
       expiresAt: sessions.expiresAt,
       lastSeenAt: sessions.lastSeenAt,
+      suspendedAt: users.suspendedAt,
     })
     .from(sessions)
+    .innerJoin(users, eq(users.id, sessions.userId))
     .where(and(eq(sessions.tokenHash, tokenHash), isNull(sessions.revokedAt), gt(sessions.expiresAt, sql`now()`)))
     .limit(1);
   const row = rows[0];
-  if (!row) return null;
+  if (!row || row.suspendedAt !== null) return null;
   if (Date.now() - row.lastSeenAt.getTime() > TOUCH_INTERVAL_MS) {
     void db
       .update(sessions)

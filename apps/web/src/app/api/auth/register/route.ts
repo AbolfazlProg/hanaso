@@ -24,6 +24,7 @@ import { registerWithPassword } from '@/modules/auth/register';
 import { validatePassword, validateUsername } from '@/modules/auth/password-policy';
 import { RATE_BUCKETS, recordRateEvent, tooManyEvents } from '@/modules/auth/rate-limit';
 import { fail, ok } from '@/modules/shared';
+import { fa } from '@/messages/fa';
 
 export const dynamic = 'force-dynamic';
 
@@ -165,9 +166,16 @@ export async function POST(req: Request) {
     ok({ userId: created.result.userId, username: created.result.username, emailVerification }),
     { status: 201 },
   );
-  const { mergedGuest } = await establishSession(response, req, created.result.userId, 'password');
+  const established = await establishSession(response, req, created.result.userId, 'password');
+  if (established.suspended) {
+    return authNoStore(
+      NextResponse.json(fail({ code: 'auth/account_suspended', message: fa.auth.accountSuspended }), {
+        status: 403,
+      }),
+    );
+  }
   console.info(
-    `[auth] password register user=${created.result.userId} username=${created.result.username} email=${emailVerification} mergedGuest=${mergedGuest}`,
+    `[auth] password register user=${created.result.userId} username=${created.result.username} email=${emailVerification} mergedGuest=${established.mergedGuest}`,
   );
   return authNoStore(response);
 }
