@@ -90,3 +90,13 @@
   CP-8 home skeleton) + the ephemeral CP-07a session secret.
 - The final record + the owner's production-activation runbook live in
   CURRENT_STATE.md.
+
+## FINAL — PR #328 OPEN, CI GREEN (2026-12-27)
+
+- PR: https://github.com/AbolfazlProg/hanaso/pull/328 (head e97f8ab8).
+- CI on the PR head: `format / lint / typecheck / test / integration(PG18) /
+  build / audit / smoke` → **completed/success**; `compose smoke (real image ·
+  pgbouncer path · backup drill)` → **completed/success**. The new
+  owner-admin integration spec ran inside the CI PostgreSQL 18 service.
+- Release-ready: merge → standard apply path (migrate on deploy) → the
+  owner activates via the two env keys (runbook in CURRENT_STATE.md).
