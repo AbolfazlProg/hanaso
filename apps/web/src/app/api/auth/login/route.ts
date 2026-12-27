@@ -19,6 +19,7 @@ import { hashSecret, verifySecret } from '@/modules/auth/credentials';
 import { touchPasswordUsage } from '@/modules/auth/password';
 import { RATE_BUCKETS, recordRateEvent, tooManyEvents } from '@/modules/auth/rate-limit';
 import { fail, ok } from '@/modules/shared';
+import { fa } from '@/messages/fa';
 
 export const dynamic = 'force-dynamic';
 
@@ -129,7 +130,14 @@ export async function POST(req: Request) {
 
   await touchPasswordUsage(outcome.userId);
   const response = NextResponse.json(ok({ userId: outcome.userId, method: 'password' }));
-  const { mergedGuest } = await establishSession(response, req, outcome.userId, 'password');
-  console.info(`[auth] password login user=${outcome.userId} identifier=${identifier.kind} mergedGuest=${mergedGuest}`);
+  const established = await establishSession(response, req, outcome.userId, 'password');
+  if (established.suspended) {
+    return authNoStore(
+      NextResponse.json(fail({ code: 'auth/account_suspended', message: fa.auth.accountSuspended }), { status: 403 }),
+    );
+  }
+  console.info(
+    `[auth] password login user=${outcome.userId} identifier=${identifier.kind} mergedGuest=${established.mergedGuest}`,
+  );
   return authNoStore(response);
 }

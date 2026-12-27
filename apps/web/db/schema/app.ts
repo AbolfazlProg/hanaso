@@ -869,9 +869,19 @@ export const supportReports = app.table(
     page: text('page').notNull(),
     description: text('description').notNull(),
     tech: jsonb('tech'),
+    /** OWNER ADMIN PANEL (2026-12-27) triage state — the report text is
+     *  NEVER edited, only statused: 'open' | 'resolved'. */
+    status: text('status').notNull().default('open'),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    resolutionNote: text('resolution_note'),
+    resolvedBy: uuid('resolved_by'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index('support_reports_created_idx').on(t.createdAt), index('support_reports_user_idx').on(t.userId)],
+  (t) => [
+    index('support_reports_created_idx').on(t.createdAt),
+    index('support_reports_user_idx').on(t.userId),
+    index('support_reports_status_idx').on(t.status, t.createdAt),
+  ],
 );
 
 /* --------------------------------------- push/reminder infra (home-dashboard CP-2) */
@@ -983,4 +993,91 @@ export const stationClientEvents = app.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex('station_client_events_dedupe_idx').on(t.userId, t.clientEventId)],
+);
+
+/* =========================================== OWNER ADMIN PANEL (2026-12-27) == */
+
+/**
+ * The owner panel audit ledger — EVERY owner mutation, every gate event and
+ * every denied attempt (append-only; the panel never updates or deletes a
+ * row). Actor = the owner's account; details carry ONLY non-secret facts
+ * (reasons, counts, ids) — never credentials, OTPs or key material.
+ */
+export const adminAuditLog = app.table(
+  'admin_audit_log',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    actorUserId: uuid('actor_user_id').notNull(),
+    /** 'owner' today; the role model is extensible (admin/support/…). */
+    actorRole: text('actor_role').notNull().default('owner'),
+    /** Dot-namespaced action id, e.g. 'user.suspend'. */
+    action: text('action').notNull(),
+    targetType: text('target_type'),
+    targetId: text('target_id'),
+    /** Bounded, non-secret JSON facts about the action. */
+    details: jsonb('details'),
+    ipPrefix: text('ip_prefix'),
+    deviceLabel: text('device_label'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('admin_audit_log_created_idx').on(t.createdAt),
+    index('admin_audit_log_actor_idx').on(t.actorUserId, t.createdAt),
+    index('admin_audit_log_action_idx').on(t.action, t.createdAt),
+  ],
+);
+
+/**
+ * Owner-authored platform announcements (draft → scheduled → sending →
+ * sent/failed). Delivered over Web-Push ONLY (the proven transport); the
+ * payload is always server-authored Persian copy.
+ */
+export const announcements = app.table(
+  'announcements',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    createdBy: uuid('created_by').notNull(),
+    title: text('title').notNull(),
+    body: text('body').notNull(),
+    /** 'all' | 'active' | 'inactive' | 'selected' (validated upstream). */
+    audience: text('audience').notNull().default('all'),
+    /** audience='selected' → bounded jsonb array of user ids. */
+    audienceUserIds: jsonb('audience_user_ids').$type<string[]>(),
+    /** 'draft' | 'scheduled' | 'sending' | 'sent' | 'failed'. */
+    status: text('status').notNull().default('draft'),
+    scheduledAt: timestamp('scheduled_at', { withTimezone: true }),
+    sentAt: timestamp('sent_at', { withTimezone: true }),
+    /** Delivery evidence (from announcement_deliveries aggregates). */
+    sentCount: integer('sent_count'),
+    deliveredCount: integer('delivered_count'),
+    failedCount: integer('failed_count'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('announcements_status_idx').on(t.status, t.scheduledAt),
+    index('announcements_created_idx').on(t.createdAt),
+  ],
+);
+
+/** The per-user outcome of one announcement send — evidence for the panel's
+ *  «اعلان‌های موفق و ناموفق» surface (attempted endpoints vs delivered). */
+export const announcementDeliveries = app.table(
+  'announcement_deliveries',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`uuidv7()`),
+    announcementId: uuid('announcement_id').notNull(),
+    userId: text('user_id').notNull(),
+    attempted: integer('attempted').notNull().default(0),
+    delivered: integer('delivered').notNull().default(0),
+    error: text('error'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('announcement_deliveries_announcement_idx').on(t.announcementId, t.createdAt)],
 );
