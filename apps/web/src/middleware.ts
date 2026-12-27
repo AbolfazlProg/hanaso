@@ -109,8 +109,11 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
 
 /**
  * Everything except Next's static internals and the committed audio/fonts
- * (binary assets never need an identity decision).
+ * (binary assets never need an identity decision). brand/ — the OG preview
+ * assets — joined that list in the 2026-12-27 og wave: messenger crawlers
+ * fetch og:image with no cookie jar, so shipping them a Set-Cookie was pure
+ * noise (and a re-validation trap on every fetch).
  */
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|audio/).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|audio/|brand/).*)'],
 };
