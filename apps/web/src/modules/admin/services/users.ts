@@ -40,12 +40,13 @@ export async function listUsers(options: {
   const conditions = [];
   if (options.q && options.q.trim().length > 0) {
     const needle = `%${options.q.trim()}%`;
+    // users.id is uuid — cast to text before the ilike (uuid ~~* has no operator)
     conditions.push(
       or(
         ilike(users.username, needle),
         ilike(users.email, needle),
         ilike(users.displayName, needle),
-        ilike(users.id, needle),
+        ilike(sql`${users.id}::text`, needle),
       ),
     );
   }
@@ -64,7 +65,7 @@ export async function listUsers(options: {
       suspendedAt: users.suspendedAt,
       suspensionReason: users.suspensionReason,
       lastActivityAt: sql<Date | null>`(
-        select max(e.received_at) from app.learning_events e where e.user_id = ${users.id}
+        select max(e.received_at) from app.learning_events e where e.user_id = ${users.id}::text
       )`,
     })
     .from(users)

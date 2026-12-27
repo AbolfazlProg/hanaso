@@ -144,7 +144,7 @@ export interface AdminContentGaps {
   totalGrammarPoints: number;
   totalAudioAssets: number;
   lessonsWithoutItems: Array<{ id: string; titleFa: string | null }>;
-  vocabWithoutAudio: number;
+  dialogueLinesWithoutAudio: number;
 }
 
 /** Content-completeness inventory (the publish/curation gaps). */
@@ -156,7 +156,7 @@ export async function contentInventory(): Promise<AdminContentGaps> {
     vocab: string;
     grammar: string;
     audio: string;
-    vocab_no_audio: string;
+    lines_no_audio: string;
   }>(`
     select
       (select count(*) from content.lessons) as lessons,
@@ -164,8 +164,8 @@ export async function contentInventory(): Promise<AdminContentGaps> {
       (select count(*) from content.vocab_items) as vocab,
       (select count(*) from content.grammar_points) as grammar,
       (select count(*) from content.audio_assets) as audio,
-      (select count(*) from content.vocab_items v where not exists (
-        select 1 from content.audio_assets a where a.item_id = v.id)) as vocab_no_audio
+      (select count(*) from content.dialogue_lines l where not exists (
+        select 1 from content.audio_assets a where a.line_id = l.id)) as lines_no_audio
   `);
 
   const gapless = await pool.query<{ id: string; title_fa: string | null }>(`
@@ -184,7 +184,7 @@ export async function contentInventory(): Promise<AdminContentGaps> {
     totalGrammarPoints: Number(t?.grammar ?? 0),
     totalAudioAssets: Number(t?.audio ?? 0),
     lessonsWithoutItems: gapless.rows.map((g) => ({ id: g.id, titleFa: g.title_fa })),
-    vocabWithoutAudio: Number(t?.vocab_no_audio ?? 0),
+    dialogueLinesWithoutAudio: Number(t?.lines_no_audio ?? 0),
   };
 }
 

@@ -75,7 +75,7 @@ export async function dashboardCounts(): Promise<DashboardCounts> {
       count(distinct e.user_id) as active_7d,
       count(distinct e.user_id) filter (where u.created_at >= now() - interval '7 days') as fresh
     from app.learning_events e
-    join app.users u on u.id = e.user_id
+    join app.users u on u.id::text = e.user_id
     where e.received_at >= now() - interval '7 days'
   `);
 

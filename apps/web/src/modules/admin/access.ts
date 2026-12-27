@@ -28,7 +28,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { NextResponse } from 'next/server';
 
-import { resolveAccountFromRequest, type AccountSession } from '@/lib/auth/server';
+import { resolveAccountFromRequest, SESSION_COOKIE_NAME, type AccountSession } from '@/lib/auth/server';
 
 /** The gate cookie (step-up) — distinct from the login session cookie. */
 export const ADMIN_GATE_COOKIE = 'hanaso_admin_gate';
@@ -225,6 +225,52 @@ export function gateCookieFromRequest(req: Request): string | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * The RSC twin of resolveAdminAccess — for /admin PAGES (next/headers seam):
+ *   master switch → verified account session → role → gate cookie.
+ * Same reasons, same order; the caller maps reasons to notFound()/redirect.
+ */
+export async function resolveAdminAccessRsc(options: { skipGate?: boolean } = {}): Promise<AdminAccess> {
+  const key = process.env.HANASO_ADMIN_KEY;
+  if (!adminPanelEnabled()) return { ok: false, reason: 'disabled' };
+
+  let account: AccountSession | null = null;
+  try {
+    const { cookies } = await import('next/headers');
+    const jar = await cookies();
+    const token = jar.get(SESSION_COOKIE_NAME)?.value ?? null;
+    if (token) {
+      const { resolveSession } = await import('@/modules/auth/session');
+      account = await resolveSession(token);
+    }
+  } catch {
+    account = null;
+  }
+  if (!account) return { ok: false, reason: 'no_session' };
+
+  const role = adminRoleFor(account.userId);
+  if (!role) return { ok: false, reason: 'not_admin' };
+
+  if (options.skipGate) {
+    return { ok: true, ctx: { userId: account.userId, sessionId: account.sessionId, role, gateIssuedAtMs: 0 } };
+  }
+
+  let raw: string | null = null;
+  try {
+    const { cookies } = await import('next/headers');
+    const jar = await cookies();
+    raw = jar.get(ADMIN_GATE_COOKIE)?.value ?? null;
+  } catch {
+    raw = null;
+  }
+  const gate = verifyGateCookie(raw, key as string, account.sessionId, account.userId);
+  if (!gate.ok) return { ok: false, reason: 'gate_required' };
+  return {
+    ok: true,
+    ctx: { userId: account.userId, sessionId: account.sessionId, role, gateIssuedAtMs: gate.issuedAtMs },
+  };
 }
 
 /** Cookie-clearing helper shared by the gate routes. */

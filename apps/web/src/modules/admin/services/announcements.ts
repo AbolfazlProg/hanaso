@@ -196,7 +196,7 @@ export async function resolveAudience(
   if (audience === 'active') {
     const result = await pool.query<{ id: string }>(`
       select distinct u.id from app.users u
-      join app.learning_events e on e.user_id = u.id
+      join app.learning_events e on e.user_id = u.id::text
       where u.suspended_at is null and e.received_at >= now() - interval '30 days'
     `);
     return result.rows.map((r) => r.id);
@@ -207,7 +207,7 @@ export async function resolveAudience(
       where u.suspended_at is null
         and not exists (
           select 1 from app.learning_events e
-          where e.user_id = u.id and e.received_at >= now() - interval '30 days'
+          where e.user_id = u.id::text and e.received_at >= now() - interval '30 days'
         )
     `);
     return result.rows.map((r) => r.id);
