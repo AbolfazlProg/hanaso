@@ -94,6 +94,18 @@ const nextConfig: NextConfig = {
         source: '/writing-data/:path*',
         headers: [{ key: 'Cache-Control', value: ASSET_CACHE }],
       },
+      /* og-reachability-and-horizon 2026-12 — the OG preview assets
+       * (/brand/og-animated*): every URL carries ?v=<release>, so the
+       * content of a given URL NEVER changes — messengers and browsers
+       * may cache them for a year without a single revalidation. The
+       * pre-r54 default (max-age=0) made every crawler re-fetch the
+       * og:image on each send. */
+      {
+        source: '/brand/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
       {
         source: '/writing-data/index.json',
         headers: [{ key: 'Cache-Control', value: REGISTRY_CACHE }],

@@ -62,8 +62,8 @@ describe('CP1 — the per-family og:image law', () => {
     const image = shareImageFor('telegram');
     expect(image.url).toBe(OG_GIF_URL);
     expect(image.type).toBe('image/gif');
-    expect(image.width).toBe(480);
-    expect(image.height).toBe(252);
+    expect(image.width).toBe(600);
+    expect(image.height).toBe(315);
     expect(image.secureUrl).toBe(OG_GIF_URL);
     expect(image.alt).toContain('هاناسو');
   });
@@ -133,8 +133,8 @@ describe('CP1 — buildSharePreviewMetadata (the full per-messenger fragment)', 
     expect(image.url).toBe(OG_GIF_URL);
     expect(image.secureUrl).toBe(OG_GIF_URL);
     expect(image.type).toBe('image/gif');
-    expect(image.width).toBe(480);
-    expect(image.height).toBe(252);
+    expect(image.width).toBe(600);
+    expect(image.height).toBe(315);
     expect(image.alt).toBeTruthy();
 
     /* THE regression pin: the previous wave's og:video bet did NOT animate

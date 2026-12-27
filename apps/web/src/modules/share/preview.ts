@@ -25,8 +25,18 @@
  * when the page's own cache lingers (Telegram's per-URL preview cache is
  * additionally flushed by the owner once via @WebpageBot — see the CP1
  * evidence for the checklist).
+ *
+ * THE REACHABILITY LAW (2026-12-27 audit, ops/checkpoints/
+ * og-reachability-and-horizon-2026-12): the tags were verified live for
+ * every crawler family, yet ~2 weeks of nginx logs show ZERO real
+ * TelegramBot/facebookexternalhit fetches (only our own probes) while
+ * Googlebot and internet scanners arrive normally — the messenger
+ * crawlers cannot reach the Iranian origin IP at the network level.
+ * Meta hygiene alone will not conjure a preview: the owner's DNS/CDN move
+ * (an international proxy edge in front of hanaso.ir) is the actual fix;
+ * the assets this module advertises are the payload that fix will serve.
  */
-export const SHARE_PREVIEW_VERSION = 'r53';
+export const SHARE_PREVIEW_VERSION = 'r54';
 
 const SITE_ORIGIN = 'https://hanaso.ir';
 
@@ -36,7 +46,10 @@ export const OG_IMAGE_ALT = 'هاناسو — آموزش مکالمه‌محور
 
 /** The static composed card (the animation's end state) — the safe default. */
 export const OG_FRAME_URL = `${SITE_ORIGIN}/brand/og-animated-frame.png?v=${SHARE_PREVIEW_VERSION}`;
-/** The animated GIF carrier (480×252, infinite loop). */
+/** The animated GIF carrier (600×315, infinite loop). 600×315 is Telegram's
+ * LARGE preview layout threshold (the 480×252 r53 carrier only ever earned
+ * the small thumb slot); it is also exactly half the composed card, so the
+ * downscale stays crisp. */
 export const OG_GIF_URL = `${SITE_ORIGIN}/brand/og-animated.gif?v=${SHARE_PREVIEW_VERSION}`;
 /** The mp4 carrier (kept for consumers that DO honor og:video, e.g. Discord). */
 export const OG_VIDEO_URL = `${SITE_ORIGIN}/brand/og-animated.mp4?v=${SHARE_PREVIEW_VERSION}`;
@@ -111,8 +124,8 @@ export function shareImageFor(family: SharePreviewFamily): SharePreviewImage {
       url: OG_GIF_URL,
       secureUrl: OG_GIF_URL,
       type: 'image/gif',
-      width: 480,
-      height: 252,
+      width: 600,
+      height: 315,
       alt: OG_IMAGE_ALT,
     };
   }
