@@ -62,10 +62,30 @@
 
 ## Next step
 
-Mission in progress → authoring the brief at
-`ops/ai-handoff/N5-LESSON-02-AI-AUTHORING-BRIEF.fa.md`.
+MISSION COMPLETE — the deliverable is ready for the owner to hand to AI #2.
 
 ## Status
 
-**IN PROGRESS (2026-12-28)** — CP0 checkpoint committed; CP1 sources read;
-brief authoring next.
+**COMPLETE (2026-12-28)** — deliverables:
+
+- `ops/ai-handoff/N5-LESSON-02-AI-AUTHORING-BRIEF.fa.md` — the fully
+  self-contained Persian AI-authoring brief: 17 sections + 2 appendices
+  (all 14 mandatory items + CP3 freedoms/constraints + CP4 output contract),
+  covering the complete 17-turn dialogue, all 73 vocab with source info, the
+  3 grammar patterns with the booklet's full rule text and examples, kanji
+  母/父 + teaching conditions, full specs of all 30 stations, behavioral
+  objectives, the dependency graph + fm01 baseline, the booklet→station
+  distribution map, the exercise map (the one booklet exercise + per-station
+  type/count/goal), 10 documented ambiguities, the HANASO standard rules in
+  full, and acceptance/QC checklists.
+- `evidence/review1-fidelity.md` — mechanical review: **458 checks PASS / 0
+  FAIL** (2 real gaps found & fixed before pass: chrk-* IDs, verbatim
+  patternJa).
+- `evidence/review2-sufficiency.md` — 14 mandatory items → all sections
+  complete; CP3/CP4 present; self-containment verified. **PASS**
+- `evidence/review3-architecture.md` — 30/30 stations, orders 1..30, DAG
+  acyclic, no duplicate ids; 2 minor source-doc inconsistencies honestly
+  recorded (FINAL-REPORT count-table misses the ね row; plan header comment
+  arithmetic) — no effect on the brief. **PASS**
+- Nothing published; no engine/production change; branch only. The 30-station
+  plan and commit 2ed38c7f untouched.
