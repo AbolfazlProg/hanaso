@@ -28,6 +28,8 @@ import {
   JOB_AUTH_SWEEP_CRON,
   JOB_DAILY_REMINDER,
   JOB_DAILY_REMINDER_CRON,
+  JOB_ANNOUNCEMENT_DISPATCH,
+  JOB_ANNOUNCEMENT_DISPATCH_CRON,
   JOB_TZ,
   ensureWorkerQueues,
   ensureWorkerSchedules,
@@ -35,6 +37,7 @@ import {
 import { runEventsRetention } from './events-retention';
 import { runAuthSweep } from './auth-sweep';
 import { runDailyReminderWorker } from './daily-reminder';
+import { dispatchDueAnnouncements } from '@/modules/admin/services/announcements';
 
 function requiredEnv(name: string): string {
   const value = process.env[name];
@@ -121,13 +124,25 @@ export async function main(): Promise<void> {
     return report;
   });
 
+  /* OWNER ADMIN PANEL (2026-12-27): the announcement dispatcher — every
+   * 5 min, scheduled announcements whose time arrived are sent over
+   * Web-Push by the SAME deliverAnnouncement core the owner API uses. */
+  await boss.work(JOB_ANNOUNCEMENT_DISPATCH, { pollingIntervalSeconds: 15 }, async (jobs: Job<null>[]) => {
+    let outcomes: Array<{ id: string; outcome: string }> | null = null;
+    for (const job of jobs) {
+      outcomes = await dispatchDueAnnouncements();
+      log(JOB_ANNOUNCEMENT_DISPATCH, `announcement dispatch ok (job ${job.id})`, outcomes);
+    }
+    return outcomes;
+  });
+
   // Idempotent upserts on every boot (pg-boss scheduling docs) — tz pinned to
   // the users' zone; the SAME derived table as the queues (CP-6 root-fix).
   await ensureWorkerSchedules(boss);
 
   log(
     'worker',
-    `started — jobs: ${JOB_BACKUP} (${JOB_BACKUP_CRON}), ${JOB_DB_VERIFY} (${JOB_DB_VERIFY_CRON}), ${JOB_EVENTS_RETENTION} (${JOB_EVENTS_RETENTION_CRON}), ${JOB_AUTH_SWEEP} (${JOB_AUTH_SWEEP_CRON}), ${JOB_DAILY_REMINDER} (${JOB_DAILY_REMINDER_CRON}) @ ${JOB_TZ}`,
+    `started — jobs: ${JOB_BACKUP} (${JOB_BACKUP_CRON}), ${JOB_DB_VERIFY} (${JOB_DB_VERIFY_CRON}), ${JOB_EVENTS_RETENTION} (${JOB_EVENTS_RETENTION_CRON}), ${JOB_AUTH_SWEEP} (${JOB_AUTH_SWEEP_CRON}), ${JOB_DAILY_REMINDER} (${JOB_DAILY_REMINDER_CRON}), ${JOB_ANNOUNCEMENT_DISPATCH} (${JOB_ANNOUNCEMENT_DISPATCH_CRON}) @ ${JOB_TZ}`,
   );
 
   const shutdown = async (signal: string) => {

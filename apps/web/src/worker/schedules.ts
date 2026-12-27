@@ -27,6 +27,13 @@ export const JOB_AUTH_SWEEP_CRON = '20 4 * * *'; // 04:20 — auth artifacts: se
 export const JOB_DAILY_REMINDER = 'ops.daily-reminder';
 export const JOB_DAILY_REMINDER_CRON = '*/15 * * * *';
 
+/** OWNER ADMIN PANEL (2026-12-27) — the announcement dispatcher. Every 5
+ *  minutes: scheduled announcements whose time has arrived are sent over
+ *  Web-Push (the same deliverAnnouncement core the owner's «ارسال فوری»
+ *  uses — one truth, no drift). */
+export const JOB_ANNOUNCEMENT_DISPATCH = 'ops.announcement-dispatch';
+export const JOB_ANNOUNCEMENT_DISPATCH_CRON = '*/5 * * * *';
+
 /** Crons fire in the users' timezone (owner + learners are in Iran). */
 export const JOB_TZ = 'Asia/Tehran';
 
@@ -37,6 +44,7 @@ export const WORKER_SCHEDULES: ReadonlyArray<{ name: string; cron: string }> = [
   { name: JOB_EVENTS_RETENTION, cron: JOB_EVENTS_RETENTION_CRON },
   { name: JOB_AUTH_SWEEP, cron: JOB_AUTH_SWEEP_CRON },
   { name: JOB_DAILY_REMINDER, cron: JOB_DAILY_REMINDER_CRON },
+  { name: JOB_ANNOUNCEMENT_DISPATCH, cron: JOB_ANNOUNCEMENT_DISPATCH_CRON },
 ];
 
 /**

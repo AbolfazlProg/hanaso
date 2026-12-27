@@ -22,7 +22,7 @@ import { NextResponse } from 'next/server';
 
 import { jsonEnvelope } from '@/lib/api/guard';
 import { sameOriginOk } from '@/lib/auth/api';
-import { fail } from '@/modules/shared';
+import { fail, ok } from '@/modules/shared';
 import { recordAdminAudit } from './audit';
 import {
   confirmHeader,
@@ -32,6 +32,20 @@ import {
   type AdminContext,
   type SensitiveAction,
 } from './access';
+
+/**
+ * The standard admin READ route: guard → service → envelope. One honest
+ * failure envelope; requestId-stamped; no-store.
+ */
+export async function adminRead<T>(req: Request, fn: () => Promise<T>): Promise<NextResponse> {
+  const guard = await requireOwner(req);
+  if (!guard.ok) return guard.response;
+  try {
+    return jsonEnvelope(ok(await fn()), 200);
+  } catch {
+    return jsonEnvelope(fail({ code: 'admin/read_failed', message: 'خواندن داده‌ها ناموفق بود.' }), 500);
+  }
+}
 
 export type OwnerGuard = { ok: true; ctx: AdminContext } | { ok: false; response: NextResponse };
 
