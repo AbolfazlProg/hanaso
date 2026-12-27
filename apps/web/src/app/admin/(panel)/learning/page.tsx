@@ -4,7 +4,12 @@
  * chapter funnel — all live counts from the content schema + walk evidence.
  */
 import { fa } from '@/messages/fa';
-import { chapterFunnel, contentInventory, learningChapters, stationDifficulty } from '@/modules/admin/services/learning';
+import {
+  chapterFunnel,
+  contentInventory,
+  learningChapters,
+  stationDifficulty,
+} from '@/modules/admin/services/learning';
 import { AdminPageHeader, AdminSection, AdminTable, Badge, EmptyState, faDate } from '@/modules/admin/ui/primitives';
 
 export const dynamic = 'force-dynamic';
@@ -42,7 +47,9 @@ export default async function AdminLearningPage() {
                 <td className="px-3 py-2.5">{faNum(chapter.stationCount)}</td>
                 <td className="px-3 py-2.5">{faNum(chapter.learnersStarted)}</td>
                 <td className="px-3 py-2.5">{faNum(chapter.learnersUnderstood)}</td>
-                <td className="px-3 py-2.5 text-caption">{chapter.estLoad} · {faNum(chapter.estMinutes)} دقیقه</td>
+                <td className="px-3 py-2.5 text-caption">
+                  {chapter.estLoad} · {faNum(chapter.estMinutes)} دقیقه
+                </td>
               </tr>
             ))}
           </AdminTable>
@@ -53,11 +60,15 @@ export default async function AdminLearningPage() {
         {difficulty.length === 0 ? (
           <EmptyState />
         ) : (
-          <AdminTable head={['ایستگاه', 'فصل', fa.admin.learners, 'تکمیل', 'تلاش مجدد', fa.admin.retryRate, fa.admin.avgScore]}>
+          <AdminTable
+            head={['ایستگاه', 'فصل', fa.admin.learners, 'تکمیل', 'تلاش مجدد', fa.admin.retryRate, fa.admin.avgScore]}
+          >
             {difficulty.map((row) => (
               <tr key={row.stationSlug}>
                 <td className="px-3 py-2.5 font-bold">{row.titleFa ?? row.stationSlug}</td>
-                <td dir="ltr" className="px-3 py-2.5 text-caption">{row.chapterSlug}</td>
+                <td dir="ltr" className="px-3 py-2.5 text-caption">
+                  {row.chapterSlug}
+                </td>
                 <td className="px-3 py-2.5">{faNum(row.learners)}</td>
                 <td className="px-3 py-2.5">{faNum(row.completed)}</td>
                 <td className="px-3 py-2.5">{faNum(row.needsRetry)}</td>
@@ -68,9 +79,7 @@ export default async function AdminLearningPage() {
                     faPercent(row.retryRate)
                   )}
                 </td>
-                <td className="px-3 py-2.5">
-                  {row.avgBestScore === null ? '—' : faPercent(row.avgBestScore)}
-                </td>
+                <td className="px-3 py-2.5">{row.avgBestScore === null ? '—' : faPercent(row.avgBestScore)}</td>
               </tr>
             ))}
           </AdminTable>
@@ -101,7 +110,10 @@ export default async function AdminLearningPage() {
             {fa.admin.lessonsNoItems}: <b>{faNum(content.lessonsWithoutItems.length)}</b>
             {content.lessonsWithoutItems.length > 0 && (
               <span dir="ltr" className="block text-caption text-ink-soft">
-                {content.lessonsWithoutItems.map((l) => l.titleFa ?? l.id).slice(0, 8).join(' · ')}
+                {content.lessonsWithoutItems
+                  .map((l) => l.titleFa ?? l.id)
+                  .slice(0, 8)
+                  .join(' · ')}
               </span>
             )}
           </p>

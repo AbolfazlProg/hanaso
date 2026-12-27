@@ -19,7 +19,10 @@ export default async function AdminNotifyPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <AdminPageHeader title={fa.admin.navNotify} lead="وضعیت زیرساخت‌های ارتباط با کاربران — فقط نام متغیرها، هرگز مقادیر." />
+      <AdminPageHeader
+        title={fa.admin.navNotify}
+        lead="وضعیت زیرساخت‌های ارتباط با کاربران — فقط نام متغیرها، هرگز مقادیر."
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <AdminSection title={fa.admin.smtpStatus}>
@@ -45,7 +48,11 @@ export default async function AdminNotifyPage() {
           <div className="flex flex-col gap-2 text-small">
             <p className="flex items-center gap-2">
               <span className="text-ink-soft">وضعیت: </span>
-              {center.google.configured ? <Badge tone="success">{fa.admin.configured}</Badge> : <Badge tone="warning">{fa.admin.notConfigured}</Badge>}
+              {center.google.configured ? (
+                <Badge tone="success">{fa.admin.configured}</Badge>
+              ) : (
+                <Badge tone="warning">{fa.admin.notConfigured}</Badge>
+              )}
             </p>
             <p>
               حساب‌های متصل با گوگل: <b>{faNum(center.google.linkedIdentities)}</b>
@@ -74,7 +81,9 @@ export default async function AdminNotifyPage() {
             <AdminTable head={['سرویس', 'اشتراک']}>
               {center.push.byHost.map((host) => (
                 <tr key={host.host}>
-                  <td dir="ltr" className="px-3 py-2 font-bold">{host.host}</td>
+                  <td dir="ltr" className="px-3 py-2 font-bold">
+                    {host.host}
+                  </td>
                   <td className="px-3 py-2">{faNum(host.count)}</td>
                 </tr>
               ))}
@@ -94,7 +103,9 @@ export default async function AdminNotifyPage() {
           <AdminTable head={['محدوده', 'رویدادها']}>
             {center.security.topBuckets.map((bucket) => (
               <tr key={bucket.bucket}>
-                <td dir="ltr" className="px-3 py-2 font-bold">{bucket.bucket}</td>
+                <td dir="ltr" className="px-3 py-2 font-bold">
+                  {bucket.bucket}
+                </td>
                 <td className="px-3 py-2">{faNum(bucket.count)}</td>
               </tr>
             ))}

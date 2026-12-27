@@ -123,11 +123,7 @@ export interface CardInspection {
  * The READ-ONLY card inspector: one (learner, deck, item) — the card as the
  * engine stores it, the revlog timeline, and the profile that shaped it.
  */
-export async function inspectCard(
-  userId: string,
-  deck: string,
-  itemId: string,
-): Promise<CardInspection | null> {
+export async function inspectCard(userId: string, deck: string, itemId: string): Promise<CardInspection | null> {
   const spec = CARD_DECKS.find((d) => d.deck === deck);
   if (!spec) return null;
   const { pool } = getDbClient();

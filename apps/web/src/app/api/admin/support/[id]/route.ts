@@ -30,7 +30,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const outcome = await resolveSupportReport(id, typeof raw.note === 'string' ? raw.note : '');
   switch (outcome.kind) {
     case 'ok':
-      await auditAdminAction(guard.ctx, 'support.resolve', { type: 'support_report', id }, {}, auditContextFromRequest(req));
+      await auditAdminAction(
+        guard.ctx,
+        'support.resolve',
+        { type: 'support_report', id },
+        {},
+        auditContextFromRequest(req),
+      );
       return jsonEnvelope(ok({ id, status: 'resolved' }), 200);
     case 'not_found':
       return jsonEnvelope(fail({ code: 'admin/not_found', message: 'گزارش پیدا نشد.' }), 404);

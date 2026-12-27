@@ -51,7 +51,9 @@ export default async function AdminUserProfilePage({ params }: { params: Promise
         <div className="grid gap-3 text-small sm:grid-cols-2 lg:grid-cols-4">
           <p>
             <span className="text-ink-soft">شناسه: </span>
-            <span dir="ltr" className="break-all">{user.id}</span>
+            <span dir="ltr" className="break-all">
+              {user.id}
+            </span>
           </p>
           <p>
             <span className="text-ink-soft">{fa.admin.registeredAt}: </span>
@@ -87,11 +89,13 @@ export default async function AdminUserProfilePage({ params }: { params: Promise
             {user.identities.map((identity, i) => (
               <li key={i} className="flex flex-wrap items-center gap-2 rounded-md border-2 border-ink-faint px-3 py-2">
                 <span className="font-bold">{METHOD_LABELS[identity.provider] ?? identity.provider}</span>
-                {identity.verifiedAt ? <Badge tone="success">{fa.admin.verified}</Badge> : <Badge>{fa.admin.unverified}</Badge>}
+                {identity.verifiedAt ? (
+                  <Badge tone="success">{fa.admin.verified}</Badge>
+                ) : (
+                  <Badge>{fa.admin.unverified}</Badge>
+                )}
                 {identity.disabled && <Badge tone="warning">غیرفعال‌شده</Badge>}
-                <span className="ms-auto text-caption text-ink-soft">
-                  آخرین استفاده: {faDate(identity.lastUsedAt)}
-                </span>
+                <span className="ms-auto text-caption text-ink-soft">آخرین استفاده: {faDate(identity.lastUsedAt)}</span>
               </li>
             ))}
           </ul>
@@ -107,7 +111,9 @@ export default async function AdminUserProfilePage({ params }: { params: Promise
             {user.sessions.map((session, i) => (
               <li key={i} className="flex flex-wrap items-center gap-2 rounded-md border-2 border-ink-faint px-3 py-2">
                 <span className="font-bold">{session.deviceLabel ?? 'دستگاه ناشناخته'}</span>
-                <span dir="ltr" className="text-caption text-ink-soft">{session.ipPrefix ?? '—'}</span>
+                <span dir="ltr" className="text-caption text-ink-soft">
+                  {session.ipPrefix ?? '—'}
+                </span>
                 <span className="ms-auto text-caption text-ink-soft">
                   {faDate(session.lastSeenAt)} · انقضا: {faDate(session.expiresAt)}
                 </span>
@@ -181,7 +187,9 @@ export default async function AdminUserProfilePage({ params }: { params: Promise
           <ul className="flex flex-col gap-1.5 text-caption">
             {user.recentEvents.map((event, i) => (
               <li key={i} className="flex justify-between gap-3 rounded bg-surface-warm/60 px-3 py-1.5">
-                <span dir="ltr" className="font-bold">{event.name}</span>
+                <span dir="ltr" className="font-bold">
+                  {event.name}
+                </span>
                 <span className="text-ink-soft">{faDate(event.occurredAt)}</span>
               </li>
             ))}

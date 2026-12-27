@@ -12,83 +12,104 @@
 > APIs, mobile+desktop) → PR + test report + release-ready; independent
 > commit+push after every section.
 
-## Baseline (CP0 audit, read-only)
+## STATUS — THE MVP IS COMPLETE (all five waves pushed, PR open)
 
-- Local repo: `main` @ 421516a6 (clean tree, synced with origin/main).
-- Production: 1.1.0-hanaso54-r01 LIVE (per the og-reachability APPLY RECORD —
-  PR #327 applied; the previous wave closed OG payload + Horizon view-12).
-- App: single deployable `apps/web` (Next.js 16.4.5 App Router, React 19,
-  Tailwind 4 @theme tokens — Aizen DD-084, drizzle-orm + node-postgres,
-  pg-boss 12 worker in a separate compose service, web-push + VAPID in
-  system_kv, ts-fsrs 6, zod 4).
-- Auth (M1/M2, `src/modules/auth`): one account = `app.users`; login methods
-  on `app.auth_identities` (password/mnemonic/google/email-OTP); sessions are
-  server-side rows (`app.sessions`, tokenHash = sha256, rolling 30d, revocable);
-  `resolveAccountFromRequest` / `resolveAccount` seams; CSRF `sameOriginOk`;
-  DB-backed rate-limit ledger `app.auth_rate_events`.
-- Learner identity precedence: preview cookie → account session → signed guest
-  → guest (middleware.ts + lib/auth/server.ts).
-- Data layer: `db/schema/{app,auth,content}.ts` + `db/migrations/0000..0026`
-  (drizzle SQL + journal; runner = src/db/migrate.ts, direct connection).
-  27 migrations applied on production. NO admin tables exist yet.
-- Push: `src/modules/dashboard/push.ts` — VAPID from `app.system_kv`,
-  SSRF endpoint allowlist, per-host circuit breaker, `sendPushToUser`
-  (bounded concurrency 5, prunes 404/410) — REUSED for announcements.
-- Worker (`src/worker`): 5 crons (backup, db-verify, events-retention,
-  auth-sweep, daily-reminder */15m) — queue set DERIVED from WORKER_SCHEDULES
-  (the CP6 law; adding a job to the table is safe).
-- Existing surface relevant to the panel (no duplication): /api/health
-  (liveness + buildInfo), /api/ready, support_reports table + POST
-  /api/support/report, push subscribe/test/vapid APIs, /api/me/learning-summary
-  (per-learner), learning_events (append-only behavior events),
-  station_client_events (offline grade dedupe), reminder_log, push_subscriptions.
-- Design tokens: `src/styles/tokens.css` — Aizen palette incl. the chart ramp
-  `--color-chart-1..5` («نمودارهای admin» — already reserved for admin charts),
-  dark/light via html[data-theme], appearance prefs (theme/fontScale/reducedMotion).
-- Tests: vitest unit (160 files) + integration (real PG); `pnpm verify` gates
-  (lint/typecheck/unit…) at repo root.
+Branch: `feat/owner-admin-panel-2026-12` — 5 commits, one per wave:
+- CP0 `26576047` — audit + branch + checkpoint docs
+- W1  `ba3e571d` — security core (migration 0027, access, guard, audit, suspension)
+- W2+W3 `43ea90e9` — read services + admin APIs + announcements/support + worker cron
+- W4  `7d953293` — the full UI (gate, shell, 12 pages, charts, tables)
+- W5  (this commit) — the real-PG security battery + the verify alignment + this record
 
-## Mission-to-architecture mapping (what this wave will build)
+## What shipped (mission §۲ coverage)
 
-NEW `src/modules/admin/` (all owner-gated, all backend-enforced):
-- access.ts — master switch `HANASO_ADMIN_KEY` (unset ⇒ entire panel 404s —
-  the PREVIEW_MODE_KEY law), owner allowlist `HANASO_OWNER_USER_IDS`,
-  extensible role model (owner active today; admin/support/editor/analyst
-  reserved), step-up GATE: re-verify password or mnemonic → short-lived
-  httpOnly HMAC cookie (2h) bound to (sessionId,userId); sensitive mutations
-  additionally require an action-specific typed confirmation word + fresh
-  gate; CSRF same-origin on every mutating admin route.
-- audit.ts + `app.admin_audit_log` — actor/action/target/details/ip/device,
-  written by EVERY admin mutation + gate events + denied attempts.
-- services/*.ts — honest read models (SQL counts, no estimates; explicit
-  «داده‌ای ثبت نشده» states where no data exists): dashboard, users,
-  learning, quality, fsrs, offline, notify-auth, system, announcements,
-  support.
-- API: /api/admin/* (gate, dashboard, users, learning, quality, fsrs,
-  offline, notify-auth, system, announcements, support, audit) — no-store
-  envelopes, requestId-stamped; RSC pages render initial data server-side.
-- UI: /admin layout (sidebar, RTL Persian, Aizen tokens, dark/light,
-  responsive, skeleton loading.tsx) + section pages.
+| Mission section | Delivered |
+| --- | --- |
+| داشبورد اصلی | /admin — total/new/suspended users, DAU/WAU/MAU, signups-vs-returning, 30d growth chart (SVG, Aizen chart ramp), learning walk facts, service health strip + version — all LIVE SQL counts |
+| مدیریت کاربران | /admin/users (search: username/email/name/uuid + status filter + pagination) + /admin/users/[id] (identities, live sessions, progress, review census, recent events) + suspension with MANDATORY reason + typed word — progress NEVER touched |
+| مدیریت آموزش | /admin/learning — chapters inventory (station counts, est. load), station difficulty/drop-off (retry-rate ranking), content gaps (lessons without items, dialogue lines without audio), chapter funnel |
+| تحلیل کیفیت یادگیری | /admin/quality — per-deck recall shares 7/30d, the most-forgotten items (min-5-review law), FSRS profile adoption |
+| مرکز FSRS و Review | /admin/fsrs — card census per state per deck, due-now, 14d volume chart, the READ-ONLY card inspector (card + revlog timeline + profile — no mutation path exists) |
+| مرکز Offline و Sync | /admin/offline — the dedupe-ledger census (14d), honest «no stored evidence» markers where no ledger exists |
+| مرکز ایمیل/اعلان/احراز هویت | /admin/notify — SMTP transport state (missing VAR NAMES only), Google OAuth state, OTP issued/consumed/exhausted, push subscriptions + per-service distribution + reminder sends, security signals (rate-limit ledger) |
+| مدیریت اعلان‌ها و پشتیبانی | /admin/announcements (composer + preview + schedule + immediate send with typed word; Web-Push delivery via the CP2-verified transport; worker cron `ops.announcement-dispatch` */5m) + /admin/support (inbox + close-with-note) |
+| سلامت سیستم و امنیت | /admin/system — web (version/commit/uptime/RSS), postgres (latency/size/conns), pg-boss queues (last run/state/30d failures), backup status + /admin/audit — the full admin ledger |
 
-MIGRATION 0027 (additive only): `app.admin_audit_log`, `app.announcements`,
-`app.announcement_deliveries`, `app.support_reports` + status/resolution
-columns, `app.users` + suspended_at/suspension_reason (suspension = login &
-session block + audit; progress rows NEVER touched).
+## Security architecture (mission §۳ — verified by tests)
 
-Worker: + JOB_ANNOUNCEMENT_DISPATCH (*/5 min) — sends scheduled announcements
-(via sendPushToUser) when their time arrives; queue set derived per the CP6 law.
+1. **Master switch**: `HANASO_ADMIN_KEY` (≥16 chars) unset ⇒ every /admin page
+   AND every /api/admin/* route answers 404 — the panel does not exist.
+2. **Owner allowlist**: `HANASO_OWNER_USER_IDS` (comma-separated uuids);
+   role model extensible (admin/support/content_editor/analyst reserved).
+3. **Step-up gate** (MFA-style): the owner re-verifies password or recovery
+   phrase → 2h httpOnly HMAC cookie bound to (sessionId, userId); sensitive
+   mutations additionally require a FRESH gate (≤30 min) + the typed Persian
+   confirmation word («تعلیق» / «رفع تعلیق» / «ارسال» / «بستن»).
+4. **Backend-only enforcement**: RSC layout guard + `requireOwner` API guard;
+   rate-limited gate failures (5/15min) + every denial audited.
+5. **CSRF**: same-origin on every mutating admin route.
+6. **Secrets**: structurally absent from every read model — no hashes, no
+   tokens, no OTP bodies, no VAPID keys, no SMTP values (names only).
+7. **Audit ledger**: app.admin_audit_log — every mutation + gate event +
+   denial, written in the SAME transaction as the mutation where applicable.
+8. **Suspension**: users.suspended_at/reason; blocks login (403 honest
+   message) + kills live sessions (resolveSession joins the stamp in the
+   SAME query); progress/FSRS/events rows never touched (test-pinned).
 
-SUSPENSION enforcement point: `resolveSession` joins users.suspended_at in
-the SAME query (one round-trip) + login routes check before session mint.
+## Verification evidence (mission §۶)
 
-## Rules carried from the mission (checked at every CP)
+- **Unit**: 34 admin tests (access matrix, gate binding/TTL/replay, typed
+  words, suspension early-exits, announcement validation) — full suite
+  **2414 green**.
+- **Integration (REAL PostgreSQL 18)**: tests/integration-pg/owner-admin.spec.ts
+  — 8/8: master-switch 404 · 401/403 matrix + audited denials · gate wrong/right
+  · forged cross-session gate → 403 · CSRF 403 · suspend (no word → 403;
+  with word → sessions die + login 403 + PROGRESS INTACT + audit) · unsuspend
+  restore · exact stats counts · scheduled-announcement dispatch with
+  delivery evidence. The full integration suite: **141 passed, 0 regressions**.
+- **Browser (agent-browser, real running app on the migrated+seeded DB)**:
+  login → /admin → gate redirect → step-up → all 12 pages render Persian
+  correctly; search + suspended filter; unsuspend end-to-end; audit rows
+  visible; support close-with-note; announcement draft creation; FSRS card
+  inspection; mobile drawer; dark/light pixel-verified (92.5% dark pixels).
+- **VLM design review**: light + dark dashboards — chart labels + bidi
+  version label fixed after review.
+- **Repo battery**: `pnpm verify` — ALL 9 GATES GREEN (format/lint/typecheck/
+  unit/build/fonts/smoke/secret-scan; integration via TEST_DATABASE_URL).
+- **Pre-existing local-script drift fixed**: scripts/verify-foundation.sh
+  step [8/9] asserted the WITH-DB smoke contract against the no-DB
+  standalone server — red on main since the HANASO-PRODUCTION-REMEDIATION
+  CI change. Now aligned with the CI's honest no-DB contract (verified
+  failing identically on main 421516a6 before the fix; green after).
 
-1. Backend access checks only — UI hiding is never the gate.
-2. No secrets/OTP/passwords/private keys ever rendered (only booleans +
-   missing-var NAMES for SMTP, masked contacts).
-3. No fabricated stats — every number is a live SQL count; absent data gets an
-   explicit empty state.
-4. No user-progress manipulation/reset; no payments; no bulk delete; no
-   deploy button; SMTP/VPS untouched.
-5. Independent commit+push after each section; CURRENT_STATE/CHECKPOINT_LOG
-   updated at every CP.
+## Production activation (OWNER-ONLY steps — before enabling on hanaso.ir)
+
+1. Deploy this release (PR merge → CI → image) — the panel stays OFF by
+   default (no env keys set ⇒ 404 everywhere; zero user-facing impact).
+2. On the VPS (compose env or equivalent):
+   - `HANASO_ADMIN_KEY=<generated 32+ char secret>` (openssl rand -hex 32)
+   - `HANASO_OWNER_USER_IDS=<the owner's user id>` — find the id from the
+     users table (e.g. `select id, username from app.users;` via psql) or
+     from the profile URL of the owner's account.
+3. Migration 0027 runs with the standard release path (migrate on deploy).
+4. Sign in with the OWNER account → visit /admin → pass the step-up gate
+   (account password or recovery phrase).
+5. Rotate keys any time by changing the env + restarting — every existing
+   gate cookie becomes invalid instantly.
+
+## Rules honored (mission §۳–§۵)
+
+- Backend access checks everywhere (UI hiding is never the gate).
+- No secrets/OTP/passwords/private keys ever rendered.
+- No fabricated stats — every number is a live SQL count; absent data
+  renders an explicit «داده‌ای ثبت نشده» state.
+- No user-progress manipulation or reset (pinned by integration test).
+- No payments; no bulk delete; no deploy button; SMTP/VPS infra untouched.
+
+## Explicitly deferred (architecture-ready, not in MVP)
+
+- Role accounts beyond owner (the model + audit column exist).
+- In-app announcement inbox (delivery is Web-Push today).
+- Scheduler/sync/download error LEDGERS (the panel honestly reports their
+  absence; adding the emitters later plugs straight into the same sections).
+- Payment/subscription surfaces (owner order: later).

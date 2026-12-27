@@ -9,11 +9,7 @@ import { jsonEnvelope, readJson } from '@/lib/api/guard';
 import { fail, ok } from '@/modules/shared';
 import { adminRead, requireOwner } from '@/modules/admin/guard';
 import { auditAdminAction, auditContextFromRequest } from '@/modules/admin/audit';
-import {
-  createAnnouncement,
-  listAnnouncements,
-  validAnnouncementInput,
-} from '@/modules/admin/services/announcements';
+import { createAnnouncement, listAnnouncements, validAnnouncementInput } from '@/modules/admin/services/announcements';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,10 +48,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (typeof raw.scheduledAt === 'string' && raw.scheduledAt.length > 0) {
     const parsed = new Date(raw.scheduledAt);
     if (Number.isNaN(parsed.getTime()) || parsed.getTime() <= Date.now() + 60_000) {
-      return jsonEnvelope(
-        fail({ code: 'admin/validation_failed', message: 'زمان ارسال باید در آینده باشد.' }),
-        400,
-      );
+      return jsonEnvelope(fail({ code: 'admin/validation_failed', message: 'زمان ارسال باید در آینده باشد.' }), 400);
     }
     scheduledAt = parsed;
   }

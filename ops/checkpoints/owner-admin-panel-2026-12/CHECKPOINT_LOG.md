@@ -23,21 +23,70 @@
 - Branch created: `feat/owner-admin-panel-2026-12` from main@421516a6.
 - This checkpoint committed + pushed immediately (the mission's CP0 law).
 
-## Planned section waves (each = independent commit + push)
+## The wave plan (each wave = independent commit + push — all DONE)
 
-- W1 DB + security core: migration 0027 (audit log, announcements +
-  deliveries, support resolution columns, users suspension columns), schema
-  exports, suspension enforcement in session + login, admin access module
-  (switch/allowlist/roles/gate/confirm), audit service. Unit tests: access
-  matrix (401/403/404/gate), suspension, audit writes, CSRF.
-- W2 read services + admin APIs: dashboard/users/learning/quality/fsrs/
-  offline/notify-auth/system — honest SQL read models + /api/admin/* routes
-  + tests for stats accuracy against seeded fixtures.
-- W3 announcements + support: create/preview/schedule/send (worker cron
-  JOB_ANNOUNCEMENT_DISPATCH */5m), delivery rows, support reports list +
-  resolve + audit. Tests.
-- W4 UI: /admin layout + gate page + all section pages (RTL, Aizen, dark/
-  light, responsive, skeletons, searchable tables, readable SVG charts).
-- W5 verify + report: full test suite, typecheck, lint, access-security
-  battery, PR + final report (production activation steps for the owner:
-  env keys, owner user id, migrate on deploy).
+- W1 security core · W2 read services + APIs · W3 announcements/support +
+  worker cron · W4 the UI · W5 the real-PG battery + verify + report.
+
+## W1 (2026-12-27) — security core — DONE (ba3e571d)
+
+- Migration 0027 (additive only): admin_audit_log, announcements,
+  announcement_deliveries, support_reports triage columns, users
+  suspended_at/suspension_reason. 30 unit tests green (access matrix,
+  gate HMAC binding/TTL/cross-session replay, typed words, suspension
+  guards).
+- Suspension enforcement: resolveSession joins the suspension stamp (same
+  query) + establishSession blocks every login path (6 routes updated with
+  the honest 403 Persian message; google callback redirects with the
+  suspended marker).
+
+## W2+W3 (2026-12-27) — read services + APIs + announcements/support — DONE (43ea90e9)
+
+- 10 honest read models (dashboard/users/learning/quality/fsrs/offline/
+  notify-auth/system/announcements/support) — live SQL counts, explicit
+  hasData:false markers where no evidence exists.
+- 14 /api/admin/* routes behind requireOwner (gate/confirm/CSRF chains).
+- Announcements: create/schedule/send + per-user delivery rows; worker cron
+  ops.announcement-dispatch (*/5m) shares the SAME deliverAnnouncement
+  core as the API (queue set derived per the CP6 law).
+- 4 announcement-validation unit tests.
+
+## W4 (2026-12-27) — the UI — DONE (7d953293)
+
+- /admin/gate (step-up form) + the (panel) route group: layout guard,
+  grouped RTL sidebar shell (mobile drawer + panel lock), loading skeleton.
+- 12 pages: dashboard (stat tiles + 30d SVG growth chart), users (search/
+  filter/pagination + profile + typed-word suspend box), learning, quality,
+  fsrs (+ read-only inspector), offline, notify, announcements (composer +
+  preview + history), support (inbox + close), system, audit (paginated).
+- Aizen tokens only; dark/light via the app-wide data-theme; real-content
+  skeletons; no-arrow-gate compliant.
+- VLM design review: chart x-label clipping + the bidi version label fixed.
+- Full unit suite 2414 green.
+
+## W5 (2026-12-27) — the real-PG battery + verify alignment — DONE (this commit)
+
+- tests/integration-pg/owner-admin.spec.ts — 8/8 GREEN against real
+  PostgreSQL 18 (migrated + seeded through the production code paths):
+  master-switch 404 · 401/403 + audited denials · the gate (wrong → 403
+  +audited, right → API answers) · forged cross-session gate cookie → 403 ·
+  CSRF cross-origin → 403 · suspension end-to-end (typed word mandatory;
+  sessions die; login 403; PROGRESS ROWS UNTOUCHED — the anti-law pinned;
+  audit rows; unsuspend restores) · stats accuracy (exact counts; the
+  signup+returning split covers every active) · scheduled-announcement
+  dispatch with per-user delivery evidence.
+- Full integration suite: 141 passed, 0 regressions (auth-accounts,
+  learner-isolation, worker, mastery-api, … all green on this branch).
+- Browser evidence (agent-browser against the real running app): login →
+  gate → all 12 pages render; search + suspended filter; unsuspend flow;
+  audit ledger rows; support close; announcement draft; FSRS inspection;
+  mobile drawer; dark/light pixel-verified (92.5% dark pixels in dark).
+- pnpm verify — ALL 9 GATES GREEN after fixing a PRE-EXISTING local-script
+  drift: scripts/verify-foundation.sh step [8/9] asserted the WITH-DB smoke
+  contract (scripts/smoke.sh: /api/ready ok:true) against the no-DB
+  standalone server — verified failing identically on main 421516a6 — while
+  CI (HANASO-PRODUCTION-REMEDIATION) expects the honest 503. The local step
+  now asserts the SAME honest contract as CI (health ok · ready 503 ok:false ·
+  CP-8 home skeleton) + the ephemeral CP-07a session secret.
+- The final record + the owner's production-activation runbook live in
+  CURRENT_STATE.md.

@@ -76,11 +76,7 @@ export async function establishSession(
   method: string,
 ): Promise<{ mergedGuest: boolean; suspended: false } | { suspended: true }> {
   const { db } = getDbClient();
-  const [user] = await db
-    .select({ suspendedAt: users.suspendedAt })
-    .from(users)
-    .where(eq(users.id, userId))
-    .limit(1);
+  const [user] = await db.select({ suspendedAt: users.suspendedAt }).from(users).where(eq(users.id, userId)).limit(1);
   if (!user || user.suspendedAt !== null) return { suspended: true };
 
   const { deviceLabel, ipPrefix } = clientContext(req);

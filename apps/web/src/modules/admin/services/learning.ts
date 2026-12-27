@@ -13,7 +13,6 @@
  * Everything is a live count; `hasData:false` flags empty inventories.
  */
 
-
 import { getDbClient } from '@/db/client';
 
 export interface AdminChapterRow {

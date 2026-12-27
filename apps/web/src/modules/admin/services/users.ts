@@ -13,7 +13,14 @@
 import { and, desc, eq, ilike, or, sql } from 'drizzle-orm';
 
 import { getDbClient } from '@/db/client';
-import { authIdentities, learningEvents, pushSubscriptions, sessions, stationProgress, users } from '../../../../db/schema';
+import {
+  authIdentities,
+  learningEvents,
+  pushSubscriptions,
+  sessions,
+  stationProgress,
+  users,
+} from '../../../../db/schema';
 
 export interface AdminUserRow {
   id: string;

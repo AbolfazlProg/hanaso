@@ -47,13 +47,24 @@ export default async function AdminFsrsPage() {
           <EmptyState />
         ) : (
           <AdminTable
-            head={['موتور', 'کل کارت‌ها', fa.admin.dueNow, fa.admin.stateNew, fa.admin.stateLearning, fa.admin.stateReview, fa.admin.stateRelearning, fa.admin.learners]}
+            head={[
+              'موتور',
+              'کل کارت‌ها',
+              fa.admin.dueNow,
+              fa.admin.stateNew,
+              fa.admin.stateLearning,
+              fa.admin.stateReview,
+              fa.admin.stateRelearning,
+              fa.admin.learners,
+            ]}
           >
             {census.map((deck) => (
               <tr key={deck.deck}>
                 <td className="px-3 py-2.5 font-bold">{DECK_LABELS[deck.deck] ?? deck.deck}</td>
                 <td className="px-3 py-2.5">{faNum(deck.total)}</td>
-                <td className="px-3 py-2.5">{deck.dueNow > 0 ? <Badge tone="info">{faNum(deck.dueNow)}</Badge> : faNum(deck.dueNow)}</td>
+                <td className="px-3 py-2.5">
+                  {deck.dueNow > 0 ? <Badge tone="info">{faNum(deck.dueNow)}</Badge> : faNum(deck.dueNow)}
+                </td>
                 <td className="px-3 py-2.5">{faNum(deck.byState.new ?? 0)}</td>
                 <td className="px-3 py-2.5">{faNum(deck.byState.learning ?? 0)}</td>
                 <td className="px-3 py-2.5">{faNum(deck.byState.review ?? 0)}</td>

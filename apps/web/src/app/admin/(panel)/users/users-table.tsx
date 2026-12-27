@@ -25,22 +25,25 @@ export function UsersTable({ initial }: { initial: ListResult }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    const timer = setTimeout(async () => {
-      setBusy(true);
-      try {
-        const params = new URLSearchParams({ limit: '25', offset: String(page * 25), status });
-        if (q.trim().length > 0) params.set('q', q.trim());
-        const res = await fetch(`/api/admin/users?${params}`, { signal: controller.signal });
-        if (res.ok) {
-          const body = (await res.json()) as { ok: boolean; data: ListResult };
-          if (body.ok) setData(body.data);
+    const timer = setTimeout(
+      async () => {
+        setBusy(true);
+        try {
+          const params = new URLSearchParams({ limit: '25', offset: String(page * 25), status });
+          if (q.trim().length > 0) params.set('q', q.trim());
+          const res = await fetch(`/api/admin/users?${params}`, { signal: controller.signal });
+          if (res.ok) {
+            const body = (await res.json()) as { ok: boolean; data: ListResult };
+            if (body.ok) setData(body.data);
+          }
+        } catch {
+          /* aborted or offline — keep the last data */
+        } finally {
+          setBusy(false);
         }
-      } catch {
-        /* aborted or offline — keep the last data */
-      } finally {
-        setBusy(false);
-      }
-    }, q ? 350 : 0);
+      },
+      q ? 350 : 0,
+    );
     return () => {
       clearTimeout(timer);
       controller.abort();
@@ -54,7 +57,10 @@ export function UsersTable({ initial }: { initial: ListResult }) {
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <label className="relative min-w-56 flex-1">
-          <Search aria-hidden className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-ink-faint" />
+          <Search
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-ink-faint"
+          />
           <input
             value={q}
             onChange={(e) => {
@@ -65,7 +71,11 @@ export function UsersTable({ initial }: { initial: ListResult }) {
             className="w-full rounded-md border-2 border-ink-faint bg-card px-8 py-2 text-small text-ink outline-none focus:border-indigo"
           />
         </label>
-        <div className="flex gap-1 rounded-md border-2 border-ink-faint bg-card p-1" role="group" aria-label="فیلتر وضعیت">
+        <div
+          className="flex gap-1 rounded-md border-2 border-ink-faint bg-card p-1"
+          role="group"
+          aria-label="فیلتر وضعیت"
+        >
           {(['all', 'active', 'suspended'] as const).map((value) => (
             <button
               key={value}
@@ -88,7 +98,9 @@ export function UsersTable({ initial }: { initial: ListResult }) {
       {data.rows.length === 0 ? (
         <EmptyState note="کاربری با این جست‌وجو پیدا نشد." />
       ) : (
-        <AdminTable head={[fa.admin.username, fa.admin.email, fa.admin.registeredAt, fa.admin.lastActivity, fa.admin.status, '']}>
+        <AdminTable
+          head={[fa.admin.username, fa.admin.email, fa.admin.registeredAt, fa.admin.lastActivity, fa.admin.status, '']}
+        >
           {data.rows.map((user) => (
             <tr key={user.id} className="hover:bg-indigo-wash/40">
               <td className="px-3 py-2.5 font-bold">
@@ -123,7 +135,9 @@ export function UsersTable({ initial }: { initial: ListResult }) {
       {/* pagination */}
       <div className="flex items-center justify-between text-caption text-ink-soft">
         <span>
-          {busy ? fa.admin.loading : `نمایش ${data.rows.length} از ${new Intl.NumberFormat('fa-IR').format(data.total)}`}
+          {busy
+            ? fa.admin.loading
+            : `نمایش ${data.rows.length} از ${new Intl.NumberFormat('fa-IR').format(data.total)}`}
         </span>
         <span className="flex items-center gap-2">
           <button
@@ -135,7 +149,8 @@ export function UsersTable({ initial }: { initial: ListResult }) {
             قبلی
           </button>
           <span>
-            صفحهٔ {new Intl.NumberFormat('fa-IR').format(page + 1)} از {new Intl.NumberFormat('fa-IR').format(totalPages)}
+            صفحهٔ {new Intl.NumberFormat('fa-IR').format(page + 1)} از{' '}
+            {new Intl.NumberFormat('fa-IR').format(totalPages)}
           </span>
           <button
             type="button"

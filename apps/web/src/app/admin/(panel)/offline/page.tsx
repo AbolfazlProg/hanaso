@@ -54,7 +54,9 @@ export default async function AdminOfflinePage() {
           </div>
           <div className="rounded-md border-2 border-dashed border-ink-faint p-4 text-small">
             <p className="font-bold text-ink">تعارض‌های Sync</p>
-            <p className="text-caption text-ink-soft">تکرارها با کلید یکتا به‌صورت ذاتی حذف می‌شوند؛ ردیف تعارض ثبت نمی‌شود.</p>
+            <p className="text-caption text-ink-soft">
+              تکرارها با کلید یکتا به‌صورت ذاتی حذف می‌شوند؛ ردیف تعارض ثبت نمی‌شود.
+            </p>
           </div>
         </div>
       </AdminSection>

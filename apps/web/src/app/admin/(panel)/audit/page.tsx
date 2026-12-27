@@ -13,11 +13,7 @@ function faNum(n: number): string {
   return new Intl.NumberFormat('fa-IR').format(n);
 }
 
-export default async function AdminAuditPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
+export default async function AdminAuditPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const params = await searchParams;
   const page = Math.max(0, Number(params.page ?? '0') || 0);
   const pageSize = 50;
@@ -35,17 +31,33 @@ export default async function AdminAuditPage({
         {rows.length === 0 ? (
           <EmptyState />
         ) : (
-          <AdminTable head={[fa.admin.auditWhen, fa.admin.auditAction, fa.admin.auditTarget, 'نقش', fa.admin.auditDevice, fa.admin.auditIp, 'جزئیات']}>
+          <AdminTable
+            head={[
+              fa.admin.auditWhen,
+              fa.admin.auditAction,
+              fa.admin.auditTarget,
+              'نقش',
+              fa.admin.auditDevice,
+              fa.admin.auditIp,
+              'جزئیات',
+            ]}
+          >
             {rows.map((row) => (
               <tr key={row.id}>
                 <td className="px-3 py-2.5 text-caption whitespace-nowrap">{faDate(row.createdAt)}</td>
                 <td className="px-3 py-2.5 font-bold">{AUDIT_ACTION_LABELS[row.action] ?? row.action}</td>
-                <td dir="ltr" className="px-3 py-2.5 text-caption">{row.targetId?.slice(0, 14) ?? '—'}</td>
+                <td dir="ltr" className="px-3 py-2.5 text-caption">
+                  {row.targetId?.slice(0, 14) ?? '—'}
+                </td>
                 <td className="px-3 py-2.5">
-                  <Badge tone={row.action.includes('denied') || row.action.includes('failed') ? 'error' : 'neutral'}>{row.actorRole}</Badge>
+                  <Badge tone={row.action.includes('denied') || row.action.includes('failed') ? 'error' : 'neutral'}>
+                    {row.actorRole}
+                  </Badge>
                 </td>
                 <td className="px-3 py-2.5 text-caption">{row.deviceLabel ?? '—'}</td>
-                <td dir="ltr" className="px-3 py-2.5 text-caption">{row.ipPrefix ?? '—'}</td>
+                <td dir="ltr" className="px-3 py-2.5 text-caption">
+                  {row.ipPrefix ?? '—'}
+                </td>
                 <td dir="ltr" className="max-w-56 truncate px-3 py-2.5 text-caption text-ink-soft">
                   {row.details ? JSON.stringify(row.details) : '—'}
                 </td>

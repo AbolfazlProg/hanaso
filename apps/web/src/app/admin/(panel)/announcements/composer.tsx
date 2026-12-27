@@ -70,7 +70,9 @@ export function AnnouncementComposer() {
           throw new Error(failBody?.error?.message ?? 'ارسال ناموفق بود.');
         }
         const sent = (await res.json()) as { ok: boolean; data: { sent: number; delivered: number } };
-        setStatus(`ارسال شد — تحویل ${new Intl.NumberFormat('fa-IR').format(sent.data.delivered)} از ${new Intl.NumberFormat('fa-IR').format(sent.data.sent)} کاربر.`);
+        setStatus(
+          `ارسال شد — تحویل ${new Intl.NumberFormat('fa-IR').format(sent.data.delivered)} از ${new Intl.NumberFormat('fa-IR').format(sent.data.sent)} کاربر.`,
+        );
         setWord('');
       } else {
         setStatus(kind === 'schedule' ? 'زمان‌بندی شد.' : 'پیش‌نویس ذخیره شد.');
@@ -86,7 +88,8 @@ export function AnnouncementComposer() {
     }
   }
 
-  const canSave = title.trim().length >= 3 && body.trim().length >= 3 && (audience !== 'selected' || selectedIds.length > 0);
+  const canSave =
+    title.trim().length >= 3 && body.trim().length >= 3 && (audience !== 'selected' || selectedIds.length > 0);
   const canSend = canSave && word.trim() === 'ارسال' && !scheduledAt;
 
   return (
@@ -198,7 +201,11 @@ export function AnnouncementComposer() {
         </div>
 
         {status && <p className="rounded-md bg-success/10 px-3 py-2 text-small font-bold text-success">{status}</p>}
-        {error && <p role="alert" className="rounded-md bg-error/10 px-3 py-2 text-small font-bold text-error">{error}</p>}
+        {error && (
+          <p role="alert" className="rounded-md bg-error/10 px-3 py-2 text-small font-bold text-error">
+            {error}
+          </p>
+        )}
       </div>
 
       {/* preview */}

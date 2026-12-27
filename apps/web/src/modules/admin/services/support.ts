@@ -30,7 +30,8 @@ export async function listSupportReports(options: {
   const { db } = getDbClient();
   const limit = Math.min(Math.max(options.limit ?? 25, 1), 100);
   const offset = Math.max(options.offset ?? 0, 0);
-  const where = options.status === 'open' || options.status === 'resolved' ? eq(supportReports.status, options.status) : undefined;
+  const where =
+    options.status === 'open' || options.status === 'resolved' ? eq(supportReports.status, options.status) : undefined;
 
   const rows = await db
     .select({
@@ -43,7 +44,9 @@ export async function listSupportReports(options: {
       resolvedAt: supportReports.resolvedAt,
       resolutionNote: supportReports.resolutionNote,
       createdAt: supportReports.createdAt,
-      username: sql<string | null>`(select u.username from app.users u where u.id::text = ${supportReports.userId} limit 1)`,
+      username: sql<
+        string | null
+      >`(select u.username from app.users u where u.id::text = ${supportReports.userId} limit 1)`,
     })
     .from(supportReports)
     .where(where)
@@ -51,7 +54,10 @@ export async function listSupportReports(options: {
     .limit(limit)
     .offset(offset);
 
-  const totals = await db.select({ count: sql<number>`count(*)::int` }).from(supportReports).where(where);
+  const totals = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(supportReports)
+    .where(where);
   const open = await db
     .select({ count: sql<number>`count(*)::int` })
     .from(supportReports)

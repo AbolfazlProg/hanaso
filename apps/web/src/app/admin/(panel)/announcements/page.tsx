@@ -67,9 +67,13 @@ export default async function AdminAnnouncementsPage() {
                   {faDate(row.sentAt ?? row.scheduledAt ?? row.createdAt)}
                 </td>
                 <td className="px-3 py-2.5 text-caption">
-                  {row.sentCount === null ? '—' : `${faNum(row.deliveredCount ?? 0)} / ${faNum(row.sentCount)} · ناموفق ${faNum(row.failedCount ?? 0)}`}
+                  {row.sentCount === null
+                    ? '—'
+                    : `${faNum(row.deliveredCount ?? 0)} / ${faNum(row.sentCount)} · ناموفق ${faNum(row.failedCount ?? 0)}`}
                 </td>
-                <td dir="ltr" className="px-3 py-2.5 text-caption text-ink-faint">{row.id.slice(0, 8)}</td>
+                <td dir="ltr" className="px-3 py-2.5 text-caption text-ink-faint">
+                  {row.id.slice(0, 8)}
+                </td>
               </tr>
             ))}
           </AdminTable>

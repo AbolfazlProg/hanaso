@@ -44,10 +44,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     if (!guard.ok) return guard.response;
     const valid = validAnnouncementInput(raw);
     if (!valid.ok) {
-      return jsonEnvelope(
-        fail({ code: 'admin/validation_failed', message: 'عنوان، متن یا مخاطب معتبر نیست.' }),
-        400,
-      );
+      return jsonEnvelope(fail({ code: 'admin/validation_failed', message: 'عنوان، متن یا مخاطب معتبر نیست.' }), 400);
     }
     let scheduledAt: Date | null = null;
     if (typeof raw.scheduledAt === 'string' && raw.scheduledAt.length > 0) {
@@ -65,12 +62,15 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       scheduledAt,
     });
     if (!updated) {
-      return jsonEnvelope(
-        fail({ code: 'admin/not_editable', message: 'اطلاعیهٔ ارسال‌شده قابل ویرایش نیست.' }),
-        409,
-      );
+      return jsonEnvelope(fail({ code: 'admin/not_editable', message: 'اطلاعیهٔ ارسال‌شده قابل ویرایش نیست.' }), 409);
     }
-    await auditAdminAction(guard.ctx, 'announcement.update', { type: 'announcement', id }, {}, auditContextFromRequest(req));
+    await auditAdminAction(
+      guard.ctx,
+      'announcement.update',
+      { type: 'announcement', id },
+      {},
+      auditContextFromRequest(req),
+    );
     return jsonEnvelope(ok({ id, status: scheduledAt ? 'scheduled' : 'draft' }), 200);
   }
 
@@ -79,9 +79,18 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     if (!guard.ok) return guard.response;
     const cancelled = await cancelAnnouncementSchedule(id);
     if (!cancelled) {
-      return jsonEnvelope(fail({ code: 'admin/not_cancelable', message: 'فقط اطلاعیهٔ زمان‌بندی‌شده قابل لغو است.' }), 409);
+      return jsonEnvelope(
+        fail({ code: 'admin/not_cancelable', message: 'فقط اطلاعیهٔ زمان‌بندی‌شده قابل لغو است.' }),
+        409,
+      );
     }
-    await auditAdminAction(guard.ctx, 'announcement.cancel', { type: 'announcement', id }, {}, auditContextFromRequest(req));
+    await auditAdminAction(
+      guard.ctx,
+      'announcement.cancel',
+      { type: 'announcement', id },
+      {},
+      auditContextFromRequest(req),
+    );
     return jsonEnvelope(ok({ id, status: 'draft' }), 200);
   }
 
@@ -96,7 +105,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     }
     if (current.scheduledAt) {
       return jsonEnvelope(
-        fail({ code: 'admin/scheduled', message: 'این اطلاعیه زمان‌بندی شده است — برای ارسال فوری اول زمان‌بندی را لغو کنید.' }),
+        fail({
+          code: 'admin/scheduled',
+          message: 'این اطلاعیه زمان‌بندی شده است — برای ارسال فوری اول زمان‌بندی را لغو کنید.',
+        }),
         409,
       );
     }
@@ -107,10 +119,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         return jsonEnvelope(fail({ code: 'admin/not_found', message: 'اطلاعیه پیدا نشد.' }), 404);
       }
       if (outcome.kind === 'not_sendable') {
-        return jsonEnvelope(
-          fail({ code: 'admin/not_sendable', message: 'این اطلاعیه قبلاً ارسال شده است.' }),
-          409,
-        );
+        return jsonEnvelope(fail({ code: 'admin/not_sendable', message: 'این اطلاعیه قبلاً ارسال شده است.' }), 409);
       }
       await auditAdminAction(
         guard.ctx,
@@ -125,5 +134,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     }
   }
 
-  return jsonEnvelope(fail({ code: 'admin/validation_failed', message: 'عملیات مجاز نیست — update، cancel یا send.' }), 400);
+  return jsonEnvelope(
+    fail({ code: 'admin/validation_failed', message: 'عملیات مجاز نیست — update، cancel یا send.' }),
+    400,
+  );
 }

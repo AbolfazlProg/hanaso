@@ -21,7 +21,15 @@ export function AdminPageHeader({ title, lead, actions }: { title: string; lead?
   );
 }
 
-export function AdminSection({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {
+export function AdminSection({
+  title,
+  children,
+  actions,
+}: {
+  title: string;
+  children: ReactNode;
+  actions?: ReactNode;
+}) {
   return (
     <section className="rounded-md border-2 border-ink-faint bg-card p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -38,7 +46,9 @@ export function EmptyState({ note }: { note?: string }) {
   return (
     <div className="flex flex-col items-center gap-2 rounded-md border-2 border-dashed border-ink-faint bg-surface-warm/40 px-4 py-8 text-center">
       <p className="text-body font-bold text-ink-soft">داده‌ای ثبت نشده</p>
-      <p className="max-w-md text-small text-ink-faint">{note ?? 'برای این بخش هنوز داده‌ای در پایگاه‌داده ثبت نشده است.'}</p>
+      <p className="max-w-md text-small text-ink-faint">
+        {note ?? 'برای این بخش هنوز داده‌ای در پایگاه‌داده ثبت نشده است.'}
+      </p>
     </div>
   );
 }
@@ -87,7 +97,9 @@ export function Badge({
     warning: 'bg-warning/10 text-warning',
     info: 'bg-info/10 text-info',
   };
-  return <span className={`inline-block rounded-full px-2 py-0.5 text-caption font-bold ${map[tone]}`}>{children}</span>;
+  return (
+    <span className={`inline-block rounded-full px-2 py-0.5 text-caption font-bold ${map[tone]}`}>{children}</span>
+  );
 }
 
 /* ----------------------------------------------------------- simple charts */

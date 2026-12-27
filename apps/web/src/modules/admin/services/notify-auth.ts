@@ -13,7 +13,6 @@
  *    footprint of brute-force attempts.
  */
 
-
 import { getDbClient } from '@/db/client';
 import { emailTransportInfo } from '@/modules/auth/email';
 import { googleConfigured } from '@/modules/auth/google';
@@ -114,4 +113,3 @@ export async function notifyAuthCenter(): Promise<NotifyAuthCenter> {
     },
   };
 }
-

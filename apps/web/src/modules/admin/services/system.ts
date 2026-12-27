@@ -92,14 +92,22 @@ export async function systemHealth(): Promise<SystemHealth> {
 
   // pg-boss probe — read-only against the boss schema (v12 table set)
   let boss: SystemHealth['boss'] = { reachable: false, queues: [], activeJobs: 0, createdJobs: 0 };
-  let backup: SystemHealth['backup'] = { lastRunAt: null, lastState: null, retentionDays: null, nextScheduledCron: null };
+  let backup: SystemHealth['backup'] = {
+    lastRunAt: null,
+    lastState: null,
+    retentionDays: null,
+    nextScheduledCron: null,
+  };
   try {
-    const lastRuns = await pool.query<{ name: string; state: string; createddt: Date; completedon: Date | null }>(`
+    const lastRuns = await pool.query<{ name: string; state: string; createddt: Date; completedon: Date | null }>(
+      `
       select distinct on (name) name, state, createddt, completedon
       from pgboss.job
       where name = any($1)
       order by name, createddt desc
-    `, [WORKER_SCHEDULES.map((s) => s.name)]);
+    `,
+      [WORKER_SCHEDULES.map((s) => s.name)],
+    );
 
     const failures = await pool.query<{ name: string; cnt: string }>(`
       select name, count(*) as cnt from pgboss.job

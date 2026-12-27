@@ -48,7 +48,11 @@ const GROUPS: Array<{ title: string | null; items: NavItem[] }> = [
     title: 'کاربران و آموزش',
     items: [
       { href: '/admin/users', label: fa.admin.navUsers, icon: <UsersRound aria-hidden className="size-4" /> },
-      { href: '/admin/learning', label: fa.admin.navLearning, icon: <LifeBuoy aria-hidden className="size-4 rotate-45" /> },
+      {
+        href: '/admin/learning',
+        label: fa.admin.navLearning,
+        icon: <LifeBuoy aria-hidden className="size-4 rotate-45" />,
+      },
       { href: '/admin/quality', label: fa.admin.navQuality, icon: <TrendingUp aria-hidden className="size-4" /> },
       { href: '/admin/fsrs', label: fa.admin.navFsrs, icon: <Activity aria-hidden className="size-4" /> },
     ],
@@ -57,7 +61,11 @@ const GROUPS: Array<{ title: string | null; items: NavItem[] }> = [
     title: 'اعلان و پشتیبانی',
     items: [
       { href: '/admin/notify', label: fa.admin.navNotify, icon: <BellRing aria-hidden className="size-4" /> },
-      { href: '/admin/announcements', label: fa.admin.navAnnouncements, icon: <Sparkles aria-hidden className="size-4" /> },
+      {
+        href: '/admin/announcements',
+        label: fa.admin.navAnnouncements,
+        icon: <Sparkles aria-hidden className="size-4" />,
+      },
       { href: '/admin/support', label: fa.admin.navSupport, icon: <LifeBuoy aria-hidden className="size-4" /> },
     ],
   },
@@ -93,9 +101,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <nav aria-label="ناوبری پنل" className="flex flex-1 flex-col gap-5 overflow-y-auto p-4">
       {GROUPS.map((group, gi) => (
         <div key={gi} className="flex flex-col gap-1">
-          {group.title && (
-            <p className="px-2 pb-1 text-caption font-bold text-ink-soft">{group.title}</p>
-          )}
+          {group.title && <p className="px-2 pb-1 text-caption font-bold text-ink-soft">{group.title}</p>}
           {group.items.map((item) => (
             <Link
               key={item.href}
@@ -104,9 +110,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               aria-current={isActive(pathname, item.href) ? 'page' : undefined}
               className={[
                 'flex items-center gap-2.5 rounded-md px-2.5 py-2 text-small transition-colors',
-                isActive(pathname, item.href)
-                  ? 'bg-indigo font-bold text-paper'
-                  : 'text-ink hover:bg-indigo-wash',
+                isActive(pathname, item.href) ? 'bg-indigo font-bold text-paper' : 'text-ink hover:bg-indigo-wash',
               ].join(' ')}
             >
               {item.icon}

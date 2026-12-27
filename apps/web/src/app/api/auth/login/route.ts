@@ -133,10 +133,7 @@ export async function POST(req: Request) {
   const established = await establishSession(response, req, outcome.userId, 'password');
   if (established.suspended) {
     return authNoStore(
-      NextResponse.json(
-        fail({ code: 'auth/account_suspended', message: fa.auth.accountSuspended }),
-        { status: 403 },
-      ),
+      NextResponse.json(fail({ code: 'auth/account_suspended', message: fa.auth.accountSuspended }), { status: 403 }),
     );
   }
   console.info(

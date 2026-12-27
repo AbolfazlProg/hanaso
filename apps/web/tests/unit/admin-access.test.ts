@@ -140,9 +140,7 @@ describe('resolveAdminAccess — the full backend chain', () => {
     const headers = new Headers();
     const cookies = [`hanaso_session=tok-${user?.userId ?? 'none'}`];
     if (user) {
-      cookies.push(
-        `${ADMIN_GATE_COOKIE}=${gateCookieValue(KEY, `sess-${user.userId}`, user.userId, Date.now())}`,
-      );
+      cookies.push(`${ADMIN_GATE_COOKIE}=${gateCookieValue(KEY, `sess-${user.userId}`, user.userId, Date.now())}`);
     }
     headers.set('cookie', cookies.join('; '));
     return new Request('http://hanaso.ir/api/admin/whatever', { headers });

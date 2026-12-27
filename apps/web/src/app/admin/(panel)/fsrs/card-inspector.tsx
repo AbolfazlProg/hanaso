@@ -99,7 +99,11 @@ export function CardInspector() {
         </button>
       </div>
 
-      {error && <p role="alert" className="rounded-md bg-error/10 px-3 py-2 text-small text-error">{error}</p>}
+      {error && (
+        <p role="alert" className="rounded-md bg-error/10 px-3 py-2 text-small text-error">
+          {error}
+        </p>
+      )}
 
       {data && (
         <div className="flex flex-col gap-4">
@@ -108,10 +112,16 @@ export function CardInspector() {
               سررسید فعلی: <b dir="ltr">{data.card?.due ? new Date(data.card.due).toLocaleString('fa-IR') : '—'}</b>
             </p>
             <p className="rounded border-2 border-ink-faint p-3">
-              وضعیت: <b>{data.card?.state ?? '—'}</b> · مرورها: <b>{data.card?.reps ?? '—'}</b> · لغزش‌ها: <b>{data.card?.lapses ?? '—'}</b>
+              وضعیت: <b>{data.card?.state ?? '—'}</b> · مرورها: <b>{data.card?.reps ?? '—'}</b> · لغزش‌ها:{' '}
+              <b>{data.card?.lapses ?? '—'}</b>
             </p>
             <p className="rounded border-2 border-ink-faint p-3">
-              پروفایل FSRS: <b>{data.profile ? `R=${data.profile.desiredRetention} · ${data.profile.optimized ? 'بهینه‌شده' : 'پیش‌فرض'}` : '—'}</b>
+              پروفایل FSRS:{' '}
+              <b>
+                {data.profile
+                  ? `R=${data.profile.desiredRetention} · ${data.profile.optimized ? 'بهینه‌شده' : 'پیش‌فرض'}`
+                  : '—'}
+              </b>
             </p>
           </div>
 
@@ -124,7 +134,9 @@ export function CardInspector() {
                   <td className="px-3 py-2">
                     <Badge tone={RATING_TONES[revlog.rating] ?? 'neutral'}>{revlog.rating}</Badge>
                   </td>
-                  <td dir="ltr" className="px-3 py-2 text-caption">{revlog.facet ?? '—'}</td>
+                  <td dir="ltr" className="px-3 py-2 text-caption">
+                    {revlog.facet ?? '—'}
+                  </td>
                   <td className="px-3 py-2 text-caption whitespace-nowrap">{faDate(revlog.reviewedAt)}</td>
                   <td className="px-3 py-2 text-caption whitespace-nowrap">{faDate(revlog.dueAfter)}</td>
                 </tr>

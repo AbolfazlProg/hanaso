@@ -47,13 +47,14 @@ export function validSuspensionReason(reason: unknown): reason is string {
   return trimmed.length >= 3 && trimmed.length <= 500;
 }
 
-async function suspendInTx(
-  tx: NodePgDatabase,
-  input: SuspensionInput,
-): Promise<SuspensionOutcome> {
+async function suspendInTx(tx: NodePgDatabase, input: SuspensionInput): Promise<SuspensionOutcome> {
   const reason = (input.reason as string).trim();
 
-  const target = await tx.select({ id: users.id, suspendedAt: users.suspendedAt }).from(users).where(eq(users.id, input.targetUserId)).limit(1);
+  const target = await tx
+    .select({ id: users.id, suspendedAt: users.suspendedAt })
+    .from(users)
+    .where(eq(users.id, input.targetUserId))
+    .limit(1);
   if (target.length === 0) return { kind: 'not_found' };
   if (target[0]!.suspendedAt !== null) return { kind: 'already_suspended' };
 
@@ -86,7 +87,11 @@ async function unsuspendInTx(
   tx: NodePgDatabase,
   input: { actor: AdminContext; targetUserId: string; request?: AuditRequestContext | null },
 ): Promise<SuspensionOutcome> {
-  const target = await tx.select({ id: users.id, suspendedAt: users.suspendedAt }).from(users).where(eq(users.id, input.targetUserId)).limit(1);
+  const target = await tx
+    .select({ id: users.id, suspendedAt: users.suspendedAt })
+    .from(users)
+    .where(eq(users.id, input.targetUserId))
+    .limit(1);
   if (target.length === 0) return { kind: 'not_found' };
   if (target[0]!.suspendedAt === null) return { kind: 'not_suspended' };
 

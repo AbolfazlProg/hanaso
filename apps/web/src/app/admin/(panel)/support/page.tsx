@@ -19,7 +19,10 @@ export default async function AdminSupportPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <AdminPageHeader title={fa.admin.supportTitle} lead="گزارش‌های «گزارش مشکل» که کاربران ارسال کرده‌اند — متن گزارش هرگز تغییر نمی‌کند، فقط وضعیت‌گذاری می‌شود." />
+      <AdminPageHeader
+        title={fa.admin.supportTitle}
+        lead="گزارش‌های «گزارش مشکل» که کاربران ارسال کرده‌اند — متن گزارش هرگز تغییر نمی‌کند، فقط وضعیت‌گذاری می‌شود."
+      />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatTile label={fa.admin.total} value={faNum(total)} />
@@ -39,7 +42,9 @@ export default async function AdminSupportPage() {
                   {report.status === 'open' ? 'باز' : 'بسته‌شده'}
                 </Badge>
                 <span className="font-bold">{report.username ?? report.userId}</span>
-                <span dir="ltr" className="text-caption text-ink-soft">{report.page}</span>
+                <span dir="ltr" className="text-caption text-ink-soft">
+                  {report.page}
+                </span>
                 <span className="ms-auto text-caption text-ink-soft">{faDate(report.createdAt)}</span>
               </header>
               <p className="whitespace-pre-wrap text-body text-ink">{report.description}</p>

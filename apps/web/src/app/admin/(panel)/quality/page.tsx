@@ -29,7 +29,13 @@ function faPercent(rate: number | null): string {
 export default async function AdminQualityPage() {
   const [decks, difficult, adoption] = await Promise.all([
     deckQuality(),
-    Promise.all([difficultItems('vocab'), difficultItems('kana'), difficultItems('kanji'), difficultItems('grammar'), difficultItems('idiom')]),
+    Promise.all([
+      difficultItems('vocab'),
+      difficultItems('kana'),
+      difficultItems('kanji'),
+      difficultItems('grammar'),
+      difficultItems('idiom'),
+    ]),
     fsrsAdoption(),
   ]);
 
@@ -81,7 +87,9 @@ export default async function AdminQualityPage() {
                   <AdminTable head={['شناسهٔ کارت', fa.admin.reviews, fa.admin.againRate, fa.admin.lastReview]}>
                     {difficult[di]!.map((item) => (
                       <tr key={item.itemId}>
-                        <td dir="ltr" className="px-3 py-2 font-bold">{item.itemId}</td>
+                        <td dir="ltr" className="px-3 py-2 font-bold">
+                          {item.itemId}
+                        </td>
                         <td className="px-3 py-2">{faNum(item.reviews)}</td>
                         <td className="px-3 py-2">
                           <Badge tone={item.againRate >= 0.4 ? 'error' : 'warning'}>{faPercent(item.againRate)}</Badge>
@@ -99,8 +107,8 @@ export default async function AdminQualityPage() {
 
       <AdminSection title={fa.admin.fsrsAdoption}>
         <p className="text-small text-ink">
-          <b className="text-h3 text-indigo-deep">{faNum(adoption.optimizedProfiles)}</b> زبان‌آموز پروفایل FSRS شخصی‌سازی‌شدهٔ
-          بهینه‌شده دارد (آستانهٔ موتور: ۴۰۰ مرور در ۱۰ روز). Desired Retention پیش‌فرض:{' '}
+          <b className="text-h3 text-indigo-deep">{faNum(adoption.optimizedProfiles)}</b> زبان‌آموز پروفایل FSRS
+          شخصی‌سازی‌شدهٔ بهینه‌شده دارد (آستانهٔ موتور: ۴۰۰ مرور در ۱۰ روز). Desired Retention پیش‌فرض:{' '}
           <b>{new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 2 }).format(adoption.desiredRetentionDefault)}</b>
         </p>
       </AdminSection>

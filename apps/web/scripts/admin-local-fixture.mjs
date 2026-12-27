@@ -52,7 +52,14 @@ async function main() {
     await pool.query(
       `insert into app.users (id, username, display_name, email, email_verified_at, created_at, updated_at)
        values ($1, $2, $3, $4, $5, $6, $6)`,
-      [userId, learner.username, learner.username.toUpperCase(), learner.email, daysAgo(learner.days), daysAgo(learner.days)],
+      [
+        userId,
+        learner.username,
+        learner.username.toUpperCase(),
+        learner.email,
+        daysAgo(learner.days),
+        daysAgo(learner.days),
+      ],
     );
     for (let i = 0; i < learner.events; i += 1) {
       const eventDaysAgo = Math.floor((i / Math.max(1, learner.events)) * learner.days);
@@ -87,7 +94,16 @@ async function main() {
         await pool.query(
           `insert into app.vocab_srs_revlogs (id, user_id, word_id, facet, client_review_id, rating, grade, card_before, card_after, due_after, reviewed_at)
            values ($1, $2, $3, 'recognition', $4, $5, $6, '{}'::jsonb, '{}'::jsonb, $7, $8)`,
-          [randomUUID(), userId, wordId, randomUUID(), rating, rating === 'again' ? 1 : 3, new Date(now.getTime() + 86400000).toISOString(), daysAgo(r % learner.days)],
+          [
+            randomUUID(),
+            userId,
+            wordId,
+            randomUUID(),
+            rating,
+            rating === 'again' ? 1 : 3,
+            new Date(now.getTime() + 86400000).toISOString(),
+            daysAgo(r % learner.days),
+          ],
         );
       }
     }

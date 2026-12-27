@@ -56,9 +56,7 @@ export async function offlineCensus(): Promise<OfflineCensus> {
   return {
     totalEvents: Number(totals.rows[0]?.total ?? 0),
     distinctLearners: Number(totals.rows[0]?.learners ?? 0),
-    byAction: Object.fromEntries(
-      Object.entries(totals.rows[0]?.by_action ?? {}).map(([k, v]) => [k, Number(v)]),
-    ),
+    byAction: Object.fromEntries(Object.entries(totals.rows[0]?.by_action ?? {}).map(([k, v]) => [k, Number(v)])),
     last14d: days.rows.map((r) => ({ date: r.date, events: Number(r.events) })),
   };
 }

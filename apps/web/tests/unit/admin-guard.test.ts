@@ -94,7 +94,11 @@ describe('requireOwner — the access matrix', () => {
 
   it('owner WITHOUT a gate → 403 admin/gate_required (reads too)', async () => {
     sessionFor = { userId: OWNER, sessionId: `sess-${OWNER}`, method: 'password' };
-    const headers = new Headers({ host: 'hanaso.ir', cookie: `hanaso_session=tok-${OWNER}`, origin: 'https://hanaso.ir' });
+    const headers = new Headers({
+      host: 'hanaso.ir',
+      cookie: `hanaso_session=tok-${OWNER}`,
+      origin: 'https://hanaso.ir',
+    });
     const req = new Request('http://hanaso.ir/api/admin/whatever', { headers });
     const guard = await requireOwner(req);
     expect(guard.ok).toBe(false);
@@ -114,7 +118,11 @@ describe('requireOwner — the access matrix', () => {
 
   it('gate:false (the gate routes) admits the owner session WITHOUT a gate', async () => {
     sessionFor = { userId: OWNER, sessionId: `sess-${OWNER}`, method: 'password' };
-    const headers = new Headers({ host: 'hanaso.ir', cookie: `hanaso_session=tok-${OWNER}`, origin: 'https://hanaso.ir' });
+    const headers = new Headers({
+      host: 'hanaso.ir',
+      cookie: `hanaso_session=tok-${OWNER}`,
+      origin: 'https://hanaso.ir',
+    });
     const req = new Request('http://hanaso.ir/api/admin/gate', { method: 'POST', headers });
     const guard = await requireOwner(req, { gate: false });
     expect(guard.ok).toBe(true);

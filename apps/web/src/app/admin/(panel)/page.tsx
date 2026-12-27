@@ -24,11 +24,7 @@ function faNum(n: number): string {
 }
 
 export default async function AdminDashboardPage() {
-  const [counts, series, health] = await Promise.all([
-    dashboardCounts(),
-    dashboardSeries(30),
-    systemHealth(),
-  ]);
+  const [counts, series, health] = await Promise.all([dashboardCounts(), dashboardSeries(30), systemHealth()]);
 
   const hasSeries = series.some((p) => p.newUsers > 0 || p.activeUsers > 0);
 
@@ -43,7 +39,10 @@ export default async function AdminDashboardPage() {
               {health.postgres.ok && health.boss.reachable ? 'سرویس‌ها سالم' : 'بررسی لازم'}
             </Badge>
             <span>
-              {fa.admin.productionVersion}: <span dir="ltr" className="font-bold">{health.web.version}</span>
+              {fa.admin.productionVersion}:{' '}
+              <span dir="ltr" className="font-bold">
+                {health.web.version}
+              </span>
             </span>
           </span>
         }
@@ -58,7 +57,11 @@ export default async function AdminDashboardPage() {
           hint={`امروز: ${faNum(counts.users.newToday)} · ۳۰ روز: ${faNum(counts.users.new30d)}`}
         />
         <StatTile label={fa.admin.activeDaily} value={faNum(counts.active.today)} />
-        <StatTile label={fa.admin.activeWeekly} value={faNum(counts.active.week)} hint={`${fa.admin.activeMonthly}: ${faNum(counts.active.month)}`} />
+        <StatTile
+          label={fa.admin.activeWeekly}
+          value={faNum(counts.active.week)}
+          hint={`${fa.admin.activeMonthly}: ${faNum(counts.active.month)}`}
+        />
       </div>
 
       {/* growth chart + signups vs returning */}
@@ -72,8 +75,14 @@ export default async function AdminDashboardPage() {
           <EmptyState />
         )}
         <div className="mt-4 grid grid-cols-2 gap-3">
-          <StatTile label={`${fa.admin.signupsVsReturning} — ${fa.admin.fresh}`} value={faNum(counts.returning.ofWhichNew)} />
-          <StatTile label={`${fa.admin.signupsVsReturning} — ${fa.admin.returning}`} value={faNum(counts.returning.ofWhichReturning)} />
+          <StatTile
+            label={`${fa.admin.signupsVsReturning} — ${fa.admin.fresh}`}
+            value={faNum(counts.returning.ofWhichNew)}
+          />
+          <StatTile
+            label={`${fa.admin.signupsVsReturning} — ${fa.admin.returning}`}
+            value={faNum(counts.returning.ofWhichReturning)}
+          />
         </div>
       </AdminSection>
 
@@ -83,7 +92,11 @@ export default async function AdminDashboardPage() {
           <StatTile label={fa.admin.stationsStarted} value={faNum(counts.learning.stationsStarted)} />
           <StatTile label={fa.admin.stationsCompleted} value={faNum(counts.learning.stationsCompleted)} />
           <StatTile label={fa.admin.chaptersUnderstood} value={faNum(counts.learning.chaptersUnderstood)} />
-          <StatTile label={fa.admin.eventsTotal} value={faNum(counts.events.total)} hint={`۷ روز: ${faNum(counts.events.last7d)}`} />
+          <StatTile
+            label={fa.admin.eventsTotal}
+            value={faNum(counts.events.total)}
+            hint={`۷ روز: ${faNum(counts.events.last7d)}`}
+          />
         </div>
       </AdminSection>
 

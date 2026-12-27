@@ -54,7 +54,9 @@ export function validAnnouncementInput(input: {
   body?: unknown;
   audience?: unknown;
   audienceUserIds?: unknown;
-}): { ok: true; title: string; body: string; audience: AnnouncementAudience; audienceUserIds: string[] | null } | { ok: false } {
+}):
+  | { ok: true; title: string; body: string; audience: AnnouncementAudience; audienceUserIds: string[] | null }
+  | { ok: false } {
   const title = typeof input.title === 'string' ? input.title.trim() : '';
   const body = typeof input.body === 'string' ? input.body.trim() : '';
   if (title.length < 3 || title.length > TITLE_MAX) return { ok: false };
@@ -101,7 +103,13 @@ export async function createAnnouncement(input: {
 /** Draft/scheduled rows may be edited; sent rows are immutable history. */
 export async function updateAnnouncement(
   id: string,
-  patch: { title: string; body: string; audience: AnnouncementAudience; audienceUserIds: string[] | null; scheduledAt: Date | null },
+  patch: {
+    title: string;
+    body: string;
+    audience: AnnouncementAudience;
+    audienceUserIds: string[] | null;
+    scheduledAt: Date | null;
+  },
 ): Promise<boolean> {
   const { db } = getDbClient();
   const updated = await db
@@ -130,12 +138,7 @@ export async function listAnnouncements(options: { limit?: number; offset?: numb
   const { db } = getDbClient();
   const limit = Math.min(Math.max(options.limit ?? 25, 1), 100);
   const offset = Math.max(options.offset ?? 0, 0);
-  const rows = await db
-    .select()
-    .from(announcements)
-    .orderBy(desc(announcements.createdAt))
-    .limit(limit)
-    .offset(offset);
+  const rows = await db.select().from(announcements).orderBy(desc(announcements.createdAt)).limit(limit).offset(offset);
   const totals = await db.select({ count: sql<number>`count(*)::int` }).from(announcements);
   return {
     rows: rows.map((r) => ({
@@ -226,7 +229,9 @@ const SEND_BATCH = 25;
  * only a row in draft/scheduled/sending can start; the status transition
  * guards double dispatch.
  */
-export async function deliverAnnouncement(id: string): Promise<
+export async function deliverAnnouncement(
+  id: string,
+): Promise<
   { kind: 'ok'; sent: number; delivered: number; failed: number } | { kind: 'not_sendable' } | { kind: 'not_found' }
 > {
   const { db } = getDbClient();
@@ -294,14 +299,16 @@ export async function deliverAnnouncement(id: string): Promise<
 }
 
 /** The worker's dispatch scan: scheduled rows whose time has arrived. */
-export async function dispatchDueAnnouncements(now: Date = new Date()): Promise<
-  Array<{ id: string; outcome: string }>
-> {
+export async function dispatchDueAnnouncements(
+  now: Date = new Date(),
+): Promise<Array<{ id: string; outcome: string }>> {
   const { db } = getDbClient();
   const due = await db
     .select({ id: announcements.id })
     .from(announcements)
-    .where(and(eq(announcements.status, 'scheduled'), isNull(announcements.sentAt), lte(announcements.scheduledAt, now)))
+    .where(
+      and(eq(announcements.status, 'scheduled'), isNull(announcements.sentAt), lte(announcements.scheduledAt, now)),
+    )
     .limit(10);
   const outcomes: Array<{ id: string; outcome: string }> = [];
   for (const row of due) {
