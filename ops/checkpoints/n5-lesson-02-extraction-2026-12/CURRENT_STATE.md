@@ -57,10 +57,17 @@
 
 ## Next step
 
-CP1 verdict is recorded above; proceed to CP2 (full extraction of booklet
-lesson 2) and CP3/CP4 (station design + dependency graph) as a
-`CurriculumPlan` YAML for Gate P1.
+MISSION COMPLETE — phase 1 delivered. Phase 2 (station authoring) starts only
+with the owner's go, on THIS plan (Gate P2 checks fidelity to it).
 
 ## Status
 
-IN PROGRESS — CP0 done, CP1 evidence recorded, extraction starting.
+**COMPLETE (2026-12-28)** — deliverables:
+- `apps/web/content/lesson-engine/plans/n5-lesson-02.plan.yaml` — the
+  CurriculumPlan (17 dialogue turns, 73 vocab, 3 grammar, 6 expressions, 2 kanji,
+  30 stations) — **GATE P1 PASS** (HARD 0; SOFT 2 both justified in notes).
+- `ops/checkpoints/n5-lesson-02-extraction-2026-12/FINAL-REPORT.md` — the full
+  mission report (10 required sections).
+- `evidence/` — review-1 fidelity (130 checks PASS), review-2+3 design+audit
+  (PASS), gate-P1 report.
+- Nothing published; no existing content changed; branch only.
