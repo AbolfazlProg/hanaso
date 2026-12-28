@@ -47,15 +47,21 @@ describe('lesson-engine: draft schema + pedagogical validation (CI gate)', () =>
     expect(report.passed).toBe(true);
   });
 
-  it('keeps the anti-invention contract: booklet items carry sourceRefs + review flags', () => {
+  it('keeps the anti-invention contract: booklet items carry sourceRefs + authored (non-TODO) Persian', () => {
     const draft = loadDraft();
     for (const line of draft.dialogue) expect(line.sourceRef?.artifact).toBe('n5-booklet');
+    /* N5-LESSON-02-INTEGRATION 2026-12: the draft is now FULLY AUTHORED from the
+     * owner's content package (N5-LESSON-02-AUTHORED-CONTENT.fa-FINAL.md) — the
+     * Persian meanings are the authored ones (never invented: every item still
+     * carries its booklet sourceRef; a TODO/placeholder meaning is now a FAILURE,
+     * the inverse of the skeleton-era assertion). */
     for (const v of draft.vocabulary) {
       expect(v.sourceRef?.page).toBeGreaterThan(0);
-      expect(v.meaningFa).toContain('TODO'); // booklet has NO Persian — never invented
+      expect(v.meaningFa.length).toBeGreaterThan(1);
+      expect(v.meaningFa).not.toContain('TODO');
     }
     const flagged = [...draft.vocabulary, ...draft.grammar].filter((i) => i.flags.includes('needs_review'));
-    expect(flagged.length).toBeGreaterThan(0);
+    expect(flagged.length).toBe(0); // the authored package resolved every ambiguity
   });
 });
 
@@ -66,14 +72,11 @@ describe('lesson-engine: compile → existing runtime (D-0011 compatibility)', (
     expect(chapter.stations.length).toBe(loadDraft().stations.length);
     expect(Object.keys(chapter.exercises).length).toBeGreaterThan(0);
     expect(chapter.dialogueSlug).toBe('n5-lesson-02');
-    // compile-level notes are soft only — EXCEPT the audited hard gates: the
-    // n5-lesson-02 skeleton (TODO placeholders) is flagged C-ORDER-TILES
-    // (order interactions with no tiles = unanswerable content, UX-AUDIT #142).
-    // The hard gate keeps the skeleton out of the registry/index/walk until it
-    // is actually authored; the compiled SHAPE remains inspectable here.
+    /* N5-LESSON-02-INTEGRATION 2026-12: the draft is fully authored — the
+     * C-ORDER-TILES skeleton gate no longer fires (every order interaction has
+     * its tiles). ZERO hard findings is the authored contract now. */
     const hard = findings.filter((f) => f.severity === 'hard');
-    expect(hard.length).toBeGreaterThan(0);
-    expect(hard.every((f) => f.rule === 'C-ORDER-TILES')).toBe(true);
+    expect(hard).toEqual([]);
   });
 
   it('compiled output satisfies the product content invariants (unique slugs, resolved prereqs, ordered walk)', () => {

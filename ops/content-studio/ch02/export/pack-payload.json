@@ -8261,7 +8261,7 @@
           "kind": "scene",
           "id": "blk-od28-scene",
           "titleFa": "چهار نقش شغلی",
-          "bodyFa": "この واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، かいしゃいん = کارمند شرکت、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه."
+          "bodyFa": "この واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، いしゃ = پزشک、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه."
         },
         {
           "kind": "example-set",
@@ -8277,9 +8277,9 @@
             {
               "id": "od28-ex2",
               "role": "varied",
-              "ja": "かいしゃいん",
-              "reading": "かいしゃいん",
-              "fa": "کارمند شرکت"
+              "ja": "いしゃ",
+              "reading": "いしゃ",
+              "fa": "پزشک"
             },
             {
               "id": "od28-ex3",
@@ -8361,7 +8361,7 @@
               "lineRef": null,
               "difficulty": 1,
               "promptFa": "この واژه چه معنایی دارد؟",
-              "promptJa": "かいしゃいん",
+              "promptJa": "いしゃ",
               "promptJaReading": null,
               "audio": null,
               "audioLineRef": null,
@@ -8372,7 +8372,7 @@
                 },
                 {
                   "id": "b",
-                  "label": "کارمند شرکت"
+                  "label": "پزشک"
                 },
                 {
                   "id": "c",
@@ -8392,8 +8392,8 @@
               "production": null,
               "feedback": {
                 "f1Fa": "این واژه یک شغل است.",
-                "f2HintFa": "این واژه یک شغل اداری است.",
-                "f3ExplainFa": "かいしゃいん = کارمند شرکت."
+                "f2HintFa": "این واژه یک شغل درمانی است.",
+                "f3ExplainFa": "いしゃ = پزشک."
               },
               "assessmentRole": "practice",
               "referenceBlockId": "blk-od28-scene"
@@ -8504,7 +8504,7 @@
           "id": "blk-od28-wrap",
           "titleFa": "شغل‌ها",
           "itemsFa": [
-            "エンジニア = مهندس · かいしゃいん = کارمند شرکت · がくせい = دانشجو.",
+            "エンジニア = مهندس · いしゃ = پزشک · がくせい = دانشجو.",
             "この واژه‌ها پیش‌نیاز مسیر اصلی نیستند."
           ]
         }
@@ -14789,7 +14789,7 @@
       "lineRef": null,
       "difficulty": 1,
       "promptFa": "この واژه چه معنایی دارد؟",
-      "promptJa": "かいしゃいん",
+      "promptJa": "いしゃ",
       "promptJaReading": null,
       "audio": null,
       "audioLineRef": null,
@@ -14800,7 +14800,7 @@
         },
         {
           "id": "b",
-          "label": "کارمند شرکت"
+          "label": "پزشک"
         },
         {
           "id": "c",
@@ -14820,8 +14820,8 @@
       "production": null,
       "feedback": {
         "f1Fa": "این واژه یک شغل است.",
-        "f2HintFa": "این واژه یک شغل اداری است.",
-        "f3ExplainFa": "かいしゃいん = کارمند شرکت."
+        "f2HintFa": "این واژه یک شغل درمانی است.",
+        "f3ExplainFa": "いしゃ = پزشک."
       },
       "assessmentRole": "practice",
       "referenceBlockId": "blk-od28-scene"

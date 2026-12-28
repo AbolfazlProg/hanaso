@@ -29,8 +29,8 @@ objectiveFa: یک حدس نادرست را رد کن و اطلاعات درست 
 knowledge:
   taughtHere:
     - chrk-iie
-  cumulativeBeforeCount: 318
-  cumulativeCount: 288
+  cumulativeBeforeCount: 597
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۱۷ — رد و اصلاح مؤدبانه با いいえ

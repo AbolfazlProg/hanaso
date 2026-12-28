@@ -76,7 +76,9 @@ describe('resolveRevealPlan — the active chapter comes from progress', () => {
     expect(plan.teaser).toBeNull();
     // the whole course size stays hidden — only a count, never names
     // (Issue #146: three chapters now — one exists beyond the immediate next)
-    expect(plan.hiddenCount).toBe(1);
+    // N5-LESSON-02-INTEGRATION 2026-12: four chapters — two exist beyond the
+    // immediate next (kana-expansion + n5-lesson-02 stay hidden until reached).
+    expect(plan.hiddenCount).toBe(2);
   });
 
   it('a learner mid-chapter keeps that chapter active (refresh changes nothing)', () => {
@@ -125,8 +127,8 @@ describe('resolveRevealPlan — the active chapter comes from progress', () => {
         [FM, understood],
       ]),
     );
-    expect(plan.activeSlug).toBe(FM); // the LAST chapter stays open in review mode
-    expect(plan.archive.map((c) => c.slug)).toEqual([KANA, KXP]);
+    expect(plan.activeSlug).toBe('n5-lesson-02'); // the LAST chapter stays open in review mode
+    expect(plan.archive.map((c) => c.slug)).toEqual([KANA, KXP, FM]);
   });
 });
 

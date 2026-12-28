@@ -34,8 +34,8 @@ objectiveFa: معنی 人 و خوانش آن را در واژه‌های ملی�
 knowledge:
   taughtHere:
     - kj-4eba
-  cumulativeBeforeCount: 330
-  cumulativeCount: 288
+  cumulativeBeforeCount: 609
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۲۵ — کانجی 人 — انسان / شخص

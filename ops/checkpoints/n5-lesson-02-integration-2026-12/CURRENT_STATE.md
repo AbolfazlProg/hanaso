@@ -66,8 +66,40 @@ only documented, minimal engine gaps are closed (each with a written reason).
 - [x] CP0 — baseline recorded, mission branch created
 - [x] CP1 — deep study: engine types/validator/compile/seed/dialogue/review
       systems, fm01 published module, authored content parsed & reviewed (30/30)
-- [ ] CP2 — author the full draft YAML + dialogue YAML + character/voice
-      registration + engine gap fixes
-- [ ] CP3 — validate (draft validator 0 HARD), compile-check, draft preview walk
-- [ ] CP4 — generate + register the published module; full test suite green
+- [x] CP2 — the full 30-station draft YAML (build-n5l02-yaml.py — 203 steps,
+      134 interactions), dialogue.n5-lesson-02.yaml (17 turns, cast やまだ +
+      chr-raji), voices.yaml raji slot (135Hz, all 4 pairs ≥3st + ≥2 axes),
+      chr-raji manifest, the 5 documented engine gap fixes + 2 more (transfer
+      rule-card lowering for C-type-structure; the teachesConcepts passthrough
+      for fm01's gr-desune deepening; the intro lowers to the law's slide-1 body)
+- [x] CP3 — draft validator 0 HARD; compile 0 HARD; EQA gates PASS with ZERO
+      active errors (1 documented waiver — kana かぞく hostword, issue #330)
+- [x] CP4 — chapter-l02.ts generated + registered in CHAPTERS; unit suite
+      223 files / 2442 tests GREEN; integration suite 27 files / 141 passed +
+      8 skipped on PG18; tsc clean; eslint clean; content-pack 18/18 (fm01
+      od28 hostword かいしゃいん→いしゃ swap — an owner-approved word of the
+      same optional station — kills the by-reading collision with lesson-02's
+      registered 会社; pack + payload regenerated via the official extract →
+      generate pipeline)
 - [ ] CP5 — release (PR → CI → GHCR → production apply) + live verification
+
+## CP2-CP4 integration notes (the honest record)
+
+- The authored station 23 was found REPLACED by a copy of station 02's
+  visit-expression steps (the interrupted session's copy-paste bug); rewritten
+  verbatim from the authored package (ごかぞくは なんにんですか — 1 expression
+  target, 3 authored exercises).
+- The authored card walls ride the compile's S-3 packet interleaver; the
+  authored per-station exercise sets gained the per-packet d1 engagements the
+  engine law requires (a1/a2 grid checks, x6b/c2b number checks, u2b/v2b
+  polite-pair clozes — all derived from the authored tables/examples, each
+  documented in the builder header).
+- Kanji stations 26/27 exercises follow fm01's kj25 K6-compliant pattern (the
+  target kanji rides the prompt; options are kana words / Persian meanings —
+  the authored 父/母/人 distractor KANJI cannot legally appear).
+- The number words' romaji follows the translit standard (おう→ou, えい→ee,
+  ん→n); pronunciation-inventory.json regenerated (committed report in sync).
+- Stations 7/19 (reading domain) + the dialogue ride the honest silent-reading
+  mode; no fake audio anywhere; kj-wri rides the real KanjiVG-backed writing
+  review (母.svg/父.svg vendored), the in-station stroke cards stay
+  non-graded visual practice.

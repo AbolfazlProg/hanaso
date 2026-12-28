@@ -31,8 +31,8 @@ knowledge:
   taughtHere:
     - desune-confirmation
     - gr-desune
-  cumulativeBeforeCount: 306
-  cumulativeCount: 289
+  cumulativeBeforeCount: 585
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۸ — تأیید با ですね

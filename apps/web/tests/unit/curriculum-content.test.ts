@@ -24,10 +24,17 @@ import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 describe('bundled chapters', () => {
-  it('ships kana foundation → kana expansion → the first conversation chapter', () => {
+  it('ships kana foundation → kana expansion → the conversation chapters', () => {
     // TASK-LEARNING-06: chapter 01 (kana, L1) → its expansion (the bank completion,
-    // Issue #146 — same L1 band, chained prerequisite) → the conversation chapter (L2).
-    expect(listChapters().map((c) => c.slug)).toEqual(['kana-foundation-01', 'kana-expansion-01', 'first-meeting-01']);
+    // Issue #146 — same L1 band, chained prerequisite) → the conversation chapters (L2).
+    // N5-LESSON-02-INTEGRATION 2026-12: n5-lesson-02 (booklet lesson 2, L2) chains
+    // on first-meeting-01 — the first booklet lesson of the product's own N5 track.
+    expect(listChapters().map((c) => c.slug)).toEqual([
+      'kana-foundation-01',
+      'kana-expansion-01',
+      'first-meeting-01',
+      'n5-lesson-02',
+    ]);
   });
 
   /* TASK-LEARNING-13 (progress audit A-5): the kana bank shipped 80 exercise
@@ -644,7 +651,10 @@ describe('LESSON-UX PART1 — the chapter-opening intro law (every anchor reassu
       ).toBe(true);
       // slide 2 = the conversation itself. The v3 chapter-02 anchor is the
       // FIRST HALF (L1–L8) by design — the second half is taught at
-      // stn-fm01-10-reconnect. Every other chapter's anchor is the full dialogue.
+      // stn-fm01-10-reconnect. N5-LESSON-02-INTEGRATION 2026-12: n5-lesson-02
+      // follows the SAME owner-approved two-anchor pattern (booklet scene 1 =
+      // turns 1–11 at stn-l02-01-anchor; scene 2 = turns 12–17 at
+      // stn-l02-10-reconnect — the authored content's two-scene design).
       const second = blocks[1] as {
         kind: string;
         lineTeaching?: boolean;
@@ -655,6 +665,9 @@ describe('LESSON-UX PART1 — the chapter-opening intro law (every anchor reassu
       if (chapter.slug === 'first-meeting-01') {
         expect(second.lineTeaching, `${chapter.slug}/${second.id}: v3 anchor is the first half`).toBe(true);
         expect(new Set(second.focusLineRefs ?? []).size).toBe(8);
+      } else if (chapter.slug === 'n5-lesson-02') {
+        expect(second.lineTeaching, `${chapter.slug}/${second.id}: the anchor is booklet scene 1`).toBe(true);
+        expect(new Set(second.focusLineRefs ?? []).size).toBe(11);
       } else {
         expect(
           second.lineTeaching,

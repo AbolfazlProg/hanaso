@@ -167,7 +167,10 @@ describe('Knowledge Registry — fast, precise search', () => {
   it('wordsInSurface finds the REGISTERED words inside surrounding text (the R3 probe)', () => {
     const hits = wordsInSurface(registry, 'キムさんは かんこくじん です。');
     expect(hits.map((h) => h.entry.id)).toContain('voc-kankokujin');
-    const none = wordsInSurface(registry, 'これは ねこ です');
+    /* N5-LESSON-02-INTEGRATION 2026-12: the old probe surface «これは ねこ です»
+     * now MATCHES the registered word これ (lesson 02 teaches it) — the
+     * negative probe moves to a surface with no registered words at all. */
+    const none = wordsInSurface(registry, 'うみは ひろい です');
     expect(none.filter((h) => h.entry.kind === 'word')).toEqual([]);
   });
 });

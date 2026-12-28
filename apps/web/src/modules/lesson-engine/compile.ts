@@ -28,6 +28,9 @@ import type {
 } from '@/modules/curriculum/types';
 import { KANJI_ITEMS_BY_LITERAL, kanjiFsrsCardIds } from '@/modules/curriculum/kanji';
 import { ENGINE_CONFIG } from './engine-config';
+/* N5-LESSON-02-INTEGRATION 2026-12: the S-3 packet interleaver reuses the EQA's
+ * own block classifier — one shared truth for «receptive». */
+import { blockIsInteractive } from '../curriculum/eqa/policy';
 import type { EngineChapter, EngineStation, EngineStep, ValidatorFinding } from './types';
 
 const INTERACTION_TO_EXERCISE: Record<string, Exercise['type']> = {
@@ -158,7 +161,11 @@ function compileInteraction(
        * answer on the FIRST wrong attempt.
        */
       f1Fa: it.hints?.[0] ?? it.feedbackWrongFa ?? 'با یادآور محتوایی یک بار دیگر تلاش کن.',
-      f2HintFa: it.hints?.[1] ?? it.feedbackWrongFa ?? 'یک بار دیگر با یادآور محتوایی تلاش کن.',
+      /* N5-LESSON-02-INTEGRATION 2026-12 (the W-E5 ladder law): the authored
+       * feedbackWrong2Fa is f2's fallback — feedbackWrongFa alone duplicated
+       * the f1 rung verbatim on every hint-less exercise (independent steps
+       * cannot carry hints at all, so they need the second authored rung). */
+      f2HintFa: it.hints?.[1] ?? it.feedbackWrong2Fa ?? it.feedbackWrongFa ?? 'یک بار دیگر با یادآور محتوایی تلاش کن.',
       f3ExplainFa: it.hints?.[2] ?? it.feedbackCorrectFa ?? it.feedbackWrongFa ?? 'پاسخ با مثال حل‌شده نمایش می‌شود.',
     },
     assessmentRole: 'practice',
@@ -188,14 +195,29 @@ function compileStation(
      * unresolvable ref renders nothing. The old bodyFa literally printed
      * «اتصال به مکالمه: s-first-meeting-01-l1» — a registry id, to a beginner.
      */
+    /* N5-LESSON-02-INTEGRATION 2026-12 (the anchor-intro-law slot): the intro's
+     * authored copy lowers to the scene BODY — the LESSON-UX PART1 law reads the
+     * first slide's bodyFa («کاملاً طبیعی است که… پایان این فصل…»), and the body is
+     * the learner-facing copy slot (the heading stays empty — the body is the
+     * whole slide, the fm01 hand-authored anchor pattern). */
     blocks.push({
       kind: 'scene',
       id: `sc-intro-${station.id}`,
-      titleFa: station.intro.textFa,
-      bodyFa: '',
+      titleFa: '',
+      bodyFa: station.intro.textFa,
       conversationRef: station.intro.conversationRef,
     } as TeachingBlock);
   }
+
+  /*
+   * N5-LESSON-02-INTEGRATION 2026-12 (the §٧ card order — EQA-8): the declared
+   * target cards (vocab / expression / kanji) lower at the FRONT of the deck,
+   * right after the intro — the fm01 proven order: teaching cards first, then
+   * the step interactions. Riding them at the deck's end made every exercise
+   * that quoted its own station's words an EQA-8 «used before taught» finding
+   * (the registry dates firstTaught at the vocab-card block's position).
+   */
+  const targetCards: TeachingBlock[] = [];
   station.steps.forEach((step) => {
     if (step.card?.lineRef) lineRefs.add(step.card.lineRef);
     // REBUILD-02: the listening flow's predict/verify steps lower to the
@@ -206,7 +228,7 @@ function compileStation(
       blocks.push({
         kind: 'dialogue-player',
         id: `dp-${step.id}`,
-        focusLineRefs: step.card?.lineRef ? [step.card.lineRef] : [],
+        focusLineRefs: step.card?.focusLineRefs ?? (step.card?.lineRef ? [step.card.lineRef] : []),
         prediction: {
           questionFa: it.promptFa,
           options: (it.options ?? []).map((o) => ({ id: o.id, label: o.ja ?? o.label })),
@@ -220,7 +242,11 @@ function compileStation(
       blocks.push({
         kind: 'dialogue-player',
         id: `dp-${step.id}`,
-        focusLineRefs: step.card?.lineRef ? [step.card.lineRef] : [],
+        /* N5-LESSON-02-INTEGRATION 2026-12: the authored multi-line focus set
+         *  lowers verbatim (an anchor scene encounter); a single lineRef keeps
+         * the historical one-line behavior. */
+        focusLineRefs: step.card?.focusLineRefs ?? (step.card?.lineRef ? [step.card.lineRef] : []),
+        lineTeaching: (step.card?.focusLineRefs ?? []).length > 0 || !!step.card?.lineRef,
       } as TeachingBlock);
       return;
     }
@@ -230,7 +256,29 @@ function compileStation(
       exercises.push(exercise);
       if (step.card?.textFa || step.card?.textJa) blocks.push(displayBlock(step, chapter));
     } else {
-      blocks.push(displayBlock(step, chapter));
+      /* N5-LESSON-02-INTEGRATION 2026-12 (the C-type-structure contract): a
+       * teaching display of a GRAMMAR/READING-domain station lowers onto the
+       * runtime's rule-card block (the type's required teaching shape); vocab
+       * and anchor displays stay plain scene blocks. TRANSFER-domain displays
+       * carrying a real pattern line (textJa — the booklet's worked model)
+       * lower the same way: the transfer station type compiles to 'structure',
+       * whose required block IS the rule-card; a pattern-less transfer display
+       * (a plain situational framing) stays a scene. */
+      if (
+        station.domain === 'grammar' ||
+        station.domain === 'reading' ||
+        (station.domain === 'transfer' && step.card?.textJa)
+      ) {
+        blocks.push({
+          kind: 'rule-card',
+          id: `rc-${step.id}`,
+          patternJa: step.card?.textJa ?? step.card?.reading ?? step.goal,
+          titleFa: step.card?.textFa?.slice(0, 80) ?? step.goal,
+          bodyFa: [step.card?.textFa, step.card?.textJa, step.card?.reading].filter(Boolean).join('\n'),
+        } as TeachingBlock);
+      } else {
+        blocks.push(displayBlock(step, chapter));
+      }
     }
   });
 
@@ -250,8 +298,29 @@ function compileStation(
         });
         continue;
       }
-      blocks.push({ kind: 'vocab-card', id: `wcard-${word.id}`, wordId: word.id } as TeachingBlock);
+      targetCards.push({ kind: 'vocab-card', id: `wcard-${word.id}`, wordId: word.id } as TeachingBlock);
     }
+  }
+
+  /*
+   * N5-LESSON-02-INTEGRATION 2026-12 (the expression counterpart of §٧): the
+   * station's declared expressions lower into the expression-card blocks —
+   * the registry's teaching truth + the chrk-* enrollment home. Mirrors the
+   * vocab-target law exactly (a declared id that is not in the draft's
+   * expressions list is a HARD finding, never a silent skip).
+   */
+  for (const eid of station.expressionTargetIds ?? []) {
+    const expression = chapter.expressions.find((e) => e.id === eid);
+    if (!expression) {
+      findings.push({
+        rule: 'C-EXPRESSION-TARGET',
+        severity: 'hard',
+        message: `ایستگاه ${station.id} عبارت «${eid}» را اعلام کرده اما چنین عبارتی در expressions درفت ${chapter.id} نیست.`,
+        location: `stations[${station.id}].expressionTargetIds`,
+      });
+      continue;
+    }
+    targetCards.push({ kind: 'expression-card', id: `ecard-${expression.id}`, expressionId: expression.id } as TeachingBlock);
   }
 
   /*
@@ -275,7 +344,7 @@ function compileStation(
         });
         continue;
       }
-      blocks.push({ kind: 'idiom-card', id: `icard-${i.id}`, idiomId: i.id } as TeachingBlock);
+      targetCards.push({ kind: 'idiom-card', id: `icard-${i.id}`, idiomId: i.id } as TeachingBlock);
       idiomObjectiveCode = i.id;
     }
   }
@@ -306,7 +375,7 @@ function compileStation(
         const word = chapter.vocabulary.find((v) => v.surface === a.word);
         if (word && !anchorWordIds.includes(word.id)) anchorWordIds.push(word.id);
       }
-      blocks.push({
+      targetCards.push({
         kind: 'kanji-card',
         id: `kcard-${k.id}`,
         kanjiId: ref.kanjiId,
@@ -319,6 +388,66 @@ function compileStation(
     }
   }
 
+  /*
+   * N5-LESSON-02-INTEGRATION 2026-12 (the S-3 packet law, the kana-chapter
+   * pattern + C-first-engage): the target cards ride in PACKETS filled
+   * GREEDILY at each d1-exercise anchor — as many cards as fit (≤3 per
+   * packet, receptive run capped at 4, expression-card runs capped at 2
+   * alongside the explanation cap), so every packet is immediately followed
+   * by its simple engagement and the words an exercise's options quote are
+   * visible by then. Never «all cards then all quizzes».
+   */
+  if (targetCards.length > 0) {
+    const difficultyById = new Map(exercises.map((e) => [e.id, e.difficulty]));
+    const isReceptive = (b: TeachingBlock): boolean => !blockIsInteractive(b);
+    const isExplanation = (b: TeachingBlock): boolean => isReceptive(b) && b.kind !== 'vocab-card' && b.kind !== 'kanji-card';
+    const out: TeachingBlock[] = [];
+    let queue = [...targetCards];
+    let run = 0;
+    let expRun = 0;
+    for (const b of blocks) {
+      if (
+        b.kind === 'exercise' &&
+        (b as { exerciseIds?: string[] }).exerciseIds?.some((id) => (difficultyById.get(id) ?? 0) === 1) &&
+        queue.length > 0
+      ) {
+        /* fill greedily: ≤3 cards per packet, receptive run ≤4, and the
+         * expression-card tail of a packet respects the explanation cap 2
+         * (vocab/kanji cards are NOT explanation-kind — scenes and
+         * expression-cards are). */
+        let room = Math.min(3, queue.length, 4 - run);
+        while (room > 0) {
+          const exprInPacket = queue
+            .slice(0, room)
+            .filter((c) => c.kind === 'expression-card' || c.kind === 'example-set' || c.kind === 'rule-card').length;
+          if (expRun + exprInPacket <= 2) break;
+          room -= 1;
+        }
+        if (room > 0) {
+          out.push(...queue.slice(0, room));
+          run += room;
+          const exprPlaced = queue
+            .slice(0, room)
+            .filter((c) => c.kind === 'expression-card' || c.kind === 'example-set' || c.kind === 'rule-card').length;
+          expRun += exprPlaced;
+          queue = queue.slice(room);
+        }
+      }
+      out.push(b);
+      run = isReceptive(b) ? run + 1 : 0;
+      expRun = isReceptive(b) ? (isExplanation(b) ? expRun + 1 : 0) : 0;
+    }
+    /* leftovers: never dumped as one wall — spread after the LAST exercises
+     * (the EQA gates report any C-first-engage gap honestly). */
+    while (queue.length > 0) {
+      const room = Math.min(2, queue.length);
+      out.push(...queue.slice(0, room));
+      queue = queue.slice(room);
+    }
+    blocks.length = 0;
+    blocks.push(...out);
+  }
+
   const minutes = Math.max(3, Math.min(15, Math.round(station.steps.length * 0.75)));
   const compiled: Station = {
     slug: station.id,
@@ -327,15 +456,30 @@ function compileStation(
         ? 'review'
         : station.type === 'practice'
           ? 'practice'
-          : mapDomainToStationType(station.domain),
+          : /* N5-LESSON-02-INTEGRATION 2026-12: an expression-teaching station
+           * (declared expressionTargetIds, no vocab) compiles to the runtime's
+           * dedicated expression type — the C-type contract's expression shape. */
+            (station.expressionTargetIds ?? []).length > 0 && (station.vocabTargetIds ?? []).length === 0
+            ? 'expression'
+            : mapDomainToStationType(station.domain),
     titleFa: station.intro?.textFa?.slice(0, 60) ?? station.objectiveFa.slice(0, 60),
     objectiveFa: station.objectiveFa,
-    core: !station.id.startsWith('stn-opt'),
+    /* N5-LESSON-02-INTEGRATION 2026-12: the optional-station contract now honors
+     * the authoring layer's EXPLICIT `optional: true` declaration (types.ts §۷-۱)
+     * and the published-convention `-opt-` id segment (fm01's stn-fm01-opt-*),
+     * not just the 13-stage generator's `stn-opt` prefix — an optional station
+     * lowers onto core:false (island §۷: never a gate of the main path). */
+    core: !(station.optional || station.id.startsWith('stn-opt') || station.id.includes('-opt-')),
     order,
     prerequisites: station.prerequisites,
     lineRefs: [...lineRefs],
     objectiveCode: kanjiObjectiveCode ?? idiomObjectiveCode ?? `OBJ-${chapter.id.toUpperCase()}-${order}`,
-    teachesConcepts: station.steps.map((s) => `${chapter.id}:${station.id}:${s.goal}`),
+    /* N5-LESSON-02-INTEGRATION 2026-12: the draft's EXPLICIT teachesConcepts ride
+     * first (the documented additive — station 15 declares fm01's gr-desune as
+     * the concept it deepens, so the exit-check's ね item references a taught
+     * concept instead of an unregistered cross-chapter reference). The step-goal
+     * concepts stay the automatic tail. */
+    teachesConcepts: [...(station.teachesConcepts ?? []), ...station.steps.map((s) => `${chapter.id}:${station.id}:${s.goal}`)],
     estMinutes: minutes,
     estLoad: minutes > 10 ? 'heavy' : minutes > 6 ? 'medium' : 'light',
     completion: (station.completion.kind === 'exercise_threshold'
@@ -400,10 +544,15 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
     readingKana: v.reading,
     romaji: v.romaji ?? v.reading.toLowerCase(),
     meaningFa: v.meaningFa,
-    // the word as it appears in its source line — drafts carry the surface (the
-    // agent refines during dialogue YAML authoring; vocab-card EQA-6 re-checks)
-    surfaceInLine: v.surface,
-    noteFa: v.flags.length > 0 ? `پرچم‌ها: ${v.flags.join(', ')}` : undefined,
+    // N5-LESSON-02-INTEGRATION 2026-12: the authored in-line surface (かぞく →
+    // ごかぞく in the dialogue; はいる → the て-form はいって) defaults to the
+    // dictionary surface — the vocab-srs contextual facet matches on this.
+    surfaceInLine: v.surfaceInLine ?? v.surface,
+    /* N5-LESSON-02-INTEGRATION 2026-12: the furigana DSL (term[reading]) is
+     * DERIVED for kanji-bearing surfaces (EQA-6: L2 requires full furigana) —
+     * the authored reading rides verbatim. */
+    termFurigana: /[\u4e00-\u9fff]/.test(v.surface) ? `${v.surface}[${v.reading}]` : undefined,
+    noteFa: v.noteFa ?? (v.flags.length > 0 ? `پرچم‌ها: ${v.flags.join(', ')}` : undefined),
     lineRef:
       v.dialogueLineIndex !== undefined && draft.dialogue[v.dialogueLineIndex] ? lineId(v.dialogueLineIndex + 1) : '',
     fsrs: { w: `w-${v.id}`, s: `s-${v.id}` },
@@ -419,8 +568,13 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
     id: g.id,
     pattern: g.patternJa,
     titleFa: g.functionFa,
-    lineRefs: [lineId(1)],
-    fsrs: { gr: `gr-${g.id}` },
+    /* N5-LESSON-02-INTEGRATION 2026-12: authored cluster lineRefs (the grammar-host
+     *  law) — absent → the historical [line 1] default. */
+    lineRefs: g.lineRefs ?? [lineId(1)],
+    /* N5-LESSON-02-INTEGRATION 2026-12: no double prefix — an id that already
+     *  carries the gr- convention (gr-l02-kono-n) lowers verbatim; a bare id
+     *  (the legacy 'desu' shape) keeps the historical gr- prefix. */
+    fsrs: { gr: g.id.startsWith('gr-') ? g.id : `gr-${g.id}` },
     ...(g.review
       ? {
           conceptFa: g.review.conceptFa,
@@ -590,7 +744,7 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
       id: m.id,
       type: m.type === 'listen_choose' ? 'audio-meaning' : m.type === 'judge' ? 'response-select' : 'meaning-select',
       targetSkill: m.targetSkill,
-      targetConcept: `${draft.id}:mastery:${m.measure}`,
+      targetConcept: m.targetConcept ?? `${draft.id}:mastery:${m.measure}`,
       assessesConcepts: [],
       lineRef: m.lineRef,
       difficulty: 2,
@@ -599,10 +753,14 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
       audioLineRef: m.lineRef,
       options: m.options.map((o) => ({ id: o.id, label: o.ja ?? o.label })),
       correctOptionId: m.correctOptionId,
-      distractorRationaleFa: undefined,
+      /* N5-LESSON-02-INTEGRATION 2026-12 (W-E3): the authored per-distractor
+       * rationales lower verbatim (the historical undefined hardcode shipped
+       * gate options without reasons — the W-E3 gap). */
+      distractorRationaleFa: m.distractorReasonsFa,
       feedback: {
         f1Fa: m.hints?.[0] ?? m.feedbackWrongFa ?? 'با یادآور محتوایی یک بار دیگر تلاش کن.',
-        f2HintFa: m.hints?.[1] ?? m.feedbackWrongFa ?? 'با یادآور محتوایی دوباره تلاش کن.',
+        /* W-E5: the authored second rung (see engineInteractionSchema). */
+        f2HintFa: m.hints?.[1] ?? m.feedbackWrong2Fa ?? m.feedbackWrongFa ?? 'با یادآور محتوایی دوباره تلاش کن.',
         f3ExplainFa: m.hints?.[2] ?? m.feedbackWrongFa ?? 'توضیح با مثال حل‌شده در ایستگاه بازگشت.',
       },
       assessmentRole: `mastery_${m.measure}`,

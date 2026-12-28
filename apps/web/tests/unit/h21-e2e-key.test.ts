@@ -122,7 +122,7 @@ test('E2E answer key integrity — every practice exercise in both chapters is w
     }
   }
   // sanity: the real curriculum shape
-  expect(stations).toHaveLength(91); // 32 kana foundation + 28 kana expansion + 31 fm01 (incl. the optional idiom station)
+  expect(stations).toHaveLength(121); // 32 kana foundation + 28 kana expansion + 31 fm01 (incl. the optional idiom station) + 30 n5-lesson-02 (N5-LESSON-02-INTEGRATION 2026-12)
   expect(exerciseCount).toBeGreaterThan(300);
 
   if (process.env.H21_E2E_DUMP) {

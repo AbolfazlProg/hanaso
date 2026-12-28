@@ -67,10 +67,23 @@ describe('the kanji teaching contract over the REAL course + specimen', () => {
       ).toEqual([]);
     }
     /* AUDIO-UNIT/KANJI 2026-11-23 §۲ — the REAL dedicated station of chapter 02
-     * (stn-fm01-23-kanji) registers its two kanji exactly at that station. */
+     * (stn-fm01-23-kanji) registers its two kanji exactly at that station.
+     * N5-LESSON-02-INTEGRATION 2026-12: chapter 03 (n5-lesson-02) ships its own
+     * two REAL kanji stations — 母 kj-6bcd (stn-l02-26-kanji-haha) and 父 kj-7236
+     * (stn-l02-27-kanji-chichi), each with its D-0006 anchor pairs. */
     const shipped = registry.entries.filter((e) => e.kind === 'kanji');
-    expect(shipped.map((e) => e.id).sort()).toEqual(['kj-4eba', 'kj-56fd']);
+    expect(shipped.map((e) => e.id).sort()).toEqual(['kj-4eba', 'kj-56fd', 'kj-6bcd', 'kj-7236']);
     for (const e of shipped) {
+      if (e.id === 'kj-6bcd') {
+        expect(e.firstTaught.chapterSlug).toBe('n5-lesson-02');
+        expect(e.firstTaught.stationSlug).toBe('stn-l02-26-kanji-haha');
+        continue;
+      }
+      if (e.id === 'kj-7236') {
+        expect(e.firstTaught.chapterSlug).toBe('n5-lesson-02');
+        expect(e.firstTaught.stationSlug).toBe('stn-l02-27-kanji-chichi');
+        continue;
+      }
       expect(e.firstTaught.chapterSlug).toBe('first-meeting-01');
       expect(e.firstTaught.stationSlug).toBe(e.id === 'kj-4eba' ? 'stn-fm01-23-kanji' : 'stn-fm01-kanji-kuni');
     }

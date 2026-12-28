@@ -32,8 +32,8 @@ knowledge:
   taughtHere:
     - kankokujin-word
     - voc-kankokujin
-  cumulativeBeforeCount: 315
-  cumulativeCount: 289
+  cumulativeBeforeCount: 594
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۱۵ — واژهٔ «اهل کره»

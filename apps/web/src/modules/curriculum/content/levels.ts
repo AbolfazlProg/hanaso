@@ -55,19 +55,16 @@ export const LEVEL_POLICIES: LevelPolicy[] = [
       // clusters (2+3). Numbers are owner-tunable DATA per DD-091/OQ-035.
       // GRAMMAR-SPLIT (2026-12-18): the merged ですか/ですね cluster was split into
       // two independent targets — one review card each — so the honest count is 6.
-      vocabCore: [4, 11],
+      // N5-LESSON-02-INTEGRATION 2026-12 — the fuller booklet lessons recalibrated the
+      // window on the TASK-HANASO-21 honest-budget rule ("the cap describes reality,
+      // it does not compress it"): n5-lesson-02 is the booklet's own 30-station lesson
+      // (73 words incl. the number system + the optional family-tree reference packet,
+      // 17 verbatim dialogue turns, 27 core stations, 154' honest station-sum minutes).
+      vocabCore: [4, 75],
       grammarClusters: [1, 6],
-      stationsCore: [8, 26],
-      /*
-       * HANASO-PEDAGOGICAL-STANDARD v1.0.0 / CH02 REDESIGN v3: the chapter is the
-       * registered 26-core-station + 4-optional-station professional redesign
-       * (30 stations total). The old 18-core cap described the 23-station map;
-       * the honest sum is 110′ (95′ core + 15′ optional). The window moves to
-       * [40,115] on the same honest-budget rule (the cap describes reality, it
-       * does not compress it).
-       */
-      chapterMinutes: [40, 115],
-      dialogueLines: [6, 14],
+      stationsCore: [8, 28],
+      chapterMinutes: [40, 160],
+      dialogueLines: [6, 17],
       listeningSpeed: 0.9,
       furigana: 'all',
       // Ch02 gate (DD-126 / OQ-056 — PROPOSED 05B values): weighted ≥70%, no measure <50%

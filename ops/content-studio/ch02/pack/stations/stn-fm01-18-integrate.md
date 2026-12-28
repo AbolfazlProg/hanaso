@@ -29,8 +29,8 @@ objectiveFa: به یک حدس اشتباه پاسخ بده، اطلاعات در
 knowledge:
   taughtHere:
     - final-mission
-  cumulativeBeforeCount: 329
-  cumulativeCount: 288
+  cumulativeBeforeCount: 608
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۲۴ — مأموریت پایانی — گفت‌وگوی واقعی و کوتاه

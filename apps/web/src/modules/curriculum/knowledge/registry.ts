@@ -115,7 +115,10 @@ export function teachingDisplaySurfaces(block: TeachingBlock): string[] {
   }
   if (block.kind === 'rule-card') {
     out.push(block.patternJa);
-    if (block.structureTable) block.structureTable.rows.forEach((r) => r.forEach((c) => out.push(c)));
+    /* N5-LESSON-02-INTEGRATION 2026-12: generated rule-cards may carry sparse
+     * rows (undefined cells from optional compile fields) — a sparse cell is
+     * not a surface, never a crash. */
+    if (block.structureTable) block.structureTable.rows.forEach((r) => r.forEach((c) => out.push(c ?? '')));
   }
   if (block.kind === 'rule-prereq') {
     for (const item of block.items) {
@@ -131,7 +134,9 @@ export function teachingDisplaySurfaces(block: TeachingBlock): string[] {
     if (block.word) out.push(block.word.ja);
     if (block.miniTable) block.miniTable.rows.forEach((r) => r.forEach((c) => out.push(c)));
   }
-  return out.filter((s) => s.length > 0);
+  /* N5-LESSON-02-INTEGRATION 2026-12: a sparse/optional surface is skipped,
+   * never a crash (generated blocks may carry undefined cells). */
+  return out.filter((s): s is string => typeof s === 'string' && s.length > 0);
 }
 
 /* ------------------------------------------------------------------ builder */

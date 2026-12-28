@@ -568,9 +568,14 @@ export function validateChapterAgainstDialogue(
       }
     }
   }
-  // word lineRefs must exist too
+  // word lineRefs must exist too — N5-LESSON-02-INTEGRATION 2026-12: a word taught
+  // OUTSIDE the anchor dialogue (numbers, the family tree, table vocabulary…) may
+  // carry the EMPTY lineRef honestly: every consumer of the host line already
+  // treats the absent case as honest-absent (vocab-srs resolve: no contextual
+  // facet, no example sentence; item-registry: the w/s cards resolve by fsrs id).
+  // An INVALID non-empty ref still fails — a typo must never pass silently.
   for (const w of chapter.words) {
-    if (!ids.has(w.lineRef)) {
+    if (w.lineRef && !ids.has(w.lineRef)) {
       v.push({ rule: RULES.lineRefs, message: `word ${w.id}: line ${w.lineRef} not in dialogue` });
     }
   }

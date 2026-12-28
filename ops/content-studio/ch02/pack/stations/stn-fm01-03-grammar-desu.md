@@ -31,8 +31,8 @@ objectiveFa: یک جملهٔ سادهٔ خبری برای معرفی هویت ب
 knowledge:
   taughtHere:
     - gr-desu-identity
-  cumulativeBeforeCount: 297
-  cumulativeCount: 288
+  cumulativeBeforeCount: 576
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۴ — جملهٔ خبری — AはBです

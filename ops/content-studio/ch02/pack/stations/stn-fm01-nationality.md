@@ -40,8 +40,8 @@ knowledge:
     - voc-chuugokujin
     - voc-iranjin
     - voc-nihonjin
-  cumulativeBeforeCount: 293
-  cumulativeCount: 291
+  cumulativeBeforeCount: 572
+  cumulativeCount: 570
 ---
 
 # ایستگاه ۳ — گفتن ملیت با 〜じん

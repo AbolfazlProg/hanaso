@@ -32,8 +32,8 @@ knowledge:
     - idi-nanakorobi-yaoki
     - idi-neko-no-te
     - idiom-first-meeting-01
-  cumulativeBeforeCount: 335
-  cumulativeCount: 292
+  cumulativeBeforeCount: 614
+  cumulativeCount: 571
 ---
 
 # ایستگاه ۳۱ — اصطلاحات ژاپنی: اصطلاح، ضرب‌المثل، ترکیب چهارکانجی
