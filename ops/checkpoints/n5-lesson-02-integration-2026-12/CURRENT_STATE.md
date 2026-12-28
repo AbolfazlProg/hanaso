@@ -1,0 +1,73 @@
+# N5-LESSON-02-INTEGRATION 2026-12 — CURRENT STATE
+
+> Single source of truth for the mission «یکپارچه‌سازی، اعتبارسنجی و انتشار کامل
+> محتوای درس دوم N5 در HANASO». Read this file first, then CHECKPOINT_LOG.md.
+
+## Mission (short)
+
+Take the owner-authored content file `N5-LESSON-02-AUTHORED-CONTENT.fa-FINAL.md`
+(30 stations / 73 vocab / 2 new grammar clusters + the ね deepening / 6 expressions /
+kanji 母・父 / 24-item exit-check bank) and integrate it as the REAL chapter
+`n5-lesson-02` in the product: Lesson-Engine draft → validator → compile →
+published content module → seed → CI → release → production (hanaso.ir) with
+post-deploy verification. Content-first mission: reuse the existing engine code;
+only documented, minimal engine gaps are closed (each with a written reason).
+
+## Non-negotiables (from the mission brief)
+
+- 30 station ids/order exactly as authored (`stn-l02-01-anchor` … `stn-l02-opt-drill`);
+  the last three stay OPTIONAL (never mandatory prerequisites of the core path).
+- No fake audio, no placeholder sounds, no dead play buttons. Stations 7 & 19 stay
+  text/written-awareness activities (authored decision); the dialogue renders in
+  the engine's honest silent-reading mode until real audio exists.
+- One review identity per concept: vocab w/s cards, 2 grammar clusters
+  (gr-l02-kono-n, gr-l02-kore-sore-are), 6 expressions, kanji kj-rec/kj-wri pairs;
+  ね deepens fm01's `gr-desune` — NO new independent FSRS identity for ね.
+- No untaught vocabulary/grammar in any graded surface (L-PREREQ-SURF + authored
+  DAG, refined per the authored content's correction log).
+- fm01 content is never duplicated; previous chapters must stay green.
+
+## Baseline (CP0)
+
+- Branch: `feat/n5-lesson-02-phase2-authoring` (from `origin/docs/n5-lesson-02-ai-handoff`
+  = main d94f3874 + phase-1 plan + handoff brief). Production: 1.1.0-hanaso55-r01
+  (f67c24b1 family), panel live, stack healthy.
+- Inputs: phase-1 CurriculumPlan `content/lesson-engine/plans/n5-lesson-02.plan.yaml`
+  (Gate P1 PASS), handoff brief `ops/ai-handoff/N5-LESSON-02-AI-AUTHORING-BRIEF.fa.md`,
+  authored content file in `/home/z/my-project/upload/` (parsed to
+  `scripts/l02-authored.json` — 30/30 stations parsed).
+- Existing draft skeleton `content/lesson-engine/n5-lesson-02.yaml` (5-station
+  TODO placeholder) is REPLACED by the full 30-station authoring (this mission).
+
+## Engine gaps identified for closing (each documented in the run report)
+
+1. `compile.ts` core detection only matched the `stn-opt` prefix → authored ids
+   `stn-l02-opt-*` would compile as CORE. Fix: honor an explicit authoring-layer
+   `optional` flag + the `-opt-` id segment (matches fm01's published convention).
+2. `validation.ts` required every word to carry a dialogue lineRef — false for the
+   ~45 words taught outside the dialogue (numbers, family tree, drinks…). The
+   vocab-srs consumers already treat missing host lines as honest-absent. Fix:
+   allow the EMPTY lineRef (an invalid ref still fails).
+3. `dialogue-scene.tsx` wired placeholder `/poc-audio/*.wav` URLs for lines with
+   no real assets → a broken play button + error banner per line. Fix: only real
+   `/audio/dialogues/*` assets get audio refs; the rest ride the engine's native
+   silent-reading mode (reading-estimate timing) under the existing honest note.
+4. `server.ts isDraftChapter` keyed on file existence only → a PUBLISHED chapter
+   with a co-located draft YAML would stay locked for every learner. Fix: a
+   chapter registered in CHAPTERS is never a draft.
+5. `levels.ts` L2 caps describe the fm01-era chapter (11 words / 26 core stations /
+  14 lines / 115'): lesson-02 is the fuller booklet lesson (73 words / 27 core
+  stations / 17 turns). Honest recalibration per the TASK-HANASO-21 precedent
+  ("the cap describes reality, it does not compress it"), final numbers measured
+  from the compiled output.
+
+## Status
+
+- [x] CP0 — baseline recorded, mission branch created
+- [x] CP1 — deep study: engine types/validator/compile/seed/dialogue/review
+      systems, fm01 published module, authored content parsed & reviewed (30/30)
+- [ ] CP2 — author the full draft YAML + dialogue YAML + character/voice
+      registration + engine gap fixes
+- [ ] CP3 — validate (draft validator 0 HARD), compile-check, draft preview walk
+- [ ] CP4 — generate + register the published module; full test suite green
+- [ ] CP5 — release (PR → CI → GHCR → production apply) + live verification
