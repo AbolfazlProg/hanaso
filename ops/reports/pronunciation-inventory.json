@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T20:31:10.236Z",
+  "generatedAt": "2026-12-28T17:11:07.433Z",
   "standard": "translit-standard.ts — ENGINE-NEXTGEN W-D (card-truth mora walk; romaji double-vowel style)",
   "kanaBankCoverage": {
     "totalKanaItems": 184,
@@ -7,9 +7,9 @@
     "missingRomaji": []
   },
   "words": {
-    "total": 11,
+    "total": 84,
     "summary": {
-      "consistent": 11
+      "consistent": 84
     },
     "items": [
       {
@@ -143,19 +143,911 @@
         "romajiMatch": true,
         "status": "consistent",
         "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-onaji",
+        "term": "同じ",
+        "readingKana": "おなじ",
+        "authoredRomaji": "onaji",
+        "derivedRomaji": "onaji",
+        "derivedTranslitFa": "اوناجی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kaisha",
+        "term": "会社",
+        "readingKana": "かいしゃ",
+        "authoredRomaji": "kaisha",
+        "derivedRomaji": "kaisha",
+        "derivedTranslitFa": "کایشا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-shigoto",
+        "term": "仕事",
+        "readingKana": "しごと",
+        "authoredRomaji": "shigoto",
+        "derivedRomaji": "shigoto",
+        "derivedTranslitFa": "شیگُتُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-shiryoo",
+        "term": "資料",
+        "readingKana": "しりょう",
+        "authoredRomaji": "shiryou",
+        "derivedRomaji": "shiryou",
+        "derivedTranslitFa": "شیریُو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-no",
+        "term": "〜の",
+        "readingKana": "〜の",
+        "authoredRomaji": "no",
+        "derivedRomaji": "no",
+        "derivedTranslitFa": "نُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-zasshi",
+        "term": "雑誌",
+        "readingKana": "ざっし",
+        "authoredRomaji": "zasshi",
+        "derivedRomaji": "zasshi",
+        "derivedTranslitFa": "زاشّی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-shimbun",
+        "term": "新聞",
+        "readingKana": "しんぶん",
+        "authoredRomaji": "shinbun",
+        "derivedRomaji": "shinbun",
+        "derivedTranslitFa": "شین‌بون",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-shashin",
+        "term": "写真",
+        "readingKana": "しゃしん",
+        "authoredRomaji": "shashin",
+        "derivedRomaji": "shashin",
+        "derivedTranslitFa": "شاشین",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kasa",
+        "term": "傘",
+        "readingKana": "かさ",
+        "authoredRomaji": "kasa",
+        "derivedRomaji": "kasa",
+        "derivedTranslitFa": "کاسا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kaban",
+        "term": "鞄",
+        "readingKana": "かばん",
+        "authoredRomaji": "kaban",
+        "derivedRomaji": "kaban",
+        "derivedTranslitFa": "کابان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-ashita",
+        "term": "明日",
+        "readingKana": "あした",
+        "authoredRomaji": "ashita",
+        "derivedRomaji": "ashita",
+        "derivedTranslitFa": "آشیتا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-aa",
+        "term": "ああ",
+        "readingKana": "ああ",
+        "authoredRomaji": "aa",
+        "derivedRomaji": "aa",
+        "derivedTranslitFa": "آا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-doozo",
+        "term": "どうぞ",
+        "readingKana": "どうぞ",
+        "authoredRomaji": "douzo",
+        "derivedRomaji": "douzo",
+        "derivedTranslitFa": "دُوزُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-hairu",
+        "term": "入る",
+        "readingKana": "はいる",
+        "authoredRomaji": "hairu",
+        "derivedRomaji": "hairu",
+        "derivedTranslitFa": "هایرو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-ocha",
+        "term": "お茶",
+        "readingKana": "おちゃ",
+        "authoredRomaji": "ocha",
+        "derivedRomaji": "ocha",
+        "derivedTranslitFa": "اوچا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-mizu",
+        "term": "水",
+        "readingKana": "みず",
+        "authoredRomaji": "mizu",
+        "derivedRomaji": "mizu",
+        "derivedTranslitFa": "میزو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-koocha",
+        "term": "紅茶",
+        "readingKana": "こうちゃ",
+        "authoredRomaji": "koucha",
+        "derivedRomaji": "koucha",
+        "derivedTranslitFa": "کُوچا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-juusu",
+        "term": "ジュース",
+        "readingKana": "ジュース",
+        "authoredRomaji": "juusu",
+        "derivedRomaji": "juusu",
+        "derivedTranslitFa": "جووسو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kono",
+        "term": "この",
+        "readingKana": "この",
+        "authoredRomaji": "kono",
+        "derivedRomaji": "kono",
+        "derivedTranslitFa": "کُنُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-sono",
+        "term": "その",
+        "readingKana": "その",
+        "authoredRomaji": "sono",
+        "derivedRomaji": "sono",
+        "derivedTranslitFa": "سُنُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-ano",
+        "term": "あの",
+        "readingKana": "あの",
+        "authoredRomaji": "ano",
+        "derivedRomaji": "ano",
+        "derivedTranslitFa": "آنُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-dono",
+        "term": "どの",
+        "readingKana": "どの",
+        "authoredRomaji": "dono",
+        "derivedRomaji": "dono",
+        "derivedTranslitFa": "دُنُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kore",
+        "term": "これ",
+        "readingKana": "これ",
+        "authoredRomaji": "kore",
+        "derivedRomaji": "kore",
+        "derivedTranslitFa": "کُره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-sore",
+        "term": "それ",
+        "readingKana": "それ",
+        "authoredRomaji": "sore",
+        "derivedRomaji": "sore",
+        "derivedTranslitFa": "سُره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-are",
+        "term": "あれ",
+        "readingKana": "あれ",
+        "authoredRomaji": "are",
+        "derivedRomaji": "are",
+        "derivedTranslitFa": "آره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-dore",
+        "term": "どれ",
+        "readingKana": "どれ",
+        "authoredRomaji": "dore",
+        "derivedRomaji": "dore",
+        "derivedTranslitFa": "دُره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-hito",
+        "term": "人",
+        "readingKana": "ひと",
+        "authoredRomaji": "hito",
+        "derivedRomaji": "hito",
+        "derivedTranslitFa": "هیتُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-dare",
+        "term": "誰",
+        "readingKana": "だれ",
+        "authoredRomaji": "dare",
+        "derivedRomaji": "dare",
+        "derivedTranslitFa": "داره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-haha",
+        "term": "母",
+        "readingKana": "はは",
+        "authoredRomaji": "haha",
+        "derivedRomaji": "haha",
+        "derivedTranslitFa": "هاها",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-chichi",
+        "term": "父",
+        "readingKana": "ちち",
+        "authoredRomaji": "chichi",
+        "derivedRomaji": "chichi",
+        "derivedTranslitFa": "چیچی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-ani",
+        "term": "兄",
+        "readingKana": "あに",
+        "authoredRomaji": "ani",
+        "derivedRomaji": "ani",
+        "derivedTranslitFa": "آنی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-otooto",
+        "term": "弟",
+        "readingKana": "おとうと",
+        "authoredRomaji": "otouto",
+        "derivedRomaji": "otouto",
+        "derivedTranslitFa": "اوتُوتُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-tsuma",
+        "term": "妻",
+        "readingKana": "つま",
+        "authoredRomaji": "tsuma",
+        "derivedRomaji": "tsuma",
+        "derivedTranslitFa": "تسوما",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-okaasan",
+        "term": "お母さん",
+        "readingKana": "おかあさん",
+        "authoredRomaji": "okaasan",
+        "derivedRomaji": "okaasan",
+        "derivedTranslitFa": "اوکااسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-otoosan",
+        "term": "お父さん",
+        "readingKana": "おとうさん",
+        "authoredRomaji": "otousan",
+        "derivedRomaji": "otousan",
+        "derivedTranslitFa": "اوتُوسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-oniisan",
+        "term": "お兄さん",
+        "readingKana": "おにいさん",
+        "authoredRomaji": "oniisan",
+        "derivedRomaji": "oniisan",
+        "derivedTranslitFa": "اونی‌یسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-otootosan",
+        "term": "お弟さん",
+        "readingKana": "おとうとさん",
+        "authoredRomaji": "otoutosan",
+        "derivedRomaji": "otoutosan",
+        "derivedTranslitFa": "اوتُوتُسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-okusan",
+        "term": "奥さん",
+        "readingKana": "おくさん",
+        "authoredRomaji": "okusan",
+        "derivedRomaji": "okusan",
+        "derivedTranslitFa": "اوکوسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kiree",
+        "term": "綺麗",
+        "readingKana": "きれい",
+        "authoredRomaji": "kiree",
+        "derivedRomaji": "kiree",
+        "derivedTranslitFa": "کیرهی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kazoku",
+        "term": "家族",
+        "readingKana": "かぞく",
+        "authoredRomaji": "kazoku",
+        "derivedRomaji": "kazoku",
+        "derivedTranslitFa": "کازُکو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-to",
+        "term": "〜と",
+        "readingKana": "〜と",
+        "authoredRomaji": "to",
+        "derivedRomaji": "to",
+        "derivedTranslitFa": "تُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-zembu",
+        "term": "全部",
+        "readingKana": "ぜんぶ",
+        "authoredRomaji": "zenbu",
+        "derivedRomaji": "zenbu",
+        "derivedTranslitFa": "زهن‌بو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-rei",
+        "term": "零",
+        "readingKana": "れい",
+        "authoredRomaji": "ree",
+        "derivedRomaji": "ree",
+        "derivedTranslitFa": "رهی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-ichi",
+        "term": "一",
+        "readingKana": "いち",
+        "authoredRomaji": "ichi",
+        "derivedRomaji": "ichi",
+        "derivedTranslitFa": "ایچی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-ni",
+        "term": "二",
+        "readingKana": "に",
+        "authoredRomaji": "ni",
+        "derivedRomaji": "ni",
+        "derivedTranslitFa": "نی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-san",
+        "term": "三",
+        "readingKana": "さん",
+        "authoredRomaji": "san",
+        "derivedRomaji": "san",
+        "derivedTranslitFa": "سان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-yon",
+        "term": "四",
+        "readingKana": "よん",
+        "authoredRomaji": "yon",
+        "derivedRomaji": "yon",
+        "derivedTranslitFa": "یُن",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-go",
+        "term": "五",
+        "readingKana": "ご",
+        "authoredRomaji": "go",
+        "derivedRomaji": "go",
+        "derivedTranslitFa": "گُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-roku",
+        "term": "六",
+        "readingKana": "ろく",
+        "authoredRomaji": "roku",
+        "derivedRomaji": "roku",
+        "derivedTranslitFa": "رُکو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-nana",
+        "term": "七",
+        "readingKana": "なな",
+        "authoredRomaji": "nana",
+        "derivedRomaji": "nana",
+        "derivedTranslitFa": "نانا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-hachi",
+        "term": "八",
+        "readingKana": "はち",
+        "authoredRomaji": "hachi",
+        "derivedRomaji": "hachi",
+        "derivedTranslitFa": "هاچی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-kyuu",
+        "term": "九",
+        "readingKana": "きゅう",
+        "authoredRomaji": "kyuu",
+        "derivedRomaji": "kyuu",
+        "derivedTranslitFa": "کیوو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-juu",
+        "term": "十",
+        "readingKana": "じゅう",
+        "authoredRomaji": "juu",
+        "derivedRomaji": "juu",
+        "derivedTranslitFa": "جوو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-hyaku",
+        "term": "百",
+        "readingKana": "ひゃく",
+        "authoredRomaji": "hyaku",
+        "derivedRomaji": "hyaku",
+        "derivedTranslitFa": "هیاکو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-sen",
+        "term": "千",
+        "readingKana": "せん",
+        "authoredRomaji": "sen",
+        "derivedRomaji": "sen",
+        "derivedTranslitFa": "سهن",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-man",
+        "term": "万",
+        "readingKana": "まん",
+        "authoredRomaji": "man",
+        "derivedRomaji": "man",
+        "derivedTranslitFa": "مان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-hitori",
+        "term": "一人",
+        "readingKana": "ひとり",
+        "authoredRomaji": "hitori",
+        "derivedRomaji": "hitori",
+        "derivedTranslitFa": "هیتُری",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-futari",
+        "term": "二人",
+        "readingKana": "ふたり",
+        "authoredRomaji": "futari",
+        "derivedRomaji": "futari",
+        "derivedTranslitFa": "فوتاری",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-nannin",
+        "term": "何人",
+        "readingKana": "なんにん",
+        "authoredRomaji": "nannin",
+        "derivedRomaji": "nannin",
+        "derivedTranslitFa": "نان‌نین",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-sobo",
+        "term": "そぼ",
+        "readingKana": "そぼ",
+        "authoredRomaji": "sobo",
+        "derivedRomaji": "sobo",
+        "derivedTranslitFa": "سُبُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-sofu",
+        "term": "そふ",
+        "readingKana": "そふ",
+        "authoredRomaji": "sofu",
+        "derivedRomaji": "sofu",
+        "derivedTranslitFa": "سُفو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-imooto",
+        "term": "いもうと",
+        "readingKana": "いもうと",
+        "authoredRomaji": "imouto",
+        "derivedRomaji": "imouto",
+        "derivedTranslitFa": "ایمُوتُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-ane",
+        "term": "あね",
+        "readingKana": "あね",
+        "authoredRomaji": "ane",
+        "derivedRomaji": "ane",
+        "derivedTranslitFa": "آنه",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-otto",
+        "term": "おっと",
+        "readingKana": "おっと",
+        "authoredRomaji": "otto",
+        "derivedRomaji": "otto",
+        "derivedTranslitFa": "اوتُّ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-musume",
+        "term": "むすめ",
+        "readingKana": "むすめ",
+        "authoredRomaji": "musume",
+        "derivedRomaji": "musume",
+        "derivedTranslitFa": "موسومه",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-musuko",
+        "term": "むすこ",
+        "readingKana": "むすこ",
+        "authoredRomaji": "musuko",
+        "derivedRomaji": "musuko",
+        "derivedTranslitFa": "موسوکُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-obaasan",
+        "term": "おばあさん",
+        "readingKana": "おばあさん",
+        "authoredRomaji": "obaasan",
+        "derivedRomaji": "obaasan",
+        "derivedTranslitFa": "اوبااسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-ojiisan",
+        "term": "おじいさん",
+        "readingKana": "おじいさん",
+        "authoredRomaji": "ojiisan",
+        "derivedRomaji": "ojiisan",
+        "derivedTranslitFa": "اوجی‌یسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-oneesan",
+        "term": "お姉さん",
+        "readingKana": "おねえさん",
+        "authoredRomaji": "oneesan",
+        "derivedRomaji": "oneesan",
+        "derivedTranslitFa": "اونههسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-imootosan",
+        "term": "いもうとさん",
+        "readingKana": "いもうとさん",
+        "authoredRomaji": "imoutosan",
+        "derivedRomaji": "imoutosan",
+        "derivedTranslitFa": "ایمُوتُسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-goshujin",
+        "term": "ご主人",
+        "readingKana": "ごしゅじん",
+        "authoredRomaji": "goshujin",
+        "derivedRomaji": "goshujin",
+        "derivedTranslitFa": "گُشوجین",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-musumesan",
+        "term": "むすめさん",
+        "readingKana": "むすめさん",
+        "authoredRomaji": "musumesan",
+        "derivedRomaji": "musumesan",
+        "derivedTranslitFa": "موسومهسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-musukosan",
+        "term": "むすこさん",
+        "readingKana": "むすこさん",
+        "authoredRomaji": "musukosan",
+        "derivedRomaji": "musukosan",
+        "derivedTranslitFa": "موسوکُسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
       }
     ]
   },
   "handRenderings": {
-    "total": 275,
+    "total": 268,
     "summary": {
-      "missing-hand": 107,
-      "inconsistent": 77,
-      "uncovered": 8,
+      "missing-hand": 103,
+      "inconsistent": 78,
+      "uncovered": 5,
       "consistent": 74,
-      "split-form-display": 9
+      "split-form-display": 8
     },
     "items": [
+      {
+        "ja": "kankoku kara kimashita.",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "kankokujin",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
       {
         "ja": "آؤی",
         "authored": null,
@@ -173,22 +1065,6 @@
         "status": "missing-hand"
       },
       {
-        "ja": "آجیا",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "آروبایتو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
         "ja": "آشیتا",
         "authored": null,
         "derived": null,
@@ -197,7 +1073,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "آمریکا",
+        "ja": "آناتا",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -221,7 +1097,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "ئه‌کون",
+        "ja": "اِ",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -229,7 +1105,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "اِ",
+        "ja": "اِاکُن",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -261,7 +1137,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "اناتا",
+        "ja": "امِریکا",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -269,31 +1145,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "اُناجی",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "اِن‌پیتسو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "اِنجینیا",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "اون‌گاکو",
+        "ja": "اُنگاکو",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -333,23 +1185,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "ایندو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
         "ja": "ایه",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "باسو",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -373,23 +1209,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "بیرُو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
         "ja": "بیُوین",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "پاسوکون",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -405,14 +1225,6 @@
         "status": "missing-hand"
       },
       {
-        "ja": "پورِزِنتو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
         "ja": "پوستُ",
         "authored": null,
         "derived": null,
@@ -421,7 +1233,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "پیزا",
+        "ja": "تاکای",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -429,7 +1241,15 @@
         "status": "missing-hand"
       },
       {
-        "ja": "تاباکو",
+        "ja": "تاکوشیی",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "تاناکا",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -445,7 +1265,15 @@
         "status": "missing-hand"
       },
       {
-        "ja": "تُایره",
+        "ja": "تُایرِه",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "تای‌هِن",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -469,7 +1297,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "تُمُداتی",
+        "ja": "تِکیسوتو",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -477,7 +1305,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "جَپان",
+        "ja": "تیشّو",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -493,54 +1321,6 @@
         "status": "missing-hand"
       },
       {
-        "ja": "دُآ",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "دایگاکو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "دُرو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "دِزایناا",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "دِنوا",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "ده‌پا‌تُو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
         "ja": "دُوا",
         "authored": null,
         "derived": null,
@@ -549,7 +1329,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "دویتسو",
+        "ja": "رامِن",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -557,15 +1337,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "راامن",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "راجیو",
+        "ja": "ره‌مون",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -589,7 +1361,15 @@
         "status": "missing-hand"
       },
       {
-        "ja": "زَش‌شی",
+        "ja": "ریُیُون",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "زَشّی",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -605,7 +1385,15 @@
         "status": "missing-hand"
       },
       {
-        "ja": "سامپو",
+        "ja": "ساراریمان",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "سامویی",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -614,14 +1402,6 @@
       },
       {
         "ja": "سان",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "سایزو",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -638,14 +1418,6 @@
       },
       {
         "ja": "سُکو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "سَلَریمان",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -677,7 +1449,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "شاتسُ",
+        "ja": "سوکیی",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -685,7 +1457,15 @@
         "status": "missing-hand"
       },
       {
-        "ja": "شاشِن",
+        "ja": "سِیرُ",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "شاتسُ",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -701,31 +1481,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "شاووا",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "شیمبون",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "فورانسو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "کابان",
+        "ja": "فایل",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -797,14 +1553,6 @@
         "status": "missing-hand"
       },
       {
-        "ja": "کایشا",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
         "ja": "کایگی",
         "authored": null,
         "derived": null,
@@ -822,6 +1570,14 @@
       },
       {
         "ja": "کُنو",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "کِه‌سا",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -853,7 +1609,47 @@
         "status": "missing-hand"
       },
       {
+        "ja": "کوورا",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "کووکی",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "کوونی",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "کووهیی",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
         "ja": "کیان‌پُ",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "کِیکی",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -885,7 +1681,7 @@
         "status": "missing-hand"
       },
       {
-        "ja": "میزو",
+        "ja": "میروکو",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -893,7 +1689,23 @@
         "status": "missing-hand"
       },
       {
-        "ja": "مِیکاا",
+        "ja": "میسو",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "مِیشی",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "مِیکا",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -909,7 +1721,31 @@
         "status": "missing-hand"
       },
       {
+        "ja": "ناشی",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
         "ja": "نامائه",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "نِکو",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "نِکوتای",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -933,6 +1769,14 @@
         "status": "missing-hand"
       },
       {
+        "ja": "نیکو",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
         "ja": "نیهُن",
         "authored": null,
         "derived": null,
@@ -941,7 +1785,15 @@
         "status": "missing-hand"
       },
       {
-        "ja": "هُترُو",
+        "ja": "هاچی",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "هانکاچی",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -950,6 +1802,14 @@
       },
       {
         "ja": "هُن",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
+        "ja": "هُوتِرو",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -981,31 +1841,15 @@
         "status": "missing-hand"
       },
       {
+        "ja": "وایین",
+        "authored": null,
+        "derived": null,
+        "where": ["(reading-moment — no hand rendering exists)"],
+        "surfaceClass": "word",
+        "status": "missing-hand"
+      },
+      {
         "ja": "یاسومی",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "یامادا",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "یُرو",
-        "authored": null,
-        "derived": null,
-        "where": ["(reading-moment — no hand rendering exists)"],
-        "surfaceClass": "word",
-        "status": "missing-hand"
-      },
-      {
-        "ja": "یُورُپّا",
         "authored": null,
         "derived": null,
         "where": ["(reading-moment — no hand rendering exists)"],
@@ -1022,9 +1866,9 @@
       },
       {
         "ja": "ァ",
-        "authored": "آی کوچک",
+        "authored": "آ کوچک",
         "derived": null,
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "uncovered"
       },
@@ -1032,10 +1876,7 @@
         "ja": "あさ",
         "authored": "اَسا",
         "derived": "آسا",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "inconsistent"
       },
@@ -1051,7 +1892,7 @@
         "ja": "あした",
         "authored": "آشیتا",
         "derived": "آشیتا",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
@@ -1059,7 +1900,7 @@
         "ja": "あつい",
         "authored": "آتسویی",
         "derived": "آتسوی",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1067,7 +1908,7 @@
         "ja": "あなた",
         "authored": "اناتا",
         "derived": "آناتا",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1083,7 +1924,7 @@
         "ja": "ィ",
         "authored": "ای کوچک",
         "derived": null,
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "uncovered"
       },
@@ -1091,10 +1932,7 @@
         "ja": "いいえ",
         "authored": "اییه ⊕ اییه (نه) ⊕ اییه",
         "derived": "ای‌یه",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1108,22 +1946,11 @@
       },
       {
         "ja": "いしゃ",
-        "authored": "ایشا ⊕ ایشا (پزشک)",
+        "authored": "ایشا",
         "derived": "ایشا",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
-        "status": "inconsistent"
-      },
-      {
-        "ja": "いっしょ",
-        "authored": "ایْشّو",
-        "derived": "ایشُّ",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
-        "surfaceClass": "word",
-        "status": "inconsistent"
+        "status": "consistent"
       },
       {
         "ja": "う",
@@ -1137,7 +1964,7 @@
         "ja": "ヴ",
         "authored": "وُ (vu)",
         "derived": "وُ",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "inconsistent"
       },
@@ -1151,12 +1978,9 @@
       },
       {
         "ja": "えんぴつ",
-        "authored": "اِمپیتسو (مداد) ⊕ اِمپیتسو",
+        "authored": "اِمپیتسو",
         "derived": "اِن‌پیتسو",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1164,10 +1988,7 @@
         "ja": "おおきい",
         "authored": "اووکیی",
         "derived": "اووکی‌ی",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1180,10 +2001,18 @@
         "status": "consistent"
       },
       {
+        "ja": "おかあさん",
+        "authored": "اوکاسان",
+        "derived": "اوکااسان",
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "inconsistent"
+      },
+      {
         "ja": "か",
         "authored": "کا",
         "derived": "کا",
-        "where": ["chapter-kana-expansion.stations.ts (readingFa)", "chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -1215,10 +2044,7 @@
         "ja": "かいぎ",
         "authored": "کایگی",
         "derived": "کایگی",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
@@ -1226,10 +2052,7 @@
         "ja": "かいしゃ",
         "authored": "کایشا",
         "derived": "کایشا",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
@@ -1237,7 +2060,7 @@
         "ja": "かぎ",
         "authored": "کاگی",
         "derived": "کاگی",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -1245,10 +2068,7 @@
         "ja": "がくせい",
         "authored": "گاکوسِی",
         "derived": "گاکوسهی",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1256,10 +2076,7 @@
         "ja": "かさ",
         "authored": "کاسا",
         "derived": "کاسا",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -1267,29 +2084,23 @@
         "ja": "かぜ",
         "authored": "کازه",
         "derived": "کازه",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
       {
         "ja": "かぞく",
-        "authored": "کازوکُ ⊕ کازوکو",
+        "authored": "کازوکُ",
         "derived": "کازُکو",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
       {
         "ja": "がっこう",
-        "authored": "گَکّوو ⊕ گَکّوو (مدرسه) ⊕ گَکّوو ⊕ گَکّوو",
+        "authored": "گَکّوو",
         "derived": "گاکُّو",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1297,36 +2108,65 @@
         "ja": "かばん",
         "authored": "کابان",
         "derived": "کابان",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
+      },
+      {
+        "ja": "カメラ",
+        "authored": "کامِرا",
+        "derived": "کامهرا",
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "inconsistent"
+      },
+      {
+        "ja": "カラオケ",
+        "authored": "کارائوکه",
+        "derived": "کاراوکه",
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "inconsistent"
       },
       {
         "ja": "かんこくじん",
         "authored": "kankokujin",
         "derived": "کان‌کُکوجین",
-        "where": ["chapter-fm01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-fm01.exercises.legacy.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
+      },
+      {
+        "ja": "きっさてん",
+        "authored": "کیسّاتِن",
+        "derived": "کیسّاتهن",
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "inconsistent"
+      },
+      {
+        "ja": "きって",
+        "authored": "کیتّه",
+        "derived": "کیتّه",
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "consistent"
       },
       {
         "ja": "きゃ",
         "authored": "کیا",
         "derived": "کیا",
-        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
       {
         "ja": "きや",
-        "authored": "کی + یا",
+        "authored": "کی‌یا",
         "derived": "کی‌یا",
-        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
-        "surfaceClass": "split-form-display",
-        "status": "split-form-display"
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
+        "surfaceClass": "glyph",
+        "status": "consistent"
       },
       {
         "ja": "キャ",
@@ -1348,7 +2188,7 @@
         "ja": "きゃく",
         "authored": "کیاکو",
         "derived": "کیاکو",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
@@ -1372,19 +2212,23 @@
         "ja": "きゅう",
         "authored": "کیوو",
         "derived": "کیوو",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
       {
+        "ja": "ぎゅうにゅう",
+        "authored": "گیونیوو",
+        "derived": "گیوونیوو",
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "inconsistent"
+      },
+      {
         "ja": "きょう",
-        "authored": "کیُو ⊕ امروز ⊕ کیُو ⊕ کیُو (امروز) ⊕ کیُو",
+        "authored": "کیُو",
         "derived": "کیُو",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
@@ -1400,7 +2244,7 @@
         "ja": "くに",
         "authored": "کوونی",
         "derived": "کونی",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "inconsistent"
       },
@@ -1413,18 +2257,10 @@
         "status": "inconsistent"
       },
       {
-        "ja": "グループ",
-        "authored": "گورووپو",
-        "derived": "گورووپو",
-        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
-        "surfaceClass": "word",
-        "status": "consistent"
-      },
-      {
         "ja": "くるま",
         "authored": "کوروما",
         "derived": "کوروما",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
@@ -1446,11 +2282,11 @@
       },
       {
         "ja": "コーヒー",
-        "authored": "کووهیی ⊕ کووهیی (قهوه)",
+        "authored": "کووهیی ⊕ کووهیی (قهوه) ⊕ کووهیی",
         "derived": "کووهیی",
         "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
-        "status": "inconsistent"
+        "status": "consistent"
       },
       {
         "ja": "コーラ",
@@ -1470,23 +2306,17 @@
       },
       {
         "ja": "ここ",
-        "authored": "کوکو (اینجا) ⊕ کوکو",
+        "authored": "کوکو",
         "derived": "کُکُ",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "inconsistent"
       },
       {
         "ja": "ごご",
-        "authored": "گوگو ⊕ گوگو (بعدازظهر) ⊕ گوگو ⊕ گوگو",
+        "authored": "گوگو",
         "derived": "گُگُ",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "inconsistent"
       },
@@ -1502,7 +2332,7 @@
         "ja": "コンピューター",
         "authored": "کُمپیووتاا",
         "derived": "کُن‌پیووتاا",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1534,7 +2364,7 @@
         "ja": "ザ",
         "authored": "زا",
         "derived": "زا",
-        "where": ["chapter-kana-expansion.stations.ts (readingFa)", "chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -1542,13 +2372,13 @@
         "ja": "ざせき",
         "authored": "زاسِکی",
         "derived": "زاسهکی",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
       {
         "ja": "さっき",
-        "authored": "سَکّکی",
+        "authored": "سَکّی",
         "derived": "ساکّی",
         "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
@@ -1556,12 +2386,9 @@
       },
       {
         "ja": "ざっし",
-        "authored": "زَش‌شی ⊕ مجله ⊕ زَشّی ⊕ زَشّی (مجله)",
+        "authored": "زَشّی",
         "derived": "زاشّی",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1569,10 +2396,7 @@
         "ja": "さん",
         "authored": "سان",
         "derived": "سان",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -1585,20 +2409,20 @@
         "status": "inconsistent"
       },
       {
-        "ja": "さんぽ",
-        "authored": "سامپو (قدم‌زدن)",
-        "derived": "سان‌پُ",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "ja": "サンドイッチ",
+        "authored": "سان‌دُیچّی",
+        "derived": "سان‌دُیچّی",
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
-        "status": "inconsistent"
+        "status": "consistent"
       },
       {
-        "ja": "ジ",
-        "authored": "جی",
-        "derived": "جی",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "consistent"
+        "ja": "さんぽ",
+        "authored": "سامپو",
+        "derived": "سان‌پُ",
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "inconsistent"
       },
       {
         "ja": "しずか",
@@ -1625,10 +2449,18 @@
         "status": "inconsistent"
       },
       {
+        "ja": "しゃ",
+        "authored": "شا",
+        "derived": "شا",
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
+        "surfaceClass": "glyph",
+        "status": "consistent"
+      },
+      {
         "ja": "しゃしん",
         "authored": "شاشین",
         "derived": "شاشین",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
@@ -1658,17 +2490,17 @@
       },
       {
         "ja": "シュークリーム",
-        "authored": "شوو‌کُ‌روو‌یمُ",
+        "authored": "شووکورییمو",
         "derived": "شووکورییمو",
         "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
-        "status": "inconsistent"
+        "status": "consistent"
       },
       {
         "ja": "ジュース",
         "authored": "جووس ⊕ جووس (آب‌میوه)",
         "derived": "جووسو",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1676,42 +2508,31 @@
         "ja": "じゅう",
         "authored": "جوو",
         "derived": "جوو",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
       {
         "ja": "しんぶん",
-        "authored": "شیم‌بون ⊕ شیمبون",
+        "authored": "شیمبون",
         "derived": "شین‌بون",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
       {
-        "ja": "ず",
-        "authored": "زُ",
-        "derived": "زو",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "inconsistent"
-      },
-      {
-        "ja": "ズ",
-        "authored": "زُ",
-        "derived": "زو",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
+        "ja": "しんぽ",
+        "authored": "شین‌پو",
+        "derived": "شین‌پُ",
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
         "status": "inconsistent"
       },
       {
         "ja": "すし",
         "authored": "سوشی",
         "derived": "سوشی",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -1722,14 +2543,6 @@
         "where": ["chapter-kana01.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "inconsistent"
-      },
-      {
-        "ja": "ゼ",
-        "authored": "زه",
-        "derived": "زه",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "consistent"
       },
       {
         "ja": "ゼロ",
@@ -1749,12 +2562,11 @@
       },
       {
         "ja": "せんせい",
-        "authored": "sensee ⊕ سِنسِی ⊕ سِنسِی (معلم) ⊕ سِنسِی",
+        "authored": "sensee ⊕ سِنسِی (معلم) ⊕ سِنسِی ⊕ سِنسِی",
         "derived": "سهن‌سهی",
         "where": [
-          "chapter-fm01.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
+          "chapter-fm01.exercises.legacy.ts (promptJaReading)",
+          "chapter-kana01.exercises.ts (promptJaReading)"
         ],
         "surfaceClass": "word",
         "status": "inconsistent"
@@ -1763,7 +2575,7 @@
         "ja": "その",
         "authored": "سُنو",
         "derived": "سُنُ",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "inconsistent"
       },
@@ -1787,7 +2599,7 @@
         "ja": "だ",
         "authored": "دا",
         "derived": "دا",
-        "where": ["chapter-kana-expansion.stations.ts (readingFa)", "chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -1804,9 +2616,17 @@
         "authored": "daigaku ⊕ دایگاکو ⊕ دایگاکو ⊕ دایگاکو",
         "derived": "دایگاکو",
         "where": [
-          "chapter-fm01.exercises.ts (promptJaReading)",
+          "chapter-fm01.exercises.legacy.ts (promptJaReading)",
           "chapter-kana-expansion.exercises.ts (promptJaReading)"
         ],
+        "surfaceClass": "word",
+        "status": "consistent"
+      },
+      {
+        "ja": "タクシー",
+        "authored": "تاکوشیی",
+        "derived": "تاکوشیی",
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
       },
@@ -1816,6 +2636,14 @@
         "derived": "دان‌سو",
         "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
+        "status": "inconsistent"
+      },
+      {
+        "ja": "ぢ",
+        "authored": "«جی» — هم‌صدا با じ",
+        "derived": "جی",
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
+        "surfaceClass": "glyph",
         "status": "inconsistent"
       },
       {
@@ -1870,7 +2698,7 @@
         "ja": "ちゅうごくじん",
         "authored": "chuugokujin",
         "derived": "چووگُکوجین",
-        "where": ["chapter-fm01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-fm01.exercises.legacy.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1884,51 +2712,40 @@
       },
       {
         "ja": "ちょっと",
-        "authored": "چُت‌تُ ⊕ چُوتّو",
+        "authored": "چُت‌تُ",
         "derived": "چُتُّ",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
       {
-        "ja": "デ",
-        "authored": "دِ",
-        "derived": "ده",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "ja": "づ",
+        "authored": "«زُ» — هم‌صدا با ず",
+        "derived": "زو",
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "inconsistent"
       },
       {
+        "ja": "デザイン",
+        "authored": "دِزاین",
+        "derived": "دهزاین",
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "inconsistent"
+      },
+      {
         "ja": "てちょう",
-        "authored": "تِ‌چُو",
+        "authored": "تِچُو",
         "derived": "تهچُو",
         "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
       {
-        "ja": "デパート",
-        "authored": "ده‌پا‌تُو",
-        "derived": "دهپااتُ",
-        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
-        "surfaceClass": "word",
-        "status": "inconsistent"
-      },
-      {
         "ja": "でんしゃ",
-        "authored": "دِن‌شا",
+        "authored": "دِنشا",
         "derived": "دهن‌شا",
-        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
-        "surfaceClass": "word",
-        "status": "inconsistent"
-      },
-      {
-        "ja": "てんぽう",
-        "authored": "تِن‌پوو",
-        "derived": "تهن‌پُو",
         "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
@@ -1942,14 +2759,6 @@
         "status": "inconsistent"
       },
       {
-        "ja": "ド",
-        "authored": "دُ",
-        "derived": "دُ",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "consistent"
-      },
-      {
         "ja": "ドア",
         "authored": "دُوا",
         "derived": "دُا",
@@ -1958,9 +2767,9 @@
         "status": "inconsistent"
       },
       {
-        "ja": "とうきょう",
-        "authored": "توکیُو",
-        "derived": "تُوکیُو",
+        "ja": "トイレ",
+        "authored": "تُایرِه",
+        "derived": "تُیره",
         "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
@@ -1969,7 +2778,7 @@
         "ja": "ともだち",
         "authored": "تُمُداتی",
         "derived": "تُمُداچی",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -1985,7 +2794,7 @@
         "ja": "にほんじん",
         "authored": "nihonjin",
         "derived": "نیهُن‌جین",
-        "where": ["chapter-fm01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-fm01.exercises.legacy.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -2017,18 +2826,23 @@
         "ja": "ねこ",
         "authored": "نِکو",
         "derived": "نهکُ",
-        "where": [
-          "chapter-kana01.exercises.ts (promptJaReading)",
-          "chapter-kana01.practice.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
+        "status": "inconsistent"
+      },
+      {
+        "ja": "ノート",
+        "authored": "نووتو",
+        "derived": "نووتُ",
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
         "status": "inconsistent"
       },
       {
         "ja": "は",
         "authored": "ها",
         "derived": "ها",
-        "where": ["chapter-kana-expansion.stations.ts (readingFa)", "chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -2052,7 +2866,7 @@
         "ja": "バ",
         "authored": "با",
         "derived": "با",
-        "where": ["chapter-kana-expansion.stations.ts (readingFa)", "chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -2068,7 +2882,7 @@
         "ja": "パ",
         "authored": "پا",
         "derived": "پا",
-        "where": ["chapter-kana-expansion.stations.ts (readingFa)", "chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -2084,10 +2898,7 @@
         "ja": "ぱん",
         "authored": "پان",
         "derived": "پان",
-        "where": [
-          "chapter-kana-expansion.exercises.ts (promptJaReading)",
-          "chapter-kana01.exercises.ts (promptJaReading)"
-        ],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -2106,30 +2917,6 @@
         "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
-      },
-      {
-        "ja": "ビ",
-        "authored": "بی",
-        "derived": "بی",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "consistent"
-      },
-      {
-        "ja": "ぴ",
-        "authored": "پی",
-        "derived": "پی",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "consistent"
-      },
-      {
-        "ja": "ピ",
-        "authored": "پی",
-        "derived": "پی",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "consistent"
       },
       {
         "ja": "ひゃ",
@@ -2172,14 +2959,6 @@
         "status": "consistent"
       },
       {
-        "ja": "プ",
-        "authored": "پُ",
-        "derived": "پو",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "inconsistent"
-      },
-      {
         "ja": "プール",
         "authored": "پو‌رو",
         "derived": "پوورو",
@@ -2191,7 +2970,7 @@
         "ja": "ファイル",
         "authored": "فایل ⊕ فایل (فایل)",
         "derived": "فایرو",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -2204,42 +2983,10 @@
         "status": "consistent"
       },
       {
-        "ja": "ペ",
-        "authored": "پِ",
-        "derived": "په",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "inconsistent"
-      },
-      {
-        "ja": "ぼ",
-        "authored": "بُ",
-        "derived": "بُ",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "consistent"
-      },
-      {
-        "ja": "ボ",
-        "authored": "بُ",
-        "derived": "بُ",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "consistent"
-      },
-      {
-        "ja": "ぽ",
-        "authored": "پُ",
-        "derived": "پُ",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "consistent"
-      },
-      {
         "ja": "ボールペン",
         "authored": "بوولپِن",
         "derived": "بووروپهن",
-        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -2247,7 +2994,7 @@
         "ja": "ほん",
         "authored": "هُن",
         "derived": "هُن",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -2255,7 +3002,7 @@
         "ja": "みず",
         "authored": "میزو",
         "derived": "میزو",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "glyph",
         "status": "consistent"
       },
@@ -2295,7 +3042,7 @@
         "ja": "ゃ",
         "authored": "دوقلوی کوچک や",
         "derived": null,
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "uncovered"
       },
@@ -2303,23 +3050,15 @@
         "ja": "や",
         "authored": "یا",
         "derived": "یا",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
-      },
-      {
-        "ja": "ャ",
-        "authored": "یای کوچک (کاتاکانا)",
-        "derived": null,
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "uncovered"
       },
       {
         "ja": "ゅ",
         "authored": "دوقلوی کوچک ゆ",
         "derived": null,
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "uncovered"
       },
@@ -2327,23 +3066,15 @@
         "ja": "ゆ",
         "authored": "یو",
         "derived": "یو",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
-      },
-      {
-        "ja": "ュ",
-        "authored": "یوی کوچک (کاتاکانا)",
-        "derived": null,
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "uncovered"
       },
       {
         "ja": "ょ",
         "authored": "دوقلوی کوچک よ",
         "derived": null,
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "uncovered"
       },
@@ -2351,23 +3082,23 @@
         "ja": "よ",
         "authored": "یُ",
         "derived": "یُ",
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
-      },
-      {
-        "ja": "ョ",
-        "authored": "یوی گردِ کوچک (کاتاکانا)",
-        "derived": null,
-        "where": ["chapter-kana01.stations.ts (readingFa)"],
-        "surfaceClass": "glyph",
-        "status": "uncovered"
       },
       {
         "ja": "らーめん",
         "authored": "راامِن",
         "derived": "راامهن",
         "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "inconsistent"
+      },
+      {
+        "ja": "ラジオカセット",
+        "authored": "راجیو کاسِتّو",
+        "derived": "راجیوکاسهتُّ",
+        "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
       },
@@ -2420,12 +3151,36 @@
         "status": "inconsistent"
       },
       {
+        "ja": "わ",
+        "authored": "وا",
+        "derived": "وا",
+        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "surfaceClass": "glyph",
+        "status": "consistent"
+      },
+      {
         "ja": "わたし",
         "authored": "واتاشی",
         "derived": "واتاشی",
-        "where": ["chapter-kana01.practice.exercises.ts (promptJaReading)"],
+        "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
+      },
+      {
+        "ja": "を",
+        "authored": "اُ",
+        "derived": "اُ",
+        "where": ["chapter-kana01.stations.ts (readingFa)"],
+        "surfaceClass": "glyph",
+        "status": "consistent"
+      },
+      {
+        "ja": "ヲ",
+        "authored": "«اُ» — مثل を",
+        "derived": "اُ",
+        "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
+        "surfaceClass": "glyph",
+        "status": "inconsistent"
       }
     ]
   }

@@ -98,6 +98,13 @@ export const engineInteractionSchema = z.object({
   hints: z.array(z.string().max(200)).max(3).optional(),
   feedbackCorrectFa: z.string().max(300).optional(),
   feedbackWrongFa: z.string().max(300).optional(),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive — the W-E5 ladder
+   *  law): the SECOND wrong-path rung for hint-less interactions. The
+   *  compile's f2 falls back to feedbackWrongFa alone, which made f1 === f2
+   *  (a duplicated ladder rung) for every exercise authored without the hint
+   *  array — including every INDEPENDENT step where hints are banned by the
+   *  attempt policy. This field is the authored f2; f1 stays feedbackWrongFa. */
+  feedbackWrong2Fa: z.string().max(300).optional(),
   audioRef: z.string().optional(),
   /** Tiles/chunks for order/build/transform. */
   tiles: z.array(z.string().max(40)).max(6).optional(),
@@ -144,6 +151,11 @@ export const engineStepSchema = z.object({
       reading: z.string().max(300).optional(),
       /** Dialogue line ref (g0/g7 FonF loop) or audio registry ref. */
       lineRef: z.string().max(80).optional(),
+      /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive): the multi-line
+       *  focus set for a dialogue-player step (the anchor encounter showing a
+       *  whole scene). Absent → the single lineRef (the historical behavior);
+       *  the compile lowers it verbatim onto the block's focusLineRefs. */
+      focusLineRefs: z.array(z.string().max(80)).max(30).optional(),
       audioRef: z.string().max(80).optional(),
       highlight: z.string().max(80).optional(),
       imageHint: z.string().max(80).optional(),
@@ -213,14 +225,42 @@ export const engineStationSchema = z.object({
   /** §٧ (same law for words): a domain-'vocab' station names the vocabulary
    *  items it teaches (the draft vocab item ids). The compile lowers each
    *  into the vocab-card block — the registry's teaching truth (K3/K9 depend
-   *  on it; without these the draft's words never become prerequisites). */
-  vocabTargetIds: z.array(z.string().min(1).max(60)).max(8).default([]),
+   *  on it; without these the draft's words never become prerequisites).
+   *  N5-LESSON-02-INTEGRATION 2026-12: max 8→14 — the two acknowledged packets
+   *  of the fuller booklet lessons: the NUMBER system (11 items, an ordered
+   *  system not a free list — plan note) and the optional family-tree
+   *  REFERENCE station (14 items, the booklet's two tables pp. 12-13). */
+  vocabTargetIds: z.array(z.string().min(1).max(60)).max(14).default([]),
   /** IDIOM-REVIEW (2026-12-19 §۷): a domain-'idiom' station names the idiom
    *  targets it teaches (the draft idiom item ids). The compile lowers each
    *  into the dedicated idiom-card block — the registry's teaching truth and
    *  the station-completion enrollment's inventory. Max 4 = one focused
    *  teaching station, never an idiom dump. */
   idiomTargetIds: z.array(z.string().min(1).max(60)).max(4).default([]),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive — the expression
+   *  counterpart of §٧'s vocab law): a station names the formulaic expressions
+   *  it teaches (the draft expressions' ids). The compile lowers each into the
+   *  expression-card block — the registry's teaching truth and the chrk-*
+   *  enrollment's home (fsrs/integration `expressionCardStationOf`). Before this,
+   *  expressions could only ride display steps: a draft's chrk-* cards enrolled
+   *  NOWHERE (the KANJI-TWO-PHASE §۳ honest-admission hole, expression flavor). */
+  expressionTargetIds: z.array(z.string().min(1).max(60)).max(8).default([]),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive — the optional-station
+   *  contract, station-blueprint §۷-۱): an authoring-layer station declares its
+   *  off-path/optional nature EXPLICITLY. The compile lowers it onto the runtime
+   *  Station's `core: false` (the island law — an optional station never gates
+   *  the main path). The legacy `stn-opt` id prefix still works (the 13-stage
+   *  draft generator's convention); this field makes the declaration intentional
+   *  for authored ids like fm01's published `stn-fm01-opt-*` / this chapter's
+   *  `stn-l02-opt-*`. */
+  optional: z.boolean().default(false),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive — the cross-chapter
+   *  reinforcement declaration): authored concepts this station teaches BEYOND
+   *  its own step goals — e.g. station 15 deepens fm01's gr-desune (ね), so the
+   *  chapter's exit-check item referencing gr-desune resolves against a TAUGHT
+   *  concept (EQA-1: «یا مفهوم باید با teachesConcepts در ایستگاه مربوع ثبت
+   *  شود»). The registry's anti-duplication keeps fm01's first-taught home. */
+  teachesConcepts: z.array(z.string().min(1).max(60)).max(8).default([]),
   sourceRef: lessonSourceRefSchema.optional(),
   flags: z.array(draftFlagSchema).default([]),
 });
@@ -267,6 +307,16 @@ export const engineVocabItemSchema = z.object({
   pos: z.string().max(40).optional(),
   tier: z.enum(['T1', 'T2', 'T3']).default('T2'),
   dialogueLineIndex: z.number().int().min(0).optional(),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive — EQA-6's one-line
+   *  usage note at the AUTHORING layer): the card's «نکتهٔ کاربرد». The compile
+   *  lowers it onto the runtime VocabItem.noteFa (the flags-based note was a
+   *  draft-only hack; a publishable word carries its real usage note here). */
+  noteFa: z.string().max(240).optional(),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive): the word's REAL
+   *  in-line surface when it differs from the dictionary surface (e.g. かぞく
+   *  appears in the dialogue as ごかぞく; はいる as the て-form はいって). The
+   *  vocab-srs contextual facet matches on this string — absent → the surface. */
+  surfaceInLine: z.string().min(1).max(40).optional(),
   collocations: z.array(z.string().max(80)).max(4).default([]),
   everydayUsage: z
     .object({
@@ -288,6 +338,12 @@ export const engineGrammarItemSchema = z.object({
   formulaFa: z.string().max(160).optional(),
   persianEquivalentFa: z.string().max(200).optional(),
   commonErrors: z.array(z.string().max(200)).max(4).default([]),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive): the cluster's OWN
+   *  anchor lines — the compile lowers them onto the runtime GrammarCluster's
+   *  lineRefs (the grammar-host law: the grammar/structure station carrying
+   *  ALL of a cluster's lines is the teaching home that enrolls its gr card).
+   *  Absent → the historical default [line 1] (pre-existing drafts unchanged). */
+  lineRefs: z.array(z.string().min(1).max(80)).max(4).optional(),
   examples: z
     .array(
       z.object({
@@ -461,10 +517,25 @@ export const engineMasteryItemSchema = z.object({
   promptFa: z.string().min(1).max(200),
   promptJa: z.string().max(200).optional(),
   lineRef: z.string().max(80).optional(),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive — the concept
+   *  contract): the item's REAL assessed concept (a registered vocab/grammar/
+   *  expression/kanji id), the fm01 convention the gate's exercise references
+   *  resolve against. The compile's synthetic «id:mastery:measure» key was
+   *  never a registered concept (EQA-8 R5: unregistered concept references). */
+  targetConcept: z.string().min(1).max(60).optional(),
   options: z.array(engineOptionSchema).max(4),
   correctOptionId: z.string().min(1),
   hints: z.array(z.string().max(200)).max(3).default([]),
   feedbackWrongFa: z.string().max(300).optional(),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive — W-E3): every
+   *  distractor option of a gate item carries its own rationale; before this
+   *  the compile hardcoded distractorRationaleFa to undefined, so ANY engine
+   *  authored mastery bank shipped options without reasons (the W-E3 gap —
+   *  the published fm01 items hand-authored theirs). */
+  distractorReasonsFa: z.record(z.string(), z.string().max(300)).optional(),
+  /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive — W-E5): the second
+   *  wrong-path rung (see engineInteractionSchema.feedbackWrong2Fa). */
+  feedbackWrong2Fa: z.string().max(300).optional(),
 });
 export type EngineMasteryItem = z.infer<typeof engineMasteryItemSchema>;
 

@@ -507,9 +507,12 @@ describe('EQA report output is actionable', () => {
     // debt stays visible in every CI log (never silently accepted).
     const text = renderConsole(result);
     expect(text).toContain('PASS');
-    // 2026-12 rebuild: the kana debt register is retired — a pass now shows
-    // ZERO waived findings (the 54 kana waivers were fixed by the rebuild)
-    expect(text).toMatch(/معاف‌شده: 0/);
+    // 2026-12 rebuild: the kana debt register is retired (the 54 kana waivers
+    // were fixed by the rebuild). N5-LESSON-02-INTEGRATION (2026-12-28): ONE new
+    // justified waiver rides — the kana dakuten hostword かぞく collides by-reading
+    // with lesson-02's registered 家族 (issue #330, fix mission registered) —
+    // a pass shows exactly that one documented waiver, never more.
+    expect(text).toMatch(/معاف‌شده: 1/);
     expect(text).toContain('EQA'); // the gate registry is still rendered for reviewers
     /* ENGINE-REFORM §۴: the registry-integrity SECTION is GONE — the honest
      * registry now has zero course findings (the old warnings were the

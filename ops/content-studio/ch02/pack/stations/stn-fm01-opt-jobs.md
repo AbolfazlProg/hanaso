@@ -30,8 +30,8 @@ objectiveFa: چند واژهٔ شغلی را برای شناخت بیشتر بب
 knowledge:
   taughtHere:
     - jobs-recognition
-  cumulativeBeforeCount: 332
-  cumulativeCount: 288
+  cumulativeBeforeCount: 611
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۲۸ — شغل‌ها و معرفی نقش (اختیاری)
@@ -49,7 +49,7 @@ knowledge:
 kind: scene
 id: blk-od28-scene
 titleFa: چهار نقش شغلی
-bodyFa: この واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، かいしゃいん = کارمند شرکت、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه.
+bodyFa: この واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، いしゃ = پزشک、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه.
 ```
 
 ## بلوک 2 · `blk-od28-examples` — example-set (مجموعهٔ مثال (پلکان fading))
@@ -64,9 +64,9 @@ examples:
     fa: مهندس
   - id: od28-ex2
     role: varied
-    ja: かいしゃいん
-    reading: かいしゃいん
-    fa: کارمند شرکت
+    ja: いしゃ
+    reading: いしゃ
+    fa: پزشک
   - id: od28-ex3
     role: varied
     ja: がくせい
@@ -141,7 +141,7 @@ assessesConcepts:
 lineRef: null
 difficulty: 1
 promptFa: この واژه چه معنایی دارد؟
-promptJa: かいしゃいん
+promptJa: いしゃ
 promptJaReading: null
 audio: null
 audioLineRef: null
@@ -149,7 +149,7 @@ options:
   - id: a
     label: دانشجو
   - id: b
-    label: کارمند شرکت
+    label: پزشک
   - id: c
     label: استاد
 correctOptionId: b
@@ -164,14 +164,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: این واژه یک شغل است.
-  f2HintFa: این واژه یک شغل اداری است.
-  f3ExplainFa: かいしゃいん = کارمند شرکت.
+  f2HintFa: این واژه یک شغل درمانی است.
+  f3ExplainFa: いしゃ = پزشک.
 assessmentRole: practice
 referenceBlockId: blk-od28-scene
 ```
 - هدف: `jobs-recognition`
 - صوت: —
-- Hint (F2): این واژه یک شغل اداری است.
+- Hint (F2): این واژه یک شغل درمانی است.
 
 ### سؤال `ex-fm01-od28-gakusee` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
 ```yaml ex:ex-fm01-od28-gakusee
@@ -268,6 +268,6 @@ kind: wrap-up
 id: blk-od28-wrap
 titleFa: شغل‌ها
 itemsFa:
-  - エンジニア = مهندس · かいしゃいん = کارمند شرکت · がくせい = دانشجو.
+  - エンジニア = مهندس · いしゃ = پزشک · がくせい = دانشجو.
   - この واژه‌ها پیش‌نیاز مسیر اصلی نیستند.
 ```

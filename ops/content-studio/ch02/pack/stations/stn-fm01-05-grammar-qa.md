@@ -34,8 +34,8 @@ knowledge:
     - chrk-hai
     - desu-question
     - gr-desu-qa
-  cumulativeBeforeCount: 303
-  cumulativeCount: 290
+  cumulativeBeforeCount: 582
+  cumulativeCount: 569
 ---
 
 # ایستگاه ۷ — سؤال بله/خیر با ですか

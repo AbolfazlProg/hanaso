@@ -11,6 +11,11 @@ import { FM01_V3_EXERCISES as FM01_EXERCISES } from './chapter-fm01.v3.exercises
 import { FM01_V3_STATIONS as FM01_STATIONS } from './chapter-fm01.v3.stations';
 import { CHAPTER_KANA_FOUNDATION } from './chapter-kana01';
 import { CHAPTER_KANA_EXPANSION } from './chapter-kana-expansion';
+/* N5-LESSON-02-INTEGRATION 2026-12 — the lesson-2 chapter: a GENERATED module
+ * (chapter-l02.ts, from the validated engine draft via publish-n5l02.ts).
+ * Registered LAST — course order: kana foundation → kana expansion → first-meeting-01
+ * → n5-lesson-02 (prerequisite chain: first-meeting-01). */
+import { CHAPTER_N5_LESSON_02 } from './chapter-l02';
 import type { KanjiItem } from '../types';
 
 /*
@@ -191,7 +196,12 @@ export const CHAPTER_FIRST_MEETING: Chapter = {
 };
 
 /** All bundled chapters, ordered by level/position. */
-export const CHAPTERS: Chapter[] = [CHAPTER_KANA_FOUNDATION, CHAPTER_KANA_EXPANSION, CHAPTER_FIRST_MEETING];
+export const CHAPTERS: Chapter[] = [
+  CHAPTER_KANA_FOUNDATION,
+  CHAPTER_KANA_EXPANSION,
+  CHAPTER_FIRST_MEETING,
+  CHAPTER_N5_LESSON_02,
+];
 
 const CHAPTERS_BY_SLUG: Record<string, Chapter> = Object.fromEntries(CHAPTERS.map((c) => [c.slug, c]));
 

@@ -77,6 +77,23 @@ voices:
     character: chr-kim
     family: female-young-bright
     params: { f0Hz: 255, harmonics: [1.0, 0.3, 0.1], speedScale: 0.95 }
+  # N5-LESSON-02-INTEGRATION 2026-12 — chr-raji (the lesson-2 visit-scene guest,
+  # an adult male colleague): a CALM ADULT MALE voice, distinct from yamada's
+  # 玄野武宏 on pitch AND timbre (CONTENT-084: every co-present pair ≥3 semitones
+  # apart — 135Hz keeps him a natural adult-male range while clearing yamada's
+  # 110Hz by 3.5st). PLACEHOLDER casting per the chr-kim precedent: no audio
+  # exists yet for this dialogue — the slot only matters when the audio task
+  # runs, and speakerStyleId must be re-verified against the engine at
+  # generation time. The n5-lesson-02 dialogue ships in the honest silent-
+  # reading mode until then.
+  vv-male-03-calm:
+    engine: voicevox
+    speakerName: 青山龍星
+    speakerStyleId: 14
+    credit: VOICEVOX:青山龍星
+    character: chr-raji
+    family: male-calm
+    params: { f0Hz: 135, harmonics: [1.0, 0.55, 0.28, 0.12], speedScale: 0.95 }
 
 # Voice distinctness matrix (KB audio-ms §۳) — every co-present pair must differ on ≥2 of 3 axes.
 # Pitch axis: |Δ semitones| between F0s (≥3 semitones required).
@@ -104,4 +121,20 @@ distinctness_matrix:
     axes_passed: [pitch, timbre, rhythm]
   - pair: [vv-female-04-bright, vv-female-05-young]
     delta_semitones: 6.52
+    axes_passed: [pitch, timbre]
+  # N5-LESSON-02-INTEGRATION 2026-12 — raji pairs (calm adult male, 135Hz on the
+  # legacy dev scale; co-present with yamada in the lesson-02 scene): every pair
+  # clears the pitch axis (≥3st) plus timbre; the audio task re-verifies with
+  # measured F0 before any asset is committed.
+  - pair: [vv-male-03-calm, vv-male-02-normal]
+    delta_semitones: 3.53
+    axes_passed: [pitch, timbre]
+  - pair: [vv-male-03-calm, vv-female-01-normal]
+    delta_semitones: 7.61
+    axes_passed: [pitch, timbre, rhythm]
+  - pair: [vv-male-03-calm, vv-female-05-young]
+    delta_semitones: 4.55
+    axes_passed: [pitch, timbre]
+  - pair: [vv-male-03-calm, vv-female-04-bright]
+    delta_semitones: 11.05
     axes_passed: [pitch, timbre]

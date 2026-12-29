@@ -30,8 +30,8 @@ objectiveFa: بتوانی بگویی از کجا آمده‌ای.
 knowledge:
   taughtHere:
     - gr-kara-kimashita
-  cumulativeBeforeCount: 326
-  cumulativeCount: 288
+  cumulativeBeforeCount: 605
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۲۱ — گفتن خاستگاه — 〜から きました

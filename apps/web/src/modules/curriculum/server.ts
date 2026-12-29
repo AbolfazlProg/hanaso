@@ -113,8 +113,15 @@ export function listChapterSummaries(): { slug: string; titleFa: string; levelCo
 /**
  * PREVIEW MODE (FINALIZATION): is `slug` a Lesson-Engine draft? Filename check
  * only (no YAML parse) — cheap enough for per-request gating.
+ *
+ * N5-LESSON-02-INTEGRATION 2026-12: a chapter REGISTERED in CHAPTERS is never a
+ * draft — a published chapter may legitimately keep its engine-draft YAML
+ * co-located (the authoring mirror, e.g. n5-lesson-01.yaml next to the shipped
+ * first-meeting-01). Before this guard the file-existence check locked such a
+ * chapter for every learner («درس منتشرنشده») even though CHAPTERS shipped it.
  */
 export function isDraftChapter(slug: string): boolean {
+  if (getChapter(slug)) return false;
   if (!/^[a-z0-9-]+$/.test(slug)) return false;
   try {
     return existsSync(`content/lesson-engine/${slug}.yaml`);

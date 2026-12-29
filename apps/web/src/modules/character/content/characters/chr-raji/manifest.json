@@ -1,0 +1,31 @@
+{
+  "id": "chr-raji",
+  "version": "0.1.0",
+  "nameJa": "ラジ",
+  "nameFa": "راج",
+  "role": "companion-3",
+  "colorToken": "speaker-4",
+  "voiceId": "vv-male-03-calm",
+  "states": ["idle", "listening", "speaking"],
+  "expressions": {
+    "neutral": null,
+    "happy": null,
+    "surprised": null,
+    "apologetic": null,
+    "thinking": null,
+    "sad": null,
+    "confident": null
+  },
+  "assets": {
+    "renderer": "svg-css",
+    "entry": "modules/character/renderers/svg-placeholder",
+    "layers": ["base", "eyes", "brows", "mouth"],
+    "totalBytes": 0,
+    "checksums": {}
+  },
+  "performance": {
+    "fps60Mobile": true,
+    "measuredBytes": 0
+  },
+  "_note": "N5-LESSON-02-INTEGRATION 2026-12: the booklet lesson-2 guest (ラジ — Yamada's colleague from the same company, the married adult male the chapter's visit scene needs; none of the existing cast fits without contradicting fm01's established personas). Added per the chr-kim precedent (TASK-LEARNING-06): PLACEHOLDER manifest — final art assets arrive from the character track (ADR-018 §۲-۴). The あんどう→やまだ cast-adaptation law (fm01, owner-reviewed) carries the HOST role; ラジ keeps the booklet name (the キム precedent for new cast)."
+}

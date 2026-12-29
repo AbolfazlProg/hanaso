@@ -228,6 +228,17 @@ export function DialogueScene({
   useEffect(() => {
     const audioByLine = new Map<string, AudioAssetRef>();
     for (const e of audio.entries) {
+      /*
+       * N5-LESSON-02-INTEGRATION 2026-12 (honest audio): a manifest entry whose
+       * files still point at the /poc-audio/ sine-placeholder path means NO real
+       * asset was ever committed for that line — wiring it would give the play
+       * control a 404 + an error banner on EVERY line (a broken button, never an
+       * honest absence). Only REAL /audio/dialogues/* assets become audio refs;
+       * the rest ride the playback engine's NATIVE silent-reading mode (lines
+       * advance on the reading-estimate timing) under the fixed «فایل صوتی
+       * این مکالمه هنوز آماده نشده است» note — no fake sound, no dead control.
+       */
+      if (e.files.opus.includes('/poc-audio/')) continue;
       audioByLine.set(e.lineId, {
         lineId: e.lineId,
         voiceId: e.voiceId,

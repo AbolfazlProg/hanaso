@@ -30,8 +30,8 @@ objectiveFa: یک هویت را به شکل مؤدبانه رد کن.
 knowledge:
   taughtHere:
     - gr-dewa-arimasen
-  cumulativeBeforeCount: 317
-  cumulativeCount: 288
+  cumulativeBeforeCount: 596
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۱۶ — منفی مؤدبانه با ではありません

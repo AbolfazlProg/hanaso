@@ -369,7 +369,12 @@ describe('StationRunner — the v3 anchor shows the FIRST HALF as focused teachi
 describe('listPublishedChapterCatalog — every published chapter, honest states', () => {
   it('lists the chapters in COURSE ORDER with statuses and lock reasons for a fresh learner', async () => {
     const rows = await listPublishedChapterCatalog(POC_DEFAULT_USER_ID);
-    expect(rows.map((r) => r.slug)).toEqual(['kana-foundation-01', 'kana-expansion-01', 'first-meeting-01']);
+    expect(rows.map((r) => r.slug)).toEqual([
+      'kana-foundation-01',
+      'kana-expansion-01',
+      'first-meeting-01',
+      'n5-lesson-02', // N5-LESSON-02-INTEGRATION 2026-12
+    ]);
     // chapter 2 (first-meeting-01) IS listed — and honestly LOCKED with the reason
     const fm = rows.find((r) => r.slug === 'first-meeting-01')!;
     expect(fm.locked).toBe(true);

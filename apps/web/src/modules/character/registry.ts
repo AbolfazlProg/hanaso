@@ -9,6 +9,7 @@ import mikiManifest from './content/characters/chr-miki/manifest.json';
 import soraManifest from './content/characters/chr-sora/manifest.json';
 import yamadaManifest from './content/characters/chr-yamada/manifest.json';
 import kimManifest from './content/characters/chr-kim/manifest.json';
+import rajiManifest from './content/characters/chr-raji/manifest.json';
 import type { CharacterAssetManifest, ExpressionTag } from './contracts';
 
 const EXPRESSION_TAGS: [ExpressionTag, ...ExpressionTag[]] = [
@@ -44,7 +45,9 @@ export const characterManifestSchema = z.object({
   performance: z.object({ fps60Mobile: z.boolean(), measuredBytes: z.number().int().min(0) }),
 });
 
-const RAW_MANIFESTS: unknown[] = [mikiManifest, yamadaManifest, soraManifest, kimManifest];
+/* N5-LESSON-02-INTEGRATION 2026-12: chr-raji — the lesson-2 visit-scene guest
+ * (placeholder manifest per the chr-kim precedent; see his manifest _note). */
+const RAW_MANIFESTS: unknown[] = [mikiManifest, yamadaManifest, soraManifest, kimManifest, rajiManifest];
 
 function loadRegistry(): Map<string, CharacterAssetManifest> {
   const map = new Map<string, CharacterAssetManifest>();

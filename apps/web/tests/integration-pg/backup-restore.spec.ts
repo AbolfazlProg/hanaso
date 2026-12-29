@@ -132,10 +132,11 @@ describe.skipIf(!drillAvailable)(DRILL_TITLE, () => {
     expect(restored.tables['app.lesson_progress']).toBe(1);
     // TASK-LEARNING-01: seeded dialogue lines — 10 (PoC cafe-morning-01) +
     // 13 (first-meeting-01 — the 05B 13-turn rebuild) + 3 (kana-welcome-01,
-    // TASK-LEARNING-06) = 26. The old 19 (10 + 9) predates those content
-    // rebuilds; CI had not reached this step since (the format gate failed
-    // earlier — fixed in Addendum-5).
-    expect(restored.tables['content.dialogue_lines']).toBe(29); // + the expansion anchor's 3 lines (Issue #146)
+    // TASK-LEARNING-06) + 3 (kana-expansion-01 — Issue #146) = 29, then
+    // + 17 (n5-lesson-02's booklet dialogue — N5-LESSON-02-INTEGRATION 2026-12)
+    // = 46. The 29 predates lesson-02; CI had not reached this step since
+    // (the format gate failed earlier — both fixed for this release).
+    expect(restored.tables['content.dialogue_lines']).toBe(46);
     expect(restored.pgbossAvailable).toBe(true);
   });
 

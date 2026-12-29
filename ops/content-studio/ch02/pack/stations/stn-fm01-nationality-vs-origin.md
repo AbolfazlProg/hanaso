@@ -30,8 +30,8 @@ objectiveFa: بدانی ملیت و محل آمدن دو پرسش متفاوت�
 knowledge:
   taughtHere:
     - nationality-vs-origin
-  cumulativeBeforeCount: 327
-  cumulativeCount: 288
+  cumulativeBeforeCount: 606
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۲۲ — تفاوت ملیت و خاستگاه

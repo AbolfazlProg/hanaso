@@ -30,8 +30,8 @@ objectiveFa: مفاهیم بخش دوم را در چند موقعیت متفاو
 knowledge:
   taughtHere:
     - correction-origin-practice
-  cumulativeBeforeCount: 328
-  cumulativeCount: 288
+  cumulativeBeforeCount: 607
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۲۳ — تمرین اصلاح حدس و گفتن خاستگاه

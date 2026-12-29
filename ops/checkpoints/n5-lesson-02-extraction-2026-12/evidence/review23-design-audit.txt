@@ -1,0 +1,24 @@
+PASS: 12
+  ✓ orders contiguous 1..30 ✓
+  ✓ all prerequisites exist and point backward (DAG) ✓
+  ✓ all 30 stations reachable from the anchor ✓
+  ✓ item balance: every station ≤6 items except the 3 documented SYSTEM stations (numbers-11, tree-14, grid-8)
+  ✓ no empty content teaching stations ✓
+  ✓ no duplicate item ids ✓
+  ✓ no fm01-taught item re-registered (identity law) ✓
+  ✓ both kanji anchors strictly before their kanji stations ✓
+  ✓ note justification present for: بودجهٔ ۲
+  ✓ note justification present for: ≥۲
+  ✓ note justification present for: ね
+  ✓ lesson-layer grouping recorded in notes ✓
+WARN: 9
+  ~ objective may not be action-oriented: stn-l02-01-anchor: با شنیدن نیمهٔ اول مکالمه بفهمد چه کسی به در آمده،
+  ~ objective may not be action-oriented: stn-l02-04-vocab-objects: اشیای روزمره (مجله، روزنامه، عکس، چتر، کیف) را نام
+  ~ objective may not be action-oriented: stn-l02-15-grammar-ne: جملهٔ مودبانه را با ね به درخواست تأیید و همدلی تبد
+  ~ dialogue[2] token 'はいどなたですか' not directly planned (particle/composite — station content)
+  ~ dialogue[3] token 'ラジです' not directly planned (particle/composite — station content)
+  ~ dialogue[8] token 'はいってください' not directly planned (particle/composite — station content)
+  ~ dialogue[9] token 'おじゃまします' not directly planned (particle/composite — station content)
+  ~ dialogue[12] token 'です' not directly planned (particle/composite — station content)
+  ~ dialogue[15] token 'ですか' not directly planned (particle/composite — station content)
+FAIL: 0
