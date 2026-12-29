@@ -35,7 +35,7 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - [x] CP2 — Lesson 2 stations 01–10 (walked; 28 findings so far)
 - [x] CP3 — Lesson 2 stations 11–20 (walked; 30 findings so far)
 - [x] CP4 — Lesson 2 stations 21–30 (+ chapter gate walked twice)
-- [ ] CP5 — register complete + prioritisation
+- [x] CP5 — register complete + prioritisation (audit closed)
 - [ ] CP6 — fix P0
 - [ ] CP7 — fix P1
 - [ ] CP8 — fix P2/P3
@@ -74,3 +74,17 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
   (L3-0038); play-control state (L3-0039).
 - Register after CP4: 36 findings (7 P1 · 13 P2 · 16 P3).
 - Next: CP5 (register finalisation: merges, corrections, evidence check, priorities).
+
+## CP5 result — audit closed (2026-12-30)
+
+- Coverage: Lesson 1 31/31 stations · 124 exercises; Lesson 2 30/30 stations · 136 exercises;
+  chapter gate 24 questions (twice); review hub after each lesson. Total 61 stations, 260 exercises.
+- Final register: **36 findings — 0 P0 · 7 P1 · 13 P2 · 16 P3** (`LEARNER_QA_FINDINGS.json`).
+  Reconciled with earlier checkpoints: 14 → 20 → 28 → 30 (+1) → 36; nothing dropped. Merges:
+  L3-0014 + L3-0029 → L3-0004 (hint reveals the answer, 25 instances); L3-0016 withdrawn after a
+  controlled re-test (the play button does play — a placeholder tone) and folded into L3-0017.
+  L3-0030 raised P3 → P2 (49 text-only exercises labelled «شنیداری»).
+- Evidence: `docs/qa/learner-qa-audit-2026-12/evidence/` (referenced screenshots, text captures
+  archive, register source, audio check). No secrets, no learner data.
+- Production untouched (read-only DB checks). QA data: `qa_l03_learner` only.
+- Next: CP6 (P0: none) → CP7 P1 fixes with regression tests.

@@ -1,0 +1,12 @@
+{
+ "parseError": true,
+ "raw": "ERR  spawnSync agent-browser EAGAIN",
+ "probeDesktop": {
+  "parseError": true,
+  "raw": "ERR  spawnSync agent-browser EAGAIN"
+ },
+ "probeMobile": {
+  "parseError": true,
+  "raw": "ERR  spawnSync agent-browser EAGAIN"
+ }
+}

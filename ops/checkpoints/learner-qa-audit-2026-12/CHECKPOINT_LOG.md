@@ -57,3 +57,12 @@
 - New findings: gate answer reveal (P1), gate copy/retry/feedback/counter, kanji writing practice
   missing in L2, blank markers, play-control state.
 - Audit: L02 Stations 21–30 + gate complete | 36 findings | 13 P2 | 7 P1 | 16 P3 | 0 P0
+
+## CP5 — Final Audit Register (2026-12-30)
+
+- Register finalised: 36 findings (7 P1 · 13 P2 · 16 P3 · 0 P0); duplicates merged (L3-0014,
+  L3-0029 → L3-0004; L3-0016 → L3-0017 after re-test), priorities confirmed (L3-0030 → P2),
+  every evidence path verified, evidence copied into `docs/qa/…/evidence/`.
+- Coverage totals: 61 stations, 260 exercises, 24 gate questions, 2 review sessions.
+
+Audit: Lesson 1 + Lesson 2 + gate complete | 36 findings | 13 P2 | 7 P1 | 16 P3 | 0 P0
