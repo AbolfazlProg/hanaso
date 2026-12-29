@@ -139,3 +139,98 @@ describe('3 — the published module carries what the draft authored', () => {
     expect((fa.curriculum.wordExample as string).length).toBeGreaterThan(0);
   });
 });
+
+/* ------------------------------------------------------------------ slides */
+
+const FA = /[\u0600-\u06FF]/;
+const tokens = (t: string | undefined | null) =>
+  String(t ?? '')
+    .split(/\s+/)
+    .filter(Boolean);
+/** Persian prose words (the standard's unit) — Japanese display lines and romaji are content, not prose. */
+const proseWords = (...texts: Array<string | undefined | null>) =>
+  texts.flatMap((t) => tokens(t)).filter((w) => FA.test(w)).length;
+const totalWords = (...texts: Array<string | undefined | null>) => texts.flatMap((t) => tokens(t)).length;
+
+type SlideBlock = { kind: string; id: string; titleFa?: string; bodyFa?: string; itemsFa?: string[] };
+const TEACHING = new Set(['scene', 'rule-card', 'expression-card', 'kanji-card', 'wrap-up']);
+
+describe("4 — slide length: the standard's 15–35 words (max 45) on every slide", () => {
+  const slides: Array<{ where: string; block: SlideBlock }> = [];
+  for (const st of l2.stations)
+    for (const b of (st as unknown as { blocks: SlideBlock[] }).blocks ?? [])
+      if (TEACHING.has(b.kind)) slides.push({ where: `${st.slug}/${b.id}`, block: b });
+
+  it('the corpus is real (every teaching slide of the lesson)', () => {
+    expect(slides.length).toBeGreaterThan(120);
+  });
+
+  it('Persian prose per slide ≤ 45 words (before this mission 52 slides ran 46–128)', () => {
+    const over = slides
+      .map(({ where, block }) => ({ where, n: proseWords(block.titleFa, block.bodyFa, ...(block.itemsFa ?? [])) }))
+      .filter((s) => s.n > 45);
+    expect(over, JSON.stringify(over)).toEqual([]);
+  });
+
+  it('a slide is never a paragraph: title ≤ 10 words, whole slide ≤ 70 tokens with its Japanese line', () => {
+    const longTitles = slides
+      .filter(({ block }) => totalWords(block.titleFa) > 10)
+      .map((s) => `${s.where}: ${s.block.titleFa}`);
+    expect(longTitles).toEqual([]);
+    const huge = slides
+      .map(({ where, block }) => ({ where, n: totalWords(block.titleFa, block.bodyFa, ...(block.itemsFa ?? [])) }))
+      .filter((s) => s.n > 70);
+    expect(huge, JSON.stringify(huge)).toEqual([]);
+  });
+
+  it('station intros obey the same law', () => {
+    const over = l2.stations
+      .filter((s) => proseWords((s as unknown as { intro?: { textFa: string } }).intro?.textFa) > 45)
+      .map((s) => s.slug);
+    expect(over).toEqual([]);
+  });
+
+  it('no author-facing meta note leaks onto a learner slide', () => {
+    const META = /یادداشت امانت‌داری|مرز پیش‌نیاز|مرز آموزش|فعال نشده|نمرهٔ خودکار|سنجیده نمی‌شود و در این نقطه|H1:/;
+    const leaks = slides
+      .filter(({ block }) =>
+        META.test(`${block.titleFa ?? ''} ${block.bodyFa ?? ''} ${(block.itemsFa ?? []).join(' ')}`),
+      )
+      .map((s) => s.where);
+    expect(leaks).toEqual([]);
+  });
+});
+
+describe('5 — grammar stations carry the Lesson-01 grammar shape', () => {
+  const grammarStations = l2.stations.filter((s) => s.type === 'grammar') as unknown as Array<{
+    slug: string;
+    lineRefs: string[];
+    blocks: Array<SlideBlock & { structureTable?: unknown; examples?: Array<{ role: string }> }>;
+  }>;
+  const clusters = (l2 as unknown as { grammar: Array<{ id: string; lineRefs: string[] }> }).grammar;
+
+  it('the lesson has its grammar stations and both clusters are hosted', () => {
+    expect(grammarStations.length).toBeGreaterThanOrEqual(3);
+    for (const g of clusters)
+      expect(
+        grammarStations.some((s) => g.lineRefs.every((l) => s.lineRefs.includes(l))),
+        `${g.id} unhosted`,
+      ).toBe(true);
+  });
+
+  for (const st of grammarStations) {
+    it(`${st.slug}: rule-card with a slot table · 4-rung example ladder · ends with a wrap-up`, () => {
+      expect(st.blocks.some((b) => b.kind === 'rule-card' && b.structureTable)).toBe(true);
+      const ladder = st.blocks.find((b) => b.kind === 'example-set');
+      expect(ladder?.examples?.map((e) => e.role)).toEqual(['anchor', 'near', 'varied', 'faded']);
+      expect(st.blocks[st.blocks.length - 1]!.kind).toBe('wrap-up');
+    });
+    it(`${st.slug}: cards and questions alternate (≤ 2 explanatory blocks in a row)`, () => {
+      let run = 0;
+      for (const b of st.blocks) {
+        run = b.kind === 'exercise' ? 0 : run + 1;
+        expect(run, `${st.slug}: ${b.id} is the ${run}th explanatory block in a row`).toBeLessThanOrEqual(2);
+      }
+    });
+  }
+});
