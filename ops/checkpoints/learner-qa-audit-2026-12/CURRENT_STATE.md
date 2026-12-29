@@ -36,7 +36,7 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - [x] CP3 — Lesson 2 stations 11–20 (walked; 30 findings so far)
 - [x] CP4 — Lesson 2 stations 21–30 (+ chapter gate walked twice)
 - [x] CP5 — register complete + prioritisation (audit closed)
-- [ ] CP6 — fix P0
+- [x] CP6 — fix P0 (none in the register)
 - [ ] CP7 — fix P1
 - [ ] CP8 — fix P2/P3
 - [ ] CP9 — regression + learner re-test

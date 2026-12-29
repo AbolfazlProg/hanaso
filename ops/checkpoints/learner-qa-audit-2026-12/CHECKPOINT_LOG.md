@@ -66,3 +66,7 @@
 - Coverage totals: 61 stations, 260 exercises, 24 gate questions, 2 review sessions.
 
 Audit: Lesson 1 + Lesson 2 + gate complete | 36 findings | 13 P2 | 7 P1 | 16 P3 | 0 P0
+
+## CP6 — P0 Remediation (2026-12-30)
+
+- No P0 finding exists in the register; nothing to fix.
