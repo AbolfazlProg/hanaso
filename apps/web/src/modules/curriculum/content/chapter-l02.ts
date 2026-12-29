@@ -8319,7 +8319,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
       ],
       correctOptionId: 'o1',
-      clozeTokens: ['ごかぞくは', '＿', 'ですか。'],
+      clozeTokens: ['ごかぞくは', null, 'ですか。'],
       distractorRationaleFa: {
         o2: 'پرسش هویت است — «چه کسی».',
         o3: 'پرسش انتخاب شیء است — «کدام‌یک».',

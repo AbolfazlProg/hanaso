@@ -164,7 +164,9 @@ function compileInteraction(
     correctOptionId: typeof it.correct === 'string' ? it.correct : undefined,
     clozeTokens:
       it.type === 'complete' && step.card?.textJa
-        ? step.card.textJa.split(/\s+/).map((t) => (t.includes('__') ? null : t))
+        ? /* LEARNER-QA L3-0041: a token carrying `__` (historical law) or made only
+             of `＿` is the blank; the display layer draws it as one glyph. */
+          step.card.textJa.split(/\s+/).map((t) => (t.includes('__') || /^[＿_]+$/.test(t) ? null : t))
         : undefined,
     chunks:
       it.type === 'order_build' || it.type === 'transform' || it.type === 'sort'
