@@ -34,7 +34,7 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - [x] CP1 — Lesson 1 audit (all 31 stations walked end-to-end; station 02 in depth; review/FSRS; 20 findings so far)
 - [x] CP2 — Lesson 2 stations 01–10 (walked; 28 findings so far)
 - [x] CP3 — Lesson 2 stations 11–20 (walked; 30 findings so far)
-- [ ] CP4 — Lesson 2 stations 21–30
+- [x] CP4 — Lesson 2 stations 21–30 (+ chapter gate walked twice)
 - [ ] CP5 — register complete + prioritisation
 - [ ] CP6 — fix P0
 - [ ] CP7 — fix P1
@@ -56,3 +56,21 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - Sandbox recycle on 2026-12-30: repo re-cloned into the workspace (`work/hanaso`), ops secret and
   git credential re-created from the owner-supplied sources; the QA browser session survived.
 - Next: CP2–CP4 (Lesson 2 stations 03–30, sequential single-session walks).
+
+## CP4 result (2026-12-30)
+
+- Lesson 2 stations 21–30 walked sequentially in the real UI as `qa_l03_learner` (21 numbers
+  11–99, 22 counting people, 23 family-size question, 24 mixed practice, 25 transfer, 26 kanji 母,
+  27 kanji 父, 28–30 optional); every slide read, every exercise wrong → hint → right. Notes in the
+  audit tables.
+- Chapter gate (`/learn/n5-lesson-02/assessment`, 24 questions) walked twice (last option / first
+  option); all 24 prompts, options and feedback captured (`qa-out/l02-gate-walk*.json`).
+- Journey page before the gate: «۲۷ ایستگاه مسیر اصلی انجام شد» → gate unlocked (direct entry
+  before completion returns the honest «دروازهٔ فهم هنوز بسته است»).
+- New findings: gate shows the correct answer above the options on 24/24 questions (L3-0032, P1);
+  gate intro promises listening questions but the bank has none (L3-0033); result screen has no
+  retry action (L3-0034); duplicated correct-answer line (L3-0035); unlabeled answered counter
+  (L3-0036); L2 kanji stations promise writing practice as plain text (L3-0037); blank markers
+  (L3-0038); play-control state (L3-0039).
+- Register after CP4: 36 findings (7 P1 · 13 P2 · 16 P3).
+- Next: CP5 (register finalisation: merges, corrections, evidence check, priorities).

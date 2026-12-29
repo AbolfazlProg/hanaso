@@ -49,3 +49,11 @@
 - New findings: hint that names the distinguishing particle (station 15), «شنیداری» label on text-only
   exercises, English body phrase «the politeness ladder» (station 17).
 - Audit: L02 Stations 11–20 complete | 30 findings | 10 P2 | 7 P1 | 13 P3 | 0 P0
+
+## CP4 — Lesson 2 stations 21–30 + chapter gate (2026-12-30)
+
+- Walked 21–30 sequentially; every slide read, every exercise wrong → hint → right. The chapter
+  gate (24 questions) was walked twice and every prompt/option/feedback captured.
+- New findings: gate answer reveal (P1), gate copy/retry/feedback/counter, kanji writing practice
+  missing in L2, blank markers, play-control state.
+- Audit: L02 Stations 21–30 + gate complete | 36 findings | 13 P2 | 7 P1 | 16 P3 | 0 P0
