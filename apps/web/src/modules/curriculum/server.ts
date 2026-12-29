@@ -374,7 +374,12 @@ export async function resolveLearnerJourney(
   return {
     reveal,
     chapter,
-    isReview: targetSlug !== reveal.activeSlug,
+    /* LEARNER-QA L3-0003: «حالت مرور» means the learner is revisiting a chapter
+     * they have already understood. It used to flip on for any chapter that was
+     * not the progress-active one — a learner who walked Lesson 1's stations but
+     * had not passed its gate saw «حالت مرور · L2» on Lesson 2, a lesson they
+     * were still learning. */
+    isReview: targetSlug !== reveal.activeSlug && chapterState?.status === 'understood',
     sections,
     activeSectionIndex: activeIndex,
     coreCompleted: journey.coreCompleted,

@@ -26,11 +26,12 @@ import {
   contentIdOfBinding,
 } from '@/modules/audio/server';
 import { resolveExerciseAudioBinding } from '@/modules/curriculum/audio-contract';
+import { isRealAudioUrl } from '@/modules/audio/real-audio';
 import { resolveSpeaker } from '@/modules/character';
 import { KANJI_ITEMS_BY_ID } from '@/modules/curriculum/kanji';
 import type { KanjiCardData } from '@/components/curriculum/kanji-card';
 import { KANA_ITEMS_BY_ID, KANA_ITEMS } from '@/modules/curriculum/content/kana-items';
-import { getChapter } from '@/modules/curriculum/content';
+import { getChapter, listChapters } from '@/modules/curriculum/content';
 import type { ClientExercise } from '@/modules/curriculum/grading';
 import type { Chapter, Exercise } from '@/modules/curriculum/types';
 import type { ClientStation } from '@/modules/curriculum/client-transport';
@@ -177,6 +178,14 @@ export function composeStationRunnerData(
   // prompt-audio surgery, moved verbatim.
   const clientExercises: Record<string, ClientExercise> = {};
   const dialogueItemLabels: Record<string, string> = {};
+  /* LEARNER-QA L3-0015: a dialogue line may teach an item of an EARLIER chapter
+   * (Lesson 2 line 3 teaches Lesson 1's こんにちは). Labels are therefore
+   * resolved over the whole registry — an id known anywhere never renders raw. */
+  for (const ch of listChapters()) {
+    for (const w of ch.words) dialogueItemLabels[w.id] = `${w.term} — ${w.meaningFa}`;
+    for (const x of ch.expressions) dialogueItemLabels[x.id] = `${x.ja} — ${x.functionFa}`;
+    for (const g of ch.grammar) dialogueItemLabels[g.id] = `${g.pattern} — ${g.titleFa}`;
+  }
   for (const w of chapter.words) dialogueItemLabels[w.id] = `${w.term} — ${w.meaningFa}`;
   for (const x of chapter.expressions) dialogueItemLabels[x.id] = `${x.ja} — ${x.functionFa}`;
   for (const g of chapter.grammar) dialogueItemLabels[g.id] = `${g.pattern} — ${g.titleFa}`;
@@ -222,10 +231,16 @@ export function composeStationRunnerData(
   for (const id of dialogue.characterIds) speakers[id] = resolveSpeaker(id).manifest.nameFa;
   const audioByLine: Record<string, string> = {};
   const audioFallbackByLine: Record<string, string> = {};
+  /* LEARNER-QA L3-0017 (honest audio): placeholder entries (/poc-audio/ sine
+   * tones) never become line URLs here. The PoC scene already skips them; the
+   * lesson walk used to hand them to every line control as if they were the
+   * sentence's recording (a tone auto-played on «فقط گوش کن» questions). */
   for (const entry of bundle!.bundle.audio.entries) {
+    if (!isRealAudioUrl(entry.files.opus)) continue;
     audioByLine[entry.lineId] = entry.files.opus;
     audioFallbackByLine[entry.lineId] = entry.files.m4a;
   }
+  const realLineAudio = Object.keys(audioByLine).length > 0;
   // Issue #103: vocab/idiom cards prefer the word's INDEPENDENT audio.
   const wordAudioByWord: Record<string, { opus: string; m4a: string } | null> = {};
   for (const w of chapter.words) {
@@ -343,7 +358,8 @@ export function composeStationRunnerData(
     },
     audioByLine,
     audioFallbackByLine,
-    audioAvailable: bundle!.bundle.audio.available,
+    /* the walk's line controls are enabled only when a REAL line asset exists */
+    audioAvailable: realLineAudio,
     wordAudioByWord,
     kanjiDataByKanjiId,
     kanaAudioByKanaId,

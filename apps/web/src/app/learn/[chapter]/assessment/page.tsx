@@ -98,6 +98,14 @@ export default async function AssessmentPage({ params }: { params: Promise<{ cha
       if (ex.type === 'kana-decode') {
         ce.promptJaReading = undefined;
       }
+      /* LEARNER-QA L3-0032 (runtime guard, same law): a Japanese prompt that
+       * carries the correct option's text is the answer, not the question — it
+       * never crosses pre-answer (the Lesson-2 exit bank shipped every solved
+       * sentence above its own options). */
+      if (ce.promptJa && ex.options) {
+        const answer = ex.options.find((o) => o.id === ex.correctOptionId)?.label?.trim();
+        if (answer && ce.promptJa.includes(answer)) ce.promptJa = undefined;
+      }
       return ce;
     });
   const audioByLine: Record<string, string> = {};

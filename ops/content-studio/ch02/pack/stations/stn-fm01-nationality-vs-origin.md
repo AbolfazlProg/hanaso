@@ -30,8 +30,8 @@ objectiveFa: بدانی ملیت و محل آمدن دو پرسش متفاوت�
 knowledge:
   taughtHere:
     - nationality-vs-origin
-  cumulativeBeforeCount: 606
-  cumulativeCount: 567
+  cumulativeBeforeCount: 605
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۲ — تفاوت ملیت و خاستگاه
@@ -298,5 +298,5 @@ id: blk-n22-wrap
 titleFa: دو سؤال، دو پاسخ
 itemsFa:
   - ملیت → 〜じん؛ خاستگاه → 〜から きました.
-  - この دو را در سؤال و پاسخ با هم قاطی نکن.
+  - این دو را در سؤال و پاسخ با هم قاطی نکن.
 ```

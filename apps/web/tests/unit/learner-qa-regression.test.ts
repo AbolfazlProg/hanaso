@@ -1,0 +1,347 @@
+/**
+ * HANASO — Learner QA regression tests (MISSION 3 — learner QA audit 2026-12).
+ *
+ * Each block pins one finding of `docs/qa/learner-qa-audit-2026-12/LEARNER_QA_FINDINGS.json`
+ * at its ROOT: the engine rule or the authored content, whichever leaked to the
+ * learner. A regression here means a learner would see the defect again in the
+ * real walk — never only a test-only shape.
+ */
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { getChapter } from '@/modules/curriculum/content';
+import type { Chapter, Exercise, Station, TeachingBlock } from '@/modules/curriculum/types';
+import { composeStationRunnerData } from '@/modules/curriculum/station-payload';
+import { isRealAudioUrl } from '@/modules/audio/real-audio';
+import { compileEngineChapter } from '@/modules/lesson-engine';
+import { engineChapterSchema } from '@/modules/lesson-engine/types';
+import { parse as parseYaml } from 'yaml';
+
+const PERSIAN = /[\u0600-\u06FF]/;
+const l02 = () => getChapter('n5-lesson-02') as Chapter;
+const fm01 = () => getChapter('first-meeting-01') as Chapter;
+const blocksOf = (st: Station): TeachingBlock[] => st.blocks as TeachingBlock[];
+const allBlocks = (ch: Chapter): TeachingBlock[] => ch.stations.flatMap(blocksOf);
+const titleOf = (b: TeachingBlock): string => ((b as { titleFa?: unknown }).titleFa ?? '') as string;
+const bodyOf = (b: TeachingBlock): string => ((b as { bodyFa?: unknown }).bodyFa ?? '') as string;
+
+describe('L3-0008 — Lesson 2 station titles are learner-facing headings', () => {
+  it('every station carries a short Persian title distinct from the author objective', () => {
+    for (const st of l02().stations) {
+      expect(PERSIAN.test(st.titleFa), `${st.slug} title has Persian`).toBe(true);
+      expect(st.titleFa.length, `${st.slug} title length`).toBeLessThanOrEqual(60);
+      expect(st.titleFa.startsWith('زبان‌آموز'), `${st.slug} is not the objective sentence`).toBe(false);
+      expect(st.titleFa.trim()).not.toBe(st.objectiveFa.trim());
+    }
+  });
+});
+
+describe('L3-0021 / L3-0022 — block titles and highlight labels', () => {
+  it('no Lesson 2 block title is an authoring code (goal id) or an English word', () => {
+    for (const b of allBlocks(l02())) {
+      const t = titleOf(b);
+      if (t.length === 0) continue; // the title-less intro block
+      expect(PERSIAN.test(t), `${b.id} title «${t}»`).toBe(true);
+    }
+  });
+  it('the authoring meta word «هایلایت» never reaches a learner-facing body', () => {
+    for (const b of allBlocks(l02())) expect(bodyOf(b)).not.toContain('هایلایت:');
+  });
+  it('compile: a card without title/text never lowers the goal id as the title', () => {
+    const draft = parseYaml(readFileSync('content/lesson-engine/n5-lesson-02.yaml', 'utf8'));
+    // find a step whose card carries only textJa (the historical leak shape)
+    let stripped = 0;
+    for (const st of draft.stations) {
+      for (const step of st.steps) {
+        const c = step.card;
+        if (c && c.textJa && !c.titleFa) {
+          delete c.titleFa;
+          delete c.textFa;
+          stripped += 1;
+        }
+      }
+    }
+    expect(stripped).toBeGreaterThan(10);
+    const { chapter, findings } = compileEngineChapter(engineChapterSchema.parse(draft));
+    expect(findings.filter((f) => f.rule === 'C-TITLE-LEAK')).toEqual([]);
+    for (const b of allBlocks(chapter as Chapter)) {
+      const t = titleOf(b);
+      if (t) expect(PERSIAN.test(t)).toBe(true);
+    }
+  });
+});
+
+describe('L3-0028 — one answer tray per exercise', () => {
+  it('no Lesson 2 exercise carries both the word-order and the template builders', () => {
+    for (const ex of Object.values(l02().exercises) as Exercise[]) {
+      expect(!!ex.chunks && !!ex.chips, `${ex.id} has two trays`).toBe(false);
+      if (ex.type === 'word-order') expect(ex.acceptedChipOrder, `${ex.id} chips key`).toBeUndefined();
+    }
+  });
+});
+
+describe('L3-0032 — the mastery gate never shows the answer above the options', () => {
+  const chapters = ['first-meeting-01', 'n5-lesson-02'];
+  for (const slug of chapters) {
+    it(`${slug}: no gate item's Japanese prompt contains its correct option`, () => {
+      const ch = getChapter(slug) as Chapter;
+      const gate = (Object.values(ch.exercises) as Exercise[]).filter((e) => e.assessmentRole.startsWith('mastery_'));
+      expect(gate.length).toBeGreaterThan(0);
+      for (const ex of gate) {
+        const answer = ex.options?.find((o) => o.id === ex.correctOptionId)?.label.trim();
+        if (ex.promptJa && answer)
+          expect(ex.promptJa.includes(answer), `${ex.id} promptJa leaks the answer`).toBe(false);
+      }
+    });
+  }
+  it('Lesson 2 cloze gate items keep their sentence with a blank', () => {
+    const gate = (Object.values(l02().exercises) as Exercise[]).filter(
+      (e) => e.assessmentRole.startsWith('mastery_') && /＿＿|__/.test(e.promptFa),
+    );
+    expect(gate.length).toBe(10); // the other two items build a whole phrase (no blank marker)
+    for (const ex of gate) {
+      expect(ex.promptJa, `${ex.id} promptJa`).toBeUndefined();
+      expect(ex.clozeTokens?.filter((t) => t === null).length, `${ex.id} one blank`).toBe(1);
+    }
+  });
+});
+
+describe('L3-0017 — honest audio: placeholder tones are never the sentence audio', () => {
+  it('isRealAudioUrl refuses the /poc-audio/ placeholder path', () => {
+    expect(isRealAudioUrl('/poc-audio/s-n5-lesson-02-l1.wav')).toBe(false);
+    expect(isRealAudioUrl('/audio/dialogues/s-first-meeting-01-l2.opus')).toBe(true);
+    expect(isRealAudioUrl('')).toBe(false);
+  });
+  it('Lesson 2 station payload ships no placeholder URLs and marks line audio unavailable', () => {
+    const data = composeStationRunnerData('n5-lesson-02', 'stn-l02-02-visit-expr');
+    expect(data).not.toBeNull();
+    expect(Object.keys(data!.audioByLine)).toHaveLength(0);
+    expect(data!.audioAvailable).toBe(false);
+    for (const url of Object.values(data!.audioByLine)) expect(isRealAudioUrl(url)).toBe(true);
+  });
+  it('Lesson 1 (real recordings) keeps its line audio enabled', () => {
+    const data = composeStationRunnerData('first-meeting-01', 'stn-fm01-01-anchor');
+    expect(data!.audioAvailable).toBe(true);
+    expect(Object.keys(data!.audioByLine).length).toBeGreaterThan(0);
+  });
+});
+
+describe('L3-0009 / L3-0013 — Lesson 1 content fixes', () => {
+  const faStrings = (ch: Chapter): string[] => {
+    const out: string[] = [];
+    const walk = (v: unknown): void => {
+      if (typeof v === 'string') out.push(v);
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') Object.values(v as object).forEach(walk);
+    };
+    walk({ stations: ch.stations, exercises: ch.exercises, words: ch.words });
+    return out;
+  };
+  it('no Persian string uses the Japanese この as the Persian «این»', () => {
+    const offenders = faStrings(fm01()).filter((s) => /この(?=[\s\u200c]*[\u0600-\u06FF])/.test(s));
+    expect(offenders).toEqual([]);
+  });
+  it('the そうですか cloze blanks the copula and is not duplicated', () => {
+    const ex = fm01().exercises['ex-fm01-e18-cloze']!;
+    expect(ex.promptJa).toBe('そう___か。');
+    expect(ex.clozeTokens).toEqual(['そう', null, 'か。']);
+    expect(ex.options?.find((o) => o.id === ex.correctOptionId)?.label).toBe('です');
+    const meaning = fm01().exercises['ex-fm01-e18-meaning']!;
+    expect(meaning.type).toBe('gist-select'); // recall-first (EQA-3): comprehension, not recognition
+    expect(meaning.promptFa).not.toBe(ex.promptFa);
+    // no two exercises of one station block share type + Persian prompt + key
+    for (const st of fm01().stations) {
+      const seen = new Set<string>();
+      for (const b of blocksOf(st)) {
+        const ids = (b as { exerciseIds?: string[] }).exerciseIds ?? [];
+        for (const id of ids) {
+          const e = fm01().exercises[id];
+          if (!e) continue;
+          const key = e.options?.find((o) => o.id === e.correctOptionId)?.label ?? (e.correctOrder ?? []).join('>');
+          const sig = [e.type, e.promptFa, e.promptJa ?? '', key].join('|');
+          expect(seen.has(sig), `${st.slug}: duplicate exercise ${id}`).toBe(false);
+          seen.add(sig);
+        }
+      }
+    }
+  });
+});
+
+describe('L3-0037 — Lesson 2 kanji stations ship the in-app writing practice', () => {
+  it.each([
+    ['stn-l02-26-kanji-haha', '母'],
+    ['stn-l02-27-kanji-chichi', '父'],
+  ])('%s has a writing-practice block for %s with shipped stroke data', (slug, literal) => {
+    const st = l02().stations.find((s) => s.slug === slug)!;
+    const wp = blocksOf(st).find((b) => b.kind === 'writing-practice') as { characters?: string[] } | undefined;
+    expect(wp?.characters).toEqual([literal]);
+    expect(readFileSync(`public/writing-data/${literal}.json`, 'utf8').length).toBeGreaterThan(100);
+  });
+});
+
+/* ───────────────────────── CP8 — P2 / P3 regressions ───────────────────────── */
+
+import { redactExerciseAnswerKeys } from '@/modules/curriculum/grading';
+import type { GradableExercise } from '@/modules/curriculum/grade-key';
+import { skillLabel } from '@/components/curriculum/exercise-session';
+import { gateExplanation } from '@/components/curriculum/mastery-gate';
+import { fa } from '@/messages/fa';
+import { CHAPTER_FIRST_MEETING } from '@/modules/curriculum/content';
+
+describe('L3-0012 — answer-key redaction never breaks neighbouring words', () => {
+  it('the redaction law stays substring-wide; the fix lives in the authored copy (no key substring before the reveal)', () => {
+    const ex = {
+      id: 'x',
+      type: 'meaning-select',
+      options: [
+        { id: 'a', label: 'です' },
+        { id: 'b', label: 'ですか' },
+      ],
+      correctOptionId: 'a',
+    } as unknown as GradableExercise;
+    expect(redactExerciseAnswerKeys(ex, 'پاسخ です است.')).toBe('پاسخ … است.');
+    const offenders: string[] = [];
+    for (const ch of [fm01(), l02()]) {
+      for (const e of Object.values(ch.exercises) as Exercise[]) {
+        const key = e.options?.find((o) => o.id === e.correctOptionId)?.label.trim();
+        if (!key || key.length < 2) continue;
+        for (const [where, text] of [
+          ['f1', e.feedback?.f1Fa],
+          ['f2', e.feedback?.f2HintFa],
+          ...Object.entries(e.distractorRationaleFa ?? {}),
+        ] as [string, string | undefined][]) {
+          if (text && text.includes(key)) offenders.push(`${ch.slug}/${e.id}/${where}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+  it('an ordering answer keeps the per-tile no-leak law (R3) — and the authored hints no longer name tiles', () => {
+    const ex = {
+      id: 'o',
+      type: 'word-order',
+      chunks: [
+        { id: 't0', ja: 'ちち' },
+        { id: 't1', ja: 'はは' },
+        { id: 't2', ja: 'と' },
+        { id: 't3', ja: 'わたし' },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+    } as unknown as GradableExercise;
+    expect(redactExerciseAnswerKeys(ex, 'ちち はは と わたし')).toBe('… … … …');
+    for (const id of ['ex-stn-l02-25-transfer-family-t2', 'ex-stn-l02-09-transfer-visit-r1']) {
+      const e = l02().exercises[id]!;
+      for (const tile of e.chunks ?? []) {
+        expect(e.feedback.f1Fa, `${id} f1 names tile ${tile.ja}`).not.toContain(tile.ja);
+        expect(e.feedback.f2HintFa, `${id} f2 names tile ${tile.ja}`).not.toContain(tile.ja);
+      }
+    }
+  });
+});
+
+describe('L3-0030 — «شنیداری» only when there is a sound', () => {
+  it('a text-only item tagged listening reads as reading; a real listening item keeps its label', () => {
+    expect(skillLabel({ type: 'meaning-select', targetSkill: 'listening' } as never, true)).toBe('خواندن');
+    expect(skillLabel({ type: 'meaning-select', targetSkill: 'listening', audioLineRef: 'l1' } as never, false)).toBe(
+      'خواندن',
+    );
+    expect(skillLabel({ type: 'meaning-select', targetSkill: 'listening', audioLineRef: 'l1' } as never, true)).toBe(
+      'شنیداری',
+    );
+    expect(skillLabel({ type: 'rule-listening', targetSkill: 'listening' } as never, true)).toBe('شنیداری');
+    expect(skillLabel({ type: 'cloze', targetSkill: 'grammar' } as never, true)).toBe('گرامر');
+  });
+});
+
+describe('L3-0033..L3-0036 — mastery gate copy and feedback', () => {
+  it('the duplicated «پاسخ درست» prefix is stripped from a gate explanation', () => {
+    expect(gateExplanation('پاسخ درست: しごとの しりょう — پیوند の.')).toBe('پیوند の.');
+    expect(gateExplanation('پاسخ درست: 父.')).toBe('父.');
+    expect(gateExplanation('برای دو نفر شکل ویژه داریم.')).toBe('برای دو نفر شکل ویژه داریم.');
+  });
+  it('the retry and answered-counter labels exist', () => {
+    expect(fa.curriculum.gateRetry).toBe('آزمون دوباره');
+    expect(fa.curriculum.gateAnsweredCount).toBe('پاسخ‌داده‌شده:');
+  });
+});
+
+describe('L3-0015 — dialogue item labels resolve across chapters', () => {
+  it('Lesson 1’s こんにちは has a learner-facing label inside Lesson 2', () => {
+    const data = composeStationRunnerData('n5-lesson-02', 'stn-l02-01-anchor');
+    expect(data!.dialogueItemLabels['chrk-konnichiwa']).toMatch(/こんにちは/);
+  });
+});
+
+describe('L3-0023 / L3-0025 / L3-0031 — Lesson 2 learner-facing text hygiene', () => {
+  const strings = (ch: Chapter): string[] => {
+    const out: string[] = [];
+    const walk = (v: unknown): void => {
+      if (typeof v === 'string') out.push(v);
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') Object.values(v as object).forEach(walk);
+    };
+    walk({
+      stations: ch.stations,
+      exercises: ch.exercises,
+      words: ch.words,
+      expressions: ch.expressions,
+      grammar: ch.grammar,
+    });
+    return out;
+  };
+  it('no authoring «جزوه» reference reaches the learner', () => {
+    expect(strings(l02()).filter((s) => s.includes('جزوه'))).toEqual([]);
+  });
+  it('scene romaji is word-spaced and the untaught じゃありません is gone', () => {
+    expect(strings(l02()).filter((s) => /^[a-z]{14,}$/.test(s))).toEqual([]);
+    expect(strings(l02()).filter((s) => s.includes('じゃありません'))).toEqual([]);
+  });
+});
+
+describe('L3-0004 — hints no longer spell out the answer', () => {
+  it('no Lesson 2 option exercise hint names the first kana of its answer', () => {
+    for (const ex of Object.values(l02().exercises) as Exercise[]) {
+      const f2 = ex.feedback?.f2HintFa ?? '';
+      expect(/با [^\s]{1,4} (آغاز می‌شود|شروع می‌شود)/.test(f2), `${ex.id} hint «${f2}»`).toBe(false);
+    }
+  });
+  it('the three rewritten Lesson 1 hints are in place', () => {
+    const ch = CHAPTER_FIRST_MEETING as Chapter;
+    expect(ch.exercises['ex-fm01-a1-place']!.feedback.f2HintFa).not.toContain('کافه');
+    expect(ch.exercises['ex-fm01-v15-aud']!.feedback.f2HintFa).not.toContain('کره');
+    expect(ch.exercises['ex-fm01-or30-ha-mo']!.feedback.f1Fa).not.toContain('から');
+  });
+});
+
+describe('L3-0010 / L3-0011 / L3-0018 — Lesson 1 content fixes', () => {
+  it('the English word is gone from the nationality slide title', () => {
+    const st = fm01().stations.find((s) => s.slug === 'stn-fm01-nationality')!;
+    expect(blocksOf(st).map(titleOf).join(' ')).not.toContain('nationality');
+  });
+  it('the は-role question shows its sentence', () => {
+    expect(fm01().exercises['ex-fm01-g4-ha-role']!.promptJa).toBe('わたしは イランじんです。');
+  });
+  it('no Persian ن sits inside じん', () => {
+    const src = [
+      'chapter-fm01.v3.ex1.ts',
+      'chapter-fm01.v3.ex2.ts',
+      'chapter-fm01.v3.ex3.ts',
+      'chapter-fm01.v3.stations.ts',
+    ]
+      .map((f) => readFileSync(`src/modules/curriculum/content/${f}`, 'utf8'))
+      .join('\n');
+    expect(/[\u3040-\u30ff]\u200c?ن|ن\u200c?[\u3040-\u30ff]/.test(src)).toBe(false);
+  });
+});
+
+describe('L3-0026 / L3-0027 — full-expression options and honest tile counts', () => {
+  it('the invitation cloze offers whole expressions and the order feedback counts three tiles', () => {
+    const t4 = l02().exercises['ex-stn-l02-07-listen-visit-t4']!;
+    expect(t4.options?.map((o) => o.label)).toEqual(['どうぞ', 'ありがとう', 'いただきます']);
+    const p5 = l02().exercises['ex-stn-l02-08-practice-visit-p5']!;
+    expect(p5.chunks?.map((c) => c.ja)).toEqual(['どうぞ', 'はいって', 'ください']);
+    expect(p5.feedback.f1Fa).toContain('سه تایل');
+    for (const ex of Object.values(l02().exercises) as Exercise[]) {
+      expect(ex.feedback?.f1Fa ?? '', `${ex.id} f1 «دو قطعه»`).not.toContain('دو قطعه');
+    }
+  });
+});

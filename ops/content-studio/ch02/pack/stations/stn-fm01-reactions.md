@@ -34,8 +34,8 @@ knowledge:
     - chrk-soodesuka
     - chrk-wakarimashita
     - reaction-to-news
-  cumulativeBeforeCount: 598
-  cumulativeCount: 569
+  cumulativeBeforeCount: 597
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۱۸ — واکنش به اطلاعات تازه
@@ -77,19 +77,20 @@ assessesConcepts: null
 lineRef: s-first-meeting-01-l11
 difficulty: 1
 promptFa: 'جای خالی را پر کن: «آهان، این‌طور است.»'
-promptJa: ___か。
+promptJa: そう___か。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: そう
+    label: はい
   - id: b
-    label: わかり
+    label: です
   - id: c
-    label: いいえ
-correctOptionId: a
+    label: ました
+correctOptionId: b
 clozeTokens:
+  - そう
   - null
   - か。
 chunks: null
@@ -97,64 +98,62 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: わかりました اعلام فهمیدن است، نه واکنش به خبر.
-  c: いいえ رد است.
+  a: はい پاسخ مثبت است، نه بخشی از این واکنش.
+  c: ました پایان گذشتهٔ فعل است (わかりました).
 production: null
 feedback:
-  f1Fa: واکنش به خبر تازه با عبارت «این‌طور است» گفته می‌شود.
-  f2HintFa: بخش اول این عبارت را انتخاب کن.
+  f1Fa: واکنش به خبر تازه با «آهان، این‌طور است» گفته می‌شود.
+  f2HintFa: بخش میانی این عبارت را انتخاب کن؛ همان کلمهٔ مؤدبانه‌ای که وسط واکنش می‌نشیند.
   f3ExplainFa: そうですか = آهان، این‌طور است.
 assessmentRole: practice
 referenceBlockId: blk-e18-card-soodesuka
 ```
 - هدف: `chrk-soodesuka`
 - صوت: —
-- Hint (F2): بخش اول این عبارت را انتخاب کن.
+- Hint (F2): بخش میانی این عبارت را انتخاب کن؛ همان کلمهٔ مؤدبانه‌ای که وسط واکنش می‌نشیند.
 
-### سؤال `ex-fm01-e18-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+### سؤال `ex-fm01-e18-meaning` — gist-select (جست مکالمه) · d۱ · practice
 ```yaml ex:ex-fm01-e18-meaning
 op: keep
 id: ex-fm01-e18-meaning
-type: cloze
+type: gist-select
 targetSkill: expression
 targetConcept: chrk-soodesuka
 assessesConcepts: null
 lineRef: s-first-meeting-01-l11
 difficulty: 1
-promptFa: 'جای خالی را پر کن: «آهان، این‌طور است.»'
-promptJa: ___か。
+promptFa: 「そうですか» چه واکنشی نشان می‌دهد؟
+promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: そう
+    label: آهان، این‌طور است — واکنش به خبر تازه
   - id: b
-    label: わかり
+    label: متوجه شدم — اعلام فهمیدن
   - id: c
-    label: いいえ
+    label: نه — ردّ حرف طرف
 correctOptionId: a
-clozeTokens:
-  - null
-  - か。
+clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: わかりました اعلام فهمیدن است.
-  c: いいえ رد است.
+  b: اعلام فهمیدن با わかりました است.
+  c: ردّ با いいえ است؛ そうですか خبر تازه را می‌پذیرد.
 production: null
 feedback:
-  f1Fa: واکنش به خبر تازه با عبارت «این‌طور است» گفته می‌شود.
-  f2HintFa: بخش اول این عبارت را انتخاب کن.
-  f3ExplainFa: そうですか = آهان، این‌طور است.
+  f1Fa: به خبر تازه گوش داده‌ای و می‌خواهی واکنشت را بگویی.
+  f2HintFa: این عبارت نه اعلام فهمیدن است (わかりました) و نه ردّ (いいえ).
+  f3ExplainFa: そうですか = «آهان، این‌طور است» — واکنش به خبر تازه.
 assessmentRole: practice
 referenceBlockId: blk-e18-card-soodesuka
 ```
 - هدف: `chrk-soodesuka`
 - صوت: —
-- Hint (F2): بخش اول این عبارت را انتخاب کن.
+- Hint (F2): این عبارت نه اعلام فهمیدن است (わかりました) و نه ردّ (いいえ).
 
 ### سؤال `ex-fm01-e18-soodesuka` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-e18-soodesuka

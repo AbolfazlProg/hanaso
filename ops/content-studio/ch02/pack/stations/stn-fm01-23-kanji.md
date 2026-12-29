@@ -34,8 +34,8 @@ objectiveFa: معنی 人 و خوانش آن را در واژه‌های ملی�
 knowledge:
   taughtHere:
     - kj-4eba
-  cumulativeBeforeCount: 609
-  cumulativeCount: 567
+  cumulativeBeforeCount: 608
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۵ — کانجی 人 — انسان / شخص
@@ -106,14 +106,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: این کانجی در واژه‌های ملیت این فصل هم دیده می‌شود.
-  f2HintFa: در にほんじん و ちゅうごくじن، بخش آخر همین کانجی است.
+  f2HintFa: در にほんじん و ちゅうごくじん، بخش آخر همین کانجی است.
   f3ExplainFa: 人 = انسان / شخص. در واژه‌های ملیت این فصل، じん خوانده می‌شود.
 assessmentRole: practice
 referenceBlockId: blk-kj25-card-hito
 ```
 - هدف: `kj-4eba`
 - صوت: —
-- Hint (F2): در にほんじん و ちゅうごくじن، بخش آخر همین کانجی است.
+- Hint (F2): در にほんじん و ちゅうごくじん، بخش آخر همین کانجی است.
 
 ### سؤال `ex-fm01-kj25-reading` — audio-meaning (شنیدن → معنی) · d۲ · practice
 ```yaml ex:ex-fm01-kj25-reading
@@ -273,7 +273,7 @@ production: null
 feedback:
   f1Fa: به شکل آخر واژه‌های ملیت نگاه کن.
   f2HintFa: کانجی 人 در واژه‌های ملیت دیده می‌شود.
-  f3ExplainFa: にほんじن حاوی 人 است؛ だいがく و さん این کانجی را ندارند.
+  f3ExplainFa: にほんじん حاوی 人 است؛ だいがく و さん این کانجی را ندارند.
 assessmentRole: practice
 referenceBlockId: blk-kj25-card-hito
 ```

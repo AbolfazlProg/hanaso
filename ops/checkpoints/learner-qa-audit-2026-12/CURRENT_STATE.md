@@ -37,8 +37,8 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - [x] CP4 — Lesson 2 stations 21–30 (+ chapter gate walked twice)
 - [x] CP5 — register complete + prioritisation (audit closed)
 - [x] CP6 — fix P0 (none in the register)
-- [ ] CP7 — fix P1
-- [ ] CP8 — fix P2/P3
+- [x] CP7 — fix P1 (7/7 fixed at the root, regression tests)
+- [x] CP8 — fix P2/P3 (28/29 fixed; L3-0005 = owner decision)
 - [ ] CP9 — regression + learner re-test
 - [ ] CP10 — PR + CI
 - [ ] CP11 — production release
@@ -88,3 +88,25 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
   archive, register source, audio check). No secrets, no learner data.
 - Production untouched (read-only DB checks). QA data: `qa_l03_learner` only.
 - Next: CP6 (P0: none) → CP7 P1 fixes with regression tests.
+
+## CP6 — P0 remediation (2026-12-30)
+
+- The register has no P0 finding → nothing to fix; recorded for traceability.
+
+## CP7 — P1 remediation (2026-12-30)
+
+- L3-0008 station titles: engine `titleFa` on the draft station + 30 authored headings (regenerated via the official pipeline).
+- L3-0009 この→این: 35 Lesson-1 strings.
+- L3-0013 そうですか cloze: blanks です; three verbatim duplicates (two found by the new regression test) became gist checks.
+- L3-0017 honest audio: `/poc-audio/` entries never reach line controls; disabled control + honest note (no new audio generated).
+- L3-0021/L3-0022: block titles never a goal id (hard compile guard C-TITLE-LEAK); «عبارت کلیدی» label.
+- L3-0028: one answer tray per ordering exercise.
+- L3-0032: gate answer-leak law (compile + runtime guard) — 24/24 items clean.
+- Quality gate: typecheck ✓ · vitest 227 files / 2536 tests ✓ · eslint ✓ · EQA ✓ · production build ✓.
+
+## CP8 — P2/P3 remediation (2026-12-30)
+
+- Fixed (28): L3-0003, 0010, 0012, 0015, 0018, 0020, 0022*, 0023, 0025, 0030, 0031, 0037, 0004, 0006, 0007, 0011, 0019, 0024 (prompt), 0026, 0027, 0033–0036, 0038, 0039, 0001, 0002.
+- Open (1): L3-0005 — two transliteration standards exist (`translit-standard.ts` vs `vocab-srs/pronunciation.ts`), each with its own tests; unifying is an owner decision.
+- Lesson 2 regenerated through `build-n5l02-yaml.py` → `publish-n5l02.ts`; Lesson 1 content pack through `extract-chapter.ts` → `generate-pack.ts`.
+- Next: CP9 learner re-test on a real build, CP10 PR + CI, CP11 release, CP12 production verification.

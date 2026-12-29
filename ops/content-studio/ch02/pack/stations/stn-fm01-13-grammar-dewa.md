@@ -30,8 +30,8 @@ objectiveFa: یک هویت را به شکل مؤدبانه رد کن.
 knowledge:
   taughtHere:
     - gr-dewa-arimasen
-  cumulativeBeforeCount: 596
-  cumulativeCount: 567
+  cumulativeBeforeCount: 595
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۶ — منفی مؤدبانه با ではありません
@@ -286,5 +286,5 @@ id: blk-g16-wrap
 titleFa: نیست، مؤدبانه
 itemsFa:
   - A は B です → A は B では ありません.
-  - この فصل فقط では ありません را آموزش می‌دهد؛ じゃありません بعداً.
+  - این فصل فقط では ありません را آموزش می‌دهد؛ じゃありません بعداً.
 ```

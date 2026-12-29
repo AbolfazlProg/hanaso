@@ -35,8 +35,8 @@ knowledge:
     - origin-pattern
     - voc-kara
     - voc-kimashita
-  cumulativeBeforeCount: 602
-  cumulativeCount: 569
+  cumulativeBeforeCount: 601
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۲۰ — واژه‌های «از» و «آمدن»
@@ -92,7 +92,7 @@ targetConcept: voc-kara
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: 〜から
 promptJaReading: null
 audio: null
@@ -115,7 +115,7 @@ distractorRationaleFa:
   c: در = で؛ برای مکان انجام کار است.
 production: null
 feedback:
-  f1Fa: この واژه بعد از مکان می‌آید و مبدأ را نشان می‌دهد.
+  f1Fa: این واژه بعد از مکان می‌آید و مبدأ را نشان می‌دهد.
   f2HintFa: برای «از کره آمدم» از این واژه استفاده می‌شود.
   f3ExplainFa: 'から = از (مبدأ)؛ بعد از مکان می‌نشیند: かんこくから = از کره.'
 assessmentRole: practice
@@ -135,7 +135,7 @@ targetConcept: voc-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: きました
 promptJaReading: null
 audio: null
@@ -158,7 +158,7 @@ distractorRationaleFa:
   c: ایستاد = とまりました؛ ربطی به این الگو ندارد.
 production: null
 feedback:
-  f1Fa: この واژه شکل مؤدبانهٔ گذشتهٔ فعل آمدن است.
+  f1Fa: این واژه شکل مؤدبانهٔ گذشتهٔ فعل آمدن است.
   f2HintFa: برای «از جایی آمده‌ام» استفاده می‌شود.
   f3ExplainFa: きました = آمدم / آمد (گذشتهٔ مؤدبانهٔ آمدن). در این فصل فقط در الگوی 〜から きました.
 assessmentRole: practice
@@ -232,7 +232,7 @@ distractorRationaleFa:
   c: زمان = に؛ این واژه مبدأ است.
 production: null
 feedback:
-  f1Fa: この واژه بعد از مکان می‌آید.
+  f1Fa: این واژه بعد از مکان می‌آید.
   f2HintFa: برای «از کجا آمدن» استفاده می‌شود.
   f3ExplainFa: から = از؛ مبدأ حرکت یا آمدن را نشان می‌دهد.
 assessmentRole: practice
@@ -342,5 +342,5 @@ id: blk-o20-wrap
 titleFa: دو جزء، یک الگو
 itemsFa:
   - から = از (مبدأ)؛ きました = آمدم / آمد.
-  - この دو را با じん (ملیت) قاطی نکن؛ خاستگاه با から きました گفته می‌شود.
+  - این دو را با じん (ملیت) قاطی نکن؛ خاستگاه با から きました گفته می‌شود.
 ```

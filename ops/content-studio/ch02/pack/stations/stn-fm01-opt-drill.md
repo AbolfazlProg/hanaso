@@ -36,8 +36,8 @@ objectiveFa: چند تمایز دشوار این فصل را در چهار سؤ�
 knowledge:
   taughtHere:
     - drill-discrimination
-  cumulativeBeforeCount: 613
-  cumulativeCount: 567
+  cumulativeBeforeCount: 612
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۳۰ — تمرین تمایزهای دشوار (اختیاری)
@@ -150,7 +150,7 @@ distractorRationaleFa:
   c: か سؤال می‌سازد و در این جایگاه نمی‌نشیند.
 production: null
 feedback:
-  f1Fa: برای معنی «هم» از も استفاده کن.
+  f1Fa: نشانه‌ای که «هم» را می‌رساند، پس از نامِ شخص می‌نشیند.
   f2HintFa: は موضوع را مشخص می‌کند، نه «هم».
   f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟
 assessmentRole: practice
@@ -190,19 +190,19 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: この جمله دربارهٔ ملیت است.
-  c: この جمله سؤال دربارهٔ ملیت است، نه خاستگاه.
+  b: این جمله دربارهٔ ملیت است.
+  c: این جمله سؤال دربارهٔ ملیت است، نه خاستگاه.
 production: null
 feedback:
   f1Fa: به から きました دقت کن.
-  f2HintFa: خاستگاه با から きました گفته می‌شود.
+  f2HintFa: برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.
   f3ExplainFa: かんこくから きました = از کره آمده‌ام — خاستگاه.
 assessmentRole: practice
 referenceBlockId: blk-or30-scene
 ```
 - هدف: `nationality-vs-origin`
 - صوت: —
-- Hint (F2): خاستگاه با から きました گفته می‌شود.
+- Hint (F2): برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.
 
 ### سؤال `ex-fm01-or30-n` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
 ```yaml ex:ex-fm01-or30-n

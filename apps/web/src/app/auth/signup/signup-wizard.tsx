@@ -390,8 +390,11 @@ export function SignupWizard({ emailConfigured }: { emailConfigured: boolean }) 
           ) : (
             <AuthBanner tone="success">{fa.auth.phraseEnrollOk}</AuthBanner>
           )}
+          {/* LEARNER-QA L3-0002: a brand-new learner is not «returning» anywhere —
+              the one CTA names what it does: start learning (the home page IS the
+              learning path). */}
           <Button variant="cta" size="main" onClick={() => router.push('/')} className="w-full">
-            {fa.notFound.backHome}
+            {fa.home.primaryStart}
           </Button>
         </div>
       )}

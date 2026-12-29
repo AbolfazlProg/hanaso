@@ -70,3 +70,15 @@ Audit: Lesson 1 + Lesson 2 + gate complete | 36 findings | 13 P2 | 7 P1 | 16 P3 
 ## CP6 — P0 Remediation (2026-12-30)
 
 - No P0 finding exists in the register; nothing to fix.
+
+## CP7 — P1 Remediation (2026-12-30)
+
+- All 7 P1 findings fixed at the root with regression tests (`tests/unit/learner-qa-regression.test.ts`).
+- Gate: typecheck, 2536 unit tests, eslint, EQA and the production build are green.
+
+## CP8 — P2/P3 Remediation (2026-12-30)
+
+- 28 of 29 P2/P3 findings fixed; L3-0005 left open for an owner decision (two transliteration standards).
+- Content regenerated only through the official pipelines; no hand-edited generated file.
+
+Remediation: 35 fixed | 7 P1 | 13 P2 (1 open) | 16 P3 | 0 P0

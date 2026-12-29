@@ -29,8 +29,8 @@ objectiveFa: بگو فرد دیگری نیز در همان دسته قرار م�
 knowledge:
   taughtHere:
     - gr-mo
-  cumulativeBeforeCount: 593
-  cumulativeCount: 567
+  cumulativeBeforeCount: 592
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۴ — افزودن معنی «هم» با も
@@ -123,7 +123,7 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
   b: は موضوع جمله را مشخص می‌کند، نه معنی «هم».
-  c: か سؤال می‌سازد و در جایگاه も نمی‌نشیند.
+  c: か سؤال می‌سازد و در جایگاه نشانهٔ «هم» نمی‌نشیند.
 production: null
 feedback:
   f1Fa: این جمله می‌گوید «کیم هم» در همان دسته است.
@@ -183,52 +183,49 @@ referenceBlockId: blk-g14-rule
 - صوت: —
 - Hint (F2): همان نشانهٔ «هم».
 
-### سؤال `ex-fm01-g14-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+### سؤال `ex-fm01-g14-meaning` — gist-select (جست مکالمه) · d۱ · practice
 ```yaml ex:ex-fm01-g14-meaning
 op: keep
 id: ex-fm01-g14-meaning
-type: cloze
+type: gist-select
 targetSkill: grammar
 targetConcept: gr-mo
 assessesConcepts:
   - gr-mo
 lineRef: s-first-meeting-01-l9
 difficulty: 1
-promptFa: 'جای خالی را پر کن: «کیم هم چینی است؟»'
-promptJa: キムさん___ ちゅうごくじんですか。
+promptFa: 「キムさんも ちゅうごくじんですか» چه معنایی دارد؟
+promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: も
+    label: پرسش می‌کند که آیا کیم هم چینی است
   - id: b
-    label: は
+    label: پرسش می‌کند که آیا کیم چینی است (بدون معنی «هم»)
   - id: c
-    label: か
+    label: خبر می‌دهد که کیم چینی نیست
 correctOptionId: a
-clozeTokens:
-  - キムさん
-  - null
-  - ' ちゅうごくじんですか。'
+clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: は موضوع را مشخص می‌کند، نه «هم».
-  c: か سؤال می‌سازد و در جایگاه も نمی‌نشیند.
+  b: بدون も فقط پرسش دربارهٔ کیم است؛ も او به گروه قبلی اضافه می‌کند.
+  c: این جمله پرسش است و نفی ندارد.
 production: null
 feedback:
-  f1Fa: این جمله می‌گوید «کیم هم» در همان دسته است.
-  f2HintFa: نشانه‌ای که معنی «هم» می‌دهد.
-  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟
+  f1Fa: 'به ذرهٔ پس از نام نگاه کن: این جمله فقط دربارهٔ خودِ کیم نمی‌پرسد.'
+  f2HintFa: یک ذره موضوع را معرفی می‌کند و ذرهٔ دیگری او را به دستهٔ قبلی اضافه می‌کند.
+  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟ — も معنی «هم» می‌دهد.
 assessmentRole: practice
 referenceBlockId: blk-g14-rule
 ```
 - هدف: `gr-mo`
 - صوت: —
-- Hint (F2): نشانه‌ای که معنی «هم» می‌دهد.
+- Hint (F2): یک ذره موضوع را معرفی می‌کند و ذرهٔ دیگری او را به دستهٔ قبلی اضافه می‌کند.
 
 ### سؤال `ex-fm01-g14-response` — word-order (چیدن قطعه‌ها به ترتیب) · d۱ · practice
 ```yaml ex:ex-fm01-g14-response

@@ -30,8 +30,8 @@ titleFa: گسترش الگوی کشور و ملیت (اختیاری)
 objectiveFa: الگوی «نام کشور + じん» را روی چند نمونهٔ تازه ببین.
 knowledge:
   taughtHere: []
-  cumulativeBeforeCount: 611
-  cumulativeCount: 566
+  cumulativeBeforeCount: 610
+  cumulativeCount: 565
 ---
 
 # ایستگاه ۲۷ — گسترش الگوی کشور و ملیت (اختیاری)
@@ -138,7 +138,7 @@ assessesConcepts:
   - country-pattern
 lineRef: null
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: アメリカじん
 promptJaReading: null
 audio: null
@@ -256,5 +256,5 @@ id: blk-od27-wrap
 titleFa: الگوی کشور
 itemsFa:
   - الگوی «نام کشور + じん» را برای کشورهای دیگر هم استفاده کن.
-  - この ایستگاه اختیاری است.
+  - این ایستگاه اختیاری است.
 ```

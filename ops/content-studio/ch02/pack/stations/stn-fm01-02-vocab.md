@@ -42,8 +42,8 @@ knowledge:
     - voc-san
     - voc-sensee
     - voc-watashi
-  cumulativeBeforeCount: 567
-  cumulativeCount: 571
+  cumulativeBeforeCount: 566
+  cumulativeCount: 570
 ---
 
 # ایستگاه ۲ — واژه‌های معرفی و نقش افراد

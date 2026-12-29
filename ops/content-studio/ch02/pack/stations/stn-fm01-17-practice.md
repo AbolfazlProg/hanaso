@@ -30,8 +30,8 @@ objectiveFa: مفاهیم بخش دوم را در چند موقعیت متفاو
 knowledge:
   taughtHere:
     - correction-origin-practice
-  cumulativeBeforeCount: 607
-  cumulativeCount: 567
+  cumulativeBeforeCount: 606
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۳ — تمرین اصلاح حدس و گفتن خاستگاه
@@ -225,7 +225,7 @@ assessesConcepts:
   - nationality-vs-origin
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この جمله دربارهٔ چیست؟
+promptFa: این جمله دربارهٔ چیست؟
 promptJa: かんこくじんです。
 promptJaReading: null
 audio: null
@@ -244,7 +244,7 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: خاستگاه با から きました گفته می‌شود.
+  b: برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.
   c: زبان با 〜ご ساخته می‌شود که در این فصل هدف نیست.
 production: null
 feedback:

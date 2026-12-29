@@ -55,14 +55,6 @@ interface HistoryRow {
   dueAfter: string;
 }
 
-const CATEGORIES: Array<{ key: string; label: string; active: boolean }> = [
-  { key: 'kana', label: 'کانا', active: true },
-  { key: 'kanji', label: 'کانجی', active: false },
-  { key: 'vocabulary', label: 'واژگان', active: false },
-  { key: 'grammar', label: 'گرامر', active: false },
-  { key: 'expressions', label: 'اصطلاحات', active: false },
-];
-
 const FACET_ICON: Record<string, typeof Eye> = {
   recognition: Eye,
   listening: Ear,
@@ -120,7 +112,6 @@ export function KanaLibraryList({
   initialItems?: LibraryItem[];
   previews: Record<string, KanaSrsReviewCard>;
 }) {
-  const [category, setCategory] = useState('kana');
   const [q, setQ] = useState('');
   const [stateFilter, setStateFilter] = useState('');
   const [dueFilter, setDueFilter] = useState(false);
@@ -154,8 +145,8 @@ export function KanaLibraryList({
   }, [q, stateFilter, dueFilter, focusFilter]);
 
   useEffect(() => {
-    if (category === 'kana') void load();
-  }, [category, load]);
+    void load();
+  }, [load]);
 
   const loadHistory = useCallback(async (kanaId: string) => {
     try {
@@ -180,138 +171,105 @@ export function KanaLibraryList({
 
   return (
     <div className="flex flex-col gap-3" data-kana-library>
-      {/* category tabs — only Kana operational; others honest «به‌زودی» */}
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="دسته‌بندی مخزن">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c.key}
-            type="button"
-            role="tab"
-            aria-selected={category === c.key}
-            onClick={() => setCategory(c.key)}
-            className={`flex h-9 items-center gap-1.5 rounded-full border px-3 text-small font-bold transition-colors ${
-              category === c.key
-                ? 'border-indigo bg-indigo-wash text-indigo-deep'
-                : 'border-ink/20 text-ink-soft hover:bg-surface-warm'
-            } ${c.active ? '' : 'opacity-60'}`}
-            title={c.active ? undefined : 'به‌زودی — این دسته هنوز عملیاتی نیست'}
-          >
-            {c.label}
-            {!c.active ? (
-              <span aria-hidden className="text-caption">
-                (به‌زودی)
-              </span>
-            ) : null}
-          </button>
-        ))}
+      {/* LEARNER-QA L3-0020: the registry tabs above the list (page.tsx) are the ONE category switch; the old in-list «به‌زودی» tab row promised nothing and contradicted them. */}
+      {/* search + filters */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative min-w-44 flex-1">
+          <Search aria-hidden className="absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-faint" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={fa.library.searchPlaceholder}
+            className="h-10 w-full rounded-lg border border-ink/20 bg-paper ps-3 pe-9 text-small text-ink placeholder:text-ink-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+            data-library-search
+          />
+        </div>
+        <select
+          value={stateFilter}
+          onChange={(e) => setStateFilter(e.target.value)}
+          aria-label="فیلتر وضعیت"
+          className="h-10 rounded-lg border border-ink/20 bg-paper px-2 text-small font-bold text-ink-soft"
+          data-library-state-filter
+        >
+          <option value="">همهٔ وضعیت‌ها</option>
+          <option value="learning">در حال یادگیری</option>
+          <option value="review">تثبیت‌شده</option>
+          <option value="relearning">بازآموزی</option>
+        </select>
+        <button
+          type="button"
+          onClick={() => setDueFilter((v) => !v)}
+          aria-pressed={dueFilter}
+          className={`h-10 rounded-lg border px-3 text-small font-bold transition-colors ${
+            dueFilter ? 'border-indigo bg-indigo-wash text-indigo-deep' : 'border-ink/20 text-ink-soft'
+          }`}
+        >
+          سررسید امروز
+        </button>
+        <button
+          type="button"
+          onClick={() => setFocusFilter((v) => !v)}
+          aria-pressed={focusFilter}
+          className={`h-10 rounded-lg border px-3 text-small font-bold transition-colors ${
+            focusFilter ? 'border-indigo bg-indigo-wash text-indigo-deep' : 'border-ink/20 text-ink-soft'
+          }`}
+        >
+          نیازمند تمرین
+        </button>
       </div>
 
-      {category !== 'kana' ? (
+      {/* the list */}
+      {items === null ? (
+        <p className="px-1 text-small text-ink-faint">در حال خواندن مخزن…</p>
+      ) : filtered.length === 0 ? (
         <p className="rounded-xl border border-ink-faint/20 bg-card px-4 py-3 text-small text-ink-soft">
-          این دسته در مخزن قابل مشاهده و جست‌وجوست، اما تا طراحی معتبر تولید کارت آن وارد مرور عملیاتی نمی‌شود.
+          {fa.library.empty}
         </p>
       ) : (
-        <>
-          {/* search + filters */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative min-w-44 flex-1">
-              <Search aria-hidden className="absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-faint" />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder={fa.library.searchPlaceholder}
-                className="h-10 w-full rounded-lg border border-ink/20 bg-paper ps-3 pe-9 text-small text-ink placeholder:text-ink-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
-                data-library-search
-              />
-            </div>
-            <select
-              value={stateFilter}
-              onChange={(e) => setStateFilter(e.target.value)}
-              aria-label="فیلتر وضعیت"
-              className="h-10 rounded-lg border border-ink/20 bg-paper px-2 text-small font-bold text-ink-soft"
-              data-library-state-filter
-            >
-              <option value="">همهٔ وضعیت‌ها</option>
-              <option value="learning">در حال یادگیری</option>
-              <option value="review">تثبیت‌شده</option>
-              <option value="relearning">بازآموزی</option>
-            </select>
-            <button
-              type="button"
-              onClick={() => setDueFilter((v) => !v)}
-              aria-pressed={dueFilter}
-              className={`h-10 rounded-lg border px-3 text-small font-bold transition-colors ${
-                dueFilter ? 'border-indigo bg-indigo-wash text-indigo-deep' : 'border-ink/20 text-ink-soft'
-              }`}
-            >
-              سررسید امروز
-            </button>
-            <button
-              type="button"
-              onClick={() => setFocusFilter((v) => !v)}
-              aria-pressed={focusFilter}
-              className={`h-10 rounded-lg border px-3 text-small font-bold transition-colors ${
-                focusFilter ? 'border-indigo bg-indigo-wash text-indigo-deep' : 'border-ink/20 text-ink-soft'
-              }`}
-            >
-              نیازمند تمرین
-            </button>
-          </div>
-
-          {/* the list */}
-          {items === null ? (
-            <p className="px-1 text-small text-ink-faint">در حال خواندن مخزن…</p>
-          ) : filtered.length === 0 ? (
-            <p className="rounded-xl border border-ink-faint/20 bg-card px-4 py-3 text-small text-ink-soft">
-              {fa.library.empty}
-            </p>
-          ) : (
-            <ul className="flex flex-col gap-1.5" data-library-list>
-              {filtered.map((item) => (
-                <li key={item.kanaId}>
-                  <button
-                    type="button"
-                    onClick={() => openDetail(item)}
-                    className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-ink-faint/20 bg-card px-3 py-2 text-start transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
-                  >
-                    <span className="flex items-center gap-3">
-                      <span dir="ltr" lang="ja" className="text-lead font-black text-ink">
-                        {item.glyph}
-                      </span>
-                      <span dir="ltr" className="text-small font-bold text-ink-soft">
-                        {item.romaji}
-                      </span>
-                      <span className="text-caption text-ink-faint">{item.script}</span>
-                    </span>
-                    <span className="flex items-center gap-2 text-caption text-ink-soft">
-                      {item.facets
-                        .filter((f) => f.introduced)
-                        .map((f) => {
-                          const Icon = FACET_ICON[f.dimension] ?? Eye;
-                          return (
-                            <span
-                              key={f.dimension}
-                              title={`${FACET_LABEL[f.dimension]} — ${f.stateLabel}`}
-                              className={`inline-flex size-6 items-center justify-center rounded-full ${
-                                f.isFocus ? 'bg-shu text-paper' : 'bg-indigo-wash text-indigo-deep'
-                              }`}
-                            >
-                              <Icon aria-hidden className="size-3" />
-                            </span>
-                          );
-                        })}
-                      {item.nextDueAt ? (
-                        <span dir="rtl" className="text-ink-faint">
-                          سررسید: {faDateTime(item.nextDueAt)}
+        <ul className="flex flex-col gap-1.5" data-library-list>
+          {filtered.map((item) => (
+            <li key={item.kanaId}>
+              <button
+                type="button"
+                onClick={() => openDetail(item)}
+                className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-ink-faint/20 bg-card px-3 py-2 text-start transition-colors hover:bg-indigo-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+              >
+                <span className="flex items-center gap-3">
+                  <span dir="ltr" lang="ja" className="text-lead font-black text-ink">
+                    {item.glyph}
+                  </span>
+                  <span dir="ltr" className="text-small font-bold text-ink-soft">
+                    {item.romaji}
+                  </span>
+                  <span className="text-caption text-ink-faint">{item.script}</span>
+                </span>
+                <span className="flex items-center gap-2 text-caption text-ink-soft">
+                  {item.facets
+                    .filter((f) => f.introduced)
+                    .map((f) => {
+                      const Icon = FACET_ICON[f.dimension] ?? Eye;
+                      return (
+                        <span
+                          key={f.dimension}
+                          title={`${FACET_LABEL[f.dimension]} — ${f.stateLabel}`}
+                          className={`inline-flex size-6 items-center justify-center rounded-full ${
+                            f.isFocus ? 'bg-shu text-paper' : 'bg-indigo-wash text-indigo-deep'
+                          }`}
+                        >
+                          <Icon aria-hidden className="size-3" />
                         </span>
-                      ) : null}
+                      );
+                    })}
+                  {item.nextDueAt ? (
+                    <span dir="rtl" className="text-ink-faint">
+                      سررسید: {faDateTime(item.nextDueAt)}
                     </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </>
+                  ) : null}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
 
       {/* item detail drawer */}

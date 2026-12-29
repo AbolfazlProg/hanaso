@@ -15,8 +15,12 @@
  * covered only when a station that teaches it is actually completed.
  */
 import { CHAPTERS } from '@/modules/curriculum';
-import { getStationProgressStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { getFsrsReviewStore, getStationProgressStore, getVocabSrsStore } from '@/lib/poc/stores';
+import { categoryOfLegacyItem } from '@/modules/review/unified-queue';
 import { VOCAB_WORD_SOURCE, isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
+
+/** The legacy FSRS card fields the coverage line reads (kind + enrolling station). */
+import type { Station } from '@/modules/curriculum/types';
 
 /** The vocab inventory per chapter: vocab-card blocks ONLY (dialogue-only
  *  words are not reviewable — the mission's §۵ admission rule), restricted to
@@ -52,19 +56,39 @@ export interface VocabCoverage {
  * integrity check (enrolled == taught) instead of a false promise.
  */
 export async function countChapterVocabCoverage(learnerId: string): Promise<VocabCoverage> {
-  const [cards, progress] = await Promise.all([
+  const [cards, progress, legacyCards] = await Promise.all([
     getVocabSrsStore().listCards(learnerId),
     getStationProgressStore().listForUser(learnerId),
+    getFsrsReviewStore()
+      .listCards(learnerId)
+      .catch(() => []),
   ]);
   const completed = new Set(progress.filter((r) => r.status === 'completed').map((r) => r.stationSlug));
   const enrolledWords = new Set(cards.map((c) => c.wordId));
+  /* LEARNER-QA L3-0019: the hub's «کارت در مخزن» for واژه counts the word cards
+   * PLUS the single-word expressions the two-label law shows as words (はい,
+   * そうですか…). The coverage line counted only the word cards and read
+   * «۸۴ واژهٔ درس‌داده‌شده» next to «۹۳ کارت در مخزن». The taught and enrolled
+   * numbers now carry the same single-word expression cards, so the integrity
+   * check (enrolled == taught) is the one the learner can verify on screen. */
+  const legacyExpressionIds = new Set(legacyCards.filter((c) => c.kind === 'chrk').map((c) => c.itemId));
+  let singleWordExpressions = 0;
+  for (const chapter of CHAPTERS) {
+    for (const station of chapter.stations as Station[]) {
+      if (!completed.has(station.slug)) continue;
+      for (const block of station.blocks ?? []) {
+        if (block.kind !== 'expression-card' || !legacyExpressionIds.has(block.expressionId)) continue;
+        if (categoryOfLegacyItem(block.expressionId, 'chrk') === 'vocab') singleWordExpressions += 1;
+      }
+    }
+  }
   const chapters = CHAPTER_VOCAB.map(({ slug, words }) => ({
     slug,
     total: words.length,
     taught: words.filter((w) => (VOCAB_WORD_SOURCE.get(w)?.stations ?? []).some((st) => completed.has(st))).length,
     enrolled: words.filter((w) => enrolledWords.has(w)).length,
   }));
-  const taught = chapters.reduce((a, c) => a + c.taught, 0);
-  const enrolled = chapters.reduce((a, c) => a + c.enrolled, 0);
+  const taught = chapters.reduce((a, c) => a + c.taught, 0) + singleWordExpressions;
+  const enrolled = chapters.reduce((a, c) => a + c.enrolled, 0) + singleWordExpressions;
   return { taught, enrolled, chapters };
 }

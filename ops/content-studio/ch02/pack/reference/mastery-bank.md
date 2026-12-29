@@ -23,14 +23,14 @@ targetConcept: gr-mo
 assessesConcepts: null
 lineRef: s-first-meeting-01-l9
 difficulty: 1
-promptFa: この جمله چه می‌گوید؟
+promptFa: این جمله چه می‌گوید؟
 promptJa: キムさんも ちゅうごくじんですか。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: کیم هم چینی است؟
+    label: پرسش می‌کند که آیا کیم هم چینی است
   - id: b
     label: کیم چینی نیست.
   - id: c
@@ -103,7 +103,7 @@ targetConcept: gr-kara-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この جمله چه می‌گوید؟
+promptFa: این جمله چه می‌گوید؟
 promptJa: かんこくから きました。
 promptJaReading: null
 audio: null
@@ -145,7 +145,7 @@ targetConcept: voc-daigaku
 assessesConcepts: null
 lineRef: s-first-meeting-01-l8
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: だいがく
 promptJaReading: null
 audio: null
@@ -211,7 +211,7 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: به صدای ん در میانهٔ واژه دقت کن.
-  f2HintFa: کشور، کره است.
+  f2HintFa: به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
   f3ExplainFa: かんこくじん = کره‌ای.
 assessmentRole: mastery_M2
 referenceBlockId: null

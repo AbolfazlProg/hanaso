@@ -2,7 +2,7 @@
 
 <!-- ==== SECTION: HEADER ==== -->
 - بسته: HANASO-CONTENT-PACK/1.0 · فصل: `first-meeting-01`
-- gitCommit: `fd82fef29260a7eafa8bee7522610bf068c3626e` · sourceDigest: `65a9226af7d9bb981b6817a831ed147458838b7a0d7eb40543abfa788b75acd6` · registryDigest: `2da90de3` · payloadDigest: `82037c6234976fe326bfd2b5dc6da44a2adc95baeafde1dbcef997b3d87ca1f9`
+- gitCommit: `a27269e3a31141edece315548b40412f650353fe` · sourceDigest: `26243fb8e4b41c274c139b715488af8ea4279d0d1b0c9190784e9a3c81ddd2ae` · registryDigest: `fdd079b0` · payloadDigest: `cb55c3061fd89e61c61b180313f1d78946fb1fcc69db644e6da25247c0d98320`
 - این فایل = کل بسته در یک فایل (README + manifest + reference + ۳۱ ایستگاه). نشانه‌های `SECTION` برای شکافتن ماشینی است — آن‌ها را حذف نکن.
 <!-- ==== /SECTION ==== -->
 
@@ -60,11 +60,11 @@ audience: مدل نویسندهٔ خارجی (بازطراحی محتوای آم
 این بسته به نسخهٔ مشخصی از محتوای مخزن گره خورده است:
 
 ```yaml
-gitCommit: fd82fef29260a7eafa8bee7522610bf068c3626e
-sourceDigest: 65a9226af7d9bb981b6817a831ed147458838b7a0d7eb40543abfa788b75acd6
-registryDigest: 2da90de3
-payloadDigest: 82037c6234976fe326bfd2b5dc6da44a2adc95baeafde1dbcef997b3d87ca1f9
-exportedAt: 2026-12-28T16:20:03.975Z
+gitCommit: a27269e3a31141edece315548b40412f650353fe
+sourceDigest: 26243fb8e4b41c274c139b715488af8ea4279d0d1b0c9190784e9a3c81ddd2ae
+registryDigest: fdd079b0
+payloadDigest: cb55c3061fd89e61c61b180313f1d78946fb1fcc69db644e6da25247c0d98320
+exportedAt: 2026-12-29T21:22:27.619Z
 contract: HANASO-CONTENT-PACK/1.0
 ```
 
@@ -84,11 +84,11 @@ contract: HANASO-CONTENT-PACK/1.0
 ---
 schemaVersion: 1
 doc: manifest
-gitCommit: fd82fef29260a7eafa8bee7522610bf068c3626e
-sourceDigest: 65a9226af7d9bb981b6817a831ed147458838b7a0d7eb40543abfa788b75acd6
-registryDigest: 2da90de3
-payloadDigest: 82037c6234976fe326bfd2b5dc6da44a2adc95baeafde1dbcef997b3d87ca1f9
-exportedAt: 2026-12-28T16:20:03.975Z
+gitCommit: a27269e3a31141edece315548b40412f650353fe
+sourceDigest: 26243fb8e4b41c274c139b715488af8ea4279d0d1b0c9190784e9a3c81ddd2ae
+registryDigest: fdd079b0
+payloadDigest: cb55c3061fd89e61c61b180313f1d78946fb1fcc69db644e6da25247c0d98320
+exportedAt: 2026-12-29T21:22:27.619Z
 contract: HANASO-CONTENT-PACK/1.0
 chapterTitleFa: "فصل ۰۲ — اولین آشنایی و معرفی خود"
 canDoFa: "در پایان این فصل می‌توانی خودت را معرفی کنی، دربارهٔ ملیت بپرسی، یک حدس اشتباه را مؤدبانه رد کنی، از خاستگاهت بگویی و به اطلاعات تازه واکنش طبیعی نشان دهی — بدون اینکه لازم باشد مکالمهٔ اصلی را از حفظ بخوانی."
@@ -722,7 +722,7 @@ chapter: first-meeting-01
 schemaVersion: 1
 doc: reference-knowledge-map
 chapter: first-meeting-01
-registryDigest: 2da90de3
+registryDigest: fdd079b0
 ---
 
 # نقشهٔ دانش هر ایستگاه — «چه چیزی در کجا تدریس می‌شود»
@@ -730,159 +730,159 @@ registryDigest: 2da90de3
 > قاعدهٔ طلایی: هیچ سؤال/گزینه/Hint/Feedback/توضیحی نباید دانشی را پیش‌فرض بگیرد که تا آن نقطه تدریس نشده. مدخل‌ها شامل زنجیرهٔ پیش‌نیاز فصل (`kana-foundation-01`) هم می‌شوند.
 
 ### 1. `stn-fm01-01-anchor` (anchor)
-- تا قبل این ایستگاه: 566 مدخل دانش
+- تا قبل این ایستگاه: 565 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `greet-first-meeting`
-- مجموع تا پایان ایستگاه: 567 مدخل
+- مجموع تا پایان ایستگاه: 566 مدخل
 
 ### 2. `stn-fm01-02-vocab` (vocab)
-- تا قبل این ایستگاه: 567 مدخل دانش
+- تا قبل این ایستگاه: 566 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `identity-vocab-core` · `voc-daigaku` · `voc-san` · `voc-sensee` · `voc-watashi`
-- مجموع تا پایان ایستگاه: 571 مدخل
+- مجموع تا پایان ایستگاه: 570 مدخل
 
 ### 3. `stn-fm01-nationality` (vocab)
-- تا قبل این ایستگاه: 572 مدخل دانش
+- تا قبل این ایستگاه: 571 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `country-pattern` · `voc-chuugokujin` · `voc-iranjin` · `voc-nihonjin`
-- مجموع تا پایان ایستگاه: 570 مدخل
+- مجموع تا پایان ایستگاه: 569 مدخل
 
 ### 4. `stn-fm01-03-grammar-desu` (grammar)
-- تا قبل این ایستگاه: 576 مدخل دانش
+- تا قبل این ایستگاه: 575 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `gr-desu-identity`
-- مجموع تا پایان ایستگاه: 567 مدخل
+- مجموع تا پایان ایستگاه: 566 مدخل
 
 ### 5. `stn-fm01-04-structure` (structure)
-- تا قبل این ایستگاه: 577 مدخل دانش
+- تا قبل این ایستگاه: 576 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `sov-bridge-persian`
-- مجموع تا پایان ایستگاه: 567 مدخل
+- مجموع تا پایان ایستگاه: 566 مدخل
 
 ### 6. `stn-fm01-06-expression` (expression)
-- تا قبل این ایستگاه: 578 مدخل دانش
+- تا قبل این ایستگاه: 577 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `chrk-hajimemashite` · `chrk-konnichiwa` · `chrk-yoroshiku` · `introduction-etiquette`
-- مجموع تا پایان ایستگاه: 570 مدخل
+- مجموع تا پایان ایستگاه: 569 مدخل
 
 ### 7. `stn-fm01-05-grammar-qa` (grammar)
-- تا قبل این ایستگاه: 582 مدخل دانش
+- تا قبل این ایستگاه: 581 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `chrk-hai` · `desu-question` · `gr-desu-qa`
-- مجموع تا پایان ایستگاه: 569 مدخل
+- مجموع تا پایان ایستگاه: 568 مدخل
 
 ### 8. `stn-fm01-desune` (grammar)
-- تا قبل این ایستگاه: 585 مدخل دانش
+- تا قبل این ایستگاه: 584 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `desune-confirmation` · `gr-desune`
-- مجموع تا پایان ایستگاه: 568 مدخل
+- مجموع تا پایان ایستگاه: 567 مدخل
 
 ### 9. `stn-fm01-07-listen` (listen)
-- تا قبل این ایستگاه: 587 مدخل دانش
+- تا قبل این ایستگاه: 586 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `listen-mora-rhythm`
-- مجموع تا پایان ایستگاه: 567 مدخل
+- مجموع تا پایان ایستگاه: 566 مدخل
 
 ### 10. `stn-fm01-08-practice` (practice)
-- تا قبل این ایستگاه: 588 مدخل دانش
+- تا قبل این ایستگاه: 587 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `self-intro-practice`
-- مجموع تا پایان ایستگاه: 567 مدخل
+- مجموع تا پایان ایستگاه: 566 مدخل
 
 ### 11. `stn-fm01-09-integrate` (integrate)
-- تا قبل این ایستگاه: 589 مدخل دانش
+- تا قبل این ایستگاه: 588 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `self-intro-production`
-- مجموع تا پایان ایستگاه: 567 مدخل
+- مجموع تا پایان ایستگاه: 566 مدخل
 
 ### 12. `stn-fm01-10-reconnect` (anchor)
-- تا قبل این ایستگاه: 590 مدخل دانش
+- تا قبل این ایستگاه: 589 مدخل دانش
 - در این ایستگاه تدریس می‌شود: —
-- مجموع تا پایان ایستگاه: 566 مدخل
+- مجموع تا پایان ایستگاه: 565 مدخل
 
 ### 13. `stn-fm01-asking-person` (vocab)
-- تا قبل این ایستگاه: 590 مدخل دانش
+- تا قبل این ایستگاه: 589 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `asking-about-person` · `chrk-anokata-donata` · `voc-anokata`
-- مجموع تا پایان ایستگاه: 569 مدخل
-
-### 14. `stn-fm01-12-grammar-mo` (grammar)
-- تا قبل این ایستگاه: 593 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `gr-mo`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 15. `stn-fm01-11-vocab2` (vocab)
-- تا قبل این ایستگاه: 594 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `kankokujin-word` · `voc-kankokujin`
 - مجموع تا پایان ایستگاه: 568 مدخل
 
-### 16. `stn-fm01-13-grammar-dewa` (grammar)
-- تا قبل این ایستگاه: 596 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `gr-dewa-arimasen`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 17. `stn-fm01-14-expression` (expression)
-- تا قبل این ایستگاه: 597 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `chrk-iie`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 18. `stn-fm01-reactions` (expression)
-- تا قبل این ایستگاه: 598 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `chrk-soodesuka` · `chrk-wakarimashita` · `reaction-to-news`
-- مجموع تا پایان ایستگاه: 569 مدخل
-
-### 19. `stn-fm01-15-listen` (listen)
-- تا قبل این ایستگاه: 601 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `listen-mora-n`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 20. `stn-fm01-origin-words` (vocab)
-- تا قبل این ایستگاه: 602 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `origin-pattern` · `voc-kara` · `voc-kimashita`
-- مجموع تا پایان ایستگاه: 569 مدخل
-
-### 21. `stn-fm01-16-grammar-kara` (grammar)
-- تا قبل این ایستگاه: 605 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `gr-kara-kimashita`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 22. `stn-fm01-nationality-vs-origin` (grammar)
-- تا قبل این ایستگاه: 606 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `nationality-vs-origin`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 23. `stn-fm01-17-practice` (practice)
-- تا قبل این ایستگاه: 607 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `correction-origin-practice`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 24. `stn-fm01-18-integrate` (integrate)
-- تا قبل این ایستگاه: 608 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `final-mission`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 25. `stn-fm01-23-kanji` (kanji)
-- تا قبل این ایستگاه: 609 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `kj-4eba`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 26. `stn-fm01-kanji-kuni` (kanji)
-- تا قبل این ایستگاه: 610 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `kj-56fd`
-- مجموع تا پایان ایستگاه: 567 مدخل
-
-### 27. `stn-fm01-opt-countries` (deepdive)
-- تا قبل این ایستگاه: 611 مدخل دانش
-- در این ایستگاه تدریس می‌شود: —
+### 14. `stn-fm01-12-grammar-mo` (grammar)
+- تا قبل این ایستگاه: 592 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `gr-mo`
 - مجموع تا پایان ایستگاه: 566 مدخل
 
-### 28. `stn-fm01-opt-jobs` (deepdive)
-- تا قبل این ایستگاه: 611 مدخل دانش
-- در این ایستگاه تدریس می‌شود: `jobs-recognition`
+### 15. `stn-fm01-11-vocab2` (vocab)
+- تا قبل این ایستگاه: 593 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `kankokujin-word` · `voc-kankokujin`
 - مجموع تا پایان ایستگاه: 567 مدخل
+
+### 16. `stn-fm01-13-grammar-dewa` (grammar)
+- تا قبل این ایستگاه: 595 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `gr-dewa-arimasen`
+- مجموع تا پایان ایستگاه: 566 مدخل
+
+### 17. `stn-fm01-14-expression` (expression)
+- تا قبل این ایستگاه: 596 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `chrk-iie`
+- مجموع تا پایان ایستگاه: 566 مدخل
+
+### 18. `stn-fm01-reactions` (expression)
+- تا قبل این ایستگاه: 597 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `chrk-soodesuka` · `chrk-wakarimashita` · `reaction-to-news`
+- مجموع تا پایان ایستگاه: 568 مدخل
+
+### 19. `stn-fm01-15-listen` (listen)
+- تا قبل این ایستگاه: 600 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `listen-mora-n`
+- مجموع تا پایان ایستگاه: 566 مدخل
+
+### 20. `stn-fm01-origin-words` (vocab)
+- تا قبل این ایستگاه: 601 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `origin-pattern` · `voc-kara` · `voc-kimashita`
+- مجموع تا پایان ایستگاه: 568 مدخل
+
+### 21. `stn-fm01-16-grammar-kara` (grammar)
+- تا قبل این ایستگاه: 604 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `gr-kara-kimashita`
+- مجموع تا پایان ایستگاه: 566 مدخل
+
+### 22. `stn-fm01-nationality-vs-origin` (grammar)
+- تا قبل این ایستگاه: 605 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `nationality-vs-origin`
+- مجموع تا پایان ایستگاه: 566 مدخل
+
+### 23. `stn-fm01-17-practice` (practice)
+- تا قبل این ایستگاه: 606 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `correction-origin-practice`
+- مجموع تا پایان ایستگاه: 566 مدخل
+
+### 24. `stn-fm01-18-integrate` (integrate)
+- تا قبل این ایستگاه: 607 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `final-mission`
+- مجموع تا پایان ایستگاه: 566 مدخل
+
+### 25. `stn-fm01-23-kanji` (kanji)
+- تا قبل این ایستگاه: 608 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `kj-4eba`
+- مجموع تا پایان ایستگاه: 566 مدخل
+
+### 26. `stn-fm01-kanji-kuni` (kanji)
+- تا قبل این ایستگاه: 609 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `kj-56fd`
+- مجموع تا پایان ایستگاه: 566 مدخل
+
+### 27. `stn-fm01-opt-countries` (deepdive)
+- تا قبل این ایستگاه: 610 مدخل دانش
+- در این ایستگاه تدریس می‌شود: —
+- مجموع تا پایان ایستگاه: 565 مدخل
+
+### 28. `stn-fm01-opt-jobs` (deepdive)
+- تا قبل این ایستگاه: 610 مدخل دانش
+- در این ایستگاه تدریس می‌شود: `jobs-recognition`
+- مجموع تا پایان ایستگاه: 566 مدخل
 
 ### 29. `stn-fm01-opt-review-desu` (review)
-- تا قبل این ایستگاه: 612 مدخل دانش
+- تا قبل این ایستگاه: 611 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `review-desu`
-- مجموع تا پایان ایستگاه: 567 مدخل
+- مجموع تا پایان ایستگاه: 566 مدخل
 
 ### 30. `stn-fm01-opt-drill` (review)
-- تا قبل این ایستگاه: 613 مدخل دانش
+- تا قبل این ایستگاه: 612 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `drill-discrimination`
-- مجموع تا پایان ایستگاه: 567 مدخل
+- مجموع تا پایان ایستگاه: 566 مدخل
 
 ### 31. `stn-fm01-opt-idioms` (idiom)
-- تا قبل این ایستگاه: 614 مدخل دانش
+- تا قبل این ایستگاه: 613 مدخل دانش
 - در این ایستگاه تدریس می‌شود: `first-meeting-01:stn-fm01-opt-idioms:teach-idioms` · `idi-isseki-nichou` · `idi-nanakorobi-yaoki` · `idi-neko-no-te` · `idiom-first-meeting-01`
-- مجموع تا پایان ایستگاه: 571 مدخل
+- مجموع تا پایان ایستگاه: 570 مدخل
 
 > فهرست کامل شناسه‌های دانشِ هر ایستگاه (ماشین‌خوان) در `ops/content-studio/ch02/export/chapter-snapshot.json` → `registry.perStationKnowledge`.
 
@@ -916,14 +916,14 @@ targetConcept: gr-mo
 assessesConcepts: null
 lineRef: s-first-meeting-01-l9
 difficulty: 1
-promptFa: この جمله چه می‌گوید؟
+promptFa: این جمله چه می‌گوید؟
 promptJa: キムさんも ちゅうごくじんですか。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: کیم هم چینی است؟
+    label: پرسش می‌کند که آیا کیم هم چینی است
   - id: b
     label: کیم چینی نیست.
   - id: c
@@ -996,7 +996,7 @@ targetConcept: gr-kara-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この جمله چه می‌گوید؟
+promptFa: این جمله چه می‌گوید؟
 promptJa: かんこくから きました。
 promptJaReading: null
 audio: null
@@ -1038,7 +1038,7 @@ targetConcept: voc-daigaku
 assessesConcepts: null
 lineRef: s-first-meeting-01-l8
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: だいがく
 promptJaReading: null
 audio: null
@@ -1104,7 +1104,7 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: به صدای ん در میانهٔ واژه دقت کن.
-  f2HintFa: کشور، کره است.
+  f2HintFa: به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
   f3ExplainFa: かんこくじん = کره‌ای.
 assessmentRole: mastery_M2
 referenceBlockId: null
@@ -1448,8 +1448,8 @@ objectiveFa: با گوش‌دادن به نیمهٔ اول مکالمه، بفه
 knowledge:
   taughtHere:
     - greet-first-meeting
-  cumulativeBeforeCount: 566
-  cumulativeCount: 567
+  cumulativeBeforeCount: 565
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱ — اولین برخورد — فقط فهم فضای آشنایی
@@ -1575,14 +1575,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: یامادا پشت پیشخوان است و افراد دور یک میز نشسته‌اند.
-  f2HintFa: فضای گفت‌وگو، یک کافهٔ کوچک است.
+  f2HintFa: یامادا پشت پیشخوان است و به مهمان‌ها چای تعارف می‌کند؛ به شغل یامادا و رفتار مهمان‌ها دقت کن.
   f3ExplainFa: یامادا صاحب کافه است و میکی سورا را به آن‌جا آورده — پس مکان، کافه است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `greet-first-meeting`
 - صوت: —
-- Hint (F2): فضای گفت‌وگو، یک کافهٔ کوچک است.
+- Hint (F2): یامادا پشت پیشخوان است و به مهمان‌ها چای تعارف می‌کند؛ به شغل یامادا و رفتار مهمان‌ها دقت کن.
 
 ## بلوک 4 · `blk-a1-wrap` — wrap-up (جمع‌بندی)
 ```yaml blk:blk-a1-wrap
@@ -1643,8 +1643,8 @@ knowledge:
     - voc-san
     - voc-sensee
     - voc-watashi
-  cumulativeBeforeCount: 567
-  cumulativeCount: 571
+  cumulativeBeforeCount: 566
+  cumulativeCount: 570
 ---
 
 # ایستگاه ۲ — واژه‌های معرفی و نقش افراد
@@ -1989,8 +1989,8 @@ knowledge:
     - voc-chuugokujin
     - voc-iranjin
     - voc-nihonjin
-  cumulativeBeforeCount: 572
-  cumulativeCount: 570
+  cumulativeBeforeCount: 571
+  cumulativeCount: 569
 ---
 
 # ایستگاه ۳ — گفتن ملیت با 〜じん
@@ -2007,7 +2007,7 @@ knowledge:
 ```yaml blk:blk-nat-scene
 kind: scene
 id: blk-nat-scene
-titleFa: سه nationality، یک الگو
+titleFa: سه ملیت، یک الگو
 bodyFa: این سه واژه را جداگانه ببین. به بخش مشترکشان دقت کن؛ بعد خودت قانونش را کشف می‌کنی.
 ```
 
@@ -2356,8 +2356,8 @@ objectiveFa: یک جملهٔ سادهٔ خبری برای معرفی هویت ب
 knowledge:
   taughtHere:
     - gr-desu-identity
-  cumulativeBeforeCount: 576
-  cumulativeCount: 567
+  cumulativeBeforeCount: 575
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۴ — جملهٔ خبری — AはBです
@@ -2614,8 +2614,8 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: ですか سؤال می‌سازد؛ این جمله خبری است.
-  c: ですね تأیید می‌سازد، نه خبر.
+  b: صورت پرسشی سؤال می‌سازد؛ این جمله خبری است.
+  c: صورت تأییدی، تأیید می‌سازد نه خبر.
 production: null
 feedback:
   f1Fa: جمله خبری است، نه سؤال و نه تأیید.
@@ -2640,7 +2640,7 @@ assessesConcepts:
 lineRef: s-first-meeting-01-l3
 difficulty: 1
 promptFa: は در این جمله چه کار می‌کند؟
-promptJa: null
+promptJa: わたしは イランじんです。
 promptJaReading: null
 audio: null
 audioLineRef: null
@@ -2763,8 +2763,8 @@ objectiveFa: بفهم حذف موضوع ممکن است، اما اجباری ن
 knowledge:
   taughtHere:
     - sov-bridge-persian
-  cumulativeBeforeCount: 577
-  cumulativeCount: 567
+  cumulativeBeforeCount: 576
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۵ — چه وقت می‌توان موضوع را نگفت؟
@@ -2948,8 +2948,8 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: この جمله わたしは دارد؛ موضوع حذف نشده.
-  c: この جمله ソラさんは دارد؛ موضوع حذف نشده.
+  b: این جمله わたしは دارد؛ موضوع حذف نشده.
+  c: این جمله ソラさんは دارد؛ موضوع حذف نشده.
 production: null
 feedback:
   f1Fa: 'به آغاز جمله‌ها نگاه کن: کدام جمله わたしは ندارد؟'
@@ -3059,8 +3059,8 @@ knowledge:
     - chrk-konnichiwa
     - chrk-yoroshiku
     - introduction-etiquette
-  cumulativeBeforeCount: 578
-  cumulativeCount: 570
+  cumulativeBeforeCount: 577
+  cumulativeCount: 569
 ---
 
 # ایستگاه ۶ — شروع و پایان آشنایی
@@ -3388,8 +3388,8 @@ knowledge:
     - chrk-hai
     - desu-question
     - gr-desu-qa
-  cumulativeBeforeCount: 582
-  cumulativeCount: 569
+  cumulativeBeforeCount: 581
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۷ — سؤال بله/خیر با ですか
@@ -3568,7 +3568,7 @@ assessesConcepts:
   - desu-question
 lineRef: s-first-meeting-01-l7
 difficulty: 1
-promptFa: この جمله چه می‌گوید؟
+promptFa: این جمله چه می‌گوید؟
 promptJa: ソラさんは ちゅうごくじんですか。
 promptJaReading: null
 audio: null
@@ -3741,8 +3741,8 @@ knowledge:
   taughtHere:
     - desune-confirmation
     - gr-desune
-  cumulativeBeforeCount: 585
-  cumulativeCount: 568
+  cumulativeBeforeCount: 584
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۸ — تأیید با ですね
@@ -3892,52 +3892,49 @@ referenceBlockId: blk-g8-rule
 - صوت: —
 - Hint (F2): برای تأیید از ね استفاده کن.
 
-### سؤال `ex-fm01-g8-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+### سؤال `ex-fm01-g8-meaning` — gist-select (جست مکالمه) · d۱ · practice
 ```yaml ex:ex-fm01-g8-meaning
 op: keep
 id: ex-fm01-g8-meaning
-type: cloze
+type: gist-select
 targetSkill: grammar
 targetConcept: desune-confirmation
 assessesConcepts:
   - desune-confirmation
 lineRef: s-first-meeting-01-l5
 difficulty: 1
-promptFa: 'جای خالی را پر کن: «پس سورا هستید، درست است؟»'
-promptJa: ソラさん___。
+promptFa: 「ソラさんですね» چه کاری انجام می‌دهد؟
+promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: ですね
+    label: سؤال مستقیم می‌پرسد — «سورا هستید»
   - id: b
-    label: ですか
+    label: برداشت خودش را تأیید می‌خواهد — «پس سورا هستید، درست است»
   - id: c
-    label: です
-correctOptionId: a
-clozeTokens:
-  - ソラさん
-  - null
-  - 。
+    label: فقط خبر می‌دهد — «سورا است»
+correctOptionId: b
+clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: ですか سؤال مستقیم است، نه تأیید.
-  c: です جملهٔ خبری است، بدون نشانهٔ تأیید.
+  a: سؤال مستقیم با ですか ساخته می‌شود، نه ですね.
+  c: خبر ساده با です تمام می‌شود و تأیید طرف مقابل را نمی‌خواهد.
 production: null
 feedback:
-  f1Fa: این جمله تأیید می‌کند، نه سؤال مستقیم.
-  f2HintFa: برای تأیید، ね بعد از です می‌آید.
-  f3ExplainFa: ソラさんですね = پس سورا هستید، درست است؟
+  f1Fa: 'به پایان جمله دقت کن: این جمله با گویندهٔ مطمئن تفاوت دارد و با پرسش‌کننده هم فرق دارد.'
+  f2HintFa: جمله‌های خبری، پرسشی و تأییدی سه کار متفاوت دارند؛ این جمله با «درست است؟» هم‌خوان است.
+  f3ExplainFa: ソラさんですね = پس سورا هستید، درست است؟ — تأییدِ نرم با ですね.
 assessmentRole: practice
 referenceBlockId: blk-g8-rule
 ```
 - هدف: `desune-confirmation`
 - صوت: —
-- Hint (F2): برای تأیید، ね بعد از です می‌آید.
+- Hint (F2): جمله‌های خبری، پرسشی و تأییدی سه کار متفاوت دارند؛ این جمله با «درست است؟» هم‌خوان است.
 
 ### سؤال `ex-fm01-g8-aud` — audio-meaning (شنیدن → معنی) · d۱ · practice
 ```yaml ex:ex-fm01-g8-aud
@@ -4076,8 +4073,8 @@ objectiveFa: موراهای اصلی چند واژهٔ فصل را با دقت �
 knowledge:
   taughtHere:
     - listen-mora-rhythm
-  cumulativeBeforeCount: 587
-  cumulativeCount: 567
+  cumulativeBeforeCount: 586
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۹ — شنیدن کشش واکه‌ها و ضرب‌آهنگ
@@ -4373,8 +4370,8 @@ objectiveFa: واژگان و دو الگوی خبری/پرسشی را در جم�
 knowledge:
   taughtHere:
     - self-intro-practice
-  cumulativeBeforeCount: 588
-  cumulativeCount: 567
+  cumulativeBeforeCount: 587
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۰ — تمرین هدایت‌شدهٔ معرفی و سؤال
@@ -4789,8 +4786,8 @@ objectiveFa: یک معرفی کوتاه و شخصی بساز؛ نه بازساز
 knowledge:
   taughtHere:
     - self-intro-production
-  cumulativeBeforeCount: 589
-  cumulativeCount: 567
+  cumulativeBeforeCount: 588
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۱ — معرفی خودت در یک موقعیت تازه
@@ -4946,8 +4943,8 @@ titleFa: بازگشت به نیمهٔ دوم مکالمه
 objectiveFa: تغییر کلی موقعیت در نیمهٔ دوم را متوجه شو.
 knowledge:
   taughtHere: []
-  cumulativeBeforeCount: 590
-  cumulativeCount: 566
+  cumulativeBeforeCount: 589
+  cumulativeCount: 565
 ---
 
 # ایستگاه ۱۲ — بازگشت به نیمهٔ دوم مکالمه
@@ -5173,8 +5170,8 @@ knowledge:
     - asking-about-person
     - chrk-anokata-donata
     - voc-anokata
-  cumulativeBeforeCount: 590
-  cumulativeCount: 569
+  cumulativeBeforeCount: 589
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۱۳ — پرسیدن دربارهٔ یک شخص
@@ -5240,7 +5237,7 @@ targetConcept: voc-anokata
 assessesConcepts: null
 lineRef: s-first-meeting-01-l7
 difficulty: 1
-promptFa: この عبارت چه معنایی دارد؟
+promptFa: این عبارت چه معنایی دارد؟
 promptJa: あの方
 promptJaReading: null
 audio: null
@@ -5283,7 +5280,7 @@ targetConcept: chrk-anokata-donata
 assessesConcepts: null
 lineRef: s-first-meeting-01-l7
 difficulty: 1
-promptFa: この واژه چه می‌پرسد؟
+promptFa: این واژه چه می‌پرسد؟
 promptJa: どなた
 promptJaReading: null
 audio: null
@@ -5525,8 +5522,8 @@ objectiveFa: بگو فرد دیگری نیز در همان دسته قرار م�
 knowledge:
   taughtHere:
     - gr-mo
-  cumulativeBeforeCount: 593
-  cumulativeCount: 567
+  cumulativeBeforeCount: 592
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۴ — افزودن معنی «هم» با も
@@ -5619,7 +5616,7 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
   b: は موضوع جمله را مشخص می‌کند، نه معنی «هم».
-  c: か سؤال می‌سازد و در جایگاه も نمی‌نشیند.
+  c: か سؤال می‌سازد و در جایگاه نشانهٔ «هم» نمی‌نشیند.
 production: null
 feedback:
   f1Fa: این جمله می‌گوید «کیم هم» در همان دسته است.
@@ -5679,52 +5676,49 @@ referenceBlockId: blk-g14-rule
 - صوت: —
 - Hint (F2): همان نشانهٔ «هم».
 
-### سؤال `ex-fm01-g14-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+### سؤال `ex-fm01-g14-meaning` — gist-select (جست مکالمه) · d۱ · practice
 ```yaml ex:ex-fm01-g14-meaning
 op: keep
 id: ex-fm01-g14-meaning
-type: cloze
+type: gist-select
 targetSkill: grammar
 targetConcept: gr-mo
 assessesConcepts:
   - gr-mo
 lineRef: s-first-meeting-01-l9
 difficulty: 1
-promptFa: 'جای خالی را پر کن: «کیم هم چینی است؟»'
-promptJa: キムさん___ ちゅうごくじんですか。
+promptFa: 「キムさんも ちゅうごくじんですか» چه معنایی دارد؟
+promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: も
+    label: پرسش می‌کند که آیا کیم هم چینی است
   - id: b
-    label: は
+    label: پرسش می‌کند که آیا کیم چینی است (بدون معنی «هم»)
   - id: c
-    label: か
+    label: خبر می‌دهد که کیم چینی نیست
 correctOptionId: a
-clozeTokens:
-  - キムさん
-  - null
-  - ' ちゅうごくじんですか。'
+clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: は موضوع را مشخص می‌کند، نه «هم».
-  c: か سؤال می‌سازد و در جایگاه も نمی‌نشیند.
+  b: بدون も فقط پرسش دربارهٔ کیم است؛ も او به گروه قبلی اضافه می‌کند.
+  c: این جمله پرسش است و نفی ندارد.
 production: null
 feedback:
-  f1Fa: این جمله می‌گوید «کیم هم» در همان دسته است.
-  f2HintFa: نشانه‌ای که معنی «هم» می‌دهد.
-  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟
+  f1Fa: 'به ذرهٔ پس از نام نگاه کن: این جمله فقط دربارهٔ خودِ کیم نمی‌پرسد.'
+  f2HintFa: یک ذره موضوع را معرفی می‌کند و ذرهٔ دیگری او را به دستهٔ قبلی اضافه می‌کند.
+  f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟ — も معنی «هم» می‌دهد.
 assessmentRole: practice
 referenceBlockId: blk-g14-rule
 ```
 - هدف: `gr-mo`
 - صوت: —
-- Hint (F2): نشانه‌ای که معنی «هم» می‌دهد.
+- Hint (F2): یک ذره موضوع را معرفی می‌کند و ذرهٔ دیگری او را به دستهٔ قبلی اضافه می‌کند.
 
 ### سؤال `ex-fm01-g14-response` — word-order (چیدن قطعه‌ها به ترتیب) · d۱ · practice
 ```yaml ex:ex-fm01-g14-response
@@ -5877,8 +5871,8 @@ knowledge:
   taughtHere:
     - kankokujin-word
     - voc-kankokujin
-  cumulativeBeforeCount: 594
-  cumulativeCount: 568
+  cumulativeBeforeCount: 593
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۱۵ — واژهٔ «اهل کره»
@@ -5963,14 +5957,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: به صدای ん در میانهٔ واژه دقت کن.
-  f2HintFa: 'کشور، کره است: kankoku.'
+  f2HintFa: به تعداد موراها و صدای ん در میانهٔ واژه گوش کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
   f3ExplainFa: かんこくじん = کره‌ای (اهل کره).
 assessmentRole: practice
 referenceBlockId: blk-v15-card-kankokujin
 ```
 - هدف: `voc-kankokujin`
 - صوت: صوت مستقل واژه (voc-kankokujin)
-- Hint (F2): کشور، کره است: kankoku.
+- Hint (F2): به تعداد موراها و صدای ん در میانهٔ واژه گوش کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
 
 ### سؤال `ex-fm01-v15-meaning` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
 ```yaml ex:ex-fm01-v15-meaning
@@ -5982,7 +5976,7 @@ targetConcept: voc-kankokujin
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: かんこくじん
 promptJaReading: null
 audio: null
@@ -6006,14 +6000,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: به بخش かんこく دقت کن.
-  f2HintFa: کشور، کره است.
+  f2HintFa: به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
   f3ExplainFa: かんこくじん = کره‌ای (اهل کره).
 assessmentRole: practice
 referenceBlockId: blk-v15-card-kankokujin
 ```
 - هدف: `voc-kankokujin`
 - صوت: —
-- Hint (F2): کشور، کره است.
+- Hint (F2): به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
 
 ### سؤال `ex-fm01-v15-cloze` — cloze (جای‌خالی الگو) · d۱ · practice
 ```yaml ex:ex-fm01-v15-cloze
@@ -6114,7 +6108,7 @@ assessesConcepts:
   - voc-kankokujin
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: 'この واژه را کانا‌به‌کانا بخوان:'
+promptFa: 'این واژه را کانا‌به‌کانا بخوان:'
 promptJa: かんこくじん
 promptJaReading: null
 audio: null
@@ -6154,7 +6148,7 @@ id: blk-v15-wrap
 titleFa: かんこくじん
 itemsFa:
   - かんこくじん = کره‌ای / اهل کره.
-  - この واژه را با ちゅうごくじん (چینی) قاطی نکن؛ آغاز و میانهٔ واژه فرق دارد.
+  - این واژه را با ちゅうごくじん (چینی) قاطی نکن؛ آغاز و میانهٔ واژه فرق دارد.
 ```
 
 
@@ -6194,8 +6188,8 @@ objectiveFa: یک هویت را به شکل مؤدبانه رد کن.
 knowledge:
   taughtHere:
     - gr-dewa-arimasen
-  cumulativeBeforeCount: 596
-  cumulativeCount: 567
+  cumulativeBeforeCount: 595
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۶ — منفی مؤدبانه با ではありません
@@ -6450,7 +6444,7 @@ id: blk-g16-wrap
 titleFa: نیست، مؤدبانه
 itemsFa:
   - A は B です → A は B では ありません.
-  - この فصل فقط では ありません را آموزش می‌دهد؛ じゃありません بعداً.
+  - این فصل فقط では ありません را آموزش می‌دهد؛ じゃありません بعداً.
 ```
 
 
@@ -6489,8 +6483,8 @@ objectiveFa: یک حدس نادرست را رد کن و اطلاعات درست 
 knowledge:
   taughtHere:
     - chrk-iie
-  cumulativeBeforeCount: 597
-  cumulativeCount: 567
+  cumulativeBeforeCount: 596
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۷ — رد و اصلاح مؤدبانه با いいえ
@@ -6764,8 +6758,8 @@ knowledge:
     - chrk-soodesuka
     - chrk-wakarimashita
     - reaction-to-news
-  cumulativeBeforeCount: 598
-  cumulativeCount: 569
+  cumulativeBeforeCount: 597
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۱۸ — واکنش به اطلاعات تازه
@@ -6807,19 +6801,20 @@ assessesConcepts: null
 lineRef: s-first-meeting-01-l11
 difficulty: 1
 promptFa: 'جای خالی را پر کن: «آهان، این‌طور است.»'
-promptJa: ___か。
+promptJa: そう___か。
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: そう
+    label: はい
   - id: b
-    label: わかり
+    label: です
   - id: c
-    label: いいえ
-correctOptionId: a
+    label: ました
+correctOptionId: b
 clozeTokens:
+  - そう
   - null
   - か。
 chunks: null
@@ -6827,64 +6822,62 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: わかりました اعلام فهمیدن است، نه واکنش به خبر.
-  c: いいえ رد است.
+  a: はい پاسخ مثبت است، نه بخشی از این واکنش.
+  c: ました پایان گذشتهٔ فعل است (わかりました).
 production: null
 feedback:
-  f1Fa: واکنش به خبر تازه با عبارت «این‌طور است» گفته می‌شود.
-  f2HintFa: بخش اول این عبارت را انتخاب کن.
+  f1Fa: واکنش به خبر تازه با «آهان، این‌طور است» گفته می‌شود.
+  f2HintFa: بخش میانی این عبارت را انتخاب کن؛ همان کلمهٔ مؤدبانه‌ای که وسط واکنش می‌نشیند.
   f3ExplainFa: そうですか = آهان، این‌طور است.
 assessmentRole: practice
 referenceBlockId: blk-e18-card-soodesuka
 ```
 - هدف: `chrk-soodesuka`
 - صوت: —
-- Hint (F2): بخش اول این عبارت را انتخاب کن.
+- Hint (F2): بخش میانی این عبارت را انتخاب کن؛ همان کلمهٔ مؤدبانه‌ای که وسط واکنش می‌نشیند.
 
-### سؤال `ex-fm01-e18-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+### سؤال `ex-fm01-e18-meaning` — gist-select (جست مکالمه) · d۱ · practice
 ```yaml ex:ex-fm01-e18-meaning
 op: keep
 id: ex-fm01-e18-meaning
-type: cloze
+type: gist-select
 targetSkill: expression
 targetConcept: chrk-soodesuka
 assessesConcepts: null
 lineRef: s-first-meeting-01-l11
 difficulty: 1
-promptFa: 'جای خالی را پر کن: «آهان، این‌طور است.»'
-promptJa: ___か。
+promptFa: 「そうですか» چه واکنشی نشان می‌دهد؟
+promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: そう
+    label: آهان، این‌طور است — واکنش به خبر تازه
   - id: b
-    label: わかり
+    label: متوجه شدم — اعلام فهمیدن
   - id: c
-    label: いいえ
+    label: نه — ردّ حرف طرف
 correctOptionId: a
-clozeTokens:
-  - null
-  - か。
+clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: わかりました اعلام فهمیدن است.
-  c: いいえ رد است.
+  b: اعلام فهمیدن با わかりました است.
+  c: ردّ با いいえ است؛ そうですか خبر تازه را می‌پذیرد.
 production: null
 feedback:
-  f1Fa: واکنش به خبر تازه با عبارت «این‌طور است» گفته می‌شود.
-  f2HintFa: بخش اول این عبارت را انتخاب کن.
-  f3ExplainFa: そうですか = آهان، این‌طور است.
+  f1Fa: به خبر تازه گوش داده‌ای و می‌خواهی واکنشت را بگویی.
+  f2HintFa: این عبارت نه اعلام فهمیدن است (わかりました) و نه ردّ (いいえ).
+  f3ExplainFa: そうですか = «آهان، این‌طور است» — واکنش به خبر تازه.
 assessmentRole: practice
 referenceBlockId: blk-e18-card-soodesuka
 ```
 - هدف: `chrk-soodesuka`
 - صوت: —
-- Hint (F2): بخش اول این عبارت را انتخاب کن.
+- Hint (F2): این عبارت نه اعلام فهمیدن است (わかりました) و نه ردّ (いいえ).
 
 ### سؤال `ex-fm01-e18-soodesuka` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-e18-soodesuka
@@ -7034,8 +7027,8 @@ objectiveFa: صدای ん را به‌عنوان یک واحد ریتمی کام
 knowledge:
   taughtHere:
     - listen-mora-n
-  cumulativeBeforeCount: 601
-  cumulativeCount: 567
+  cumulativeBeforeCount: 600
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۹ — شنیدن و نگه‌داشتن صدای ん
@@ -7223,14 +7216,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: به ん در میانهٔ واژه دقت کن.
-  f2HintFa: کشور، کره است.
+  f2HintFa: به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
   f3ExplainFa: かんこくじん = کره‌ای.
 assessmentRole: practice
 referenceBlockId: blk-l19-rule
 ```
 - هدف: `voc-kankokujin` + `listen-mora-n`
 - صوت: صوت مستقل واژه (voc-kankokujin)
-- Hint (F2): کشور، کره است.
+- Hint (F2): به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
 
 ### سؤال `ex-fm01-l19-mp` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
 ```yaml ex:ex-fm01-l19-mp
@@ -7330,8 +7323,8 @@ knowledge:
     - origin-pattern
     - voc-kara
     - voc-kimashita
-  cumulativeBeforeCount: 602
-  cumulativeCount: 569
+  cumulativeBeforeCount: 601
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۲۰ — واژه‌های «از» و «آمدن»
@@ -7387,7 +7380,7 @@ targetConcept: voc-kara
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: 〜から
 promptJaReading: null
 audio: null
@@ -7410,7 +7403,7 @@ distractorRationaleFa:
   c: در = で؛ برای مکان انجام کار است.
 production: null
 feedback:
-  f1Fa: この واژه بعد از مکان می‌آید و مبدأ را نشان می‌دهد.
+  f1Fa: این واژه بعد از مکان می‌آید و مبدأ را نشان می‌دهد.
   f2HintFa: برای «از کره آمدم» از این واژه استفاده می‌شود.
   f3ExplainFa: 'から = از (مبدأ)؛ بعد از مکان می‌نشیند: かんこくから = از کره.'
 assessmentRole: practice
@@ -7430,7 +7423,7 @@ targetConcept: voc-kimashita
 assessesConcepts: null
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: きました
 promptJaReading: null
 audio: null
@@ -7453,7 +7446,7 @@ distractorRationaleFa:
   c: ایستاد = とまりました؛ ربطی به این الگو ندارد.
 production: null
 feedback:
-  f1Fa: この واژه شکل مؤدبانهٔ گذشتهٔ فعل آمدن است.
+  f1Fa: این واژه شکل مؤدبانهٔ گذشتهٔ فعل آمدن است.
   f2HintFa: برای «از جایی آمده‌ام» استفاده می‌شود.
   f3ExplainFa: きました = آمدم / آمد (گذشتهٔ مؤدبانهٔ آمدن). در این فصل فقط در الگوی 〜から きました.
 assessmentRole: practice
@@ -7527,7 +7520,7 @@ distractorRationaleFa:
   c: زمان = に؛ این واژه مبدأ است.
 production: null
 feedback:
-  f1Fa: この واژه بعد از مکان می‌آید.
+  f1Fa: این واژه بعد از مکان می‌آید.
   f2HintFa: برای «از کجا آمدن» استفاده می‌شود.
   f3ExplainFa: から = از؛ مبدأ حرکت یا آمدن را نشان می‌دهد.
 assessmentRole: practice
@@ -7637,7 +7630,7 @@ id: blk-o20-wrap
 titleFa: دو جزء، یک الگو
 itemsFa:
   - から = از (مبدأ)؛ きました = آمدم / آمد.
-  - この دو را با じん (ملیت) قاطی نکن؛ خاستگاه با から きました گفته می‌شود.
+  - این دو را با じん (ملیت) قاطی نکن؛ خاستگاه با から きました گفته می‌شود.
 ```
 
 
@@ -7677,8 +7670,8 @@ objectiveFa: بتوانی بگویی از کجا آمده‌ای.
 knowledge:
   taughtHere:
     - gr-kara-kimashita
-  cumulativeBeforeCount: 605
-  cumulativeCount: 567
+  cumulativeBeforeCount: 604
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۱ — گفتن خاستگاه — 〜から きました
@@ -7860,7 +7853,7 @@ assessesConcepts:
   - gr-kara-kimashita
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この جمله چه می‌گوید؟
+promptFa: این جمله چه می‌گوید؟
 promptJa: かんこくから きました。
 promptJaReading: null
 audio: null
@@ -7945,7 +7938,7 @@ id: blk-g21-wrap
 titleFa: از کجا آمده‌ام
 itemsFa:
   - A から きました = از A آمده‌ام.
-  - この الگو را به همهٔ زمان‌ها یا همهٔ کاربردهای から تعمیم نده؛ در این فصل فقط همین‌قدر.
+  - این الگو را به همهٔ زمان‌ها یا همهٔ کاربردهای から تعمیم نده؛ در این فصل فقط همین‌قدر.
 ```
 
 
@@ -7985,8 +7978,8 @@ objectiveFa: بدانی ملیت و محل آمدن دو پرسش متفاوت�
 knowledge:
   taughtHere:
     - nationality-vs-origin
-  cumulativeBeforeCount: 606
-  cumulativeCount: 567
+  cumulativeBeforeCount: 605
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۲ — تفاوت ملیت و خاستگاه
@@ -8253,7 +8246,7 @@ id: blk-n22-wrap
 titleFa: دو سؤال، دو پاسخ
 itemsFa:
   - ملیت → 〜じん؛ خاستگاه → 〜から きました.
-  - この دو را در سؤال و پاسخ با هم قاطی نکن.
+  - این دو را در سؤال و پاسخ با هم قاطی نکن.
 ```
 
 
@@ -8293,8 +8286,8 @@ objectiveFa: مفاهیم بخش دوم را در چند موقعیت متفاو
 knowledge:
   taughtHere:
     - correction-origin-practice
-  cumulativeBeforeCount: 607
-  cumulativeCount: 567
+  cumulativeBeforeCount: 606
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۳ — تمرین اصلاح حدس و گفتن خاستگاه
@@ -8488,7 +8481,7 @@ assessesConcepts:
   - nationality-vs-origin
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この جمله دربارهٔ چیست؟
+promptFa: این جمله دربارهٔ چیست؟
 promptJa: かんこくじんです。
 promptJaReading: null
 audio: null
@@ -8507,7 +8500,7 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: خاستگاه با から きました گفته می‌شود.
+  b: برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.
   c: زبان با 〜ご ساخته می‌شود که در این فصل هدف نیست.
 production: null
 feedback:
@@ -8612,8 +8605,8 @@ objectiveFa: به یک حدس اشتباه پاسخ بده، اطلاعات در
 knowledge:
   taughtHere:
     - final-mission
-  cumulativeBeforeCount: 608
-  cumulativeCount: 567
+  cumulativeBeforeCount: 607
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۴ — مأموریت پایانی — گفت‌وگوی واقعی و کوتاه
@@ -8707,7 +8700,7 @@ production:
   modelAnswerFa: نه، من ایرانی هستم. از ایران آمده‌ام.
   checklistFa:
     - حدس اشتباه را با いいえ واضح رد کردم.
-    - ملیت را با الگوی 〜じن بیان کردم.
+    - ملیت را با الگوی 〜じん بیان کردم.
     - خاستگاه را با 〜から きました گفتم.
     - پاسخم مؤدبانه و قابل‌فهم بود.
   hintFa: 'سه بخش را در نظر بگیر: رد مؤدبانه با いいえ، ملیت با نام کشور + じん، و خاستگاه با مکان + から きました.'
@@ -8773,8 +8766,8 @@ objectiveFa: معنی 人 و خوانش آن را در واژه‌های ملی�
 knowledge:
   taughtHere:
     - kj-4eba
-  cumulativeBeforeCount: 609
-  cumulativeCount: 567
+  cumulativeBeforeCount: 608
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۵ — کانجی 人 — انسان / شخص
@@ -8845,14 +8838,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: این کانجی در واژه‌های ملیت این فصل هم دیده می‌شود.
-  f2HintFa: در にほんじん و ちゅうごくじن، بخش آخر همین کانجی است.
+  f2HintFa: در にほんじん و ちゅうごくじん، بخش آخر همین کانجی است.
   f3ExplainFa: 人 = انسان / شخص. در واژه‌های ملیت این فصل، じん خوانده می‌شود.
 assessmentRole: practice
 referenceBlockId: blk-kj25-card-hito
 ```
 - هدف: `kj-4eba`
 - صوت: —
-- Hint (F2): در にほんじん و ちゅうごくじن، بخش آخر همین کانجی است.
+- Hint (F2): در にほんじん و ちゅうごくじん، بخش آخر همین کانجی است.
 
 ### سؤال `ex-fm01-kj25-reading` — audio-meaning (شنیدن → معنی) · d۲ · practice
 ```yaml ex:ex-fm01-kj25-reading
@@ -9012,7 +9005,7 @@ production: null
 feedback:
   f1Fa: به شکل آخر واژه‌های ملیت نگاه کن.
   f2HintFa: کانجی 人 در واژه‌های ملیت دیده می‌شود.
-  f3ExplainFa: にほんじن حاوی 人 است؛ だいがく و さん این کانجی را ندارند.
+  f3ExplainFa: にほんじん حاوی 人 است؛ だいがく و さん این کانجی را ندارند.
 assessmentRole: practice
 referenceBlockId: blk-kj25-card-hito
 ```
@@ -9078,8 +9071,8 @@ objectiveFa: معنی 国 و خوانش آن را در واژه‌های همی�
 knowledge:
   taughtHere:
     - kj-56fd
-  cumulativeBeforeCount: 610
-  cumulativeCount: 567
+  cumulativeBeforeCount: 609
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۶ — کانجی 国 — کشور
@@ -9143,7 +9136,7 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: دانشگاه = だいがく؛ این کانجی کشور است.
+  a: دانشگاه = だいがく؛ خوانش こく در این واژه نیست.
   c: استاد = せんせい؛ ربطی به 国 ندارد.
 production: null
 feedback:
@@ -9188,7 +9181,7 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: ごく خوانش 国 در ちゅうごく است، نه در かんこく.
+  b: خوانش این کانجی در نام دو کشوری که یاد گرفتی دیده می‌شود؛ واژهٔ «کره» خوانش دیگری دارد.
   c: くに خوانش مستقلِ 国 است، نه خوانش آن در این واژه.
 production: null
 feedback:
@@ -9306,7 +9299,7 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
   b: اهل = じん؛ این بخش دوم واژه است.
-  c: مردم در این واژه با じن بیان می‌شود، نه 国.
+  c: مردم در این واژه با じん بیان می‌شود، نه 国.
 production: null
 feedback:
   f1Fa: به دو بخش واژه دقت کن.
@@ -9376,8 +9369,8 @@ titleFa: گسترش الگوی کشور و ملیت (اختیاری)
 objectiveFa: الگوی «نام کشور + じん» را روی چند نمونهٔ تازه ببین.
 knowledge:
   taughtHere: []
-  cumulativeBeforeCount: 611
-  cumulativeCount: 566
+  cumulativeBeforeCount: 610
+  cumulativeCount: 565
 ---
 
 # ایستگاه ۲۷ — گسترش الگوی کشور و ملیت (اختیاری)
@@ -9484,7 +9477,7 @@ assessesConcepts:
   - country-pattern
 lineRef: null
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: アメリカじん
 promptJaReading: null
 audio: null
@@ -9602,7 +9595,7 @@ id: blk-od27-wrap
 titleFa: الگوی کشور
 itemsFa:
   - الگوی «نام کشور + じん» را برای کشورهای دیگر هم استفاده کن.
-  - この ایستگاه اختیاری است.
+  - این ایستگاه اختیاری است.
 ```
 
 
@@ -9642,8 +9635,8 @@ objectiveFa: چند واژهٔ شغلی را برای شناخت بیشتر بب
 knowledge:
   taughtHere:
     - jobs-recognition
-  cumulativeBeforeCount: 611
-  cumulativeCount: 567
+  cumulativeBeforeCount: 610
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۸ — شغل‌ها و معرفی نقش (اختیاری)
@@ -9661,7 +9654,7 @@ knowledge:
 kind: scene
 id: blk-od28-scene
 titleFa: چهار نقش شغلی
-bodyFa: この واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، いしゃ = پزشک、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه.
+bodyFa: این واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، いしゃ = پزشک、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه.
 ```
 
 ## بلوک 2 · `blk-od28-examples` — example-set (مجموعهٔ مثال (پلکان fading))
@@ -9708,7 +9701,7 @@ assessesConcepts:
   - jobs-recognition
 lineRef: null
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: エンジニア
 promptJaReading: null
 audio: null
@@ -9752,7 +9745,7 @@ assessesConcepts:
   - jobs-recognition
 lineRef: null
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: いしゃ
 promptJaReading: null
 audio: null
@@ -9796,7 +9789,7 @@ assessesConcepts:
   - jobs-recognition
 lineRef: null
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: がくせい
 promptJaReading: null
 audio: null
@@ -9881,7 +9874,7 @@ id: blk-od28-wrap
 titleFa: شغل‌ها
 itemsFa:
   - エンジニア = مهندس · いしゃ = پزشک · がくせい = دانشجو.
-  - この واژه‌ها پیش‌نیاز مسیر اصلی نیستند.
+  - این واژه‌ها پیش‌نیاز مسیر اصلی نیستند.
 ```
 
 
@@ -9923,8 +9916,8 @@ objectiveFa: سه تمرین کوتاه برای تشخیص موضوع، ساخ�
 knowledge:
   taughtHere:
     - review-desu
-  cumulativeBeforeCount: 612
-  cumulativeCount: 567
+  cumulativeBeforeCount: 611
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۹ — تمرین کوتاه は و です (اختیاری)
@@ -9942,7 +9935,7 @@ knowledge:
 kind: scene
 id: blk-or29-scene
 titleFa: سه تمرین کوتاه
-bodyFa: この تمرین‌ها فقط برای تثبیت は و です هستند؛ چیز تازه‌ای آموزش داده نمی‌شود.
+bodyFa: این تمرین‌ها فقط برای تثبیت は و です هستند؛ چیز تازه‌ای آموزش داده نمی‌شود.
 ```
 
 ## بلوک 2 · `blk-or29-drill` — exercise (تمرین)
@@ -9993,14 +9986,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: بعد از نام، نشانهٔ موضوع می‌آید.
-  f2HintFa: この نشانه در این نقش «وا» خوانده می‌شود.
+  f2HintFa: این نشانه در این نقش «وا» خوانده می‌شود.
   f3ExplainFa: ソラさんは ちゅうごくじんです = سورا چینی است.
 assessmentRole: practice
 referenceBlockId: blk-or29-scene
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): この نشانه در این نقش «وا» خوانده می‌شود.
+- Hint (F2): این نشانه در این نقش «وا» خوانده می‌شود.
 
 ### سؤال `ex-fm01-or29-prod` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-or29-prod
@@ -10077,8 +10070,8 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: この جمله موضوع را سورا می‌کند، نه گوینده.
-  c: この ترکیب از نظر دستوری درست نیست.
+  b: این جمله موضوع را سورا می‌کند، نه گوینده.
+  c: این ترکیب از نظر دستوری درست نیست.
 production: null
 feedback:
   f1Fa: وقتی موضوع معلوم است، می‌توان わたしは را حذف کرد.
@@ -10143,8 +10136,8 @@ objectiveFa: چند تمایز دشوار این فصل را در چهار سؤ�
 knowledge:
   taughtHere:
     - drill-discrimination
-  cumulativeBeforeCount: 613
-  cumulativeCount: 567
+  cumulativeBeforeCount: 612
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۳۰ — تمرین تمایزهای دشوار (اختیاری)
@@ -10257,7 +10250,7 @@ distractorRationaleFa:
   c: か سؤال می‌سازد و در این جایگاه نمی‌نشیند.
 production: null
 feedback:
-  f1Fa: برای معنی «هم» از も استفاده کن.
+  f1Fa: نشانه‌ای که «هم» را می‌رساند، پس از نامِ شخص می‌نشیند.
   f2HintFa: は موضوع را مشخص می‌کند، نه «هم».
   f3ExplainFa: キムさんも ちゅうごくじんですか = کیم هم چینی است؟
 assessmentRole: practice
@@ -10297,19 +10290,19 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: この جمله دربارهٔ ملیت است.
-  c: この جمله سؤال دربارهٔ ملیت است، نه خاستگاه.
+  b: این جمله دربارهٔ ملیت است.
+  c: این جمله سؤال دربارهٔ ملیت است، نه خاستگاه.
 production: null
 feedback:
   f1Fa: به から きました دقت کن.
-  f2HintFa: خاستگاه با から きました گفته می‌شود.
+  f2HintFa: برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.
   f3ExplainFa: かんこくから きました = از کره آمده‌ام — خاستگاه.
 assessmentRole: practice
 referenceBlockId: blk-or30-scene
 ```
 - هدف: `nationality-vs-origin`
 - صوت: —
-- Hint (F2): خاستگاه با から きました گفته می‌شود.
+- Hint (F2): برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.
 
 ### سؤال `ex-fm01-or30-n` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
 ```yaml ex:ex-fm01-or30-n
@@ -10405,8 +10398,8 @@ knowledge:
     - idi-nanakorobi-yaoki
     - idi-neko-no-te
     - idiom-first-meeting-01
-  cumulativeBeforeCount: 614
-  cumulativeCount: 571
+  cumulativeBeforeCount: 613
+  cumulativeCount: 570
 ---
 
 # ایستگاه ۳۱ — اصطلاحات ژاپنی: اصطلاح، ضرب‌المثل، ترکیب چهارکانجی

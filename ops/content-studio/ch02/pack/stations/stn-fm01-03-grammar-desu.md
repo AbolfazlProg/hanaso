@@ -31,8 +31,8 @@ objectiveFa: یک جملهٔ سادهٔ خبری برای معرفی هویت ب
 knowledge:
   taughtHere:
     - gr-desu-identity
-  cumulativeBeforeCount: 576
-  cumulativeCount: 567
+  cumulativeBeforeCount: 575
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۴ — جملهٔ خبری — AはBです
@@ -289,8 +289,8 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: ですか سؤال می‌سازد؛ این جمله خبری است.
-  c: ですね تأیید می‌سازد، نه خبر.
+  b: صورت پرسشی سؤال می‌سازد؛ این جمله خبری است.
+  c: صورت تأییدی، تأیید می‌سازد نه خبر.
 production: null
 feedback:
   f1Fa: جمله خبری است، نه سؤال و نه تأیید.
@@ -315,7 +315,7 @@ assessesConcepts:
 lineRef: s-first-meeting-01-l3
 difficulty: 1
 promptFa: は در این جمله چه کار می‌کند؟
-promptJa: null
+promptJa: わたしは イランじんです。
 promptJaReading: null
 audio: null
 audioLineRef: null

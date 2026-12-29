@@ -222,7 +222,12 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   const countByKey = new Map(categories.map((c) => [c.key, c.count]));
   const itemsByKey = new Map(categories.map((c) => [c.key, c.items]));
   const requested = (await searchParams).tab as LibraryTabKey | undefined;
-  const tab: LibraryTabKey = LIBRARY_TABS.some((t) => t.key === requested) ? requested! : 'kana';
+  /* LEARNER-QA L3-0020: without an explicit tab the repository opens on the
+   * learner's FIRST POPULATED category — the fixed «kana» default showed a
+   * learner with 93 word cards an empty kana list («موردی … پیدا نشد»). */
+  const requestedValid = LIBRARY_TABS.some((t) => t.key === requested);
+  const firstPopulated = LIBRARY_TABS.find((t) => (countByKey.get(t.key) ?? 0) > 0)?.key;
+  const tab: LibraryTabKey = requestedValid ? requested! : (firstPopulated ?? 'kana');
   const accountDoor = await resolveAccountDoor();
 
   const TABS = LIBRARY_TABS.map((t) => ({

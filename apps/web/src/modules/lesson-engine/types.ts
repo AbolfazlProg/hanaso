@@ -195,6 +195,11 @@ export const engineStepSchema = z.object({
           itemsFa: z.array(z.string().min(1).max(200)).min(1).max(4),
         })
         .optional(),
+      /* LEARNER-QA L3-0037 (documented additive): a display step may declare an
+       * in-app writing practice for its characters; the compile lowers it onto
+       * the runtime writing-practice block (the shared writing engine) and the
+       * card's Persian text becomes the instruction line. */
+      writingPractice: z.array(z.string().min(1).max(4)).min(1).max(4).optional(),
     })
     .optional(),
   interaction: engineInteractionSchema.nullable().default(null),
@@ -220,6 +225,10 @@ export const engineStationSchema = z.object({
   type: z.enum(['teaching', 'practice', 'review']),
   /** ONE measurable sentence (station-blueprint §۱ QC1). */
   objectiveFa: z.string().min(4).max(200),
+  /** LEARNER-QA L3-0008: the short learner-facing heading shown on the station
+   * page, the journey and the gate's remediation list. Absent → the intro's
+   * first 60 chars (the historical fallback), never the objective sentence. */
+  titleFa: z.string().min(2).max(60).optional(),
   prerequisites: z.array(z.string()).default([]),
   intro: z
     .object({

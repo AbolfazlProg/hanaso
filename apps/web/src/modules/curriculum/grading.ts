@@ -162,6 +162,10 @@ function correctKeyTexts(ex: GradableExercise): string[] {
   const texts: string[] = [];
   const correctOption = ex.options?.find((o) => o.id === ex.correctOptionId);
   if (correctOption) texts.push(correctOption.label);
+  /* The no-leak law (R3) is per TILE for ordering answers: a tile named in a
+   * pre-reveal hint is a piece of the answer and is masked. (LEARNER-QA L3-0012
+   * keeps this law; the fix for the «…» hints is in the authored hints, which
+   * must not name tiles — see the Lesson-2 transfer hints.) */
   if (ex.correctOrder) {
     for (const id of ex.correctOrder) {
       const chunk = ex.chunks?.find((c) => c.id === id);
@@ -171,7 +175,7 @@ function correctKeyTexts(ex: GradableExercise): string[] {
   if (ex.acceptedChipOrder) {
     for (const id of ex.acceptedChipOrder) {
       const chip = ex.chips?.find((c) => c.id === id);
-      if (chip) texts.push(chip.ja);
+      if (chip && chip.ja !== '___NAME___') texts.push(chip.ja);
     }
   }
   if (ex.production?.modelAnswerJa) texts.push(ex.production.modelAnswerJa);

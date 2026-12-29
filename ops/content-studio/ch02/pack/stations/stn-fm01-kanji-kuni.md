@@ -31,8 +31,8 @@ objectiveFa: معنی 国 و خوانش آن را در واژه‌های همی�
 knowledge:
   taughtHere:
     - kj-56fd
-  cumulativeBeforeCount: 610
-  cumulativeCount: 567
+  cumulativeBeforeCount: 609
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۶ — کانجی 国 — کشور
@@ -96,7 +96,7 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  a: دانشگاه = だいがく؛ این کانجی کشور است.
+  a: دانشگاه = だいがく؛ خوانش こく در این واژه نیست.
   c: استاد = せんせい؛ ربطی به 国 ندارد.
 production: null
 feedback:
@@ -141,7 +141,7 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: ごく خوانش 国 در ちゅうごく است، نه در かんこく.
+  b: خوانش این کانجی در نام دو کشوری که یاد گرفتی دیده می‌شود؛ واژهٔ «کره» خوانش دیگری دارد.
   c: くに خوانش مستقلِ 国 است، نه خوانش آن در این واژه.
 production: null
 feedback:
@@ -259,7 +259,7 @@ chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
   b: اهل = じん؛ این بخش دوم واژه است.
-  c: مردم در این واژه با じن بیان می‌شود، نه 国.
+  c: مردم در این واژه با じん بیان می‌شود، نه 国.
 production: null
 feedback:
   f1Fa: به دو بخش واژه دقت کن.

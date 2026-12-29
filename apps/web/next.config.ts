@@ -42,6 +42,14 @@ const nextConfig: NextConfig = {
   // the platform preview gateway) must reach dev resources (HMR websocket,
   // fonts) — Next 16 blocks cross-origin dev requests by default.
   allowedDevOrigins: ['127.0.0.1', 'localhost', 'preview-chat-7136d8b9-b732-4cbc-9520-cec5d6a587f1.space-z.ai'],
+  /* LEARNER-QA L3-0001: the short, guessable auth paths (a learner typing
+   * hanaso.ir/login got a 404) resolve to the real auth routes. */
+  async redirects() {
+    return [
+      { source: '/login', destination: '/auth/login', permanent: true },
+      { source: '/signup', destination: '/auth/signup', permanent: true },
+    ];
+  },
   async headers() {
     return [
       /* account-security-push-email CP7 — the baseline security headers

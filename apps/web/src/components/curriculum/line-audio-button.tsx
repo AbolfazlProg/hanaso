@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AudioSentenceButton } from '@/components/patterns/audio-button';
 import { fa } from '@/messages/fa';
+import { isRealAudioUrl } from '@/modules/audio/real-audio';
 
 export interface LineAudioButtonProps {
   lineId: string;
@@ -34,6 +35,9 @@ export interface LineAudioButtonProps {
    *  replay (the owner's rule for listening questions). */
   autoPlay?: boolean;
   onPlayed?: () => void;
+  /** LEARNER-QA L3-0017: render the honest «not ready yet» note next to a
+   * disabled control (default on; a caller that shows its own note opts out). */
+  showMissingNote?: boolean;
 }
 
 export function LineAudioButton(props: LineAudioButtonProps) {
@@ -49,9 +53,14 @@ export function LineAudioButton(props: LineAudioButtonProps) {
     rate = 1,
     autoPlay = false,
     onPlayed,
+    showMissingNote = true,
   } = props;
   const ref = useRef<HTMLAudioElement | null>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'playing'>('idle');
+  /* LEARNER-QA L3-0017: a chapter without real line audio (or a placeholder
+   * URL) gets an honestly DISABLED control plus the same note the PoC scene
+   * shows — never a button that plays a sine tone as if it were the sentence. */
+  const realAudio = audioAvailable && isRealAudioUrl(audioUrl);
 
   // Issue #103-bug: reset the cached element whenever the target asset changes —
   // otherwise the first card's Audio (old url) keeps playing on later cards.
@@ -70,12 +79,22 @@ export function LineAudioButton(props: LineAudioButtonProps) {
   }, []);
 
   const play = useCallback(() => {
-    if (!audioAvailable) return;
+    if (!realAudio) return;
+    /* LEARNER-QA L3-0039: the control is a real toggle — pressing while the
+     * line plays pauses it (the pause glyph used to restart playback). */
+    if (ref.current && !ref.current.paused && !ref.current.ended) {
+      ref.current.pause();
+      return;
+    }
     if (!ref.current) {
       const el = new Audio(audioUrl);
       el.playbackRate = rate;
       el.addEventListener('loadstart', () => setState('loading'));
-      el.addEventListener('canplay', () => setState('playing'));
+      /* LEARNER-QA L3-0039: the «playing» face follows REAL playback (the
+       * `playing` event), never `canplay` — a blocked autoplay used to leave
+       * the pause glyph on screen while nothing played. */
+      el.addEventListener('playing', () => setState('playing'));
+      el.addEventListener('pause', () => setState((st) => (st === 'playing' ? 'idle' : st)));
       el.addEventListener('ended', () => {
         setState('idle');
         onPlayed?.();
@@ -93,7 +112,10 @@ export function LineAudioButton(props: LineAudioButtonProps) {
       ref.current = el;
     }
     void ref.current.play().catch(() => setState('idle'));
-  }, [audioAvailable, audioUrl, audioUrlFallback, onPlayed, rate]);
+  }, [realAudio, audioUrl, audioUrlFallback, onPlayed, rate]);
+  const toggle = useCallback(() => {
+    void play();
+  }, [play]);
 
   // Addendum-5 §3 — auto-play once at question start (a short beat after the
   // mount/reset effect, so the element exists and the page has settled).
@@ -104,7 +126,7 @@ export function LineAudioButton(props: LineAudioButtonProps) {
     // `play` is stable per asset; autoPlay flips only on question change
   }, [autoPlay, play]);
 
-  return (
+  const button = (
     <AudioSentenceButton
       /* JOURNEY-FIX 2026-11-23 §۶ (no internal ids in learner-facing text): the
        * raw line/asset id (e.g. «s-first-meeting-01-l3») used to ride inside the
@@ -113,9 +135,21 @@ export function LineAudioButton(props: LineAudioButtonProps) {
        * stays a prop for the effect keys, never learner copy. */
       aria-label={label ?? fa.curriculum.playLine}
       state={state}
-      disabled={disabled || !audioAvailable}
-      onClick={play}
+      disabled={disabled || !realAudio}
+      onClick={toggle}
       className={className}
     />
   );
+
+  if (!realAudio && showMissingNote) {
+    return (
+      <span className="inline-flex flex-wrap items-center gap-2">
+        {button}
+        <span className="text-caption leading-[var(--leading-fa)] text-ink-soft" data-audio-missing-note>
+          {fa.curriculum.audioNotReady}
+        </span>
+      </span>
+    );
+  }
+  return button;
 }

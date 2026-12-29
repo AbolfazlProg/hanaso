@@ -180,16 +180,25 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
     }
   }, [answers, chapterSlug, ex, ordered, record, selected]);
 
+  /* LEARNER-QA L3-0033: the intro promises a listening question only when the
+   * bank really has one (the Lesson-2 bank is 24 text items — the static copy
+   * promised sound that never came). */
+  const hasListening = exercises.some(
+    (e) =>
+      e.type === 'kana-listening' || e.type === 'rule-listening' || e.type === 'listen-minimal-pair' || !!e.promptAudio,
+  );
+  const gateLead = hasListening
+    ? fa.curriculum.gateLead
+    : fa.curriculum.gateLead.replace(/\s*در پرسش‌های شنیداری فقط صدا (داری|دادی)\.?/, '').trim();
+
   if (phase === 'intro') {
     return (
       <div className="flex flex-col gap-5 rounded-md border-2 border-shu bg-card p-6">
         <h2 className="text-h2 font-bold">{fa.curriculum.gateTitle}</h2>
-        <p className="text-body leading-[var(--leading-fa)] text-ink">{fa.curriculum.gateLead}</p>
+        <p className="text-body leading-[var(--leading-fa)] text-ink">{gateLead}</p>
         <div className="flex flex-col gap-2 rounded-md bg-surface-warm p-4">
           <p className="text-body font-bold">{fa.curriculum.gateReplay}</p>
-          <p className="text-small text-ink-soft">
-            اگر جایی از فصل برایت تازه مانده، مسیر ایستگاه‌ها را دوباره ببین. در پرسش‌های شنیداری فقط صدا داری.
-          </p>
+          <p className="text-small text-ink-soft">اگر جایی از فصل برایت تازه مانده، مسیر ایستگاه‌ها را دوباره ببین.</p>
           <Link
             href={`/learn/${chapterSlug}/journey`}
             className="flex h-11 w-fit items-center gap-2 rounded-md border border-ai px-5 text-body font-bold text-ai transition-colors hover:bg-indigo-wash"
@@ -273,12 +282,34 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
                 </li>
               ))}
             </ul>
-            <Link
-              href={`/learn/${chapterSlug}/journey`}
-              className="flex h-11 w-fit items-center gap-2 rounded-md border border-ink-faint px-5 text-body font-bold text-ink transition-colors hover:bg-surface-warm"
-            >
-              {fa.curriculum.backToJourney}
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              {/* LEARNER-QA L3-0034: the «もう一度» seal looked like a button but
+                  was inert — the learner had no way to retake the gate from here.
+                  Grading stays server-side (the loop count is the server's). */}
+              <button
+                type="button"
+                onClick={() => {
+                  setAnswers({});
+                  setSelected(null);
+                  setOrdered([]);
+                  setFeedback(null);
+                  setResult(null);
+                  setIndex(0);
+                  setPhase('questions');
+                }}
+                data-gate-retry
+                className="flex h-11 items-center gap-2 rounded-md bg-indigo px-5 text-body font-bold text-paper transition-[background-color,translate] hover:bg-indigo-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
+              >
+                {fa.curriculum.gateRetry}
+                <RotateCcw aria-hidden className="size-4" />
+              </button>
+              <Link
+                href={`/learn/${chapterSlug}/journey`}
+                className="flex h-11 items-center gap-2 rounded-md border border-ink-faint px-5 text-body font-bold text-ink transition-colors hover:bg-surface-warm"
+              >
+                {fa.curriculum.backToJourney}
+              </Link>
+            </div>
           </>
         )}
       </div>
@@ -296,7 +327,7 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
           {fa.curriculum.gateQuestion} {faNum(index + 1)} {fa.curriculum.gateOf} {faNum(exercises.length)}
         </p>
         <p className="text-caption text-ink-faint">
-          {faNum(answeredCount)} از {faNum(exercises.length)}
+          {fa.curriculum.gateAnsweredCount}: {faNum(answeredCount)} از {faNum(exercises.length)}
         </p>
       </header>
 
@@ -496,8 +527,11 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
             </p>
           ) : null}
           {feedback.explainFa ? (
+            /* LEARNER-QA L3-0035: the authored explanation often opens with
+               «پاسخ درست: …» — the same answer the line above already shows.
+               Only the explanation itself is rendered. */
             <p className="ja-instruct text-small leading-[var(--leading-fa)] text-ink-soft">
-              <SmartMixedFaJaText text={feedback.explainFa} />
+              <SmartMixedFaJaText text={gateExplanation(feedback.explainFa)} />
             </p>
           ) : null}
         </div>
@@ -573,6 +607,14 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
       </div>
     </div>
   );
+}
+
+/** LEARNER-QA L3-0035: drop a leading «پاسخ درست: <answer> — » from a gate explanation. */
+export function gateExplanation(explainFa: string): string {
+  const withReason = explainFa.replace(/^\s*پاسخ درست:\s*[^—]*?\s*—\s*/, '');
+  if (withReason !== explainFa && withReason.length > 0) return withReason;
+  const bare = explainFa.replace(/^\s*پاسخ درست:\s*/, '');
+  return bare.length > 0 ? bare : explainFa;
 }
 
 function faNum(n: number): string {
