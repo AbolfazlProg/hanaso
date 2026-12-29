@@ -53,13 +53,21 @@ beforeEach(() => {
         return new Response(
           JSON.stringify({
             ok: true,
-            data: { correct: false, correctLabel: 'の', correctOptionId: 'o1', explainFa: 'پاسخ درست: しごとの しりょう — پیوند の.' },
+            data: {
+              correct: false,
+              correctLabel: 'の',
+              correctOptionId: 'o1',
+              explainFa: 'پاسخ درست: しごとの しりょう — پیوند の.',
+            },
           }),
           { status: 200 },
         );
       }
       return new Response(
-        JSON.stringify({ ok: true, data: { outcome: 'remediate', remediationStations: ['stn-a'], wrongByMeasure: {} } }),
+        JSON.stringify({
+          ok: true,
+          data: { outcome: 'remediate', remediationStations: ['stn-a'], wrongByMeasure: {} },
+        }),
         { status: 200, headers: { 'content-type': 'application/json' } },
       );
     }),

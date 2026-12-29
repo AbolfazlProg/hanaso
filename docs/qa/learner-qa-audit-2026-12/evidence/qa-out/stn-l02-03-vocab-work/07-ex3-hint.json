@@ -1,26 +1,22 @@
 {
- "exercise": 3,
- "key": {
-  "id": "ex-stn-l02-03-vocab-work-w4",
-  "type": "response-select",
-  "prompt": "آیا 仕事（しごと）یعنی «محلِ کار»؟",
-  "options": [
-   "نه — یعنی «خودِ کار و مسئولیت»",
-   "بله، درست است",
-   "نه — یعنی «یکسان»"
-  ],
-  "correctLabel": "نه — یعنی «خودِ کار و مسئولیت»",
-  "allLabels": null,
-  "order": null,
-  "modelJa": null,
-  "feedback": {
-   "f1Fa": "«کار» را با «جایی که کار می‌کنی» اشتباه نگیر.",
-   "f2HintFa": "به معنی واژهٔ دوم دقت کن.",
-   "f3ExplainFa": "しごと = کار؛ わたしの しごと = کارِ من."
+  "exercise": 3,
+  "key": {
+    "id": "ex-stn-l02-03-vocab-work-w4",
+    "type": "response-select",
+    "prompt": "آیا 仕事（しごと）یعنی «محلِ کار»؟",
+    "options": ["نه — یعنی «خودِ کار و مسئولیت»", "بله، درست است", "نه — یعنی «یکسان»"],
+    "correctLabel": "نه — یعنی «خودِ کار و مسئولیت»",
+    "allLabels": null,
+    "order": null,
+    "modelJa": null,
+    "feedback": {
+      "f1Fa": "«کار» را با «جایی که کار می‌کنی» اشتباه نگیر.",
+      "f2HintFa": "به معنی واژهٔ دوم دقت کن.",
+      "f3ExplainFa": "しごと = کار؛ わたしの しごと = کارِ من."
+    },
+    "template": null,
+    "promptJa": null
   },
-  "template": null,
-  "promptJa": null
- },
- "parseError": true,
- "raw": "ERR  spawnSync agent-browser EAGAIN"
+  "parseError": true,
+  "raw": "ERR  spawnSync agent-browser EAGAIN"
 }

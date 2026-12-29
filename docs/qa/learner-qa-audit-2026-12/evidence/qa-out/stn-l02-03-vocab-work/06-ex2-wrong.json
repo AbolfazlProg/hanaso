@@ -1,26 +1,22 @@
 {
- "exercise": 2,
- "key": {
-  "id": "ex-stn-l02-03-vocab-work-w2",
-  "type": "response-select",
-  "prompt": "آیا 会社（かいしゃ）یعنی «خودِ کار»؟",
-  "options": [
-   "نه — یعنی «شرکت، محل کار»",
-   "بله، درست است",
-   "نه — یعنی «مدارک»"
-  ],
-  "correctLabel": "نه — یعنی «شرکت، محل کار»",
-  "allLabels": null,
-  "order": null,
-  "modelJa": null,
-  "feedback": {
-   "f1Fa": "سازمان یا مکان، یا خودِ فعالیت؟",
-   "f2HintFa": "かいしゃ جایی است که در آن کار می‌کنیم.",
-   "f3ExplainFa": "かいしゃ = شرکت/محل کار."
+  "exercise": 2,
+  "key": {
+    "id": "ex-stn-l02-03-vocab-work-w2",
+    "type": "response-select",
+    "prompt": "آیا 会社（かいしゃ）یعنی «خودِ کار»؟",
+    "options": ["نه — یعنی «شرکت، محل کار»", "بله، درست است", "نه — یعنی «مدارک»"],
+    "correctLabel": "نه — یعنی «شرکت، محل کار»",
+    "allLabels": null,
+    "order": null,
+    "modelJa": null,
+    "feedback": {
+      "f1Fa": "سازمان یا مکان، یا خودِ فعالیت؟",
+      "f2HintFa": "かいしゃ جایی است که در آن کار می‌کنیم.",
+      "f3ExplainFa": "かいしゃ = شرکت/محل کار."
+    },
+    "template": null,
+    "promptJa": null
   },
-  "template": null,
-  "promptJa": null
- },
- "parseError": true,
- "raw": "ERR  spawnSync agent-browser EAGAIN"
+  "parseError": true,
+  "raw": "ERR  spawnSync agent-browser EAGAIN"
 }

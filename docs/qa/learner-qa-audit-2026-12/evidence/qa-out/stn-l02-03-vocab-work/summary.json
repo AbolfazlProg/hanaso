@@ -1,564 +1,537 @@
 {
- "station": "stn-l02-03-vocab-work",
- "chapter": "n5-lesson-02",
- "slides": 22,
- "exercises": 8,
- "errors": [
-  {
-   "n": 1,
-   "ex": 1,
-   "error": "correct option not found",
-   "key": "おなじ",
-   "labels": [
-    "بله، درست است",
-    "نه — یعنی «یکسان»",
-    "نه — یعنی «خودِ کار و مسئولیت»"
-   ],
-   "slide": "۱۱/۱۸"
-  },
-  {
-   "n": 2,
-   "ex": 2,
-   "error": "correct option not found",
-   "key": "نه — یعنی «شرکت، محل کار»",
-   "labels": [
-    "بله، درست است",
-    "نه — یعنی «یکسان» یک گزینهٔ نادرست حذف شد",
-    "نه — یعنی «خودِ کار و مسئولیت»"
-   ],
-   "slide": "۱۱/۱۸"
-  },
-  {
-   "n": 21,
-   "error": "no key",
-   "exercise": 9
-  }
- ],
- "probes": [
-  {
-   "n": 1,
-   "kind": "exercise",
-   "slide": "۱۱/۱۸",
-   "desktop": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 2,
-   "kind": "exercise",
-   "slide": "۱۱/۱۸",
-   "desktop": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 3,
-   "kind": "exercise",
-   "slide": "۱۱/۱۸",
-   "desktop": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 4,
-   "kind": "teach",
-   "slide": "۱۱/۱۸",
-   "desktop": {
-    "islands": 10,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 10,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 5,
-   "kind": "exercise",
-   "slide": "۱۲/۱۸",
-   "desktop": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 6,
-   "kind": "teach",
-   "slide": "۱۲/۱۸",
-   "desktop": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 3,
-    "ltr": 5,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 6,
-   "kind": "exercise",
-   "slide": "۱۳/۱۸",
-   "desktop": {
-    "islands": 3,
-    "ltr": 5,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 3,
-    "ltr": 5,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 7,
-   "kind": "teach",
-   "slide": "۱۳/۱۸",
-   "desktop": {
-    "islands": 3,
-    "ltr": 6,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 9,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 8,
-   "kind": "exercise",
-   "slide": "۱۵/۱۸",
-   "desktop": {
-    "islands": 5,
-    "ltr": 5,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 5,
-    "ltr": 5,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 9,
-   "kind": "teach",
-   "slide": "۱۵/۱۸",
-   "desktop": {
-    "islands": 5,
-    "ltr": 6,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 5,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 10,
-   "kind": "exercise",
-   "slide": "۱۷/۱۸",
-   "desktop": {
-    "islands": 4,
-    "ltr": 2,
-    "raw": [
-     "JA-RAW: かいしゃ",
-     "JA-RAW: しりょう"
-    ],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 4,
-    "ltr": 2,
-    "raw": [
-     "JA-RAW: かいしゃ",
-     "JA-RAW: しりょう"
-    ],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 11,
-   "kind": "teach",
-   "slide": "۱۷/۱۸",
-   "desktop": {
-    "islands": 4,
-    "ltr": 2,
-    "raw": [
-     "JA-RAW: かいしゃ",
-     "JA-RAW: しりょう"
-    ],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 12,
-   "kind": "complete",
-   "slide": "۱۸/۱۸",
-   "desktop": {
-    "islands": 3,
-    "ltr": 0,
-    "raw": [
-     "JA-RAW: 藍",
-     "JA-RAW: 染"
-    ],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": [
-     "مرور دوبارهٔ این ایستگاه"
-    ]
-   },
-   "mobile": {
-    "islands": 3,
-    "ltr": 0,
-    "raw": [
-     "JA-RAW: 藍",
-     "JA-RAW: 染"
-    ],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": [
-     "مرور دوبارهٔ این ایستگاه"
-    ]
-   }
-  },
-  {
-   "n": 13,
-   "kind": "teach",
-   "slide": "۱/۱۸",
-   "desktop": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 14,
-   "kind": "teach",
-   "slide": "۲/۱۸",
-   "desktop": {
-    "islands": 5,
-    "ltr": 8,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 5,
-    "ltr": 8,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 15,
-   "kind": "teach",
-   "slide": "۳/۱۸",
-   "desktop": {
-    "islands": 7,
-    "ltr": 8,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 7,
-    "ltr": 8,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 16,
-   "kind": "teach",
-   "slide": "۴/۱۸",
-   "desktop": {
-    "islands": 7,
-    "ltr": 9,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 7,
-    "ltr": 9,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 17,
-   "kind": "exercise",
-   "slide": "۵/۱۸",
-   "desktop": {
-    "islands": 3,
-    "ltr": 4,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 3,
-    "ltr": 4,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 18,
-   "kind": "teach",
-   "slide": "۵/۱۸",
-   "desktop": {
-    "islands": 3,
-    "ltr": 5,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 5,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 19,
-   "kind": "teach",
-   "slide": "۷/۱۸",
-   "desktop": {
-    "islands": 4,
-    "ltr": 9,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 4,
-    "ltr": 9,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 20,
-   "kind": "teach",
-   "slide": "۸/۱۸",
-   "desktop": {
-    "islands": 6,
-    "ltr": 8,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 6,
-    "ltr": 8,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  },
-  {
-   "n": 21,
-   "kind": "exercise",
-   "slide": "۹/۱۸",
-   "desktop": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   },
-   "mobile": {
-    "islands": 6,
-    "ltr": 0,
-    "raw": [],
-    "detached": [],
-    "overflowX": 0,
-    "clipped": [],
-    "tiny": []
-   }
-  }
- ]
+  "station": "stn-l02-03-vocab-work",
+  "chapter": "n5-lesson-02",
+  "slides": 22,
+  "exercises": 8,
+  "errors": [
+    {
+      "n": 1,
+      "ex": 1,
+      "error": "correct option not found",
+      "key": "おなじ",
+      "labels": ["بله، درست است", "نه — یعنی «یکسان»", "نه — یعنی «خودِ کار و مسئولیت»"],
+      "slide": "۱۱/۱۸"
+    },
+    {
+      "n": 2,
+      "ex": 2,
+      "error": "correct option not found",
+      "key": "نه — یعنی «شرکت، محل کار»",
+      "labels": ["بله، درست است", "نه — یعنی «یکسان» یک گزینهٔ نادرست حذف شد", "نه — یعنی «خودِ کار و مسئولیت»"],
+      "slide": "۱۱/۱۸"
+    },
+    {
+      "n": 21,
+      "error": "no key",
+      "exercise": 9
+    }
+  ],
+  "probes": [
+    {
+      "n": 1,
+      "kind": "exercise",
+      "slide": "۱۱/۱۸",
+      "desktop": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 2,
+      "kind": "exercise",
+      "slide": "۱۱/۱۸",
+      "desktop": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 3,
+      "kind": "exercise",
+      "slide": "۱۱/۱۸",
+      "desktop": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 4,
+      "kind": "teach",
+      "slide": "۱۱/۱۸",
+      "desktop": {
+        "islands": 10,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 10,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 5,
+      "kind": "exercise",
+      "slide": "۱۲/۱۸",
+      "desktop": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 6,
+      "kind": "teach",
+      "slide": "۱۲/۱۸",
+      "desktop": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 3,
+        "ltr": 5,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 6,
+      "kind": "exercise",
+      "slide": "۱۳/۱۸",
+      "desktop": {
+        "islands": 3,
+        "ltr": 5,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 3,
+        "ltr": 5,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 7,
+      "kind": "teach",
+      "slide": "۱۳/۱۸",
+      "desktop": {
+        "islands": 3,
+        "ltr": 6,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 9,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 8,
+      "kind": "exercise",
+      "slide": "۱۵/۱۸",
+      "desktop": {
+        "islands": 5,
+        "ltr": 5,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 5,
+        "ltr": 5,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 9,
+      "kind": "teach",
+      "slide": "۱۵/۱۸",
+      "desktop": {
+        "islands": 5,
+        "ltr": 6,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 5,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 10,
+      "kind": "exercise",
+      "slide": "۱۷/۱۸",
+      "desktop": {
+        "islands": 4,
+        "ltr": 2,
+        "raw": ["JA-RAW: かいしゃ", "JA-RAW: しりょう"],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 4,
+        "ltr": 2,
+        "raw": ["JA-RAW: かいしゃ", "JA-RAW: しりょう"],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 11,
+      "kind": "teach",
+      "slide": "۱۷/۱۸",
+      "desktop": {
+        "islands": 4,
+        "ltr": 2,
+        "raw": ["JA-RAW: かいしゃ", "JA-RAW: しりょう"],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 12,
+      "kind": "complete",
+      "slide": "۱۸/۱۸",
+      "desktop": {
+        "islands": 3,
+        "ltr": 0,
+        "raw": ["JA-RAW: 藍", "JA-RAW: 染"],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": ["مرور دوبارهٔ این ایستگاه"]
+      },
+      "mobile": {
+        "islands": 3,
+        "ltr": 0,
+        "raw": ["JA-RAW: 藍", "JA-RAW: 染"],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": ["مرور دوبارهٔ این ایستگاه"]
+      }
+    },
+    {
+      "n": 13,
+      "kind": "teach",
+      "slide": "۱/۱۸",
+      "desktop": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 14,
+      "kind": "teach",
+      "slide": "۲/۱۸",
+      "desktop": {
+        "islands": 5,
+        "ltr": 8,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 5,
+        "ltr": 8,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 15,
+      "kind": "teach",
+      "slide": "۳/۱۸",
+      "desktop": {
+        "islands": 7,
+        "ltr": 8,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 7,
+        "ltr": 8,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 16,
+      "kind": "teach",
+      "slide": "۴/۱۸",
+      "desktop": {
+        "islands": 7,
+        "ltr": 9,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 7,
+        "ltr": 9,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 17,
+      "kind": "exercise",
+      "slide": "۵/۱۸",
+      "desktop": {
+        "islands": 3,
+        "ltr": 4,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 3,
+        "ltr": 4,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 18,
+      "kind": "teach",
+      "slide": "۵/۱۸",
+      "desktop": {
+        "islands": 3,
+        "ltr": 5,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 5,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 19,
+      "kind": "teach",
+      "slide": "۷/۱۸",
+      "desktop": {
+        "islands": 4,
+        "ltr": 9,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 4,
+        "ltr": 9,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 20,
+      "kind": "teach",
+      "slide": "۸/۱۸",
+      "desktop": {
+        "islands": 6,
+        "ltr": 8,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 6,
+        "ltr": 8,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    },
+    {
+      "n": 21,
+      "kind": "exercise",
+      "slide": "۹/۱۸",
+      "desktop": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      },
+      "mobile": {
+        "islands": 6,
+        "ltr": 0,
+        "raw": [],
+        "detached": [],
+        "overflowX": 0,
+        "clipped": [],
+        "tiny": []
+      }
+    }
+  ]
 }
