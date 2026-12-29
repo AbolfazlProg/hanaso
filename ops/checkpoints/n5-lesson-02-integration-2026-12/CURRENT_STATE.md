@@ -81,9 +81,12 @@ only documented, minimal engine gaps are closed (each with a written reason).
       same optional station — kills the by-reading collision with lesson-02's
       registered 会社; pack + payload regenerated via the official extract →
       generate pipeline)
-- [~] CP5 — release IN FLIGHT (replacement agent): format blocker fixed, local
-      suite green (223/2442), independent QA re-run PASS — next: CI → merge →
-      GHCR release → VPS apply → production verify
+- [x] CP5 — COMPLETE (replacement agent, 2026-12-29): PR #331 squash-merged
+      (main 627616af) + release 1.1.0-hanaso56-r01 applied (tier-1/2a/2b green);
+      the post-deploy QA caught the CONTENT-080 runtime 404 (see CP5b) → PR #332
+      squash-merged (main 86bcf1e7) + release 1.1.0-hanaso57-r01 applied and
+      VERIFIED: journey 200 with all 30 stations in order, /learn index + the
+      chapter page render, production-verify.yml PUBLIC OK.
 
 ## CP2-CP4 integration notes (the honest record)
 
@@ -105,3 +108,18 @@ only documented, minimal engine gaps are closed (each with a written reason).
   mode; no fake audio anywhere; kj-wri rides the real KanjiVG-backed writing
   review (母.svg/父.svg vendored), the in-station stroke cards stay
   non-graded visual practice.
+
+## Final state (2026-12-29 — mission complete)
+
+- Production: **1.1.0-hanaso57-r01** @ 86bcf1e7 (digest sha256:8a87df4d…) —
+  hanaso.ir serves it; n5-lesson-02 is LIVE: 30/30 stations on the journey
+  endpoint (anchor available, the rest behind the authored prerequisite chain),
+  the /learn index + the chapter page render, production-verify PUBLIC OK.
+- Rollback anchor kept on the VPS: 627616af (r56).
+- The one open content waiver (kana かぞく hostword, issue #330) is documented
+  with its fix mission (TASK-HANASO-KANAHOSTWORD330) — out of scope here.
+- Honest limitations: stations 7/19 are text/written-awareness activities (no
+  audio assets — the dialogue rides silent-reading mode); kj-wri rides the
+  existing KanjiVG-backed review; no real-device mobile/desktop visual pass
+  was possible from the sandbox — verification was via the public HTTP
+  surface + the CI compose smoke.

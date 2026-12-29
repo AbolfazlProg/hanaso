@@ -126,3 +126,20 @@
   published chapters (the qa loop run before the test landed it).
 - Next: PR → CI → release v1.1.0-hanaso57-r01 → VPS apply → production
   verify (journey endpoint + the station walk).
+
+## CP5c — MISSION COMPLETE (2026-12-29)
+
+- PR #332 (CP5b) CI green (pull_request run 52488787818: verify + compose-smoke
+  both success after the add/add fallout from the #331 squash was resolved by
+  rebasing the fix branch onto main 627616af), squash-merged → main 86bcf1e7.
+- Release v1.1.0-hanaso57-r01 (run 52490307613, digest sha256:8a87df4d…) +
+  VPS apply (worktree /tmp/hanaso-apply @ 86bcf1e7): tier-1 OK, tier-2a OK,
+  tier-2b OK — https://hanaso.ir serves 86bcf1e7.
+- PRODUCTION VERIFIED (the mission's final QA):
+  · /api/curriculum/journey?chapter=n5-lesson-02 → HTTP 200 with ALL 30
+    stations in the authored order (stn-l02-01-anchor available, the rest
+    locked behind the authored chain — the honest fresh-learner state);
+  · /learn + /learn/n5-lesson-02 → HTTP 200, chapter renders
+    (この人は誰ですか);
+  · production-verify.yml run 52491279081 → PUBLIC OK;
+  · the r56 404 is closed.
