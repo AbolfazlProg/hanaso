@@ -15,6 +15,7 @@
  * sound here — the sound equals the answer for those types.
  */
 import { useCallback, useEffect, useState } from 'react';
+import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
 import Link from 'next/link';
 import { ArrowLeft, Ear, Loader2, Repeat2, RotateCcw, Volume2 } from 'lucide-react';
 import { fa } from '@/messages/fa';
@@ -419,7 +420,9 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
                   onClick={() => setSelected(opt.id)}
                   className={`min-h-11 rounded-md border px-4 py-3 text-start text-body transition-colors ${state}`}
                 >
-                  <span dir="auto">{opt.label}</span>
+                  {/* L02-QUALITY-REMEDIATION 2026-12: a mixed Persian/Japanese option label
+                      renders through the shared engine, never a raw dir="auto" span. */}
+                  <MixedFaJaText text={opt.label} />
                 </button>
               );
             })}

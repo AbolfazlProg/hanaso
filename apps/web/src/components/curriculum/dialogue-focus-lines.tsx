@@ -24,6 +24,7 @@
  * and gets this view from the standard structure — no per-lesson code.
  */
 import { useEffect, useRef } from 'react';
+import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
 import { MessagesSquare, Quote } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
@@ -167,8 +168,12 @@ function FocusLineCard({
           <Quote aria-hidden className="size-3.5 shrink-0" />
           {fa.curriculum.dialogueFocusTeaches}:
           {line.teaches.map((id) => (
-            <span key={id} dir="auto" className="rounded-full border border-ink-faint px-2 py-0.5">
-              {itemLabels?.[id] ?? id}
+            /* L02-QUALITY-REMEDIATION 2026-12: the label is «term — Persian gloss»;
+                dir="auto" picked LTR from the leading Japanese and mirrored the
+                whole chip against the RTL page — the shared engine isolates the
+                runs instead. */
+            <span key={id} className="rounded-full border border-ink-faint px-2 py-0.5">
+              <MixedFaJaText text={itemLabels?.[id] ?? id} />
             </span>
           ))}
         </p>
