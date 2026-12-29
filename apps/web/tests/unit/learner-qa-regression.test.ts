@@ -412,6 +412,11 @@ describe('L3-0040..L3-0045 — CP12 production re-test (release 1.1.0-hanaso59-r
     expect(displayBlank('かいしゃの')).toBe('かいしゃの');
     expect(displayBlank('そう_か。')).toBe('そう_か。'); // one underscore is not a blank run
   });
+  it('L3-0041 (r02 re-test): every compiled cloze slot is a null token, never an underscore token', () => {
+    for (const ch of [l02(), fm01()])
+      for (const ex of Object.values(ch.exercises) as Exercise[])
+        for (const tok of ex.clozeTokens ?? []) expect(/^[_＿]+$/.test(tok ?? ''), `${ex.id}: «${tok}»`).toBe(false);
+  });
 });
 
 describe('L3-0019 — the hub coverage line counts what the hub shows (CP12 re-test)', () => {
