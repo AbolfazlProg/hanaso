@@ -34,3 +34,11 @@
 - 624b2497 content: all 159 exercises read; 10 learner-facing defects fixed; copy laws pinned.
 - 92982a13 content: the two booklet sentences exercised where their words are taught (160 exercises).
 - Gates: draft validator HARD 0 · compile-check ✓ · unit 214 files / 2424 tests green · EQA 0 errors.
+
+## CP2 — review cards, live on production (test identity qa_l02_cp2)
+
+- d86f12d9 fix(review): hub coverage denominator = words taught by completed stations;
+  copy no longer says «فصل‌های تمام‌شده». Pinned by tests/unit/review-vocab-coverage.test.ts.
+- Live: lesson-01 st02 → 4 vocab cards; lesson-02 st02 → 5 chrk + 1 vocab; no duplicates;
+  Review All serves them; one «خوب» review moved the FSRS card (reps 1, Learning, +10 min).
+- Script: scripts/cp2-live-review-test.mjs (workspace) — CHAPTER=<slug> node … login <user>.

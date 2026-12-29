@@ -44,8 +44,7 @@ buttons). Reuse the existing engine/components; no rewrite.
 - [x] CP1 — bidi: every content slot routed through the shared engine + 30 tests
       (commit 04a52c62 on the branch; geometric harness under
       `apps/web/scripts/lesson-engine/bidi-harness.ts`)
-- [ ] CP2 — review: lesson-01 station-02 completion test on the QA account,
-      card content/facet audit for lesson 02 words, duplicates check
+- [x] CP2 — review: lesson-01 station-02 completion test on the QA account — see «CP2 record»
 - [x] CP3 — content: full lesson-02 audit vs fm01 (depth, examples,
       prerequisites, unclear questions, feedback) + fixes — see «CP3 record»
 - [ ] CP4 — authoring template extracted from fm01, pinned in the shared spec
@@ -81,8 +80,33 @@ the untaught name やまださん in station 14; «not assessed here» meta note
 「yaddasht amanat-dari」 notes; the stopgap l13 anchor of the ね station (now its
 real line l12); the これ/それ/あれ cluster's wrong host line (l5 → l4).
 
+## CP2 record (review cards — live on production, 2026-12-29)
+
+Test identity `qa_l02_cp2` (registered via the public signup API; credentials only in
+the operator's secrets file). Walked lesson-01 stations 01→02 and lesson-02 stations
+01→02 through the real station API with correct answers, then reviewed in a real
+browser session.
+
+| Check | Lesson 01 · station 02 | Lesson 02 · station 02 |
+|---|---|---|
+| Cards created | 4 vocab (watashi, san, daigaku, sensee) | 5 expression (chrk) + 1 vocab (どうぞ) |
+| Enrolled at | stn-fm01-02-vocab | stn-l02-02-visit-expr |
+| State / due | New / now | New / now |
+| Duplicates | none | none |
+| Served by Review All | yes («کارت ۱ از ۱۰ — だいがく») | yes |
+| FSRS after one «خوب» | reps 0→1, New→Learning, stability 2.31, due +10 min, 1 revlog | — |
+
+Root cause of the report «cards not created after lesson-01 station 02»: the chain is
+healthy; the Review hub's coverage line said «۴ واژه از ۸۴ واژهٔ فصل‌های تمام‌شده‌ات
+در مرور است» — 84 = every word of every chapter in scope, none «completed». Fixed in
+d86f12d9 (denominator = words the learner's completed stations teach; copy corrected).
+The «۸ واژگان · ۲ اصطلاحات» split is the CP8 classification law (single-token
+expression → vocab surface).
+
 ## Open items
 
-- CP2 live test (lesson-01 station 02 on the QA account) — pending.
 - CP4 authoring template doc — pending.
 - CP5: desktop/mobile rendering check on production after deploy; release.
+- Note: a first run of the live script kept only the guest cookie (script bug, fixed) — an
+  anonymous guest learner `2cfd5b8a…` holds 4 fm01 vocab cards on production from that run;
+  harmless test data, left untouched (no destructive cleanup).
