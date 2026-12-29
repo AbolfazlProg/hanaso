@@ -139,7 +139,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       termFurigana: '新聞[しんぶん]',
       noteFa:
         'روزنامه؛ نشریهٔ خبری. با ざっし (مجله) فرق دارد: 新聞 خبر می‌دهد، 雑誌 مطالب گوناگون دارد. هر دو «نشریه» هستند و در جدول اشیای ایستگاه ۴ کنار しゃしん دیده می‌شوند.',
-      exampleJa: 'わたしの 新聞じゃありません。',
+      exampleJa: 'わたしの 新聞ではありません。',
       exampleFa: 'روزنامۀ من نیست.',
       lineRef: '',
       fsrs: {
@@ -289,7 +289,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       termFurigana: '水[みず]',
       noteFa:
         'آب؛ نوشیدنی سادهٔ پذیرایی. おちゃ (چای) و みず را با هم یک خانوادهٔ نوشیدنی بدان ولی جای هم نگذار: おちゃ پذیرایی رسمی‌تر است، みず ساده‌تر. در جدول نوشیدنی‌های ایستگاه ۶ آمده است.',
-      exampleJa: 'おちゃじゃありません。水です。',
+      exampleJa: 'おちゃではありません。水です。',
       exampleFa: 'چای نیست. آب است.',
       lineRef: '',
       fsrs: {
@@ -537,7 +537,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       surfaceInLine: '兄',
       termFurigana: '兄[あに]',
       noteFa:
-        'برادر بزرگ‌ترِ خودت. معیار، سنِ نسبی با خودِ گوینده است؛ برادر کوچک‌تر واژهٔ جدا دارد (おとうと). برای برادر بزرگ‌ترِ دیگری おにいさん. یامادا اصلاح می‌کند: おとうとじゃありません。あにです.',
+        'برادر بزرگ‌ترِ خودت. معیار، سنِ نسبی با خودِ گوینده است؛ برادر کوچک‌تر واژهٔ جدا دارد (おとうと). برای برادر بزرگ‌ترِ دیگری おにいさん. یامادا اصلاح می‌کند: おとうとではありません。あにです.',
       lineRef: 's-n5-lesson-02-l14',
       fsrs: {
         w: 'w-voc-ani',
@@ -553,8 +553,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       surfaceInLine: '弟',
       termFurigana: '弟[おとうと]',
       noteFa:
-        'برادر کوچک‌ترِ خودت. در مکالمه راج می‌پرسد おとうとさんですか و یامادا اصلاح می‌کند: おとうとじゃありません。あにです. برای برادر کوچک‌ترِ دیگری おとうとさん به کار می‌رود.',
-      exampleJa: 'この ひとは 弟じゃありません。兄です。',
+        'برادر کوچک‌ترِ خودت. در مکالمه راج می‌پرسد おとうとさんですか و یامادا اصلاح می‌کند: おとうとではありません。あにです. برای برادر کوچک‌ترِ دیگری おとうとさん به کار می‌رود.',
+      exampleJa: 'この ひとは 弟ではありません。兄です。',
       exampleFa: 'این شخص برادر کوچک‌ترم نیست. برادر بزرگ‌ترم است.',
       lineRef: '',
       fsrs: {
@@ -1226,7 +1226,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       surfaceInLine: 'ご主人',
       termFurigana: 'ご主人[ごしゅじん]',
       noteFa:
-        'شوهرِ شخص دیگر — محترمانه. استثنای جزوه: به آن さん اضافه نمی‌شود؛ ごしゅじんさん آموزش داده نشده و در این درس نگو. برای شوهرِ خودت おっと.',
+        'شوهرِ شخص دیگر — محترمانه. استثنای درس: به آن さん اضافه نمی‌شود؛ ごしゅじんさん آموزش داده نشده و در این درس نگو. برای شوهرِ خودت おっと.',
       exampleJa: 'あの方の ご主人です。',
       exampleFa: 'شوهرِ آن شخص است.',
       lineRef: '',
@@ -1403,7 +1403,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           ja: 'これは だれの みずですか。',
           reading: 'これは だれの みずですか。',
-          fa: 'این آب مالِ چه کسی است؟ (نمونهٔ جزوه)',
+          fa: 'این آب مالِ چه کسی است؟ (نمونهٔ درس)',
         },
         {
           ja: 'あれは ジュースです。',
@@ -1411,8 +1411,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           fa: 'آن (دور)، آب‌میوه است.',
         },
         {
-          ja: 'それは わたしの しごとでは ありません。',
-          reading: 'それは わたしの しごとでは ありません。',
+          ja: 'それは わたしの しごとではありません。',
+          reading: 'それは わたしの しごとではありません。',
           fa: 'آن کارِ من نیست.',
         },
       ],
@@ -1431,7 +1431,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           fa: 'آن کارِ من نیست.',
-          ja: 'それは わたしの しごとでは ありません。',
+          ja: 'それは わたしの しごとではありません。',
         },
         {
           fa: 'کدام‌یک از مدارک مال یامادا-سان است؟',
@@ -1570,7 +1570,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-01-anchor',
       type: 'anchor',
-      titleFa: 'راج برای دیدن یامادا آمده است؛ چیزی برای کارِ فردا همراه دار',
+      titleFa: 'صحنهٔ بازدید: مهمان پشت در',
       objectiveFa: 'زبان‌آموز از صحنهٔ نخست بفهمد چه کسی به دیدار آمده و چه اتفاق کلی‌ای رخ می‌دهد.',
       core: true,
       order: 0,
@@ -1639,7 +1639,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-02-visit-expr',
       type: 'vocab',
-      titleFa: 'زبان‌آموز پنج عبارت اصلی زنجیرهٔ بازدید را در موقعیت درست به',
+      titleFa: 'پنج عبارت زنجیرهٔ بازدید',
       objectiveFa: 'زبان‌آموز پنج عبارت اصلی زنجیرهٔ بازدید را در موقعیت درست به‌کار ببرد.',
       core: true,
       order: 1,
@@ -1712,7 +1712,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-e3',
           titleFa: 'هر عبارت، یک لحظه',
           bodyFa:
-            'پشت در: ごめんください · هنگام ورود: おじゃまします · پیش از خوردن: いただきます · پس از دریافت کمک: ありがとう ございます.\nごめんください。→ どうぞ はいってください。→ おじゃまします。→ おちゃです。どうぞ。→ いただきます。\nهای‌لایت: いただきます',
+            'پشت در: ごめんください · هنگام ورود: おじゃまします · پیش از خوردن: いただきます · پس از دریافت کمک: ありがとう ございます.\nごめんください。→ どうぞ はいってください。→ おじゃまします。→ おちゃです。どうぞ。→ いただきます。\nعبارت کلیدی: いただきます',
         },
         {
           kind: 'exercise',
@@ -1737,7 +1737,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-03-vocab-work',
       type: 'vocab',
-      titleFa: 'واژگان کار و شرکت را تشخیص دهد و با の دو اسم را به هم پیوند ',
+      titleFa: 'واژگان کار و شرکت؛ پیوند دو اسم با の',
       objectiveFa: 'واژگان کار و شرکت را تشخیص دهد و با の دو اسم را به هم پیوند دهد.',
       core: true,
       order: 2,
@@ -1769,7 +1769,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-w0',
           titleFa: 'همکارانی در یک شرکت',
           bodyFa:
-            'راج همکارِ یامادا در همان شرکت است و برای کارِ فردا مدارکی آورده. دربارهٔ شرکت، کار و مدارک حرف می‌زنیم و یاد می‌گیریم دو اسم را با の به هم وصل کنیم.\nこんにちは、おなじかいしゃの ラジです。\nkonnichiwa onajikaishano rajidesu\nهای‌لایت: おなじかいしゃの',
+            'راج همکارِ یامادا در همان شرکت است و برای کارِ فردا مدارکی آورده. دربارهٔ شرکت، کار و مدارک حرف می‌زنیم و یاد می‌گیریم دو اسم را با の به هم وصل کنیم.\nこんにちは、おなじかいしゃの ラジです。\nkonnichiwa onaji kaisha no raji desu\nعبارت کلیدی: おなじかいしゃの',
         },
         {
           kind: 'vocab-card',
@@ -1794,8 +1794,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-w1',
-          titleFa: 'form',
-          bodyFa: '__かいしゃの ラジです。\nهای‌لایت: おなじ',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: '__かいしゃの ラジです。\nعبارت کلیدی: おなじ',
         },
         {
           kind: 'vocab-card',
@@ -1817,7 +1817,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-w3',
           titleFa: 'شرکت، کار، مدارک',
           bodyFa:
-            'かいしゃ سازمان و محل کار است؛ しごと خودِ کار و مسئولیت. しりょう یعنی برگه‌ها و مطالب آماده برای کار یا جلسه — راج مدارکِ کارِ فردا را می‌آورد.\nしごとの しりょう\nshigotono shiryoo\nهای‌لایت: しごと · しりょう',
+            'かいしゃ سازمان و محل کار است؛ しごと خودِ کار و مسئولیت. しりょう یعنی برگه‌ها و مطالب آماده برای کار یا جلسه — راج مدارکِ کارِ فردا را می‌آورد.\nしごとの しりょう\nshigotono shiryoo\nعبارت کلیدی: しごと · しりょう',
         },
         {
           kind: 'exercise',
@@ -1839,7 +1839,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-w6',
           titleFa: '〜の: کسرهٔ اضافه',
           bodyFa:
-            'اسم اول را به اسم دوم وصل می‌کند: わたしの かいしゃ (شرکتِ من) · しごとの しりょう (مدارکِ کار). の همیشه «مالِ» نیست — رابطه را بافت روشن می‌کند.\nわたし __ かいしゃ\nهای‌لایت: の',
+            'اسم اول را به اسم دوم وصل می‌کند: わたしの かいしゃ (شرکتِ من) · しごとの しりょう (مدارکِ کار). の همیشه «مالِ» نیست — رابطه را بافت روشن می‌کند.\nわたし __ かいしゃ\nعبارت کلیدی: の',
         },
         {
           kind: 'exercise',
@@ -1849,8 +1849,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-w7',
-          titleFa: 'build',
-          bodyFa: 'しごと __ しりょう\nshigoto no shiryoo\nهای‌لایت: の',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'しごと __ しりょう\nshigoto no shiryoo\nعبارت کلیدی: の',
         },
         {
           kind: 'exercise',
@@ -1862,7 +1862,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-w8',
           titleFa: 'الگوی اصلی',
           bodyFa:
-            'اسم ۱ + の + اسم ۲: おなじ かいしゃの ラジです = «راجِ شرکتِ مشترک» — نمونهٔ حل‌شدهٔ جزوه.\nわたしの __です。',
+            'اسم ۱ + の + اسم ۲: おなじ かいしゃの ラジです = «راجِ شرکتِ مشترک» — نمونهٔ حل‌شدهٔ درس.\nわたしの __です。',
         },
       ],
       fsrsItems: [],
@@ -1870,7 +1870,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-04-vocab-objects',
       type: 'vocab',
-      titleFa: 'پنج شیء روزمره را از روی معنی تشخیص دهد و نام ژاپنی آن‌ها را',
+      titleFa: 'پنج شیء روزمره',
       objectiveFa: 'پنج شیء روزمره را از روی معنی تشخیص دهد و نام ژاپنی آن‌ها را بازیابی کند.',
       core: true,
       order: 3,
@@ -1925,7 +1925,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-o1',
-          titleFa: 'form',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。',
         },
         {
@@ -1946,7 +1946,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-o2',
-          titleFa: 'form',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。',
         },
         {
@@ -1964,7 +1964,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-o4',
-          titleFa: 'meaning',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。',
         },
         {
@@ -1975,8 +1975,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-o5',
-          titleFa: 'build',
-          bodyFa: '__です。\nshashin desu\nهای‌لایت: しゃしん',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: '__です。\nshashin desu\nعبارت کلیدی: しゃしん',
         },
         {
           kind: 'exercise',
@@ -1996,7 +1996,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-05-vocab-visit-words',
       type: 'vocab',
-      titleFa: 'چهار واژهٔ صحنهٔ ملاقات را از نظر معنی و نقش تشخیص دهد.',
+      titleFa: 'چهار واژهٔ صحنهٔ ملاقات',
       objectiveFa: 'چهار واژهٔ صحنهٔ ملاقات را از نظر معنی و نقش تشخیص دهد.',
       core: true,
       order: 4,
@@ -2026,7 +2026,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-v0',
           titleFa: 'چهار واژهٔ بازدید',
           bodyFa:
-            'در مکالمهٔ بازدید، مهمان دربارهٔ فردا حرف می‌زند، واکنش نشان می‌دهد، چیزی تقدیم می‌کند و وارد می‌شود. چهار واژهٔ این ایستگاه همین بخش‌ها را روشن می‌کنند.\nこれ、あしたの しごとの しりょうです。\nkore ashitano shigotono shiryoodesu\nهای‌لایت: あした',
+            'در مکالمهٔ بازدید، مهمان دربارهٔ فردا حرف می‌زند، واکنش نشان می‌دهد، چیزی تقدیم می‌کند و وارد می‌شود. چهار واژهٔ این ایستگاه همین بخش‌ها را روشن می‌کنند.\nこれ、あしたの しごとの しりょうです。\nkore ashita no shigoto no shiryoo desu\nعبارت کلیدی: あした',
         },
         {
           kind: 'vocab-card',
@@ -2056,7 +2056,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-v2',
-          titleFa: 'form',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__、そうですか。',
         },
         {
@@ -2074,7 +2074,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-v4',
-          titleFa: 'situation',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: 'おちゃです。__。',
         },
         {
@@ -2086,7 +2086,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-v5',
           titleFa: 'یادآوری پیوند の: あしたの しごと = کارِ مربوط به فردا.',
-          bodyFa: 'あしたの しごと\nهای‌لایت: の',
+          bodyFa: 'あしたの しごと\nعبارت کلیدی: の',
         },
         {
           kind: 'exercise',
@@ -2105,7 +2105,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-06-vocab-drinks',
       type: 'vocab',
-      titleFa: 'چهار نوشیدنی را از روی معنی بشناسد و تفاوت おちゃ و こうちゃ را تشخ',
+      titleFa: 'نوشیدنی‌ها: おちゃ و こうちゃ',
       objectiveFa: 'چهار نوشیدنی را از روی معنی بشناسد و تفاوت おちゃ و こうちゃ را تشخیص دهد.',
       core: true,
       order: 5,
@@ -2135,7 +2135,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-d0',
           titleFa: 'پذیرایی با نوشیدنی',
           bodyFa:
-            'میزبان برای مهمان نوشیدنی می‌آورد. نام چهار نوشیدنی را یاد می‌گیری تا در موقعیت پذیرایی و پذیرش به‌کار بروند.\nおちゃです。どうぞ。\nochadesu doozo\nهای‌لایت: おちゃ',
+            'میزبان برای مهمان نوشیدنی می‌آورد. نام چهار نوشیدنی را یاد می‌گیری تا در موقعیت پذیرایی و پذیرش به‌کار بروند.\nおちゃです。どうぞ。\nocha desu doozo\nعبارت کلیدی: おちゃ',
         },
         {
           kind: 'vocab-card',
@@ -2160,7 +2160,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-d1',
-          titleFa: 'form',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。',
         },
         {
@@ -2176,7 +2176,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-d2',
-          titleFa: 'form',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。',
         },
         {
@@ -2194,7 +2194,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-d4',
-          titleFa: 'situation',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。',
         },
         {
@@ -2205,7 +2205,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-d5',
-          titleFa: 'build',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。\njuusu desu',
         },
         {
@@ -2226,7 +2226,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-07-listen-visit',
       type: 'structure',
-      titleFa: 'از روی متن مکالمه، عبارت مرتبط با هر لحظهٔ بازدید را تشخیص د',
+      titleFa: 'هر عبارت، یک لحظه از بازدید',
       objectiveFa: 'از روی متن مکالمه، عبارت مرتبط با هر لحظهٔ بازدید را تشخیص دهد.',
       core: true,
       order: 6,
@@ -2280,8 +2280,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-t2',
-          titleFa: 'sentence',
-          bodyFa: 'おじゃまします。\nojamashimasu\nهای‌لایت: おじゃまします',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'おじゃまします。\nojamashimasu\nعبارت کلیدی: おじゃまします',
         },
         {
           kind: 'rule-card',
@@ -2289,7 +2289,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           patternJa: 'どうぞ はいってください。',
           titleFa: 'جملهٔ دعوت میزبان',
           bodyFa:
-            'どうぞ はいってください را میزبان در نوبت ۸ می‌گوید. پاسخ طبیعیِ مهمان در لحظهٔ ورود、おじゃまします است.\nどうぞ はいってください。\ndoozo haittekudasai',
+            'どうぞ はいってください را میزبان در نوبت ۸ می‌گوید. پاسخ طبیعیِ مهمان در لحظهٔ ورود、おじゃまします است.\nどうぞ はいってください。\ndoozo haitte kudasai',
         },
         {
           kind: 'exercise',
@@ -2299,8 +2299,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-t4',
-          titleFa: 'inference',
-          bodyFa: '__ はいってください。\nهای‌لایت: どうぞ',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: '__ はいってください。\nعبارت کلیدی: どうぞ',
         },
         {
           kind: 'exercise',
@@ -2319,7 +2319,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-08-practice-visit',
       type: 'practice',
-      titleFa: 'عبارت‌ها و واژگان بازدید را در موقعیت‌های تازه ترکیب و انتخا',
+      titleFa: 'تمرین بازدید در موقعیت تازه',
       objectiveFa: 'عبارت‌ها و واژگان بازدید را در موقعیت‌های تازه ترکیب و انتخاب کند.',
       core: true,
       order: 7,
@@ -2376,7 +2376,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-p3',
-          titleFa: 'item',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。',
         },
         {
@@ -2387,7 +2387,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-p4',
-          titleFa: 'item',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__。',
         },
         {
@@ -2403,7 +2403,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-p6',
-          titleFa: 'item',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: 'おちゃです。__。',
         },
         {
@@ -2419,7 +2419,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-09-transfer-visit',
       type: 'structure',
-      titleFa: 'در یک بازدید تازه، زنجیرهٔ ادبِ در، ورود و پذیرایی را با راه',
+      titleFa: 'این بار تو میزبانی می‌کنی',
       objectiveFa: 'در یک بازدید تازه، زنجیرهٔ ادبِ در، ورود و پذیرایی را با راهنمایی محدود اجرا کند.',
       core: true,
       order: 8,
@@ -2455,7 +2455,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           patternJa: 'どうぞ はいってください。',
           titleFa: 'قالب انتقال',
           bodyFa:
-            'قالب: [عبارت تعارف] + [فرمول ثابت دعوت به ورود]. معیار: عبارت دعوت درست باشد و ترتیب واژه‌ها قابل‌فهم.\nどうぞ はいってください。\ndoozo haittekudasai',
+            'قالب: [عبارت تعارف] + [فرمول ثابت دعوت به ورود]. معیار: عبارت دعوت درست باشد و ترتیب واژه‌ها قابل‌فهم.\nどうぞ はいってください。\ndoozo haitte kudasai',
         },
         {
           kind: 'exercise',
@@ -2491,7 +2491,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-10-reconnect',
       type: 'anchor',
-      titleFa: 'لنگر دوم — عکس خانواده',
+      titleFa: 'صحنهٔ دوم: عکس خانواده',
       objectiveFa: 'بفهمد گفت‌وگو از بازدید به عکس خانواده منتقل شده و چه کسی دربارهٔ چه کسی سؤال می‌پرسد.',
       core: true,
       order: 9,
@@ -2562,7 +2562,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-11-vocab-dem-grid',
       type: 'vocab',
-      titleFa: 'هشت واژهٔ اشاره را در دو ردیف «همراه اسم» و «مستقل» تشخیص ده',
+      titleFa: 'هشت واژهٔ اشاره در دو ردیف',
       objectiveFa: 'هشت واژهٔ اشاره را در دو ردیف «همراه اسم» و «مستقل» تشخیص دهد.',
       core: true,
       order: 10,
@@ -2592,7 +2592,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-g0',
           titleFa: 'دو ردیفِ اشاره',
           bodyFa:
-            'چیزی نزدیک توست، نزدیک شنونده یا دور از هر دو. ردیف وصفی پیش از اسم می‌نشیند؛ ردیف مستقل بدون اسم. قاعدهٔ فاصله: ایستگاه‌های ۱۳ و ۱۴.\nこの · その · あの · どの + اسم / これ · それ · あれ · どれ\nkono sono ano dono / kore sore are dore\nهای‌لایت: 〜の + اسم / 〜れ مستقل',
+            'چیزی نزدیک توست، نزدیک شنونده یا دور از هر دو. ردیف وصفی پیش از اسم می‌نشیند؛ ردیف مستقل بدون اسم. قاعدهٔ فاصله: ایستگاه‌های ۱۳ و ۱۴.\nこの · その · あの · どの + اسم / これ · それ · あれ · どれ\nkono sono ano dono / kore sore are dore\nعبارت کلیدی: 〜の + اسم / 〜れ مستقل',
         },
         {
           kind: 'vocab-card',
@@ -2617,8 +2617,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-a1',
-          titleFa: 'meaning',
-          bodyFa: '__ かさ\nهای‌لایت: あの',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: '__ かさ\nعبارت کلیدی: あの',
         },
         {
           kind: 'vocab-card',
@@ -2643,8 +2643,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-a2',
-          titleFa: 'meaning',
-          bodyFa: '__ は やまださんのです。\nهای‌لایت: それ',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: '__ は やまださんのです。\nعبارت کلیدی: それ',
         },
         {
           kind: 'vocab-card',
@@ -2666,7 +2666,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-g3',
           titleFa: 'قاعدهٔ ردیف‌ها',
           bodyFa:
-            'شکل‌های 〜の به اسم بعدی وصل می‌شوند (この ひと)؛ شکل‌های 〜れ می‌توانند مستقل باشند (これ).\nこの ひと / これ\nkono hito / kore\nهای‌لایت: の / れ',
+            'شکل‌های 〜の به اسم بعدی وصل می‌شوند (この ひと)؛ شکل‌های 〜れ می‌توانند مستقل باشند (これ).\nこの ひと / これ\nkono hito / kore\nعبارت کلیدی: の / れ',
         },
         {
           kind: 'exercise',
@@ -2691,7 +2691,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-12-vocab-person',
       type: 'vocab',
-      titleFa: 'دربارهٔ هویت یک شخص با だれ سؤال کند و لحن آن را با どなた آموخته',
+      titleFa: 'پرسش «چه کسی؟» با だれ',
       objectiveFa: 'دربارهٔ هویت یک شخص با だれ سؤال کند و لحن آن را با どなた آموخته‌شده بسنجد.',
       core: true,
       order: 11,
@@ -2719,7 +2719,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-h0',
           titleFa: 'پرسش عنوان فصل',
           bodyFa:
-            'この ひとは だれですか = «این شخص کیست؟». ひと یعنی شخص؛ کانجی 人 را در واژه‌های ملیت درس اول دیدی. だれ پرسش هویت است و از どなた مستقیم‌تر.\nこのひとは だれですか。\nkonohitowa daredesuka\nهای‌لایت: ひと · だれ',
+            'この ひとは だれですか = «این شخص کیست؟». ひと یعنی شخص؛ کانجی 人 را در واژه‌های ملیت درس اول دیدی. だれ پرسش هویت است و از どなた مستقیم‌تر.\nこのひとは だれですか。\nkonohitowa daredesuka\nعبارت کلیدی: ひと · だれ',
         },
         {
           kind: 'vocab-card',
@@ -2741,7 +2741,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-h2',
           titleFa: 'پرسش عنوان فصل',
           bodyFa:
-            'このひとは だれですか فعلاً یک پرسش آماده است؛ قاعدهٔ この + اسم در ایستگاه بعدی می‌آید. だれ خنثی و مستقیم است؛ どなた (درس اول) مؤدبانه‌تر.\nこのひとは だれですか。\nkonohitowa daredesuka\nهای‌لایت: このひと',
+            'このひとは だれですか فعلاً یک پرسش آماده است؛ قاعدهٔ この + اسم در ایستگاه بعدی می‌آید. だれ خنثی و مستقیم است؛ どなた (درس اول) مؤدبانه‌تر.\nこのひとは だれですか。\nkonohitowa daredesuka\nعبارت کلیدی: このひと',
         },
         {
           kind: 'exercise',
@@ -2751,7 +2751,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-h3',
-          titleFa: 'register',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: 'あのかたは __ですか。',
         },
         {
@@ -2764,7 +2764,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-h4',
           titleFa: 'جمع‌بندی',
           bodyFa:
-            'ひと شخص · だれ «چه کسی؟» · برای لحن مؤدبانه‌تر どなた (درس اول). پرسش کامل جزوه: このひとは だれですか。',
+            'ひと شخص · だれ «چه کسی؟» · برای لحن مؤدبانه‌تر どなた (درس اول). پرسش کامل درس: このひとは だれですか。',
         },
       ],
       fsrsItems: [],
@@ -2772,7 +2772,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-13-grammar-kono',
       type: 'grammar',
-      titleFa: 'با توجه به جایگاه مرجع، شکل درست この／その／あの را پیش از اسم انتخ',
+      titleFa: 'この／その／あの پیش از اسم',
       objectiveFa:
         'با توجه به جایگاه مرجع، شکل درست この／その／あの را پیش از اسم انتخاب کند و با どの＋اسم سؤال بسازد.',
       core: true,
@@ -2917,7 +2917,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-14-grammar-kore',
       type: 'grammar',
-      titleFa: 'با これ／それ／あれ به شیء مستقل اشاره کند و با どれ یا だれの پرسش مناسب',
+      titleFa: 'これ／それ／あれ و پرسش با どれ',
       objectiveFa: 'با これ／それ／あれ به شیء مستقل اشاره کند و با どれ یا だれの پرسش مناسب بسازد.',
       core: true,
       order: 13,
@@ -3042,8 +3042,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-m6',
-          titleFa: 'contrast',
-          bodyFa: 'これは __ みずですか。\nkore wa dare no mizu desuka\nهای‌لایت: だれの',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'これは __ みずですか。\nkore wa dare no mizu desuka\nعبارت کلیدی: だれの',
         },
         {
           kind: 'exercise',
@@ -3071,7 +3071,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-15-grammar-ne',
       type: 'grammar',
-      titleFa: 'جملهٔ مؤدبانه را با ね به درخواست تأیید، همدلی یا تأکید نرم ت',
+      titleFa: 'تأیید نرم با ね',
       objectiveFa: 'جملهٔ مؤدبانه را با ね به درخواست تأیید، همدلی یا تأکید نرم تبدیل کند.',
       core: true,
       order: 14,
@@ -3193,8 +3193,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-n6',
-          titleFa: 'build',
-          bodyFa: 'あの ざっしです__。\nano zasshi desu ne\nهای‌لایت: ね',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'あの ざっしです__。\nano zasshi desu ne\nعبارت کلیدی: ね',
         },
         {
           kind: 'exercise',
@@ -3217,7 +3217,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-16-vocab-family-own',
       type: 'vocab',
-      titleFa: 'اعضای خانوادهٔ خودش را با واژه‌های مناسب هنگام صحبت با دیگرا',
+      titleFa: 'خانوادهٔ خودت',
       objectiveFa: 'اعضای خانوادهٔ خودش را با واژه‌های مناسب هنگام صحبت با دیگران معرفی کند.',
       core: true,
       order: 15,
@@ -3254,7 +3254,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-f0',
           titleFa: 'خانوادهٔ خودم',
           bodyFa:
-            'وقتی با کسی بیرون از خانواده دربارهٔ خانوادهٔ خودت حرف می‌زنی، از صورت‌های ساده استفاده می‌کنی. این بی‌احترامی نیست — انتخاب واژه به رابطهٔ گوینده و مخاطب وابسته است.\nこのひとは わたしの はは です。\nkonohitowa watashino haha desu\nهای‌لایت: はは',
+            'وقتی با کسی بیرون از خانواده دربارهٔ خانوادهٔ خودت حرف می‌زنی، از صورت‌های ساده استفاده می‌کنی. این بی‌احترامی نیست — انتخاب واژه به رابطهٔ گوینده و مخاطب وابسته است.\nこのひとは わたしの はは です。\nkono hito wa watashi no haha desu\nعبارت کلیدی: はは',
         },
         {
           kind: 'scene',
@@ -3303,7 +3303,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-f4',
           titleFa: 'بزرگ‌تر یا کوچک‌تر؟',
           bodyFa:
-            'معیار، سنِ خودت است: あに برادر بزرگ‌تر از تو、おとうと برادر کوچک‌تر. دربارهٔ مادر، در خطاب مستقیم به او おかあさん هم طبیعی است.\nあに · おとうと\nani (ookii) otooto (chiisai)\nهای‌لایت: あに · おとうと',
+            'معیار، سنِ خودت است: あに برادر بزرگ‌تر از تو、おとうと برادر کوچک‌تر. دربارهٔ مادر، در خطاب مستقیم به او おかあさん هم طبیعی است.\nあに · おとうと\nani (ookii) otooto (chiisai)\nعبارت کلیدی: あに · おとうと',
         },
         {
           kind: 'exercise',
@@ -3313,7 +3313,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-f5',
-          titleFa: 'collocation',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: 'この ひとは わたしの __です。',
         },
         {
@@ -3324,8 +3324,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-f6',
-          titleFa: 'register',
-          bodyFa: 'わたし __ はは\nwatashino haha\nهای‌لایت: の',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'わたし __ はは\nwatashino haha\nعبارت کلیدی: の',
         },
         {
           kind: 'exercise',
@@ -3335,8 +3335,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-f7',
-          titleFa: 'build',
-          bodyFa: 'この ひとは わたしの __ です。\nkonohitowa watashino chichi desu\nهای‌لایت: ちち',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'この ひとは わたしの __ です。\nkonohitowa watashino chichi desu\nعبارت کلیدی: ちち',
         },
         {
           kind: 'exercise',
@@ -3346,7 +3346,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-f8',
-          titleFa: 'جملهٔ جزوه، اکنون قابل تحلیل',
+          titleFa: 'جملهٔ درس، اکنون قابل تحلیل',
           bodyFa:
             'その ひとは わたしの ちちです = «آن شخص (نزدیک تو)، پدرِ من است». با の نسبت را می‌سازی: わたしの はは.\nわたしと __の ふたりです。',
         },
@@ -3356,7 +3356,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-17-vocab-family-polite',
       type: 'vocab',
-      titleFa: 'دربارهٔ خانوادهٔ دیگران با واژه‌های محترمانه حرف بزند و آن ر',
+      titleFa: 'خانوادهٔ دیگران',
       objectiveFa: 'دربارهٔ خانوادهٔ دیگران با واژه‌های محترمانه حرف بزند و آن را با واژه‌های خانوادهٔ خودش تمایز دهد.',
       core: true,
       order: 16,
@@ -3386,14 +3386,14 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-q0',
           titleFa: 'خانوادهٔ شخص دیگر',
           bodyFa:
-            'دربارهٔ خانوادهٔ مخاطب، ژاپنی صورت‌های محترمانه به کار می‌برد. راج در مکالمه همین را گفت: おかあさんですか、きれいですね.\nおかあさんですか、きれいですね。\nokaasandesuka kireedesune\nهای‌لایت: おかあさん · きれい',
+            'دربارهٔ خانوادهٔ مخاطب، ژاپنی صورت‌های محترمانه به کار می‌برد. راج در مکالمه همین را گفت: おかあさんですか、きれいですね.\nおかあさんですか、きれいですね。\nokaasandesuka kireedesune\nعبارت کلیدی: おかあさん · きれい',
         },
         {
           kind: 'scene',
           id: 'sc-q1',
           titleFa: 'جدول مقایسه',
           bodyFa:
-            'خانوادهٔ خودم ↔ خانوادهٔ شخص دیگر — انتخاب واژه به زاویهٔ گفتار بستگی دارد، نه به ارزش‌گذاری:\nはは→おかあさん · ちち→おとうさん · あに→おにいさん · おとうと→おとうとさん · つま→おくさん\nthe politeness ladder\nهای‌لایت: お',
+            'خانوادهٔ خودم ↔ خانوادهٔ شخص دیگر — انتخاب واژه به زاویهٔ گفتار بستگی دارد، نه به ارزش‌گذاری:\nはは→おかあさん · ちち→おとうさん · あに→おにいさん · おとうと→おとうとさん · つま→おくさん\nنردبان ادب: هر واژه برای چه کسی\nعبارت کلیدی: お',
         },
         {
           kind: 'vocab-card',
@@ -3413,15 +3413,15 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-q2',
-          titleFa: 'situation',
-          bodyFa: 'この ひとは __ ですか。\nkonohitowa otootosan desuka\nهای‌لایت: おとうとさん',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'この ひとは __ ですか。\nkonohitowa otootosan desuka\nعبارت کلیدی: おとうとさん',
         },
         {
           kind: 'scene',
           id: 'sc-q3',
           titleFa: 'صفت な: きれい',
           bodyFa:
-            'きれい یعنی «زیبا» و «تمیز و مرتب». در این فصل فقط کاربرد خبری سنجیده می‌شود: きれいです / きれいですね.\nきれいですね。\nkireedesune\nهای‌لایت: きれい',
+            'きれい یعنی «زیبا» و «تمیز و مرتب». در این فصل فقط کاربرد خبری سنجیده می‌شود: きれいです / きれいですね.\nきれいですね。\nkireedesune\nعبارت کلیدی: きれい',
         },
         {
           kind: 'vocab-card',
@@ -3446,8 +3446,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-q4b',
-          titleFa: 'build',
-          bodyFa: 'あの かばんは きれい__。\nano kabanwa kiree desu ne\nهای‌لایت: きれい',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'あの かばんは きれい__。\nano kabanwa kiree desu ne\nعبارت کلیدی: きれい',
         },
         {
           kind: 'vocab-card',
@@ -3477,7 +3477,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-18-vocab-family-aggregate',
       type: 'vocab',
-      titleFa: 'اعضای خانواده را با と فهرست کند و مفهوم «همه/در مجموع» را در',
+      titleFa: 'فهرست خانواده با と و «در مجموع»',
       objectiveFa: 'اعضای خانواده را با と فهرست کند و مفهوم «همه/در مجموع» را در ترکیب ぜんぶで تشخیص دهد.',
       core: true,
       order: 17,
@@ -3507,14 +3507,14 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-j0',
           titleFa: 'سه چیز کنار هم',
           bodyFa:
-            'یامادا خانواده‌اش را معرفی می‌کند: فهرست اعضا، عددِ کل و پرسشِ متقابل. ちち、はは、あにと わたしです。ぜんぶで よにんです — «پدر، مادر، برادر بزرگ‌تر و من؛ در مجموع چهار نفریم.»\nちち、はは、あにと わたしです。\nchichi haha anito watashidesu\nهای‌لایت: と',
+            'یامادا خانواده‌اش را معرفی می‌کند: فهرست اعضا، عددِ کل و پرسشِ متقابل. ちち、はは、あにと わたしです。ぜんぶで よにんです — «پدر، مادر، برادر بزرگ‌تر و من؛ در مجموع چهار نفریم.»\nちち、はは、あにと わたしです。\nchichi haha anito watashidesu\nعبارت کلیدی: と',
         },
         {
           kind: 'scene',
           id: 'sc-j1',
           titleFa: 'سه واژهٔ جملهٔ جمع‌بندی',
           bodyFa:
-            'かぞく خانواده — با پیشوند ادب ご: ごかぞく. と «و» فهرست، پیش از عضو آخر: ちちと はは. ぜんぶで «در مجموع» — عدد و شمارنده در ایستگاه‌های ۲۰ تا ۲۳.\nかぞく · と · ぜんぶで\nkazoku to zembude\nهای‌لایت: ぜんぶで',
+            'かぞく خانواده — با پیشوند ادب ご: ごかぞく. と «و» فهرست، پیش از عضو آخر: ちちと はは. ぜんぶで «در مجموع» — عدد و شمارنده در ایستگاه‌های ۲۰ تا ۲۳.\nかぞく · と · ぜんぶで\nkazoku to zembude\nعبارت کلیدی: ぜんぶで',
         },
         {
           kind: 'vocab-card',
@@ -3546,7 +3546,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-j4',
           titleFa: 'فهرست‌سازی با と',
           bodyFa:
-            'وقتی چند اسم را فهرست می‌کنی، と معمولاً پیش از عضو آخر می‌آید: ちち、はは、あにと わたし. عدد در ایستگاه‌های ۲۰ تا ۲۳ اضافه می‌شود.\nちち、はは、あにと わたし\nchichi haha anito watashi\nهای‌لایت: と',
+            'وقتی چند اسم را فهرست می‌کنی، と معمولاً پیش از عضو آخر می‌آید: ちち、はは、あにと わたし. عدد در ایستگاه‌های ۲۰ تا ۲۳ اضافه می‌شود.\nちち、はは、あにと わたし\nchichi haha anito watashi\nعبارت کلیدی: と',
         },
         {
           kind: 'exercise',
@@ -3570,7 +3570,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-19-listen-family',
       type: 'structure',
-      titleFa: 'در شکل نوشتاری، کشیدگی واکه را در واژه‌های خانوادهٔ محترمانه',
+      titleFa: 'کشیدگی واکه‌ها در نوشتار',
       objectiveFa:
         'در شکل نوشتاری، کشیدگی واکه را در واژه‌های خانوادهٔ محترمانه تشخیص دهد و آن را با شکل‌های کوتاه اشتباه نگیرد.',
       core: true,
@@ -3647,8 +3647,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-20-vocab-numbers',
       type: 'vocab',
-      titleFa: 'اعداد ۰ تا ۱۰ را بخواند و برای ۴، ۷ و ۹ خوانش مناسب را در مث',
-      objectiveFa: 'اعداد ۰ تا ۱۰ را بخواند و برای ۴، ۷ و ۹ خوانش مناسب را در مثال‌های مشخص جزوه انتخاب کند.',
+      titleFa: 'اعداد ۰ تا ۱۰',
+      objectiveFa: 'اعداد ۰ تا ۱۰ را بخواند و برای ۴، ۷ و ۹ خوانش مناسب را در مثال‌های مشخص درس انتخاب کند.',
       core: true,
       order: 19,
       prerequisites: ['stn-l02-10-reconnect'],
@@ -3677,14 +3677,14 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-x0',
           titleFa: 'اعداد ۰ تا ۱۰',
           bodyFa:
-            'عددها را فهرست‌وار حفظ نکن؛ اول ۰ تا ۱۰ را یاد بگیر — اعداد بزرگ‌تر از ترکیب همین‌ها ساخته می‌شوند (ایستگاه بعد).\nれい · いち · に · さん · よん · ご · ろく · なな · はち · きゅう · じゅう\n0-10\nهای‌لایت: よん · なな · きゅう',
+            'عددها را فهرست‌وار حفظ نکن؛ اول ۰ تا ۱۰ را یاد بگیر — اعداد بزرگ‌تر از ترکیب همین‌ها ساخته می‌شوند (ایستگاه بعد).\nれい · いち · に · さん · よん · ご · ろく · なな · はち · きゅう · じゅう\n0-10\nعبارت کلیدی: よん · なな · きゅう',
         },
         {
           kind: 'scene',
           id: 'sc-x1',
           titleFa: 'دو خوانش برای ۴، ۷ و ۹',
           bodyFa:
-            'خوانش پایهٔ این فصل: よん、なな、きゅう. در بعضی ترکیب‌های ثابت خوانش دیگری می‌آید: しがつ (آوریل) · しちじ (۷:۰۰) · くがつ (سپتامبر) · ساعت ۴:۰۰ = よじ. این‌ها فقط برای نشان‌دادن تفاوت‌اند — هدف درس نیستند.\nよんかい · しがつ · しちじ · くがつ · よじ\nyonkai shigatsu shichiji kugatsu yoji\nهای‌لایت: よじ',
+            'خوانش پایهٔ این فصل: よん、なな、きゅう. در بعضی ترکیب‌های ثابت خوانش دیگری می‌آید: しがつ (آوریل) · しちじ (۷:۰۰) · くがつ (سپتامبر) · ساعت ۴:۰۰ = よじ. این‌ها فقط برای نشان‌دادن تفاوت‌اند — هدف درس نیستند.\nよんかい · しがつ · しちじ · くがつ · よじ\nyonkai shigatsu shichiji kugatsu yoji\nعبارت کلیدی: よじ',
         },
         {
           kind: 'vocab-card',
@@ -3704,7 +3704,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-x2',
-          titleFa: 'meaning',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '7 = __',
         },
         {
@@ -3730,7 +3730,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-x4',
-          titleFa: 'register',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '4 = __',
         },
         {
@@ -3756,7 +3756,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-x5',
-          titleFa: 'build',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。\njuu desu',
         },
         {
@@ -3782,7 +3782,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-x6b',
-          titleFa: 'build',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '10 = __',
         },
         {
@@ -3803,7 +3803,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-21-vocab-numbers-comp',
       type: 'vocab',
-      titleFa: 'عددهای ۱۱ تا ۹۹ را از اجزایش بسازد و ۱۰۰، ۱۰۰۰ و ۱۰۰۰۰ را بش',
+      titleFa: 'اعداد ۱۱ تا ۹۹ و بیشتر',
       objectiveFa: 'عددهای ۱۱ تا ۹۹ را از اجزایش بسازد و ۱۰۰، ۱۰۰۰ و ۱۰۰۰۰ را بشناسد.',
       core: true,
       order: 20,
@@ -3833,7 +3833,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-c0',
           titleFa: 'اعداد ۱۱ تا ۹۹',
           bodyFa:
-            'ده‌تایی و یکان را کنار هم بگذار: ۱۱ = じゅういち · ۱۲ = じゅうに · ۲۳ = にじゅうさん · ۴۰ = よんじゅう · ۸۸ = はちじゅうはち. برای ۴۰ از よんじゅう استفاده کن.\nじゅういち · にじゅうさん · よんじゅう\njuuichi nijuusan yonjuu\nهای‌لایت: よんじゅう',
+            'ده‌تایی و یکان را کنار هم بگذار: ۱۱ = じゅういち · ۱۲ = じゅうに · ۲۳ = にじゅうさん · ۴۰ = よんじゅう · ۸۸ = はちじゅうはち. برای ۴۰ از よんじゅう استفاده کن.\nじゅういち · にじゅうさん · よんじゅう\njuuichi nijuusan yonjuu\nعبارت کلیدی: よんじゅう',
         },
         {
           kind: 'vocab-card',
@@ -3863,7 +3863,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-c2b',
-          titleFa: 'meaning',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '100 = ひゃく · 1000 = せん · 10000 = いちまん\nhyaku sen ichiman',
         },
         {
@@ -3874,7 +3874,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-c3',
-          titleFa: 'situation',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '99 = __',
         },
         {
@@ -3890,7 +3890,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-c6',
-          titleFa: 'build',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '100 = __',
         },
         {
@@ -3910,7 +3910,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-22-vocab-count-people',
       type: 'vocab',
-      titleFa: 'تعداد افراد را با قاعدهٔ عدد＋にん بگوید و دو شکل ویژهٔ ひとり／ふたり',
+      titleFa: 'شمارش افراد',
       objectiveFa: 'تعداد افراد را با قاعدهٔ عدد＋にん بگوید و دو شکل ویژهٔ ひとり／ふたり را به‌کار ببرد.',
       core: true,
       order: 21,
@@ -3940,14 +3940,14 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-z0',
           titleFa: 'شمارش افراد',
           bodyFa:
-            'ژاپنی برای شمردن چیزهای مختلف شمارنده‌های متفاوت دارد. در این درس فقط شمارش افراد: شمارندهٔ にん — و دو شکل ویژه.\nごかぞくは なんにん ですか。\ngokazokuwa nannin desuka\nهای‌لایت: なんにん',
+            'ژاپنی برای شمردن چیزهای مختلف شمارنده‌های متفاوت دارد. در این درس فقط شمارش افراد: شمارندهٔ にん — و دو شکل ویژه.\nごかぞくは なんにん ですか。\ngo kazoku wa nan nin desu ka\nعبارت کلیدی: なんにん',
         },
         {
           kind: 'scene',
           id: 'sc-z1',
           titleFa: 'شمارندهٔ افراد: にん',
           bodyFa:
-            'از سه نفر به بعد، عدد پیش از にん می‌آید: さんにん · よにん · ごにん … じゅうにん. دو شکل ویژه: ۱ = ひとり · ۲ = ふたり — ににん معیار نیست.\nひとり · ふたり · さんにん … じゅうにん\nhitori futari sannin juunin\nهای‌لایت: ひとり · ふたり',
+            'از سه نفر به بعد، عدد پیش از にん می‌آید: さんにん · よにん · ごにん … じゅうにん. دو شکل ویژه: ۱ = ひとり · ۲ = ふたり — ににん معیار نیست.\nひとり · ふたり · さんにん … じゅうにん\nhitori futari sannin juunin\nعبارت کلیدی: ひとり · ふたり',
         },
         {
           kind: 'vocab-card',
@@ -3967,7 +3967,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-z2',
-          titleFa: 'meaning',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: 'わたしと つまの __です。',
         },
         {
@@ -3983,7 +3983,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-z3',
-          titleFa: 'situation',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '__です。',
         },
         {
@@ -3994,8 +3994,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-z4',
-          titleFa: 'collocation',
-          bodyFa: 'わたしと つまの __ です。\nwatashito tsumano futari desu\nهای‌لایت: ふたり',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'わたしと つまの __ です。\nwatashito tsumano futari desu\nعبارت کلیدی: ふたり',
         },
         {
           kind: 'exercise',
@@ -4020,7 +4020,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-23-expr-family-size',
       type: 'expression',
-      titleFa: 'دربارهٔ تعداد اعضای خانواده سؤال بپرسد و با تعداد درست پاسخ ',
+      titleFa: '«خانواده‌تان چند نفر است؟»',
       objectiveFa: 'دربارهٔ تعداد اعضای خانواده سؤال بپرسد و با تعداد درست پاسخ دهد.',
       core: true,
       order: 22,
@@ -4048,7 +4048,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-e0',
           titleFa: 'پرسش محور فصل',
           bodyFa:
-            'ごかぞくは なんにんですか = «خانواده‌تان چند نفر است؟». پاسخ می‌تواند اعضا را فهرست کند و بعد تعداد را بگوید: ちち、はは、あにと わたしです。ぜんぶで よにんです.\nごかぞくは なんにんですか。\ngokazokuwa nannin desuka\nهای‌لایت: ご',
+            'ごかぞくは なんにんですか = «خانواده‌تان چند نفر است؟». پاسخ می‌تواند اعضا را فهرست کند و بعد تعداد را بگوید: ちち、はは、あにと わたしです。ぜんぶで よにんです.\nごかぞくは なんにんですか。\ngo kazoku wa nan nin desu ka\nعبارت کلیدی: ご',
         },
         {
           kind: 'expression-card',
@@ -4068,8 +4068,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-e2',
-          titleFa: 'meaning',
-          bodyFa: 'ごかぞくは ＿ ですか。\nهای‌لایت: なんにん',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'ごかぞくは ＿ ですか。\nعبارت کلیدی: なんにん',
         },
         {
           kind: 'exercise',
@@ -4081,7 +4081,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-e4',
           titleFa: 'جمع‌بندی',
           bodyFa:
-            'پرسش محترمانه: ごかぞくは なんにんですか. پاسخ می‌تواند اعضا را فهرست کند و بعد تعداد را بگوید. ひとり و ふたり را فراموش نکن.\nごかぞくは なんにんですか。\ngokazokuwa nannin desuka\nهای‌لایت: なんにん',
+            'پرسش محترمانه: ごかぞくは なんにんですか. پاسخ می‌تواند اعضا را فهرست کند و بعد تعداد را بگوید. ひとり و ふたり را فراموش نکن.\nごかぞくは なんにんですか。\ngo kazoku wa nan nin desu ka\nعبارت کلیدی: なんにん',
         },
       ],
       fsrsItems: [],
@@ -4089,7 +4089,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-24-practice-mixed',
       type: 'practice',
-      titleFa: 'در موقعیت‌های کوتاه، بین شکل‌های نزدیکِ اشاره، ادب خانواده، ',
+      titleFa: 'تمرین ترکیبی',
       objectiveFa:
         'در موقعیت‌های کوتاه، بین شکل‌های نزدیکِ اشاره، ادب خانواده، شمارش افراد و کارکرد جمله تمایز بگذارد.',
       core: true,
@@ -4188,7 +4188,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-25-transfer-family',
       type: 'structure',
-      titleFa: 'در موقعیت تازه، هم دربارهٔ خانوادهٔ خود با واژه‌های مناسب پا',
+      titleFa: 'معرفی خانواده در موقعیت تازه',
       objectiveFa:
         'در موقعیت تازه، هم دربارهٔ خانوادهٔ خود با واژه‌های مناسب پاسخ دهد و هم با لحن محترمانه دربارهٔ خانوادهٔ شخص دیگر سؤال کند.',
       core: true,
@@ -4247,7 +4247,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           patternJa: 'ごかぞくは なんにんですか。',
           titleFa: 'پرسیدن از خانوادهٔ طرف مقابل',
           bodyFa:
-            'ごかぞくは なんにんですか = «خانواده‌تان چند نفر است؟». ごかぞく شکل محترمانهٔ «خانواده» است و なんにん تعداد را می‌پرسد.\nごかぞくは なんにんですか。\ngokazokuwa nannin desuka',
+            'ごかぞくは なんにんですか = «خانواده‌تان چند نفر است؟». ごかぞく شکل محترمانهٔ «خانواده» است و なんにん تعداد را می‌پرسد.\nごかぞくは なんにんですか。\ngo kazoku wa nan nin desu ka',
         },
         {
           kind: 'exercise',
@@ -4264,7 +4264,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-t5',
           titleFa: 'چک‌لیست',
           bodyFa:
-            'واژهٔ همسرِ خودِ گوینده درست است؟ تعداد دو نفر به شکل ふたり آمده؟ پیام قابل فهم است؟\nわたしと つまの ふたりです。\nwatashito tsumano futari desu\nهای‌لایت: つま · ふたり',
+            'واژهٔ همسرِ خودِ گوینده درست است؟ تعداد دو نفر به شکل ふたり آمده؟ پیام قابل فهم است؟\nわたしと つまの ふたりです。\nwatashito tsumano futari desu\nعبارت کلیدی: つま · ふたり',
         },
         {
           kind: 'exercise',
@@ -4287,7 +4287,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-26-kanji-haha',
       type: 'kanji',
-      titleFa: 'شکل 母 را در دو واژهٔ آموخته‌شدهٔ مربوط به مادر تشخیص دهد و م',
+      titleFa: 'کانجی 母 — مادر',
       objectiveFa: 'شکل 母 را در دو واژهٔ آموخته‌شدهٔ مربوط به مادر تشخیص دهد و معنای آن را در بافت بفهمد.',
       core: true,
       order: 25,
@@ -4317,14 +4317,14 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-u0',
           titleFa: 'کانجی 母',
           bodyFa:
-            'در دو واژه شکل 母 دیده می‌شود: 母（はは）مادرِ خودم · お母さん（おかあさん）مادرِ شخص دیگر. فقط شکل و معنی‌اش را در همین دو واژه می‌شناسی.\n母（はは）· お母さん（おかあさん）\nhaha · okaasan\nهای‌لایت: 母',
+            'در دو واژه شکل 母 دیده می‌شود: 母（はは）مادرِ خودم · お母さん（おかあさん）مادرِ شخص دیگر. فقط شکل و معنی‌اش را در همین دو واژه می‌شناسی.\n母（はは）· お母さん（おかあさん）\nhaha · okaasan\nعبارت کلیدی: 母',
         },
         {
           kind: 'scene',
           id: 'sc-u1',
           titleFa: 'شکل 母',
           bodyFa:
-            'معنای پایه در این فصل: مادر. شکل کانجی را به‌عنوان یک واحد تصویری بشناس و با کانای はは اشتباه نگیر؛ خوانش‌ها فقط درون همین دو واژه آموزش می‌شوند.\n母\nはは\nهای‌لایت: 母',
+            'معنای پایه در این فصل: مادر. شکل کانجی را به‌عنوان یک واحد تصویری بشناس و با کانای はは اشتباه نگیر؛ خوانش‌ها فقط درون همین دو واژه آموزش می‌شوند.\n母\nはは\nعبارت کلیدی: 母',
         },
         {
           kind: 'kanji-card',
@@ -4342,8 +4342,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-u2',
-          titleFa: 'reading',
-          bodyFa: '母\nはは · おかあさん\nهای‌لایت: 母',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: '母\nはは · おかあさん\nعبارت کلیدی: 母',
         },
         {
           kind: 'exercise',
@@ -4353,8 +4353,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-u2b',
-          titleFa: 'anchor2',
-          bodyFa: 'お__さん\nهای‌لایت: おかあさん',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'お__さん\nعبارت کلیدی: おかあさん',
         },
         {
           kind: 'exercise',
@@ -4364,15 +4364,16 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-u3',
-          titleFa: 'anchor2',
-          bodyFa: 'この ひとは わたしの __ です。\nkonohitowa watashino haha desu\nهای‌لایت: はは',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'この ひとは わたしの __ です。\nkono hito wa watashi no haha desu\nعبارت کلیدی: はは',
         },
         {
-          kind: 'scene',
-          id: 'sc-u4',
-          titleFa: 'تمرین نوشتاری (اختیاری)',
-          bodyFa:
-            'یک بار شکل 母 را از حافظه بنویس و با شکل مرجع مقایسه کن. این تمرین نمره ندارد و ترتیب خط‌ها را آموزش نمی‌دهد.\n母\nはは\nهای‌لایت: 母',
+          kind: 'writing-practice',
+          id: 'wp-u4',
+          characters: ['母'],
+          initialMode: 'guided',
+          instructionsFa:
+            'یک بار شکل 母 را روی راهنما بنویس و سپس از حافظه؛ با شکل مرجع مقایسه کن. این تمرین نمره ندارد.',
         },
         {
           kind: 'exercise',
@@ -4395,7 +4396,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-27-kanji-chichi',
       type: 'kanji',
-      titleFa: 'شکل 父 را در دو واژهٔ آموخته‌شدهٔ مربوط به پدر تشخیص دهد و آن',
+      titleFa: 'کانجی 父 — پدر',
       objectiveFa: 'شکل 父 را در دو واژهٔ آموخته‌شدهٔ مربوط به پدر تشخیص دهد و آن را از 母 متمایز کند.',
       core: true,
       order: 26,
@@ -4425,14 +4426,14 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-v0',
           titleFa: 'کانجی پدر',
           bodyFa:
-            'شکل نوشتاری «پدر» در دو واژه: 父（ちち）پدرِ خودم · お父さん（おとうさん）پدرِ شخص دیگر، محترمانه.\n父（ちち）· お父さん（おとうさん）\nchichi · otoosan\nهای‌لایت: 父',
+            'شکل نوشتاری «پدر» در دو واژه: 父（ちち）پدرِ خودم · お父さん（おとうさん）پدرِ شخص دیگر، محترمانه.\n父（ちち）· お父さん（おとうさん）\nchichi · otoosan\nعبارت کلیدی: 父',
         },
         {
           kind: 'scene',
           id: 'sc-v1',
           titleFa: 'کانجی 父',
           bodyFa:
-            'معنای پایه در این فصل: پدر. شکل کانجی را به‌عنوان یک واحد دیداری بشناس؛ خوانش فقط در همین دو واژه: 父（ちち）· お父さん（おとうさん）. تمایز با ایستگاه قبل: 母 مادر · 父 پدر.\n父\nちち\nهای‌لایت: 父',
+            'معنای پایه در این فصل: پدر. شکل کانجی را به‌عنوان یک واحد دیداری بشناس؛ خوانش فقط در همین دو واژه: 父（ちち）· お父さん（おとうさん）. تمایز با ایستگاه قبل: 母 مادر · 父 پدر.\n父\nちち\nعبارت کلیدی: 父',
         },
         {
           kind: 'kanji-card',
@@ -4450,8 +4451,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-v2',
-          titleFa: 'reading',
-          bodyFa: '父\nちち · おとうさん\nهای‌لایت: 父',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: '父\nちち · おとうさん\nعبارت کلیدی: 父',
         },
         {
           kind: 'exercise',
@@ -4461,8 +4462,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-v2b',
-          titleFa: 'anchor2',
-          bodyFa: 'お__さん\nهای‌لایت: おとうさん',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'お__さん\nعبارت کلیدی: おとうさん',
         },
         {
           kind: 'exercise',
@@ -4472,15 +4473,16 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-v3',
-          titleFa: 'anchor2',
-          bodyFa: 'この ひとは わたしの __ です。\nkonohitowa watashino chichi desu\nهای‌لایت: ちち',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'この ひとは わたしの __ です。\nkonohitowa watashino chichi desu\nعبارت کلیدی: ちち',
         },
         {
-          kind: 'scene',
-          id: 'sc-v4',
-          titleFa: 'تمرین نوشتاری (اختیاری)',
-          bodyFa:
-            'یک بار شکل 父 را از حافظه بنویس و با شکل مرجع مقایسه کن. با 母 مقایسه کن اما یکی ندان؛ این تمرین نمره ندارد و ترتیب خط‌ها را آموزش نمی‌دهد.\n父\nちち\nهای‌لایت: 父',
+          kind: 'writing-practice',
+          id: 'wp-v4',
+          characters: ['父'],
+          initialMode: 'guided',
+          instructionsFa:
+            'یک بار شکل 父 را روی راهنما بنویس و سپس از حافظه؛ با شکل مرجع مقایسه کن و آن را با 母 اشتباه نگیر. این تمرین نمره ندارد.',
         },
         {
           kind: 'exercise',
@@ -4500,7 +4502,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-opt-family-tree',
       type: 'vocab',
-      titleFa: 'اعضای گسترده‌تر خانواده را در دو لایهٔ «خانوادهٔ خودم» و «خا',
+      titleFa: 'درخت کامل خانواده',
       objectiveFa:
         'اعضای گسترده‌تر خانواده را در دو لایهٔ «خانوادهٔ خودم» و «خانوادهٔ شخص دیگر» به‌عنوان واژگان مرجع تشخیص دهد.',
       core: false,
@@ -4560,7 +4562,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-o1',
           titleFa: 'پدربزرگ و مادربزرگ',
           bodyFa:
-            'そぼ مادربزرگم · そふ پدربزرگم · おばあさん و おじいさん مادربزرگ و پدربزرگِ شخص دیگر. مثال: この ひとは わたしの そぼです.\nそぼ · そふ · おばあさん · おじいさん\nsobo sofu obaasan ojiisan\nهای‌لایت: そ',
+            'そぼ مادربزرگم · そふ پدربزرگم · おばあさん و おじいさん مادربزرگ و پدربزرگِ شخص دیگر. مثال: この ひとは わたしの そぼです.\nそぼ · そふ · おばあさん · おじいさん\nsobo sofu obaasan ojiisan\nعبارت کلیدی: そ',
         },
         {
           kind: 'vocab-card',
@@ -4587,7 +4589,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-o3',
           titleFa: 'خواهر و برادر',
           bodyFa:
-            'いもうと خواهر کوچک‌ترم · あね خواهر بزرگ‌ترم · おねえさん و いもうとさん خواهر بزرگ‌تر/کوچک‌ترِ شخص دیگر. مثال: この ひとは わたしの あねです.\nあね · いもうと · おねえさん · いもうとさん\nane imooto oneesan imootosan\nهای‌لایت: おねえさん',
+            'いもうと خواهر کوچک‌ترم · あね خواهر بزرگ‌ترم · おねえさん و いもうとさん خواهر بزرگ‌تر/کوچک‌ترِ شخص دیگر. مثال: この ひとは わたしの あねです.\nあね · いもうと · おねえさん · いもうとさん\nane imooto oneesan imootosan\nعبارت کلیدی: おねえさん',
         },
         {
           kind: 'vocab-card',
@@ -4614,7 +4616,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-o5',
           titleFa: 'همسر و فرزند',
           bodyFa:
-            'おっと شوهرم · むすめ دخترم · むすこ پسرم · むすめさん/むすこさん دختر/پسرِ شخص دیگر · ごしゅじん شوهرِ شخص دیگر — بدون さん. مثال: この ひとは わたしの むすめです.\nおっと · むすめ · むすこ · むすめさん · むすこさん · ごしゅじん\notto musume musuko\nهای‌لایت: ごしゅじん',
+            'おっと شوهرم · むすめ دخترم · むすこ پسرم · むすめさん/むすこさん دختر/پسرِ شخص دیگر · ごしゅじん شوهرِ شخص دیگر — بدون さん. مثال: この ひとは わたしの むすめです.\nおっと · むすめ · むすこ · むすめさん · むすこさん · ごしゅじん\notto musume musuko\nعبارت کلیدی: ごしゅじん',
         },
         {
           kind: 'vocab-card',
@@ -4639,8 +4641,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-o6',
-          titleFa: 'build',
-          bodyFa: 'この ひとは やまださんの __です。\nkonohitowa yamadasanno goshujin desu\nهای‌لایت: ごしゅじん',
+          titleFa: 'جملهٔ کلیدی',
+          bodyFa: 'この ひとは やまださんの __です。\nkonohitowa yamadasanno goshujin desu\nعبارت کلیدی: ごしゅじん',
         },
         {
           kind: 'vocab-card',
@@ -4663,7 +4665,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           titleFa: 'جدول خانواده، یک مرجع',
           itemsFa: [
             'واژه‌ها را بر اساس بافت گفتار انتخاب کن: خانوادهٔ خودت یا خانوادهٔ دیگری.',
-            'ごしゅじん استثنای جزوه است و بدون さん می‌آید.',
+            'ごしゅじん استثنای درس است و بدون さん می‌آید.',
             'این ایستگاه اختیاری است؛ بدون آن هم مسیر اصلی فصل کامل می‌شود.',
           ],
         },
@@ -4673,7 +4675,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-opt-number-kanji',
       type: 'review',
-      titleFa: 'شکل کانجی اعداد ۱ تا ۱۰ را در کنار خوانش‌هایی که قبلاً آموخت',
+      titleFa: 'کانجی اعداد ۱ تا ۱۰',
       objectiveFa: 'شکل کانجی اعداد ۱ تا ۱۰ را در کنار خوانش‌هایی که قبلاً آموخته است تشخیص دهد.',
       core: false,
       order: 28,
@@ -4711,7 +4713,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-n1',
-          titleFa: 'form',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '3 = __',
         },
         {
@@ -4722,7 +4724,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-n2',
-          titleFa: 'situation',
+          titleFa: 'جملهٔ کلیدی',
           bodyFa: '7 = __',
         },
         {
@@ -4751,7 +4753,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       slug: 'stn-l02-opt-drill',
       type: 'review',
-      titleFa: 'در چند موقعیت کوتاه، تمایزهای مهم اشاره، ادب خانواده، شمارش ',
+      titleFa: 'تمرین سریع تمایزها',
       objectiveFa:
         'در چند موقعیت کوتاه، تمایزهای مهم اشاره، ادب خانواده، شمارش و کارکرد جمله را سریع و درست بازیابی کند.',
       core: false,
@@ -5155,7 +5157,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'n5-lesson-02:stn-l02-03-vocab-work:meaning',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'آیا 仕事（しごと）یعنی «محلِ کار»؟',
+      promptFa: 'آیا 仕事 یعنی «محلِ کار»؟',
       options: [
         {
           id: 'o1',
@@ -5249,7 +5251,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'دو اسم باید به هم وصل شوند.',
-        f2HintFa: 'همان نشانه‌ای که در おなじかいしゃの دیدی.',
+        f2HintFa: 'همان نشانه‌ای که در جملهٔ معرفی راج، میان «همان» و «شرکت» دیدی.',
         f3ExplainFa: 'わたしの かいしゃ = شرکتِ من — の رابطهٔ دو اسم را می‌سازد.',
       },
       assessmentRole: 'practice',
@@ -5359,7 +5361,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'دو نشریه را از هم جدا کن: مطالب گوناگون در برابر خبر.',
-        f2HintFa: 'اِ شروع می‌شود با ز.',
+        f2HintFa:
+          'دو نشریهٔ آموخته‌شده را یاد بیاور: یکی فقط خبر است و دیگری مطالب گوناگون؛ «عکس» گزینهٔ سوم است و نشریه نیست.',
         f3ExplainFa: 'ざっし = مجله؛ しんぶん = روزنامه؛ しゃしん = عکس.',
       },
       assessmentRole: 'practice',
@@ -5395,7 +5398,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'نشریهٔ خبری.',
-        f2HintFa: 'با し آغاز می‌شود.',
+        f2HintFa: 'نشریهٔ خبری؛ با «مجله» (مطالب گوناگون) اشتباه نگیر.',
         f3ExplainFa: 'しんぶん = روزنامه.',
       },
       assessmentRole: 'practice',
@@ -5710,7 +5713,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'ساده‌ترین نوشیدنی.',
-        f2HintFa: 'با み آغاز می‌شود.',
+        f2HintFa: 'بی‌رنگ و بی‌طعم؛ نه چای است و نه آبمیوه.',
         f3ExplainFa: 'みず = آب.',
       },
       assessmentRole: 'practice',
@@ -5746,7 +5749,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'معمولاً چای سبز در بافت روزمره.',
-        f2HintFa: 'با お شروع می‌شود.',
+        f2HintFa: 'همان چیزی که یامادا به مهمان تعارف کرد؛ چای معمولیِ این درس، نه چای سیاه.',
         f3ExplainFa: 'おちゃ = چای (معمولاً چای سبز).',
       },
       assessmentRole: 'practice',
@@ -5782,7 +5785,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'هر دو چای‌اند؛ کدام مشخصاً نوع سیاه را نام می‌برد؟',
-        f2HintFa: 'با こう آغاز می‌شود.',
+        f2HintFa: 'در نام این چای، رنگ «سیاه» آمده است؛ با おちゃ (چای معمولی) فرق دارد.',
         f3ExplainFa: 'こうちゃ = چای سیاه.',
       },
       assessmentRole: 'practice',
@@ -5915,18 +5918,18 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 'o2',
-          label: 'ごめん',
+          label: 'ありがとう',
         },
         {
           id: 'o3',
-          label: 'いただ',
+          label: 'いただきます',
         },
       ],
       correctOptionId: 'o1',
       clozeTokens: [null, 'はいってください。'],
       distractorRationaleFa: {
-        o2: 'عبارتِ اعلام حضورِ پشت در است — اینجا ناقص است.',
-        o3: 'این قطعه در این فرمول نمی‌آید.',
+        o2: 'تشکر گفتن است؛ میزبان اینجا تشکر نمی‌کند، دعوت می‌کند.',
+        o3: 'ادبِ پیش از خوردن یا نوشیدن است، نه دعوت به ورود.',
       },
       feedback: {
         f1Fa: 'فرمول دعوت با واژهٔ تعارف آغاز می‌شود.',
@@ -6131,7 +6134,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       ],
       correctOrder: ['t0', 't1', 't2'],
       feedback: {
-        f1Fa: 'دعوتِ میزبان از دو قطعه ساخته می‌شود: اول واژهٔ تعارف، بعد فرمولِ درخواستِ ورود.',
+        f1Fa: 'دعوتِ میزبان سه تایل دارد: واژهٔ تعارف، فعلِ «وارد شدن» و فرمولِ درخواستِ ورود.',
         f2HintFa: 'ترتیب تایل‌ها همان ترتیب گفتن است — تعارف هرگز آخر نمی‌آید.',
         f3ExplainFa: 'どうぞ はいってください。',
       },
@@ -6196,28 +6199,9 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
       ],
       correctOrder: ['t0', 't1', 't2'],
-      chips: [
-        {
-          id: 'c0',
-          ja: 'どうぞ',
-        },
-        {
-          id: 'c1',
-          ja: 'はいって',
-        },
-        {
-          id: 'c2',
-          ja: 'ください',
-        },
-        {
-          id: 'c3',
-          ja: 'いただきます',
-        },
-      ],
-      acceptedChipOrder: ['c0', 'c1', 'c2'],
       feedback: {
         f1Fa: 'از عبارتی با معنی «بفرمایید» شروع کن.',
-        f2HintFa: 'دعوت میزبان = تعارف + درخواست ورود؛ همین دو قطعه است.',
+        f2HintFa: 'دعوت میزبان = تعارف + فعلِ ورود + فرمول درخواست؛ ترتیب را از مکالمه یاد بیاور.',
         f3ExplainFa: 'どうぞ はいってください。 — دعوت میزبان.',
       },
       assessmentRole: 'practice',
@@ -6926,21 +6910,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
       ],
       correctOrder: ['t0', 't1'],
-      chips: [
-        {
-          id: 'c0',
-          ja: 'どれ',
-        },
-        {
-          id: 'c1',
-          ja: 'ですか',
-        },
-        {
-          id: 'c2',
-          ja: 'どの',
-        },
-      ],
-      acceptedChipOrder: ['c0', 'c1'],
       feedback: {
         f1Fa: 'اسم نمی‌خواهد — شکل مستقلِ پرسشی.',
         f2HintFa: 'پرسش با همان فرم مؤدبانهٔ درس اول بسته می‌شود.',
@@ -7012,7 +6981,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'می‌خواهی اطلاعات بگیری یا گفته‌ات را با تأیید مخاطب همراه کنی؟',
-        f2HintFa: 'برای تأیید نرم، جمله را با ね تمام کن.',
+        f2HintFa:
+          'می‌خواهی همراهی مخاطب را بگیری، نه اینکه چیزی بپرسی؛ پایان جمله‌های خبری، پرسشی و تأییدی با هم فرق دارند.',
         f3ExplainFa: 'その かさは わたしの かさですね。 — می‌دانی که چترِ اوست؛ ね تأیید می‌خواهد.',
       },
       assessmentRole: 'practice',
@@ -7224,7 +7194,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'سن برادر را نسبت به خودت بسنج.',
-        f2HintFa: 'واژهٔ «بزرگ‌تر» با あ آغاز می‌شود.',
+        f2HintFa: 'برادرِ بزرگ‌ترِ خودت؛ با おとうと (برادر کوچک‌تر) اشتباه نگیر و つま را کنار بگذار.',
         f3ExplainFa: 'あに = برادر بزرگ‌ترِ خودم.',
       },
       assessmentRole: 'practice',
@@ -7275,7 +7245,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       lineRef: 's-n5-lesson-02-l16',
       difficulty: 2,
       promptFa:
-        'جملهٔ جزوه: その ひとは わたしの ちちです — «آن شخص (نزدیک تو)، پدرِ من است». آیا واژهٔ ちち در جای خود درست است؟',
+        'جملهٔ درس: その ひとは わたしの ちちです — «آن شخص (نزدیک تو)، پدرِ من است». آیا واژهٔ ちち در جای خود درست است؟',
       promptJa: 'この ひとは わたしの __ です。',
       promptJaReading: 'konohitowa watashino chichi desu',
       audioLineRef: 's-n5-lesson-02-l16',
@@ -7300,7 +7270,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'این جمله دربارهٔ خانوادهٔ خودِ گوینده است.',
-        f2HintFa: 'واژهٔ پدرِ خودم با ち آغاز می‌شود.',
+        f2HintFa: 'برای پدرِ شخص دیگر شکل محترمانه به کار می‌رود؛ این جمله دربارهٔ خانوادهٔ خودِ گوینده است.',
         f3ExplainFa: 'その ひとは わたしの ちちです = «آن شخص (نزدیک تو)، پدرِ من است» — ちち برای پدرِ خودِ گوینده.',
       },
       assessmentRole: 'practice',
@@ -7420,7 +7390,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'n5-lesson-02:stn-l02-17-vocab-family-polite:build',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: 'جملهٔ جزوه: کیفی دور از تو و شنونده زیباست و می‌خواهی با لحن نرم بگویی: あの かばんは きれい__。',
+      promptFa: 'جملهٔ درس: کیفی دور از تو و شنونده زیباست و می‌خواهی با لحن نرم بگویی: あの かばんは きれい__。',
       promptJa: 'あの かばんは きれい__。',
       promptJaReading: 'ano kabanwa kiree desu ne',
       options: [
@@ -7614,7 +7584,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       feedback: {
         f1Fa: 'دو اسم اول را با مکث جدا کن و と را پیش از اسم آخر بیاور.',
         f2HintFa: 'عضو آخر این فهرست «من» است.',
-        f3ExplainFa: 'ちち、ははと わたし — الگوی جزوه.',
+        f3ExplainFa: 'ちち、ははと わたし — الگوی درس.',
       },
       assessmentRole: 'practice',
     },
@@ -7751,7 +7721,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'به جدول ۰ تا ۱۰ نگاه کن.',
-        f2HintFa: 'خوانش پایه با な آغاز می‌شود.',
+        f2HintFa:
+          '۷ دو خوانش دارد: یکی پایه و یکی برای ترکیب‌های ثابت؛ く به عدد ۹ مربوط است. خوانش پایه را از جدول یاد بیاور.',
         f3ExplainFa: '۷ = なな (پایه)؛ しち در ترکیب‌های ثابت و く مربوط به ۹.',
       },
       assessmentRole: 'practice',
@@ -7786,7 +7757,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'خوانشِ پایهٔ چهار همان است که جدولِ عددی آموخت.',
-        f2HintFa: 'خوانش‌های جایگزین فقط در ترکیب‌های ثابتِ جزوه می‌آیند.',
+        f2HintFa: 'خوانش‌های جایگزین فقط در ترکیب‌های ثابت می‌آیند.',
         f3ExplainFa: '۴ = よん (پایه)؛ し و しち در ترکیب‌های ثابت.',
       },
       assessmentRole: 'practice',
@@ -7823,7 +7794,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'ده‌تایی‌ها با همین واژه ساخته می‌شوند: یک ده‌تایی و بعد یکان.',
-        f2HintFa: 'با صدای «جو» آغاز می‌شود.',
+        f2HintFa: 'ده‌تایی‌ها (۲۰، ۳۰، …) با همین واژه ساخته می‌شوند؛ ۹ و ۴ عدد یکان‌اند.',
         f3ExplainFa: 'خوانشِ عدد ۱۰ همان چیزی است که در ده‌تایی‌ها می‌نشیند.',
       },
       assessmentRole: 'practice',
@@ -7859,7 +7830,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'ده‌تایی‌ها با همین خوانش ساخته می‌شوند.',
-        f2HintFa: 'با «جو» آغاز می‌شود.',
+        f2HintFa: 'همان واژهٔ ده‌تایی‌ها؛ ۹ و ۰ عدد یکان‌اند.',
         f3ExplainFa: '۱۰ = じゅう — پایهٔ ده‌تایی‌ها.',
       },
       assessmentRole: 'practice',
@@ -7871,7 +7842,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'n5-lesson-02:stn-l02-20-vocab-numbers:exit',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'آیا ساعت ۴:۰۰ در ژاپنی よんじ خوانده می‌شود؟ (استثنای جزوه)',
+      promptFa: 'آیا ساعت ۴:۰۰ در ژاپنی よんじ خوانده می‌شود؟ (استثنای درس)',
       promptJa: '4:00 = __',
       options: [
         {
@@ -7889,11 +7860,11 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       ],
       correctOptionId: 'o1',
       distractorRationaleFa: {
-        o2: 'خوانش پایه＋ساعت — جزوه این را استثنا دانسته.',
+        o2: 'خوانش پایه＋ساعت — این یک استثنا است.',
         o3: 'しちじ ساعت ۷:۰۰ است.',
       },
       feedback: {
-        f1Fa: 'یادآوری نکتهٔ جزوه: ساعتِ چهار یک استثنای ثابت است.',
+        f1Fa: 'یادآوری نکته: ساعتِ چهار یک استثنای ثابت است.',
         f2HintFa: 'با よ می‌آید اما با よん ادامه نمی‌یابد.',
         f3ExplainFa: 'ساعت ۴:۰۰ = よじ.',
       },
@@ -7906,7 +7877,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'n5-lesson-02:stn-l02-21-vocab-numbers-comp:meaning',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'تمرین اصلی جزوه — عدد ۱۵ را به ژاپنی کامل کن.',
+      promptFa: 'تمرین اصلی — عدد ۱۵ را به ژاپنی کامل کن.',
       options: [
         {
           id: 'o1',
@@ -8000,8 +7971,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: '۹۹ = نُه ده‌تایی و نُه یکان.',
-        f2HintFa: 'با きゅうじゅう شروع می‌شود و یک きゅう دیگر هم دارد.',
-        f3ExplainFa: 'きゅうじゅうきゅう = ۹۹ (تمرین اصلی جزوه).',
+        f2HintFa: 'اول ده‌تایی‌ها را بگو، بعد یکان را؛ هر دو بخش از یک عدد ساخته شده‌اند.',
+        f3ExplainFa: 'きゅうじゅうきゅう = ۹۹ (تمرین اصلی).',
       },
       assessmentRole: 'practice',
     },
@@ -8012,7 +7983,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'n5-lesson-02:stn-l02-21-vocab-numbers-comp:collocation',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: 'آیا ۸۸ در ژاپنی はちじゅうはち است؟ (تمرین اصلی جزوه)',
+      promptFa: 'آیا ۸۸ در ژاپنی はちじゅうはち است؟ (تمرین اصلی)',
       options: [
         {
           id: 'o1',
@@ -8034,7 +8005,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'هشت ده‌تایی و هشت یکان.',
-        f2HintFa: '۸۰ = はちじゅう؛ سپس はち.',
+        f2HintFa: '۸۸ یعنی هشت ده‌تایی و هشت یکان؛ ده‌تایی‌ها با じゅう ساخته می‌شوند.',
         f3ExplainFa: '۸۸ = هشت ده‌تایی و هشت یکان.',
       },
       assessmentRole: 'practice',
@@ -8140,7 +8111,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: '۱ و ۲ شکل ویژه دارند.',
-        f2HintFa: 'این شکل با ふ آغاز می‌شود.',
+        f2HintFa: 'این عدد شکل ویژه دارد و با ساخت «عدد＋にん» ساخته نمی‌شود؛ ににん و よにん ساخت عدد＋شمارنده‌اند.',
         f3ExplainFa: '二人（ふたり）— استثنای ویژهٔ دو نفر.',
       },
       assessmentRole: 'practice',
@@ -8176,7 +8147,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: '۱ و ۲ شکل ویژه دارند — فقط عدد را به にん نچسبان.',
-        f2HintFa: 'با ひ آغاز می‌شود.',
+        f2HintFa: 'شکل ویژهٔ «یک نفر»؛ ساخت «عدد＋یん» برای این عدد به کار نمی‌رود.',
         f3ExplainFa: '一人（ひとり）— شکل ویژهٔ یک نفر.',
       },
       assessmentRole: 'practice',
@@ -8189,7 +8160,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       lineRef: 's-n5-lesson-02-l17',
       difficulty: 2,
-      promptFa: 'آیا جملهٔ جزوه «わたしと つまの ふたりです» با شکلِ ویژهٔ دو نفر درست است؟',
+      promptFa: 'آیا جملهٔ درس «わたしと つまの ふたりです» با شکلِ ویژهٔ دو نفر درست است؟',
       promptJa: 'わたしと つまの __ です。',
       promptJaReading: 'watashito tsumano futari desu',
       audioLineRef: 's-n5-lesson-02-l17',
@@ -8214,7 +8185,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'برای شمارش دو نفر، ژاپنی یک شکل ویژه دارد.',
-        f2HintFa: 'شکل ویژه با صدای «فوتا» آغاز می‌شود.',
+        f2HintFa: 'یادت باشد مکالمه چگونه «دو نفر» را گفت؛ جملهٔ داده‌شده با همان شکل نوشته شده.',
         f3ExplainFa: 'شکل ویژهٔ دو نفر.',
       },
       assessmentRole: 'practice',
@@ -8284,7 +8255,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'شمارش افراد با چه پرسیده می‌شود؟',
-        f2HintFa: 'پرسش تعدادِ にん.',
+        f2HintFa: 'پرسش «چند نفر» با عدد＋شمارنده ساخته می‌شود؛ だれ و どれ هویت و انتخاب را می‌پرسند.',
         f3ExplainFa: '何人（なんにん）= چند نفر؟',
       },
       assessmentRole: 'practice',
@@ -8354,7 +8325,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'می‌خواهی «چه کسی»، «کدام‌یک» یا «چند نفر» را بپرسی؟',
-        f2HintFa: 'شمارش افراد در ژاپنی با همین پرسش‌واژه ساخته می‌شود.',
+        f2HintFa:
+          'پرسش «چند نفر؟» با کدام پرسش‌واژه ساخته می‌شود: هویت، انتخاب یا تعداد؟ شمارش افراد را در ایستگاه ۲۲ یاد گرفتی.',
         f3ExplainFa: 'ごかぞくは なんにんですか。 — پرسش تعداد خانواده.',
       },
       assessmentRole: 'practice',
@@ -8388,7 +8360,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'دو نفر را با と وصل کن و در پایان تعداد را بگو.',
-        f2HintFa: 'ساخت جزوه: فهرست + تعداد.',
+        f2HintFa: 'ساخت جمله: فهرست + تعداد.',
         f3ExplainFa: 'わたしと つまの ふたりです。 — と + شکل ویژهٔ دو نفر.',
       },
       assessmentRole: 'practice',
@@ -8695,32 +8667,9 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
       ],
       correctOrder: ['t0', 't1', 't2', 't3'],
-      chips: [
-        {
-          id: 'c0',
-          ja: 'ちち',
-        },
-        {
-          id: 'c1',
-          ja: 'はは',
-        },
-        {
-          id: 'c2',
-          ja: 'と',
-        },
-        {
-          id: 'c3',
-          ja: 'わたし',
-        },
-        {
-          id: 'c4',
-          ja: 'つま',
-        },
-      ],
-      acceptedChipOrder: ['c0', 'c1', 'c2', 'c3'],
       feedback: {
-        f1Fa: 'سه نفر را نام ببر؛ と را پیش از عضو آخر بگذار.',
-        f2HintFa: 'ترتیب فهرست: پدر، مادر و … من.',
+        f1Fa: 'سه نفر را نام ببر؛ نشانهٔ فهرست را پیش از عضو آخر بگذار.',
+        f2HintFa: 'ترتیب فهرست: پدر، مادر، نشانهٔ فهرست و سپس خودت.',
         f3ExplainFa: 'ちち、ははと わたし — «پدر، مادر و من» (سه عضو).',
       },
       assessmentRole: 'practice',
@@ -8786,25 +8735,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
       ],
       correctOrder: ['t0', 't1', 't2'],
-      chips: [
-        {
-          id: 'c0',
-          ja: 'わたしと',
-        },
-        {
-          id: 'c1',
-          ja: 'つまの',
-        },
-        {
-          id: 'c2',
-          ja: 'ふたりです',
-        },
-        {
-          id: 'c3',
-          ja: 'なんにん',
-        },
-      ],
-      acceptedChipOrder: ['c0', 'c1', 'c2'],
       feedback: {
         f1Fa: 'دو نفر چه کسانی هستند؟ با と پیوندشان بده.',
         f2HintFa: 'شمارش دو نفر: ふたり.',
@@ -8930,7 +8860,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       promptFa:
         'با یکی از همکاران دربارهٔ خانوادهٔ خودت حرف می‌زنی و می‌گویی «مادرم». واژهٔ درست را در جای خالی بگذار: この ひとは わたしの __ です。',
       promptJa: 'この ひとは わたしの __ です。',
-      promptJaReading: 'konohitowa watashino haha desu',
+      promptJaReading: 'kono hito wa watashi no haha desu',
       audioLineRef: 's-n5-lesson-02-l12',
       options: [
         {
@@ -9165,7 +9095,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'اول مشخص کن دربارهٔ خانوادهٔ خودت حرف می‌زنی یا دیگری.',
-        f2HintFa: 'شکل محترمانه با お آغاز می‌شود.',
+        f2HintFa: 'شکل محترمانه پیشوند و پسوند مؤدبانه دارد؛ そぼ و はは دربارهٔ خانوادهٔ خودت هستند.',
         f3ExplainFa: 'おばあさん = مادربزرگِ شخص دیگر — محترمانه.',
       },
       assessmentRole: 'practice',
@@ -9199,7 +9129,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'اول مشخص کن دربارهٔ خانوادهٔ خودت حرف می‌زنی یا دیگری.',
-        f2HintFa: 'واژهٔ فروستانانه با そ شروع می‌شود.',
+        f2HintFa: 'دربارهٔ خانوادهٔ خودت حرف می‌زنی؛ شکل‌های محترمانه برای خانوادهٔ دیگران است.',
         f3ExplainFa: 'そぼ = مادربزرگِ خودم.',
       },
       assessmentRole: 'practice',
@@ -9265,12 +9195,12 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       correctOptionId: 'o1',
       clozeTokens: ['この', 'ひとは', 'やまださんの', null],
       distractorRationaleFa: {
-        o2: 'یک さん اضافه دارد — جزوه این واژه را بدون さん ثبت کرده.',
+        o2: 'یک さん اضافه دارد — این واژه بدون さん است.',
         o3: 'صورتِ فروستانانهٔ شوهرِ خودِ گوینده با さん ترکیب شده.',
       },
       feedback: {
-        f1Fa: 'یادآوری کن کدام واژه در جدول جزوه بدون さん آمده بود.',
-        f2HintFa: 'خود واژه با پیشوند ご شروع می‌شود.',
+        f1Fa: 'یادآوری کن کدام واژه در جدول مرجع بدون さん آمده بود.',
+        f2HintFa: 'یادت باشد جدول مرجع یک واژهٔ محترمانه بدون さん داشت؛ همین واژه است.',
         f3ExplainFa: 'ごしゅじん — استثنای بدون さん.',
       },
       assessmentRole: 'practice',
@@ -9376,7 +9306,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'این عدد بعد از عدد ۴ در جدول آمده است.',
-        f2HintFa: 'خوانش پایهٔ این عدد با な آغاز می‌شود.',
+        f2HintFa: 'در جدول، این عدد بعد از ۶ و پیش از ۸ آمده و خوانش پایه‌اش با خوانش ترکیبش فرق دارد.',
         f3ExplainFa: 'کانجیِ عدد ۷ — خوانش なな.',
       },
       assessmentRole: 'practice',
@@ -9410,7 +9340,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'خوانشِ پایهٔ چهار همان است که جدولِ عددی آموخت.',
-        f2HintFa: 'خوانش‌های جایگزین فقط در ترکیب‌های ثابتِ جزوه می‌آیند.',
+        f2HintFa: 'خوانش‌های جایگزین فقط در ترکیب‌های ثابت می‌آیند.',
         f3ExplainFa: '۴ = よん (پایه)؛ し و しち در ترکیب‌های ثابت.',
       },
       assessmentRole: 'practice',
@@ -9478,7 +9408,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       feedback: {
         f1Fa: 'بعد از جای خالی یک اسم آمده است.',
-        f2HintFa: 'شکل وصفی را انتخاب کن.',
+        f2HintFa: 'بعد از جای خالی یک اسم آمده؛ فقط یکی از سه شکل می‌تواند پیش از اسم بنشیند.',
         f3ExplainFa: 'このしんぶん = «این روزنامه».',
       },
       assessmentRole: 'practice',
@@ -9661,7 +9591,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'هنوز پشت در هستی و می‌خواهی حضورت را اعلام کنی. چه می‌گویی؟',
-      promptJa: 'ごめんください。',
       options: [
         {
           id: 'o1',
@@ -9695,8 +9624,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'voc-no',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: '«مدارکِ کار» را کامل کن: しごと__ しりょう',
-      promptJa: 'しごとの しりょう',
+      promptFa: '«مدارکِ کار» را کامل کن: しごと＿＿ しりょう',
+      clozeTokens: ['しごと', null, 'しりょう'],
       options: [
         {
           id: 'o1',
@@ -9731,7 +9660,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'میزبان تو را به ورود دعوت کرده و حالا وارد خانه می‌شوی. چه می‌گویی؟',
-      promptJa: 'おじゃまします。',
       options: [
         {
           id: 'o1',
@@ -9765,8 +9693,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'voc-no',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: '«شرکتِ من» را کامل کن: わたし＿ かいしゃ',
-      promptJa: 'わたしの かいしゃ',
+      promptFa: '«شرکتِ من» را کامل کن: わたし＿＿ かいしゃ',
+      clozeTokens: ['わたし', null, 'かいしゃ'],
       options: [
         {
           id: 'o1',
@@ -9801,7 +9729,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'چتر نزدیک گوینده است؛ «این چتر» را بساز.',
-      promptJa: 'この かさ',
       options: [
         {
           id: 'o1',
@@ -9835,8 +9762,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'gr-l02-kono-n',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: '«کدام مجله؟» را با شکلِ همراه اسم بساز: __ ざっし',
-      promptJa: 'どの ざっし',
+      promptFa: '«کدام مجله؟» را با شکلِ همراه اسم بساز: ＿＿ ざっし',
+      clozeTokens: [null, 'ざっし'],
       options: [
         {
           id: 'o1',
@@ -9870,8 +9797,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'gr-l02-kore-sore-are',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: 'مالک آب را بپرس: これは ＿ みずですか。',
-      promptJa: 'これは だれの みずですか。',
+      promptFa: 'مالک آب را بپرس: これは ＿＿ みずですか。',
+      clozeTokens: ['これは', null, 'みずですか。'],
       options: [
         {
           id: 'o1',
@@ -9906,7 +9833,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'چتر در دست شنونده است؛ «آن چتر» را بساز.',
-      promptJa: 'その かさ',
       options: [
         {
           id: 'o1',
@@ -9941,7 +9867,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'به شیئی دور از هر دو نفر، بدون آوردن اسم، اشاره می‌کنی. کدام ضمیر؟',
-      promptJa: 'あれ',
       options: [
         {
           id: 'o1',
@@ -9975,8 +9900,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'gr-l02-kore-sore-are',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: '«کدام‌یک؟» را بدون آوردن اسم کامل کن: ＿ ですか。',
-      promptJa: 'どれですか。',
+      promptFa: '«کدام‌یک؟» را بدون آوردن اسم کامل کن: ＿＿ ですか。',
+      clozeTokens: [null, 'ですか。'],
       options: [
         {
           id: 'o1',
@@ -10010,8 +9935,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'gr-desune',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: 'می‌خواهی برداشت خود را با لحنی نرم برای تأیید مطرح کنی: これは みず＿。',
-      promptJa: 'これは みずですね。',
+      promptFa: 'می‌خواهی برداشت خود را با لحنی نرم برای تأیید مطرح کنی: これは みず＿＿。',
+      clozeTokens: ['これは みず', null, '。'],
       options: [
         {
           id: 'o1',
@@ -10045,8 +9970,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'gr-desune',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: 'می‌خواهی با لحنی نرم تأیید بگیری: その かさは わたしの かさ＿。',
-      promptJa: 'その かさは わたしの かさですね。',
+      promptFa: 'می‌خواهی با لحنی نرم تأیید بگیری: その かさは わたしの かさ＿＿。',
+      clozeTokens: ['その かさは わたしの かさ', null, '。'],
       options: [
         {
           id: 'o1',
@@ -10081,7 +10006,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'در گفت‌وگو با یکی از همکاران دربارهٔ مادرِ خودت حرف می‌زنی. کدام واژه؟',
-      promptJa: 'はは',
       options: [
         {
           id: 'o1',
@@ -10116,7 +10040,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'دربارهٔ مادرِ دوستت با فردی بیرون از آن خانواده صحبت می‌کنی. کدام واژه؟',
-      promptJa: 'おかあさん',
       options: [
         {
           id: 'o1',
@@ -10150,8 +10073,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'voc-futari',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: '«من و همسرم، دو نفریم»: わたしと つまの ＿です。',
-      promptJa: 'わたしと つまの ふたりです。',
+      promptFa: '«من و همسرم، دو نفریم»: わたしと つまの ＿＿です。',
+      clozeTokens: ['わたしと つまの', null, 'です。'],
       options: [
         {
           id: 'o1',
@@ -10185,8 +10108,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'voc-nannin',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: '«خانواده‌تان چند نفر است؟» را کامل کن: ごかぞくは ＿ ですか。',
-      promptJa: 'ごかぞくは なんにんですか。',
+      promptFa: '«خانواده‌تان چند نفر است؟» را کامل کن: ごかぞくは ＿＿ ですか。',
+      clozeTokens: ['ごかぞくは', null, 'ですか。'],
       options: [
         {
           id: 'o1',
@@ -10221,7 +10144,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'در گفت‌وگو با همکار، برای «پدرم» کدام واژه را به کار می‌بری؟',
-      promptJa: 'ちち',
       options: [
         {
           id: 'o1',
@@ -10256,7 +10178,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'دربارهٔ برادر بزرگ‌ترِ دوستت صحبت می‌کنی. کدام واژه؟',
-      promptJa: 'おにいさん',
       options: [
         {
           id: 'o1',
@@ -10290,8 +10211,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'voc-hitori',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: '«یک نفر» را کامل کن: ＿です。',
-      promptJa: 'ひとりです。',
+      promptFa: '«یک نفر» را کامل کن: ＿＿です。',
+      clozeTokens: [null, 'です。'],
       options: [
         {
           id: 'o1',
@@ -10326,7 +10247,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: '«هفت نفر» به ژاپنی کدام است؟',
-      promptJa: 'ななにん',
       options: [
         {
           id: 'o1',
@@ -10361,7 +10281,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'در واژهٔ お母さん کدام کانجی معنای «مادر» را نشان می‌دهد؟',
-      promptJa: 'お母さん',
       options: [
         {
           id: 'o1',
@@ -10396,7 +10315,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'در واژهٔ お父さん کدام کانجی معنای «پدر» را نشان می‌دهد؟',
-      promptJa: 'お父さん',
       options: [
         {
           id: 'o1',
@@ -10431,7 +10349,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'کانجیِ «مادر» را انتخاب کن。',
-      promptJa: '母',
       options: [
         {
           id: 'o1',
@@ -10466,7 +10383,6 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       assessesConcepts: [],
       difficulty: 2,
       promptFa: 'کانجیِ «پدر» را انتخاب کن。',
-      promptJa: '父',
       options: [
         {
           id: 'o1',

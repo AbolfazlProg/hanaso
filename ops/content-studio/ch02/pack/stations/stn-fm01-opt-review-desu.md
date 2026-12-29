@@ -32,8 +32,8 @@ objectiveFa: سه تمرین کوتاه برای تشخیص موضوع، ساخ�
 knowledge:
   taughtHere:
     - review-desu
-  cumulativeBeforeCount: 612
-  cumulativeCount: 567
+  cumulativeBeforeCount: 611
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۹ — تمرین کوتاه は و です (اختیاری)
@@ -51,7 +51,7 @@ knowledge:
 kind: scene
 id: blk-or29-scene
 titleFa: سه تمرین کوتاه
-bodyFa: この تمرین‌ها فقط برای تثبیت は و です هستند؛ چیز تازه‌ای آموزش داده نمی‌شود.
+bodyFa: این تمرین‌ها فقط برای تثبیت は و です هستند؛ چیز تازه‌ای آموزش داده نمی‌شود.
 ```
 
 ## بلوک 2 · `blk-or29-drill` — exercise (تمرین)
@@ -102,14 +102,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: بعد از نام، نشانهٔ موضوع می‌آید.
-  f2HintFa: この نشانه در این نقش «وا» خوانده می‌شود.
+  f2HintFa: این نشانه در این نقش «وا» خوانده می‌شود.
   f3ExplainFa: ソラさんは ちゅうごくじんです = سورا چینی است.
 assessmentRole: practice
 referenceBlockId: blk-or29-scene
 ```
 - هدف: `gr-desu-identity`
 - صوت: —
-- Hint (F2): この نشانه در این نقش «وا» خوانده می‌شود.
+- Hint (F2): این نشانه در این نقش «وا» خوانده می‌شود.
 
 ### سؤال `ex-fm01-or29-prod` — produce-template (تولید نیمه‌آزاد با قطعه‌ها) · d۲ · practice
 ```yaml ex:ex-fm01-or29-prod
@@ -186,8 +186,8 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: この جمله موضوع را سورا می‌کند، نه گوینده.
-  c: この ترکیب از نظر دستوری درست نیست.
+  b: این جمله موضوع را سورا می‌کند، نه گوینده.
+  c: این ترکیب از نظر دستوری درست نیست.
 production: null
 feedback:
   f1Fa: وقتی موضوع معلوم است، می‌توان わたしは را حذف کرد.

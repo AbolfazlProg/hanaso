@@ -30,8 +30,8 @@ objectiveFa: چند واژهٔ شغلی را برای شناخت بیشتر بب
 knowledge:
   taughtHere:
     - jobs-recognition
-  cumulativeBeforeCount: 611
-  cumulativeCount: 567
+  cumulativeBeforeCount: 610
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۸ — شغل‌ها و معرفی نقش (اختیاری)
@@ -49,7 +49,7 @@ knowledge:
 kind: scene
 id: blk-od28-scene
 titleFa: چهار نقش شغلی
-bodyFa: この واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، いしゃ = پزشک、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه.
+bodyFa: این واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، いしゃ = پزشک、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه.
 ```
 
 ## بلوک 2 · `blk-od28-examples` — example-set (مجموعهٔ مثال (پلکان fading))
@@ -96,7 +96,7 @@ assessesConcepts:
   - jobs-recognition
 lineRef: null
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: エンジニア
 promptJaReading: null
 audio: null
@@ -140,7 +140,7 @@ assessesConcepts:
   - jobs-recognition
 lineRef: null
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: いしゃ
 promptJaReading: null
 audio: null
@@ -184,7 +184,7 @@ assessesConcepts:
   - jobs-recognition
 lineRef: null
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: がくせい
 promptJaReading: null
 audio: null
@@ -269,5 +269,5 @@ id: blk-od28-wrap
 titleFa: شغل‌ها
 itemsFa:
   - エンジニア = مهندس · いしゃ = پزشک · がくせい = دانشجو.
-  - この واژه‌ها پیش‌نیاز مسیر اصلی نیستند.
+  - این واژه‌ها پیش‌نیاز مسیر اصلی نیستند.
 ```

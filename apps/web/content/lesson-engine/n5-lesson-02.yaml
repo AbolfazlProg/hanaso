@@ -21,7 +21,7 @@ characters:
 dialogue:
   - speaker: ラジ
     textJa: ごめんください。
-    romaji: gomenkudasai
+    romaji: gomen kudasai
     fa: ببخشید، کسی هست؟ (اعلام حضور پشت در)
     origin: target
     originNoteFa: هدف فصل — عبارت ادبِ اعلام حضور
@@ -34,7 +34,7 @@ dialogue:
     flags: []
   - speaker: あんどう
     textJa: はい。どなたですか。
-    romaji: hai donatadesuka
+    romaji: hai donata desu ka
     fa: بله، چه کسی هستید؟
     origin: prior
     originNoteFa: どなた و ですکا هر دو از درس اول — بازچهرهٔ آشنا
@@ -47,7 +47,7 @@ dialogue:
     flags: []
   - speaker: ラジ
     textJa: こんにちは、おなじかいしゃの ラジです。
-    romaji: konnichiwa onajikaishano rajidesu
+    romaji: konnichiwa onaji kaisha no raji desu
     fa: سلام، راج هستم؛ از همان شرکت.
     origin: target
     originNoteFa: هدف فصل — おなじ/かいしゃ/の + معرفی با نسبت شرکت
@@ -60,7 +60,7 @@ dialogue:
     flags: []
   - speaker: あんどう
     textJa: ああ、ラジさん、こんにちは。
-    romaji: aa rajisan konnichiwa
+    romaji: aa raji san konnichiwa
     fa: آه، راج‌سان! سلام.
     origin: target
     originNoteFa: واکنش گفتاری ああ هدف فصل است؛ سلام و さん از درس اول
@@ -73,7 +73,7 @@ dialogue:
     flags: []
   - speaker: ラジ
     textJa: これ、あしたの しごとの しりょうです。
-    romaji: kore ashitano shigotono shiryoodesu
+    romaji: kore ashita no shigoto no shiryoo desu
     fa: اینها مدارکِ کارِ فرداست.
     origin: target
     originNoteFa: هدف فصل — これ + زنجیرهٔ پیوند の (あしたの/しごとの) + しりょう
@@ -112,7 +112,7 @@ dialogue:
     flags: []
   - speaker: あんどう
     textJa: どうぞ はいってください。
-    romaji: doozo haittekudasai
+    romaji: doozo haitte kudasai
     fa: بفرمایید، وارد شوید.
     origin: target
     originNoteFa: هدف فصل — فرمول ثابت دعوت میزبان (ساخت て تدریس نمی‌شود)
@@ -138,7 +138,7 @@ dialogue:
     flags: []
   - speaker: あんどう
     textJa: おちゃです。どうぞ。
-    romaji: ochadesu doozo
+    romaji: ocha desu doozo
     fa: چای است. بفرمایید.
     origin: target
     originNoteFa: هدف فصل — おちゃ + تعارف どうぞ
@@ -164,7 +164,7 @@ dialogue:
     flags: []
   - speaker: あんどう
     textJa: このひとは わたしの はは です。
-    romaji: konohitowa watashino haha desu
+    romaji: kono hito wa watashi no haha desu
     fa: این شخص، مادرِ من است.
     origin: target
     originNoteFa: هدف فصل — はは (واژهٔ خانوادهٔ خودم)
@@ -203,7 +203,7 @@ dialogue:
     flags: []
   - speaker: ラジ
     textJa: ごかぞくは なんにん ですか。
-    romaji: gokazokuwa nannin desuka
+    romaji: go kazoku wa nan nin desu ka
     fa: خانواده‌تان چند نفر است؟
     origin: target
     originNoteFa: هدف فصل — پرسش اجتماعیِ محور فصل (پیشوند ご + なんにん)
@@ -229,7 +229,7 @@ dialogue:
     flags: []
   - speaker: ラジ
     textJa: わたしと つまの ふたりです。
-    romaji: watashito tsumano futaridesu
+    romaji: watashi to tsuma no futari desu
     fa: من و همسرم؛ دو نفریم.
     origin: target
     originNoteFa: هدف فصل — つま + شکل ویژهٔ ふたり
@@ -370,7 +370,7 @@ vocabulary:
       locator: item 7
     flags: []
     example:
-      ja: わたしの 新聞じゃありません。
+      ja: わたしの 新聞ではありません。
       fa: روزنامۀ من نیست.
   - id: voc-shashin
     surface: 写真
@@ -538,7 +538,7 @@ vocabulary:
       locator: item 16
     flags: []
     example:
-      ja: おちゃじゃありません。水です。
+      ja: おちゃではありません。水です。
       fa: چای نیست. آب است.
   - id: voc-koocha
     surface: 紅茶
@@ -813,7 +813,7 @@ vocabulary:
     collocations:
       - この ひとは あにです
     noteFa: 'برادر بزرگ‌ترِ خودت. معیار، سنِ نسبی با خودِ گوینده است؛ برادر کوچک‌تر واژهٔ جدا دارد (おとうと).
-      برای برادر بزرگ‌ترِ دیگری おにいさん. یامادا اصلاح می‌کند: おとうとじゃありません。あにです.'
+      برای برادر بزرگ‌ترِ دیگری おにいさん. یامادا اصلاح می‌کند: おとうとではありません。あにです.'
     sourceRef:
       artifact: n5-booklet
       lesson: 2
@@ -830,7 +830,7 @@ vocabulary:
     tier: T2
     collocations: []
     noteFa:
-      'برادر کوچک‌ترِ خودت. در مکالمه راج می‌پرسد おとうとさんですか و یامادا اصلاح می‌کند: おとうとじゃありません。あにです.
+      'برادر کوچک‌ترِ خودت. در مکالمه راج می‌پرسد おとうとさんですか و یامادا اصلاح می‌کند: おとうとではありません。あにです.
       برای برادر کوچک‌ترِ دیگری おとうとさん به کار می‌رود.'
     sourceRef:
       artifact: n5-booklet
@@ -840,7 +840,7 @@ vocabulary:
       locator: item 31
     flags: []
     example:
-      ja: この ひとは 弟じゃありません。兄です。
+      ja: この ひとは 弟ではありません。兄です。
       fa: این شخص برادر کوچک‌ترم نیست. برادر بزرگ‌ترم است.
   - id: voc-tsuma
     surface: 妻
@@ -1577,8 +1577,8 @@ vocabulary:
     meaningFa: شوهرِ شخص دیگر — محترمانه (بدون さん)
     tier: T3
     collocations: []
-    noteFa: 'شوهرِ شخص دیگر — محترمانه. استثنای جزوه: به آن さん اضافه نمی‌شود؛ ごしゅじんさん آموزش داده نشده و
-      در این درس نگو. برای شوهرِ خودت おっと.'
+    noteFa: 'شوهرِ شخص دیگر — محترمانه. استثنای درس: به آن さん اضافه نمی‌شود؛ ごしゅじんさん آموزش داده نشده و در
+      این درس نگو. برای شوهرِ خودت おっと.'
     sourceRef:
       artifact: n5-booklet
       lesson: 2
@@ -1729,19 +1729,19 @@ grammar:
     examples:
       - ja: これは だれの みずですか。
         reading: これは だれの みずですか。
-        fa: این آب مالِ چه کسی است؟ (نمونهٔ جزوه)
+        fa: این آب مالِ چه کسی است؟ (نمونهٔ درس)
         kind: anchor
       - ja: あれは ジュースです。
         reading: あれは ジュースです。
         fa: آن (دور)، آب‌میوه است.
         kind: simple
-      - ja: それは わたしの しごとでは ありません。
-        reading: それは わたしの しごとでは ありません。
+      - ja: それは わたしの しごとではありません。
+        reading: それは わたしの しごとではありません。
         fa: آن کارِ من نیست.
         kind: varied
       - ja: やまださんの しりょうは どれですか。
         reading: やまださんの しりょうは どれですか。
-        fa: کدام‌یک از مدارک، مال یامادا-سان است؟ (نمونهٔ جزوه)
+        fa: کدام‌یک از مدارک، مال یامادا-سان است؟ (نمونهٔ درس)
         kind: varied
       - ja: これは かさです。
         reading: これは かさです。
@@ -1782,7 +1782,7 @@ grammar:
           ja: あれは ジュースです。
           altJa: []
         - fa: آن کارِ من نیست.
-          ja: それは わたしの しごとでは ありません。
+          ja: それは わたしの しごとではありません。
           altJa: []
         - fa: کدام‌یک از مدارک مال یامادا-سان است؟
           ja: やまださんの しりょうは どれですか。
@@ -1942,6 +1942,7 @@ stations:
     domain: anchor
     type: teaching
     objectiveFa: زبان‌آموز از صحنهٔ نخست بفهمد چه کسی به دیدار آمده و چه اتفاق کلی‌ای رخ می‌دهد.
+    titleFa: 'صحنهٔ بازدید: مهمان پشت در'
     prerequisites: []
     steps:
       - id: a2
@@ -2050,6 +2051,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: زبان‌آموز پنج عبارت اصلی زنجیرهٔ بازدید را در موقعیت درست به‌کار ببرد.
+    titleFa: پنج عبارت زنجیرهٔ بازدید
     prerequisites:
       - stn-l02-01-anchor
     steps:
@@ -2167,7 +2169,7 @@ stations:
             - دعوت میزبان یک فرمول کامل است که با واژهٔ تعارف آغاز می‌شود.
             - بعد از تعارف، همان فرمولی می‌آید که ورود را مؤدبانه درخواست می‌کند.
           feedbackCorrectFa: どうぞ はいってください。 — فرمول ثابتِ میزبان؛ ساخت て در این فصل تدریس نمی‌شود.
-          feedbackWrongFa: 'این عبارت یک فرمول کامل است: اول تعارف (どうぞ)، بعد دعوت به ورود (はいってください).'
+          feedbackWrongFa: 'این عبارت یک فرمول کامل است: اول تعارف، بعد دعوت به ورود.'
           tiles:
             - どうぞ
             - はいって
@@ -2242,6 +2244,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: واژگان کار و شرکت را تشخیص دهد و با の دو اسم را به هم پیوند دهد.
+    titleFa: واژگان کار و شرکت؛ پیوند دو اسم با の
     prerequisites:
       - stn-l02-01-anchor
     steps:
@@ -2254,7 +2257,7 @@ stations:
           textFa: راج همکارِ یامادا در همان شرکت است و برای کارِ فردا مدارکی آورده. دربارهٔ شرکت، کار و مدارک
             حرف می‌زنیم و یاد می‌گیریم دو اسم را با の به هم وصل کنیم.
           textJa: こんにちは、おなじかいしゃの ラジです。
-          reading: konnichiwa onajikaishano rajidesu
+          reading: konnichiwa onaji kaisha no raji desu
           lineRef: s-n5-lesson-02-l3
           highlight: おなじかいしゃの
           titleFa: همکارانی در یک شرکت
@@ -2352,7 +2355,7 @@ stations:
         stage: teach
         interaction:
           type: judge
-          promptFa: آیا 仕事（しごと）یعنی «محلِ کار»؟
+          promptFa: آیا 仕事 یعنی «محلِ کار»؟
           options:
             - id: o1
               label: نه — یعنی «خودِ کار و مسئولیت»
@@ -2424,7 +2427,7 @@ stations:
             o3: ذرهٔ پرسش درس اول است — پایان جمله می‌آید.
           hints:
             - دو اسم باید به هم وصل شوند.
-            - همان نشانه‌ای که در おなじかいしゃの دیدی.
+            - همان نشانه‌ای که در جملهٔ معرفی راج، میان «همان» و «شرکت» دیدی.
           feedbackWrongFa: わたしの かいしゃ = شرکتِ من — の رابطهٔ دو اسم را می‌سازد.
         transition: on_correct_or_revealed
         flags: []
@@ -2500,7 +2503,7 @@ stations:
         transition: on_correct_or_revealed
         flags: []
         card:
-          textFa: 'اسم ۱ + の + اسم ۲: おなじ かいしゃの ラジです = «راجِ شرکتِ مشترک» — نمونهٔ حل‌شدهٔ جزوه.'
+          textFa: 'اسم ۱ + の + اسم ۲: おなじ かいしゃの ラジです = «راجِ شرکتِ مشترک» — نمونهٔ حل‌شدهٔ درس.'
           textJa: わたしの __です。
           titleFa: الگوی اصلی
         sourceRef:
@@ -2533,6 +2536,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: پنج شیء روزمره را از روی معنی تشخیص دهد و نام ژاپنی آن‌ها را بازیابی کند.
+    titleFa: پنج شیء روزمره
     prerequisites:
       - stn-l02-01-anchor
     steps:
@@ -2576,7 +2580,8 @@ stations:
             o3: عکس است — تصویر دوربین.
           hints:
             - 'دو نشریه را از هم جدا کن: مطالب گوناگون در برابر خبر.'
-            - اِ شروع می‌شود با ز.
+            - 'دو نشریهٔ آموخته‌شده را یاد بیاور: یکی فقط خبر است و دیگری مطالب گوناگون؛ «عکس» گزینهٔ سوم است
+              و نشریه نیست.'
           feedbackWrongFa: ざっし = مجله؛ しんぶん = روزنامه؛ しゃしん = عکس.
         transition: on_correct_or_revealed
         flags: []
@@ -2610,7 +2615,7 @@ stations:
             o3: کیف است.
           hints:
             - نشریهٔ خبری.
-            - با し آغاز می‌شود.
+            - نشریهٔ خبری؛ با «مجله» (مطالب گوناگون) اشتباه نگیر.
           feedbackWrongFa: しんぶん = روزنامه.
         transition: on_correct_or_revealed
         flags: []
@@ -2765,6 +2770,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: چهار واژهٔ صحنهٔ ملاقات را از نظر معنی و نقش تشخیص دهد.
+    titleFa: چهار واژهٔ صحنهٔ ملاقات
     prerequisites:
       - stn-l02-02-visit-expr
     steps:
@@ -2777,7 +2783,7 @@ stations:
           textFa: در مکالمهٔ بازدید، مهمان دربارهٔ فردا حرف می‌زند، واکنش نشان می‌دهد، چیزی تقدیم می‌کند و
             وارد می‌شود. چهار واژهٔ این ایستگاه همین بخش‌ها را روشن می‌کنند.
           textJa: これ、あしたの しごとの しりょうです。
-          reading: kore ashitano shigotono shiryoodesu
+          reading: kore ashita no shigoto no shiryoo desu
           lineRef: s-n5-lesson-02-l5
           highlight: あした
           titleFa: چهار واژهٔ بازدید
@@ -2989,6 +2995,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: چهار نوشیدنی را از روی معنی بشناسد و تفاوت おちゃ و こうちゃ را تشخیص دهد.
+    titleFa: 'نوشیدنی‌ها: おちゃ و こうちゃ'
     prerequisites:
       - stn-l02-02-visit-expr
     steps:
@@ -3001,7 +3008,7 @@ stations:
           textFa: میزبان برای مهمان نوشیدنی می‌آورد. نام چهار نوشیدنی را یاد می‌گیری تا در موقعیت پذیرایی
             و پذیرش به‌کار بروند.
           textJa: おちゃです。どうぞ。
-          reading: ochadesu doozo
+          reading: ocha desu doozo
           lineRef: s-n5-lesson-02-l10
           highlight: おちゃ
           titleFa: پذیرایی با نوشیدنی
@@ -3033,7 +3040,7 @@ stations:
             o3: آب‌میوه است.
           hints:
             - ساده‌ترین نوشیدنی.
-            - با み آغاز می‌شود.
+            - بی‌رنگ و بی‌طعم؛ نه چای است و نه آبمیوه.
           feedbackWrongFa: みず = آب.
         transition: on_correct_or_revealed
         flags: []
@@ -3067,7 +3074,7 @@ stations:
             o3: آب است.
           hints:
             - معمولاً چای سبز در بافت روزمره.
-            - با お شروع می‌شود.
+            - همان چیزی که یامادا به مهمان تعارف کرد؛ چای معمولیِ این درس، نه چای سیاه.
           feedbackWrongFa: おちゃ = چای (معمولاً چای سبز).
         transition: on_correct_or_revealed
         flags: []
@@ -3119,7 +3126,7 @@ stations:
             o3: آب است.
           hints:
             - هر دو چای‌اند؛ کدام مشخصاً نوع سیاه را نام می‌برد؟
-            - با こう آغاز می‌شود.
+            - در نام این چای، رنگ «سیاه» آمده است؛ با おちゃ (چای معمولی) فرق دارد.
           feedbackWrongFa: こうちゃ = چای سیاه.
         transition: on_correct_or_revealed
         flags: []
@@ -3223,6 +3230,7 @@ stations:
     domain: reading
     type: teaching
     objectiveFa: از روی متن مکالمه، عبارت مرتبط با هر لحظهٔ بازدید را تشخیص دهد.
+    titleFa: هر عبارت، یک لحظه از بازدید
     prerequisites:
       - stn-l02-02-visit-expr
       - stn-l02-03-vocab-work
@@ -3305,7 +3313,7 @@ stations:
         card:
           textFa: どうぞ はいってください را میزبان در نوبت ۸ می‌گوید. پاسخ طبیعیِ مهمان در لحظهٔ ورود、おじゃまします است.
           textJa: どうぞ はいってください。
-          reading: doozo haittekudasai
+          reading: doozo haitte kudasai
           lineRef: s-n5-lesson-02-l8
           highlight: はいってください
           titleFa: جملهٔ دعوت میزبان
@@ -3326,15 +3334,15 @@ stations:
               label: どうぞ
               ja: どうぞ
             - id: o2
-              label: ごめん
-              ja: ごめん
+              label: ありがとう
+              ja: ありがとう
             - id: o3
-              label: いただ
-              ja: いただ
+              label: いただきます
+              ja: いただきます
           correct: o1
           distractorReasons:
-            o2: عبارتِ اعلام حضورِ پشت در است — اینجا ناقص است.
-            o3: این قطعه در این فرمول نمی‌آید.
+            o2: تشکر گفتن است؛ میزبان اینجا تشکر نمی‌کند، دعوت می‌کند.
+            o3: ادبِ پیش از خوردن یا نوشیدن است، نه دعوت به ورود.
           hints:
             - فرمول دعوت با واژهٔ تعارف آغاز می‌شود.
             - بعد از آن درخواستِ ورود می‌آید.
@@ -3406,6 +3414,7 @@ stations:
     domain: practice
     type: practice
     objectiveFa: عبارت‌ها و واژگان بازدید را در موقعیت‌های تازه ترکیب و انتخاب کند.
+    titleFa: تمرین بازدید در موقعیت تازه
     prerequisites:
       - stn-l02-03-vocab-work
       - stn-l02-04-vocab-objects
@@ -3561,7 +3570,7 @@ stations:
           type: order_build
           promptFa: عبارت ثابت دعوت به ورود را از تایل‌ها بساز.
           feedbackCorrectFa: どうぞ はいってください。
-          feedbackWrongFa: 'دعوتِ میزبان از دو قطعه ساخته می‌شود: اول واژهٔ تعارف، بعد فرمولِ درخواستِ ورود.'
+          feedbackWrongFa: 'دعوتِ میزبان سه تایل دارد: واژهٔ تعارف، فعلِ «وارد شدن» و فرمولِ درخواستِ ورود.'
           feedbackWrong2Fa: ترتیب تایل‌ها همان ترتیب گفتن است — تعارف هرگز آخر نمی‌آید.
           tiles:
             - どうぞ
@@ -3638,6 +3647,7 @@ stations:
     domain: transfer
     type: teaching
     objectiveFa: در یک بازدید تازه، زنجیرهٔ ادبِ در، ورود و پذیرایی را با راهنمایی محدود اجرا کند.
+    titleFa: این بار تو میزبانی می‌کنی
     prerequisites:
       - stn-l02-02-visit-expr
       - stn-l02-08-practice-visit
@@ -3667,7 +3677,7 @@ stations:
           textFa: 'قالب: [عبارت تعارف] + [فرمول ثابت دعوت به ورود]. معیار: عبارت دعوت درست باشد و ترتیب واژه‌ها
             قابل‌فهم.'
           textJa: どうぞ はいってください。
-          reading: doozo haittekudasai
+          reading: doozo haitte kudasai
           titleFa: قالب انتقال
         sourceRef:
           artifact: n5-booklet
@@ -3683,7 +3693,7 @@ stations:
           promptFa: تو میزبان هستی. مهمان گفت ごめんください。 با تایل‌ها، دعوتش کن.
           hints:
             - از عبارتی با معنی «بفرمایید» شروع کن.
-            - دعوت میزبان = تعارف + درخواست ورود؛ همین دو قطعه است.
+            - دعوت میزبان = تعارف + فعلِ ورود + فرمول درخواست؛ ترتیب را از مکالمه یاد بیاور.
           feedbackCorrectFa: どうぞ はいってください。 — دعوت میزبان.
           feedbackWrongFa: 'به یاد بیاور: おじゃまします پاسخِ مهمان هنگام ورود است، نه دعوت میزبان.'
           tiles:
@@ -3779,6 +3789,7 @@ stations:
     domain: anchor
     type: teaching
     objectiveFa: بفهمد گفت‌وگو از بازدید به عکس خانواده منتقل شده و چه کسی دربارهٔ چه کسی سؤال می‌پرسد.
+    titleFa: 'صحنهٔ دوم: عکس خانواده'
     prerequisites:
       - stn-l02-09-transfer-visit
     steps:
@@ -3898,6 +3909,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: هشت واژهٔ اشاره را در دو ردیف «همراه اسم» و «مستقل» تشخیص دهد.
+    titleFa: هشت واژهٔ اشاره در دو ردیف
     prerequisites:
       - stn-l02-10-reconnect
     steps:
@@ -4127,6 +4139,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: دربارهٔ هویت یک شخص با だれ سؤال کند و لحن آن را با どなた آموخته‌شده بسنجد.
+    titleFa: پرسش «چه کسی؟» با だれ
     prerequisites:
       - stn-l02-10-reconnect
     steps:
@@ -4260,7 +4273,7 @@ stations:
         transition: on_correct_or_revealed
         flags: []
         card:
-          textFa: 'ひと شخص · だれ «چه کسی؟» · برای لحن مؤدبانه‌تر どなた (درس اول). پرسش کامل جزوه: このひとは だれですか。'
+          textFa: 'ひと شخص · だれ «چه کسی؟» · برای لحن مؤدبانه‌تر どなた (درس اول). پرسش کامل درس: このひとは だれですか。'
           titleFa: جمع‌بندی
         sourceRef:
           artifact: n5-booklet
@@ -4288,6 +4301,7 @@ stations:
     domain: grammar
     type: teaching
     objectiveFa: با توجه به جایگاه مرجع، شکل درست この／その／あの را پیش از اسم انتخاب کند و با どの＋اسم سؤال بسازد.
+    titleFa: この／その／あの پیش از اسم
     prerequisites:
       - stn-l02-11-vocab-dem-grid
       - stn-l02-12-vocab-person
@@ -4595,6 +4609,7 @@ stations:
     domain: grammar
     type: teaching
     objectiveFa: با これ／それ／あれ به شیء مستقل اشاره کند و با どれ یا だれの پرسش مناسب بسازد.
+    titleFa: これ／それ／あれ و پرسش با どれ
     prerequisites:
       - stn-l02-11-vocab-dem-grid
       - stn-l02-12-vocab-person
@@ -4898,6 +4913,7 @@ stations:
     domain: grammar
     type: teaching
     objectiveFa: جملهٔ مؤدبانه را با ね به درخواست تأیید، همدلی یا تأکید نرم تبدیل کند.
+    titleFa: تأیید نرم با ね
     prerequisites:
       - stn-l02-03-vocab-work
       - stn-l02-14-grammar-kore
@@ -4966,7 +4982,8 @@ stations:
             o3: ترتیب و رابطهٔ اسم‌ها را خراب می‌کند.
           hints:
             - می‌خواهی اطلاعات بگیری یا گفته‌ات را با تأیید مخاطب همراه کنی؟
-            - برای تأیید نرم، جمله را با ね تمام کن.
+            - می‌خواهی همراهی مخاطب را بگیری، نه اینکه چیزی بپرسی؛ پایان جمله‌های خبری، پرسشی و تأییدی با هم
+              فرق دارند.
           feedbackWrongFa: その かさは わたしの かさですね。 — می‌دانی که چترِ اوست؛ ね تأیید می‌خواهد.
         transition: on_correct_or_revealed
         flags: []
@@ -5166,6 +5183,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: اعضای خانوادهٔ خودش را با واژه‌های مناسب هنگام صحبت با دیگران معرفی کند.
+    titleFa: خانوادهٔ خودت
     prerequisites:
       - stn-l02-03-vocab-work
       - stn-l02-10-reconnect
@@ -5181,7 +5199,7 @@ stations:
           textFa: وقتی با کسی بیرون از خانواده دربارهٔ خانوادهٔ خودت حرف می‌زنی، از صورت‌های ساده استفاده
             می‌کنی. این بی‌احترامی نیست — انتخاب واژه به رابطهٔ گوینده و مخاطب وابسته است.
           textJa: このひとは わたしの はは です。
-          reading: konohitowa watashino haha desu
+          reading: kono hito wa watashi no haha desu
           lineRef: s-n5-lesson-02-l12
           highlight: はは
           titleFa: خانوادهٔ خودم
@@ -5309,7 +5327,7 @@ stations:
             o3: همسرِ زنِ خود گوینده است.
           hints:
             - سن برادر را نسبت به خودت بسنج.
-            - واژهٔ «بزرگ‌تر» با あ آغاز می‌شود.
+            - برادرِ بزرگ‌ترِ خودت؛ با おとうと (برادر کوچک‌تر) اشتباه نگیر و つま را کنار بگذار.
           feedbackWrongFa: あに = برادر بزرگ‌ترِ خودم.
         transition: on_correct_or_revealed
         flags: []
@@ -5362,8 +5380,9 @@ stations:
         stage: guided
         interaction:
           type: judge
-          promptFa: 'جملهٔ جزوه: その ひとは わたしの ちちです — «آن شخص (نزدیک تو)، پدرِ من است». آیا واژهٔ ちち در جای
-            خود درست است؟'
+          promptFa:
+            'جملهٔ درس: その ひとは わたしの ちちです — «آن شخص (نزدیک تو)، پدرِ من است». آیا واژهٔ ちち در جای خود
+            درست است؟'
           options:
             - id: o1
               label: بله — ちち یعنی پدرِ خودم
@@ -5377,7 +5396,7 @@ stations:
             o3: برادر بزرگ‌ترِ خودم あに است.
           hints:
             - این جمله دربارهٔ خانوادهٔ خودِ گوینده است.
-            - واژهٔ پدرِ خودم با ち آغاز می‌شود.
+            - برای پدرِ شخص دیگر شکل محترمانه به کار می‌رود؛ این جمله دربارهٔ خانوادهٔ خودِ گوینده است.
           feedbackWrongFa: その ひとは わたしの ちちです = «آن شخص (نزدیک تو)، پدرِ من است» — ちち برای پدرِ خودِ گوینده.
         transition: on_correct_or_revealed
         flags: []
@@ -5418,7 +5437,7 @@ stations:
         card:
           textFa: 'その ひとは わたしの ちちです = «آن شخص (نزدیک تو)، پدرِ من است». با の نسبت را می‌سازی: わたしの はは.'
           textJa: わたしと __の ふたりです。
-          titleFa: جملهٔ جزوه، اکنون قابل تحلیل
+          titleFa: جملهٔ درس، اکنون قابل تحلیل
         sourceRef:
           artifact: n5-booklet
           lesson: 2
@@ -5450,6 +5469,7 @@ stations:
     type: teaching
     objectiveFa: دربارهٔ خانوادهٔ دیگران با واژه‌های محترمانه حرف بزند و آن را با واژه‌های خانوادهٔ خودش
       تمایز دهد.
+    titleFa: خانوادهٔ دیگران
     prerequisites:
       - stn-l02-15-grammar-ne
       - stn-l02-16-vocab-family-own
@@ -5481,7 +5501,7 @@ stations:
         card:
           textFa: 'خانوادهٔ خودم ↔ خانوادهٔ شخص دیگر — انتخاب واژه به زاویهٔ گفتار بستگی دارد، نه به ارزش‌گذاری:'
           textJa: はは→おかあさん · ちち→おとうさん · あに→おにいさん · おとうと→おとうとさん · つま→おくさん
-          reading: the politeness ladder
+          reading: 'نردبان ادب: هر واژه برای چه کسی'
           lineRef: s-n5-lesson-02-l13
           highlight: お
           titleFa: جدول مقایسه
@@ -5580,7 +5600,7 @@ stations:
         stage: guided
         interaction:
           type: complete
-          promptFa: 'جملهٔ جزوه: کیفی دور از تو و شنونده زیباست و می‌خواهی با لحن نرم بگویی: あの かばんは きれい__。'
+          promptFa: 'جملهٔ درس: کیفی دور از تو و شنونده زیباست و می‌خواهی با لحن نرم بگویی: あの かばんは きれい__。'
           options:
             - id: o1
               label: ですね
@@ -5674,6 +5694,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: اعضای خانواده را با と فهرست کند و مفهوم «همه/در مجموع» را در ترکیب ぜんぶで تشخیص دهد.
+    titleFa: فهرست خانواده با と و «در مجموع»
     prerequisites:
       - stn-l02-16-vocab-family-own
     steps:
@@ -5827,7 +5848,7 @@ stations:
           hints:
             - دو اسم اول را با مکث جدا کن و と را پیش از اسم آخر بیاور.
             - عضو آخر این فهرست «من» است.
-          feedbackCorrectFa: ちち、ははと わたし — الگوی جزوه.
+          feedbackCorrectFa: ちち、ははと わたし — الگوی درس.
           feedbackWrongFa: 'と فقط پیش از عضو آخر می‌آید: ちち、ははと わたし.'
           tiles:
             - ちち
@@ -5867,6 +5888,7 @@ stations:
     type: teaching
     objectiveFa: در شکل نوشتاری، کشیدگی واکه را در واژه‌های خانوادهٔ محترمانه تشخیص دهد و آن را با شکل‌های
       کوتاه اشتباه نگیرد.
+    titleFa: کشیدگی واکه‌ها در نوشتار
     prerequisites:
       - stn-l02-16-vocab-family-own
       - stn-l02-17-vocab-family-polite
@@ -6043,7 +6065,8 @@ stations:
   - id: stn-l02-20-vocab-numbers
     domain: vocab
     type: teaching
-    objectiveFa: اعداد ۰ تا ۱۰ را بخواند و برای ۴، ۷ و ۹ خوانش مناسب را در مثال‌های مشخص جزوه انتخاب کند.
+    objectiveFa: اعداد ۰ تا ۱۰ را بخواند و برای ۴، ۷ و ۹ خوانش مناسب را در مثال‌های مشخص درس انتخاب کند.
+    titleFa: اعداد ۰ تا ۱۰
     prerequisites:
       - stn-l02-10-reconnect
     steps:
@@ -6106,7 +6129,8 @@ stations:
             o3: خوانش جایگزینِ عدد ۹ است.
           hints:
             - به جدول ۰ تا ۱۰ نگاه کن.
-            - خوانش پایه با な آغاز می‌شود.
+            - '۷ دو خوانش دارد: یکی پایه و یکی برای ترکیب‌های ثابت؛ く به عدد ۹ مربوط است. خوانش پایه را از جدول
+              یاد بیاور.'
           feedbackWrongFa: ۷ = なな (پایه)؛ しち در ترکیب‌های ثابت و く مربوط به ۹.
         transition: on_correct_or_revealed
         flags: []
@@ -6137,7 +6161,7 @@ stations:
             o3: しち مربوط به ۷ است، نه ۴.
           hints:
             - خوانشِ پایهٔ چهار همان است که جدولِ عددی آموخت.
-            - خوانش‌های جایگزین فقط در ترکیب‌های ثابتِ جزوه می‌آیند.
+            - خوانش‌های جایگزین فقط در ترکیب‌های ثابت می‌آیند.
           feedbackWrongFa: ۴ = よん (پایه)؛ し و しち در ترکیب‌های ثابت.
         transition: on_correct_or_revealed
         flags: []
@@ -6171,7 +6195,7 @@ stations:
             o3: عدد ۴ است.
           hints:
             - 'ده‌تایی‌ها با همین واژه ساخته می‌شوند: یک ده‌تایی و بعد یکان.'
-            - با صدای «جو» آغاز می‌شود.
+            - ده‌تایی‌ها (۲۰، ۳۰، …) با همین واژه ساخته می‌شوند؛ ۹ و ۴ عدد یکان‌اند.
           feedbackWrongFa: خوانشِ عدد ۱۰ همان چیزی است که در ده‌تایی‌ها می‌نشیند.
         transition: on_correct_or_revealed
         flags: []
@@ -6206,7 +6230,7 @@ stations:
             o3: خوانش عدد ۰ است.
           hints:
             - ده‌تایی‌ها با همین خوانش ساخته می‌شوند.
-            - با «جو» آغاز می‌شود.
+            - همان واژهٔ ده‌تایی‌ها؛ ۹ و ۰ عدد یکان‌اند.
           feedbackWrongFa: ۱۰ = じゅう — پایهٔ ده‌تایی‌ها.
         transition: on_correct_or_revealed
         flags: []
@@ -6223,7 +6247,7 @@ stations:
         stage: teach
         interaction:
           type: judge
-          promptFa: آیا ساعت ۴:۰۰ در ژاپنی よんじ خوانده می‌شود؟ (استثنای جزوه)
+          promptFa: آیا ساعت ۴:۰۰ در ژاپنی よんじ خوانده می‌شود؟ (استثنای درس)
           options:
             - id: o1
               label: نه — よじ است
@@ -6233,10 +6257,10 @@ stations:
               label: نه — しちじ است
           correct: o1
           distractorReasons:
-            o2: خوانش پایه＋ساعت — جزوه این را استثنا دانسته.
+            o2: خوانش پایه＋ساعت — این یک استثنا است.
             o3: しちじ ساعت ۷:۰۰ است.
           hints:
-            - 'یادآوری نکتهٔ جزوه: ساعتِ چهار یک استثنای ثابت است.'
+            - 'یادآوری نکته: ساعتِ چهار یک استثنای ثابت است.'
             - با よ می‌آید اما با よん ادامه نمی‌یابد.
           feedbackWrongFa: ساعت ۴:۰۰ = よじ.
         transition: on_correct_or_revealed
@@ -6281,6 +6305,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: عددهای ۱۱ تا ۹۹ را از اجزایش بسازد و ۱۰۰، ۱۰۰۰ و ۱۰۰۰۰ را بشناسد.
+    titleFa: اعداد ۱۱ تا ۹۹ و بیشتر
     prerequisites:
       - stn-l02-20-vocab-numbers
     steps:
@@ -6309,7 +6334,7 @@ stations:
         stage: teach
         interaction:
           type: complete
-          promptFa: تمرین اصلی جزوه — عدد ۱۵ را به ژاپنی کامل کن.
+          promptFa: تمرین اصلی — عدد ۱۵ را به ژاپنی کامل کن.
           options:
             - id: o1
               label: じゅうご
@@ -6393,8 +6418,8 @@ stations:
             o3: عدد ۱۹ است.
           hints:
             - ۹۹ = نُه ده‌تایی و نُه یکان.
-            - با きゅうじゅう شروع می‌شود و یک きゅう دیگر هم دارد.
-          feedbackWrongFa: きゅうじゅうきゅう = ۹۹ (تمرین اصلی جزوه).
+            - اول ده‌تایی‌ها را بگو، بعد یکان را؛ هر دو بخش از یک عدد ساخته شده‌اند.
+          feedbackWrongFa: きゅうじゅうきゅう = ۹۹ (تمرین اصلی).
         transition: on_correct_or_revealed
         flags: []
         card:
@@ -6410,7 +6435,7 @@ stations:
         stage: guided
         interaction:
           type: judge
-          promptFa: آیا ۸۸ در ژاپنی はちじゅうはち است؟ (تمرین اصلی جزوه)
+          promptFa: آیا ۸۸ در ژاپنی はちじゅうはち است؟ (تمرین اصلی)
           options:
             - id: o1
               label: بله — درست است
@@ -6424,7 +6449,7 @@ stations:
             o3: عدد ۱۸ است.
           hints:
             - هشت ده‌تایی و هشت یکان.
-            - ۸۰ = はちじゅう؛ سپس はち.
+            - ۸۸ یعنی هشت ده‌تایی و هشت یکان؛ ده‌تایی‌ها با じゅう ساخته می‌شوند.
           feedbackWrongFa: ۸۸ = هشت ده‌تایی و هشت یکان.
         transition: on_correct_or_revealed
         flags: []
@@ -6521,6 +6546,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: تعداد افراد را با قاعدهٔ عدد＋にん بگوید و دو شکل ویژهٔ ひとり／ふたり را به‌کار ببرد.
+    titleFa: شمارش افراد
     prerequisites:
       - stn-l02-18-vocab-family-aggregate
       - stn-l02-20-vocab-numbers
@@ -6534,7 +6560,7 @@ stations:
           textFa: 'ژاپنی برای شمردن چیزهای مختلف شمارنده‌های متفاوت دارد. در این درس فقط شمارش افراد: شمارندهٔ
             にん — و دو شکل ویژه.'
           textJa: ごかぞくは なんにん ですか。
-          reading: gokazokuwa nannin desuka
+          reading: go kazoku wa nan nin desu ka
           lineRef: s-n5-lesson-02-l15
           highlight: なんにん
           titleFa: شمارش افراد
@@ -6585,7 +6611,7 @@ stations:
             o3: چهار نفر است.
           hints:
             - ۱ و ۲ شکل ویژه دارند.
-            - این شکل با ふ آغاز می‌شود.
+            - این عدد شکل ویژه دارد و با ساخت «عدد＋にん» ساخته نمی‌شود؛ ににん و よにん ساخت عدد＋شمارنده‌اند.
           feedbackWrongFa: 二人（ふたり）— استثنای ویژهٔ دو نفر.
         transition: on_correct_or_revealed
         flags: []
@@ -6619,7 +6645,7 @@ stations:
             o3: دو نفر است.
           hints:
             - ۱ و ۲ شکل ویژه دارند — فقط عدد را به にん نچسبان.
-            - با ひ آغاز می‌شود.
+            - شکل ویژهٔ «یک نفر»؛ ساخت «عدد＋یん» برای این عدد به کار نمی‌رود.
           feedbackWrongFa: 一人（ひとり）— شکل ویژهٔ یک نفر.
         transition: on_correct_or_revealed
         flags: []
@@ -6636,7 +6662,7 @@ stations:
         stage: guided
         interaction:
           type: judge
-          promptFa: آیا جملهٔ جزوه «わたしと つまの ふたりです» با شکلِ ویژهٔ دو نفر درست است؟
+          promptFa: آیا جملهٔ درس «わたしと つまの ふたりです» با شکلِ ویژهٔ دو نفر درست است؟
           options:
             - id: o1
               label: بله — درست است
@@ -6650,7 +6676,7 @@ stations:
             o3: چهار نفر است.
           hints:
             - برای شمارش دو نفر، ژاپنی یک شکل ویژه دارد.
-            - شکل ویژه با صدای «فوتا» آغاز می‌شود.
+            - یادت باشد مکالمه چگونه «دو نفر» را گفت؛ جملهٔ داده‌شده با همان شکل نوشته شده.
           feedbackWrongFa: شکل ویژهٔ دو نفر.
         transition: on_correct_or_revealed
         flags: []
@@ -6716,7 +6742,7 @@ stations:
             o3: پرسش انتخابِ کدام‌یک است.
           hints:
             - شمارش افراد با چه پرسیده می‌شود؟
-            - پرسش تعدادِ にん.
+            - پرسش «چند نفر» با عدد＋شمارنده ساخته می‌شود؛ だれ و どれ هویت و انتخاب را می‌پرسند.
           feedbackWrongFa: 何人（なんにん）= چند نفر؟
         transition: on_correct_or_revealed
         flags: []
@@ -6754,6 +6780,7 @@ stations:
     domain: vocab
     type: teaching
     objectiveFa: دربارهٔ تعداد اعضای خانواده سؤال بپرسد و با تعداد درست پاسخ دهد.
+    titleFa: «خانواده‌تان چند نفر است؟»
     prerequisites:
       - stn-l02-18-vocab-family-aggregate
       - stn-l02-22-vocab-count-people
@@ -6767,7 +6794,7 @@ stations:
           textFa: 'ごかぞくは なんにんですか = «خانواده‌تان چند نفر است؟». پاسخ می‌تواند اعضا را فهرست کند و بعد تعداد
             را بگوید: ちち、はは、あにと わたしです。ぜんぶで よにんです.'
           textJa: ごかぞくは なんにんですか。
-          reading: gokazokuwa nannin desuka
+          reading: go kazoku wa nan nin desu ka
           lineRef: s-n5-lesson-02-l15
           highlight: ご
           titleFa: پرسش محور فصل
@@ -6831,7 +6858,8 @@ stations:
             o3: پرسش انتخاب شیء است — «کدام‌یک».
           hints:
             - می‌خواهی «چه کسی»، «کدام‌یک» یا «چند نفر» را بپرسی؟
-            - شمارش افراد در ژاپنی با همین پرسش‌واژه ساخته می‌شود.
+            - 'پرسش «چند نفر؟» با کدام پرسش‌واژه ساخته می‌شود: هویت، انتخاب یا تعداد؟ شمارش افراد را در ایستگاه
+              ۲۲ یاد گرفتی.'
           feedbackWrongFa: ごかぞくは なんにんですか。 — پرسش تعداد خانواده.
         transition: on_correct_or_revealed
         flags: []
@@ -6866,7 +6894,7 @@ stations:
             o3: پرسش را به جای پاسخ قرار می‌دهد.
           hints:
             - دو نفر را با と وصل کن و در پایان تعداد را بگو.
-            - 'ساخت جزوه: فهرست + تعداد.'
+            - 'ساخت جمله: فهرست + تعداد.'
           feedbackWrongFa: わたしと つまの ふたりです。 — と + شکل ویژهٔ دو نفر.
         transition: on_correct_or_revealed
         flags: []
@@ -6886,7 +6914,7 @@ stations:
             'پرسش محترمانه: ごかぞくは なんにんですか. پاسخ می‌تواند اعضا را فهرست کند و بعد تعداد را بگوید. ひとり
             و ふたり را فراموش نکن.'
           textJa: ごかぞくは なんにんですか。
-          reading: gokazokuwa nannin desuka
+          reading: go kazoku wa nan nin desu ka
           highlight: なんにん
           titleFa: جمع‌بندی
         sourceRef:
@@ -6914,6 +6942,7 @@ stations:
     type: practice
     objectiveFa: در موقعیت‌های کوتاه، بین شکل‌های نزدیکِ اشاره، ادب خانواده، شمارش افراد و کارکرد جمله تمایز
       بگذارد.
+    titleFa: تمرین ترکیبی
     prerequisites:
       - stn-l02-13-grammar-kono
       - stn-l02-14-grammar-kore
@@ -7221,6 +7250,7 @@ stations:
     type: teaching
     objectiveFa: در موقعیت تازه، هم دربارهٔ خانوادهٔ خود با واژه‌های مناسب پاسخ دهد و هم با لحن محترمانه
       دربارهٔ خانوادهٔ شخص دیگر سؤال کند.
+    titleFa: معرفی خانواده در موقعیت تازه
     prerequisites:
       - stn-l02-24-practice-mixed
     steps:
@@ -7267,8 +7297,8 @@ stations:
           promptFa: عکس خودت را نشان می‌دهی؛ در عکس فقط پدر، مادر و خودت هستند. فهرستِ اعضا را از تایل‌ها
             بساز.
           hints:
-            - سه نفر را نام ببر؛ と را پیش از عضو آخر بگذار.
-            - 'ترتیب فهرست: پدر، مادر و … من.'
+            - سه نفر را نام ببر؛ نشانهٔ فهرست را پیش از عضو آخر بگذار.
+            - 'ترتیب فهرست: پدر، مادر، نشانهٔ فهرست و سپس خودت.'
           feedbackCorrectFa: ちち、ははと わたし — «پدر، مادر و من» (سه عضو).
           feedbackWrongFa: 'فهرست سه‌عضوی: دو اسم اول، سپس と پیش از عضو آخر («من»).'
           tiles:
@@ -7301,7 +7331,7 @@ stations:
             ごかぞくは なんにんですか = «خانواده‌تان چند نفر است؟». ごかぞく شکل محترمانهٔ «خانواده» است و なんにん تعداد
             را می‌پرسد.
           textJa: ごかぞくは なんにんですか。
-          reading: gokazokuwa nannin desuka
+          reading: go kazoku wa nan nin desu ka
           lineRef: s-n5-lesson-02-l15
           highlight: ごかぞく
           titleFa: پرسیدن از خانوادهٔ طرف مقابل
@@ -7434,6 +7464,7 @@ stations:
     domain: kanji
     type: teaching
     objectiveFa: شکل 母 را در دو واژهٔ آموخته‌شدهٔ مربوط به مادر تشخیص دهد و معنای آن را در بافت بفهمد.
+    titleFa: کانجی 母 — مادر
     prerequisites:
       - stn-l02-16-vocab-family-own
       - stn-l02-17-vocab-family-polite
@@ -7578,7 +7609,7 @@ stations:
         flags: []
         card:
           textJa: この ひとは わたしの __ です。
-          reading: konohitowa watashino haha desu
+          reading: kono hito wa watashi no haha desu
           lineRef: s-n5-lesson-02-l12
           highlight: はは
         sourceRef:
@@ -7593,12 +7624,13 @@ stations:
         transition: on_view
         flags: []
         card:
-          textFa: یک بار شکل 母 را از حافظه بنویس و با شکل مرجع مقایسه کن. این تمرین نمره ندارد و ترتیب خط‌ها
-            را آموزش نمی‌دهد.
+          textFa: یک بار شکل 母 را روی راهنما بنویس و سپس از حافظه؛ با شکل مرجع مقایسه کن. این تمرین نمره ندارد.
           textJa: 母
           reading: はは
           highlight: 母
-          titleFa: تمرین نوشتاری (اختیاری)
+          writingPractice:
+            - 母
+          titleFa: تمرین نوشتاری
         sourceRef:
           artifact: n5-booklet
           lesson: 2
@@ -7664,6 +7696,7 @@ stations:
     domain: kanji
     type: teaching
     objectiveFa: شکل 父 را در دو واژهٔ آموخته‌شدهٔ مربوط به پدر تشخیص دهد و آن را از 母 متمایز کند.
+    titleFa: کانجی 父 — پدر
     prerequisites:
       - stn-l02-16-vocab-family-own
       - stn-l02-17-vocab-family-polite
@@ -7814,12 +7847,14 @@ stations:
         transition: on_view
         flags: []
         card:
-          textFa: یک بار شکل 父 را از حافظه بنویس و با شکل مرجع مقایسه کن. با 母 مقایسه کن اما یکی ندان؛ این
-            تمرین نمره ندارد و ترتیب خط‌ها را آموزش نمی‌دهد.
+          textFa: یک بار شکل 父 را روی راهنما بنویس و سپس از حافظه؛ با شکل مرجع مقایسه کن و آن را با 母 اشتباه
+            نگیر. این تمرین نمره ندارد.
           textJa: 父
           reading: ちち
           highlight: 父
-          titleFa: تمرین نوشتاری (اختیاری)
+          writingPractice:
+            - 父
+          titleFa: تمرین نوشتاری
         sourceRef:
           artifact: n5-booklet
           lesson: 2
@@ -7884,6 +7919,7 @@ stations:
     type: teaching
     objectiveFa: اعضای گسترده‌تر خانواده را در دو لایهٔ «خانوادهٔ خودم» و «خانوادهٔ شخص دیگر» به‌عنوان واژگان
       مرجع تشخیص دهد.
+    titleFa: درخت کامل خانواده
     prerequisites:
       - stn-l02-17-vocab-family-polite
       - stn-l02-18-vocab-family-aggregate
@@ -7928,7 +7964,7 @@ stations:
             o3: مادرِ خودِ گوینده است — نسبت درستی نیست.
           hints:
             - اول مشخص کن دربارهٔ خانوادهٔ خودت حرف می‌زنی یا دیگری.
-            - شکل محترمانه با お آغاز می‌شود.
+            - شکل محترمانه پیشوند و پسوند مؤدبانه دارد؛ そぼ و はは دربارهٔ خانوادهٔ خودت هستند.
           feedbackWrongFa: おばあさん = مادربزرگِ شخص دیگر — محترمانه.
         transition: on_correct_or_revealed
         flags: []
@@ -7980,7 +8016,7 @@ stations:
             o3: پدربزرگِ شخص دیگر است.
           hints:
             - اول مشخص کن دربارهٔ خانوادهٔ خودت حرف می‌زنی یا دیگری.
-            - واژهٔ فروستانانه با そ شروع می‌شود.
+            - دربارهٔ خانوادهٔ خودت حرف می‌زنی؛ شکل‌های محترمانه برای خانوادهٔ دیگران است.
           feedbackWrongFa: そぼ = مادربزرگِ خودم.
         transition: on_correct_or_revealed
         flags: []
@@ -8078,11 +8114,11 @@ stations:
               ja: おっとさん
           correct: o1
           distractorReasons:
-            o2: یک さん اضافه دارد — جزوه این واژه را بدون さん ثبت کرده.
+            o2: یک さん اضافه دارد — این واژه بدون さん است.
             o3: صورتِ فروستانانهٔ شوهرِ خودِ گوینده با さん ترکیب شده.
           hints:
-            - یادآوری کن کدام واژه در جدول جزوه بدون さん آمده بود.
-            - خود واژه با پیشوند ご شروع می‌شود.
+            - یادآوری کن کدام واژه در جدول مرجع بدون さん آمده بود.
+            - یادت باشد جدول مرجع یک واژهٔ محترمانه بدون さん داشت؛ همین واژه است.
           feedbackWrongFa: ごしゅじん — استثنای بدون さん.
         transition: on_correct_or_revealed
         flags: []
@@ -8127,7 +8163,7 @@ stations:
             titleFa: جدول خانواده، یک مرجع
             itemsFa:
               - 'واژه‌ها را بر اساس بافت گفتار انتخاب کن: خانوادهٔ خودت یا خانوادهٔ دیگری.'
-              - ごしゅじん استثنای جزوه است و بدون さん می‌آید.
+              - ごしゅじん استثنای درس است و بدون さん می‌آید.
               - این ایستگاه اختیاری است؛ بدون آن هم مسیر اصلی فصل کامل می‌شود.
         sourceRef:
           artifact: n5-booklet
@@ -8166,6 +8202,7 @@ stations:
     domain: review
     type: review
     objectiveFa: شکل کانجی اعداد ۱ تا ۱۰ را در کنار خوانش‌هایی که قبلاً آموخته است تشخیص دهد.
+    titleFa: کانجی اعداد ۱ تا ۱۰
     prerequisites:
       - stn-l02-20-vocab-numbers
       - stn-l02-21-vocab-numbers-comp
@@ -8243,7 +8280,7 @@ stations:
             o3: خوانش عدد ۴ است.
           hints:
             - این عدد بعد از عدد ۴ در جدول آمده است.
-            - خوانش پایهٔ این عدد با な آغاز می‌شود.
+            - در جدول، این عدد بعد از ۶ و پیش از ۸ آمده و خوانش پایه‌اش با خوانش ترکیبش فرق دارد.
           feedbackWrongFa: کانجیِ عدد ۷ — خوانش なな.
         transition: on_correct_or_revealed
         flags: []
@@ -8274,7 +8311,7 @@ stations:
             o3: しち مربوط به ۷ است، نه ۴.
           hints:
             - خوانشِ پایهٔ چهار همان است که جدولِ عددی آموخت.
-            - خوانش‌های جایگزین فقط در ترکیب‌های ثابتِ جزوه می‌آیند.
+            - خوانش‌های جایگزین فقط در ترکیب‌های ثابت می‌آیند.
           feedbackCorrectFa: ۴ = よん (پایه)؛ し و しち در ترکیب‌های ثابت.
         transition: on_correct_or_revealed
         flags: []
@@ -8338,6 +8375,7 @@ stations:
     type: review
     objectiveFa: در چند موقعیت کوتاه، تمایزهای مهم اشاره، ادب خانواده، شمارش و کارکرد جمله را سریع و درست
       بازیابی کند.
+    titleFa: تمرین سریع تمایزها
     prerequisites:
       - stn-l02-13-grammar-kono
       - stn-l02-14-grammar-kore
@@ -8382,7 +8420,7 @@ stations:
             o3: پرسشِ مستقلِ «کدام‌یک» است.
           hints:
             - بعد از جای خالی یک اسم آمده است.
-            - شکل وصفی را انتخاب کن.
+            - بعد از جای خالی یک اسم آمده؛ فقط یکی از سه شکل می‌تواند پیش از اسم بنشیند.
           feedbackWrongFa: このしんぶん = «این روزنامه».
         transition: on_correct_or_revealed
         flags: []
@@ -8851,7 +8889,7 @@ masteryBank:
     measureLabelFa: عبارت‌های بازدید و پیوند اسم
     type: select
     targetSkill: grammar
-    promptFa: '«مدارکِ کار» را کامل کن: しごと__ しりょう'
+    promptFa: '«مدارکِ کار» را کامل کن: しごと＿＿ しりょう'
     promptJa: しごとの しりょう
     targetConcept: voc-no
     options:
@@ -8910,7 +8948,7 @@ masteryBank:
     measureLabelFa: عبارت‌های بازدید و پیوند اسم
     type: select
     targetSkill: grammar
-    promptFa: '«شرکتِ من» را کامل کن: わたし＿ かいしゃ'
+    promptFa: '«شرکتِ من» را کامل کن: わたし＿＿ かいしゃ'
     promptJa: わたしの かいしゃ
     targetConcept: voc-no
     options:
@@ -8968,7 +9006,7 @@ masteryBank:
     measureLabelFa: اشاره و انتخاب
     type: select
     targetSkill: grammar
-    promptFa: '«کدام مجله؟» را با شکلِ همراه اسم بساز: __ ざっし'
+    promptFa: '«کدام مجله؟» را با شکلِ همراه اسم بساز: ＿＿ ざっし'
     promptJa: どの ざっし
     targetConcept: gr-l02-kono-n
     options:
@@ -8997,7 +9035,7 @@ masteryBank:
     measureLabelFa: اشاره و انتخاب
     type: select
     targetSkill: grammar
-    promptFa: 'مالک آب را بپرس: これは ＿ みずですか。'
+    promptFa: 'مالک آب را بپرس: これは ＿＿ みずですか。'
     promptJa: これは だれの みずですか。
     targetConcept: gr-l02-kore-sore-are
     options:
@@ -9084,7 +9122,7 @@ masteryBank:
     measureLabelFa: اشاره و انتخاب
     type: select
     targetSkill: grammar
-    promptFa: '«کدام‌یک؟» را بدون آوردن اسم کامل کن: ＿ ですか。'
+    promptFa: '«کدام‌یک؟» را بدون آوردن اسم کامل کن: ＿＿ ですか。'
     promptJa: どれですか。
     targetConcept: gr-l02-kore-sore-are
     options:
@@ -9113,7 +9151,7 @@ masteryBank:
     measureLabelFa: کارکرد جمله
     type: select
     targetSkill: grammar
-    promptFa: 'می‌خواهی برداشت خود را با لحنی نرم برای تأیید مطرح کنی: これは みず＿。'
+    promptFa: 'می‌خواهی برداشت خود را با لحنی نرم برای تأیید مطرح کنی: これは みず＿＿。'
     promptJa: これは みずですね。
     targetConcept: gr-desune
     options:
@@ -9142,7 +9180,7 @@ masteryBank:
     measureLabelFa: کارکرد جمله
     type: select
     targetSkill: grammar
-    promptFa: 'می‌خواهی با لحنی نرم تأیید بگیری: その かさは わたしの かさ＿。'
+    promptFa: 'می‌خواهی با لحنی نرم تأیید بگیری: その かさは わたしの かさ＿＿。'
     promptJa: その かさは わたしの かさですね。
     targetConcept: gr-desune
     options:
@@ -9229,7 +9267,7 @@ masteryBank:
     measureLabelFa: خانواده و شمارش
     type: select
     targetSkill: structure
-    promptFa: '«من و همسرم، دو نفریم»: わたしと つまの ＿です。'
+    promptFa: '«من و همسرم، دو نفریم»: わたしと つまの ＿＿です。'
     promptJa: わたしと つまの ふたりです。
     targetConcept: voc-futari
     options:
@@ -9258,7 +9296,7 @@ masteryBank:
     measureLabelFa: خانواده و شمارش
     type: select
     targetSkill: structure
-    promptFa: '«خانواده‌تان چند نفر است؟» را کامل کن: ごかぞくは ＿ ですか。'
+    promptFa: '«خانواده‌تان چند نفر است؟» را کامل کن: ごかぞくは ＿＿ ですか。'
     promptJa: ごかぞくは なんにんですか。
     targetConcept: voc-nannin
     options:
@@ -9345,7 +9383,7 @@ masteryBank:
     measureLabelFa: خانواده و شمارش
     type: select
     targetSkill: structure
-    promptFa: '«یک نفر» را کامل کن: ＿です。'
+    promptFa: '«یک نفر» را کامل کن: ＿＿です。'
     promptJa: ひとりです。
     targetConcept: voc-hitori
     options:

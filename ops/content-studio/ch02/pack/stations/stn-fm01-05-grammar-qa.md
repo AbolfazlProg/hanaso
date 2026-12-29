@@ -34,8 +34,8 @@ knowledge:
     - chrk-hai
     - desu-question
     - gr-desu-qa
-  cumulativeBeforeCount: 582
-  cumulativeCount: 569
+  cumulativeBeforeCount: 581
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۷ — سؤال بله/خیر با ですか
@@ -214,7 +214,7 @@ assessesConcepts:
   - desu-question
 lineRef: s-first-meeting-01-l7
 difficulty: 1
-promptFa: この جمله چه می‌گوید؟
+promptFa: این جمله چه می‌گوید؟
 promptJa: ソラさんは ちゅうごくじんですか。
 promptJaReading: null
 audio: null

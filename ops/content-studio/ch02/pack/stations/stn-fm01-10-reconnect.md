@@ -31,8 +31,8 @@ titleFa: بازگشت به نیمهٔ دوم مکالمه
 objectiveFa: تغییر کلی موقعیت در نیمهٔ دوم را متوجه شو.
 knowledge:
   taughtHere: []
-  cumulativeBeforeCount: 590
-  cumulativeCount: 566
+  cumulativeBeforeCount: 589
+  cumulativeCount: 565
 ---
 
 # ایستگاه ۱۲ — بازگشت به نیمهٔ دوم مکالمه

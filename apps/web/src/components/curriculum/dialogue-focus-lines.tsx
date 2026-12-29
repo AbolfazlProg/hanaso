@@ -167,15 +167,19 @@ function FocusLineCard({
         <p className="flex flex-wrap items-center gap-1.5 text-caption text-ink-faint">
           <Quote aria-hidden className="size-3.5 shrink-0" />
           {fa.curriculum.dialogueFocusTeaches}:
-          {line.teaches.map((id) => (
-            /* L02-QUALITY-REMEDIATION 2026-12: the label is «term — Persian gloss»;
+          {line.teaches
+            .filter((id) => !!itemLabels?.[id])
+            .map((id) => (
+              /* LEARNER-QA L3-0015: an id without a label renders NOTHING — never the
+               raw registry id («chrk-konnichiwa» reached the learner this way). */
+              /* L02-QUALITY-REMEDIATION 2026-12: the label is «term — Persian gloss»;
                 dir="auto" picked LTR from the leading Japanese and mirrored the
                 whole chip against the RTL page — the shared engine isolates the
                 runs instead. */
-            <span key={id} className="rounded-full border border-ink-faint px-2 py-0.5">
-              <MixedFaJaText text={itemLabels?.[id] ?? id} />
-            </span>
-          ))}
+              <span key={id} className="rounded-full border border-ink-faint px-2 py-0.5">
+                <MixedFaJaText text={itemLabels?.[id] ?? id} />
+              </span>
+            ))}
         </p>
       )}
     </article>

@@ -34,8 +34,8 @@ objectiveFa: با گوش‌دادن به نیمهٔ اول مکالمه، بفه
 knowledge:
   taughtHere:
     - greet-first-meeting
-  cumulativeBeforeCount: 566
-  cumulativeCount: 567
+  cumulativeBeforeCount: 565
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱ — اولین برخورد — فقط فهم فضای آشنایی
@@ -161,14 +161,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: یامادا پشت پیشخوان است و افراد دور یک میز نشسته‌اند.
-  f2HintFa: فضای گفت‌وگو، یک کافهٔ کوچک است.
+  f2HintFa: یامادا پشت پیشخوان است و به مهمان‌ها چای تعارف می‌کند؛ به شغل یامادا و رفتار مهمان‌ها دقت کن.
   f3ExplainFa: یامادا صاحب کافه است و میکی سورا را به آن‌جا آورده — پس مکان، کافه است.
 assessmentRole: practice
 referenceBlockId: null
 ```
 - هدف: `greet-first-meeting`
 - صوت: —
-- Hint (F2): فضای گفت‌وگو، یک کافهٔ کوچک است.
+- Hint (F2): یامادا پشت پیشخوان است و به مهمان‌ها چای تعارف می‌کند؛ به شغل یامادا و رفتار مهمان‌ها دقت کن.
 
 ## بلوک 4 · `blk-a1-wrap` — wrap-up (جمع‌بندی)
 ```yaml blk:blk-a1-wrap

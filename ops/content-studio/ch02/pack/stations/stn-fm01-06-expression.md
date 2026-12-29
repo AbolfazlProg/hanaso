@@ -35,8 +35,8 @@ knowledge:
     - chrk-konnichiwa
     - chrk-yoroshiku
     - introduction-etiquette
-  cumulativeBeforeCount: 578
-  cumulativeCount: 570
+  cumulativeBeforeCount: 577
+  cumulativeCount: 569
 ---
 
 # ایستگاه ۶ — شروع و پایان آشنایی

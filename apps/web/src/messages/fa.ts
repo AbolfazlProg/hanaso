@@ -1029,6 +1029,8 @@ export const fa = {
     /* ---- TASK-LEARNING-10 §5 — honest short note when the sound is unavailable */
     audioUnavailableShort: 'صوت در دسترس نیست',
     playLine: 'پخش صدای این خط',
+    /* LEARNER-QA L3-0017: the honest note beside a line control with no real asset. */
+    audioNotReady: 'فایل صوتی این مکالمه هنوز آماده نشده است — می‌توانی بدون صدا ادامه دهی.',
     inDialogue: 'در مکالمه ببین',
     wordExample: 'مثال',
     wordCardNote: 'نکته',
@@ -1127,6 +1129,9 @@ export const fa = {
     /* FINAL-QUALITY CP-4 — the instant per-question feedback law. */
     gateCheck: 'بررسی پاسخ',
     gateNextQuestion: 'پرسش بعدی',
+    /* LEARNER-QA L3-0034/L3-0036 */
+    gateRetry: 'آزمون دوباره',
+    gateAnsweredCount: 'پاسخ‌داده‌شده:',
     gateSeeResult: 'دیدن نتیجهٔ آزمون',
     gateCorrectTitle: 'درست!',
     gateIncorrectTitle: 'نادرست',

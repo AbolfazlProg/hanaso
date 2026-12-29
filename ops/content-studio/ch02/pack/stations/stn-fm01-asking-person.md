@@ -35,8 +35,8 @@ knowledge:
     - asking-about-person
     - chrk-anokata-donata
     - voc-anokata
-  cumulativeBeforeCount: 590
-  cumulativeCount: 569
+  cumulativeBeforeCount: 589
+  cumulativeCount: 568
 ---
 
 # ایستگاه ۱۳ — پرسیدن دربارهٔ یک شخص
@@ -102,7 +102,7 @@ targetConcept: voc-anokata
 assessesConcepts: null
 lineRef: s-first-meeting-01-l7
 difficulty: 1
-promptFa: この عبارت چه معنایی دارد؟
+promptFa: این عبارت چه معنایی دارد؟
 promptJa: あの方
 promptJaReading: null
 audio: null
@@ -145,7 +145,7 @@ targetConcept: chrk-anokata-donata
 assessesConcepts: null
 lineRef: s-first-meeting-01-l7
 difficulty: 1
-promptFa: この واژه چه می‌پرسد؟
+promptFa: این واژه چه می‌پرسد؟
 promptJa: どなた
 promptJaReading: null
 audio: null

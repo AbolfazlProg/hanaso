@@ -55,6 +55,9 @@ export interface CompileResult {
   findings: ValidatorFinding[];
 }
 
+/** LEARNER-QA L3-0021: the learner-facing heading of a key-sentence slide. */
+const LEARNER_TITLE_FALLBACK = 'جملهٔ کلیدی';
+
 /** One display step → a `scene` block (title/body only — audio rides on the exercise). */
 function displayBlock(step: EngineStep, chapter: EngineChapter): TeachingBlock {
   void chapter;
@@ -67,12 +70,18 @@ function displayBlock(step: EngineStep, chapter: EngineChapter): TeachingBlock {
   return {
     kind: 'scene',
     id: `sc-${step.id}`,
-    titleFa: titled ? card!.titleFa! : (card?.textFa ?? step.goal),
+    /* LEARNER-QA L3-0021: the goal id (form/build/meaning…) is an AUTHORING code —
+     * it must never reach the learner as a slide title. A card with neither a
+     * title nor Persian text is the exercise's key sentence shown after the
+     * answer; it gets a learner-facing heading. */
+    titleFa: titled ? card!.titleFa! : (card?.textFa ?? LEARNER_TITLE_FALLBACK),
     bodyFa: [
       titled ? card!.textFa : null,
       card?.textJa,
       card?.reading,
-      card?.highlight ? `های‌لایت: ${card.highlight}` : null,
+      /* LEARNER-QA L3-0022: the authoring meta word is gone; the learner reads
+       * the highlighted run as the scene's key phrase. */
+      card?.highlight ? `عبارت کلیدی: ${card.highlight}` : null,
     ]
       .filter(Boolean)
       .join('\n'),
@@ -118,6 +127,15 @@ function compileInteraction(
     });
   }
 
+  if (it.type === 'order_build' && (it.extraTiles?.length ?? 0) > 0) {
+    findings.push({
+      rule: 'C-ORDER-EXTRA-TILES',
+      severity: 'soft',
+      message: `تایل‌های اضافه (${(it.extraTiles ?? []).join('، ')}) برای چینش واژه نادیده گرفته شدند — سینی چینش جایی برای گزینهٔ انحرافی ندارد.`,
+      location: `station[${station.id}].${step.id}`,
+    });
+  }
+
   const exercise: Exercise = {
     id: exerciseId,
     type: exType,
@@ -153,14 +171,14 @@ function compileInteraction(
       it.type === 'order_build' || it.type === 'transform' || it.type === 'sort'
         ? (it.tiles ?? []).map((_t, i) => `t${i}`)
         : undefined,
-    chips:
-      it.type === 'order_build' && (it.extraTiles?.length ?? 0) > 0
-        ? [...(it.tiles ?? []), ...(it.extraTiles ?? [])].map((t, i) => ({ id: `c${i}`, ja: t }))
-        : undefined,
-    acceptedChipOrder:
-      it.type === 'order_build' && (it.extraTiles?.length ?? 0) > 0
-        ? (it.tiles ?? []).map((_t, i) => `c${i}`)
-        : undefined,
+    /* LEARNER-QA L3-0028: an order_build lowers onto ONE interaction — the
+     * word-order tray (chunks + correctOrder). The extra tiles used to be
+     * lowered a second time as produce-template chips, and the session rendered
+     * BOTH trays for one exercise (two answer areas, only one graded). The
+     * word-order tray has no distractor slot yet, so the extra tiles are
+     * reported (soft finding below) instead of becoming a dead second tray. */
+    chips: undefined,
+    acceptedChipOrder: undefined,
     distractorRationaleFa: it.distractorReasons,
     feedback: {
       /*
@@ -282,6 +300,17 @@ function compileStation(
         } as TeachingBlock);
       if (step.card?.wrapUp)
         blocks.push({ kind: 'wrap-up', id: `wrap-${step.id}`, ...step.card.wrapUp } as TeachingBlock);
+    } else if (step.card?.writingPractice?.length) {
+      /* LEARNER-QA L3-0037: an authored writing step lowers onto the runtime's
+       * shared writing-practice block (the Lesson-01 kanji experience: guided
+       * strokes → writing from memory) instead of a text-only slide. */
+      blocks.push({
+        kind: 'writing-practice',
+        id: `wp-${step.id}`,
+        characters: step.card.writingPractice,
+        initialMode: 'guided',
+        instructionsFa: step.card.textFa,
+      } as TeachingBlock);
     } else if (step.card?.wrapUp && !step.card?.textFa && !step.card?.textJa && !step.card?.examples) {
       /* L02-QUALITY-REMEDIATION 2026-12: a station-closing display step that
        * carries only a wrap-up lowers onto the runtime wrap-up block (the
@@ -313,7 +342,7 @@ function compileStation(
             /* L02-QUALITY-REMEDIATION 2026-12: an authored short title wins; the
              * historical fallback (the body's first 80 chars) stays for cards
              * authored before the fm01 shape. */
-            titleFa: card?.titleFa ?? card?.textFa?.slice(0, 80) ?? step.goal,
+            titleFa: card?.titleFa ?? card?.textFa?.slice(0, 80) ?? LEARNER_TITLE_FALLBACK,
             /* The fm01-shaped card (structure table present) keeps the Persian
              * body clean — the pattern is the patternJa line and the slots are
              * the table; only a real reading is appended. Legacy cards keep the
@@ -520,6 +549,21 @@ function compileStation(
     blocks.push(...out);
   }
 
+  /* LEARNER-QA L3-0021 (guard): no learner-facing block title may be an
+   * authoring code — a title without a Persian letter is a goal id leak. */
+  for (const b of blocks) {
+    const title = (b as { titleFa?: unknown }).titleFa;
+    /* (an empty title is the intro block's title-less shape, not a leak) */
+    if (typeof title === 'string' && title.length > 0 && !/[\u0600-\u06FF]/.test(title)) {
+      findings.push({
+        rule: 'C-TITLE-LEAK',
+        severity: 'hard',
+        message: `عنوان بلوک «${title}» فارسی نیست (کد هدف نویسنده به عنوان عنوان اسلاید نشت کرده است).`,
+        location: `station[${station.id}].block[${b.id}]`,
+      });
+    }
+  }
+
   const minutes = Math.max(3, Math.min(15, Math.round(station.steps.length * 0.75)));
   const compiled: Station = {
     slug: station.id,
@@ -534,7 +578,9 @@ function compileStation(
             (station.expressionTargetIds ?? []).length > 0 && (station.vocabTargetIds ?? []).length === 0
             ? 'expression'
             : mapDomainToStationType(station.domain),
-    titleFa: station.intro?.textFa?.slice(0, 60) ?? station.objectiveFa.slice(0, 60),
+    /* LEARNER-QA L3-0008: an authored short learner-facing title wins; the
+     * objective sentence is the author's measurable goal, not a heading. */
+    titleFa: station.titleFa ?? station.intro?.textFa?.slice(0, 60) ?? station.objectiveFa.slice(0, 60),
     objectiveFa: station.objectiveFa,
     /* N5-LESSON-02-INTEGRATION 2026-12: the optional-station contract now honors
      * the authoring layer's EXPLICIT `optional: true` declaration (types.ts §۷-۱)
@@ -598,6 +644,29 @@ function mapDomainToStationType(domain: EngineStation['domain']): Station['type'
     default:
       return 'structure';
   }
+}
+
+/** LEARNER-QA L3-0032: the gate-safe Japanese prompt of one mastery item. */
+function gatePromptJa(m: {
+  promptFa: string;
+  promptJa?: string;
+  options: { id: string; label: string; ja?: string }[];
+  correctOptionId: string;
+}): { promptJa?: string; clozeTokens?: (string | null)[] } {
+  const promptJa = m.promptJa?.trim();
+  if (!promptJa) return {};
+  const correct = m.options.find((o) => o.id === m.correctOptionId);
+  const answer = (correct?.ja ?? correct?.label ?? '').trim();
+  if (!answer || !promptJa.includes(answer)) return { promptJa };
+  const isCloze = /__|＿/.test(m.promptFa);
+  if (isCloze && promptJa !== answer) {
+    /* keep the sentence, blank the answer run */
+    const tokens = promptJa.split(answer).flatMap((part, i, all) => (i < all.length - 1 ? [part, '\u0000'] : [part]));
+    return {
+      clozeTokens: tokens.map((t) => (t === '\u0000' ? null : t.trim())).filter((t) => t === null || t.length > 0),
+    };
+  }
+  return {};
 }
 
 /**
@@ -825,7 +894,14 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
       lineRef: m.lineRef,
       difficulty: 2,
       promptFa: m.promptFa,
-      promptJa: m.promptJa,
+      /* LEARNER-QA L3-0032 (answer-leak law for the gate): the authored
+       * promptJa of an exit item is the SOLVED sentence. It may reach the
+       * client only with the answer blanked: a cloze item keeps its sentence
+       * with the correct run as the blank (clozeTokens); an item whose whole
+       * prompt is the answer (a situation question) ships no Japanese prompt —
+       * the Persian situation is the question. */
+      promptJa: gatePromptJa(m).promptJa,
+      clozeTokens: gatePromptJa(m).clozeTokens,
       audioLineRef: m.lineRef,
       options: m.options.map((o) => ({ id: o.id, label: o.ja ?? o.label })),
       correctOptionId: m.correctOptionId,

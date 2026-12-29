@@ -32,8 +32,8 @@ knowledge:
   taughtHere:
     - kankokujin-word
     - voc-kankokujin
-  cumulativeBeforeCount: 594
-  cumulativeCount: 568
+  cumulativeBeforeCount: 593
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۱۵ — واژهٔ «اهل کره»
@@ -118,14 +118,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: به صدای ん در میانهٔ واژه دقت کن.
-  f2HintFa: 'کشور، کره است: kankoku.'
+  f2HintFa: به تعداد موراها و صدای ん در میانهٔ واژه گوش کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
   f3ExplainFa: かんこくじん = کره‌ای (اهل کره).
 assessmentRole: practice
 referenceBlockId: blk-v15-card-kankokujin
 ```
 - هدف: `voc-kankokujin`
 - صوت: صوت مستقل واژه (voc-kankokujin)
-- Hint (F2): کشور، کره است: kankoku.
+- Hint (F2): به تعداد موراها و صدای ん در میانهٔ واژه گوش کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
 
 ### سؤال `ex-fm01-v15-meaning` — meaning-select (تشخیص معنی (متن → فارسی)) · d۱ · practice
 ```yaml ex:ex-fm01-v15-meaning
@@ -137,7 +137,7 @@ targetConcept: voc-kankokujin
 assessesConcepts: null
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: この واژه چه معنایی دارد؟
+promptFa: این واژه چه معنایی دارد؟
 promptJa: かんこくじん
 promptJaReading: null
 audio: null
@@ -161,14 +161,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: به بخش かんこく دقت کن.
-  f2HintFa: کشور، کره است.
+  f2HintFa: به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
   f3ExplainFa: かんこくじん = کره‌ای (اهل کره).
 assessmentRole: practice
 referenceBlockId: blk-v15-card-kankokujin
 ```
 - هدف: `voc-kankokujin`
 - صوت: —
-- Hint (F2): کشور، کره است.
+- Hint (F2): به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
 
 ### سؤال `ex-fm01-v15-cloze` — cloze (جای‌خالی الگو) · d۱ · practice
 ```yaml ex:ex-fm01-v15-cloze
@@ -269,7 +269,7 @@ assessesConcepts:
   - voc-kankokujin
 lineRef: s-first-meeting-01-l10
 difficulty: 1
-promptFa: 'この واژه را کانا‌به‌کانا بخوان:'
+promptFa: 'این واژه را کانا‌به‌کانا بخوان:'
 promptJa: かんこくじん
 promptJaReading: null
 audio: null
@@ -309,5 +309,5 @@ id: blk-v15-wrap
 titleFa: かんこくじん
 itemsFa:
   - かんこくじん = کره‌ای / اهل کره.
-  - この واژه را با ちゅうごくじん (چینی) قاطی نکن؛ آغاز و میانهٔ واژه فرق دارد.
+  - این واژه را با ちゅうごくじん (چینی) قاطی نکن؛ آغاز و میانهٔ واژه فرق دارد.
 ```

@@ -40,8 +40,8 @@ knowledge:
     - voc-chuugokujin
     - voc-iranjin
     - voc-nihonjin
-  cumulativeBeforeCount: 572
-  cumulativeCount: 570
+  cumulativeBeforeCount: 571
+  cumulativeCount: 569
 ---
 
 # ایستگاه ۳ — گفتن ملیت با 〜じん
@@ -58,7 +58,7 @@ knowledge:
 ```yaml blk:blk-nat-scene
 kind: scene
 id: blk-nat-scene
-titleFa: سه nationality، یک الگو
+titleFa: سه ملیت، یک الگو
 bodyFa: این سه واژه را جداگانه ببین. به بخش مشترکشان دقت کن؛ بعد خودت قانونش را کشف می‌کنی.
 ```
 

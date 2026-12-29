@@ -29,8 +29,8 @@ objectiveFa: بفهم حذف موضوع ممکن است، اما اجباری ن
 knowledge:
   taughtHere:
     - sov-bridge-persian
-  cumulativeBeforeCount: 577
-  cumulativeCount: 567
+  cumulativeBeforeCount: 576
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۵ — چه وقت می‌توان موضوع را نگفت؟
@@ -214,8 +214,8 @@ correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: この جمله わたしは دارد؛ موضوع حذف نشده.
-  c: この جمله ソラさんは دارد؛ موضوع حذف نشده.
+  b: این جمله わたしは دارد؛ موضوع حذف نشده.
+  c: این جمله ソラさんは دارد؛ موضوع حذف نشده.
 production: null
 feedback:
   f1Fa: 'به آغاز جمله‌ها نگاه کن: کدام جمله わたしは ندارد؟'

@@ -27,6 +27,7 @@
  * without touching this file.
  */
 import { Volume2 } from 'lucide-react';
+import { isKanjiChar } from '@/modules/curriculum/knowledge/reading-model';
 
 import { fa } from '@/messages/fa';
 import { CardShareButton } from './card-share-button';
@@ -94,9 +95,13 @@ export function BackTerm({ card, onPlayAudio }: { card: VocabBackCard; onPlayAud
           </button>
         ) : null}
       </div>
-      <p className="text-micro text-ink-faint" dir="rtl">
-        {fa.vocabReview.furiganaHiddenHint}
-      </p>
+      {/* LEARNER-QA L3-0007: the furigana hint speaks of a hidden kanji reading —
+          a kana-only word (だいがく) has none, so the line stays silent. */}
+      {[...(card.term ?? '')].some(isKanjiChar) ? (
+        <p className="text-micro text-ink-faint" dir="rtl">
+          {fa.vocabReview.furiganaHiddenHint}
+        </p>
+      ) : null}
     </div>
   );
 }

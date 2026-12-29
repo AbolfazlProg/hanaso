@@ -30,8 +30,8 @@ objectiveFa: بتوانی بگویی از کجا آمده‌ای.
 knowledge:
   taughtHere:
     - gr-kara-kimashita
-  cumulativeBeforeCount: 605
-  cumulativeCount: 567
+  cumulativeBeforeCount: 604
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۲۱ — گفتن خاستگاه — 〜から きました
@@ -213,7 +213,7 @@ assessesConcepts:
   - gr-kara-kimashita
 lineRef: s-first-meeting-01-l12
 difficulty: 1
-promptFa: この جمله چه می‌گوید؟
+promptFa: این جمله چه می‌گوید؟
 promptJa: かんこくから きました。
 promptJaReading: null
 audio: null
@@ -298,5 +298,5 @@ id: blk-g21-wrap
 titleFa: از کجا آمده‌ام
 itemsFa:
   - A から きました = از A آمده‌ام.
-  - この الگو را به همهٔ زمان‌ها یا همهٔ کاربردهای から تعمیم نده؛ در این فصل فقط همین‌قدر.
+  - این الگو را به همهٔ زمان‌ها یا همهٔ کاربردهای から تعمیم نده؛ در این فصل فقط همین‌قدر.
 ```

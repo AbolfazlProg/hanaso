@@ -30,8 +30,8 @@ objectiveFa: یک معرفی کوتاه و شخصی بساز؛ نه بازساز
 knowledge:
   taughtHere:
     - self-intro-production
-  cumulativeBeforeCount: 589
-  cumulativeCount: 567
+  cumulativeBeforeCount: 588
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۱ — معرفی خودت در یک موقعیت تازه

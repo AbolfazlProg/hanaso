@@ -157,7 +157,7 @@
               "production": null,
               "feedback": {
                 "f1Fa": "یامادا پشت پیشخوان است و افراد دور یک میز نشسته‌اند.",
-                "f2HintFa": "فضای گفت‌وگو، یک کافهٔ کوچک است.",
+                "f2HintFa": "یامادا پشت پیشخوان است و به مهمان‌ها چای تعارف می‌کند؛ به شغل یامادا و رفتار مهمان‌ها دقت کن.",
                 "f3ExplainFa": "یامادا صاحب کافه است و میکی سورا را به آن‌جا آورده — پس مکان، کافه است."
               },
               "assessmentRole": "practice",
@@ -559,7 +559,7 @@
         {
           "kind": "scene",
           "id": "blk-nat-scene",
-          "titleFa": "سه nationality، یک الگو",
+          "titleFa": "سه ملیت، یک الگو",
           "bodyFa": "این سه واژه را جداگانه ببین. به بخش مشترکشان دقت کن؛ بعد خودت قانونش را کشف می‌کنی."
         },
         {
@@ -1197,8 +1197,8 @@
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "ですか سؤال می‌سازد؛ این جمله خبری است.",
-                "c": "ですね تأیید می‌سازد، نه خبر."
+                "b": "صورت پرسشی سؤال می‌سازد؛ این جمله خبری است.",
+                "c": "صورت تأییدی، تأیید می‌سازد نه خبر."
               },
               "production": null,
               "feedback": {
@@ -1221,7 +1221,7 @@
               "lineRef": "s-first-meeting-01-l3",
               "difficulty": 1,
               "promptFa": "は در این جمله چه کار می‌کند؟",
-              "promptJa": null,
+              "promptJa": "わたしは イランじんです。",
               "promptJaReading": null,
               "audio": null,
               "audioLineRef": null,
@@ -1534,8 +1534,8 @@
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "この جمله わたしは دارد؛ موضوع حذف نشده.",
-                "c": "この جمله ソラさんは دارد؛ موضوع حذف نشده."
+                "b": "این جمله わたしは دارد؛ موضوع حذف نشده.",
+                "c": "این جمله ソラさんは دارد؛ موضوع حذف نشده."
               },
               "production": null,
               "feedback": {
@@ -2136,7 +2136,7 @@
               ],
               "lineRef": "s-first-meeting-01-l7",
               "difficulty": 1,
-              "promptFa": "この جمله چه می‌گوید؟",
+              "promptFa": "این جمله چه می‌گوید؟",
               "promptJa": "ソラさんは ちゅうごくじんですか。",
               "promptJaReading": null,
               "audio": null,
@@ -2467,7 +2467,7 @@
             {
               "op": "keep",
               "id": "ex-fm01-g8-meaning",
-              "type": "cloze",
+              "type": "gist-select",
               "targetSkill": "grammar",
               "targetConcept": "desune-confirmation",
               "assessesConcepts": [
@@ -2475,44 +2475,40 @@
               ],
               "lineRef": "s-first-meeting-01-l5",
               "difficulty": 1,
-              "promptFa": "جای خالی را پر کن: «پس سورا هستید، درست است؟»",
-              "promptJa": "ソラさん___。",
+              "promptFa": "「ソラさんですね» چه کاری انجام می‌دهد؟",
+              "promptJa": null,
               "promptJaReading": null,
               "audio": null,
               "audioLineRef": null,
               "options": [
                 {
                   "id": "a",
-                  "label": "ですね"
+                  "label": "سؤال مستقیم می‌پرسد — «سورا هستید»"
                 },
                 {
                   "id": "b",
-                  "label": "ですか"
+                  "label": "برداشت خودش را تأیید می‌خواهد — «پس سورا هستید، درست است»"
                 },
                 {
                   "id": "c",
-                  "label": "です"
+                  "label": "فقط خبر می‌دهد — «سورا است»"
                 }
               ],
-              "correctOptionId": "a",
-              "clozeTokens": [
-                "ソラさん",
-                null,
-                "。"
-              ],
+              "correctOptionId": "b",
+              "clozeTokens": null,
               "chunks": null,
               "correctOrder": null,
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "ですか سؤال مستقیم است، نه تأیید.",
-                "c": "です جملهٔ خبری است، بدون نشانهٔ تأیید."
+                "a": "سؤال مستقیم با ですか ساخته می‌شود، نه ですね.",
+                "c": "خبر ساده با です تمام می‌شود و تأیید طرف مقابل را نمی‌خواهد."
               },
               "production": null,
               "feedback": {
-                "f1Fa": "این جمله تأیید می‌کند، نه سؤال مستقیم.",
-                "f2HintFa": "برای تأیید، ね بعد از です می‌آید.",
-                "f3ExplainFa": "ソラさんですね = پس سورا هستید، درست است؟"
+                "f1Fa": "به پایان جمله دقت کن: این جمله با گویندهٔ مطمئن تفاوت دارد و با پرسش‌کننده هم فرق دارد.",
+                "f2HintFa": "جمله‌های خبری، پرسشی و تأییدی سه کار متفاوت دارند؛ این جمله با «درست است؟» هم‌خوان است.",
+                "f3ExplainFa": "ソラさんですね = پس سورا هستید، درست است؟ — تأییدِ نرم با ですね."
               },
               "assessmentRole": "practice",
               "referenceBlockId": "blk-g8-rule"
@@ -3800,7 +3796,7 @@
               "assessesConcepts": null,
               "lineRef": "s-first-meeting-01-l7",
               "difficulty": 1,
-              "promptFa": "この عبارت چه معنایی دارد؟",
+              "promptFa": "این عبارت چه معنایی دارد؟",
               "promptJa": "あの方",
               "promptJaReading": null,
               "audio": null,
@@ -3847,7 +3843,7 @@
               "assessesConcepts": null,
               "lineRef": "s-first-meeting-01-l7",
               "difficulty": 1,
-              "promptFa": "この واژه چه می‌پرسد؟",
+              "promptFa": "این واژه چه می‌پرسد؟",
               "promptJa": "どなた",
               "promptJaReading": null,
               "audio": null,
@@ -4191,7 +4187,7 @@
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
                 "b": "は موضوع جمله را مشخص می‌کند، نه معنی «هم».",
-                "c": "か سؤال می‌سازد و در جایگاه も نمی‌نشیند."
+                "c": "か سؤال می‌سازد و در جایگاه نشانهٔ «هم» نمی‌نشیند."
               },
               "production": null,
               "feedback": {
@@ -4258,7 +4254,7 @@
             {
               "op": "keep",
               "id": "ex-fm01-g14-meaning",
-              "type": "cloze",
+              "type": "gist-select",
               "targetSkill": "grammar",
               "targetConcept": "gr-mo",
               "assessesConcepts": [
@@ -4266,44 +4262,40 @@
               ],
               "lineRef": "s-first-meeting-01-l9",
               "difficulty": 1,
-              "promptFa": "جای خالی را پر کن: «کیم هم چینی است؟»",
-              "promptJa": "キムさん___ ちゅうごくじんですか。",
+              "promptFa": "「キムさんも ちゅうごくじんですか» چه معنایی دارد؟",
+              "promptJa": null,
               "promptJaReading": null,
               "audio": null,
               "audioLineRef": null,
               "options": [
                 {
                   "id": "a",
-                  "label": "も"
+                  "label": "پرسش می‌کند که آیا کیم هم چینی است"
                 },
                 {
                   "id": "b",
-                  "label": "は"
+                  "label": "پرسش می‌کند که آیا کیم چینی است (بدون معنی «هم»)"
                 },
                 {
                   "id": "c",
-                  "label": "か"
+                  "label": "خبر می‌دهد که کیم چینی نیست"
                 }
               ],
               "correctOptionId": "a",
-              "clozeTokens": [
-                "キムさん",
-                null,
-                " ちゅうごくじんですか。"
-              ],
+              "clozeTokens": null,
               "chunks": null,
               "correctOrder": null,
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "は موضوع را مشخص می‌کند، نه «هم».",
-                "c": "か سؤال می‌سازد و در جایگاه も نمی‌نشیند."
+                "b": "بدون も فقط پرسش دربارهٔ کیم است؛ も او به گروه قبلی اضافه می‌کند.",
+                "c": "این جمله پرسش است و نفی ندارد."
               },
               "production": null,
               "feedback": {
-                "f1Fa": "این جمله می‌گوید «کیم هم» در همان دسته است.",
-                "f2HintFa": "نشانه‌ای که معنی «هم» می‌دهد.",
-                "f3ExplainFa": "キムさんも ちゅうごくじんですか = کیم هم چینی است؟"
+                "f1Fa": "به ذرهٔ پس از نام نگاه کن: این جمله فقط دربارهٔ خودِ کیم نمی‌پرسد.",
+                "f2HintFa": "یک ذره موضوع را معرفی می‌کند و ذرهٔ دیگری او را به دستهٔ قبلی اضافه می‌کند.",
+                "f3ExplainFa": "キムさんも ちゅうごくじんですか = کیم هم چینی است؟ — も معنی «هم» می‌دهد."
               },
               "assessmentRole": "practice",
               "referenceBlockId": "blk-g14-rule"
@@ -4546,7 +4538,7 @@
               "production": null,
               "feedback": {
                 "f1Fa": "به صدای ん در میانهٔ واژه دقت کن.",
-                "f2HintFa": "کشور، کره است: kankoku.",
+                "f2HintFa": "به تعداد موراها و صدای ん در میانهٔ واژه گوش کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.",
                 "f3ExplainFa": "かんこくじん = کره‌ای (اهل کره)."
               },
               "assessmentRole": "practice",
@@ -4561,7 +4553,7 @@
               "assessesConcepts": null,
               "lineRef": "s-first-meeting-01-l10",
               "difficulty": 1,
-              "promptFa": "この واژه چه معنایی دارد؟",
+              "promptFa": "این واژه چه معنایی دارد؟",
               "promptJa": "かんこくじん",
               "promptJaReading": null,
               "audio": null,
@@ -4593,7 +4585,7 @@
               "production": null,
               "feedback": {
                 "f1Fa": "به بخش かんこく دقت کن.",
-                "f2HintFa": "کشور، کره است.",
+                "f2HintFa": "به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.",
                 "f3ExplainFa": "かんこくじん = کره‌ای (اهل کره)."
               },
               "assessmentRole": "practice",
@@ -4709,7 +4701,7 @@
               ],
               "lineRef": "s-first-meeting-01-l10",
               "difficulty": 1,
-              "promptFa": "この واژه را کانا‌به‌کانا بخوان:",
+              "promptFa": "این واژه را کانا‌به‌کانا بخوان:",
               "promptJa": "かんこくじん",
               "promptJaReading": null,
               "audio": null,
@@ -4755,7 +4747,7 @@
           "titleFa": "かんこくじん",
           "itemsFa": [
             "かんこくじん = کره‌ای / اهل کره.",
-            "この واژه را با ちゅうごくじん (چینی) قاطی نکن؛ آغاز و میانهٔ واژه فرق دارد."
+            "این واژه را با ちゅうごくじん (چینی) قاطی نکن؛ آغاز و میانهٔ واژه فرق دارد."
           ]
         }
       ]
@@ -5054,7 +5046,7 @@
           "titleFa": "نیست، مؤدبانه",
           "itemsFa": [
             "A は B です → A は B では ありません.",
-            "この فصل فقط では ありません را آموزش می‌دهد؛ じゃありません بعداً."
+            "این فصل فقط では ありません را آموزش می‌دهد؛ じゃありません بعداً."
           ]
         }
       ]
@@ -5390,26 +5382,27 @@
               "lineRef": "s-first-meeting-01-l11",
               "difficulty": 1,
               "promptFa": "جای خالی را پر کن: «آهان، این‌طور است.»",
-              "promptJa": "___か。",
+              "promptJa": "そう___か。",
               "promptJaReading": null,
               "audio": null,
               "audioLineRef": null,
               "options": [
                 {
                   "id": "a",
-                  "label": "そう"
+                  "label": "はい"
                 },
                 {
                   "id": "b",
-                  "label": "わかり"
+                  "label": "です"
                 },
                 {
                   "id": "c",
-                  "label": "いいえ"
+                  "label": "ました"
                 }
               ],
-              "correctOptionId": "a",
+              "correctOptionId": "b",
               "clozeTokens": [
+                "そう",
                 null,
                 "か。"
               ],
@@ -5418,13 +5411,13 @@
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "わかりました اعلام فهمیدن است، نه واکنش به خبر.",
-                "c": "いいえ رد است."
+                "a": "はい پاسخ مثبت است، نه بخشی از این واکنش.",
+                "c": "ました پایان گذشتهٔ فعل است (わかりました)."
               },
               "production": null,
               "feedback": {
-                "f1Fa": "واکنش به خبر تازه با عبارت «این‌طور است» گفته می‌شود.",
-                "f2HintFa": "بخش اول این عبارت را انتخاب کن.",
+                "f1Fa": "واکنش به خبر تازه با «آهان، این‌طور است» گفته می‌شود.",
+                "f2HintFa": "بخش میانی این عبارت را انتخاب کن؛ همان کلمهٔ مؤدبانه‌ای که وسط واکنش می‌نشیند.",
                 "f3ExplainFa": "そうですか = آهان، این‌طور است."
               },
               "assessmentRole": "practice",
@@ -5433,49 +5426,46 @@
             {
               "op": "keep",
               "id": "ex-fm01-e18-meaning",
-              "type": "cloze",
+              "type": "gist-select",
               "targetSkill": "expression",
               "targetConcept": "chrk-soodesuka",
               "assessesConcepts": null,
               "lineRef": "s-first-meeting-01-l11",
               "difficulty": 1,
-              "promptFa": "جای خالی را پر کن: «آهان، این‌طور است.»",
-              "promptJa": "___か。",
+              "promptFa": "「そうですか» چه واکنشی نشان می‌دهد؟",
+              "promptJa": null,
               "promptJaReading": null,
               "audio": null,
               "audioLineRef": null,
               "options": [
                 {
                   "id": "a",
-                  "label": "そう"
+                  "label": "آهان، این‌طور است — واکنش به خبر تازه"
                 },
                 {
                   "id": "b",
-                  "label": "わかり"
+                  "label": "متوجه شدم — اعلام فهمیدن"
                 },
                 {
                   "id": "c",
-                  "label": "いいえ"
+                  "label": "نه — ردّ حرف طرف"
                 }
               ],
               "correctOptionId": "a",
-              "clozeTokens": [
-                null,
-                "か。"
-              ],
+              "clozeTokens": null,
               "chunks": null,
               "correctOrder": null,
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "わかりました اعلام فهمیدن است.",
-                "c": "いいえ رد است."
+                "b": "اعلام فهمیدن با わかりました است.",
+                "c": "ردّ با いいえ است؛ そうですか خبر تازه را می‌پذیرد."
               },
               "production": null,
               "feedback": {
-                "f1Fa": "واکنش به خبر تازه با عبارت «این‌طور است» گفته می‌شود.",
-                "f2HintFa": "بخش اول این عبارت را انتخاب کن.",
-                "f3ExplainFa": "そうですか = آهان، این‌طور است."
+                "f1Fa": "به خبر تازه گوش داده‌ای و می‌خواهی واکنشت را بگویی.",
+                "f2HintFa": "این عبارت نه اعلام فهمیدن است (わかりました) و نه ردّ (いいえ).",
+                "f3ExplainFa": "そうですか = «آهان، این‌طور است» — واکنش به خبر تازه."
               },
               "assessmentRole": "practice",
               "referenceBlockId": "blk-e18-card-soodesuka"
@@ -5823,7 +5813,7 @@
               "production": null,
               "feedback": {
                 "f1Fa": "به ん در میانهٔ واژه دقت کن.",
-                "f2HintFa": "کشور، کره است.",
+                "f2HintFa": "به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.",
                 "f3ExplainFa": "かんこくじん = کره‌ای."
               },
               "assessmentRole": "practice",
@@ -5963,7 +5953,7 @@
               "assessesConcepts": null,
               "lineRef": "s-first-meeting-01-l12",
               "difficulty": 1,
-              "promptFa": "この واژه چه معنایی دارد؟",
+              "promptFa": "این واژه چه معنایی دارد؟",
               "promptJa": "〜から",
               "promptJaReading": null,
               "audio": null,
@@ -5994,7 +5984,7 @@
               },
               "production": null,
               "feedback": {
-                "f1Fa": "この واژه بعد از مکان می‌آید و مبدأ را نشان می‌دهد.",
+                "f1Fa": "این واژه بعد از مکان می‌آید و مبدأ را نشان می‌دهد.",
                 "f2HintFa": "برای «از کره آمدم» از این واژه استفاده می‌شود.",
                 "f3ExplainFa": "から = از (مبدأ)؛ بعد از مکان می‌نشیند: かんこくから = از کره."
               },
@@ -6010,7 +6000,7 @@
               "assessesConcepts": null,
               "lineRef": "s-first-meeting-01-l12",
               "difficulty": 1,
-              "promptFa": "この واژه چه معنایی دارد؟",
+              "promptFa": "این واژه چه معنایی دارد؟",
               "promptJa": "きました",
               "promptJaReading": null,
               "audio": null,
@@ -6041,7 +6031,7 @@
               },
               "production": null,
               "feedback": {
-                "f1Fa": "この واژه شکل مؤدبانهٔ گذشتهٔ فعل آمدن است.",
+                "f1Fa": "این واژه شکل مؤدبانهٔ گذشتهٔ فعل آمدن است.",
                 "f2HintFa": "برای «از جایی آمده‌ام» استفاده می‌شود.",
                 "f3ExplainFa": "きました = آمدم / آمد (گذشتهٔ مؤدبانهٔ آمدن). در این فصل فقط در الگوی 〜から きました."
               },
@@ -6124,7 +6114,7 @@
               },
               "production": null,
               "feedback": {
-                "f1Fa": "この واژه بعد از مکان می‌آید.",
+                "f1Fa": "این واژه بعد از مکان می‌آید.",
                 "f2HintFa": "برای «از کجا آمدن» استفاده می‌شود.",
                 "f3ExplainFa": "から = از؛ مبدأ حرکت یا آمدن را نشان می‌دهد."
               },
@@ -6243,7 +6233,7 @@
           "titleFa": "دو جزء، یک الگو",
           "itemsFa": [
             "から = از (مبدأ)؛ きました = آمدم / آمد.",
-            "この دو را با じん (ملیت) قاطی نکن؛ خاستگاه با から きました گفته می‌شود."
+            "این دو را با じん (ملیت) قاطی نکن؛ خاستگاه با から きました گفته می‌شود."
           ]
         }
       ]
@@ -6456,7 +6446,7 @@
               ],
               "lineRef": "s-first-meeting-01-l12",
               "difficulty": 1,
-              "promptFa": "この جمله چه می‌گوید؟",
+              "promptFa": "این جمله چه می‌گوید؟",
               "promptJa": "かんこくから きました。",
               "promptJaReading": null,
               "audio": null,
@@ -6552,7 +6542,7 @@
           "titleFa": "از کجا آمده‌ام",
           "itemsFa": [
             "A から きました = از A آمده‌ام.",
-            "この الگو را به همهٔ زمان‌ها یا همهٔ کاربردهای から تعمیم نده؛ در این فصل فقط همین‌قدر."
+            "این الگو را به همهٔ زمان‌ها یا همهٔ کاربردهای から تعمیم نده؛ در این فصل فقط همین‌قدر."
           ]
         }
       ]
@@ -6859,7 +6849,7 @@
           "titleFa": "دو سؤال، دو پاسخ",
           "itemsFa": [
             "ملیت → 〜じん؛ خاستگاه → 〜から きました.",
-            "この دو را در سؤال و پاسخ با هم قاطی نکن."
+            "این دو را در سؤال و پاسخ با هم قاطی نکن."
           ]
         }
       ]
@@ -7093,7 +7083,7 @@
               ],
               "lineRef": "s-first-meeting-01-l12",
               "difficulty": 1,
-              "promptFa": "この جمله دربارهٔ چیست؟",
+              "promptFa": "این جمله دربارهٔ چیست؟",
               "promptJa": "かんこくじんです。",
               "promptJaReading": null,
               "audio": null,
@@ -7119,7 +7109,7 @@
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "خاستگاه با から きました گفته می‌شود.",
+                "b": "برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.",
                 "c": "زبان با 〜ご ساخته می‌شود که در این فصل هدف نیست."
               },
               "production": null,
@@ -7307,7 +7297,7 @@
                 "modelAnswerFa": "نه، من ایرانی هستم. از ایران آمده‌ام.",
                 "checklistFa": [
                   "حدس اشتباه را با いいえ واضح رد کردم.",
-                  "ملیت را با الگوی 〜じن بیان کردم.",
+                  "ملیت را با الگوی 〜じん بیان کردم.",
                   "خاستگاه را با 〜から きました گفتم.",
                   "پاسخم مؤدبانه و قابل‌فهم بود."
                 ],
@@ -7433,7 +7423,7 @@
               "production": null,
               "feedback": {
                 "f1Fa": "این کانجی در واژه‌های ملیت این فصل هم دیده می‌شود.",
-                "f2HintFa": "در にほんじん و ちゅうごくじن، بخش آخر همین کانجی است.",
+                "f2HintFa": "در にほんじん و ちゅうごくじん، بخش آخر همین کانجی است.",
                 "f3ExplainFa": "人 = انسان / شخص. در واژه‌های ملیت این فصل، じん خوانده می‌شود."
               },
               "assessmentRole": "practice",
@@ -7621,7 +7611,7 @@
               "feedback": {
                 "f1Fa": "به شکل آخر واژه‌های ملیت نگاه کن.",
                 "f2HintFa": "کانجی 人 در واژه‌های ملیت دیده می‌شود.",
-                "f3ExplainFa": "にほんじن حاوی 人 است؛ だいがく و さん این کانجی را ندارند."
+                "f3ExplainFa": "にほんじん حاوی 人 است؛ だいがく و さん این کانجی را ندارند."
               },
               "assessmentRole": "practice",
               "referenceBlockId": "blk-kj25-card-hito"
@@ -7736,7 +7726,7 @@
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "a": "دانشگاه = だいがく؛ این کانجی کشور است.",
+                "a": "دانشگاه = だいがく؛ خوانش こく در این واژه نیست.",
                 "c": "استاد = せんせい؛ ربطی به 国 ندارد."
               },
               "production": null,
@@ -7786,7 +7776,7 @@
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "ごく خوانش 国 در ちゅうごく است، نه در かんこく.",
+                "b": "خوانش این کانجی در نام دو کشوری که یاد گرفتی دیده می‌شود؛ واژهٔ «کره» خوانش دیگری دارد.",
                 "c": "くに خوانش مستقلِ 国 است، نه خوانش آن در این واژه."
               },
               "production": null,
@@ -7918,7 +7908,7 @@
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
                 "b": "اهل = じん؛ این بخش دوم واژه است.",
-                "c": "مردم در این واژه با じن بیان می‌شود، نه 国."
+                "c": "مردم در این واژه با じん بیان می‌شود، نه 国."
               },
               "production": null,
               "feedback": {
@@ -8085,7 +8075,7 @@
               ],
               "lineRef": null,
               "difficulty": 1,
-              "promptFa": "この واژه چه معنایی دارد؟",
+              "promptFa": "این واژه چه معنایی دارد؟",
               "promptJa": "アメリカじん",
               "promptJaReading": null,
               "audio": null,
@@ -8220,7 +8210,7 @@
           "titleFa": "الگوی کشور",
           "itemsFa": [
             "الگوی «نام کشور + じん» را برای کشورهای دیگر هم استفاده کن.",
-            "この ایستگاه اختیاری است."
+            "این ایستگاه اختیاری است."
           ]
         }
       ]
@@ -8261,7 +8251,7 @@
           "kind": "scene",
           "id": "blk-od28-scene",
           "titleFa": "چهار نقش شغلی",
-          "bodyFa": "この واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، いしゃ = پزشک、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه."
+          "bodyFa": "این واژه‌ها را فقط برای شناخت بیشتر ببین؛ پیش‌نیاز مسیر اصلی نیستند. エンジニア = مهندس، いしゃ = پزشک、がくせい = دانشجو、だいがくの せんせい = استاد دانشگاه."
         },
         {
           "kind": "example-set",
@@ -8311,7 +8301,7 @@
               ],
               "lineRef": null,
               "difficulty": 1,
-              "promptFa": "この واژه چه معنایی دارد؟",
+              "promptFa": "این واژه چه معنایی دارد؟",
               "promptJa": "エンジニア",
               "promptJaReading": null,
               "audio": null,
@@ -8360,7 +8350,7 @@
               ],
               "lineRef": null,
               "difficulty": 1,
-              "promptFa": "この واژه چه معنایی دارد؟",
+              "promptFa": "این واژه چه معنایی دارد؟",
               "promptJa": "いしゃ",
               "promptJaReading": null,
               "audio": null,
@@ -8409,7 +8399,7 @@
               ],
               "lineRef": null,
               "difficulty": 1,
-              "promptFa": "この واژه چه معنایی دارد؟",
+              "promptFa": "این واژه چه معنایی دارد؟",
               "promptJa": "がくせい",
               "promptJaReading": null,
               "audio": null,
@@ -8505,7 +8495,7 @@
           "titleFa": "شغل‌ها",
           "itemsFa": [
             "エンジニア = مهندس · いしゃ = پزشک · がくせい = دانشجو.",
-            "この واژه‌ها پیش‌نیاز مسیر اصلی نیستند."
+            "این واژه‌ها پیش‌نیاز مسیر اصلی نیستند."
           ]
         }
       ]
@@ -8548,7 +8538,7 @@
           "kind": "scene",
           "id": "blk-or29-scene",
           "titleFa": "سه تمرین کوتاه",
-          "bodyFa": "この تمرین‌ها فقط برای تثبیت は و です هستند؛ چیز تازه‌ای آموزش داده نمی‌شود."
+          "bodyFa": "این تمرین‌ها فقط برای تثبیت は و です هستند؛ چیز تازه‌ای آموزش داده نمی‌شود."
         },
         {
           "kind": "exercise",
@@ -8606,7 +8596,7 @@
               "production": null,
               "feedback": {
                 "f1Fa": "بعد از نام، نشانهٔ موضوع می‌آید.",
-                "f2HintFa": "この نشانه در این نقش «وا» خوانده می‌شود.",
+                "f2HintFa": "این نشانه در این نقش «وا» خوانده می‌شود.",
                 "f3ExplainFa": "ソラさんは ちゅうごくじんです = سورا چینی است."
               },
               "assessmentRole": "practice",
@@ -8699,8 +8689,8 @@
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "この جمله موضوع را سورا می‌کند، نه گوینده.",
-                "c": "この ترکیب از نظر دستوری درست نیست."
+                "b": "این جمله موضوع را سورا می‌کند، نه گوینده.",
+                "c": "این ترکیب از نظر دستوری درست نیست."
               },
               "production": null,
               "feedback": {
@@ -8872,7 +8862,7 @@
               },
               "production": null,
               "feedback": {
-                "f1Fa": "برای معنی «هم» از も استفاده کن.",
+                "f1Fa": "نشانه‌ای که «هم» را می‌رساند، پس از نامِ شخص می‌نشیند.",
                 "f2HintFa": "は موضوع را مشخص می‌کند، نه «هم».",
                 "f3ExplainFa": "キムさんも ちゅうごくじんですか = کیم هم چینی است؟"
               },
@@ -8916,13 +8906,13 @@
               "chips": null,
               "acceptedChipOrder": null,
               "distractorRationaleFa": {
-                "b": "この جمله دربارهٔ ملیت است.",
-                "c": "この جمله سؤال دربارهٔ ملیت است، نه خاستگاه."
+                "b": "این جمله دربارهٔ ملیت است.",
+                "c": "این جمله سؤال دربارهٔ ملیت است، نه خاستگاه."
               },
               "production": null,
               "feedback": {
                 "f1Fa": "به から きました دقت کن.",
-                "f2HintFa": "خاستگاه با から きました گفته می‌شود.",
+                "f2HintFa": "برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.",
                 "f3ExplainFa": "かんこくから きました = از کره آمده‌ام — خاستگاه."
               },
               "assessmentRole": "practice",
@@ -9148,7 +9138,7 @@
       "production": null,
       "feedback": {
         "f1Fa": "یامادا پشت پیشخوان است و افراد دور یک میز نشسته‌اند.",
-        "f2HintFa": "فضای گفت‌وگو، یک کافهٔ کوچک است.",
+        "f2HintFa": "یامادا پشت پیشخوان است و به مهمان‌ها چای تعارف می‌کند؛ به شغل یامادا و رفتار مهمان‌ها دقت کن.",
         "f3ExplainFa": "یامادا صاحب کافه است و میکی سورا را به آن‌جا آورده — پس مکان، کافه است."
       },
       "assessmentRole": "practice",
@@ -9849,8 +9839,8 @@
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "ですか سؤال می‌سازد؛ این جمله خبری است.",
-        "c": "ですね تأیید می‌سازد، نه خبر."
+        "b": "صورت پرسشی سؤال می‌سازد؛ این جمله خبری است.",
+        "c": "صورت تأییدی، تأیید می‌سازد نه خبر."
       },
       "production": null,
       "feedback": {
@@ -9873,7 +9863,7 @@
       "lineRef": "s-first-meeting-01-l3",
       "difficulty": 1,
       "promptFa": "は در این جمله چه کار می‌کند؟",
-      "promptJa": null,
+      "promptJa": "わたしは イランじんです。",
       "promptJaReading": null,
       "audio": null,
       "audioLineRef": null,
@@ -10096,8 +10086,8 @@
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "この جمله わたしは دارد؛ موضوع حذف نشده.",
-        "c": "この جمله ソラさんは دارد؛ موضوع حذف نشده."
+        "b": "این جمله わたしは دارد؛ موضوع حذف نشده.",
+        "c": "این جمله ソラさんは دارد؛ موضوع حذف نشده."
       },
       "production": null,
       "feedback": {
@@ -10514,7 +10504,7 @@
       ],
       "lineRef": "s-first-meeting-01-l7",
       "difficulty": 1,
-      "promptFa": "この جمله چه می‌گوید؟",
+      "promptFa": "این جمله چه می‌گوید؟",
       "promptJa": "ソラさんは ちゅうごくじんですか。",
       "promptJaReading": null,
       "audio": null,
@@ -10760,7 +10750,7 @@
     "ex-fm01-g8-meaning": {
       "op": "keep",
       "id": "ex-fm01-g8-meaning",
-      "type": "cloze",
+      "type": "gist-select",
       "targetSkill": "grammar",
       "targetConcept": "desune-confirmation",
       "assessesConcepts": [
@@ -10768,44 +10758,40 @@
       ],
       "lineRef": "s-first-meeting-01-l5",
       "difficulty": 1,
-      "promptFa": "جای خالی را پر کن: «پس سورا هستید، درست است؟»",
-      "promptJa": "ソラさん___。",
+      "promptFa": "「ソラさんですね» چه کاری انجام می‌دهد؟",
+      "promptJa": null,
       "promptJaReading": null,
       "audio": null,
       "audioLineRef": null,
       "options": [
         {
           "id": "a",
-          "label": "ですね"
+          "label": "سؤال مستقیم می‌پرسد — «سورا هستید»"
         },
         {
           "id": "b",
-          "label": "ですか"
+          "label": "برداشت خودش را تأیید می‌خواهد — «پس سورا هستید، درست است»"
         },
         {
           "id": "c",
-          "label": "です"
+          "label": "فقط خبر می‌دهد — «سورا است»"
         }
       ],
-      "correctOptionId": "a",
-      "clozeTokens": [
-        "ソラさん",
-        null,
-        "。"
-      ],
+      "correctOptionId": "b",
+      "clozeTokens": null,
       "chunks": null,
       "correctOrder": null,
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "ですか سؤال مستقیم است، نه تأیید.",
-        "c": "です جملهٔ خبری است، بدون نشانهٔ تأیید."
+        "a": "سؤال مستقیم با ですか ساخته می‌شود، نه ですね.",
+        "c": "خبر ساده با です تمام می‌شود و تأیید طرف مقابل را نمی‌خواهد."
       },
       "production": null,
       "feedback": {
-        "f1Fa": "این جمله تأیید می‌کند، نه سؤال مستقیم.",
-        "f2HintFa": "برای تأیید، ね بعد از です می‌آید.",
-        "f3ExplainFa": "ソラさんですね = پس سورا هستید، درست است؟"
+        "f1Fa": "به پایان جمله دقت کن: این جمله با گویندهٔ مطمئن تفاوت دارد و با پرسش‌کننده هم فرق دارد.",
+        "f2HintFa": "جمله‌های خبری، پرسشی و تأییدی سه کار متفاوت دارند؛ این جمله با «درست است؟» هم‌خوان است.",
+        "f3ExplainFa": "ソラさんですね = پس سورا هستید، درست است؟ — تأییدِ نرم با ですね."
       },
       "assessmentRole": "practice",
       "referenceBlockId": "blk-g8-rule"
@@ -11670,7 +11656,7 @@
       "assessesConcepts": null,
       "lineRef": "s-first-meeting-01-l7",
       "difficulty": 1,
-      "promptFa": "この عبارت چه معنایی دارد؟",
+      "promptFa": "این عبارت چه معنایی دارد؟",
       "promptJa": "あの方",
       "promptJaReading": null,
       "audio": null,
@@ -11717,7 +11703,7 @@
       "assessesConcepts": null,
       "lineRef": "s-first-meeting-01-l7",
       "difficulty": 1,
-      "promptFa": "この واژه چه می‌پرسد؟",
+      "promptFa": "این واژه چه می‌پرسد؟",
       "promptJa": "どなた",
       "promptJaReading": null,
       "audio": null,
@@ -11960,7 +11946,7 @@
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
         "b": "は موضوع جمله را مشخص می‌کند، نه معنی «هم».",
-        "c": "か سؤال می‌سازد و در جایگاه も نمی‌نشیند."
+        "c": "か سؤال می‌سازد و در جایگاه نشانهٔ «هم» نمی‌نشیند."
       },
       "production": null,
       "feedback": {
@@ -12027,7 +12013,7 @@
     "ex-fm01-g14-meaning": {
       "op": "keep",
       "id": "ex-fm01-g14-meaning",
-      "type": "cloze",
+      "type": "gist-select",
       "targetSkill": "grammar",
       "targetConcept": "gr-mo",
       "assessesConcepts": [
@@ -12035,44 +12021,40 @@
       ],
       "lineRef": "s-first-meeting-01-l9",
       "difficulty": 1,
-      "promptFa": "جای خالی را پر کن: «کیم هم چینی است؟»",
-      "promptJa": "キムさん___ ちゅうごくじんですか。",
+      "promptFa": "「キムさんも ちゅうごくじんですか» چه معنایی دارد؟",
+      "promptJa": null,
       "promptJaReading": null,
       "audio": null,
       "audioLineRef": null,
       "options": [
         {
           "id": "a",
-          "label": "も"
+          "label": "پرسش می‌کند که آیا کیم هم چینی است"
         },
         {
           "id": "b",
-          "label": "は"
+          "label": "پرسش می‌کند که آیا کیم چینی است (بدون معنی «هم»)"
         },
         {
           "id": "c",
-          "label": "か"
+          "label": "خبر می‌دهد که کیم چینی نیست"
         }
       ],
       "correctOptionId": "a",
-      "clozeTokens": [
-        "キムさん",
-        null,
-        " ちゅうごくじんですか。"
-      ],
+      "clozeTokens": null,
       "chunks": null,
       "correctOrder": null,
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "は موضوع را مشخص می‌کند، نه «هم».",
-        "c": "か سؤال می‌سازد و در جایگاه も نمی‌نشیند."
+        "b": "بدون も فقط پرسش دربارهٔ کیم است؛ も او به گروه قبلی اضافه می‌کند.",
+        "c": "این جمله پرسش است و نفی ندارد."
       },
       "production": null,
       "feedback": {
-        "f1Fa": "این جمله می‌گوید «کیم هم» در همان دسته است.",
-        "f2HintFa": "نشانه‌ای که معنی «هم» می‌دهد.",
-        "f3ExplainFa": "キムさんも ちゅうごくじんですか = کیم هم چینی است؟"
+        "f1Fa": "به ذرهٔ پس از نام نگاه کن: این جمله فقط دربارهٔ خودِ کیم نمی‌پرسد.",
+        "f2HintFa": "یک ذره موضوع را معرفی می‌کند و ذرهٔ دیگری او را به دستهٔ قبلی اضافه می‌کند.",
+        "f3ExplainFa": "キムさんも ちゅうごくじんですか = کیم هم چینی است؟ — も معنی «هم» می‌دهد."
       },
       "assessmentRole": "practice",
       "referenceBlockId": "blk-g14-rule"
@@ -12241,7 +12223,7 @@
       "production": null,
       "feedback": {
         "f1Fa": "به صدای ん در میانهٔ واژه دقت کن.",
-        "f2HintFa": "کشور، کره است: kankoku.",
+        "f2HintFa": "به تعداد موراها و صدای ん در میانهٔ واژه گوش کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.",
         "f3ExplainFa": "かんこくじん = کره‌ای (اهل کره)."
       },
       "assessmentRole": "practice",
@@ -12256,7 +12238,7 @@
       "assessesConcepts": null,
       "lineRef": "s-first-meeting-01-l10",
       "difficulty": 1,
-      "promptFa": "この واژه چه معنایی دارد؟",
+      "promptFa": "این واژه چه معنایی دارد؟",
       "promptJa": "かんこくじん",
       "promptJaReading": null,
       "audio": null,
@@ -12288,7 +12270,7 @@
       "production": null,
       "feedback": {
         "f1Fa": "به بخش かんこく دقت کن.",
-        "f2HintFa": "کشور، کره است.",
+        "f2HintFa": "به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.",
         "f3ExplainFa": "かんこくじん = کره‌ای (اهل کره)."
       },
       "assessmentRole": "practice",
@@ -12358,7 +12340,7 @@
       ],
       "lineRef": "s-first-meeting-01-l10",
       "difficulty": 1,
-      "promptFa": "この واژه را کانا‌به‌کانا بخوان:",
+      "promptFa": "این واژه را کانا‌به‌کانا بخوان:",
       "promptJa": "かんこくじん",
       "promptJaReading": null,
       "audio": null,
@@ -12827,26 +12809,27 @@
       "lineRef": "s-first-meeting-01-l11",
       "difficulty": 1,
       "promptFa": "جای خالی را پر کن: «آهان، این‌طور است.»",
-      "promptJa": "___か。",
+      "promptJa": "そう___か。",
       "promptJaReading": null,
       "audio": null,
       "audioLineRef": null,
       "options": [
         {
           "id": "a",
-          "label": "そう"
+          "label": "はい"
         },
         {
           "id": "b",
-          "label": "わかり"
+          "label": "です"
         },
         {
           "id": "c",
-          "label": "いいえ"
+          "label": "ました"
         }
       ],
-      "correctOptionId": "a",
+      "correctOptionId": "b",
       "clozeTokens": [
+        "そう",
         null,
         "か。"
       ],
@@ -12855,13 +12838,13 @@
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "わかりました اعلام فهمیدن است، نه واکنش به خبر.",
-        "c": "いいえ رد است."
+        "a": "はい پاسخ مثبت است، نه بخشی از این واکنش.",
+        "c": "ました پایان گذشتهٔ فعل است (わかりました)."
       },
       "production": null,
       "feedback": {
-        "f1Fa": "واکنش به خبر تازه با عبارت «این‌طور است» گفته می‌شود.",
-        "f2HintFa": "بخش اول این عبارت را انتخاب کن.",
+        "f1Fa": "واکنش به خبر تازه با «آهان، این‌طور است» گفته می‌شود.",
+        "f2HintFa": "بخش میانی این عبارت را انتخاب کن؛ همان کلمهٔ مؤدبانه‌ای که وسط واکنش می‌نشیند.",
         "f3ExplainFa": "そうですか = آهان، این‌طور است."
       },
       "assessmentRole": "practice",
@@ -12870,49 +12853,46 @@
     "ex-fm01-e18-meaning": {
       "op": "keep",
       "id": "ex-fm01-e18-meaning",
-      "type": "cloze",
+      "type": "gist-select",
       "targetSkill": "expression",
       "targetConcept": "chrk-soodesuka",
       "assessesConcepts": null,
       "lineRef": "s-first-meeting-01-l11",
       "difficulty": 1,
-      "promptFa": "جای خالی را پر کن: «آهان، این‌طور است.»",
-      "promptJa": "___か。",
+      "promptFa": "「そうですか» چه واکنشی نشان می‌دهد؟",
+      "promptJa": null,
       "promptJaReading": null,
       "audio": null,
       "audioLineRef": null,
       "options": [
         {
           "id": "a",
-          "label": "そう"
+          "label": "آهان، این‌طور است — واکنش به خبر تازه"
         },
         {
           "id": "b",
-          "label": "わかり"
+          "label": "متوجه شدم — اعلام فهمیدن"
         },
         {
           "id": "c",
-          "label": "いいえ"
+          "label": "نه — ردّ حرف طرف"
         }
       ],
       "correctOptionId": "a",
-      "clozeTokens": [
-        null,
-        "か。"
-      ],
+      "clozeTokens": null,
       "chunks": null,
       "correctOrder": null,
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "わかりました اعلام فهمیدن است.",
-        "c": "いいえ رد است."
+        "b": "اعلام فهمیدن با わかりました است.",
+        "c": "ردّ با いいえ است؛ そうですか خبر تازه را می‌پذیرد."
       },
       "production": null,
       "feedback": {
-        "f1Fa": "واکنش به خبر تازه با عبارت «این‌طور است» گفته می‌شود.",
-        "f2HintFa": "بخش اول این عبارت را انتخاب کن.",
-        "f3ExplainFa": "そうですか = آهان، این‌طور است."
+        "f1Fa": "به خبر تازه گوش داده‌ای و می‌خواهی واکنشت را بگویی.",
+        "f2HintFa": "این عبارت نه اعلام فهمیدن است (わかりました) و نه ردّ (いいえ).",
+        "f3ExplainFa": "そうですか = «آهان، این‌طور است» — واکنش به خبر تازه."
       },
       "assessmentRole": "practice",
       "referenceBlockId": "blk-e18-card-soodesuka"
@@ -13156,7 +13136,7 @@
       "production": null,
       "feedback": {
         "f1Fa": "به ん در میانهٔ واژه دقت کن.",
-        "f2HintFa": "کشور، کره است.",
+        "f2HintFa": "به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.",
         "f3ExplainFa": "かんこくじん = کره‌ای."
       },
       "assessmentRole": "practice",
@@ -13223,7 +13203,7 @@
       "assessesConcepts": null,
       "lineRef": "s-first-meeting-01-l12",
       "difficulty": 1,
-      "promptFa": "この واژه چه معنایی دارد؟",
+      "promptFa": "این واژه چه معنایی دارد؟",
       "promptJa": "〜から",
       "promptJaReading": null,
       "audio": null,
@@ -13254,7 +13234,7 @@
       },
       "production": null,
       "feedback": {
-        "f1Fa": "この واژه بعد از مکان می‌آید و مبدأ را نشان می‌دهد.",
+        "f1Fa": "این واژه بعد از مکان می‌آید و مبدأ را نشان می‌دهد.",
         "f2HintFa": "برای «از کره آمدم» از این واژه استفاده می‌شود.",
         "f3ExplainFa": "から = از (مبدأ)؛ بعد از مکان می‌نشیند: かんこくから = از کره."
       },
@@ -13270,7 +13250,7 @@
       "assessesConcepts": null,
       "lineRef": "s-first-meeting-01-l12",
       "difficulty": 1,
-      "promptFa": "この واژه چه معنایی دارد؟",
+      "promptFa": "این واژه چه معنایی دارد؟",
       "promptJa": "きました",
       "promptJaReading": null,
       "audio": null,
@@ -13301,7 +13281,7 @@
       },
       "production": null,
       "feedback": {
-        "f1Fa": "この واژه شکل مؤدبانهٔ گذشتهٔ فعل آمدن است.",
+        "f1Fa": "این واژه شکل مؤدبانهٔ گذشتهٔ فعل آمدن است.",
         "f2HintFa": "برای «از جایی آمده‌ام» استفاده می‌شود.",
         "f3ExplainFa": "きました = آمدم / آمد (گذشتهٔ مؤدبانهٔ آمدن). در این فصل فقط در الگوی 〜から きました."
       },
@@ -13351,7 +13331,7 @@
       },
       "production": null,
       "feedback": {
-        "f1Fa": "この واژه بعد از مکان می‌آید.",
+        "f1Fa": "این واژه بعد از مکان می‌آید.",
         "f2HintFa": "برای «از کجا آمدن» استفاده می‌شود.",
         "f3ExplainFa": "から = از؛ مبدأ حرکت یا آمدن را نشان می‌دهد."
       },
@@ -13576,7 +13556,7 @@
       ],
       "lineRef": "s-first-meeting-01-l12",
       "difficulty": 1,
-      "promptFa": "この جمله چه می‌گوید؟",
+      "promptFa": "این جمله چه می‌گوید؟",
       "promptJa": "かんこくから きました。",
       "promptJaReading": null,
       "audio": null,
@@ -14043,7 +14023,7 @@
       ],
       "lineRef": "s-first-meeting-01-l12",
       "difficulty": 1,
-      "promptFa": "この جمله دربارهٔ چیست؟",
+      "promptFa": "این جمله دربارهٔ چیست؟",
       "promptJa": "かんこくじんです。",
       "promptJaReading": null,
       "audio": null,
@@ -14069,7 +14049,7 @@
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "خاستگاه با から きました گفته می‌شود.",
+        "b": "برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.",
         "c": "زبان با 〜ご ساخته می‌شود که در این فصل هدف نیست."
       },
       "production": null,
@@ -14164,7 +14144,7 @@
         "modelAnswerFa": "نه، من ایرانی هستم. از ایران آمده‌ام.",
         "checklistFa": [
           "حدس اشتباه را با いいえ واضح رد کردم.",
-          "ملیت را با الگوی 〜じن بیان کردم.",
+          "ملیت را با الگوی 〜じん بیان کردم.",
           "خاستگاه را با 〜から きました گفتم.",
           "پاسخم مؤدبانه و قابل‌فهم بود."
         ],
@@ -14221,7 +14201,7 @@
       "production": null,
       "feedback": {
         "f1Fa": "این کانجی در واژه‌های ملیت این فصل هم دیده می‌شود.",
-        "f2HintFa": "در にほんじん و ちゅうごくじن، بخش آخر همین کانجی است.",
+        "f2HintFa": "در にほんじん و ちゅうごくじん، بخش آخر همین کانجی است.",
         "f3ExplainFa": "人 = انسان / شخص. در واژه‌های ملیت این فصل، じん خوانده می‌شود."
       },
       "assessmentRole": "practice",
@@ -14377,7 +14357,7 @@
       "feedback": {
         "f1Fa": "به شکل آخر واژه‌های ملیت نگاه کن.",
         "f2HintFa": "کانجی 人 در واژه‌های ملیت دیده می‌شود.",
-        "f3ExplainFa": "にほんじن حاوی 人 است؛ だいがく و さん این کانجی را ندارند."
+        "f3ExplainFa": "にほんじん حاوی 人 است؛ だいがく و さん این کانجی را ندارند."
       },
       "assessmentRole": "practice",
       "referenceBlockId": "blk-kj25-card-hito"
@@ -14419,7 +14399,7 @@
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "a": "دانشگاه = だいがく؛ این کانجی کشور است.",
+        "a": "دانشگاه = だいがく؛ خوانش こく در این واژه نیست.",
         "c": "استاد = せんせい؛ ربطی به 国 ندارد."
       },
       "production": null,
@@ -14469,7 +14449,7 @@
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "ごく خوانش 国 در ちゅうごく است، نه در かんこく.",
+        "b": "خوانش این کانجی در نام دو کشوری که یاد گرفتی دیده می‌شود؛ واژهٔ «کره» خوانش دیگری دارد.",
         "c": "くに خوانش مستقلِ 国 است، نه خوانش آن در این واژه."
       },
       "production": null,
@@ -14569,7 +14549,7 @@
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
         "b": "اهل = じん؛ این بخش دوم واژه است.",
-        "c": "مردم در این واژه با じن بیان می‌شود، نه 国."
+        "c": "مردم در این واژه با じん بیان می‌شود، نه 国."
       },
       "production": null,
       "feedback": {
@@ -14640,7 +14620,7 @@
       ],
       "lineRef": null,
       "difficulty": 1,
-      "promptFa": "この واژه چه معنایی دارد؟",
+      "promptFa": "این واژه چه معنایی دارد؟",
       "promptJa": "アメリカじん",
       "promptJaReading": null,
       "audio": null,
@@ -14739,7 +14719,7 @@
       ],
       "lineRef": null,
       "difficulty": 1,
-      "promptFa": "この واژه چه معنایی دارد؟",
+      "promptFa": "این واژه چه معنایی دارد؟",
       "promptJa": "エンジニア",
       "promptJaReading": null,
       "audio": null,
@@ -14788,7 +14768,7 @@
       ],
       "lineRef": null,
       "difficulty": 1,
-      "promptFa": "この واژه چه معنایی دارد؟",
+      "promptFa": "این واژه چه معنایی دارد؟",
       "promptJa": "いしゃ",
       "promptJaReading": null,
       "audio": null,
@@ -14837,7 +14817,7 @@
       ],
       "lineRef": null,
       "difficulty": 1,
-      "promptFa": "この واژه چه معنایی دارد؟",
+      "promptFa": "این واژه چه معنایی دارد؟",
       "promptJa": "がくせい",
       "promptJaReading": null,
       "audio": null,
@@ -14972,7 +14952,7 @@
       "production": null,
       "feedback": {
         "f1Fa": "بعد از نام، نشانهٔ موضوع می‌آید.",
-        "f2HintFa": "この نشانه در این نقش «وا» خوانده می‌شود.",
+        "f2HintFa": "این نشانه در این نقش «وا» خوانده می‌شود.",
         "f3ExplainFa": "ソラさんは ちゅうごくじんです = سورا چینی است."
       },
       "assessmentRole": "practice",
@@ -15065,8 +15045,8 @@
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "この جمله موضوع را سورا می‌کند، نه گوینده.",
-        "c": "この ترکیب از نظر دستوری درست نیست."
+        "b": "این جمله موضوع را سورا می‌کند، نه گوینده.",
+        "c": "این ترکیب از نظر دستوری درست نیست."
       },
       "production": null,
       "feedback": {
@@ -15172,7 +15152,7 @@
       },
       "production": null,
       "feedback": {
-        "f1Fa": "برای معنی «هم» از も استفاده کن.",
+        "f1Fa": "نشانه‌ای که «هم» را می‌رساند، پس از نامِ شخص می‌نشیند.",
         "f2HintFa": "は موضوع را مشخص می‌کند، نه «هم».",
         "f3ExplainFa": "キムさんも ちゅうごくじんですか = کیم هم چینی است؟"
       },
@@ -15216,13 +15196,13 @@
       "chips": null,
       "acceptedChipOrder": null,
       "distractorRationaleFa": {
-        "b": "この جمله دربارهٔ ملیت است.",
-        "c": "この جمله سؤال دربارهٔ ملیت است، نه خاستگاه."
+        "b": "این جمله دربارهٔ ملیت است.",
+        "c": "این جمله سؤال دربارهٔ ملیت است، نه خاستگاه."
       },
       "production": null,
       "feedback": {
         "f1Fa": "به から きました دقت کن.",
-        "f2HintFa": "خاستگاه با から きました گفته می‌شود.",
+        "f2HintFa": "برای پرسش «اهل کجایی» فعل آمدن به کار می‌رود؛ به ذرهٔ پس از نام کشور دقت کن.",
         "f3ExplainFa": "かんこくから きました = از کره آمده‌ام — خاستگاه."
       },
       "assessmentRole": "practice",
@@ -15323,7 +15303,7 @@
         "assessesConcepts": null,
         "lineRef": "s-first-meeting-01-l9",
         "difficulty": 1,
-        "promptFa": "この جمله چه می‌گوید؟",
+        "promptFa": "این جمله چه می‌گوید؟",
         "promptJa": "キムさんも ちゅうごくじんですか。",
         "promptJaReading": null,
         "audio": null,
@@ -15331,7 +15311,7 @@
         "options": [
           {
             "id": "a",
-            "label": "کیم هم چینی است؟"
+            "label": "پرسش می‌کند که آیا کیم هم چینی است"
           },
           {
             "id": "b",
@@ -15417,7 +15397,7 @@
         "assessesConcepts": null,
         "lineRef": "s-first-meeting-01-l12",
         "difficulty": 1,
-        "promptFa": "この جمله چه می‌گوید؟",
+        "promptFa": "این جمله چه می‌گوید؟",
         "promptJa": "かんこくから きました。",
         "promptJaReading": null,
         "audio": null,
@@ -15464,7 +15444,7 @@
         "assessesConcepts": null,
         "lineRef": "s-first-meeting-01-l8",
         "difficulty": 1,
-        "promptFa": "この واژه چه معنایی دارد؟",
+        "promptFa": "این واژه چه معنایی دارد؟",
         "promptJa": "だいがく",
         "promptJaReading": null,
         "audio": null,
@@ -15546,7 +15526,7 @@
         "production": null,
         "feedback": {
           "f1Fa": "به صدای ん در میانهٔ واژه دقت کن.",
-          "f2HintFa": "کشور، کره است.",
+          "f2HintFa": "به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.",
           "f3ExplainFa": "かんこくじん = کره‌ای."
         },
         "assessmentRole": "mastery_M2",

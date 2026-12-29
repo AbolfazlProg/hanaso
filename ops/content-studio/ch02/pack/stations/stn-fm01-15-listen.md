@@ -29,8 +29,8 @@ objectiveFa: صدای ん را به‌عنوان یک واحد ریتمی کام
 knowledge:
   taughtHere:
     - listen-mora-n
-  cumulativeBeforeCount: 601
-  cumulativeCount: 567
+  cumulativeBeforeCount: 600
+  cumulativeCount: 566
 ---
 
 # ایستگاه ۱۹ — شنیدن و نگه‌داشتن صدای ん
@@ -218,14 +218,14 @@ distractorRationaleFa:
 production: null
 feedback:
   f1Fa: به ん در میانهٔ واژه دقت کن.
-  f2HintFa: کشور، کره است.
+  f2HintFa: به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
   f3ExplainFa: かんこくじん = کره‌ای.
 assessmentRole: practice
 referenceBlockId: blk-l19-rule
 ```
 - هدف: `voc-kankokujin` + `listen-mora-n`
 - صوت: صوت مستقل واژه (voc-kankokujin)
-- Hint (F2): کشور، کره است.
+- Hint (F2): به صدای ん در میانهٔ واژه دقت کن و با خوانش سه ملیتی که یاد گرفتی مقایسه کن.
 
 ### سؤال `ex-fm01-l19-mp` — listen-minimal-pair (جفت کمینهٔ شنیداری) · d۳ · practice
 ```yaml ex:ex-fm01-l19-mp

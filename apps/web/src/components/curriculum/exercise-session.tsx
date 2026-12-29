@@ -899,7 +899,7 @@ export function ExerciseSession({
               the lone Latin-digit holdout. */}
           {faNum(index + 1)} / {faNum(total)}
         </p>
-        <p className="text-caption text-ink-soft">{skillLabel(ex)}</p>
+        <p className="text-caption text-ink-soft">{skillLabel(ex, audioAvailable)}</p>
       </header>
 
       {/* FINAL-QUALITY CP-3: the prompt is authored Persian that routinely
@@ -989,7 +989,7 @@ export function ExerciseSession({
               {ex.clozeTokens.map((tok, i) =>
                 tok === null ? (
                   <span key={i} className="mx-1 inline-block min-w-16 border-b-2 border-shu text-center text-shu">
-                    {selected ? labelFor(ex, selected) : '？'}
+                    {selected ? labelFor(ex, selected) : '＿＿'}
                   </span>
                 ) : (
                   /* SMART-RUBY §۲ — cloze context runs through the law too. */
@@ -1290,7 +1290,8 @@ export function ExerciseSession({
               type="button"
               onClick={() => void showHint()}
               disabled={hintLoading || hintFa !== null}
-              className="flex w-fit items-center gap-1 text-small text-ai underline underline-offset-4 disabled:opacity-60"
+              /* LEARNER-QA L3-0006: the link-styled hint keeps its look but gains a 36px touch target (was ~20px on phone and desktop). */
+              className="flex min-h-9 w-fit items-center gap-1 -mx-1 px-1 text-small text-ai underline underline-offset-4 disabled:opacity-60"
             >
               <Lightbulb aria-hidden className="size-4" />
               {hintLoading ? fa.curriculum.hintLoading : fa.curriculum.showHint}
@@ -1506,8 +1507,15 @@ function faNum(n: number): string {
  * Kana-typed items now carry their own kana label — renderer-level, no data
  * model change (per the issue's preferred path).
  */
+const LISTENING_TYPES = new Set<ClientExercise['type']>([
+  'kana-listening',
+  'rule-listening',
+  'listen-minimal-pair',
+  'audio-meaning',
+]);
+
 /** Exported for the P2-D content gate (tests/unit/lesson-ux-part2.test.ts). */
-export function skillLabel(ex: ClientExercise): string {
+export function skillLabel(ex: ClientExercise, audioAvailable = true): string {
   if (ex.type.startsWith('kana-')) {
     // Reading a decodable WORD is the kana-reading skill; the rest are kana
     // glyph/sound discrimination.
@@ -1518,8 +1526,16 @@ export function skillLabel(ex: ClientExercise): string {
       return 'واژگان';
     case 'grammar':
       return 'گرامر';
-    case 'listening':
-      return 'شنیداری';
+    case 'listening': {
+      /* LEARNER-QA L3-0030: «شنیداری» promises a sound. A text-only item whose
+       * targetSkill happens to be `listening` (49 Lesson-2 items), or any item
+       * of a chapter without real audio, is labelled as what the learner
+       * actually does — reading. Types whose sound IS the question keep the
+       * listening label whenever the chapter has audio. */
+      const soundIsTheQuestion = LISTENING_TYPES.has(ex.type);
+      const hasSound = audioAvailable && (soundIsTheQuestion || !!ex.promptAudio || !!ex.audioLineRef);
+      return hasSound ? 'شنیداری' : 'خواندن';
+    }
     case 'expression':
       return 'عبارت‌ها';
     case 'production':

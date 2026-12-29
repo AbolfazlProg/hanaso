@@ -31,8 +31,8 @@ knowledge:
   taughtHere:
     - desune-confirmation
     - gr-desune
-  cumulativeBeforeCount: 585
-  cumulativeCount: 568
+  cumulativeBeforeCount: 584
+  cumulativeCount: 567
 ---
 
 # ایستگاه ۸ — تأیید با ですね
@@ -182,52 +182,49 @@ referenceBlockId: blk-g8-rule
 - صوت: —
 - Hint (F2): برای تأیید از ね استفاده کن.
 
-### سؤال `ex-fm01-g8-meaning` — cloze (جای‌خالی الگو) · d۱ · practice
+### سؤال `ex-fm01-g8-meaning` — gist-select (جست مکالمه) · d۱ · practice
 ```yaml ex:ex-fm01-g8-meaning
 op: keep
 id: ex-fm01-g8-meaning
-type: cloze
+type: gist-select
 targetSkill: grammar
 targetConcept: desune-confirmation
 assessesConcepts:
   - desune-confirmation
 lineRef: s-first-meeting-01-l5
 difficulty: 1
-promptFa: 'جای خالی را پر کن: «پس سورا هستید، درست است؟»'
-promptJa: ソラさん___。
+promptFa: 「ソラさんですね» چه کاری انجام می‌دهد؟
+promptJa: null
 promptJaReading: null
 audio: null
 audioLineRef: null
 options:
   - id: a
-    label: ですね
+    label: سؤال مستقیم می‌پرسد — «سورا هستید»
   - id: b
-    label: ですか
+    label: برداشت خودش را تأیید می‌خواهد — «پس سورا هستید، درست است»
   - id: c
-    label: です
-correctOptionId: a
-clozeTokens:
-  - ソラさん
-  - null
-  - 。
+    label: فقط خبر می‌دهد — «سورا است»
+correctOptionId: b
+clozeTokens: null
 chunks: null
 correctOrder: null
 chips: null
 acceptedChipOrder: null
 distractorRationaleFa:
-  b: ですか سؤال مستقیم است، نه تأیید.
-  c: です جملهٔ خبری است، بدون نشانهٔ تأیید.
+  a: سؤال مستقیم با ですか ساخته می‌شود، نه ですね.
+  c: خبر ساده با です تمام می‌شود و تأیید طرف مقابل را نمی‌خواهد.
 production: null
 feedback:
-  f1Fa: این جمله تأیید می‌کند، نه سؤال مستقیم.
-  f2HintFa: برای تأیید، ね بعد از です می‌آید.
-  f3ExplainFa: ソラさんですね = پس سورا هستید، درست است؟
+  f1Fa: 'به پایان جمله دقت کن: این جمله با گویندهٔ مطمئن تفاوت دارد و با پرسش‌کننده هم فرق دارد.'
+  f2HintFa: جمله‌های خبری، پرسشی و تأییدی سه کار متفاوت دارند؛ این جمله با «درست است؟» هم‌خوان است.
+  f3ExplainFa: ソラさんですね = پس سورا هستید، درست است؟ — تأییدِ نرم با ですね.
 assessmentRole: practice
 referenceBlockId: blk-g8-rule
 ```
 - هدف: `desune-confirmation`
 - صوت: —
-- Hint (F2): برای تأیید، ね بعد از です می‌آید.
+- Hint (F2): جمله‌های خبری، پرسشی و تأییدی سه کار متفاوت دارند؛ این جمله با «درست است؟» هم‌خوان است.
 
 ### سؤال `ex-fm01-g8-aud` — audio-meaning (شنیدن → معنی) · d۱ · practice
 ```yaml ex:ex-fm01-g8-aud
