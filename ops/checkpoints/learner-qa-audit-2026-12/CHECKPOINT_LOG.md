@@ -23,3 +23,14 @@
   strings; そうですか cloze shows «___か» without です and is duplicated.
 - Walker tooling: `scripts/qa/{walk.mjs,step.js,batch.mjs,report.py,findings.py,build-docs.py}`
   (operator sandbox, not in the repo).
+
+## CP1 — Lesson 1 audit complete (2026-12-30)
+
+- Clean sequential re-walks (single browser session, no parallel load) of the stations whose first
+  pass was incomplete: 16-grammar-kara, nationality-vs-origin, 17-practice, 09/18-integrate,
+  23-kanji, kanji-kuni, opt-countries/jobs/review-desu/drill/idioms, plus 02-vocab, nationality,
+  desune, 12-grammar-mo, reactions. Coverage: 31/31 stations, 124/124 exercises wrong-path captured.
+- Audio checks (read-only): Lesson 2 dialogue «play» files are synthetic tones (ASR control on
+  Lesson 1 succeeds) → L3-0017; the «فقط گوش کن» exercise play button is dead → L3-0016.
+- Register: 20 findings (5 P1 · 7 P2 · 8 P3); register and audit draft rebuilt into docs/qa.
+- Audit: L01 complete | 20 findings | 7 P2 | 5 P1 | 0 P0

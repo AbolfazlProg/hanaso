@@ -31,7 +31,7 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 ## Status
 
 - [x] CP0 — baseline (production, repo, QA data, environment)
-- [ ] CP1 — Lesson 1 audit (station 02, review items, completion, path return, review, facets)
+- [x] CP1 — Lesson 1 audit (all 31 stations walked end-to-end; station 02 in depth; review/FSRS; 20 findings so far)
 - [ ] CP2 — Lesson 2 stations 01–10
 - [ ] CP3 — Lesson 2 stations 11–20
 - [ ] CP4 — Lesson 2 stations 21–30
@@ -43,3 +43,16 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - [ ] CP10 — PR + CI
 - [ ] CP11 — production release
 - [ ] CP12 — production verification + final report
+
+## CP1 result (2026-12-30)
+
+- Lesson 1 (`first-meeting-01`): **31/31 stations** walked in the real UI as `qa_l03_learner`
+  (desktop 1280×900 + mobile 390×844 screenshots per slide, geometric bidi probe per slide).
+  Wrong → hint → right path exercised on every exercise; kanji writing stepper (人, 国) completed
+  with real mouse strokes; open-production stations exercised (self-assessed attempt + model answer).
+- Review after Lesson 1: 48 due cards (33 vocab · 2 kanji · 6 grammar · 7 expressions); vocab,
+  grammar and expression cards render with correct facets; flip = `reveal` only; grading moves FSRS.
+- Findings: **20** (5 P1 · 7 P2 · 8 P3). Details in `LEARNER_QA_FINDINGS.json`.
+- Sandbox recycle on 2026-12-30: repo re-cloned into the workspace (`work/hanaso`), ops secret and
+  git credential re-created from the owner-supplied sources; the QA browser session survived.
+- Next: CP2–CP4 (Lesson 2 stations 03–30, sequential single-session walks).
