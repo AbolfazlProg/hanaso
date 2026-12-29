@@ -81,7 +81,9 @@ only documented, minimal engine gaps are closed (each with a written reason).
       same optional station — kills the by-reading collision with lesson-02's
       registered 会社; pack + payload regenerated via the official extract →
       generate pipeline)
-- [ ] CP5 — release (PR → CI → GHCR → production apply) + live verification
+- [~] CP5 — release IN FLIGHT (replacement agent): format blocker fixed, local
+      suite green (223/2442), independent QA re-run PASS — next: CI → merge →
+      GHCR release → VPS apply → production verify
 
 ## CP2-CP4 integration notes (the honest record)
 

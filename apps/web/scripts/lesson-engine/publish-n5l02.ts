@@ -33,7 +33,9 @@ const parsed = engineChapterSchema.parse(parseYaml(readFileSync(DRAFT, 'utf8')))
 const { chapter, findings } = compileEngineChapter(parsed);
 const hard = findings.filter((f) => f.severity === 'hard');
 if (hard.length > 0) {
-  console.error(`draft compile has HARD findings — refusing to publish:\n${hard.map((f) => `[${f.rule}] ${f.location}: ${f.message}`).join('\n')}`);
+  console.error(
+    `draft compile has HARD findings — refusing to publish:\n${hard.map((f) => `[${f.rule}] ${f.location}: ${f.message}`).join('\n')}`,
+  );
   process.exit(1);
 }
 
@@ -53,9 +55,7 @@ const published: Chapter = {
   },
 } as Chapter;
 
-const body = JSON.stringify(published, null, 1)
-  .replace(/"([a-zA-Z0-9_-]+)":/g, '"$1":') // keep quoted keys (Persian values must stay strings)
-  ;
+const body = JSON.stringify(published, null, 1).replace(/"([a-zA-Z0-9_-]+)":/g, '"$1":'); // keep quoted keys (Persian values must stay strings)
 
 const file = `/**
  * HANASO — Chapter: n5-lesson-02 «この人は誰ですか」 (N5-LESSON-02-INTEGRATION 2026-12).

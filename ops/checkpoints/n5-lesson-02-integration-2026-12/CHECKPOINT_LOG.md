@@ -59,3 +59,37 @@
   reveal, seed counts 5 chars / 46 lines / 122 lessons, h21 121 stations,
   kanji registry + kj-6bcd/kj-7236, R10 authoring-mirror exemption, R15
   keylessness, pronunciation report) are the authored reality pins.
+
+## CP5 — the replacement-agent recovery + the release unblock (2026-12-29)
+
+- The authoring session was interrupted right after PR #331 opened; the
+  replacement agent recovered the full state (this file + CURRENT_STATE +
+  the branch) and found the ONLY blocker: CI's `pnpm format:check` step
+  failed on 7 files (run 52347369855, step 8) — the authored work itself was
+  never red.
+- Format fix (formatting-only, zero semantic change): prettier --write on
+  the 7 files — check-l02-romaji.ts, publish-n5l02.ts,
+  chapter-fm01.v3.stations.ts, chapter-l02.ts (the generated module's JSON
+  blob re-serialized as a TS object literal — same object), compile.ts,
+  the ai-handoff brief md (table padding), pronunciation-inventory.json.
+  This matches the repo's existing convention (main's inventory file is
+  prettier-formatted while its generator emits indent-1 — format-after-
+  generate is the established step).
+- Independent QA re-run by the replacement agent (not trusting the previous
+  session's records): validator --product PASS (0 HARD / 3 calibrated SOFT);
+  compile-check COMPILED (30 stations / 158 exercises / 73 words / grammar 2 /
+  units 6); new scripts/lesson-engine/qa-n5l02-matrix.ts — 30/30 station
+  slugs in the authored order, 27 core + 3 islands (islands never a
+  prerequisite of any core station), 365 blocks / 134 exercise blocks, all
+  slugs unique, kanji kj-6bcd/kj-7236, grammar exactly gr-l02-kono-n +
+  gr-l02-kore-sore-are with ね as gr-desune deepening (teachesConcepts),
+  146 word fsrs w/s ids all unique, dialogue slug wired, no fake audio
+  refs (the dialogue YAML's honest AUDIO header + silent-reading mode).
+  The two booklet sentences そのひとは わたしの ちちです / あの かばんは
+  きれいです appear ONLY in non-graded scene cards — the station-13 card
+  explicitly defers their analysis to after stations 16/17 (where ちち and
+  きれい are taught); no graded surface uses an untaught word (scan of
+  stations 1–10 found zero pointing-word usage in exercises).
+- Local suite re-verified on the formatted tree: format:check PASS · tsc
+  clean · eslint clean · unit 223 files / 2442 tests PASS · EQA gates PASS.
+  Integration (PG18) re-rides CI (no docker in this sandbox).

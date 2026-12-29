@@ -320,7 +320,11 @@ function compileStation(
       });
       continue;
     }
-    targetCards.push({ kind: 'expression-card', id: `ecard-${expression.id}`, expressionId: expression.id } as TeachingBlock);
+    targetCards.push({
+      kind: 'expression-card',
+      id: `ecard-${expression.id}`,
+      expressionId: expression.id,
+    } as TeachingBlock);
   }
 
   /*
@@ -400,7 +404,8 @@ function compileStation(
   if (targetCards.length > 0) {
     const difficultyById = new Map(exercises.map((e) => [e.id, e.difficulty]));
     const isReceptive = (b: TeachingBlock): boolean => !blockIsInteractive(b);
-    const isExplanation = (b: TeachingBlock): boolean => isReceptive(b) && b.kind !== 'vocab-card' && b.kind !== 'kanji-card';
+    const isExplanation = (b: TeachingBlock): boolean =>
+      isReceptive(b) && b.kind !== 'vocab-card' && b.kind !== 'kanji-card';
     const out: TeachingBlock[] = [];
     let queue = [...targetCards];
     let run = 0;
@@ -457,8 +462,8 @@ function compileStation(
         : station.type === 'practice'
           ? 'practice'
           : /* N5-LESSON-02-INTEGRATION 2026-12: an expression-teaching station
-           * (declared expressionTargetIds, no vocab) compiles to the runtime's
-           * dedicated expression type — the C-type contract's expression shape. */
+             * (declared expressionTargetIds, no vocab) compiles to the runtime's
+             * dedicated expression type — the C-type contract's expression shape. */
             (station.expressionTargetIds ?? []).length > 0 && (station.vocabTargetIds ?? []).length === 0
             ? 'expression'
             : mapDomainToStationType(station.domain),
@@ -479,7 +484,10 @@ function compileStation(
      * the concept it deepens, so the exit-check's ね item references a taught
      * concept instead of an unregistered cross-chapter reference). The step-goal
      * concepts stay the automatic tail. */
-    teachesConcepts: [...(station.teachesConcepts ?? []), ...station.steps.map((s) => `${chapter.id}:${station.id}:${s.goal}`)],
+    teachesConcepts: [
+      ...(station.teachesConcepts ?? []),
+      ...station.steps.map((s) => `${chapter.id}:${station.id}:${s.goal}`),
+    ],
     estMinutes: minutes,
     estLoad: minutes > 10 ? 'heavy' : minutes > 6 ? 'medium' : 'light',
     completion: (station.completion.kind === 'exercise_threshold'
