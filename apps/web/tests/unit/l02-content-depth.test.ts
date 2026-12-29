@@ -18,7 +18,6 @@ import { getChapter } from '@/modules/curriculum/content';
 const fm = getChapter('first-meeting-01')!;
 const l2 = getChapter('n5-lesson-02')!;
 
-const JA = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uFF66-\uFF9F]/;
 const strip = (s: string) => s.replace(/^〜|〜$/g, '').replace(/[\s。、？！「」（）()·]/g, '');
 
 /** Grammar + function words both lessons teach (pattern markers of fm01/l02 grammar). */

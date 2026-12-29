@@ -215,7 +215,8 @@ function examplesFor(word: VocabItem, chapter: Chapter): VocabSrsReviewCard['exa
   /* L02-QUALITY-REMEDIATION 2026-12: a word taught outside the dialogue
    * (objects, numbers, the family tree) carries its AUTHORED example — the
    * same back section as every dialogue-hosted word, never an empty back. */
-  if (word.exampleJa && word.exampleFa && !out.some((e) => e.ja === word.exampleJa)) out.push({ ja: word.exampleJa, fa: word.exampleFa });
+  if (word.exampleJa && word.exampleFa && !out.some((e) => e.ja === word.exampleJa))
+    out.push({ ja: word.exampleJa, fa: word.exampleFa });
   return out.slice(0, 2);
 }
 
