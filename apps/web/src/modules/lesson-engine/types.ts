@@ -159,6 +159,42 @@ export const engineStepSchema = z.object({
       audioRef: z.string().max(80).optional(),
       highlight: z.string().max(80).optional(),
       imageHint: z.string().max(80).optional(),
+      /*
+       * L02-QUALITY-REMEDIATION 2026-12 (documented additive — the Lesson-01
+       * grammar shape lowered from the draft): a display card may carry its own
+       * short title, a slot table for the pattern, a fading example ladder and
+       * the station's wrap-up. Each lowers onto the runtime block Lesson 01
+       * already renders (rule-card.structureTable / example-set / wrap-up);
+       * a card without these keeps the historical lowering unchanged.
+       */
+      titleFa: z.string().max(80).optional(),
+      structure: z
+        .object({
+          headers: z.array(z.string().max(40)).min(2).max(6),
+          rows: z
+            .array(z.array(z.string().max(40)).min(2).max(6))
+            .min(1)
+            .max(6),
+          dir: z.enum(['ltr', 'rtl']).optional(),
+        })
+        .optional(),
+      examples: z
+        .array(
+          z.object({
+            role: z.enum(['anchor', 'near', 'varied', 'faded']).default('near'),
+            ja: z.string().min(1).max(120),
+            reading: z.string().max(120).optional(),
+            fa: z.string().min(1).max(160),
+          }),
+        )
+        .max(4)
+        .optional(),
+      wrapUp: z
+        .object({
+          titleFa: z.string().min(1).max(80),
+          itemsFa: z.array(z.string().min(1).max(200)).min(1).max(4),
+        })
+        .optional(),
     })
     .optional(),
   interaction: engineInteractionSchema.nullable().default(null),
@@ -317,6 +353,18 @@ export const engineVocabItemSchema = z.object({
    *  appears in the dialogue as ごかぞく; はいる as the て-form はいって). The
    *  vocab-srs contextual facet matches on this string — absent → the surface. */
   surfaceInLine: z.string().min(1).max(40).optional(),
+  /* L02-QUALITY-REMEDIATION 2026-12: the word's AUTHORED example sentence —
+   * the standard's «یک مثال کوتاه با واژگان آموخته‌شده» for a word that has
+   * no dialogue host line (64% of a booklet lesson's words are taught outside
+   * the conversation: objects, numbers, the family tree). Taught-only
+   * vocabulary; the station card + the vocab review card both read it. */
+  example: z
+    .object({
+      ja: z.string().min(1).max(120),
+      reading: z.string().max(120).optional(),
+      fa: z.string().min(1).max(160),
+    })
+    .optional(),
   collocations: z.array(z.string().max(80)).max(4).default([]),
   everydayUsage: z
     .object({

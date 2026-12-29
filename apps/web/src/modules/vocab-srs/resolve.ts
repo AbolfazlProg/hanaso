@@ -212,6 +212,11 @@ function examplesFor(word: VocabItem, chapter: Chapter): VocabSrsReviewCard['exa
   const out: VocabSrsReviewCard['examples'] = [];
   const host = lines.find((l) => l.id === word.lineRef) ?? lines.find((l) => l.ja.includes(word.surfaceInLine));
   if (host) out.push({ ja: host.ja, fa: host.fa });
+  /* L02-QUALITY-REMEDIATION 2026-12: a word taught outside the dialogue
+   * (objects, numbers, the family tree) carries its AUTHORED example — the
+   * same back section as every dialogue-hosted word, never an empty back. */
+  if (word.exampleJa && word.exampleFa && !out.some((e) => e.ja === word.exampleJa))
+    out.push({ ja: word.exampleJa, fa: word.exampleFa });
   return out.slice(0, 2);
 }
 
@@ -224,9 +229,15 @@ function furiganaParts(termFurigana: string | undefined): string | null {
 }
 
 /** The taught dialogue lines containing the word — the pool the contextual
- *  facet rotates across (variety, mission §۴: «بین مثال‌های معتبر تنوع»). */
+ *  facet rotates across (variety, mission §۴: «بین مثال‌های معتبر تنوع»).
+ *  A word with no dialogue host falls back to its authored example sentence
+ *  (L02-QUALITY-REMEDIATION 2026-12) so its sentence facet exists too. */
 function hostLines(word: VocabItem, chapter: Chapter): Array<{ id: string; ja: string; fa: string }> {
-  return dialogueLines(chapter).filter((l) => l.ja.includes(word.surfaceInLine));
+  const taught = dialogueLines(chapter).filter((l) => l.ja.includes(word.surfaceInLine));
+  if (taught.length === 0 && word.exampleJa && word.exampleFa) {
+    return [{ id: `${word.id}-example`, ja: word.exampleJa, fa: word.exampleFa }];
+  }
+  return taught;
 }
 
 /** The contextual templates for ONE round: the round-robin host line pick

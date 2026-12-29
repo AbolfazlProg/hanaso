@@ -291,8 +291,14 @@ export const fa = {
       `قدم بعدی تا ${new Intl.NumberFormat('fa-IR').format(m)} دقیقهٔ دیگر سر می‌رسد — طبق قانون آنکی، این کارت‌ها داخل همین جلسه می‌مانند.`,
     learningLoopGoNow: 'الان جلو برو',
     earlyBadge: 'جلوتر از موعد',
-    vocabCoverage: (done: number, total: number) =>
-      `${new Intl.NumberFormat('fa-IR').format(done)} واژه از ${new Intl.NumberFormat('fa-IR').format(total)} واژهٔ فصل‌های تمام‌شده‌ات در مرور است — باقی وقتی بخش واژگانشان را کامل کنی اضافه می‌شود.`,
+    /* L02-QUALITY-REMEDIATION 2026-12: the denominator is the words the learner's
+     * completed stations TEACH (never every word of every chapter). When every
+     * taught word holds its card the line says so; a gap is reported as a gap. */
+    vocabCoverage: (enrolled: number, taught: number) =>
+      enrolled >= taught
+        ? `${new Intl.NumberFormat('fa-IR').format(enrolled)} واژهٔ درس‌داده‌شده‌ات در مرور است — با کامل‌کردن ایستگاه‌های واژگانِ بیشتر، واژه‌های بیشتری اضافه می‌شود.`
+        : `${new Intl.NumberFormat('fa-IR').format(enrolled)} واژه از ${new Intl.NumberFormat('fa-IR').format(taught)} واژهٔ درس‌داده‌شده‌ات در مرور است.`,
+    vocabCoverageNone: 'هنوز واژه‌ای درس نداده‌ای — با کامل‌کردن ایستگاه‌های واژگان، کارت‌های مرورشان ساخته می‌شود.',
     categoryComingSoon: 'به‌زودی',
     categoryComingSoonLead:
       'موتور مرور این دسته هنوز فعال نشده — وقتی آماده شود همین‌جا با شمارندهٔ واقعی ظاهر می‌شود؛ نه کارت جعلی، نه عدد ساختگی.',
@@ -1024,6 +1030,7 @@ export const fa = {
     audioUnavailableShort: 'صوت در دسترس نیست',
     playLine: 'پخش صدای این خط',
     inDialogue: 'در مکالمه ببین',
+    wordExample: 'مثال',
     wordCardNote: 'نکته',
     /* AUDIO-UNIT 2026-11-23 §۱ — the honest absence label when a word card has
      * no committed standalone audio yet (never a line-audio substitute). */

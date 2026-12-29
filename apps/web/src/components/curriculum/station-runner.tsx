@@ -2290,8 +2290,8 @@ function BlockView({
               <p className="text-caption text-ink-soft">{fa.curriculum.conversationLink}:</p>
               <p className="mt-1 text-caption font-bold text-ink">{linkedSpeaker}</p>
               <JaBlock className="mt-2 text-lead font-bold">{linkedLine.tokens.map((t) => t.surface).join('')}</JaBlock>
-              <p className="mt-2 text-small leading-[var(--leading-fa)] text-ink-soft" dir="auto">
-                {linkedLine.fa}
+              <p className="mt-2 text-small leading-[var(--leading-fa)] text-ink-soft">
+                <MixedFaJaText text={linkedLine.fa} />
               </p>
               {linkedAudio ? (
                 <LineAudioButton
@@ -2335,7 +2335,9 @@ function BlockView({
                * Japanese — the MEANING leads with the strongest type weight, the
                * term follows second with furigana (never hidden, just re-weighted).
                */}
-              <p className="text-h2 font-black leading-tight text-ink">{word.meaningFa}</p>
+              <p className="text-h2 font-black leading-tight text-ink">
+                <MixedFaJaText text={word.meaningFa} />
+              </p>
               {/* JOURNEY-FIX 2026-11-23 §۶ (JP text size): the studied term is
                * the WORD-HERO role — the shared --text-word-hero token
                * (28→37.6px, responsive) — not the 18px JP body size; the
@@ -2392,7 +2394,7 @@ function BlockView({
               <BookOpenText aria-hidden className="mt-0.5 size-4 shrink-0" />
               <span>
                 <b>{fa.curriculum.wordCardNote}: </b>
-                {word.noteFa}
+                <MixedFaJaText text={word.noteFa} />
               </span>
             </p>
           )}
@@ -2419,7 +2421,33 @@ function BlockView({
                   ),
                 )}
               </JaBlock>
-              <p className="mt-2 text-small text-ink-soft">{line.fa}</p>
+              <p className="mt-2 text-small text-ink-soft">
+                <MixedFaJaText text={line.fa} />
+              </p>
+            </div>
+          )}
+          {/* L02-QUALITY-REMEDIATION 2026-12: a word taught OUTSIDE the dialogue
+              (objects, numbers, the family tree) carries its authored example
+              sentence instead — the standard's one-example-per-word rule, the
+              same box shape as the in-dialogue example. */}
+          {!line && word.exampleJa && (
+            <div className="mt-4 rounded-md bg-surface-warm p-4" data-vocab-example>
+              <p className="text-caption text-ink-soft">{fa.curriculum.wordExample}:</p>
+              <JaBlock className="mt-2 text-body">
+                <SmartJaText
+                  text={word.exampleJa}
+                  tokens={
+                    word.exampleReading && word.exampleReading !== word.exampleJa
+                      ? [{ surface: word.exampleJa, reading: word.exampleReading }]
+                      : undefined
+                  }
+                />
+              </JaBlock>
+              {word.exampleFa && (
+                <p className="mt-2 text-small text-ink-soft">
+                  <MixedFaJaText text={word.exampleFa} />
+                </p>
+              )}
             </div>
           )}
         </section>
@@ -2517,20 +2545,28 @@ function BlockView({
           <dl className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-md bg-surface-warm p-3">
               <dt className="text-caption text-ink-soft">کارکرد</dt>
-              <dd className="mt-1 text-body">{expr.functionFa}</dd>
+              <dd className="mt-1 text-body">
+                <MixedFaJaText text={expr.functionFa} />
+              </dd>
             </div>
             <div className="rounded-md bg-surface-warm p-3">
               <dt className="text-caption text-ink-soft">رسمیت</dt>
-              <dd className="mt-1 text-body">{expr.formalityFa}</dd>
+              <dd className="mt-1 text-body">
+                <MixedFaJaText text={expr.formalityFa} />
+              </dd>
             </div>
             <div className="rounded-md bg-surface-warm p-3">
               <dt className="text-caption text-ink-soft">پاسخ متقابل</dt>
-              <dd className="mt-1 text-body">{expr.replyFa}</dd>
+              <dd className="mt-1 text-body">
+                <MixedFaJaText text={expr.replyFa} />
+              </dd>
             </div>
             {expr.taarofNoteFa && (
               <div className="rounded-md border border-warning/40 bg-surface-warm p-3">
                 <dt className="text-caption text-ink-soft">نکتهٔ تعارف</dt>
-                <dd className="mt-1 text-small">{expr.taarofNoteFa}</dd>
+                <dd className="mt-1 text-small">
+                  <MixedFaJaText text={expr.taarofNoteFa} />
+                </dd>
               </div>
             )}
           </dl>
@@ -2706,9 +2742,11 @@ function BlockView({
                   meaning sits on its own visually separated line (reading ≠
                   translation — the learner should never conflate them). */}
                 <p className="mt-2 border-b border-ink-faint/60 pb-2 text-h3 font-bold text-ink" dir="rtl">
-                  {example.reading}
+                  <MixedFaJaText text={example.reading} />
                 </p>
-                <p className="mt-2 text-body leading-[var(--leading-fa)] text-ink-soft">{example.fa}</p>
+                <p className="mt-2 text-body leading-[var(--leading-fa)] text-ink-soft">
+                  <MixedFaJaText text={example.fa} />
+                </p>
                 {/*
                  * UX-AUDIT #141 — the readability claim is COMPUTED from the
                  * kana taught up to this block (see readability.ts). An
@@ -2787,7 +2825,7 @@ function BlockView({
                     <ExampleAudioButton word={item.word ?? item.glyph ?? ''} urls={urls} />
                   </div>
                   <p className="mt-2 border-b border-ink-faint/60 pb-2 text-h3 font-bold text-ink" dir="rtl">
-                    {item.readingFa}
+                    <MixedFaJaText text={item.readingFa} />
                   </p>
                   {item.noteFa && (
                     <p className="mt-2 text-small leading-[var(--leading-fa)] text-ink-soft">
@@ -3055,8 +3093,12 @@ function BlockView({
                 onClick={() => onDrillPick?.(opt.targetBlockId)}
                 className="flex min-h-24 flex-col gap-1 rounded-md border-2 border-ink bg-paper p-4 text-start transition-colors hover:border-indigo hover:bg-indigo-wash"
               >
-                <span className="text-body font-black text-indigo">{opt.labelFa}</span>
-                <span className="text-small leading-[var(--leading-fa)] text-ink-soft">{opt.bodyFa}</span>
+                <span className="text-body font-black text-indigo">
+                  <MixedFaJaText text={opt.labelFa} />
+                </span>
+                <span className="text-small leading-[var(--leading-fa)] text-ink-soft">
+                  <MixedFaJaText text={opt.bodyFa} />
+                </span>
               </button>
             ))}
           </div>
@@ -3066,7 +3108,7 @@ function BlockView({
             onClick={() => onDrillFinish?.()}
             className="w-fit text-small text-ai underline underline-offset-4"
           >
-            {block.finishLabelFa}
+            <MixedFaJaText text={block.finishLabelFa} />
           </button>
         </section>
       );
@@ -3103,7 +3145,11 @@ function BlockView({
               </li>
             ))}
           </ul>
-          {block.fsrsNoteFa && <p className="mt-3 text-caption text-ink-soft">{block.fsrsNoteFa}</p>}
+          {block.fsrsNoteFa && (
+            <p className="mt-3 text-caption text-ink-soft">
+              <MixedFaJaText text={block.fsrsNoteFa} />
+            </p>
+          )}
         </section>
       );
 
@@ -3379,7 +3425,7 @@ function ContrastPanel({
       </div>
       <BeatsDots beats={word.beats} label={fa.curriculum.ruleBeatsLabel} />
       <p className="border-b border-ink-faint/60 pb-2 text-h3 font-bold text-ink" dir="rtl">
-        {word.readingFa}
+        <MixedFaJaText text={word.readingFa} />
       </p>
       <p className="text-body leading-[var(--leading-fa)] text-ink-soft">
         <MixedFaJaText text={word.fa} />
@@ -3456,7 +3502,7 @@ function MicroAskPanel({
               picked === opt.id ? 'border-ai bg-indigo-wash font-bold' : 'border-ink-faint bg-card hover:border-ai',
             ].join(' ')}
           >
-            <span dir="auto">{opt.label}</span>
+            <MixedFaJaText text={opt.label} />
           </button>
         ))}
       </div>
@@ -3676,7 +3722,7 @@ function DiscoveryBlock({
               picked === opt.id ? 'border-ai bg-indigo-wash font-bold' : 'border-ink-faint bg-card hover:border-ai',
             ].join(' ')}
           >
-            <span dir="auto">{opt.label}</span>
+            <MixedFaJaText text={opt.label} />
           </button>
         ))}
       </div>
@@ -3713,7 +3759,11 @@ function DiscoveryBlock({
             <CircleAlert aria-hidden className="size-4" />
             {fa.curriculum.incorrect}
           </p>
-          {lastWrongFa && <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">{lastWrongFa}</p>}
+          {lastWrongFa && (
+            <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">
+              <MixedFaJaText text={lastWrongFa} />
+            </p>
+          )}
           <p className="mt-1 text-small leading-[var(--leading-fa)] text-ink-soft">{askWrongCopy(wrongCount)}</p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             {wrongCount < ASK_MAX_ATTEMPTS ? (
@@ -3741,7 +3791,11 @@ function DiscoveryBlock({
           className="rounded-md bg-surface-warm p-3 text-body"
         >
           {outcome.correct && <p className="font-bold text-success">{fa.curriculum.correct}</p>}
-          {outcome.feedbackFa && <p className="mt-1">{outcome.feedbackFa}</p>}
+          {outcome.feedbackFa && (
+            <p className="mt-1">
+              <MixedFaJaText text={outcome.feedbackFa} />
+            </p>
+          )}
           {outcome.provisional && (
             <p className="mt-1 text-caption font-bold text-ai">{fa.curriculum.gradingOfflineProvisional}</p>
           )}
@@ -3903,7 +3957,7 @@ function CharacterSceneBlock({
                             : 'border-ink-faint bg-card hover:border-ai',
                         ].join(' ')}
                       >
-                        <span dir="auto">{opt.label}</span>
+                        <MixedFaJaText text={opt.label} />
                       </button>
                     ))}
                   </div>

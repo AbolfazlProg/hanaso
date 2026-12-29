@@ -358,7 +358,9 @@ describe('chapter n5-lesson-02 vs L2 policy (N5-LESSON-02-INTEGRATION 2026-12)',
     // the two knowledge stations the production incident flagged now anchor to the dialogue (CONTENT-080)
     const visitExpr = chapter.stations.find((s) => s.slug === 'stn-l02-02-visit-expr')!;
     expect(visitExpr.lineRefs).toEqual(['s-n5-lesson-02-l1', 's-n5-lesson-02-l9']);
-    expect(ne.lineRefs).toEqual(['s-n5-lesson-02-l13']);
+    // L02-QUALITY-REMEDIATION 2026-12: the ね station now anchors its REAL line (12:
+    // おかあさんですか、きれいですね) — the stopgap l13 anchor (no ね in it) is gone.
+    expect(ne.lineRefs).toEqual(['s-n5-lesson-02-l12']);
   });
 });
 

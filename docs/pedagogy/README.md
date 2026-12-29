@@ -15,13 +15,14 @@
 
 ## قالب‌های قابل استفادهٔ مجدد
 
-| قالب                                                                   | کاربرد                                                     |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [`templates/chapter-blueprint.md`](./templates/chapter-blueprint.md)   | شناسنامهٔ فصل، Can-do، Not-goals، نقشهٔ دانش               |
-| [`templates/station-map.md`](./templates/station-map.md)               | نقشهٔ ایستگاه‌ها، ترتیب، پیش‌نیاز، نوع، زمان               |
-| [`templates/slide-blueprint.md`](./templates/slide-blueprint.md)       | قالب یک اسلاید (یک هدف در هر اسلاید)                       |
-| [`templates/question-blueprint.md`](./templates/question-blueprint.md) | قالب یک سؤال، گزینه‌ها، Hint/Feedback و `assessesConcepts` |
-| [`templates/coverage-matrix.md`](./templates/coverage-matrix.md)       | ماتریس پوشش آموزش/تمرین/بازیابی/انتقال/ارزیابی             |
+| قالب                                                                   | کاربرد                                                                                              |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [`templates/chapter-blueprint.md`](./templates/chapter-blueprint.md)   | شناسنامهٔ فصل، Can-do، Not-goals، نقشهٔ دانش                                                        |
+| [`templates/station-map.md`](./templates/station-map.md)               | نقشهٔ ایستگاه‌ها، ترتیب، پیش‌نیاز، نوع، زمان                                                        |
+| [`templates/slide-blueprint.md`](./templates/slide-blueprint.md)       | قالب یک اسلاید (یک هدف در هر اسلاید)                                                                |
+| [`templates/question-blueprint.md`](./templates/question-blueprint.md) | قالب یک سؤال، گزینه‌ها، Hint/Feedback و `assessesConcepts`                                          |
+| [`templates/coverage-matrix.md`](./templates/coverage-matrix.md)       | ماتریس پوشش آموزش/تمرین/بازیابی/انتقال/ارزیابی                                                      |
+| [`templates/station-type-specs.md`](./templates/station-type-specs.md) | قالب‌های تخصصی نوع ایستگاه (واژگان/گرامر/صحنه/تمرین/جمع‌بندی) — الگوی درس اول + قوانین پین‌شدهٔ تست |
 
 ## فرایند تولید فصل
 

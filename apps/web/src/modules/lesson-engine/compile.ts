@@ -58,11 +58,22 @@ export interface CompileResult {
 /** One display step → a `scene` block (title/body only — audio rides on the exercise). */
 function displayBlock(step: EngineStep, chapter: EngineChapter): TeachingBlock {
   void chapter;
+  const card = step.card;
+  /* L02-QUALITY-REMEDIATION 2026-12 (the Lesson-01 scene shape): an authored
+   * short caption (titleFa) heads the card and the Persian text moves into the
+   * body next to its Japanese line — one slide, one job, ≤ 45 words. A card
+   * without a title keeps the historical shape (text as the heading). */
+  const titled = !!card?.titleFa;
   return {
     kind: 'scene',
     id: `sc-${step.id}`,
-    titleFa: step.card?.textFa ?? step.goal,
-    bodyFa: [step.card?.textJa, step.card?.reading, step.card?.highlight ? `های‌لایت: ${step.card.highlight}` : null]
+    titleFa: titled ? card!.titleFa! : (card?.textFa ?? step.goal),
+    bodyFa: [
+      titled ? card!.textFa : null,
+      card?.textJa,
+      card?.reading,
+      card?.highlight ? `های‌لایت: ${card.highlight}` : null,
+    ]
       .filter(Boolean)
       .join('\n'),
   } as TeachingBlock;
@@ -255,6 +266,27 @@ function compileStation(
       blocks.push(block);
       exercises.push(exercise);
       if (step.card?.textFa || step.card?.textJa) blocks.push(displayBlock(step, chapter));
+      /* L02-QUALITY-REMEDIATION 2026-12: a graded step may close the station —
+       * its wrap-up (and a ladder attached to it) lowers AFTER the exercise. */
+      if (step.card?.examples?.length)
+        blocks.push({
+          kind: 'example-set',
+          id: `ex-${step.id}`,
+          examples: step.card.examples.map((e, i) => ({
+            id: `${step.id}-e${i}`,
+            role: e.role,
+            ja: e.ja,
+            reading: e.reading ?? e.ja,
+            fa: e.fa,
+          })),
+        } as TeachingBlock);
+      if (step.card?.wrapUp)
+        blocks.push({ kind: 'wrap-up', id: `wrap-${step.id}`, ...step.card.wrapUp } as TeachingBlock);
+    } else if (step.card?.wrapUp && !step.card?.textFa && !step.card?.textJa && !step.card?.examples) {
+      /* L02-QUALITY-REMEDIATION 2026-12: a station-closing display step that
+       * carries only a wrap-up lowers onto the runtime wrap-up block (the
+       * Lesson-01 ending) — never as a scene whose title is a paragraph. */
+      blocks.push({ kind: 'wrap-up', id: `wrap-${step.id}`, ...step.card.wrapUp } as TeachingBlock);
     } else {
       /* N5-LESSON-02-INTEGRATION 2026-12 (the C-type-structure contract): a
        * teaching display of a GRAMMAR/READING-domain station lowers onto the
@@ -269,13 +301,48 @@ function compileStation(
         station.domain === 'reading' ||
         (station.domain === 'transfer' && step.card?.textJa)
       ) {
-        blocks.push({
-          kind: 'rule-card',
-          id: `rc-${step.id}`,
-          patternJa: step.card?.textJa ?? step.card?.reading ?? step.goal,
-          titleFa: step.card?.textFa?.slice(0, 80) ?? step.goal,
-          bodyFa: [step.card?.textFa, step.card?.textJa, step.card?.reading].filter(Boolean).join('\n'),
-        } as TeachingBlock);
+        const card = step.card;
+        /* a card that carries ONLY the example ladder / the wrap-up lowers no
+         * rule-card (nothing to state as a rule — the goal id would otherwise
+         * leak into patternJa). */
+        if (card?.textJa || card?.textFa || card?.reading || card?.structure) {
+          blocks.push({
+            kind: 'rule-card',
+            id: `rc-${step.id}`,
+            patternJa: card?.textJa ?? card?.reading ?? step.goal,
+            /* L02-QUALITY-REMEDIATION 2026-12: an authored short title wins; the
+             * historical fallback (the body's first 80 chars) stays for cards
+             * authored before the fm01 shape. */
+            titleFa: card?.titleFa ?? card?.textFa?.slice(0, 80) ?? step.goal,
+            /* The fm01-shaped card (structure table present) keeps the Persian
+             * body clean — the pattern is the patternJa line and the slots are
+             * the table; only a real reading is appended. Legacy cards keep the
+             * historical text+pattern+reading body. */
+            bodyFa: card?.structure
+              ? [card.textFa, card.reading && card.reading !== card.textJa ? card.reading : null]
+                  .filter(Boolean)
+                  .join('\n')
+              : [card?.textFa, card?.textJa, card?.reading].filter(Boolean).join('\n'),
+            ...(card?.structure ? { structureTable: card.structure } : {}),
+          } as TeachingBlock);
+        }
+        /* the fading example ladder (anchor → near → varied → faded), lowered
+         * onto the runtime block Lesson 01 renders — never a second copy of
+         * the rule text. */
+        if (card?.examples?.length)
+          blocks.push({
+            kind: 'example-set',
+            id: `ex-${step.id}`,
+            examples: card.examples.map((e, i) => ({
+              id: `${step.id}-e${i}`,
+              role: e.role,
+              ja: e.ja,
+              reading: e.reading ?? e.ja,
+              fa: e.fa,
+            })),
+          } as TeachingBlock);
+        /* the station's honest wrap-up (one pattern, the load-bearing notes) */
+        if (card?.wrapUp) blocks.push({ kind: 'wrap-up', id: `wrap-${step.id}`, ...card.wrapUp } as TeachingBlock);
       } else {
         blocks.push(displayBlock(step, chapter));
       }
@@ -561,6 +628,7 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
      * the authored reading rides verbatim. */
     termFurigana: /[\u4e00-\u9fff]/.test(v.surface) ? `${v.surface}[${v.reading}]` : undefined,
     noteFa: v.noteFa ?? (v.flags.length > 0 ? `پرچم‌ها: ${v.flags.join(', ')}` : undefined),
+    ...(v.example ? { exampleJa: v.example.ja, exampleReading: v.example.reading, exampleFa: v.example.fa } : {}),
     lineRef:
       v.dialogueLineIndex !== undefined && draft.dialogue[v.dialogueLineIndex] ? lineId(v.dialogueLineIndex + 1) : '',
     fsrs: { w: `w-${v.id}`, s: `s-${v.id}` },

@@ -24,6 +24,7 @@
 import { fa } from '@/messages/fa';
 import { CardShareButton } from './card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import type { GrammarSrsReviewCard } from '@/modules/grammar-srs/resolve';
 
@@ -33,7 +34,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
     <div className="flex flex-col gap-0.5" data-grammar-back-detail={label}>
       <p className="text-caption font-bold text-indigo-deep">{label}</p>
       <div className="text-small leading-relaxed text-ink-soft" dir="rtl">
-        {children}
+        {typeof children === 'string' ? <MixedFaJaText text={children} /> : children}
       </div>
     </div>
   );
@@ -142,10 +143,10 @@ export function GrammarBack({ card, faceLabel }: { card: GrammarSrsReviewCard; f
                 {parts.map((p) => (
                   <li key={p.marker} dir="rtl">
                     <span className="font-bold text-ink" dir="ltr">
-                      {p.marker}
+                      <MixedFaJaText text={p.marker} />
                     </span>
                     {' — '}
-                    {p.roleFa}
+                    <MixedFaJaText text={p.roleFa} />
                   </li>
                 ))}
               </ul>
@@ -174,10 +175,12 @@ export function GrammarBack({ card, faceLabel }: { card: GrammarSrsReviewCard; f
                     <Ja text={ex.ja} className="font-bold text-ink" />
                     {ex.reading && ex.reading !== ex.ja ? (
                       <span className="text-caption text-ink-faint" dir="ltr" lang="ja">
-                        {ex.reading}
+                        <MixedFaJaText text={ex.reading} />
                       </span>
                     ) : null}
-                    <span className="text-caption text-ink-soft">{ex.fa}</span>
+                    <span className="text-caption text-ink-soft">
+                      <MixedFaJaText text={ex.fa} />
+                    </span>
                   </li>
                 ))}
               </ul>

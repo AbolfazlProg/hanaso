@@ -44,6 +44,7 @@ import { HelpCircle, Volume2 } from 'lucide-react';
 
 import { fa } from '@/messages/fa';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
 import { WritingCanvas } from '@/components/writing/writing-canvas';
 import { loadWritingCharData } from '@/modules/writing';
 
@@ -302,7 +303,9 @@ export function WritingReviewStepper({
         data-write-prompt
         data-vocab-front="write-prompt"
       >
-        <p className="max-w-full truncate text-body font-black leading-snug text-ink">{promptFa}</p>
+        <p className="max-w-full truncate text-body font-black leading-snug text-ink">
+          <MixedFaJaText text={promptFa} />
+        </p>
         {audioAvailable && onPlayAudio ? (
           <button
             type="button"
@@ -404,7 +407,7 @@ export function WritingReviewStepper({
         data-feedback-shown={feedbackFa ? 'true' : 'false'}
         aria-live="polite"
       >
-        {feedbackFa}
+        {feedbackFa !== null && <MixedFaJaText text={feedbackFa} />}
       </p>
       {/* §2 — the control row keeps its height when the hint button hides. */}
       <div className="flex min-h-[2rem] items-center justify-center gap-2" data-no-flip>

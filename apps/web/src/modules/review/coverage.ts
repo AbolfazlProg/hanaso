@@ -15,7 +15,7 @@
  * covered only when a station that teaches it is actually completed.
  */
 import { CHAPTERS } from '@/modules/curriculum';
-import { getVocabSrsStore } from '@/lib/poc/stores';
+import { getStationProgressStore, getVocabSrsStore } from '@/lib/poc/stores';
 import { VOCAB_WORD_SOURCE, isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 
 /** The vocab inventory per chapter: vocab-card blocks ONLY (dialogue-only
@@ -34,23 +34,37 @@ const CHAPTER_VOCAB: Array<{ slug: string; words: string[] }> = CHAPTERS.filter(
 export { VOCAB_WORD_SOURCE };
 
 export interface VocabCoverage {
-  /** Distinct vocab words across the review-scope chapters' vocab-card blocks. */
-  chapterTotal: number;
-  /** Of those, the learner holds an enrolled vocab card. */
+  /** words the learner has been TAUGHT — a completed station carries their vocab-card (the R4 scope law) */
+  taught: number;
+  /** taught words that hold a review card (the integrity number: must equal `taught`) */
   enrolled: number;
-  /** Per-chapter detail (slugs + counts) — for future drill-downs. */
-  chapters: Array<{ slug: string; total: number; enrolled: number }>;
+  chapters: Array<{ slug: string; total: number; taught: number; enrolled: number }>;
 }
 
+/*
+ * L02-QUALITY-REMEDIATION 2026-12 — the honest denominator. Before this the
+ * hub said «۴ واژه از ۸۴ واژهٔ فصل‌های تمام‌شده‌ات در مرور است» to a learner who
+ * had completed TWO stations of Lesson 01: 84 was every word of every chapter
+ * in review scope (Lessons 01 + 02), none of them «completed chapters». A
+ * learner reading «4 of 84» concludes the other 80 cards were never created —
+ * the exact report this mission answers. The denominator is now the words the
+ * learner's COMPLETED stations actually teach, so the line is a true
+ * integrity check (enrolled == taught) instead of a false promise.
+ */
 export async function countChapterVocabCoverage(learnerId: string): Promise<VocabCoverage> {
-  const cards = await getVocabSrsStore().listCards(learnerId);
+  const [cards, progress] = await Promise.all([
+    getVocabSrsStore().listCards(learnerId),
+    getStationProgressStore().listForUser(learnerId),
+  ]);
+  const completed = new Set(progress.filter((r) => r.status === 'completed').map((r) => r.stationSlug));
   const enrolledWords = new Set(cards.map((c) => c.wordId));
   const chapters = CHAPTER_VOCAB.map(({ slug, words }) => ({
     slug,
     total: words.length,
+    taught: words.filter((w) => (VOCAB_WORD_SOURCE.get(w)?.stations ?? []).some((st) => completed.has(st))).length,
     enrolled: words.filter((w) => enrolledWords.has(w)).length,
   }));
-  const chapterTotal = chapters.reduce((a, c) => a + c.total, 0);
+  const taught = chapters.reduce((a, c) => a + c.taught, 0);
   const enrolled = chapters.reduce((a, c) => a + c.enrolled, 0);
-  return { chapterTotal, enrolled, chapters };
+  return { taught, enrolled, chapters };
 }
