@@ -93,3 +93,36 @@
 - Local suite re-verified on the formatted tree: format:check PASS · tsc
   clean · eslint clean · unit 223 files / 2442 tests PASS · EQA gates PASS.
   Integration (PG18) re-rides CI (no docker in this sandbox).
+
+## CP5b — the production incident + the runtime-gate fix (2026-12-29)
+
+- r56 (1.1.0-hanaso56-r01 @ 627616af) applied clean (tier-1/2a/2b all green,
+  rollback anchor kept) — but the post-deploy production QA found the real
+  gap: /api/curriculum/journey?chapter=n5-lesson-02 404'd with
+  «chapter n5-lesson-02 failed content validation (2 violations)» — CONTENT-080
+  (knowledge stations anchor to dialogue lines) flagged stn-l02-02-visit-expr
+  (vocab) and stn-l02-15-grammar-ne (grammar): BOTH compiled with lineRefs: [].
+- Root cause chain: the builder never anchored those two stations' display
+  cards (station lineRefs derive ONLY from step-card lineRefs — compile.ts:222);
+  the draft validator, compile-check, EQA, unit and integration suites were
+  all green because NONE of them walks the runtime gate
+  (loadChapterBundle → validateChapter + validateChapterAgainstDialogue) for
+  the n5-lesson-02 chapter — the per-chapter validation tests existed for
+  kana-foundation/kana-expansion/fm01 only. A test gap, not an engine bug.
+- Fix (content + test, no engine change): three honest anchors in
+  build-n5l02-yaml.py — the visit-chain card → L(1) (ごめんください، the chain
+  opening), the e5 exit card → L(9) (おじゃまします، the entry moment), the
+  ね pattern card → L(13) (きれいですね، the dialogue's ね anchor); draft +
+  published module regenerated through the official builder → publisher
+  pipeline (the net module diff = 8 lines); the runtime-gate regression test
+  added (every PUBLISHED chapter must pass the full loadChapterBundle
+  validation — the exact path the journey page walks) + the missing
+  n5-lesson-02 per-chapter contract block (validation + the authored shape:
+  27 core + 3 islands, 73 words, 2 clusters, 6 expressions, 17 turns, ね =
+  gr-desune deepening, the two stations' lineRefs pinned).
+- Local re-verification: format:check PASS · tsc clean · eslint clean · unit
+  223 files / 2445 tests PASS (2442 + the 3 new) · EQA 57/57 PASS · validator
+  0 HARD · compile-check COMPILED ✓ · loadChapterBundle green for ALL 4
+  published chapters (the qa loop run before the test landed it).
+- Next: PR → CI → release v1.1.0-hanaso57-r01 → VPS apply → production
+  verify (journey endpoint + the station walk).

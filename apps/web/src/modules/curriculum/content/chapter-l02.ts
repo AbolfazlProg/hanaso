@@ -1481,7 +1481,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       core: true,
       order: 1,
       prerequisites: ['stn-l02-01-anchor'],
-      lineRefs: [],
+      lineRefs: ['s-n5-lesson-02-l1', 's-n5-lesson-02-l9'],
       objectiveCode: 'OBJ-N5-LESSON-02-1',
       teachesConcepts: [
         'n5-lesson-02:stn-l02-02-visit-expr:meaning',
@@ -2807,7 +2807,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       core: true,
       order: 14,
       prerequisites: ['stn-l02-03-vocab-work', 'stn-l02-14-grammar-kore'],
-      lineRefs: [],
+      lineRefs: ['s-n5-lesson-02-l13'],
       objectiveCode: 'OBJ-N5-LESSON-02-14',
       teachesConcepts: [
         'gr-desune',
@@ -4627,9 +4627,11 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetSkill: 'vocab',
       targetConcept: 'n5-lesson-02:stn-l02-02-visit-expr:register',
       assessesConcepts: [],
+      lineRef: 's-n5-lesson-02-l1',
       difficulty: 1,
       promptFa: 'کدام عبارت مالِ «لحظهٔ ورود به خانهٔ دیگری» است؟',
       promptJa: 'ごめんください。→ どうぞ はいってください。→ おじゃまします。→ おちゃです。どうぞ。→ いただきます。',
+      audioLineRef: 's-n5-lesson-02-l1',
       options: [
         {
           id: 'o1',
@@ -4692,9 +4694,11 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetSkill: 'vocab',
       targetConcept: 'n5-lesson-02:stn-l02-02-visit-expr:exit',
       assessesConcepts: [],
+      lineRef: 's-n5-lesson-02-l9',
       difficulty: 2,
       promptFa:
         'میزبان گفته است どうぞ はいってください。 تو مهمان هستی و وارد می‌شوی. عبارت مناسب را در جای خالی بگذار.',
+      audioLineRef: 's-n5-lesson-02-l9',
       options: [
         {
           id: 'o1',

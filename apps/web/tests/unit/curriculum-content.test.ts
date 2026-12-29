@@ -53,6 +53,27 @@ describe('bundled chapters', () => {
     for (const ex of FM01_EXERCISES) fmSeen.set(ex.id, (fmSeen.get(ex.id) ?? 0) + 1);
     expect([...fmSeen.entries()].filter(([, n]) => n > 1)).toEqual([]);
   });
+
+  /* N5-LESSON-02-INTEGRATION follow-up (2026-12-29): the runtime gate of
+   * loadChapterBundle (validateChapter + validateChapterAgainstDialogue) is
+   * the EXACT path a learner's journey page walks — a published chapter that
+   * fails it 404s in production while every per-chapter test stays green
+   * (n5-lesson-02 shipped exactly like that: two knowledge stations with no
+   * dialogue anchors, CONTENT-080). This loop keeps the whole published set
+   * on the runtime path — a new chapter without its anchors fails HERE
+   * before it can ship. */
+  it('every PUBLISHED chapter passes the full runtime validation (the loadChapterBundle gate)', () => {
+    for (const chapter of listChapters()) {
+      const level = LEVELS_BY_CODE[chapter.levelCode]!;
+      const dialogue = loadDialogue(chapter.dialogueSlug);
+      const lineIds = dialogue.lines.map((l) => l.id);
+      const violations = [
+        ...validateChapter(chapter, level),
+        ...validateChapterAgainstDialogue(chapter, level, lineIds),
+      ];
+      expect(violations, `${chapter.slug}: ${JSON.stringify(violations, null, 1)}`).toEqual([]);
+    }
+  });
 });
 
 describe('chapter kana-foundation-01 vs L1 policy (TASK-LEARNING-06)', () => {
@@ -305,6 +326,39 @@ describe('chapter first-meeting-01 vs L2 policy', () => {
     }
     const masteryCount = Object.values(chapter.exercises).filter((e) => e.assessmentRole.startsWith('mastery_')).length;
     expect(masteryCount).toBe(12); // 05B gate: ≥2 switches × 5 measures (12 items) — ch2 NOT rebanked (TASK-HANASO-25 scope = ch1 only)
+  });
+});
+
+describe('chapter n5-lesson-02 vs L2 policy (N5-LESSON-02-INTEGRATION 2026-12)', () => {
+  const chapter = getChapter('n5-lesson-02')!;
+  const level = LEVELS_BY_CODE[chapter.levelCode]!;
+  const dialogue = loadDialogue(chapter.dialogueSlug);
+  const lineIds = dialogue.lines.map((l) => l.id);
+
+  it('passes the full content validation (the per-chapter contract every other published chapter has)', () => {
+    const violations = [...validateChapter(chapter, level), ...validateChapterAgainstDialogue(chapter, level, lineIds)];
+    expect(violations, JSON.stringify(violations, null, 1)).toEqual([]);
+  });
+
+  it('carries the authored booklet-lesson shape: 27 core + 3 optional islands, 73 words, 2 grammar clusters, 6 expressions, 17 turns', () => {
+    expect(chapter.stations).toHaveLength(30);
+    expect(chapter.stations.filter((s) => s.core)).toHaveLength(27);
+    expect(chapter.stations.filter((s) => !s.core).map((s) => s.slug)).toEqual([
+      'stn-l02-opt-family-tree',
+      'stn-l02-opt-number-kanji',
+      'stn-l02-opt-drill',
+    ]);
+    expect(chapter.words).toHaveLength(73);
+    expect(chapter.grammar.map((g) => g.id)).toEqual(['gr-l02-kono-n', 'gr-l02-kore-sore-are']);
+    expect(chapter.expressions).toHaveLength(6);
+    expect(dialogue.lines).toHaveLength(17);
+    // the ね deepening rides fm01's gr-desune identity — NO new review identity (the FSRS law)
+    const ne = chapter.stations.find((s) => s.slug === 'stn-l02-15-grammar-ne')!;
+    expect(ne.teachesConcepts).toContain('gr-desune');
+    // the two knowledge stations the production incident flagged now anchor to the dialogue (CONTENT-080)
+    const visitExpr = chapter.stations.find((s) => s.slug === 'stn-l02-02-visit-expr')!;
+    expect(visitExpr.lineRefs).toEqual(['s-n5-lesson-02-l1', 's-n5-lesson-02-l9']);
+    expect(ne.lineRefs).toEqual(['s-n5-lesson-02-l13']);
   });
 });
 
