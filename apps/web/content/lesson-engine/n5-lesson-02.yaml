@@ -5362,22 +5362,23 @@ stations:
         stage: guided
         interaction:
           type: judge
-          promptFa: آیا برای «این شخص پدرِ من است» واژهٔ ちち درست است؟
+          promptFa: 'جملهٔ جزوه: その ひとは わたしの ちちです — «آن شخص (نزدیک تو)، پدرِ من است». آیا واژهٔ ちち در جای
+            خود درست است؟'
           options:
             - id: o1
-              label: بله — درست است
+              label: بله — ちち یعنی پدرِ خودم
             - id: o2
-              label: نه — برادر کوچک‌تر است
+              label: نه — ちち پدرِ شخص دیگر است
             - id: o3
-              label: نه — همسر است
+              label: نه — ちち برادر بزرگ‌تر است
           correct: o1
           distractorReasons:
-            o2: おとうと است.
-            o3: つま است.
+            o2: برای پدرِ شخص دیگر おとうさん به کار می‌رود.
+            o3: برادر بزرگ‌ترِ خودم あに است.
           hints:
-            - دربارهٔ خانوادهٔ خودت حرف می‌زنی، نه شخص دیگر.
+            - این جمله دربارهٔ خانوادهٔ خودِ گوینده است.
             - واژهٔ پدرِ خودم با ち آغاز می‌شود.
-          feedbackWrongFa: پدرِ خودِ گوینده.
+          feedbackWrongFa: その ひとは わたしの ちちです = «آن شخص (نزدیک تو)، پدرِ من است» — ちち برای پدرِ خودِ گوینده.
         transition: on_correct_or_revealed
         flags: []
         card:
@@ -5574,6 +5575,42 @@ stations:
           page: 3
           section: goi
           locator: item 30
+      - id: q4b
+        goal: build
+        stage: guided
+        interaction:
+          type: complete
+          promptFa: 'جملهٔ جزوه: کیفی دور از تو و شنونده زیباست و می‌خواهی با لحن نرم بگویی: あの かばんは きれい__。'
+          options:
+            - id: o1
+              label: ですね
+              ja: ですね
+            - id: o2
+              label: ですか
+              ja: ですか
+            - id: o3
+              label: の
+              ja: の
+          correct: o1
+          distractorReasons:
+            o2: پرسش می‌سازد؛ تو مطمئنی و تأیید می‌خواهی.
+            o3: پیوند اسم است و پایان جمله نیست.
+          hints:
+            - می‌خواهی تأیید مخاطب را بگیری یا اطلاعات بخواهی؟
+            - صفت + です، سپس ذرهٔ تأیید.
+          feedbackWrongFa: あの かばんは きれいですね。 — «آن کیف (دور)، زیبا است، نه؟» — あの + اسم، きれい + です + ね.
+        transition: on_correct_or_revealed
+        flags: []
+        card:
+          textJa: あの かばんは きれい__。
+          reading: ano kabanwa kiree desu ne
+          highlight: きれい
+        sourceRef:
+          artifact: n5-booklet
+          lesson: 2
+          page: 8
+          section: bumpoo
+          locator: pattern 2 example
       - id: q5
         goal: exit
         stage: teach
@@ -5614,6 +5651,7 @@ stations:
           locator: item 29
     guidedStepIds:
       - q4
+      - q4b
       - q5
     completion:
       kind: task_completed
