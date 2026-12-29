@@ -231,6 +231,8 @@ describe('4 — source guard: content surfaces never regress to raw text childre
       fields: ['w.meaningFa', 'card.meaningFa', 'card.conceptFa', 'c.roleFa', 'card.mnemonicFa'],
     },
     { file: 'src/components/review-card/writing-stepper.tsx', fields: ['promptFa', 'feedbackFa'] },
+    { file: 'src/components/curriculum/dialogue-focus-lines.tsx', fields: ['itemLabels?.[id] ?? id'] },
+    { file: 'src/components/curriculum/mastery-gate.tsx', fields: ['opt.label'] },
   ];
   const root = process.cwd().endsWith('/apps/web') ? process.cwd() : join(process.cwd(), 'apps/web');
   for (const { file, fields } of guarded) {
@@ -244,7 +246,10 @@ describe('4 — source guard: content surfaces never regress to raw text childre
         if (/^\s*(\/\/|\/?\*)/.test(line)) return; // comments may quote the old shape
         for (const f of fields) {
           // a bare child `{field}` (optionally wrapped only by whitespace) — NOT `text={field}`
-          if (new RegExp(`(?<!\\$)\\{\\s*${f.replace('.', '\\.')}\\s*\\}`).test(line) && !/text=\{/.test(line))
+          if (
+            new RegExp(`(?<!\\$)\\{\\s*${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\}`).test(line) &&
+            !/text=\{/.test(line)
+          )
             raw.push(`${i + 1}: ${line.trim()}`);
         }
       });
