@@ -49,7 +49,8 @@ buttons). Reuse the existing engine/components; no rewrite.
       prerequisites, unclear questions, feedback) + fixes — see «CP3 record»
 - [x] CP4 — authoring template extracted from fm01, pinned in the shared spec:
       `docs/pedagogy/templates/station-type-specs.md` (linked from the workflow step ۵ and README)
-- [ ] CP5 — QA (content + rendering + review + regression) → PR → release
+- [x] CP5 — QA (content + rendering + review + regression) → PR #334 + #335 → release
+      `1.1.0-hanaso58-r02 @ a577dfc8` — see «CP5 record»
 
 ## CP1 record (bidi — the general fix)
 
@@ -104,9 +105,32 @@ d86f12d9 (denominator = words the learner's completed stations teach; copy corre
 The «۸ واژگان · ۲ اصطلاحات» split is the CP8 classification law (single-token
 expression → vocab surface).
 
+## CP5 record (release + production QA, 2026-12-29)
+
+- PR #334 (13 commits: engine additive ×2, content ×4, review fix, docs ×3, chore ×2) — CI run
+  52519745417 green (format · lint · typecheck · unit · integration PG18 · build · audit ·
+  smoke · compose smoke) → squash-merged (main b512ddc2) → release 1.1.0-hanaso58-r01 →
+  VPS apply tier-1/2a/2b OK → production-verify 52522874836 success.
+- Follow-up PR #335 (the last two raw mixed-text slots: dialogue teaches chip, mastery-gate
+  labels — found by the production geometric probe) → main a577dfc8 → release
+  **1.1.0-hanaso58-r02** → apply OK → production-verify 52527753648 success.
+  Production serves `a577dfc8`.
+- Production QA as the test identity `qa_l02_cp2` (real browser, 1280×900 and 390×844):
+  · station 14 walked end-to-end (every exercise graded, tile build, auto-advance, wrap-up);
+  · station 15 slide 1: 9 isolated Japanese runs, 0 raw, 0 mis-ordered, 0 detached punctuation;
+  · lesson-01 station 03 (regression): 44 isolated runs, 0 raw, 0 detached;
+  · Review hub: «۳۸ کارت سرِ قرار — ۳۵ واژگان · ۱ گرامر · ۲ اصطلاحات» and
+    «۳۲ واژهٔ درس‌داده‌شده‌ات در مرور است» (the honest denominator); the grammar card for
+    gr-l02-kono-n enrolled on completing station 13;
+  · offline-pack API 38 entries · /learn, /learn/n5-lesson-02, /learn/first-meeting-01 → 200.
+- Not verified (honest): interactive walk inside the local sandbox (no Postgres there) —
+  done on production instead; audio out of scope by the mission.
+
 ## Open items
 
-- CP5: desktop/mobile rendering check on production after deploy; release.
+- The anonymous guest learner `2cfd5b8a…` (first live-script run, script bug) keeps 4 fm01
+  vocab cards on production — harmless test data, left untouched.
+- Recommended: rotate the GitHub token that was shared in chat.
 - Note: a first run of the live script kept only the guest cookie (script bug, fixed) — an
   anonymous guest learner `2cfd5b8a…` holds 4 fm01 vocab cards on production from that run;
   harmless test data, left untouched (no destructive cleanup).

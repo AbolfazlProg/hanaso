@@ -42,3 +42,12 @@
 - Live: lesson-01 st02 → 4 vocab cards; lesson-02 st02 → 5 chrk + 1 vocab; no duplicates;
   Review All serves them; one «خوب» review moved the FSRS card (reps 1, Learning, +10 min).
 - Script: scripts/cp2-live-review-test.mjs (workspace) — CHAPTER=<slug> node … login <user>.
+
+## CP5 — release + production QA (2026-12-29)
+
+- PR #334 → main b512ddc2 → 1.1.0-hanaso58-r01; PR #335 → main a577dfc8 → 1.1.0-hanaso58-r02.
+  Production serves a577dfc8; production-verify green for both.
+- Production QA (test identity, real browser, desktop + mobile): grammar station 14 walked
+  end-to-end; bidi geometric probe 0 raw / 0 detached on l02 st15 and fm01 st03; Review hub
+  shows the honest coverage line and the re-anchored grammar card.
+- Mission complete; final report delivered to the operator (L02-QUALITY-REMEDIATION-REPORT).
