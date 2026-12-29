@@ -32,7 +32,7 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 
 - [x] CP0 — baseline (production, repo, QA data, environment)
 - [x] CP1 — Lesson 1 audit (all 31 stations walked end-to-end; station 02 in depth; review/FSRS; 20 findings so far)
-- [ ] CP2 — Lesson 2 stations 01–10
+- [x] CP2 — Lesson 2 stations 01–10 (walked; 28 findings so far)
 - [ ] CP3 — Lesson 2 stations 11–20
 - [ ] CP4 — Lesson 2 stations 21–30
 - [ ] CP5 — register complete + prioritisation

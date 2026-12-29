@@ -34,3 +34,11 @@
   Lesson 1 succeeds) → L3-0017; the «فقط گوش کن» exercise play button is dead → L3-0016.
 - Register: 20 findings (5 P1 · 7 P2 · 8 P3); register and audit draft rebuilt into docs/qa.
 - Audit: L01 complete | 20 findings | 7 P2 | 5 P1 | 0 P0
+
+## CP2 — Lesson 2 stations 01–10 (2026-12-30)
+
+- Walked 03–10 sequentially (01–02 earlier); every slide read, every exercise wrong → hint → right.
+- New findings: English slide titles (43 blocks), «هایلایت:» meta lines (58), fused scene romaji,
+  untaught じゃありません (5 places), duplicated answer trays in station 09, fragment distractors,
+  «دو قطعه» feedback for three tiles, redundant reading parentheses.
+- Audit: L02 Stations 01–10 complete | 28 findings | 9 P2 | 6 P1 | 0 P0
