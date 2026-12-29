@@ -41,4 +41,11 @@
 - New findings: English slide titles (43 blocks), «هایلایت:» meta lines (58), fused scene romaji,
   untaught じゃありません (5 places), duplicated answer trays in station 09, fragment distractors,
   «دو قطعه» feedback for three tiles, redundant reading parentheses.
-- Audit: L02 Stations 01–10 complete | 28 findings | 9 P2 | 6 P1 | 0 P0
+- Audit: L02 Stations 01–10 complete | 28 findings | 10 P2 | 7 P1 | 11 P3 | 0 P0
+
+## CP3 — Lesson 2 stations 11–20 (2026-12-30)
+
+- Walked 11–20 sequentially; every slide read, every exercise wrong → hint → right.
+- New findings: hint that names the distinguishing particle (station 15), «شنیداری» label on text-only
+  exercises, English body phrase «the politeness ladder» (station 17).
+- Audit: L02 Stations 11–20 complete | 30 findings | 10 P2 | 7 P1 | 13 P3 | 0 P0
