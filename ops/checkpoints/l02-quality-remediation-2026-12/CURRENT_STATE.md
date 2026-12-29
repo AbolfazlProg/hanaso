@@ -41,10 +41,48 @@ buttons). Reuse the existing engine/components; no rewrite.
 
 - [x] CP0 — recon: repo/prod state, pedagogy standard, fm01 benchmark shape,
       bidi root cause (geometric), review chain traced on production data
-- [ ] CP1 — bidi: every content slot routed through the shared engine + tests
+- [x] CP1 — bidi: every content slot routed through the shared engine + 30 tests
+      (commit 04a52c62 on the branch; geometric harness under
+      `apps/web/scripts/lesson-engine/bidi-harness.ts`)
 - [ ] CP2 — review: lesson-01 station-02 completion test on the QA account,
       card content/facet audit for lesson 02 words, duplicates check
-- [ ] CP3 — content: full lesson-02 audit vs fm01 (depth, examples,
-      prerequisites, unclear questions, feedback) + fixes
+- [x] CP3 — content: full lesson-02 audit vs fm01 (depth, examples,
+      prerequisites, unclear questions, feedback) + fixes — see «CP3 record»
 - [ ] CP4 — authoring template extracted from fm01, pinned in the shared spec
 - [ ] CP5 — QA (content + rendering + review + regression) → PR → release
+
+## CP1 record (bidi — the general fix)
+
+Root cause: coverage, not the algorithm. ~25 station-runner slots and every
+review-card back slot rendered raw text; each now renders through
+`MixedFaJaText` (and Japanese lines through `JaBlock`/`SmartJaText`). A source
+guard (`tests/unit/bidi-content-surfaces.test.tsx` §4) fails the build if a
+routed field regresses to a raw JSX child. The corpus test (§2) runs the engine
+over EVERY Japanese-bearing string of both published chapters (300+ strings).
+
+## CP3 record (content — commits 0a0a6f02, 2dc3557c, 624b2497, 92982a13)
+
+| Axis | Before | After (fm01 benchmark) | Pinned by |
+|---|---|---|---|
+| Vocabulary notes | 9 words under 12 words; avg 18.6 | 73/73 ≥ 18 words; avg 27.5 (fm01 21.5) | `l02-content-depth` §1 |
+| Word examples | 47/73 words had NO example | every word: dialogue host line OR authored example + translation | §1, §2 |
+| Example vocabulary | — | every example token ⊆ taught (fm01 + l02 words/grammar/teaching text) | §2 |
+| Grammar stations 13–15 | rule-cards of 50–98 words, no table, no ladder, no wrap-up | anchor → function → question → slot table → 4-rung ladder → guided → contrast → build → exit → wrap-up | §5 |
+| Slides | 52 slides at 46–128 words; 34 more with a paragraph as heading | Persian prose ≤ 45 words per slide; title ≤ 10 words; 6 closing summaries = wrap-up blocks | §4 |
+| Learner copy | internal slugs (fm01, kj-rec), author notes («به زبان‌آموز نگوییم»), jargon («دال», «مورای»), typos (しごと, ちچی, ここ は) | none | §6 |
+| Exercises | 158 | 160; every distractor reasoned; prompts ≤ 32 words | §6 |
+| Booklet sentences | mentioned in prose before their words were taught | `その ひとは わたしの ちちです` = station-16 question; `あの かばんは きれいです` = station-17 build step | — |
+
+Engine changes are additive only (draft card `titleFa/structure/examples/wrapUp`
+lowered onto the runtime blocks Lesson 01 already renders); no rewrite.
+
+Removed as irrelevant/unclear: the ね station's exit question about そうですか;
+the untaught name やまださん in station 14; «not assessed here» meta notes;
+「yaddasht amanat-dari」 notes; the stopgap l13 anchor of the ね station (now its
+real line l12); the これ/それ/あれ cluster's wrong host line (l5 → l4).
+
+## Open items
+
+- CP2 live test (lesson-01 station 02 on the QA account) — pending.
+- CP4 authoring template doc — pending.
+- CP5: desktop/mobile rendering check on production after deploy; release.

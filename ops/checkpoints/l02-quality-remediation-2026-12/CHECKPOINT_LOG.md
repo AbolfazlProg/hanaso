@@ -21,3 +21,16 @@
   lesson-01 station-02 completers hold vocab cards; lesson-02 station 02
   enrolled 5 chrk + 1 vocab for both the owner and the QA account; queue API
   + Review All + vocab/idiom surfaces render them.
+
+## CP3 — content depth at the fm01 benchmark (branch fix/l02-quality-bidi-content)
+
+- 0a0a6f02 content: 73/73 vocabulary notes deepened (avg 27.5 words; fm01 21.5); 47 authored
+  examples with translations for the words taught outside the dialogue; taught-only law pinned.
+  Corrections: おとうと/あに dialogue direction; にひゃく/にせん no longer presented as taught.
+- 376d879b engine (additive): draft card titleFa/structure/examples/wrapUp → rule-card
+  structureTable / example-set / wrap-up; titled scenes put the text in the body.
+- 2dc3557c content: grammar stations 13–15 re-authored in the fm01 shape; 86 slides shortened
+  (52 over 45 words, 34 paragraph-headings); 6 wrap-ups; meta notes removed; cluster host l5→l4.
+- 624b2497 content: all 159 exercises read; 10 learner-facing defects fixed; copy laws pinned.
+- 92982a13 content: the two booklet sentences exercised where their words are taught (160 exercises).
+- Gates: draft validator HARD 0 · compile-check ✓ · unit 214 files / 2424 tests green · EQA 0 errors.
