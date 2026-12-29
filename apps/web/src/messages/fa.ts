@@ -1024,6 +1024,7 @@ export const fa = {
     audioUnavailableShort: 'صوت در دسترس نیست',
     playLine: 'پخش صدای این خط',
     inDialogue: 'در مکالمه ببین',
+    wordExample: 'مثال',
     wordCardNote: 'نکته',
     /* AUDIO-UNIT 2026-11-23 §۱ — the honest absence label when a word card has
      * no committed standalone audio yet (never a line-audio substitute). */

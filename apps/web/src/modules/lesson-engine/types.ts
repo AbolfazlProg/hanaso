@@ -317,6 +317,18 @@ export const engineVocabItemSchema = z.object({
    *  appears in the dialogue as ごかぞく; はいる as the て-form はいって). The
    *  vocab-srs contextual facet matches on this string — absent → the surface. */
   surfaceInLine: z.string().min(1).max(40).optional(),
+  /* L02-QUALITY-REMEDIATION 2026-12: the word's AUTHORED example sentence —
+   * the standard's «یک مثال کوتاه با واژگان آموخته‌شده» for a word that has
+   * no dialogue host line (64% of a booklet lesson's words are taught outside
+   * the conversation: objects, numbers, the family tree). Taught-only
+   * vocabulary; the station card + the vocab review card both read it. */
+  example: z
+    .object({
+      ja: z.string().min(1).max(120),
+      reading: z.string().max(120).optional(),
+      fa: z.string().min(1).max(160),
+    })
+    .optional(),
   collocations: z.array(z.string().max(80)).max(4).default([]),
   everydayUsage: z
     .object({

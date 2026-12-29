@@ -2426,6 +2426,30 @@ function BlockView({
               </p>
             </div>
           )}
+          {/* L02-QUALITY-REMEDIATION 2026-12: a word taught OUTSIDE the dialogue
+              (objects, numbers, the family tree) carries its authored example
+              sentence instead — the standard's one-example-per-word rule, the
+              same box shape as the in-dialogue example. */}
+          {!line && word.exampleJa && (
+            <div className="mt-4 rounded-md bg-surface-warm p-4" data-vocab-example>
+              <p className="text-caption text-ink-soft">{fa.curriculum.wordExample}:</p>
+              <JaBlock className="mt-2 text-body">
+                <SmartJaText
+                  text={word.exampleJa}
+                  tokens={
+                    word.exampleReading && word.exampleReading !== word.exampleJa
+                      ? [{ surface: word.exampleJa, reading: word.exampleReading }]
+                      : undefined
+                  }
+                />
+              </JaBlock>
+              {word.exampleFa && (
+                <p className="mt-2 text-small text-ink-soft">
+                  <MixedFaJaText text={word.exampleFa} />
+                </p>
+              )}
+            </div>
+          )}
         </section>
       );
     }

@@ -204,6 +204,7 @@ describe('4 — source guard: content surfaces never regress to raw text childre
         'linkedLine.fa',
         'word.meaningFa',
         'word.noteFa',
+        'word.exampleFa',
         'line.fa',
         'expr.functionFa',
         'expr.formalityFa',

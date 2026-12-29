@@ -561,6 +561,7 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
      * the authored reading rides verbatim. */
     termFurigana: /[\u4e00-\u9fff]/.test(v.surface) ? `${v.surface}[${v.reading}]` : undefined,
     noteFa: v.noteFa ?? (v.flags.length > 0 ? `پرچم‌ها: ${v.flags.join(', ')}` : undefined),
+    ...(v.example ? { exampleJa: v.example.ja, exampleReading: v.example.reading, exampleFa: v.example.fa } : {}),
     lineRef:
       v.dialogueLineIndex !== undefined && draft.dialogue[v.dialogueLineIndex] ? lineId(v.dialogueLineIndex + 1) : '',
     fsrs: { w: `w-${v.id}`, s: `s-${v.id}` },

@@ -96,6 +96,15 @@ export interface VocabItem {
   kanjiPartsFa?: string;
   /** How this word differs from similar/confusable words (Persian). */
   similarWordsFa?: string;
+  /**
+   * L02-QUALITY-REMEDIATION 2026-12: the authored example sentence for a word
+   * with no dialogue host line (the standard's one-example-per-word rule).
+   * Rendered on the station's vocab card and used by the vocab review card as
+   * the example + the contextual-facet host when the dialogue offers none.
+   */
+  exampleJa?: string;
+  exampleReading?: string;
+  exampleFa?: string;
 }
 
 /** Grammar pattern cluster (S1: one cluster = one station objective). */
