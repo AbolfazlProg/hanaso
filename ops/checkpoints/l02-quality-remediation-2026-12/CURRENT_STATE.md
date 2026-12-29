@@ -47,7 +47,8 @@ buttons). Reuse the existing engine/components; no rewrite.
 - [x] CP2 — review: lesson-01 station-02 completion test on the QA account — see «CP2 record»
 - [x] CP3 — content: full lesson-02 audit vs fm01 (depth, examples,
       prerequisites, unclear questions, feedback) + fixes — see «CP3 record»
-- [ ] CP4 — authoring template extracted from fm01, pinned in the shared spec
+- [x] CP4 — authoring template extracted from fm01, pinned in the shared spec:
+      `docs/pedagogy/templates/station-type-specs.md` (linked from the workflow step ۵ and README)
 - [ ] CP5 — QA (content + rendering + review + regression) → PR → release
 
 ## CP1 record (bidi — the general fix)
@@ -105,7 +106,6 @@ expression → vocab surface).
 
 ## Open items
 
-- CP4 authoring template doc — pending.
 - CP5: desktop/mobile rendering check on production after deploy; release.
 - Note: a first run of the live script kept only the guest cookie (script bug, fixed) — an
   anonymous guest learner `2cfd5b8a…` holds 4 fm01 vocab cards on production from that run;
