@@ -107,7 +107,11 @@ export default async function ReviewPage() {
       enabled: true,
       dueCards: stats.vocab.dueCards,
       cardsTotal: stats.vocab.cardsTotal,
-      extra: vocabCoverage ? fa.reviewHub.vocabCoverage(vocabCoverage.enrolled, vocabCoverage.chapterTotal) : null,
+      extra: vocabCoverage
+        ? vocabCoverage.taught > 0
+          ? fa.reviewHub.vocabCoverage(vocabCoverage.enrolled, vocabCoverage.taught)
+          : fa.reviewHub.vocabCoverageNone
+        : null,
     },
     {
       key: 'kanji',
