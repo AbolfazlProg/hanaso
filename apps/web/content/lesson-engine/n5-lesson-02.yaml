@@ -151,7 +151,7 @@ dialogue:
     flags: []
   - speaker: ラジ
     textJa: ありがとう ございます。いただきます。このひとは だれですか。
-    romaji: arigatoo gozaimasu itadakimasu konohitowa daredesuka
+    romaji: arigatoo gozaimasu. itadakimasu. kono hito wa dare desu ka
     fa: خیلی متشکرم. با سپاس می‌پذیرم. این شخص کیست؟
     origin: target
     originNoteFa: 'هدف فصل — いただきます + پرسش عنوان فصل: このひと + だれ'
@@ -177,7 +177,7 @@ dialogue:
     flags: []
   - speaker: ラジ
     textJa: おかあさんですか、きれいですね。このひとは おとうとさんですか。
-    romaji: okaasandesuka kireedesune konohitowa otootosandesuka
+    romaji: o kaasan desu ka. kiree desu ne. kono hito wa otooto san desu ka
     fa: مادرتان هستند؟ چه قشنگ! این شخص برادر کوچک‌ترتان است؟
     origin: target
     originNoteFa: 'هدف فصل — おかあさん + きれい + ぞن تکمیلی + おとうとさん (خطای رایج: پرسش دربارهٔ برادر)'
@@ -190,7 +190,7 @@ dialogue:
     flags: []
   - speaker: あんどう
     textJa: このひとは おとうとじゃ ありません。このひとは あにです。
-    romaji: konohitowa otootoja arimasen konohitowa anidesu
+    romaji: kono hito wa otooto ja arimasen. kono hito wa ani desu
     fa: این شخص برادر کوچک‌ترم نیست. این شخص برادر بزرگ‌ترم است.
     origin: target
     originNoteFa: هدف فصل — あに؛ منفی じゃ ありません از درس اول (عرضه، نه تدریس مجدد)
@@ -216,7 +216,8 @@ dialogue:
     flags: []
   - speaker: あんどう
     textJa: ちち、はは、あにと わたしです。ぜんぶで 4 にんです。ラジさんの ごかぞくは なんにんですか。
-    romaji: chichi haha anito watashidesu zembude yonindesu Rajisanno gokazokuwa nannindesuka
+    romaji: chichi, haha, ani to watashi desu. zembu de yonin desu. Raji san no go kazoku wa nan nin desu
+      ka
     fa: پدر، مادر، برادر بزرگ‌تر و من هستیم. در مجموع چهار نفریم. خانوادهٔ راج‌سان چند نفر است؟
     origin: target
     originNoteFa: هدف فصل — ちち + فهرست‌سازی と + جمع کل ぜんぶで + بازپرسش
@@ -2308,7 +2309,7 @@ stations:
         stage: teach
         interaction:
           type: judge
-          promptFa: آیا 会社（かいしゃ）یعنی «خودِ کار»؟
+          promptFa: آیا 会社 یعنی «خودِ کار»؟
           options:
             - id: o1
               label: نه — یعنی «شرکت، محل کار»
@@ -2341,7 +2342,7 @@ stations:
           textFa: かいしゃ سازمان و محل کار است؛ しごと خودِ کار و مسئولیت. しりょう یعنی برگه‌ها و مطالب آماده برای
             کار یا جلسه — راج مدارکِ کارِ فردا را می‌آورد.
           textJa: しごとの しりょう
-          reading: shigotono shiryoo
+          reading: shigoto no shiryoo
           highlight: しごと · しりょう
           titleFa: شرکت، کار، مدارک
         sourceRef:
@@ -2384,7 +2385,7 @@ stations:
         stage: teach
         interaction:
           type: judge
-          promptFa: آیا 資料（しりょう）یعنی «فردا»؟
+          promptFa: آیا 資料 یعنی «فردا»؟
           options:
             - id: o1
               label: نه — یعنی «برگه‌ها و مطالب کاری»
@@ -3263,7 +3264,7 @@ stations:
           textFa: اعلام حضور → پرسش میزبان → معرفی با شرکت مشترک → تحویل مدارکِ فردا → دعوت به ورود → ادبِ
             ورود → پذیرایی با چای.
           textJa: ごめんください。→ おじゃまします。→ いただきます。
-          reading: gomenkudasai → doozo haittekudasai → ojamashimasu → ochadesu doozo
+          reading: gomen kudasai → doozo haitte kudasai → ojama shimasu → ocha desu, doozo
           titleFa: زنجیرهٔ بازدید (نوبت‌های ۱ تا ۱۰)
         sourceRef:
           artifact: n5-booklet
@@ -4153,7 +4154,7 @@ stations:
             この ひとは だれですか = «این شخص کیست؟». ひと یعنی شخص؛ کانجی 人 را در واژه‌های ملیت درس اول دیدی. だれ
             پرسش هویت است و از どなた مستقیم‌تر.
           textJa: このひとは だれですか。
-          reading: konohitowa daredesuka
+          reading: kono hito wa dare desu ka
           lineRef: s-n5-lesson-02-l11
           highlight: ひと · だれ
           titleFa: پرسش عنوان فصل
@@ -4202,7 +4203,7 @@ stations:
             このひとは だれですか فعلاً یک پرسش آماده است؛ قاعدهٔ この + اسم در ایستگاه بعدی می‌آید. だれ خنثی و مستقیم
             است؛ どなた (درس اول) مؤدبانه‌تر.
           textJa: このひとは だれですか。
-          reading: konohitowa daredesuka
+          reading: kono hito wa dare desu ka
           lineRef: s-n5-lesson-02-l11
           highlight: このひと
           titleFa: پرسش عنوان فصل
@@ -5367,7 +5368,7 @@ stations:
         flags: []
         card:
           textJa: わたし __ はは
-          reading: watashino haha
+          reading: watashi no haha
           highlight: の
         sourceRef:
           artifact: n5-booklet
@@ -5402,7 +5403,7 @@ stations:
         flags: []
         card:
           textJa: この ひとは わたしの __ です。
-          reading: konohitowa watashino chichi desu
+          reading: kono hito wa watashi no chichi desu
           lineRef: s-n5-lesson-02-l16
           highlight: ちち
         sourceRef:
@@ -5483,7 +5484,7 @@ stations:
           textFa: 'دربارهٔ خانوادهٔ مخاطب، ژاپنی صورت‌های محترمانه به کار می‌برد. راج در مکالمه همین را گفت:
             おかあさんですか、きれいですね.'
           textJa: おかあさんですか、きれいですね。
-          reading: okaasandesuka kireedesune
+          reading: o kaasan desu ka. kiree desu ne
           lineRef: s-n5-lesson-02-l13
           highlight: おかあさん · きれい
           titleFa: خانوادهٔ شخص دیگر
@@ -5539,7 +5540,7 @@ stations:
         flags: []
         card:
           textJa: この ひとは __ ですか。
-          reading: konohitowa otootosan desuka
+          reading: kono hito wa otooto san desu ka
           lineRef: s-n5-lesson-02-l13
           highlight: おとうとさん
         sourceRef:
@@ -5556,7 +5557,7 @@ stations:
         card:
           textFa: 'きれい یعنی «زیبا» و «تمیز و مرتب». در این فصل فقط کاربرد خبری سنجیده می‌شود: きれいです / きれいですね.'
           textJa: きれいですね。
-          reading: kireedesune
+          reading: kiree desu ne
           lineRef: s-n5-lesson-02-l13
           highlight: きれい
           titleFa: 'صفت な: きれい'
@@ -5623,7 +5624,7 @@ stations:
         flags: []
         card:
           textJa: あの かばんは きれい__。
-          reading: ano kabanwa kiree desu ne
+          reading: ano kaban wa kiree desu ne
           highlight: きれい
         sourceRef:
           artifact: n5-booklet
@@ -5708,7 +5709,7 @@ stations:
             'یامادا خانواده‌اش را معرفی می‌کند: فهرست اعضا، عددِ کل و پرسشِ متقابل. ちち、はは、あにと わたしです。ぜんぶで
             よにんです — «پدر، مادر، برادر بزرگ‌تر و من؛ در مجموع چهار نفریم.»'
           textJa: ちち、はは、あにと わたしです。
-          reading: chichi haha anito watashidesu
+          reading: chichi, haha, ani to watashi desu
           lineRef: s-n5-lesson-02-l16
           highlight: と
           titleFa: سه چیز کنار هم
@@ -5743,7 +5744,7 @@ stations:
         stage: teach
         interaction:
           type: judge
-          promptFa: آیا 家族（かぞく）یعنی «و (در فهرست‌سازی)»؟
+          promptFa: آیا 家族 یعنی «و (در فهرست‌سازی)»؟
           options:
             - id: o1
               label: نه — یعنی «خانواده»
@@ -5806,7 +5807,7 @@ stations:
             'وقتی چند اسم را فهرست می‌کنی، と معمولاً پیش از عضو آخر می‌آید: ちち、はは、あにと わたし. عدد در ایستگاه‌های
             ۲۰ تا ۲۳ اضافه می‌شود.'
           textJa: ちち、はは、あにと わたし
-          reading: chichi haha anito watashi
+          reading: chichi, haha, ani to watashi
           lineRef: s-n5-lesson-02-l16
           highlight: と
           titleFa: فهرست‌سازی با と
@@ -6682,7 +6683,7 @@ stations:
         flags: []
         card:
           textJa: わたしと つまの __ です。
-          reading: watashito tsumano futari desu
+          reading: watashi to tsuma no futari desu
           lineRef: s-n5-lesson-02-l17
           highlight: ふたり
         sourceRef:
@@ -6796,7 +6797,7 @@ stations:
           textJa: ごかぞくは なんにんですか。
           reading: go kazoku wa nan nin desu ka
           lineRef: s-n5-lesson-02-l15
-          highlight: ご
+          highlight: ごかぞく
           titleFa: پرسش محور فصل
         sourceRef:
           artifact: n5-booklet
@@ -7279,7 +7280,7 @@ stations:
             'در گفت‌وگو با فرد بیرون از خانواده، واژه‌های فروستانانه مناسب‌اند: ちち、はは、あにと わたしです。ぜんぶで
             よにんです — «پدرم، مادرم، برادر بزرگ‌ترم و من؛ در مجموع چهار نفر».'
           textJa: ちち、はは、あにと わたしです。ぜんぶで よにんです。
-          reading: chichi haha anito watashidesu zembude yonindesu
+          reading: chichi, haha, ani to watashi desu. zembu de yonin desu
           lineRef: s-n5-lesson-02-l16
           highlight: と · ぜんぶで
           titleFa: معرفی خانوادهٔ خود
@@ -7395,7 +7396,7 @@ stations:
         card:
           textFa: واژهٔ همسرِ خودِ گوینده درست است؟ تعداد دو نفر به شکل ふたり آمده؟ پیام قابل فهم است؟
           textJa: わたしと つまの ふたりです。
-          reading: watashito tsumano futari desu
+          reading: watashi to tsuma no futari desu
           lineRef: s-n5-lesson-02-l17
           highlight: つま · ふたり
           titleFa: چک‌لیست
@@ -7833,7 +7834,7 @@ stations:
         flags: []
         card:
           textJa: この ひとは わたしの __ です。
-          reading: konohitowa watashino chichi desu
+          reading: kono hito wa watashi no chichi desu
           highlight: ちち
         sourceRef:
           artifact: n5-booklet
@@ -7930,10 +7931,10 @@ stations:
         transition: on_view
         flags: []
         card:
-          textFa: درخت «خانوادهٔ خودم» و درخت «خانوادهٔ شخص دیگر» یک چینش دارند و برچسب‌های متفاوت. انتخاب
-            واژه به این بستگی دارد دربارهٔ خانوادهٔ چه کسی حرف می‌زنی.
+          textFa: هر دو درخت یک چینش دارند و برچسب‌های متفاوت؛ واژه را با نگاه به اینکه دربارهٔ خانوادهٔ چه
+            کسی حرف می‌زنی انتخاب کن.
           textJa: そふ · そぼ · あね · いもうと · おっと · むすこ · むすめ / おじいさん · おばあさん · おねえさん · いもうとさん · ごしゅじん
-          reading: the two family trees
+          reading: sofu· sobo· ane· imooto· otto· musuko· musume / ojiisan· obaasan· oneesan· imootosan· goshujin
           lineRef: s-n5-lesson-02-l16
           titleFa: دو درخت، دو زاویه
         sourceRef:
@@ -8124,7 +8125,7 @@ stations:
         flags: []
         card:
           textJa: この ひとは やまださんの __です。
-          reading: konohitowa yamadasanno goshujin desu
+          reading: kono hito wa yamada san no goshujin desu
           highlight: ごしゅじん
         sourceRef:
           artifact: n5-booklet

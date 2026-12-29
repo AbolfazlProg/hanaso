@@ -6,12 +6,13 @@
  * learner. A regression here means a learner would see the defect again in the
  * real walk — never only a test-only shape.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { getChapter } from '@/modules/curriculum/content';
 import type { Chapter, Exercise, Station, TeachingBlock } from '@/modules/curriculum/types';
 import { composeStationRunnerData } from '@/modules/curriculum/station-payload';
 import { isRealAudioUrl } from '@/modules/audio/real-audio';
+import { displayBlank } from '@/modules/curriculum/blank';
 import { compileEngineChapter } from '@/modules/lesson-engine';
 import { engineChapterSchema } from '@/modules/lesson-engine/types';
 import { parse as parseYaml } from 'yaml';
@@ -260,7 +261,7 @@ describe('L3-0033..L3-0036 — mastery gate copy and feedback', () => {
   });
   it('the retry and answered-counter labels exist', () => {
     expect(fa.curriculum.gateRetry).toBe('آزمون دوباره');
-    expect(fa.curriculum.gateAnsweredCount).toBe('پاسخ‌داده‌شده:');
+    expect(fa.curriculum.gateAnsweredCount).toBe('پاسخ‌داده‌شده'); // the JSX adds the single ':' separator (CP12: no «::»)
   });
 });
 
@@ -293,6 +294,37 @@ describe('L3-0023 / L3-0025 / L3-0031 — Lesson 2 learner-facing text hygiene',
   });
   it('scene romaji is word-spaced and the untaught じゃありません is gone', () => {
     expect(strings(l02()).filter((s) => /^[a-z]{14,}$/.test(s))).toEqual([]);
+    // CP12 (production r01): the law above only caught a WHOLE fused line; the
+    // dialogue romaji still showed «watashidesu», «konohitowa», «gokazokuwa» as
+    // single tokens. Every Latin token is now either short or a real word.
+    const realWords = new Set([
+      'konnichiwa',
+      'gozaimasu',
+      'itadakimasu',
+      'ojamashimasu',
+      'gomenkudasai',
+      'arigatoo',
+      'imootosan',
+      'otoutosan',
+      'imoutosan',
+      'musumesan',
+      'musukosan',
+      'ochadesu',
+    ]);
+    const fused: string[] = [];
+    for (const s0 of strings(l02())) {
+      if (!/^[a-z ,.·→/()]+$/.test(s0) || !/\s/.test(s0)) continue; // multi-word romaji lines only (ids carry : _ -)
+      for (const t of s0.split(/[\s,.·→/()]+/)) {
+        if (t.length >= 9 && !realWords.has(t.toLowerCase())) fused.push(`${t} ← ${s0.slice(0, 50)}`);
+      }
+    }
+    expect(fused).toEqual([]);
+    // …and no English author note rides a learner line (r01 still showed
+    // «the two family trees» as the reading of the optional family-tree card).
+    const ENGLISH = /\b(the|and|of|with|for|ladder|trees?|family|other|person|people)\b/i;
+    expect(
+      strings(l02()).filter((s0) => /^[A-Za-z][A-Za-z ,.·→/()]*$/.test(s0) && /\s/.test(s0) && ENGLISH.test(s0)),
+    ).toEqual([]);
     expect(strings(l02()).filter((s) => s.includes('じゃありません'))).toEqual([]);
   });
 });
@@ -343,5 +375,65 @@ describe('L3-0026 / L3-0027 — full-expression options and honest tile counts',
     for (const ex of Object.values(l02().exercises) as Exercise[]) {
       expect(ex.feedback?.f1Fa ?? '', `${ex.id} f1 «دو قطعه»`).not.toContain('دو قطعه');
     }
+  });
+});
+
+describe('L3-0040..L3-0045 — CP12 production re-test (release 1.1.0-hanaso59-r01)', () => {
+  it('L3-0045: no authoring goal id reaches the learner as a rule-card pattern line', () => {
+    const JA = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF]/;
+    for (const ch of [l02(), fm01()])
+      for (const st of ch.stations)
+        for (const b of blocksOf(st))
+          if ((b as { kind?: string }).kind === 'rule-card') {
+            const pattern = ((b as { patternJa?: unknown }).patternJa ?? '') as string;
+            expect(pattern === '' || JA.test(pattern), `${st.slug}/${(b as { id?: string }).id}: «${pattern}»`).toBe(
+              true,
+            );
+          }
+  });
+  it('L3-0021 (re-test): the key-phrase caption is a whole phrase, never a bare prefix', () => {
+    const st = l02().stations.find((s) => s.slug === 'stn-l02-23-expr-family-size')!;
+    expect(
+      blocksOf(st)
+        .map((b) => bodyOf(b))
+        .join('\n'),
+    ).toContain('عبارت کلیدی: ごかぞく');
+  });
+  it('L3-0042: a meaning-check prompt never repeats the reading the ruby already shows', () => {
+    const doubled = (Object.values(l02().exercises) as Exercise[])
+      .filter((ex) => /[\u4E00-\u9FFF]（[\u3040-\u30FF]+）/.test(ex.promptFa))
+      .map((ex) => `${ex.id}: ${ex.promptFa}`);
+    expect(doubled).toEqual([]);
+  });
+  it('L3-0041: every authored blank run renders as the one blank glyph', () => {
+    expect(displayBlank('しごと__ しりょう')).toBe('しごと＿＿ しりょう');
+    expect(displayBlank('わたしの ___です。')).toBe('わたしの ＿＿です。');
+    expect(displayBlank('そう___か。')).toBe('そう＿＿か。');
+    expect(displayBlank('かいしゃの')).toBe('かいしゃの');
+    expect(displayBlank('そう_か。')).toBe('そう_か。'); // one underscore is not a blank run
+  });
+});
+
+describe('L3-0019 — the hub coverage line counts what the hub shows (CP12 re-test)', () => {
+  it('single-word lesson expressions (そうですか، わかりました) count on both sides of the line', async () => {
+    const stores = await import('@/lib/poc/stores');
+    vi.spyOn(stores, 'getVocabSrsStore').mockReturnValue({ listCards: async () => [] } as never);
+    vi.spyOn(stores, 'getStationProgressStore').mockReturnValue({
+      listForUser: async () => [{ stationSlug: 'stn-fm01-reactions', status: 'completed' }],
+    } as never);
+    vi.spyOn(stores, 'getFsrsReviewStore').mockReturnValue({
+      listCards: async () => [
+        { kind: 'chrk', itemId: 'chrk-fm01-soodesuka' }, // the fsrs id the learner's card really carries
+        { kind: 'chrk', itemId: 'chrk-fm01-wakarimashita' },
+        { kind: 'chrk', itemId: 'chrk-gomenkudasai' }, // hosted by Lesson 2 station 02 — not completed here
+      ],
+    } as never);
+    const { countChapterVocabCoverage } = await import('@/modules/review/coverage');
+    const cov = await countChapterVocabCoverage('learner-1');
+    vi.restoreAllMocks();
+    const words = cov.chapters.reduce((a, c) => a + c.taught, 0);
+    // the reactions station hosts exactly two expressions, both single-word → +2
+    expect(cov.taught).toBe(words + 2);
+    expect(cov.enrolled).toBe(cov.chapters.reduce((a, c) => a + c.enrolled, 0) + 2);
   });
 });

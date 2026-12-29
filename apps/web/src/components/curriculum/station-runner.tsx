@@ -2629,9 +2629,11 @@ function BlockView({
           {/* THE WORD LAW — the pattern display goes through the ONE shared
               renderer (kana-only patterns render as-is — the single legal
               form; a kanji pattern follows the taught-state law). */}
-          <JaBlock className="text-h3 font-bold text-indigo">
-            <WordFormText term={block.patternJa} surface="rule-card-pattern" />
-          </JaBlock>
+          {block.patternJa ? (
+            <JaBlock className="text-h3 font-bold text-indigo">
+              <WordFormText term={block.patternJa} surface="rule-card-pattern" />
+            </JaBlock>
+          ) : null}
           <h3 className="mt-2 text-body font-bold">
             <MixedFaJaText text={block.titleFa} />
           </h3>

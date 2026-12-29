@@ -26,6 +26,7 @@ import type {
   ExpressionItem,
   IdiomItem,
 } from '@/modules/curriculum/types';
+import { displayBlank } from '@/modules/curriculum/blank';
 import { KANJI_ITEMS_BY_LITERAL, kanjiFsrsCardIds } from '@/modules/curriculum/kanji';
 import { ENGINE_CONFIG } from './engine-config';
 /* N5-LESSON-02-INTEGRATION 2026-12: the S-3 packet interleaver reuses the EQA's
@@ -75,9 +76,11 @@ function displayBlock(step: EngineStep, chapter: EngineChapter): TeachingBlock {
      * title nor Persian text is the exercise's key sentence shown after the
      * answer; it gets a learner-facing heading. */
     titleFa: titled ? card!.titleFa! : (card?.textFa ?? LEARNER_TITLE_FALLBACK),
+    /* LEARNER-QA L3-0041: the authored blank (`__` / `＿`) reaches the learner
+     * as the one blank glyph; the raw card text still feeds clozeTokens above. */
     bodyFa: [
       titled ? card!.textFa : null,
-      card?.textJa,
+      card?.textJa ? displayBlank(card.textJa) : null,
       card?.reading,
       /* LEARNER-QA L3-0022: the authoring meta word is gone; the learner reads
        * the highlighted run as the scene's key phrase. */
@@ -338,7 +341,10 @@ function compileStation(
           blocks.push({
             kind: 'rule-card',
             id: `rc-${step.id}`,
-            patternJa: card?.textJa ?? card?.reading ?? step.goal,
+            /* LEARNER-QA L3-0045: the goal id is an AUTHORING code — it must never
+               reach the learner as the pattern line («words» headed two Lesson-2
+               prose cards on production). A card without a pattern is prose. */
+            patternJa: displayBlank(card?.textJa ?? card?.reading ?? ''),
             /* L02-QUALITY-REMEDIATION 2026-12: an authored short title wins; the
              * historical fallback (the body's first 80 chars) stays for cards
              * authored before the fm01 shape. */

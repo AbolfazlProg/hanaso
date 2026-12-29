@@ -1131,7 +1131,7 @@ export const fa = {
     gateNextQuestion: 'پرسش بعدی',
     /* LEARNER-QA L3-0034/L3-0036 */
     gateRetry: 'آزمون دوباره',
-    gateAnsweredCount: 'پاسخ‌داده‌شده:',
+    gateAnsweredCount: 'پاسخ‌داده‌شده',
     gateSeeResult: 'دیدن نتیجهٔ آزمون',
     gateCorrectTitle: 'درست!',
     gateIncorrectTitle: 'نادرست',

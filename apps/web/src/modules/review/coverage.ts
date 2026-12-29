@@ -16,7 +16,6 @@
  */
 import { CHAPTERS } from '@/modules/curriculum';
 import { getFsrsReviewStore, getStationProgressStore, getVocabSrsStore } from '@/lib/poc/stores';
-import { categoryOfLegacyItem } from '@/modules/review/unified-queue';
 import { VOCAB_WORD_SOURCE, isVocabReviewChapter } from '@/modules/vocab-srs/eligibility';
 
 /** The legacy FSRS card fields the coverage line reads (kind + enrolling station). */
@@ -72,13 +71,28 @@ export async function countChapterVocabCoverage(learnerId: string): Promise<Voca
    * numbers now carry the same single-word expression cards, so the integrity
    * check (enrolled == taught) is the one the learner can verify on screen. */
   const legacyExpressionIds = new Set(legacyCards.filter((c) => c.kind === 'chrk').map((c) => c.itemId));
-  let singleWordExpressions = 0;
+  /* CP12 (production r01): the two-label law was read through the review-card
+   * registry, which resolves to «unknown» on the server until its index is
+   * built — the line still read «۸۴» next to «۹۳ کارت در مخزن». The authored
+   * term is content data: a chrk expression whose Japanese has no space is a
+   * word (the same law the library applies), read straight from the chapter. */
+  type Expr = { id: string; ja?: string; fsrs?: { chrk?: string } };
+  const expressionById = new Map<string, Expr>();
+  for (const chapter of CHAPTERS)
+    for (const e of (chapter as { expressions?: Expr[] }).expressions ?? []) expressionById.set(e.id, e);
+  const countedSingleWords = new Set<string>();
   for (const chapter of CHAPTERS) {
     for (const station of chapter.stations as Station[]) {
       if (!completed.has(station.slug)) continue;
       for (const block of station.blocks ?? []) {
-        if (block.kind !== 'expression-card' || !legacyExpressionIds.has(block.expressionId)) continue;
-        if (categoryOfLegacyItem(block.expressionId, 'chrk') === 'vocab') singleWordExpressions += 1;
+        if (block.kind !== 'expression-card') continue;
+        /* the block names the content id; the learner's card carries the fsrs id
+         * (Lesson 1: chrk-soodesuka → chrk-fm01-soodesuka) — match either. */
+        const expr = expressionById.get(block.expressionId);
+        const cardId = expr?.fsrs?.chrk ?? block.expressionId;
+        if (!legacyExpressionIds.has(cardId) && !legacyExpressionIds.has(block.expressionId)) continue;
+        const term = expr?.ja ?? '';
+        if (term && !/\s/.test(term)) countedSingleWords.add(cardId);
       }
     }
   }
@@ -88,6 +102,8 @@ export async function countChapterVocabCoverage(learnerId: string): Promise<Voca
     taught: words.filter((w) => (VOCAB_WORD_SOURCE.get(w)?.stations ?? []).some((st) => completed.has(st))).length,
     enrolled: words.filter((w) => enrolledWords.has(w)).length,
   }));
+  /* one card, one count — the same expression may be hosted by two stations */
+  const singleWordExpressions = countedSingleWords.size;
   const taught = chapters.reduce((a, c) => a + c.taught, 0) + singleWordExpressions;
   const enrolled = chapters.reduce((a, c) => a + c.enrolled, 0) + singleWordExpressions;
   return { taught, enrolled, chapters };
