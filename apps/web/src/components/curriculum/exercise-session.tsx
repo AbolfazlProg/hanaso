@@ -33,6 +33,7 @@ import { ArrowRight, CheckCircle2, CircleAlert, Ear, Lightbulb, Volume2 } from '
 import { EXPERIENCE } from '@/config/experience';
 import { fa } from '@/messages/fa';
 import type { ClientExercise } from '@/modules/curriculum/grading';
+import { displayBlank } from '@/modules/curriculum/blank';
 import { mergeEliminated } from '@/modules/curriculum/station-walk';
 import { gradeExerciseAnswer } from '@/modules/curriculum/grading';
 import type { ExerciseAnswerPayload } from '@/modules/curriculum/grading';
@@ -908,7 +909,7 @@ export function ExerciseSession({
           the fragments are isolated islands and never scramble the Persian
           flow (the raw render was the early-lesson RTL complaint). */}
       <p className="ja-instruct text-body font-medium">
-        <SmartMixedFaJaText text={ex.promptFa} />
+        <SmartMixedFaJaText text={displayBlank(ex.promptFa)} />
       </p>
 
       {/* Addendum-5 §3 — a LISTENING question: the sound IS the question. It
@@ -1012,7 +1013,7 @@ export function ExerciseSession({
                learner-aware furigana law (kanji prompts like 人 stay plain —
                a ruby over a quiz glyph could leak the answer). */
             <JaBlock className="text-lead">
-              <SmartJaText text={ex.promptJa} />
+              <SmartJaText text={displayBlank(ex.promptJa ?? '')} />
             </JaBlock>
           )}
           {ex.promptJaReading && ex.promptJa && feedback && (

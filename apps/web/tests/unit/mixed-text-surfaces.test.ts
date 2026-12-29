@@ -25,7 +25,9 @@ describe('CP-3 — the early-lesson mixed-text surfaces render through the engin
     // a RAW JSX child (>{ex.promptFa}<) is forbidden — the engine form
     // (text={ex.promptFa}) is the only legal occurrence
     expect(s).not.toMatch(/>\s*\{ex\.promptFa\}\s*</);
-    expect(s).toContain('<SmartMixedFaJaText text={ex.promptFa} />');
+    // LEARNER-QA L3-0041: the prompt still goes through the engine — now with
+    // the authored blank normalised to the one blank glyph.
+    expect(s).toContain('<SmartMixedFaJaText text={displayBlank(ex.promptFa)} />');
     expect(s).toContain('<SmartMixedFaJaText text={feedback.reveal} />');
   });
 

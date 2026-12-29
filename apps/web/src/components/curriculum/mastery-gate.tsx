@@ -20,6 +20,7 @@ import Link from 'next/link';
 import { ArrowLeft, Ear, Loader2, Repeat2, RotateCcw, Volume2 } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import type { ClientExercise } from '@/modules/curriculum/grading';
+import { displayBlank } from '@/modules/curriculum/blank';
 import { JaBlock } from '@/components/patterns/ja-block';
 import { SmartJaText, SmartMixedFaJaText } from '@/components/patterns/smart-ja-text';
 import { LineAudioButton } from './line-audio-button';
@@ -343,7 +344,7 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
             fragments («この جمله چه می‌گوید؟») — the shared mixed-run engine
             isolates the runs (this raw render was the early-lesson RTL bug). */}
         <p className="ja-instruct text-body font-medium">
-          <SmartMixedFaJaText text={ex.promptFa} />
+          <SmartMixedFaJaText text={displayBlank(ex.promptFa)} />
         </p>
 
         {/* TASK-HANASO-25 (BUG-001): the listening question's own sound — replay
@@ -422,7 +423,7 @@ export function MasteryGate({ chapterSlug, exercises, audioByLine, audioAvailabl
               </JaBlock>
             ) : (
               <JaBlock className="text-lead">
-                <SmartJaText text={ex.promptJa ?? ''} />
+                <SmartJaText text={displayBlank(ex.promptJa ?? '')} />
               </JaBlock>
             )}
           </div>

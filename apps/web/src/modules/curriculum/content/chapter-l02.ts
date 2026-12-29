@@ -1795,7 +1795,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-w1',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__かいしゃの ラジです。\nعبارت کلیدی: おなじ',
+          bodyFa: '＿＿かいしゃの ラジです。\nعبارت کلیدی: おなじ',
         },
         {
           kind: 'vocab-card',
@@ -1817,7 +1817,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-w3',
           titleFa: 'شرکت، کار، مدارک',
           bodyFa:
-            'かいしゃ سازمان و محل کار است؛ しごと خودِ کار و مسئولیت. しりょう یعنی برگه‌ها و مطالب آماده برای کار یا جلسه — راج مدارکِ کارِ فردا را می‌آورد.\nしごとの しりょう\nshigotono shiryoo\nعبارت کلیدی: しごと · しりょう',
+            'かいしゃ سازمان و محل کار است؛ しごと خودِ کار و مسئولیت. しりょう یعنی برگه‌ها و مطالب آماده برای کار یا جلسه — راج مدارکِ کارِ فردا را می‌آورد.\nしごとの しりょう\nshigoto no shiryoo\nعبارت کلیدی: しごと · しりょう',
         },
         {
           kind: 'exercise',
@@ -1839,7 +1839,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-w6',
           titleFa: '〜の: کسرهٔ اضافه',
           bodyFa:
-            'اسم اول را به اسم دوم وصل می‌کند: わたしの かいしゃ (شرکتِ من) · しごとの しりょう (مدارکِ کار). の همیشه «مالِ» نیست — رابطه را بافت روشن می‌کند.\nわたし __ かいしゃ\nعبارت کلیدی: の',
+            'اسم اول را به اسم دوم وصل می‌کند: わたしの かいしゃ (شرکتِ من) · しごとの しりょう (مدارکِ کار). の همیشه «مالِ» نیست — رابطه را بافت روشن می‌کند.\nわたし ＿＿ かいしゃ\nعبارت کلیدی: の',
         },
         {
           kind: 'exercise',
@@ -1850,7 +1850,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-w7',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'しごと __ しりょう\nshigoto no shiryoo\nعبارت کلیدی: の',
+          bodyFa: 'しごと ＿＿ しりょう\nshigoto no shiryoo\nعبارت کلیدی: の',
         },
         {
           kind: 'exercise',
@@ -1862,7 +1862,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-w8',
           titleFa: 'الگوی اصلی',
           bodyFa:
-            'اسم ۱ + の + اسم ۲: おなじ かいしゃの ラジです = «راجِ شرکتِ مشترک» — نمونهٔ حل‌شدهٔ درس.\nわたしの __です。',
+            'اسم ۱ + の + اسم ۲: おなじ かいしゃの ラジです = «راجِ شرکتِ مشترک» — نمونهٔ حل‌شدهٔ درس.\nわたしの ＿＿です。',
         },
       ],
       fsrsItems: [],
@@ -1926,7 +1926,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-o1',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。',
+          bodyFa: '＿＿です。',
         },
         {
           kind: 'vocab-card',
@@ -1947,7 +1947,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-o2',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。',
+          bodyFa: '＿＿です。',
         },
         {
           kind: 'scene',
@@ -1965,7 +1965,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-o4',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。',
+          bodyFa: '＿＿です。',
         },
         {
           kind: 'exercise',
@@ -1976,7 +1976,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-o5',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。\nshashin desu\nعبارت کلیدی: しゃしん',
+          bodyFa: '＿＿です。\nshashin desu\nعبارت کلیدی: しゃしん',
         },
         {
           kind: 'exercise',
@@ -1988,7 +1988,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-o6',
           titleFa: 'جمع‌بندی اشیا',
           bodyFa:
-            'جفت مهم: かさ چتر است و かばん کیف · ざっし مجله و しんぶん روزنامه‌اند؛ しゃしん عکس است. کانجی‌ها را فقط می‌شناسی؛ خوانش کانا معیار است.\n__です。',
+            'جفت مهم: かさ چتر است و かばん کیف · ざっし مجله و しんぶん روزنامه‌اند؛ しゃしん عکس است. کانجی‌ها را فقط می‌شناسی؛ خوانش کانا معیار است.\n＿＿です。',
         },
       ],
       fsrsItems: [],
@@ -2057,7 +2057,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-v2',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__、そうですか。',
+          bodyFa: '＿＿、そうですか。',
         },
         {
           kind: 'scene',
@@ -2075,7 +2075,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-v4',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'おちゃです。__。',
+          bodyFa: 'おちゃです。＿＿。',
         },
         {
           kind: 'exercise',
@@ -2161,7 +2161,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-d1',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。',
+          bodyFa: '＿＿です。',
         },
         {
           kind: 'vocab-card',
@@ -2177,7 +2177,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-d2',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。',
+          bodyFa: '＿＿です。',
         },
         {
           kind: 'scene',
@@ -2195,7 +2195,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-d4',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。',
+          bodyFa: '＿＿です。',
         },
         {
           kind: 'exercise',
@@ -2206,7 +2206,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-d5',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。\njuusu desu',
+          bodyFa: '＿＿です。\njuusu desu',
         },
         {
           kind: 'exercise',
@@ -2218,7 +2218,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-d6',
           titleFa: 'جمع‌بندی نوشیدنی‌ها',
           bodyFa:
-            'おちゃ چای سبز، こうちゃ چای سیاه، みず آب و ジュース آب‌میوه. این واژه‌ها در ایستگاه ۱۴ برای تمرین これ/それ/あれ استفاده می‌شوند.\n__です。どうぞ。',
+            'おちゃ چای سبز، こうちゃ چای سیاه، みず آب و ジュース آب‌میوه. این واژه‌ها در ایستگاه ۱۴ برای تمرین これ/それ/あれ استفاده می‌شوند.\n＿＿です。どうぞ。',
         },
       ],
       fsrsItems: [],
@@ -2259,7 +2259,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'rule-card',
           id: 'rc-t0',
-          patternJa: 'words',
+          patternJa: '',
           titleFa: 'متن را دوباره ببین',
           bodyFa:
             'این نسخه متنی است — صدای ضبط‌شده ندارد. قرار نیست جمله‌ها را حفظ کنی؛ باید بفهمی هر عبارت در کدام لحظهٔ بازدید می‌آید و چه کسی آن را می‌گوید.',
@@ -2270,7 +2270,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           patternJa: 'ごめんください。→ おじゃまします。→ いただきます。',
           titleFa: 'زنجیرهٔ بازدید (نوبت‌های ۱ تا ۱۰)',
           bodyFa:
-            'اعلام حضور → پرسش میزبان → معرفی با شرکت مشترک → تحویل مدارکِ فردا → دعوت به ورود → ادبِ ورود → پذیرایی با چای.\nごめんください。→ おじゃまします。→ いただきます。\ngomenkudasai → doozo haittekudasai → ojamashimasu → ochadesu doozo',
+            'اعلام حضور → پرسش میزبان → معرفی با شرکت مشترک → تحویل مدارکِ فردا → دعوت به ورود → ادبِ ورود → پذیرایی با چای.\nごめんください。→ おじゃまします。→ いただきます。\ngomen kudasai → doozo haitte kudasai → ojama shimasu → ocha desu, doozo',
         },
         {
           kind: 'exercise',
@@ -2300,7 +2300,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-t4',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__ はいってください。\nعبارت کلیدی: どうぞ',
+          bodyFa: '＿＿ はいってください。\nعبارت کلیدی: どうぞ',
         },
         {
           kind: 'exercise',
@@ -2377,7 +2377,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-p3',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。',
+          bodyFa: '＿＿です。',
         },
         {
           kind: 'exercise',
@@ -2388,7 +2388,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-p4',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__。',
+          bodyFa: '＿＿。',
         },
         {
           kind: 'exercise',
@@ -2404,7 +2404,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-p6',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'おちゃです。__。',
+          bodyFa: 'おちゃです。＿＿。',
         },
         {
           kind: 'scene',
@@ -2618,7 +2618,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-a1',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__ かさ\nعبارت کلیدی: あの',
+          bodyFa: '＿＿ かさ\nعبارت کلیدی: あの',
         },
         {
           kind: 'vocab-card',
@@ -2644,7 +2644,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-a2',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__ は やまださんのです。\nعبارت کلیدی: それ',
+          bodyFa: '＿＿ は やまださんのです。\nعبارت کلیدی: それ',
         },
         {
           kind: 'vocab-card',
@@ -2719,7 +2719,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-h0',
           titleFa: 'پرسش عنوان فصل',
           bodyFa:
-            'この ひとは だれですか = «این شخص کیست؟». ひと یعنی شخص؛ کانجی 人 را در واژه‌های ملیت درس اول دیدی. だれ پرسش هویت است و از どなた مستقیم‌تر.\nこのひとは だれですか。\nkonohitowa daredesuka\nعبارت کلیدی: ひと · だれ',
+            'この ひとは だれですか = «این شخص کیست؟». ひと یعنی شخص؛ کانجی 人 را در واژه‌های ملیت درس اول دیدی. だれ پرسش هویت است و از どなた مستقیم‌تر.\nこのひとは だれですか。\nkono hito wa dare desu ka\nعبارت کلیدی: ひと · だれ',
         },
         {
           kind: 'vocab-card',
@@ -2741,7 +2741,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-h2',
           titleFa: 'پرسش عنوان فصل',
           bodyFa:
-            'このひとは だれですか فعلاً یک پرسش آماده است؛ قاعدهٔ この + اسم در ایستگاه بعدی می‌آید. だれ خنثی و مستقیم است؛ どなた (درس اول) مؤدبانه‌تر.\nこのひとは だれですか。\nkonohitowa daredesuka\nعبارت کلیدی: このひと',
+            'このひとは だれですか فعلاً یک پرسش آماده است؛ قاعدهٔ この + اسم در ایستگاه بعدی می‌آید. だれ خنثی و مستقیم است؛ どなた (درس اول) مؤدبانه‌تر.\nこのひとは だれですか。\nkono hito wa dare desu ka\nعبارت کلیدی: このひと',
         },
         {
           kind: 'exercise',
@@ -2752,7 +2752,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-h3',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'あのかたは __ですか。',
+          bodyFa: 'あのかたは ＿＿ですか。',
         },
         {
           kind: 'exercise',
@@ -3043,7 +3043,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-m6',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'これは __ みずですか。\nkore wa dare no mizu desuka\nعبارت کلیدی: だれの',
+          bodyFa: 'これは ＿＿ みずですか。\nkore wa dare no mizu desuka\nعبارت کلیدی: だれの',
         },
         {
           kind: 'exercise',
@@ -3183,7 +3183,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-n5',
           titleFa: 'ですか اطلاعات می‌خواهد؛ ですね تأیید می‌خواهد.',
-          bodyFa: 'これは みず__。',
+          bodyFa: 'これは みず＿＿。',
         },
         {
           kind: 'exercise',
@@ -3194,7 +3194,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-n6',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'あの ざっしです__。\nano zasshi desu ne\nعبارت کلیدی: ね',
+          bodyFa: 'あの ざっしです＿＿。\nano zasshi desu ne\nعبارت کلیدی: ね',
         },
         {
           kind: 'exercise',
@@ -3314,7 +3314,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-f5',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'この ひとは わたしの __です。',
+          bodyFa: 'この ひとは わたしの ＿＿です。',
         },
         {
           kind: 'exercise',
@@ -3325,7 +3325,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-f6',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'わたし __ はは\nwatashino haha\nعبارت کلیدی: の',
+          bodyFa: 'わたし ＿＿ はは\nwatashi no haha\nعبارت کلیدی: の',
         },
         {
           kind: 'exercise',
@@ -3336,7 +3336,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-f7',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'この ひとは わたしの __ です。\nkonohitowa watashino chichi desu\nعبارت کلیدی: ちち',
+          bodyFa: 'この ひとは わたしの ＿＿ です。\nkono hito wa watashi no chichi desu\nعبارت کلیدی: ちち',
         },
         {
           kind: 'exercise',
@@ -3348,7 +3348,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-f8',
           titleFa: 'جملهٔ درس، اکنون قابل تحلیل',
           bodyFa:
-            'その ひとは わたしの ちちです = «آن شخص (نزدیک تو)، پدرِ من است». با の نسبت را می‌سازی: わたしの はは.\nわたしと __の ふたりです。',
+            'その ひとは わたしの ちちです = «آن شخص (نزدیک تو)، پدرِ من است». با の نسبت را می‌سازی: わたしの はは.\nわたしと ＿＿の ふたりです。',
         },
       ],
       fsrsItems: [],
@@ -3386,7 +3386,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-q0',
           titleFa: 'خانوادهٔ شخص دیگر',
           bodyFa:
-            'دربارهٔ خانوادهٔ مخاطب، ژاپنی صورت‌های محترمانه به کار می‌برد. راج در مکالمه همین را گفت: おかあさんですか、きれいですね.\nおかあさんですか、きれいですね。\nokaasandesuka kireedesune\nعبارت کلیدی: おかあさん · きれい',
+            'دربارهٔ خانوادهٔ مخاطب، ژاپنی صورت‌های محترمانه به کار می‌برد. راج در مکالمه همین را گفت: おかあさんですか、きれいですね.\nおかあさんですか、きれいですね。\no kaasan desu ka. kiree desu ne\nعبارت کلیدی: おかあさん · きれい',
         },
         {
           kind: 'scene',
@@ -3414,14 +3414,14 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-q2',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'この ひとは __ ですか。\nkonohitowa otootosan desuka\nعبارت کلیدی: おとうとさん',
+          bodyFa: 'この ひとは ＿＿ ですか。\nkono hito wa otooto san desu ka\nعبارت کلیدی: おとうとさん',
         },
         {
           kind: 'scene',
           id: 'sc-q3',
           titleFa: 'صفت な: きれい',
           bodyFa:
-            'きれい یعنی «زیبا» و «تمیز و مرتب». در این فصل فقط کاربرد خبری سنجیده می‌شود: きれいです / きれいですね.\nきれいですね。\nkireedesune\nعبارت کلیدی: きれい',
+            'きれい یعنی «زیبا» و «تمیز و مرتب». در این فصل فقط کاربرد خبری سنجیده می‌شود: きれいです / きれいですね.\nきれいですね。\nkiree desu ne\nعبارت کلیدی: きれい',
         },
         {
           kind: 'vocab-card',
@@ -3447,7 +3447,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-q4b',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'あの かばんは きれい__。\nano kabanwa kiree desu ne\nعبارت کلیدی: きれい',
+          bodyFa: 'あの かばんは きれい＿＿。\nano kaban wa kiree desu ne\nعبارت کلیدی: きれい',
         },
         {
           kind: 'vocab-card',
@@ -3469,7 +3469,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-q5',
           titleFa: 'مقایسه را به یاد بسپار',
           bodyFa:
-            'はは/おかあさん · ちち/おとうさん · あに/おにいさん · おとうと/おとうとさん · つま/おくさん. این تفاوت به زاویهٔ رابطه و ادب مربوط است، نه ارزش‌گذاری.\nこの ひとは __です。',
+            'はは/おかあさん · ちち/おとうさん · あに/おにいさん · おとうと/おとうとさん · つま/おくさん. این تفاوت به زاویهٔ رابطه و ادب مربوط است، نه ارزش‌گذاری.\nこの ひとは ＿＿です。',
         },
       ],
       fsrsItems: [],
@@ -3507,7 +3507,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-j0',
           titleFa: 'سه چیز کنار هم',
           bodyFa:
-            'یامادا خانواده‌اش را معرفی می‌کند: فهرست اعضا، عددِ کل و پرسشِ متقابل. ちち、はは、あにと わたしです。ぜんぶで よにんです — «پدر، مادر، برادر بزرگ‌تر و من؛ در مجموع چهار نفریم.»\nちち、はは、あにと わたしです。\nchichi haha anito watashidesu\nعبارت کلیدی: と',
+            'یامادا خانواده‌اش را معرفی می‌کند: فهرست اعضا، عددِ کل و پرسشِ متقابل. ちち、はは、あにと わたしです。ぜんぶで よにんです — «پدر، مادر، برادر بزرگ‌تر و من؛ در مجموع چهار نفریم.»\nちち、はは、あにと わたしです。\nchichi, haha, ani to watashi desu\nعبارت کلیدی: と',
         },
         {
           kind: 'scene',
@@ -3546,7 +3546,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-j4',
           titleFa: 'فهرست‌سازی با と',
           bodyFa:
-            'وقتی چند اسم را فهرست می‌کنی، と معمولاً پیش از عضو آخر می‌آید: ちち、はは、あにと わたし. عدد در ایستگاه‌های ۲۰ تا ۲۳ اضافه می‌شود.\nちち、はは、あにと わたし\nchichi haha anito watashi\nعبارت کلیدی: と',
+            'وقتی چند اسم را فهرست می‌کنی، と معمولاً پیش از عضو آخر می‌آید: ちち、はは、あにと わたし. عدد در ایستگاه‌های ۲۰ تا ۲۳ اضافه می‌شود.\nちち、はは、あにと わたし\nchichi, haha, ani to watashi\nعبارت کلیدی: と',
         },
         {
           kind: 'exercise',
@@ -3598,7 +3598,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'rule-card',
           id: 'rc-y0',
-          patternJa: 'words',
+          patternJa: '',
           titleFa: 'واکهٔ کشیده در نوشتار',
           bodyFa:
             'در بعضی واژه‌های خانواده یک واکه کشیده تلفظ می‌شود؛ در کانا نشانه‌اش دو کانای واکه‌ای پشت سر هم است. فعلاً فقط شکل نوشتاری را تشخیص می‌دهیم.',
@@ -3705,7 +3705,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-x2',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '7 = __',
+          bodyFa: '7 = ＿＿',
         },
         {
           kind: 'vocab-card',
@@ -3731,7 +3731,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-x4',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '4 = __',
+          bodyFa: '4 = ＿＿',
         },
         {
           kind: 'vocab-card',
@@ -3757,7 +3757,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-x5',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。\njuu desu',
+          bodyFa: '＿＿です。\njuu desu',
         },
         {
           kind: 'vocab-card',
@@ -3783,7 +3783,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-x6b',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '10 = __',
+          bodyFa: '10 = ＿＿',
         },
         {
           kind: 'exercise',
@@ -3795,7 +3795,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-x6',
           titleFa: 'بسته‌های خواندن',
           bodyFa:
-            '۰ تا ۱۰ را در بسته‌های کوچک بخوان. برای ۴/۷/۹ خوانش پایه よん/なな/きゅう، مگر در ترکیب‌های ثابت. しちにん هم رایج است، اما پاسخ هدف این درس ななにん است.\n4:00 = __',
+            '۰ تا ۱۰ را در بسته‌های کوچک بخوان. برای ۴/۷/۹ خوانش پایه よん/なな/きゅう، مگر در ترکیب‌های ثابت. しちにん هم رایج است، اما پاسخ هدف این درس ななにん است.\n4:00 = ＿＿',
         },
       ],
       fsrsItems: [],
@@ -3875,7 +3875,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-c3',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '99 = __',
+          bodyFa: '99 = ＿＿',
         },
         {
           kind: 'exercise',
@@ -3891,7 +3891,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-c6',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '100 = __',
+          bodyFa: '100 = ＿＿',
         },
         {
           kind: 'exercise',
@@ -3968,7 +3968,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-z2',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'わたしと つまの __です。',
+          bodyFa: 'わたしと つまの ＿＿です。',
         },
         {
           kind: 'vocab-card',
@@ -3984,7 +3984,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-z3',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '__です。',
+          bodyFa: '＿＿です。',
         },
         {
           kind: 'exercise',
@@ -3995,7 +3995,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-z4',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'わたしと つまの __ です。\nwatashito tsumano futari desu\nعبارت کلیدی: ふたり',
+          bodyFa: 'わたしと つまの ＿＿ です。\nwatashi to tsuma no futari desu\nعبارت کلیدی: ふたり',
         },
         {
           kind: 'exercise',
@@ -4012,7 +4012,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-z6',
           titleFa: 'جدول ۱ تا ۱۰ نفر',
           bodyFa:
-            'ひとり و ふたり ویژه‌اند؛ از سه نفر به بعد عدد＋にん. برای پرسیدن تعداد: なんにん. しちにん هم رایج است اما پاسخ هدف تمرین ななにん است.\nごかぞくは __ ですか。',
+            'ひとり و ふたり ویژه‌اند؛ از سه نفر به بعد عدد＋にん. برای پرسیدن تعداد: なんにん. しちにん هم رایج است اما پاسخ هدف تمرین ななにん است.\nごかぞくは ＿＿ ですか。',
         },
       ],
       fsrsItems: [],
@@ -4048,7 +4048,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-e0',
           titleFa: 'پرسش محور فصل',
           bodyFa:
-            'ごかぞくは なんにんですか = «خانواده‌تان چند نفر است؟». پاسخ می‌تواند اعضا را فهرست کند و بعد تعداد را بگوید: ちち、はは、あにと わたしです。ぜんぶで よにんです.\nごかぞくは なんにんですか。\ngo kazoku wa nan nin desu ka\nعبارت کلیدی: ご',
+            'ごかぞくは なんにんですか = «خانواده‌تان چند نفر است؟». پاسخ می‌تواند اعضا را فهرست کند و بعد تعداد را بگوید: ちち、はは、あにと わたしです。ぜんぶで よにんです.\nごかぞくは なんにんですか。\ngo kazoku wa nan nin desu ka\nعبارت کلیدی: ごかぞく',
         },
         {
           kind: 'expression-card',
@@ -4069,7 +4069,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-e2',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'ごかぞくは ＿ ですか。\nعبارت کلیدی: なんにん',
+          bodyFa: 'ごかぞくは ＿＿ ですか。\nعبارت کلیدی: なんにん',
         },
         {
           kind: 'exercise',
@@ -4227,7 +4227,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           patternJa: 'ちち、はは、あにと わたしです。ぜんぶで よにんです。',
           titleFa: 'معرفی خانوادهٔ خود',
           bodyFa:
-            'در گفت‌وگو با فرد بیرون از خانواده، واژه‌های فروستانانه مناسب‌اند: ちち、はは、あにと わたしです。ぜんぶで よにんです — «پدرم، مادرم، برادر بزرگ‌ترم و من؛ در مجموع چهار نفر».\nちち、はは、あにと わたしです。ぜんぶで よにんです。\nchichi haha anito watashidesu zembude yonindesu',
+            'در گفت‌وگو با فرد بیرون از خانواده، واژه‌های فروستانانه مناسب‌اند: ちち、はは、あにと わたしです。ぜんぶで よにんです — «پدرم، مادرم، برادر بزرگ‌ترم و من؛ در مجموع چهار نفر».\nちち、はは、あにと わたしです。ぜんぶで よにんです。\nchichi, haha, ani to watashi desu. zembu de yonin desu',
         },
         {
           kind: 'exercise',
@@ -4264,7 +4264,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-t5',
           titleFa: 'چک‌لیست',
           bodyFa:
-            'واژهٔ همسرِ خودِ گوینده درست است؟ تعداد دو نفر به شکل ふたり آمده؟ پیام قابل فهم است؟\nわたしと つまの ふたりです。\nwatashito tsumano futari desu\nعبارت کلیدی: つま · ふたり',
+            'واژهٔ همسرِ خودِ گوینده درست است؟ تعداد دو نفر به شکل ふたり آمده؟ پیام قابل فهم است؟\nわたしと つまの ふたりです。\nwatashi to tsuma no futari desu\nعبارت کلیدی: つま · ふたり',
         },
         {
           kind: 'exercise',
@@ -4354,7 +4354,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-u2b',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'お__さん\nعبارت کلیدی: おかあさん',
+          bodyFa: 'お＿＿さん\nعبارت کلیدی: おかあさん',
         },
         {
           kind: 'exercise',
@@ -4365,7 +4365,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-u3',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'この ひとは わたしの __ です。\nkono hito wa watashi no haha desu\nعبارت کلیدی: はは',
+          bodyFa: 'この ひとは わたしの ＿＿ です。\nkono hito wa watashi no haha desu\nعبارت کلیدی: はは',
         },
         {
           kind: 'writing-practice',
@@ -4463,7 +4463,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-v2b',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'お__さん\nعبارت کلیدی: おとうさん',
+          bodyFa: 'お＿＿さん\nعبارت کلیدی: おとうさん',
         },
         {
           kind: 'exercise',
@@ -4474,7 +4474,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-v3',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'この ひとは わたしの __ です。\nkonohitowa watashino chichi desu\nعبارت کلیدی: ちち',
+          bodyFa: 'この ひとは わたしの ＿＿ です。\nkono hito wa watashi no chichi desu\nعبارت کلیدی: ちち',
         },
         {
           kind: 'writing-practice',
@@ -4535,7 +4535,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           id: 'sc-o0',
           titleFa: 'دو درخت، دو زاویه',
           bodyFa:
-            'درخت «خانوادهٔ خودم» و درخت «خانوادهٔ شخص دیگر» یک چینش دارند و برچسب‌های متفاوت. انتخاب واژه به این بستگی دارد دربارهٔ خانوادهٔ چه کسی حرف می‌زنی.\nそふ · そぼ · あね · いもうと · おっと · むすこ · むすめ / おじいさん · おばあさん · おねえさん · いもうとさん · ごしゅじん\nthe two family trees',
+            'هر دو درخت یک چینش دارند و برچسب‌های متفاوت؛ واژه را با نگاه به اینکه دربارهٔ خانوادهٔ چه کسی حرف می‌زنی انتخاب کن.\nそふ · そぼ · あね · いもうと · おっと · むすこ · むすめ / おじいさん · おばあさん · おねえさん · いもうとさん · ごしゅじん\nsofu· sobo· ane· imooto· otto· musuko· musume / ojiisan· obaasan· oneesan· imootosan· goshujin',
         },
         {
           kind: 'vocab-card',
@@ -4642,7 +4642,8 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-o6',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: 'この ひとは やまださんの __です。\nkonohitowa yamadasanno goshujin desu\nعبارت کلیدی: ごしゅじん',
+          bodyFa:
+            'この ひとは やまださんの ＿＿です。\nkono hito wa yamada san no goshujin desu\nعبارت کلیدی: ごしゅじん',
         },
         {
           kind: 'vocab-card',
@@ -4714,7 +4715,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-n1',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '3 = __',
+          bodyFa: '3 = ＿＿',
         },
         {
           kind: 'exercise',
@@ -4725,7 +4726,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           kind: 'scene',
           id: 'sc-n2',
           titleFa: 'جملهٔ کلیدی',
-          bodyFa: '7 = __',
+          bodyFa: '7 = ＿＿',
         },
         {
           kind: 'exercise',
@@ -5123,7 +5124,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'n5-lesson-02:stn-l02-03-vocab-work:form',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'آیا 会社（かいしゃ）یعنی «خودِ کار»؟',
+      promptFa: 'آیا 会社 یعنی «خودِ کار»؟',
       options: [
         {
           id: 'o1',
@@ -5191,7 +5192,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'n5-lesson-02:stn-l02-03-vocab-work:meaning',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'آیا 資料（しりょう）یعنی «فردا»؟',
+      promptFa: 'آیا 資料 یعنی «فردا»؟',
       options: [
         {
           id: 'o1',
@@ -7208,7 +7209,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       difficulty: 2,
       promptFa: '«مادرِ من» را کامل کن: わたし__ はは',
       promptJa: 'わたし __ はは',
-      promptJaReading: 'watashino haha',
+      promptJaReading: 'watashi no haha',
       options: [
         {
           id: 'o1',
@@ -7247,7 +7248,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       promptFa:
         'جملهٔ درس: その ひとは わたしの ちちです — «آن شخص (نزدیک تو)، پدرِ من است». آیا واژهٔ ちち در جای خود درست است؟',
       promptJa: 'この ひとは わたしの __ です。',
-      promptJaReading: 'konohitowa watashino chichi desu',
+      promptJaReading: 'kono hito wa watashi no chichi desu',
       audioLineRef: 's-n5-lesson-02-l16',
       options: [
         {
@@ -7320,7 +7321,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       difficulty: 1,
       promptFa: '«این شخص برادر کوچک‌ترِ شماست؟» را کامل کن: この ひとは __ ですか。',
       promptJa: 'この ひとは __ ですか。',
-      promptJaReading: 'konohitowa otootosan desuka',
+      promptJaReading: 'kono hito wa otooto san desu ka',
       audioLineRef: 's-n5-lesson-02-l13',
       options: [
         {
@@ -7392,7 +7393,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       difficulty: 2,
       promptFa: 'جملهٔ درس: کیفی دور از تو و شنونده زیباست و می‌خواهی با لحن نرم بگویی: あの かばんは きれい__。',
       promptJa: 'あの かばんは きれい__。',
-      promptJaReading: 'ano kabanwa kiree desu ne',
+      promptJaReading: 'ano kaban wa kiree desu ne',
       options: [
         {
           id: 'o1',
@@ -7463,7 +7464,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       targetConcept: 'n5-lesson-02:stn-l02-18-vocab-family-aggregate:meaning',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'آیا 家族（かぞく）یعنی «و (در فهرست‌سازی)»؟',
+      promptFa: 'آیا 家族 یعنی «و (در فهرست‌سازی)»؟',
       options: [
         {
           id: 'o1',
@@ -8162,7 +8163,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       difficulty: 2,
       promptFa: 'آیا جملهٔ درس «わたしと つまの ふたりです» با شکلِ ویژهٔ دو نفر درست است؟',
       promptJa: 'わたしと つまの __ です。',
-      promptJaReading: 'watashito tsumano futari desu',
+      promptJaReading: 'watashi to tsuma no futari desu',
       audioLineRef: 's-n5-lesson-02-l17',
       options: [
         {
@@ -8718,7 +8719,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       difficulty: 2,
       promptFa: 'دوستت به سؤال تو پاسخ می‌دهد: «من و همسرم، دو نفریم». عبارت را از تایل‌ها بساز.',
       promptJa: 'わたしと つまの ふたりです。',
-      promptJaReading: 'watashito tsumano futari desu',
+      promptJaReading: 'watashi to tsuma no futari desu',
       audioLineRef: 's-n5-lesson-02-l17',
       chunks: [
         {
@@ -9004,7 +9005,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       difficulty: 2,
       promptFa: '«این شخص پدر من است» را با واژهٔ درست کامل کن: この ひとは わたしの __ です。',
       promptJa: 'この ひとは わたしの __ です。',
-      promptJaReading: 'konohitowa watashino chichi desu',
+      promptJaReading: 'kono hito wa watashi no chichi desu',
       options: [
         {
           id: 'o1',
@@ -9177,7 +9178,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       difficulty: 1,
       promptFa: '«این شخص همسرِ آقای یاماداست» را کامل کن: この ひとは やまださんの __です。',
       promptJa: 'この ひとは やまださんの __です。',
-      promptJaReading: 'konohitowa yamadasanno goshujin desu',
+      promptJaReading: 'kono hito wa yamada san no goshujin desu',
       options: [
         {
           id: 'o1',

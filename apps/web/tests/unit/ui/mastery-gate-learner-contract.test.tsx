@@ -97,6 +97,11 @@ describe('MasteryGate — the learner contract', () => {
     expect(text).toContain('＿＿');
     expect(text).not.toContain('しごとの しりょう');
     expect(screen.getByText(/پاسخ‌داده‌شده:/)).toBeTruthy();
+    // the counter reads «پاسخ‌داده‌شده: ۰ از ۲» — ONE separator colon (CP12
+    // regression on production: the label carried its own ':' and the JSX
+    // added a second one → «پاسخ‌داده‌شده::»).
+    expect(document.body.textContent ?? '').not.toContain('::');
+    expect(document.body.textContent ?? '').toMatch(/پاسخ‌داده‌شده: ۰ از ۲/);
   });
 
   it('feedback carries ONE «پاسخ درست» line and the failed result offers «آزمون دوباره»', async () => {
