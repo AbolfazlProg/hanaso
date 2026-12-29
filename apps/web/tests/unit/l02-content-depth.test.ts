@@ -234,3 +234,59 @@ describe('5 — grammar stations carry the Lesson-01 grammar shape', () => {
     });
   }
 });
+
+describe('6 — learner copy is learner-facing (question-comprehension audit)', () => {
+  /* everything the learner can read: slide text, exercise prompts, options,
+   * hints, reveal, distractor rationales, wrap-up items */
+  const strings: Array<{ where: string; text: string }> = [];
+  const push = (where: string, t: unknown) => typeof t === 'string' && strings.push({ where, text: t });
+  for (const st of l2.stations) {
+    push(`${st.slug}.objective`, st.objectiveFa);
+    for (const b of (
+      st as unknown as Array<Record<string, unknown>> extends never ? never : { blocks: Array<Record<string, unknown>> }
+    ).blocks ?? []) {
+      for (const k of ['titleFa', 'bodyFa']) push(`${st.slug}/${b.id}.${k}`, b[k]);
+      for (const it of (b.itemsFa as string[] | undefined) ?? []) push(`${st.slug}/${b.id}.item`, it);
+    }
+  }
+  for (const ex of Object.values(l2.exercises)) {
+    push(`${ex.id}.prompt`, ex.promptFa);
+    for (const o of ex.options ?? []) push(`${ex.id}.option.${o.id}`, o.label);
+    for (const f of ['f1Fa', 'f2HintFa', 'f3ExplainFa'] as const) push(`${ex.id}.${f}`, ex.feedback?.[f]);
+    for (const r of Object.values(ex.distractorRationaleFa ?? {})) push(`${ex.id}.rationale`, r);
+  }
+
+  it('the corpus is real', () => expect(strings.length).toBeGreaterThan(1500));
+
+  it('no internal slug reaches the learner (fm01, kj-rec, gr-…, stn-…)', () => {
+    const INTERNAL = /\bfm01\b|\bkj-[a-z]+|\bgr-[a-z]|^stn-|\bvoc-[a-z]|n5-lesson-0\d/;
+    const leaks = strings.filter((s) => INTERNAL.test(s.text)).map((s) => `${s.where}: ${s.text.slice(0, 60)}`);
+    expect(leaks).toEqual([]);
+  });
+
+  it('no author-facing note or untaught linguistics jargon', () => {
+    const META = /به زبان‌آموز|زبان‌آموز (باید|نگوییم)|یادداشت امانت‌داری|مرز پیش‌نیاز|\bدال\b|مورای|خودِ خود|چچی/;
+    const leaks = strings.filter((s) => META.test(s.text)).map((s) => `${s.where}: ${s.text.slice(0, 60)}`);
+    expect(leaks).toEqual([]);
+  });
+
+  it('every exercise prompt is one clear question (≤ 32 words, ends with punctuation or ؟)', () => {
+    const bad = (Object.values(l2.exercises) as Array<{ id: string; promptFa: string }>)
+      .filter(
+        (e) =>
+          tokens(e.promptFa).length > 32 || !/[.؟!…]$|[\u3040-\u30FF\u4E00-\u9FFF]$|[»)]$|\S$/.test(e.promptFa.trim()),
+      )
+      .map((e) => `${e.id} (${tokens(e.promptFa).length}w)`);
+    expect(bad).toEqual([]);
+  });
+
+  it('a distractor always carries its reason (never a bare wrong option)', () => {
+    const bare: string[] = [];
+    for (const ex of Object.values(l2.exercises)) {
+      if (!ex.options || ex.options.length < 2) continue;
+      for (const o of ex.options)
+        if (o.id !== ex.correctOptionId && !ex.distractorRationaleFa?.[o.id]) bare.push(`${ex.id}/${o.id}`);
+    }
+    expect(bare).toEqual([]);
+  });
+});
