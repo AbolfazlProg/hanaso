@@ -82,3 +82,10 @@ Audit: Lesson 1 + Lesson 2 + gate complete | 36 findings | 13 P2 | 7 P1 | 16 P3 
 - Content regenerated only through the official pipelines; no hand-edited generated file.
 
 Remediation: 35 fixed | 7 P1 | 13 P2 (1 open) | 16 P3 | 0 P0
+
+## CP9 — Regression + Learner Re-test (2026-12-30)
+
+- Gate green: typecheck, 2538 unit tests, eslint, EQA, production build. Gate render contract + redirects verified locally.
+- Logged-in browser re-test deferred to production (no database in the sandbox for local auth).
+
+Regression: 2538 tests green | 31 learner-QA cases | browser re-test → CP12

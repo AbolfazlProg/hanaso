@@ -39,7 +39,7 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - [x] CP6 — fix P0 (none in the register)
 - [x] CP7 — fix P1 (7/7 fixed at the root, regression tests)
 - [x] CP8 — fix P2/P3 (28/29 fixed; L3-0005 = owner decision)
-- [ ] CP9 — regression + learner re-test
+- [x] CP9 — regression + learner re-test (automated; browser re-test runs on production in CP12)
 - [ ] CP10 — PR + CI
 - [ ] CP11 — production release
 - [ ] CP12 — production verification + final report
@@ -110,3 +110,10 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - Open (1): L3-0005 — two transliteration standards exist (`translit-standard.ts` vs `vocab-srs/pronunciation.ts`), each with its own tests; unifying is an owner decision.
 - Lesson 2 regenerated through `build-n5l02-yaml.py` → `publish-n5l02.ts`; Lesson 1 content pack through `extract-chapter.ts` → `generate-pack.ts`.
 - Next: CP9 learner re-test on a real build, CP10 PR + CI, CP11 release, CP12 production verification.
+
+## CP9 — regression + learner re-test (2026-12-30)
+
+- Full gate on the remediation branch: typecheck ✓ · vitest 227 files / 2538 tests ✓ (incl. 29 learner-QA regressions + 2 MasteryGate render contracts) · eslint ✓ · EQA ✓ · `next build` ✓.
+- Component-level learner contract for the gate verified in jsdom (no answer above the options, honest intro copy, labelled counter, single «پاسخ درست» line, real «آزمون دوباره»); `/login` and `/signup` redirect verified on a local dev server (308).
+- A logged-in local walk was not possible: authentication requires PostgreSQL and the sandbox has no database (stores fall back to memory, auth does not). The real-browser learner re-test therefore runs on production immediately after the release (CP12) — stated plainly here, not claimed as done.
+- Next: CP10 PR + CI.
