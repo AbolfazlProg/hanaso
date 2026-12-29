@@ -1,0 +1,45 @@
+# LEARNER-QA-AUDIT 2026-12 — CURRENT STATE
+
+> Single source of truth for the mission «آزمون واقعی HANASO از دید زبان‌آموز».
+> Read this file first, then CHECKPOINT_LOG.md. Findings live in
+> `docs/qa/learner-qa-audit-2026-12/LEARNER_QA_AUDIT.md` (+ `LEARNER_QA_FINDINGS.json`).
+
+## Mission (short)
+
+Walk the real product in a real browser as a beginner learner: Lesson 1 N5 (reference +
+regression: station 02, review items, completion, return to the path, review after the lesson,
+card facets) and ALL 30 stations of Lesson 2 N5. Record every problem a learner can hit
+(teaching quality, exercise clarity/answers, hints, feedback, prerequisites, Japanese
+correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, fix by priority
+(P0 → P3) with regression tests, re-test as a learner, release on the official path, verify.
+
+## Baseline (CP0 — 2026-12-29)
+
+- Production: `1.1.0-hanaso58-r02` @ `a577dfc8` (health endpoint; matches the previous report).
+- Repo: main `3cfab667`; audit branch `audit/learner-qa-2026-12`.
+- Operator sandbox was recycled before this mission: the local clone, the secrets file and the
+  ops terminal driver were rebuilt (repo re-cloned; ops credential re-read from the uploaded
+  handoff doc; GitHub token re-stored from the mission brief). Nothing on the server changed.
+- QA accounts on production (read-only query): `qa_v52_3538`, `qa_v52_4724`, `qa_owner_chk1`
+  (empty); `qa_l02_review` (1 completed station, 1 vocab + 5 fsrs cards); `qa_l02_cp2`
+  (15 completed stations, 32 vocab + 5 fsrs cards). Their passwords were lost with the recycled
+  secrets file → they cannot be logged into; their data is left untouched.
+- Fresh learner identity for this audit: `qa_l03_learner` (registered through the public signup
+  UI — test-only, clearly QA-named). Password only in the operator's secrets file.
+- Audio: out of scope (no generation); its presentation is audited.
+
+## Status
+
+- [x] CP0 — baseline (production, repo, QA data, environment)
+- [ ] CP1 — Lesson 1 audit (station 02, review items, completion, path return, review, facets)
+- [ ] CP2 — Lesson 2 stations 01–10
+- [ ] CP3 — Lesson 2 stations 11–20
+- [ ] CP4 — Lesson 2 stations 21–30
+- [ ] CP5 — register complete + prioritisation
+- [ ] CP6 — fix P0
+- [ ] CP7 — fix P1
+- [ ] CP8 — fix P2/P3
+- [ ] CP9 — regression + learner re-test
+- [ ] CP10 — PR + CI
+- [ ] CP11 — production release
+- [ ] CP12 — production verification + final report

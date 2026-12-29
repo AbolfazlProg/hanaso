@@ -1,0 +1,25 @@
+# LEARNER-QA-AUDIT 2026-12 — CHECKPOINT LOG
+
+## CP0 — baseline (2026-12-29)
+
+- Production `1.1.0-hanaso58-r02 @ a577dfc8` confirmed via /api/health.
+- Branch `audit/learner-qa-2026-12` from main `3cfab667`.
+- QA data on production recorded (read-only): qa_l02_cp2 (15 stations, 32+5 cards),
+  qa_l02_review (1 station, 1+5 cards), three empty qa_v52/qa_owner accounts.
+- Audit method: real Chromium (agent-browser) driving the production UI as a fresh learner;
+  per slide the DOM text is captured, every exercise is answered wrong-then-right with the
+  hint ladder read, a geometric bidi probe runs at 1280×900 and 390×844, screenshots are kept
+  as evidence. Answer keys from the published module are used ONLY to drive the UI.
+
+## CP1 (in progress) — Lesson 1 audit (2026-12-29)
+
+- Walked with the real UI (desktop 1280 + mobile 390, screenshots per slide): stations 01–09,
+  11–15 of Lesson 1 plus the review hub (`/review`, `/review/all`) as `qa_l03_learner`.
+- Review/FSRS verified (read-only DB): 4 vocab cards enrolled by station 02 (watashi, san,
+  daigaku, sensee); one «خوب» each → state Learning, stability 2.31, due +10 min, 4 revlogs;
+  flip sends only `reveal` (no FSRS event); end-of-session shows the honest «جلوتر از موعد» state.
+- Findings so far: 14 (3 P1, 4 P2, 7 P3) — see `LEARNER_QA_FINDINGS.json`. P1: Lesson 2 station
+  titles are the author's objective sentences (28/30); この used for «این» in 29 Lesson-1
+  strings; そうですか cloze shows «___か» without です and is duplicated.
+- Walker tooling: `scripts/qa/{walk.mjs,step.js,batch.mjs,report.py,findings.py,build-docs.py}`
+  (operator sandbox, not in the repo).
