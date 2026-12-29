@@ -32,6 +32,7 @@ import { BookOpenText, HelpCircle, Layers, Lightbulb } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { CardShareButton } from './card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { loadWritingCharData } from '@/modules/writing';
 import type { KanjiSrsReviewCard } from '@/modules/kanji-srs/resolve';
@@ -115,7 +116,7 @@ function FacetAnswer({ card }: { card: KanjiSrsReviewCard }) {
                 <SmartJaText tokens={[{ surface: w.term, reading: w.readingKana }]} />
               </JaBlock>
               <span className="text-caption text-ink-soft" dir="rtl">
-                {w.meaningFa}
+                <MixedFaJaText text={w.meaningFa} />
               </span>
             </li>
           ))}
@@ -141,11 +142,11 @@ function FacetAnswer({ card }: { card: KanjiSrsReviewCard }) {
   return (
     <div className="flex w-full flex-col items-center gap-1 px-2" data-kanji-back-answer="meaning">
       <p className="text-h3 font-black leading-snug text-ink" dir="rtl">
-        {card.meaningFa}
+        <MixedFaJaText text={card.meaningFa} />
       </p>
       {card.conceptFa ? (
         <p className="max-w-md text-caption leading-[var(--leading-fa)] text-ink-soft" dir="rtl">
-          {card.conceptFa}
+          <MixedFaJaText text={card.conceptFa} />
         </p>
       ) : null}
     </div>
@@ -187,7 +188,7 @@ export function KanjiBack({ card, facetLabel }: { card: KanjiSrsReviewCard; face
             {fa.kanjiReview.conceptLabel}
           </summary>
           <p className="mt-1 text-caption leading-[var(--leading-fa)] text-ink" dir="rtl">
-            {card.conceptFa}
+            <MixedFaJaText text={card.conceptFa} />
           </p>
         </details>
       ) : null}
@@ -204,7 +205,9 @@ export function KanjiBack({ card, facetLabel }: { card: KanjiSrsReviewCard; face
               <JaBlock className="text-small font-bold text-ink" dir="auto">
                 <SmartJaText tokens={[{ surface: w.term, reading: w.readingKana }]} />
               </JaBlock>
-              <span className="text-caption text-ink-soft">— {w.meaningFa}</span>
+              <span className="text-caption text-ink-soft">
+                — <MixedFaJaText text={w.meaningFa} />
+              </span>
             </li>
           ))}
         </ul>
@@ -227,7 +230,9 @@ export function KanjiBack({ card, facetLabel }: { card: KanjiSrsReviewCard; face
                 {card.components.map((c) => (
                   <li key={c.part} className="flex items-baseline justify-center gap-2">
                     <JaBlock className="text-body font-bold text-ink">{c.part}</JaBlock>
-                    <span className="text-caption leading-[var(--leading-fa)] text-ink-soft">{c.roleFa}</span>
+                    <span className="text-caption leading-[var(--leading-fa)] text-ink-soft">
+                      <MixedFaJaText text={c.roleFa} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -239,7 +244,9 @@ export function KanjiBack({ card, facetLabel }: { card: KanjiSrsReviewCard; face
               data-kanji-back-mnemonic
             >
               <Lightbulb aria-hidden className="mt-0.5 size-3.5 shrink-0 text-indigo" />
-              <span>{card.mnemonicFa}</span>
+              <span>
+                <MixedFaJaText text={card.mnemonicFa} />
+              </span>
             </p>
           ) : null}
           <div data-kanji-back-stroke-guide>

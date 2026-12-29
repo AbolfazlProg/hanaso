@@ -25,6 +25,7 @@
 import { fa } from '@/messages/fa';
 import { CardShareButton } from './card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
 import { WordFormText } from '@/components/patterns/word-form-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { LineAudioButton } from '@/components/curriculum/line-audio-button';
@@ -35,7 +36,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
     <div className="flex flex-col gap-0.5" data-idiom-back-detail={label}>
       <p className="text-caption font-bold text-indigo-deep">{label}</p>
       <div className="text-small leading-relaxed text-ink-soft" dir="rtl">
-        {children}
+        {typeof children === 'string' ? <MixedFaJaText text={children} /> : children}
       </div>
     </div>
   );
@@ -75,7 +76,7 @@ function FaceAnswer({ card }: { card: IdiomSrsReviewCard }) {
   return (
     <div className="flex w-full flex-col items-center gap-0.5" data-idiom-back-answer="ja-meaning">
       <p className="max-w-md text-center text-h3 font-black leading-relaxed text-ink" dir="rtl">
-        {card.meaningFa}
+        <MixedFaJaText text={card.meaningFa} />
       </p>
     </div>
   );
@@ -100,7 +101,7 @@ export function IdiomBack({ card, faceLabel }: { card: IdiomSrsReviewCard; faceL
         </span>
         {card.registerFa ? (
           <span className="rounded-full border border-ink-faint/40 px-2 py-0.5 text-micro text-ink-soft">
-            {card.registerFa}
+            <MixedFaJaText text={card.registerFa} />
           </span>
         ) : null}
       </div>

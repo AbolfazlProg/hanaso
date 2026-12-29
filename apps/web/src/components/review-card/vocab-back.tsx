@@ -31,6 +31,7 @@ import { Volume2 } from 'lucide-react';
 import { fa } from '@/messages/fa';
 import { CardShareButton } from './card-share-button';
 import { JaBlock } from '@/components/patterns/ja-block';
+import { MixedFaJaText } from '@/components/curriculum/mixed-fa-ja-text';
 import { SmartJaText } from '@/components/patterns/smart-ja-text';
 import { WordFormText } from '@/components/patterns/word-form-text';
 import { kanaPersianPronunciation } from '@/modules/vocab-srs/pronunciation';
@@ -106,7 +107,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
     <div className="flex flex-col gap-0.5" data-vocab-back-detail={label}>
       <p className="text-caption font-bold text-indigo-deep">{label}</p>
       <div className="text-small leading-relaxed text-ink-soft" dir="rtl">
-        {children}
+        {typeof children === 'string' ? <MixedFaJaText text={children} /> : children}
       </div>
     </div>
   );
@@ -153,7 +154,7 @@ export function VocabBack({
         ) : null}
         <div className="flex flex-wrap items-center justify-center gap-2">
           <p className="text-body font-bold text-indigo-deep" dir="rtl" data-vocab-back="meaning">
-            {card.meaningFa}
+            <MixedFaJaText text={card.meaningFa} />
           </p>
           {card.posFa ? (
             <span
@@ -161,7 +162,7 @@ export function VocabBack({
               dir="rtl"
               data-vocab-back="pos"
             >
-              {card.posFa}
+              <MixedFaJaText text={card.posFa} />
             </span>
           ) : null}
         </div>
@@ -234,7 +235,7 @@ export function VocabBack({
                 ) : null}
               </div>
               <p className="text-caption text-ink-soft" dir="rtl">
-                {ex.fa}
+                <MixedFaJaText text={ex.fa} />
               </p>
             </div>
           ))}
@@ -246,7 +247,7 @@ export function VocabBack({
         <div className="rounded-lg border border-ink-faint/20 bg-paper p-2" data-vocab-back="note">
           <p className="text-caption font-bold text-indigo-deep">{fa.vocabReview.noteSection}</p>
           <p className="text-small leading-relaxed text-ink-soft" dir="rtl">
-            {card.noteFa}
+            <MixedFaJaText text={card.noteFa} />
           </p>
         </div>
       ) : null}
