@@ -1,0 +1,13 @@
+{
+  "release": "1.1.0-hanaso59-r01",
+  "url": "https://hanaso.ir/learn/first-meeting-01/journey/stn-fm01-desune",
+  "button": "پخش صدای این خط (enabled — real Lesson-1 audio)",
+  "before": { "icon": "play (<path>)" },
+  "afterClick700ms": { "icon": "pause (<rect>,<rect>)" },
+  "afterClick4s": { "icon": "play (<path>) — clip ended, no stuck state" },
+  "afterSecondClick": { "icon": "pause (<rect>,<rect>)" },
+  "lesson2": {
+    "station": "stn-l02-02-visit-expr",
+    "button": "پخش صدای این خط (disabled — placeholder audio, honest note shown)"
+  }
+}
