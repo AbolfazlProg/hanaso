@@ -40,9 +40,9 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - [x] CP7 — fix P1 (7/7 fixed at the root, regression tests)
 - [x] CP8 — fix P2/P3 (28/29 fixed; L3-0005 = owner decision)
 - [x] CP9 — regression + learner re-test (automated; browser re-test runs on production in CP12)
-- [ ] CP10 — PR + CI
-- [ ] CP11 — production release
-- [ ] CP12 — production verification + final report
+- [x] CP10 — PR + CI (#337 squash → `88174e0e`; #338 squash → `85127f04`; #339 squash → `80c07071`; CI green on all three)
+- [x] CP11 — production release (`1.1.0-hanaso59-r01` @ `88174e0e`, `…-r02` @ `85127f04`, `…-r03` @ `80c07071`; official path, no SSH deploy)
+- [x] CP12 — production verification + final report (real-browser re-test after each release; final report `LEARNER_QA_FINAL_REPORT.md`)
 
 ## CP1 result (2026-12-30)
 
@@ -109,7 +109,8 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - Fixed (28): L3-0003, 0010, 0012, 0015, 0018, 0020, 0022*, 0023, 0025, 0030, 0031, 0037, 0004, 0006, 0007, 0011, 0019, 0024 (prompt), 0026, 0027, 0033–0036, 0038, 0039, 0001, 0002.
 - Open (1): L3-0005 — two transliteration standards exist (`translit-standard.ts` vs `vocab-srs/pronunciation.ts`), each with its own tests; unifying is an owner decision.
 - Lesson 2 regenerated through `build-n5l02-yaml.py` → `publish-n5l02.ts`; Lesson 1 content pack through `extract-chapter.ts` → `generate-pack.ts`.
-- Next: CP9 learner re-test on a real build, CP10 PR + CI, CP11 release, CP12 production verification.
+- Register after CP12: **42 findings** (0 P0 · 7 P1 · 15 P2 · 20 P3); 41 fixed, 1 open (L3-0005 — owner decision).
+- Next: none — mission closed with the final report.
 
 ## CP9 — regression + learner re-test (2026-12-30)
 
@@ -117,3 +118,36 @@ correctness, RTL/LTR rendering, Review/FSRS, general UX) in an Issue Register, f
 - Component-level learner contract for the gate verified in jsdom (no answer above the options, honest intro copy, labelled counter, single «پاسخ درست» line, real «آزمون دوباره»); `/login` and `/signup` redirect verified on a local dev server (308).
 - A logged-in local walk was not possible: authentication requires PostgreSQL and the sandbox has no database (stores fall back to memory, auth does not). The real-browser learner re-test therefore runs on production immediately after the release (CP12) — stated plainly here, not claimed as done.
 - Next: CP10 PR + CI.
+
+## CP10 — PR + CI (2026-12-29/30)
+
+- `audit/learner-qa-2026-12` → PR #337 (squash → main `88174e0e`): 35 findings fixed at the root. CI run green
+  (format · lint · typecheck · test · integration PG18 · build · audit · smoke · compose smoke).
+- `audit/learner-qa-2026-12-followup` → PR #338 (squash → main `85127f04`): the CP12 re-test findings
+  (L3-0019 ineffective fix, L3-0040…L3-0045). CI run 52632390704 green.
+- `fix/learner-qa-cloze-single-blank` → PR #339 (squash → main `80c07071`): the last single-width cloze slot
+  (L3-0041 residual). CI green.
+
+## CP11 — production release (2026-12-29)
+
+- `production-deploy.yml` run 52622482385 → release `v1.1.0-hanaso59-r01`; applied on the VPS through the ops
+  terminal (`apply-release.sh`, manifest digest verified, backup, staged swap, tier gates):
+  `REPORT: APPLIED 1.1.0-hanaso59-r01 @ 88174e0e`; `production-verify.yml` run 52623627691 green.
+- `production-deploy.yml` run 52633846703 → release `v1.1.0-hanaso59-r02`; applied the same way:
+  `REPORT: APPLIED 1.1.0-hanaso59-r02 @ 85127f04` (rollback image `88174e0e` kept);
+  `production-verify.yml` run 52635660004 green. No SQL, no migration, no data reset.
+- `production-deploy.yml` run 52640368630 → release `v1.1.0-hanaso59-r03`; applied the same way:
+  `REPORT: APPLIED 1.1.0-hanaso59-r03 @ 80c07071` (rollback image `85127f04` kept);
+  `production-verify.yml` run 52641630975 green.
+
+## CP12 — production verification + final report (2026-12-29/30)
+
+- Learner re-test on `1.1.0-hanaso59-r01` (same isolated QA account, sequential, real browser): gate to the
+  result screen and «آزمون دوباره», 19 stations walked from slide 1 (81 exercises wrong → hint → right),
+  Lesson-1 fixed stations, review hub, library, `/login` + `/signup` redirects. 35 fixes seen; 6 new findings
+  (L3-0040…L3-0045) and 1 ineffective fix (L3-0019) → PR #338.
+- Learner re-test on `…-r02`: L3-0019, L3-0040, L3-0042…L3-0045 verified; L3-0041 verified on station 03 with one
+  single-width blank left (engine law) → PR #339; on `…-r03` station 23 shows «ごかぞくは ＿＿ ですか.».
+- Statuses set to Verified only where the real browser showed the fix. Still not browser-verified (honest):
+  L3-0002 (needs a fresh signup), L3-0007 (needs a review session of a kana-only word card).
+- Final report: `docs/qa/learner-qa-audit-2026-12/LEARNER_QA_FINAL_REPORT.md`.

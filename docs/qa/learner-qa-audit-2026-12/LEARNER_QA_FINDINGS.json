@@ -14,7 +14,7 @@
     "evidence": "qa-evidence/n5-lesson-02/stn-l02-03-vocab-work/01-teach.png (سربرگ ایستگاه)؛ qa-evidence/n5-lesson-02/assessment-result-full.png (فهرست ایستگاه‌های پیشنهادی با جملهٔ هدف)",
     "rootCause": "build-n5l02-yaml.py / publish-n5l02.ts: titleFa از objectiveFa کپی شده است",
     "proposedFix": "نوشتن titleFa کوتاه برای ۲۹ ایستگاه در منبع تألیف درس ۲ + تست پین (titleFa ≠ objectiveFa و ≤ ۶۰ نویسه).",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0009",
@@ -31,7 +31,7 @@
     "evidence": "qa-evidence/first-meeting-01/stn-fm01-04-structure/02-exercise-m.png; grep: chapter-fm01.v3.ex{1,2,3}.ts و v3.stations.ts",
     "rootCause": "خطای تألیفی در محتوای legacy درس ۱ (۲۹ مورد)",
     "proposedFix": "جایگزینی この→این در ۲۹ رشته + تست منبع که هیچ رشتهٔ فارسی با «この/その/あの + واژهٔ فارسی» شروع نشود.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser sample on production r01)"
   },
   {
     "id": "L3-0013",
@@ -48,7 +48,7 @@
     "evidence": "qa-evidence/first-meeting-01/stn-fm01-reactions/02-exercise.png",
     "rootCause": "chapter-fm01.v3.ex2.ts:614 و 637 (promptJa) + تمرین تکراری",
     "proposedFix": "promptJa → '___ですか。' در هر دو؛ تمرین دوم به پرسش معنی/موقعیت بازنویسی شود + تست عدم تکراری‌بودن (prompt+promptJa+correct یکتا در هر ایستگاه).",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0017",
@@ -65,7 +65,7 @@
     "evidence": "qa-out/audio/l02-line-audio-check.md (md5 همه متفاوت، امضا یکسان؛ ASR l1=«嗯嗯嗯嗯嗯»، l3/l5/l11=«呜呜呜…»)؛ qa-evidence/n5-lesson-02/stn-l02-02-visit-expr/09-exercise-recheck.png؛ بازآزمایی ۲۰۲۶-۱۲-۳۰: performance resource list = /poc-audio/s-n5-lesson-02-l1.wav (st02) و …-l17.wav (st22)",
     "rootCause": "audio-manifest.ts placeholderUrls() برای هر خطِ بدون فایل واقعی URL ‏/poc-audio/<lineId>.wav می‌سازد و available=true می‌دهد (sidecar موجود است)؛ station-payload.ts (audioByLine از همهٔ entries، audioAvailable=bundle.audio.available) و assessment/page.tsx همین را عیناً به LineAudioButton می‌دهند؛ فقط src/app/poc/dialogue/dialogue-scene.tsx:241 ورودی‌های /poc-audio/ را کنار می‌گذارد. ثبت قبلی L3-0016 («دکمهٔ مرده») پس از بازآزمایی دقیق پس گرفته شد: دکمه پخش می‌کند، ولی صدا جایگزین است.",
     "proposedFix": "در این مأموریت صدای جدید تولید نمی‌شود. (۱) قانون honest audio را به مسیر یادگیری بیاور: در station-payload.ts و assessment/page.tsx ورودی‌های /poc-audio/ به audioByLine نروند و audioAvailable فقط با دارایی واقعی true شود؛ (۲) ردیف «فقط گوش کن» وقتی صدا نیست، ▶ غیرفعال + متن صادقانه «فایل صوتی این مکالمه هنوز آماده نشده است — می‌توانی بدون صدا ادامه دهی» (همین جمله در dialogue-scene.tsx:506 هست؛ به fa.ts منتقل شود)؛ (۳) تمرین‌های بدون صدا برچسب «شنیداری» نگیرند (L3-0030)؛ (۴) تست: برای درس ۲ هیچ URL ‏/poc-audio/ در payload ایستگاه نباشد و audioAvailable=false باشد؛ برای درس ۱ (صدای واقعی) رفتار فعلی حفظ شود.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0021",
@@ -82,7 +82,7 @@
     "evidence": "qa-evidence/n5-lesson-02/stn-l02-03-vocab-work/08-teach.png",
     "rootCause": "titleFa انگلیسی در فایل منبع درس ۲ (build-n5l02-yaml.py / chapter-l02.ts) — برچسب نوع گام به‌جای عنوان یادگیرنده",
     "proposedFix": "نگاشت عنوان‌های فارسی یا حذف titleFa برای این بلوک‌ها در منبع تألیف + تست منبع: titleFa فقط حروف فارسی/ژاپنی.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0028",
@@ -99,7 +99,7 @@
     "evidence": "qa-evidence/n5-lesson-02/stn-l02-09-transfer-visit/04-exercise.png و 04-exercise-m.png",
     "rootCause": "چهار تمرین word-order درس ۲ هم‌زمان chunks (با correctOrder) و chips (با یک تایل انحرافی) دارند؛ ExerciseSession برای chunks یک سازندهٔ «ترتیب» و برای chips یک سازندهٔ «ساخت» رندر می‌کند → دو ناحیهٔ پاسخ. (تأیید با DOM: یک section با دو border-dashed)",
     "proposedFix": "در publish/compile درس ۲ برای word-order فقط chunks تولید شود (تایل انحرافی به‌صورت chunk اضافی با correctOrder ناقص، یا حذف) + تست رندر: هر تمرین فقط یک سازنده دارد.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0032",
@@ -116,7 +116,7 @@
     "evidence": "qa-evidence/n5-lesson-02/assessment-q1.png؛ qa-out/l02-gate-walk.json (پرسش ۹–۲۴)؛ qa-out/l02-gate-walk-2.json (پرسش ۱–۸)",
     "rootCause": "آیتم‌های دروازهٔ درس ۲ (type: meaning-select، assessmentRole mastery_M1..M5) در محتوای منتشرشده promptJa را برابر جملهٔ پاسخ درست دارند (chapter-l02.ts ~L9660) و MasteryGate (mastery-gate.tsx، بلوک «ex.promptJa || ex.clozeTokens») promptJa را مثل صورت پرسش رندر می‌کند؛ قانون ضدنشت پاسخ در صفحهٔ assessment (PART1-FIX-5) فقط برای kana-decode پیاده شده و meaning-select را نمی‌پوشاند.",
     "proposedFix": "(۱) گیت موتور: در صفحهٔ assessment (و رندر دروازه) برای آیتم گزینه‌ای، اگر promptJa با برچسب گزینهٔ درست یکی باشد یا آن را دربر گیرد، pre-answer ارسال نشود (برای cloze به clozeTokens با جای خالی تبدیل شود)؛ (۲) منبع تألیف درس ۲: promptJa آیتم‌های exit به شکل جای‌خالی/حذف شود؛ (۳) تست regression: هیچ آیتم دروازه‌ای که به کلاینت می‌رود نباید برچسب گزینهٔ درست را در promptJa داشته باشد.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0003",
@@ -133,7 +133,7 @@
     "evidence": "qa-evidence/lesson1/journey-after-02.png",
     "rootCause": "src/modules/curriculum/server.ts:377 isReview: targetSlug !== reveal.activeSlug",
     "proposedFix": "isReview = فصلِ هدف توسط همین زبان‌آموز کامل شده باشد (chapterState) و کد سطح با برچسب فارسی جایگزین شود.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0005",
@@ -167,7 +167,7 @@
     "evidence": "qa-evidence/first-meeting-01/stn-fm01-nationality/01-teach.png",
     "rootCause": "chapter-fm01.v3.stations.ts:133",
     "proposedFix": "اصلاح متن + تست منبع (هیچ واژهٔ لاتین ≥۳ حرف در titleFa/promptFa/feedback جز روماجی مجاز).",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0012",
@@ -184,7 +184,7 @@
     "evidence": "qa-evidence/first-meeting-01/stn-fm01-12-grammar-mo/03-ex1-wrong.png",
     "rootCause": "chapter-fm01.v3.ex2.ts:245 و 269 (wrong2) + redactKeysFn در grading.ts:154؛ تست R15 فقط f1/f2 را می‌سنجد نه دلیل گزینه‌ها",
     "proposedFix": "بازنویسی دو رشته بدون کلید + گسترش R15: اگر redact متن f1/f2/distractorRationale را تغییر دهد، بیلد شکست بخورد.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0015",
@@ -201,7 +201,7 @@
     "evidence": "qa-evidence/n5-lesson-02/stn-l02-01-anchor/02-teach.png; qa-out/stn-l02-01-anchor/02-teach.json",
     "rootCause": "خوشهٔ chrk-konnichiwa در Knowledge Registry برای این خط label فارسی ندارد و label با id پر می‌شود (نیاز به بررسی در فاز اصلاح)",
     "proposedFix": "داشتن labelFa برای خوشه (یا حذف ردیف بی‌برچسب) + تست: هیچ رشتهٔ /^[a-z]+(-[a-z0-9]+)+$/ در متن یادگیرندهٔ خطوط مکالمه نیست.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0018",
@@ -218,7 +218,7 @@
     "evidence": "qa-out/stn-fm01-23-kanji/04-ex1-hint.json («در にほんじん و ちゅうごくじن…»)؛ qa-out/stn-fm01-18-integrate/01-ex1-hint.json («〜じن»)؛ منبع: apps/web/src/modules/curriculum/content/chapter-fm01.v3.ex3.ts (۴ رشته)",
     "rootCause": "خطای تایپی تألیفی (کلیدboard فارسی)",
     "proposedFix": "جایگزینی じن→じん در ۴ رشته + تست منبع: هیچ توکن ژاپنی نباید حرف عربی/فارسی داشته باشد.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0020",
@@ -235,7 +235,7 @@
     "evidence": "qa-evidence/lesson1/library-empty.png (باید گرفته شود)",
     "rootCause": "/library فیلترها و فهرست را پیاده نکرده؛ متن هاب فراتر از وضعیت واقعی است",
     "proposedFix": "یا فعال‌کردن فهرست/فیلترها از مخزن موجود، یا اصلاح متن هاب به «به‌زودی» و برچسب روی لینک.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0022",
@@ -252,7 +252,7 @@
     "evidence": "qa-evidence/n5-lesson-02/stn-l02-03-vocab-work/08-teach.png; grep 'های‌لایت:' → ۵۸ مورد در chapter-l02.ts",
     "rootCause": "lowering فیلد highlight در بدنهٔ کارت در compile/publish درس ۲",
     "proposedFix": "حذف رشتهٔ «هایلایت: X» از بدنه (برجسته‌سازی واژه در جمله) + تست منبع.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0023",
@@ -269,7 +269,7 @@
     "evidence": "qa-out/stn-l02-03-vocab-work/01-teach.json",
     "rootCause": "فیلد روماجی صحنه در منبع درس ۲ بدون فاصله‌گذاری",
     "proposedFix": "اصلاح روماجی صحنه‌ها در منبع (فاصلهٔ واژه‌ها) + تست: روماجی صحنه باید شامل فاصله باشد.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser: original on production r01, residual L3-0043 on r02)"
   },
   {
     "id": "L3-0025",
@@ -286,7 +286,7 @@
     "evidence": "qa-out/stn-l02-04-vocab-objects/03-teach.json; grep chapter-l02.ts: 142, 292, 540, 556, 557",
     "rootCause": "حذف نشده/جایگزین نشده در تألیف درس ۲",
     "proposedFix": "افزودن یک یادداشت کوتاه «در گفتار では معمولاً به じゃ کوتاه می‌شود» در ایستگاه اولین استفاده، یا جایگزینی با では ありません + تست منبع (واژه‌های نحو استفاده‌شده باید در Knowledge Registry تدریس‌شده باشند).",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Fixed (unit + content law) — NOT browser-verified"
   },
   {
     "id": "L3-0030",
@@ -303,7 +303,7 @@
     "evidence": "qa-evidence/n5-lesson-02/stn-l02-24-practice-mixed/02-exercise.png؛ qa-out/stn-l02-19-listen-family/04-teach.json؛ شمارش از chapter-l02.ts: ۴۹ تمرین targetSkill: listening، ۵ مورد با audioLineRef",
     "rootCause": "exercise-session.tsx skillLabel(): targetSkill=listening → «شنیداری»، بدون توجه به وجود صدا؛ در منبع درس ۲ (build-n5l02-yaml.py) مهارتِ تمرین‌های متنی listening ثبت شده است",
     "proposedFix": "(۱) منبع: مهارت تمرین‌های بدون صدا در authoring درس ۲ اصلاح شود؛ (۲) موتور: skillLabel برای listening وقتی تمرین صدا ندارد برچسب «خواندن» بدهد؛ تست واحد.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0031",
@@ -320,7 +320,7 @@
     "evidence": "qa-out/stn-l02-21-vocab-numbers-comp/06-teach.json",
     "rootCause": "منبع تألیف درس ۲ (build-n5l02-yaml.py) — یادداشت‌های برگرفته از جزوهٔ مرجع",
     "proposedFix": "حذف/جایگزینی «جزوه» در منبع + تست منبع: هیچ «جزوه» در متن یادگیرنده نیست.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser sample on production r01)"
   },
   {
     "id": "L3-0037",
@@ -337,7 +337,7 @@
     "evidence": "qa-out/stn-l02-26-kanji-haha/10-teach.json (buttons: مرحلهٔ قبل، ادامه)؛ qa-out/stn-l02-27-kanji-chichi/10-teach.json؛ qa-evidence/n5-lesson-02/stn-l02-26-kanji-haha/10-teach.png",
     "rootCause": "build-n5l02-yaml.py برای ایستگاه‌های کانجی بلوک متنی «writing» می‌سازد، نه بلوک writing-practice با characters: ['母']",
     "proposedFix": "در منبع تألیف درس ۲ اسلاید نوشتن ایستگاه‌های ۲۶ و ۲۷ به بلوک writing-practice (characters: ['母'] / ['父']) تبدیل شود و با Pipeline رسمی بازتولید شود؛ تست: هر ایستگاه kanji درس ۲ حداقل یک بلوک writing-practice دارد.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0001",
@@ -354,7 +354,7 @@
     "evidence": "qa-evidence/lesson1/00-login.png",
     "rootCause": "redirect تعریف‌شده‌ای برای /login و /signup وجود ندارد.",
     "proposedFix": "افزودن redirect دائمی /login→/auth/login و /signup→/auth/signup در next.config + تست.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0002",
@@ -371,7 +371,7 @@
     "evidence": "qa-evidence/lesson1/01-signup-recovery.png",
     "rootCause": "جریان onboarding پس از recover با CTA واحد بسته می‌شود.",
     "proposedFix": "افزودن CTA «شروع یادگیری» در کنار «بازگشت به خانه».",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Fixed (unit + code review) — NOT browser-verified"
   },
   {
     "id": "L3-0004",
@@ -388,7 +388,7 @@
     "evidence": "qa-evidence/first-meeting-01/stn-fm01-01-anchor/02-ex2-hint.png؛ qa-out/stn-fm01-11-vocab2/04-ex1-hint.json؛ qa-out/stn-l02-15-grammar-ne/03-ex1-hint.json؛ qa-out/stn-l02-22-vocab-count-people/05-ex1-hint.json؛ فهرست کامل: grep f2HintFa «آغاز می‌شود|شروع می‌شود» در chapter-l02.ts (۱۸ مورد)",
     "rootCause": "الگوی تألیف سرنخ‌ها در منابع درس ۱ (chapter-fm01) و درس ۲ (build-n5l02-yaml.py) + دامنهٔ محدود تست R15",
     "proposedFix": "بازنویسی ۲۵ سرنخ به راهنمای قاعده‌ای (بدون کانای آغازین، بدون شکل پاسخ) + گسترش تست R15: f2 نباید برچسب گزینهٔ درست، کانای آغازین یکتای آن یا تنها تکهٔ متمایزکنندهٔ آن را داشته باشد.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser sample on production r01)"
   },
   {
     "id": "L3-0006",
@@ -405,7 +405,7 @@
     "evidence": "qa-out/stn-fm01-02-vocab/05-exercise.json (probeDesktop.tiny)",
     "rootCause": "کلاس دکمهٔ سرنخ در station-runner",
     "proposedFix": "min-h-11 / min-w-11 روی دکمهٔ سرنخ.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0007",
@@ -422,7 +422,7 @@
     "evidence": "qa-evidence/lesson1/review-card1-back.png",
     "rootCause": "برچسب ثابت در vocab-back.tsx",
     "proposedFix": "برچسب شرطی: فقط وقتی واژه kanji دارد و ایستگاه کانجی آن تمام شده.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Fixed (unit + code review) — NOT browser-verified"
   },
   {
     "id": "L3-0011",
@@ -439,7 +439,7 @@
     "evidence": "qa-out/stn-fm01-03-grammar-desu/10-exercise.json",
     "rootCause": "promptFa بدون promptJa در ex-fm01-g4-ha-role",
     "proposedFix": "افزودن promptJa «わたしは イランじんです。」 یا تغییر پرسش به «は در الگوی AはBです چه کار می‌کند؟».",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Fixed (unit + content law) — NOT browser-verified"
   },
   {
     "id": "L3-0019",
@@ -453,10 +453,10 @@
     "reproduction": "/review با حساب qa_l03_learner (پس از درس ۱ + ایستگاه‌های ۰۱–۰۶ درس ۲)",
     "expected": "عدد پوشش ≥ تعداد کارت‌های واژهٔ ثبت‌شده (یا توضیح اختلاف)",
     "actual": "۳۳ در برابر ۲۴",
-    "evidence": "qa-out/review-after-l01.json; DB (فقط خواندنی): vocab_srs_cards=33 (۱۱ از درس ۱، ۲۲ از درس ۲)، station_progress: 40 completed",
-    "rootCause": "در بررسی (coverage.ts taught = واژه‌هایی که ایستگاه منبع VOCAB_WORD_SOURCEشان تمام شده)",
-    "proposedFix": "هم‌ترازکردن منبع واژه با ایستگاه ثبت‌کنندهٔ کارت، یا نمایش «۳۳ کارت» بدون عدد پوشش ناسازگار + تست.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "evidence": "qa-out/review-after-l01.json; DB (فقط خواندنی): vocab_srs_cards=33 (۱۱ از درس ۱، ۲۲ از درس ۲)، station_progress: 40 completed؛ qa-evidence/retest/n5-lesson-02/review-hub.png (r01: ۸۴ در برابر ۹۳)",
+    "rootCause": "در بررسی (coverage.ts taught = واژه‌هایی که ایستگاه منبع VOCAB_WORD_SOURCEشان تمام شده) | بازآزمایی Production (r01): اصلاح CP8 اثر نکرد — خط هنوز «۸۴» در برابر «۹۳ کارت در مخزن» بود. دو علت: (۱) categoryOfLegacyItem از رجیستری کارت می‌خواند که روی سرر «unknown» برمی‌گرداند؛ (۲) بلوک expression-card شناسهٔ محتوا (chrk-soodesuka) را نام می‌برد ولی کارت زبان‌آموز شناسهٔ fsrs (chrk-fm01-soodesuka) را دارد.",
+    "proposedFix": "هم‌ترازکردن منبع واژه با ایستگاه ثبت‌کنندهٔ کارت، یا نمایش «۳۳ کارت» بدون عدد پوشش ناسازگار + تست. | اصلاح CP12: شمارش از دادهٔ محتوای فصل (ja بدون فاصله = واژه) با تطبیق هر دو شناسه، بدون وابستگی به رجیستری؛ تست واحد واقعی با storeهای stub.",
+    "status": "Verified (real browser, production r02)"
   },
   {
     "id": "L3-0024",
@@ -473,7 +473,7 @@
     "evidence": "qa-out/stn-l02-03-vocab-work/*.json؛ qa-out/l02-gate-walk.json (پرسش ۲۱–۲۲)",
     "rootCause": "قالب promptFa با خوانش پرانتزی + رندر فوریگانای خودکار",
     "proposedFix": "حذف پرانتز خوانش از promptFa وقتی فوریگانا رندر می‌شود.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser: original on production r01, residual L3-0042 on r02)"
   },
   {
     "id": "L3-0026",
@@ -490,7 +490,7 @@
     "evidence": "qa-out/stn-l02-07-listen-visit/07-exercise.json",
     "rootCause": "chips گزینه در منبع درس ۲",
     "proposedFix": "جایگزینی با واژه‌های کامل (例: ありがとうございます / おじゃまします) + تست: هر گزینه باید واژهٔ کامل باشد.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0027",
@@ -507,7 +507,7 @@
     "evidence": "qa-out/stn-l02-08-practice-visit/09-ex5-wrong.json",
     "rootCause": "متن f1 در منبع درس ۲",
     "proposedFix": "اصلاح متن به «سه قطعه» یا «دو بخش» + بازبینی متن‌های شمارشی.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Fixed (unit + content law) — NOT browser-verified"
   },
   {
     "id": "L3-0033",
@@ -524,7 +524,7 @@
     "evidence": "qa-evidence/n5-lesson-02/assessment-intro.png؛ qa-out/l02-gate-walk*.json (aud: [] در همهٔ ۲۴ پرسش)",
     "rootCause": "fa.curriculum.gateLead (src/messages/fa.ts:1117) و جملهٔ ثابت در mastery-gate.tsx:191 برای همهٔ فصل‌ها یکسان‌اند و به ترکیب بانک وابسته نیستند",
     "proposedFix": "متن data-driven: جملهٔ شنیداری فقط وقتی بانک آیتم شنیداری دارد نشان داده شود؛ حذف جملهٔ تکراری از کارت مرور. تست: بانک بدون آیتم شنیداری → بدون وعدهٔ شنیداری.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0034",
@@ -541,7 +541,7 @@
     "evidence": "qa-evidence/n5-lesson-02/assessment-result-full.png؛ DOM: <span aria-hidden=\"true\" class=\"… size-16 … border-2 border-warning\">もう一度</span>",
     "rootCause": "mastery-gate.tsx (فاز result): نشان تزئینی بدون کنش و نبود reset فاز/answers در کامپوننت",
     "proposedFix": "افزودن دکمهٔ «آزمون دوباره» که phase را به questions و answers/feedback را پاک می‌کند (نمره‌دهی سمت سرور است و حلقه‌ها همان‌جا شمرده می‌شوند)؛ نشان تزئینی بدون ظاهر دکمه.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0035",
@@ -558,7 +558,7 @@
     "evidence": "qa-out/l02-gate-walk-2.json (پرسش ۲)، qa-out/l02-gate-walk.json (پرسش ۲۴)",
     "rootCause": "MasteryGate خط correctLabel را رندر می‌کند و سپس explainFa (= f3ExplainFa) را که خودش با «پاسخ درست: … —» شروع می‌شود، بدون هیچ پالایش",
     "proposedFix": "در دروازه، اگر explainFa با «پاسخ درست:» شروع شود فقط توضیح (بخش پس از «—») رندر شود یا خط correctLabel حذف شود. تست واحد رندر.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0036",
@@ -575,7 +575,7 @@
     "evidence": "qa-evidence/n5-lesson-02/assessment-q1.png",
     "rootCause": "mastery-gate.tsx (header): <p>… {faNum(answeredCount)} از {faNum(exercises.length)} بدون برچسب",
     "proposedFix": "افزودن برچسب فارسی یا حذف شمارندهٔ دوم.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
   },
   {
     "id": "L3-0038",
@@ -592,7 +592,7 @@
     "evidence": "qa-out/stn-l02-22-vocab-count-people/10-exercise.json؛ qa-evidence/n5-lesson-02/stn-l02-24-practice-mixed/02-exercise.png؛ exercise-session.tsx:992 ({selected ? labelFor(ex, selected) : '؟'})",
     "rootCause": "منبع درس ۲ «__» را در متن جمله می‌گذارد (۷۹ فیلد) و رندر پیش‌نمایش برای حالت خالی '؟' انتخاب کرده است",
     "proposedFix": "در رندر، «__» داخل جملهٔ ژاپنی به نشان تمام‌عرض تبدیل شود و پیش‌نمایش خالی «＿＿» نشان دهد (یا خالی بماند)؛ اصلاح منبع در بازتولید درس ۲.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser: original on production r01, residual L3-0041 on r02)"
   },
   {
     "id": "L3-0039",
@@ -609,6 +609,108 @@
     "evidence": "qa-evidence/n5-lesson-02/stn-l02-02-visit-expr/09-exercise-recheck.png؛ DOM دکمه پیش از کلیک: آیکون Pause (دو rect)، پس از پخش واقعی: Play",
     "rootCause": "line-audio-button.tsx: canplay → setState('playing') مستقل از نتیجهٔ play؛ onClick={play} بدون toggle؛ rejection فقط در لحظهٔ catch به idle برمی‌گرداند و canplay دوباره playing می‌کند",
     "proposedFix": "حالت playing را فقط در رویداد playing/شروع واقعی تنظیم کنید و در pause/ended به idle برگردید؛ کلیک در حال playing باید pause کند. تست واحد با Audio ساختگی.",
-    "status": "Fixed (unit + regression; awaits learner re-test)"
+    "status": "Verified (real browser, production r01)"
+  },
+  {
+    "id": "L3-0040",
+    "priority": "P3",
+    "category": "UI",
+    "lesson": "n5-lesson-02",
+    "station": "assessment (دروازهٔ فهم فصل)",
+    "exercise": "—",
+    "title": "شمارندهٔ پاسخ‌داده‌شده در دروازه دو دونقطه دارد («پاسخ‌داده‌شده:: ۰ از ۲۴»)",
+    "description": "پس از انتشار 1.1.0-hanaso59-r01 شمارندهٔ بالای هر پرسش دروازه «پاسخ‌داده‌شده:: ۰ از ۲۴» را نشان می‌دهد. این نقص با اصلاح L3-0035 همین مأموریت وارد شد: رشتهٔ فارسی خودش «:» داشت و JSX هم «: » اضافه می‌کرد.",
+    "reproduction": "https://hanaso.ir/learn/n5-lesson-02/assessment → شروع آزمون → نگاه به سربرگ پرسش",
+    "expected": "«پاسخ‌داده‌شده: ۰ از ۲۴» — یک دونقطه",
+    "actual": "«پاسخ‌داده‌شده:: ۰ از ۲۴»",
+    "evidence": "qa-evidence/n5-lesson-02/after-release-q1.png؛ after-release-retry.png",
+    "rootCause": "messages/fa.ts: gateAnsweredCount با «:» + mastery-gate.tsx: `{label}: {n} از {m}` — دونقطه",
+    "proposedFix": "دونقطه را فقط در JSX نگه دار؛ قرارداد رندر: هیچ «::» در متن دروازه",
+    "status": "Verified (real browser, production r02)"
+  },
+  {
+    "id": "L3-0041",
+    "priority": "P3",
+    "category": "UI",
+    "lesson": "n5-lesson-02",
+    "station": "stn-l02-03-vocab-work (و هر تمرین جای‌خالی با __ نوشتاری)",
+    "exercise": "ex-stn-l02-03-vocab-work-w6, w7",
+    "title": "جای خالی در یک ایستگاه به سه شکل نمایش داده می‌شود: ＿＿، __ و ___",
+    "description": "اسلاید ۱۵ پرامپت ««مدارکِ کار» را بساز: しごと__ しりょう» و اسلاید ۱۷ پیش‌نمایش «わたしの __です。」 را نشان می‌دهد، در حالی که تمرین‌های جای‌خالیِ همان ایستگاه «＿＿» دارند. زبان‌آموز ممکن است «__» را بخشی از واژه بپندارد.",
+    "reproduction": "ایستگاه ۳ درس ۲ اسلاید ۱۵ و ۱۷ (بازآزمایی r01)",
+    "expected": "یک شکل واحد برای جای خالی در همهٔ پرامپت‌ها و پیش‌نمایش‌ها",
+    "actual": "«しごと__ しりょう»، «わたしの __です.» در کنار «＿＿ラジです.»",
+    "evidence": "qa-evidence/retest/n5-lesson-02/stn-l02-03-vocab-work/17-exercise.png؛ 15-exercise.png",
+    "rootCause": "نویسنده blanks را با __ / ___ / ＿ می‌نویسد؛ exercise-session فقط جای‌خالیِ clozeTokens را «＿＿» می‌کرد و متنِ promptFa/promptJa را خام رندر می‌کرد (دروازه هم همین‌طور)",
+    "proposedFix": "نرمال‌سازی نمایشی displayBlank() در چهار نقطهٔ رندر پرامپت (نشست تمرین ×۲، دروازه ×۲) — داده و تصحیح تغییر نمی‌کنند",
+    "status": "Verified (real browser: production r02 for the prompts, r03 for the last single-width cloze slot)"
+  },
+  {
+    "id": "L3-0042",
+    "priority": "P3",
+    "category": "Content",
+    "lesson": "n5-lesson-02",
+    "station": "stn-l02-03-vocab-work, stn-l02-18-vocab-family-aggregate",
+    "exercise": "w2, w5, j2",
+    "title": "پرسش معنای کانجی، خوانش را دو بار نشان می‌دهد (روبی + پرانتز)",
+    "description": "«آیا 会社（かいしゃ）یعنی …؟» با روبیِ かいしゃ بالای 会社 رندر می‌شود و بلافاصله «（かいしゃ）» هم در متن می‌آید. سه پرامپت (会社، 資料، 家族).",
+    "reproduction": "ایستگاه ۳ درس ۲ اسلاید ۹ و ۱۲ (r01)",
+    "expected": "خوانش یک بار (روبی learner-aware که همه‌جا در دسترس است)",
+    "actual": "«会社» با روبی + «（かいしゃ）»",
+    "evidence": "qa-evidence/n5-lesson-02/stn-l02-03-vocab-work/01-ex1-wrong.png (r01)",
+    "rootCause": "پرامپت‌های judge در build-n5l02-yaml.py خوانشِ پرانتزی داشتند؛ رندرر SmartJaText خودش روبی می‌گذارد",
+    "proposedFix": "حذف پرانتز خوانش از سه پرامپت؛ قانون: هیچ «کانجی（خوانش）» در promptFa تمرین‌های درس ۲",
+    "status": "Verified (real browser, production r02)"
+  },
+  {
+    "id": "L3-0043",
+    "priority": "P2",
+    "category": "Content",
+    "lesson": "n5-lesson-02",
+    "station": "stn-l02-01-anchor, 10, 16, 17, 18, 25, opt-family-tree (خطوط ۱۱–۱۶ مکالمه و ۱۲ کارت)",
+    "exercise": "—",
+    "title": "بازماندهٔ L3-0023: روماجی خطوط ۱۱–۱۶ مکالمه و روماجیِ ۱۲ کارت هنوز به‌هم‌چسبیده است",
+    "description": "روماجیِ «chichi haha anito watashidesu zembude yonindesu Rajisanno gokazokuwa nannindesuka» در اسلاید ۲ ایستگاه ۲۵ و کارت‌های «konohitowa daredesuka»، «okaasandesuka»، «watashito tsumano futari desu» و… هنوز بدون مرز واژه است؛ اصلاح CP8 فقط ۱۱ خط صحنه را پوشش داده بود.",
+    "reproduction": "ایستگاه ۲۵ درس ۲ اسلاید ۲ → خط روماجی زیر جملهٔ ژاپنی",
+    "expected": "مرز واژه‌ها در روماجی دیده شود",
+    "actual": "«chichi haha anito watashidesu zembude yonindesu»",
+    "evidence": "qa-evidence/retest/n5-lesson-02/stn-l02-25-transfer-family/02-teach.png",
+    "rootCause": "build-n5l02-yaml.py: رشته‌های romaji/reading بدون فاصلهٔ واژه author شده بودند؛ قانون تست CP8 فقط خطِ کاملاً به‌هم‌چسبیدهٔ ≥۱۴ حرف را می‌گرفت",
+    "proposedFix": "فاصله‌گذاری ۲۰ رشتهٔ روماجی؛ قانون توکنی (هیچ توکن لاتین ≥۹ حرف جز واژه‌های واقعی) در تست رگرسیون",
+    "status": "Verified (real browser, production r02)"
+  },
+  {
+    "id": "L3-0044",
+    "priority": "P3",
+    "category": "Content",
+    "lesson": "n5-lesson-02",
+    "station": "stn-l02-opt-family-tree",
+    "exercise": "—",
+    "title": "کارت شروع ایستگاه اختیاری «درخت خانواده» هنوز عبارت انگلیسی «the two family trees» را نشان می‌دهد",
+    "description": "کارت o0 ایستگاه ۲۸ (اختیاری) در خط خوانش «the two family trees» دارد؛ در CP8 فقط «the politeness ladder» جایگزین شده بود.",
+    "reproduction": "https://hanaso.ir/learn/n5-lesson-02/journey/stn-l02-opt-family-tree → اسلاید ۱",
+    "expected": "روماجیِ فهرست واژه‌ها، یا هیچ خط خوانشی",
+    "actual": "«the two family trees» زیر فهرست ژاپنی",
+    "evidence": "content/lesson-engine/n5-lesson-02.yaml (r01): reading: the two family trees",
+    "rootCause": "یادداشت نویسنده در فیلد reading؛ قانون متن CP8 فقط عبارت‌های مشخص را می‌گرفت",
+    "proposedFix": "روماجیِ واقعی فهرست؛ قانون «هیچ نثر انگلیسی در رشته‌های یادگیرنده‌رو درس ۲»",
+    "status": "Verified (real browser, production r02)"
+  },
+  {
+    "id": "L3-0045",
+    "priority": "P2",
+    "category": "UI",
+    "lesson": "n5-lesson-02",
+    "station": "stn-l02-07-listen-visit, stn-l02-19-listen-family (اسلاید ۱)",
+    "exercise": "rc-t0",
+    "title": "کد نویسندهٔ «words» به‌عنوان سطر الگوی کارت به زبان‌آموز نشان داده می‌شود",
+    "description": "اسلاید اول ایستگاه‌های ۷ و ۱۹ درس ۲ بالای متن، خط بزرگ «words» را نشان می‌دهد (کد goal نویسنده). کارت فقط متن فارسی دارد و الگوی ژاپنی ندارد؛ کامپایلر به‌جای هیچ، goal را به‌عنوان patternJa می‌گذاشت.",
+    "reproduction": "https://hanaso.ir/learn/n5-lesson-02/journey/stn-l02-19-listen-family → اسلاید ۱ (r01)",
+    "expected": "کارت متنی بدون سطر الگو (یا الگوی واقعی)",
+    "actual": "«words» بالای «واکهٔ کشیده در نوشتار»",
+    "evidence": "qa-evidence/retest/n5-lesson-02/stn-l02-19-listen-family/01-teach.png؛ stn-l02-07-listen-visit/01-teach.png",
+    "rootCause": "compile.ts rule-card: patternJa: card.textJa ?? card.reading ?? step.goal — آخرین fallback کد نویسنده است؛ گارد C-TITLE-LEAK فقط عنوان را بررسی می‌کرد",
+    "proposedFix": "حذف fallback به step.goal (کارت بدون الگو = متن) + رندر نکردن سطر الگوی خالی + قانون تست",
+    "status": "Verified (real browser, production r02)"
   }
 ]
