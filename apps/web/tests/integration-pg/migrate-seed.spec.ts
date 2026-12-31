@@ -66,14 +66,16 @@ describe('seed (idempotent, deterministic ids)', () => {
     // stations (30 core + 2 optional) and kana-expansion-01 28 stations (26 core
     // + 2 optional, it now OWNS the dakuten/handakuten/yōon rules). Content truth:
     // 1 anchor B_lesson + 90 stations (32 + 28 + 30).
-    /* N5-LESSON-02-INTEGRATION 2026-12: the course's 4th chapter ships —
-     * n5-lesson-02 (30 stations, its 17-turn booklet dialogue, and the new
-     * guest character chr-raji). Content truth: 1 anchor B_lesson
-     * + 121 stations (32 + 28 + 31 + 30). */
+    /* N5-LESSON-02-INTEGRATION 2026-12: the course's 4th chapter shipped —
+     * n5-lesson-02 with the new guest character chr-raji. CHAPTER 2A (Issue
+     * #341, 2026-12-31): the failed 30-station draft and its 17-turn dialogue
+     * were replaced by the booklet lesson's chapter 2A — 17 stations and a
+     * 12-line anchor dialogue. Content truth: 1 anchor B_lesson
+     * + 108 stations (32 + 28 + 31 + 17); dialogue lines 10 + 13 + 3 + 3 + 12. */
     expect(await counts('content.characters')).toBe(5);
     expect(await counts('content.dialogues')).toBe(5); // + kana-expansion-01 (Issue #146) + n5-lesson-02
-    expect(await counts('content.dialogue_lines')).toBe(46); // + the expansion anchor's 3 + lesson-02's 17 lines
-    expect(await counts('content.lessons')).toBe(122); // 1 anchor B_lesson + 121 stations (32+28+31+30)
+    expect(await counts('content.dialogue_lines')).toBe(41); // + the expansion anchor's 3 + chapter 2A's 12 lines
+    expect(await counts('content.lessons')).toBe(109); // 1 anchor B_lesson + 108 stations (32+28+31+17)
   });
 
   it('uses deterministic uuidv5 ids — re-seeding updates the same rows', async () => {
@@ -114,7 +116,7 @@ describe('seed (idempotent, deterministic ids)', () => {
       `SELECT c.slug AS speaker FROM content.dialogue_lines l
        JOIN content.characters c ON c.id = l.speaker_character_id`,
     );
-    expect(rows.length).toBe(46); // 10 (PoC) + 13 (fm01) + 3 (kana-welcome) + 3 (kana-expansion — Issue #146) + 17 (n5-lesson-02 — N5-LESSON-02-INTEGRATION 2026-12)
+    expect(rows.length).toBe(41); // 10 (PoC) + 13 (fm01) + 3 (kana-welcome) + 3 (kana-expansion — Issue #146) + 12 (n5-lesson-02 chapter 2A — Issue #341)
     for (const row of rows) expect(row.speaker).toMatch(/^chr-(miki|yamada|sora|kim|raji)$/);
   });
 });
