@@ -1,36 +1,26 @@
-# HANASO — Dialogue content: n5-lesson-02 (N5-LESSON-02-INTEGRATION 2026-12).
-# Chapter anchor dialogue — booklet lesson 2 「この人は誰ですか」, 17 turns, pp. 1-2
-# (verbatim text, pedagogical spacing lives in the teaching copy, tokens join naturally).
+# HANASO — Dialogue content: n5-lesson-02 (MISSION-5 real production, 2026-12-31).
+# Chapter 03 anchor dialogue — booklet lesson 2, turns 1..11 + the title question (12 lines),
+# chapter 2A «پیش در خانهٔ یامادا: اشاره‌گرها». The family / counting half of the booklet lesson
+# (turns 12..17) belongs to chapter 2B and is NOT in this file.
 #
-# PROVENANCE — 17-TURN SOURCE-FAITHFUL STRUCTURE: the owner's booklet conversation
-# (Online Japanese N5, lesson 2) is the chapter's single comprehension anchor,
-# 1:1 by turn: T1 door announcement · T2 host's polite who-is-it · T3 visitor's
-# same-company self-intro (おなじかいしゃの ラジ) · T4 host's recognition · T5 the
-# tomorrow's work materials hand-off (これ/あした/しごと/しりょう/の) · T6 polite
-# thanks · T7 いいえ · T8 the fixed invite (どうぞ はいってください) · T9 the entry
-# courtesy (おじゃまします) · T10 the tea offer (おちゃです。どうぞ。) · T11 the
-# accept + the chapter's title question (いただきます + このひとは だれですか) ·
-# T12 mother with the humble はは · T13 the polite おかあさん + きれいですね +
-# the おとうとさん misread · T14 the じゃ ありません correction + あに · T15 the
-# family-size question (ごかぞくは なんにん) · T16 the family list + ぜんぶで よにん
-# + the question back · T17 わたしと つまの ふたりです.
+# PROVENANCE — SOURCE-FAITHFUL: the owner's booklet conversation (lesson 2) is the chapter's single
+# comprehension anchor, 1:1 by turn: T1 door announcement · T2 host's polite who-is-it · T3 visitor's
+# same-company self-intro (おなじ かいしゃの ラジ) · T4 host's recognition · T5 tomorrow's work materials
+# hand-off (これ/あした/しごと/しりょう/の) · T6 polite thanks · T7 いいえ · T8 the fixed invite
+# (どうぞ はいってください) · T9 the entry courtesy (おじゃまします) · T10 the tea offer (おちゃです。どうぞ。)
+# · T11 accept + pre-drink phrase (ありがとうございます。いただきます。) · T12 the title question
+# (このひとは だれですか — asked about the framed photo on the table).
 #
-# CAST ADAPTATION (documented, the owner-reviewed fm01 law carried forward):
-# the booklet's あんどう maps to the HANASO cast やまだ (proper-noun substitution
-# only — the same law TASK-LEARNING-01/02 applied to lesson 1's host). ラジ is NEW
-# cast (chr-raji, the キム precedent): the married adult male colleague the scene
-# needs; the booklet name stays.
+# CAST ADAPTATION (the owner-reviewed fm01 law): the booklet's あんどう maps to the HANASO cast
+# やまだ (proper-noun substitution only). ラジ is cast chr-raji (voices.yaml vv-male-03-calm).
 #
-# AUDIO (honest status): NO real audio exists for this dialogue in this release —
-# the voice slot (vv-male-03-calm, provisional — see voices.yaml) is registered for
-# the future audio task. The player runs the dialogue in the engine's native
-# silent-reading mode under the honest «فایل صوتی این مکالمه هنوز آماده نشده است»
-# note. No placeholder tones, no dead play buttons (N5-LESSON-02-INTEGRATION gap 3).
+# AUDIO: real VOICEVOX 0.26.2 CPU audio for all 12 lines (generated on an isolated sandbox, never on
+# the VPS) under public/audio/dialogues/ — see scripts/gen-n5l02a-dialogue-audio.mjs and the sidecar
+# manifest. Voices: yamada=玄野武宏 (11), raji=青山龍星 (13 — re-verified against engine 0.26.2).
 #
-# Scene: خانهٔ یامادا، بعدازظهر. راج — همکارِ یامادا از همان شرکت — با مدارک کاریِ فردا
-# به دیدنش آمده؛ یامادا در را باز می‌کند، او را به داخل دعوت می‌کند و چای تعارف
-# می‌کند. در اتاق، عکس قاب‌گرفته‌ای از خانوادهٔ یامادا دیده می‌شود.
-
+# Scene: خانهٔ یامادا، شب. راج — همکارِ یامادا از همان شرکت — با مدارک کاریِ فردا به دیدنش
+# آمده؛ یامادا در را باز می‌کند، او را به داخل دعوت می‌کند و چای تعارف می‌کند. روی میز، عکسِ
+# قاب‌گرفته‌ای از یک نفر دیده می‌شود و راج می‌پرسد آن شخص کیست.
 meta:
   id: dlg-n5-lesson-02
   format: 2
@@ -38,298 +28,327 @@ meta:
   jlpt: Pre-N5
   review: true
   generated:
-    tool: curriculum-authoring@0.1.0
-    at: 2026-12-28
-
+    tool: hanaso-chapter-authoring@1.5.0
+    at: '2026-12-31'
 dialogue_ref: dlg-n5-lesson-02
-scene: خانهٔ یامادا، بعدازظهر — راج (همکارِ یامادا از همان شرکت) با مدارک کاریِ فردا به دیدنش آمده؛ یامادا او را به داخل دعوت می‌کند و چای تعارف می‌کند. در اتاق، عکس قاب‌گرفته‌ای از خانوادهٔ یامادا دیده می‌شود.
-characters: [chr-raji, chr-yamada]
+scene: خانهٔ یامادا، شب — راج (همکارِ یامادا از همان شرکت) با مدارکِ کارِ فردا به دیدن او آمده است؛ یامادا در را باز می‌کند، او را به داخل دعوت می‌کند و چای تعارف می‌کند.
+characters:
+- chr-raji
+- chr-yamada
 turn_gap_default_ms: 550
-
 lines:
-  - id: s-n5-lesson-02-l1
-    speaker: chr-raji
-    frame: speaker-b
-    tokens:
-      - { surface: ごめんください, reading: ごめんください, pos: interjection, chunk: chrk-gomenkudasai }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: ببخشید، کسی هست؟ (اعلام حضور پشت در)
-    teaches: [chrk-gomenkudasai]
-    emotion_tag: neutral
-    gap_after_ms: 600
-
-  - id: s-n5-lesson-02-l2
-    speaker: chr-yamada
-    frame: speaker-a
-    tokens:
-      - { surface: はい, reading: はい, pos: interjection }
-      - { surface: 。, reading: 。, pos: punctuation }
-      - { surface: どなた, reading: どなた, pos: pronoun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: か, reading: か, pos: particle }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: بله، چه کسی هستید؟
-    teaches: []
-    emotion_tag: neutral
-    gap_after_ms: 550
-
-  - id: s-n5-lesson-02-l3
-    speaker: chr-raji
-    frame: speaker-b
-    tokens:
-      - { surface: こんにちは, reading: こんにちは, pos: interjection, chunk: chrk-konnichiwa }
-      - { surface: 、, reading: 、, pos: punctuation }
-      - { surface: おなじ, reading: おなじ, pos: adjectival-noun }
-      - { surface: かいしゃ, reading: かいしゃ, pos: noun }
-      - { surface: の, reading: の, pos: particle }
-      - { surface: ラジ, reading: ラジ, pos: proper-noun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: سلام، راج هستم؛ از همان شرکت.
-    teaches: [chrk-konnichiwa, voc-onaji, voc-kaisha, voc-no]
-    emotion_tag: happy
-    gap_after_ms: 550
-
-  - id: s-n5-lesson-02-l4
-    speaker: chr-yamada
-    frame: speaker-a
-    tokens:
-      - { surface: ああ, reading: ああ, pos: interjection }
-      - { surface: 、, reading: 、, pos: punctuation }
-      - { surface: ラジ, reading: ラジ, pos: proper-noun }
-      - { surface: さん, reading: さん, pos: suffix }
-      - { surface: 、, reading: 、, pos: punctuation }
-      - { surface: こんにちは, reading: こんにちは, pos: interjection, chunk: chrk-konnichiwa }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: آه، راج‌سان! سلام.
-    teaches: [voc-aa]
-    emotion_tag: happy
-    gap_after_ms: 600
-
-  - id: s-n5-lesson-02-l5
-    speaker: chr-raji
-    frame: speaker-b
-    tokens:
-      - { surface: これ, reading: これ, pos: pronoun }
-      - { surface: 、, reading: 、, pos: punctuation }
-      - { surface: あした, reading: あした, pos: noun }
-      - { surface: の, reading: の, pos: particle }
-      - { surface: しごと, reading: しごと, pos: noun }
-      - { surface: の, reading: の, pos: particle }
-      - { surface: しりょう, reading: しりょう, pos: noun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: اینها مدارکِ کارِ فرداست.
-    teaches: [voc-kore, voc-ashita, voc-shigoto, voc-shiryoo, voc-no]
-    emotion_tag: neutral
-    gap_after_ms: 600
-
-  - id: s-n5-lesson-02-l6
-    speaker: chr-yamada
-    frame: speaker-a
-    tokens:
-      - { surface: ああ, reading: ああ, pos: interjection }
-      - { surface: 、, reading: 、, pos: punctuation }
-      - { surface: ありがとう, reading: ありがとう, pos: interjection, chunk: chrk-arigatoo-gozaimasu }
-      - { surface: ございます, reading: ございます, pos: verb-polite, chunk: chrk-arigatoo-gozaimasu }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: آه، خیلی متشکرم.
-    teaches: [chrk-arigatoo-gozaimasu]
-    emotion_tag: happy
-    gap_after_ms: 550
-
-  - id: s-n5-lesson-02-l7
-    speaker: chr-raji
-    frame: speaker-b
-    tokens:
-      - { surface: いいえ, reading: いいえ, pos: interjection }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: خواهش می‌کنم (چیز خاصی نیست).
-    teaches: []
-    emotion_tag: neutral
-    gap_after_ms: 550
-
-  - id: s-n5-lesson-02-l8
-    speaker: chr-yamada
-    frame: speaker-a
-    tokens:
-      - { surface: どうぞ, reading: どうぞ, pos: adverb, chunk: chrk-doozo-haitte }
-      - { surface: はいって, reading: はいって, pos: verb-te, chunk: chrk-doozo-haitte }
-      - { surface: ください, reading: ください, pos: verb-polite, chunk: chrk-doozo-haitte }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: بفرمایید، وارد شوید.
-    teaches: [chrk-doozo-haitte, voc-doozo, voc-hairu]
-    emotion_tag: happy
-    gap_after_ms: 550
-
-  - id: s-n5-lesson-02-l9
-    speaker: chr-raji
-    frame: speaker-b
-    tokens:
-      - { surface: おじゃまします, reading: おじゃまします, pos: verb-polite, chunk: chrk-ojamashimasu }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: ببخشید که مزاحم می‌شوم.
-    teaches: [chrk-ojamashimasu]
-    emotion_tag: apologetic
-    gap_after_ms: 700
-
-  - id: s-n5-lesson-02-l10
-    speaker: chr-yamada
-    frame: speaker-a
-    tokens:
-      - { surface: おちゃ, reading: おちゃ, pos: noun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: 。, reading: 。, pos: punctuation }
-      - { surface: どうぞ, reading: どうぞ, pos: adverb }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: چای است. بفرمایید.
-    teaches: [voc-ocha, voc-doozo]
-    emotion_tag: happy
-    gap_after_ms: 600
-
-  - id: s-n5-lesson-02-l11
-    speaker: chr-raji
-    frame: speaker-b
-    tokens:
-      - { surface: ありがとう, reading: ありがとう, pos: interjection, chunk: chrk-arigatoo-gozaimasu }
-      - { surface: ございます, reading: ございます, pos: verb-polite, chunk: chrk-arigatoo-gozaimasu }
-      - { surface: 。, reading: 。, pos: punctuation }
-      - { surface: いただきます, reading: いただきます, pos: verb-polite, chunk: chrk-itadakimasu }
-      - { surface: 。, reading: 。, pos: punctuation }
-      - { surface: この, reading: この, pos: determiner }
-      - { surface: ひと, reading: ひと, pos: noun }
-      - { surface: は, reading: は, pos: particle }
-      - { surface: だれ, reading: だれ, pos: pronoun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: か, reading: か, pos: particle }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: خیلی متشکرم. با سپاس می‌پذیرم. این شخص کیست؟
-    teaches: [chrk-arigatoo-gozaimasu, chrk-itadakimasu, voc-kono, voc-hito, voc-dare]
-    emotion_tag: happy
-    gap_after_ms: 700
-
-  - id: s-n5-lesson-02-l12
-    speaker: chr-yamada
-    frame: speaker-a
-    tokens:
-      - { surface: この, reading: この, pos: determiner }
-      - { surface: ひと, reading: ひと, pos: noun }
-      - { surface: は, reading: は, pos: particle }
-      - { surface: わたし, reading: わたし, pos: pronoun }
-      - { surface: の, reading: の, pos: particle }
-      - { surface: はは, reading: はは, pos: noun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: این شخص، مادرِ من است.
-    teaches: [voc-haha]
-    emotion_tag: happy
-    gap_after_ms: 600
-
-  - id: s-n5-lesson-02-l13
-    speaker: chr-raji
-    frame: speaker-b
-    tokens:
-      - { surface: おかあさん, reading: おかあさん, pos: noun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: か, reading: か, pos: particle }
-      - { surface: 、, reading: 、, pos: punctuation }
-      - { surface: きれい, reading: きれい, pos: adjectival-noun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: ね, reading: ね, pos: particle }
-      - { surface: 。, reading: 。, pos: punctuation }
-      - { surface: この, reading: この, pos: determiner }
-      - { surface: ひと, reading: ひと, pos: noun }
-      - { surface: は, reading: は, pos: particle }
-      - { surface: おとうとさん, reading: おとうとさん, pos: noun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: か, reading: か, pos: particle }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: مادرتان هستند؟ چه قشنگ! این شخص برادر کوچک‌ترتان است؟
-    teaches: [voc-okaasan, voc-kiree, voc-otootosan]
-    emotion_tag: surprised
-    gap_after_ms: 650
-
-  - id: s-n5-lesson-02-l14
-    speaker: chr-yamada
-    frame: speaker-a
-    tokens:
-      - { surface: この, reading: この, pos: determiner }
-      - { surface: ひと, reading: ひと, pos: noun }
-      - { surface: は, reading: は, pos: particle }
-      - { surface: おとうと, reading: おとうと, pos: noun }
-      - { surface: じゃ, reading: じゃ, pos: particle }
-      - { surface: ありません, reading: ありません, pos: verb-polite }
-      - { surface: 。, reading: 。, pos: punctuation }
-      - { surface: この, reading: この, pos: determiner }
-      - { surface: ひと, reading: ひと, pos: noun }
-      - { surface: は, reading: は, pos: particle }
-      - { surface: あに, reading: あに, pos: noun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: این شخص برادر کوچک‌ترم نیست. این شخص برادر بزرگ‌ترم است.
-    teaches: [voc-ani]
-    emotion_tag: neutral
-    gap_after_ms: 650
-
-  - id: s-n5-lesson-02-l15
-    speaker: chr-raji
-    frame: speaker-b
-    tokens:
-      - { surface: ごかぞく, reading: ごかぞく, pos: noun }
-      - { surface: は, reading: は, pos: particle }
-      - { surface: なんにん, reading: なんにん, pos: interrogative }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: か, reading: か, pos: particle }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: خانواده‌تان چند نفر است؟
-    teaches: [voc-kazoku, voc-nannin, chrk-gokazoku-nannin]
-    emotion_tag: neutral
-    gap_after_ms: 650
-
-  - id: s-n5-lesson-02-l16
-    speaker: chr-yamada
-    frame: speaker-a
-    tokens:
-      - { surface: ちち, reading: ちち, pos: noun }
-      - { surface: 、, reading: 、, pos: punctuation }
-      - { surface: はは, reading: はは, pos: noun }
-      - { surface: 、, reading: 、, pos: punctuation }
-      - { surface: あに, reading: あに, pos: noun }
-      - { surface: と, reading: と, pos: particle }
-      - { surface: わたし, reading: わたし, pos: pronoun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: 。, reading: 。, pos: punctuation }
-      - { surface: ぜんぶで, reading: ぜんぶで, pos: adverbial-noun }
-      - { surface: '4', reading: よ, pos: numeral }
-      - { surface: にん, reading: にん, pos: counter }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: 。, reading: 。, pos: punctuation }
-      - { surface: ラジ, reading: ラジ, pos: proper-noun }
-      - { surface: さん, reading: さん, pos: suffix }
-      - { surface: の, reading: の, pos: particle }
-      - { surface: ごかぞく, reading: ごかぞく, pos: noun }
-      - { surface: は, reading: は, pos: particle }
-      - { surface: なんにん, reading: なんにん, pos: interrogative }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: か, reading: か, pos: particle }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: پدر، مادر، برادر بزرگ‌تر و من هستیم. در مجموع چهار نفریم. خانوادهٔ راج‌سان چند نفر است؟
-    teaches: [voc-chichi, voc-to, voc-zembu]
-    emotion_tag: neutral
-    gap_after_ms: 750
-
-  - id: s-n5-lesson-02-l17
-    speaker: chr-raji
-    frame: speaker-b
-    tokens:
-      - { surface: わたし, reading: わたし, pos: pronoun }
-      - { surface: と, reading: と, pos: particle }
-      - { surface: つま, reading: つま, pos: noun }
-      - { surface: の, reading: の, pos: particle }
-      - { surface: ふたり, reading: ふたり, pos: noun }
-      - { surface: です, reading: です, pos: copula }
-      - { surface: 。, reading: 。, pos: punctuation }
-    fa: من و همسرم؛ دو نفریم.
-    teaches: [voc-tsuma, voc-futari]
-    emotion_tag: neutral
-    gap_after_ms: 600
+- id: s-n5-lesson-02-l1
+  speaker: chr-raji
+  frame: speaker-b
+  tokens:
+  - surface: ごめんください
+    reading: ごめんください
+    pos: expression
+    chunk: chrk-gomen-kudasai
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: ببخشید، ممکن است وارد شوم؟
+  teaches:
+  - chrk-gomen-kudasai
+  emotion_tag: neutral
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l2
+  speaker: chr-yamada
+  frame: speaker-a
+  tokens:
+  - surface: はい
+    reading: はい
+    pos: interjection
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  - surface: どなた
+    reading: どなた
+    pos: pronoun
+  - surface: です
+    reading: です
+    pos: copula
+  - surface: か
+    reading: か
+    pos: particle
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: بله، شما کیستید؟
+  teaches: []
+  emotion_tag: neutral
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l3
+  speaker: chr-raji
+  frame: speaker-b
+  tokens:
+  - surface: こんにちは
+    reading: こんにちは
+    pos: interjection
+    chunk: chrk-konnichiwa
+  - surface: 、
+    reading: 、
+    pos: punctuation
+  - surface: おなじ
+    reading: おなじ
+    pos: adjective
+    chunk: voc-onaji
+  - surface: かいしゃ
+    reading: かいしゃ
+    pos: noun
+    chunk: voc-kaisha
+  - surface: の
+    reading: の
+    pos: particle
+    chunk: voc-no
+  - surface: ラジ
+    reading: ラジ
+    pos: proper-noun
+  - surface: です
+    reading: です
+    pos: copula
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: سلام، راج هستم، از همان شرکتی که شما هستید.
+  teaches:
+  - voc-onaji
+  - voc-kaisha
+  - voc-no
+  emotion_tag: happy
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l4
+  speaker: chr-yamada
+  frame: speaker-a
+  tokens:
+  - surface: ああ
+    reading: ああ
+    pos: interjection
+    chunk: voc-aa
+  - surface: 、
+    reading: 、
+    pos: punctuation
+  - surface: ラジさん
+    reading: ラジさん
+    pos: proper-noun
+  - surface: 、
+    reading: 、
+    pos: punctuation
+  - surface: こんにちは
+    reading: こんにちは
+    pos: interjection
+    chunk: chrk-konnichiwa
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: آه، راج‌سان، سلام.
+  teaches:
+  - voc-aa
+  emotion_tag: happy
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l5
+  speaker: chr-raji
+  frame: speaker-b
+  tokens:
+  - surface: これ
+    reading: これ
+    pos: pronoun
+    chunk: gr-kore-sore-are
+  - surface: 、
+    reading: 、
+    pos: punctuation
+  - surface: あした
+    reading: あした
+    pos: noun
+    chunk: voc-ashita
+  - surface: の
+    reading: の
+    pos: particle
+    chunk: voc-no
+  - surface: しごと
+    reading: しごと
+    pos: noun
+    chunk: voc-shigoto
+  - surface: の
+    reading: の
+    pos: particle
+    chunk: voc-no
+  - surface: しりょう
+    reading: しりょう
+    pos: noun
+    chunk: voc-shiryoo
+  - surface: です
+    reading: です
+    pos: copula
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: این، مدارکِ کارِ فرداست.
+  teaches:
+  - gr-kore-sore-are
+  - voc-ashita
+  - voc-shigoto
+  - voc-shiryoo
+  emotion_tag: neutral
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l6
+  speaker: chr-yamada
+  frame: speaker-a
+  tokens:
+  - surface: ああ
+    reading: ああ
+    pos: interjection
+  - surface: 、
+    reading: 、
+    pos: punctuation
+  - surface: ありがとうございます
+    reading: ありがとうございます
+    pos: expression
+    chunk: chrk-arigatou-gozaimasu
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: آه، ممنونم.
+  teaches:
+  - chrk-arigatou-gozaimasu
+  emotion_tag: happy
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l7
+  speaker: chr-raji
+  frame: speaker-b
+  tokens:
+  - surface: いいえ
+    reading: いいえ
+    pos: interjection
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: نه، خواهش می‌کنم.
+  teaches: []
+  emotion_tag: neutral
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l8
+  speaker: chr-yamada
+  frame: speaker-a
+  tokens:
+  - surface: どうぞ
+    reading: どうぞ
+    pos: expression
+    chunk: chrk-doozo-haitte
+  - surface: はいって
+    reading: はいって
+    pos: verb-te
+    chunk: voc-hairu
+  - surface: ください
+    reading: ください
+    pos: auxiliary
+    chunk: chrk-doozo-haitte
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: بفرمایید داخل.
+  teaches:
+  - chrk-doozo-haitte
+  - voc-hairu
+  emotion_tag: neutral
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l9
+  speaker: chr-raji
+  frame: speaker-b
+  tokens:
+  - surface: おじゃまします
+    reading: おじゃまします
+    pos: expression
+    chunk: chrk-ojamashimasu
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: ببخشید که مزاحم می‌شوم.
+  teaches:
+  - chrk-ojamashimasu
+  emotion_tag: neutral
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l10
+  speaker: chr-yamada
+  frame: speaker-a
+  tokens:
+  - surface: おちゃ
+    reading: おちゃ
+    pos: noun
+    chunk: voc-ocha
+  - surface: です
+    reading: です
+    pos: copula
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  - surface: どうぞ
+    reading: どうぞ
+    pos: expression
+    chunk: chrk-doozo
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: چای است. بفرمایید.
+  teaches:
+  - voc-ocha
+  - chrk-doozo
+  emotion_tag: happy
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l11
+  speaker: chr-raji
+  frame: speaker-b
+  tokens:
+  - surface: ありがとうございます
+    reading: ありがとうございます
+    pos: expression
+    chunk: chrk-arigatou-gozaimasu
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  - surface: いただきます
+    reading: いただきます
+    pos: expression
+    chunk: chrk-itadakimasu
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: ممنونم. با اجازه، می‌نوشم.
+  teaches:
+  - chrk-itadakimasu
+  emotion_tag: happy
+  gap_after_ms: 550
+- id: s-n5-lesson-02-l12
+  speaker: chr-raji
+  frame: speaker-b
+  tokens:
+  - surface: この
+    reading: この
+    pos: determiner
+    chunk: gr-kono-sono-ano
+  - surface: ひと
+    reading: ひと
+    pos: noun
+  - surface: は
+    reading: は
+    pos: particle
+  - surface: だれ
+    reading: だれ
+    pos: pronoun
+    chunk: voc-dare
+  - surface: です
+    reading: です
+    pos: copula
+  - surface: か
+    reading: か
+    pos: particle
+  - surface: 。
+    reading: 。
+    pos: punctuation
+  fa: این شخص کیست؟
+  teaches:
+  - gr-kono-sono-ano
+  - voc-dare
+  emotion_tag: neutral
+  gap_after_ms: 550

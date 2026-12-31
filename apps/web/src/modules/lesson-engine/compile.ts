@@ -875,7 +875,15 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
     });
   });
 
-  let order = 0;
+  /* MISSION-5 2026-12-31 (Gate P2 on a real engine-compiled chapter): the walk
+   * order is 1-BASED — the contract every other layer already speaks: the plan
+   * schema (`order: z.number().int().min(1)`, plan-types.ts), the one published
+   * chapter that passes Gate P2 (fm01: 1, 2, 3 …) and the lifecycle gate, which
+   * compares `station.order === planStation.order` verbatim (lifecycle.ts
+   * G2-PLAN). The compile used to start at 0, so EVERY engine-compiled chapter
+   * failed Gate P2 on every station by exactly one («… در فصل 0 است اما در نقشه 1»)
+   * and could never earn publish permission. */
+  let order = 1;
   const stations: Station[] = [];
   const allExercises: Record<string, Exercise> = {};
   draft.stations.forEach((station) => {

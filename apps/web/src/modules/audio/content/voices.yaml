@@ -89,7 +89,7 @@ voices:
   vv-male-03-calm:
     engine: voicevox
     speakerName: 青山龍星
-    speakerStyleId: 14
+    speakerStyleId: 13
     credit: VOICEVOX:青山龍星
     character: chr-raji
     family: male-calm
