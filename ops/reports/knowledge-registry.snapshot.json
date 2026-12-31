@@ -1,18 +1,19 @@
 {
-  "generatedAt": "2026-12-12T23:43:20.520Z",
+  "generatedAt": "2026-12-31T10:32:44.692Z",
   "schemaVersion": 1,
-  "digest": "3176215f",
-  "course": ["kana-foundation-01", "kana-expansion-01", "first-meeting-01"],
-  "entryCount": 334,
+  "digest": "748c0460",
+  "course": ["kana-foundation-01", "kana-expansion-01", "first-meeting-01", "n5-lesson-02"],
+  "entryCount": 478,
   "byKind": {
-    "concept": 59,
+    "concept": 173,
     "kana": 184,
     "rule-mark": 6,
     "derived-glyph": 59,
-    "word": 11,
-    "grammar": 5,
-    "expression": 8,
-    "kanji": 2
+    "word": 29,
+    "grammar": 8,
+    "expression": 14,
+    "kanji": 2,
+    "idiom": 3
   },
   "notes": [],
   "entries": [
@@ -3212,7 +3213,7 @@
       "kind": "concept",
       "surface": "kana-kata-expansion",
       "reading": null,
-      "meaningFa": "پنج کانای واک‌دار ガ ぎ グ ゲ ゴ را می‌شناسی و می‌خوانی",
+      "meaningFa": "پنج کانای واک‌دار ガ ギ グ ゲ ゴ را می‌شناسی و می‌خوانی",
       "firstTaught": {
         "chapterSlug": "kana-expansion-01",
         "stationSlug": "stn-kxp-14-kata-ga",
@@ -3307,7 +3308,7 @@
       "kind": "concept",
       "surface": "kd1-row",
       "reading": null,
-      "meaningFa": "پنج کانای واک‌دار ガ ぎ グ ゲ ゴ را می‌شناسی و می‌خوانی",
+      "meaningFa": "پنج کانای واک‌دار ガ ギ グ ゲ ゴ را می‌شناسی و می‌خوانی",
       "firstTaught": {
         "chapterSlug": "kana-expansion-01",
         "stationSlug": "stn-kxp-14-kata-ga",
@@ -4197,7 +4198,7 @@
       "kind": "concept",
       "surface": "ky2-row",
       "reading": null,
-      "meaningFa": "بسته‌های シュ/ショ و チャ را می‌خوانی و از キ/シ تفکیک می‌کنی",
+      "meaningFa": "بسته‌های シュ/ショ و チャ را می‌خوانی و جفت بزرگ/کوچک シユ/シュ را از هم تفکیک می‌کنی",
       "firstTaught": {
         "chapterSlug": "kana-expansion-01",
         "stationSlug": "stn-kxp-20-yoon-shu-cho",
@@ -4923,6 +4924,22 @@
       "prerequisites": []
     },
     {
+      "id": "gr-desu-qa",
+      "kind": "grammar",
+      "surface": "AはBですか",
+      "reading": null,
+      "meaningFa": "پرسش بله/خیر دربارهٔ هویت — «A، B است؟».",
+      "firstTaught": {
+        "chapterSlug": "first-meeting-01",
+        "stationSlug": "stn-fm01-05-grammar-qa",
+        "stationOrder": 7,
+        "blockId": "blk-g7-rule",
+        "globalIndex": 30007
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-ha", "hira-te", "hira-su", "hira-ka", "mark-dakuten"]
+    },
+    {
       "id": "desune-confirmation",
       "kind": "concept",
       "surface": "desune-confirmation",
@@ -4938,11 +4955,11 @@
       "prerequisites": []
     },
     {
-      "id": "gr-desu-qa",
+      "id": "gr-desune",
       "kind": "grammar",
-      "surface": "ですか / ですね",
+      "surface": "Aですね",
       "reading": null,
-      "meaningFa": "پرسش و تأیید هویت",
+      "meaningFa": "تأیید چیزی که فهمیده‌ای — «پس … هستید، درست است؟».",
       "firstTaught": {
         "chapterSlug": "first-meeting-01",
         "stationSlug": "stn-fm01-desune",
@@ -4951,7 +4968,7 @@
         "globalIndex": 30008
       },
       "exposureAt": null,
-      "prerequisites": ["hira-te", "hira-su", "hira-ka", "hira-ne", "mark-dakuten"]
+      "prerequisites": ["hira-te", "hira-su", "hira-ne", "mark-dakuten"]
     },
     {
       "id": "listen-mora-rhythm",
@@ -5418,6 +5435,2293 @@
         "stationSlug": "stn-fm01-opt-drill",
         "stationOrder": 30,
         "globalIndex": 30030
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "first-meeting-01:stn-fm01-opt-idioms:teach-idioms",
+      "kind": "concept",
+      "surface": "first-meeting-01:stn-fm01-opt-idioms:teach-idioms",
+      "reading": null,
+      "meaningFa": "سه اصطلاح واقعی ژاپنی را بشناس: معنی، خوانش و موقعیت کاربردشان را یاد بگیر.",
+      "firstTaught": {
+        "chapterSlug": "first-meeting-01",
+        "stationSlug": "stn-fm01-opt-idioms",
+        "stationOrder": 31,
+        "globalIndex": 30031
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "idi-isseki-nichou",
+      "kind": "idiom",
+      "surface": "一石二鳥",
+      "reading": "いっせきにちょう",
+      "meaningFa": "با یک کار، دو هدف را همزمان پیش بردن؛ یک تیر و دو نشان.",
+      "firstTaught": {
+        "chapterSlug": "first-meeting-01",
+        "stationSlug": "stn-fm01-opt-idioms",
+        "stationOrder": 31,
+        "blockId": "icard-idi-isseki-nichou",
+        "globalIndex": 30031
+      },
+      "exposureAt": null,
+      "prerequisites": [
+        "hira-i",
+        "hira-se",
+        "hira-ki",
+        "hira-ni",
+        "hira-chi",
+        "hira-u",
+        "mark-sokuon",
+        "mark-yoon-small"
+      ]
+    },
+    {
+      "id": "idi-nanakorobi-yaoki",
+      "kind": "idiom",
+      "surface": "七転び八起き",
+      "reading": "ななころびやおき",
+      "meaningFa": "هر بار که می‌افتی بلند شو و ادامه بده؛ پشتکار و تاب‌آوری پس از شکست.",
+      "firstTaught": {
+        "chapterSlug": "first-meeting-01",
+        "stationSlug": "stn-fm01-opt-idioms",
+        "stationOrder": 31,
+        "blockId": "icard-idi-nanakorobi-yaoki",
+        "globalIndex": 30031
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-na", "hira-ko", "hira-ro", "hira-hi", "hira-ya", "hira-o", "hira-ki", "mark-dakuten"]
+    },
+    {
+      "id": "idi-neko-no-te",
+      "kind": "idiom",
+      "surface": "猫の手も借りたい",
+      "reading": "ねこのてもかりたい",
+      "meaningFa": "آن‌قدر گرفتار و سرشار از کارم که حتی به کمک یک گربه هم نیاز دارم.",
+      "firstTaught": {
+        "chapterSlug": "first-meeting-01",
+        "stationSlug": "stn-fm01-opt-idioms",
+        "stationOrder": 31,
+        "blockId": "icard-idi-neko-no-te",
+        "globalIndex": 30031
+      },
+      "exposureAt": null,
+      "prerequisites": [
+        "hira-ne",
+        "hira-ko",
+        "hira-no",
+        "hira-te",
+        "hira-mo",
+        "hira-ka",
+        "hira-ri",
+        "hira-ta",
+        "hira-i"
+      ]
+    },
+    {
+      "id": "idiom-first-meeting-01",
+      "kind": "concept",
+      "surface": "idiom-first-meeting-01",
+      "reading": null,
+      "meaningFa": "سه اصطلاح واقعی ژاپنی را بشناس: معنی، خوانش و موقعیت کاربردشان را یاد بگیر.",
+      "firstTaught": {
+        "chapterSlug": "first-meeting-01",
+        "stationSlug": "stn-fm01-opt-idioms",
+        "stationOrder": 31,
+        "globalIndex": 30031
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-01-anchor:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-01-anchor:exit",
+      "reading": null,
+      "meaningFa": "چکیدهٔ مکالمهٔ بازدید را می‌فهمد و می‌گوید راج چرا آمده و چه چیزی آورده است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-01-anchor",
+        "stationOrder": 1,
+        "globalIndex": 40001
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-01-anchor:gist",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-01-anchor:gist",
+      "reading": null,
+      "meaningFa": "چکیدهٔ مکالمهٔ بازدید را می‌فهمد و می‌گوید راج چرا آمده و چه چیزی آورده است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-01-anchor",
+        "stationOrder": 1,
+        "globalIndex": 40001
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-01-anchor:targeted",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-01-anchor:targeted",
+      "reading": null,
+      "meaningFa": "چکیدهٔ مکالمهٔ بازدید را می‌فهمد و می‌گوید راج چرا آمده و چه چیزی آورده است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-01-anchor",
+        "stationOrder": 1,
+        "globalIndex": 40001
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-01-anchor:verify",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-01-anchor:verify",
+      "reading": null,
+      "meaningFa": "چکیدهٔ مکالمهٔ بازدید را می‌فهمد و می‌گوید راج چرا آمده و چه چیزی آورده است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-01-anchor",
+        "stationOrder": 1,
+        "globalIndex": 40001
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-1",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-1",
+      "reading": null,
+      "meaningFa": "چکیدهٔ مکالمهٔ بازدید را می‌فهمد و می‌گوید راج چرا آمده و چه چیزی آورده است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-01-anchor",
+        "stationOrder": 1,
+        "globalIndex": 40001
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "chrk-gomen-kudasai",
+      "kind": "expression",
+      "surface": "ごめんください。",
+      "reading": "ごめんください",
+      "meaningFa": "وقتی به در می‌زنی یا می‌خواهی وارد اتاقی شوی؛ مانند «ببخشید، ممکن است وارد شوم؟»",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "blockId": "ecard-chrk-gomen-kudasai",
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-ko", "hira-me", "hira-n", "hira-ku", "hira-ta", "hira-sa", "hira-i", "mark-dakuten"]
+    },
+    {
+      "id": "chrk-ojamashimasu",
+      "kind": "expression",
+      "surface": "おじゃまします。",
+      "reading": "おじゃまします",
+      "meaningFa": "هنگام وارد شدن به خانه یا اتاق کسی؛ یعنی «ببخشید که مزاحم می‌شوم»",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "blockId": "ecard-chrk-ojamashimasu",
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-o", "hira-shi", "hira-ma", "hira-su", "mark-dakuten", "mark-yoon-small"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-02-door:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-02-door:build",
+      "reading": null,
+      "meaningFa": "دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-02-door:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-02-door:encounter",
+      "reading": null,
+      "meaningFa": "دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-02-door:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-02-door:exit",
+      "reading": null,
+      "meaningFa": "دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-02-door:form",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-02-door:form",
+      "reading": null,
+      "meaningFa": "دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-02-door:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-02-door:meaning",
+      "reading": null,
+      "meaningFa": "دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-02-door:register",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-02-door:register",
+      "reading": null,
+      "meaningFa": "دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-02-door:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-02-door:situation",
+      "reading": null,
+      "meaningFa": "دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-2",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-2",
+      "reading": null,
+      "meaningFa": "دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-02-door",
+        "stationOrder": 2,
+        "globalIndex": 40002
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-03-vocab-onaji:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-03-vocab-onaji:build",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "globalIndex": 40003
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-03-vocab-onaji:collocation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-03-vocab-onaji:collocation",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "globalIndex": 40003
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-03-vocab-onaji:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-03-vocab-onaji:encounter",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "globalIndex": 40003
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-03-vocab-onaji:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-03-vocab-onaji:exit",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "globalIndex": 40003
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-03-vocab-onaji:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-03-vocab-onaji:meaning",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "globalIndex": 40003
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-03-vocab-onaji:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-03-vocab-onaji:situation",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "globalIndex": 40003
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-3",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-3",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "globalIndex": 40003
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "voc-kaisha",
+      "kind": "word",
+      "surface": "会社",
+      "reading": "かいしゃ",
+      "meaningFa": "شرکت",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "blockId": "wcard-voc-kaisha",
+        "globalIndex": 40003
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-ka", "hira-i", "hira-shi", "mark-yoon-small"]
+    },
+    {
+      "id": "voc-no",
+      "kind": "word",
+      "surface": "の",
+      "reading": "の",
+      "meaningFa": "نشانِ پیوند دو اسم؛ معادل «ِ» یا «از» («شرکتِ راج»، «کارِ فردا»)",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "blockId": "wcard-voc-no",
+        "globalIndex": 40003
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-no"]
+    },
+    {
+      "id": "voc-onaji",
+      "kind": "word",
+      "surface": "同じ",
+      "reading": "おなじ",
+      "meaningFa": "همان، یکسان، مثل هم",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-03-vocab-onaji",
+        "stationOrder": 3,
+        "blockId": "wcard-voc-onaji",
+        "globalIndex": 40003
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-o", "hira-na", "hira-shi", "mark-dakuten"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-04-vocab-aa:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:build",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ فصل قبل جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-04-vocab-aa",
+        "stationOrder": 4,
+        "globalIndex": 40004
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-04-vocab-aa:collocation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:collocation",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ فصل قبل جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-04-vocab-aa",
+        "stationOrder": 4,
+        "globalIndex": 40004
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-04-vocab-aa:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:encounter",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ فصل قبل جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-04-vocab-aa",
+        "stationOrder": 4,
+        "globalIndex": 40004
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-04-vocab-aa:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:exit",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ فصل قبل جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-04-vocab-aa",
+        "stationOrder": 4,
+        "globalIndex": 40004
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-04-vocab-aa:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:meaning",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ فصل قبل جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-04-vocab-aa",
+        "stationOrder": 4,
+        "globalIndex": 40004
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-04-vocab-aa:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:situation",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ فصل قبل جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-04-vocab-aa",
+        "stationOrder": 4,
+        "globalIndex": 40004
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-4",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-4",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ فصل قبل جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-04-vocab-aa",
+        "stationOrder": 4,
+        "globalIndex": 40004
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "voc-aa",
+      "kind": "word",
+      "surface": "ああ",
+      "reading": "ああ",
+      "meaningFa": "آه! (نشانِ فهمیدن یا شناختن کسی یا چیزی)",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-04-vocab-aa",
+        "stationOrder": 4,
+        "blockId": "wcard-voc-aa",
+        "globalIndex": 40004
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-a"]
+    },
+    {
+      "id": "voc-ashita",
+      "kind": "word",
+      "surface": "明日",
+      "reading": "あした",
+      "meaningFa": "فردا",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-04-vocab-aa",
+        "stationOrder": 4,
+        "blockId": "wcard-voc-ashita",
+        "globalIndex": 40004
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-a", "hira-shi", "hira-ta"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-05-vocab-shigoto:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-05-vocab-shigoto:build",
+      "reading": null,
+      "meaningFa": "واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-05-vocab-shigoto",
+        "stationOrder": 5,
+        "globalIndex": 40005
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-05-vocab-shigoto:collocation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-05-vocab-shigoto:collocation",
+      "reading": null,
+      "meaningFa": "واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-05-vocab-shigoto",
+        "stationOrder": 5,
+        "globalIndex": 40005
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-05-vocab-shigoto:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-05-vocab-shigoto:encounter",
+      "reading": null,
+      "meaningFa": "واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-05-vocab-shigoto",
+        "stationOrder": 5,
+        "globalIndex": 40005
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-05-vocab-shigoto:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-05-vocab-shigoto:exit",
+      "reading": null,
+      "meaningFa": "واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-05-vocab-shigoto",
+        "stationOrder": 5,
+        "globalIndex": 40005
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-05-vocab-shigoto:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-05-vocab-shigoto:meaning",
+      "reading": null,
+      "meaningFa": "واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-05-vocab-shigoto",
+        "stationOrder": 5,
+        "globalIndex": 40005
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-05-vocab-shigoto:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-05-vocab-shigoto:situation",
+      "reading": null,
+      "meaningFa": "واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-05-vocab-shigoto",
+        "stationOrder": 5,
+        "globalIndex": 40005
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-5",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-5",
+      "reading": null,
+      "meaningFa": "واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-05-vocab-shigoto",
+        "stationOrder": 5,
+        "globalIndex": 40005
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "voc-shigoto",
+      "kind": "word",
+      "surface": "仕事",
+      "reading": "しごと",
+      "meaningFa": "کار، شغل",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-05-vocab-shigoto",
+        "stationOrder": 5,
+        "blockId": "wcard-voc-shigoto",
+        "globalIndex": 40005
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-shi", "hira-ko", "hira-to", "mark-dakuten"]
+    },
+    {
+      "id": "voc-shiryoo",
+      "kind": "word",
+      "surface": "資料",
+      "reading": "しりょう",
+      "meaningFa": "مدارک، برگه‌ها و اطلاعاتی برای کار",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-05-vocab-shigoto",
+        "stationOrder": 5,
+        "blockId": "wcard-voc-shiryoo",
+        "globalIndex": 40005
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-shi", "hira-ri", "hira-u", "mark-yoon-small"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-06-vocab-hairu:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-06-vocab-hairu:build",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "globalIndex": 40006
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-06-vocab-hairu:collocation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-06-vocab-hairu:collocation",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "globalIndex": 40006
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-06-vocab-hairu:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-06-vocab-hairu:encounter",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "globalIndex": 40006
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-06-vocab-hairu:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-06-vocab-hairu:exit",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "globalIndex": 40006
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-06-vocab-hairu:form",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-06-vocab-hairu:form",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "globalIndex": 40006
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-06-vocab-hairu:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-06-vocab-hairu:meaning",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "globalIndex": 40006
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-06-vocab-hairu:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-06-vocab-hairu:situation",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "globalIndex": 40006
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-6",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-6",
+      "reading": null,
+      "meaningFa": "در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "globalIndex": 40006
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "voc-hairu",
+      "kind": "word",
+      "surface": "入る",
+      "reading": "はいる",
+      "meaningFa": "وارد شدن",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "blockId": "wcard-voc-hairu",
+        "globalIndex": 40006
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-ha", "hira-i", "hira-ru"]
+    },
+    {
+      "id": "voc-ocha",
+      "kind": "word",
+      "surface": "お茶",
+      "reading": "おちゃ",
+      "meaningFa": "چای",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-06-vocab-hairu",
+        "stationOrder": 6,
+        "blockId": "wcard-voc-ocha",
+        "globalIndex": 40006
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-o", "hira-chi", "mark-yoon-small"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-07-vocab-dare:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-07-vocab-dare:build",
+      "reading": null,
+      "meaningFa": "با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-07-vocab-dare",
+        "stationOrder": 7,
+        "globalIndex": 40007
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-07-vocab-dare:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-07-vocab-dare:encounter",
+      "reading": null,
+      "meaningFa": "با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-07-vocab-dare",
+        "stationOrder": 7,
+        "globalIndex": 40007
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-07-vocab-dare:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-07-vocab-dare:exit",
+      "reading": null,
+      "meaningFa": "با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-07-vocab-dare",
+        "stationOrder": 7,
+        "globalIndex": 40007
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-07-vocab-dare:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-07-vocab-dare:meaning",
+      "reading": null,
+      "meaningFa": "با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-07-vocab-dare",
+        "stationOrder": 7,
+        "globalIndex": 40007
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-07-vocab-dare:register",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-07-vocab-dare:register",
+      "reading": null,
+      "meaningFa": "با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-07-vocab-dare",
+        "stationOrder": 7,
+        "globalIndex": 40007
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-07-vocab-dare:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-07-vocab-dare:situation",
+      "reading": null,
+      "meaningFa": "با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-07-vocab-dare",
+        "stationOrder": 7,
+        "globalIndex": 40007
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-7",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-7",
+      "reading": null,
+      "meaningFa": "با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-07-vocab-dare",
+        "stationOrder": 7,
+        "globalIndex": 40007
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "voc-dare",
+      "kind": "word",
+      "surface": "誰",
+      "reading": "だれ",
+      "meaningFa": "چه کسی",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-07-vocab-dare",
+        "stationOrder": 7,
+        "blockId": "wcard-voc-dare",
+        "globalIndex": 40007
+      },
+      "exposureAt": [
+        {
+          "chapterSlug": "n5-lesson-02",
+          "stationSlug": "stn-l02a-01-anchor",
+          "stationOrder": 1,
+          "globalIndex": 40001
+        }
+      ],
+      "prerequisites": ["hira-ta", "hira-re", "mark-dakuten"]
+    },
+    {
+      "id": "voc-shashin",
+      "kind": "word",
+      "surface": "写真",
+      "reading": "しゃしん",
+      "meaningFa": "عکس، تصویر",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-07-vocab-dare",
+        "stationOrder": 7,
+        "blockId": "wcard-voc-shashin",
+        "globalIndex": 40007
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-shi", "hira-n", "mark-yoon-small"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-08-vocab-kasa:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-08-vocab-kasa:build",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-08-vocab-kasa",
+        "stationOrder": 8,
+        "globalIndex": 40008
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-08-vocab-kasa:collocation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-08-vocab-kasa:collocation",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-08-vocab-kasa",
+        "stationOrder": 8,
+        "globalIndex": 40008
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-08-vocab-kasa:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-08-vocab-kasa:encounter",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-08-vocab-kasa",
+        "stationOrder": 8,
+        "globalIndex": 40008
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-08-vocab-kasa:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-08-vocab-kasa:exit",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-08-vocab-kasa",
+        "stationOrder": 8,
+        "globalIndex": 40008
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-08-vocab-kasa:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-08-vocab-kasa:meaning",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-08-vocab-kasa",
+        "stationOrder": 8,
+        "globalIndex": 40008
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-08-vocab-kasa:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-08-vocab-kasa:situation",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-08-vocab-kasa",
+        "stationOrder": 8,
+        "globalIndex": 40008
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-8",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-8",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-08-vocab-kasa",
+        "stationOrder": 8,
+        "globalIndex": 40008
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "voc-kaban",
+      "kind": "word",
+      "surface": "鞄",
+      "reading": "かばん",
+      "meaningFa": "کیف",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-08-vocab-kasa",
+        "stationOrder": 8,
+        "blockId": "wcard-voc-kaban",
+        "globalIndex": 40008
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-ka", "hira-ha", "hira-n", "mark-dakuten"]
+    },
+    {
+      "id": "voc-kasa",
+      "kind": "word",
+      "surface": "傘",
+      "reading": "かさ",
+      "meaningFa": "چتر",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-08-vocab-kasa",
+        "stationOrder": 8,
+        "blockId": "wcard-voc-kasa",
+        "globalIndex": 40008
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-ka", "hira-sa"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-09-vocab-zasshi:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-09-vocab-zasshi:build",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، «ざっし» و «しんぶん» را به‌کار می‌برد و مجله را از روزنامه و مدارکِ کار جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-09-vocab-zasshi",
+        "stationOrder": 9,
+        "globalIndex": 40009
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-09-vocab-zasshi:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-09-vocab-zasshi:encounter",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، «ざっし» و «しんぶん» را به‌کار می‌برد و مجله را از روزنامه و مدارکِ کار جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-09-vocab-zasshi",
+        "stationOrder": 9,
+        "globalIndex": 40009
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-09-vocab-zasshi:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-09-vocab-zasshi:exit",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، «ざっし» و «しんぶん» را به‌کار می‌برد و مجله را از روزنامه و مدارکِ کار جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-09-vocab-zasshi",
+        "stationOrder": 9,
+        "globalIndex": 40009
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-09-vocab-zasshi:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-09-vocab-zasshi:meaning",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، «ざっし» و «しんぶん» را به‌کار می‌برد و مجله را از روزنامه و مدارکِ کار جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-09-vocab-zasshi",
+        "stationOrder": 9,
+        "globalIndex": 40009
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-09-vocab-zasshi:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-09-vocab-zasshi:situation",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، «ざっし» و «しんぶん» را به‌کار می‌برد و مجله را از روزنامه و مدارکِ کار جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-09-vocab-zasshi",
+        "stationOrder": 9,
+        "globalIndex": 40009
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-9",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-9",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، «ざっし» و «しんぶん» را به‌کار می‌برد و مجله را از روزنامه و مدارکِ کار جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-09-vocab-zasshi",
+        "stationOrder": 9,
+        "globalIndex": 40009
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "voc-shimbun",
+      "kind": "word",
+      "surface": "新聞",
+      "reading": "しんぶん",
+      "meaningFa": "روزنامه",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-09-vocab-zasshi",
+        "stationOrder": 9,
+        "blockId": "wcard-voc-shimbun",
+        "globalIndex": 40009
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-shi", "hira-n", "hira-fu", "mark-dakuten"]
+    },
+    {
+      "id": "voc-zasshi",
+      "kind": "word",
+      "surface": "雑誌",
+      "reading": "ざっし",
+      "meaningFa": "مجله",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-09-vocab-zasshi",
+        "stationOrder": 9,
+        "blockId": "wcard-voc-zasshi",
+        "globalIndex": 40009
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-sa", "hira-shi", "mark-dakuten", "mark-sokuon"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-10-vocab-drinks:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-10-vocab-drinks:build",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، نوشیدنی‌های «みず»، «こうちゃ» و «ジュース» را نام می‌برد و چای سیاه را از چایِ سبز جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-10-vocab-drinks",
+        "stationOrder": 10,
+        "globalIndex": 40010
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-10-vocab-drinks:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-10-vocab-drinks:encounter",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، نوشیدنی‌های «みず»، «こうちゃ» و «ジュース» را نام می‌برد و چای سیاه را از چایِ سبز جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-10-vocab-drinks",
+        "stationOrder": 10,
+        "globalIndex": 40010
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-10-vocab-drinks:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-10-vocab-drinks:exit",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، نوشیدنی‌های «みず»، «こうちゃ» و «ジュース» را نام می‌برد و چای سیاه را از چایِ سبز جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-10-vocab-drinks",
+        "stationOrder": 10,
+        "globalIndex": 40010
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-10-vocab-drinks:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-10-vocab-drinks:meaning",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، نوشیدنی‌های «みず»، «こうちゃ» و «ジュース» را نام می‌برد و چای سیاه را از چایِ سبز جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-10-vocab-drinks",
+        "stationOrder": 10,
+        "globalIndex": 40010
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-10-vocab-drinks:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-10-vocab-drinks:situation",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، نوشیدنی‌های «みず»، «こうちゃ» و «ジュース» را نام می‌برد و چای سیاه را از چایِ سبز جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-10-vocab-drinks",
+        "stationOrder": 10,
+        "globalIndex": 40010
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-10",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-10",
+      "reading": null,
+      "meaningFa": "در جملهٔ کوتاه، نوشیدنی‌های «みず»، «こうちゃ» و «ジュース» را نام می‌برد و چای سیاه را از چایِ سبز جدا می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-10-vocab-drinks",
+        "stationOrder": 10,
+        "globalIndex": 40010
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "voc-juusu",
+      "kind": "word",
+      "surface": "ジュース",
+      "reading": "ジュース",
+      "meaningFa": "آب‌میوه",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-10-vocab-drinks",
+        "stationOrder": 10,
+        "blockId": "wcard-voc-juusu",
+        "globalIndex": 40010
+      },
+      "exposureAt": null,
+      "prerequisites": ["kata-shi", "kata-su", "mark-dakuten", "mark-yoon-small", "mark-choonpu"]
+    },
+    {
+      "id": "voc-koocha",
+      "kind": "word",
+      "surface": "紅茶",
+      "reading": "こうちゃ",
+      "meaningFa": "چای سیاه",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-10-vocab-drinks",
+        "stationOrder": 10,
+        "blockId": "wcard-voc-koocha",
+        "globalIndex": 40010
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-ko", "hira-u", "hira-chi", "mark-yoon-small"]
+    },
+    {
+      "id": "voc-mizu",
+      "kind": "word",
+      "surface": "水",
+      "reading": "みず",
+      "meaningFa": "آب",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-10-vocab-drinks",
+        "stationOrder": 10,
+        "blockId": "wcard-voc-mizu",
+        "globalIndex": 40010
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-mi", "hira-su", "mark-dakuten"]
+    },
+    {
+      "id": "gr-kono-sono-ano",
+      "kind": "grammar",
+      "surface": "この／その／あの＋N ・ どの＋N",
+      "reading": null,
+      "meaningFa": "برای اشاره به چیز یا شخص با نامش، پیش از اسم یکی از این سه را می‌گذاری: «この» نزدیک گوینده، «その» نزدیک شنونده، «あの» دور از هر دو؛ با «どの» و همان اسم می‌پرسی «کدام …؟»",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-11-grammar-kono",
+        "stationOrder": 11,
+        "blockId": "rc-k0",
+        "globalIndex": 40011
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-ko", "hira-no", "hira-so", "hira-a", "hira-to", "mark-dakuten"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-11-grammar-kono:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-11-grammar-kono:build",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز از او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-11-grammar-kono",
+        "stationOrder": 11,
+        "globalIndex": 40011
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-11-grammar-kono:contrast",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-11-grammar-kono:contrast",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز از او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-11-grammar-kono",
+        "stationOrder": 11,
+        "globalIndex": 40011
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-11-grammar-kono:examples",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-11-grammar-kono:examples",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز از او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-11-grammar-kono",
+        "stationOrder": 11,
+        "globalIndex": 40011
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-11-grammar-kono:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-11-grammar-kono:exit",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز از او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-11-grammar-kono",
+        "stationOrder": 11,
+        "globalIndex": 40011
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-11-grammar-kono:form",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-11-grammar-kono:form",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز از او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-11-grammar-kono",
+        "stationOrder": 11,
+        "globalIndex": 40011
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-11-grammar-kono:function",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-11-grammar-kono:function",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز از او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-11-grammar-kono",
+        "stationOrder": 11,
+        "globalIndex": 40011
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-11-grammar-kono:notice",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-11-grammar-kono:notice",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز از او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-11-grammar-kono",
+        "stationOrder": 11,
+        "globalIndex": 40011
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-11",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-11",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز از او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-11-grammar-kono",
+        "stationOrder": 11,
+        "globalIndex": 40011
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "chrk-doozo",
+      "kind": "expression",
+      "surface": "どうぞ。",
+      "reading": "どうぞ",
+      "meaningFa": "تعارف کردن چیزی یا جایی به مهمان؛ یعنی «بفرمایید»",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-12-invite",
+        "stationOrder": 12,
+        "blockId": "ecard-chrk-doozo",
+        "globalIndex": 40012
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-to", "hira-u", "hira-so", "mark-dakuten"]
+    },
+    {
+      "id": "chrk-doozo-haitte",
+      "kind": "expression",
+      "surface": "どうぞ はいってください。",
+      "reading": "どうぞ はいってください",
+      "meaningFa": "دعوت مؤدبانه برای وارد شدن؛ یعنی «بفرمایید داخل»",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-12-invite",
+        "stationOrder": 12,
+        "blockId": "ecard-chrk-doozo-haitte",
+        "globalIndex": 40012
+      },
+      "exposureAt": null,
+      "prerequisites": [
+        "hira-to",
+        "hira-u",
+        "hira-so",
+        "hira-ha",
+        "hira-i",
+        "hira-te",
+        "hira-ku",
+        "hira-ta",
+        "hira-sa",
+        "mark-dakuten",
+        "mark-sokuon"
+      ]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-12-invite:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-12-invite:build",
+      "reading": null,
+      "meaningFa": "دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-12-invite",
+        "stationOrder": 12,
+        "globalIndex": 40012
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-12-invite:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-12-invite:encounter",
+      "reading": null,
+      "meaningFa": "دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-12-invite",
+        "stationOrder": 12,
+        "globalIndex": 40012
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-12-invite:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-12-invite:exit",
+      "reading": null,
+      "meaningFa": "دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-12-invite",
+        "stationOrder": 12,
+        "globalIndex": 40012
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-12-invite:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-12-invite:meaning",
+      "reading": null,
+      "meaningFa": "دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-12-invite",
+        "stationOrder": 12,
+        "globalIndex": 40012
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-12-invite:register",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-12-invite:register",
+      "reading": null,
+      "meaningFa": "دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-12-invite",
+        "stationOrder": 12,
+        "globalIndex": 40012
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-12-invite:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-12-invite:situation",
+      "reading": null,
+      "meaningFa": "دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-12-invite",
+        "stationOrder": 12,
+        "globalIndex": 40012
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-12",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-12",
+      "reading": null,
+      "meaningFa": "دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-12-invite",
+        "stationOrder": 12,
+        "globalIndex": 40012
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "gr-kore-sore-are",
+      "kind": "grammar",
+      "surface": "これ／それ／あれ ・ どれ",
+      "reading": null,
+      "meaningFa": "برای اشاره به چیز بدون نامش: «これ» نزدیک گوینده، «それ» نزدیک شنونده، «あれ» دور از هر دو؛ با «どれ» می‌پرسی «کدام‌یک؟»",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-13-grammar-kore",
+        "stationOrder": 13,
+        "blockId": "rc-k0",
+        "globalIndex": 40013
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-ko", "hira-re", "hira-so", "hira-a", "hira-to", "mark-dakuten"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-13-grammar-kore:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-13-grammar-kore:build",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-13-grammar-kore",
+        "stationOrder": 13,
+        "globalIndex": 40013
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-13-grammar-kore:contrast",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-13-grammar-kore:contrast",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-13-grammar-kore",
+        "stationOrder": 13,
+        "globalIndex": 40013
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-13-grammar-kore:examples",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-13-grammar-kore:examples",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-13-grammar-kore",
+        "stationOrder": 13,
+        "globalIndex": 40013
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-13-grammar-kore:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-13-grammar-kore:exit",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-13-grammar-kore",
+        "stationOrder": 13,
+        "globalIndex": 40013
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-13-grammar-kore:form",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-13-grammar-kore:form",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-13-grammar-kore",
+        "stationOrder": 13,
+        "globalIndex": 40013
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-13-grammar-kore:function",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-13-grammar-kore:function",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-13-grammar-kore",
+        "stationOrder": 13,
+        "globalIndex": 40013
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-13-grammar-kore:notice",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-13-grammar-kore:notice",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-13-grammar-kore",
+        "stationOrder": 13,
+        "globalIndex": 40013
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-13",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-13",
+      "reading": null,
+      "meaningFa": "با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-13-grammar-kore",
+        "stationOrder": 13,
+        "globalIndex": 40013
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "chrk-arigatou-gozaimasu",
+      "kind": "expression",
+      "surface": "ありがとうございます。",
+      "reading": "ありがとうございます",
+      "meaningFa": "سپاسگزاری مؤدبانه وقتی چیزی به تو می‌دهند یا برایت کاری می‌کنند",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-14-thanks",
+        "stationOrder": 14,
+        "blockId": "ecard-chrk-arigatou-gozaimasu",
+        "globalIndex": 40014
+      },
+      "exposureAt": null,
+      "prerequisites": [
+        "hira-a",
+        "hira-ri",
+        "hira-ka",
+        "hira-to",
+        "hira-u",
+        "hira-ko",
+        "hira-sa",
+        "hira-i",
+        "hira-ma",
+        "hira-su",
+        "mark-dakuten"
+      ]
+    },
+    {
+      "id": "chrk-itadakimasu",
+      "kind": "expression",
+      "surface": "いただきます。",
+      "reading": "いただきます",
+      "meaningFa": "عبارتی که درست پیش از خوردن یا نوشیدن گفته می‌شود؛ سپاس از آنکه غذا را آماده کرده است.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-14-thanks",
+        "stationOrder": 14,
+        "blockId": "ecard-chrk-itadakimasu",
+        "globalIndex": 40014
+      },
+      "exposureAt": null,
+      "prerequisites": ["hira-i", "hira-ta", "hira-ki", "hira-ma", "hira-su", "mark-dakuten"]
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-14-thanks:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-14-thanks:build",
+      "reading": null,
+      "meaningFa": "دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-14-thanks",
+        "stationOrder": 14,
+        "globalIndex": 40014
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-14-thanks:encounter",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-14-thanks:encounter",
+      "reading": null,
+      "meaningFa": "دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-14-thanks",
+        "stationOrder": 14,
+        "globalIndex": 40014
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-14-thanks:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-14-thanks:exit",
+      "reading": null,
+      "meaningFa": "دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-14-thanks",
+        "stationOrder": 14,
+        "globalIndex": 40014
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-14-thanks:meaning",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-14-thanks:meaning",
+      "reading": null,
+      "meaningFa": "دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-14-thanks",
+        "stationOrder": 14,
+        "globalIndex": 40014
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-14-thanks:register",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-14-thanks:register",
+      "reading": null,
+      "meaningFa": "دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-14-thanks",
+        "stationOrder": 14,
+        "globalIndex": 40014
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-14-thanks:situation",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-14-thanks:situation",
+      "reading": null,
+      "meaningFa": "دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-14-thanks",
+        "stationOrder": 14,
+        "globalIndex": 40014
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-14",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-14",
+      "reading": null,
+      "meaningFa": "دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-14-thanks",
+        "stationOrder": 14,
+        "globalIndex": 40014
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-15-practice:item",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-15-practice:item",
+      "reading": null,
+      "meaningFa": "با اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-15-practice",
+        "stationOrder": 15,
+        "globalIndex": 40015
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-15-practice:scene",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-15-practice:scene",
+      "reading": null,
+      "meaningFa": "با اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-15-practice",
+        "stationOrder": 15,
+        "globalIndex": 40015
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-15-practice:wrap",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-15-practice:wrap",
+      "reading": null,
+      "meaningFa": "با اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-15-practice",
+        "stationOrder": 15,
+        "globalIndex": 40015
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-15",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-15",
+      "reading": null,
+      "meaningFa": "با اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-15-practice",
+        "stationOrder": 15,
+        "globalIndex": 40015
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-16-transfer:build",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-16-transfer:build",
+      "reading": null,
+      "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-16-transfer",
+        "stationOrder": 16,
+        "globalIndex": 40016
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-16-transfer:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-16-transfer:exit",
+      "reading": null,
+      "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-16-transfer",
+        "stationOrder": 16,
+        "globalIndex": 40016
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-16-transfer:item",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-16-transfer:item",
+      "reading": null,
+      "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-16-transfer",
+        "stationOrder": 16,
+        "globalIndex": 40016
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-16-transfer:pattern",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-16-transfer:pattern",
+      "reading": null,
+      "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-16-transfer",
+        "stationOrder": 16,
+        "globalIndex": 40016
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-16-transfer:scene",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-16-transfer:scene",
+      "reading": null,
+      "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-16-transfer",
+        "stationOrder": 16,
+        "globalIndex": 40016
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-16",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-16",
+      "reading": null,
+      "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-16-transfer",
+        "stationOrder": 16,
+        "globalIndex": 40016
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-17-opt-review:exit",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-17-opt-review:exit",
+      "reading": null,
+      "meaningFa": "اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-17-opt-review",
+        "stationOrder": 17,
+        "globalIndex": 40017
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-17-opt-review:item",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-17-opt-review:item",
+      "reading": null,
+      "meaningFa": "اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-17-opt-review",
+        "stationOrder": 17,
+        "globalIndex": 40017
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "n5-lesson-02:stn-l02a-17-opt-review:scene",
+      "kind": "concept",
+      "surface": "n5-lesson-02:stn-l02a-17-opt-review:scene",
+      "reading": null,
+      "meaningFa": "اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-17-opt-review",
+        "stationOrder": 17,
+        "globalIndex": 40017
+      },
+      "exposureAt": null,
+      "prerequisites": []
+    },
+    {
+      "id": "OBJ-N5-LESSON-02-17",
+      "kind": "concept",
+      "surface": "OBJ-N5-LESSON-02-17",
+      "reading": null,
+      "meaningFa": "اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+      "firstTaught": {
+        "chapterSlug": "n5-lesson-02",
+        "stationSlug": "stn-l02a-17-opt-review",
+        "stationOrder": 17,
+        "globalIndex": 40017
       },
       "exposureAt": null,
       "prerequisites": []

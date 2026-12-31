@@ -1,5 +1,5 @@
 {
- "generatedBy": "voicevox:0.15.7 (VPS engine) — TASK-LEARNING-02 pre-generation | LESSON-UX P2 #2026-11-27 re-cast batch (きりたん) | FINAL-QUALITY 2026-12-22 re-cast: every chr-sora line regenerated with 猫使アル (speaker 55, voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE SANDBOX — never on the VPS/production), NATURAL pacing (speedScale 1.0, pre 0.03s / post 0.1s, no tail breath), same mastering chain + −23.5 dB RMS",
+ "generatedBy": "voicevox:0.15.7 (VPS engine) — TASK-LEARNING-02 pre-generation | LESSON-UX P2 #2026-11-27 re-cast batch (きりたん) | FINAL-QUALITY 2026-12-22 re-cast: every chr-sora line regenerated with 猫使アル (speaker 55, voicevox_engine 0.26.2 CPU on an ISOLATED OFFLINE SANDBOX — never on the VPS/production), NATURAL pacing (speedScale 1.0, pre 0.03s / post 0.1s, no tail breath), same mastering chain + −23.5 dB RMS | MISSION-5 2026-12-31: n5-lesson-02 (chapter 2A) 12 lines, voicevox_engine 0.26.2 CPU on an isolated sandbox, NATURAL pacing",
  "format": "dual-opus32k-m4a96k",
  "params": {
   "speedScale": 0.95,
@@ -27,6 +27,12 @@
    "speakerName": "猫使アル",
    "speakerStyleId": 55,
    "credit": "VOICEVOX:猫使アル"
+  },
+  "vv-male-03-calm": {
+   "engine": "voicevox",
+   "speakerName": "青山龍星",
+   "speakerStyleId": 13,
+   "credit": "VOICEVOX:青山龍星"
   }
  },
  "entries": {
@@ -209,6 +215,78 @@
    "bytesM4a": 22519,
    "durationMs": 1425,
    "hash": "973166103e3d9672"
+  },
+  "s-n5-lesson-02-l1": {
+   "bytes": 3935,
+   "bytesM4a": 13078,
+   "durationMs": 1009,
+   "hash": "7b9c7af93b820cb0"
+  },
+  "s-n5-lesson-02-l10": {
+   "bytes": 4615,
+   "bytesM4a": 16771,
+   "durationMs": 1383,
+   "hash": "6cb85ac560dcff01"
+  },
+  "s-n5-lesson-02-l11": {
+   "bytes": 9370,
+   "bytesM4a": 28681,
+   "durationMs": 2588,
+   "hash": "8544c9615c91e8e8"
+  },
+  "s-n5-lesson-02-l12": {
+   "bytes": 5301,
+   "bytesM4a": 18840,
+   "durationMs": 1329,
+   "hash": "d77896bf6c7578db"
+  },
+  "s-n5-lesson-02-l2": {
+   "bytes": 5200,
+   "bytesM4a": 17087,
+   "durationMs": 1607,
+   "hash": "569cf3ce64808708"
+  },
+  "s-n5-lesson-02-l3": {
+   "bytes": 9247,
+   "bytesM4a": 30865,
+   "durationMs": 2481,
+   "hash": "2644e0b8107bced9"
+  },
+  "s-n5-lesson-02-l4": {
+   "bytes": 7654,
+   "bytesM4a": 23833,
+   "durationMs": 2524,
+   "hash": "7758701e77807485"
+  },
+  "s-n5-lesson-02-l5": {
+   "bytes": 9235,
+   "bytesM4a": 30069,
+   "durationMs": 2567,
+   "hash": "75e228844c187ab0"
+  },
+  "s-n5-lesson-02-l6": {
+   "bytes": 7462,
+   "bytesM4a": 22821,
+   "durationMs": 2055,
+   "hash": "a0e2880f29b067cd"
+  },
+  "s-n5-lesson-02-l7": {
+   "bytes": 3881,
+   "bytesM4a": 12422,
+   "durationMs": 924,
+   "hash": "01a514a64f2eec4f"
+  },
+  "s-n5-lesson-02-l8": {
+   "bytes": 4891,
+   "bytesM4a": 18532,
+   "durationMs": 1276,
+   "hash": "59eae98829b55d6c"
+  },
+  "s-n5-lesson-02-l9": {
+   "bytes": 3834,
+   "bytesM4a": 14062,
+   "durationMs": 967,
+   "hash": "1d20e36f181a4255"
   }
  }
 }

@@ -145,3 +145,11 @@
 - **۵. متن راهنمای مرور:** متن مصوب مالک با ساختار خوانا جایگزین شد و با رفتار واقعی Queue/FSRS/Facet/Counter تطبیق داده شد.
 - **دروازه‌ها:** typecheck/lint/format ✓ · unit ۱۵۶ فایل/۱۷۷۵ ✓ · EQA ۵۷ ✓ · PG واقعی ۱۸ فایل/۱۰۵ ✓ · build ✓ · Browser QA واقعی با ۱۶ اسکرین‌شات قبل/بعد (`download/qa-release/`).
 - **محدودیت انتشار:** طبق دستور مالک — PR ادغام نشد و Production منتشر نشد؛ فقط commit/push + CI. رکورد: `ops/checkpoints/pre-release-review-fixes-2026-12/`.
+
+## ۲۰۲۶-۱۲-۳۱ (شب) — MISSION 5: CHAPTER 2A «پیش در خانهٔ یامادا: اشاره‌گرها» (Z.ai — تولید واقعی با Skill تألیف فصل)
+
+- **شاخه:** `feat/lesson-engine-n5-lesson-02a` (از main) — جایگزینی پیش‌نویس ناموفق درس ۲ با فصل 2A؛ نیمهٔ خانواده/شمارش → فصل 2B (بعدی).
+- **فایل‌های هم‌نقطهٔ هماهنگی که این شاخه لمس می‌کند (اعلام قبلی):** `apps/web/src/modules/lesson-engine/compile.ts` (ترتیب ایستگاه از ۱ — قرارداد Gate P2)، `apps/web/src/modules/curriculum/content/eqa-waivers.ts` (بازنشستن معافیتِ پیش‌نویس قبلی)، `apps/web/src/modules/audio/content/voices.yaml` (speakerStyleId راج = ۱۳)، `apps/web/public/audio/dialogues/manifest.json`، `ops/reports/knowledge-registry.snapshot.json`، `ops/reports/pronunciation-inventory.json`. هیچ Agent دیگری هم‌زمان روی این فایل‌ها کار نکند.
+- **دروازه‌ها:** `pnpm verify` سبز (format · lint · stylelint · typecheck · unit ۲۵۴۳ · build · fonts · smoke · secret scan) · `test:eqa` ۵۷/۵۷ · گیت‌های نویسنده و EQA سبز · تأیید سه بازبین مستقل (round 11: A گذر · B ۹۲ · C ۹۲).
+- **تصمیم مالک لازم:** استثنای W-01 (بانک دروازه ۱۴ آیتم در برابر راهنمای ۸–۱۲) — تأیید در PR.
+- **بعدی:** Issue → PR → CI → استقرار با workflow رسمی → مرور مرورگر در Production با حساب تست (تصمیم مالک).

@@ -17,19 +17,12 @@
  */
 import type { EqaWaiver } from '../eqa/waivers';
 
-/* N5-LESSON-02-INTEGRATION 2026-12 — the one live waiver (issue #330): the
- * kana-expansion dakuten hostword かぞく collides by-reading with lesson-02's
- * registered 家族（かぞく）. The kana exercise tests the ぞ DAKUTEN (audio-backed),
- * never the word's meaning — the Persian gloss rides the card. The kana
- * hostword rebuild (a non-colliding ぞ word + regenerated audio) retires it. */
-export const EQA_WAIVERS: EqaWaiver[] = [
-  {
-    key: 'EQA-8:stn-kxp-02-dakuten-rule:word-untaught',
-    issue: 330,
-    reason:
-      'واژهٔ かぞく در ایستگاه داکوتنِ بسطِ کانا فقط وسیلهٔ صوتی/نوشتاریِ آموزش ゛ است؛ معنای آن هرگز سنجیده نمی‌شود و گلاس فارسی روی کارت هست. ثبت این واژه در واژگان درس ۲ (家族، نوبت مکالمهٔ ごかぞく) آن را به یافتهٔ R3 تبدیل کرد. تعویض واژهٔ میزبان به ぞう نیاز به صدای تازه دارد.',
-    resolvedBy: 'TASK-HANASO-KANAHOSTWORD330',
-    registeredAt: '2026-12-28',
-    chapter: 'kana-expansion-01',
-  },
-];
+/* MISSION-5 2026-12-31 — the lesson-2 waiver (issue #330,
+ * EQA-8:stn-kxp-02-dakuten-rule:word-untaught) is RETIRED: it existed only because the
+ * failed lesson-2 draft registered 家族（かぞく） as lesson-2 vocabulary, which turned the
+ * kana-expansion dakuten hostword かぞく into an R3 «word-untaught» finding. Chapter 2A
+ * (the booklet's lesson 2, first half) does not register 家族 — it belongs to chapter 2B.
+ * With no finding left to waive, the waiver-hygiene rule (waivers cannot rot) requires its
+ * removal. If chapter 2B registers 家族 again and the R3 finding returns, register a fresh
+ * waiver with its own issue or rebuild the kana hostword (TASK-HANASO-KANAHOSTWORD330). */
+export const EQA_WAIVERS: EqaWaiver[] = [];

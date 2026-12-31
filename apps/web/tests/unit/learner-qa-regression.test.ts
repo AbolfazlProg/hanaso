@@ -13,6 +13,7 @@ import type { Chapter, Exercise, Station, TeachingBlock } from '@/modules/curric
 import { composeStationRunnerData } from '@/modules/curriculum/station-payload';
 import { isRealAudioUrl } from '@/modules/audio/real-audio';
 import { displayBlank } from '@/modules/curriculum/blank';
+import { loadDialogue } from '@/modules/dialogue/server';
 import { compileEngineChapter } from '@/modules/lesson-engine';
 import { engineChapterSchema } from '@/modules/lesson-engine/types';
 import { parse as parseYaml } from 'yaml';
@@ -49,19 +50,25 @@ describe('L3-0021 / L3-0022 — block titles and highlight labels', () => {
   });
   it('compile: a card without title/text never lowers the goal id as the title', () => {
     const draft = parseYaml(readFileSync('content/lesson-engine/n5-lesson-02.yaml', 'utf8'));
-    // find a step whose card carries only textJa (the historical leak shape)
+    /* MISSION-5 2026-12-31 — chapter 2A: every key-sentence card of the authored draft carries an authored Persian
+     * title (0 cards of the historical «textJa only» leak shape — the authored draft is clean), so
+     * the leak shape is SYNTHESIZED here on every textJa card: strip title + text, compile, and the
+     * compiler must still head each slide with a learner-facing title, never the goal id. */
+    let leakShaped = 0;
     let stripped = 0;
     for (const st of draft.stations) {
       for (const step of st.steps) {
         const c = step.card;
-        if (c && c.textJa && !c.titleFa) {
+        if (c && c.textJa && !c.titleFa) leakShaped += 1;
+        if (c && c.textJa) {
           delete c.titleFa;
           delete c.textFa;
           stripped += 1;
         }
       }
     }
-    expect(stripped).toBeGreaterThan(10);
+    expect(stripped).toBe(77); /* round 5: authored key-sentence cards */ // the authored 2A key-sentence cards (MISSION-5 2026-12-31)
+    expect(leakShaped).toBe(0);
     const { chapter, findings } = compileEngineChapter(engineChapterSchema.parse(draft));
     expect(findings.filter((f) => f.rule === 'C-TITLE-LEAK')).toEqual([]);
     for (const b of allBlocks(chapter as Chapter)) {
@@ -98,10 +105,23 @@ describe('L3-0032 — the mastery gate never shows the answer above the options'
     const gate = (Object.values(l02().exercises) as Exercise[]).filter(
       (e) => e.assessmentRole.startsWith('mastery_') && /＿＿|__/.test(e.promptFa),
     );
-    expect(gate.length).toBe(10); // the other two items build a whole phrase (no blank marker)
+    expect(gate.length).toBe(6); // MISSION-5 2026-12-31 — chapter 2A: 6 of the 13 bank items are cloze; the other 7 are whole-sentence / situation / listening items (no blank marker)
+    expect([...new Set(gate.map((ex) => ex.assessmentRole))].sort()).toEqual(['mastery_M2', 'mastery_M3']);
     for (const ex of gate) {
-      expect(ex.promptJa, `${ex.id} promptJa`).toBeUndefined();
-      expect(ex.clozeTokens?.filter((t) => t === null).length, `${ex.id} one blank`).toBe(1);
+      /* the sentence reaches the gate with exactly ONE blank, never the solved run: either the
+       * compiler blanked the authored solved sentence (clozeTokens: one null, no promptJa) or — the
+       * authored 2A shape — the author wrote the blank into promptJa (one ＿＿ after displayBlank). */
+      const nulls = ex.clozeTokens?.filter((t) => t === null).length ?? 0;
+      const runs = ex.promptJa ? (displayBlank(ex.promptJa).match(/＿＿/g) ?? []).length : 0;
+      expect(nulls + runs, `${ex.id} exactly one blank`).toBe(1);
+      expect(!!ex.clozeTokens || !!ex.promptJa, `${ex.id} keeps its sentence`).toBe(true);
+      if (ex.clozeTokens) expect(ex.promptJa, `${ex.id} promptJa`).toBeUndefined();
+      else expect(ex.promptJa, `${ex.id} promptJa keeps the blank`).toMatch(/＿|__/);
+      const answer = ex.options?.find((o) => o.id === ex.correctOptionId)?.label ?? '';
+      expect(`${ex.promptJa ?? ''}${(ex.clozeTokens ?? []).join(' ')}`, `${ex.id} hides the answer`).not.toContain(
+        answer,
+      );
+      expect(displayBlank(ex.promptFa).match(/＿＿/g)?.length, `${ex.id} promptFa one blank`).toBe(1);
     }
   });
 });
@@ -112,12 +132,22 @@ describe('L3-0017 — honest audio: placeholder tones are never the sentence aud
     expect(isRealAudioUrl('/audio/dialogues/s-first-meeting-01-l2.opus')).toBe(true);
     expect(isRealAudioUrl('')).toBe(false);
   });
-  it('Lesson 2 station payload ships no placeholder URLs and marks line audio unavailable', () => {
-    const data = composeStationRunnerData('n5-lesson-02', 'stn-l02-02-visit-expr');
-    expect(data).not.toBeNull();
-    expect(Object.keys(data!.audioByLine)).toHaveLength(0);
-    expect(data!.audioAvailable).toBe(false);
-    for (const url of Object.values(data!.audioByLine)) expect(isRealAudioUrl(url)).toBe(true);
+  /* MISSION-5 2026-12-31 — chapter 2A: the lesson ships REAL VOICEVOX audio for all 12 lines, so the honest-audio law
+   * takes its positive form — every 2A station payload resolves a real URL for every line and the
+   * placeholder path never ships (the old «audio unavailable» degradation was the 2A replacement's
+   * pre-production state). */
+  it('every Lesson 2A station payload ships real audio for all 12 lines and no placeholder URL', () => {
+    const lines = Array.from({ length: 12 }, (_, i) => `s-n5-lesson-02-l${i + 1}`);
+    for (const st of l02().stations) {
+      const data = composeStationRunnerData('n5-lesson-02', st.slug);
+      expect(data, `${st.slug} payload`).not.toBeNull();
+      expect(data!.audioAvailable, `${st.slug} audioAvailable`).toBe(true);
+      expect(Object.keys(data!.audioByLine).sort()).toEqual([...lines].sort()); // line ids sort lexicographically (l10 < l2)
+      for (const url of Object.values(data!.audioByLine)) {
+        expect(isRealAudioUrl(url), `${st.slug} real url`).toBe(true);
+        expect(url).not.toContain('poc-audio');
+      }
+    }
   });
   it('Lesson 1 (real recordings) keeps its line audio enabled', () => {
     const data = composeStationRunnerData('first-meeting-01', 'stn-fm01-01-anchor');
@@ -167,12 +197,26 @@ describe('L3-0009 / L3-0013 — Lesson 1 content fixes', () => {
   });
 });
 
-describe('L3-0037 — Lesson 2 kanji stations ship the in-app writing practice', () => {
+/* MISSION-5 2026-12-31 — chapter 2A: n5-lesson-02 ships NO kanji (母/父 belong to chapter 2B), so the writing-practice law
+ * is re-targeted to the shipped chapter that DOES have dedicated kanji stations (fm01's 人/国), and
+ * the new truth is pinned: a kanji-less chapter must not ship a kanji card or a writing block. */
+describe('L3-0037 — kanji stations ship the in-app writing practice (chapter 2A: the fm01 kanji stations)', () => {
+  it('Lesson 2A declares no kanji and ships no kanji card / writing-practice block (母/父 are chapter 2B)', () => {
+    expect(l02().kanji ?? []).toEqual([]);
+    const kinds = allBlocks(l02()).map((b) => b.kind);
+    expect(kinds).not.toContain('kanji-card');
+    expect(kinds).not.toContain('writing-practice');
+    expect(
+      l02()
+        .stations.map((s) => s.slug)
+        .some((slug) => slug.includes('kanji')),
+    ).toBe(false);
+  });
   it.each([
-    ['stn-l02-26-kanji-haha', '母'],
-    ['stn-l02-27-kanji-chichi', '父'],
+    ['stn-fm01-23-kanji', '人'],
+    ['stn-fm01-kanji-kuni', '国'],
   ])('%s has a writing-practice block for %s with shipped stroke data', (slug, literal) => {
-    const st = l02().stations.find((s) => s.slug === slug)!;
+    const st = fm01().stations.find((s) => s.slug === slug)!;
     const wp = blocksOf(st).find((b) => b.kind === 'writing-practice') as { characters?: string[] } | undefined;
     expect(wp?.characters).toEqual([literal]);
     expect(readFileSync(`public/writing-data/${literal}.json`, 'utf8').length).toBeGreaterThan(100);
@@ -229,12 +273,19 @@ describe('L3-0012 — answer-key redaction never breaks neighbouring words', () 
       correctOrder: ['t0', 't1', 't2', 't3'],
     } as unknown as GradableExercise;
     expect(redactExerciseAnswerKeys(ex, 'ちち はは と わたし')).toBe('… … … …');
-    for (const id of ['ex-stn-l02-25-transfer-family-t2', 'ex-stn-l02-09-transfer-visit-r1']) {
-      const e = l02().exercises[id]!;
-      for (const tile of e.chunks ?? []) {
-        expect(e.feedback.f1Fa, `${id} f1 names tile ${tile.ja}`).not.toContain(tile.ja);
-        expect(e.feedback.f2HintFa, `${id} f2 names tile ${tile.ja}`).not.toContain(tile.ja);
+    /* MISSION-5 2026-12-31 — chapter 2A: the law is every ordering item of the lesson (13 word-order exercises), not two
+     * hand-picked ids — a tile named in a pre-reveal hint is masked to «…» by the redaction above. */
+    const ordering = (Object.values(l02().exercises) as Exercise[]).filter((e) => e.chunks && e.correctOrder);
+    expect(ordering.length).toBeGreaterThanOrEqual(10);
+    for (const e of ordering) {
+      for (const tile of e.chunks!) {
+        expect(e.feedback.f1Fa, `${e.id} f1 names tile ${tile.ja}`).not.toContain(tile.ja);
+        expect(e.feedback.f2HintFa, `${e.id} f2 names tile ${tile.ja}`).not.toContain(tile.ja);
       }
+      expect(
+        redactExerciseAnswerKeys(e as GradableExercise, e.feedback.f2HintFa),
+        `${e.id} hint survives redaction`,
+      ).toBe(e.feedback.f2HintFa);
     }
   });
 });
@@ -267,7 +318,8 @@ describe('L3-0033..L3-0036 — mastery gate copy and feedback', () => {
 
 describe('L3-0015 — dialogue item labels resolve across chapters', () => {
   it('Lesson 1’s こんにちは has a learner-facing label inside Lesson 2', () => {
-    const data = composeStationRunnerData('n5-lesson-02', 'stn-l02-01-anchor');
+    const data = composeStationRunnerData('n5-lesson-02', 'stn-l02a-01-anchor');
+    expect(data).not.toBeNull();
     expect(data!.dialogueItemLabels['chrk-konnichiwa']).toMatch(/こんにちは/);
   });
 });
@@ -366,14 +418,31 @@ describe('L3-0010 / L3-0011 / L3-0018 — Lesson 1 content fixes', () => {
 });
 
 describe('L3-0026 / L3-0027 — full-expression options and honest tile counts', () => {
-  it('the invitation cloze offers whole expressions and the order feedback counts three tiles', () => {
-    const t4 = l02().exercises['ex-stn-l02-07-listen-visit-t4']!;
-    expect(t4.options?.map((o) => o.label)).toEqual(['どうぞ', 'ありがとう', 'いただきます']);
-    const p5 = l02().exercises['ex-stn-l02-08-practice-visit-p5']!;
-    expect(p5.chunks?.map((c) => c.ja)).toEqual(['どうぞ', 'はいって', 'ください']);
-    expect(p5.feedback.f1Fa).toContain('سه تایل');
+  /* MISSION-5 2026-12-31 — chapter 2A: the invitation cloze of the lesson is the practice-station item p8
+   * («どうぞ ＿＿。»); its options are whole expressions, never a bare prefix. 2A has no ordering
+   * item for the invitation, so the honest-tile-count law is stated over EVERY chunk exercise:
+   * a feedback line that counts tiles must count the exercise's real tiles. */
+  it('the invitation cloze offers whole expressions and every tile count in a feedback line is honest', () => {
+    const dialogue = loadDialogue(l02().dialogueSlug)
+      .lines.map((l) => l.tokens.map((t) => t.surface).join(''))
+      .join('\n');
+    const p8 = l02().exercises['ex-stn-l02a-15-practice-p8']!;
+    expect(displayBlank(p8.promptJa!)).toBe('どうぞ ＿＿'); /* round 4: standalone blank token, no glued period */
+    expect(p8.options?.map((o) => o.label)).toEqual(['はいってください', 'いただきます', 'おじゃまします']);
+    expect(p8.options?.find((o) => o.id === p8.correctOptionId)?.label).toBe('はいってください');
+    for (const o of p8.options ?? [])
+      expect(dialogue, `${o.label} is a whole expression the learner heard`).toContain(o.label);
+    // the hint's «two pieces» is the invitation expression itself (どうぞ + はいってください), not a tile count
+    expect(p8.feedback.f2HintFa).toContain('دو تکه');
+    expect(p8.feedback.f1Fa).not.toContain('تکه');
+    const NUM: Record<string, number> = { یک: 1, دو: 2, سه: 3, چهار: 4, پنج: 5 };
     for (const ex of Object.values(l02().exercises) as Exercise[]) {
       expect(ex.feedback?.f1Fa ?? '', `${ex.id} f1 «دو قطعه»`).not.toContain('دو قطعه');
+      if (!ex.chunks) continue;
+      for (const text of [ex.feedback.f1Fa, ex.feedback.f2HintFa, ex.feedback.f3ExplainFa]) {
+        for (const m of text.matchAll(/(یک|دو|سه|چهار|پنج)\s*(?:تایل|کاشی|قطعه)/g))
+          expect(NUM[m[1]!]!, `${ex.id} counts its ${ex.chunks!.length} tiles honestly`).toBe(ex.chunks!.length);
+      }
     }
   });
 });
@@ -392,12 +461,39 @@ describe('L3-0040..L3-0045 — CP12 production re-test (release 1.1.0-hanaso59-r
           }
   });
   it('L3-0021 (re-test): the key-phrase caption is a whole phrase, never a bare prefix', () => {
-    const st = l02().stations.find((s) => s.slug === 'stn-l02-23-expr-family-size')!;
+    /* MISSION-5 2026-12-31 — chapter 2A: every «عبارت کلیدی: X» caption of the lesson must be a WHOLE run — a
+     * contiguous run of dialogue tokens, or a whole vocab term/reading or expression — never a
+     * bare prefix cut out of a word (the r01 defect: «ご» of «ごかぞく»). */
+    const runs = new Set<string>();
+    for (const ch of [fm01(), l02()]) {
+      const surfaces = loadDialogue(ch.dialogueSlug).lines.map((l) => l.tokens.map((t) => t.surface));
+      for (const toks of surfaces)
+        for (let i = 0; i < toks.length; i += 1) {
+          let acc = '';
+          for (let j = i; j < toks.length; j += 1) {
+            acc += toks[j]!;
+            runs.add(acc);
+          }
+        }
+      for (const w of ch.words) {
+        runs.add(w.term.replace(/^〜|〜$/g, ''));
+        runs.add(w.readingKana.replace(/^〜|〜$/g, ''));
+      }
+      for (const e of ch.expressions) runs.add((e.ja ?? '').replace(/[。、\s]/g, ''));
+    }
+    const captions = allBlocks(l02())
+      .flatMap((b) => [...bodyOf(b).matchAll(/عبارت کلیدی: ([^\n]+)/g)].map((m) => ({ id: b.id, text: m[1]!.trim() })))
+      .map((c) => ({ ...c, key: c.text.replace(/\s/g, '') }));
+    expect(captions.length).toBeGreaterThanOrEqual(20); // the authored 2A lesson carries 23 captions
+    const partial = captions.filter((c) => !runs.has(c.key));
+    expect(partial.map((c) => `${c.id}: ${c.text}`)).toEqual([]);
+    // the invitation station captions the WHOLE fixed expression, not its «どうぞ» or «はいって» half alone
+    const invite = l02().stations.find((s) => s.slug === 'stn-l02a-12-invite')!;
     expect(
-      blocksOf(st)
+      blocksOf(invite)
         .map((b) => bodyOf(b))
         .join('\n'),
-    ).toContain('عبارت کلیدی: ごかぞく');
+    ).toContain('عبارت کلیدی: どうぞ はいってください');
   });
   it('L3-0042: a meaning-check prompt never repeats the reading the ruby already shows', () => {
     const doubled = (Object.values(l02().exercises) as Exercise[])

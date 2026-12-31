@@ -1,5 +1,8 @@
 /**
  * L02-QUALITY-REMEDIATION 2026-12 — Lesson-02 content depth at the fm01 benchmark.
+ * MISSION-5 2026-12-31 — chapter 2A: the corpus-size sanity floors below state the authored 2A numbers
+ * (18 words · 108 teaching slides · 2 grammar stations · ~1140 learner strings);
+ * the laws themselves are unchanged — every word, slide and string of the lesson is audited.
  *
  * Laws under test (mission §4/§5, pedagogical standard §۳.۲ and «هیچ پیش‌نیاز
  * آموزش‌داده‌نشده»):
@@ -111,8 +114,8 @@ describe('2 — authored examples use only taught vocabulary', () => {
   const sentences: Array<{ where: string; ja: string }> = [];
   for (const w of l2.words) if (w.exampleJa) sentences.push({ where: `${w.id}.exampleJa`, ja: w.exampleJa });
 
-  it('the corpus is real (every word without a dialogue host line)', () => {
-    expect(sentences.length).toBeGreaterThanOrEqual(40);
+  it('the corpus is real (every word — 2A authors an example for all 18, 10 of which also name a host line)', () => {
+    expect(sentences.length).toBeGreaterThanOrEqual(18);
   });
 
   it('no token outside fm01 + this lesson (no hidden prerequisite)', () => {
@@ -160,8 +163,8 @@ describe("4 — slide length: the standard's 15–35 words (max 45) on every sli
     for (const b of (st as unknown as { blocks: SlideBlock[] }).blocks ?? [])
       if (TEACHING.has(b.kind)) slides.push({ where: `${st.slug}/${b.id}`, block: b });
 
-  it('the corpus is real (every teaching slide of the lesson)', () => {
-    expect(slides.length).toBeGreaterThan(120);
+  it('the corpus is real (every teaching slide of the lesson: 79 scene + 8 rule-card + 6 expression-card + 15 wrap-up)', () => {
+    expect(slides.length).toBeGreaterThanOrEqual(100);
   });
 
   it('Persian prose per slide ≤ 45 words (before this mission 52 slides ran 46–128)', () => {
@@ -208,8 +211,9 @@ describe('5 — grammar stations carry the Lesson-01 grammar shape', () => {
   }>;
   const clusters = (l2 as unknown as { grammar: Array<{ id: string; lineRefs: string[] }> }).grammar;
 
-  it('the lesson has its grammar stations and both clusters are hosted', () => {
-    expect(grammarStations.length).toBeGreaterThanOrEqual(3);
+  it('the lesson has its grammar stations (one per cluster) and both clusters are hosted', () => {
+    expect(grammarStations.length).toBeGreaterThanOrEqual(2);
+    expect(grammarStations.length).toBe(clusters.length);
     for (const g of clusters)
       expect(
         grammarStations.some((s) => g.lineRefs.every((l) => s.lineRefs.includes(l))),
@@ -255,7 +259,7 @@ describe('6 — learner copy is learner-facing (question-comprehension audit)', 
     for (const r of Object.values(ex.distractorRationaleFa ?? {})) push(`${ex.id}.rationale`, r);
   }
 
-  it('the corpus is real', () => expect(strings.length).toBeGreaterThan(1500));
+  it('the corpus is real', () => expect(strings.length).toBeGreaterThan(1000));
 
   it('no internal slug reaches the learner (fm01, kj-rec, gr-…, stn-…)', () => {
     const INTERNAL = /\bfm01\b|\bkj-[a-z]+|\bgr-[a-z]|^stn-|\bvoc-[a-z]|n5-lesson-0\d/;
