@@ -58,7 +58,7 @@ function registryOf(chapters: Chapter[]) {
 /* ================================================================ POSITIVE */
 
 describe('the kanji teaching contract over the REAL course + specimen', () => {
-  it('the shipped course (chapter 02 now carries its REAL kanji station) is CLEAN under EQA-12', () => {
+  it('the shipped course (every chapter with kanji stations carries REAL dedicated ones) is CLEAN under EQA-12', () => {
     const registry = registryOf(listChapters());
     for (const ch of listChapters()) {
       expect(
@@ -68,22 +68,14 @@ describe('the kanji teaching contract over the REAL course + specimen', () => {
     }
     /* AUDIO-UNIT/KANJI 2026-11-23 §۲ — the REAL dedicated station of chapter 02
      * (stn-fm01-23-kanji) registers its two kanji exactly at that station.
-     * N5-LESSON-02-INTEGRATION 2026-12: chapter 03 (n5-lesson-02) ships its own
-     * two REAL kanji stations — 母 kj-6bcd (stn-l02-26-kanji-haha) and 父 kj-7236
-     * (stn-l02-27-kanji-chichi), each with its D-0006 anchor pairs. */
+     * MISSION-5 2026-12-31 — chapter 2A: n5-lesson-02 ships NO kanji at all — the family half of the
+     * booklet lesson (母 kj-6bcd / 父 kj-7236) belongs to chapter 2B, so the two fm01
+     * kanji are the whole shipped set; each must still be registered at its own
+     * dedicated station, and 2A must not register a kanji it never teaches. */
     const shipped = registry.entries.filter((e) => e.kind === 'kanji');
-    expect(shipped.map((e) => e.id).sort()).toEqual(['kj-4eba', 'kj-56fd', 'kj-6bcd', 'kj-7236']);
+    expect(shipped.map((e) => e.id).sort()).toEqual(['kj-4eba', 'kj-56fd']);
+    expect(shipped.some((e) => e.firstTaught.chapterSlug === 'n5-lesson-02')).toBe(false);
     for (const e of shipped) {
-      if (e.id === 'kj-6bcd') {
-        expect(e.firstTaught.chapterSlug).toBe('n5-lesson-02');
-        expect(e.firstTaught.stationSlug).toBe('stn-l02-26-kanji-haha');
-        continue;
-      }
-      if (e.id === 'kj-7236') {
-        expect(e.firstTaught.chapterSlug).toBe('n5-lesson-02');
-        expect(e.firstTaught.stationSlug).toBe('stn-l02-27-kanji-chichi');
-        continue;
-      }
       expect(e.firstTaught.chapterSlug).toBe('first-meeting-01');
       expect(e.firstTaught.stationSlug).toBe(e.id === 'kj-4eba' ? 'stn-fm01-23-kanji' : 'stn-fm01-kanji-kuni');
     }
