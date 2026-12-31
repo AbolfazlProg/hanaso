@@ -67,7 +67,7 @@ describe('L3-0021 / L3-0022 — block titles and highlight labels', () => {
         }
       }
     }
-    expect(stripped).toBe(77) /* round 5: authored key-sentence cards */; // the authored 2A key-sentence cards (MISSION-5 2026-12-31)
+    expect(stripped).toBe(77); /* round 5: authored key-sentence cards */ // the authored 2A key-sentence cards (MISSION-5 2026-12-31)
     expect(leakShaped).toBe(0);
     const { chapter, findings } = compileEngineChapter(engineChapterSchema.parse(draft));
     expect(findings.filter((f) => f.rule === 'C-TITLE-LEAK')).toEqual([]);
@@ -118,7 +118,9 @@ describe('L3-0032 — the mastery gate never shows the answer above the options'
       if (ex.clozeTokens) expect(ex.promptJa, `${ex.id} promptJa`).toBeUndefined();
       else expect(ex.promptJa, `${ex.id} promptJa keeps the blank`).toMatch(/＿|__/);
       const answer = ex.options?.find((o) => o.id === ex.correctOptionId)?.label ?? '';
-      expect(`${ex.promptJa ?? ''}${(ex.clozeTokens ?? []).join(' ')}`, `${ex.id} hides the answer`).not.toContain(answer);
+      expect(`${ex.promptJa ?? ''}${(ex.clozeTokens ?? []).join(' ')}`, `${ex.id} hides the answer`).not.toContain(
+        answer,
+      );
       expect(displayBlank(ex.promptFa).match(/＿＿/g)?.length, `${ex.id} promptFa one blank`).toBe(1);
     }
   });
@@ -204,7 +206,11 @@ describe('L3-0037 — kanji stations ship the in-app writing practice (chapter 2
     const kinds = allBlocks(l02()).map((b) => b.kind);
     expect(kinds).not.toContain('kanji-card');
     expect(kinds).not.toContain('writing-practice');
-    expect(l02().stations.map((s) => s.slug).some((slug) => slug.includes('kanji'))).toBe(false);
+    expect(
+      l02()
+        .stations.map((s) => s.slug)
+        .some((slug) => slug.includes('kanji')),
+    ).toBe(false);
   });
   it.each([
     ['stn-fm01-23-kanji', '人'],
@@ -276,7 +282,10 @@ describe('L3-0012 — answer-key redaction never breaks neighbouring words', () 
         expect(e.feedback.f1Fa, `${e.id} f1 names tile ${tile.ja}`).not.toContain(tile.ja);
         expect(e.feedback.f2HintFa, `${e.id} f2 names tile ${tile.ja}`).not.toContain(tile.ja);
       }
-      expect(redactExerciseAnswerKeys(e as GradableExercise, e.feedback.f2HintFa), `${e.id} hint survives redaction`).toBe(e.feedback.f2HintFa);
+      expect(
+        redactExerciseAnswerKeys(e as GradableExercise, e.feedback.f2HintFa),
+        `${e.id} hint survives redaction`,
+      ).toBe(e.feedback.f2HintFa);
     }
   });
 });
@@ -414,12 +423,15 @@ describe('L3-0026 / L3-0027 — full-expression options and honest tile counts',
    * item for the invitation, so the honest-tile-count law is stated over EVERY chunk exercise:
    * a feedback line that counts tiles must count the exercise's real tiles. */
   it('the invitation cloze offers whole expressions and every tile count in a feedback line is honest', () => {
-    const dialogue = loadDialogue(l02().dialogueSlug).lines.map((l) => l.tokens.map((t) => t.surface).join('')).join('\n');
+    const dialogue = loadDialogue(l02().dialogueSlug)
+      .lines.map((l) => l.tokens.map((t) => t.surface).join(''))
+      .join('\n');
     const p8 = l02().exercises['ex-stn-l02a-15-practice-p8']!;
-    expect(displayBlank(p8.promptJa!)).toBe('どうぞ ＿＿') /* round 4: standalone blank token, no glued period */;
+    expect(displayBlank(p8.promptJa!)).toBe('どうぞ ＿＿'); /* round 4: standalone blank token, no glued period */
     expect(p8.options?.map((o) => o.label)).toEqual(['はいってください', 'いただきます', 'おじゃまします']);
     expect(p8.options?.find((o) => o.id === p8.correctOptionId)?.label).toBe('はいってください');
-    for (const o of p8.options ?? []) expect(dialogue, `${o.label} is a whole expression the learner heard`).toContain(o.label);
+    for (const o of p8.options ?? [])
+      expect(dialogue, `${o.label} is a whole expression the learner heard`).toContain(o.label);
     // the hint's «two pieces» is the invitation expression itself (どうぞ + はいってください), not a tile count
     expect(p8.feedback.f2HintFa).toContain('دو تکه');
     expect(p8.feedback.f1Fa).not.toContain('تکه');

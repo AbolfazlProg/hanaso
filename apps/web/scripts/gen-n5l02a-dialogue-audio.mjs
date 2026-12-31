@@ -26,7 +26,14 @@ const DIR = path.join(WEB, 'public', 'audio', 'dialogues');
 const MANIFEST = path.join(DIR, 'manifest.json');
 const DIALOGUE = path.join(WEB, 'src/modules/dialogue/content/dialogue.n5-lesson-02.yaml');
 
-const PARAMS = { speedScale: 1.0, volumeScale: 1.0, pitchScale: 0.0, intonationScale: 1.0, prePhonemeLength: 0.03, postPhonemeLength: 0.1 };
+const PARAMS = {
+  speedScale: 1.0,
+  volumeScale: 1.0,
+  pitchScale: 0.0,
+  intonationScale: 1.0,
+  prePhonemeLength: 0.03,
+  postPhonemeLength: 0.1,
+};
 const CHARACTER_VOICE = { 'chr-yamada': 'vv-male-02-normal', 'chr-raji': 'vv-male-03-calm' };
 const STYLES = { 'vv-male-02-normal': 11, 'vv-male-03-calm': 13 };
 const VOICES = {
@@ -39,7 +46,9 @@ function hashAudioLine(text, voiceId) {
 }
 
 async function synth(text, speaker) {
-  const qRes = await fetch(`${VOICEVOX}/audio_query?text=${encodeURIComponent(text)}&speaker=${speaker}`, { method: 'POST' });
+  const qRes = await fetch(`${VOICEVOX}/audio_query?text=${encodeURIComponent(text)}&speaker=${speaker}`, {
+    method: 'POST',
+  });
   if (!qRes.ok) throw new Error(`audio_query ${qRes.status}`);
   const q = await qRes.json();
   Object.assign(q, PARAMS);
@@ -53,13 +62,45 @@ async function synth(text, speaker) {
 }
 
 function master(wavPath, outBase) {
-  execFileSync('ffmpeg', ['-y', '-i', wavPath, '-af', 'highpass=f=70,treble=f=2500:g=2.5,agate=threshold=-40dB:ratio=2:attack=2:release=20', '-f', 'wav', `${outBase}.stage1.wav`], { stdio: 'pipe' });
-  const vol = spawnSync('ffmpeg', ['-i', `${outBase}.stage1.wav`, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' });
+  execFileSync(
+    'ffmpeg',
+    [
+      '-y',
+      '-i',
+      wavPath,
+      '-af',
+      'highpass=f=70,treble=f=2500:g=2.5,agate=threshold=-40dB:ratio=2:attack=2:release=20',
+      '-f',
+      'wav',
+      `${outBase}.stage1.wav`,
+    ],
+    { stdio: 'pipe' },
+  );
+  const vol = spawnSync('ffmpeg', ['-i', `${outBase}.stage1.wav`, '-af', 'volumedetect', '-f', 'null', '-'], {
+    encoding: 'utf8',
+  });
   const meanRms = Number(/mean_volume:\s*(-?[\d.]+) dB/.exec(vol.stderr ?? '')?.[1] ?? '-20');
   const gain = -23.5 - meanRms;
-  execFileSync('ffmpeg', ['-y', '-i', `${outBase}.stage1.wav`, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.8414:level=false`, '-f', 'wav', `${outBase}.master.wav`], { stdio: 'pipe' });
-  execFileSync('ffmpeg', ['-y', '-i', `${outBase}.master.wav`, '-c:a', 'libopus', '-b:a', '32k', `${outBase}.opus`], { stdio: 'pipe' });
-  execFileSync('ffmpeg', ['-y', '-i', `${outBase}.master.wav`, '-c:a', 'aac', '-b:a', '96k', `${outBase}.m4a`], { stdio: 'pipe' });
+  execFileSync(
+    'ffmpeg',
+    [
+      '-y',
+      '-i',
+      `${outBase}.stage1.wav`,
+      '-af',
+      `volume=${gain.toFixed(2)}dB,alimiter=limit=0.8414:level=false`,
+      '-f',
+      'wav',
+      `${outBase}.master.wav`,
+    ],
+    { stdio: 'pipe' },
+  );
+  execFileSync('ffmpeg', ['-y', '-i', `${outBase}.master.wav`, '-c:a', 'libopus', '-b:a', '32k', `${outBase}.opus`], {
+    stdio: 'pipe',
+  });
+  execFileSync('ffmpeg', ['-y', '-i', `${outBase}.master.wav`, '-c:a', 'aac', '-b:a', '96k', `${outBase}.m4a`], {
+    stdio: 'pipe',
+  });
 }
 
 const doc = parseYaml(readFileSync(DIALOGUE, 'utf8'));
@@ -80,8 +121,23 @@ for (const line of lines) {
   master(tmp, base);
   for (const f of [tmp, `${base}.stage1.wav`, `${base}.master.wav`]) execFileSync('rm', ['-f', f]);
   const stat = (p) => execFileSync('stat', ['-c', '%s', p]).toString().trim();
-  const dur = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', `${base}.opus`]).toString().trim();
-  const entry = { bytes: Number(stat(`${base}.opus`)), bytesM4a: Number(stat(`${base}.m4a`)), durationMs: Math.round(Number(dur) * 1000), hash: hashAudioLine(runtimeText, voiceId) };
+  const dur = execFileSync('ffprobe', [
+    '-v',
+    'error',
+    '-show_entries',
+    'format=duration',
+    '-of',
+    'csv=p=0',
+    `${base}.opus`,
+  ])
+    .toString()
+    .trim();
+  const entry = {
+    bytes: Number(stat(`${base}.opus`)),
+    bytesM4a: Number(stat(`${base}.m4a`)),
+    durationMs: Math.round(Number(dur) * 1000),
+    hash: hashAudioLine(runtimeText, voiceId),
+  };
   manifest.entries[line.id] = entry;
   results.push({ key: line.id, voiceId, ...entry });
   console.log('generated', line.id, JSON.stringify(results[results.length - 1]));

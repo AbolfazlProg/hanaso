@@ -354,9 +354,7 @@ describe('chapter n5-lesson-02 vs L2 policy (N5-LESSON-02-INTEGRATION 2026-12)',
     expect(chapter.grammar.map((g) => g.id)).toEqual(['gr-kono-sono-ano', 'gr-kore-sore-are']);
     expect(chapter.expressions).toHaveLength(6);
     expect(dialogue.lines).toHaveLength(12);
-    expect(dialogue.lines.map((l) => l.id)).toEqual(
-      Array.from({ length: 12 }, (_, i) => `s-n5-lesson-02-l${i + 1}`),
-    );
+    expect(dialogue.lines.map((l) => l.id)).toEqual(Array.from({ length: 12 }, (_, i) => `s-n5-lesson-02-l${i + 1}`));
     expect(chapter.kanji ?? []).toHaveLength(0);
     expect(chapter.stations.flatMap((s) => s.blocks).filter((b) => b.kind === 'kanji-card')).toHaveLength(0);
     const lineText = new Map(dialogue.lines.map((l) => [l.id, l.tokens.map((t) => t.surface).join('')]));
@@ -368,18 +366,26 @@ describe('chapter n5-lesson-02 vs L2 policy (N5-LESSON-02-INTEGRATION 2026-12)',
     for (const g of chapter.grammar) {
       const hosts = grammarStations.filter((s) => (s.teachesConcepts ?? []).includes(g.id));
       expect(hosts.length, `${g.id} hosted by exactly one grammar station`).toBe(1);
-      expect(g.lineRefs.every((l) => hosts[0]!.lineRefs.includes(l)), `${g.id} anchored at its host`).toBe(true);
+      expect(
+        g.lineRefs.every((l) => hosts[0]!.lineRefs.includes(l)),
+        `${g.id} anchored at its host`,
+      ).toBe(true);
       for (const l of g.lineRefs)
-        expect((g.keyElements ?? []).some((k) => lineText.get(l)!.includes(k)), `${l} carries a ${g.id} key element`).toBe(true);
+        expect(
+          (g.keyElements ?? []).some((k) => lineText.get(l)!.includes(k)),
+          `${l} carries a ${g.id} key element`,
+        ).toBe(true);
     }
     // a station never claims a grammar identity that is neither this chapter's nor fm01's (no phantom review card)
-    const knownGrammar = new Set([...chapter.grammar.map((g) => g.id), ...getChapter('first-meeting-01')!.grammar.map((g) => g.id)]);
+    const knownGrammar = new Set([
+      ...chapter.grammar.map((g) => g.id),
+      ...getChapter('first-meeting-01')!.grammar.map((g) => g.id),
+    ]);
     const claimedGrammar = chapter.stations
       .flatMap((s) => s.teachesConcepts ?? [])
       .filter((c): c is string => typeof c === 'string' && c.startsWith('gr-'));
     expect(claimedGrammar.length).toBeGreaterThan(0);
-    for (const c of claimedGrammar)
-      expect(knownGrammar.has(c), `${c} is a declared grammar identity`).toBe(true);
+    for (const c of claimedGrammar) expect(knownGrammar.has(c), `${c} is a declared grammar identity`).toBe(true);
     // CONTENT-080: every teaching station anchors to the dialogue — the door station (the
     // expression station the production incident's class flagged) anchors to its two real lines.
     const door = chapter.stations.find((s) => s.slug === 'stn-l02a-02-door')!;
@@ -749,7 +755,7 @@ describe('LESSON-UX PART1 — the chapter-opening intro law (every anchor reassu
         expect(new Set(second.focusLineRefs ?? []).size).toBe(8);
       } else if (chapter.slug === 'n5-lesson-02') {
         expect(second.lineTeaching, `${chapter.slug}/${second.id}: the anchor opens with booklet scene 1`).toBe(true);
-        expect(new Set(second.focusLineRefs ?? []).size).toBe(12) /* round 5: the anchor plays all 12 lines */;
+        expect(new Set(second.focusLineRefs ?? []).size).toBe(12); /* round 5: the anchor plays all 12 lines */
       } else {
         expect(
           second.lineTeaching,

@@ -26,6 +26,8 @@
  * (public/audio/dialogues/s-n5-lesson-02-l*, scripts/gen-n5l02a-dialogue-audio.mjs) ship with it.
  *
  * Run: corepack pnpm --filter web exec tsx scripts/lesson-engine/publish-n5l02.ts
+ * Then format the generated module (the repo's format:check gate is Prettier):
+ *   corepack pnpm --filter web exec prettier --write src/modules/curriculum/content/chapter-l02.ts
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parse as parseYaml } from 'yaml';
