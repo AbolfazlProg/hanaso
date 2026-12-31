@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-31T03:45:41.342Z",
+ "generatedAt": "2026-12-31T05:46:20.513Z",
  "schemaVersion": 1,
- "digest": "c942f7a1",
+ "digest": "6b2b1e0d",
  "course": [
   "kana-foundation-01",
   "kana-expansion-01",
@@ -20,12 +20,7 @@
   "kanji": 2,
   "idiom": 3
  },
- "notes": [
-  {
-   "rule": "grammar-anchor-ambiguous",
-   "message": "خوشهٔ گرامری gr-kore-sore-are به 2 ایستگاه لنگر است — earliest ثبت شد."
-  }
- ],
+ "notes": [],
  "entries": [
   {
    "id": "kana-orientation",
@@ -6319,8 +6314,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-01-anchor",
-    "stationOrder": 0,
-    "globalIndex": 40000
+    "stationOrder": 1,
+    "globalIndex": 40001
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6334,8 +6329,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-01-anchor",
-    "stationOrder": 0,
-    "globalIndex": 40000
+    "stationOrder": 1,
+    "globalIndex": 40001
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6349,8 +6344,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-01-anchor",
-    "stationOrder": 0,
-    "globalIndex": 40000
+    "stationOrder": 1,
+    "globalIndex": 40001
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6364,23 +6359,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-01-anchor",
-    "stationOrder": 0,
-    "globalIndex": 40000
+    "stationOrder": 1,
+    "globalIndex": 40001
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-0",
+   "id": "OBJ-N5-LESSON-02-1",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-0",
+   "surface": "OBJ-N5-LESSON-02-1",
    "reading": null,
    "meaningFa": "چکیدهٔ مکالمهٔ بازدید را می‌فهمد و می‌گوید راج چرا آمده و چه چیزی آورده است.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-01-anchor",
-    "stationOrder": 0,
-    "globalIndex": 40000
+    "stationOrder": 1,
+    "globalIndex": 40001
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6394,9 +6389,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
+    "stationOrder": 2,
     "blockId": "ecard-chrk-gomen-kudasai",
-    "globalIndex": 40001
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": [
@@ -6419,9 +6414,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
+    "stationOrder": 2,
     "blockId": "ecard-chrk-ojamashimasu",
-    "globalIndex": 40001
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": [
@@ -6442,8 +6437,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
-    "globalIndex": 40001
+    "stationOrder": 2,
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6457,8 +6452,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
-    "globalIndex": 40001
+    "stationOrder": 2,
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6472,8 +6467,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
-    "globalIndex": 40001
+    "stationOrder": 2,
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6487,8 +6482,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
-    "globalIndex": 40001
+    "stationOrder": 2,
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6502,8 +6497,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
-    "globalIndex": 40001
+    "stationOrder": 2,
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6517,8 +6512,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
-    "globalIndex": 40001
+    "stationOrder": 2,
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6532,23 +6527,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
-    "globalIndex": 40001
+    "stationOrder": 2,
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-1",
+   "id": "OBJ-N5-LESSON-02-2",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-1",
+   "surface": "OBJ-N5-LESSON-02-2",
    "reading": null,
    "meaningFa": "دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-02-door",
-    "stationOrder": 1,
-    "globalIndex": 40001
+    "stationOrder": 2,
+    "globalIndex": 40002
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6562,8 +6557,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
-    "globalIndex": 40002
+    "stationOrder": 3,
+    "globalIndex": 40003
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6577,8 +6572,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
-    "globalIndex": 40002
+    "stationOrder": 3,
+    "globalIndex": 40003
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6592,8 +6587,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
-    "globalIndex": 40002
+    "stationOrder": 3,
+    "globalIndex": 40003
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6607,8 +6602,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
-    "globalIndex": 40002
+    "stationOrder": 3,
+    "globalIndex": 40003
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6622,8 +6617,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
-    "globalIndex": 40002
+    "stationOrder": 3,
+    "globalIndex": 40003
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6637,23 +6632,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
-    "globalIndex": 40002
+    "stationOrder": 3,
+    "globalIndex": 40003
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-2",
+   "id": "OBJ-N5-LESSON-02-3",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-2",
+   "surface": "OBJ-N5-LESSON-02-3",
    "reading": null,
    "meaningFa": "در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
-    "globalIndex": 40002
+    "stationOrder": 3,
+    "globalIndex": 40003
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6667,16 +6662,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
+    "stationOrder": 3,
     "blockId": "wcard-voc-kaisha",
-    "globalIndex": 40002
+    "globalIndex": 40003
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -6695,16 +6690,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
+    "stationOrder": 3,
     "blockId": "wcard-voc-no",
-    "globalIndex": 40002
+    "globalIndex": 40003
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -6720,16 +6715,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-03-vocab-onaji",
-    "stationOrder": 2,
+    "stationOrder": 3,
     "blockId": "wcard-voc-onaji",
-    "globalIndex": 40002
+    "globalIndex": 40003
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -6744,12 +6739,12 @@
    "kind": "concept",
    "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:build",
    "reading": null,
-   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «明日» و «は» به‌کار می‌برد و «ああ» را از «はい» و «そうですか» جدا می‌کند.",
+   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ درس قبل جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-04-vocab-aa",
-    "stationOrder": 3,
-    "globalIndex": 40003
+    "stationOrder": 4,
+    "globalIndex": 40004
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6759,12 +6754,12 @@
    "kind": "concept",
    "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:collocation",
    "reading": null,
-   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «明日» و «は» به‌کار می‌برد و «ああ» را از «はい» و «そうですか» جدا می‌کند.",
+   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ درس قبل جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-04-vocab-aa",
-    "stationOrder": 3,
-    "globalIndex": 40003
+    "stationOrder": 4,
+    "globalIndex": 40004
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6774,12 +6769,12 @@
    "kind": "concept",
    "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:encounter",
    "reading": null,
-   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «明日» و «は» به‌کار می‌برد و «ああ» را از «はい» و «そうですか» جدا می‌کند.",
+   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ درس قبل جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-04-vocab-aa",
-    "stationOrder": 3,
-    "globalIndex": 40003
+    "stationOrder": 4,
+    "globalIndex": 40004
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6789,12 +6784,12 @@
    "kind": "concept",
    "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:exit",
    "reading": null,
-   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «明日» و «は» به‌کار می‌برد و «ああ» را از «はい» و «そうですか» جدا می‌کند.",
+   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ درس قبل جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-04-vocab-aa",
-    "stationOrder": 3,
-    "globalIndex": 40003
+    "stationOrder": 4,
+    "globalIndex": 40004
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6804,12 +6799,12 @@
    "kind": "concept",
    "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:meaning",
    "reading": null,
-   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «明日» و «は» به‌کار می‌برد و «ああ» را از «はい» و «そうですか» جدا می‌کند.",
+   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ درس قبل جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-04-vocab-aa",
-    "stationOrder": 3,
-    "globalIndex": 40003
+    "stationOrder": 4,
+    "globalIndex": 40004
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6819,27 +6814,27 @@
    "kind": "concept",
    "surface": "n5-lesson-02:stn-l02a-04-vocab-aa:situation",
    "reading": null,
-   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «明日» و «は» به‌کار می‌برد و «ああ» را از «はい» و «そうですか» جدا می‌کند.",
+   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ درس قبل جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-04-vocab-aa",
-    "stationOrder": 3,
-    "globalIndex": 40003
+    "stationOrder": 4,
+    "globalIndex": 40004
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-3",
+   "id": "OBJ-N5-LESSON-02-4",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-3",
+   "surface": "OBJ-N5-LESSON-02-4",
    "reading": null,
-   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «明日» و «は» به‌کار می‌برد و «ああ» را از «はい» و «そうですか» جدا می‌کند.",
+   "meaningFa": "در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ درس قبل جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-04-vocab-aa",
-    "stationOrder": 3,
-    "globalIndex": 40003
+    "stationOrder": 4,
+    "globalIndex": 40004
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6853,16 +6848,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-04-vocab-aa",
-    "stationOrder": 3,
+    "stationOrder": 4,
     "blockId": "wcard-voc-aa",
-    "globalIndex": 40003
+    "globalIndex": 40004
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -6878,16 +6873,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-04-vocab-aa",
-    "stationOrder": 3,
+    "stationOrder": 4,
     "blockId": "wcard-voc-ashita",
-    "globalIndex": 40003
+    "globalIndex": 40004
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -6905,8 +6900,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-05-vocab-shigoto",
-    "stationOrder": 4,
-    "globalIndex": 40004
+    "stationOrder": 5,
+    "globalIndex": 40005
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6920,8 +6915,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-05-vocab-shigoto",
-    "stationOrder": 4,
-    "globalIndex": 40004
+    "stationOrder": 5,
+    "globalIndex": 40005
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6935,8 +6930,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-05-vocab-shigoto",
-    "stationOrder": 4,
-    "globalIndex": 40004
+    "stationOrder": 5,
+    "globalIndex": 40005
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6950,8 +6945,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-05-vocab-shigoto",
-    "stationOrder": 4,
-    "globalIndex": 40004
+    "stationOrder": 5,
+    "globalIndex": 40005
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6965,8 +6960,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-05-vocab-shigoto",
-    "stationOrder": 4,
-    "globalIndex": 40004
+    "stationOrder": 5,
+    "globalIndex": 40005
    },
    "exposureAt": null,
    "prerequisites": []
@@ -6980,23 +6975,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-05-vocab-shigoto",
-    "stationOrder": 4,
-    "globalIndex": 40004
+    "stationOrder": 5,
+    "globalIndex": 40005
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-4",
+   "id": "OBJ-N5-LESSON-02-5",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-4",
+   "surface": "OBJ-N5-LESSON-02-5",
    "reading": null,
    "meaningFa": "واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-05-vocab-shigoto",
-    "stationOrder": 4,
-    "globalIndex": 40004
+    "stationOrder": 5,
+    "globalIndex": 40005
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7010,16 +7005,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-05-vocab-shigoto",
-    "stationOrder": 4,
+    "stationOrder": 5,
     "blockId": "wcard-voc-shigoto",
-    "globalIndex": 40004
+    "globalIndex": 40005
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -7038,16 +7033,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-05-vocab-shigoto",
-    "stationOrder": 4,
+    "stationOrder": 5,
     "blockId": "wcard-voc-shiryoo",
-    "globalIndex": 40004
+    "globalIndex": 40005
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -7066,8 +7061,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
-    "globalIndex": 40005
+    "stationOrder": 6,
+    "globalIndex": 40006
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7081,8 +7076,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
-    "globalIndex": 40005
+    "stationOrder": 6,
+    "globalIndex": 40006
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7096,8 +7091,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
-    "globalIndex": 40005
+    "stationOrder": 6,
+    "globalIndex": 40006
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7111,8 +7106,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
-    "globalIndex": 40005
+    "stationOrder": 6,
+    "globalIndex": 40006
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7126,8 +7121,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
-    "globalIndex": 40005
+    "stationOrder": 6,
+    "globalIndex": 40006
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7141,8 +7136,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
-    "globalIndex": 40005
+    "stationOrder": 6,
+    "globalIndex": 40006
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7156,23 +7151,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
-    "globalIndex": 40005
+    "stationOrder": 6,
+    "globalIndex": 40006
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-5",
+   "id": "OBJ-N5-LESSON-02-6",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-5",
+   "surface": "OBJ-N5-LESSON-02-6",
    "reading": null,
    "meaningFa": "در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
-    "globalIndex": 40005
+    "stationOrder": 6,
+    "globalIndex": 40006
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7186,16 +7181,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
+    "stationOrder": 6,
     "blockId": "wcard-voc-hairu",
-    "globalIndex": 40005
+    "globalIndex": 40006
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -7213,16 +7208,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-06-vocab-hairu",
-    "stationOrder": 5,
+    "stationOrder": 6,
     "blockId": "wcard-voc-ocha",
-    "globalIndex": 40005
+    "globalIndex": 40006
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -7240,8 +7235,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-07-vocab-dare",
-    "stationOrder": 6,
-    "globalIndex": 40006
+    "stationOrder": 7,
+    "globalIndex": 40007
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7255,8 +7250,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-07-vocab-dare",
-    "stationOrder": 6,
-    "globalIndex": 40006
+    "stationOrder": 7,
+    "globalIndex": 40007
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7270,8 +7265,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-07-vocab-dare",
-    "stationOrder": 6,
-    "globalIndex": 40006
+    "stationOrder": 7,
+    "globalIndex": 40007
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7285,8 +7280,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-07-vocab-dare",
-    "stationOrder": 6,
-    "globalIndex": 40006
+    "stationOrder": 7,
+    "globalIndex": 40007
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7300,8 +7295,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-07-vocab-dare",
-    "stationOrder": 6,
-    "globalIndex": 40006
+    "stationOrder": 7,
+    "globalIndex": 40007
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7315,23 +7310,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-07-vocab-dare",
-    "stationOrder": 6,
-    "globalIndex": 40006
+    "stationOrder": 7,
+    "globalIndex": 40007
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-6",
+   "id": "OBJ-N5-LESSON-02-7",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-6",
+   "surface": "OBJ-N5-LESSON-02-7",
    "reading": null,
    "meaningFa": "با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-07-vocab-dare",
-    "stationOrder": 6,
-    "globalIndex": 40006
+    "stationOrder": 7,
+    "globalIndex": 40007
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7345,16 +7340,16 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-07-vocab-dare",
-    "stationOrder": 6,
+    "stationOrder": 7,
     "blockId": "wcard-voc-dare",
-    "globalIndex": 40006
+    "globalIndex": 40007
    },
    "exposureAt": [
     {
      "chapterSlug": "n5-lesson-02",
      "stationSlug": "stn-l02a-01-anchor",
-     "stationOrder": 0,
-     "globalIndex": 40000
+     "stationOrder": 1,
+     "globalIndex": 40001
     }
    ],
    "prerequisites": [
@@ -7372,9 +7367,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-07-vocab-dare",
-    "stationOrder": 6,
+    "stationOrder": 7,
     "blockId": "wcard-voc-shashin",
-    "globalIndex": 40006
+    "globalIndex": 40007
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7392,8 +7387,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-08-vocab-kasa",
-    "stationOrder": 7,
-    "globalIndex": 40007
+    "stationOrder": 8,
+    "globalIndex": 40008
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7407,8 +7402,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-08-vocab-kasa",
-    "stationOrder": 7,
-    "globalIndex": 40007
+    "stationOrder": 8,
+    "globalIndex": 40008
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7422,8 +7417,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-08-vocab-kasa",
-    "stationOrder": 7,
-    "globalIndex": 40007
+    "stationOrder": 8,
+    "globalIndex": 40008
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7437,8 +7432,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-08-vocab-kasa",
-    "stationOrder": 7,
-    "globalIndex": 40007
+    "stationOrder": 8,
+    "globalIndex": 40008
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7452,8 +7447,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-08-vocab-kasa",
-    "stationOrder": 7,
-    "globalIndex": 40007
+    "stationOrder": 8,
+    "globalIndex": 40008
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7467,23 +7462,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-08-vocab-kasa",
-    "stationOrder": 7,
-    "globalIndex": 40007
+    "stationOrder": 8,
+    "globalIndex": 40008
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-7",
+   "id": "OBJ-N5-LESSON-02-8",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-7",
+   "surface": "OBJ-N5-LESSON-02-8",
    "reading": null,
    "meaningFa": "در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-08-vocab-kasa",
-    "stationOrder": 7,
-    "globalIndex": 40007
+    "stationOrder": 8,
+    "globalIndex": 40008
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7497,9 +7492,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-08-vocab-kasa",
-    "stationOrder": 7,
+    "stationOrder": 8,
     "blockId": "wcard-voc-kaban",
-    "globalIndex": 40007
+    "globalIndex": 40008
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7518,9 +7513,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-08-vocab-kasa",
-    "stationOrder": 7,
+    "stationOrder": 8,
     "blockId": "wcard-voc-kasa",
-    "globalIndex": 40007
+    "globalIndex": 40008
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7537,8 +7532,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-09-vocab-zasshi",
-    "stationOrder": 8,
-    "globalIndex": 40008
+    "stationOrder": 9,
+    "globalIndex": 40009
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7552,8 +7547,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-09-vocab-zasshi",
-    "stationOrder": 8,
-    "globalIndex": 40008
+    "stationOrder": 9,
+    "globalIndex": 40009
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7567,8 +7562,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-09-vocab-zasshi",
-    "stationOrder": 8,
-    "globalIndex": 40008
+    "stationOrder": 9,
+    "globalIndex": 40009
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7582,8 +7577,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-09-vocab-zasshi",
-    "stationOrder": 8,
-    "globalIndex": 40008
+    "stationOrder": 9,
+    "globalIndex": 40009
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7597,23 +7592,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-09-vocab-zasshi",
-    "stationOrder": 8,
-    "globalIndex": 40008
+    "stationOrder": 9,
+    "globalIndex": 40009
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-8",
+   "id": "OBJ-N5-LESSON-02-9",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-8",
+   "surface": "OBJ-N5-LESSON-02-9",
    "reading": null,
    "meaningFa": "در جملهٔ کوتاه، «ざっし» و «しんぶん» را به‌کار می‌برد و مجله را از روزنامه و مدارکِ کار جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-09-vocab-zasshi",
-    "stationOrder": 8,
-    "globalIndex": 40008
+    "stationOrder": 9,
+    "globalIndex": 40009
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7627,9 +7622,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-09-vocab-zasshi",
-    "stationOrder": 8,
+    "stationOrder": 9,
     "blockId": "wcard-voc-shimbun",
-    "globalIndex": 40008
+    "globalIndex": 40009
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7648,9 +7643,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-09-vocab-zasshi",
-    "stationOrder": 8,
+    "stationOrder": 9,
     "blockId": "wcard-voc-zasshi",
-    "globalIndex": 40008
+    "globalIndex": 40009
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7669,8 +7664,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-10-vocab-drinks",
-    "stationOrder": 9,
-    "globalIndex": 40009
+    "stationOrder": 10,
+    "globalIndex": 40010
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7684,8 +7679,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-10-vocab-drinks",
-    "stationOrder": 9,
-    "globalIndex": 40009
+    "stationOrder": 10,
+    "globalIndex": 40010
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7699,8 +7694,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-10-vocab-drinks",
-    "stationOrder": 9,
-    "globalIndex": 40009
+    "stationOrder": 10,
+    "globalIndex": 40010
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7714,8 +7709,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-10-vocab-drinks",
-    "stationOrder": 9,
-    "globalIndex": 40009
+    "stationOrder": 10,
+    "globalIndex": 40010
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7729,23 +7724,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-10-vocab-drinks",
-    "stationOrder": 9,
-    "globalIndex": 40009
+    "stationOrder": 10,
+    "globalIndex": 40010
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-9",
+   "id": "OBJ-N5-LESSON-02-10",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-9",
+   "surface": "OBJ-N5-LESSON-02-10",
    "reading": null,
    "meaningFa": "در جملهٔ کوتاه، نوشیدنی‌های «みず»، «こうちゃ» و «ジュース» را نام می‌برد و چای سیاه را از چایِ سبز جدا می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-10-vocab-drinks",
-    "stationOrder": 9,
-    "globalIndex": 40009
+    "stationOrder": 10,
+    "globalIndex": 40010
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7759,9 +7754,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-10-vocab-drinks",
-    "stationOrder": 9,
+    "stationOrder": 10,
     "blockId": "wcard-voc-juusu",
-    "globalIndex": 40009
+    "globalIndex": 40010
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7781,9 +7776,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-10-vocab-drinks",
-    "stationOrder": 9,
+    "stationOrder": 10,
     "blockId": "wcard-voc-koocha",
-    "globalIndex": 40009
+    "globalIndex": 40010
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7802,9 +7797,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-10-vocab-drinks",
-    "stationOrder": 9,
+    "stationOrder": 10,
     "blockId": "wcard-voc-mizu",
-    "globalIndex": 40009
+    "globalIndex": 40010
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7822,9 +7817,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-11-grammar-kono",
-    "stationOrder": 10,
+    "stationOrder": 11,
     "blockId": "rc-k0",
-    "globalIndex": 40010
+    "globalIndex": 40011
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7845,8 +7840,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-11-grammar-kono",
-    "stationOrder": 10,
-    "globalIndex": 40010
+    "stationOrder": 11,
+    "globalIndex": 40011
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7860,8 +7855,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-11-grammar-kono",
-    "stationOrder": 10,
-    "globalIndex": 40010
+    "stationOrder": 11,
+    "globalIndex": 40011
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7875,8 +7870,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-11-grammar-kono",
-    "stationOrder": 10,
-    "globalIndex": 40010
+    "stationOrder": 11,
+    "globalIndex": 40011
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7890,8 +7885,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-11-grammar-kono",
-    "stationOrder": 10,
-    "globalIndex": 40010
+    "stationOrder": 11,
+    "globalIndex": 40011
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7905,8 +7900,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-11-grammar-kono",
-    "stationOrder": 10,
-    "globalIndex": 40010
+    "stationOrder": 11,
+    "globalIndex": 40011
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7920,8 +7915,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-11-grammar-kono",
-    "stationOrder": 10,
-    "globalIndex": 40010
+    "stationOrder": 11,
+    "globalIndex": 40011
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7935,23 +7930,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-11-grammar-kono",
-    "stationOrder": 10,
-    "globalIndex": 40010
+    "stationOrder": 11,
+    "globalIndex": 40011
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-10",
+   "id": "OBJ-N5-LESSON-02-11",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-10",
+   "surface": "OBJ-N5-LESSON-02-11",
    "reading": null,
    "meaningFa": "با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز به او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-11-grammar-kono",
-    "stationOrder": 10,
-    "globalIndex": 40010
+    "stationOrder": 11,
+    "globalIndex": 40011
    },
    "exposureAt": null,
    "prerequisites": []
@@ -7965,9 +7960,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-12-invite",
-    "stationOrder": 11,
+    "stationOrder": 12,
     "blockId": "ecard-chrk-doozo",
-    "globalIndex": 40011
+    "globalIndex": 40012
    },
    "exposureAt": null,
    "prerequisites": [
@@ -7986,9 +7981,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-12-invite",
-    "stationOrder": 11,
+    "stationOrder": 12,
     "blockId": "ecard-chrk-doozo-haitte",
-    "globalIndex": 40011
+    "globalIndex": 40012
    },
    "exposureAt": null,
    "prerequisites": [
@@ -8014,8 +8009,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-12-invite",
-    "stationOrder": 11,
-    "globalIndex": 40011
+    "stationOrder": 12,
+    "globalIndex": 40012
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8029,8 +8024,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-12-invite",
-    "stationOrder": 11,
-    "globalIndex": 40011
+    "stationOrder": 12,
+    "globalIndex": 40012
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8044,8 +8039,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-12-invite",
-    "stationOrder": 11,
-    "globalIndex": 40011
+    "stationOrder": 12,
+    "globalIndex": 40012
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8059,8 +8054,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-12-invite",
-    "stationOrder": 11,
-    "globalIndex": 40011
+    "stationOrder": 12,
+    "globalIndex": 40012
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8074,8 +8069,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-12-invite",
-    "stationOrder": 11,
-    "globalIndex": 40011
+    "stationOrder": 12,
+    "globalIndex": 40012
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8089,23 +8084,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-12-invite",
-    "stationOrder": 11,
-    "globalIndex": 40011
+    "stationOrder": 12,
+    "globalIndex": 40012
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-11",
+   "id": "OBJ-N5-LESSON-02-12",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-11",
+   "surface": "OBJ-N5-LESSON-02-12",
    "reading": null,
    "meaningFa": "دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-12-invite",
-    "stationOrder": 11,
-    "globalIndex": 40011
+    "stationOrder": 12,
+    "globalIndex": 40012
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8119,9 +8114,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-13-grammar-kore",
-    "stationOrder": 12,
+    "stationOrder": 13,
     "blockId": "rc-k0",
-    "globalIndex": 40012
+    "globalIndex": 40013
    },
    "exposureAt": null,
    "prerequisites": [
@@ -8142,8 +8137,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-13-grammar-kore",
-    "stationOrder": 12,
-    "globalIndex": 40012
+    "stationOrder": 13,
+    "globalIndex": 40013
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8157,8 +8152,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-13-grammar-kore",
-    "stationOrder": 12,
-    "globalIndex": 40012
+    "stationOrder": 13,
+    "globalIndex": 40013
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8172,8 +8167,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-13-grammar-kore",
-    "stationOrder": 12,
-    "globalIndex": 40012
+    "stationOrder": 13,
+    "globalIndex": 40013
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8187,8 +8182,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-13-grammar-kore",
-    "stationOrder": 12,
-    "globalIndex": 40012
+    "stationOrder": 13,
+    "globalIndex": 40013
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8202,8 +8197,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-13-grammar-kore",
-    "stationOrder": 12,
-    "globalIndex": 40012
+    "stationOrder": 13,
+    "globalIndex": 40013
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8217,8 +8212,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-13-grammar-kore",
-    "stationOrder": 12,
-    "globalIndex": 40012
+    "stationOrder": 13,
+    "globalIndex": 40013
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8232,23 +8227,23 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-13-grammar-kore",
-    "stationOrder": 12,
-    "globalIndex": 40012
+    "stationOrder": 13,
+    "globalIndex": 40013
    },
    "exposureAt": null,
    "prerequisites": []
   },
   {
-   "id": "OBJ-N5-LESSON-02-12",
+   "id": "OBJ-N5-LESSON-02-13",
    "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-12",
+   "surface": "OBJ-N5-LESSON-02-13",
    "reading": null,
    "meaningFa": "با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-13-grammar-kore",
-    "stationOrder": 12,
-    "globalIndex": 40012
+    "stationOrder": 13,
+    "globalIndex": 40013
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8262,9 +8257,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-14-thanks",
-    "stationOrder": 13,
+    "stationOrder": 14,
     "blockId": "ecard-chrk-arigatou-gozaimasu",
-    "globalIndex": 40013
+    "globalIndex": 40014
    },
    "exposureAt": null,
    "prerequisites": [
@@ -8290,9 +8285,9 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-14-thanks",
-    "stationOrder": 13,
+    "stationOrder": 14,
     "blockId": "ecard-chrk-itadakimasu",
-    "globalIndex": 40013
+    "globalIndex": 40014
    },
    "exposureAt": null,
    "prerequisites": [
@@ -8313,8 +8308,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-14-thanks",
-    "stationOrder": 13,
-    "globalIndex": 40013
+    "stationOrder": 14,
+    "globalIndex": 40014
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8328,8 +8323,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-14-thanks",
-    "stationOrder": 13,
-    "globalIndex": 40013
+    "stationOrder": 14,
+    "globalIndex": 40014
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8343,8 +8338,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-14-thanks",
-    "stationOrder": 13,
-    "globalIndex": 40013
+    "stationOrder": 14,
+    "globalIndex": 40014
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8358,8 +8353,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-14-thanks",
-    "stationOrder": 13,
-    "globalIndex": 40013
+    "stationOrder": 14,
+    "globalIndex": 40014
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8373,8 +8368,8 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-14-thanks",
-    "stationOrder": 13,
-    "globalIndex": 40013
+    "stationOrder": 14,
+    "globalIndex": 40014
    },
    "exposureAt": null,
    "prerequisites": []
@@ -8388,66 +8383,6 @@
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-14-thanks",
-    "stationOrder": 13,
-    "globalIndex": 40013
-   },
-   "exposureAt": null,
-   "prerequisites": []
-  },
-  {
-   "id": "OBJ-N5-LESSON-02-13",
-   "kind": "concept",
-   "surface": "OBJ-N5-LESSON-02-13",
-   "reading": null,
-   "meaningFa": "دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.",
-   "firstTaught": {
-    "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-14-thanks",
-    "stationOrder": 13,
-    "globalIndex": 40013
-   },
-   "exposureAt": null,
-   "prerequisites": []
-  },
-  {
-   "id": "n5-lesson-02:stn-l02a-15-practice:item",
-   "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-15-practice:item",
-   "reading": null,
-   "meaningFa": "با اشاره‌گرها، واژه‌های صحنه و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
-   "firstTaught": {
-    "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-15-practice",
-    "stationOrder": 14,
-    "globalIndex": 40014
-   },
-   "exposureAt": null,
-   "prerequisites": []
-  },
-  {
-   "id": "n5-lesson-02:stn-l02a-15-practice:scene",
-   "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-15-practice:scene",
-   "reading": null,
-   "meaningFa": "با اشاره‌گرها، واژه‌های صحنه و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
-   "firstTaught": {
-    "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-15-practice",
-    "stationOrder": 14,
-    "globalIndex": 40014
-   },
-   "exposureAt": null,
-   "prerequisites": []
-  },
-  {
-   "id": "n5-lesson-02:stn-l02a-15-practice:wrap",
-   "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-15-practice:wrap",
-   "reading": null,
-   "meaningFa": "با اشاره‌گرها، واژه‌های صحنه و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
-   "firstTaught": {
-    "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-15-practice",
     "stationOrder": 14,
     "globalIndex": 40014
    },
@@ -8459,10 +8394,10 @@
    "kind": "concept",
    "surface": "OBJ-N5-LESSON-02-14",
    "reading": null,
-   "meaningFa": "با اشاره‌گرها، واژه‌های صحنه و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+   "meaningFa": "دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-15-practice",
+    "stationSlug": "stn-l02a-14-thanks",
     "stationOrder": 14,
     "globalIndex": 40014
    },
@@ -8470,14 +8405,14 @@
    "prerequisites": []
   },
   {
-   "id": "n5-lesson-02:stn-l02a-16-transfer:build",
+   "id": "n5-lesson-02:stn-l02a-15-practice:item",
    "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-16-transfer:build",
+   "surface": "n5-lesson-02:stn-l02a-15-practice:item",
    "reading": null,
-   "meaningFa": "در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+   "meaningFa": "با اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-16-transfer",
+    "stationSlug": "stn-l02a-15-practice",
     "stationOrder": 15,
     "globalIndex": 40015
    },
@@ -8485,14 +8420,14 @@
    "prerequisites": []
   },
   {
-   "id": "n5-lesson-02:stn-l02a-16-transfer:exit",
+   "id": "n5-lesson-02:stn-l02a-15-practice:scene",
    "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-16-transfer:exit",
+   "surface": "n5-lesson-02:stn-l02a-15-practice:scene",
    "reading": null,
-   "meaningFa": "در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+   "meaningFa": "با اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-16-transfer",
+    "stationSlug": "stn-l02a-15-practice",
     "stationOrder": 15,
     "globalIndex": 40015
    },
@@ -8500,44 +8435,14 @@
    "prerequisites": []
   },
   {
-   "id": "n5-lesson-02:stn-l02a-16-transfer:item",
+   "id": "n5-lesson-02:stn-l02a-15-practice:wrap",
    "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-16-transfer:item",
+   "surface": "n5-lesson-02:stn-l02a-15-practice:wrap",
    "reading": null,
-   "meaningFa": "در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+   "meaningFa": "با اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-16-transfer",
-    "stationOrder": 15,
-    "globalIndex": 40015
-   },
-   "exposureAt": null,
-   "prerequisites": []
-  },
-  {
-   "id": "n5-lesson-02:stn-l02a-16-transfer:pattern",
-   "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-16-transfer:pattern",
-   "reading": null,
-   "meaningFa": "در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
-   "firstTaught": {
-    "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-16-transfer",
-    "stationOrder": 15,
-    "globalIndex": 40015
-   },
-   "exposureAt": null,
-   "prerequisites": []
-  },
-  {
-   "id": "n5-lesson-02:stn-l02a-16-transfer:scene",
-   "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-16-transfer:scene",
-   "reading": null,
-   "meaningFa": "در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
-   "firstTaught": {
-    "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-16-transfer",
+    "stationSlug": "stn-l02a-15-practice",
     "stationOrder": 15,
     "globalIndex": 40015
    },
@@ -8549,10 +8454,10 @@
    "kind": "concept",
    "surface": "OBJ-N5-LESSON-02-15",
    "reading": null,
-   "meaningFa": "در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+   "meaningFa": "با اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-16-transfer",
+    "stationSlug": "stn-l02a-15-practice",
     "stationOrder": 15,
     "globalIndex": 40015
    },
@@ -8560,14 +8465,14 @@
    "prerequisites": []
   },
   {
-   "id": "n5-lesson-02:stn-l02a-17-opt-review:exit",
+   "id": "n5-lesson-02:stn-l02a-16-transfer:build",
    "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-17-opt-review:exit",
+   "surface": "n5-lesson-02:stn-l02a-16-transfer:build",
    "reading": null,
-   "meaningFa": "اشاره‌گرها، واژه‌های صحنه و یک عبارت را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+   "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-17-opt-review",
+    "stationSlug": "stn-l02a-16-transfer",
     "stationOrder": 16,
     "globalIndex": 40016
    },
@@ -8575,14 +8480,14 @@
    "prerequisites": []
   },
   {
-   "id": "n5-lesson-02:stn-l02a-17-opt-review:item",
+   "id": "n5-lesson-02:stn-l02a-16-transfer:exit",
    "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-17-opt-review:item",
+   "surface": "n5-lesson-02:stn-l02a-16-transfer:exit",
    "reading": null,
-   "meaningFa": "اشاره‌گرها، واژه‌های صحنه و یک عبارت را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+   "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-17-opt-review",
+    "stationSlug": "stn-l02a-16-transfer",
     "stationOrder": 16,
     "globalIndex": 40016
    },
@@ -8590,14 +8495,44 @@
    "prerequisites": []
   },
   {
-   "id": "n5-lesson-02:stn-l02a-17-opt-review:scene",
+   "id": "n5-lesson-02:stn-l02a-16-transfer:item",
    "kind": "concept",
-   "surface": "n5-lesson-02:stn-l02a-17-opt-review:scene",
+   "surface": "n5-lesson-02:stn-l02a-16-transfer:item",
    "reading": null,
-   "meaningFa": "اشاره‌گرها، واژه‌های صحنه و یک عبارت را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+   "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
-    "stationSlug": "stn-l02a-17-opt-review",
+    "stationSlug": "stn-l02a-16-transfer",
+    "stationOrder": 16,
+    "globalIndex": 40016
+   },
+   "exposureAt": null,
+   "prerequisites": []
+  },
+  {
+   "id": "n5-lesson-02:stn-l02a-16-transfer:pattern",
+   "kind": "concept",
+   "surface": "n5-lesson-02:stn-l02a-16-transfer:pattern",
+   "reading": null,
+   "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+   "firstTaught": {
+    "chapterSlug": "n5-lesson-02",
+    "stationSlug": "stn-l02a-16-transfer",
+    "stationOrder": 16,
+    "globalIndex": 40016
+   },
+   "exposureAt": null,
+   "prerequisites": []
+  },
+  {
+   "id": "n5-lesson-02:stn-l02a-16-transfer:scene",
+   "kind": "concept",
+   "surface": "n5-lesson-02:stn-l02a-16-transfer:scene",
+   "reading": null,
+   "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+   "firstTaught": {
+    "chapterSlug": "n5-lesson-02",
+    "stationSlug": "stn-l02a-16-transfer",
     "stationOrder": 16,
     "globalIndex": 40016
    },
@@ -8609,12 +8544,72 @@
    "kind": "concept",
    "surface": "OBJ-N5-LESSON-02-16",
    "reading": null,
-   "meaningFa": "اشاره‌گرها، واژه‌های صحنه و یک عبارت را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+   "meaningFa": "روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.",
+   "firstTaught": {
+    "chapterSlug": "n5-lesson-02",
+    "stationSlug": "stn-l02a-16-transfer",
+    "stationOrder": 16,
+    "globalIndex": 40016
+   },
+   "exposureAt": null,
+   "prerequisites": []
+  },
+  {
+   "id": "n5-lesson-02:stn-l02a-17-opt-review:exit",
+   "kind": "concept",
+   "surface": "n5-lesson-02:stn-l02a-17-opt-review:exit",
+   "reading": null,
+   "meaningFa": "اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
    "firstTaught": {
     "chapterSlug": "n5-lesson-02",
     "stationSlug": "stn-l02a-17-opt-review",
-    "stationOrder": 16,
-    "globalIndex": 40016
+    "stationOrder": 17,
+    "globalIndex": 40017
+   },
+   "exposureAt": null,
+   "prerequisites": []
+  },
+  {
+   "id": "n5-lesson-02:stn-l02a-17-opt-review:item",
+   "kind": "concept",
+   "surface": "n5-lesson-02:stn-l02a-17-opt-review:item",
+   "reading": null,
+   "meaningFa": "اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+   "firstTaught": {
+    "chapterSlug": "n5-lesson-02",
+    "stationSlug": "stn-l02a-17-opt-review",
+    "stationOrder": 17,
+    "globalIndex": 40017
+   },
+   "exposureAt": null,
+   "prerequisites": []
+  },
+  {
+   "id": "n5-lesson-02:stn-l02a-17-opt-review:scene",
+   "kind": "concept",
+   "surface": "n5-lesson-02:stn-l02a-17-opt-review:scene",
+   "reading": null,
+   "meaningFa": "اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+   "firstTaught": {
+    "chapterSlug": "n5-lesson-02",
+    "stationSlug": "stn-l02a-17-opt-review",
+    "stationOrder": 17,
+    "globalIndex": 40017
+   },
+   "exposureAt": null,
+   "prerequisites": []
+  },
+  {
+   "id": "OBJ-N5-LESSON-02-17",
+   "kind": "concept",
+   "surface": "OBJ-N5-LESSON-02-17",
+   "reading": null,
+   "meaningFa": "اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.",
+   "firstTaught": {
+    "chapterSlug": "n5-lesson-02",
+    "stationSlug": "stn-l02a-17-opt-review",
+    "stationOrder": 17,
+    "globalIndex": 40017
    },
    "exposureAt": null,
    "prerequisites": []

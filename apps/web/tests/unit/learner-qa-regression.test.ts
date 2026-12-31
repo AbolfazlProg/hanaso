@@ -67,7 +67,7 @@ describe('L3-0021 / L3-0022 — block titles and highlight labels', () => {
         }
       }
     }
-    expect(stripped).toBe(78) /* round 4: +1 practice item p18 */; // the authored 2A key-sentence cards (MISSION-5 2026-12-31)
+    expect(stripped).toBe(77) /* round 5: authored key-sentence cards */; // the authored 2A key-sentence cards (MISSION-5 2026-12-31)
     expect(leakShaped).toBe(0);
     const { chapter, findings } = compileEngineChapter(engineChapterSchema.parse(draft));
     expect(findings.filter((f) => f.rule === 'C-TITLE-LEAK')).toEqual([]);

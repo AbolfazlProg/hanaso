@@ -749,7 +749,7 @@ describe('LESSON-UX PART1 — the chapter-opening intro law (every anchor reassu
         expect(new Set(second.focusLineRefs ?? []).size).toBe(8);
       } else if (chapter.slug === 'n5-lesson-02') {
         expect(second.lineTeaching, `${chapter.slug}/${second.id}: the anchor opens with booklet scene 1`).toBe(true);
-        expect(new Set(second.focusLineRefs ?? []).size).toBe(11);
+        expect(new Set(second.focusLineRefs ?? []).size).toBe(12) /* round 5: the anchor plays all 12 lines */;
       } else {
         expect(
           second.lineTeaching,
