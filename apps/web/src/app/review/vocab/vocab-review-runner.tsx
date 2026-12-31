@@ -166,6 +166,19 @@ function FrontTerm({ card, marker, useKanji }: { card: VocabSrsReviewCard; marke
    * The learner's kanji-display OFF choice forces the word's kana form. */
   return (
     <div className="flex flex-col items-center gap-1">
+      {/* VOCAB-IMAGE (OWN-10): the word's illustration sits above the term on the
+       *          recognition front; it never replaces the word, it anchors it. */}
+      {card.image ? (
+        <img
+          src={card.image}
+          alt={card.imageAltFa ?? ''}
+          loading="lazy"
+          decoding="async"
+          width={200}
+          height={200}
+          className="mb-2 h-auto max-h-40 w-auto rounded-md border border-ink-faint object-contain"
+        />
+      ) : null}
       <div data-vocab-front={marker}>
         <WordFormText
           wordForm={card.wordForm}

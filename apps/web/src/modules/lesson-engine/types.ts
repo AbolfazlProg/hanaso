@@ -357,6 +357,16 @@ export const engineVocabItemSchema = z.object({
    *  lowers it onto the runtime VocabItem.noteFa (the flags-based note was a
    *  draft-only hack; a publishable word carries its real usage note here). */
   noteFa: z.string().max(240).optional(),
+  /** VOCAB-IMAGE (owner review 2026-12-31, OWN-10): a local illustration under
+   *  /images/vocab/ shown on the word card and the review card. Absent = honest
+   *  absence (never a hotlink, never a placeholder). */
+  image: z
+    .string()
+    .min(1)
+    .max(200)
+    .regex(/^\/images\/vocab\/[a-z0-9._-]+\.webp$/)
+    .optional(),
+  imageAltFa: z.string().max(120).optional(),
   /** N5-LESSON-02-INTEGRATION 2026-12 (documented additive): the word's REAL
    *  in-line surface when it differs from the dictionary surface (e.g. かぞく
    *  appears in the dialogue as ごかぞく; はいる as the て-form はいって). The
