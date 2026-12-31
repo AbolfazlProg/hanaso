@@ -49,7 +49,7 @@ const published: Chapter = {
   ...chapter,
   /* 2. the authored scene copy (the compile carries draft placeholders). */
   summaryFa:
-    'راج — همکارِ یامادا — با مدارکِ کارِ فردا به خانهٔ او می‌آید: در می‌زند، خودش را معرفی می‌کند، دعوت به داخل می‌شود و چای تعارف می‌شود؛ و در پایان، کنار عکسی روی میز، می‌پرسد «این شخص کیست؟». در این فصل عبارت‌های ادبِ بازدید، واژه‌های صحنه و اشاره‌گرهای این/آن/کدام را یاد می‌گیری.',
+    'راج — همکارِ یامادا — با مدارکِ کارِ فردا به خانهٔ او می‌آید: در می‌زند، خودش را معرفی می‌کند، دعوت به داخل می‌شود و چای تعارف می‌شود؛ و در پایان، کنار عکسی روی میز، می‌پرسد «این شخص کیست؟» در این فصل عبارت‌های مؤدبانهٔ بازدید، واژه‌های صحنه و اشاره‌گرهای این/آن/کدام را یاد می‌گیری.',
   sceneFa:
     'خانهٔ یامادا، شب — راج (همکارِ یامادا از همان شرکت) با مدارکِ کارِ فردا به دیدنش آمده؛ یامادا در را باز می‌کند، او را به داخل دعوت می‌کند و چای تعارف می‌کند. روی میز عکسی دیده می‌شود و راج می‌پرسد آن شخص کیست.',
   /* 1. the standard record (validation.ts — every L2+ chapter). */
@@ -77,7 +77,8 @@ const file = `/**
  * The chapter: 17 stations (anchor, 12 teaching, practice, transfer, 1 optional review),
  * 12-line booklet-verbatim dialogue with real VOICEVOX audio, 18 vocab identities,
  * 2 grammar clusters (gr-kono-sono-ano, gr-kore-sore-are), 6 expressions, the 14-item
- * mastery bank (waiver W-01, l02a/WAIVERS.md) (M1 2 · M2 3 · M3 4 · M4 2 · M5 3 — waiver W-01; M4 = real listening), prerequisite first-meeting-01.
+ * mastery bank (M1 2 · M2 3 · M3 4 · M4 2 · M5 3; M4 = real listening) under waiver W-01 (l02a/WAIVERS.md),
+ * prerequisite first-meeting-01.
  * It REPLACES the failed 30-station lesson-2 draft; the family/counting half of the booklet
  * lesson is chapter 2B (next).
  */
