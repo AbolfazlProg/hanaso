@@ -76,8 +76,8 @@ const file = `/**
  *
  * The chapter: 17 stations (anchor, 12 teaching, practice, transfer, 1 optional review),
  * 12-line booklet-verbatim dialogue with real VOICEVOX audio, 18 vocab identities,
- * 2 grammar clusters (gr-kono-sono-ano, gr-kore-sore-are), 6 expressions, the 12-item
- * mastery bank (2 per measure M1–M5; M4 = real listening), prerequisite first-meeting-01.
+ * 2 grammar clusters (gr-kono-sono-ano, gr-kore-sore-are), 6 expressions, the 14-item
+ * mastery bank (waiver W-01, l02a/WAIVERS.md) (2 per measure M1–M5; M4 = real listening), prerequisite first-meeting-01.
  * It REPLACES the failed 30-station lesson-2 draft; the family/counting half of the booklet
  * lesson is chapter 2B (next).
  */
