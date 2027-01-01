@@ -122,9 +122,9 @@ test('E2E answer key integrity — every practice exercise in both chapters is w
     }
   }
   // sanity: the real curriculum shape
-  // 32 kana foundation + 28 kana expansion + 31 fm01 (incl. the optional idiom station) + 17 n5-lesson-02
-  // (16 core + 1 optional review — MISSION-5 2026-12-31 — chapter 2A, it replaced the failed 30-station draft).
-  expect(stations).toHaveLength(108);
+  // 32 kana foundation + 28 kana expansion + 31 fm01 (incl. the optional idiom station) + 27 n5-lesson-02
+  // (26 core + 1 optional review — MISSION-6 2027-01-01 — the redesigned lesson 2, which replaced chapter 2A).
+  expect(stations).toHaveLength(118);
   expect(exerciseCount).toBeGreaterThan(300);
 
   if (process.env.H21_E2E_DUMP) {

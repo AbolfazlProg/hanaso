@@ -185,7 +185,13 @@ describe('Knowledge Registry — fast, precise search', () => {
       ...registry,
       entries: [
         ...registry.entries,
-        { ...suffix!, id: 'voc-num-san-test', surface: 'さん', reading: 'さん', firstTaught: { ...suffixHome, globalIndex: suffixHome.globalIndex + 100000 } },
+        {
+          ...suffix!,
+          id: 'voc-num-san-test',
+          surface: 'さん',
+          reading: 'さん',
+          firstTaught: { ...suffixHome, globalIndex: suffixHome.globalIndex + 100000 },
+        },
       ],
     } as typeof registry;
     const hits = wordsInSurface(later, 'ラジさんは せんせいです。');
@@ -203,11 +209,19 @@ describe('Knowledge Registry — fast, precise search', () => {
       ...registry,
       entries: [
         ...registry.entries,
-        { ...sensee, id: 'voc-sen-test', surface: 'せん', reading: 'せん', firstTaught: { ...sensee.firstTaught, globalIndex: sensee.firstTaught.globalIndex + 100000 } },
+        {
+          ...sensee,
+          id: 'voc-sen-test',
+          surface: 'せん',
+          reading: 'せん',
+          firstTaught: { ...sensee.firstTaught, globalIndex: sensee.firstTaught.globalIndex + 100000 },
+        },
       ],
     } as typeof registry;
-    expect(wordsInSurface(later, 'わたしは がくせいでは ありません。').map((h) => h.entry.id)).not.toContain('voc-sen-test');
-    expect(wordsInSurface(later, 'ぜんぶで せんにんです。').map((h) => h.entry.id)).toContain('voc-sen-test');
+    const sen = (s: string) =>
+      wordsInSurface(later, s).filter((h) => h.entry.surface === 'せん' || h.entry.reading === 'せん');
+    expect(sen('わたしは がくせいでは ありません。').map((h) => h.entry.id)).toEqual([]);
+    expect(sen('ぜんぶで せんにんです。').map((h) => h.entry.id).length).toBeGreaterThan(0);
   });
 });
 

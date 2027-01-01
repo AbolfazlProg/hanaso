@@ -340,39 +340,52 @@ describe('chapter n5-lesson-02 vs L2 policy (N5-LESSON-02-INTEGRATION 2026-12)',
     expect(violations, JSON.stringify(violations, null, 1)).toEqual([]);
   });
 
-  /* MISSION-5 2026-12-31 — chapter 2A (the authored shape): 17 stations = anchor, 12 teaching,
-   * practice, transfer + ONE optional review island · 18 vocab identities · 2 grammar clusters
-   * (one review identity each) · 6 expressions · the 12-line booklet-verbatim dialogue · no kanji
-   * (母/父 are chapter 2B). It replaces the failed 30-station / 73-word / 17-turn draft. */
-  it('carries the authored 2A shape: 16 core + 1 optional review island, 18 words, 2 grammar clusters, 6 expressions, 12 turns, no kanji', () => {
-    expect(chapter.stations).toHaveLength(17);
-    expect(chapter.stations.filter((s) => s.core)).toHaveLength(16);
-    expect(chapter.stations.filter((s) => !s.core).map((s) => s.slug)).toEqual(['stn-l02a-17-opt-review']);
-    expect(chapter.stations.map((s) => s.slug).every((slug) => slug.startsWith('stn-l02a-'))).toBe(true);
-    expect(chapter.words).toHaveLength(18);
-    expect(new Set(chapter.words.map((w) => w.id)).size).toBe(18);
-    expect(chapter.grammar.map((g) => g.id)).toEqual(['gr-kono-sono-ano', 'gr-kore-sore-are']);
-    expect(chapter.expressions).toHaveLength(6);
-    expect(dialogue.lines).toHaveLength(12);
-    expect(dialogue.lines.map((l) => l.id)).toEqual(Array.from({ length: 12 }, (_, i) => `s-n5-lesson-02-l${i + 1}`));
-    expect(chapter.kanji ?? []).toHaveLength(0);
-    expect(chapter.stations.flatMap((s) => s.blocks).filter((b) => b.kind === 'kanji-card')).toHaveLength(0);
+  /* MISSION-6 2027-01-01 — the redesigned lesson 2 (the owner's booklet lesson 2 in full; it replaces
+   * chapter 2A): 27 stations = anchor, 13 vocab, 3 expression, 6 grammar, 1 kanji, practice, transfer
+   * (structure) + ONE optional review island · 56 vocab identities · 2 grammar clusters (two review
+   * identities, each hosted by three topic-specialised grammar stations) · 7 expressions · the 17-line
+   * booklet dialogue · one kanji (母 kj-6bcd) with its dedicated station. It replaces the 17-station /
+   * 18-word / 12-turn / no-kanji 2A chapter. Numbers are read off the published module, not guessed. */
+  it('carries the authored lesson-2 shape: 26 core + 1 optional review island, 56 words, 2 grammar clusters hosted by 6 grammar stations, 7 expressions, 17 turns, one kanji', () => {
+    expect(chapter.stations).toHaveLength(27);
+    expect(chapter.stations.filter((s) => s.core)).toHaveLength(26);
+    expect(chapter.stations.filter((s) => !s.core).map((s) => s.slug)).toEqual(['stn-l02-opt-review']);
+    expect(chapter.stations.map((s) => s.slug).every((slug) => slug.startsWith('stn-l02-'))).toBe(true);
+    expect(chapter.words).toHaveLength(56);
+    expect(new Set(chapter.words.map((w) => w.id)).size).toBe(56);
+    expect(chapter.grammar.map((g) => g.id)).toEqual(['gr-l02-pointers', 'gr-l02-family-numbers']);
+    expect(chapter.expressions).toHaveLength(7);
+    expect(dialogue.lines).toHaveLength(17);
+    expect(dialogue.lines.map((l) => l.id)).toEqual(Array.from({ length: 17 }, (_, i) => `s-n5-lesson-02-l${i + 1}`));
+    expect((chapter.kanji ?? []).map((k) => k.kanjiId)).toEqual(['kj-6bcd']);
+    expect(chapter.stations.flatMap((s) => s.blocks).filter((b) => b.kind === 'kanji-card')).toHaveLength(1);
     const lineText = new Map(dialogue.lines.map((l) => [l.id, l.tokens.map((t) => t.surface).join('')]));
-    // every grammar cluster = ONE review identity, hosted by exactly one grammar station whose anchor
-    // line really carries the cluster (the FSRS law: one card per cluster; the old ね deepening — an
-    // fm01 identity reused with NO new card — has no counterpart in 2A: both clusters are new).
+    // every grammar cluster = ONE review identity (the FSRS law: one card per cluster). MISSION-6: a
+    // cluster is hosted by the grammar stations that teach its topic — ね / この / これ for the
+    // pointers, family / numbers / counting for family-numbers — and every host names the cluster in
+    // teachesConcepts (no phantom review card: the stations share the two cluster identities).
     const grammarStations = chapter.stations.filter((s) => s.type === 'grammar');
-    expect(grammarStations.map((s) => s.slug)).toEqual(['stn-l02a-11-grammar-kono', 'stn-l02a-13-grammar-kore']);
+    expect(grammarStations.map((s) => s.slug)).toEqual([
+      'stn-l02-10-grammar-ne',
+      'stn-l02-13-grammar-kono',
+      'stn-l02-14-grammar-kore',
+      'stn-l02-19-grammar-family',
+      'stn-l02-21-grammar-numbers',
+      'stn-l02-24-grammar-counting',
+    ]);
     for (const g of chapter.grammar) {
       const hosts = grammarStations.filter((s) => (s.teachesConcepts ?? []).includes(g.id));
-      expect(hosts.length, `${g.id} hosted by exactly one grammar station`).toBe(1);
+      expect(hosts.length, `${g.id} hosted by the lesson's grammar stations`).toBe(3);
       expect(
-        g.lineRefs.every((l) => hosts[0]!.lineRefs.includes(l)),
-        `${g.id} anchored at its host`,
+        hosts.some((h) => g.lineRefs.every((l) => h.lineRefs.includes(l))),
+        `${g.id} anchored at a host`,
       ).toBe(true);
+      // the authored key elements are ・-joined alternatives (この・その・あの) — each anchor line
+      // really carries at least one of them
+      const keyElements = (g.keyElements ?? []).flatMap((k) => k.split('・'));
       for (const l of g.lineRefs)
         expect(
-          (g.keyElements ?? []).some((k) => lineText.get(l)!.includes(k)),
+          keyElements.some((k) => lineText.get(l)!.includes(k)),
           `${l} carries a ${g.id} key element`,
         ).toBe(true);
     }
@@ -386,10 +399,14 @@ describe('chapter n5-lesson-02 vs L2 policy (N5-LESSON-02-INTEGRATION 2026-12)',
       .filter((c): c is string => typeof c === 'string' && c.startsWith('gr-'));
     expect(claimedGrammar.length).toBeGreaterThan(0);
     for (const c of claimedGrammar) expect(knownGrammar.has(c), `${c} is a declared grammar identity`).toBe(true);
-    // CONTENT-080: every teaching station anchors to the dialogue — the door station (the
-    // expression station the production incident's class flagged) anchors to its two real lines.
-    const door = chapter.stations.find((s) => s.slug === 'stn-l02a-02-door')!;
-    expect(door.lineRefs).toEqual(['s-n5-lesson-02-l1', 's-n5-lesson-02-l9']);
+  });
+
+  it('CONTENT-080: every station except practice/review anchors to the dialogue (the entering-expression station anchors to its real line)', () => {
+    // the expression station the production incident's class flagged — MISSION-6: the entering
+    // expressions (ごめんください / おじゃまします) live in stn-l02-08-expr-entering, anchored to line 1
+    const entering = chapter.stations.find((s) => s.slug === 'stn-l02-08-expr-entering')!;
+    // MISSION-6 review r3 (OWN-06 / L43): the turn-8 card «どうぞ はいってください» now carries its lineRef too
+    expect(entering.lineRefs).toEqual(['s-n5-lesson-02-l1', 's-n5-lesson-02-l8']);
     for (const s of chapter.stations.filter((s) => s.type !== 'practice' && s.type !== 'review'))
       expect(s.lineRefs.length, `${s.slug} anchors to the dialogue`).toBeGreaterThan(0);
   });
@@ -738,11 +755,10 @@ describe('LESSON-UX PART1 — the chapter-opening intro law (every anchor reassu
       ).toBe(true);
       // slide 2 = the conversation itself. The v3 chapter-02 anchor is the
       // FIRST HALF (L1–L8) by design — the second half is taught at
-      // stn-fm01-10-reconnect. MISSION-5 2026-12-31 — chapter 2A: n5-lesson-02 keeps the
-      // first-half shape inside ONE anchor (booklet turns 1–11 at the opening
-      // dialogue-player of stn-l02a-01-anchor; the title question, line 12, is
-      // the anchor's own closing dialogue-player — the 17-turn two-station
-      // design of the old draft is gone).
+      // stn-fm01-10-reconnect. MISSION-6 2027-01-01 — the redesigned lesson 2:
+      // n5-lesson-02 plays the WHOLE booklet conversation (17 turns) inside ONE
+      // anchor (scene → dialogue-player → wrap-up: the owner's «first station =
+      // reading only», OWN-03).
       const second = blocks[1] as {
         kind: string;
         lineTeaching?: boolean;
@@ -755,7 +771,7 @@ describe('LESSON-UX PART1 — the chapter-opening intro law (every anchor reassu
         expect(new Set(second.focusLineRefs ?? []).size).toBe(8);
       } else if (chapter.slug === 'n5-lesson-02') {
         expect(second.lineTeaching, `${chapter.slug}/${second.id}: the anchor opens with booklet scene 1`).toBe(true);
-        expect(new Set(second.focusLineRefs ?? []).size).toBe(12); /* round 5: the anchor plays all 12 lines */
+        expect(new Set(second.focusLineRefs ?? []).size).toBe(17); /* the anchor plays all 17 booklet turns */
       } else {
         expect(
           second.lineTeaching,

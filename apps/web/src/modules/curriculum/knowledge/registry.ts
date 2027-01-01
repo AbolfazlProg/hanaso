@@ -766,10 +766,29 @@ export function wordsInSurface(
     }
   }
   /* Two entries matching the SAME span are homographs (〜さん vs さん): the one taught
-   * EARLIEST is the learner's reading of that span — the later duplicate is dropped. */
+   * EARLIEST is the learner's reading of that span — the later duplicate is dropped.
+   * A taught EXPRESSION counts as that earlier reading too: chapter 1 teaches いいえ as a
+   * reaction (chrk-iie); when a later chapter lists the same いいえ as a vocabulary word, the
+   * earlier chapter's use of it must not become «word-untaught». */
   const taughtOrder = (e: KnowledgeEntry): number => e.firstTaught?.globalIndex ?? Number.MAX_SAFE_INTEGER;
+  const earlierForms = registry.entries
+    .filter((e) => (e.kind === 'word' || e.kind === 'expression') && e.surface && e.surface.length >= 2)
+    .map((e) => ({
+      entry: e,
+      forms: [
+        e.surface,
+        ...(e.reading && e.reading !== e.surface ? [e.reading] : []),
+        ...(e.surface.startsWith('〜') ? [e.surface.slice(1)] : []),
+      ],
+    }));
   return found.filter(
     (f) =>
+      !earlierForms.some(
+        ({ entry, forms }) =>
+          entry.id !== f.entry.id &&
+          taughtOrder(entry) < taughtOrder(f.entry) &&
+          forms.some((form) => form.length === f.length && surface.startsWith(form, f.start)),
+      ) &&
       !found.some(
         (g) =>
           g !== f &&

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T04:05:04.066Z",
+  "generatedAt": "2027-01-01T13:14:28.026Z",
   "standard": "translit-standard.ts — ENGINE-NEXTGEN W-D (card-truth mora walk; romaji double-vowel style)",
   "kanaBankCoverage": {
     "totalKanaItems": 184,
@@ -7,9 +7,9 @@
     "missingRomaji": []
   },
   "words": {
-    "total": 29,
+    "total": 67,
     "summary": {
-      "consistent": 29
+      "consistent": 67
     },
     "items": [
       {
@@ -146,24 +146,24 @@
       },
       {
         "chapter": "n5-lesson-02",
-        "wordId": "voc-onaji",
-        "term": "同じ",
-        "readingKana": "おなじ",
-        "authoredRomaji": "onaji",
-        "derivedRomaji": "onaji",
-        "derivedTranslitFa": "اوناجی",
+        "wordId": "voc-iie",
+        "term": "いいえ",
+        "readingKana": "いいえ",
+        "authoredRomaji": "iie",
+        "derivedRomaji": "iie",
+        "derivedTranslitFa": "ای‌یه",
         "romajiMatch": true,
         "status": "consistent",
         "derivationErrors": []
       },
       {
         "chapter": "n5-lesson-02",
-        "wordId": "voc-kaisha",
-        "term": "会社",
-        "readingKana": "かいしゃ",
-        "authoredRomaji": "kaisha",
-        "derivedRomaji": "kaisha",
-        "derivedTranslitFa": "کایشا",
+        "wordId": "voc-onaji",
+        "term": "おなじ",
+        "readingKana": "おなじ",
+        "authoredRomaji": "onaji",
+        "derivedRomaji": "onaji",
+        "derivedTranslitFa": "اوناجی",
         "romajiMatch": true,
         "status": "consistent",
         "derivationErrors": []
@@ -182,6 +182,114 @@
       },
       {
         "chapter": "n5-lesson-02",
+        "wordId": "voc-kaisha",
+        "term": "かいしゃ",
+        "readingKana": "かいしゃ",
+        "authoredRomaji": "kaisha",
+        "derivedRomaji": "kaisha",
+        "derivedTranslitFa": "کایشا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-shigoto",
+        "term": "しごと",
+        "readingKana": "しごと",
+        "authoredRomaji": "shigoto",
+        "derivedRomaji": "shigoto",
+        "derivedTranslitFa": "شیگُتُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-shiryou",
+        "term": "しりょう",
+        "readingKana": "しりょう",
+        "authoredRomaji": "shiryou",
+        "derivedRomaji": "shiryou",
+        "derivedTranslitFa": "شیریُو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-zasshi",
+        "term": "ざっし",
+        "readingKana": "ざっし",
+        "authoredRomaji": "zasshi",
+        "derivedRomaji": "zasshi",
+        "derivedTranslitFa": "زاشّی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-shimbun",
+        "term": "しんぶん",
+        "readingKana": "しんぶん",
+        "authoredRomaji": "shinbun",
+        "derivedRomaji": "shinbun",
+        "derivedTranslitFa": "شین‌بون",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-shashin",
+        "term": "しゃしん",
+        "readingKana": "しゃしん",
+        "authoredRomaji": "shashin",
+        "derivedRomaji": "shashin",
+        "derivedTranslitFa": "شاشین",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kasa",
+        "term": "かさ",
+        "readingKana": "かさ",
+        "authoredRomaji": "kasa",
+        "derivedRomaji": "kasa",
+        "derivedTranslitFa": "کاسا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kaban",
+        "term": "かばん",
+        "readingKana": "かばん",
+        "authoredRomaji": "kaban",
+        "derivedRomaji": "kaban",
+        "derivedTranslitFa": "کابان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-ashita",
+        "term": "あした",
+        "readingKana": "あした",
+        "authoredRomaji": "ashita",
+        "derivedRomaji": "ashita",
+        "derivedTranslitFa": "آشیتا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
         "wordId": "voc-aa",
         "term": "ああ",
         "readingKana": "ああ",
@@ -194,36 +302,12 @@
       },
       {
         "chapter": "n5-lesson-02",
-        "wordId": "voc-ashita",
-        "term": "明日",
-        "readingKana": "あした",
-        "authoredRomaji": "ashita",
-        "derivedRomaji": "ashita",
-        "derivedTranslitFa": "آشیتا",
-        "romajiMatch": true,
-        "status": "consistent",
-        "derivationErrors": []
-      },
-      {
-        "chapter": "n5-lesson-02",
-        "wordId": "voc-shigoto",
-        "term": "仕事",
-        "readingKana": "しごと",
-        "authoredRomaji": "shigoto",
-        "derivedRomaji": "shigoto",
-        "derivedTranslitFa": "شیگُتُ",
-        "romajiMatch": true,
-        "status": "consistent",
-        "derivationErrors": []
-      },
-      {
-        "chapter": "n5-lesson-02",
-        "wordId": "voc-shiryoo",
-        "term": "資料",
-        "readingKana": "しりょう",
-        "authoredRomaji": "shiryou",
-        "derivedRomaji": "shiryou",
-        "derivedTranslitFa": "شیریُو",
+        "wordId": "voc-doozo",
+        "term": "どうぞ",
+        "readingKana": "どうぞ",
+        "authoredRomaji": "douzo",
+        "derivedRomaji": "douzo",
+        "derivedTranslitFa": "دُوزُ",
         "romajiMatch": true,
         "status": "consistent",
         "derivationErrors": []
@@ -231,7 +315,7 @@
       {
         "chapter": "n5-lesson-02",
         "wordId": "voc-hairu",
-        "term": "入る",
+        "term": "はいる",
         "readingKana": "はいる",
         "authoredRomaji": "hairu",
         "derivedRomaji": "hairu",
@@ -243,7 +327,7 @@
       {
         "chapter": "n5-lesson-02",
         "wordId": "voc-ocha",
-        "term": "お茶",
+        "term": "おちゃ",
         "readingKana": "おちゃ",
         "authoredRomaji": "ocha",
         "derivedRomaji": "ocha",
@@ -254,80 +338,8 @@
       },
       {
         "chapter": "n5-lesson-02",
-        "wordId": "voc-dare",
-        "term": "誰",
-        "readingKana": "だれ",
-        "authoredRomaji": "dare",
-        "derivedRomaji": "dare",
-        "derivedTranslitFa": "داره",
-        "romajiMatch": true,
-        "status": "consistent",
-        "derivationErrors": []
-      },
-      {
-        "chapter": "n5-lesson-02",
-        "wordId": "voc-shashin",
-        "term": "写真",
-        "readingKana": "しゃしん",
-        "authoredRomaji": "shashin",
-        "derivedRomaji": "shashin",
-        "derivedTranslitFa": "شاشین",
-        "romajiMatch": true,
-        "status": "consistent",
-        "derivationErrors": []
-      },
-      {
-        "chapter": "n5-lesson-02",
-        "wordId": "voc-kasa",
-        "term": "傘",
-        "readingKana": "かさ",
-        "authoredRomaji": "kasa",
-        "derivedRomaji": "kasa",
-        "derivedTranslitFa": "کاسا",
-        "romajiMatch": true,
-        "status": "consistent",
-        "derivationErrors": []
-      },
-      {
-        "chapter": "n5-lesson-02",
-        "wordId": "voc-kaban",
-        "term": "鞄",
-        "readingKana": "かばん",
-        "authoredRomaji": "kaban",
-        "derivedRomaji": "kaban",
-        "derivedTranslitFa": "کابان",
-        "romajiMatch": true,
-        "status": "consistent",
-        "derivationErrors": []
-      },
-      {
-        "chapter": "n5-lesson-02",
-        "wordId": "voc-zasshi",
-        "term": "雑誌",
-        "readingKana": "ざっし",
-        "authoredRomaji": "zasshi",
-        "derivedRomaji": "zasshi",
-        "derivedTranslitFa": "زاشّی",
-        "romajiMatch": true,
-        "status": "consistent",
-        "derivationErrors": []
-      },
-      {
-        "chapter": "n5-lesson-02",
-        "wordId": "voc-shimbun",
-        "term": "新聞",
-        "readingKana": "しんぶん",
-        "authoredRomaji": "shinbun",
-        "derivedRomaji": "shinbun",
-        "derivedTranslitFa": "شین‌بون",
-        "romajiMatch": true,
-        "status": "consistent",
-        "derivationErrors": []
-      },
-      {
-        "chapter": "n5-lesson-02",
         "wordId": "voc-mizu",
-        "term": "水",
+        "term": "みず",
         "readingKana": "みず",
         "authoredRomaji": "mizu",
         "derivedRomaji": "mizu",
@@ -339,7 +351,7 @@
       {
         "chapter": "n5-lesson-02",
         "wordId": "voc-koocha",
-        "term": "紅茶",
+        "term": "こうちゃ",
         "readingKana": "こうちゃ",
         "authoredRomaji": "koucha",
         "derivedRomaji": "koucha",
@@ -359,19 +371,471 @@
         "romajiMatch": true,
         "status": "consistent",
         "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kono",
+        "term": "この",
+        "readingKana": "この",
+        "authoredRomaji": "kono",
+        "derivedRomaji": "kono",
+        "derivedTranslitFa": "کُنُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-sono",
+        "term": "その",
+        "readingKana": "その",
+        "authoredRomaji": "sono",
+        "derivedRomaji": "sono",
+        "derivedTranslitFa": "سُنُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-ano",
+        "term": "あの",
+        "readingKana": "あの",
+        "authoredRomaji": "ano",
+        "derivedRomaji": "ano",
+        "derivedTranslitFa": "آنُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-dono",
+        "term": "どの",
+        "readingKana": "どの",
+        "authoredRomaji": "dono",
+        "derivedRomaji": "dono",
+        "derivedTranslitFa": "دُنُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kore",
+        "term": "これ",
+        "readingKana": "これ",
+        "authoredRomaji": "kore",
+        "derivedRomaji": "kore",
+        "derivedTranslitFa": "کُره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-sore",
+        "term": "それ",
+        "readingKana": "それ",
+        "authoredRomaji": "sore",
+        "derivedRomaji": "sore",
+        "derivedTranslitFa": "سُره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-are",
+        "term": "あれ",
+        "readingKana": "あれ",
+        "authoredRomaji": "are",
+        "derivedRomaji": "are",
+        "derivedTranslitFa": "آره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-dore",
+        "term": "どれ",
+        "readingKana": "どれ",
+        "authoredRomaji": "dore",
+        "derivedRomaji": "dore",
+        "derivedTranslitFa": "دُره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-hito",
+        "term": "ひと",
+        "readingKana": "ひと",
+        "authoredRomaji": "hito",
+        "derivedRomaji": "hito",
+        "derivedTranslitFa": "هیتُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-haha",
+        "term": "母",
+        "readingKana": "はは",
+        "authoredRomaji": "haha",
+        "derivedRomaji": "haha",
+        "derivedTranslitFa": "هاها",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-okaasan",
+        "term": "お母さん",
+        "readingKana": "おかあさん",
+        "authoredRomaji": "okaasan",
+        "derivedRomaji": "okaasan",
+        "derivedTranslitFa": "اوکااسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kiree",
+        "term": "きれい",
+        "readingKana": "きれい",
+        "authoredRomaji": "kiree",
+        "derivedRomaji": "kiree",
+        "derivedTranslitFa": "کیرهی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-otooto",
+        "term": "おとうと",
+        "readingKana": "おとうと",
+        "authoredRomaji": "otouto",
+        "derivedRomaji": "otouto",
+        "derivedTranslitFa": "اوتُوتُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-kazoku",
+        "term": "かぞく",
+        "readingKana": "かぞく",
+        "authoredRomaji": "kazoku",
+        "derivedRomaji": "kazoku",
+        "derivedTranslitFa": "کازُکو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-nannin",
+        "term": "なんにん",
+        "readingKana": "なんにん",
+        "authoredRomaji": "nannin",
+        "derivedRomaji": "nannin",
+        "derivedTranslitFa": "نان‌نین",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-ani",
+        "term": "あに",
+        "readingKana": "あに",
+        "authoredRomaji": "ani",
+        "derivedRomaji": "ani",
+        "derivedTranslitFa": "آنی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-oniisan",
+        "term": "おにいさん",
+        "readingKana": "おにいさん",
+        "authoredRomaji": "oniisan",
+        "derivedRomaji": "oniisan",
+        "derivedTranslitFa": "اونی‌یسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-chichi",
+        "term": "ちち",
+        "readingKana": "ちち",
+        "authoredRomaji": "chichi",
+        "derivedRomaji": "chichi",
+        "derivedTranslitFa": "چیچی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-zenbu",
+        "term": "ぜんぶ",
+        "readingKana": "ぜんぶ",
+        "authoredRomaji": "zenbu",
+        "derivedRomaji": "zenbu",
+        "derivedTranslitFa": "زهن‌بو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-tsuma",
+        "term": "つま",
+        "readingKana": "つま",
+        "authoredRomaji": "tsuma",
+        "derivedRomaji": "tsuma",
+        "derivedTranslitFa": "تسوما",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-okusan",
+        "term": "おくさん",
+        "readingKana": "おくさん",
+        "authoredRomaji": "okusan",
+        "derivedRomaji": "okusan",
+        "derivedTranslitFa": "اوکوسان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-futari",
+        "term": "ふたり",
+        "readingKana": "ふたり",
+        "authoredRomaji": "futari",
+        "derivedRomaji": "futari",
+        "derivedTranslitFa": "فوتاری",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-hyaku",
+        "term": "ひゃく",
+        "readingKana": "ひゃく",
+        "authoredRomaji": "hyaku",
+        "derivedRomaji": "hyaku",
+        "derivedTranslitFa": "هیاکو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-sen",
+        "term": "せん",
+        "readingKana": "せん",
+        "authoredRomaji": "sen",
+        "derivedRomaji": "sen",
+        "derivedTranslitFa": "سهن",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-man",
+        "term": "まん",
+        "readingKana": "まん",
+        "authoredRomaji": "man",
+        "derivedRomaji": "man",
+        "derivedTranslitFa": "مان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-to",
+        "term": "と",
+        "readingKana": "と",
+        "authoredRomaji": "to",
+        "derivedRomaji": "to",
+        "derivedTranslitFa": "تُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-dare",
+        "term": "だれ",
+        "readingKana": "だれ",
+        "authoredRomaji": "dare",
+        "derivedRomaji": "dare",
+        "derivedTranslitFa": "داره",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-ichi",
+        "term": "いち",
+        "readingKana": "いち",
+        "authoredRomaji": "ichi",
+        "derivedRomaji": "ichi",
+        "derivedTranslitFa": "ایچی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-ni",
+        "term": "に",
+        "readingKana": "に",
+        "authoredRomaji": "ni",
+        "derivedRomaji": "ni",
+        "derivedTranslitFa": "نی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-san",
+        "term": "さん",
+        "readingKana": "さん",
+        "authoredRomaji": "san",
+        "derivedRomaji": "san",
+        "derivedTranslitFa": "سان",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-yon",
+        "term": "よん",
+        "readingKana": "よん",
+        "authoredRomaji": "yon",
+        "derivedRomaji": "yon",
+        "derivedTranslitFa": "یُن",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-go",
+        "term": "ご",
+        "readingKana": "ご",
+        "authoredRomaji": "go",
+        "derivedRomaji": "go",
+        "derivedTranslitFa": "گُ",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-roku",
+        "term": "ろく",
+        "readingKana": "ろく",
+        "authoredRomaji": "roku",
+        "derivedRomaji": "roku",
+        "derivedTranslitFa": "رُکو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-nana",
+        "term": "なな",
+        "readingKana": "なな",
+        "authoredRomaji": "nana",
+        "derivedRomaji": "nana",
+        "derivedTranslitFa": "نانا",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-hachi",
+        "term": "はち",
+        "readingKana": "はち",
+        "authoredRomaji": "hachi",
+        "derivedRomaji": "hachi",
+        "derivedTranslitFa": "هاچی",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-kyuu",
+        "term": "きゅう",
+        "readingKana": "きゅう",
+        "authoredRomaji": "kyuu",
+        "derivedRomaji": "kyuu",
+        "derivedTranslitFa": "کیوو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
+      },
+      {
+        "chapter": "n5-lesson-02",
+        "wordId": "voc-num-juu",
+        "term": "じゅう",
+        "readingKana": "じゅう",
+        "authoredRomaji": "juu",
+        "derivedRomaji": "juu",
+        "derivedTranslitFa": "جوو",
+        "romajiMatch": true,
+        "status": "consistent",
+        "derivationErrors": []
       }
     ]
   },
   "handRenderings": {
-    "total": 268,
+    "total": 310,
     "summary": {
+      "uncovered": 47,
       "missing-hand": 103,
       "inconsistent": 78,
-      "uncovered": 5,
       "consistent": 74,
       "split-form-display": 8
     },
     "items": [
+      {
+        "ja": "＿＿ ふたりです。",
+        "authored": "____ futari desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
       {
         "ja": "kankoku kara kimashita.",
         "authored": null,
@@ -1213,6 +1677,14 @@
         "status": "uncovered"
       },
       {
+        "ja": "ああ、ラジさん、こんにちは。",
+        "authored": "aa, raji san, konnichiwa",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "あさ",
         "authored": "اَسا",
         "derived": "آسا",
@@ -1237,6 +1709,22 @@
         "status": "consistent"
       },
       {
+        "ja": "あしたの しごとです。",
+        "authored": "ashita no shigoto desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "あしたの しごとは おなじです。",
+        "authored": "ashita no shigoto wa onaji desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "あつい",
         "authored": "آتسویی",
         "derived": "آتسوی",
@@ -1251,6 +1739,30 @@
         "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
+      },
+      {
+        "ja": "あのひとは ＿＿ ですか。",
+        "authored": "ano hito wa ____ desu ka",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "あれは みずです。",
+        "authored": "are wa mizu desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "あんどうさんの ごかぞくは よにんです。",
+        "authored": "andou san no gokazoku wa yo nin desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
       },
       {
         "ja": "い",
@@ -1349,6 +1861,22 @@
         "status": "inconsistent"
       },
       {
+        "ja": "おかあさんは きれいですね。",
+        "authored": "okaasan wa kiree desu ne",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "おなじ せんせいです。",
+        "authored": "onaji sensee desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "か",
         "authored": "کا",
         "derived": "کا",
@@ -1397,6 +1925,14 @@
         "status": "consistent"
       },
       {
+        "ja": "かいしゃの しごとです。",
+        "authored": "kaisha no shigoto desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "かぎ",
         "authored": "کاگی",
         "derived": "کاگی",
@@ -1435,6 +1971,14 @@
         "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
+      },
+      {
+        "ja": "かぞくは ぜんぶで ふたりです。",
+        "authored": "kazoku wa zenbu de futari desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
       },
       {
         "ja": "がっこう",
@@ -1661,12 +2205,100 @@
         "status": "inconsistent"
       },
       {
+        "ja": "このかばんは わたしの かばんです。",
+        "authored": "kono kaban wa watashi no kaban desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "このひとは おにいさんです。",
+        "authored": "kono hito wa oniisan desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "このひとは だれですか。そのひとは わたしの おとうとです。",
+        "authored": "kono hito wa dare desu ka. sono hito wa watashi no otouto desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "このひとは ラジさんのおくさんです。あのひとは ラジさんのおにいさんです。",
+        "authored": "kono hito wa raji san no okusan desu. ano hito wa raji san no oniisan desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "このひとは わたしの おとうと ＿＿",
+        "authored": "kono hito wa watashi no otouto ____",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "このひとは わたしの おとうとです。そのひとは わたしの つまです。",
+        "authored": "kono hito wa watashi no otouto desu. sono hito wa watashi no tsuma desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "このひとは わたしの つまです。",
+        "authored": "kono hito wa watashi no tsuma desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "ごめんください。どうぞ はいってください。おじゃまします。",
+        "authored": "gomen kudasai. douzo haitte kudasai. ojama shimasu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "ゴルフ",
         "authored": "گوروفو",
         "derived": "گُروفو",
         "where": ["chapter-kana-expansion.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "inconsistent"
+      },
+      {
+        "ja": "これは ＿＿ みずです。",
+        "authored": "kore wa ____ mizu desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "これは ジュースです。それは おちゃです。あれは みずです。",
+        "authored": "kore wa juusu desu. sore wa ocha desu. are wa mizu desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "これは わたしの ざっしです。",
+        "authored": "kore wa watashi no zasshi desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
       },
       {
         "ja": "コンピューター",
@@ -1765,6 +2397,14 @@
         "status": "inconsistent"
       },
       {
+        "ja": "しごとは おなじです。",
+        "authored": "shigoto wa onaji desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "しずか",
         "authored": "شیزوکا",
         "derived": "شیزوکا",
@@ -1853,6 +2493,14 @@
         "status": "consistent"
       },
       {
+        "ja": "じゅうご・ごじゅう",
+        "authored": "juugo, gojuu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "しんぶん",
         "authored": "شیمبون",
         "derived": "شین‌بون",
@@ -1920,6 +2568,14 @@
         "status": "inconsistent"
       },
       {
+        "ja": "そのかばんは きれいです。このかばんは わたしの かばんです。",
+        "authored": "sono kaban wa kiree desu. kono kaban wa watashi no kaban desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "た",
         "authored": "تا",
         "derived": "تا",
@@ -1961,6 +2617,14 @@
         ],
         "surfaceClass": "word",
         "status": "consistent"
+      },
+      {
+        "ja": "だいがくは きれいです。",
+        "authored": "daigaku wa kiree desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
       },
       {
         "ja": "タクシー",
@@ -2115,6 +2779,22 @@
         "status": "inconsistent"
       },
       {
+        "ja": "どうぞ。ありがとうございます。いただきます。",
+        "authored": "douzo. arigatou gozaimasu. itadakimasu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "どのかばんですか。",
+        "authored": "dono kaban desu ka",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "ともだち",
         "authored": "تُمُداتی",
         "derived": "تُمُداچی",
@@ -2225,6 +2905,14 @@
         "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
         "status": "consistent"
+      },
+      {
+        "ja": "はい、どうぞ はいってください。",
+        "authored": "hai, douzo haitte kudasai",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
       },
       {
         "ja": "バス",
@@ -2347,6 +3035,22 @@
         "status": "consistent"
       },
       {
+        "ja": "みずです。どうぞ。",
+        "authored": "mizu desu. douzo",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "みずは どれですか。",
+        "authored": "mizu wa dore desu ka",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "ミャ",
         "authored": "میا",
         "derived": "میا",
@@ -2443,6 +3147,38 @@
         "status": "inconsistent"
       },
       {
+        "ja": "ラジさん、みずです。",
+        "authored": "raji san, mizu desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "ラジさんの ごかぞくは なんにんですか。",
+        "authored": "raji san no gokazoku wa nannin desu ka",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "ラジさんのおかあさんです。そのひとは ラジさんのおにいさんです。",
+        "authored": "raji san no okaasan desu. sono hito wa raji san no oniisan desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "ラジさんのかさは このかさです。",
+        "authored": "raji san no kasa wa kono kasa desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
         "ja": "りゃ",
         "authored": "ریا",
         "derived": "ریا",
@@ -2505,6 +3241,62 @@
         "where": ["chapter-kana01.exercises.ts (promptJaReading)"],
         "surfaceClass": "word",
         "status": "consistent"
+      },
+      {
+        "ja": "わたしの ＿＿ です。",
+        "authored": "watashi no ____ desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "わたしの かいしゃです。",
+        "authored": "watashi no kaisha desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "わたしの かさです。",
+        "authored": "watashi no kasa desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "わたしの かぞくは ふたりです。",
+        "authored": "watashi no kazoku wa futari desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "わたしの かばんです。",
+        "authored": "watashi no kaban desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "わたしの ざっしです。",
+        "authored": "watashi no zasshi desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
+      },
+      {
+        "ja": "わたしは せんせいです。",
+        "authored": "watashi wa sensee desu",
+        "derived": null,
+        "where": ["chapter-l02.ts (promptJaReading)"],
+        "surfaceClass": "word",
+        "status": "uncovered"
       },
       {
         "ja": "を",

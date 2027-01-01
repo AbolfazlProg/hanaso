@@ -1,51 +1,60 @@
 /**
- * HANASO — Chapter: n5-lesson-02 «このひとは だれですか» — chapter 2A «پیش در خانهٔ یامادا: اشاره‌گرها»
- * (MISSION-5 real production, 2026-12-31).
+ * HANASO — Chapter: n5-lesson-02 «このひとは だれですか» — booklet lesson 2 in full
+ * (MISSION-6 redesign, 2027-01-01 — replaces chapter 2A «پیش در خانهٔ یامادا: اشاره‌گرها»).
  *
  * GENERATED MODULE — do not hand-edit: the source of truth is
- * content/lesson-engine/n5-lesson-02.yaml (authored with the hanaso-chapter-authoring Skill from
- * the owner's booklet lesson 2, turns 1–11 + the title question) compiled through
- * compileEngineChapter, with the documented publish-time post-processing recorded in
- * scripts/lesson-engine/publish-n5l02.ts (pedagogicalStandard, scene copy, mastery
- * weights). Regenerate with: pnpm --filter web exec tsx scripts/lesson-engine/publish-n5l02.ts
+ * content/lesson-engine/n5-lesson-02.yaml (authored with the hanaso-chapter-authoring Skill 2.0.0
+ * from the owner's booklet lesson 2: all 17 dialogue turns with the booklet cast ラジ / あんどう)
+ * compiled through compileEngineChapter, with the documented publish-time post-processing recorded in
+ * scripts/lesson-engine/publish-n5l02.ts (pedagogicalStandard, scene copy, mastery weights).
+ * Regenerate with: pnpm --filter web exec tsx scripts/lesson-engine/publish-n5l02.ts
  *
- * The chapter: 17 stations (anchor, 12 teaching, practice, transfer, 1 optional review),
- * 12-line booklet-verbatim dialogue with real VOICEVOX audio, 18 vocab identities,
- * 2 grammar clusters (gr-kono-sono-ano, gr-kore-sore-are), 6 expressions, the 14-item
- * mastery bank (M1 2 · M2 3 · M3 4 · M4 2 · M5 3; M4 = real listening) under waiver W-01 (l02a/WAIVERS.md),
+ * The chapter: a read-only dialogue anchor, topic-specialised vocabulary / expression / grammar
+ * stations (pointers, family, numbers, counting people), one kanji station (母), practice, transfer,
+ * an optional review and a 12-item mastery bank (M4 = real listening on the 17 booklet lines),
  * prerequisite first-meeting-01.
- * It REPLACES the failed 30-station lesson-2 draft; the family/counting half of the booklet
- * lesson is chapter 2B (next).
  */
 import type { Chapter } from '../types';
 
 export const CHAPTER_N5_LESSON_02: Chapter = {
   slug: 'n5-lesson-02',
   levelCode: 'L2',
-  titleFa: 'فصل ۰۳ — پیش در خانهٔ یامادا: اشاره‌گرها',
+  titleFa: 'این شخص کیست؟',
   canDoFa:
-    'در پایان این فصل می‌توانی هنگام بازدید از خانهٔ کسی در را درست بزنی و وارد شوی، از تعارف میزبان سپاسگزاری کنی، به چیزها و اشخاص با «این/آن/آنِ دور و نام» و با «این/آن/آنِ دور» تنها بر اساس فاصله اشاره کنی و بپرسی «کدام …؟»',
+    'هنگام بازدید از خانهٔ کسی درست سلام و تعارف می‌کند؛ با この/その/あの و これ/それ/あれ به چیزها اشاره می‌کند؛ اعضای خانوادهٔ خود و دیگران را درست می‌نامد و تعداد آدم‌ها را می‌شمارد.',
   summaryFa:
-    'راج — همکارِ یامادا — با مدارکِ کارِ فردا به خانهٔ او می‌آید: در می‌زند، خودش را معرفی می‌کند، دعوت به داخل می‌شود و چای تعارف می‌شود؛ و در پایان، کنار عکسی روی میز، می‌پرسد «این شخص کیست؟» در این فصل عبارت‌های مؤدبانهٔ بازدید، واژه‌های صحنه و اشاره‌گرهای این/آن/کدام را یاد می‌گیری.',
+    'راج — همکارِ آندو — شب با مدارکِ کارِ فردا به خانهٔ او می‌آید: در را می‌زند، خودش را معرفی می‌کند، آندو او را به داخل دعوت می‌کند و چای تعارف می‌کند؛ راج عکسِ خانواده را می‌بیند، دربارهٔ اعضای آن می‌پرسد و تعدادشان را می‌شمارد.',
   dialogueSlug: 'n5-lesson-02',
   orderInLevel: 2,
-  estMinutes: 106,
+  estMinutes: 157,
   estLoad: 'heavy',
   sceneFa:
-    'خانهٔ یامادا، شب — راج (همکارِ یامادا از همان شرکت) با مدارکِ کارِ فردا به دیدنش آمده؛ یامادا در را باز می‌کند، او را به داخل دعوت می‌کند و چای تعارف می‌کند. روی میز عکسی دیده می‌شود و راج می‌پرسد آن شخص کیست.',
+    'خانهٔ آندو، شب — راج (همکارِ آندو از همان شرکت) با مدارکِ کارِ فردا به دیدنش آمده؛ آندو در را باز می‌کند، او را به داخل دعوت می‌کند و چای تعارف می‌کند؛ راج عکسِ خانواده را می‌بیند و دربارهٔ آن می‌پرسد.',
   words: [
     {
+      id: 'voc-iie',
+      term: 'いいえ',
+      readingKana: 'いいえ',
+      romaji: 'iie',
+      meaningFa: 'نه؛ قربان (پاسخ مؤدبانه)',
+      surfaceInLine: 'いいえ',
+      noteFa:
+        'برای «نه» گفتن؛ در پاسخ به تشکر هم می‌آید و آن‌جا یعنی «قربان»، نه ردکردن. خطای رایج: واکهٔ اول را کوتاه می‌خوانند؛ «いい» کشیده است. مثال: «いいえ、わたしは せんせいでは ありません。»',
+      lineRef: 's-n5-lesson-02-l7',
+      fsrs: {
+        w: 'w-voc-iie',
+        s: 's-voc-iie',
+      },
+    },
+    {
       id: 'voc-onaji',
-      term: '同じ',
+      term: 'おなじ',
       readingKana: 'おなじ',
       romaji: 'onaji',
-      meaningFa: 'همان، یکسان، مثل هم',
-      surfaceInLine: '同じ',
-      termFurigana: '同じ[おなじ]',
+      meaningFa: 'یکسان، همان',
+      surfaceInLine: 'おなじ',
       noteFa:
-        'پیش از اسم می‌آید و می‌گوید آن اسم با چیز دیگری یکی است. راج در مکالمه می‌گوید «おなじ かいしゃの ラジ»، یعنی «راجِ همان شرکتِ شما»؛ او و یامادا در یک شرکت کار می‌کنند.',
-      exampleJa: 'おなじ かいしゃです。',
-      exampleFa: 'همان شرکت است.',
+        'پیش از اسم می‌آید و می‌گوید آن اسم با چیز دیگری یکی است؛ مثل «همان» در فارسی. خطای رایج: آن را پس از اسم می‌گذارند؛ در ژاپنی پیش از اسم است. مثال: «おなじ だいがくです。»',
       lineRef: 's-n5-lesson-02-l3',
       fsrs: {
         w: 'w-voc-onaji',
@@ -53,34 +62,17 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
     },
     {
-      id: 'voc-kaisha',
-      term: '会社',
-      readingKana: 'かいしゃ',
-      romaji: 'kaisha',
-      meaningFa: 'شرکت',
-      surfaceInLine: '会社',
-      termFurigana: '会社[かいしゃ]',
-      noteFa:
-        'جایی که مردم کار می‌کنند؛ راج و یامادا همکارند چون شرکتشان یکی است. حرف اول «か» را کوتاه بگو؛ «しゃ» یک صدای ترکیبی است و جدا از «し» تلفظ می‌شود.',
-      exampleJa: 'ラジさんは かいしゃの ひとです。',
-      exampleFa: 'راج کارمندِ شرکت است.',
-      lineRef: 's-n5-lesson-02-l3',
-      fsrs: {
-        w: 'w-voc-kaisha',
-        s: 's-voc-kaisha',
-      },
-    },
-    {
       id: 'voc-no',
       term: 'の',
       readingKana: 'の',
       romaji: 'no',
-      meaningFa: 'نشانِ پیوند دو اسم؛ معادل «ِ» یا «از» («شرکتِ راج»، «کارِ فردا»)',
+      meaningFa: 'ِ / از (دو اسم را به هم وصل می‌کند)',
       surfaceInLine: 'の',
       noteFa:
-        'بین دو اسم می‌نشیند و اسم اول را به دومی وصل می‌کند: «おなじ かいしゃの ラジ» یعنی «راجِ همان شرکت». در فارسی ترتیب برعکس می‌شود؛ در ژاپنی اول «شرکت»، بعد «راج». این واژهٔ کوچک را از همین فصل به‌کار می‌گیری و در فصل‌های بعدی هم زیاد می‌بینی.',
-      exampleJa: 'かいしゃの ひとです。',
-      exampleFa: 'کارمندِ شرکت',
+        'پس از اسمِ اول می‌آید و آن را به اسمِ دوم وصل می‌کند: «かいしゃの しごと» یعنی «کارِ شرکت»، «わたしの かいしゃ» یعنی «شرکتِ من». خطای رایج: آن را پیش از اسمِ اول گذاشتن («のかいしゃ»).',
+      exampleJa: 'あしたの しごとです。',
+      exampleReading: 'ashita no shigoto desu',
+      exampleFa: 'کارِ فرداست.',
       lineRef: 's-n5-lesson-02-l3',
       fsrs: {
         w: 'w-voc-no',
@@ -88,52 +80,33 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
     },
     {
-      id: 'voc-aa',
-      term: 'ああ',
-      readingKana: 'ああ',
-      romaji: 'aa',
-      meaningFa: 'آه! (نشانِ فهمیدن یا شناختن کسی یا چیزی)',
-      surfaceInLine: 'ああ',
+      id: 'voc-kaisha',
+      term: 'かいしゃ',
+      readingKana: 'かいしゃ',
+      romaji: 'kaisha',
+      meaningFa: 'شرکت',
+      surfaceInLine: 'かいしゃ',
+      image: '/images/vocab/voc-kaisha.webp',
+      imageAltFa: 'شرکت',
       noteFa:
-        'وقتی چیزی را می‌فهمی یا کسی را می‌شناسی، با «آه» نشان می‌دهی؛ هر دو «あ» با هم یک هجای کشیده است. یامادا وقتی نام راج را شنید، همین را گفت.',
-      exampleJa: 'ああ、そうですか。',
-      exampleFa: 'آه، این‌طور است؟',
-      lineRef: 's-n5-lesson-02-l4',
+        'محل کار؛ مجموعه‌ای که افراد در آن با هم کار می‌کنند. خطای رایج: «しゃ» را دو حرف جدا می‌خوانند؛ یک هجای ترکیبی است. مثال: «わたしの かいしゃです。»',
+      lineRef: 's-n5-lesson-02-l3',
       fsrs: {
-        w: 'w-voc-aa',
-        s: 's-voc-aa',
-      },
-    },
-    {
-      id: 'voc-ashita',
-      term: '明日',
-      readingKana: 'あした',
-      romaji: 'ashita',
-      meaningFa: 'فردا',
-      surfaceInLine: '明日',
-      termFurigana: '明日[あした]',
-      noteFa:
-        'زمانِ «فردا». وقتی «فردا» موضوع جمله است، با «は» می‌آید: «あしたは かいしゃです。» وقتی اسمی را توصیف می‌کند، با «の» به آن وصل می‌شود: «あしたの しごと» (کارِ فردا). راج مدارک را برای کارِ فردا آورده است.',
-      exampleJa: 'あしたは かいしゃです。',
-      exampleFa: 'فردا در شرکت هستم.',
-      lineRef: 's-n5-lesson-02-l5',
-      fsrs: {
-        w: 'w-voc-ashita',
-        s: 's-voc-ashita',
+        w: 'w-voc-kaisha',
+        s: 's-voc-kaisha',
       },
     },
     {
       id: 'voc-shigoto',
-      term: '仕事',
+      term: 'しごと',
       readingKana: 'しごと',
       romaji: 'shigoto',
       meaningFa: 'کار، شغل',
-      surfaceInLine: '仕事',
-      termFurigana: '仕事[しごと]',
+      surfaceInLine: 'しごと',
+      image: '/images/vocab/voc-shigoto.webp',
+      imageAltFa: 'کار',
       noteFa:
-        'هم «کار» به‌معنای وظیفه و هم «شغل»؛ راج مدارکِ «کارِ فردا» را آورده است. این واژه با «かいしゃ» (شرکت، جایی که در آن کار می‌کنی) فرق دارد: «کار» آن‌چه انجام می‌دهی است و «شرکت» جایی که در آن هستی.',
-      exampleJa: 'あしたの しごとです。',
-      exampleFa: 'کارِ فرداست.',
+        'هم «کار» به‌معنای وظیفه و هم «شغل». با «かいしゃ» فرق دارد: کار آن‌چه انجام می‌دهی است، شرکت جایی که در آن کار می‌کنی. مثال: «あしたの しごとです。»',
       lineRef: 's-n5-lesson-02-l5',
       fsrs: {
         w: 'w-voc-shigoto',
@@ -141,89 +114,71 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
     },
     {
-      id: 'voc-shiryoo',
-      term: '資料',
+      id: 'voc-shiryou',
+      term: 'しりょう',
       readingKana: 'しりょう',
       romaji: 'shiryou',
-      meaningFa: 'مدارک، برگه‌ها و اطلاعاتی برای کار',
-      surfaceInLine: '資料',
-      termFurigana: '資料[しりょう]',
+      meaningFa: 'مدارک، اطلاعات',
+      surfaceInLine: 'しりょう',
+      image: '/images/vocab/voc-shiryou.webp',
+      imageAltFa: 'مدارک',
       noteFa:
-        'کاغذها و فایل‌هایی که برای یک کار لازم است؛ راج آن‌ها را برای کارِ فردا آورده. «りょう» را یک‌جا و کشیده بخوان: «شیریُو».',
-      exampleJa: 'しごとの しりょうです。',
-      exampleFa: 'مدارکِ کار است.',
+        'برگه‌ها و فایل‌هایی که برای یک کار لازم است؛ «مدارک». خطای رایج: «りょう» را دو هجا می‌خوانند؛ یک هجای ترکیبی با واکهٔ کشیده است. مثال: «あしたの しりょうです。»',
       lineRef: 's-n5-lesson-02-l5',
       fsrs: {
-        w: 'w-voc-shiryoo',
-        s: 's-voc-shiryoo',
+        w: 'w-voc-shiryou',
+        s: 's-voc-shiryou',
       },
     },
     {
-      id: 'voc-hairu',
-      term: '入る',
-      readingKana: 'はいる',
-      romaji: 'hairu',
-      meaningFa: 'وارد شدن',
-      surfaceInLine: 'はいって',
-      termFurigana: '入る[はいる]',
+      id: 'voc-zasshi',
+      term: 'ざっし',
+      readingKana: 'ざっし',
+      romaji: 'zasshi',
+      meaningFa: 'مجله',
+      surfaceInLine: 'ざっし',
+      image: '/images/vocab/voc-zasshi.webp',
+      imageAltFa: 'مجله',
       noteFa:
-        'یعنی وارد جایی شدن؛ در مکالمه به شکل «はいって» آمده چون یامادا دعوت می‌کند: «بفرمایید داخل». این شکل را بعداً دقیق‌تر می‌آموزی؛ فعلاً «はいる» را به‌صورت «وارد شدن» بشناس.',
-      exampleJa: 'どうぞ はいってください。',
-      exampleFa: 'بفرمایید داخل.',
-      lineRef: 's-n5-lesson-02-l8',
+        'نشریهٔ دوره‌ای با عکس و مقاله؛ «مجله». خطای رایج: «っ» کوچک را نادیده می‌گیرند؛ صدای «س» دوبار و پشت‌سرهم شنیده می‌شود. مثال: «ラジさんの ざっしです。»',
+      exampleJa: 'ラジさんの ざっしです。',
+      exampleFa: 'مجلهٔ راج‌سان است.',
+      lineRef: '',
       fsrs: {
-        w: 'w-voc-hairu',
-        s: 's-voc-hairu',
+        w: 'w-voc-zasshi',
+        s: 's-voc-zasshi',
       },
     },
     {
-      id: 'voc-ocha',
-      term: 'お茶',
-      readingKana: 'おちゃ',
-      romaji: 'ocha',
-      meaningFa: 'چای',
-      surfaceInLine: 'お茶',
-      termFurigana: 'お茶[おちゃ]',
+      id: 'voc-shimbun',
+      term: 'しんぶん',
+      readingKana: 'しんぶん',
+      romaji: 'shinbun',
+      meaningFa: 'روزنامه',
+      surfaceInLine: 'しんぶん',
+      image: '/images/vocab/voc-shimbun.webp',
+      imageAltFa: 'روزنامه',
       noteFa:
-        'نوشیدنیِ چای؛ «お» اولش نشانِ ادب است. یامادا موقع تعارف فقط گفت «چای است، بفرمایید». از چای سیاه جداست؛ واژهٔ چای سیاه را کمی بعدتر یاد می‌گیری.',
-      exampleJa: 'おちゃです。',
-      exampleFa: 'چای است.',
-      lineRef: 's-n5-lesson-02-l10',
+        'نشریهٔ روزانه؛ «روزنامه». با «ざっし» (مجله) اشتباه نشود؛ روزنامه هر روز چاپ می‌شود و مجله گاه‌به‌گاه. خطای رایج: «ん» را «ぬ» می‌خوانند؛ «ん» صدای بینی است. مثال: «せんせいの しんぶんです。»',
+      exampleJa: 'せんせいの しんぶんです。',
+      exampleFa: 'روزنامهٔ معلم است.',
+      lineRef: '',
       fsrs: {
-        w: 'w-voc-ocha',
-        s: 's-voc-ocha',
-      },
-    },
-    {
-      id: 'voc-dare',
-      term: '誰',
-      readingKana: 'だれ',
-      romaji: 'dare',
-      meaningFa: 'چه کسی',
-      surfaceInLine: '誰',
-      termFurigana: '誰[だれ]',
-      noteFa:
-        'برای پرسیدن «چه کسی؟»؛ با «ですか» می‌آید: «このひとは だれですか。» راج با آن دربارهٔ شخصی در عکس می‌پرسد. مؤدبانه‌تر آن «どなた» است که در فصل قبل دیدی؛ «だれ» میان همکاران و دوستان طبیعی است.',
-      exampleJa: 'しゃしんの ひとは だれですか。',
-      exampleFa: 'شخصِ داخل عکس کیست؟',
-      lineRef: 's-n5-lesson-02-l12',
-      fsrs: {
-        w: 'w-voc-dare',
-        s: 's-voc-dare',
+        w: 'w-voc-shimbun',
+        s: 's-voc-shimbun',
       },
     },
     {
       id: 'voc-shashin',
-      term: '写真',
+      term: 'しゃしん',
       readingKana: 'しゃしん',
       romaji: 'shashin',
-      meaningFa: 'عکس، تصویر',
-      surfaceInLine: '写真',
-      termFurigana: '写真[しゃしん]',
+      meaningFa: 'عکس',
+      surfaceInLine: 'しゃしん',
       noteFa:
-        'عکسی که با دوربین گرفته می‌شود؛ راج عکسِ خانوادهٔ یامادا را روی میز می‌بیند و دربارهٔ شخصِ درونِ عکس می‌پرسد. دو هجای «しゃ» و «し» را واضح بگو.',
-      exampleJa: 'やまださんの しゃしんです。',
-      exampleFa: 'عکسِ یامادا است.',
+        'تصویری که با دوربین گرفته می‌شود؛ «عکس». خطای رایج: «しゃ» را «しや» می‌خوانند؛ در این واژه یک هجای ترکیبی است. مثال: «せんせいの しゃしんです。»',
+      exampleJa: 'せんせいの しゃしんです。',
+      exampleFa: 'عکسِ معلم است.',
       lineRef: '',
       fsrs: {
         w: 'w-voc-shashin',
@@ -232,14 +187,15 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     },
     {
       id: 'voc-kasa',
-      term: '傘',
+      term: 'かさ',
       readingKana: 'かさ',
       romaji: 'kasa',
       meaningFa: 'چتر',
-      surfaceInLine: '傘',
-      termFurigana: '傘[かさ]',
+      surfaceInLine: 'かさ',
+      image: '/images/vocab/voc-kasa.webp',
+      imageAltFa: 'چتر',
       noteFa:
-        'چتری که زیر آن از باران پناه می‌گیری؛ هجای «さ» را واضح بگو. در خانهٔ یامادا چترِ یامادا کنار در ایستاده است و راج می‌پرسد مالِ یامادا است یا نه.',
+        'برای حفاظت از باران و آفتاب؛ «چتر». با «かばん» (کیف) اشتباه نشود؛ چتر را باز می‌کنیم و کیف را در دست می‌گیریم. مثال: «わたしの かさです。»',
       exampleJa: 'わたしの かさです。',
       exampleFa: 'چترِ من است.',
       lineRef: '',
@@ -250,15 +206,17 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     },
     {
       id: 'voc-kaban',
-      term: '鞄',
+      term: 'かばん',
       readingKana: 'かばん',
       romaji: 'kaban',
-      meaningFa: 'کیف',
-      surfaceInLine: '鞄',
-      termFurigana: '鞄[かばん]',
-      noteFa: 'کیفی که کاغذها و وسایل را در آن می‌گذاری (کیف دستی یا کیف کار)؛ راج مدارک را در کیفش آورده است.',
+      meaningFa: 'کیف، کیف دستی',
+      surfaceInLine: 'かばん',
+      image: '/images/vocab/voc-kaban.webp',
+      imageAltFa: 'کیف',
+      noteFa:
+        'کیفی که در دست حمل می‌کنیم؛ برای کتاب و مدارک. خطای رایج: «ば» را «は» می‌خوانند؛ علامتِ ریز روی آن صدای «ب» می‌دهد. مثال: «ラジさんの かばんです。»',
       exampleJa: 'ラジさんの かばんです。',
-      exampleFa: 'کیفِ راج است.',
+      exampleFa: 'کیفِ راج‌سان است.',
       lineRef: '',
       fsrs: {
         w: 'w-voc-kaban',
@@ -266,53 +224,95 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
     },
     {
-      id: 'voc-zasshi',
-      term: '雑誌',
-      readingKana: 'ざっし',
-      romaji: 'zasshi',
-      meaningFa: 'مجله',
-      surfaceInLine: '雑誌',
-      termFurigana: '雑誌[ざっし]',
+      id: 'voc-ashita',
+      term: 'あした',
+      readingKana: 'あした',
+      romaji: 'ashita',
+      meaningFa: 'فردا',
+      surfaceInLine: 'あした',
       noteFa:
-        'نشریه‌ای با تصویر که هفته‌ای یا ماهی یک‌بار چاپ می‌شود؛ صدای «っ» کوچک یک مکث کوتاه پیش از «し» می‌سازد. با روزنامه فرق دارد: مجله معمولاً رنگی‌تر و ماهانه است.',
-      exampleJa: 'ラジさんの ざっしです。',
-      exampleFa: 'مجلهٔ راج است.',
-      lineRef: '',
+        'زمانِ «فردا»؛ در جمله جای زمان را می‌سازد، مثل «فردا در شرکت». برای وصل‌شدن به اسم، «の» می‌گیرد و پس از آن اسم می‌آید، مثل «کارِ فردا». خطای رایج: «の» را جا می‌اندازند. مثال: «あしたの しごとです。»',
+      lineRef: 's-n5-lesson-02-l5',
       fsrs: {
-        w: 'w-voc-zasshi',
-        s: 's-voc-zasshi',
+        w: 'w-voc-ashita',
+        s: 's-voc-ashita',
       },
     },
     {
-      id: 'voc-shimbun',
-      term: '新聞',
-      readingKana: 'しんぶん',
-      romaji: 'shinbun',
-      meaningFa: 'روزنامه',
-      surfaceInLine: '新聞',
-      termFurigana: '新聞[しんぶん]',
+      id: 'voc-aa',
+      term: 'ああ',
+      readingKana: 'ああ',
+      romaji: 'aa',
+      meaningFa: 'آه (فهمیدن/تشکر)',
+      surfaceInLine: 'ああ',
       noteFa:
-        'کاغذِ خبری که هر روز چاپ می‌شود و خبرهای تازه دارد؛ با مجله فرق دارد که معمولاً هفتگی یا ماهانه است. «ん» پایان هجای اول را با صدای بینی بگو.',
-      exampleJa: 'わたしの しんぶんです。',
-      exampleFa: 'روزنامهٔ من است.',
-      lineRef: '',
+        'نشانهٔ فهمیدن یا شناختن؛ مثل «آه!» در فارسی. خطای رایج: یکی از دو «あ» را جا می‌اندازند؛ دو «あ» با هم کشیده خوانده می‌شود. مثال: «ああ、そうですか。»',
+      lineRef: 's-n5-lesson-02-l4',
       fsrs: {
-        w: 'w-voc-shimbun',
-        s: 's-voc-shimbun',
+        w: 'w-voc-aa',
+        s: 's-voc-aa',
+      },
+    },
+    {
+      id: 'voc-doozo',
+      term: 'どうぞ',
+      readingKana: 'どうぞ',
+      romaji: 'douzo',
+      meaningFa: 'بفرمایید؛ لطفاً',
+      surfaceInLine: 'どうぞ',
+      noteFa:
+        'برای تعارف کردن چیزی یا جایی به دیگری؛ «بفرمایید». تنها و بدون اسم هم کامل است. با «おねがいします» (درخواست) فرق دارد؛ «どうぞ» تعارفِ گوینده است. مثال: «どうぞ。»',
+      lineRef: 's-n5-lesson-02-l10',
+      fsrs: {
+        w: 'w-voc-doozo',
+        s: 's-voc-doozo',
+      },
+    },
+    {
+      id: 'voc-hairu',
+      term: 'はいる',
+      readingKana: 'はいる',
+      romaji: 'hairu',
+      meaningFa: 'وارد شدن',
+      surfaceInLine: 'はいって',
+      noteFa:
+        'فعلِ «وارد شدن» به خانه یا اتاق. خطای رایج: «は» آغازین را مثل نشانهٔ موضوع می‌خوانند؛ اینجا مانند «はい» خوانده می‌شود. در دعوتِ مؤدبانهٔ همین مکالمه شکل «はいって» آن آمده است. مثال: «どうぞ はいってください。» یعنی «بفرمایید وارد شوید».',
+      lineRef: 's-n5-lesson-02-l8',
+      fsrs: {
+        w: 'w-voc-hairu',
+        s: 's-voc-hairu',
+      },
+    },
+    {
+      id: 'voc-ocha',
+      term: 'おちゃ',
+      readingKana: 'おちゃ',
+      romaji: 'ocha',
+      meaningFa: 'چای',
+      surfaceInLine: 'おちゃ',
+      image: '/images/vocab/voc-ocha.webp',
+      imageAltFa: 'چای',
+      noteFa:
+        'نوشیدنیِ گرم از برگِ چای؛ «چای». «お» آغازین نشانهٔ احترام است. خطای رایج: «お» را حذف می‌کنند؛ در گفتار مؤدبانه «おちゃ» کامل گفته می‌شود. مثال: «おちゃです。どうぞ。»',
+      lineRef: 's-n5-lesson-02-l10',
+      fsrs: {
+        w: 'w-voc-ocha',
+        s: 's-voc-ocha',
       },
     },
     {
       id: 'voc-mizu',
-      term: '水',
+      term: 'みず',
       readingKana: 'みず',
       romaji: 'mizu',
       meaningFa: 'آب',
-      surfaceInLine: '水',
-      termFurigana: '水[みず]',
+      surfaceInLine: 'みず',
+      image: '/images/vocab/voc-mizu.webp',
+      imageAltFa: 'آب',
       noteFa:
-        'آبِ ساده، در برابر چای و آب‌میوه. در خانهٔ یامادا کنار چای و آب‌میوه روی میز است. با «です» می‌آید: «みずです。» یعنی «آب است»، و با نشانِ پیوند: «わたしの みず» یعنی «آبِ من».',
-      exampleJa: 'わたしの みずです。',
-      exampleFa: 'آبِ من است.',
+        'آبِ نوشیدنی؛ «آب». برای آب‌میوه از واژهٔ دیگری استفاده می‌شود. خطای رایج: «ず» را «す» می‌خوانند؛ علامتِ ریز روی آن صدای «ز» می‌دهد، نه «س». مثال: «みずです。どうぞ。»',
+      exampleJa: 'みずです。どうぞ。',
+      exampleFa: 'آب است. بفرمایید.',
       lineRef: '',
       fsrs: {
         w: 'w-voc-mizu',
@@ -321,16 +321,17 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     },
     {
       id: 'voc-koocha',
-      term: '紅茶',
+      term: 'こうちゃ',
       readingKana: 'こうちゃ',
       romaji: 'koucha',
       meaningFa: 'چای سیاه',
-      surfaceInLine: '紅茶',
-      termFurigana: '紅茶[こうちゃ]',
+      surfaceInLine: 'こうちゃ',
+      image: '/images/vocab/voc-koocha.webp',
+      imageAltFa: 'چای سیاه',
       noteFa:
-        'چایِ سیاه (با برگ‌های تخمیرشده)؛ در برابر «おちゃ» (چای سبز ژاپنی) می‌آید. صدای «こ» را کشیده بگو: «کووچا».',
-      exampleJa: 'わたしの こうちゃです。',
-      exampleFa: 'چای سیاهِ من است.',
+        'چای سیاه؛ برگِ تخمیرشدهٔ چای. با «おちゃ» فرق دارد و «こう» کشیده خوانده می‌شود. خطای رایج: «う» را کوتاه می‌خوانند. مثال: «こうちゃです。どうぞ。»',
+      exampleJa: 'こうちゃです。どうぞ。',
+      exampleFa: 'چای سیاه است. بفرمایید.',
       lineRef: '',
       fsrs: {
         w: 'w-voc-koocha',
@@ -344,57 +345,688 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       romaji: 'juusu',
       meaningFa: 'آب‌میوه',
       surfaceInLine: 'ジュース',
+      image: '/images/vocab/voc-juusu.webp',
+      imageAltFa: 'آب‌میوه',
       noteFa:
-        'نوشیدنی از آب میوه؛ واژه‌ای وام‌گرفته از انگلیسی. با کاتاکانا نوشته می‌شود و صدای بلند پایانش را کشیده بگو.',
-      exampleJa: 'ラジさんの ジュースです。',
-      exampleFa: 'آب‌میوهٔ راج است.',
+        'نوشیدنی از میوه؛ واژه‌ای وام‌گرفته از انگلیسی و با کاتاکانا نوشته می‌شود. خطای رایج: علامت کشیدگی «ー» را نمی‌خوانند؛ واکهٔ «ス» کشیده است. مثال: «ジュースです。どうぞ。»',
+      exampleJa: 'ジュースです。どうぞ。',
+      exampleFa: 'آب‌میوه است. بفرمایید.',
       lineRef: '',
       fsrs: {
         w: 'w-voc-juusu',
         s: 's-voc-juusu',
       },
     },
+    {
+      id: 'voc-kono',
+      term: 'この',
+      readingKana: 'この',
+      romaji: 'kono',
+      meaningFa: 'این (پیش از اسم)',
+      surfaceInLine: 'この',
+      noteFa:
+        'برای اشاره به چیزی نزدیک گوینده؛ پیش از اسم می‌آید و اسم را مشخص می‌کند: «このかばん». خطای رایج: بدون اسم به‌کار می‌رود؛ در ژاپنی پس از «この» یک اسم لازم است. مثال: «このかばんです。»',
+      lineRef: 's-n5-lesson-02-l11',
+      fsrs: {
+        w: 'w-voc-kono',
+        s: 's-voc-kono',
+      },
+    },
+    {
+      id: 'voc-sono',
+      term: 'その',
+      readingKana: 'その',
+      romaji: 'sono',
+      meaningFa: 'آن (نزدیک شنونده؛ پیش از اسم)',
+      surfaceInLine: 'その',
+      noteFa:
+        'برای اشاره به چیزی نزدیک شنونده؛ پیش از اسم می‌آید. خطای رایج: برای چیز نزدیک گوینده هم «その» را به‌کار می‌برند؛ آن‌جا «この» است. مثال: «そのかさです。»',
+      exampleJa: 'そのかさです。',
+      exampleFa: 'آن چتر است.',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-sono',
+        s: 's-voc-sono',
+      },
+    },
+    {
+      id: 'voc-ano',
+      term: 'あの',
+      readingKana: 'あの',
+      romaji: 'ano',
+      meaningFa: 'آن (دور از هر دو؛ پیش از اسم)',
+      surfaceInLine: 'あの',
+      noteFa:
+        'برای اشاره به چیزی دور از گوینده و شنونده؛ پیش از اسم می‌آید. خطای رایج: «あの» را به‌جای «その» برای چیز نزدیک شنونده به‌کار می‌برند. مثال: «あのかいしゃです。»',
+      exampleJa: 'あのかいしゃです。',
+      exampleFa: 'آن شرکت است.',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-ano',
+        s: 's-voc-ano',
+      },
+    },
+    {
+      id: 'voc-dono',
+      term: 'どの',
+      readingKana: 'どの',
+      romaji: 'dono',
+      meaningFa: 'کدام (پیش از اسم)',
+      surfaceInLine: 'どの',
+      noteFa:
+        'پرسشی؛ برای پرسیدن «کدام» پیش از اسم می‌آید و اسم را مشخص می‌کند. خطای رایج: بدون اسم به‌کار می‌رود؛ در ژاپنی پس از «どの» اسم لازم است. مثال: «どのかばんですか。»',
+      exampleJa: 'どのかばんですか。',
+      exampleFa: 'کدام کیف است؟',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-dono',
+        s: 's-voc-dono',
+      },
+    },
+    {
+      id: 'voc-kore',
+      term: 'これ',
+      readingKana: 'これ',
+      romaji: 'kore',
+      meaningFa: 'این (تنها، بدون اسم)',
+      surfaceInLine: 'これ',
+      noteFa:
+        'برای اشاره به چیزی نزدیک گوینده؛ تنها می‌ایستد و اسم نمی‌گیرد. با «この» فرق دارد: «この» پیش از اسم می‌آید، «これ» جای اسم را می‌گیرد. مثال: «これは かばんです。»',
+      lineRef: 's-n5-lesson-02-l5',
+      fsrs: {
+        w: 'w-voc-kore',
+        s: 's-voc-kore',
+      },
+    },
+    {
+      id: 'voc-sore',
+      term: 'それ',
+      readingKana: 'それ',
+      romaji: 'sore',
+      meaningFa: 'آن (نزدیک شنونده، تنها)',
+      surfaceInLine: 'それ',
+      noteFa:
+        'برای اشاره به چیزی نزدیک شنونده؛ جای اسم را می‌گیرد و اسم پس از آن نمی‌آید. خطای رایج: آن را با «その» جابه‌جا می‌کنند؛ «その» اسم می‌خواهد. مثال: «それは みずですか。»',
+      exampleJa: 'それは みずですか。',
+      exampleFa: 'آن آب است؟',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-sore',
+        s: 's-voc-sore',
+      },
+    },
+    {
+      id: 'voc-are',
+      term: 'あれ',
+      readingKana: 'あれ',
+      romaji: 'are',
+      meaningFa: 'آن (دور، تنها)',
+      surfaceInLine: 'あれ',
+      noteFa:
+        'برای اشاره به چیزی دور از گوینده و شنونده؛ تنها می‌ایستد. خطای رایج: «あれ» را با «あの» جابه‌جا می‌کنند؛ «あの» پیش از اسم می‌آید. مثال: «あれは かいしゃです。»',
+      exampleJa: 'あれは かいしゃです。',
+      exampleFa: 'آن شرکت است.',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-are',
+        s: 's-voc-are',
+      },
+    },
+    {
+      id: 'voc-dore',
+      term: 'どれ',
+      readingKana: 'どれ',
+      romaji: 'dore',
+      meaningFa: 'کدام‌یک (تنها)',
+      surfaceInLine: 'どれ',
+      noteFa:
+        'پرسشی؛ برای پرسیدن «کدام‌یک» وقتی از میان چند چیز انتخاب می‌کنی. با «どの» فرق دارد: «どの» پیش از اسم می‌آید، «どれ» تنها. مثال: «どれですか。»',
+      exampleJa: 'どれですか。',
+      exampleFa: 'کدام‌یک است؟',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-dore',
+        s: 's-voc-dore',
+      },
+    },
+    {
+      id: 'voc-hito',
+      term: 'ひと',
+      readingKana: 'ひと',
+      romaji: 'hito',
+      meaningFa: 'شخص، آدم',
+      surfaceInLine: 'ひと',
+      image: '/images/vocab/voc-hito.webp',
+      imageAltFa: 'شخص',
+      noteFa:
+        'انسان؛ برای اشاره به یک شخص. خطای رایج: شکل «ひ» با «し» اشتباه می‌شود؛ «ひ» یک حلقهٔ باز در پایین دارد. مثال: «あのひとです。»',
+      lineRef: 's-n5-lesson-02-l11',
+      fsrs: {
+        w: 'w-voc-hito',
+        s: 's-voc-hito',
+      },
+    },
+    {
+      id: 'voc-haha',
+      term: '母',
+      readingKana: 'はは',
+      romaji: 'haha',
+      meaningFa: 'مادرِ خودم',
+      surfaceInLine: 'はは',
+      termFurigana: '母[はは]',
+      image: '/images/vocab/voc-haha.webp',
+      imageAltFa: 'مادرِ خودم',
+      noteFa:
+        'واژهٔ مادر برای خانوادهٔ خودِ گوینده؛ وقتی از مادرِ خودت حرف می‌زنی. خطای رایج: «はは» را برای مادرِ شخص دیگری هم به‌کار می‌برند؛ آن‌جا شکل مؤدبانه لازم است. مثال: «わたしの ははです。»',
+      lineRef: 's-n5-lesson-02-l12',
+      fsrs: {
+        w: 'w-voc-haha',
+        s: 's-voc-haha',
+      },
+    },
+    {
+      id: 'voc-okaasan',
+      term: 'お母さん',
+      readingKana: 'おかあさん',
+      romaji: 'okaasan',
+      meaningFa: 'مادرِ دیگری (خطاب مؤدبانه)',
+      surfaceInLine: 'おかあさん',
+      termFurigana: 'お母さん[おかあさん]',
+      image: '/images/vocab/voc-okaasan.webp',
+      imageAltFa: 'مادرِ شخص دیگر',
+      noteFa:
+        'شکل مؤدبانه؛ برای مادرِ شخص دیگری یا خطاب مستقیم به مادر. با «はは» فرق دارد که برای مادرِ خودِ گوینده است. خطای رایج: «かあ» را کوتاه می‌خوانند؛ دو هجا و کشیده است. مثال: «ラジさんの おかあさんです。»',
+      lineRef: 's-n5-lesson-02-l13',
+      fsrs: {
+        w: 'w-voc-okaasan',
+        s: 's-voc-okaasan',
+      },
+    },
+    {
+      id: 'voc-kiree',
+      term: 'きれい',
+      readingKana: 'きれい',
+      romaji: 'kiree',
+      meaningFa: 'زیبا، تمیز',
+      surfaceInLine: 'きれい',
+      noteFa:
+        'هم «زیبا» برای ظاهر و هم «تمیز» برای جا و چیز؛ پیش از «です» می‌آید. خطای رایج: «れい» را کوتاه می‌خوانند؛ واکهٔ آخر کشیده است. مثال: «だいがくは きれいです。»',
+      lineRef: 's-n5-lesson-02-l13',
+      fsrs: {
+        w: 'w-voc-kiree',
+        s: 's-voc-kiree',
+      },
+    },
+    {
+      id: 'voc-otooto',
+      term: 'おとうと',
+      readingKana: 'おとうと',
+      romaji: 'otouto',
+      meaningFa: 'برادر کوچک‌ترِ خودم',
+      surfaceInLine: 'おとうとさん',
+      image: '/images/vocab/voc-otooto.webp',
+      imageAltFa: 'برادر کوچک‌تر',
+      noteFa:
+        'برادر کوچک‌ترِ خودِ گوینده؛ دربارهٔ خانوادهٔ خودت. در پرسش دربارهٔ برادر کوچک‌ترِ دیگری شکل مؤدبانه‌تر به‌کار می‌رود. خطای رایج: «お» و «う» کشیده را کوتاه می‌خوانند. مثال: «わたしの おとうとです。»',
+      lineRef: 's-n5-lesson-02-l13',
+      fsrs: {
+        w: 'w-voc-otooto',
+        s: 's-voc-otooto',
+      },
+    },
+    {
+      id: 'voc-kazoku',
+      term: 'かぞく',
+      readingKana: 'かぞく',
+      romaji: 'kazoku',
+      meaningFa: 'خانواده',
+      surfaceInLine: 'ごかぞく',
+      image: '/images/vocab/voc-kazoku.webp',
+      imageAltFa: 'خانواده',
+      noteFa:
+        'خانواده؛ مجموعهٔ اعضای خانواده. در پرسش دربارهٔ خانوادهٔ دیگری «ご» مؤدبانه پیش از آن می‌آید: «ごかぞく». خطای رایج: «ご» را برای خانوادهٔ خود هم به‌کار می‌برند. مثال: «わたしの かぞくです。»',
+      lineRef: 's-n5-lesson-02-l15',
+      fsrs: {
+        w: 'w-voc-kazoku',
+        s: 's-voc-kazoku',
+      },
+    },
+    {
+      id: 'voc-nannin',
+      term: 'なんにん',
+      readingKana: 'なんにん',
+      romaji: 'nannin',
+      meaningFa: 'چند نفر',
+      surfaceInLine: 'なんにん',
+      noteFa:
+        'برای پرسیدن تعداد آدم‌ها؛ یعنی «چند نفر». خطای رایج: آن را برای شمارش چیزها به‌کار می‌برند؛ برای آدم‌ها است. مثال: «なんにんですか。»',
+      lineRef: 's-n5-lesson-02-l15',
+      fsrs: {
+        w: 'w-voc-nannin',
+        s: 's-voc-nannin',
+      },
+    },
+    {
+      id: 'voc-ani',
+      term: 'あに',
+      readingKana: 'あに',
+      romaji: 'ani',
+      meaningFa: 'برادر بزرگ‌ترِ خودم',
+      surfaceInLine: 'あに',
+      image: '/images/vocab/voc-ani.webp',
+      imageAltFa: 'برادر بزرگ‌تر',
+      noteFa:
+        'برادر بزرگ‌ترِ خودِ گوینده؛ برای خانوادهٔ خودت. در پرسش دربارهٔ برادر بزرگ‌ترِ دیگری شکل مؤدبانه لازم است. خطای رایج: «に» را «み» می‌خوانند؛ شکل این دو به هم شبیه است. مثال: «わたしの あにです。»',
+      lineRef: 's-n5-lesson-02-l14',
+      fsrs: {
+        w: 'w-voc-ani',
+        s: 's-voc-ani',
+      },
+    },
+    {
+      id: 'voc-oniisan',
+      term: 'おにいさん',
+      readingKana: 'おにいさん',
+      romaji: 'oniisan',
+      meaningFa: 'برادر بزرگ‌ترِ دیگری',
+      surfaceInLine: 'おにいさん',
+      image: '/images/vocab/voc-oniisan.webp',
+      imageAltFa: 'برادر بزرگ‌ترِ شخص دیگر',
+      noteFa:
+        'شکل مؤدبانه؛ برای برادر بزرگ‌ترِ شخص دیگری یا خطاب مستقیم. خطای رایج: «にい» را کوتاه می‌خوانند؛ دو هجا و کشیده است. مثال: «あんどうさんの おにいさんです。»',
+      exampleJa: 'あんどうさんの おにいさんです。',
+      exampleFa: 'برادر بزرگ‌ترِ آندو‌سان است.',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-oniisan',
+        s: 's-voc-oniisan',
+      },
+    },
+    {
+      id: 'voc-chichi',
+      term: 'ちち',
+      readingKana: 'ちち',
+      romaji: 'chichi',
+      meaningFa: 'پدرِ خودم',
+      surfaceInLine: 'ちち',
+      image: '/images/vocab/voc-chichi.webp',
+      imageAltFa: 'پدر',
+      noteFa:
+        'واژهٔ پدر برای خانوادهٔ خودِ گوینده؛ وقتی از پدرِ خودت حرف می‌زنی. خطای رایج: شکل «ち» با «さ» اشتباه می‌شود؛ «ち» مانند «さ» است که دُمش به پایین آویزان شده است. مثال: «わたしの ちちです。»',
+      lineRef: 's-n5-lesson-02-l16',
+      fsrs: {
+        w: 'w-voc-chichi',
+        s: 's-voc-chichi',
+      },
+    },
+    {
+      id: 'voc-zenbu',
+      term: 'ぜんぶ',
+      readingKana: 'ぜんぶ',
+      romaji: 'zenbu',
+      meaningFa: 'همه، در مجموع',
+      surfaceInLine: 'ぜんぶ',
+      noteFa:
+        'یعنی «همه» یا «در مجموع»؛ برای جمع‌بندی چند چیز یا چند نفر. خطای رایج: «ぜん» را «ぜ» کوتاه می‌خوانند؛ «ん» یک هجاست. مثال: «はい、ぜんぶです。»',
+      lineRef: 's-n5-lesson-02-l16',
+      fsrs: {
+        w: 'w-voc-zenbu',
+        s: 's-voc-zenbu',
+      },
+    },
+    {
+      id: 'voc-tsuma',
+      term: 'つま',
+      readingKana: 'つま',
+      romaji: 'tsuma',
+      meaningFa: 'همسرِ (خودم، زن)',
+      surfaceInLine: 'つま',
+      image: '/images/vocab/voc-tsuma.webp',
+      imageAltFa: 'همسر',
+      noteFa:
+        'همسرِ زنِ خودِ گوینده؛ دربارهٔ همسر خودت. خطای رایج: «つま» را برای همسرِ شخص دیگری هم به‌کار می‌برند؛ آن‌جا شکل مؤدبانه لازم است. مثال: «わたしの つまです。»',
+      lineRef: 's-n5-lesson-02-l17',
+      fsrs: {
+        w: 'w-voc-tsuma',
+        s: 's-voc-tsuma',
+      },
+    },
+    {
+      id: 'voc-okusan',
+      term: 'おくさん',
+      readingKana: 'おくさん',
+      romaji: 'okusan',
+      meaningFa: 'همسرِ دیگری (زن)',
+      surfaceInLine: 'おくさん',
+      noteFa:
+        'شکل مؤدبانه؛ برای همسرِ زنِ شخص دیگری. با «つま» فرق دارد که برای همسرِ خودِ گوینده است. خطای رایج: «く» را «ふ» می‌خوانند؛ شکلشان شبیه است. مثال: «ラジさんの おくさんです。»',
+      exampleJa: 'ラジさんの おくさんです。',
+      exampleFa: 'همسرِ راج‌سان است.',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-okusan',
+        s: 's-voc-okusan',
+      },
+    },
+    {
+      id: 'voc-futari',
+      term: 'ふたり',
+      readingKana: 'ふたり',
+      romaji: 'futari',
+      meaningFa: 'دو نفر',
+      surfaceInLine: 'ふたり',
+      image: '/images/vocab/voc-futari.webp',
+      imageAltFa: 'دو نفر',
+      noteFa:
+        'عددِ شمارش آدم‌ها برای «دو نفر». با «に» (دو) فرق دارد: برای شمردن آدم‌ها عدد تنها به‌کار نمی‌رود و «ふたり» می‌گوییم. خطای رایج: «ふ» را «は» می‌خوانند. مثال: «ふたりです。»',
+      lineRef: 's-n5-lesson-02-l17',
+      fsrs: {
+        w: 'w-voc-futari',
+        s: 's-voc-futari',
+      },
+    },
+    {
+      id: 'voc-hyaku',
+      term: 'ひゃく',
+      readingKana: 'ひゃく',
+      romaji: 'hyaku',
+      meaningFa: 'صد',
+      surfaceInLine: 'ひゃく',
+      noteFa:
+        'واحد «صد» در شمارش. «ひゃ» یک هجای ترکیبی است و واکهٔ کشیده ندارد. خطای رایج: «ゃ» کوچک را نادیده می‌گیرند و «ひやく» می‌خوانند. مثال: «ひゃくです。»',
+      exampleJa: 'ひゃくです。',
+      exampleFa: 'صد است.',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-hyaku',
+        s: 's-voc-hyaku',
+      },
+    },
+    {
+      id: 'voc-sen',
+      term: 'せん',
+      readingKana: 'せん',
+      romaji: 'sen',
+      meaningFa: 'هزار',
+      surfaceInLine: 'せん',
+      noteFa:
+        'واحد «هزار» در شمارش؛ در اعداد بزرگ پس از «ひゃく» می‌آید: صد، هزار. خطای رایج: «ん» آخر را «ぬ» می‌خوانند؛ «ん» صدای بینی است. مثال: «せんです。»',
+      exampleJa: 'せんです。',
+      exampleFa: 'هزار است.',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-sen',
+        s: 's-voc-sen',
+      },
+    },
+    {
+      id: 'voc-man',
+      term: 'まん',
+      readingKana: 'まん',
+      romaji: 'man',
+      meaningFa: 'ده‌هزار',
+      surfaceInLine: 'まん',
+      noteFa:
+        'واحد «ده‌هزار» در شمارش؛ برای اعداد بسیار بزرگ به‌کار می‌رود. خطای رایج: «ん» آخر را «む» می‌خوانند؛ «ん» صدای بینی است. مثال: «まんです。»',
+      exampleJa: 'まんです。',
+      exampleFa: 'ده‌هزار است.',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-man',
+        s: 's-voc-man',
+      },
+    },
+    {
+      id: 'voc-to',
+      term: 'と',
+      readingKana: 'と',
+      romaji: 'to',
+      meaningFa: 'و (هم‌بسته‌کنندهٔ اسم‌ها)',
+      surfaceInLine: 'と',
+      noteFa:
+        'بین دو اسم می‌نشیند و آن‌ها را به هم وصل می‌کند: «ちちと はは». با «も» فرق دارد: «も» یعنی «هم» و تکرار می‌کند. مثال: «ちちと ははです。»',
+      lineRef: 's-n5-lesson-02-l16',
+      fsrs: {
+        w: 'w-voc-to',
+        s: 's-voc-to',
+      },
+    },
+    {
+      id: 'voc-dare',
+      term: 'だれ',
+      readingKana: 'だれ',
+      romaji: 'dare',
+      meaningFa: 'کی، چه کسی',
+      surfaceInLine: 'だれ',
+      noteFa:
+        'پرسشی برای هویت یک شخص؛ یعنی «کی». شکل مؤدبانه‌تر آن «どなた» است (نوبت ۲ همین مکالمه: «はい。どなたですか。»)؛ «だれ» برای خانواده و دوستان. مثال: «あのひとは だれですか。»',
+      lineRef: 's-n5-lesson-02-l11',
+      fsrs: {
+        w: 'w-voc-dare',
+        s: 's-voc-dare',
+      },
+    },
+    {
+      id: 'voc-num-ichi',
+      term: 'いち',
+      readingKana: 'いち',
+      romaji: 'ichi',
+      meaningFa: 'یک',
+      surfaceInLine: 'いち',
+      noteFa:
+        'عدد «یک». با «い» کوتاه شروع می‌شود و «ち» با صدای «چ» تمام می‌شود. خطای رایج: با خوانش دومِ هفت، «しち»، اشتباه می‌شود؛ به «چ» پایانش دقت کن. مثال (شمردن): «いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう。»',
+      exampleJa: 'いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう。',
+      exampleFa: 'شمردن از یک تا ده',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-ichi',
+        s: 's-voc-num-ichi',
+      },
+    },
+    {
+      id: 'voc-num-ni',
+      term: 'に',
+      readingKana: 'に',
+      romaji: 'ni',
+      meaningFa: 'دو',
+      surfaceInLine: 'に',
+      noteFa:
+        'عدد «دو»؛ کوتاه و بدون کشیدگی. خطای رایج: «に» را با «にい» در «おにいさん» یکی می‌گیرند؛ آن یکی واکهٔ کشیده دارد و اینجا نه. مثال (شمردن): «に、さん、よん。»',
+      exampleJa: 'に、さん、よん。',
+      exampleFa: 'شمردن ادامهٔ اعداد',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-ni',
+        s: 's-voc-num-ni',
+      },
+    },
+    {
+      id: 'voc-num-san',
+      term: 'さん',
+      readingKana: 'さん',
+      romaji: 'san',
+      meaningFa: 'سه',
+      surfaceInLine: 'さん',
+      noteFa:
+        'عدد «سه». خطای رایج: با پسوندِ «さん» که پس از نام می‌آید اشتباه می‌شود؛ اینجا فقط عدد است و به نام کسی وصل نیست. مثال (شمردن): «さん、よん、ご。»',
+      exampleJa: 'さん、よん、ご。',
+      exampleFa: 'شمردن ادامهٔ اعداد',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-san',
+        s: 's-voc-num-san',
+      },
+    },
+    {
+      id: 'voc-num-yon',
+      term: 'よん',
+      readingKana: 'よん',
+      romaji: 'yon',
+      meaningFa: 'چهار',
+      surfaceInLine: 'よん',
+      noteFa:
+        'عدد «چهار». خوانش دوم: «し». پیش از واحد شمارش «よん» به‌کار می‌رود؛ «し» در نام ماه‌ها می‌آید. خطای رایج: «ん» آخر را جا می‌اندازند. مثال (شمردن): «よん、ご、ろく。»',
+      exampleJa: 'よん、ご、ろく。',
+      exampleFa: 'شمردن ادامهٔ اعداد',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-yon',
+        s: 's-voc-num-yon',
+      },
+    },
+    {
+      id: 'voc-num-go',
+      term: 'ご',
+      readingKana: 'ご',
+      romaji: 'go',
+      meaningFa: 'پنج',
+      surfaceInLine: 'ご',
+      noteFa:
+        'عدد «پنج»؛ یک هجا. خطای رایج: «ご» را مانند «ほ» با صدای «ه» می‌خوانند؛ علامتِ ریز روی آن صدایش را به «گ» تبدیل می‌کند. مثال (شمردن): «ご、ろく、なな。»',
+      exampleJa: 'ご、ろく、なな。',
+      exampleFa: 'شمردن ادامهٔ اعداد',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-go',
+        s: 's-voc-num-go',
+      },
+    },
+    {
+      id: 'voc-num-roku',
+      term: 'ろく',
+      readingKana: 'ろく',
+      romaji: 'roku',
+      meaningFa: 'شش',
+      surfaceInLine: 'ろく',
+      noteFa:
+        'عدد «شش»؛ دو هجا و بدون کشیدگی. خطای رایج: «ろ» با «る» اشتباه می‌شود؛ «ろ» یک قلم دارد و «る» یک حلقهٔ کوچک در پایان. مثال (شمردن): «ろく、なな、はち。»',
+      exampleJa: 'ろく、なな、はち。',
+      exampleFa: 'شمردن ادامهٔ اعداد',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-roku',
+        s: 's-voc-num-roku',
+      },
+    },
+    {
+      id: 'voc-num-nana',
+      term: 'なな',
+      readingKana: 'なな',
+      romaji: 'nana',
+      meaningFa: 'هفت',
+      surfaceInLine: 'なな',
+      noteFa:
+        'عدد «هفت». خوانش دوم: «しち». پیش از واحد شمارش «なな» رایج است؛ چون «しち» با «いち» (یک) شبیه شنیده می‌شود. خطای رایج: دو «な» را یکی می‌خوانند؛ دو هجای جدا است. مثال (شمردن): «なな、はち、きゅう。»',
+      exampleJa: 'なな、はち、きゅう。',
+      exampleFa: 'شمردن ادامهٔ اعداد',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-nana',
+        s: 's-voc-num-nana',
+      },
+    },
+    {
+      id: 'voc-num-hachi',
+      term: 'はち',
+      readingKana: 'はち',
+      romaji: 'hachi',
+      meaningFa: 'هشت',
+      surfaceInLine: 'はち',
+      noteFa:
+        'عدد «هشت»؛ دو هجا. خطای رایج: «は» آغازین را مانند نشانهٔ موضوع «は» می‌خوانند؛ اینجا مثل «はい» با صدای «ه» خوانده می‌شود. مثال (شمردن): «はち、きゅう、じゅう。»',
+      exampleJa: 'はち、きゅう、じゅう。',
+      exampleFa: 'شمردن ادامهٔ اعداد',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-hachi',
+        s: 's-voc-num-hachi',
+      },
+    },
+    {
+      id: 'voc-num-kyuu',
+      term: 'きゅう',
+      readingKana: 'きゅう',
+      romaji: 'kyuu',
+      meaningFa: 'نه',
+      surfaceInLine: 'きゅう',
+      noteFa:
+        'عدد «نه». خوانش دوم: «く». پیش از واحد شمارش «きゅう» به‌کار می‌رود؛ «く» در نام ماه‌ها می‌آید. «きゅ» یک هجای ترکیبی با واکهٔ کشیده است. مثال (شمردن): «きゅう、じゅう。»',
+      exampleJa: 'きゅう、じゅう。',
+      exampleFa: 'شمردن ادامهٔ اعداد',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-kyuu',
+        s: 's-voc-num-kyuu',
+      },
+    },
+    {
+      id: 'voc-num-juu',
+      term: 'じゅう',
+      readingKana: 'じゅう',
+      romaji: 'juu',
+      meaningFa: 'ده',
+      surfaceInLine: 'じゅう',
+      noteFa:
+        'عدد «ده»؛ با آن اعداد بزرگ‌تر ساخته می‌شوند. خطای رایج: «う» آخر را کوتاه می‌خوانند؛ «じゅう» دو هجا دارد و واکه‌اش کشیده است. مثال: «じゅうです。»',
+      exampleJa: 'じゅうです。',
+      exampleFa: 'شمردن ادامهٔ اعداد',
+      lineRef: '',
+      fsrs: {
+        w: 'w-voc-num-juu',
+        s: 's-voc-num-juu',
+      },
+    },
   ],
   grammar: [
     {
-      id: 'gr-kono-sono-ano',
-      pattern: 'この／その／あの＋N ・ どの＋N',
+      id: 'gr-l02-pointers',
+      pattern: 'この／その／あの＋N ・ これ／それ／あれ ・ どの＋N／どれ ・ ね',
       titleFa:
-        'برای اشاره به چیز یا شخص با نامش، پیش از اسم یکی از این سه را می‌گذاری: «この» نزدیک گوینده، «その» نزدیک شنونده، «あの» دور از هر دو؛ با «どの» و همان اسم می‌پرسی «کدام …؟»',
-      lineRefs: ['s-n5-lesson-02-l12'],
+        'برای اشاره به چیز یا شخص: با اسم از この/その/あの و بدون اسم از これ/それ/あれ؛ فاصله از گوینده و شنونده انتخاب را تعیین می‌کند؛ ね در پایان جمله تأیید می‌گیرد.',
+      lineRefs: ['s-n5-lesson-02-l11', 's-n5-lesson-02-l5'],
       fsrs: {
-        gr: 'gr-kono-sono-ano',
+        gr: 'gr-l02-pointers',
       },
-      conceptFa: 'اشاره‌گرهایی که با اسم می‌آیند؛ انتخاب هر کدام بر اساس فاصلهٔ چیز از گوینده و شنونده است.',
+      conceptFa:
+        'برای اشاره به چیز یا شخص: وقتی اسمی در میان است از この・その・あの استفاده می‌شود و وقتی اسم نمی‌آید از これ・それ・あれ؛ فاصلهٔ چیز از گوینده و شنونده تعیین می‌کند کدام را برداریم؛ «ね» در پایان جمله تأیید می‌گیرد.',
       usageFa:
-        'وقتی نام چیز را می‌دانی و می‌خواهی بگویی «این/آن …»؛ برای پرسیدن «کدام …؟» از «どの» با همان اسم استفاده کن.',
+        'この برای چیزی نزدیک گوینده، その برای چیزی نزدیک شنونده و あの برای چیزی دور از هر دو؛ これ・それ・あれ همان معنا را بدون اسم می‌رسانند؛ どの＋اسم و どれ برای پرسش «کدام»؛ با «ね» گوینده تأیید می‌گیرد.',
       structureParts: [
         {
-          marker: 'この／その／あの',
-          roleFa: 'اشاره‌گر پیش از اسم؛ نزدیک گوینده، نزدیک شنونده یا دور از هر دو',
+          marker: 'この',
+          roleFa: 'این + اسم (نزدیک گوینده)',
         },
         {
-          marker: 'N',
-          roleFa: 'اسمی که به آن اشاره می‌کنیم',
+          marker: 'これ',
+          roleFa: 'این، تنها و بدون اسم',
+        },
+        {
+          marker: 'どの',
+          roleFa: 'کدام + اسم',
+        },
+        {
+          marker: 'どれ',
+          roleFa: 'کدام‌یک، تنها',
+        },
+        {
+          marker: 'ね',
+          roleFa: 'ذرهٔ تأییدگیری در پایان جمله',
         },
       ],
-      keyElements: ['この', 'その', 'あの', 'どの'],
+      keyElements: ['この', 'これ', 'それ', 'どの', 'どれ', 'ね'],
       examples: [
         {
           ja: 'このひとは だれですか。',
           fa: 'این شخص کیست؟',
         },
         {
-          ja: 'このひとは ラジさんです。',
-          fa: 'این شخص راج است.',
-        },
-        {
-          ja: 'そのひとは ラジさんです。',
-          fa: 'آن شخصِ نزدیک تو، راج است.',
+          ja: 'これ、あしたの しごとの しりょうです。',
+          fa: 'این مدارکِ کارِ فرداست.',
         },
       ],
       recall: {
-        promptFa: 'سه اشاره‌گرِ «این/آن/آنِ دور» را پیش از اسم و پرسشِ «کدام» را همراهِ اسم به ژاپنی بگو.',
+        promptFa:
+          'سه شکل اشاره با اسم، سه شکل اشاره بدون اسم و ذرهٔ تأیید را نام ببر و برای هرکدام یک جملهٔ کوتاه بگو.',
       },
       translation: [
         {
@@ -402,83 +1034,106 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           ja: 'このひとは だれですか。',
         },
         {
-          fa: 'آن شخصِ نزدیک تو راج است.',
-          ja: 'そのひとは ラジさんです。',
+          fa: 'آن کیفِ دور، زیباست.',
+          ja: 'あのかばんは きれいです。',
+        },
+        {
+          fa: 'کدام چتر است؟',
+          ja: 'どのかさですか。',
+        },
+        {
+          fa: 'این مدارکِ کارِ فرداست، نه؟',
+          ja: 'これ、あしたの しごとの しりょうですね。',
         },
       ],
       fillBlank: [
         {
-          template: '＿＿＿かさは ラジさんの かさです。',
-          answer: 'この',
-          noteFa: 'چتر در دست گوینده است.',
-        },
-        {
-          template: '＿＿＿かばんは わたしの かばんです。',
-          answer: 'あの',
-          noteFa: 'کیف آن‌طرف اتاق و دور از هر دو است.',
+          template: 'あしたの しごとの しりょうです＿＿＿。',
+          answer: 'ね',
+          noteFa: 'تأییدگیری',
         },
       ],
     },
     {
-      id: 'gr-kore-sore-are',
-      pattern: 'これ／それ／あれ ・ どれ',
+      id: 'gr-l02-family-numbers',
+      pattern:
+        'AのB ・ ひとり・ふたり・よにん ・ 数＋にん ・ ぜんぶで ・ じゃ ありません ・ 数＋かい ・ 数＋がつ ・ し・しち・く',
       titleFa:
-        'برای اشاره به چیز بدون نامش: «これ» نزدیک گوینده، «それ» نزدیک شنونده، «あれ» دور از هر دو؛ با «どれ» می‌پرسی «کدام‌یک؟»',
-      lineRefs: ['s-n5-lesson-02-l5'],
+        'اعضای خانوادهٔ خود را بی‌«さん» و خانوادهٔ دیگران را با «さん» نام می‌بری؛ «の» دو اسم را به هم وصل می‌کند؛ آدم‌ها را با ひとり، ふたり و عدد + にん می‌شمارند؛ «じゃ» شکل گفتاریِ «では» در نفی است.',
+      lineRefs: ['s-n5-lesson-02-l15', 's-n5-lesson-02-l16'],
       fsrs: {
-        gr: 'gr-kore-sore-are',
+        gr: 'gr-l02-family-numbers',
       },
-      conceptFa: 'اشاره‌گرهای تنها (بدون اسم) برای اشاره به چیز؛ انتخاب بر اساس فاصله از گوینده و شنونده.',
+      conceptFa:
+        'دربارهٔ خانوادهٔ خودت بی‌«さん» (はは، ちち، あに) و دربارهٔ خانوادهٔ دیگری با «さん» (おかあさん、おにいさん) حرف می‌زنی؛ «の» دو اسم را به هم وصل می‌کند (わたしの はは = مادرم)؛ آدم‌ها را با ひとり (یک نفر)、ふたり (دو نفر) و از سه نفر به بعد با «عدد + にん» می‌شماری؛ «ぜんぶで» یعنی «در مجموع»؛ «じゃ» شکل گفتاریِ «では» در جملهٔ منفی است.',
       usageFa:
-        'وقتی می‌خواهی بگویی «این/آن … است» و نام چیز را در ادامهٔ جمله نمی‌آوری، شکل تنها را به‌کار ببر؛ برای پرسش «کدام‌یک؟» وقتی چند چیز دیده می‌شود، «どれ» می‌پرسی.',
+        'وقتی از خانوادهٔ خودت می‌گویی از はは・ちち・あに・おとうと・つま استفاده کن؛ برای خانوادهٔ شنونده یا شخص سوم از おかあさん・おにいさん・おくさん؛ برای شمارش آدم‌ها: ひとり、ふたり、さんにん、よにん؛ «ぜんぶで よにんです.» = در مجموع چهار نفر است؛ «おとうとじゃ ありません.» = برادر کوچک‌ترم نیست.',
       structureParts: [
         {
-          marker: 'これ／それ／あれ',
-          roleFa: 'اشاره‌گر تنها؛ نزدیک گوینده، نزدیک شنونده یا دور از هر دو',
+          marker: 'の',
+          roleFa: 'پیوند دو اسم؛ «Bِ A»',
         },
         {
-          marker: 'どれ',
-          roleFa: 'پرسش «کدام‌یک؟»',
+          marker: 'にん',
+          roleFa: 'پسوند شمارش آدم‌ها',
+        },
+        {
+          marker: 'ぜんぶで',
+          roleFa: 'در مجموع',
+        },
+        {
+          marker: 'じゃ',
+          roleFa: 'شکل گفتاریِ «では» پیش از ありません',
         },
       ],
-      keyElements: ['これ', 'それ', 'あれ', 'どれ'],
+      keyElements: ['の', 'にん', 'ぜんぶで', 'じゃ', 'ひとり', 'よにん'],
       examples: [
         {
-          ja: 'これ、あしたの しごとの しりょうです。',
-          fa: 'این، مدارکِ کارِ فرداست.',
+          ja: 'このひとは わたしの ははです。',
+          fa: 'این شخص مادرم است.',
         },
         {
-          ja: 'これ、しごとの しりょうです。',
-          fa: 'این، مدارکِ کار است.',
-        },
-        {
-          ja: 'それ、しごとの しりょうです。',
-          fa: 'آنِ نزدیک تو، مدارکِ کار است.',
+          ja: 'わたしと つまの ふたりです。',
+          fa: 'من و همسرم؛ دو نفر.',
         },
       ],
       recall: {
-        promptFa: 'سه اشاره‌گرِ تنها «این/آن/آنِ دور» و پرسشِ «کدام‌یک؟» را به ژاپنی بگو.',
+        promptFa:
+          'واژه‌های خانوادهٔ خود و دیگران را جدا کن؛ شمارش آدم‌ها از یک تا چهار نفر را بگو و شکل کوتاهِ گفتاریِ نفی را در یک جملهٔ اسمی با مثال توضیح بده.',
       },
       translation: [
         {
-          fa: 'این، مدارکِ کار است.',
-          ja: 'これ、しごとの しりょうです。',
+          fa: 'این شخص مادرم است.',
+          ja: 'このひとは わたしの ははです。',
         },
         {
-          fa: 'آنِ نزدیک تو، مدارکِ کار است.',
-          ja: 'それ、しごとの しりょうです。',
+          fa: 'این شخص برادر کوچک‌ترم نیست.',
+          ja: 'このひとは おとうとじゃ ありません。',
+        },
+        {
+          fa: 'خانوادهٔ شما چند نفر است؟',
+          ja: 'ごかぞくは なんにんですか。',
+        },
+        {
+          fa: 'در مجموع چهار نفر است.',
+          ja: 'ぜんぶで よにんです。',
         },
       ],
       fillBlank: [
         {
-          template: '＿＿＿は ジュースです。',
-          answer: 'これ',
-          noteFa: 'لیوان در دست گوینده است.',
+          template: 'このひとは わたし＿＿＿ ははです。',
+          answer: 'の',
+          noteFa: 'پیوند مالکیت',
         },
         {
-          template: '＿＿＿は みずですか。',
-          answer: 'それ',
-          noteFa: 'لیوان نزدیک شنونده است.',
+          template: 'ごかぞくは なん＿＿＿ですか。',
+          answer: 'にん',
+          noteFa: 'پسوند شمارش آدم‌ها',
+        },
+        {
+          template: '＿＿＿ よにんです。',
+          answer: 'ぜんぶで',
+          noteFa: 'در مجموع',
         },
       ],
     },
@@ -487,99 +1142,141 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
     {
       id: 'chrk-gomen-kudasai',
       ja: 'ごめんください。',
-      reading: 'ごめんください',
-      functionFa: 'وقتی به در می‌زنی یا می‌خواهی وارد اتاقی شوی؛ مانند «ببخشید، ممکن است وارد شوم؟»',
+      reading: 'gomen kudasai',
+      functionFa: 'هنگام رسیدن به خانه یا اتاق کسی و در زدن؛ یعنی «اجازهٔ ورود»',
       formalityFa: 'مؤدبانه و رایج',
-      replyFa: '«はい。どなたですか。» یعنی «بله، شما کیستید؟»',
+      replyFa: 'از درون خانه: «はい。どなたですか。»',
       lineRef: 's-n5-lesson-02-l1',
       fsrs: {
         chrk: 'chrk-chrk-gomen-kudasai',
       },
     },
     {
-      id: 'chrk-ojamashimasu',
-      ja: 'おじゃまします。',
-      reading: 'おじゃまします',
-      functionFa: 'هنگام وارد شدن به خانه یا اتاق کسی؛ یعنی «ببخشید که مزاحم می‌شوم»',
-      formalityFa: 'مؤدبانه و رایج',
-      replyFa: 'پاسخ میزبان به این عبارت: «بفرمایید» (شکل ژاپنی‌اش را کمی بعدتر می‌آموزی).',
-      lineRef: 's-n5-lesson-02-l9',
-      fsrs: {
-        chrk: 'chrk-chrk-ojamashimasu',
-      },
-    },
-    {
-      id: 'chrk-doozo-haitte',
-      ja: 'どうぞ はいってください。',
-      reading: 'どうぞ はいってください',
-      functionFa: 'دعوت مؤدبانه برای وارد شدن؛ یعنی «بفرمایید داخل»',
-      formalityFa: 'مؤدبانه',
-      replyFa: '«おじゃまします» یعنی «ببخشید که مزاحم می‌شوم».',
-      lineRef: 's-n5-lesson-02-l8',
-      fsrs: {
-        chrk: 'chrk-chrk-doozo-haitte',
-      },
-    },
-    {
-      id: 'chrk-doozo',
-      ja: 'どうぞ。',
-      reading: 'どうぞ',
-      functionFa: 'تعارف کردن چیزی یا جایی به مهمان؛ یعنی «بفرمایید»',
-      formalityFa: 'مؤدبانه و کوتاه',
-      replyFa: 'مهمان در پاسخ سپاسگزاری می‌کند؛ این عبارت را کمی بعدتر می‌آموزی.',
-      lineRef: 's-n5-lesson-02-l10',
-      fsrs: {
-        chrk: 'chrk-chrk-doozo',
-      },
-    },
-    {
       id: 'chrk-arigatou-gozaimasu',
       ja: 'ありがとうございます。',
-      reading: 'ありがとうございます',
-      functionFa: 'سپاسگزاری مؤدبانه وقتی چیزی به تو می‌دهند یا برایت کاری می‌کنند',
+      reading: 'arigatou gozaimasu',
+      functionFa: 'سپاس مؤدبانه؛ وقتی چیزی به تو می‌دهند یا برایت کاری می‌کنند',
       formalityFa: 'مؤدبانه',
-      replyFa: '«いいえ» یعنی «خواهش می‌کنم».',
+      replyFa: '«いいえ。» یعنی «قربان»',
       lineRef: 's-n5-lesson-02-l6',
       fsrs: {
         chrk: 'chrk-chrk-arigatou-gozaimasu',
       },
     },
     {
+      id: 'chrk-dozo-haitte-kudasai',
+      ja: 'どうぞ はいってください。',
+      reading: 'douzo haitte kudasai',
+      functionFa: 'دعوت مؤدبانهٔ میزبان برای وارد شدن به خانه',
+      formalityFa: 'مؤدبانه',
+      replyFa: 'مهمان در پاسخ: «おじゃまします。»',
+      lineRef: 's-n5-lesson-02-l8',
+      fsrs: {
+        chrk: 'chrk-chrk-dozo-haitte-kudasai',
+      },
+    },
+    {
+      id: 'chrk-ojamashimasu',
+      ja: 'おじゃまします。',
+      reading: 'ojama shimasu',
+      functionFa: 'هنگام وارد شدن به خانه یا اتاق کسی؛ یعنی «ببخشید که مزاحم می‌شوم»',
+      formalityFa: 'مؤدبانه و رایج',
+      replyFa: 'میزبان در پاسخ: «はい。どうぞ。»',
+      lineRef: 's-n5-lesson-02-l9',
+      fsrs: {
+        chrk: 'chrk-chrk-ojamashimasu',
+      },
+    },
+    {
+      id: 'chrk-dozo',
+      ja: 'どうぞ。',
+      reading: 'douzo',
+      functionFa: 'تعارف کردن چیزی به کسی؛ یعنی «بفرمایید»',
+      formalityFa: 'مؤدبانه و کوتاه',
+      replyFa: 'مهمان در پاسخ: «ありがとうございます。»',
+      lineRef: 's-n5-lesson-02-l10',
+      fsrs: {
+        chrk: 'chrk-chrk-dozo',
+      },
+    },
+    {
       id: 'chrk-itadakimasu',
       ja: 'いただきます。',
-      reading: 'いただきます',
-      functionFa: 'عبارتی که درست پیش از خوردن یا نوشیدن گفته می‌شود؛ سپاس از آنکه غذا را آماده کرده است.',
+      reading: 'itadakimasu',
+      functionFa: 'درست پیش از خوردن یا نوشیدن؛ سپاس از کسی که آن را آماده کرده است',
       formalityFa: 'رایج و مؤدبانه',
-      replyFa: 'پاسخ لازم ندارد؛ گاهی میزبان «どうぞ» تکرار می‌کند.',
+      replyFa: 'پاسخ لازم ندارد؛ میزبان گاهی «どうぞ。» را تکرار می‌کند',
       lineRef: 's-n5-lesson-02-l11',
       fsrs: {
         chrk: 'chrk-chrk-itadakimasu',
       },
     },
+    {
+      id: 'chrk-gokazoku-wa-nannin',
+      ja: 'ごかぞくは なんにんですか。',
+      reading: 'gokazoku wa nannin desu ka',
+      functionFa: 'پرسیدن تعداد اعضای خانوادهٔ شنونده؛ «خانوادهٔ شما چند نفر است؟»',
+      formalityFa: 'مؤدبانه',
+      replyFa: 'مثل «ちち、はは、あに、わたしです。»',
+      lineRef: 's-n5-lesson-02-l15',
+      fsrs: {
+        chrk: 'chrk-chrk-gokazoku-wa-nannin',
+      },
+    },
+  ],
+  kanji: [
+    {
+      kanjiId: 'kj-6bcd',
+      fsrs: {
+        rec: 'kj-rec-kj-6bcd',
+        wri: 'kj-wri-kj-6bcd',
+      },
+      anchorWordIds: ['voc-haha', 'voc-okaasan'],
+      readingWordIds: ['voc-haha', 'voc-okaasan'],
+      writingWordIds: ['voc-haha', 'voc-okaasan'],
+      conceptFa:
+        'مفهوم «母» «مادر» است. این کانجی در دو واژهٔ این فصل دیده می‌شود: تنها و بی‌هیچ چیز دیگری «はは» خوانده می‌شود و یعنی مادرِ خودِ گوینده؛ وقتی پیشش «お» و پسش «さん» بنشیند «お母さん» می‌شود که برای مادرِ شخص دیگری به‌کار می‌رود. خوانش را درون همین دو واژه یاد بگیر.',
+      components: [
+        {
+          part: '女',
+          roleFa: 'ریشهٔ شکل: تصویرِ زنی که دو فرزندش (دو نقطه) در آغوش دارد — بدنهٔ کانجی',
+        },
+        {
+          part: '丶丶',
+          roleFa: 'دو نقطه درونِ شکل — در داستانِ یادگاری، دو فرزند در آغوشِ مادر',
+        },
+        {
+          part: '一',
+          roleFa: 'خطِ افقیِ بلندِ پایانی که از دو طرف بیرون می‌زند — در داستانِ یادگاری، بازوانِ مادر',
+        },
+      ],
+      mnemonicFa:
+        'شکل «母» از «女» (زن) ساخته شده که دو نقطه درونش نشسته است: زنی دو فرزندش (دو نقطه) را در آغوش گرفته و بازوانش (خطِ افقیِ بلند) دورِ آن‌ها را گرفته‌اند: مادر.',
+      writingHintFa:
+        'کانجی مشترک دو واژهٔ «مادر» این فصل؛ پنج ضربه دارد: نخست دو ضربهٔ قاب بسته، سپس دو نقطه درونِ قاب، و در پایان یک خطِ افقیِ بلند که از دو طرف از قاب بیرون می‌زند؛ این خط را آخر بنویس.',
+    },
   ],
   stations: [
     {
-      slug: 'stn-l02a-01-anchor',
+      slug: 'stn-l02-01-anchor',
       type: 'anchor',
-      titleFa: 'پیش در خانهٔ یامادا',
-      objectiveFa: 'چکیدهٔ مکالمهٔ بازدید را می‌فهمد و می‌گوید راج چرا آمده و چه چیزی آورده است.',
+      titleFa: 'خواندن مکالمهٔ کامل درس (۱۷ نوبت) — فقط خواندن و شنیدن',
+      objectiveFa:
+        'مکالمهٔ هفده‌نوبتی درس را از آغاز تا پایان یک بار می‌خواند و می‌داند راج برای چه کاری به خانهٔ آندو آمده است.',
       core: true,
       order: 1,
       prerequisites: [],
-      lineRefs: ['s-n5-lesson-02-l1', 's-n5-lesson-02-l5', 's-n5-lesson-02-l9'],
+      lineRefs: ['s-n5-lesson-02-l1'],
       objectiveCode: 'OBJ-N5-LESSON-02-1',
       teachesConcepts: [
-        'n5-lesson-02:stn-l02a-01-anchor:verify',
-        'n5-lesson-02:stn-l02a-01-anchor:gist',
-        'n5-lesson-02:stn-l02a-01-anchor:gist',
-        'n5-lesson-02:stn-l02a-01-anchor:targeted',
-        'n5-lesson-02:stn-l02a-01-anchor:verify',
-        'n5-lesson-02:stn-l02a-01-anchor:exit',
+        'n5-lesson-02:stn-l02-01-anchor:intro',
+        'n5-lesson-02:stn-l02-01-anchor:verify',
+        'n5-lesson-02:stn-l02-01-anchor:exit',
       ],
-      estMinutes: 5,
+      estMinutes: 3,
       estLoad: 'light',
       completion: {
-        kind: 'task_completed',
+        kind: 'viewed',
       },
       mastery: {
         threshold: 0.7,
@@ -587,15 +1284,14 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       blocks: [
         {
           kind: 'scene',
-          id: 'sc-intro-stn-l02a-01-anchor',
-          titleFa: '',
+          id: 'sc-a0',
+          titleFa: 'پیشِ درِ خانهٔ آندو',
           bodyFa:
-            'شب است. راج، همکارِ یامادا، با چند برگه جلوی درِ خانهٔ یامادا ایستاده است. کاملاً طبیعی است که این مکالمه را الان نفهمی؛ فعلاً فقط ببین چه می‌گذرد. تا پایان این فصل همه‌اش را می‌فهمی.',
-          conversationRef: 's-n5-lesson-02-l1',
+            'شب، راج با برگه‌های کارِ فردا به خانهٔ آندو می‌رسد و آندو او را به داخل دعوت می‌کند. کاملاً طبیعی است که واژه‌ها را نشناسی؛ فقط بخوان و بشنو. در پایان این فصل خودت چنین تعارفی می‌کنی و دربارهٔ خانواده می‌پرسی.',
         },
         {
           kind: 'dialogue-player',
-          id: 'dp-a0',
+          id: 'dp-a1',
           focusLineRefs: [
             's-n5-lesson-02-l1',
             's-n5-lesson-02-l2',
@@ -609,201 +1305,45 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
             's-n5-lesson-02-l10',
             's-n5-lesson-02-l11',
             's-n5-lesson-02-l12',
+            's-n5-lesson-02-l13',
+            's-n5-lesson-02-l14',
+            's-n5-lesson-02-l15',
+            's-n5-lesson-02-l16',
+            's-n5-lesson-02-l17',
           ],
           lineTeaching: true,
         },
         {
-          kind: 'exercise',
-          id: 'blk-ex-a1',
-          exerciseIds: ['ex-stn-l02a-01-anchor-a1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-a1',
-          titleFa: 'موضوع مکالمه',
-          bodyFa:
-            'مکالمه را یک بار کامل دنبال کردی و سپس پاسخ دادی؛ حدس‌زدن اشکالی ندارد. از این به بعد همهٔ جمله‌های این مکالمه را یکی‌یکی می‌آموزی.',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-a2',
-          exerciseIds: ['ex-stn-l02a-01-anchor-a2'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-a2',
-          titleFa: 'مکالمهٔ بازدید',
-          bodyFa:
-            'تا اینجا فهمیدی راج چرا آمده و چه چیزی آورده است. جمله‌های این مکالمه را از این پس یکی‌یکی می‌آموزی؛ فعلاً کافی است بدانی چه می‌گذرد.',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-a3',
-          titleFa: 'چیزی که راج آورده',
-          bodyFa:
-            'راج برگه‌ها را به یامادا می‌دهد و می‌گوید این چیست. دو واژهٔ رنگی را فعلاً فقط ببین.\nこれ、あしたの しごとの しりょうです。\nعبارت کلیدی: あしたの しごと',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-a4',
-          exerciseIds: ['ex-stn-l02a-01-anchor-a4'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-a4',
-          titleFa: 'ورودِ مهمان',
-          bodyFa:
-            'راج از کنار یامادا رد می‌شود و وارد خانه می‌شود و در همین لحظه یک جملهٔ کوتاه می‌گوید. معنای دقیق این جمله را در بخش بعد یاد می‌گیری.\nおじゃまします。\nعبارت کلیدی: おじゃまします',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-a6',
-          exerciseIds: ['ex-stn-l02a-01-anchor-a6'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-a6',
-          titleFa: 'جمع‌بندی',
-          bodyFa: 'این مکالمه را الان لازم نیست بتوانی بازسازی کنی؛ ولی می‌دانی چه می‌گذرد.',
-        },
-        {
           kind: 'wrap-up',
-          id: 'wrap-a6',
-          titleFa: 'آنچه در این صحنه دیدی',
+          id: 'wrap-a2',
+          titleFa: 'جمع‌بندی: پیشِ درِ خانهٔ آندو',
           itemsFa: [
-            'راج با یک عبارت مؤدبانه در را می‌زند و یامادا دعوتش می‌کند.',
-            'راج چیزی برای کارِ فردا آورده و یامادا برای آن سپاسگزاری می‌کند.',
-            'در پایان، راج به یک شخص در عکس اشاره می‌کند و می‌پرسد کیست.',
+            'راج به خانهٔ آندو می‌رسد و خودش را معرفی می‌کند: او همکارِ آندو در همان شرکت است.',
+            'آندو از راج دعوت می‌کند که وارد شود و به او چای تعارف می‌کند.',
+            'راج دربارهٔ خانوادهٔ آندو می‌پرسد و آندو پاسخ می‌دهد.',
           ],
         },
       ],
       fsrsItems: [],
     },
     {
-      slug: 'stn-l02a-02-door',
-      type: 'expression',
-      titleFa: 'دو عبارتِ مهمان',
-      objectiveFa:
-        'دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.',
+      slug: 'stn-l02-02-vocab-host',
+      type: 'vocab',
+      titleFa: 'واژه‌های مهمان و میزبان: いいえ・ああ・どうぞ・はいる',
+      objectiveFa: 'در جواب‌های کوتاهِ مهمان و میزبان، واژه‌های «نه»، «آه» و «بفرمایید» را درستی به‌کار می‌برد.',
       core: true,
       order: 2,
-      prerequisites: ['stn-l02a-01-anchor'],
-      lineRefs: ['s-n5-lesson-02-l1', 's-n5-lesson-02-l9'],
+      prerequisites: ['stn-l02-01-anchor'],
+      lineRefs: ['s-n5-lesson-02-l4'],
       objectiveCode: 'OBJ-N5-LESSON-02-2',
       teachesConcepts: [
-        'n5-lesson-02:stn-l02a-02-door:encounter',
-        'n5-lesson-02:stn-l02a-02-door:encounter',
-        'n5-lesson-02:stn-l02a-02-door:form',
-        'n5-lesson-02:stn-l02a-02-door:meaning',
-        'n5-lesson-02:stn-l02a-02-door:situation',
-        'n5-lesson-02:stn-l02a-02-door:register',
-        'n5-lesson-02:stn-l02a-02-door:build',
-        'n5-lesson-02:stn-l02a-02-door:exit',
-      ],
-      estMinutes: 6,
-      estLoad: 'light',
-      completion: {
-        kind: 'task_completed',
-      },
-      mastery: {
-        threshold: 0.7,
-      },
-      blocks: [
-        {
-          kind: 'scene',
-          id: 'sc-e0',
-          titleFa: 'پشت درِ بسته',
-          bodyFa:
-            'راج شب به خانهٔ یامادا آمده و در بسته است. جملهٔ اولش کوتاه است و در فصل قبل ندیده‌ای. این جمله را فعلاً فقط ببین؛ کارکردش را همین‌جا با هم بررسی می‌کنیم.\nごめんください。\nعبارت کلیدی: ごめんください',
-        },
-        {
-          kind: 'expression-card',
-          id: 'ecard-chrk-gomen-kudasai',
-          expressionId: 'chrk-gomen-kudasai',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-e1',
-          exerciseIds: ['ex-stn-l02a-02-door-e1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-f0',
-          titleFa: 'شکل دو عبارت',
-          bodyFa:
-            'هر دو عبارت با کانا نوشته می‌شوند و کانجی ندارند. هر کدام را یک‌جا و بدون مکث بخوان و مثل یک واژهٔ بلند به‌خاطر بسپار.\nごめんください。 おじゃまします。',
-        },
-        {
-          kind: 'expression-card',
-          id: 'ecard-chrk-ojamashimasu',
-          expressionId: 'chrk-ojamashimasu',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-m1a',
-          exerciseIds: ['ex-stn-l02a-02-door-m1a'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'هنگام ورود',
-          bodyFa:
-            'یامادا در را باز می‌کند و راج را به داخل دعوت می‌کند. راج هنگام وارد شدن به خانه این عبارت را می‌گوید؛ یعنی «ببخشید که مزاحم می‌شوم» و ادبِ مهمان است.\nおじゃまします。\nعبارت کلیدی: おじゃまします',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-r1',
-          titleFa: 'ادب و پاسخ میزبان',
-          bodyFa:
-            'هر دو عبارت مؤدبانه‌اند و برای همکار، استاد و همسایه هم مناسب‌اند. در مکالمه، میزبان پشت در پرسید چه کسی آمده و بعد مهمان را به داخل دعوت کرد؛ آن دعوت را بعدتر یاد می‌گیری.',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-02-door-b1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-b1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'やまださん： ＿＿ ラジさん： はい。どなたですか。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-02-door-x1'],
-        },
-        {
-          kind: 'wrap-up',
-          id: 'wrap-x1',
-          titleFa: 'آنچه در این بخش دیدی',
-          itemsFa: [
-            'پشت درِ بسته و پیش از ورود: «ごめんください。»',
-            'هنگام وارد شدن به خانه یا اتاق کسی: «おじゃまします。»',
-            'هر دو مؤدبانه‌اند؛ میزبان به «ごめんください。» با پرسشِ «شما کیستید؟» جواب می‌دهد و بعد مهمان را به داخل دعوت می‌کند.',
-          ],
-        },
-      ],
-      fsrsItems: [],
-    },
-    {
-      slug: 'stn-l02a-03-vocab-onaji',
-      type: 'vocab',
-      titleFa: 'راج از همان شرکت',
-      objectiveFa:
-        'در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.',
-      core: true,
-      order: 3,
-      prerequisites: ['stn-l02a-01-anchor', 'stn-l02a-02-door'],
-      lineRefs: ['s-n5-lesson-02-l3'],
-      objectiveCode: 'OBJ-N5-LESSON-02-3',
-      teachesConcepts: [
-        'n5-lesson-02:stn-l02a-03-vocab-onaji:encounter',
-        'n5-lesson-02:stn-l02a-03-vocab-onaji:meaning',
-        'n5-lesson-02:stn-l02a-03-vocab-onaji:situation',
-        'n5-lesson-02:stn-l02a-03-vocab-onaji:collocation',
-        'n5-lesson-02:stn-l02a-03-vocab-onaji:build',
-        'n5-lesson-02:stn-l02a-03-vocab-onaji:exit',
+        'n5-lesson-02:stn-l02-02-vocab-host:encounter',
+        'n5-lesson-02:stn-l02-02-vocab-host:form',
+        'n5-lesson-02:stn-l02-02-vocab-host:meaning',
+        'n5-lesson-02:stn-l02-02-vocab-host:meaning',
+        'n5-lesson-02:stn-l02-02-vocab-host:situation',
+        'n5-lesson-02:stn-l02-02-vocab-host:build',
+        'n5-lesson-02:stn-l02-02-vocab-host:exit',
       ],
       estMinutes: 5,
       estLoad: 'light',
@@ -817,9 +1357,122 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-e0',
-          titleFa: 'معرفیِ راج پشت در',
+          titleFa: 'دعوت به داخل خانه',
           bodyFa:
-            'یامادا پرسیده است چه کسی پشت در ایستاده. راج با یک جملهٔ کوتاه خودش را معرفی می‌کند و می‌گوید از همان‌جایی کار می‌کند که یامادا. سه واژهٔ تازهٔ این جمله را در ادامه ببین.\nこんにちは、おなじ かいしゃの ラジです。\nعبارت کلیدی: おなじ かいしゃの',
+            'این حرفِ میزبان، آندو، است: «بفرمایید وارد شوید.» چهار واژهٔ این بخش را در ادامه می‌آموزی.\nはい、どうぞ はいってください。\nhai, douzo haitte kudasai\nعبارت کلیدی: どうぞ はいってください',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: '«نه، قربان» و «آه»',
+          bodyFa:
+            '«いいえ» یعنی «نه، قربان» و پاسخِ مؤدبانه به تشکر است؛ «ああ» یعنی «آه» و واژهٔ واکنش است: وقتی کسی را می‌شناسی یا چیزی را می‌فهمی، آن را می‌گویی.\nいいえ・ああ\niie, aa\nعبارت کلیدی: ああ',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-iie',
+          wordId: 'voc-iie',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-aa',
+          wordId: 'voc-aa',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-02-vocab-host-m1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'خوش‌آمدگوییِ آندو',
+          bodyFa: 'ああ、ラジさん、こんにちは。\naa, raji san, konnichiwa',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-doozo',
+          wordId: 'voc-doozo',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-hairu',
+          wordId: 'voc-hairu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-02-vocab-host-m2'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-q1',
+          exerciseIds: ['ex-stn-l02-02-vocab-host-q1'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-02-vocab-host-b1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-b1',
+          titleFa: 'دربارهٔ خودِ تو',
+          bodyFa: 'わたしは せんせいです。\nwatashi wa sensee desu',
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: مهمان و میزبان',
+          itemsFa: [
+            '«いいえ» در پاسخ به تشکر یعنی «قربان، چیزی نیست»؛ «ああ» واژهٔ واکنش است: «آه».',
+            '«どうぞ» برای تعارف و دعوت است: «بفرمایید»؛ «はいる» یعنی «وارد شدن».',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-03-vocab-adjectives',
+      type: 'vocab',
+      titleFa: 'صفت‌ها: おなじ・きれい',
+      objectiveFa: 'دو صفت «همان» و «زیبا» را می‌شناسد و در جمله‌های کوتاه با «です» به‌کار می‌برد.',
+      core: true,
+      order: 3,
+      prerequisites: ['stn-l02-01-anchor'],
+      lineRefs: ['s-n5-lesson-02-l3'],
+      objectiveCode: 'OBJ-N5-LESSON-02-3',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-03-vocab-adjectives:encounter',
+        'n5-lesson-02:stn-l02-03-vocab-adjectives:form',
+        'n5-lesson-02:stn-l02-03-vocab-adjectives:meaning',
+        'n5-lesson-02:stn-l02-03-vocab-adjectives:meaning',
+        'n5-lesson-02:stn-l02-03-vocab-adjectives:situation',
+        'n5-lesson-02:stn-l02-03-vocab-adjectives:build',
+        'n5-lesson-02:stn-l02-03-vocab-adjectives:exit',
+      ],
+      estMinutes: 5,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'معرفیِ راج، همکارِ آندو',
+          bodyFa:
+            'این جملهٔ راج، مهمان، است: «سلام، من راج هستم از همان شرکت.» صفتِ «همان»، «おなじ»، را در ادامه می‌آموزی.\nこんにちは、おなじ かいしゃの ラジです。\nkonnichiwa, onaji kaisha no raji desu\nعبارت کلیدی: おなじ',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: '«همان» و «زیبا»',
+          bodyFa:
+            '«おなじ» یعنی «همان، یکسان» و پیش از اسم می‌آید: «おなじ だいがく» یعنی «همان دانشگاه». «きれい» یعنی «زیبا» یا «تمیز» و پیش از «です» می‌نشیند: «だいがくは きれいです。» یعنی «دانشگاه زیباست».\nおなじ・きれい\nonaji, kiree\nعبارت کلیدی: おなじ',
         },
         {
           kind: 'vocab-card',
@@ -828,8 +1481,101 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           kind: 'vocab-card',
-          id: 'wcard-voc-kaisha',
-          wordId: 'voc-kaisha',
+          id: 'wcard-voc-kiree',
+          wordId: 'voc-kiree',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-03-vocab-adjectives-m1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'دربارهٔ کلاسِ ما',
+          bodyFa: 'おなじ せんせいです。\nonaji sensee desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-03-vocab-adjectives-m2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m2',
+          titleFa: 'یک دانشگاه',
+          bodyFa: 'だいがくは きれいです。\ndaigaku wa kiree desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-q1',
+          exerciseIds: ['ex-stn-l02-03-vocab-adjectives-q1'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-03-vocab-adjectives-b1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-b1',
+          titleFa: 'یک جمله دربارهٔ دانشگاه',
+          bodyFa: 'だいがくは きれいです。\ndaigaku wa kiree desu',
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: دو صفت',
+          itemsFa: [
+            '«おなじ» یعنی «همان، یکسان» و پیش از اسم می‌آید: «おなじ だいがく» یعنی «همان دانشگاه».',
+            '«きれい» یعنی «زیبا» یا «تمیز» و پس از اسم با «です» می‌آید: «だいがくは きれいです。»',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-04-vocab-work',
+      type: 'vocab',
+      titleFa: 'کار، شرکت و پیوندِ آن‌ها: かいしゃ・しごと・あした・の',
+      objectiveFa: 'واژه‌های «شرکت»، «کار» و «فردا» را می‌شناسد و با «の» آن‌ها را به هم پیوند می‌دهد.',
+      core: true,
+      order: 4,
+      prerequisites: ['stn-l02-01-anchor', 'stn-l02-03-vocab-adjectives'],
+      lineRefs: ['s-n5-lesson-02-l5'],
+      objectiveCode: 'OBJ-N5-LESSON-02-4',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-04-vocab-work:encounter',
+        'n5-lesson-02:stn-l02-04-vocab-work:form',
+        'n5-lesson-02:stn-l02-04-vocab-work:meaning',
+        'n5-lesson-02:stn-l02-04-vocab-work:meaning',
+        'n5-lesson-02:stn-l02-04-vocab-work:meaning',
+        'n5-lesson-02:stn-l02-04-vocab-work:situation',
+        'n5-lesson-02:stn-l02-04-vocab-work:build',
+        'n5-lesson-02:stn-l02-04-vocab-work:exit',
+      ],
+      estMinutes: 6,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'برگه‌های کارِ فردا',
+          bodyFa:
+            'این جملهٔ راج است: «این مدارکِ کارِ فرداست.» در آن «あした» یعنی «فردا»؛ واژه‌های تازه و نشانهٔ پیوندِ اسم‌ها را در ادامه می‌آموزی.\nこれ、あしたの しごとの しりょうです。\nkore, ashita no shigoto no shiryou desu\nعبارت کلیدی: あした',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: 'واژه‌های کار و پیوند با «の»',
+          bodyFa:
+            '«かいしゃ» یعنی «شرکت»، «しごと» یعنی «کار» و «あした» یعنی «فردا». نشانهٔ «の» دو اسم را به هم وصل می‌کند: «かいしゃの しごと» یعنی «کارِ شرکت» و «あしたの しごと» یعنی «کارِ فردا».\nかいしゃの しごと。あしたの しごと。\nkaisha no shigoto. ashita no shigoto\nعبارت کلیدی: の',
         },
         {
           kind: 'vocab-card',
@@ -837,103 +1583,27 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           wordId: 'voc-no',
         },
         {
+          kind: 'vocab-card',
+          id: 'wcard-voc-kaisha',
+          wordId: 'voc-kaisha',
+        },
+        {
           kind: 'exercise',
           id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-03-vocab-onaji-m1'],
+          exerciseIds: ['ex-stn-l02-04-vocab-work-m1'],
         },
         {
           kind: 'scene',
           id: 'sc-m1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'やまださんは ＿＿ の ひとです。',
+          titleFa: 'جایی که مالِ راج‌سان است',
+          bodyFa: 'わたしの かいしゃです。\nwatashi no kaisha desu',
         },
         {
           kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'دو اسم، یک نشان',
+          id: 'sc-f2',
+          titleFa: 'واژهٔ «فردا»',
           bodyFa:
-            'در این فصل «の» بین دو اسم می‌نشیند و اسم اول را به دومی وصل می‌کند: «かいしゃの ひと» یعنی «کارمندِ شرکت». در ژاپنی اول «شرکت» می‌آید و بعد «کارمند»، ولی در فارسی برعکس است.\n会社の ひとです。\nかいしゃの ひとです。\nعبارت کلیدی: の',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-c1',
-          exerciseIds: ['ex-stn-l02a-03-vocab-onaji-c1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-c1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'ラジさん ＿＿ かいしゃです。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-03-vocab-onaji-b1'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-03-vocab-onaji-x1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-x1',
-          titleFa: 'جمع‌بندی',
-          bodyFa:
-            'حالا هر سه واژهٔ این بخش را با هم به‌کار می‌بری. به ترتیب اسم‌ها دقت کن: در ژاپنی اسمی که دربارهٔ آن حرف می‌زنیم آخر می‌آید و در فارسی اول.',
-        },
-        {
-          kind: 'wrap-up',
-          id: 'wrap-x1',
-          titleFa: 'آنچه در این بخش دیدی',
-          itemsFa: [
-            '«おなじ» یعنی «همان» و در این فصل پیش از اسم می‌آید: «おなじ かいしゃ» یعنی «همان شرکت».',
-            '«かいしゃ» یعنی «شرکت»؛ راج و یامادا در یک شرکت کار می‌کنند.',
-            '«の» دو اسم را به هم وصل می‌کند و ترتیب با فارسی برعکس است: «かいしゃの ひと» یعنی «کارمندِ شرکت».',
-          ],
-        },
-      ],
-      fsrsItems: [],
-    },
-    {
-      slug: 'stn-l02a-04-vocab-aa',
-      type: 'vocab',
-      titleFa: 'واکنشِ یامادا، واژهٔ فردا',
-      objectiveFa:
-        'در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «あした» و «は» به‌کار می‌برد و «ああ» را از «はい» و از واکنشِ پرسشیِ فصل قبل جدا می‌کند.',
-      core: true,
-      order: 4,
-      prerequisites: ['stn-l02a-03-vocab-onaji'],
-      lineRefs: ['s-n5-lesson-02-l4', 's-n5-lesson-02-l5'],
-      objectiveCode: 'OBJ-N5-LESSON-02-4',
-      teachesConcepts: [
-        'n5-lesson-02:stn-l02a-04-vocab-aa:encounter',
-        'n5-lesson-02:stn-l02a-04-vocab-aa:meaning',
-        'n5-lesson-02:stn-l02a-04-vocab-aa:situation',
-        'n5-lesson-02:stn-l02a-04-vocab-aa:collocation',
-        'n5-lesson-02:stn-l02a-04-vocab-aa:build',
-        'n5-lesson-02:stn-l02a-04-vocab-aa:exit',
-      ],
-      estMinutes: 5,
-      estLoad: 'light',
-      completion: {
-        kind: 'task_completed',
-      },
-      mastery: {
-        threshold: 0.7,
-      },
-      blocks: [
-        {
-          kind: 'scene',
-          id: 'sc-e0',
-          titleFa: 'یامادا راج را شناخت',
-          bodyFa:
-            'یامادا نام راج را شنیده و او را می‌شناسد. پیش از سلام‌کردن یک واژهٔ کوتاه می‌گوید که نشان می‌دهد راج را شناخته است. این واژه را در جمله پیدا کن.\nああ、ラジさん、こんにちは。\nعبارت کلیدی: ああ',
-        },
-        {
-          kind: 'vocab-card',
-          id: 'wcard-voc-aa',
-          wordId: 'voc-aa',
+            '«あした» یعنی «فردا»، روزِ بعد از امروز. این واژه پیش از اسم می‌آید و با نشانهٔ پیوندِ «の» به آن وصل می‌شود: «あしたの しごと» یعنی «کارِ فردا».\nあしたの しごと\nashita no shigoto\nعبارت کلیدی: あした',
         },
         {
           kind: 'vocab-card',
@@ -941,526 +1611,68 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
           wordId: 'voc-ashita',
         },
         {
-          kind: 'exercise',
-          id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-04-vocab-aa-m1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-m1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ わかりました。',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'برگه‌های راج برای فردا',
-          bodyFa:
-            'راج می‌گوید این برگه‌ها برای کارِ فردا هستند. وقتی «فردا» موضوعِ جمله است با «は» می‌آید: «あしたは かいしゃです。» یعنی «فردا در شرکت هستم». وقتی اسمی را توصیف می‌کند با «の» می‌آید؛ مانند جملهٔ راج.\nこれ、あしたの しごとの しりょうです。\nعبارت کلیدی: あした',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-c1',
-          exerciseIds: ['ex-stn-l02a-04-vocab-aa-c1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-c1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ は だいがくですか。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-04-vocab-aa-b1'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-04-vocab-aa-x1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-x1',
-          titleFa: 'جمع‌بندی',
-          bodyFa:
-            'در این بخش دو واژه را دیدی: واژهٔ واکنشِ یامادا و واژهٔ «فردا». به جای «あした» در جمله و به نشانه‌ای که پس از آن می‌آید دقت کن.',
-        },
-        {
-          kind: 'wrap-up',
-          id: 'wrap-x1',
-          titleFa: 'آنچه در این بخش دیدی',
-          itemsFa: [
-            'واژهٔ واکنش: وقتی کسی را می‌شناسی یا چیزی را می‌فهمی، با «ああ» نشان می‌دهی؛ مثل «ああ、ラジさん、こんにちは。»',
-            '«あした» یعنی «فردا». وقتی موضوعِ جمله است با «は» می‌آید: «あしたは かいしゃです。» یعنی «فردا در شرکت هستم».',
-            'وقتی «あした» اسمی را توصیف می‌کند با «の» می‌آید؛ مثل جملهٔ راج.',
-          ],
-        },
-      ],
-      fsrsItems: [],
-    },
-    {
-      slug: 'stn-l02a-05-vocab-shigoto',
-      type: 'vocab',
-      titleFa: 'کارِ فردا و مدارکش',
-      objectiveFa:
-        'واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.',
-      core: true,
-      order: 5,
-      prerequisites: ['stn-l02a-04-vocab-aa'],
-      lineRefs: ['s-n5-lesson-02-l5'],
-      objectiveCode: 'OBJ-N5-LESSON-02-5',
-      teachesConcepts: [
-        'n5-lesson-02:stn-l02a-05-vocab-shigoto:encounter',
-        'n5-lesson-02:stn-l02a-05-vocab-shigoto:meaning',
-        'n5-lesson-02:stn-l02a-05-vocab-shigoto:situation',
-        'n5-lesson-02:stn-l02a-05-vocab-shigoto:situation',
-        'n5-lesson-02:stn-l02a-05-vocab-shigoto:collocation',
-        'n5-lesson-02:stn-l02a-05-vocab-shigoto:build',
-        'n5-lesson-02:stn-l02a-05-vocab-shigoto:exit',
-      ],
-      estMinutes: 5,
-      estLoad: 'light',
-      completion: {
-        kind: 'task_completed',
-      },
-      mastery: {
-        threshold: 0.7,
-      },
-      blocks: [
-        {
-          kind: 'scene',
-          id: 'sc-e0',
-          titleFa: 'برگه‌هایی برای کارِ فردا',
-          bodyFa:
-            'راج چیزی را به یامادا می‌دهد و در همان جمله می‌گوید آن چیست و برای چه روزی است. دو واژهٔ این جمله را ببین: چیزی که آورده و کاری که برای آن آورده است.\nこれ、あしたの しごとの しりょうです。\nعبارت کلیدی: しごとの しりょう',
-        },
-        {
           kind: 'vocab-card',
           id: 'wcard-voc-shigoto',
           wordId: 'voc-shigoto',
         },
         {
-          kind: 'vocab-card',
-          id: 'wcard-voc-shiryoo',
-          wordId: 'voc-shiryoo',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-05-vocab-shigoto-m1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'کار و جایی که در آن کار می‌کنی',
-          bodyFa:
-            '«しごと» کاری است که انجام می‌دهی و «かいしゃ» جایی است که در آن کار می‌کنی. راج و یامادا همکارند؛ یعنی در یک شرکت کار می‌کنند.\n会社の 仕事です。\nかいしゃの しごとです。\nعبارت کلیدی: 仕事',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-s2',
-          titleFa: 'برگه‌ها و فایل‌های کار',
-          bodyFa:
-            '«しりょう» برگه‌ها و فایل‌هایی است که برای یک کار لازم است. راج آن‌ها را برای کارِ فردا آورده است؛ «しごと» کاری است که انجام می‌دهی و «しりょう» چیزی است که برای آن کار لازم داری.\nやまださんの 仕事の 資料です。\nやまださんの しごとの しりょうです。\nعبارت کلیدی: 資料',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-c1',
-          exerciseIds: ['ex-stn-l02a-05-vocab-shigoto-c1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-c1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'あしたの ＿＿ です。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-05-vocab-shigoto-b1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-b1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'かいしゃの ＿＿',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-05-vocab-shigoto-x1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-x1',
-          titleFa: 'جمع‌بندی',
-          bodyFa:
-            'در این جمله «しごと» با «かいしゃ» زنجیر شده و «あした» هم به کار رفته. جمله را بخش‌به‌بخش به فارسی ترجمه کن و به ترتیب اسم‌ها دقت کن.',
-        },
-        {
-          kind: 'wrap-up',
-          id: 'wrap-x1',
-          titleFa: 'آنچه در این بخش دیدی',
-          itemsFa: [
-            '«しごと» کاری است که انجام می‌دهی؛ «かいしゃ» جایی است که در آن کار می‌کنی.',
-            '«しりょう» برگه‌ها و اطلاعاتِ لازم برای کار است: «しごとの しりょう» یعنی «مدارکِ کار».',
-            'چند اسم را می‌توان با «の» زنجیر کرد: «かいしゃの しごとの しりょう» یعنی «مدارکِ کارِ شرکت».',
-          ],
-        },
-      ],
-      fsrsItems: [],
-    },
-    {
-      slug: 'stn-l02a-06-vocab-hairu',
-      type: 'vocab',
-      titleFa: 'دعوت به داخل و چای مهمان',
-      objectiveFa:
-        'در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.',
-      core: true,
-      order: 6,
-      prerequisites: ['stn-l02a-05-vocab-shigoto'],
-      lineRefs: ['s-n5-lesson-02-l8', 's-n5-lesson-02-l10'],
-      objectiveCode: 'OBJ-N5-LESSON-02-6',
-      teachesConcepts: [
-        'n5-lesson-02:stn-l02a-06-vocab-hairu:encounter',
-        'n5-lesson-02:stn-l02a-06-vocab-hairu:form',
-        'n5-lesson-02:stn-l02a-06-vocab-hairu:meaning',
-        'n5-lesson-02:stn-l02a-06-vocab-hairu:meaning',
-        'n5-lesson-02:stn-l02a-06-vocab-hairu:situation',
-        'n5-lesson-02:stn-l02a-06-vocab-hairu:collocation',
-        'n5-lesson-02:stn-l02a-06-vocab-hairu:build',
-        'n5-lesson-02:stn-l02a-06-vocab-hairu:build',
-        'n5-lesson-02:stn-l02a-06-vocab-hairu:exit',
-      ],
-      estMinutes: 7,
-      estLoad: 'medium',
-      completion: {
-        kind: 'task_completed',
-      },
-      mastery: {
-        threshold: 0.7,
-      },
-      blocks: [
-        {
-          kind: 'scene',
-          id: 'sc-e0',
-          titleFa: 'دعوت یامادا',
-          bodyFa:
-            'یامادا در را باز نگه داشته است و به راج اشاره می‌کند که بیاید داخل. واژهٔ کلیدی این دعوت، فعل تازه‌ای است که در همین بخش می‌بینی و معنایش را می‌آموزی.\nどうぞ はいってください。\nعبارت کلیدی: はいって',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-f1',
-          titleFa: 'شکل اصلی واژه',
-          bodyFa:
-            'این واژه یک فعل است و شکل اصلی‌اش «はいる» است. یامادا در دعوتش شکل دیگری از همین فعل را به‌کار می‌برد که بعداً می‌آموزی؛ فعلاً آن را با «はい» (بله) اشتباه نگیر.\nはいる\nعبارت کلیدی: はいる',
-        },
-        {
-          kind: 'vocab-card',
-          id: 'wcard-voc-hairu',
-          wordId: 'voc-hairu',
-        },
-        {
-          kind: 'vocab-card',
-          id: 'wcard-voc-ocha',
-          wordId: 'voc-ocha',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-06-vocab-hairu-m1'],
-        },
-        {
           kind: 'exercise',
           id: 'blk-ex-m2',
-          exerciseIds: ['ex-stn-l02a-06-vocab-hairu-m2'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'تعارف چای',
-          bodyFa:
-            'راج داخل خانه شده و کنار میز نشسته است. یامادا چای را جلوی او می‌گذارد و با یک جملهٔ کوتاه تعارف می‌کند. واژهٔ کلیدی همان نوشیدنی است که در این بخش دیدی.\nおちゃです。どうぞ。\nعبارت کلیدی: おちゃ',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-c1',
-          exerciseIds: ['ex-stn-l02a-06-vocab-hairu-c1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-c1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ おちゃです。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-06-vocab-hairu-b1'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b2',
-          exerciseIds: ['ex-stn-l02a-06-vocab-hairu-b2'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-06-vocab-hairu-x1'],
-        },
-        {
-          kind: 'wrap-up',
-          id: 'wrap-x1',
-          titleFa: 'جمع‌بندی: دعوت به داخل و چای',
-          itemsFa: [
-            '«はいる» فعل «وارد شدن» است؛ فعلاً آن را در شکل «はいる» می‌شناسی و در دعوتِ یامادا در شکل «はいって» می‌بینی.',
-            '«おちゃ» یعنی چای؛ یامادا هنگام تعارف می‌گوید «おちゃです。» یعنی «چای است».',
-            'برای گفتن «چایِ راج» صاحب اول می‌آید: «ラジさんの おちゃ».',
-          ],
-        },
-      ],
-      fsrsItems: [],
-    },
-    {
-      slug: 'stn-l02a-07-vocab-dare',
-      type: 'vocab',
-      titleFa: 'پرسش دربارهٔ شخصِ عکس',
-      objectiveFa:
-        'با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.',
-      core: true,
-      order: 7,
-      prerequisites: ['stn-l02a-06-vocab-hairu'],
-      lineRefs: ['s-n5-lesson-02-l12'],
-      objectiveCode: 'OBJ-N5-LESSON-02-7',
-      teachesConcepts: [
-        'n5-lesson-02:stn-l02a-07-vocab-dare:encounter',
-        'n5-lesson-02:stn-l02a-07-vocab-dare:meaning',
-        'n5-lesson-02:stn-l02a-07-vocab-dare:meaning',
-        'n5-lesson-02:stn-l02a-07-vocab-dare:situation',
-        'n5-lesson-02:stn-l02a-07-vocab-dare:register',
-        'n5-lesson-02:stn-l02a-07-vocab-dare:build',
-        'n5-lesson-02:stn-l02a-07-vocab-dare:build',
-        'n5-lesson-02:stn-l02a-07-vocab-dare:exit',
-      ],
-      estMinutes: 6,
-      estLoad: 'light',
-      completion: {
-        kind: 'task_completed',
-      },
-      mastery: {
-        threshold: 0.7,
-      },
-      blocks: [
-        {
-          kind: 'scene',
-          id: 'sc-e0',
-          titleFa: 'پرسش آخرِ راج',
-          bodyFa:
-            'راج چای را گرفته و به عکسِ قدیمیِ خانوادهٔ یامادا روی میز نگاه می‌کند. او در عکس یک نفر را نمی‌شناسد و به همان نفر اشاره می‌کند؛ می‌خواهد بپرسد آن شخص کیست.\nこのひとは だれですか。\nعبارت کلیدی: だれ',
-        },
-        {
-          kind: 'vocab-card',
-          id: 'wcard-voc-dare',
-          wordId: 'voc-dare',
-        },
-        {
-          kind: 'vocab-card',
-          id: 'wcard-voc-shashin',
-          wordId: 'voc-shashin',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-07-vocab-dare-m1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-m1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'やまださんは ＿＿ ですか。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-m2',
-          exerciseIds: ['ex-stn-l02a-07-vocab-dare-m2'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'عکس روی میز',
-          bodyFa:
-            'روی میز خانهٔ یامادا، جلوی راج، عکسِ قدیمیِ خانوادهٔ یامادا است. در ژاپنی اول صاحبِ عکس می‌آید و بعد واژهٔ «عکس»؛ این جمله یعنی «این عکسِ یامادا است».\nやまださんの しゃしんです。\nعبارت کلیدی: しゃしん',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-r1',
-          titleFa: 'پرسش مؤدبانه از شخص',
-          bodyFa:
-            'بین همکاران و دوستان از «だれ» استفاده می‌شود. در فصل قبل «あのかたは どなたですか。» را دیدی که مؤدبانه‌تر است؛ برای کسی که با او رسمی حرف می‌زنی «どなたですか。» مناسب‌تر است.',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-07-vocab-dare-b1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-b1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'ラジさんの ＿＿ です。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b2',
-          exerciseIds: ['ex-stn-l02a-07-vocab-dare-b2'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-07-vocab-dare-x1'],
-        },
-        {
-          kind: 'wrap-up',
-          id: 'wrap-x1',
-          titleFa: 'جمع‌بندی: پرسش «چه کسی» و عکس',
-          itemsFa: [
-            '«だれ» واژهٔ پرسش «چه کسی» است و پیش از «ですか» می‌آید: «ラジさんは だれですか。» یعنی «کدام‌یک راج است؟»',
-            '«しゃしん» یعنی عکس؛ برای گفتن «عکسِ راج» اول صاحب می‌آید: «ラジさんの しゃしん».',
-            'بین همکاران و دوستان «だれ» طبیعی است؛ برای مؤدبانه‌تر بودن «どなたですか。» را به‌کار ببر.',
-          ],
-        },
-      ],
-      fsrsItems: [],
-    },
-    {
-      slug: 'stn-l02a-08-vocab-kasa',
-      type: 'vocab',
-      titleFa: 'چترِ خانه و کیفِ مهمان',
-      objectiveFa:
-        'در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.',
-      core: true,
-      order: 8,
-      prerequisites: ['stn-l02a-07-vocab-dare'],
-      lineRefs: ['s-n5-lesson-02-l5'],
-      objectiveCode: 'OBJ-N5-LESSON-02-8',
-      teachesConcepts: [
-        'n5-lesson-02:stn-l02a-08-vocab-kasa:encounter',
-        'n5-lesson-02:stn-l02a-08-vocab-kasa:meaning',
-        'n5-lesson-02:stn-l02a-08-vocab-kasa:meaning',
-        'n5-lesson-02:stn-l02a-08-vocab-kasa:situation',
-        'n5-lesson-02:stn-l02a-08-vocab-kasa:collocation',
-        'n5-lesson-02:stn-l02a-08-vocab-kasa:build',
-        'n5-lesson-02:stn-l02a-08-vocab-kasa:build',
-        'n5-lesson-02:stn-l02a-08-vocab-kasa:exit',
-      ],
-      estMinutes: 6,
-      estLoad: 'light',
-      completion: {
-        kind: 'task_completed',
-      },
-      mastery: {
-        threshold: 0.7,
-      },
-      blocks: [
-        {
-          kind: 'scene',
-          id: 'sc-e0',
-          titleFa: 'کیفِ مهمان',
-          bodyFa:
-            'راج مدارک را در کیفش آورده بود. حالا مدارک روی میز است و کیفِ راج روی صندلیِ کنارِ اوست. یامادا به کیف اشاره می‌کند و می‌پرسد آیا آن کیف مالِ راج است.\nラジさんの かばんですか。\nعبارت کلیدی: かばん',
-        },
-        {
-          kind: 'vocab-card',
-          id: 'wcard-voc-kasa',
-          wordId: 'voc-kasa',
-        },
-        {
-          kind: 'vocab-card',
-          id: 'wcard-voc-kaban',
-          wordId: 'voc-kaban',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-08-vocab-kasa-m1'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-m2',
-          exerciseIds: ['ex-stn-l02a-08-vocab-kasa-m2'],
+          exerciseIds: ['ex-stn-l02-04-vocab-work-m2'],
         },
         {
           kind: 'scene',
           id: 'sc-m2',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'わたしの ＿＿ です。',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'مدارکِ کارِ فردا روی میز',
-          bodyFa:
-            'راج مدارکِ کارِ فردا را با خودش به خانهٔ یامادا آورده است. مدارک حالا روی میز است و راج به آن‌ها اشاره می‌کند و می‌گوید این مدارک برای کارِ فردا هستند.\nこれ、あしたの しごとの しりょうです。',
+          titleFa: 'برنامهٔ روزِ بعد',
+          bodyFa: 'あしたの しごとは おなじです。\nashita no shigoto wa onaji desu',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-c1',
-          exerciseIds: ['ex-stn-l02a-08-vocab-kasa-c1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-c1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'やまださんの ＿＿ ですか。',
+          id: 'blk-ex-q1',
+          exerciseIds: ['ex-stn-l02-04-vocab-work-q1'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-08-vocab-kasa-b1'],
+          exerciseIds: ['ex-stn-l02-04-vocab-work-b1'],
         },
         {
-          kind: 'exercise',
-          id: 'blk-ex-b2',
-          exerciseIds: ['ex-stn-l02a-08-vocab-kasa-b2'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-08-vocab-kasa-x1'],
+          kind: 'scene',
+          id: 'sc-b1',
+          titleFa: 'پیوندِ دو اسم',
+          bodyFa: 'かいしゃの しごとです。\nkaisha no shigoto desu',
         },
         {
           kind: 'wrap-up',
           id: 'wrap-x1',
-          titleFa: 'جمع‌بندی: چتر و کیف با نشانِ پیوند',
+          titleFa: 'جمع‌بندی: کار و شرکت',
           itemsFa: [
-            '«かさ» یعنی چتر و «かばん» یعنی کیف؛ خوانش‌شان را جدا یاد بگیر.',
-            'برای گفتن «چترِ یامادا» صاحب اول می‌آید: «やまださんの かさ»؛ برای «کیفِ من» می‌گویی «わたしの かばん».',
-            'با «では ありません» رد می‌کنی: «わたしの かばんでは ありません。» یعنی «کیفِ من نیست».',
+            '«かいしゃ» یعنی «شرکت»؛ «しごと» یعنی «کار، شغل»؛ «あした» یعنی «فردا».',
+            'با نشانهٔ پیوندِ «の» اسم‌ها به هم وصل می‌شوند: «かいしゃの しごと» یعنی «کارِ شرکت».',
           ],
         },
       ],
       fsrsItems: [],
     },
     {
-      slug: 'stn-l02a-09-vocab-zasshi',
+      slug: 'stn-l02-05-vocab-desk',
       type: 'vocab',
-      titleFa: 'مجله و روزنامه',
+      titleFa: 'روی میز: ざっし・しんぶん・しゃしん・しりょう',
       objectiveFa:
-        'در جملهٔ کوتاه، «ざっし» و «しんぶん» را به‌کار می‌برد و مجله را از روزنامه و مدارکِ کار جدا می‌کند.',
+        'واژه‌های «مجله»، «روزنامه»، «عکس» و «مدارک» را می‌شناسد و دربارهٔ آن‌ها با نشانهٔ پیوند «の» و «です» جملهٔ کوتاه می‌سازد.',
       core: true,
-      order: 9,
-      prerequisites: ['stn-l02a-08-vocab-kasa'],
-      lineRefs: ['s-n5-lesson-02-l5'],
-      objectiveCode: 'OBJ-N5-LESSON-02-9',
+      order: 5,
+      prerequisites: ['stn-l02-01-anchor', 'stn-l02-04-vocab-work'],
+      lineRefs: ['s-n5-lesson-02-l11'],
+      objectiveCode: 'OBJ-N5-LESSON-02-5',
       teachesConcepts: [
-        'n5-lesson-02:stn-l02a-09-vocab-zasshi:encounter',
-        'n5-lesson-02:stn-l02a-09-vocab-zasshi:meaning',
-        'n5-lesson-02:stn-l02a-09-vocab-zasshi:meaning',
-        'n5-lesson-02:stn-l02a-09-vocab-zasshi:situation',
-        'n5-lesson-02:stn-l02a-09-vocab-zasshi:build',
-        'n5-lesson-02:stn-l02a-09-vocab-zasshi:build',
-        'n5-lesson-02:stn-l02a-09-vocab-zasshi:exit',
+        'n5-lesson-02:stn-l02-05-vocab-desk:encounter',
+        'n5-lesson-02:stn-l02-05-vocab-desk:form',
+        'n5-lesson-02:stn-l02-05-vocab-desk:meaning',
+        'n5-lesson-02:stn-l02-05-vocab-desk:meaning',
+        'n5-lesson-02:stn-l02-05-vocab-desk:situation',
+        'n5-lesson-02:stn-l02-05-vocab-desk:build',
+        'n5-lesson-02:stn-l02-05-vocab-desk:exit',
       ],
       estMinutes: 5,
       estLoad: 'light',
@@ -1474,9 +1686,16 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-e0',
-          titleFa: 'چیزهای روی میز',
+          titleFa: 'نگاهِ راج به عکسِ روی میز',
           bodyFa:
-            'مدارکِ کار، که راج در کیفش آورده بود، حالا روی میزِ یامادا است. کنار مدارک یک مجلهٔ رنگی و روزنامهٔ امروز دیده می‌شود. نامِ ژاپنی این دو چیزِ چاپی، موضوع این بخش است.\nこれ、あしたの しごとの しりょうです。',
+            'این جملهٔ راج در خانهٔ آندو است: «ممنونم. می‌خورم. این شخص کیست؟» در این بخش چهار واژه برای چیز‌هایی می‌آموزی که روی میز می‌گذارند: دو نشریه، یک عکس و مدارک.\nありがとうございます。いただきます。このひとは だれですか。\narigatou gozaimasu. itadakimasu. kono hito wa dare desu ka\nعبارت کلیدی: このひとは だれですか',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: 'مجله، روزنامه، عکس و مدارک',
+          bodyFa:
+            '«ざっし» یعنی «مجله»: نشریه‌ای هفتگی یا ماهانه. «しんぶん» یعنی «روزنامه»: هر روز چاپ می‌شود و اخبارِ روز را دارد. «しゃしん» یعنی «عکس»: تصویری که با دوربین گرفته می‌شود. «しりょう» یعنی «مدارک»: برگه‌ها و فایل‌های لازم برای یک کار.\nざっし・しんぶん・しゃしん・しりょう\nzasshi shinbun shashin shiryou\nعبارت کلیدی: ざっし',
         },
         {
           kind: 'vocab-card',
@@ -1491,85 +1710,81 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'exercise',
           id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-09-vocab-zasshi-m1'],
+          exerciseIds: ['ex-stn-l02-05-vocab-desk-m1'],
         },
         {
           kind: 'scene',
           id: 'sc-m1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ です。',
+          titleFa: 'از آنِ راج‌سان',
+          bodyFa: 'わたしの ざっしです。\nwatashi no zasshi desu',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-shashin',
+          wordId: 'voc-shashin',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-shiryou',
+          wordId: 'voc-shiryou',
         },
         {
           kind: 'exercise',
           id: 'blk-ex-m2',
-          exerciseIds: ['ex-stn-l02a-09-vocab-zasshi-m2'],
+          exerciseIds: ['ex-stn-l02-05-vocab-desk-m2'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-q1',
+          exerciseIds: ['ex-stn-l02-05-vocab-desk-q1'],
         },
         {
           kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'نشریهٔ روزانه و ماهانه',
-          bodyFa:
-            'روزنامه معمولاً هر روز چاپ می‌شود و خبرهای تازه دارد. مجله معمولاً هفتگی یا ماهانه است و تصویرهای رنگی بیشتری دارد. هر دو را روی میز خانه، در کیوسک و در قطار می‌بینی.',
+          id: 'sc-q1',
+          titleFa: 'کارِ فردا',
+          bodyFa: 'あしたの しごとです。\nashita no shigoto desu',
         },
         {
           kind: 'exercise',
           id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-09-vocab-zasshi-b1'],
+          exerciseIds: ['ex-stn-l02-05-vocab-desk-b1'],
         },
         {
           kind: 'scene',
           id: 'sc-b1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'わたしの ＿＿ です。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b2',
-          exerciseIds: ['ex-stn-l02a-09-vocab-zasshi-b2'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-09-vocab-zasshi-x1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-x1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'やまださん： ＿＿ では ありません。 しんぶんです。',
+          titleFa: 'این مالِ توست',
+          bodyFa: 'わたしの ざっしです。\nwatashi no zasshi desu',
         },
         {
           kind: 'wrap-up',
           id: 'wrap-x1',
-          titleFa: 'جمع‌بندی: مجله و روزنامه',
+          titleFa: 'جمع‌بندی: روی میز',
           itemsFa: [
-            '«ざっし» یعنی مجله؛ نشریه‌ای رنگی که معمولاً هفتگی یا ماهانه چاپ می‌شود.',
-            '«しんぶん» یعنی روزنامه؛ هر روز چاپ می‌شود و خبرهای تازه دارد.',
-            'هر دو اسم‌اند و مثل بقیهٔ اسم‌ها با «です» می‌آیند: «わたしの ざっしです。»',
+            '«ざっし» یعنی «مجله»؛ «しんぶん» یعنی «روزنامه»؛ «しゃしん» یعنی «عکس»؛ «しりょう» یعنی «مدارک».',
+            'با نشانهٔ پیوند «の» صاحب را به چیز وصل می‌کنی: «ラジさんの ざっし» یعنی «مجلهٔ راج‌سان».',
           ],
         },
       ],
       fsrsItems: [],
     },
     {
-      slug: 'stn-l02a-10-vocab-drinks',
+      slug: 'stn-l02-06-vocab-bag',
       type: 'vocab',
-      titleFa: 'آب، چای سیاه و آب‌میوه',
+      titleFa: 'کیف و چتر: かばん・かさ',
       objectiveFa:
-        'در جملهٔ کوتاه، نوشیدنی‌های «みず»، «こうちゃ» و «ジュース» را نام می‌برد و چای سیاه را از چایِ سبز جدا می‌کند.',
+        'واژه‌های «کیف» و «چتر» را می‌شناسد و در موقعیتِ رسیدن به خانهٔ کسی، آن‌ها را در جملهٔ کوتاه به‌کار می‌برد.',
       core: true,
-      order: 10,
-      prerequisites: ['stn-l02a-09-vocab-zasshi'],
-      lineRefs: ['s-n5-lesson-02-l10'],
-      objectiveCode: 'OBJ-N5-LESSON-02-10',
+      order: 6,
+      prerequisites: ['stn-l02-01-anchor', 'stn-l02-05-vocab-desk'],
+      lineRefs: ['s-n5-lesson-02-l9'],
+      objectiveCode: 'OBJ-N5-LESSON-02-6',
       teachesConcepts: [
-        'n5-lesson-02:stn-l02a-10-vocab-drinks:encounter',
-        'n5-lesson-02:stn-l02a-10-vocab-drinks:meaning',
-        'n5-lesson-02:stn-l02a-10-vocab-drinks:meaning',
-        'n5-lesson-02:stn-l02a-10-vocab-drinks:situation',
-        'n5-lesson-02:stn-l02a-10-vocab-drinks:build',
-        'n5-lesson-02:stn-l02a-10-vocab-drinks:build',
-        'n5-lesson-02:stn-l02a-10-vocab-drinks:exit',
+        'n5-lesson-02:stn-l02-06-vocab-bag:encounter',
+        'n5-lesson-02:stn-l02-06-vocab-bag:form',
+        'n5-lesson-02:stn-l02-06-vocab-bag:meaning',
+        'n5-lesson-02:stn-l02-06-vocab-bag:situation',
+        'n5-lesson-02:stn-l02-06-vocab-bag:build',
+        'n5-lesson-02:stn-l02-06-vocab-bag:exit',
       ],
       estMinutes: 5,
       estLoad: 'light',
@@ -1583,14 +1798,129 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-e0',
-          titleFa: 'نوشیدنی‌های روی میز',
+          titleFa: 'واژهٔ مهمان هنگام ورود',
           bodyFa:
-            'یامادا چای را تعارف می‌کند. روی میزِ او نوشیدنی‌های دیگری هم دیده می‌شود: آب، چای سیاه و آب‌میوه. نام ژاپنی این سه را یاد می‌گیری و «چای سیاه» را از «چای» جدا می‌کنی.\nおちゃです。どうぞ。\nعبارت کلیدی: おちゃ',
+            'این جملهٔ راج است و یعنی «ببخشید که مزاحم می‌شوم». مهمان هنگام ورود آن را می‌گوید. در این بخش نامِ ژاپنیِ کیف و چتر را می‌آموزی.\nおじゃまします。\nojama shimasu\nعبارت کلیدی: おじゃまします',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: 'کیف و چتر',
+          bodyFa:
+            '«かばん» یعنی «کیف»: چیزی که در دست می‌گیری و وسایلت را در آن می‌گذاری. «かさ» یعنی «چتر»: در روزِ بارانی آن را بالای سر باز می‌کنی.\nかばん・かさ\nkaban kasa\nعبارت کلیدی: かさ',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-kaban',
+          wordId: 'voc-kaban',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-kasa',
+          wordId: 'voc-kasa',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-06-vocab-bag-m1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'چیزی در دستِ راج',
+          bodyFa: 'わたしの かばんです。\nwatashi no kaban desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-06-vocab-bag-m2'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-06-vocab-bag-b1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-b1',
+          titleFa: 'در روزِ بارانی',
+          bodyFa: 'わたしの かさです。\nwatashi no kasa desu',
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: کیف و چتر',
+          itemsFa: [
+            '«かばん» یعنی «کیف، کیف دستی»؛ «かさ» یعنی «چتر».',
+            'با نشانهٔ پیوند «の» چیز را به صاحبش وصل می‌کنی: «わたしの かさ» یعنی «چترِ من».',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-07-vocab-drinks',
+      type: 'vocab',
+      titleFa: 'نوشیدنی‌ها: おちゃ・みず・こうちゃ・ジュース',
+      objectiveFa:
+        'واژه‌های «چای»، «آب»، «چای سیاه» و «آب‌میوه» را می‌شناسد و هنگام تعارفِ یک نوشیدنی واژهٔ درست را به‌کار می‌برد.',
+      core: true,
+      order: 7,
+      prerequisites: ['stn-l02-01-anchor', 'stn-l02-02-vocab-host'],
+      lineRefs: ['s-n5-lesson-02-l10'],
+      objectiveCode: 'OBJ-N5-LESSON-02-7',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-07-vocab-drinks:encounter',
+        'n5-lesson-02:stn-l02-07-vocab-drinks:form',
+        'n5-lesson-02:stn-l02-07-vocab-drinks:meaning',
+        'n5-lesson-02:stn-l02-07-vocab-drinks:meaning',
+        'n5-lesson-02:stn-l02-07-vocab-drinks:situation',
+        'n5-lesson-02:stn-l02-07-vocab-drinks:build',
+        'n5-lesson-02:stn-l02-07-vocab-drinks:exit',
+      ],
+      estMinutes: 5,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'تعارفِ چای توسط آندو',
+          bodyFa:
+            'این جملهٔ آندو، میزبان، است و یعنی «چای است؛ بفرمایید.» در این بخش چهار واژهٔ نوشیدنی می‌آموزی؛ «おちゃ» با پیشوندِ مؤدبانهٔ «お» می‌آید.\nおちゃです。どうぞ。\nocha desu. douzo\nعبارت کلیدی: おちゃ',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: 'چای، آب، چای سیاه و آب‌میوه',
+          bodyFa:
+            '«おちゃ» یعنی «چای»؛ پیشوندِ «お» آن را مؤدبانه می‌کند. «みず» یعنی «آب». «こうちゃ» چایِ سیاه است و جزءِ «ちゃ» در آن یعنی چای؛ «ジュース» آب‌میوه است، واژه‌ای وارداتی که با کاتاکانا نوشته می‌شود.\nおちゃ・みず・こうちゃ・ジュース\nocha mizu koucha juusu\nعبارت کلیدی: みず',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-ocha',
+          wordId: 'voc-ocha',
         },
         {
           kind: 'vocab-card',
           id: 'wcard-voc-mizu',
           wordId: 'voc-mizu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-07-vocab-drinks-m1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'پیشکشِ آندو به راج',
+          bodyFa: 'ラジさん、みずです。\nraji san, mizu desu',
         },
         {
           kind: 'vocab-card',
@@ -1604,92 +1934,61 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-10-vocab-drinks-m1'],
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-07-vocab-drinks-m2'],
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-m2',
-          exerciseIds: ['ex-stn-l02a-10-vocab-drinks-m2'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-m2',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ です。',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'چایِ سبز، چایِ سیاه و دو نوشیدنیِ دیگر',
-          bodyFa:
-            '«おちゃ» که یامادا تعارف کرد، معمولاً چایِ سبز ژاپنی است و حرفِ نخستش نشانهٔ ادب است. «こうちゃ» چای سیاه است و با برگ‌های تخمیرشده دم می‌شود. «みず» آب است و «ジュース» با کاتاکانا نوشته می‌شود.',
+          id: 'blk-ex-q1',
+          exerciseIds: ['ex-stn-l02-07-vocab-drinks-q1'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-10-vocab-drinks-b1'],
+          exerciseIds: ['ex-stn-l02-07-vocab-drinks-b1'],
         },
         {
           kind: 'scene',
           id: 'sc-b1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'ラジさんの ＿＿ ですか。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b2',
-          exerciseIds: ['ex-stn-l02a-10-vocab-drinks-b2'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-b2',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'ラジさん： ジュースですか。 やまださん： いいえ、 ＿＿ です。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-10-vocab-drinks-x1'],
+          titleFa: 'پیشکشِ میزبان',
+          bodyFa: 'ラジさん、みずです。\nraji san, mizu desu',
         },
         {
           kind: 'wrap-up',
           id: 'wrap-x1',
-          titleFa: 'جمع‌بندی: سه نوشیدنی',
+          titleFa: 'جمع‌بندی: چهار نوشیدنی',
           itemsFa: [
-            '«みず» یعنی آب؛ مایعِ بی‌رنگ و بی‌مزه.',
-            '«こうちゃ» یعنی چای سیاه و با «おちゃ» که معمولاً چای سبز است فرق دارد.',
-            '«ジュース» یعنی آب‌میوه؛ وام‌واژه‌ای که با کاتاکانا نوشته می‌شود.',
+            '«おちゃ» چای، «みず» آب، «こうちゃ» چای سیاه و «ジュース» آب‌میوه.',
+            '«おちゃ» با پیشوندِ «お» مؤدبانه می‌شود و «ジュース» با کاتاکانا نوشته می‌شود.',
+            'تعارف: «おちゃです。どうぞ。» یعنی «چای است؛ بفرمایید».',
           ],
         },
       ],
       fsrsItems: [],
     },
     {
-      slug: 'stn-l02a-11-grammar-kono',
-      type: 'grammar',
-      titleFa: 'اشاره با نامِ چیز',
+      slug: 'stn-l02-08-expr-entering',
+      type: 'expression',
+      titleFa: 'عبارت‌های ورود: «ごめんください»، «おじゃまします»، «どうぞ はいってください»',
       objectiveFa:
-        'با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز از او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.',
+        'در موقعیت رسیدن به خانهٔ کسی، سه عبارت «ごめんください»، «おじゃまします» و «どうぞ はいってください» را در جای درست به‌کار می‌برد.',
       core: true,
-      order: 11,
-      prerequisites: ['stn-l02a-10-vocab-drinks', 'stn-l02a-07-vocab-dare'],
-      lineRefs: ['s-n5-lesson-02-l12'],
-      objectiveCode: 'OBJ-N5-LESSON-02-11',
+      order: 8,
+      prerequisites: ['stn-l02-02-vocab-host', 'stn-l02-04-vocab-work'],
+      lineRefs: ['s-n5-lesson-02-l1', 's-n5-lesson-02-l8'],
+      objectiveCode: 'OBJ-N5-LESSON-02-8',
       teachesConcepts: [
-        'gr-kono-sono-ano',
-        'n5-lesson-02:stn-l02a-11-grammar-kono:notice',
-        'n5-lesson-02:stn-l02a-11-grammar-kono:function',
-        'n5-lesson-02:stn-l02a-11-grammar-kono:function',
-        'n5-lesson-02:stn-l02a-11-grammar-kono:form',
-        'n5-lesson-02:stn-l02a-11-grammar-kono:examples',
-        'n5-lesson-02:stn-l02a-11-grammar-kono:contrast',
-        'n5-lesson-02:stn-l02a-11-grammar-kono:build',
-        'n5-lesson-02:stn-l02a-11-grammar-kono:build',
-        'n5-lesson-02:stn-l02a-11-grammar-kono:exit',
+        'n5-lesson-02:stn-l02-08-expr-entering:encounter',
+        'n5-lesson-02:stn-l02-08-expr-entering:meaning',
+        'n5-lesson-02:stn-l02-08-expr-entering:meaning',
+        'n5-lesson-02:stn-l02-08-expr-entering:situation',
+        'n5-lesson-02:stn-l02-08-expr-entering:collocation',
+        'n5-lesson-02:stn-l02-08-expr-entering:register',
+        'n5-lesson-02:stn-l02-08-expr-entering:build',
+        'n5-lesson-02:stn-l02-08-expr-entering:exit',
       ],
-      estMinutes: 7,
-      estLoad: 'medium',
+      estMinutes: 6,
+      estLoad: 'light',
       completion: {
         kind: 'task_completed',
       },
@@ -1698,142 +1997,223 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       blocks: [
         {
-          kind: 'rule-card',
-          id: 'rc-k0',
-          patternJa: 'このひとは だれですか。',
-          titleFa: 'آخرین پرسش راج',
+          kind: 'scene',
+          id: 'sc-n0',
+          titleFa: 'پشت درِ خانهٔ آندو',
           bodyFa:
-            'راج به عکسی روی میز نگاه می‌کند، به یکی از افرادش اشاره می‌کند و می‌پرسد چه کسی است. به بخش رنگی توجه کن.\nこのひとは だれですか。',
+            'این حرفِ راج، مهمان، است، وقتی پشت درِ بسته ایستاده و در زده است: «ببخشید، اجازهٔ ورود می‌خواهم.» میزبان در پاسخ می‌پرسد: «はい。どなたですか。» یعنی «بله، کیستید؟»\nごめんください。\ngomen kudasai\nعبارت کلیدی: ごめんください',
         },
         {
-          kind: 'rule-card',
-          id: 'rc-k1',
-          patternJa: 'このひと ・ そのひと ・ あのひと ・ どのひと',
-          titleFa: 'پیش از نام، یک اشاره‌گر',
-          bodyFa:
-            'وقتی نام چیزی یا کسی را می‌دانی و می‌خواهی بگویی «این …» یا «آن …»، پیش از نامش یک اشاره‌گر می‌گذاری. کدام اشاره‌گر؟ به فاصلهٔ آن چیز از تو و از شنونده بستگی دارد.\nこのひと ・ そのひと ・ あのひと ・ どのひと',
+          kind: 'expression-card',
+          id: 'ecard-chrk-gomen-kudasai',
+          expressionId: 'chrk-gomen-kudasai',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-k2',
-          exerciseIds: ['ex-stn-l02a-11-grammar-kono-k2'],
-        },
-        {
-          kind: 'rule-card',
-          id: 'rc-k3',
-          patternJa: 'このひと ・ そのひと ・ あのひと ・ どのひと',
-          titleFa: 'اشاره‌گرها و فاصله‌ها',
-          bodyFa:
-            'به جدول نگاه کن: هر اشاره‌گر پیش از نام یک چیز یا شخص می‌نشیند. انتخابت با فاصلهٔ آن چیز از گوینده و شنونده تعیین می‌شود؛ برای «کدام …؟» هم نام چیز را می‌آوری.',
-          structureTable: {
-            headers: ['اشاره‌گر', 'فاصله', 'مثال'],
-            rows: [
-              ['この', 'نزدیک گوینده', 'このかさ'],
-              ['その', 'نزدیک شنونده', 'そのかさ'],
-              ['あの', 'دور از گوینده و شنونده', 'あのかさ'],
-              ['どの', 'پرسشِ «کدام …؟»', 'どのしんぶんですか。'],
-            ],
-            dir: 'ltr',
-          },
-        },
-        {
-          kind: 'example-set',
-          id: 'ex-k4',
-          examples: [
-            {
-              id: 'k4-e0',
-              role: 'anchor',
-              ja: 'このひとは だれですか。',
-              reading: 'このひとは だれですか。',
-              fa: 'این شخص کیست؟',
-            },
-            {
-              id: 'k4-e1',
-              role: 'near',
-              ja: 'このひとは ラジさんです。',
-              reading: 'このひとは ラジさんです。',
-              fa: 'این شخص راج است.',
-            },
-            {
-              id: 'k4-e2',
-              role: 'varied',
-              ja: 'そのひとは ラジさんです。',
-              reading: 'そのひとは ラジさんです。',
-              fa: 'آن شخصِ نزدیک تو، راج است.',
-            },
-            {
-              id: 'k4-e3',
-              role: 'faded',
-              ja: '＿＿ ひとは ラジさんです。',
-              reading: '＿＿ ひとは ラジさんです。',
-              fa: 'آن شخصِ نزدیک تو، راج است.',
-            },
-          ],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-k5',
-          exerciseIds: ['ex-stn-l02a-11-grammar-kono-k5'],
+          id: 'blk-ex-f1',
+          exerciseIds: ['ex-stn-l02-08-expr-entering-f1'],
         },
         {
           kind: 'scene',
-          id: 'sc-k5',
-          titleFa: 'دو خطای رایج',
+          id: 'sc-f2',
+          titleFa: 'دعوت میزبان به داخل',
           bodyFa:
-            '«どの» تنها نمی‌ماند و پیش از اسم می‌آید: «どの ですか。» نادرست است؛ «どのしんぶんですか。» درست است. فاصله را بسنج: عکس در دست خودت است، پس «このしゃしん» درست است؛ اگر عکس نزدیک شنونده باشد، «そのしゃしん» درست می‌شود.\n＿＿ わたしの かばんです。',
+            'میزبان در را باز نگه می‌دارد و به مهمانِ بیرون می‌گوید: «بفرمایید وارد شوید.» مهمان هنگام ورود در پاسخ می‌گوید «おじゃまします。» یعنی «ببخشید که مزاحم می‌شوم».\nどうぞ はいってください。\ndouzo haitte kudasai\nعبارت کلیدی: どうぞ はいってください',
+        },
+        {
+          kind: 'expression-card',
+          id: 'ecard-chrk-dozo-haitte-kudasai',
+          expressionId: 'chrk-dozo-haitte-kudasai',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-f3',
+          exerciseIds: ['ex-stn-l02-08-expr-entering-f3'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'ببخشید که مزاحم می‌شوم',
+          bodyFa:
+            'مهمان این حرف را همان لحظه می‌زند که پس از دعوتِ میزبان وارد خانه می‌شود و پس از آن خودش را معرفی می‌کند. پاسخ میزبان بیش‌تر «どうぞ。» و خوش‌آمدگویی است.\nおじゃまします。ラジです。\nojama shimasu. raji desu\nعبارت کلیدی: おじゃまします',
+        },
+        {
+          kind: 'expression-card',
+          id: 'ecard-chrk-ojamashimasu',
+          expressionId: 'chrk-ojamashimasu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-08-expr-entering-m2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m2',
+          titleFa: 'در آستانهٔ در',
+          bodyFa:
+            'ごめんください。どうぞ はいってください。おじゃまします。\ngomen kudasai. douzo haitte kudasai. ojama shimasu',
         },
         {
           kind: 'exercise',
           id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-11-grammar-kono-b1'],
+          exerciseIds: ['ex-stn-l02-08-expr-entering-b1'],
         },
         {
           kind: 'scene',
           id: 'sc-b1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ ですか。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b2',
-          exerciseIds: ['ex-stn-l02a-11-grammar-kono-b2'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-11-grammar-kono-x1'],
+          titleFa: 'پاسخِ میزبان',
+          bodyFa: 'はい、どうぞ はいってください。\nhai, douzo haitte kudasai',
         },
         {
           kind: 'wrap-up',
           id: 'wrap-x1',
-          titleFa: 'جمع‌بندی: اشاره با نام چیز',
+          titleFa: 'جمع‌بندی: عبارت‌های ورود',
           itemsFa: [
-            '«この» برای چیزی نزدیک خودت، «その» برای چیزی نزدیک شنونده و «あの» برای چیزی دور از هر دو.',
-            'این اشاره‌گرها پیش از نام چیز یا شخص می‌آیند و در این فصل با نام می‌مانند.',
-            'برای پرسیدن «کدام …؟»، «どの» را با همان نام بیاور: «どのしんぶんですか。»',
+            'مهمان پشت درِ بسته: «ごめんください。»؛ میزبان: «はい。どなたですか。»',
+            'دعوت میزبان به داخل: «どうぞ はいってください。»',
+            'مهمان هنگام ورود: «おじゃまします。»',
           ],
         },
       ],
       fsrsItems: [],
     },
     {
-      slug: 'stn-l02a-12-invite',
+      slug: 'stn-l02-09-expr-thanks',
       type: 'expression',
-      titleFa: 'بفرمایید داخل، بفرمایید',
-      objectiveFa: 'دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.',
+      titleFa: 'عبارت‌های تعارف و سپاس: «ありがとうございます»، «どうぞ»، «いただきます»',
+      objectiveFa:
+        'هنگام تعارف شدن چیزی و گرفتن آن، سه عبارت «ありがとうございます»، «どうぞ» و «いただきます» را در جای درست به‌کار می‌برد.',
       core: true,
-      order: 12,
-      prerequisites: ['stn-l02a-11-grammar-kono', 'stn-l02a-06-vocab-hairu'],
-      lineRefs: ['s-n5-lesson-02-l8', 's-n5-lesson-02-l10'],
-      objectiveCode: 'OBJ-N5-LESSON-02-12',
+      order: 9,
+      prerequisites: ['stn-l02-02-vocab-host', 'stn-l02-07-vocab-drinks'],
+      lineRefs: ['s-n5-lesson-02-l6', 's-n5-lesson-02-l10'],
+      objectiveCode: 'OBJ-N5-LESSON-02-9',
       teachesConcepts: [
-        'n5-lesson-02:stn-l02a-12-invite:encounter',
-        'n5-lesson-02:stn-l02a-12-invite:encounter',
-        'n5-lesson-02:stn-l02a-12-invite:meaning',
-        'n5-lesson-02:stn-l02a-12-invite:situation',
-        'n5-lesson-02:stn-l02a-12-invite:register',
-        'n5-lesson-02:stn-l02a-12-invite:build',
-        'n5-lesson-02:stn-l02a-12-invite:exit',
+        'n5-lesson-02:stn-l02-09-expr-thanks:encounter',
+        'n5-lesson-02:stn-l02-09-expr-thanks:meaning',
+        'n5-lesson-02:stn-l02-09-expr-thanks:meaning',
+        'n5-lesson-02:stn-l02-09-expr-thanks:situation',
+        'n5-lesson-02:stn-l02-09-expr-thanks:collocation',
+        'n5-lesson-02:stn-l02-09-expr-thanks:register',
+        'n5-lesson-02:stn-l02-09-expr-thanks:build',
+        'n5-lesson-02:stn-l02-09-expr-thanks:exit',
+      ],
+      estMinutes: 6,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-n0',
+          titleFa: 'سپاس مؤدبانهٔ میزبان',
+          bodyFa:
+            'آندو، میزبان، پس از گرفتنِ چیزی از راج این را می‌گوید: «آه، ممنونم.» این حرف وقتی است که چیزی به تو می‌دهند یا برایت کاری می‌کنند. شنونده در پاسخ می‌گوید «いいえ。» یعنی «قربان، چیزی نیست».\nああ、ありがとうございます。\naa, arigatou gozaimasu\nعبارت کلیدی: ありがとうございます',
+        },
+        {
+          kind: 'expression-card',
+          id: 'ecard-chrk-arigatou-gozaimasu',
+          expressionId: 'chrk-arigatou-gozaimasu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-f1',
+          exerciseIds: ['ex-stn-l02-09-expr-thanks-f1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f2',
+          titleFa: 'تعارف چای به مهمان',
+          bodyFa:
+            'این جمله را آندو، میزبان، می‌گوید: «چای است؛ بفرمایید». «どうぞ» برای تعارف کردنِ چیزی است. مهمان در پاسخ اول سپاس می‌گوید و بعد، پیش از خوردن، «いただきます。» یعنی «می‌خورم» را می‌گوید.\nおちゃです。どうぞ。\nocha desu. douzo\nعبارت کلیدی: どうぞ',
+        },
+        {
+          kind: 'expression-card',
+          id: 'ecard-chrk-dozo',
+          expressionId: 'chrk-dozo',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-f3',
+          exerciseIds: ['ex-stn-l02-09-expr-thanks-f3'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'پیش از خوردن یا گرفتن',
+          bodyFa:
+            'مهمان درست پیش از خوردن، نوشیدن یا برداشتنِ هدیه «いただきます。» را می‌گوید؛ یعنی «می‌خورم» و سپاس از کسی که آن را آماده کرده است. میزبان در پاسخ واژهٔ ویژه‌ای ندارد و با «どうぞ。» یا لبخند جواب می‌دهد.\nいただきます。\nitadakimasu\nعبارت کلیدی: いただきます',
+        },
+        {
+          kind: 'expression-card',
+          id: 'ecard-chrk-itadakimasu',
+          expressionId: 'chrk-itadakimasu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-09-expr-thanks-m2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m2',
+          titleFa: 'سرِ میزِ آندو',
+          bodyFa: 'どうぞ。ありがとうございます。いただきます。\ndouzo. arigatou gozaimasu. itadakimasu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-09-expr-thanks-b1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-b1',
+          titleFa: 'تعارفِ آب',
+          bodyFa: 'みずです。どうぞ。\nmizu desu. douzo',
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: تعارف و سپاس',
+          itemsFa: [
+            'تعارف میزبان: «どうぞ。»',
+            'سپاس پس از گرفتن چیزی یا کاری که برایت می‌کنند: «ありがとうございます。»',
+            'درست پیش از خوردن، نوشیدن یا برداشتن چیزی: «いただきます。»',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-10-grammar-ne',
+      type: 'grammar',
+      titleFa: 'ذرهٔ «ね»: تأییدگیری',
+      objectiveFa:
+        'ذرهٔ «ね» را در پایان جملهٔ خبری می‌گذارد و جملهٔ تأییدگیری را از پرسش و از جملهٔ خبری ساده تشخیص می‌دهد.',
+      core: true,
+      order: 10,
+      prerequisites: [
+        'stn-l02-02-vocab-host',
+        'stn-l02-03-vocab-adjectives',
+        'stn-l02-04-vocab-work',
+        'stn-l02-05-vocab-desk',
+        'stn-l02-06-vocab-bag',
+      ],
+      lineRefs: ['s-n5-lesson-02-l5'],
+      objectiveCode: 'OBJ-N5-LESSON-02-10',
+      teachesConcepts: [
+        'gr-l02-pointers',
+        'n5-lesson-02:stn-l02-10-grammar-ne:notice',
+        'n5-lesson-02:stn-l02-10-grammar-ne:function',
+        'n5-lesson-02:stn-l02-10-grammar-ne:function',
+        'n5-lesson-02:stn-l02-10-grammar-ne:form',
+        'n5-lesson-02:stn-l02-10-grammar-ne:build',
+        'n5-lesson-02:stn-l02-10-grammar-ne:exit',
       ],
       estMinutes: 5,
       estLoad: 'light',
@@ -1845,252 +2225,126 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       },
       blocks: [
         {
-          kind: 'scene',
-          id: 'sc-e0',
-          titleFa: 'یامادا در را باز نگه داشته',
-          bodyFa:
-            'به آغاز مکالمه نگاه کن: راج هنوز پشت در است و یامادا در را برایش باز نگه داشته است. این جمله را برای فراخواندن او به داخل می‌گوید. کل جمله را یک‌جا به یاد بسپار.\nどうぞ はいってください。\nعبارت کلیدی: どうぞ はいってください',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-e1',
-          titleFa: 'چای تعارف می‌شود',
-          bodyFa:
-            'راج داخل خانه است و یامادا چای را جلویش می‌گذارد. این بار فقط «どうぞ。» را می‌گوید: کوتاه و مؤدبانه، یعنی «بفرمایید». همان واژهٔ آغازِ جملهٔ دعوت است.\nおちゃです。どうぞ。\nعبارت کلیدی: どうぞ',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-12-invite-m1'],
-        },
-        {
-          kind: 'expression-card',
-          id: 'ecard-chrk-doozo-haitte',
-          expressionId: 'chrk-doozo-haitte',
-        },
-        {
-          kind: 'expression-card',
-          id: 'ecard-chrk-doozo',
-          expressionId: 'chrk-doozo',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-s1',
-          exerciseIds: ['ex-stn-l02a-12-invite-s1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-s1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'みずです。 ＿＿',
-        },
-        {
-          kind: 'scene',
-          id: 'sc-r1',
-          titleFa: 'مؤدبانه، از سوی میزبان',
-          bodyFa:
-            'هر دو جمله مؤدبانه‌اند، اما گوینده‌هایشان فرق دارند: «どうぞ はいってください。» را میزبان می‌گوید و مهمان در پاسخ «おじゃまします。» را می‌گوید. در پاسخ به تعارف چیزی هم مهمان سپاس می‌گوید؛ آن عبارت را بعدتر یاد می‌گیری.\nどうぞ はいってください。 → おじゃまします。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-12-invite-b1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-b1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'キムさん： ＿＿ ラジさん： おじゃまします。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-12-invite-x1'],
-        },
-        {
-          kind: 'wrap-up',
-          id: 'wrap-x1',
-          titleFa: 'جمع‌بندی: دعوت و تعارف',
-          itemsFa: [
-            'میزبان پشت در «どうぞ はいってください。» را می‌گوید و یعنی «بفرمایید داخل».',
-            '«どうぞ。» کوتاه است و میزبان هنگام تعارف چیزی آن را می‌گوید: «بفرمایید».',
-            'مهمان در پاسخ به دعوت به داخل «おじゃまします。» را می‌گوید.',
-          ],
-        },
-      ],
-      fsrsItems: [],
-    },
-    {
-      slug: 'stn-l02a-13-grammar-kore',
-      type: 'grammar',
-      titleFa: 'سه اشاره‌گرِ تنها',
-      objectiveFa:
-        'با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.',
-      core: true,
-      order: 13,
-      prerequisites: ['stn-l02a-12-invite'],
-      lineRefs: ['s-n5-lesson-02-l5'],
-      objectiveCode: 'OBJ-N5-LESSON-02-13',
-      teachesConcepts: [
-        'gr-kore-sore-are',
-        'n5-lesson-02:stn-l02a-13-grammar-kore:notice',
-        'n5-lesson-02:stn-l02a-13-grammar-kore:function',
-        'n5-lesson-02:stn-l02a-13-grammar-kore:function',
-        'n5-lesson-02:stn-l02a-13-grammar-kore:form',
-        'n5-lesson-02:stn-l02a-13-grammar-kore:examples',
-        'n5-lesson-02:stn-l02a-13-grammar-kore:contrast',
-        'n5-lesson-02:stn-l02a-13-grammar-kore:build',
-        'n5-lesson-02:stn-l02a-13-grammar-kore:build',
-        'n5-lesson-02:stn-l02a-13-grammar-kore:exit',
-      ],
-      estMinutes: 7,
-      estLoad: 'medium',
-      completion: {
-        kind: 'task_completed',
-      },
-      mastery: {
-        threshold: 0.7,
-      },
-      blocks: [
-        {
           kind: 'rule-card',
-          id: 'rc-k0',
+          id: 'rc-n0',
           patternJa: 'これ、あしたの しごとの しりょうです。',
-          titleFa: 'برگه‌هایی در دست راج',
+          titleFa: 'مدارکِ کارِ فردا',
           bodyFa:
-            'راج برگه‌ها را به یامادا می‌دهد و پیش از آنکه بگوید آن‌ها چیست، با یک واژه به آن‌ها اشاره می‌کند. به بخش رنگی توجه کن.\nこれ、あしたの しごとの しりょうです。',
+            'این جملهٔ راج است: «این مدارکِ کارِ فرداست.» یک جملهٔ خبری ساده است. حالا همین جمله را با یک ذرهٔ کوچک در پایان ببین که آن را به تأییدگیری تبدیل می‌کند.\nこれ、あしたの しごとの しりょうです。\nkore, ashita no shigoto no shiryou desu',
         },
         {
           kind: 'rule-card',
-          id: 'rc-k1',
-          patternJa: 'これ／それ／あれ ・ どれ',
-          titleFa: 'اشاره بدون نام',
+          id: 'rc-f1',
+          patternJa: 'あしたの しごとの しりょうですね。',
+          titleFa: 'جملهٔ تأییدگیری با «ね»',
           bodyFa:
-            'وقتی می‌خواهی به چیزی اشاره کنی و نامش را همان لحظه نمی‌گویی، از یکی از سه اشاره‌گرِ تنها استفاده می‌کنی. انتخاب آن، مثل پیش، به فاصلهٔ چیز از تو و شنونده بستگی دارد.\nこれ／それ／あれ ・ どれ',
+            '«ね» در پایان جمله می‌آید و می‌گوید: «درست است، نه؟»؛ گوینده تأیید شنونده را می‌خواهد و شنونده با «はい。» جواب می‌دهد. همین ذره در مکالمه («きれいですね») احساس را هم قوی می‌کند: «چه زیباست!».\nあしたの しごとの しりょうですね。\nashita no shigoto no shiryou desu ne',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-k2',
-          exerciseIds: ['ex-stn-l02a-13-grammar-kore-k2'],
+          id: 'blk-ex-f2',
+          exerciseIds: ['ex-stn-l02-10-grammar-ne-f2'],
         },
         {
           kind: 'rule-card',
-          id: 'rc-k3',
-          patternJa: 'これ／それ／あれ ・ どれ',
-          titleFa: 'اشاره‌گرهای تنها و فاصله‌ها',
-          bodyFa:
-            'این سه اشاره‌گر تنها می‌آیند و پس از آن‌ها نام چیز نمی‌آید. برای پرسیدن «کدام‌یک؟»، نام چیز را با «は» اول می‌آوری و در پایان «どれ» را می‌پرسی.',
+          id: 'rc-m1',
+          patternJa: 'N は N ですね',
+          titleFa: 'چیدمانِ جملهٔ تأییدگیری',
+          bodyFa: '«ね» درست پس از «です» می‌آید. جمله پرسشی نیست؛ خبری است و تأیید شنونده را می‌خواهد.',
           structureTable: {
-            headers: ['اشاره‌گر', 'فاصله', 'مثال'],
+            headers: ['جای‌نگهدار', 'نقش', 'مثال'],
             rows: [
-              ['これ', 'نزدیک گوینده', 'これは しんぶんです。'],
-              ['それ', 'نزدیک شنونده', 'それは ざっしです。'],
-              ['あれ', 'دور از گوینده و شنونده', 'あれは こうちゃです。'],
-              ['どれ', 'پرسشِ «کدام‌یک؟»', 'みずは どれですか。'],
+              ['N は', 'موضوع جمله', 'かいしゃは'],
+              ['N です', 'گفتار دربارهٔ موضوع', 'おなじです'],
+              ['ね', 'ذرهٔ تأییدگیری، در پایان', 'ね'],
             ],
             dir: 'ltr',
           },
         },
         {
           kind: 'example-set',
-          id: 'ex-k4',
+          id: 'ex-m1',
           examples: [
             {
-              id: 'k4-e0',
+              id: 'm1-e0',
               role: 'anchor',
-              ja: 'これ、あしたの しごとの しりょうです。',
-              reading: 'これ、あしたの しごとの しりょうです。',
-              fa: 'این، مدارکِ کارِ فرداست.',
+              ja: 'あしたの しごとの しりょうですね。',
+              reading: 'ashita no shigoto no shiryou desu ne',
+              fa: 'مدارکِ کارِ فرداست، نه؟',
             },
             {
-              id: 'k4-e1',
+              id: 'm1-e1',
               role: 'near',
-              ja: 'これ、しごとの しりょうです。',
-              reading: 'これ、しごとの しりょうです。',
-              fa: 'این، مدارکِ کار است.',
+              ja: 'あしたの しごとですね。',
+              reading: 'ashita no shigoto desu ne',
+              fa: 'کارِ فرداست، نه؟',
             },
             {
-              id: 'k4-e2',
+              id: 'm1-e2',
               role: 'varied',
-              ja: 'それ、しごとの しりょうです。',
-              reading: 'それ、しごとの しりょうです。',
-              fa: 'آنِ نزدیک تو، مدارکِ کار است.',
+              ja: 'かいしゃは おなじですね。',
+              reading: 'kaisha wa onaji desu ne',
+              fa: 'شرکت یکسان است، نه؟',
             },
             {
-              id: 'k4-e3',
+              id: 'm1-e3',
               role: 'faded',
-              ja: '＿＿、しごとの しりょうです。',
-              reading: '＿＿、しごとの しりょうです。',
-              fa: 'آنِ نزدیک تو، مدارکِ کار است.',
+              ja: 'ラジさんの かばんは きれいですね。',
+              reading: 'raji san no kaban wa kiree desu ne',
+              fa: 'کیفِ راج‌سان زیباست، نه؟',
             },
           ],
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-k5',
-          exerciseIds: ['ex-stn-l02a-13-grammar-kore-k5'],
+          id: 'blk-ex-e1',
+          exerciseIds: ['ex-stn-l02-10-grammar-ne-e1'],
         },
         {
           kind: 'scene',
-          id: 'sc-k5',
-          titleFa: 'دو خطای رایج',
-          bodyFa:
-            '«これ» تنها می‌آید و پیش از اسم نمی‌نشیند: «これみずは わたしの みずです。» نادرست است. با اسم می‌گویی «このみずは わたしの みずです。» و بدون اسم «これは わたしの みずです。» «あれ» مالِ چیزی دور از هر دو نفر است.\n＿＿ は ラジさんの しゃしんですか。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-13-grammar-kore-b1'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-b1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ は かばんですか。',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-b2',
-          exerciseIds: ['ex-stn-l02a-13-grammar-kore-b2'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-13-grammar-kore-x1'],
+          id: 'sc-e1',
+          titleFa: 'کارِ یکسان',
+          bodyFa: 'しごとは おなじです。\nshigoto wa onaji desu',
         },
         {
           kind: 'wrap-up',
           id: 'wrap-x1',
-          titleFa: 'جمع‌بندی: اشاره‌گرهای تنها',
+          titleFa: 'جمع‌بندی: ذرهٔ «ね»',
           itemsFa: [
-            '«これ» نزدیک خودت، «それ» نزدیک شنونده، «あれ» دور از هر دو؛ هر سه تنها می‌آیند.',
-            'اگر نام چیز را بگویی، از «この／その／あの» پیش از نام استفاده کن: «このかさ»، نه «これかさ».',
-            'برای «کدام‌یک؟» نام چیز را با «は» اول بیاور و «どれ» را در پایان بپرس.',
+            '«ね» در پایان جمله می‌آید و تأیید می‌گیرد: «あしたの しごとの しりょうですね。»',
+            'با «ですか» می‌پرسیم؛ با «ね» مطمئن می‌شویم.',
+            'شنونده معمولاً با «はい。» جواب می‌دهد.',
           ],
         },
       ],
       fsrsItems: [],
     },
     {
-      slug: 'stn-l02a-14-thanks',
-      type: 'expression',
-      titleFa: 'سپاسگزاری و پیش از خوردن',
+      slug: 'stn-l02-11-vocab-kono',
+      type: 'vocab',
+      titleFa: 'اشاره‌گر‌های وابسته: «この»، «その»، «あの»، «どの»',
       objectiveFa:
-        'دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.',
+        'چهار اشاره‌گر «この»، «その»، «あの» و «どの» را بر اساس فاصله تا گوینده و شنونده در موقعیت درست به‌کار می‌برد.',
       core: true,
-      order: 14,
-      prerequisites: ['stn-l02a-13-grammar-kore'],
-      lineRefs: ['s-n5-lesson-02-l6', 's-n5-lesson-02-l11'],
-      objectiveCode: 'OBJ-N5-LESSON-02-14',
+      order: 11,
+      prerequisites: [
+        'stn-l02-01-anchor',
+        'stn-l02-03-vocab-adjectives',
+        'stn-l02-04-vocab-work',
+        'stn-l02-05-vocab-desk',
+        'stn-l02-06-vocab-bag',
+      ],
+      lineRefs: ['s-n5-lesson-02-l12'],
+      objectiveCode: 'OBJ-N5-LESSON-02-11',
       teachesConcepts: [
-        'n5-lesson-02:stn-l02a-14-thanks:encounter',
-        'n5-lesson-02:stn-l02a-14-thanks:encounter',
-        'n5-lesson-02:stn-l02a-14-thanks:meaning',
-        'n5-lesson-02:stn-l02a-14-thanks:situation',
-        'n5-lesson-02:stn-l02a-14-thanks:register',
-        'n5-lesson-02:stn-l02a-14-thanks:register',
-        'n5-lesson-02:stn-l02a-14-thanks:build',
-        'n5-lesson-02:stn-l02a-14-thanks:exit',
+        'n5-lesson-02:stn-l02-11-vocab-kono:encounter',
+        'n5-lesson-02:stn-l02-11-vocab-kono:form',
+        'n5-lesson-02:stn-l02-11-vocab-kono:meaning',
+        'n5-lesson-02:stn-l02-11-vocab-kono:situation',
+        'n5-lesson-02:stn-l02-11-vocab-kono:situation',
+        'n5-lesson-02:stn-l02-11-vocab-kono:collocation',
+        'n5-lesson-02:stn-l02-11-vocab-kono:build',
+        'n5-lesson-02:stn-l02-11-vocab-kono:exit',
       ],
       estMinutes: 6,
       estLoad: 'light',
@@ -2104,110 +2358,1766 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-e0',
-          titleFa: 'یامادا مدارک را می‌گیرد',
+          titleFa: 'عکسی نزدیک آندو',
           bodyFa:
-            'راج مدارک را به یامادا می‌دهد و یامادا همان لحظه، پیش از هر چیز دیگری، از او سپاسگزاری می‌کند. این عبارت را یک‌جا به یاد بسپار.\nああ、ありがとうございます。\nعبارت کلیدی: ありがとうございます',
+            'این جملهٔ آندو است: «このひとは わたしの ははです。» یعنی «این شخص مادرم است». واژهٔ آغازین، «この»، به چیزی نزدیک گوینده اشاره می‌کند و چسبیده به اسمِ بعدش می‌آید.\nこのひとは わたしの ははです。\nkono hito wa watashi no haha desu\nعبارت کلیدی: この',
         },
         {
           kind: 'scene',
-          id: 'sc-e1',
-          titleFa: 'پیش از نوشیدن چای',
+          id: 'sc-f1',
+          titleFa: 'اشاره به چیز‌ها با نامشان',
           bodyFa:
-            'راج چای را گرفته و لیوان را به سمت لب می‌برد. در همین لحظه، پیش از نخستین جرعه، این عبارت را می‌گوید؛ می‌توان آن را «با اجازه» دانست.\nいただきます。\nعبارت کلیدی: いただきます',
+            '«この» یعنی «این»، «その» و «あの» یعنی «آن»، و «どの» یعنی «کدام». هر چهار واژه پیش از اسم می‌آیند و چسبیده به آن نوشته می‌شوند: «このかばん» یعنی «این کیف». فرق «その» و «あの» را فاصله تعیین می‌کند.\nこの、その、あの、どの\nkono, sono, ano, dono\nعبارت کلیدی: この',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-kono',
+          wordId: 'voc-kono',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-sono',
+          wordId: 'voc-sono',
         },
         {
           kind: 'exercise',
           id: 'blk-ex-m1',
-          exerciseIds: ['ex-stn-l02a-14-thanks-m1'],
+          exerciseIds: ['ex-stn-l02-11-vocab-kono-m1'],
         },
         {
-          kind: 'expression-card',
-          id: 'ecard-chrk-arigatou-gozaimasu',
-          expressionId: 'chrk-arigatou-gozaimasu',
-        },
-        {
-          kind: 'expression-card',
-          id: 'ecard-chrk-itadakimasu',
-          expressionId: 'chrk-itadakimasu',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-s1',
-          exerciseIds: ['ex-stn-l02a-14-thanks-s1'],
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'دو کیف در اتاق',
+          bodyFa:
+            'そのかばんは きれいです。このかばんは わたしの かばんです。\nsono kaban wa kiree desu. kono kaban wa watashi no kaban desu',
         },
         {
           kind: 'scene',
           id: 'sc-s1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'ラジさん： ＿＿ キムさん： いいえ。',
+          titleFa: 'نزدیک من، نزدیک تو، دور',
+          bodyFa:
+            'چیزی که نزدیک خودت است: «この». چیزی که نزدیک کسی است که با او حرف می‌زنی: «その». چیزی که از هر دو نفر دور است: «あの». برای پرسیدن «کدام …؟»: «どの».\nこのかばん、そのかばん、あのかばん\nkono kaban, sono kaban, ano kaban\nعبارت کلیدی: この',
         },
         {
-          kind: 'scene',
-          id: 'sc-r1',
-          titleFa: 'سپاس و پاسخ آن',
-          bodyFa:
-            'هر دو عبارت مؤدبانه‌اند. در پاسخ به «ありがとうございます。» شنونده «いいえ。» می‌گوید، یعنی «خواهش می‌کنم»؛ «いただきます。» پاسخ نمی‌خواهد و گاهی میزبان «どうぞ。» را تکرار می‌کند.\nありがとうございます。 → いいえ。',
+          kind: 'vocab-card',
+          id: 'wcard-voc-ano',
+          wordId: 'voc-ano',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-dono',
+          wordId: 'voc-dono',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-r2',
-          exerciseIds: ['ex-stn-l02a-14-thanks-r2'],
+          id: 'blk-ex-s2',
+          exerciseIds: ['ex-stn-l02-11-vocab-kono-s2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-s2',
+          titleFa: 'سه چتر، سه صاحب',
+          bodyFa:
+            'このかさは わたしの かさです。そのかさは あんどうさんの かさです。あのかさは ラジさんの かさです。\nkono kasa wa watashi no kasa desu. sono kasa wa andou san no kasa desu. ano kasa wa raji san no kasa desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-c1',
+          exerciseIds: ['ex-stn-l02-11-vocab-kono-c1'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-14-thanks-b1'],
+          exerciseIds: ['ex-stn-l02-11-vocab-kono-b1'],
         },
         {
           kind: 'scene',
           id: 'sc-b1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'キムさん： ジュースです。どうぞ。 ラジさん： ありがとうございます。 ＿＿',
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-14-thanks-x1'],
+          titleFa: 'این یکی مالِ توست',
+          bodyFa: 'このかばんは わたしの かばんです。\nkono kaban wa watashi no kaban desu',
         },
         {
           kind: 'wrap-up',
           id: 'wrap-x1',
-          titleFa: 'جمع‌بندی: سپاس و پیش از خوردن',
+          titleFa: 'جمع‌بندی: اشاره‌گر‌های وابسته',
           itemsFa: [
-            '«ありがとうございます。» را وقتی چیزی به تو می‌دهند یا برایت کاری می‌کنند می‌گویی.',
-            '«いただきます。» را درست پیش از خوردن یا نوشیدن می‌گویی.',
-            'در این فصل، در پاسخ به سپاسگزاری «いいえ。» می‌گویی؛ «いただきます。» پاسخ نمی‌خواهد.',
+            '«この»: چیزی نزدیک گوینده.',
+            '«その»: چیزی نزدیک شنونده؛ «あの»: چیزی دور از هر دو.',
+            '«どの»: پرسیدن «کدام …». هر چهار واژه چسبیده به اسم می‌آیند.',
           ],
         },
       ],
       fsrsItems: [],
     },
     {
-      slug: 'stn-l02a-15-practice',
-      type: 'practice',
-      titleFa: 'تمرین: اشاره‌گرها و عبارت‌های مؤدبانه',
+      slug: 'stn-l02-12-vocab-kore',
+      type: 'vocab',
+      titleFa: 'اشاره‌گر‌های تنها: «これ»، «それ»، «あれ»، «どれ»',
       objectiveFa:
-        'با اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.',
+        'چهار اشاره‌گر «これ»، «それ»، «あれ» و «どれ» را بر اساس فاصله تا گوینده و شنونده در موقعیت درست به‌کار می‌برد.',
+      core: true,
+      order: 12,
+      prerequisites: ['stn-l02-01-anchor', 'stn-l02-04-vocab-work', 'stn-l02-06-vocab-bag', 'stn-l02-07-vocab-drinks'],
+      lineRefs: ['s-n5-lesson-02-l5'],
+      objectiveCode: 'OBJ-N5-LESSON-02-12',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-12-vocab-kore:encounter',
+        'n5-lesson-02:stn-l02-12-vocab-kore:form',
+        'n5-lesson-02:stn-l02-12-vocab-kore:meaning',
+        'n5-lesson-02:stn-l02-12-vocab-kore:situation',
+        'n5-lesson-02:stn-l02-12-vocab-kore:situation',
+        'n5-lesson-02:stn-l02-12-vocab-kore:collocation',
+        'n5-lesson-02:stn-l02-12-vocab-kore:build',
+        'n5-lesson-02:stn-l02-12-vocab-kore:exit',
+      ],
+      estMinutes: 6,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'مدارکی نزدیک راج',
+          bodyFa:
+            'این جملهٔ راج است: «これ、あしたの しごとの しりょうです。» یعنی «این مدارکِ کارِ فرداست». «これ» تنها می‌آید و به چیزی نزدیک گوینده اشاره می‌کند؛ پس از آن اسمی نمی‌آید.\nこれ、あしたの しごとの しりょうです。\nkore, ashita no shigoto no shiryou desu\nعبارت کلیدی: これ',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: 'اشاره به چیز‌ها بدون نامشان',
+          bodyFa:
+            '«これ» یعنی «این»، «それ» و «あれ» یعنی «آن»، و «どれ» یعنی «کدام‌یک». این واژه‌ها به‌تنهایی می‌آیند و اسمی پس از آن‌ها نمی‌آید. فرق «それ» و «あれ» را فاصله تعیین می‌کند.\nこれ、それ、あれ、どれ\nkore, sore, are, dore\nعبارت کلیدی: これ',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-kore',
+          wordId: 'voc-kore',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-sore',
+          wordId: 'voc-sore',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-12-vocab-kore-m1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-s1',
+          titleFa: 'این، آن نزدیک، آن دور',
+          bodyFa:
+            'چیزی که نزدیک خودت است: «これ». چیزی که نزدیک کسی است که با او حرف می‌زنی: «それ». چیزی که از هر دو نفر دور است: «あれ». برای پرسیدن «کدام‌یک؟»: «どれ».\nこれ、それ、あれ\nkore, sore, are\nعبارت کلیدی: これ',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-are',
+          wordId: 'voc-are',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-dore',
+          wordId: 'voc-dore',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-s2',
+          exerciseIds: ['ex-stn-l02-12-vocab-kore-s2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-s2',
+          titleFa: 'سه لیوان روی میز',
+          bodyFa:
+            'これは ジュースです。それは おちゃです。あれは みずです。\nkore wa juusu desu. sore wa ocha desu. are wa mizu desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-c1',
+          exerciseIds: ['ex-stn-l02-12-vocab-kore-c1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-c1',
+          titleFa: 'پرسشِ مهمان',
+          bodyFa: 'みずは どれですか。\nmizu wa dore desu ka',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-12-vocab-kore-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: اشاره‌گر‌های تنها',
+          itemsFa: [
+            '«これ»: چیزی نزدیک گوینده.',
+            '«それ»: چیزی نزدیک شنونده؛ «あれ»: چیزی دور از هر دو.',
+            '«どれ»: پرسیدن «کدام‌یک؟» این واژه‌ها به‌تنهایی می‌آیند و اسم پس از آن‌ها نمی‌آید.',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-13-grammar-kono',
+      type: 'grammar',
+      titleFa: 'الگو: «この»، «その»، «あの» + اسم؛ «どの» + اسم',
+      objectiveFa:
+        'با گذاشتن «この»، «その» یا «あの» چسبیده به اسم به چیزی یا کسی اشاره می‌کند و با «どの» می‌پرسد «کدام …».',
+      core: true,
+      order: 13,
+      prerequisites: [
+        'stn-l02-11-vocab-kono',
+        'stn-l02-12-vocab-kore',
+        'stn-l02-03-vocab-adjectives',
+        'stn-l02-04-vocab-work',
+        'stn-l02-05-vocab-desk',
+        'stn-l02-06-vocab-bag',
+      ],
+      lineRefs: ['s-n5-lesson-02-l11', 's-n5-lesson-02-l5'],
+      objectiveCode: 'OBJ-N5-LESSON-02-13',
+      teachesConcepts: [
+        'gr-l02-pointers',
+        'n5-lesson-02:stn-l02-13-grammar-kono:notice',
+        'n5-lesson-02:stn-l02-13-grammar-kono:function',
+        'n5-lesson-02:stn-l02-13-grammar-kono:function',
+        'n5-lesson-02:stn-l02-13-grammar-kono:form',
+        'n5-lesson-02:stn-l02-13-grammar-kono:contrast',
+        'n5-lesson-02:stn-l02-13-grammar-kono:contrast',
+        'n5-lesson-02:stn-l02-13-grammar-kono:build',
+        'n5-lesson-02:stn-l02-13-grammar-kono:exit',
+      ],
+      estMinutes: 6,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'rule-card',
+          id: 'rc-n0',
+          patternJa: 'ありがとうございます。いただきます。このひとは だれですか。',
+          titleFa: 'پرسش دربارهٔ یک شخص',
+          bodyFa:
+            'این حرفِ راج است: «ممنونم. می‌خورم. این شخص کیست؟» بخشِ پایانی را ببین: «この» چسبیده به اسمِ بعدش آمده و به شخصی نزدیک گوینده اشاره می‌کند.\nありがとうございます。いただきます。このひとは だれですか。\narigatou gozaimasu. itadakimasu. kono hito wa dare desu ka',
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-f1',
+          patternJa: 'この／その／あの ＋ N',
+          titleFa: 'اشاره با نامِ چیز',
+          bodyFa:
+            'برای اشاره به چیزی یا کسی با نامش، پیش از اسم یکی از این سه را می‌گذاری: «この» نزدیک گوینده، «その» نزدیک شنونده، «あの» دور از هر دو. برای «کدام …؟» «どの» می‌آید: «どのかばん»\nこの／その／あの ＋ N',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-f2',
+          exerciseIds: ['ex-stn-l02-13-grammar-kono-f2'],
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-m1',
+          patternJa: 'この／その／あの ＋ N',
+          titleFa: 'ساختار: اشاره‌گر و اسم',
+          bodyFa:
+            'اشاره‌گر و اسم، چسبیده به هم، یک عبارت می‌سازند و بعد «は» می‌آید. با «どの» همین ساختار پرسش می‌شود: «どのかばん»',
+          structureTable: {
+            headers: ['جای‌نگهدار', 'نقش', 'مثال'],
+            rows: [
+              ['この／その／あの', 'اشاره‌گر، چسبیده به اسم', 'あの'],
+              ['N', 'اسم', 'かばん'],
+              ['は', 'نشانهٔ موضوع', 'は'],
+              ['きれいです', 'توصیف مؤدبانه', 'きれいです'],
+            ],
+            dir: 'ltr',
+          },
+        },
+        {
+          kind: 'example-set',
+          id: 'ex-m1',
+          examples: [
+            {
+              id: 'm1-e0',
+              role: 'anchor',
+              ja: 'あのかばんは きれいです。',
+              reading: 'ano kaban wa kiree desu',
+              fa: 'آن کیفِ دور زیباست.',
+            },
+            {
+              id: 'm1-e1',
+              role: 'near',
+              ja: 'このかばんは きれいです。',
+              reading: 'kono kaban wa kiree desu',
+              fa: 'این کیف زیباست.',
+            },
+            {
+              id: 'm1-e2',
+              role: 'varied',
+              ja: 'そのかばんは きれいです。',
+              reading: 'sono kaban wa kiree desu',
+              fa: 'آن کیفِ نزدیک دوستت زیباست.',
+            },
+            {
+              id: 'm1-e3',
+              role: 'faded',
+              ja: 'あのざっしは わたしの ざっしです。',
+              reading: 'ano zasshi wa watashi no zasshi desu',
+              fa: 'آن مجلهٔ دور، مجلهٔ من است.',
+            },
+          ],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-e1',
+          exerciseIds: ['ex-stn-l02-13-grammar-kono-e1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-e1',
+          titleFa: 'چترِ راج‌سان',
+          bodyFa: 'ラジさんのかさは このかさです。\nraji san no kasa wa kono kasa desu',
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-c1',
+          patternJa: 'これ、あしたの しごとの しりょうです。',
+          titleFa: '«これ» تنها، «この» با اسم',
+          bodyFa:
+            'در این جمله «これ» تنها نشانهٔ موضوع است و پس از آن اسمی نمی‌آید: «این مدارکِ کارِ فرداست.» وقتی نامِ چیز را می‌آوری، «この» چسبیده به اسم می‌آید: «このかばん» یعنی «این کیف». «これ» هیچ اسمی پس از خود نمی‌گیرد.\nこれ、あしたの しごとの しりょうです。\nkore, ashita no shigoto no shiryou desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-13-grammar-kono-b1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-b1',
+          titleFa: 'پرسش دربارهٔ کیف',
+          bodyFa: 'どのかばんですか。\ndono kaban desu ka',
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: اشاره‌گر پیش از اسم',
+          itemsFa: [
+            '«この» نزدیک گوینده، «その» نزدیک شنونده، «あの» دور از هر دو؛ هر سه چسبیده به اسم می‌آیند.',
+            'مثال: «あのかばんは きれいです。»',
+            'با «どの» می‌پرسی «کدام …؟»: «どのかばんですか。»',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-14-grammar-kore',
+      type: 'grammar',
+      titleFa: 'الگو: «これ»، «それ»، «あれ»؛ «どれ»',
+      objectiveFa: 'با «これ»، «それ» و «あれ» به چیزی بدون نامش اشاره می‌کند و با «どれ» می‌پرسد «کدام‌یک».',
+      core: true,
+      order: 14,
+      prerequisites: [
+        'stn-l02-12-vocab-kore',
+        'stn-l02-10-grammar-ne',
+        'stn-l02-07-vocab-drinks',
+        'stn-l02-06-vocab-bag',
+      ],
+      lineRefs: ['s-n5-lesson-02-l5'],
+      objectiveCode: 'OBJ-N5-LESSON-02-14',
+      teachesConcepts: [
+        'gr-l02-pointers',
+        'n5-lesson-02:stn-l02-14-grammar-kore:notice',
+        'n5-lesson-02:stn-l02-14-grammar-kore:function',
+        'n5-lesson-02:stn-l02-14-grammar-kore:function',
+        'n5-lesson-02:stn-l02-14-grammar-kore:form',
+        'n5-lesson-02:stn-l02-14-grammar-kore:meaning',
+        'n5-lesson-02:stn-l02-14-grammar-kore:build',
+        'n5-lesson-02:stn-l02-14-grammar-kore:exit',
+      ],
+      estMinutes: 5,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'rule-card',
+          id: 'rc-n0',
+          patternJa: 'これ、あしたの しごとの しりょうです。',
+          titleFa: 'اشاره به مدارک',
+          bodyFa:
+            'این جملهٔ راج است: «これ、あしたの しごとの しりょうです。» یعنی «این مدارکِ کارِ فرداست». «これ» به‌تنهایی نشانهٔ موضوع است؛ پس از آن اسمی نمی‌آید و ادامهٔ جمله خبر را می‌سازد.\nこれ、あしたの しごとの しりょうです。\nkore, ashita no shigoto no shiryou desu',
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-f1',
+          patternJa: 'これ、それ、あれ、どれ',
+          titleFa: 'اشاره بدون نامِ چیز',
+          bodyFa:
+            'وقتی نام چیزی را نمی‌آوری و فقط به آن اشاره می‌کنی، این واژه‌ها تنها می‌آیند: «これ» چیزی نزدیک گوینده، «それ» چیزی نزدیک شنونده، «あれ» چیزی دور از هر دو، و «どれ» برای پرسیدن «کدام‌یک؟»\nこれ、それ、あれ、どれ\nkore, sore, are, dore',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-f2',
+          exerciseIds: ['ex-stn-l02-14-grammar-kore-f2'],
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-m1',
+          patternJa: 'これは N です',
+          titleFa: 'ساختار: اشاره‌گر تنها',
+          bodyFa:
+            'اشاره‌گر تنها جای اسم را می‌گیرد و «は» بعدش می‌آید. برای پرسش «کدام‌یک؟» «どれ» را در جای خبر می‌گذاری: «ジュースは どれですか。»',
+          structureTable: {
+            headers: ['جای‌نگهدار', 'نقش', 'مثال'],
+            rows: [
+              ['これ／それ／あれ', 'اشاره‌گر تنها', 'あれ'],
+              ['は', 'نشانهٔ موضوع', 'は'],
+              ['N', 'گفتار دربارهٔ موضوع', 'ジュース'],
+              ['です', 'پایان مؤدبانهٔ خبر', 'です'],
+            ],
+            dir: 'ltr',
+          },
+        },
+        {
+          kind: 'example-set',
+          id: 'ex-m1',
+          examples: [
+            {
+              id: 'm1-e0',
+              role: 'anchor',
+              ja: 'あれは ジュースです。',
+              reading: 'are wa juusu desu',
+              fa: 'آن آب‌میوه است.',
+            },
+            {
+              id: 'm1-e1',
+              role: 'near',
+              ja: 'それは おちゃです。',
+              reading: 'sore wa ocha desu',
+              fa: 'آن چای است.',
+            },
+            {
+              id: 'm1-e2',
+              role: 'varied',
+              ja: 'これは わたしの みずです。',
+              reading: 'kore wa watashi no mizu desu',
+              fa: 'این آبِ من است.',
+            },
+            {
+              id: 'm1-e3',
+              role: 'faded',
+              ja: 'あれは ラジさんの かばんです。',
+              reading: 'are wa raji san no kaban desu',
+              fa: 'آن کیفِ آن‌طرفِ اتاق مالِ راج‌سان است.',
+            },
+          ],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-e1',
+          exerciseIds: ['ex-stn-l02-14-grammar-kore-e1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-e1',
+          titleFa: 'چیزی آن‌طرفِ اتاق',
+          bodyFa: 'あれは みずです。\nare wa mizu desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-14-grammar-kore-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: اشاره‌گر تنها',
+          itemsFa: [
+            '«これ» نزدیک گوینده، «それ» نزدیک شنونده، «あれ» دور از هر دو؛ این‌ها تنها می‌آیند و اسم پس از آن‌ها نمی‌آید.',
+            'مثال: «あれは ジュースです。»',
+            'با «どれ» می‌پرسی «کدام‌یک؟»: «ジュースは どれですか。»',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-15-vocab-my-family',
+      type: 'vocab',
+      titleFa: 'خانوادهٔ خودم: «ひと»، «はは»، «ちち»، «あに»',
+      objectiveFa:
+        'واژه‌های «شخص»، «مادر»، «پدر» و «برادر بزرگ‌تر» را برای خانوادهٔ خودش در جمله می‌شناسد و دربارهٔ آن‌ها جملهٔ کوتاه می‌سازد.',
       core: true,
       order: 15,
-      prerequisites: ['stn-l02a-14-thanks'],
-      lineRefs: [],
+      prerequisites: ['stn-l02-01-anchor', 'stn-l02-11-vocab-kono'],
+      lineRefs: ['s-n5-lesson-02-l12'],
       objectiveCode: 'OBJ-N5-LESSON-02-15',
       teachesConcepts: [
-        'n5-lesson-02:stn-l02a-15-practice:scene',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:item',
-        'n5-lesson-02:stn-l02a-15-practice:wrap',
+        'n5-lesson-02:stn-l02-15-vocab-my-family:encounter',
+        'n5-lesson-02:stn-l02-15-vocab-my-family:form',
+        'n5-lesson-02:stn-l02-15-vocab-my-family:meaning',
+        'n5-lesson-02:stn-l02-15-vocab-my-family:meaning',
+        'n5-lesson-02:stn-l02-15-vocab-my-family:collocation',
+        'n5-lesson-02:stn-l02-15-vocab-my-family:build',
+        'n5-lesson-02:stn-l02-15-vocab-my-family:exit',
+      ],
+      estMinutes: 5,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'جملهٔ آندو دربارهٔ مادرش',
+          bodyFa:
+            'آندو می‌گوید: «این شخص مادرِ من است.» «はは» دربارهٔ مادرِ خودِ گوینده است؛ در این بخش چهار واژه برای حرف‌زدن دربارهٔ خانوادهٔ خودت یاد می‌گیری.\nこのひとは わたしの ははです。\nkono hito wa watashi no haha desu\nعبارت کلیدی: はは',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: 'واژه‌های خانوادهٔ خودم',
+          bodyFa:
+            'به ترتیب: شخص، مادر، پدر و برادر بزرگ‌تر. سه واژهٔ آخر دربارهٔ خانوادهٔ خودِ گوینده‌اند و «ひと» به هر آدمی گفته می‌شود. برای خانوادهٔ دیگران شکل‌های دیگری هست که بعداً می‌آید.\nひと・はは・ちち・あに\nhito, haha, chichi, ani\nعبارت کلیدی: あに',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-hito',
+          wordId: 'voc-hito',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-haha',
+          wordId: 'voc-haha',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-15-vocab-my-family-m1'],
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-chichi',
+          wordId: 'voc-chichi',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-ani',
+          wordId: 'voc-ani',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-15-vocab-my-family-m2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m2',
+          titleFa: 'سه جمله، سه عضو',
+          bodyFa:
+            'このひとは わたしの ちちです。そのひとは わたしの ははです。あのひとは わたしの あにです。\nkono hito wa watashi no chichi desu. sono hito wa watashi no haha desu. ano hito wa watashi no ani desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m3',
+          exerciseIds: ['ex-stn-l02-15-vocab-my-family-m3'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-15-vocab-my-family-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: خانوادهٔ خودم',
+          itemsFa: [
+            '«ひと» شخص است و به هر آدمی گفته می‌شود.',
+            '«はは» مادر، «ちち» پدر و «あに» برادر بزرگ‌ترِ خودِ گوینده است.',
+            'دربارهٔ «خانواده»، برادر کوچک‌تر، همسر و پرسشِ «چه کسی» در بخش بعد حرف می‌زنیم.',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-15b-vocab-family-more',
+      type: 'vocab',
+      titleFa: 'خانواده، برادر کوچک‌تر، همسر و «だれ»',
+      objectiveFa:
+        'واژه‌های «خانواده»، «برادر کوچک‌تر» و «همسر» را برای خانوادهٔ خودش به‌کار می‌برد و با «だれ» از هویت یک شخص می‌پرسد.',
+      core: true,
+      order: 16,
+      prerequisites: ['stn-l02-15-vocab-my-family'],
+      lineRefs: ['s-n5-lesson-02-l11'],
+      objectiveCode: 'OBJ-N5-LESSON-02-16',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-15b-vocab-family-more:encounter',
+        'n5-lesson-02:stn-l02-15b-vocab-family-more:form',
+        'n5-lesson-02:stn-l02-15b-vocab-family-more:meaning',
+        'n5-lesson-02:stn-l02-15b-vocab-family-more:situation',
+        'n5-lesson-02:stn-l02-15b-vocab-family-more:situation',
+        'n5-lesson-02:stn-l02-15b-vocab-family-more:collocation',
+        'n5-lesson-02:stn-l02-15b-vocab-family-more:register',
+        'n5-lesson-02:stn-l02-15b-vocab-family-more:build',
+        'n5-lesson-02:stn-l02-15b-vocab-family-more:exit',
+      ],
+      estMinutes: 7,
+      estLoad: 'medium',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'پرسشِ راج در خانهٔ آندو',
+          bodyFa:
+            'راج می‌گوید: «ممنونم. می‌خورم. این شخص کیست؟» با «だれ» از هویتِ یک شخص می‌پرسیم؛ این واژه را در این بخش یاد می‌گیری.\nありがとうございます。いただきます。このひとは だれですか。\narigatou gozaimasu. itadakimasu. kono hito wa dare desu ka\nعبارت کلیدی: だれ',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: 'چهار واژهٔ دیگر',
+          bodyFa:
+            '«かぞく» خانواده، «おとうと» برادر کوچک‌ترِ خودِ گوینده و «つま» همسرِ زنِ خودِ گوینده است؛ «だれ» واژهٔ پرسش «چه کسی» است. این چهار واژه را در این بخش می‌آموزی.\nかぞく・おとうと・つま・だれ\nkazoku, otouto, tsuma, dare\nعبارت کلیدی: おとうと',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-otooto',
+          wordId: 'voc-otooto',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-tsuma',
+          wordId: 'voc-tsuma',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-15b-vocab-family-more-m1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'دو جمله، دو عضو',
+          bodyFa:
+            'このひとは わたしの おとうとです。そのひとは わたしの つまです。\nkono hito wa watashi no otouto desu. sono hito wa watashi no tsuma desu',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-s1',
+          titleFa: 'دربارهٔ یک شخص',
+          bodyFa:
+            'با «このひとは だれですか。» می‌پرسی: «این شخص کیست؟» و پاسخ می‌دهی: «این شخص برادر کوچک‌ترم است.»\nこのひとは わたしの おとうとです。このひとは だれですか。\nkono hito wa watashi no otouto desu. kono hito wa dare desu ka\nعبارت کلیدی: だれ',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-kazoku',
+          wordId: 'voc-kazoku',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-dare',
+          wordId: 'voc-dare',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-k1',
+          exerciseIds: ['ex-stn-l02-15b-vocab-family-more-k1'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m3',
+          exerciseIds: ['ex-stn-l02-15b-vocab-family-more-m3'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m3',
+          titleFa: 'پرسش و پاسخ',
+          bodyFa:
+            'このひとは だれですか。そのひとは わたしの おとうとです。\nkono hito wa dare desu ka. sono hito wa watashi no otouto desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-r1',
+          exerciseIds: ['ex-stn-l02-15b-vocab-family-more-r1'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-15b-vocab-family-more-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: خانواده، برادر کوچک‌تر، همسر و پرسش',
+          itemsFa: [
+            '«かぞく» خانواده؛ «おとうと» برادر کوچک‌ترِ خودِ گوینده و «つま» همسرِ زنِ خودِ گوینده است.',
+            '«だれ» واژهٔ پرسش «چه کسی» است: «このひとは だれですか。» یعنی «این شخص کیست؟»',
+            'برای خانوادهٔ دیگران شکل‌های دیگری هست که در بخش بعد می‌آید.',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-16-vocab-other-family',
+      type: 'vocab',
+      titleFa: 'خانوادهٔ دیگران: «おかあさん»، «おにいさん»، «おくさん»',
+      objectiveFa:
+        'واژه‌های «مادرِ شخص دیگر»، «برادر بزرگ‌ترِ شخص دیگر» و «همسرِ شخص دیگر» را از واژه‌های خانوادهٔ خودم تشخیص می‌دهد و دربارهٔ خانوادهٔ یک همکار جملهٔ کوتاه می‌سازد.',
+      core: true,
+      order: 17,
+      prerequisites: ['stn-l02-15-vocab-my-family', 'stn-l02-15b-vocab-family-more'],
+      lineRefs: ['s-n5-lesson-02-l13'],
+      objectiveCode: 'OBJ-N5-LESSON-02-17',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-16-vocab-other-family:encounter',
+        'n5-lesson-02:stn-l02-16-vocab-other-family:form',
+        'n5-lesson-02:stn-l02-16-vocab-other-family:meaning',
+        'n5-lesson-02:stn-l02-16-vocab-other-family:meaning',
+        'n5-lesson-02:stn-l02-16-vocab-other-family:situation',
+        'n5-lesson-02:stn-l02-16-vocab-other-family:register',
+        'n5-lesson-02:stn-l02-16-vocab-other-family:build',
+        'n5-lesson-02:stn-l02-16-vocab-other-family:exit',
+      ],
+      estMinutes: 6,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'پرسشِ راج دربارهٔ خانوادهٔ آندو',
+          bodyFa:
+            'راج می‌گوید: «مادرِ شماست؟ چه زیباست. این شخص برادر کوچک‌ترِ شماست؟» «おかあさん» مادرِ شخص دیگر و «おとうとさん» برادر کوچک‌ترِ شخص دیگر است.\nおかあさんですか、きれいですね。このひとは おとうとさんですか。\nokaasan desu ka, kiree desu ne. kono hito wa otouto san desu ka\nعبارت کلیدی: おかあさん',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: 'واژه‌های خانوادهٔ دیگران',
+          bodyFa:
+            'به ترتیب: مادر، برادر بزرگ‌تر، برادر کوچک‌تر و همسر (زن)ِ شخص دیگر. هر چهار واژه به «さん» پایان می‌یابند؛ دربارهٔ خانوادهٔ خودت به‌جای آن‌ها شکل‌های سادهٔ «はは»، «あに»، «おとうと» و «つま» را به‌کار می‌بری.\nおかあさん・おにいさん・おとうとさん・おくさん\nokaasan, oniisan, otouto san, okusan\nعبارت کلیدی: さん',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-okaasan',
+          wordId: 'voc-okaasan',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-oniisan',
+          wordId: 'voc-oniisan',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-16-vocab-other-family-m1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'دو واژهٔ «さん»دار',
+          bodyFa:
+            'ラジさんのおかあさんです。そのひとは ラジさんのおにいさんです。\nraji san no okaasan desu. sono hito wa raji san no oniisan desu',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-okusan',
+          wordId: 'voc-okusan',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-16-vocab-other-family-m2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m2',
+          titleFa: 'دو عضوِ دیگر',
+          bodyFa:
+            'このひとは ラジさんのおくさんです。あのひとは ラジさんのおにいさんです。\nkono hito wa raji san no okusan desu. ano hito wa raji san no oniisan desu',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-s1',
+          titleFa: 'برادر بزرگ‌ترِ یک همکار',
+          bodyFa:
+            'همکارِ تو عکسِ خانواده‌اش را نشان می‌دهد و به برادرش اشاره می‌کند. تو دربارهٔ آن برادر می‌گویی: «برادر بزرگ‌ترِ راج‌سان است»؛ «おにいさん» برای برادر بزرگ‌ترِ شخص دیگر است.\nラジさんのおにいさんです。\nraji san no oniisan desu\nعبارت کلیدی: おにいさん',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-q1',
+          exerciseIds: ['ex-stn-l02-16-vocab-other-family-q1'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-16-vocab-other-family-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: خانوادهٔ دیگران',
+          itemsFa: [
+            '«おかあさん» مادرِ شخص دیگر، «おにいさん» برادر بزرگ‌ترِ شخص دیگر، «おとうとさん» برادر کوچک‌ترِ شخص دیگر و «おくさん» همسرِ شخص دیگر است.',
+            'هر چهار واژه به «さん» پایان می‌یابند؛ هجای نخستِ «おかあさん» و «おにいさん» نشانهٔ مؤدبانه است.',
+            'برای خانوادهٔ خودت «はは»، «あに»، «おとうと» و «つま» را به‌کار می‌بری.',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-17-kanji-haha',
+      type: 'kanji',
+      titleFa: 'کانجی «母» (مادر) در «はは» و «おかあさん»',
+      objectiveFa:
+        'کانجی «母» را در دو واژهٔ «はは» و «おかあさん» می‌شناسد و خوانش آن را درون همین دو واژه تشخیص می‌دهد.',
+      core: true,
+      order: 18,
+      prerequisites: ['stn-l02-15-vocab-my-family', 'stn-l02-15b-vocab-family-more', 'stn-l02-16-vocab-other-family'],
+      lineRefs: ['s-n5-lesson-02-l12'],
+      objectiveCode: 'kj-6bcd',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-17-kanji-haha:encounter',
+        'n5-lesson-02:stn-l02-17-kanji-haha:shape',
+        'n5-lesson-02:stn-l02-17-kanji-haha:reading',
+        'n5-lesson-02:stn-l02-17-kanji-haha:reading',
+        'n5-lesson-02:stn-l02-17-kanji-haha:anchor2',
+        'n5-lesson-02:stn-l02-17-kanji-haha:stroke',
+        'n5-lesson-02:stn-l02-17-kanji-haha:exit',
+      ],
+      estMinutes: 5,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'کانجی «مادر» در دو واژه',
+          bodyFa:
+            'کانجی «母» معنای «مادر» می‌دهد و در دو واژهٔ این فصل نشسته است: «母» تنها «はは» خوانده می‌شود و یعنی مادرِ خودم؛ «お母さん» «おかあさん» خوانده می‌شود و یعنی مادرِ شخص دیگر.\n母（はは）・お母さん（おかあさん）\nhaha, okaasan\nعبارت کلیدی: 母',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-s1',
+          titleFa: 'قاب، دو نقطه، یک خط بلند',
+          bodyFa:
+            'شکل «母» از تصویرِ زنی آمده که دو فرزندش (دو نقطه) در آغوش دارد. سه بخش دارد: قاب بسته، دو نقطه درونِ قاب و خطِ افقیِ بلندِ پایانی که از دو طرف بیرون می‌زند.\n母\nhaha\nعبارت کلیدی: 母',
+        },
+        {
+          kind: 'kanji-card',
+          id: 'kcard-kj-6bcd',
+          kanjiId: 'kj-6bcd',
+          anchorWordIds: ['voc-haha', 'voc-okaasan'],
+          noteFa:
+            'مفهوم «母» «مادر» است. این کانجی در دو واژهٔ این فصل دیده می‌شود: تنها و بی‌هیچ چیز دیگری «はは» خوانده می‌شود و یعنی مادرِ خودِ گوینده؛ وقتی پیشش «お» و پسش «さん» بنشیند «お母さん» می‌شود که برای مادرِ شخص دیگری به‌کار می‌رود. خوانش را درون همین دو واژه یاد بگیر.',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-r1',
+          exerciseIds: ['ex-stn-l02-17-kanji-haha-r1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-l1',
+          titleFa: 'کانجی «母» در مکالمه',
+          bodyFa:
+            'آندو می‌گوید: «این شخص مادرِ من است.» در مکالمه این واژه با کانا نوشته شد («はは»)؛ در واژه‌نامه با کانجی «母» می‌آید و همان «はは» خوانده می‌شود.\nこのひとは わたしの ははです。\nkono hito wa watashi no haha desu\nعبارت کلیدی: はは',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-a1',
+          exerciseIds: ['ex-stn-l02-17-kanji-haha-a1'],
+        },
+        {
+          kind: 'writing-practice',
+          id: 'wp-k1',
+          characters: ['母'],
+          initialMode: 'guided',
+          instructionsFa:
+            'پنج ضربه: ستونِ چپ که پایین به راست می‌پیچد؛ خطِ بالا که در راست پایین می‌آید؛ دو نقطه درونِ قاب؛ و در پایان خطِ افقیِ بلند که از دو طرف بیرون می‌زند.',
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: کانجی «مادر»',
+          itemsFa: [
+            '«母» یعنی «مادر» و در دو واژهٔ این فصل دیده می‌شود.',
+            'تنها: «母» خوانده می‌شود «はは»، مادرِ خودم؛ در «お母さん» خوانده می‌شود «かあ».',
+            'شکل: قاب بسته، دو نقطه درون و خطِ افقیِ بلند در پایان؛ پنج ضربه.',
+          ],
+        },
+      ],
+      fsrsItems: ['kj-rec-kj-6bcd', 'kj-wri-kj-6bcd'],
+    },
+    {
+      slug: 'stn-l02-19-grammar-family',
+      type: 'grammar',
+      titleFa: 'شکل منفیِ «じゃ ありません» با واژه‌های خانواده',
+      objectiveFa:
+        'شکل گفتاریِ منفیِ «じゃ ありません» را با واژه‌های خانواده می‌سازد و جملهٔ منفی را از جملهٔ مثبت تشخیص می‌دهد.',
+      core: true,
+      order: 19,
+      prerequisites: [
+        'stn-l02-15-vocab-my-family',
+        'stn-l02-15b-vocab-family-more',
+        'stn-l02-16-vocab-other-family',
+        'stn-l02-03-vocab-adjectives',
+        'stn-l02-10-grammar-ne',
+      ],
+      lineRefs: ['s-n5-lesson-02-l14'],
+      objectiveCode: 'OBJ-N5-LESSON-02-19',
+      teachesConcepts: [
+        'gr-l02-family-numbers',
+        'n5-lesson-02:stn-l02-19-grammar-family:function',
+        'n5-lesson-02:stn-l02-19-grammar-family:function',
+        'n5-lesson-02:stn-l02-19-grammar-family:form',
+        'n5-lesson-02:stn-l02-19-grammar-family:meaning',
+        'n5-lesson-02:stn-l02-19-grammar-family:contrast',
+        'n5-lesson-02:stn-l02-19-grammar-family:build',
+        'n5-lesson-02:stn-l02-19-grammar-family:exit',
+      ],
+      estMinutes: 5,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'rule-card',
+          id: 'rc-f0',
+          patternJa: 'このひとは おとうとじゃ ありません。このひとは あにです。',
+          titleFa: 'پاسخِ آندو: یک جملهٔ منفی',
+          bodyFa:
+            'آندو می‌گوید: «این شخص برادر کوچک‌ترم نیست. این شخص برادر بزرگ‌ترم است.» جملهٔ اول چیزی را رد می‌کند؛ این شکلِ منفی را در این بخش با واژه‌های خانواده تمرین می‌کنی.\nこのひとは おとうとじゃ ありません。このひとは あにです。\nkono hito wa otouto ja arimasen. kono hito wa ani desu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-f1',
+          exerciseIds: ['ex-stn-l02-19-grammar-family-f1'],
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-j1',
+          patternJa: 'N じゃ ありません ／ N では ありません',
+          titleFa: 'شکل گفتاریِ «では» در نفی',
+          bodyFa:
+            'در گفتار، «では» در شکل منفی «じゃ» می‌شود: «おとうとじゃ ありません。» همان «おとうとでは ありません。» است و یعنی «برادر کوچک‌ترم نیست». در نوشتارِ مؤدبانه «では» و در گفتار «じゃ» می‌آید.\nN ja arimasen / N dewa arimasen',
+          structureTable: {
+            headers: ['جای‌نگهدار', 'نقش', 'مثال'],
+            rows: [
+              ['N', 'اسم؛ عضوِ خانواده', 'おとうと'],
+              ['じゃ／では', 'نشانهٔ نفی (شکل گفتاری / مؤدبانه)', 'じゃ'],
+              ['ありません', 'پایانِ منفی', 'ありません'],
+            ],
+            dir: 'ltr',
+          },
+        },
+        {
+          kind: 'example-set',
+          id: 'ex-j1',
+          examples: [
+            {
+              id: 'j1-e0',
+              role: 'anchor',
+              ja: 'このひとは おとうとじゃ ありません。',
+              reading: 'kono hito wa otouto ja arimasen',
+              fa: 'این شخص برادر کوچک‌ترم نیست.',
+            },
+            {
+              id: 'j1-e1',
+              role: 'near',
+              ja: 'このひとは あにじゃ ありません。',
+              reading: 'kono hito wa ani ja arimasen',
+              fa: 'این شخص برادر بزرگ‌ترم نیست.',
+            },
+            {
+              id: 'j1-e2',
+              role: 'varied',
+              ja: 'そのひとは ラジさんのおかあさんじゃ ありません。',
+              reading: 'sono hito wa raji san no okaasan ja arimasen',
+              fa: 'آن شخص مادرِ راج‌سان نیست.',
+            },
+            {
+              id: 'j1-e3',
+              role: 'faded',
+              ja: 'あのひとは おくさんじゃ ありません。',
+              reading: 'ano hito wa okusan ja arimasen',
+              fa: 'آن شخص همسرِ او نیست.',
+            },
+          ],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-19-grammar-family-m1'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-c2',
+          exerciseIds: ['ex-stn-l02-19-grammar-family-c2'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-19-grammar-family-b1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-b1',
+          titleFa: 'از مثبت به منفی',
+          bodyFa:
+            'این جمله خبریِ مثبت است: «این شخص برادر بزرگ‌تر است». آن را با کاشی‌ها به جملهٔ منفی تبدیل می‌کنی.\nこのひとは おにいさんです。\nkono hito wa oniisan desu',
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: شکل منفی',
+          itemsFa: [
+            'در گفتار «じゃ ありません» و در نوشتارِ مؤدبانه «では ありません».',
+            '«じゃ ありません» پس از اسم می‌آید و جمله را منفی می‌کند: «このひとは あにじゃ ありません。»',
+            'این شکل با هر اسمِ خانواده یکسان است؛ فقط اسمِ پیش از «じゃ ありません» عوض می‌شود.',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-20-vocab-numbers',
+      type: 'vocab',
+      titleFa: 'اعداد: «いち»…«じゅう»، «ひゃく»، «せん»، «まん»',
+      objectiveFa:
+        'اعداد یک تا ده را به ترتیب با خوانش می‌شناسد و واحدهای «ده»، «صد»، «هزار» و «ده‌هزار» را از هم جدا می‌کند.',
+      core: true,
+      order: 20,
+      prerequisites: ['stn-l02-01-anchor'],
+      lineRefs: ['s-n5-lesson-02-l16'],
+      objectiveCode: 'OBJ-N5-LESSON-02-20',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-20-vocab-numbers:encounter',
+        'n5-lesson-02:stn-l02-20-vocab-numbers:meaning',
+        'n5-lesson-02:stn-l02-20-vocab-numbers:meaning',
+        'n5-lesson-02:stn-l02-20-vocab-numbers:meaning',
+        'n5-lesson-02:stn-l02-20-vocab-numbers:meaning',
+        'n5-lesson-02:stn-l02-20-vocab-numbers:collocation',
+        'n5-lesson-02:stn-l02-20-vocab-numbers:build',
+        'n5-lesson-02:stn-l02-20-vocab-numbers:exit',
+      ],
+      estMinutes: 6,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'پاسخ آندو با عدد',
+          bodyFa:
+            'آندو در پاسخِ راج تعدادِ خانواده‌اش را با عدد می‌گوید: «ぜんぶで 4 にんです» یعنی «در مجموع چهار نفر». اعداد یک تا ده و واحدهای بزرگ‌تر در جدول آمده‌اند.\nちち、はは、あにと わたしです。ぜんぶで 4 にんです。ラジさんの ごかぞくは なんにんですか。\nchichi, haha, ani to watashi desu. zenbu de yon nin desu. raji san no gokazoku wa nannin desu ka\nعبارت کلیدی: 4',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-ichi',
+          wordId: 'voc-num-ichi',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-ni',
+          wordId: 'voc-num-ni',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-san',
+          wordId: 'voc-num-san',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-q2',
+          exerciseIds: ['ex-stn-l02-20-vocab-numbers-q2'],
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-yon',
+          wordId: 'voc-num-yon',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-go',
+          wordId: 'voc-num-go',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-roku',
+          wordId: 'voc-num-roku',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-q3',
+          exerciseIds: ['ex-stn-l02-20-vocab-numbers-q3'],
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-nana',
+          wordId: 'voc-num-nana',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-hachi',
+          wordId: 'voc-num-hachi',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-kyuu',
+          wordId: 'voc-num-kyuu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-q4',
+          exerciseIds: ['ex-stn-l02-20-vocab-numbers-q4'],
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-num-juu',
+          wordId: 'voc-num-juu',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-hyaku',
+          wordId: 'voc-hyaku',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-sen',
+          wordId: 'voc-sen',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-q5',
+          exerciseIds: ['ex-stn-l02-20-vocab-numbers-q5'],
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-man',
+          wordId: 'voc-man',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-c2',
+          exerciseIds: ['ex-stn-l02-20-vocab-numbers-c2'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-20-vocab-numbers-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: اعداد',
+          itemsFa: [
+            '«いち» تا «じゅう» یعنی یک تا ده؛ «さん» اینجا فقط عدد است.',
+            '«よん»، «なな» و «きゅう» خوانش دوم هم دارند که در بخش اعداد بزرگ‌تر می‌آید.',
+            '«ひゃく» صد، «せん» هزار و «まん» ده‌هزار است.',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-21-grammar-numbers',
+      type: 'grammar',
+      titleFa: 'اعداد ۱۱ تا ۹۹ و خوانشِ عدد پیش از شمارش',
+      objectiveFa:
+        'اعداد یازده تا نودونه را با «じゅう» می‌سازد و می‌خواند و خوانشِ درستِ چهار، هفت و نه را پیش از پسوندِ شمارش انتخاب می‌کند.',
+      core: true,
+      order: 21,
+      prerequisites: ['stn-l02-20-vocab-numbers', 'stn-l02-04-vocab-work'],
+      lineRefs: ['s-n5-lesson-02-l16'],
+      objectiveCode: 'OBJ-N5-LESSON-02-21',
+      teachesConcepts: [
+        'gr-l02-family-numbers',
+        'n5-lesson-02:stn-l02-21-grammar-numbers:notice',
+        'n5-lesson-02:stn-l02-21-grammar-numbers:form',
+        'n5-lesson-02:stn-l02-21-grammar-numbers:meaning',
+        'n5-lesson-02:stn-l02-21-grammar-numbers:meaning',
+        'n5-lesson-02:stn-l02-21-grammar-numbers:meaning',
+        'n5-lesson-02:stn-l02-21-grammar-numbers:contrast',
+        'n5-lesson-02:stn-l02-21-grammar-numbers:contrast',
+        'n5-lesson-02:stn-l02-21-grammar-numbers:build',
+        'n5-lesson-02:stn-l02-21-grammar-numbers:exit',
+      ],
+      estMinutes: 7,
+      estLoad: 'medium',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'rule-card',
+          id: 'rc-n0',
+          patternJa: 'ちち、はは、あにと わたしです。ぜんぶで 4 にんです。ラジさんの ごかぞくは なんにんですか。',
+          titleFa: 'عددِ چهار در پاسخ آندو',
+          bodyFa:
+            'آندو می‌گوید: «پدرم، مادرم، برادر بزرگ‌ترم و خودم. در کل چهار نفر. خانوادهٔ راج‌سان چند نفر است؟» او تعداد را با «4 にん» گفت؛ برای تعدادهای بزرگ‌تر، اعداد با «じゅう» ساخته می‌شوند.\nちち、はは、あにと わたしです。ぜんぶで 4 にんです。ラジさんの ごかぞくは なんにんですか。\nchichi, haha, ani to watashi desu. zenbu de yon nin desu. raji san no gokazoku wa nannin desu ka',
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-f1',
+          patternJa: 'じゅういち・じゅうご・にじゅう・にじゅうさん・ごじゅう',
+          titleFa: 'کارِ «じゅう» در عدد',
+          bodyFa:
+            '«じゅう» پس از عدد بیاید («に + じゅう»)، «ده‌تا از آن عدد» می‌سازد: «にじゅう» یعنی بیست. «じゅう» پیش از عدد بیاید («じゅう + ご»)، ده را به آن می‌افزاید: «じゅうご» یعنی پانزده.\njuuichi, juugo, nijuu, nijuusan, gojuu',
+          structureTable: {
+            headers: ['ساخت', 'شکل', 'عدد'],
+            rows: [
+              ['じゅう + いち', 'じゅういち', '۱۱'],
+              ['じゅう + ご', 'じゅうご', '۱۵'],
+              ['に + じゅう', 'にじゅう', '۲۰'],
+              ['に + じゅう + さん', 'にじゅうさん', '۲۳'],
+              ['ご + じゅう', 'ごじゅう', '۵۰'],
+            ],
+            dir: 'ltr',
+          },
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-f2',
+          exerciseIds: ['ex-stn-l02-21-grammar-numbers-f2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f2',
+          titleFa: 'پنجاه یا پانزده',
+          bodyFa: 'じゅうご・ごじゅう\njuugo, gojuu',
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-m1',
+          patternJa: 'じゅうに・にじゅう・にじゅうに',
+          titleFa: 'یک قطعه، دو ترتیب',
+          bodyFa:
+            'به ترتیب: «じゅうに» دوازده، «にじゅう» بیست و «にじゅうに» بیست‌ودو. همان دو قطعه با دو ترتیب، دو عدد می‌سازند؛ با یک «に» دیگر عددِ سوم ساخته می‌شود.\nじゅうに・にじゅう・にじゅうに\njuuni, nijuu, nijuuni',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-21-grammar-numbers-m2'],
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-c1',
+          patternJa: 'よんかい・ななかい・きゅうかい',
+          titleFa: 'خوانشِ عدد پیش از پسوندِ شمارش',
+          bodyFa:
+            'عددِ ۴، ۷ و ۹ پیش از پسوندِ شمارش «よん»، «なな» و «きゅう» خوانده می‌شوند: «よんかい» طبقهٔ چهارم. همین سه عدد خوانشِ دومی دارند («し»، «しち»، «く») که فقط در نام ماه‌ها می‌آید: «しがつ»، «しちがつ»، «くがつ».\nyon kai, nana kai, kyuu kai',
+          structureTable: {
+            headers: ['عدد', 'پیش از پسوندِ شمارش', 'خوانشِ دوم (در نام ماه‌ها)'],
+            rows: [
+              ['۴', 'よん', 'し'],
+              ['۷', 'なな', 'しち'],
+              ['۹', 'きゅう', 'く'],
+            ],
+            dir: 'ltr',
+          },
+        },
+        {
+          kind: 'example-set',
+          id: 'ex-c1',
+          examples: [
+            {
+              id: 'c1-e0',
+              role: 'anchor',
+              ja: 'ラジさんの かいしゃは よんかいです。',
+              reading: 'raji san no kaisha wa yon kai desu',
+              fa: 'شرکتِ راج‌سان طبقهٔ چهارم است.',
+            },
+            {
+              id: 'c1-e1',
+              role: 'near',
+              ja: 'あんどうさんの かいしゃは ななかいです。',
+              reading: 'andou san no kaisha wa nana kai desu',
+              fa: 'شرکتِ آندو‌سان طبقهٔ هفتم است.',
+            },
+            {
+              id: 'c1-e2',
+              role: 'varied',
+              ja: 'かいしゃは じゅうななかいです。',
+              reading: 'kaisha wa juunana kai desu',
+              fa: 'شرکت طبقهٔ هفدهم است.',
+            },
+            {
+              id: 'c1-e3',
+              role: 'faded',
+              ja: 'ラジさんの かいしゃは ななかいですか。',
+              reading: 'raji san no kaisha wa nana kai desu ka',
+              fa: 'شرکتِ راج‌سان طبقهٔ هفتم است؟',
+            },
+          ],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-c2',
+          exerciseIds: ['ex-stn-l02-21-grammar-numbers-c2'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-21-grammar-numbers-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: اعداد ۱۱ تا ۹۹',
+          itemsFa: [
+            '«じゅう» پس از عدد: ده‌تا از آن («にじゅう» بیست)؛ پیش از عدد: ده به‌علاوهٔ آن («じゅうご» پانزده).',
+            'پیش از پسوندِ شمارش «よん»، «なな» و «きゅう» می‌آیند: «よんかい» طبقهٔ چهارم.',
+            '«し»، «しち» و «く» در نام ماه‌ها می‌آیند: «しちがつ» ژوئیه.',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-22-vocab-counting',
+      type: 'vocab',
+      titleFa: 'شمارش آدم‌ها: «なんにん»، «ふたり»، «と»، «ぜんぶ»',
+      objectiveFa: 'با «なんにん» تعداد آدم‌ها را می‌پرسد و با «と» و «ふたり» دربارهٔ دو نفر جمله می‌سازد.',
+      core: true,
+      order: 22,
+      prerequisites: ['stn-l02-20-vocab-numbers', 'stn-l02-15-vocab-my-family', 'stn-l02-15b-vocab-family-more'],
+      lineRefs: ['s-n5-lesson-02-l15', 's-n5-lesson-02-l17'],
+      objectiveCode: 'OBJ-N5-LESSON-02-22',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-22-vocab-counting:encounter',
+        'n5-lesson-02:stn-l02-22-vocab-counting:form',
+        'n5-lesson-02:stn-l02-22-vocab-counting:meaning',
+        'n5-lesson-02:stn-l02-22-vocab-counting:meaning',
+        'n5-lesson-02:stn-l02-22-vocab-counting:situation',
+        'n5-lesson-02:stn-l02-22-vocab-counting:collocation',
+        'n5-lesson-02:stn-l02-22-vocab-counting:build',
+        'n5-lesson-02:stn-l02-22-vocab-counting:exit',
+      ],
+      estMinutes: 6,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'پرسش راج از آندو',
+          bodyFa:
+            'راج می‌گوید: «خانوادهٔ شما چند نفر است؟» با «なんにん» تعداد آدم‌ها را می‌پرسیم؛ در این بخش واژه‌های شمارش آدم‌ها را یاد می‌گیری.\nごかぞくは なんにん ですか。\ngokazoku wa nannin desu ka\nعبارت کلیدی: なんにん',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-f1',
+          titleFa: 'چهار واژهٔ شمارش آدم‌ها',
+          bodyFa:
+            '«なんにん» پرسشِ «چند نفر» است و «ふたり» پاسخِ دو نفر. «と» میان دو اسم می‌نشیند و آن‌ها را به هم وصل می‌کند. «ぜんぶ» یعنی «همه» و «ぜんぶで» یعنی «در مجموع».\nなんにん・ふたり・と・ぜんぶ\nnannin, futari, to, zenbu\nعبارت کلیدی: と',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-nannin',
+          wordId: 'voc-nannin',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-futari',
+          wordId: 'voc-futari',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-22-vocab-counting-m1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m1',
+          titleFa: 'دو نفر',
+          bodyFa: 'わたしの かぞくは ふたりです。\nwatashi no kazoku wa futari desu',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-to',
+          wordId: 'voc-to',
+        },
+        {
+          kind: 'vocab-card',
+          id: 'wcard-voc-zenbu',
+          wordId: 'voc-zenbu',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-22-vocab-counting-m2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m2',
+          titleFa: 'یک واژه برای کلِ گروه',
+          bodyFa: 'かぞくは ぜんぶで ふたりです。\nkazoku wa zenbu de futari desu',
+        },
+        {
+          kind: 'scene',
+          id: 'sc-s1',
+          titleFa: 'پاسخ راج دربارهٔ خانواده‌اش',
+          bodyFa:
+            'راج می‌گوید: «من و همسرم؛ دو نفر.» «と» دو اسم را به هم وصل می‌کند و «ふたり» تعداد آن‌ها را می‌گوید؛ برای «دو نفر» این شکل ویژه را به‌کار می‌بریم.\nわたしと つまの ふたりです。\nwatashi to tsuma no futari desu\nعبارت کلیدی: ふたり',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-c1',
+          exerciseIds: ['ex-stn-l02-22-vocab-counting-c1'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-22-vocab-counting-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: واژه‌های شمارش',
+          itemsFa: [
+            '«なんにん» پرسشِ «چند نفر» است.',
+            '«ふたり» دو نفر؛ «と» دو اسم را به هم وصل می‌کند.',
+            '«ぜんぶ» «همه»؛ «ぜんぶで» یعنی «در مجموع» و پیش از تعداد می‌آید: «ぜんぶで ふたりです。»',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-23-expr-family',
+      type: 'expression',
+      titleFa: 'عبارت: «ごかぞくは なんにんですか»',
+      objectiveFa:
+        'با «ごかぞくは なんにんですか» تعداد اعضای خانوادهٔ شنونده را می‌پرسد و این پرسش را از پرسشِ هویتِ یک شخص تشخیص می‌دهد.',
+      core: true,
+      order: 23,
+      prerequisites: ['stn-l02-22-vocab-counting', 'stn-l02-19-grammar-family', 'stn-l02-16-vocab-other-family'],
+      lineRefs: ['s-n5-lesson-02-l15'],
+      objectiveCode: 'OBJ-N5-LESSON-02-23',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-23-expr-family:encounter',
+        'n5-lesson-02:stn-l02-23-expr-family:meaning',
+        'n5-lesson-02:stn-l02-23-expr-family:situation',
+        'n5-lesson-02:stn-l02-23-expr-family:collocation',
+        'n5-lesson-02:stn-l02-23-expr-family:build',
+        'n5-lesson-02:stn-l02-23-expr-family:exit',
+      ],
+      estMinutes: 5,
+      estLoad: 'light',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'scene',
+          id: 'sc-e0',
+          titleFa: 'پرسشِ راج دربارهٔ تعداد خانواده',
+          bodyFa:
+            'راج می‌گوید: «خانوادهٔ شما چند نفر است؟» کارکرد: پرسیدنِ تعداد اعضای خانوادهٔ شنونده. زمان: وقتی دربارهٔ خانوادهٔ یک همکار یا دوست حرف می‌زنی.\nごかぞくは なんにん ですか。\ngokazoku wa nannin desu ka\nعبارت کلیدی: なんにん',
+        },
+        {
+          kind: 'expression-card',
+          id: 'ecard-chrk-gokazoku-wa-nannin',
+          expressionId: 'chrk-gokazoku-wa-nannin',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m1',
+          exerciseIds: ['ex-stn-l02-23-expr-family-m1'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-s1',
+          titleFa: 'بخش‌های عبارت',
+          bodyFa:
+            'عبارت چهار بخش دارد: «ごかぞく» خانواده با پیشوندِ محترمانهٔ «ご»، «は» نشانهٔ موضوع، «なんにん» «چند نفر» و «ですか» پایانِ مؤدبانهٔ پرسش. پاسخ با «عدد و にん» داده می‌شود که در بخش بعدی می‌آموزی.\nごかぞく・は・なんにん・ですか\ngokazoku, wa, nannin, desu ka\nعبارت کلیدی: なんにん',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-c1',
+          exerciseIds: ['ex-stn-l02-23-expr-family-c1'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-23-expr-family-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: پرسشِ تعداد خانواده',
+          itemsFa: [
+            'پرسشِ تعداد اعضای خانوادهٔ شنونده: «ごかぞくは なんにんですか。»',
+            '«なんにん» یعنی «چند نفر»؛ «だれ» هویت را می‌پرسد و «なんにん» تعداد را.',
+            'پاسخ با عددِ افراد داده می‌شود.',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-24-grammar-counting',
+      type: 'grammar',
+      titleFa: 'شمارش آدم‌ها: «ひとり»، «ふたり»، «〜にん»',
+      objectiveFa: 'آدم‌ها را با «ひとり»، «ふたり» و الگوی «عدد + にん» می‌شمارد و به پرسش «なんにん» پاسخ می‌دهد.',
+      core: true,
+      order: 24,
+      prerequisites: ['stn-l02-22-vocab-counting', 'stn-l02-21-grammar-numbers', 'stn-l02-23-expr-family'],
+      lineRefs: ['s-n5-lesson-02-l15', 's-n5-lesson-02-l16'],
+      objectiveCode: 'OBJ-N5-LESSON-02-24',
+      teachesConcepts: [
+        'gr-l02-family-numbers',
+        'n5-lesson-02:stn-l02-24-grammar-counting:notice',
+        'n5-lesson-02:stn-l02-24-grammar-counting:function',
+        'n5-lesson-02:stn-l02-24-grammar-counting:function',
+        'n5-lesson-02:stn-l02-24-grammar-counting:form',
+        'n5-lesson-02:stn-l02-24-grammar-counting:meaning',
+        'n5-lesson-02:stn-l02-24-grammar-counting:contrast',
+        'n5-lesson-02:stn-l02-24-grammar-counting:contrast',
+        'n5-lesson-02:stn-l02-24-grammar-counting:build',
+        'n5-lesson-02:stn-l02-24-grammar-counting:exit',
+      ],
+      estMinutes: 7,
+      estLoad: 'medium',
+      completion: {
+        kind: 'task_completed',
+      },
+      mastery: {
+        threshold: 0.7,
+      },
+      blocks: [
+        {
+          kind: 'rule-card',
+          id: 'rc-n0',
+          patternJa: 'ごかぞくは なんにん ですか。',
+          titleFa: 'راج می‌پرسد چند نفر',
+          bodyFa:
+            'راج می‌گوید: «خانوادهٔ شما چند نفر است؟» با «なんにん» تعداد آدم‌ها را می‌پرسیم؛ در این بخش یاد می‌گیری پاسخِ این پرسش را با عدد بسازی.\nごかぞくは なんにん ですか。\ngokazoku wa nannin desu ka',
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-n1',
+          patternJa: 'ちち、はは、あにと わたしです。ぜんぶで 4 にんです。ラジさんの ごかぞくは なんにんですか。',
+          titleFa: 'پاسخِ آندو با عدد',
+          bodyFa:
+            'آندو می‌گوید: «پدرم، مادرم، برادر بزرگ‌ترم و خودم. در کل چهار نفر. خانوادهٔ راج‌سان چند نفر است؟» او به «چند نفر» با عدد پاسخ داد: «در مجموع چهار نفر».\nちち、はは、あにと わたしです。ぜんぶで 4 にんです。ラジさんの ごかぞくは なんにんですか。\nchichi, haha, ani to watashi desu. zenbu de yon nin desu. raji san no gokazoku wa nannin desu ka',
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-f2',
+          exerciseIds: ['ex-stn-l02-24-grammar-counting-f2'],
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-f1',
+          patternJa: 'ひとり・ふたり・さんにん・よにん・ごにん',
+          titleFa: 'قاعدهٔ شمارش آدم‌ها',
+          bodyFa:
+            'برای «یک نفر» و «دو نفر» شکل ویژه داریم؛ از سه نفر به بعد «عدد و にん» می‌آید. برای «هفت» و «نه» «なな» و «きゅう» می‌آیند. برای «چهار نفر» در این درس «よにん» را به‌کار می‌بریم.\nhitori, futari, san nin, yo nin, go nin',
+          structureTable: {
+            headers: ['تعداد', 'ژاپنی', 'تعداد', 'ژاپنی'],
+            rows: [
+              ['یک نفر', 'ひとり', 'شش نفر', 'ろくにん'],
+              ['دو نفر', 'ふたり', 'هفت نفر', 'ななにん'],
+              ['سه نفر', 'さんにん', 'هشت نفر', 'はちにん'],
+              ['چهار نفر', 'よにん', 'نه نفر', 'きゅうにん'],
+              ['پنج نفر', 'ごにん', 'ده نفر', 'じゅうにん'],
+            ],
+            dir: 'ltr',
+          },
+        },
+        {
+          kind: 'example-set',
+          id: 'ex-f1',
+          examples: [
+            {
+              id: 'f1-e0',
+              role: 'anchor',
+              ja: 'ごかぞくは なんにんですか。',
+              reading: 'gokazoku wa nannin desu ka',
+              fa: 'خانوادهٔ شما چند نفر است؟',
+            },
+            {
+              id: 'f1-e1',
+              role: 'near',
+              ja: 'わたしの かぞくは よにんです。',
+              reading: 'watashi no kazoku wa yo nin desu',
+              fa: 'خانوادهٔ من چهار نفر است.',
+            },
+            {
+              id: 'f1-e2',
+              role: 'varied',
+              ja: 'ラジさんの ごかぞくは ふたりです。',
+              reading: 'raji san no gokazoku wa futari desu',
+              fa: 'خانوادهٔ راج‌سان دو نفر است.',
+            },
+            {
+              id: 'f1-e3',
+              role: 'faded',
+              ja: 'かいしゃの ひとは ぜんぶで にじゅうよんにんです。',
+              reading: 'kaisha no hito wa zenbu de nijuuyon nin desu',
+              fa: 'آدم‌های شرکت در مجموع بیست‌وچهار نفر هستند.',
+            },
+          ],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-m2',
+          exerciseIds: ['ex-stn-l02-24-grammar-counting-m2'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-m2',
+          titleFa: 'سه جمله، سه تعداد',
+          bodyFa:
+            'ラジさんの ごかぞくは ふたりです。あんどうさんの ごかぞくは よにんです。わたしの かぞくは ななにんです。\nraji san no gokazoku wa futari desu. andou san no gokazoku wa yo nin desu. watashi no kazoku wa nana nin desu',
+        },
+        {
+          kind: 'rule-card',
+          id: 'rc-c1',
+          patternJa: 'なんにんですか。さんにんです。ぜんぶで さんにんです。',
+          titleFa: 'پرسش و پاسخِ تعداد',
+          bodyFa:
+            '«なんにん» در پرسش می‌آید و «عدد و にん» در پاسخ. «ぜんぶで» پیش از پاسخ می‌نشیند و یعنی «در مجموع»؛ این الگو برای هر تعدادی کار می‌کند: «にじゅうよんにん» بیست‌وچهار نفر.\nnannin desu ka. san nin desu. zenbu de san nin desu',
+          structureTable: {
+            headers: ['کار', 'ژاپنی', 'فارسی'],
+            rows: [
+              ['پرسش', 'なんにんですか', 'چند نفر است؟'],
+              ['پاسخ', 'さんにんです', 'سه نفر است'],
+              ['در مجموع', 'ぜんぶで さんにんです', 'در مجموع سه نفر است'],
+            ],
+            dir: 'ltr',
+          },
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-c2',
+          exerciseIds: ['ex-stn-l02-24-grammar-counting-c2'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-b1',
+          exerciseIds: ['ex-stn-l02-24-grammar-counting-b1'],
+        },
+        {
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: شمارش آدم‌ها',
+          itemsFa: [
+            '«ひとり» یک نفر و «ふたり» دو نفر؛ شکل ویژه.',
+            'از سه نفر: «عدد و にん»؛ برای چهار نفر «よにん».',
+            'پرسش با «なんにん»، پاسخ با «ぜんぶで» و «عدد و にん».',
+          ],
+        },
+      ],
+      fsrsItems: [],
+    },
+    {
+      slug: 'stn-l02-25-practice',
+      type: 'practice',
+      titleFa: 'تمرین کل درس: از شناختن تا ساختن',
+      objectiveFa:
+        'واژه‌ها و الگوهای درس را در موقعیت‌های تازه به‌کار می‌برد: از شناختن معنی تا ساختن جمله دربارهٔ خانواده، اشاره و شمارش.',
+      core: true,
+      order: 25,
+      prerequisites: [
+        'stn-l02-02-vocab-host',
+        'stn-l02-03-vocab-adjectives',
+        'stn-l02-04-vocab-work',
+        'stn-l02-05-vocab-desk',
+        'stn-l02-06-vocab-bag',
+        'stn-l02-07-vocab-drinks',
+        'stn-l02-08-expr-entering',
+        'stn-l02-09-expr-thanks',
+        'stn-l02-10-grammar-ne',
+        'stn-l02-11-vocab-kono',
+        'stn-l02-12-vocab-kore',
+        'stn-l02-13-grammar-kono',
+        'stn-l02-14-grammar-kore',
+        'stn-l02-15-vocab-my-family',
+        'stn-l02-15b-vocab-family-more',
+        'stn-l02-16-vocab-other-family',
+        'stn-l02-19-grammar-family',
+        'stn-l02-24-grammar-counting',
+        'stn-l02-20-vocab-numbers',
+        'stn-l02-21-grammar-numbers',
+        'stn-l02-22-vocab-counting',
+        'stn-l02-23-expr-family',
+      ],
+      lineRefs: [],
+      objectiveCode: 'OBJ-N5-LESSON-02-25',
+      teachesConcepts: [
+        'n5-lesson-02:stn-l02-25-practice:scene',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:item',
+        'n5-lesson-02:stn-l02-25-practice:wrap',
       ],
       estMinutes: 11,
       estLoad: 'heavy',
@@ -2221,143 +4131,126 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'scene',
           id: 'sc-p0',
-          titleFa: 'در خانهٔ یامادا، با اشاره‌گرها',
+          titleFa: 'درس در موقعیت‌های تازه',
           bodyFa:
-            'امشب مهمانِ خانهٔ یامادا هستی و مدارکِ کارِ فردا را آورده‌ای. روی میزش کیف، چتر، مجله، روزنامه، آب، چای و عکسی است. سپس دربارهٔ شخصِ عکس می‌پرسی. گاهی نقش مهمان را داری و گاهی میزبان.\nこれ、あしたの しごとの しりょうです。\nعبارت کلیدی: これ',
+            'قاعدهٔ تازه‌ای نیست. در این بخش واژه‌ها و الگوهای درس را در موقعیت‌های تازه به‌کار می‌بری: مهمانی، میز کار، شرکت و خانواده. هر پرسش را با چیزی که آموخته‌ای پاسخ بده.',
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p1',
-          exerciseIds: ['ex-stn-l02a-15-practice-p1'],
+          exerciseIds: ['ex-stn-l02-25-practice-p1'],
         },
         {
           kind: 'scene',
           id: 'sc-p1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ かさは わたしの かさです。',
+          titleFa: 'کدام واژه؟',
+          bodyFa: 'わたしの ＿＿ です。\nwatashi no ____ desu',
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p2',
-          exerciseIds: ['ex-stn-l02a-15-practice-p2'],
+          exerciseIds: ['ex-stn-l02-25-practice-p2'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p3',
-          exerciseIds: ['ex-stn-l02a-15-practice-p3'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-p3',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'あれは ＿＿ です。',
+          exerciseIds: ['ex-stn-l02-25-practice-p3'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p4',
-          exerciseIds: ['ex-stn-l02a-15-practice-p4'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-p4',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'おちゃは ＿＿ ですか。',
+          exerciseIds: ['ex-stn-l02-25-practice-p4'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p5',
-          exerciseIds: ['ex-stn-l02a-15-practice-p5'],
+          exerciseIds: ['ex-stn-l02-25-practice-p5'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-p5',
+          titleFa: 'پرسش دربارهٔ یک شخص',
+          bodyFa: 'あのひとは ＿＿ ですか。\nano hito wa ____ desu ka',
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p6',
-          exerciseIds: ['ex-stn-l02a-15-practice-p6'],
+          exerciseIds: ['ex-stn-l02-25-practice-p6'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p7',
-          exerciseIds: ['ex-stn-l02a-15-practice-p7'],
+          exerciseIds: ['ex-stn-l02-25-practice-p7'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-p7',
+          titleFa: 'از خبر به پرسش',
+          bodyFa:
+            'این جمله خبری است: «خانوادهٔ آندو‌سان چهار نفر است». آن را با کاشی‌ها به پرسشِ «چند نفر است؟» تبدیل می‌کنی.\nあんどうさんの ごかぞくは よにんです。\nandou san no gokazoku wa yo nin desu',
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p8',
-          exerciseIds: ['ex-stn-l02a-15-practice-p8'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-p8',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'どうぞ ＿＿',
+          exerciseIds: ['ex-stn-l02-25-practice-p8'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p9',
-          exerciseIds: ['ex-stn-l02a-15-practice-p9'],
+          exerciseIds: ['ex-stn-l02-25-practice-p9'],
         },
         {
           kind: 'scene',
           id: 'sc-p9',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ は わたしの みずです。',
+          titleFa: 'کدام جمله؟',
+          bodyFa: 'このひとは わたしの おとうと ＿＿\nkono hito wa watashi no otouto ____',
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p10',
-          exerciseIds: ['ex-stn-l02a-15-practice-p10'],
+          exerciseIds: ['ex-stn-l02-25-practice-p10'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p11',
-          exerciseIds: ['ex-stn-l02a-15-practice-p11'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-p11',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ せんせいは どなたですか。',
+          exerciseIds: ['ex-stn-l02-25-practice-p11'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-p12',
-          exerciseIds: ['ex-stn-l02a-15-practice-p12'],
-        },
-        {
-          kind: 'scene',
-          id: 'sc-p12',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ は やまださんの しゃしんですか。',
+          exerciseIds: ['ex-stn-l02-25-practice-p12'],
         },
         {
           kind: 'wrap-up',
-          id: 'wrap-p13',
-          titleFa: 'جمع‌بندی',
+          id: 'wrap-w1',
+          titleFa: 'جمع‌بندی: درس',
           itemsFa: [
-            'نزدیک خودت: «この» پیش از اسم یا «これ» تنها؛ نزدیک شنونده: «その» یا «それ»؛ دور از هر دو: «あの» یا «あれ».',
-            'پرسش «کدام …؟» با اسم «どの» و «کدام‌یک؟» بدون اسم «どれ»؛ «چه کسی» با «だれ».',
-            'پشت درِ بسته: «ごめんください。» هنگام وارد شدن: «おじゃまします。» هنگام گرفتن چیز: «ありがとうございます。» پیش از خوردن: «いただきます。»',
+            '«この» و «これ» به نزدیکِ گوینده، «その» و «それ» به نزدیکِ شنونده، «あの» و «あれ» به دور اشاره می‌کنند.',
+            '«X では ありません» منفیِ مؤدبانه است و «ね» در پایان جمله تأیید می‌گیرد.',
+            'اعداد با «じゅう» ساخته می‌شوند؛ آدم‌ها با «ひとり»، «ふたり» و «عدد にん» شمرده می‌شوند.',
           ],
         },
       ],
       fsrsItems: [],
     },
     {
-      slug: 'stn-l02a-16-transfer',
+      slug: 'stn-l02-26-transfer',
       type: 'structure',
-      titleFa: 'روز بعد در دفتر کار',
-      objectiveFa:
-        'روز بعد در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.',
+      titleFa: 'فردا در شرکت: آندو از راج می‌پرسد',
+      objectiveFa: 'الگوی شمارش آدم‌ها و عددِ طبقه را در موقعیتِ تازهٔ شرکت، با همکار، به‌کار می‌برد.',
       core: true,
-      order: 16,
-      prerequisites: ['stn-l02a-15-practice'],
-      lineRefs: ['s-n5-lesson-02-l3'],
-      objectiveCode: 'OBJ-N5-LESSON-02-16',
+      order: 26,
+      prerequisites: ['stn-l02-25-practice'],
+      lineRefs: ['s-n5-lesson-02-l16'],
+      objectiveCode: 'OBJ-N5-LESSON-02-26',
       teachesConcepts: [
-        'n5-lesson-02:stn-l02a-16-transfer:scene',
-        'n5-lesson-02:stn-l02a-16-transfer:pattern',
-        'n5-lesson-02:stn-l02a-16-transfer:build',
-        'n5-lesson-02:stn-l02a-16-transfer:item',
-        'n5-lesson-02:stn-l02a-16-transfer:item',
-        'n5-lesson-02:stn-l02a-16-transfer:exit',
+        'n5-lesson-02:stn-l02-26-transfer:scene',
+        'n5-lesson-02:stn-l02-26-transfer:pattern',
+        'n5-lesson-02:stn-l02-26-transfer:pattern',
+        'n5-lesson-02:stn-l02-26-transfer:build',
+        'n5-lesson-02:stn-l02-26-transfer:build',
+        'n5-lesson-02:stn-l02-26-transfer:build',
+        'n5-lesson-02:stn-l02-26-transfer:exit',
       ],
       estMinutes: 5,
       estLoad: 'light',
@@ -2371,83 +4264,96 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         {
           kind: 'rule-card',
           id: 'rc-r0',
-          patternJa: 'こんにちは、おなじ かいしゃの ラジです。',
-          titleFa: 'روز بعد در دفتر کار',
+          patternJa: 'ラジさん、ごかぞくは なんにんですか。',
+          titleFa: 'فردا در شرکت',
           bodyFa:
-            'روز بعد، در دفتر کار. راج دیروز، پیش از درِ خانهٔ یامادا، همین جمله را گفت. کیم‌سان، مثل راج، از همان شرکت است و کنار میزت ایستاده. روی میز کیف، چتر، مجله و مدارک است.\nこんにちは、おなじ かいしゃの ラジです。',
+            'فردا راج و آندو در شرکت‌اند. آندو از همکارش راج می‌پرسد: «راج‌سان، خانوادهٔ شما چند نفر است؟» در این موقعیتِ تازه از تو دربارهٔ خانوادهٔ خودت و شرکت می‌پرسند و با عدد پاسخ می‌دهی.\nラジさん、ごかぞくは なんにんですか。\nraji san, gokazoku wa nannin desu ka',
         },
         {
           kind: 'rule-card',
           id: 'rc-r1',
-          patternJa: 'このかさ / これ',
-          titleFa: 'جدول اشاره‌گرها',
+          patternJa: 'ちち、はは、あにと わたしです。ぜんぶで 4 にんです。ラジさんの ごかぞくは なんにんですか。',
+          titleFa: 'الگوی پرسش و پاسخِ تعداد',
           bodyFa:
-            'جدول اشاره‌گرها را یک بار مرور کن؛ چیز تازه‌ای در آن نیست. برای پرسش «کدام …؟» پیش از اسم «どの» می‌آید و برای «کدام‌یک؟» تنها «どれ».',
+            'آندو می‌گوید: «پدرم، مادرم، برادر بزرگ‌ترم و خودم. در کل چهار نفر. خانوادهٔ راج‌سان چند نفر است؟» او تعداد را با «ぜんぶで» و «عدد و にん» جمع‌بندی کرد؛ فردا در شرکت همین پرسش را از تو دارد.\nchichi, haha, ani to watashi desu. zenbu de yon nin desu. raji san no gokazoku wa nannin desu ka',
           structureTable: {
-            headers: ['فاصله', 'همراهِ اسم', 'تنها'],
+            headers: ['کار', 'ژاپنی'],
             rows: [
-              ['نزدیک گوینده', 'この', 'これ'],
-              ['نزدیک شنونده', 'その', 'それ'],
-              ['دور از هر دو', 'あの', 'あれ'],
-              ['پرسش «کدام …؟» و «کدام‌یک؟»', 'どの', 'どれ'],
+              ['پرسش از تعداد خانواده', 'ごかぞくは なんにんですか'],
+              ['پاسخ با «در مجموع»', 'ぜんぶで よにんです'],
+              ['پرسش از تعداد با اسم', 'ごかぞくは なんにんですか'],
             ],
+            dir: 'ltr',
           },
         },
         {
           kind: 'exercise',
+          id: 'blk-ex-r1b',
+          exerciseIds: ['ex-stn-l02-26-transfer-r1b'],
+        },
+        {
+          kind: 'scene',
+          id: 'sc-r1b',
+          titleFa: 'پرسشِ تعداد',
+          bodyFa: 'ラジさんの ごかぞくは なんにんですか。\nraji san no gokazoku wa nannin desu ka',
+        },
+        {
+          kind: 'exercise',
           id: 'blk-ex-b1',
-          exerciseIds: ['ex-stn-l02a-16-transfer-b1'],
+          exerciseIds: ['ex-stn-l02-26-transfer-b1'],
         },
         {
           kind: 'exercise',
           id: 'blk-ex-b2',
-          exerciseIds: ['ex-stn-l02a-16-transfer-b2'],
+          exerciseIds: ['ex-stn-l02-26-transfer-b2'],
         },
         {
           kind: 'scene',
           id: 'sc-b2',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ は わたしの かばんです。',
+          titleFa: 'کدام عبارت؟',
+          bodyFa: '＿＿ ふたりです。\n____ futari desu',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-b3',
-          exerciseIds: ['ex-stn-l02a-16-transfer-b3'],
+          id: 'blk-ex-q1',
+          exerciseIds: ['ex-stn-l02-26-transfer-q1'],
         },
         {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-16-transfer-x1'],
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: روزِ فردا',
+          itemsFa: [
+            'در موقعیتِ تازه هم پرسش و پاسخِ تعداد را با همان الگوها می‌سازی.',
+            'پاسخ: «ひとり»، «ふたり» یا «عدد にん»؛ «よん» پیش از «にん» خوانشِ کوتاهِ «よ» می‌گیرد.',
+            'جمع‌بندیِ تعداد با «ぜんぶで» می‌آید و طبقه با «عدد + かい».',
+          ],
         },
       ],
       fsrsItems: [],
     },
     {
-      slug: 'stn-l02a-17-opt-review',
+      slug: 'stn-l02-opt-review',
       type: 'review',
-      titleFa: 'مرور اختیاری: یک بار دیگر',
-      objectiveFa: 'اشاره‌گرها، نامِ چیزها و عبارت‌های مؤدبانه را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.',
+      titleFa: 'مرور اختیاری درس',
+      objectiveFa: 'واژه‌ها و الگوهای کلیدی درس را در موقعیت‌های تازه به‌کار می‌برد.',
       core: false,
-      order: 17,
-      prerequisites: ['stn-l02a-16-transfer'],
+      order: 27,
+      prerequisites: ['stn-l02-25-practice'],
       lineRefs: [],
-      objectiveCode: 'OBJ-N5-LESSON-02-17',
+      objectiveCode: 'OBJ-N5-LESSON-02-27',
       teachesConcepts: [
-        'n5-lesson-02:stn-l02a-17-opt-review:scene',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:item',
-        'n5-lesson-02:stn-l02a-17-opt-review:exit',
+        'n5-lesson-02:stn-l02-opt-review:scene',
+        'n5-lesson-02:stn-l02-opt-review:item',
+        'n5-lesson-02:stn-l02-opt-review:item',
+        'n5-lesson-02:stn-l02-opt-review:item',
+        'n5-lesson-02:stn-l02-opt-review:item',
+        'n5-lesson-02:stn-l02-opt-review:item',
+        'n5-lesson-02:stn-l02-opt-review:item',
+        'n5-lesson-02:stn-l02-opt-review:item',
+        'n5-lesson-02:stn-l02-opt-review:item',
+        'n5-lesson-02:stn-l02-opt-review:exit',
       ],
-      estMinutes: 10,
+      estMinutes: 8,
       estLoad: 'medium',
       completion: {
         kind: 'task_completed',
@@ -2458,417 +4364,410 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       blocks: [
         {
           kind: 'scene',
-          id: 'sc-v0',
-          titleFa: 'مرور اختیاری: یک بار دیگر',
+          id: 'sc-r0',
+          titleFa: 'الگوهای کلیدی درس',
           bodyFa:
-            'یک بار دیگر، در دفتر کار با کیم‌سان: چند جمله دربارهٔ چیزهای میز و چند عبارت مؤدبانه. این بخش اختیاری است؛ اگر می‌خواهی، همراهش قدم بزن.\nキムさんは おなじ かいしゃの ひとです。\nعبارت کلیدی: おなじ かいしゃの',
+            'قاعدهٔ تازه‌ای نیست. چند الگوی پرکاربردِ درس را یک بار دیگر ببین و بعد در موقعیت‌های تازه به‌کارشان ببر.\nこのひとは わたしの ははです。そのひとは おかあさんですか。ごかぞくは なんにんですか。\nkono hito wa watashi no haha desu. sono hito wa okaasan desu ka. gokazoku wa nannin desu ka\nعبارت کلیدی: はは',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-v1',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v1'],
+          id: 'blk-ex-g1',
+          exerciseIds: ['ex-stn-l02-opt-review-g1'],
         },
         {
           kind: 'scene',
-          id: 'sc-v1',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'キムさんの おちゃは ＿＿ です。',
+          id: 'sc-g1',
+          titleFa: 'مجلهٔ من',
+          bodyFa: 'これは わたしの ざっしです。\nkore wa watashi no zasshi desu',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-v2',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v2'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-v3',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v3'],
+          id: 'blk-ex-g2',
+          exerciseIds: ['ex-stn-l02-opt-review-g2'],
         },
         {
           kind: 'scene',
-          id: 'sc-v3',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ かさですか。',
+          id: 'sc-g2',
+          titleFa: 'پایانِ جمله',
+          bodyFa: 'おかあさんは きれいですね。\nokaasan wa kiree desu ne',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-v4',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v4'],
+          id: 'blk-ex-g3',
+          exerciseIds: ['ex-stn-l02-opt-review-g3'],
         },
         {
           kind: 'scene',
-          id: 'sc-v4',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'これは ＿＿ です。',
+          id: 'sc-g3',
+          titleFa: 'کدام واژه در جمله؟',
+          bodyFa: 'あのひとは ＿＿ ですか。\nano hito wa ____ desu ka',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-v5',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v5'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-v6',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v6'],
+          id: 'blk-ex-i1',
+          exerciseIds: ['ex-stn-l02-opt-review-i1'],
         },
         {
           kind: 'scene',
-          id: 'sc-v6',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: '＿＿ 、これ、わたしの かばんです。',
+          id: 'sc-i1',
+          titleFa: 'همسرِ خودم',
+          bodyFa: 'このひとは わたしの つまです。\nkono hito wa watashi no tsuma desu',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-v7',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v7'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-v8',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v8'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-v9',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v9'],
+          id: 'blk-ex-i2',
+          exerciseIds: ['ex-stn-l02-opt-review-i2'],
         },
         {
           kind: 'scene',
-          id: 'sc-v9',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'キムさんも ＿＿ かいしゃの ひとです。',
+          id: 'sc-i2',
+          titleFa: 'دربارهٔ یک لیوان آب',
+          bodyFa: 'これは ＿＿ みずです。\nkore wa ____ mizu desu',
         },
         {
           kind: 'exercise',
-          id: 'blk-ex-v10',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v10'],
+          id: 'blk-ex-i3',
+          exerciseIds: ['ex-stn-l02-opt-review-i3'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-i4',
+          exerciseIds: ['ex-stn-l02-opt-review-i4'],
+        },
+        {
+          kind: 'exercise',
+          id: 'blk-ex-i5',
+          exerciseIds: ['ex-stn-l02-opt-review-i5'],
         },
         {
           kind: 'scene',
-          id: 'sc-v10',
-          titleFa: 'جملهٔ ناتمام',
-          bodyFa: 'わたしの ＿＿ は これです。',
+          id: 'sc-i5',
+          titleFa: 'سه عضو، سه واژه',
+          bodyFa:
+            'このひとは わたしの おとうとです。そのひとは ラジさんのおにいさんです。あのひとは わたしの あにです。\nkono hito wa watashi no otouto desu. sono hito wa raji san no oniisan desu. ano hito wa watashi no ani desu',
         },
         {
-          kind: 'exercise',
-          id: 'blk-ex-v11',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-v11'],
-        },
-        {
-          kind: 'exercise',
-          id: 'blk-ex-x1',
-          exerciseIds: ['ex-stn-l02a-17-opt-review-x1'],
+          kind: 'wrap-up',
+          id: 'wrap-x1',
+          titleFa: 'جمع‌بندی: مرور',
+          itemsFa: [
+            'واژه‌های میز کار: «ざっし» مجله، «しんぶん» روزنامه، «しゃしん» عکس.',
+            '«ね» تأیید می‌گیرد؛ «では ありません» منفی می‌کند؛ برای خانوادهٔ دیگران شکل‌های مؤدبانه می‌آید.',
+            '«ひゃく» صد، «せん» هزار، «まん» ده‌هزار؛ آدم‌ها با «عدد にん» شمرده می‌شوند.',
+          ],
         },
       ],
       fsrsItems: [],
     },
   ],
   exercises: {
-    'ex-stn-l02a-01-anchor-a1': {
-      id: 'ex-stn-l02a-01-anchor-a1',
+    'ex-stn-l02-02-vocab-host-m1': {
+      id: 'ex-stn-l02-02-vocab-host-m1',
       type: 'gist-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-01-anchor:gist',
-      assessesConcepts: [],
-      lineRef: 's-n5-lesson-02-l1',
-      difficulty: 1,
-      promptFa: 'این گفت‌وگو دربارهٔ چیست؟',
-      audioLineRef: 's-n5-lesson-02-l1',
-      options: [
-        {
-          id: 'o1',
-          label: 'یک همکار شب‌هنگام به خانهٔ همکارش می‌آید',
-        },
-        {
-          id: 'o2',
-          label: 'دو دانشجو در دانشگاه دربارهٔ درس حرف می‌زنند',
-        },
-        {
-          id: 'o3',
-          label: 'یک فروشنده در فروشگاه به مشتری جواب می‌دهد',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'چون راج و یامادا با هم مؤدبانه حرف می‌زنند، ممکن است دانشجو به نظر برسند؛ اما صحنه درِ یک خانه است و راج برگه‌های کار در دست دارد، نه کتاب.',
-        o3: 'چون کسی پشت در ایستاده ممکن است فروشنده به ذهن بیاید؛ اما اینجا راج مهمان است و چیزی برای فروش ندارد.',
-      },
-      feedback: {
-        f1Fa: 'صحنه را ببین: چه کسی پشت در ایستاده و در دستش چیست؟',
-        f2HintFa: 'جملهٔ معرفی راج را پیدا کن: او خودش را نسبت به یامادا چگونه معرفی می‌کند؟',
-        f3ExplainFa:
-          'پاسخ: «یک همکار شب‌هنگام به خانهٔ همکارش می‌آید». راج شب با برگه‌های کار پشت در ایستاده و خودش را معرفی می‌کند. مثال: یامادا از پشت در می‌پرسد «はい。どなたですか。» یعنی «بله، شما کیستید؟»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-01-anchor-a2': {
-      id: 'ex-stn-l02a-01-anchor-a2',
-      type: 'gist-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-01-anchor:gist',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'مکالمه را که دنبال کردی از نظر بگذران: راج چرا به خانهٔ یامادا آمده است؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'برای رساندن مدارکِ کارِ فردا',
-        },
-        {
-          id: 'o2',
-          label: 'برای خوردن چای و گپ زدن',
-        },
-        {
-          id: 'o3',
-          label: 'برای دیدن عکسِ خانوادهٔ یامادا',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'چون یامادا چای تعارف می‌کند ممکن است به نظر برسد هدفِ آمدن همان بوده؛ اما راج اول می‌گوید چیزی برای کارِ فردا آورده و چای بعد از آن تعارف می‌شود.',
-        o3: 'چون راج در پایان از یک عکس می‌پرسد ممکن است این به ذهن بیاید؛ اما پرسش دربارهٔ عکس پس از دادن مدارک و پس از تعارف چای می‌آید و دلیل آمدن نیست.',
-      },
-      feedback: {
-        f1Fa: 'جملهٔ راج را پیدا کن: هنگام دادن چیزی به یامادا چه می‌گوید؟',
-        f2HintFa: 'یامادا بلافاصله پس از گرفتن آن چیز چه واژه‌ای می‌گوید؟',
-        f3ExplainFa:
-          'پاسخ: «برای رساندن مدارکِ کارِ فردا». راج همان اول می‌گوید چیزی برای کارِ فردا آورده و پیش از چای آن را می‌دهد. مثال: یامادا سپاس می‌گوید و راج در پاسخ «いいえ。» می‌گوید، یعنی «خواهش می‌کنم».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-01-anchor-a4': {
-      id: 'ex-stn-l02a-01-anchor-a4',
-      type: 'gist-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-01-anchor:verify',
-      assessesConcepts: [],
-      lineRef: 's-n5-lesson-02-l9',
-      difficulty: 1,
-      promptFa:
-        'یامادا راج را به داخل دعوت کرده است. راج از کنار یامادا رد می‌شود و وارد خانه می‌شود. او در این لحظه چه می‌گوید؟',
-      promptJa: 'おじゃまします。',
-      audioLineRef: 's-n5-lesson-02-l9',
-      options: [
-        {
-          id: 'o1',
-          label: 'ببخشید که مزاحم می‌شوم',
-        },
-        {
-          id: 'o2',
-          label: 'بله، بفرمایید داخل',
-        },
-        {
-          id: 'o3',
-          label: 'خیلی ممنونم، لطف می‌کنید',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'این را میزبان می‌گوید، نه مهمان. راج مهمان است و تازه وارد خانه می‌شود؛ دعوت‌کردن کارِ یامادا بود.',
-        o3: 'مهمان هنگام گرفتن چیزی از میزبان سپاس می‌گوید؛ اما راج هنوز چیزی نگرفته است و فقط وارد می‌شود.',
-      },
-      feedback: {
-        f1Fa: 'به جای دو نفر نگاه کن: این جمله را چه کسی می‌گوید، مهمان یا میزبان؟',
-        f2HintFa: 'وقتی وارد خانهٔ کسی می‌شوی، پیش از هر چیز دربارهٔ خودت چه می‌گویی؟',
-        f3ExplainFa:
-          'پاسخ: «ببخشید که مزاحم می‌شوم». راج مهمان است و هنگام وارد شدن از مزاحمت‌کردن عذرخواهی می‌کند. مثال: وقتی استادت در را باز کرده و تو را به اتاقش فرا می‌خواند، همین را در لحظهٔ ورود می‌گویی.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-01-anchor-a6': {
-      id: 'ex-stn-l02a-01-anchor-a6',
-      type: 'gist-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-01-anchor:exit',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'ترتیب کارهایی که در این مکالمه می‌افتد کدام است؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'زدن به در، دادن مدارک، دعوت به ورود، تعارف چای، پرسش دربارهٔ عکس',
-        },
-        {
-          id: 'o2',
-          label: 'زدن به در، تعارف چای، دادن مدارک، دعوت به ورود، پرسش دربارهٔ عکس',
-        },
-        {
-          id: 'o3',
-          label: 'زدن به در، دعوت به ورود، تعارف چای، دادن مدارک، پرسش دربارهٔ عکس',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'چون چای در خانه تعارف می‌شود، ممکن است به نظر برسد چای اول تعارف می‌شود؛ اما راج هنوز پشت در است و یامادا فقط پس از گرفتن مدارک او را به داخل دعوت می‌کند.',
-        o3: 'ممکن است به نظر برسد یامادا اول مهمان را به داخل می‌برد و چای می‌دهد و بعد مدارک را می‌گیرد؛ اما راج همان اول، هنگام معرفی خودش، می‌گوید مدارک را آورده و پیش از چای آن‌ها را می‌دهد.',
-      },
-      feedback: {
-        f1Fa: 'مکالمه را از اول مرور کن: هر کار در کدام جمله رخ می‌دهد؟',
-        f2HintFa: 'کدام کارها فقط پشت در ممکن است و کدام کارها فقط کنار میز؟',
-        f3ExplainFa:
-          'پاسخ: «زدن به در، دادن مدارک، دعوت به ورود، تعارف چای، پرسش دربارهٔ عکس». مکالمه از پشت در آغاز می‌شود و پرسش دربارهٔ عکس در پایان است. مثال: «はい。どなたですか。» را یامادا هنوز پشت در می‌گوید.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-02-door-e1': {
-      id: 'ex-stn-l02a-02-door-e1',
-      type: 'meaning-select',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-02-door:encounter',
+      targetConcept: 'n5-lesson-02:stn-l02-02-vocab-host:meaning',
       assessesConcepts: [],
+      lineRef: 's-n5-lesson-02-l4',
       difficulty: 1,
-      promptFa: 'مهمان هنوز پشت درِ بسته ایستاده و می‌گوید «ごめんください。» او با این جمله چه می‌کند؟',
+      promptFa: 'در این جمله، واژه‌ای که «آه» را می‌گوید کدام است؟',
+      promptJa: 'ああ、ラジさん、こんにちは。',
+      promptJaReading: 'aa, raji san, konnichiwa',
+      audioLineRef: 's-n5-lesson-02-l4',
       options: [
         {
           id: 'o1',
-          label: 'اجازهٔ ورود می‌خواهد',
+          label: 'ラジさん',
         },
         {
           id: 'o2',
-          label: 'به میزبان سلام می‌کند',
+          label: 'ああ',
         },
         {
           id: 'o3',
-          label: 'از مزاحمتش عذرخواهی می‌کند',
+          label: 'こんにちは',
         },
       ],
-      correctOptionId: 'o1',
+      correctOptionId: 'o2',
       distractorRationaleFa: {
-        o2: 'سلام را مهمان بعد از باز شدن در و دیدن میزبان می‌گوید، نه وقتی در بسته است و کسی او را ندیده است؛ کسی که عادت دارد دیدار را با سلام آغاز کند این گزینه را برمی‌دارد.',
-        o3: 'معادل فارسیِ این عبارت با «ببخشید» آغاز می‌شود و به همین دلیل ممکن است با عذرخواهیِ هنگام ورود اشتباه شود؛ اما کارِ اصلی این جمله پیش از ورود، اعلام حضور و خواستنِ پاسخ است. عذرخواهیِ هنگام ورود با عبارت دیگری گفته می‌شود که کمی بعد می‌بینی.',
+        o1: 'نامِ مهمان است و میزبان با آن او را مخاطب می‌کند؛ ابرازِ شناختنِ او نیست.',
+        o3: 'سلامِ آغازِ دیدار است؛ واکنش به دیدنِ کسی که می‌شناسی نیست.',
       },
       feedback: {
-        f1Fa: 'به جای هر دو نفر در این لحظه نگاه کن: مهمان کجاست و در چه وضعی است؟',
-        f2HintFa:
-          'جملهٔ اول مهمان را دوباره بخوان و هر گزینه را جداگانه با آن بسنج: کدام گزینه فقط با خودِ همین جمله می‌خواند؟',
+        f1Fa: 'جمله را از نو بخوان و به خودت بگو در چه موقعیتی گفته می‌شود: مهمان رسیده و میزبان او را دیده است.',
+        f2HintFa: 'سه گزینه را یکی‌یکی به فارسی ترجمه کن و با واژهٔ داخل گیومه در پرسش بسنج؛ کدام‌یک با آن یکی است؟',
         f3ExplainFa:
-          'پاسخ: «اجازهٔ ورود می‌خواهد». «ごめんください。» را پشت درِ بسته می‌گویند تا میزبان خبر شود و در را باز کند. مثال: راج پشت در «ごめんください。» را می‌گوید و یامادا از داخل با «はい。どなたですか。» جواب می‌دهد.',
+          'پاسخ: «ああ». «ああ» واژهٔ واکنش است: وقتی کسی را می‌شناسی یا چیزی را می‌فهمی، می‌گویی «ああ». مثال دوم: «ああ、そうですか。» یعنی «آه، این‌طور است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-02-door-m1a': {
-      id: 'ex-stn-l02a-02-door-m1a',
+    'ex-stn-l02-02-vocab-host-m2': {
+      id: 'ex-stn-l02-02-vocab-host-m2',
       type: 'response-select',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-02-door:meaning',
+      targetConcept: 'n5-lesson-02:stn-l02-02-vocab-host:meaning',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'تو پشت درِ خانهٔ همکارِ تو ایستاده‌ای و در بسته است. می‌خواهی او را خبر کنی. چه می‌گویی؟',
+      promptFa: 'میزبان فنجانی را جلوی مهمان می‌گذارد و با یک واژه به او تعارف می‌کند. آن واژه کدام است؟',
       options: [
         {
           id: 'o1',
-          label: 'こんにちは。',
+          label: 'はい',
         },
         {
           id: 'o2',
-          label: 'ごめんください。',
+          label: 'いいえ',
         },
         {
           id: 'o3',
-          label: 'はじめまして。',
+          label: 'どうぞ',
         },
       ],
-      correctOptionId: 'o2',
+      correctOptionId: 'o3',
       distractorRationaleFa: {
-        o1: 'ممکن است فکر کنی نخستین حرفِ هر دیدار سلام است؛ اما سلام را وقتی می‌گویی که میزبان تو را دیده است. پشت درِ بسته باید میزبان را خبر کرد و اجازه گرفت.',
-        o3: '«はじめまして。» را در فصل قبل به‌عنوان نخستین حرفِ آشنایی دیدی و ممکن است دیدار را با آن آغاز کنی؛ اما معرفی خودت پس از باز شدن در و دیدن میزبان می‌آید. اینجا در بسته است و کسی تو را ندیده است.',
+        o1: 'پاسخِ کوتاهِ مثبت به یک پرسش است؛ چیزی را به کسی تعارف نمی‌کند.',
+        o2: 'در پاسخ به تشکر می‌آید و یعنی «قربان»؛ برای تعارف کردنِ چیزی نیست.',
       },
       feedback: {
-        f1Fa: 'به وضعیت در فکر کن: هنوز بسته است یا باز شده؟ تو بیرون ایستاده‌ای یا قدم به داخل گذاشته‌ای؟',
-        f2HintFa:
-          'هر گزینه را جداگانه در دهانِ مهمان بگذار و بلند بخوان؛ سپس به وضعیت در و جای مهمان در همین پرسش نگاه کن و ببین کدام گزینه با همان وضعیت می‌خواند.',
+        f1Fa: 'به کاری که میزبان انجام می‌دهد نگاه کن: او چیزی را به سمت مهمان می‌برد تا آن را بگیرد.',
+        f2HintFa: 'هر گزینه را در دهانِ میزبان بگذار و حرفش را کامل کن؛ کدام‌یک با این حرکتِ او می‌خواند؟',
         f3ExplainFa:
-          'پاسخ: «ごめんください。» پشت درِ بسته این را می‌گویی تا میزبان خبر شود و در را باز کند. مثال: هر مهمانی که پشت درِ خانهٔ تو می‌ایستد اول همین را می‌گوید و تو از داخل می‌پرسی «はい。どなたですか。»',
+          'پاسخ: «どうぞ». «どうぞ» هنگام تعارف و دعوت به‌کار می‌رود؛ میزبان با آن چیزی را به مهمان تعارف می‌کند. مثال دوم: «ラジさん、どうぞ。» یعنی «راج‌سان، بفرمایید».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-02-door-b1': {
-      id: 'ex-stn-l02a-02-door-b1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-02-door:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'جای دو نفر عوض شده است: یامادا شب مهمانِ راج است و پشت درِ بسته ایستاده؛ راج داخل خانه است. جملهٔ اولِ یامادا را کامل کن.',
-      promptJa: 'やまださん： ＿＿ ラジさん： はい。どなたですか。',
-      options: [
-        {
-          id: 'o1',
-          label: 'おじゃまします。',
-        },
-        {
-          id: 'o2',
-          label: 'ごめんください。',
-        },
-        {
-          id: 'o3',
-          label: 'こんにちは。',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: ['やまださん：', null, 'ラジさん：', 'はい。どなたですか。'],
-      distractorRationaleFa: {
-        o1: 'کسی که دو عبارتِ مؤدبانهٔ این دیدار را جابه‌جا می‌کند این را برمی‌گزیند؛ اما «おじゃまします。» را مهمان هنگام وارد شدن به خانه می‌گوید، آن هم پس از باز شدن در و دعوتِ میزبان. اینجا در هنوز بسته است، راج فقط از داخل جواب می‌دهد و یامادا هنوز پا به داخل نگذاشته است.',
-        o3: 'سلام را مهمان پس از باز شدن در می‌گوید، وقتی میزبان او را دیده است؛ اینجا در هنوز بسته است، راج از داخل خانه جواب می‌دهد و هنوز یامادا را ندیده است. یامادا با حرفِ اولش باید راج را خبر کند تا در را باز کند؛ سلام این کار را نمی‌کند.',
-      },
-      feedback: {
-        f1Fa: 'به جای خالی نگاه کن: این بار یامادا مهمان است و نوبتِ حرفِ اولِ اوست. در این لحظه در چه وضعی است و راج کجا ایستاده است؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و گفت‌وگو را بلند بخوان: با کدام گزینه حرفِ یامادا با وضعیتِ در و با پاسخی که راج بعد از آن می‌دهد می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «ごめんください。» مهمانِ پشت درِ بسته این را می‌گوید تا میزبان خبر شود و در را باز کند. مثال: در مکالمهٔ فصل راج همین را می‌گوید و پس از باز شدن در با «こんにちは。» سلام می‌کند.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-02-door-x1': {
-      id: 'ex-stn-l02a-02-door-x1',
+    'ex-stn-l02-02-vocab-host-q1': {
+      id: 'ex-stn-l02-02-vocab-host-q1',
       type: 'response-select',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-02-door:exit',
+      targetConcept: 'n5-lesson-02:stn-l02-02-vocab-host:situation',
       assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'استادت در را باز کرده و گفته بیا داخل. در لحظه‌ای که قدم به اتاقش می‌گذاری چه می‌گویی؟',
+      difficulty: 1,
+      promptFa: 'دوستت از تو تشکر می‌کند. می‌خواهی مؤدبانه بگویی «قربان، چیزی نیست». کدام واژه را به‌کار می‌بری؟',
       options: [
         {
           id: 'o1',
-          label: 'はじめまして。',
+          label: 'ああ',
         },
         {
           id: 'o2',
-          label: 'おじゃまします。',
+          label: 'いいえ',
         },
         {
           id: 'o3',
-          label: 'ごめんください。',
+          label: 'はい',
         },
       ],
       correctOptionId: 'o2',
       distractorRationaleFa: {
-        o1: 'ممکن است فکر کنی نخستین حرف در اتاقِ استاد معرفی است؛ اما استاد تو را دعوت کرده و تو در لحظهٔ ورود هستی. معرفی خودت را پس از وارد شدن می‌گویی.',
-        o3: 'کسی که ترتیب دو عبارت را به‌خاطر ندارد این را می‌گوید؛ اما درخواستِ پشت در وقتی است که در بسته باشد. اینجا در باز شده و استاد تو را دعوت کرده است.',
+        o1: 'واکنشِ فهمیدن یا شناختن است؛ در پاسخ به تشکر، معنای «قربان» نمی‌دهد.',
+        o3: '«بله» است و برای پاسخ مثبت به یک پرسش می‌آید؛ تشکر را با آن برنمی‌گردانیم.',
       },
       feedback: {
-        f1Fa: 'استاد تو را دیده و دعوتت کرده است. تو الان در کدام لحظه هستی؟',
-        f2HintFa: 'تو هنوز پشت در ایستاده‌ای یا قدم به داخل گذاشته‌ای؟ هر گزینه را با همین لحظه بسنج.',
+        f1Fa: 'به احساسِ خودت در این موقعیت نگاه کن: یکی از تو تشکر کرده و تو می‌خواهی بگویی زحمتی نکشیده‌ای.',
+        f2HintFa: 'هر واژه را در این حرفِ کوتاه بگذار: «…، چیزی نیست». کدام‌یک با این حرفِ کوتاه می‌خواند؟',
         f3ExplainFa:
-          'پاسخ: «おじゃまします。» این را در لحظهٔ ورود به خانه یا اتاق کسی می‌گویی و یعنی «ببخشید که مزاحم می‌شوم». مثال: «せんせい、おじゃまします。» یعنی «استاد، ببخشید که مزاحم می‌شوم».',
+          'پاسخ: «いいえ». در پاسخ به تشکر، «いいえ» یعنی «قربان، چیزی نیست». مثال دوم: «いいえ、どうぞ。» یعنی «قربان، بفرمایید».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-03-vocab-onaji-m1': {
-      id: 'ex-stn-l02a-03-vocab-onaji-m1',
-      type: 'cloze',
+    'ex-stn-l02-02-vocab-host-b1': {
+      id: 'ex-stn-l02-02-vocab-host-b1',
+      type: 'word-order',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-03-vocab-onaji:meaning',
+      targetConcept: 'n5-lesson-02:stn-l02-02-vocab-host:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'همکارِ تو می‌پرسد «شما معلم هستید؟» همین جمله را منفی کن و پاسخِ خود را با واژهٔ «نه» آغاز کن.',
+      promptJa: 'わたしは せんせいです。',
+      promptJaReading: 'watashi wa sensee desu',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'いいえ、',
+        },
+        {
+          id: 't1',
+          ja: 'わたしは',
+        },
+        {
+          id: 't2',
+          ja: 'せんせいでは',
+        },
+        {
+          id: 't3',
+          ja: 'ありません。',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'جملهٔ آغازین را بخوان: در آن دربارهٔ چه کسی و با چه شغلی گفته شده است؟',
+        f2HintFa:
+          'هر کاشی را به فارسی ترجمه کن و ببین جملهٔ تازه چه چیز‌هایی به آن اضافه شده است؛ سپس کاشی‌ها را طوری بچین که ژاپنیِ طبیعی ساخته شود.',
+        f3ExplainFa:
+          'ترتیب درست: «いいえ、わたしは せんせいでは ありません。» یعنی «نه، من معلم نیستم». «では ありません» جمله را منفی می‌کند و «いいえ» پاسخ را با «نه» آغاز می‌کند. مثال دوم: «いいえ、あんどうさんは せんせいでは ありません。» یعنی «نه، آندو‌سان معلم نیست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-03-vocab-adjectives-m1': {
+      id: 'ex-stn-l02-03-vocab-adjectives-m1',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-03-vocab-adjectives:meaning',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'جملهٔ «یامادا کارمندِ شرکت است» را کامل کن: کدام واژه در جای خالی می‌نشیند؟',
-      promptJa: 'やまださんは ＿＿ の ひとです。',
+      promptFa: 'کدام واژه در این جمله «همان» را می‌رساند؟',
+      promptJa: 'おなじ せんせいです。',
+      promptJaReading: 'onaji sensee desu',
       options: [
         {
           id: 'o1',
+          label: 'せんせい',
+        },
+        {
+          id: 'o2',
           label: 'おなじ',
+        },
+        {
+          id: 'o3',
+          label: 'です',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'نامِ شغل است و می‌گوید این شخص چه شغلی دارد؛ دو چیز را با هم برابر نمی‌کند.',
+        o3: 'جمله را مؤدبانه می‌کند؛ معنای «همان» ندارد.',
+      },
+      feedback: {
+        f1Fa: 'به کسی که این جمله را می‌گوید فکر کن: او دربارهٔ کلاسِ خودش و کلاسِ دوستش حرف می‌زند و چیزی را در آن دو با هم مقایسه می‌کند.',
+        f2HintFa: 'معنیِ فارسیِ هر گزینه را جدا بگو و با واژهٔ گیومه‌دارِ پرسش بسنج؛ کدام‌یک با آن یکی است؟',
+        f3ExplainFa:
+          'پاسخ: «おなじ». «おなじ» پیش از اسم می‌آید و می‌گوید آن اسم با چیز دیگری یکسان است. مثال دوم: «だいがくは おなじです。» یعنی «دانشگاه همان است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-03-vocab-adjectives-m2': {
+      id: 'ex-stn-l02-03-vocab-adjectives-m2',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-03-vocab-adjectives:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'کدام واژهٔ این جمله معنای «زیبا» دارد؟',
+      promptJa: 'だいがくは きれいです。',
+      promptJaReading: 'daigaku wa kiree desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'だいがく',
+        },
+        {
+          id: 'o2',
+          label: 'きれい',
+        },
+        {
+          id: 'o3',
+          label: 'です',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'نامِ دانشگاه است؛ صفت نیست و چیزی را توصیف نمی‌کند.',
+        o3: 'جمله را مؤدبانه می‌کند؛ معنای «زیبا» ندارد.',
+      },
+      feedback: {
+        f1Fa: 'این جمله دربارهٔ یک دانشگاه است و چیزی را دربارهٔ آن می‌گوید.',
+        f2HintFa:
+          'معنیِ فارسیِ سه گزینه را جداگانه بگو و هر را با واژهٔ گیومه‌دارِ پرسش مقایسه کن؛ کدام‌یک همان معنی را دارد؟',
+        f3ExplainFa:
+          'پاسخ: «きれい». «きれい» صفتِ زیبایی است و پیش از «です» می‌آید. مثال دوم: «だいがくは きれいです。» یعنی «دانشگاه زیباست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-03-vocab-adjectives-q1': {
+      id: 'ex-stn-l02-03-vocab-adjectives-q1',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-03-vocab-adjectives:situation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa:
+        'دوستت می‌پرسد در کدام دانشگاه درس می‌خوانی. دانشگاهِ تو و دانشگاهِ او یکسان است. برای جواب دادن به او کدام واژه را انتخاب می‌کنی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'きれい',
+        },
+        {
+          id: 'o2',
+          label: 'おなじ',
+        },
+        {
+          id: 'o3',
+          label: 'せんせい',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'صفتِ زیبایی است و چیزی را توصیف می‌کند؛ رابطهٔ دو دانشگاه را نمی‌گوید.',
+        o3: 'نامِ شغل است؛ برای گفتنِ «یکسان» به‌کار نمی‌رود.',
+      },
+      feedback: {
+        f1Fa: 'دوستت دو دانشگاه را با هم مقایسه می‌کند و تو جواب می‌دهی؛ به رابطهٔ این دو دانشگاه فکر کن.',
+        f2HintFa:
+          'هر گزینه را در جوابِ کوتاهِ خودت بگذار و به فارسی بگو چه معنایی پیدا می‌کند؛ کدام‌یک دربارهٔ رابطهٔ دو دانشگاه است؟',
+        f3ExplainFa:
+          'پاسخ: «おなじ». «おなじ だいがく» یعنی «همان دانشگاه است». مثال دوم: «おなじ せんせいです。» یعنی «همان معلم است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-03-vocab-adjectives-b1': {
+      id: 'ex-stn-l02-03-vocab-adjectives-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-03-vocab-adjectives:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'حالا همین جمله را دربارهٔ معلم بگو: «معلم زیباست».',
+      promptJa: 'だいがくは きれいです。',
+      promptJaReading: 'daigaku wa kiree desu',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'せんせいは',
+        },
+        {
+          id: 't1',
+          ja: 'きれい',
+        },
+        {
+          id: 't2',
+          ja: 'です',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'در جملهٔ آغازین موضوعِ جمله را پیدا کن: دربارهٔ چه چیزی حرف زده شده است؟',
+        f2HintFa:
+          'هر کاشی را به فارسی ترجمه کن و ببین کدام توصیف است، کدام جمله را مؤدبانه می‌کند و کدام موضوعِ تازه را می‌آورد؛ سپس جمله را همان‌طور با کاشی‌ها بازسازی کن.',
+        f3ExplainFa:
+          'ترتیب درست: «せんせいは きれいです。» یعنی «معلم زیباست». موضوع با «は» نشان داده می‌شود و صفت پیش از «です» می‌آید. مثال دوم: «だいがくは きれいです。» یعنی «دانشگاه زیباست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-04-vocab-work-m1': {
+      id: 'ex-stn-l02-04-vocab-work-m1',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-04-vocab-work:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'واژهٔ «شرکت» را در جمله پیدا کن.',
+      promptJa: 'わたしの かいしゃです。',
+      promptJaReading: 'watashi no kaisha desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'です',
         },
         {
           id: 'o2',
@@ -2876,74 +4775,110 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 'o3',
-          label: 'ひと',
+          label: 'わたし',
         },
       ],
       correctOptionId: 'o2',
-      clozeTokens: ['やまださんは', null, 'の', 'ひとです。'],
       distractorRationaleFa: {
-        o1: '«おなじ» تازه است و در جملهٔ معرفیِ راج درست کنار نامِ شرکت آمده است؛ به همین دلیل ممکن است معنای «شرکت» را به آن نسبت دهی. اما «おなじ» یعنی «همان» و پیش از اسمی می‌نشیند که آن را توصیف می‌کند؛ در جای خالی معنای «کارمندِ شرکت» ساخته نمی‌شود.',
-        o3: '«ひと» را از فصل قبل می‌شناسی و پیش‌تر هم ساختاری دیده‌ای که در آن یک اسم با «の» به «ひと» وصل می‌شود؛ زبان‌آموزی که نقش واژه‌ها را جابه‌جا می‌کند آن را در جای خالی می‌گذارد. اما «やまださんは ひとの ひとです。» معنا نمی‌دهد؛ «ひと» یعنی «آدم» و جای خالی واژه‌ای می‌خواهد که به «ひと» وصل شود.',
+        o1: 'جمله را مؤدبانه می‌کند؛ نامِ جایی نیست که در آن کار می‌کنند.',
+        o3: 'یعنی «من» و به گوینده اشاره می‌کند؛ نامِ جا نیست.',
       },
       feedback: {
-        f1Fa: 'به جای خالی نگاه کن: پیش از آن نامِ یامادا آمده و بعد از آن «の» و یک اسم. معنای فارسیِ درخواست را دوباره بخوان و ببین هر بخش در فارسی کجا نشسته است.',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جمله را بلند بخوان؛ سپس آن را به فارسی ترجمه کن و با جملهٔ درخواست مقایسه کن.',
+        f1Fa: 'این جملهٔ کسی است که دارد جایِ کارش را نشان می‌دهد.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و با واژهٔ داخل گیومه در پرسش مقایسه کن؛ کدام‌یک همان است؟',
         f3ExplainFa:
-          'پاسخ: «かいしゃ». «かいしゃ» یعنی «شرکت» و در این جمله با «の» به «ひと» وصل شده است: «やまださんは かいしゃの ひとです。» یعنی «یامادا کارمندِ شرکت است». مثال: «だいがくの せんせいです。» یعنی «استادِ دانشگاه است». «おなじ» یعنی «همان».',
+          'پاسخ: «かいしゃ». «かいしゃ» یعنی جایی که مردم در آن کار می‌کنند. مثال دوم: «かいしゃの しごとです。» یعنی «کارِ شرکت است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-03-vocab-onaji-c1': {
-      id: 'ex-stn-l02a-03-vocab-onaji-c1',
-      type: 'cloze',
+    'ex-stn-l02-04-vocab-work-m2': {
+      id: 'ex-stn-l02-04-vocab-work-m2',
+      type: 'gist-select',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-03-vocab-onaji:collocation',
+      targetConcept: 'n5-lesson-02:stn-l02-04-vocab-work:meaning',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'جملهٔ «شرکتِ راج است» را کامل کن: کدام گزینه در جای خالی می‌نشیند؟',
-      promptJa: 'ラジさん ＿＿ かいしゃです。',
+      promptFa: 'معنی «فردا» در این جمله با کدام واژه آمده است؟',
+      promptJa: 'あしたの しごとは おなじです。',
+      promptJaReading: 'ashita no shigoto wa onaji desu',
       options: [
         {
           id: 'o1',
-          label: 'は',
+          label: 'あしたの',
         },
         {
           id: 'o2',
-          label: 'の',
+          label: 'しごと',
         },
         {
           id: 'o3',
-          label: 'も',
+          label: 'おなじ',
         },
       ],
-      correctOptionId: 'o2',
-      clozeTokens: ['ラジさん', null, 'かいしゃです。'],
+      correctOptionId: 'o1',
       distractorRationaleFa: {
-        o1: 'زبان‌آموزی که در فصل قبل با «は» جمله ساخته، اینجا هم «ラジさん» را موضوع جمله می‌گیرد و «は» را می‌گذارد؛ اما در این صورت جمله یعنی «راج، شرکت است» و معنای «شرکتِ راج» ساخته نمی‌شود.',
-        o3: 'زبان‌آموزی که «も» را به‌عنوان «هم» از فصل قبل به یاد دارد، ممکن است آن را به‌جای نشانِ پیوند بگذارد؛ اما در این صورت جمله یعنی «راج هم شرکت است» و معنای «شرکتِ راج» را نمی‌دهد.',
+        o2: 'نامِ کار است؛ زمانِ آن را نمی‌گوید.',
+        o3: 'می‌گوید این کار با کارِ دیگری تفاوت ندارد؛ زمانِ آن را نمی‌گوید.',
       },
       feedback: {
-        f1Fa: 'به جای خالی نگاه کن: پیش از آن «ラジさん» آمده و بعد از آن «かいしゃ» و «です». حالا پرسش فارسی را بخوان: این دو اسم در فارسی چه نسبتی با هم دارند؟',
+        f1Fa: 'این جمله دربارهٔ کاری است که در یک روزِ معین انجام می‌شود.',
         f2HintFa:
-          'هر گزینه را جداگانه در جای خالی بگذار و جمله را بلند بخوان؛ هر بار معنای جمله را با جملهٔ درخواست‌شده مقایسه کن.',
+          'هر گزینه را به فارسی ترجمه کن و هر را با واژهٔ گیومه‌دارِ پرسش مقایسه کن؛ کدام‌یک آن معنی را می‌رساند؟',
         f3ExplainFa:
-          'پاسخ: «の». «の» دو اسم را به هم وصل می‌کند و ترتیب با فارسی برعکس است: «ラジさんの かいしゃです。» یعنی «شرکتِ راج است». مثال: در معرفیِ راج هم «かいしゃの» پیش از «ラジ» آمده و یعنی «راجِ همان شرکت».',
+          'پاسخ: «あしたの». «あした» یعنی «فردا» و با «の» به اسمِ بعدی وصل می‌شود: «あしたの しごと» یعنی «کارِ فردا». مثال دوم: «あしたは しごとです。» یعنی «فردا کار است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-03-vocab-onaji-b1': {
-      id: 'ex-stn-l02a-03-vocab-onaji-b1',
+    'ex-stn-l02-04-vocab-work-q1': {
+      id: 'ex-stn-l02-04-vocab-work-q1',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-04-vocab-work:situation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa:
+        'هم‌کارِ تو می‌پرسد این کار را چه روزی انجام می‌دهی. می‌خواهی بگویی «کارِ فردا». این را به ژاپنی چه می‌گویی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'あしたの しごと',
+        },
+        {
+          id: 'o2',
+          label: 'おなじ しごと',
+        },
+        {
+          id: 'o3',
+          label: 'わたしの しごと',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: 'یعنی «کارِ یکسان»؛ می‌گوید این کار با کارِ دیگری تفاوت ندارد و روزِ انجامِ آن را نمی‌گوید.',
+        o3: 'یعنی «کارِ من»؛ صاحبِ کار را می‌گوید و روزِ انجامِ آن را نه.',
+      },
+      feedback: {
+        f1Fa: 'آنچه می‌خواهی بگویی دو بخش دارد که نشانهٔ پیوند «の» آن‌ها را به هم وصل می‌کند؛ به معنای هر بخش فکر کن.',
+        f2HintFa: 'هر گزینه را به فارسی ترجمه کن و با آنچه می‌خواهی بگویی بسنج؛ کدام‌یک همان معنی را دارد؟',
+        f3ExplainFa:
+          'پاسخ: «あしたの しごと». «あした» یعنی «فردا» و با «の» به اسمِ بعدی وصل می‌شود. مثال دوم: «あしたの しごとでは ありません。» یعنی «کارِ فردا نیست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-04-vocab-work-b1': {
+      id: 'ex-stn-l02-04-vocab-work-b1',
       type: 'word-order',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-03-vocab-onaji:build',
+      targetConcept: 'n5-lesson-02:stn-l02-04-vocab-work:build',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: 'این جمله را به ژاپنی بچین: «کارمندِ همان شرکت است».',
+      promptFa: 'این جمله را طوری کامل کن که معلوم شود این کار، کارِ شرکتِ توست: «کارِ شرکتِ من است».',
+      promptJa: 'かいしゃの しごとです。',
+      promptJaReading: 'kaisha no shigoto desu',
       chunks: [
         {
           id: 't0',
-          ja: 'おなじ',
+          ja: 'わたしの',
         },
         {
           id: 't1',
@@ -2951,508 +4886,140 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 't2',
-          ja: 'ひとです',
-        },
-      ],
-      correctOrder: ['t0', 't1', 't2'],
-      feedback: {
-        f1Fa: 'به معنای فارسی نگاه کن: این جمله دو اسم دارد. آن‌ها را پیدا کن و ببین کاشی‌ها چه چیزی از این جمله را نشان می‌دهند.',
-        f2HintFa:
-          'هر کاشی را با واژه‌های فارسی بسنج؛ سپس ترتیب ژاپنی را با ترتیب فارسی مقایسه کن: آیا اسمی که در فارسی اول آمده در ژاپنی هم اول است؟',
-        f3ExplainFa:
-          'ترتیب درست: «おなじ かいしゃの ひとです。» یعنی «کارمندِ همان شرکت است». «おなじ» پیش از اسمی می‌آید که توصیف می‌کند و «かいしゃの» پیش از «ひと». مثال: «おなじ かいしゃの ラジです。» یعنی «راجِ همان شرکت هستم».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-03-vocab-onaji-x1': {
-      id: 'ex-stn-l02a-03-vocab-onaji-x1',
-      type: 'response-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-03-vocab-onaji:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'کدام جمله درست می‌گوید «استادِ همان دانشگاه است»؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'おなじ だいがくの せんせいです。',
-        },
-        {
-          id: 'o2',
-          label: 'だいがくの おなじ せんせいです。',
-        },
-        {
-          id: 'o3',
-          label: 'せんせいの おなじ だいがくです。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'کسی که «おなじ» را به آخرین اسم (استاد) می‌رساند این را برمی‌دارد؛ اما «だいがくの おなじ せんせい» یعنی «همان استادِ دانشگاه» و «همان» به دانشگاه نمی‌رسد، در حالی که معنای درخواست «استادِ همان دانشگاه» است.',
-        o3: 'زبان‌آموزی که ترتیب فارسی («استادِ دانشگاه») را عیناً به ژاپنی می‌برد، استاد را اول می‌گذارد؛ اما در ژاپنی اسمی که در فارسی آخر است اول می‌آید و «せんせいの おなじ だいがく» یعنی «همان دانشگاهِ استاد».',
-      },
-      feedback: {
-        f1Fa: 'به معنای فارسی نگاه کن: «همان» به کدام اسم نگاه می‌کند؟ در هر گزینه «おなじ» کنار کدام اسم آمده است؟',
-        f2HintFa:
-          'هر گزینه را جداگانه به فارسی ترجمه کن؛ در هر کدام «همان» به چه چیزی می‌رسد و «استاد» آخر آمده یا نه؟ بعد با معنای درخواست بسنج.',
-        f3ExplainFa:
-          'پاسخ: «おなじ だいがくの せんせいです。» «おなじ» پیش از دانشگاه می‌آید و «の» آن را به «せんせい» وصل می‌کند؛ یعنی «استادِ همان دانشگاه است». مثال: «おなじ かいしゃの ひとです。» یعنی «کارمندِ همان شرکت است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-04-vocab-aa-m1': {
-      id: 'ex-stn-l02a-04-vocab-aa-m1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-04-vocab-aa:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'یامادا حرف راج را شنیده و فهمیده است. می‌گوید: «آه، فهمیدم». کدام واژه در جای خالی می‌آید؟',
-      promptJa: '＿＿ わかりました。',
-      options: [
-        {
-          id: 'o1',
-          label: 'はい',
-        },
-        {
-          id: 'o2',
-          label: 'ああ',
-        },
-        {
-          id: 'o3',
-          label: 'そうですか',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: [null, 'わかりました。'],
-      distractorRationaleFa: {
-        o1: '«はい» پاسخِ پرسشِ بله‌وخیر است؛ اینجا یامادا به پرسشی جواب نمی‌دهد و چیزی را تأیید نمی‌کند، بلکه نشان می‌دهد چیزی را فهمیده است. برای نشان دادنِ فهمیدن، واژهٔ دیگری درست پیش از «わかりました» می‌آید و آن واژه با «はい» هیچ ربطی ندارد.',
-        o3: '«そうですか。» واکنشِ آشنای فصل قبل به خبر تازه است و اینجا ممکن است آن را به‌جای واژهٔ واکنشِ یامادا بگذاری؛ اما معنای آن «این‌طور است؟» است و جملهٔ درخواستی با «آه» آغاز می‌شود، نه با این پرسش.',
-      },
-      feedback: {
-        f1Fa: 'یامادا در این لحظه چیزی را فهمیده است. به معنای فارسیِ درخواست نگاه کن و سه گزینه را جداگانه بلند بخوان؛ سپس هر کدام را با آن معنا بسنج.',
-        f2HintFa: 'هر گزینه را در جای خالی بگذار و جمله را بلند بخوان؛ سپس آن را با معنای فارسیِ درخواست مقایسه کن.',
-        f3ExplainFa:
-          'پاسخ: «ああ». «ああ» یعنی «آه» و نشان می‌دهد چیزی را فهمیده‌ای یا کسی را شناسته‌ای؛ یامادا گفت «ああ、ラジさん、こんにちは。» مثال: «ああ、そうですか。» یعنی «آه، این‌طور است؟»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-04-vocab-aa-c1': {
-      id: 'ex-stn-l02a-04-vocab-aa-c1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-04-vocab-aa:collocation',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'از استادت می‌پرسی: «فردا در دانشگاه هستید؟» کدام واژه در جای خالی می‌آید؟',
-      promptJa: '＿＿ は だいがくですか。',
-      options: [
-        {
-          id: 'o1',
-          label: 'わたし',
-        },
-        {
-          id: 'o2',
-          label: 'あした',
-        },
-        {
-          id: 'o3',
-          label: 'ああ',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: [null, 'は', 'だいがくですか。'],
-      distractorRationaleFa: {
-        o1: 'جمله‌های فصل قبل با «わたしは» آغاز می‌شدند و ممکن است همین‌جا هم «わたし» را اول بگذاری؛ اما «わたしは だいがくですか。» یعنی «آیا من دانشگاه هستم؟» و پرسش دربارهٔ زمانِ «فردا» است.',
-        o3: '«ああ» واژهٔ واکنش است و در این بخش پیش از «わかりました» دیدی؛ چون تازه است، ممکن است آن را در هر جای خالی بگذاری. اما «ああ» پیش از «は» نمی‌نشیند و معنای زمان نمی‌دهد؛ پرسش دربارهٔ «فردا» است.',
-      },
-      feedback: {
-        f1Fa: 'پرسش فارسی را دوباره بخوان: دربارهٔ چه زمانی پرسیده می‌شود؟ آن زمان در جملهٔ ژاپنی کجاست؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و پرسش را بلند بخوان؛ فقط گزینه‌ای درست است که با معنای فارسیِ درخواست یکی باشد.',
-        f3ExplainFa:
-          'پاسخ: «あした». «あした» یعنی «فردا» و وقتی موضوعِ جمله است با «は» می‌آید: «あしたは だいがくですか。» یعنی «فردا در دانشگاه هستید؟» مثال: «あしたは かいしゃです。» یعنی «فردا در شرکت هستم». «ああ» واژهٔ واکنش است.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-04-vocab-aa-b1': {
-      id: 'ex-stn-l02a-04-vocab-aa-b1',
-      type: 'word-order',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-04-vocab-aa:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'یامادا راج را می‌بیند، «آه» می‌گوید و ادامه می‌دهد: «فردا در شرکت هستی، راج‌سان؟» جملهٔ یامادا را با کاشی‌ها بچین.',
-      chunks: [
-        {
-          id: 't0',
-          ja: 'ああ、',
-        },
-        {
-          id: 't1',
-          ja: 'ラジさん、',
-        },
-        {
-          id: 't2',
-          ja: 'あしたは',
+          ja: 'しごと',
         },
         {
           id: 't3',
-          ja: 'かいしゃですか。',
+          ja: 'です',
         },
       ],
       correctOrder: ['t0', 't1', 't2', 't3'],
       feedback: {
-        f1Fa: 'پرسش فارسی را با کاشی‌ها بسنج: کدام کاشی «راج‌سان» است و کدام کاشی نشان می‌دهد که جمله پرسش است؟',
+        f1Fa: 'جملهٔ آغازین را بخوان: در آن کار به چه چیزی وصل شده است؟',
         f2HintFa:
-          'هر کاشی را با واژه‌های پرسش فارسی یک‌به‌یک بسنج و ترتیب فارسی را با ترتیب ژاپنی مقایسه کن؛ نامِ راج در ژاپنی کجای جمله می‌نشیند؟',
+          'هر کاشی را به فارسی ترجمه کن و ببین جملهٔ تازه چه چیزی بیش‌تر از جملهٔ آغازین دارد؛ سپس جمله را با کاشی‌ها طوری بساز که معنای خواسته‌شده را بدهد.',
         f3ExplainFa:
-          'ترتیب درست: «ああ、ラジさん、あしたは かいしゃですか。» یعنی «فردا در شرکت هستی، راج‌سان؟» واژهٔ واکنش اول می‌آید، بعد نامِ راج، بعد «فردا» با «は» و در پایان پرسش. مثال: «ああ、ラジさん、こんにちは。»',
+          'ترتیب درست: «わたしの かいしゃの しごとです。» یعنی «کارِ شرکتِ من است». نشانهٔ پیوند «の» هر اسم را به اسمِ بعدی وصل می‌کند. مثال دوم: «ラジさんの かいしゃの しごとです。» یعنی «کارِ شرکتِ راج‌سان است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-04-vocab-aa-x1': {
-      id: 'ex-stn-l02a-04-vocab-aa-x1',
-      type: 'response-select',
+    'ex-stn-l02-05-vocab-desk-m1': {
+      id: 'ex-stn-l02-05-vocab-desk-m1',
+      type: 'gist-select',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-04-vocab-aa:exit',
+      targetConcept: 'n5-lesson-02:stn-l02-05-vocab-desk:meaning',
       assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'راج از یامادا می‌پرسد: «یامادا‌سان، فردا در شرکت هستی؟» کدام جملهٔ ژاپنی همین پرسش را درست می‌گوید؟',
+      difficulty: 1,
+      promptFa: 'در این جمله، واژه‌ای که «مجله» را می‌گوید کدام است؟',
+      promptJa: 'わたしの ざっしです。',
+      promptJaReading: 'watashi no zasshi desu',
       options: [
         {
           id: 'o1',
-          label: 'やまださん、あしたは かいしゃですか。',
+          label: 'しんぶん',
         },
         {
           id: 'o2',
-          label: 'やまださん、あしたの かいしゃですか。',
+          label: 'ざっし',
         },
         {
           id: 'o3',
-          label: 'やまださん、かいしゃは あしたですか。',
+          label: 'です',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'نامِ روزنامه است؛ نشریه‌ای که هر روز چاپ می‌شود، نه مجله.',
+        o3: 'جمله را مؤدبانه می‌کند؛ نامِ چیزِ چاپی نیست.',
+      },
+      feedback: {
+        f1Fa: 'این جملهٔ کسی است که دارد چیزی چاپی و متعلق به خودش را نشان می‌دهد.',
+        f2HintFa: 'این پرسش دربارهٔ خودِ چیزِ چاپی است؛ معنیِ فارسیِ هر گزینه را با واژهٔ گیومه‌دارِ پرسش بسنج.',
+        f3ExplainFa:
+          'پاسخ: «ざっし». «ざっし» نشریه‌ای است که هفته‌ای یک بار یا ماهی یک بار چاپ می‌شود. مثال دوم: «あんどうさんの ざっしです。» یعنی «مجلهٔ آندو‌سان است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-05-vocab-desk-m2': {
+      id: 'ex-stn-l02-05-vocab-desk-m2',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-05-vocab-desk:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'هر روز صبح، چاپِ تازه‌ای با اخبارِ امروز کنار درِ خانه می‌آید. به آن چه می‌گویی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'しんぶん',
+        },
+        {
+          id: 'o2',
+          label: 'ざっし',
+        },
+        {
+          id: 'o3',
+          label: 'しゃしん',
         },
       ],
       correctOptionId: 'o1',
       distractorRationaleFa: {
-        o2: 'زبان‌آموزی که در مکالمه «فردا» را با «の» دیده است، ممکن است «の» را از عادت پس از «あした» بیاورد؛ اما «あしたの かいしゃ» یعنی «شرکتِ فردا» و پرسش راج دربارهٔ روزی است که یامادا در شرکت است، نه دربارهٔ شرکتی که مالِ فردا باشد.',
-        o3: 'کسی که ترتیب فارسی را عیناً به ژاپنی می‌برد ممکن است «فردا» را در پایان جمله بگذارد؛ اما «かいしゃは あしたですか。» یعنی «آیا شرکت، فرداست؟» و پرسش راج دربارهٔ زمانِ بودنِ یامادا در شرکت است. در ژاپنی «あした» با «は» پیش از «かいしゃですか» می‌آید.',
+        o2: 'نشریه‌ای است که هفته‌ای یک بار یا ماهی یک بار چاپ می‌شود؛ هر روز نیست.',
+        o3: 'تصویری است که با دوربین گرفته می‌شود؛ چیزِ چاپیِ روزانه نیست.',
       },
       feedback: {
-        f1Fa: 'به پرسش فارسی نگاه کن: دربارهٔ چه کسی و چه روزی پرسیده می‌شود؟ بعد همین دو را در گزینه‌ها پیدا کن.',
+        f1Fa: 'به تعدادِ دفعاتی که این چیزِ چاپی منتشر می‌شود نگاه کن.',
         f2HintFa:
-          'هر گزینه را جداگانه به فارسی ترجمه کن: در هر کدام «فردا» به چه چیزی وصل می‌شود؟ بعد با پرسش راج بسنج.',
+          'هر گزینه را در جملهٔ «این … است» بگذار و به فارسی بگو یعنی چه؛ کدام‌یک با چیزی که هر روز چاپ می‌شود می‌خواند؟',
         f3ExplainFa:
-          'پاسخ: «やまださん、あしたは かいしゃですか。» «あしたは» یعنی «فردا» و موضوعِ پرسش می‌شود؛ یعنی «یامادا‌سان، فردا در شرکت هستی؟» با «の» جمله یعنی «شرکتِ فردا». مثال: «あしたは だいがくですか。» یعنی «فردا در دانشگاه هستید؟»',
+          'پاسخ: «しんぶん». «しんぶん» روزنامه است و هر روز چاپ می‌شود. مثال دوم: «せんせいの しんぶんです。» یعنی «روزنامهٔ معلم است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-05-vocab-shigoto-m1': {
-      id: 'ex-stn-l02a-05-vocab-shigoto-m1',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-05-vocab-shigoto:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: '«しごと» یعنی چه؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'جایی که آدم‌ها در آن کار می‌کنند',
-        },
-        {
-          id: 'o2',
-          label: 'کاری که آدم انجام می‌دهد',
-        },
-        {
-          id: 'o3',
-          label: 'برگه‌ها و اطلاعاتی برای کار',
-        },
-      ],
-      correctOptionId: 'o2',
-      distractorRationaleFa: {
-        o1: '«かいしゃ» را از بخش قبل می‌شناسی و می‌دانی به کار مربوط است؛ به همین دلیل ممکن است «کار» را با «جای کار» اشتباه بگیری؛ اما «かいしゃ» جایی است که آدم در آن کار می‌کند و «しごと» خودِ کاری است که انجام می‌دهد.',
-        o3: 'در جملهٔ راج «しごと» و «しりょう» پشت‌سرهم آمده‌اند و هر دو دربارهٔ کارند؛ اگر مرز دو واژه را نبینی ممکن است «مدارک» را «کار» بگیری؛ اما «しりょう» برگه‌ها و اطلاعاتِ کار است، نه خودِ کار.',
-      },
-      feedback: {
-        f1Fa: 'پرسش دربارهٔ خودِ «しごと» است. سه تعریف را با هم بخوان و به تفاوتشان دقت کن: هر تعریف چه چیزی را توصیف می‌کند؟',
-        f2HintFa:
-          'هر تعریف را جداگانه به «しごと» نسبت بده و با واژهٔ «かいしゃ» که در بخش پیش آموختی مقایسه کن؛ سپس هر سه را با هم بسنج و نزدیک‌ترین تعریف را برگزین.',
-        f3ExplainFa:
-          'پاسخ: «کاری که آدم انجام می‌دهد». «しごと» یعنی «کار»؛ «かいしゃ» جایی است که در آن کار می‌کنی و «しりょう» اطلاعاتِ کار است. مثال: «かいしゃの しごとです。» یعنی «کارِ شرکت است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-05-vocab-shigoto-c1': {
-      id: 'ex-stn-l02a-05-vocab-shigoto-c1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-05-vocab-shigoto:collocation',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'جملهٔ «کارِ فرداست» را کامل کن: کدام واژه در جای خالی می‌آید؟',
-      promptJa: 'あしたの ＿＿ です。',
-      options: [
-        {
-          id: 'o1',
-          label: 'しりょう',
-        },
-        {
-          id: 'o2',
-          label: 'しごと',
-        },
-        {
-          id: 'o3',
-          label: 'かいしゃ',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: ['あしたの', null, 'です。'],
-      distractorRationaleFa: {
-        o1: '«しりょう» یعنی «مدارک» و «あしたの しりょう» یعنی «مدارکِ فردا» که ترکیب درستی است، اما جملهٔ درخواستی «کارِ فردا» را می‌خواهد. دو واژهٔ تازهٔ همین بخش را با هم قاطی نکن.',
-        o3: '«かいしゃ» را از بخش قبل می‌شناسی و به کار مربوط است؛ به همین دلیل ممکن است آن را در جای خالی بگذاری. اما «あしたの かいしゃ» یعنی «شرکتِ فردا» و معنا نمی‌دهد؛ جملهٔ درخواستی «کارِ فردا» است و «کار» با واژهٔ دیگری گفته می‌شود که در این بخش آموخته‌ای.',
-      },
-      feedback: {
-        f1Fa: 'به معنای فارسیِ درخواست نگاه کن: در این جمله «فردا» چه چیزی را توصیف می‌کند؟ بعد همان را در جملهٔ ژاپنی پیدا کن.',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جملهٔ کامل‌شده را به فارسی ترجمه کن؛ کدام ترجمه با جملهٔ درخواست یکی است؟',
-        f3ExplainFa:
-          'پاسخ: «しごと». «しごと» یعنی «کار»؛ «あしたの しごとです。» یعنی «کارِ فرداست». مثال: «かいしゃの しごとです。» یعنی «کارِ شرکت است». «しりょう» اطلاعاتِ کار است و «かいしゃ» جایی است که در آن کار می‌کنی.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-05-vocab-shigoto-b1': {
-      id: 'ex-stn-l02a-05-vocab-shigoto-b1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-05-vocab-shigoto:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'جملهٔ «مدارکِ کارِ شرکت است» را کامل کن: کدام عبارت در جای خالی می‌نشیند؟',
-      promptJa: 'かいしゃの ＿＿',
-      options: [
-        {
-          id: 'o1',
-          label: 'あしたの しりょうです。',
-        },
-        {
-          id: 'o2',
-          label: 'しごとの しりょうです。',
-        },
-        {
-          id: 'o3',
-          label: 'ひとの しりょうです。',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: ['かいしゃの', null],
-      distractorRationaleFa: {
-        o1: 'در مکالمه ترکیبِ «فردا» با «の» را شنیده‌ای و ممکن است همین ترکیب را اینجا هم بازسازی کنی؛ اما «かいしゃの あしたの しりょう» یعنی «مدارکِ فردایِ شرکت» و درخواست دربارهٔ کارِ شرکت است.',
-        o3: '«かいしゃの ひと» را از بخش قبل به یاد داری و ممکن است آن را در این زنجیره هم به‌کار ببری؛ اما «かいしゃの ひとの しりょう» یعنی «مدارکِ کارمندِ شرکت»، نه «مدارکِ کارِ شرکت».',
-      },
-      feedback: {
-        f1Fa: 'معنای فارسی را از آخر بخوان: «مدارک» آخرین اسم است. در فارسی پیش از آن چه آمده و در ژاپنی کدام باید اول بیاید؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و زنجیرهٔ اسم‌ها را از آخر به فارسی ترجمه کن؛ کدام گزینه معنای درخواست را می‌دهد؟',
-        f3ExplainFa:
-          'پاسخ: «しごとの しりょうです。» در زنجیرهٔ «かいしゃの しごとの しりょう» هر اسم با «の» به اسمِ بعدی وصل می‌شود و در فارسی ترتیب برعکس می‌شود: «مدارکِ کارِ شرکت». مثال: «あしたの しごとです。» یعنی «کارِ فرداست».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-05-vocab-shigoto-x1': {
-      id: 'ex-stn-l02a-05-vocab-shigoto-x1',
-      type: 'response-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-05-vocab-shigoto:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'جملهٔ «かいしゃの しごとは あしたです。» یعنی چه؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'شرکتِ کار فرداست',
-        },
-        {
-          id: 'o2',
-          label: 'کارِ شرکت فرداست',
-        },
-        {
-          id: 'o3',
-          label: 'مدارکِ شرکت فرداست',
-        },
-      ],
-      correctOptionId: 'o2',
-      distractorRationaleFa: {
-        o1: 'اگر ترتیب فارسی را عیناً به ژاپنی ببری، «شرکت» را به‌جای «کار» به «の» وصل می‌کنی؛ اما در «かいしゃの しごと» اسمِ اولِ ژاپنی («かいしゃ») در فارسی دوم می‌آید: «کارِ شرکت».',
-        o3: '«しごと» و «しりょう» هر دو تازه‌اند و هر دو دربارهٔ کارند؛ اگر آن‌ها را با هم قاطی کنی، «しごと» را «مدارک» می‌خوانی؛ اما «مدارک» با «しりょう» گفته می‌شود و در این جمله نیامده است.',
-      },
-      feedback: {
-        f1Fa: 'جمله را از آخر بخوان: واژهٔ پایانی زمان را نشان می‌دهد. حالا به بخش پیش از «は» نگاه کن؛ آن از چه اسم‌هایی ساخته شده است؟',
-        f2HintFa:
-          'دو اسمِ بخش نخست را در جمله پیدا کن و جای هر کدام را در فارسی با جای آن در ژاپنی مقایسه کن؛ کدام گزینه با همین ترتیب می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «کارِ شرکت فرداست». در «かいしゃの しごと» اسمِ اولِ ژاپنی در فارسی دوم می‌آید: «کارِ شرکت». «あしたです。» یعنی «فرداست»؛ «مدارک» با «しりょう» گفته می‌شود. مثال: «かいしゃの ひと» یعنی «کارمندِ شرکت».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-06-vocab-hairu-m1': {
-      id: 'ex-stn-l02a-06-vocab-hairu-m1',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-06-vocab-hairu:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: '«はいる» یعنی چه؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'بیرون رفتن',
-        },
-        {
-          id: 'o2',
-          label: 'وارد شدن',
-        },
-        {
-          id: 'o3',
-          label: 'رسیدن به در',
-        },
-      ],
-      correctOptionId: 'o2',
-      distractorRationaleFa: {
-        o1: 'زبان‌آموزی که فقط یادش مانده این فعل دربارهٔ داخل و بیرون است، جهت آن را برعکس می‌گیرد؛ اما «はいる» رفتن به داخل است، نه بیرون رفتن.',
-        o3: 'زبان‌آموزی که «きました» (آمد) را از فصل قبل می‌شناسد، رسیدنِ راج به درِ خانه را با این فعل یکی می‌گیرد؛ اما «はいる» وارد جایی شدن است و به رسیدن به در کاری ندارد.',
-      },
-      feedback: {
-        f1Fa: 'یامادا این فعل را وقتی می‌گوید که راج هنوز پشت در ایستاده است. یامادا از راج می‌خواهد چه کار کند؟ اول به وضعیت نگاه کن و بعد گزینه‌ها را با پاسخِ خودت بسنج.',
-        f2HintFa:
-          'هر گزینه را جداگانه به‌عنوان کارِ درخواستیِ یامادا بخوان و با وضعیتِ پشت در مقایسه کن: کدام گزینه با آن لحظه می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «وارد شدن». قاعده: «はいる» فعل «وارد شدن» است و با «はい» (بله) هیچ ربطی ندارد. مثال: در دعوتِ یامادا این فعل در شکل «はいって» شنیده می‌شود و یعنی «بفرمایید داخل».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-06-vocab-hairu-m2': {
-      id: 'ex-stn-l02a-06-vocab-hairu-m2',
-      type: 'response-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-06-vocab-hairu:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa:
-        'یامادا لیوانی را جلوی راج می‌گذارد و می‌گوید «ラジさん、おちゃです。» با این جمله چه چیزی را به راج می‌گوید؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'این لیوان، چای است',
-        },
-        {
-          id: 'o2',
-          label: 'این لیوان، آب است',
-        },
-        {
-          id: 'o3',
-          label: 'این لیوان، آب‌میوه است',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'زبان‌آموزی که «おちゃ» را با نامِ نوشیدنی‌های دیگر اشتباه می‌گیرد ممکن است آن را «آب» بخواند؛ اما «おちゃ» از برگِ چای ساخته می‌شود و نامِ ژاپنیِ آب واژهٔ دیگری است.',
-        o3: 'در فارسی «آب‌میوه» هم با «آب» شروع می‌شود و این گزینه به‌عنوان یک نوشیدنیِ دیگر به ذهن می‌آید؛ اما «おちゃ» نامِ چای است و با میوه ساخته نمی‌شود.',
-      },
-      feedback: {
-        f1Fa: 'یامادا این جمله را هنگام گذاشتنِ لیوان جلوی راج می‌گوید. جمله دربارهٔ خودِ راج است یا دربارهٔ چیزی که در لیوان است؟',
-        f2HintFa:
-          'واژهٔ پیش از «です» نامِ چیزی است که یامادا جلوی راج گذاشته است. آن را جداگانه بلند بخوان: آن را پیش‌تر به کدام معنا خوانده‌ای؟',
-        f3ExplainFa:
-          'پاسخ: «این لیوان، چای است». «おちゃ» یعنی چای و در جملهٔ تعارف با «です» می‌آید: «おちゃです。» یعنی «چای است». مثال: «わたしの おちゃです。» یعنی «چایِ من است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-06-vocab-hairu-c1': {
-      id: 'ex-stn-l02a-06-vocab-hairu-c1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-06-vocab-hairu:collocation',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa:
-        'روی میز دو لیوان چای است. یکی از آن‌ها چایِ یامادا است و راج به آن اشاره می‌کند. جملهٔ ناتمام را کامل کن.',
-      promptJa: '＿＿ おちゃです。',
-      options: [
-        {
-          id: 'o1',
-          label: 'やまださん',
-        },
-        {
-          id: 'o2',
-          label: 'やまださんは',
-        },
-        {
-          id: 'o3',
-          label: 'やまださんの',
-        },
-      ],
-      correctOptionId: 'o3',
-      clozeTokens: [null, 'おちゃです。'],
-      distractorRationaleFa: {
-        o1: 'زبان‌آموزی که نشانِ پیوند را جا می‌اندازد نامِ صاحب را بدون هیچ نشانِ دیگری می‌گذارد؛ اما «やまださん おちゃ» پیوندِ «چایِ یامادا» را نمی‌سازد و شنونده نمی‌فهمد چای مالِ کیست.',
-        o2: 'زبان‌آموزی که نشانِ موضوع «は» را در جمله‌های «…は …です» زیاد دیده، نام یامادا را موضوع جمله می‌گیرد؛ اما آن‌گاه جمله یعنی «یامادا چای است» و معنی «چایِ یامادا» از بین می‌رود.',
-      },
-      feedback: {
-        f1Fa: 'این جمله دربارهٔ خودِ یامادا است یا دربارهٔ چایِ او؟ به جای خالی و سه گزینه نگاه کن.',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جمله را بلند بخوان؛ کدام‌یک با این معنا می‌خواند که چای مالِ یامادا است؟',
-        f3ExplainFa:
-          'پاسخ: «やまださんの». «やまださんの おちゃ» یعنی «چایِ یامادا»؛ «の» بین دو اسم می‌نشیند و اسم اول را به دومی وصل می‌کند. مثال: «わたしの おちゃです。» یعنی «این چایِ من است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-06-vocab-hairu-b1': {
-      id: 'ex-stn-l02a-06-vocab-hairu-b1',
-      type: 'response-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-06-vocab-hairu:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'راج نمی‌داند در لیوانِ روی میز چیست و می‌خواهد از یامادا بپرسد آیا آن چای است. کدام جمله را می‌گوید؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'おちゃですね。',
-        },
-        {
-          id: 'o2',
-          label: 'はい、おちゃです。',
-        },
-        {
-          id: 'o3',
-          label: 'おちゃですか。',
-        },
-      ],
-      correctOptionId: 'o3',
-      distractorRationaleFa: {
-        o1: 'زبان‌آموزی که «ですか» و «ですね» را با هم آموخته آن‌ها را با هم اشتباه می‌گیرد؛ اما «おちゃですね。» درخواستِ تأیید است («چای است، نه؟») و راج در این موقعیت چیزی نمی‌داند و می‌پرسد؛ پرسش با «ですか» ساخته می‌شود.',
-        o2: 'این جمله پاسخِ میزبان است و یامادا با آن به پرسش جواب می‌دهد؛ راج می‌خواهد بپرسد، نه جواب بدهد، و پرسش با «ですか» ساخته می‌شود نه با «はい».',
-      },
-      feedback: {
-        f1Fa: 'به وضعیت نگاه کن: راج دربارهٔ لیوان چه می‌داند و چه چیزی می‌خواهد از یامادا بپرسد؟',
-        f2HintFa:
-          'پایانِ هر گزینه را جداگانه بلند بخوان و با جمله‌های پرسشی و تأییدیِ پیش‌تر آموخته مقایسه کن؛ کدام‌یک با وضعیتِ راج می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «おちゃですか。» پرسش با «ですか» ساخته می‌شود: «おちゃですか。» یعنی «چای است؟» مثال: «おちゃですね。» یعنی «چای است، نه؟»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-06-vocab-hairu-b2': {
-      id: 'ex-stn-l02a-06-vocab-hairu-b2',
+    'ex-stn-l02-05-vocab-desk-q1': {
+      id: 'ex-stn-l02-05-vocab-desk-q1',
       type: 'word-order',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-06-vocab-hairu:build',
+      targetConcept: 'n5-lesson-02:stn-l02-05-vocab-desk:situation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'همین جمله را دربارهٔ مدارکِ کار تکرار کن: «این مدارکِ کار است».',
+      promptJa: 'あしたの しごとです。',
+      promptJaReading: 'ashita no shigoto desu',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'しごとの',
+        },
+        {
+          id: 't1',
+          ja: 'しりょう',
+        },
+        {
+          id: 't2',
+          ja: 'です',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'جملهٔ آغازین را بخوان: در آن چه چیزی به کارِ فردا وصل شده است؟',
+        f2HintFa:
+          'هر کاشی را به فارسی ترجمه کن و ببین جملهٔ تازه دربارهٔ چه چیزی حرف می‌زند؛ سپس آن را همان‌طور با کاشی‌ها بازسازی کن.',
+        f3ExplainFa:
+          'ترتیب درست: «しごとの しりょうです。» یعنی «مدارکِ کار است». «しりょう» یعنی «مدارک» و با «の» به اسمِ پیش از خود وصل می‌شود. مثال دوم: «あしたの しりょうです。» یعنی «مدارکِ فرداست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-05-vocab-desk-b1': {
+      id: 'ex-stn-l02-05-vocab-desk-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-05-vocab-desk:build',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa:
-        'یامادا چای را جلوی راج می‌گذارد و به او می‌گوید «چایِ توست». در ژاپنی به‌جای «تو» نام راج را می‌آورد و می‌گوید «چایِ راج است». جملهٔ یامادا را با کاشی‌ها بساز.',
+      promptFa: 'جملهٔ آغازین را عوض کن تا دربارهٔ عکسِ راج‌سان باشد: «عکسِ راج‌سان است».',
+      promptJa: 'わたしの ざっしです。',
+      promptJaReading: 'watashi no zasshi desu',
       chunks: [
         {
           id: 't0',
@@ -3460,7 +5027,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 't1',
-          ja: 'おちゃ',
+          ja: 'しゃしん',
         },
         {
           id: 't2',
@@ -3469,283 +5036,28 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       ],
       correctOrder: ['t0', 't1', 't2'],
       feedback: {
-        f1Fa: 'اول از خودت بپرس: این چای مالِ کیست؟ کدام کاشی صاحبِ چای را نشان می‌دهد و کدام کاشی خودِ چای را؟',
+        f1Fa: 'جملهٔ آغازین را بخوان: در آن چه چیزی به چه کسی تعلق دارد؟',
         f2HintFa:
-          'هر کاشی را جداگانه بخوان و ببین چه چیزی را نشان می‌دهد: خودِ چای، بخشی که جمله را کامل می‌کند یا صاحبِ چای. سپس هر ترتیب را از زبان یامادا بلند بخوان.',
+          'هر کاشی را به فارسی ترجمه کن و ببین کدام صاحبِ تازه را می‌آورد و کدام خودِ چیزِ تازه را؛ سپس جمله را همان‌طور بساز که جملهٔ آغازین ساخته شده است.',
         f3ExplainFa:
-          'پاسخ: «ラジさんの おちゃです。» در ژاپنی صاحب اول می‌آید و بعد چیز: «ラジさんの»، سپس «おちゃ» و در پایان «です». مثال: «やまださんの おちゃです。» یعنی «چایِ یامادا است».',
+          'ترتیب درست: «ラジさんの しゃしんです。» یعنی «عکسِ راج‌سان است». نشانهٔ پیوند «の» صاحب را به چیز وصل می‌کند. مثال دوم: «あんどうさんの しりょうです。» یعنی «مدارکِ آندو‌سان است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-06-vocab-hairu-x1': {
-      id: 'ex-stn-l02a-06-vocab-hairu-x1',
-      type: 'response-select',
+    'ex-stn-l02-06-vocab-bag-m1': {
+      id: 'ex-stn-l02-06-vocab-bag-m1',
+      type: 'gist-select',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-06-vocab-hairu:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'تو میزبان هستی. مهمانت رسیده است و در طول پذیرایی دو جمله می‌گویی: در جملهٔ اول «はいって» آمده و جملهٔ دوم «おちゃです。» است. مهمان این دو جمله را به ترتیب چه می‌فهمد؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'اول پاسخِ بله، بعد تعارفِ چای',
-        },
-        {
-          id: 'o2',
-          label: 'اول دعوت به داخل، بعد تعارفِ چای',
-        },
-        {
-          id: 'o3',
-          label: 'اول دعوت به داخل، بعد پرسش دربارهٔ چای',
-        },
-      ],
-      correctOptionId: 'o2',
-      distractorRationaleFa: {
-        o1: 'کسی که «はいって» را با «はい» (بله) اشتباه می‌گیرد این را برمی‌دارد؛ هر دو با «はい» آغاز می‌شوند. اما «はいって» از فعل «はいる» است و یعنی «وارد شو»؛ تو میزبان هستی و مهمان را به داخل فرا می‌خوانی، نه اینکه به پرسشی «بله» بگویی.',
-        o3: 'کسی که «です» را با «ですか» اشتباه می‌گیرد جملهٔ دوم را پرسش می‌فهمد؛ اما «おちゃです。» جملهٔ خبری است و میزبان با آن چیزی را تعارف می‌کند. پرسش با «ですか» ساخته می‌شود و در این جمله نیامده است.',
-      },
-      feedback: {
-        f1Fa: 'تو میزبان هستی و مهمانت تازه رسیده است. دو جمله‌ات را جداگانه بلند بخوان؛ گوینده در هر کدام چه کاری انجام می‌دهد؟',
-        f2HintFa:
-          'پایانِ هر جمله را جداگانه بلند بخوان و با جمله‌های خبری و پرسشیِ پیش‌تر آموخته مقایسه کن؛ سپس هر گزینه را با هر دو جمله بسنج.',
-        f3ExplainFa:
-          'پاسخ: «اول دعوت به داخل، بعد تعارفِ چای». «はいって» شکلِ فعل «はいる» (وارد شدن) در دعوت است و با «はい» (بله) ربطی ندارد؛ «おちゃです。» جملهٔ خبری است. مثال: «おちゃですか。» یعنی «چای است؟» و پرسش است.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-07-vocab-dare-m1': {
-      id: 'ex-stn-l02a-07-vocab-dare-m1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-07-vocab-dare:meaning',
+      targetConcept: 'n5-lesson-02:stn-l02-06-vocab-bag:meaning',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa:
-        'عکسِ خانوادهٔ یامادا روی میز است؛ عکس قدیمی است و راج نمی‌داند کدام‌یک خودِ یامادا است. راج می‌خواهد بپرسد «کدام‌یک یامادا است؟» پرسشِ راج را کامل کن.',
-      promptJa: 'やまださんは ＿＿ ですか。',
+      promptFa: 'معنی «کیف» در این جمله با کدام واژه آمده است؟',
+      promptJa: 'わたしの かばんです。',
+      promptJaReading: 'watashi no kaban desu',
       options: [
         {
           id: 'o1',
-          label: 'ひと',
-        },
-        {
-          id: 'o2',
-          label: 'だれ',
-        },
-        {
-          id: 'o3',
-          label: 'あのかた',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: ['やまださんは', null, 'ですか。'],
-      distractorRationaleFa: {
-        o1: 'در پرسشِ راج در مکالمه هم «ひと» آمده و هم واژهٔ پرسشی؛ زبان‌آموزی که نقش این دو را جابه‌جا می‌کند «ひと» (شخص) را واژهٔ پرسشی می‌گیرد. اما «やまださんは ひとですか。» یعنی «آیا یامادا یک شخص است؟» و پرسش «چه کسی» را نمی‌سازد.',
-        o3: '«あのかた» را در فصل قبل در جملهٔ مؤدبانه‌ای دربارهٔ یک شخص دیدی؛ زبان‌آموزی که آن عبارت هنوز برایش آشنا است ممکن است آن را با واژهٔ پرسشی اشتباه بگیرد. اما «あのかた» یعنی «آن شخصِ محترم» و دربارهٔ شخصِ سوم است، نه پرسش «چه کسی».',
-      },
-      feedback: {
-        f1Fa: 'به وضعیتِ عکس نگاه کن: راج دربارهٔ یک شخص می‌پرسد، نه دربارهٔ یک چیز. او در این لحظه چه چیزی را می‌خواهد بداند؟',
-        f2HintFa: 'هر گزینه را در جای خالی بگذار و پرسش را بلند بخوان؛ کدام‌یک با معنای فارسیِ درخواست می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «だれ». «だれ» واژهٔ پرسش «چه کسی» است و پیش از «ですか» می‌آید: «やまださんは だれですか。» یعنی «کدام‌یک یامادا است؟» مثال: «しゃしんの ひとは だれですか。» یعنی «شخصِ داخل عکس کیست؟»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-07-vocab-dare-m2': {
-      id: 'ex-stn-l02a-07-vocab-dare-m2',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-07-vocab-dare:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: '«しゃしん» یعنی چه؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'مدارکِ کار',
-        },
-        {
-          id: 'o2',
-          label: 'کار و شغل',
-        },
-        {
-          id: 'o3',
-          label: 'عکس، تصویر',
-        },
-      ],
-      correctOptionId: 'o3',
-      distractorRationaleFa: {
-        o1: '«しりょう» (مدارکِ کار) را در بخش پیش دیدی و چون آغازش با «しゃしん» شبیه است، زبان‌آموزی که شکل واژه‌های تازه را با هم می‌آمیزد ممکن است این معنا را انتخاب کند.',
-        o2: '«しごと» (کار) هم با «しゃしん» در صدای اول شبیه است و در مکالمه در الگوی «…です» آمده است؛ زبان‌آموزی که آخرین واژه‌های تازه را با هم می‌آمیزد ممکن است آن را انتخاب کند. اما «しゃしん» به کار مربوط نیست.',
-      },
-      feedback: {
-        f1Fa: 'این واژه را یک بار دیگر بلند بخوان و به شکلش نگاه کن؛ آن را پیش‌تر در همین بخش دیده‌ای. کدام معنا با شکلش می‌خواند؟',
-        f2HintFa:
-          'هر گزینه را جداگانه به خودت بگو و از خودت بپرس: این معنا مالِ کدام واژهٔ ژاپنی است؟ سپس آن واژه را با واژه‌ای که معنایش را پرسیده‌ای مقایسه کن.',
-        f3ExplainFa:
-          'پاسخ: «عکس، تصویر». «しゃしん» یعنی عکس و با نشانِ پیوند به صاحبش وصل می‌شود: «ラジさんの しゃしん» یعنی «عکسِ راج». مثال: «やまださんの しゃしんです。» یعنی «این عکسِ یامادا است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-07-vocab-dare-b1': {
-      id: 'ex-stn-l02a-07-vocab-dare-b1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-07-vocab-dare:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'راج عکسِ گروهیِ همکارانش را از کیفش بیرون می‌آورد و روی میز می‌گذارد. این عکس مالِ خودِ راج است. جملهٔ ناتمام را کامل کن.',
-      promptJa: 'ラジさんの ＿＿ です。',
-      options: [
-        {
-          id: 'o1',
-          label: 'しゃしん',
-        },
-        {
-          id: 'o2',
-          label: 'しりょう',
-        },
-        {
-          id: 'o3',
-          label: 'おちゃ',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: ['ラジさんの', null, 'です。'],
-      distractorRationaleFa: {
-        o2: '«しりょう» چیزی است که راج به خانهٔ یامادا آورده است؛ زبان‌آموزی که چیزهای راج را با هم می‌آمیزد ممکن است آن را جای عکس بگذارد. اما در این موقعیت راج عکس را روی میز می‌گذارد، نه مدارک را.',
-        o3: 'زبان‌آموزی که واژه‌های تازهٔ این بخش‌ها را با هم می‌آمیزد ممکن است نامِ چایِ تعارف‌شده در مکالمه را انتخاب کند؛ اما راج در این موقعیت چیزی را روی میز می‌گذارد که عکس است، نه نوشیدنی.',
-      },
-      feedback: {
-        f1Fa: 'از خودت بپرس: چیزی که راج روی میز می‌گذارد به کدام‌یک از چیزهای این بخش می‌ماند؟ سپس نامِ ژاپنی آن را در گزینه‌ها پیدا کن.',
-        f2HintFa: 'هر گزینه را در جای خالی بگذار و جمله را بلند بخوان؛ کدام‌یک با چیزی که راج روی میز گذاشته می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «しゃしん». «しゃしん» یعنی عکس و با نشانِ پیوند به صاحبش وصل می‌شود: «ラジさんの しゃしんです。» یعنی «این عکسِ راج است». مثال: «やまださんの しゃしんです。» یعنی «این عکسِ یامادا است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-07-vocab-dare-b2': {
-      id: 'ex-stn-l02a-07-vocab-dare-b2',
-      type: 'word-order',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-07-vocab-dare:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'یامادا به عکسِ گروهیِ همکارانِ راج نگاه می‌کند و نمی‌داند کدام‌یک خودِ راج است. می‌خواهد بپرسد «کدام‌یک راج است؟» پرسشِ یامادا را با کاشی‌ها بساز.',
-      chunks: [
-        {
-          id: 't0',
-          ja: 'ラジさんは',
-        },
-        {
-          id: 't1',
-          ja: 'だれ',
-        },
-        {
-          id: 't2',
-          ja: 'ですか',
-        },
-      ],
-      correctOrder: ['t0', 't1', 't2'],
-      feedback: {
-        f1Fa: 'اول مشخص کن پرسش دربارهٔ کدام شخص است؛ بعد ببین کدام کاشی نام او را با نشانِ موضوع نشان می‌دهد.',
-        f2HintFa:
-          'کاشیِ پرسشی را جدا کن؛ بعد هر ترتیب را بلند بخوان و با جمله‌های پرسشی‌ای که در مکالمه دیدی مقایسه کن.',
-        f3ExplainFa:
-          'پاسخ: «ラジさんは だれですか。» یعنی «کدام‌یک راج است؟» نام شخص با «は» اول می‌آید، بعد «だれ» و در پایان «ですか». مثال: «やまださんは だれですか。» یعنی «کدام‌یک یامادا است؟»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-07-vocab-dare-x1': {
-      id: 'ex-stn-l02a-07-vocab-dare-x1',
-      type: 'response-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-07-vocab-dare:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'یامادا به عکسِ قدیمیِ خانواده‌اش روی میز اشاره می‌کند و می‌گوید «わたしの しゃしんです。» منظورش چیست؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'این عکس، عکسِ راج است',
-        },
-        {
-          id: 'o2',
-          label: 'این عکس، عکسِ خودِ گوینده است',
-        },
-        {
-          id: 'o3',
-          label: 'این عکس، خودِ گوینده است',
-        },
-      ],
-      correctOptionId: 'o2',
-      distractorRationaleFa: {
-        o1: 'چون در همین بخش از عکسِ همکارانِ راج هم حرف زده شد، زبان‌آموز ممکن است عکس روی میز را با آن عکس اشتباه بگیرد؛ اما یامادا می‌گوید «わたし»، یعنی عکسِ خودش.',
-        o3: 'زبان‌آموزی که «の» را نشانِ یکی‌بودن دو چیز می‌گیرد این را برمی‌دارد؛ اما «わたしの しゃしん» یعنی «عکسِ من» و «の» مالکیت را می‌سازد: عکس مالِ گوینده است، نه خودِ او. اگر به‌جای «の» نشان «は» می‌آمد، جمله «わたしは しゃしんです。» می‌شد و یعنی «من عکس هستم»؛ این هم معنای این گزینه نیست.',
-      },
-      feedback: {
-        f1Fa: 'هر سه گزینه دربارهٔ یک عکس حرف می‌زنند و فقط در یک نقطه با هم فرق دارند. بخشِ پیش از «しゃしん» در جملهٔ یامادا را پیدا کن: آن بخش کدام واژه است؟',
-        f2HintFa:
-          'بخشِ پیش از «しゃしん» را جداگانه بخوان: یامادا در آنجا از خودش حرف می‌زند یا از راج؟ سپس سه گزینه را با آن بسنج.',
-        f3ExplainFa:
-          'پاسخ: «این عکس، عکسِ خودِ گوینده است». «わたしの しゃしんです。» یعنی «عکسِ من است»؛ یامادا «わたし» (من) را با «の» به واژهٔ «عکس» وصل می‌کند. مثال: «ラジさんの しゃしんです。» یعنی «این عکسِ راج است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-08-vocab-kasa-m1': {
-      id: 'ex-stn-l02a-08-vocab-kasa-m1',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-08-vocab-kasa:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: '«かさ» یعنی چه؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'کیف',
-        },
-        {
-          id: 'o2',
-          label: 'شرکت',
-        },
-        {
-          id: 'o3',
-          label: 'چتر',
-        },
-      ],
-      correctOptionId: 'o3',
-      distractorRationaleFa: {
-        o1: '«かばん» (کیف) واژهٔ تازهٔ دیگر همین بخش است و با «かさ» هم شروع می‌شود؛ زبان‌آموزی که دو واژهٔ تازه را با هم می‌آمیزد ممکن است جایش را عوض کند.',
-        o2: '«かいしゃ» (شرکت) هم با «かさ» در حرف اول شبیه است و در همین فصل آمده است؛ زبان‌آموزی که فقط حرف اولِ «かさ» را به یاد دارد ممکن است آن را با شرکت اشتباه بگیرد.',
-      },
-      feedback: {
-        f1Fa: 'این واژه با «かばん»، واژهٔ دیگر این بخش، در حرف اول شبیه است. هر گزینه را با شکلِ «かさ» بسنج: کدام گزینه با این واژه می‌خواند؟',
-        f2HintFa:
-          'هر گزینه را جداگانه به خودت بگو و از خودت بپرس: این معنا به کدام واژهٔ ژاپنی تعلق دارد؟ سپس آن واژه را با «かさ» مقایسه کن.',
-        f3ExplainFa:
-          'پاسخ: «چتر». «かさ» یعنی چتر و با نشانِ پیوند به صاحبش وصل می‌شود: «わたしの かさ» یعنی «چترِ من». مثال: «ラジさんの かさ» یعنی «چترِ راج». «かばん» یعنی کیف.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-08-vocab-kasa-m2': {
-      id: 'ex-stn-l02a-08-vocab-kasa-m2',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-08-vocab-kasa:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa:
-        'یامادا به کیفِ روی صندلی اشاره می‌کند و می‌پرسد آیا این کیفِ راج است. راج پاسخ می‌دهد و می‌گوید این کیفِ خودش است. جملهٔ راج را کامل کن.',
-      promptJa: 'わたしの ＿＿ です。',
-      options: [
-        {
-          id: 'o1',
-          label: 'しりょう',
+          label: 'かさ',
         },
         {
           id: 'o2',
@@ -3753,295 +5065,68 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 'o3',
-          label: 'かさ',
+          label: 'です',
         },
       ],
       correctOptionId: 'o2',
-      clozeTokens: ['わたしの', null, 'です。'],
       distractorRationaleFa: {
-        o1: 'مدارکِ کار در کیفِ راج بود و زبان‌آموزی که چیزِ داخلِ کیف را با خودِ کیف یکی می‌گیرد این واژه را برمی‌گزیند؛ اما «しりょう» مدارک است، نه کیفی که آن‌ها را در خود جای می‌دهد.',
-        o3: '«かさ» با واژهٔ تازهٔ دیگر همین بخش در حرف اول شبیه است؛ زبان‌آموزی که آن‌ها را با هم می‌آمیزد ممکن است جایشان را عوض کند. اما «かさ» چتر است و چیزی که راج دربارهٔ آن پاسخ می‌دهد کیفِ روی صندلی است، نه چترِ کنار در.',
+        o1: 'نامِ چتر است؛ چیزی که در روزِ بارانی بالای سر باز می‌کنند، نه چیزی که وسایل را در آن می‌گذارند.',
+        o3: 'جمله را مؤدبانه می‌کند؛ نامِ شیء نیست.',
       },
       feedback: {
-        f1Fa: 'یامادا به چه چیزی اشاره می‌کند و دربارهٔ مالکِ چه چیزی می‌پرسد؟ پاسخِ راج دربارهٔ همان چیز است.',
+        f1Fa: 'کسی که این حرف را می‌زند، دربارهٔ چیزی حرف می‌زند که مالِ خودش است.',
         f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جملهٔ راج را بلند بخوان؛ کدام‌یک چیزی است که یامادا به آن اشاره کرده و راج آن را مالِ خودش می‌داند؟',
+          'این پرسش دربارهٔ خودِ شیء است؛ معنیِ هر گزینه را با واژهٔ گیومه‌دارِ پرسش بسنج و گزینه‌ای را برگزین که با آن یکی است.',
         f3ExplainFa:
-          'پاسخ: «かばん». «わたしの かばんです。» یعنی «این کیفِ من است»؛ «かばん» کیفی است که کاغذها و وسایل را در آن می‌گذاری و با نشانِ پیوند به صاحبش وصل می‌شود. مثال: «ラジさんの かばんです。» یعنی «کیفِ راج است».',
+          'پاسخ: «かばん». «かばん» کیفی است که در دست می‌گیری و وسایلت را در آن می‌گذاری. مثال دوم: «ラジさんの かばんです。» یعنی «کیفِ راج‌سان است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-08-vocab-kasa-c1': {
-      id: 'ex-stn-l02a-08-vocab-kasa-c1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-08-vocab-kasa:collocation',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa:
-        'راج از جای خود به جای چترِ کنار در نگاه می‌کند و چیزی را می‌بیند که آنجا ایستاده است. می‌خواهد بپرسد آیا آن چیز مالِ یامادا است. پرسشِ راج را کامل کن.',
-      promptJa: 'やまださんの ＿＿ ですか。',
-      options: [
-        {
-          id: 'o1',
-          label: 'かばん',
-        },
-        {
-          id: 'o2',
-          label: 'かさ',
-        },
-        {
-          id: 'o3',
-          label: 'かいしゃ',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: ['やまださんの', null, 'ですか。'],
-      distractorRationaleFa: {
-        o1: '«かばん» واژهٔ تازهٔ دیگر همین بخش است و با واژهٔ چتر در حرف اول شبیه است؛ زبان‌آموزی که دو واژه را با هم می‌آمیزد ممکن است جایش را عوض کند. اما «かばん» یعنی کیف و کیفِ راج روی صندلیِ کنار اوست؛ چیزی که راج به آن اشاره می‌کند در جای چتر ایستاده است.',
-        o3: '«かいしゃ» (شرکت) با واژهٔ چتر در حرف اول شبیه است و پیش‌تر در همین فصل آمده؛ زبان‌آموزی که فقط حرف اولِ آن واژه به یاد دارد ممکن است این را انتخاب کند. اما «かいしゃ» شرکت است و در جای چتر نمی‌ایستد.',
-      },
-      feedback: {
-        f1Fa: 'راج به چیزی که در جای چتر ایستاده اشاره می‌کند، نه به کیفِ خودش. آن چیز در این بخش واژهٔ ژاپنی خودش را دارد؛ نامش را در گزینه‌ها پیدا کن.',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و پرسش را بلند بخوان؛ کدام‌یک با چیزی که راج به آن اشاره کرده می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «かさ». «やまださんの かさですか。» یعنی «آیا این چترِ یامادا است؟»؛ «かさ» یعنی چتر و با نشانِ پیوند به صاحبش وصل می‌شود. مثال: «ラジさんの かさですか。» یعنی «آیا این چترِ راج است؟»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-08-vocab-kasa-b1': {
-      id: 'ex-stn-l02a-08-vocab-kasa-b1',
-      type: 'word-order',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-08-vocab-kasa:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'یامادا پاسخ می‌دهد و می‌گوید آن چتر مالِ خودش است. جملهٔ یامادا را با کاشی‌ها بساز.',
-      chunks: [
-        {
-          id: 't0',
-          ja: 'はい',
-        },
-        {
-          id: 't1',
-          ja: 'わたしの',
-        },
-        {
-          id: 't2',
-          ja: 'かさ',
-        },
-        {
-          id: 't3',
-          ja: 'です',
-        },
-      ],
-      correctOrder: ['t0', 't1', 't2', 't3'],
-      feedback: {
-        f1Fa: 'گوینده کیست و دربارهٔ مالکِ چه چیزی حرف می‌زند؟ کاشی‌ها را با همین دو نکته بسنج.',
-        f2HintFa:
-          'کاشیِ پاسخِ کوتاه را جدا کن؛ بقیهٔ کاشی‌ها را در هر ترتیبی که به ذهنت می‌رسد بلند بخوان و با جمله‌های مالکیتِ همین فصل مقایسه کن.',
-        f3ExplainFa:
-          'پاسخ: «はい、わたしの かさです。» یعنی «بله، این چترِ من است». صاحب اول می‌آید، بعد چیز و در پایان «です». مثال: «ラジさんの かばんです。» یعنی «کیفِ راج است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-08-vocab-kasa-b2': {
-      id: 'ex-stn-l02a-08-vocab-kasa-b2',
+    'ex-stn-l02-06-vocab-bag-m2': {
+      id: 'ex-stn-l02-06-vocab-bag-m2',
       type: 'response-select',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-08-vocab-kasa:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'نزدیک جای چترِ کنار در، کیفی دیگری ایستاده است. راج به آن اشاره می‌کند و می‌پرسد آیا مالِ یامادا است. یامادا پاسخ می‌دهد: «わたしの かばんでは ありません。» منظورش چیست؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'این کیف مالِ یامادا نیست',
-        },
-        {
-          id: 'o2',
-          label: 'این کیف مالِ یامادا است',
-        },
-        {
-          id: 'o3',
-          label: 'این چتر مالِ یامادا نیست',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'زبان‌آموزی که «では ありません» را از فصل قبل به یاد ندارد یا آن را نادیده می‌گیرد، جمله را مثبت می‌خواند؛ اما «では ありません» جمله را منفی می‌کند و یعنی «مالِ یامادا نیست».',
-        o3: 'چون در همین بخش از چترِ یامادا هم حرف زده شد، زبان‌آموز ممکن است چیزهایی را که مالِ یامادا هستند با هم اشتباه بگیرد؛ اما یامادا دربارهٔ کیفی حرف می‌زند که راج به آن اشاره کرده است.',
-      },
-      feedback: {
-        f1Fa: 'راج دربارهٔ چه چیزی می‌پرسد؟ پاسخِ یامادا دربارهٔ مالکِ چه چیزی است؟',
-        f2HintFa:
-          'هر گزینه را جداگانه کنار جملهٔ پاسخ بخوان؛ کدام‌یک با همهٔ بخش‌های آن جمله، از جمله پایانش، می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «این کیف مالِ یامادا نیست». «では ありません» جمله را منفی می‌کند: «わたしの かばんでは ありません。» یعنی «این کیفِ من نیست». مثال: «わたしの かさでは ありません。» یعنی «این چترِ من نیست».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-08-vocab-kasa-x1': {
-      id: 'ex-stn-l02a-08-vocab-kasa-x1',
-      type: 'response-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-08-vocab-kasa:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'راج می‌گوید کیفِ روی صندلی مالِ خودش است؛ سپس چترِ یامادا را نشان می‌دهد و می‌پرسد مالِ یامادا است یا نه. این دو جمله به ترتیب کدام‌اند؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'わたしの かばんです。 やまださんの かさですか。',
-        },
-        {
-          id: 'o2',
-          label: 'わたしの かさです。 やまださんの かばんですか。',
-        },
-        {
-          id: 'o3',
-          label: 'やまださんの かばんです。 わたしの かさですか。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'زبان‌آموزی که «かさ» و «かばん» را با هم می‌آمیزد نامِ دو چیز را جابه‌جا می‌گذارد؛ اما چیزی که روی صندلی است کیف است و چیزی که در جای چتر ایستاده چتر.',
-        o3: 'زبان‌آموزی که گویندهٔ هر جمله را درست نسنجیده باشد صاحب‌ها را جابه‌جا می‌کند؛ اما راج دربارهٔ کیفِ خودش با «わたしの» حرف می‌زند و دربارهٔ چترِ یامادا با «やまださんの» می‌پرسد.',
-      },
-      feedback: {
-        f1Fa: 'برای هر جمله از خودت بپرس: گوینده کیست و دربارهٔ مالکِ چه چیزی حرف می‌زند؟',
-        f2HintFa:
-          'نامِ هر چیز را در هر گزینه جداگانه پیدا کن و با چیزی که راج به آن اشاره می‌کند مقایسه کن؛ سپس صاحبِ هر چیز را بسنج.',
-        f3ExplainFa:
-          'پاسخ: «わたしの かばんです。 やまださんの かさですか。» قاعده: صاحب اول می‌آید و بعد نامِ چیز. مثال: «ラジさんの かばんです。» یعنی «کیفِ راج است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-09-vocab-zasshi-m1': {
-      id: 'ex-stn-l02a-09-vocab-zasshi-m1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-09-vocab-zasshi:meaning',
+      targetConcept: 'n5-lesson-02:stn-l02-06-vocab-bag:situation',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa:
-        'یامادا به نشریهٔ رنگی‌ای روی میز اشاره می‌کند که هر ماه چاپ می‌شود و نامش را می‌گوید. جملهٔ یامادا را کامل کن.',
-      promptJa: '＿＿ です。',
+      promptFa: 'باران گرفته و می‌خواهی بگویی «چترِ من». «چترِ من» را به ژاپنی چگونه می‌گویی؟',
       options: [
         {
           id: 'o1',
-          label: 'しんぶん',
+          label: 'わたしの かばん',
         },
         {
           id: 'o2',
-          label: 'ざっし',
+          label: 'わたしの かさ',
         },
         {
           id: 'o3',
-          label: 'しりょう',
+          label: 'わたしの しんぶん',
         },
       ],
       correctOptionId: 'o2',
-      clozeTokens: [null, 'です。'],
       distractorRationaleFa: {
-        o1: 'هر دو واژه به چیزهای چاپیِ روی میز اشاره دارند و زبان‌آموز آن‌ها را با هم جابه‌جا می‌کند؛ اما «しんぶん» روزنامه است که هر روز چاپ می‌شود، نه نشریهٔ ماهانهٔ رنگی.',
-        o3: 'راج مدارکِ کار را به خانهٔ یامادا آورده و چون مجله هم از کاغذ است، این واژه به ذهن می‌آید؛ اما «しりょう» به برگه‌های لازم برای کار گفته می‌شود، نه به نشریهٔ رنگی.',
+        o1: '«کیفِ من» است؛ کیف را در دست می‌گیرند اما در باران بالای سر باز نمی‌شود.',
+        o3: '«روزنامهٔ من» است؛ روزنامه در باران خیس می‌شود و از سر محافظت نمی‌کند.',
       },
       feedback: {
-        f1Fa: 'به دو ویژگیِ چیزی که توصیف شده نگاه کن: چند وقت یک‌بار چاپ می‌شود و چه شکلی است؟',
-        f2HintFa: 'هر گزینه را در جای خالی بگذار و جملهٔ یامادا را بلند بخوان؛ سپس آن را با آن دو ویژگی بسنج.',
+        f1Fa: 'در این عبارت دو بخش داریم: «متعلق به من» و نامِ یک شیء. به واژه‌ای که در گیومه آمده دقت کن.',
+        f2HintFa: 'هر گزینه را به فارسی ترجمه کن؛ کدام‌یک همان چیزی را نام می‌برد که در گیومه آمده است؟',
         f3ExplainFa:
-          'پاسخ: «ざっし». «ざっし» یعنی مجله؛ نشریه‌ای رنگی که معمولاً هفتگی یا ماهانه چاپ می‌شود: «ラジさんの ざっし» یعنی «مجلهٔ راج». مثال: «わたしの ざっしです。» یعنی «مجلهٔ من است».',
+          'پاسخ: «わたしの かさ». «かさ» یعنی چتر و نشانهٔ پیوند «の» آن را به «わたし» وصل می‌کند. مثال دوم: «ラジさんの かさです。» یعنی «چترِ راج‌سان است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-09-vocab-zasshi-m2': {
-      id: 'ex-stn-l02a-09-vocab-zasshi-m2',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-09-vocab-zasshi:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: '«しんぶん» یعنی چه؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'برگه‌های خبریِ روزانه',
-        },
-        {
-          id: 'o2',
-          label: 'نشریهٔ رنگیِ ماهانه',
-        },
-        {
-          id: 'o3',
-          label: 'برگه‌های لازم برای کار',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'هر دو واژه نشریهٔ چاپی‌اند و روی میزِ یامادا کنار هم دیده می‌شوند؛ اما این توصیف به «ざっし» می‌خواند که معمولاً ماهانه یا هفتگی است.',
-        o3: 'راج مدارکِ کار را به خانهٔ یامادا آورده و چون هر دو از کاغذند، این گزینه به ذهن می‌آید؛ اما این توصیف به «しりょう» می‌خواند، نه به این واژه.',
-      },
-      feedback: {
-        f1Fa: 'هر دو چیزِ چاپیِ روی میز را در نظر بگیر: یکی هر روز و دیگری هر ماه چاپ می‌شود. نامِ ژاپنیِ کدام‌یک از آن دو را پرسیده‌ای؟',
-        f2HintFa:
-          'هر گزینه را جداگانه به خودت بگو و از خودت بپرس: این توصیف مالِ کدام واژهٔ ژاپنی است؟ سپس آن واژه را با واژه‌ای که معنایش را پرسیده‌ای مقایسه کن.',
-        f3ExplainFa:
-          'پاسخ: «برگه‌های خبریِ روزانه». «しんぶん» یعنی روزنامه؛ کاغذِ خبری‌ای که هر روز چاپ می‌شود. مثال: «やまださんの しんぶんです。» یعنی «روزنامهٔ یامادا است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-09-vocab-zasshi-b1': {
-      id: 'ex-stn-l02a-09-vocab-zasshi-b1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-09-vocab-zasshi:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'یامادا روزنامهٔ امروزِ روی میز را نشان می‌دهد و می‌گوید این روزنامه مالِ خودش است. جملهٔ یامادا را کامل کن.',
-      promptJa: 'わたしの ＿＿ です。',
-      options: [
-        {
-          id: 'o1',
-          label: 'しんぶん',
-        },
-        {
-          id: 'o2',
-          label: 'ざっし',
-        },
-        {
-          id: 'o3',
-          label: 'しりょう',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: ['わたしの', null, 'です。'],
-      distractorRationaleFa: {
-        o2: 'هر دو واژه نشریهٔ چاپی‌اند و روی همین میز کنار هم دیده می‌شوند؛ زبان‌آموزی که دو واژهٔ تازهٔ این بخش را با هم می‌آمیزد ممکن است جایش را عوض کند. اما «ざっし» مجله است، نه روزنامهٔ هر روز.',
-        o3: 'راج مدارکِ کار را به خانهٔ یامادا آورده و این واژه را پیش‌تر با مدارکِ راج دیدی؛ اما مدارک برگه‌های لازم برای کارند و روزنامه نیستند.',
-      },
-      feedback: {
-        f1Fa: 'به چیزی که یامادا نشان می‌دهد نگاه کن: چند وقت یک‌بار چاپ می‌شود و چه ظاهری دارد؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جملهٔ یامادا را بلند بخوان؛ با کدام واژه، حرفِ یامادا دربارهٔ یک چیزِ چاپیِ روزانه است؟',
-        f3ExplainFa:
-          'پاسخ: «しんぶん». «しんぶん» یعنی روزنامه و با نشانِ پیوند به صاحبش وصل می‌شود: «わたしの しんぶんです。» یعنی «روزنامهٔ من است». مثال: «ラジさんの しんぶんです。» یعنی «روزنامهٔ راج است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-09-vocab-zasshi-b2': {
-      id: 'ex-stn-l02a-09-vocab-zasshi-b2',
+    'ex-stn-l02-06-vocab-bag-b1': {
+      id: 'ex-stn-l02-06-vocab-bag-b1',
       type: 'word-order',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-09-vocab-zasshi:build',
+      targetConcept: 'n5-lesson-02:stn-l02-06-vocab-bag:build',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa:
-        'راج مجلهٔ رنگیِ روی میز را نشان می‌دهد و می‌پرسد آیا مالِ یامادا است. یامادا پاسخ می‌دهد که آن مجله مالِ او نیست. جملهٔ یامادا را با کاشی‌ها بساز.',
+      promptFa: 'همین جمله را منفی کن: «چترِ من نیست».',
+      promptJa: 'わたしの かさです。',
+      promptJaReading: 'watashi no kasa desu',
       chunks: [
         {
           id: 't0',
@@ -4049,7 +5134,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 't1',
-          ja: 'ざっしでは',
+          ja: 'かさでは',
         },
         {
           id: 't2',
@@ -4058,99 +5143,24 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       ],
       correctOrder: ['t0', 't1', 't2'],
       feedback: {
-        f1Fa: 'اول از خودت بپرس: دربارهٔ چه چیزی و چه کسی حرف می‌زنیم؟ کاشیِ صاحب و کاشیِ نامِ مجله را جدا کن.',
+        f1Fa: 'جملهٔ آغازین می‌گوید چتر مالِ توست؛ در جملهٔ تازه همین حرف رد می‌شود.',
         f2HintFa:
-          'هر کاشی را جداگانه بلند بخوان و از خودت بپرس: کدام‌یک صاحب را می‌گوید، کدام‌یک چیز را و کدام‌یک رد کردن را؟ سپس ترتیب را با جمله‌های مالکیتِ همین فصل مقایسه کن.',
+          'هر کاشی را به فارسی ترجمه کن و با دو خواستهٔ صورتِ پرسش بسنج: «چترِ من» و «نیست»؛ سپس جمله را طوری بچین که ژاپنیِ طبیعی باشد.',
         f3ExplainFa:
-          'پاسخ: «わたしの ざっしでは ありません。» یعنی «این مجلهٔ من نیست». صاحب اول می‌آید، بعد نامِ چیز و در پایان «では ありません». مثال: «わたしの かばんでは ありません。» یعنی «این کیفِ من نیست».',
+          'ترتیب درست: «わたしの かさでは ありません。» یعنی «چترِ من نیست». برای نفی، پس از اسم «では ありません» می‌آید. مثال دوم: «わたしの かばんでは ありません。» یعنی «کیفِ من نیست».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-09-vocab-zasshi-x1': {
-      id: 'ex-stn-l02a-09-vocab-zasshi-x1',
-      type: 'cloze',
+    'ex-stn-l02-07-vocab-drinks-m1': {
+      id: 'ex-stn-l02-07-vocab-drinks-m1',
+      type: 'gist-select',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-09-vocab-zasshi:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'راج به چیزی چاپی روی میز اشاره می‌کند و می‌پرسد آیا مجله است. یامادا پاسخ می‌دهد که آن چیز مجله نیست و روزنامه است. جملهٔ یامادا را کامل کن.',
-      promptJa: 'やまださん： ＿＿ では ありません。 しんぶんです。',
-      options: [
-        {
-          id: 'o1',
-          label: 'しゃしん',
-        },
-        {
-          id: 'o2',
-          label: 'ざっし',
-        },
-        {
-          id: 'o3',
-          label: 'しんぶん',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: ['やまださん：', null, 'では', 'ありません。', 'しんぶんです。'],
-      distractorRationaleFa: {
-        o1: '«しゃしん» یعنی «عکس»؛ این واژه از نظر شکل و صدا شبیهِ واژه‌ای است که راج دربارهٔ آن می‌پرسد، ولی راج دربارهٔ مجله پرسیده است، نه دربارهٔ عکسی که با دوربین گرفته شده.',
-        o3: 'کسی که فقط واژهٔ «روزنامه» را در خودِ پرسش می‌بیند این را برمی‌دارد؛ اما با این انتخاب جملهٔ یامادا می‌شود «روزنامه نیست، روزنامه است» که با خودش نمی‌خواند. واژهٔ نیمهٔ دومِ جمله را بخوان؛ روزنامه همان‌جاست و جای خالی چیزِ دیگری می‌خواهد.',
-      },
-      feedback: {
-        f1Fa: 'جملهٔ یامادا دو بخش دارد. نیمهٔ دوم را جداگانه بلند بخوان و ببین دربارهٔ چه چیزی است؛ بعد به جای خالی در نیمهٔ اول نگاه کن.',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و دو بخشِ جمله را پشت‌سرهم بلند بخوان؛ با کدام گزینه دو بخش با هم و با پاسخی که یامادا می‌دهد می‌خوانند؟',
-        f3ExplainFa:
-          'پاسخ: «ざっし». «ざっしでは ありません。 しんぶんです。» یعنی «مجله نیست؛ روزنامه است». «では ありません» جمله را منفی می‌کند و اسمِ پیش از آن همان چیزی است که رد می‌شود. مثال: «おちゃでは ありません。» یعنی «چای نیست».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-10-vocab-drinks-m1': {
-      id: 'ex-stn-l02a-10-vocab-drinks-m1',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-10-vocab-drinks:meaning',
+      targetConcept: 'n5-lesson-02:stn-l02-07-vocab-drinks:meaning',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: '«みず» یعنی چه؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'نوشیدنیِ شیرینِ میوه‌ای',
-        },
-        {
-          id: 'o2',
-          label: 'چایِ دم‌شده با رنگ تیره',
-        },
-        {
-          id: 'o3',
-          label: 'مایعِ بی‌رنگ و بی‌مزه',
-        },
-      ],
-      correctOptionId: 'o3',
-      distractorRationaleFa: {
-        o1: 'در فارسی «آب‌میوه» هم با «آب» شروع می‌شود و ممکن است این گزینه به ذهن بیاید؛ اما این توصیف به «ジュース» می‌خواند و «みず» نوشیدنیِ ساده و بی‌رنگ است.',
-        o2: 'در مکالمه تنها نوشیدنیِ معرفی‌شده چای بود و ممکن است هر نوشیدنی را با آن یکی بگیریم؛ اما این توصیف به «こうちゃ» می‌خواند و «みず» نه رنگ دارد و نه مزه.',
-      },
-      feedback: {
-        f1Fa: 'این واژه را برای خودت بلند بخوان؛ کدام نوشیدنیِ این فصل با این نام خوانده می‌شود؟',
-        f2HintFa:
-          'هر گزینه را جداگانه بخوان و از خودت بپرس: این توصیف با کدام نامِ ژاپنیِ نوشیدنی می‌خواند؟ سپس همان را با واژه‌ای که معنایش را پرسیده‌ای بسنج.',
-        f3ExplainFa:
-          'پاسخ: «مایعِ بی‌رنگ و بی‌مزه». «みず» یعنی آب و با نشانِ پیوند به صاحبش وصل می‌شود: «わたしの みず» یعنی «آبِ من». مثال: «ラジさんの みずです。» یعنی «این آبِ راج است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-10-vocab-drinks-m2': {
-      id: 'ex-stn-l02a-10-vocab-drinks-m2',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-10-vocab-drinks:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa:
-        'یامادا چایِ سیاهی دم کرده است؛ رنگش تیره است و با برگ‌های تخمیرشده درست می‌شود. او به لیوان آن اشاره می‌کند و نامش را می‌گوید. جملهٔ یامادا را کامل کن.',
-      promptJa: '＿＿ です。',
+      promptFa: 'کدام واژه در این جمله «آب» را می‌رساند؟',
+      promptJa: 'ラジさん、みずです。',
+      promptJaReading: 'raji san, mizu desu',
       options: [
         {
           id: 'o1',
@@ -4158,7 +5168,42 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 'o2',
-          label: 'ジュース',
+          label: 'みず',
+        },
+        {
+          id: 'o3',
+          label: 'です',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'نامِ چای است؛ نوشیدنیِ دم‌شده از برگِ چای، نه آب.',
+        o3: 'جمله را مؤدبانه می‌کند؛ نامِ نوشیدنی نیست.',
+      },
+      feedback: {
+        f1Fa: 'این حرفِ میزبان به مهمان است و در آن نامِ یک نوشیدنی آمده است.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و ببین کدام‌یک با واژهٔ گیومه‌دارِ پرسش یکی است.',
+        f3ExplainFa:
+          'پاسخ: «みず». «みず» یعنی آب، نوشیدنیِ بی‌رنگ و بی‌مزه. مثال دوم: «みずです。どうぞ。» یعنی «آب است؛ بفرمایید».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-07-vocab-drinks-m2': {
+      id: 'ex-stn-l02-07-vocab-drinks-m2',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-07-vocab-drinks:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'میزبان چای سیاه را دم کرده و آن را تعارف می‌کند. نامِ آن نوشیدنی کدام است؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'おちゃ',
+        },
+        {
+          id: 'o2',
+          label: 'みず',
         },
         {
           id: 'o3',
@@ -4166,30 +5211,27 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
       ],
       correctOptionId: 'o3',
-      clozeTokens: [null, 'です。'],
       distractorRationaleFa: {
-        o1: 'چایِ تعارف‌شده در مکالمه با این واژه نام‌گذاری شده و زبان‌آموز ممکن است هر چای را با آن یکی بگیرد؛ اما «おちゃ» معمولاً چایِ سبز ژاپنی است و چای سیاه واژهٔ خودش را دارد.',
-        o2: '«ジュース» تازه آمده و کنار دو نوشیدنیِ دیگر روی میزِ یامادا دیده شده است؛ اما نوشیدنیِ میوه است، نه چایِ دم‌شده با رنگ تیره.',
+        o1: 'چایِ ساده است؛ چایِ سیاه با آن نام برده نمی‌شود.',
+        o2: 'آب است؛ از برگِ چای ساخته نمی‌شود.',
       },
       feedback: {
-        f1Fa: 'به نوشیدنی‌ای که یامادا دم کرده نگاه کن: از چه چیزی درست شده و چه رنگی دارد؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جملهٔ یامادا را بلند بخوان؛ کدام‌یک با چیزی که یامادا دم کرده و در لیوان ریخته می‌خواند؟',
+        f1Fa: 'به نوشیدنی‌ای که از برگِ چای دم شده نگاه کن و نامش را در میان گزینه‌ها پیدا کن.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و با نامِ نوشیدنی‌ای که میزبان داده یکی کن؛ کدام‌یک می‌خواند؟',
         f3ExplainFa:
-          'پاسخ: «こうちゃ». «こうちゃ» یعنی چای سیاه؛ چای با برگ‌های تخمیرشده و رنگ تیره: «わたしの こうちゃです。» یعنی «این چایِ سیاهِ من است». مثال: «やまださんの こうちゃです。» یعنی «این چایِ سیاهِ یامادا است».',
+          'پاسخ: «こうちゃ». «こうちゃ» چایِ سیاه است و جزءِ «ちゃ» در آن یعنی چای. مثال دوم: «わたしの こうちゃです。» یعنی «چای سیاهِ من است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-10-vocab-drinks-b1': {
-      id: 'ex-stn-l02a-10-vocab-drinks-b1',
-      type: 'cloze',
+    'ex-stn-l02-07-vocab-drinks-q1': {
+      id: 'ex-stn-l02-07-vocab-drinks-q1',
+      type: 'response-select',
       targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-10-vocab-drinks:build',
+      targetConcept: 'n5-lesson-02:stn-l02-07-vocab-drinks:situation',
       assessesConcepts: [],
-      difficulty: 2,
+      difficulty: 1,
       promptFa:
-        'یامادا به لیوانِ زردرنگی که پیشِ راج است نگاه می‌کند و می‌خواهد بپرسد آیا آن آب‌میوه است. پرسشِ یامادا را کامل کن.',
-      promptJa: 'ラジさんの ＿＿ ですか。',
+        'مهمان تشنه است و در خانه میوه هست. میزبان به جای چای نوشیدنی‌ای از میوه تعارف می‌کند. آن نوشیدنی به ژاپنی چه نام دارد؟',
       options: [
         {
           id: 'o1',
@@ -4205,1067 +5247,282 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
       ],
       correctOptionId: 'o2',
-      clozeTokens: ['ラジさんの', null, 'ですか。'],
       distractorRationaleFa: {
-        o1: 'در فارسی «آب‌میوه» با «آب» شروع می‌شود و این واژه برای نوشیدنیِ میوه‌ای به ذهن می‌آید؛ اما «みず» فقط آبِ ساده است و رنگ و مزهٔ میوه ندارد.',
-        o3: 'چایِ تعارف‌شده در مکالمه با این واژه نام‌گذاری شده و زبان‌آموز ممکن است هر لیوانِ روی میز را با آن یکی بگیرد؛ اما «おちゃ» چای است و از برگ دم می‌شود، نه از میوه.',
+        o1: 'آب است؛ بی‌رنگ و بی‌مزه است و از میوه گرفته نشده است.',
+        o3: 'از برگِ چای ساخته می‌شود؛ نوشیدنیِ میوه‌ای «おちゃ» نامیده نمی‌شود.',
       },
       feedback: {
-        f1Fa: 'به رنگ و جنسِ نوشیدنی در پرسش نگاه کن: از چه چیزی گرفته شده است؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و پرسش را بلند بخوان؛ با کدام واژه، پرسشِ یامادا دربارهٔ یک نوشیدنیِ میوه‌ای است؟',
+        f1Fa: 'به چیزی که این نوشیدنی از آن گرفته شده نگاه کن: میوه.',
+        f2HintFa: 'این پرسش دربارهٔ نوشیدنی‌ای است که از میوه گرفته شده؛ هر گزینه را به فارسی ترجمه کن و با آن بسنج.',
         f3ExplainFa:
-          'پاسخ: «ジュース». «ジュース» یعنی آب‌میوه و با نشانِ پیوند به صاحبش وصل می‌شود: «ラジさんの ジュースですか。» یعنی «آیا این آب‌میوهٔ راج است؟» مثال: «わたしの ジュースです。» یعنی «این آب‌میوهٔ من است».',
+          'پاسخ: «ジュース». «ジュース» آب‌میوه است و واژه‌ای وارداتی است که با کاتاکانا نوشته می‌شود. مثال دوم: «ジュースです。どうぞ。» یعنی «آب‌میوه است؛ بفرمایید».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-10-vocab-drinks-b2': {
-      id: 'ex-stn-l02a-10-vocab-drinks-b2',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-10-vocab-drinks:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'راج به لیوانی اشاره می‌کند و می‌پرسد آیا آب‌میوه است. یامادا می‌گوید نه، این آب است. کدام واژه در جای خالی می‌نشیند؟',
-      promptJa: 'ラジさん： ジュースですか。 やまださん： いいえ、 ＿＿ です。',
-      options: [
-        {
-          id: 'o1',
-          label: 'みず',
-        },
-        {
-          id: 'o2',
-          label: 'おちゃ',
-        },
-        {
-          id: 'o3',
-          label: 'こうちゃ',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: ['ラジさん：', 'ジュースですか。', 'やまださん：', 'いいえ、', null, 'です。'],
-      distractorRationaleFa: {
-        o2: 'چایِ تعارف‌شده در مکالمه با این واژه نام‌گذاری شده و زبان‌آموز ممکن است هر لیوانِ روی میز را چای بداند؛ اما یامادا پاسخِ راج را رد می‌کند و می‌گوید این آب است؛ چای نوشیدنیِ دیگری بود.',
-        o3: 'این نوشیدنی هم تازه آمده و رنگ تیره‌ای دارد؛ اما یامادا می‌گوید این آب است و آب نه از برگ دم می‌شود و نه رنگ تیره دارد.',
-      },
-      feedback: {
-        f1Fa: 'به جوابِ میزبان نگاه کن: او چه چیزی را رد می‌کند و در پاسخ چه می‌گوید؟',
-        f2HintFa:
-          'واژه‌ای که دربارهٔ آن پرسیده شده را دوباره بخوان؛ میزبان با «いいえ» جواب می‌دهد. حالا هر گزینه را در جای خالی بگذار و با جملهٔ پرسش مقایسه کن: کدام واژه با این جواب می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «みず». «いいえ、みずです。» یعنی «نه، آب است»؛ «みず» نوشیدنیِ بی‌رنگ و بی‌مزه است و با دو نوع چای فرق دارد. مثال: «やまださんの みずです。» یعنی «این آبِ یامادا است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-10-vocab-drinks-x1': {
-      id: 'ex-stn-l02a-10-vocab-drinks-x1',
-      type: 'response-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-10-vocab-drinks:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'یامادا چای سیاه را کنار خودش می‌گذارد و آب‌میوه را جلوی راج می‌گذارد. به لیوانِ راج اشاره می‌کند و می‌خواهد بگوید این آب‌میوه مالِ راج است. یامادا چه می‌گوید؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'ラジさんの ジュースです。',
-        },
-        {
-          id: 'o2',
-          label: 'ラジさんの こうちゃです。',
-        },
-        {
-          id: 'o3',
-          label: 'やまださんの ジュースです。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'چای سیاه را یامادا کنار خودش گذاشته است؛ این گزینه نامِ نوشیدنی را با لیوانِ دیگر جابه‌جا می‌کند؛ اما نوشیدنیِ جلوی راج آب‌میوه است و نامش چای نیست.',
-        o3: 'آب‌میوه را یامادا جلوی راج گذاشته است؛ این گزینه صاحبِ نوشیدنی را اشتباه می‌گیرد و آب‌میوه را به یامادا می‌دهد، نه به راج.',
-      },
-      feedback: {
-        f1Fa: 'به دو چیز در صحنه نگاه کن: یامادا چه نوشیدنی‌ای را جلوی راج گذاشته و چه نوشیدنی‌ای را کنار خودش گذاشته است؟',
-        f2HintFa:
-          'هر گزینه را از زبان یامادا بخوان و دو چیز را جدا کن: مالکِ نوشیدنی و نامِ نوشیدنی. هر گزینه را با صحنه بسنج؛ کدام‌یک هر دو را درست می‌گوید؟',
-        f3ExplainFa:
-          'پاسخ: «ラジさんの ジュースです。» یعنی «این آب‌میوهٔ راج است». «ジュース» با نشانِ پیوند به صاحبش وصل می‌شود. مثال: «ラジさんの みずです。» یعنی «این آبِ راج است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-11-grammar-kono-k2': {
-      id: 'ex-stn-l02a-11-grammar-kono-k2',
-      type: 'meaning-select',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-11-grammar-kono:function',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'راج می‌گوید «このひとは だれですか。» او با این جمله چه می‌کند؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'به یکی از افرادِ عکس اشاره می‌کند و می‌پرسد که او کیست',
-        },
-        {
-          id: 'o2',
-          label: 'یکی از افرادِ عکس را به یامادا معرفی می‌کند و می‌گوید او کیست',
-        },
-        {
-          id: 'o3',
-          label: 'می‌پرسد آیا آن شخصِ داخل عکس یامادا است یا یک نفر دیگر',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'زبان‌آموزی که «だれ» را در جمله نمی‌بیند جمله را خبری می‌خواند و آن را معرفی می‌پندارد؛ اما «だれですか。» پرسش است و گوینده هویت شخص را نمی‌داند.',
-        o3: 'زبان‌آموزی که فقط به پایان جمله نگاه می‌کند آن را پرسش بله‌وخیر می‌گیرد؛ اما «だれ» پرسش «چه کسی» است و پاسخش یک نام است، نه انتخاب بین دو نفر.',
-      },
-      feedback: {
-        f1Fa: 'جملهٔ داخل نقل‌قول را یک بار آهسته دوباره بخوان؛ بعد صحنه را تصور کن: راج، میز و عکس.',
-        f2HintFa:
-          'هر گزینه را کنار همان جمله بگذار؛ واژه‌های جمله با کدام گزینه جور درمی‌آیند؟ راج در پایان جمله از یامادا چه چیزی را می‌خواهد بداند؟',
-        f3ExplainFa:
-          'پاسخ: به یکی از افرادِ عکس اشاره می‌کند و می‌پرسد که او کیست. «この» پیش از نام می‌آید و به چیزی نزدیک گوینده اشاره می‌کند: «このひとは だれですか。» مثال: «このひとは やまださんですか。» یعنی «این شخص یامادا است؟»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-11-grammar-kono-k5': {
-      id: 'ex-stn-l02a-11-grammar-kono-k5',
-      type: 'cloze',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-11-grammar-kono:contrast',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa:
-        'راج کیف یامادا را از روی زمین برداشته و در دست دارد. یامادا به آن اشاره می‌کند و می‌گوید: «آن کیف، کیفِ من است». کدام گزینه در جای خالی می‌نشیند؟',
-      promptJa: '＿＿ わたしの かばんです。',
-      options: [
-        {
-          id: 'o1',
-          label: 'このかばんは',
-        },
-        {
-          id: 'o2',
-          label: 'そのかばんは',
-        },
-        {
-          id: 'o3',
-          label: 'あのかばんは',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: [null, 'わたしの', 'かばんです。'],
-      distractorRationaleFa: {
-        o1: 'این گزینه به چیزی نزدیک گوینده اشاره می‌کند؛ زبان‌آموزی که فاصله را فقط از دید خودش می‌سنجد آن را برمی‌گزیند، اما کیف در دست راج است، یعنی نزدیک شنونده.',
-        o3: 'این گزینه به چیزی دور از گوینده و شنونده اشاره می‌کند؛ زبان‌آموزی که هر چیزی را که «آن» است با اشاره‌گرِ دور نشان می‌دهد آن را برمی‌گزیند، اما کیف نزدیک شنونده است و دور نیست.',
-      },
-      feedback: {
-        f1Fa: 'به وضعیتِ پرسش نگاه کن: کیف در دست چه کسی است و چه کسی دارد حرف می‌زند؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جمله را از زبان یامادا بخوان؛ کیف نسبت به یامادا و نسبت به راج در چه فاصله‌ای است؟',
-        f3ExplainFa:
-          'پاسخ: «そのかばんは». چیزی که نزدیک شنونده است با «その» و نامش نشان داده می‌شود: «そのかばんは わたしの かばんです。»؛ مثال: «そのおちゃは やまださんの おちゃです。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-11-grammar-kono-b1': {
-      id: 'ex-stn-l02a-11-grammar-kono-b1',
-      type: 'cloze',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-11-grammar-kono:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'روی میز چند لیوان چای است. میزبان می‌گوید چای تو هم روی میز است، اما نمی‌گوید کدام‌یک. تو می‌پرسی: «کدام چای؟» کدام گزینه در جای خالی می‌نشیند؟',
-      promptJa: '＿＿ ですか。',
-      options: [
-        {
-          id: 'o1',
-          label: 'このおちゃ',
-        },
-        {
-          id: 'o2',
-          label: 'そのおちゃ',
-        },
-        {
-          id: 'o3',
-          label: 'どのおちゃ',
-        },
-      ],
-      correctOptionId: 'o3',
-      clozeTokens: [null, 'ですか。'],
-      distractorRationaleFa: {
-        o1: 'این گزینه به یک لیوان مشخص نزدیک گوینده اشاره می‌کند، یعنی «این چای؟»؛ اما تو هیچ لیوانی را نشان نمی‌دهی و می‌خواهی میزبان خودش بگوید کدام‌یک چای توست.',
-        o2: 'این گزینه به یک لیوان مشخص نزدیک شنونده اشاره می‌کند، یعنی «آن چای؟»؛ اما پرسش تو دربارهٔ یک لیوان مشخص نیست و میزبان باید خودش یکی را معرفی کند.',
-      },
-      feedback: {
-        f1Fa: 'به وضعیتِ پرسش نگاه کن: تو هیچ لیوانی را نشان نمی‌دهی و هنوز نمی‌دانی کدام‌یک چای توست؛ میزبان باید آن را مشخص کند.',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جمله را از زبان خودت بخوان. با کدام گزینه جمله دربارهٔ یک لیوانِ معین است و با کدام دربارهٔ انتخابِ یکی از چند لیوان؟ آن را با صحنه بسنج.',
-        f3ExplainFa:
-          'پاسخ: «どのおちゃ». برای پرسیدن «کدام …؟»، «どの» با نام چیز می‌آید و تنها نمی‌ماند: «どのおちゃですか。»؛ مثال: «どのかばんですか。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-11-grammar-kono-b2': {
-      id: 'ex-stn-l02a-11-grammar-kono-b2',
+    'ex-stn-l02-07-vocab-drinks-b1': {
+      id: 'ex-stn-l02-07-vocab-drinks-b1',
       type: 'word-order',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-11-grammar-kono:build',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-07-vocab-drinks:build',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa: 'یامادا چتر را در دست دارد و به راج می‌گوید: «این چتر، چترِ توست». کاشی‌ها را به ترتیب درست بچین.',
+      promptFa: 'این پیشکش را این بار با چای سیاه تکرار کن: «راج‌سان، چای سیاه است».',
+      promptJa: 'ラジさん、みずです。',
+      promptJaReading: 'raji san, mizu desu',
       chunks: [
         {
           id: 't0',
-          ja: 'このかさ',
+          ja: 'ラジさん',
         },
         {
           id: 't1',
-          ja: 'は',
+          ja: 'こうちゃ',
         },
         {
           id: 't2',
-          ja: 'ラジさんの',
-        },
-        {
-          id: 't3',
-          ja: 'かさです',
-        },
-      ],
-      correctOrder: ['t0', 't1', 't2', 't3'],
-      feedback: {
-        f1Fa: 'اول مشخص کن گوینده به چه چیزی اشاره می‌کند و دربارهٔ آن چه می‌گوید؛ سپس ببین هر کاشی در این جمله چه نقشی دارد.',
-        f2HintFa:
-          'هر کاشی را جداگانه بخوان و ببین چه چیزی را نشان می‌دهد: صاحبِ چتر، خبرِ جمله، چیزی نزدیک گوینده یا نشانِ موضوع. سپس جمله را با هر ترتیب از زبان یامادا بخوان و طبیعی‌ترین را برگزین.',
-        f3ExplainFa:
-          'پاسخ: «このかさは ラジさんの かさです。» اشاره‌گر و نامِ چیز در آغاز جمله می‌آیند و نشانِ موضوع «は» پس از آن می‌نشیند؛ خبرِ جمله پیش از «です» می‌آید. مثال: «あのかさは わたしの かさです。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-11-grammar-kono-x1': {
-      id: 'ex-stn-l02a-11-grammar-kono-x1',
-      type: 'response-select',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-11-grammar-kono:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'کنار در ایستاده‌ای و روزنامه‌ای در دست داری. یامادا کنار میز است؛ یک روزنامه روی میزِ اوست و یکی روی صندلیِ کنار پنجره. یامادا می‌گوید: «あのしんぶんは わたしの しんぶんです。» منظورش کدام روزنامه است؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'روزنامه‌ای که تو در دست داری',
-        },
-        {
-          id: 'o2',
-          label: 'روزنامه‌ای که روی میز یامادا است',
-        },
-        {
-          id: 'o3',
-          label: 'روزنامه‌ای که کنار پنجره است',
-        },
-      ],
-      correctOptionId: 'o3',
-      distractorRationaleFa: {
-        o1: 'زبان‌آموزی که «あの» را با اشاره‌گرِ نزدیک شنونده اشتباه می‌گیرد این را برمی‌گزیند؛ اما روزنامهٔ در دست تو نزدیک شنونده است و «あの» برای چیزی است که از گوینده و شنونده دور است.',
-        o2: 'زبان‌آموزی که «あの» را با اشاره‌گرِ نزدیک گوینده اشتباه می‌گیرد این را برمی‌گزیند؛ اما روزنامهٔ روی میز یامادا نزدیک گوینده است و دور نیست.',
-      },
-      feedback: {
-        f1Fa: 'سه روزنامه را در صحنه پیدا کن: یکی در دست تو، یکی روی میز یامادا و یکی کنار پنجره. یامادا با جمله‌اش کدام‌یک را نشان می‌دهد؟',
-        f2HintFa:
-          'به اشاره‌گرِ آغازِ جملهٔ یامادا نگاه کن: آن اشاره‌گر برای چیزی است که از گوینده و شنونده چه فاصله‌ای دارد؟ سپس همان فاصله را بین سه روزنامه پیدا کن.',
-        f3ExplainFa:
-          'پاسخ: روزنامه‌ای که کنار پنجره است. «あの» به چیزی اشاره می‌کند که از گوینده و شنونده دور است؛ آن روزنامه نه در دست توست و نه روی میز یامادا. مثال: «あのかさは ラジさんの かさです。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-12-invite-m1': {
-      id: 'ex-stn-l02a-12-invite-m1',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-12-invite:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'مهمان هنوز پشت در ایستاده و تو در را باز نگه داشته‌ای. چه می‌گویی؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'どうぞ はいってください。',
-        },
-        {
-          id: 'o2',
-          label: 'はい。どなたですか。',
-        },
-        {
-          id: 'o3',
-          label: 'ごめんください。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'این را میزبان پشت درِ بسته می‌گوید، پیش از آنکه بداند مهمان کیست؛ اینجا در باز است و مهمان را می‌شناسی، پس او را به داخل فرا می‌خوانی.',
-        o3: 'این را کسی می‌گوید که پشت در ایستاده و می‌خواهد وارد شود؛ میزبانِ پشتِ درِ باز این را نمی‌گوید.',
-      },
-      feedback: {
-        f1Fa: 'به وضعیتِ پرسش نگاه کن: مهمان هنوز پشت در است و تو در را نگه داشته‌ای. تو چه نقشی داری؟',
-        f2HintFa: 'نقش گوینده را مشخص کن: تو میزبانی یا کسی که تازه رسیده‌ای؟ سپس هر گزینه را با وضعیتِ پرسش بسنج.',
-        f3ExplainFa:
-          'پاسخ: «どうぞ はいってください。» میزبان با آن مهمان را به داخل فرا می‌خواند و مهمان در پاسخ «おじゃまします。» را می‌گوید. مثال: «やまださん： ラジさん、どうぞ はいってください。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-12-invite-s1': {
-      id: 'ex-stn-l02a-12-invite-s1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-12-invite:situation',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'در خانهٔ یامادا، میزبان لیوان آب را جلوی راج می‌گذارد. جملهٔ او را کامل کن.',
-      promptJa: 'みずです。 ＿＿',
-      options: [
-        {
-          id: 'o1',
-          label: 'どうぞ はいってください。',
-        },
-        {
-          id: 'o2',
-          label: 'どうぞ。',
-        },
-        {
-          id: 'o3',
-          label: 'おじゃまします。',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: ['みずです。', null],
-      distractorRationaleFa: {
-        o1: 'این جملهٔ بلندترِ میزبان برای لحظهٔ ورود است؛ زبان‌آموزی که هنوز دو جملهٔ میزبان را با هم اشتباه می‌گیرد آن را برای تعارف هم به‌کار می‌برد، اما مهمان پشت در نیست و میزبان چیزی را جلوی او می‌گذارد.',
-        o3: 'این جملهٔ مهمان هنگام ورود است، نه میزبانی که چیزی تعارف می‌کند؛ زبان‌آموزی که نقش‌ها را جابه‌جا می‌کند آن را برمی‌گزیند.',
-      },
-      feedback: {
-        f1Fa: 'به جای خالی نگاه کن: یامادا چه چیزی را جلوی راج گذاشته و پیش از جای خالی چه گفته است؟',
-        f2HintFa: 'هر گزینه را در جای خالی بگذار و بلند بخوان؛ راج در این لحظه هنوز پشت در است یا کنار میز نشسته است؟',
-        f3ExplainFa:
-          'پاسخ: «どうぞ。» میزبان هنگام تعارف چیزی آن را می‌گوید و یعنی «بفرمایید»؛ دعوت به داخل جملهٔ بلندتری دارد: «どうぞ はいってください。» مثال: «おちゃです。どうぞ。» یعنی «چای است، بفرمایید».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-12-invite-b1': {
-      id: 'ex-stn-l02a-12-invite-b1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-12-invite:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'شب، راج به خانهٔ کیم‌سان آمده است و مدارکی برای کارِ فردا آورده است. راج پشت در ایستاده و کیم‌سان در را برایش باز نگه داشته است. گفت‌وگوی کوتاه را کامل کن.',
-      promptJa: 'キムさん： ＿＿ ラジさん： おじゃまします。',
-      options: [
-        {
-          id: 'o1',
-          label: 'おじゃまします。',
-        },
-        {
-          id: 'o2',
-          label: 'はい。どなたですか。',
-        },
-        {
-          id: 'o3',
-          label: 'どうぞ はいってください。',
-        },
-      ],
-      correctOptionId: 'o3',
-      clozeTokens: ['キムさん：', null, 'ラジさん：', 'おじゃまします。'],
-      distractorRationaleFa: {
-        o1: 'این جملهٔ مهمان است و در دهان میزبان جا نمی‌گیرد؛ زبان‌آموزی که نقش گوینده‌ها را جابه‌جا می‌کند و به جملهٔ بعدی نگاه نمی‌کند آن را انتخاب می‌کند.',
-        o2: 'این را میزبان پشت درِ بسته می‌گوید، پیش از آنکه مهمان را بشناسد؛ در این صحنه در باز است و کیم‌سان راج را دیده است، پس او را به داخل فرا می‌خواند.',
-      },
-      feedback: {
-        f1Fa: 'به وضعیتِ پرسش نگاه کن: کیم‌سان در را باز نگه داشته و راج هنوز بیرون ایستاده است. کیم‌سان از او چه می‌خواهد؟',
-        f2HintFa:
-          'به جملهٔ راج بعد از جای خالی نگاه کن؛ او در پاسخ به چه جمله‌ای این را می‌گوید؟ هر گزینه را کنار آن بگذار و گفت‌وگو را بلند بخوان.',
-        f3ExplainFa:
-          'پاسخ: «どうぞ はいってください。» میزبان با آن مهمان را به داخل فرا می‌خواند و مهمان در پاسخ «おじゃまします。» را می‌گوید. مثال: «キムさん： ラジさん、どうぞ はいってください。 ラジさん： おじゃまします。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-12-invite-x1': {
-      id: 'ex-stn-l02a-12-invite-x1',
-      type: 'response-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-12-invite:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'شب، راج مهمانِ خانهٔ کیم‌سان است. کیم‌سان در را برای راج باز نگه می‌دارد و راج وارد می‌شود؛ کمی بعد کیم‌سان چای را جلوی راج می‌گذارد. کیم‌سان به ترتیب چه می‌گوید؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'どうぞ はいってください。 おじゃまします。',
-        },
-        {
-          id: 'o2',
-          label: 'どうぞ はいってください。 どうぞ。',
-        },
-        {
-          id: 'o3',
-          label: 'どうぞ。 どうぞ はいってください。',
-        },
-      ],
-      correctOptionId: 'o2',
-      distractorRationaleFa: {
-        o1: 'جملهٔ دوم را در این حالت مهمان می‌گوید، نه میزبان؛ «おじゃまします。» عذرخواهیِ مهمان هنگام وارد شدن است و کیم‌سان در این لحظه چیزی را تعارف می‌کند.',
-        o3: 'ترتیب برعکس شده است: واژهٔ کوتاهِ تعارف را میزبان وقتی می‌گوید که چیزی جلوی مهمان می‌گذارد، نه پشت در؛ پشت در از جملهٔ بلندترِ دعوت استفاده می‌کند.',
-      },
-      feedback: {
-        f1Fa: 'کیم‌سان در این صحنه دو کار می‌کند: یکی پشت در و یکی کنار میز. هر گزینه دو جمله دارد؛ جملهٔ اول به کدام کار و جملهٔ دوم به کدام کار مربوط است؟',
-        f2HintFa:
-          'هر گزینه را از زبان کیم‌سان بخوان و با دو لحظهٔ این صحنه بسنج: جملهٔ اول به لحظهٔ ورود می‌خواند و جملهٔ دوم به لحظهٔ تعارف؟ دقت کن جملهٔ دوم را در هر گزینه چه کسی می‌تواند بگوید.',
-        f3ExplainFa:
-          'پاسخ: «どうぞ はいってください。 どうぞ。» میزبان هنگام فراخواندن مهمان جملهٔ بلندتر را می‌گوید و هنگام تعارفِ چیزی تنها «どうぞ。» را. مثال: «みずです。どうぞ。» یعنی «آب است، بفرمایید».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-13-grammar-kore-k2': {
-      id: 'ex-stn-l02a-13-grammar-kore-k2',
-      type: 'meaning-select',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-13-grammar-kore:function',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'راج می‌گوید «これ、あしたの しごとの しりょうです。» او با «これ» چه می‌کند؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'به چیزی که در دست دارد اشاره می‌کند و بعد می‌گوید آن چیست',
-        },
-        {
-          id: 'o2',
-          label: 'می‌پرسد آن چیزی که در دست دارد مدارکِ کار است یا نه',
-        },
-        {
-          id: 'o3',
-          label: 'چیزی را که در دست دارد به یامادا تعارف می‌کند و می‌گوید بفرمایید',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'زبان‌آموزی که پایان جمله را درست نمی‌خواند آن را پرسش می‌پندارد؛ اما جمله با «です» بسته شده و خبری است: راج می‌گوید آن چیزی که در دست دارد چیست.',
-        o3: 'برای تعارفِ چیزی از «بفرمایید» استفاده می‌شود که پیش‌تر دیدی؛ اما «これ» تعارف نیست و جمله مشخص می‌کند این چیز چیست.',
-      },
-      feedback: {
-        f1Fa: 'جملهٔ داخل نقل‌قول را آهسته دوباره بخوان؛ به پایان جمله و به واژه‌های بعد از ویرگول دقت کن.',
-        f2HintFa: 'آنچه پس از واژهٔ نخست آمده را با هر گزینه بسنج: از این جمله دربارهٔ آن چیز چه چیزی فهمیده می‌شود؟',
-        f3ExplainFa:
-          'پاسخ: به چیزی که در دست دارد اشاره می‌کند و بعد می‌گوید آن چیست. «これ» به چیزی نزدیک گوینده اشاره می‌کند و تنها می‌آید: «これ、あしたの しごとの しりょうです。» مثال: «これ、わたしの しりょうです。» یعنی «این، مدارکِ من است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-13-grammar-kore-k5': {
-      id: 'ex-stn-l02a-13-grammar-kore-k5',
-      type: 'cloze',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-13-grammar-kore:contrast',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa:
-        'عکس در دست راج است. یامادا به آن اشاره می‌کند و می‌پرسد: «آن عکس، عکسِ توست؟» کدام گزینه در جای خالی می‌نشیند؟',
-      promptJa: '＿＿ は ラジさんの しゃしんですか。',
-      options: [
-        {
-          id: 'o1',
-          label: 'これ',
-        },
-        {
-          id: 'o2',
-          label: 'あれ',
-        },
-        {
-          id: 'o3',
-          label: 'それ',
-        },
-      ],
-      correctOptionId: 'o3',
-      clozeTokens: [null, 'は', 'ラジさんの', 'しゃしんですか。'],
-      distractorRationaleFa: {
-        o1: 'عکس در دست گوینده نیست؛ زبان‌آموزی که فاصله را فقط از دید خودش می‌سنجد اشاره‌گرِ نزدیک گوینده را برمی‌گزیند، اما عکس نزدیک شنونده است.',
-        o2: 'عکس از گوینده و شنونده دور نیست؛ زبان‌آموزی که هر چیزی را که «آن» است با اشاره‌گرِ دور نشان می‌دهد این را برمی‌گزیند، اما عکس در دست شنونده است.',
-      },
-      feedback: {
-        f1Fa: 'به وضعیتِ پرسش نگاه کن: عکس در دست کیست و چه کسی جملهٔ پرسش را می‌گوید؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و پرسش را از زبان یامادا بخوان: یامادا با این واژه به عکسی اشاره می‌کند که از او و از راج چه فاصله‌ای دارد؟',
-        f3ExplainFa:
-          'پاسخ: «それ». چیزی که نزدیک شنونده است با «それ» نشان داده می‌شود و این اشاره‌گر تنها می‌آید: «それは ラジさんの しゃしんですか。»؛ مثال: «それは やまださんの ざっしです。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-13-grammar-kore-b1': {
-      id: 'ex-stn-l02a-13-grammar-kore-b1',
-      type: 'cloze',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-13-grammar-kore:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'کنار یامادا، وسط اتاق ایستاده‌ای. روی صندلیِ کنار پنجره چیزی هست که از این‌جا خوب دیده نمی‌شود. به آن اشاره می‌کنی و می‌پرسی آیا کیف است. کدام گزینه در جای خالی می‌نشیند؟',
-      promptJa: '＿＿ は かばんですか。',
-      options: [
-        {
-          id: 'o1',
-          label: 'あれ',
-        },
-        {
-          id: 'o2',
-          label: 'それ',
-        },
-        {
-          id: 'o3',
-          label: 'これ',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: [null, 'は', 'かばんですか。'],
-      distractorRationaleFa: {
-        o2: 'کیف نزدیک یامادا نیست؛ زبان‌آموزی که فقط «دور از خودش» را می‌سنجد اشاره‌گرِ نزدیک شنونده را برمی‌گزیند.',
-        o3: 'کیف در دست تو نیست؛ زبان‌آموزی که فاصله را نادیده می‌گیرد اشاره‌گرِ نزدیک گوینده را برمی‌گزیند.',
-      },
-      feedback: {
-        f1Fa: 'از خودت بپرس: از دید تو، کیف نزدیک توست، نزدیک یامادا یا از هر دو دور؟ بعد همین را از دید یامادا بررسی کن.',
-        f2HintFa: 'هر گزینه را در جای خالی بگذار و جمله را بخوان؛ کیف نسبت به تو و نسبت به یامادا در چه فاصله‌ای است؟',
-        f3ExplainFa:
-          'پاسخ: «あれ». برای چیزی که از گوینده و شنونده دور است می‌آید و تنها می‌ماند: «あれは かばんですか。»؛ مثال: «あれは こうちゃです。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-13-grammar-kore-b2': {
-      id: 'ex-stn-l02a-13-grammar-kore-b2',
-      type: 'word-order',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-13-grammar-kore:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'میزبان لیوانی را در دست دارد و می‌گوید این، چای است. کاشی‌ها را به ترتیب درست بچین.',
-      chunks: [
-        {
-          id: 't0',
-          ja: 'これ',
-        },
-        {
-          id: 't1',
-          ja: 'は',
-        },
-        {
-          id: 't2',
-          ja: 'おちゃ',
-        },
-        {
-          id: 't3',
           ja: 'です',
-        },
-      ],
-      correctOrder: ['t0', 't1', 't2', 't3'],
-      feedback: {
-        f1Fa: 'میزبان به چیزی نزدیک خودش اشاره می‌کند و نامش را می‌گوید. کاشی‌ها را با همین نگاه مرور کن و ببین هر کاشی چه نقشی دارد.',
-        f2HintFa:
-          'هر کاشی را جداگانه بخوان و ببین چه چیزی را نشان می‌دهد: نامِ چیزِ در دستِ میزبان، اشاره به آن چیز، نشانِ موضوع یا واژه‌ای که جمله را کامل می‌کند. سپس هر ترتیب را بلند بخوان.',
-        f3ExplainFa:
-          'پاسخ: «これは おちゃです。» اشاره‌گرِ تنها در آغاز جمله می‌آید و نشانِ موضوع «は» پس از آن می‌نشیند؛ بعد نامِ چیز و «です» می‌آید. مثال: «これは わたしの みずです。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-13-grammar-kore-x1': {
-      id: 'ex-stn-l02a-13-grammar-kore-x1',
-      type: 'response-select',
-      targetSkill: 'grammar',
-      targetConcept: 'n5-lesson-02:stn-l02a-13-grammar-kore:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'روی میز سه نوشیدنی مختلف است: آب‌میوه، آب و چای سیاه. می‌خواهی بپرسی کدام‌یک آب‌میوه است. کدام جمله همین پرسش را می‌سازد؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'どのジュースですか。',
-        },
-        {
-          id: 'o2',
-          label: 'ジュースは どれですか。',
-        },
-        {
-          id: 'o3',
-          label: 'どれは ジュースですか。',
-        },
-      ],
-      correctOptionId: 'o2',
-      distractorRationaleFa: {
-        o1: 'این جمله پرسش «کدام آب‌میوه؟» را می‌سازد؛ یعنی وقتی چند آب‌میوه روی میز است و تو یکی از آن‌ها را می‌خواهی. زبان‌آموزی که «どの» را با «どれ» جابه‌جا می‌کند آن را برمی‌گزیند، اما در این صحنه فقط یک آب‌میوه بین نوشیدنی‌های مختلف است و پرسش تو «کدام‌یک آب‌میوه است؟» است.',
-        o3: 'زبان‌آموزی که «どれ» را با «は» به آغاز جمله می‌برد این را برمی‌گزیند؛ اما «どれ» پرسشِ «کدام‌یک» است و در جای پاسخ می‌نشیند، نه در جای موضوع، پس با «は» آغاز نمی‌شود.',
-      },
-      feedback: {
-        f1Fa: 'به وضعیتِ پرسش نگاه کن: روی میز چند لیوان نوشیدنی مختلف است و فقط یکی از آن‌ها آب‌میوه است. تو چه چیزی را می‌خواهی بدانی؟',
-        f2HintFa:
-          'هر گزینه را بلند بخوان: در هر جمله چه چیزی موضوع است و چه چیزی پرسیده می‌شود؟ آن را با پرسشی که تو در این صحنه داری بسنج.',
-        f3ExplainFa:
-          'پاسخ: «ジュースは どれですか。» نام چیز با «は» اول می‌آید و «どれ» پرسشِ «کدام‌یک» است و در جای پاسخ می‌نشیند؛ مثال: «みずは どれですか。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-14-thanks-m1': {
-      id: 'ex-stn-l02a-14-thanks-m1',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-14-thanks:meaning',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'همکارِ تو مدارکی را به تو داده و تو آن را گرفته‌ای. چه می‌گویی؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'ありがとうございます。',
-        },
-        {
-          id: 'o2',
-          label: 'いただきます。',
-        },
-        {
-          id: 'o3',
-          label: 'これ、しごとの しりょうです。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'هر دو عبارت را کسی که چیزی گرفته است می‌گوید و در مکالمه پشت‌سرهم آمده‌اند؛ زبان‌آموزی که جای آن‌ها را جابه‌جا می‌کند این را برمی‌گزیند، اما «いただきます。» درست پیش از خوردن یا نوشیدن است و مدارک خوراکی نیست.',
-        o3: 'این را کسی می‌گوید که مدارک را می‌دهد؛ تو مدارک را گرفته‌ای و در این لحظه جای تو سپاسگزاری است، نه معرفیِ مدارک.',
-      },
-      feedback: {
-        f1Fa: 'به وضعیتِ پرسش نگاه کن: تو چیزی را تازه گرفته‌ای و هنوز چیزی نخورده‌ای.',
-        f2HintFa:
-          'نقش خودت را در صحنه مشخص کن: تو چیز را گرفته‌ای یا آن را به دیگری داده‌ای؟ هر گزینه را با پاسخ این پرسش بسنج.',
-        f3ExplainFa:
-          'پاسخ: «ありがとうございます。» وقتی چیزی به تو می‌دهند یا برایت کاری می‌کنند، می‌گویی و شنونده در پاسخ «いいえ。» می‌گوید. مثال: میزبان می‌گوید «どうぞ。» و مهمان در پاسخ «ありがとうございます。» را می‌گوید.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-14-thanks-s1': {
-      id: 'ex-stn-l02a-14-thanks-s1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-14-thanks:situation',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa:
-        'شب، راج مهمانِ خانهٔ کیم‌سان است. کیم‌سان عکسِ چاپ‌شده‌ای را که راج از کیم‌سان خواسته بود به راج می‌دهد. گفت‌وگوی کوتاه را کامل کن.',
-      promptJa: 'ラジさん： ＿＿ キムさん： いいえ。',
-      options: [
-        {
-          id: 'o1',
-          label: 'いただきます。',
-        },
-        {
-          id: 'o2',
-          label: 'ありがとうございます。',
-        },
-        {
-          id: 'o3',
-          label: 'おじゃまします。',
-        },
-      ],
-      correctOptionId: 'o2',
-      clozeTokens: ['ラジさん：', null, 'キムさん：', 'いいえ。'],
-      distractorRationaleFa: {
-        o1: 'هر دو عبارت را کسی که چیزی گرفته است می‌گوید و زبان‌آموزی که جای آن‌ها را جابه‌جا می‌کند این را برمی‌گزیند؛ اما «いただきます。» درست پیش از خوردن یا نوشیدن است و عکسِ چاپ‌شده خوراکی نیست. پاسخ میزبان به آن «خواهش می‌کنم» هم نیست.',
-        o3: 'این را مهمان هنگام ورود به خانه یا اتاق کسی می‌گوید، نه هنگام گرفتن چیزی؛ راج عکس را گرفته است و تازه وارد نشده است.',
-      },
-      feedback: {
-        f1Fa: 'به جملهٔ کیم‌سان بعد از جای خالی نگاه کن؛ او در پاسخ به چه چیزی چنین جوابی می‌دهد؟',
-        f2HintFa: 'هر گزینه را در جای خالی بگذار و گفت‌وگو را بلند بخوان؛ کدام گزینه با جواب کیم‌سان جور درمی‌آید؟',
-        f3ExplainFa:
-          'پاسخ: «ありがとうございます。» وقتی چیزی به تو می‌دهند سپاس می‌گویی و شنونده در پاسخ «いいえ。» می‌گوید. مثال: در مکالمه یامادا مدارک را می‌گیرد و می‌گوید «ありがとうございます。» و راج پاسخ می‌دهد «いいえ。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-14-thanks-r2': {
-      id: 'ex-stn-l02a-14-thanks-r2',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-14-thanks:register',
-      assessesConcepts: [],
-      difficulty: 1,
-      promptFa: 'تو مدارک را داده‌ای و همکارِ تو می‌گوید «ありがとうございます。» تو در پاسخ چه می‌گویی؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'いいえ。',
-        },
-        {
-          id: 'o2',
-          label: 'はい。',
-        },
-        {
-          id: 'o3',
-          label: 'いただきます。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'زبان‌آموزی که سپاسگزاری را مثل یک پرسش می‌شنود با «بله» جواب می‌دهد؛ اما «ありがとうございます。» پرسش نیست و با «بله» پاسخ نمی‌گیرد؛ پاسخ مؤدبانهٔ آن واژهٔ دیگری است.',
-        o3: 'این عبارت را کسی می‌گوید که چیزی گرفته است و می‌خواهد آن را بخورد یا بنوشد؛ کسی که چیزی داده، آن را در پاسخ به سپاسگزاری نمی‌گوید.',
-      },
-      feedback: {
-        f1Fa: 'به نقش خودت نگاه کن: در این لحظه تو چیزی را داده‌ای یا چیزی را تازه گرفته‌ای؟',
-        f2HintFa: 'هر گزینه را در جای پاسخ بگذار و گفت‌وگو را تصور کن؛ کدام جواب طبیعی به نظر می‌رسد؟',
-        f3ExplainFa:
-          'پاسخ: «いいえ。» در پاسخ به سپاسگزاری همین را می‌گویی و یعنی «خواهش می‌کنم». مثال: یامادا می‌گوید «ありがとうございます。» و راج در پاسخ «いいえ。» را می‌گوید.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-14-thanks-b1': {
-      id: 'ex-stn-l02a-14-thanks-b1',
-      type: 'cloze',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-14-thanks:build',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'شب، در خانهٔ کیم‌سان، کیم‌سان آب‌میوه را به راج تعارف می‌کند و راج لیوان را می‌گیرد تا بنوشد. جملهٔ آخر راج را کامل کن.',
-      promptJa: 'キムさん： ジュースです。どうぞ。 ラジさん： ありがとうございます。 ＿＿',
-      options: [
-        {
-          id: 'o1',
-          label: 'おじゃまします。',
-        },
-        {
-          id: 'o2',
-          label: 'はじめまして。',
-        },
-        {
-          id: 'o3',
-          label: 'いただきます。',
-        },
-      ],
-      correctOptionId: 'o3',
-      clozeTokens: ['キムさん：', 'ジュースです。どうぞ。', 'ラジさん：', 'ありがとうございます。', null],
-      distractorRationaleFa: {
-        o1: 'این را مهمان هنگام ورود به خانه یا اتاق کسی می‌گوید؛ راج کنار میز نشسته و لیوان در دست اوست. زبان‌آموزی که عبارت‌های مهمان را با هم اشتباه می‌گیرد آن را برمی‌گزیند.',
-        o2: '«はじめまして。» را در نخستین لحظهٔ آشنایی می‌گویند؛ راج مدتی است مهمان کیم‌سان است و اکنون لیوانی در دست دارد و می‌خواهد بنوشد. زبان‌آموزی که عبارت‌های مؤدبانهٔ مهمان را با هم مخلوط می‌کند آن را برمی‌گزیند.',
-      },
-      feedback: {
-        f1Fa: 'به کارِ راج بلافاصله بعد از جای خالی نگاه کن: او لیوان را گرفته و با آن چه می‌کند؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و بلند بخوان؛ کدام با کاری که راج بلافاصله پس از آن انجام می‌دهد می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ: «いただきます。» درست پیش از خوردن یا نوشیدن گفته می‌شود. مثال: در مکالمه راج چای را می‌گیرد، سپاس می‌گوید «ありがとうございます。» و بلافاصله پیش از نوشیدن همین عبارت را می‌گوید.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-14-thanks-x1': {
-      id: 'ex-stn-l02a-14-thanks-x1',
-      type: 'response-select',
-      targetSkill: 'vocab',
-      targetConcept: 'n5-lesson-02:stn-l02a-14-thanks:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'شب، راج مهمانِ خانهٔ کیم‌سان است. کیم‌سان آب‌میوه‌ای را به راج تعارف می‌کند و راج «いただきます。» را می‌گوید. او این عبارت را در چه لحظه‌ای می‌گوید؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'هنگامی که لیوان آب‌میوه را از کیم‌سان می‌گیرد',
-        },
-        {
-          id: 'o2',
-          label: 'هنگامی که از در وارد خانهٔ کیم‌سان می‌شود',
-        },
-        {
-          id: 'o3',
-          label: 'درست پیش از آنکه لیوان را به لب ببرد',
-        },
-      ],
-      correctOptionId: 'o3',
-      distractorRationaleFa: {
-        o1: 'در آن لحظه راج لیوان را تازه گرفته و از کیم‌سان سپاس می‌گوید؛ زبان‌آموزی که دو عبارت را جابه‌جا می‌کند این را برمی‌گزیند، اما «いただきます。» درست پیش از خوردن یا نوشیدن است.',
-        o2: 'آن لحظه زمان ورود است و عبارتِ دیگری دارد؛ زبان‌آموزی که «با اجازه» را با اجازهٔ ورود اشتباه می‌گیرد این را برمی‌گزیند، اما «いただきます。» به خوردن و نوشیدن مربوط است.',
-      },
-      feedback: {
-        f1Fa: 'سه لحظه را از نظر کارِ راج با هم مقایسه کن؛ او در هر لحظه چه کاری انجام می‌دهد؟',
-        f2HintFa: 'این عبارت را از زبان خودت در هر سه لحظه بگو؛ در کدام لحظه طبیعی به نظر می‌رسد؟',
-        f3ExplainFa:
-          'پاسخ: درست پیش از آنکه لیوان را به لب ببرد. «いただきます。» را درست پیش از خوردن یا نوشیدن می‌گویی؛ هنگام گرفتن چیز «ありがとうございます。» می‌گویی. مثال: پیش از خوردنِ هر غذای دیگری هم «いただきます。» را می‌گویی.',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-15-practice-p1': {
-      id: 'ex-stn-l02a-15-practice-p1',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'چتر نزدیک همکارِ توست و در دست او. کدام اشاره‌گر در جای خالی می‌نشیند؟',
-      promptJa: '＿＿ かさは わたしの かさです。',
-      options: [
-        {
-          id: 'o1',
-          label: 'その',
-        },
-        {
-          id: 'o2',
-          label: 'この',
-        },
-        {
-          id: 'o3',
-          label: 'あの',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: [null, 'かさは', 'わたしの', 'かさです。'],
-      distractorRationaleFa: {
-        o2: 'چتر نزدیک گوینده نیست؛ «この» برای چیزی نزدیک خودِ گوینده است.',
-        o3: 'چتر دور نیست؛ «あの» برای چیزی دور از گوینده و شنونده است.',
-      },
-      feedback: {
-        f1Fa: 'به دو طرف جمله نگاه کن: چه کسی جمله را می‌گوید و چه کسی آن را می‌شنود؟',
-        f2HintFa:
-          'هر گزینه را پیش از «かさ» بگذار و جمله را از زبان خودت بخوان؛ با کدام‌یک جای چتر درست نشان داده می‌شود؟',
-        f3ExplainFa:
-          'پاسخ «その» است. قاعده: چیزی نزدیک شنونده با «その» پیش از اسم نشان داده می‌شود. مثال: «そのざっしは やまださんの ざっしです。» یعنی «مجلهٔ نزدیک تو، مجلهٔ یامادا است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-15-practice-p2': {
-      id: 'ex-stn-l02a-15-practice-p2',
-      type: 'meaning-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'یامادا به صندلیِ کنار میز اشاره می‌کند و می‌خواهد تو روی آن بنشینی. چه می‌گوید؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'どうぞ。',
-        },
-        {
-          id: 'o2',
-          label: 'いただきます。',
-        },
-        {
-          id: 'o3',
-          label: 'おじゃまします。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'این را کسی می‌گوید که می‌خواهد چیزی بخورد یا بنوشد؛ یامادا در این لحظه چیزی برای خوردن یا نوشیدن تعارف نمی‌کند.',
-        o3: 'این را مهمان هنگام وارد شدن می‌گوید؛ یامادا میزبان است و تو مهمان.',
-      },
-      feedback: {
-        f1Fa: 'یامادا در این لحظه چه نقشی دارد و چه کاری انجام می‌دهد؟',
-        f2HintFa: 'هر گزینه را در دهان یامادا بگذار و بلند بخوان؛ با کدام‌یک جمله با کاری که او انجام می‌دهد می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ «どうぞ。» است. قاعده: میزبان با این واژه چیزی یا جایی را به مهمان تعارف می‌کند. مثال: «みずです。どうぞ。» یعنی «آب است، بفرمایید».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-15-practice-p3': {
-      id: 'ex-stn-l02a-15-practice-p3',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'آب‌میوه روی میزی آن‌طرف اتاق است. با نام ژاپنی‌اش به آن اشاره می‌کنی و می‌گویی «آن، آب‌میوه است». جمله را کامل کن.',
-      promptJa: 'あれは ＿＿ です。',
-      options: [
-        {
-          id: 'o1',
-          label: 'ジュース',
-        },
-        {
-          id: 'o2',
-          label: 'みず',
-        },
-        {
-          id: 'o3',
-          label: 'こうちゃ',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: ['あれは', null, 'です。'],
-      distractorRationaleFa: {
-        o2: 'این نوشیدنی از میوه گرفته شده است؛ «みず» یعنی آب.',
-        o3: 'این نوشیدنی از میوه گرفته شده است؛ «こうちゃ» نوشیدنیِ دیگری با رنگ تیره است.',
-      },
-      feedback: {
-        f1Fa: 'به چیزِ آن‌طرف اتاق نگاه کن و نام ژاپنی‌اش را میان واژه‌های نوشیدنیِ این فصل پیدا کن.',
-        f2HintFa:
-          'سه نام را یکی‌یکی در جای خالی بگذار و جمله را بلند بخوان؛ سپس معنای هر نام را جدا بگو و با چیزی که به آن اشاره می‌کنی بسنج.',
-        f3ExplainFa:
-          'پاسخ «ジュース» است. قاعده: «ジュース» نوشیدنیِ گرفته‌شده از میوه است و چون از تو و شنونده دور است، با «あれ» به آن اشاره می‌شود. مثال: «ラジさんの ジュースです。» یعنی «آب‌میوهٔ راج است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-15-practice-p4': {
-      id: 'ex-stn-l02a-15-practice-p4',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
-      assessesConcepts: [],
-      difficulty: 3,
-      promptFa: 'چند لیوان نوشیدنی روی میز است. می‌خواهی بپرسی کدام‌یک چای است.',
-      promptJa: 'おちゃは ＿＿ ですか。',
-      options: [
-        {
-          id: 'o1',
-          label: 'どれ',
-        },
-        {
-          id: 'o2',
-          label: 'どの',
-        },
-        {
-          id: 'o3',
-          label: 'だれ',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: ['おちゃは', null, 'ですか。'],
-      distractorRationaleFa: {
-        o2: 'بعد از جای خالی اسمی نمی‌آید؛ «どの» باید پیش از اسم بیاید.',
-        o3: 'پرسش دربارهٔ لیوان است، نه آدم؛ «だれ» برای آدم است.',
-      },
-      feedback: {
-        f1Fa: 'به بعد از جای خالی نگاه کن: اسمی آمده یا جمله تمام شده؟',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و پرسش را بلند بخوان؛ کدام‌یک جمله را پرسشی می‌کند که با اشاره به یکی از لیوان‌ها پاسخ می‌گیرد؟',
-        f3ExplainFa:
-          'پاسخ «どれ» است. قاعده: پرسش «کدام‌یک» دربارهٔ چیز، بدون اسم، با «どれ» ساخته می‌شود. مثال: «ラジさんの かばんは どれですか。» یعنی «کیفِ راج کدام‌یک است؟»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-15-practice-p5': {
-      id: 'ex-stn-l02a-15-practice-p5',
-      type: 'word-order',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
-      assessesConcepts: [],
-      difficulty: 3,
-      promptFa: 'مدارک در دست خودِ توست. بگو: «این، مدارکِ من است.»',
-      chunks: [
-        {
-          id: 't0',
-          ja: 'これは',
-        },
-        {
-          id: 't1',
-          ja: 'わたしの',
-        },
-        {
-          id: 't2',
-          ja: 'しりょう',
-        },
-        {
-          id: 't3',
-          ja: 'です',
-        },
-      ],
-      correctOrder: ['t0', 't1', 't2', 't3'],
-      feedback: {
-        f1Fa: 'اول مشخص کن این جمله دربارهٔ چیست و چه چیزی دربارهٔ آن گفته می‌شود.',
-        f2HintFa:
-          'هر کاشی را جدا بخوان و نقشش را پیدا کن: نامِ چیز، مالک، اشاره به چیزی نزدیک خودت یا واژه‌ای که جمله را خبری می‌کند. سپس هر ترتیب را بلند بخوان و با یک جملهٔ آشنا از همین الگو مقایسه کن.',
-        f3ExplainFa:
-          'ترتیب درست: «これは わたしの しりょうです。» قاعده: جمله با «これ» آغاز می‌شود و «です» پایان می‌گیرد. مثال: «これは やまださんの しゃしんです。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-15-practice-p6': {
-      id: 'ex-stn-l02a-15-practice-p6',
-      type: 'response-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
-      assessesConcepts: [],
-      difficulty: 3,
-      promptFa: 'لیوان چای را گرفته‌ای و می‌خواهی بنوشی. بلافاصله پیش از نوشیدن چه می‌گویی؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'いただきます。',
-        },
-        {
-          id: 'o2',
-          label: 'ありがとうございます。',
-        },
-        {
-          id: 'o3',
-          label: 'おじゃまします。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'این را در لحظه‌ای می‌گویند که لیوان را به تو می‌دهند؛ تو لیوان را گرفته‌ای و می‌خواهی بنوشی.',
-        o3: 'این را هنگام وارد شدن گفتی؛ تو اکنون کنار میز نشسته‌ای.',
-      },
-      feedback: {
-        f1Fa: 'در این لحظه با لیوانت چه می‌کنی؟',
-        f2HintFa:
-          'به آنچه همین حالا با لیوان انجام می‌دهی نگاه کن؛ هر عبارت را در دهان خودت بگذار و ببین کدام با این کار می‌خواند.',
-        f3ExplainFa:
-          'پاسخ «いただきます。» است. قاعده: بلافاصله پیش از خوردن یا نوشیدن «いただきます» می‌گویی. مثال: «ジュースです。どうぞ。» «いただきます。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-15-practice-p7': {
-      id: 'ex-stn-l02a-15-practice-p7',
-      type: 'word-order',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
-      assessesConcepts: [],
-      difficulty: 3,
-      promptFa: 'مهمانِ دیگری آن‌طرف اتاق ایستاده است و می‌خواهی بدانی او کیست. جملهٔ پرسش را بساز.',
-      chunks: [
-        {
-          id: 't0',
-          ja: 'あのひとは',
-        },
-        {
-          id: 't1',
-          ja: 'だれ',
-        },
-        {
-          id: 't2',
-          ja: 'ですか',
         },
       ],
       correctOrder: ['t0', 't1', 't2'],
       feedback: {
-        f1Fa: 'این جمله پرسش است یا خبر؟ کاشی‌ها را بخوان و به نقش هر کدام فکر کن.',
+        f1Fa: 'جملهٔ آغازین را بخوان: میزبان چه چیزی را به راج‌سان پیشکش می‌کند؟',
         f2HintFa:
-          'یکی از کاشی‌ها نشانِ موضوع را دارد و دیگری پرسش «چه کسی» را می‌سازد. هر ترتیب را بلند بخوان؛ کدام با پرسش‌های آشنا می‌خواند؟',
+          'هر کاشی را به فارسی ترجمه کن و ببین کدام نوشیدنیِ تازه را می‌آورد و کدام‌ها همان می‌مانند؛ سپس جملهٔ تازه را مثل جملهٔ آغازین بچین.',
         f3ExplainFa:
-          'ترتیب درست: «あのひとは だれですか。» قاعده: برای کسی دور از هر دو، «あの» پیش از «ひと» می‌آید و پرسش «چه کسی» با «だれ» ساخته می‌شود. مثال: «あのひとは せんせいです。» یعنی «آن شخصِ دور، معلم است».',
+          'ترتیب درست: «ラジさん、こうちゃです。» یعنی «راج‌سان، چای سیاه است». میزبان اول مخاطب را نام می‌برد و بعد نامِ نوشیدنی را می‌گوید. مثال دوم: «ラジさん、おちゃです。» یعنی «راج‌سان، چای است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-15-practice-p8': {
-      id: 'ex-stn-l02a-15-practice-p8',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
+    'ex-stn-l02-08-expr-entering-f1': {
+      id: 'ex-stn-l02-08-expr-entering-f1',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-08-expr-entering:meaning',
       assessesConcepts: [],
-      difficulty: 3,
-      promptFa: 'مهمان پشت در ایستاده و تو در را باز کرده‌ای. جملهٔ دعوت به داخل را کامل کن.',
-      promptJa: 'どうぞ ＿＿',
+      difficulty: 1,
+      promptFa: '«ごめんください。» با چه هدفی گفته می‌شود؟',
       options: [
         {
           id: 'o1',
-          label: 'はいってください',
+          label: 'چیزی را به مهمان تعارف کردن',
+        },
+        {
+          id: 'o2',
+          label: 'پشت در، اجازهٔ ورود خواستن',
+        },
+        {
+          id: 'o3',
+          label: 'عبارت آغازین هنگام آشنایی',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'این حرف وقتی است که میزبان چیزی را جلوی مهمان می‌گذارد، نه وقتی کسی پشت در ایستاده است.',
+        o3: 'این حرفِ آغازِ دیدار است؛ کسی که پشت در ایستاده و در زده، در حال آشنایی نیست.',
+      },
+      feedback: {
+        f1Fa: 'به وضعیت نگاه کن: گوینده هنوز پشت درِ بسته ایستاده و در را زده است. او از میزبان چه می‌خواهد؟',
+        f2HintFa:
+          'هر گزینه را در دهان کسی بگذار که پشت در ایستاده و در زده است؛ کدام‌یک با کاری که او می‌کند می‌خواند؟',
+        f3ExplainFa:
+          'پاسخ: «پشت در، اجازهٔ ورود خواستن». «ごめんください。» را مهمان پشت در می‌گوید و میزبان با «はい。どなたですか。» جواب می‌دهد. مثال دوم: «ごめんください。ラジです。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-08-expr-entering-f3': {
+      id: 'ex-stn-l02-08-expr-entering-f3',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-08-expr-entering:situation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'میزبان در را باز نگه داشته و مهمان را به داخل فرا می‌خواند. چه می‌گوید؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'ごめんください。',
+        },
+        {
+          id: 'o2',
+          label: 'どうぞ はいってください。',
+        },
+        {
+          id: 'o3',
+          label: 'はい。どなたですか。',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'این را مهمانِ پشت درِ بسته می‌گوید؛ اینجا میزبان سخن می‌گوید و در باز است، پس خواستنِ اجازهٔ ورود معنا ندارد.',
+        o3: 'این را میزبان پیش از باز کردن در می‌گوید، وقتی هنوز نمی‌داند مهمان کیست؛ در این وضعیت در باز است و میزبان مهمان را دعوت می‌کند.',
+      },
+      feedback: {
+        f1Fa: 'نقش گوینده را مشخص کن: اینجا حرف‌های کسی است که مهمان را پذیرفته یا کسی که به دیدن آمده؟ و در باز است یا بسته؟',
+        f2HintFa:
+          'هر گزینه را جداگانه در این موقعیت بگو و ببین کدام‌یک با کاری که انجام شده می‌خواند؛ به معنای فارسیِ هر گزینه دقت کن.',
+        f3ExplainFa:
+          'پاسخ: «どうぞ はいってください。» میزبان با آن مهمان را به داخل فرا می‌خواند و مهمان در پاسخ «おじゃまします。» می‌گوید. مثال دوم: «はい、どうぞ はいってください。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-08-expr-entering-m2': {
+      id: 'ex-stn-l02-08-expr-entering-m2',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-08-expr-entering:register',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'کدام واژهٔ این جمله معنای «ببخشید که مزاحم می‌شوم» دارد؟',
+      promptJa: 'ごめんください。どうぞ はいってください。おじゃまします。',
+      promptJaReading: 'gomen kudasai. douzo haitte kudasai. ojama shimasu',
+      options: [
+        {
+          id: 'o1',
+          label: 'どうぞ',
+        },
+        {
+          id: 'o2',
+          label: 'おじゃまします',
+        },
+        {
+          id: 'o3',
+          label: 'ごめんください',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'این حرفِ میزبان است برای دعوت؛ حرفِ مهمان هنگام ورود نیست.',
+        o3: 'این را مهمان پشت درِ بسته می‌گوید، پیش از دعوت میزبان؛ اینجا در باز شده و مهمان در حال ورود است.',
+      },
+      feedback: {
+        f1Fa: 'در این جمله‌ها سه حرفِ کوتاه آمده است. هر سه را جداگانه بلند بخوان و به خودت بگو گویندهٔ هر حرف در چه لحظه‌ای است.',
+        f2HintFa:
+          'هر گزینه را جداگانه به فارسی ترجمه کن و با واژهٔ فارسیِ گیومه‌دارِ پرسش بسنج؛ کدام‌یک با آن یکی است؟',
+        f3ExplainFa:
+          'پاسخ: «おじゃまします。» مهمان آن را هنگام ورود می‌گوید و میزبان مؤدبانه جواب می‌دهد. مثال دوم: «おじゃまします。ラジです。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-08-expr-entering-b1': {
+      id: 'ex-stn-l02-08-expr-entering-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-08-expr-entering:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa:
+        'میزبان همین دعوت را خطاب به مهمانش، راج‌سان، تکرار می‌کند. جمله را با نامِ او بگو: «راج‌سان، بفرمایید وارد شوید».',
+      promptJa: 'はい、どうぞ はいってください。',
+      promptJaReading: 'hai, douzo haitte kudasai',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'ラジさん',
+        },
+        {
+          id: 't1',
+          ja: 'どうぞ',
+        },
+        {
+          id: 't2',
+          ja: 'はいってください',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'در جملهٔ آغازین ببین میزبان چه کاری از مهمان می‌خواهد.',
+        f2HintFa:
+          'هر کاشی را به فارسی ترجمه کن و ببین کدام مخاطب را نام می‌برد و کدام‌ها همان دعوت را می‌سازند؛ سپس جملهٔ تازه را مثل جملهٔ آغازین بچین.',
+        f3ExplainFa:
+          'ترتیب درست: «ラジさん、どうぞ はいってください。» یعنی «راج‌سان، بفرمایید وارد شوید». میزبان اول مخاطب را نام می‌برد و بعد دعوت را می‌گوید. مثال دوم: «はい、どうぞ はいってください。» یعنی «بله، بفرمایید وارد شوید».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-09-expr-thanks-f1': {
+      id: 'ex-stn-l02-09-expr-thanks-f1',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-09-expr-thanks:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: '«ありがとうございます。» با چه هدفی گفته می‌شود؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'سپاس مؤدبانه پس از گرفتن چیزی',
+        },
+        {
+          id: 'o2',
+          label: 'چیزی را به مهمان تعارف کردن',
+        },
+        {
+          id: 'o3',
+          label: 'اجازهٔ ورود خواستن پشت در',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: 'این کارکردِ «どうぞ。» است؛ میزبان وقتی چیزی جلوی مهمان می‌گذارد آن را می‌گوید، نه کسی که چیزی گرفته است.',
+        o3: 'این کارکردِ «ごめんください。» است؛ آن را کسی می‌گوید که هنوز پشت در ایستاده، نه کسی که چیزی دریافت کرده است.',
+      },
+      feedback: {
+        f1Fa: 'به وضعیت نگاه کن: گوینده همین حالا چیزی گرفته است یا چیزی به کسی داده است؟',
+        f2HintFa: 'هر گزینه را در دهان کسی بگذار که تازه چیزی گرفته است؛ کدام‌یک با این لحظه می‌خواند؟',
+        f3ExplainFa:
+          'پاسخ: «سپاس مؤدبانه پس از گرفتن چیزی». «ありがとうございます。» را پس از گرفتن چیزی می‌گوییم و شنونده با «いいえ。» جواب می‌دهد. مثال دوم: «あんどうさん、ありがとうございます。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-09-expr-thanks-f3': {
+      id: 'ex-stn-l02-09-expr-thanks-f3',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-09-expr-thanks:situation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'میزبان لیوان چای را جلوی مهمان می‌گذارد و به او تعارف می‌کند. چه می‌گوید؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'ありがとうございます',
+        },
+        {
+          id: 'o2',
+          label: 'おじゃまします',
+        },
+        {
+          id: 'o3',
+          label: 'どうぞ',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: 'این را مهمانی می‌گوید که چیزی دریافت کرده است؛ میزبان هنوز چیزی به او نداده و این حرفِ میزبان نیست.',
+        o2: 'این را مهمان هنگام ورود به خانه می‌گوید؛ چیزی را تعارف نمی‌کند و حرفِ میزبان در این لحظه نیست.',
+      },
+      feedback: {
+        f1Fa: 'نقش گوینده را مشخص کن: حرف‌های کسی است که مهمان را پذیرفته است. او چیزی را جلوی مهمان می‌گذارد.',
+        f2HintFa:
+          'هر گزینه را جداگانه از زبانِ این شخص بگو و ببین کدام‌یک با چیزی که او جلوی مهمان گذاشته می‌خواند؛ به معنای فارسیِ هر گزینه دقت کن.',
+        f3ExplainFa:
+          'پاسخ: «どうぞ» میزبان هنگام تعارف «どうぞ» را می‌گوید و مهمان با «ありがとうございます。» جواب می‌دهد. مثال دوم: «みずです。どうぞ。» یعنی «آب است؛ بفرمایید».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-09-expr-thanks-m2': {
+      id: 'ex-stn-l02-09-expr-thanks-m2',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-09-expr-thanks:register',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'واژهٔ «می‌خورم» را در جمله پیدا کن.',
+      promptJa: 'どうぞ。ありがとうございます。いただきます。',
+      promptJaReading: 'douzo. arigatou gozaimasu. itadakimasu',
+      options: [
+        {
+          id: 'o1',
+          label: 'どうぞ',
         },
         {
           id: 'o2',
@@ -5273,146 +5530,317 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 'o3',
-          label: 'おじゃまします',
+          label: 'ありがとうございます',
         },
       ],
-      correctOptionId: 'o1',
-      clozeTokens: ['どうぞ', null],
+      correctOptionId: 'o2',
       distractorRationaleFa: {
-        o2: 'این را مهمان پیش از خوردن می‌گوید؛ تو میزبانی و هنوز چیزی تعارف نکرده‌ای.',
-        o3: 'این را مهمان هنگام وارد شدن می‌گوید؛ تو از او می‌خواهی وارد شود.',
+        o1: 'حرفِ میزبان برای تعارف است؛ معنای «می‌خورم» ندارد.',
+        o3: 'سپاس مؤدبانهٔ مهمان است؛ معنای «می‌خورم» ندارد.',
       },
       feedback: {
-        f1Fa: 'به جملهٔ ناتمام نگاه کن: واژهٔ مؤدبانهٔ دعوت آمده است و جای خالی پس از آن است. این جمله از زبان میزبان است.',
+        f1Fa: 'در این جمله‌ها میزبان و مهمان هر کدام حرفی می‌زنند. هر حرف را جداگانه بخوان و برای خودت بگو چه می‌گوید.',
         f2HintFa:
-          'عبارت دعوت دو تکه دارد و تکهٔ اول را در جمله می‌بینی. هر گزینه را در جای خالی بگذار و بلند بخوان؛ کدام‌یک این دعوت را طبیعی تمام می‌کند؟',
+          'هر گزینه را جداگانه به فارسی ترجمه کن و با واژهٔ گیومه‌دارِ پرسش مقایسه کن؛ کدام‌یک همان را می‌رساند؟',
         f3ExplainFa:
-          'پاسخ «はいってください» است. قاعده: «はいって» شکلِ درخواستیِ «はいる» است و با «どうぞ» دعوت مؤدبانه می‌سازد. مثال: «やまださん： どうぞ はいってください。 ラジさん： おじゃまします。»',
+          'پاسخ: «いただきます。» آن را درست پیش از خوردن یا گرفتن چیزی می‌گویند. مثال دوم: میزبان: «ジュースです。どうぞ。» مهمان: «いただきます。»',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-15-practice-p9': {
-      id: 'ex-stn-l02a-15-practice-p9',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
+    'ex-stn-l02-09-expr-thanks-b1': {
+      id: 'ex-stn-l02-09-expr-thanks-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-09-expr-thanks:build',
       assessesConcepts: [],
-      difficulty: 3,
-      promptFa: 'لیوانی نزدیک همکارِ توست. تو به آن اشاره می‌کنی و می‌گویی آن لیوان مالِ خودت است. جمله را کامل کن.',
-      promptJa: '＿＿ は わたしの みずです。',
+      difficulty: 2,
+      promptFa: 'همین تعارف را با آب‌میوه بگو: «آب‌میوه است؛ بفرمایید».',
+      promptJa: 'みずです。どうぞ。',
+      promptJaReading: 'mizu desu. douzo',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'ジュース',
+        },
+        {
+          id: 't1',
+          ja: 'です。',
+        },
+        {
+          id: 't2',
+          ja: 'どうぞ。',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'در جملهٔ آغازین نامِ یک نوشیدنی و یک تعارف آمده است؛ در جملهٔ تازه فقط نوشیدنی عوض می‌شود.',
+        f2HintFa:
+          'هر کاشی را به فارسی ترجمه کن و ببین کدام کاشی نوشیدنیِ تازه را می‌آورد؛ سپس تعارف را همان‌طور به آن اضافه کن که در جملهٔ آغازین دیدی.',
+        f3ExplainFa:
+          'ترتیب درست: «ジュースです。どうぞ。» یعنی «آب‌میوه است؛ بفرمایید». میزبان اول نامِ چیزی را می‌گوید و بعد تعارف می‌کند. مثال دوم: «おちゃです。どうぞ。» یعنی «چای است؛ بفرمایید».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-10-grammar-ne-f2': {
+      id: 'ex-stn-l02-10-grammar-ne-f2',
+      type: 'meaning-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-10-grammar-ne:function',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'همکارِ تو با جملهٔ «あしたの しごとの しりょうですね。» چه می‌خواهد؟',
       options: [
         {
           id: 'o1',
-          label: 'それ',
+          label: 'بپرسد که مدارک مالِ چه کسی است',
         },
         {
           id: 'o2',
-          label: 'これ',
+          label: 'مطمئن شود که مدارک، مدارکِ کارِ فرداست',
         },
         {
           id: 'o3',
-          label: 'どれ',
+          label: 'بگوید که مدارک، مدارکِ کارِ فردا نیست',
         },
       ],
-      correctOptionId: 'o1',
-      clozeTokens: [null, 'は', 'わたしの', 'みずです。'],
+      correctOptionId: 'o2',
       distractorRationaleFa: {
-        o2: 'لیوان نزدیک گوینده نیست؛ «これ» برای چیزی نزدیک خودِ گوینده است.',
-        o3: '«どれ» پرسش «کدام‌یک» را می‌سازد و در جملهٔ خبریِ «آن، آبِ من است» نمی‌نشیند.',
+        o1: 'این کارکردِ جملهٔ پرسشی با «ですか» است؛ در جملهٔ هدف به‌جای ذرهٔ «か»، ذرهٔ «ね» آمده و گوینده دنبال پاسخِ بله یا نه نیست.',
+        o3: 'این کارکردِ شکل منفی با «では ありません» است؛ جملهٔ هدف منفی نیست و گوینده چیزی را رد نمی‌کند.',
       },
       feedback: {
-        f1Fa: 'به جایگاه لیوان نسبت به گوینده و شنونده نگاه کن.',
-        f2HintFa:
-          'هر گزینه را در آغاز جمله بگذار و آن را از زبان خودت بلند بخوان؛ با کدام‌یک جای لیوان درست نشان داده می‌شود؟',
+        f1Fa: 'جملهٔ هدف را دوباره بخوان و از خودت بپرس: گوینده این جمله را به چه قصد می‌گوید؟',
+        f2HintFa: 'جملهٔ هدف را دوباره بخوان؛ اگر جایش بودی، از شنونده چه واکنشی انتظار داشتی؟ هر گزینه را با آن بسنج.',
         f3ExplainFa:
-          'پاسخ «それ» است. قاعده: چیزی نزدیک شنونده با «それ» تنها نشان داده می‌شود. مثال: «それは やまださんの かばんです。» یعنی «آن، کیفِ یامادا است».',
+          'پاسخ: «مطمئن شود که مدارک، مدارکِ کارِ فرداست». با «ね» گوینده تأیید می‌گیرد و شنونده با «はい。» جواب می‌دهد. مثال دوم: «かいしゃは おなじですね。»',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-15-practice-p10': {
-      id: 'ex-stn-l02a-15-practice-p10',
-      type: 'response-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
+    'ex-stn-l02-10-grammar-ne-e1': {
+      id: 'ex-stn-l02-10-grammar-ne-e1',
+      type: 'word-order',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-10-grammar-ne:build',
       assessesConcepts: [],
-      difficulty: 3,
-      promptFa: 'پشت درِ خانهٔ یامادا ایستاده‌ای و در بسته است. چه می‌گویی؟',
+      difficulty: 2,
+      promptFa: 'این جمله را به تأییدگیری تبدیل کن: «کار یکسان است، نه؟»',
+      promptJa: 'しごとは おなじです。',
+      promptJaReading: 'shigoto wa onaji desu',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'しごとは',
+        },
+        {
+          id: 't1',
+          ja: 'おなじ',
+        },
+        {
+          id: 't2',
+          ja: 'ですね。',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'جملهٔ آغازین را بخوان: گوینده در آن خبر می‌دهد یا تأیید می‌خواهد؟',
+        f2HintFa:
+          'هر کاشی را به فارسی ترجمه کن و ببین کدام کاشی جمله را به درخواستِ تأیید تبدیل می‌کند؛ سپس جملهٔ آغازین را با همان کاشی‌ها بازسازی کن.',
+        f3ExplainFa:
+          'ترتیب درست: «しごとは おなじですね。» یعنی «کار یکسان است، نه؟» «ね» در پایان جمله می‌آید و تأیید می‌گیرد. مثال دوم: «かいしゃは おなじですね。» یعنی «شرکت یکسان است، نه؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-11-vocab-kono-m1': {
+      id: 'ex-stn-l02-11-vocab-kono-m1',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-11-vocab-kono:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'در این جمله‌ها، کدام بخش به «آن، نزدیکِ دوستت» اشاره دارد؟',
+      promptJa: 'そのかばんは きれいです。このかばんは わたしの かばんです。',
+      promptJaReading: 'sono kaban wa kiree desu. kono kaban wa watashi no kaban desu',
       options: [
         {
           id: 'o1',
-          label: 'ごめんください。',
+          label: 'この',
         },
         {
           id: 'o2',
-          label: 'おじゃまします。',
+          label: 'その',
         },
         {
           id: 'o3',
-          label: 'どうぞ はいってください。',
+          label: 'きれい',
         },
       ],
-      correctOptionId: 'o1',
+      correctOptionId: 'o2',
       distractorRationaleFa: {
-        o2: 'این را مهمان پس از باز شدن در و هنگام وارد شدن می‌گوید؛ تو هنوز بیرون ایستاده‌ای.',
-        o3: 'این جمله را میزبان می‌گوید، نه مهمان.',
+        o1: '«این» است و به چیزی نزدیک گوینده اشاره می‌کند؛ بخشِ پرسش دربارهٔ کیفی است که کنارِ دوستت است.',
+        o3: 'صفتِ زیبایی است؛ به فاصلهٔ چیزی اشاره نمی‌کند.',
       },
       feedback: {
-        f1Fa: 'تو کدام طرف در ایستاده‌ای؟ در باز شده یا بسته؟',
+        f1Fa: 'در این جمله‌ها از دو کیف حرف می‌رود: یکی کنارِ گوینده و یکی کنارِ کسی که با او حرف می‌زند.',
         f2HintFa:
-          'هر عبارت را از زبان خودت بخوان و با وضعیت در بسنج: تو بیرون ایستاده‌ای و در بسته است. کدام عبارت به این وضعیت می‌خواند؟',
+          'هر گزینه را جداگانه به فارسی ترجمه کن و با عبارتِ گیومه‌دارِ پرسش بسنج؛ کدام‌یک به کیفِ کنارِ دوستت اشاره می‌کند؟',
         f3ExplainFa:
-          'پاسخ «ごめんください。» است. قاعده: مهمان پشت درِ بسته با آن حضور خود را اعلام می‌کند. مثال: «ごめんください。» «はい。どなたですか。»',
+          'پاسخ: «その» «その» چسبیده به اسم می‌آید و به چیزی نزدیک شنونده اشاره می‌کند: «そのかばん» یعنی «آن کیف». مثال دوم: «そのしんぶんです。» یعنی «آن روزنامه است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-15-practice-p11': {
-      id: 'ex-stn-l02a-15-practice-p11',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
+    'ex-stn-l02-11-vocab-kono-s2': {
+      id: 'ex-stn-l02-11-vocab-kono-s2',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-11-vocab-kono:situation',
       assessesConcepts: [],
-      difficulty: 3,
-      promptFa: 'معلمی آن‌طرف اتاق ایستاده است و می‌خواهی مؤدبانه بپرسی او کیست.',
-      promptJa: '＿＿ せんせいは どなたですか。',
+      difficulty: 1,
+      promptFa: 'به جمله‌ها نگاه کن: «چیزی که از هر دو نفر دور است» کجا آمده است؟',
+      promptJa: 'このかさは わたしの かさです。そのかさは あんどうさんの かさです。あのかさは ラジさんの かさです。',
+      promptJaReading:
+        'kono kasa wa watashi no kasa desu. sono kasa wa andou san no kasa desu. ano kasa wa raji san no kasa desu',
       options: [
         {
           id: 'o1',
+          label: 'この',
+        },
+        {
+          id: 'o2',
           label: 'あの',
-        },
-        {
-          id: 'o2',
-          label: 'あれ',
         },
         {
           id: 'o3',
           label: 'その',
         },
       ],
-      correctOptionId: 'o1',
-      clozeTokens: [null, 'せんせいは', 'どなたですか。'],
+      correctOptionId: 'o2',
       distractorRationaleFa: {
-        o2: 'بعد از جای خالی اسم آمده؛ «あれ» تنها می‌آید و با اسم نمی‌نشیند.',
-        o3: 'معلم دور از هر دو است؛ «その» برای چیزی نزدیک شنونده است.',
+        o1: '«این» است و به چیزی نزدیک گوینده اشاره می‌کند؛ در این جمله‌ها با آن چترِ خودِ گوینده را نشان می‌دهند، نه چیزی که از هر دو نفر دور است.',
+        o3: '«آن نزدیک شنونده» است و به چیزی اشاره می‌کند که دست شنونده به آن می‌خورد؛ چیزی که از هر دو نفر دور است با این واژه نام برده نمی‌شود.',
       },
       feedback: {
-        f1Fa: 'به فاصلهٔ معلم از خودت و از کسی که با او حرف می‌زنی نگاه کن.',
+        f1Fa: 'در این جمله‌ها از سه چتر حرف می‌رود: یکی مالِ گوینده، یکی مالِ آندو‌سان و یکی مالِ راج‌سان. به فاصلهٔ هر چتر تا خودت و تا دوستت فکر کن.',
         f2HintFa:
-          'واژهٔ پس از جای خالی را بخوان: آنجا اسمی آمده یا جمله پیش از آن تمام شده؟ سپس هر گزینه را در جای خالی بگذار و با فاصلهٔ معلم بسنج.',
+          'معنیِ عبارتِ داخلِ گیومه را یک بار برای خودت بگو؛ سپس معنیِ هر گزینه را جداگانه به فارسی ترجمه کن و گزینه‌ای را برگزین که با آن معنی یکی باشد.',
         f3ExplainFa:
-          'پاسخ «あの» است. قاعده: با اسم و برای چیزی دور از هر دو «あの» می‌آید. مثال: «あのしゃしんは ラジさんの しゃしんです。» یعنی «آن عکسِ دور، عکسِ راج است».',
+          'پاسخ: «あの» «あの» چسبیده به اسم می‌آید و چیزی را نشان می‌دهد که از گوینده و شنونده دور است: «あのかさ» یعنی «آن چتر». مثال دوم: «あのしんぶんです。» یعنی «آن روزنامه است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-15-practice-p12': {
-      id: 'ex-stn-l02a-15-practice-p12',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-15-practice:item',
+    'ex-stn-l02-11-vocab-kono-c1': {
+      id: 'ex-stn-l02-11-vocab-kono-c1',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-11-vocab-kono:collocation',
       assessesConcepts: [],
-      difficulty: 3,
-      promptFa:
-        'عکسی در دست خودِ توست و به آن اشاره می‌کنی و می‌پرسی آیا عکسِ یامادا است. کدام اشاره‌گر در جای خالی می‌نشیند؟',
-      promptJa: '＿＿ は やまださんの しゃしんですか。',
+      difficulty: 1,
+      promptFa: 'روی میز چند عکس است و تو می‌خواهی بپرسی «کدام عکس؟» این پرسش را به ژاپنی چه می‌گویی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'このしゃしんですか。',
+        },
+        {
+          id: 'o2',
+          label: 'どのしゃしんですか。',
+        },
+        {
+          id: 'o3',
+          label: 'どのしんぶんですか。',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'این جمله می‌پرسد «این عکس است؟»؛ دربارهٔ یک عکسِ معین پرسش می‌کند، نه «کدام عکس».',
+        o3: 'این جمله دربارهٔ روزنامه می‌پرسد: «کدام روزنامه؟»؛ در صورتِ پرسش از عکس حرف رفته است.',
+      },
+      feedback: {
+        f1Fa: 'به خواستهٔ پرسش فکر کن: از میان چند عکس یکی را می‌جویی یا دربارهٔ یک عکسِ معین می‌پرسی؟',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و با پرسشی که می‌خواهی بگویی بسنج؛ کدام‌یک همان را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «どのしゃしんですか。» یعنی «کدام عکس است؟» «どの» چسبیده به اسم می‌آید و پرسش «کدام …» را می‌سازد. مثال دوم: «どのかばんですか。» یعنی «کدام کیف است؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-11-vocab-kono-b1': {
+      id: 'ex-stn-l02-11-vocab-kono-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-11-vocab-kono:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'حالا دربارهٔ روزنامهٔ دور بگو که مالِ راج‌سان است: «آن روزنامهٔ دور، روزنامهٔ راج‌سان است».',
+      promptJa: 'このかばんは わたしの かばんです。',
+      promptJaReading: 'kono kaban wa watashi no kaban desu',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'あのしんぶんは',
+        },
+        {
+          id: 't1',
+          ja: 'ラジさんの',
+        },
+        {
+          id: 't2',
+          ja: 'しんぶんです。',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'جملهٔ آغازین را بخوان: در آن از کیفی حرف رفته که نزدیک گوینده است و مالِ او.',
+        f2HintFa:
+          'هر کاشی را به فارسی ترجمه کن و ببین کدام کاشی به فاصلهٔ دور اشاره می‌کند و کدام به صاحبِ تازه؛ سپس جملهٔ تازه را مثل جملهٔ آغازین بچین.',
+        f3ExplainFa:
+          'ترتیب درست: «あのしんぶんは ラジさんの しんぶんです。» یعنی «آن روزنامهٔ دور، روزنامهٔ راج‌سان است». «あの» به چیزی دور از هر دو نفر اشاره می‌کند. مثال دوم: «あのざっしは ラジさんの ざっしです。» یعنی «آن مجلهٔ دور، مجلهٔ راج‌سان است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-12-vocab-kore-m1': {
+      id: 'ex-stn-l02-12-vocab-kore-m1',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-12-vocab-kore:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: '«それ» به چیزی با چه فاصله‌ای اشاره می‌کند؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'نزدیک شنونده',
+        },
+        {
+          id: 'o2',
+          label: 'کنارِ گوینده',
+        },
+        {
+          id: 'o3',
+          label: 'دور از هر دو',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: 'این معنی «これ» است؛ «これ» چیزی نزدیک گوینده است، اما «それ» چیزی را نشان می‌دهد که دست شنونده به آن می‌خورد.',
+        o3: 'این معنی «あれ» است؛ «あれ» برای چیزی است که از هر دو دور است، نه چیزی که دست شنونده به آن می‌رسد.',
+      },
+      feedback: {
+        f1Fa: '«それ» به چیزی نزدیک گوینده اشاره می‌کند، نزدیکِ شنونده، یا هیچ‌کدام؟',
+        f2HintFa: 'برای هر گزینه یک چیز واقعی در این اتاق پیدا کن؛ کدام‌یک با «それ» می‌خواند؟',
+        f3ExplainFa:
+          'پاسخ: «نزدیک شنونده». «それ» به چیزی نزدیک شنونده اشاره می‌کند: «それは おちゃです。» یعنی «آن چای است». مثال دوم: «それは かさです。» یعنی «آن چتر است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-12-vocab-kore-s2': {
+      id: 'ex-stn-l02-12-vocab-kore-s2',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-12-vocab-kore:situation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'به جمله‌ها نگاه کن: «چیزی نزدیکِ خودت» کجا آمده است؟',
+      promptJa: 'これは ジュースです。それは おちゃです。あれは みずです。',
+      promptJaReading: 'kore wa juusu desu. sore wa ocha desu. are wa mizu desu',
       options: [
         {
           id: 'o1',
@@ -5420,7 +5848,7 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 'o2',
-          label: 'この',
+          label: 'それ',
         },
         {
           id: 'o3',
@@ -5428,28 +5856,66 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
       ],
       correctOptionId: 'o1',
-      clozeTokens: [null, 'は', 'やまださんの', 'しゃしんですか。'],
       distractorRationaleFa: {
-        o2: '«この» باید پیش از اسم بیاید؛ در این جمله پس از جای خالی «は» آمده و اسمی نیست.',
-        o3: 'عکس در دست خودِ گوینده است؛ «あれ» برای چیزی دور از گوینده و شنونده است.',
+        o2: '«آن نزدیک شنونده» است و به چیزی اشاره می‌کند که دست شنونده به آن می‌خورد؛ در این جمله‌ها با آن چایِ کنارِ دوستت را نشان می‌دهند، نه چیزی که نزدیک گوینده است.',
+        o3: '«آن دور» است و به چیزی اشاره می‌کند که از گوینده و شنونده دور است؛ در این جمله‌ها با آن لیوانِ آن‌طرفِ اتاق را نشان می‌دهند.',
       },
       feedback: {
-        f1Fa: 'عکس کجاست: در دست خودت یا جای دیگر؟',
+        f1Fa: 'در این جمله‌ها از سه چیز حرف رفته است: یکی دستِ گوینده، یکی کنارِ دوستت و یکی آن‌طرفِ اتاق. به این فکر کن که کدام چیز پیشِ خودِ توست.',
         f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جمله را بلند بخوان: با کدام‌یک هم ساختار جمله درست می‌ماند و هم فاصلهٔ عکس درست نشان داده می‌شود؟',
+          'عبارتِ داخلِ گیومه را با خودت تکرار کن؛ بعد هر گزینه را به فارسی ترجمه کن و معنی‌اش را با آن عبارت بسنج؛ گزینه‌ای که همان معنی را می‌دهد درست است.',
         f3ExplainFa:
-          'پاسخ «これ» است. قاعده: چیزی نزدیک گوینده، بدون اسم، با «これ» نشان داده می‌شود. مثال: «これは やまださんの かばんです。»',
+          'پاسخ: «これ» «これ» به چیزی نزدیک گوینده اشاره می‌کند: «これは かいしゃです。» یعنی «این شرکت است». مثال دوم: «これは わたしの かさです。» یعنی «این چترِ من است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-16-transfer-b1': {
-      id: 'ex-stn-l02a-16-transfer-b1',
-      type: 'word-order',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-16-transfer:build',
+    'ex-stn-l02-12-vocab-kore-c1': {
+      id: 'ex-stn-l02-12-vocab-kore-c1',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-12-vocab-kore:collocation',
       assessesConcepts: [],
       difficulty: 1,
-      promptFa: 'کیف در دست خودِ توست و از کیم‌سان می‌پرسی آیا کیفِ اوست. جملهٔ پرسش را بساز.',
+      promptFa: 'کدام واژهٔ این جمله معنای «کدام‌یک» را می‌رساند؟',
+      promptJa: 'みずは どれですか。',
+      promptJaReading: 'mizu wa dore desu ka',
+      options: [
+        {
+          id: 'o1',
+          label: 'みず',
+        },
+        {
+          id: 'o2',
+          label: 'どれ',
+        },
+        {
+          id: 'o3',
+          label: 'ですか',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«みず» نامِ آب است؛ پرسشِ «کدام‌یک» را نمی‌سازد.',
+        o3: '«ですか» جمله را مؤدبانه و پرسشی می‌کند؛ خودِ «کدام‌یک» را نمی‌گوید.',
+      },
+      feedback: {
+        f1Fa: 'مهمان چند لیوان پیشِ خودش می‌بیند و دربارهٔ یکی از آن‌ها می‌پرسد.',
+        f2HintFa:
+          'معنیِ هر گزینه را برای خودت بگو و با عبارتِ گیومه‌دارِ پرسش بسنج؛ گزینه‌ای که همان معنی را می‌دهد، پاسخ است.',
+        f3ExplainFa:
+          'پاسخ: «どれ» «どれ» یعنی «کدام‌یک» و برای پرسیدن دربارهٔ چند چیز به‌کار می‌رود. مثال دوم: «ジュースは どれですか。» یعنی «کدام‌یک آب‌میوه است؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-12-vocab-kore-b1': {
+      id: 'ex-stn-l02-12-vocab-kore-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-12-vocab-kore:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa:
+        'لیوان چای نزدیک توست و از آن خبر می‌دهی. لیوان آب‌میوه آن‌طرفِ اتاق است و مطمئن نیستی و می‌پرسی «آن آب‌میوه است؟» اول چای را بگو.',
       chunks: [
         {
           id: 't0',
@@ -5457,11 +5923,696 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
         },
         {
           id: 't1',
-          ja: 'キムさんの',
+          ja: 'おちゃです。',
         },
         {
           id: 't2',
-          ja: 'かばん',
+          ja: 'あれは',
+        },
+        {
+          id: 't3',
+          ja: 'ジュースですか。',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'در این دو جمله دربارهٔ دو نوشیدنی حرف می‌زنی: دربارهٔ یکی خبر می‌دهی و دربارهٔ دیگری می‌پرسی.',
+        f2HintFa:
+          'هر کاشی را به فارسی ترجمه کن و با دو معنیِ خواسته‌شده تطبیق بده؛ کدام ادامه یک خبر است و کدام یک پرسش؟',
+        f3ExplainFa:
+          'ترتیب درست: «これは おちゃです。あれは ジュースですか。» یعنی «این چای است. آن آب‌میوه است؟» «これ» به چیزی نزدیک گوینده و «あれ» به چیزی دور از هر دو اشاره می‌کند. مثال دوم: «これは みずです。あれは みずですか。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-13-grammar-kono-f2': {
+      id: 'ex-stn-l02-13-grammar-kono-f2',
+      type: 'meaning-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-13-grammar-kono:function',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'جملهٔ «あのかばんは きれいです。» چه کاری انجام می‌دهد؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'توصیفِ کیفی که دور از هر دو است',
+        },
+        {
+          id: 'o2',
+          label: 'توصیفِ کیفی که نزدیک شنونده است',
+        },
+        {
+          id: 'o3',
+          label: 'پرسیدنِ اینکه کدام کیف زیباست',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: 'این کار «その» است؛ «そのかばん» کیفی است نزدیک شنونده، اما در جملهٔ هدف «あの» آمده که به فاصلهٔ دور اشاره می‌کند.',
+        o3: 'پرسیدن «کدام …» با «どの» ساخته می‌شود؛ جملهٔ هدف با «あの» ساخته شده و جمله‌ای توصیفی است، نه پرسشی.',
+      },
+      feedback: {
+        f1Fa: 'به اشاره‌گرِ جملهٔ هدف نگاه کن: کیف نسبت به دو نفر کجاست؟',
+        f2HintFa:
+          'جملهٔ هدف را دوباره بخوان؛ در آن کسی چیزی را توصیف می‌کند یا می‌پرسد؟ و کیف کجاست؟ هر گزینه را با آن بسنج.',
+        f3ExplainFa:
+          'پاسخ: «توصیفِ کیفی که دور از هر دو است». «あの» به چیزی دور از گوینده و شنونده اشاره می‌کند و «きれいです» آن را توصیف می‌کند. مثال دوم: «あのかさは きれいです。» یعنی «آن چتر زیباست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-13-grammar-kono-e1': {
+      id: 'ex-stn-l02-13-grammar-kono-e1',
+      type: 'word-order',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-13-grammar-kono:contrast',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'همین جمله را برای چترِ آندو‌سان بازنویسی کن؛ چترِ او نزدیک دوستت است: «آن چتر، چترِ آندو‌سان است».',
+      promptJa: 'ラジさんのかさは このかさです。',
+      promptJaReading: 'raji san no kasa wa kono kasa desu',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'あんどうさんのかさは',
+        },
+        {
+          id: 't1',
+          ja: 'その',
+        },
+        {
+          id: 't2',
+          ja: 'かさです。',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'جملهٔ آغازین را بخوان: چترِ راج‌سان به کدام فاصله از توست؟',
+        f2HintFa:
+          'به فاصلهٔ چترِ آندو‌سان از خودت و از دوستت فکر کن؛ سپس هر کاشی را به فارسی ترجمه کن و جملهٔ آغازین را با آن‌ها بازسازی کن.',
+        f3ExplainFa:
+          'ترتیب درست: «あんどうさんのかさは そのかさです。» «この» چیزی نزدیک گوینده و «その» چیزی نزدیک شنونده را نشان می‌دهد. مثال دوم: «ラジさんのかばんは このかばんです。» یعنی «کیفِ راج‌سان این کیفِ نزدیک توست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-13-grammar-kono-b1': {
+      id: 'ex-stn-l02-13-grammar-kono-b1',
+      type: 'word-order',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-13-grammar-kono:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'همین پرسش را دربارهٔ چتر بگو: «کدام چتر است؟»',
+      promptJa: 'どのかばんですか。',
+      promptJaReading: 'dono kaban desu ka',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'どの',
+        },
+        {
+          id: 't1',
+          ja: 'かさ',
+        },
+        {
+          id: 't2',
+          ja: 'ですか',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'جملهٔ آغازین را بخوان: دربارهٔ چه چیزی پرسیده شده است؟',
+        f2HintFa:
+          'هر کاشی را به فارسی ترجمه کن و ببین کدام کاشی چیزِ تازه را می‌آورد؛ سپس پرسش را همان‌طور بچین که پرسشِ آغازین ساخته شده است.',
+        f3ExplainFa:
+          'ترتیب درست: «どのかさですか。» یعنی «کدام چتر است؟» «どの» چسبیده به اسم می‌آید و پرسش «کدام …؟» را می‌سازد. مثال دوم: «どのしんぶんですか。» یعنی «کدام روزنامه است؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-14-grammar-kore-f2': {
+      id: 'ex-stn-l02-14-grammar-kore-f2',
+      type: 'meaning-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-14-grammar-kore:function',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'جملهٔ «あれは ジュースです。» چه کاری انجام می‌دهد؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'نام بردنِ چیزی نزدیک شنونده',
+        },
+        {
+          id: 'o2',
+          label: 'نام بردنِ چیزی دور از هر دو',
+        },
+        {
+          id: 'o3',
+          label: 'پرسیدنِ اینکه کدام‌یک آب‌میوه است',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: 'این کار «それ» است؛ «それ» چیزی نزدیک شنونده است، اما در جملهٔ هدف «あれ» آمده که به فاصلهٔ دور اشاره می‌کند.',
+        o3: 'پرسیدن «کدام‌یک؟» با «どれ» ساخته می‌شود؛ جملهٔ هدف خبری است و «どれ» در آن نیست.',
+      },
+      feedback: {
+        f1Fa: 'به اشاره‌گرِ جملهٔ هدف نگاه کن: آن چیز نسبت به دو نفر کجاست؟',
+        f2HintFa: 'جملهٔ هدف را دوباره بخوان؛ در آن چیزی نام برده می‌شود یا پرسیده می‌شود؟ و آن چیز نزدیک است یا دور؟',
+        f3ExplainFa:
+          'پاسخ: «نام بردنِ چیزی دور از هر دو». «あれ» به چیزی دور از گوینده و شنونده اشاره می‌کند. مثال دوم: «あれは かばんです。» یعنی «آن کیف است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-14-grammar-kore-e1': {
+      id: 'ex-stn-l02-14-grammar-kore-e1',
+      type: 'gist-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-14-grammar-kore:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'در این جمله، کدام بخش به «آن، آن‌طرف» اشاره دارد؟',
+      promptJa: 'あれは みずです。',
+      promptJaReading: 'are wa mizu desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'みず',
+        },
+        {
+          id: 'o2',
+          label: 'です',
+        },
+        {
+          id: 'o3',
+          label: 'あれ',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«みず» نامِ آب است و به فاصله اشاره نمی‌کند.',
+        o2: '«です» جمله را مؤدبانه می‌کند و به فاصله اشاره نمی‌کند.',
+      },
+      feedback: {
+        f1Fa: 'گوینده به چیزی اشاره می‌کند؛ آن چیز نسبت به گوینده و شنونده کجاست؟',
+        f2HintFa:
+          'هر گزینه را جداگانه به فارسی ترجمه کن و با عبارتِ گیومه‌دارِ پرسش بسنج؛ گزینه‌ای را برگزین که با آن می‌خواند.',
+        f3ExplainFa:
+          'پاسخ: «あれ» با «あれ» به چیزی دور از گوینده و شنونده اشاره می‌شود. مثال دوم: «あれは ジュースです。» یعنی «آن آب‌میوه است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-14-grammar-kore-b1': {
+      id: 'ex-stn-l02-14-grammar-kore-b1',
+      type: 'word-order',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-14-grammar-kore:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa:
+        'کیفِ آن‌طرفِ اتاق مالِ راج‌سان است و از آن خبر می‌دهی. دربارهٔ کیفِ نزدیکِ خودت مطمئن نیستی و می‌پرسی «مالِ من است؟» اول کیفِ دور را بگو.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'あれは',
+        },
+        {
+          id: 't1',
+          ja: 'ラジさんの かばんです。',
+        },
+        {
+          id: 't2',
+          ja: 'これは',
+        },
+        {
+          id: 't3',
+          ja: 'わたしの かばんですか。',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'در این دو جمله دربارهٔ دو کیف حرف می‌زنی: از یکی خبر می‌دهی و دربارهٔ دیگری پرسش می‌پرسی.',
+        f2HintFa:
+          'ترجمهٔ فارسیِ هر کاشی را برای خودت بگو و آن را کنارِ دو معنیِ خواسته‌شده بگذار؛ کدام کاشی خبر می‌دهد و کدام می‌پرسد؟',
+        f3ExplainFa:
+          'ترتیب درست: «あれは ラジさんの かばんです。これは わたしの かばんですか。» یعنی «آن کیف مالِ راج‌سان است. این کیف مالِ من است؟» «あれ» دور از هر دو و «これ» نزدیک گوینده را نشان می‌دهد. مثال دوم: «あれは ラジさんの かさです。これは わたしの かさですか。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-15-vocab-my-family-m1': {
+      id: 'ex-stn-l02-15-vocab-my-family-m1',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-15-vocab-my-family:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'کدام واژه «شخص» است؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'ひと',
+        },
+        {
+          id: 'o2',
+          label: 'はは',
+        },
+        {
+          id: 'o3',
+          label: 'わたし',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«はは»: این واژه «مادرِ خودم» است و فقط دربارهٔ مادرِ گوینده به‌کار می‌رود.',
+        o3: '«わたし»: این واژه «من» است و با نشانهٔ پیوند به نامِ خانواده وصل می‌شود؛ واژهٔ عمومی برای آدم نیست.',
+      },
+      feedback: {
+        f1Fa: 'سه گزینه را جداگانه بلند بخوان و فارسیِ هر یک را برای خودت بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و با واژهٔ پرسیده‌شده بسنج؛ کدام‌یک با آن یکی است؟',
+        f3ExplainFa:
+          'پاسخ: «ひと». «ひと» یعنی «شخص» و به هر آدمی گفته می‌شود: «このひと» یعنی «این شخص». مثال دوم: «あのひとは わたしの あにです。» یعنی «آن شخص برادر بزرگ‌ترِ من است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-15-vocab-my-family-m2': {
+      id: 'ex-stn-l02-15-vocab-my-family-m2',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-15-vocab-my-family:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'معنی «پدرِ خودم» در این جمله‌ها با کدام بخش آمده است؟',
+      promptJa: 'このひとは わたしの ちちです。そのひとは わたしの ははです。あのひとは わたしの あにです。',
+      promptJaReading:
+        'kono hito wa watashi no chichi desu. sono hito wa watashi no haha desu. ano hito wa watashi no ani desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'あに',
+        },
+        {
+          id: 'o2',
+          label: 'ちち',
+        },
+        {
+          id: 'o3',
+          label: 'はは',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«あに»: این واژه «برادر بزرگ‌ترِ خودم» است؛ در جملهٔ سوم آمده و پدر نیست.',
+        o3: '«はは»: این واژه «مادرِ خودم» است؛ عضوِ دیگری از خانواده است و پدر نیست.',
+      },
+      feedback: {
+        f1Fa: 'هر سه جمله را جداگانه بخوان و فارسیِ واژهٔ خانوادهٔ هر جمله را برای خودت بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و با معنای خواسته‌شده بسنج؛ کدام واژه با آن یکی است؟',
+        f3ExplainFa:
+          'پاسخ: «ちち». «ちち» پدرِ خودِ گوینده است و در برابر «はは» (مادرِ خودم) می‌آید: «わたしの ちちです。» یعنی «پدرِ من است». مثال دوم: «このひとは わたしの あにです。» یعنی «این شخص برادر بزرگ‌ترم است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-15-vocab-my-family-m3': {
+      id: 'ex-stn-l02-15-vocab-my-family-m3',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-15-vocab-my-family:collocation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'کسی می‌گوید «わたしの あにです。» او دربارهٔ چه کسی حرف می‌زند؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'پدرِ خودش',
+        },
+        {
+          id: 'o2',
+          label: 'مادرِ خودش',
+        },
+        {
+          id: 'o3',
+          label: 'برادر بزرگ‌ترِ خودش',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«پدرِ خودش»: پدرِ خودِ گوینده «ちち» است؛ در این جمله نیامده است.',
+        o2: '«مادرِ خودش»: مادرِ خودِ گوینده «はは» است؛ این جمله دربارهٔ او نیست.',
+      },
+      feedback: {
+        f1Fa: 'خودت را جای گوینده بگذار و واژهٔ خانوادهٔ درونِ گیومه را دوباره بخوان.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی بخوان و با معنای واژهٔ ژاپنیِ جمله بسنج؛ کدام‌یک با آن یکی است؟',
+        f3ExplainFa:
+          'پاسخ: «برادر بزرگ‌ترِ خودش». «あに» برادر بزرگ‌ترِ خودِ گوینده است: «わたしの あにです。» یعنی «برادر بزرگ‌ترم است». مثال دوم: «このひとは わたしの ちちです。» یعنی «این شخص پدرم است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-15-vocab-my-family-b1': {
+      id: 'ex-stn-l02-15-vocab-my-family-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-15-vocab-my-family:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'برادر بزرگ‌ترت را در عکس نشان می‌دهی: «برادر بزرگ‌ترم این شخص است». کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'わたしの',
+        },
+        {
+          id: 't1',
+          ja: 'あには',
+        },
+        {
+          id: 't2',
+          ja: 'このひと',
+        },
+        {
+          id: 't3',
+          ja: 'です',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'جمله دو بخش دارد: کسی که درباره‌اش حرف می‌زنی و چیزی که درباره‌اش می‌گویی.',
+        f2HintFa: 'هر کاشی را جداگانه به فارسی ترجمه کن و فارسیِ جمله را با آن‌ها بازگو کن.',
+        f3ExplainFa:
+          'پاسخ: «わたしの あには このひとです。» یعنی «برادر بزرگ‌ترم این شخص است»: اینجا «あには» موضوعِ جمله است و «このひと» خبر. مثال دوم: «わたしの ちちは あのひとです。» یعنی «پدرم آن شخص است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-15b-vocab-family-more-m1': {
+      id: 'ex-stn-l02-15b-vocab-family-more-m1',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-15b-vocab-family-more:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'کدام واژهٔ این جمله‌ها «برادر کوچک‌ترِ خودم» را می‌رساند؟',
+      promptJa: 'このひとは わたしの おとうとです。そのひとは わたしの つまです。',
+      promptJaReading: 'kono hito wa watashi no otouto desu. sono hito wa watashi no tsuma desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'このひと',
+        },
+        {
+          id: 'o2',
+          label: 'おとうと',
+        },
+        {
+          id: 'o3',
+          label: 'つま',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«このひと»: این عبارت «این شخص» است و عضوِ خانواده را نام نمی‌برد.',
+        o3: '«つま»: این واژه «همسرِ خودم (زن)» است؛ عضوِ دیگری از خانواده است و پسرِ کوچک‌ترِ گوینده نیست.',
+      },
+      feedback: {
+        f1Fa: 'دو جمله را جداگانه بخوان و فارسیِ واژهٔ خانوادهٔ هر جمله را برای خودت بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و با معنای خواسته‌شده بسنج؛ کدام واژه همان معنا را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «おとうと». «おとうと» پسرِ کوچک‌ترِ خودِ گوینده است و در برابر «あに» می‌آید: «わたしの おとうとです。» یعنی «برادر کوچک‌ترم است». مثال دوم: «わたしの つまです。» یعنی «همسرِ من است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-15b-vocab-family-more-k1': {
+      id: 'ex-stn-l02-15b-vocab-family-more-k1',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-15b-vocab-family-more:situation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'در «このひとは わたしの かぞくです。» واژهٔ «かぞく» یعنی چه؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'شخص',
+        },
+        {
+          id: 'o2',
+          label: 'من',
+        },
+        {
+          id: 'o3',
+          label: 'خانواده',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«شخص»: این معنی «ひと» است؛ در این جمله «かぞく» آمده و «ひと» نه.',
+        o2: '«من»: این معنی «わたし» است؛ «かぞく» گوینده را معرفی نمی‌کند.',
+      },
+      feedback: {
+        f1Fa: 'جمله را آرام و بلند بخوان؛ فارسیِ هر گزینه را جداگانه بگو.',
+        f2HintFa: 'هر گزینه را جداگانه با فارسیِ جمله بسنج؛ کدام‌یک با واژهٔ پرسیده‌شده یکی است؟',
+        f3ExplainFa:
+          'پاسخ: «خانواده». «かぞく» خانواده است و با «わたしの» به صاحبش وصل می‌شود: «わたしの かぞく» یعنی «خانوادهٔ من». مثال دوم: «ラジさんの かぞく» یعنی «خانوادهٔ راج‌سان».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-15b-vocab-family-more-m3': {
+      id: 'ex-stn-l02-15b-vocab-family-more-m3',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-15b-vocab-family-more:collocation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'معنی «چه کسی» در این جمله‌ها با کدام بخش آمده است؟',
+      promptJa: 'このひとは だれですか。そのひとは わたしの おとうとです。',
+      promptJaReading: 'kono hito wa dare desu ka. sono hito wa watashi no otouto desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'だれ',
+        },
+        {
+          id: 'o2',
+          label: 'おとうと',
+        },
+        {
+          id: 'o3',
+          label: 'そのひと',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«おとうと»: این واژه عضوِ خانواده است و در جملهٔ دوم پاسخ را می‌دهد؛ پرسش نمی‌سازد.',
+        o3: '«そのひと»: این عبارت «آن شخص» است و پاسخ را آغاز می‌کند؛ واژهٔ پرسش نیست.',
+      },
+      feedback: {
+        f1Fa: 'دو جمله را جداگانه بلند بخوان و فارسیِ هر گزینه را در آن‌ها پیدا کن.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی بگو و با معنای خواسته‌شده بسنج؛ کدام‌یک همان معنا را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «だれ». «だれ» واژهٔ پرسش «چه کسی» است: «このひとは だれですか。» یعنی «این شخص کیست؟» و پاسخش «そのひとは わたしの おとうとです。» یعنی «آن شخص برادر کوچک‌ترِ من است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-15b-vocab-family-more-r1': {
+      id: 'ex-stn-l02-15b-vocab-family-more-r1',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-15b-vocab-family-more:register',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'واژهٔ «つま» چه نوع واژه‌ای است؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'واژه‌ای برای خانوادهٔ همه',
+        },
+        {
+          id: 'o2',
+          label: 'عضو خانوادهٔ خودِ گوینده',
+        },
+        {
+          id: 'o3',
+          label: 'همسرِ شخص دیگر',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«واژه‌ای برای خانوادهٔ همه»: واژه‌هایی مثل «かぞく» دربارهٔ هر خانواده‌ای به‌کار می‌روند؛ «つま» فقط همسرِ خودِ گوینده است.',
+        o3: '«همسرِ شخص دیگر»: برای همسرِ یک شخص دیگر شکل مؤدبانه‌ای هست که در بخش بعد می‌آموزی؛ «つま» همسرِ خودِ گوینده است.',
+      },
+      feedback: {
+        f1Fa: 'اگر خودت این واژه را به‌کار ببری، دربارهٔ چه کسی حرف می‌زنی: کسی از خانوادهٔ خودت یا از خانوادهٔ دیگری؟',
+        f2HintFa:
+          'هر گزینه را جداگانه بخوان و از خودت بپرس: اگر دربارهٔ همسرِ یک دوست حرف بزنم، آیا باز هم این واژه را به‌کار می‌برم؟',
+        f3ExplainFa:
+          'پاسخ: «عضو خانوادهٔ خودِ گوینده». «つま» دربارهٔ همسرِ خودِ گوینده است، مثل «はは» و «ちち»؛ برای خانوادهٔ دیگران شکل‌های دیگری هست. مثال دوم: «わたしの つまです。» یعنی «همسرِ من است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-15b-vocab-family-more-b1': {
+      id: 'ex-stn-l02-15b-vocab-family-more-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-15b-vocab-family-more:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'همسرِ خودت را در عکس نشان می‌دهی: «این شخص همسرِ من است». کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'このひとは',
+        },
+        {
+          id: 't1',
+          ja: 'わたしの',
+        },
+        {
+          id: 't2',
+          ja: 'つま',
+        },
+        {
+          id: 't3',
+          ja: 'です',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'جمله دربارهٔ همسرِ خودِ توست؛ هر کاشی را جداگانه به فارسی ترجمه کن.',
+        f2HintFa:
+          'فارسیِ جمله را با کاشی‌ها بازگو کن: کدام کاشی «این شخص» است، کدام «مالِ من» و کدام پایانِ مؤدبانهٔ جمله؟',
+        f3ExplainFa:
+          'پاسخ: «このひとは わたしの つまです。» یعنی «این شخص همسرِ من است»: «このひとは» موضوع، «わたしの» صاحبِ خانواده، «つま» عضوِ خانواده و «です» پایانِ مؤدبانه. مثال دوم: «このひとは わたしの おとうとです。» یعنی «این شخص برادر کوچک‌ترم است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-16-vocab-other-family-m1': {
+      id: 'ex-stn-l02-16-vocab-other-family-m1',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-16-vocab-other-family:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'در این جمله‌ها، واژهٔ «مادرِ شخص دیگر» کجاست؟',
+      promptJa: 'ラジさんのおかあさんです。そのひとは ラジさんのおにいさんです。',
+      promptJaReading: 'raji san no okaasan desu. sono hito wa raji san no oniisan desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'おにいさん',
+        },
+        {
+          id: 'o2',
+          label: 'ラジさん',
+        },
+        {
+          id: 'o3',
+          label: 'おかあさん',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«おにいさん»: این واژه «برادر بزرگ‌ترِ شخص دیگر» است؛ عضوِ دیگری از خانواده را می‌گوید.',
+        o2: '«ラジさん»: این نامِ شخص و صاحبِ خانواده است؛ جمله دربارهٔ یکی از اعضای خانوادهٔ اوست، نه خودِ او.',
+      },
+      feedback: {
+        f1Fa: 'هر دو جمله را جداگانه بلند بخوان و واژهٔ خانوادهٔ هر یکی را برای خودت بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی بگو و با معنای خواسته‌شده بسنج؛ کدام واژه آن را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «おかあさん». «おかあさん» مادرِ شخص دیگر است و در برابر «はは» می‌آید. مثال دوم: «このひとは おかあさんですか。» یعنی «این شخص مادرِ شماست؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-16-vocab-other-family-m2': {
+      id: 'ex-stn-l02-16-vocab-other-family-m2',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-16-vocab-other-family:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'در این جمله‌ها، واژهٔ «همسرِ شخص دیگر» کجاست؟',
+      promptJa: 'このひとは ラジさんのおくさんです。あのひとは ラジさんのおにいさんです。',
+      promptJaReading: 'kono hito wa raji san no okusan desu. ano hito wa raji san no oniisan desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'おくさん',
+        },
+        {
+          id: 'o2',
+          label: 'おにいさん',
+        },
+        {
+          id: 'o3',
+          label: 'このひと',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«おにいさん»: این واژه «برادر بزرگ‌ترِ شخص دیگر» است؛ عضوِ دیگری از خانواده را می‌گوید.',
+        o3: '«このひと»: این عبارت «این شخص» است و عضوِ خانواده را نام نمی‌برد.',
+      },
+      feedback: {
+        f1Fa: 'هر دو جمله را جداگانه بخوان و فارسیِ هر واژه را برای خودت بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و هر یک را با معنای خواسته‌شده بسنج؛ کدام واژه همان است؟',
+        f3ExplainFa:
+          'پاسخ: «おくさん». «おくさん» شکلِ مؤدبانه برای همسرِ زنِ شخص دیگر است و در برابر «つま» می‌آید. مثال دوم: «あんどうさんのおくさんです。» یعنی «همسرِ آندو‌سان است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-16-vocab-other-family-q1': {
+      id: 'ex-stn-l02-16-vocab-other-family-q1',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-16-vocab-other-family:register',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'مادرِ خودت را به راج‌سان معرفی می‌کنی. با کدام واژه از او حرف می‌زنی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'おくさん',
+        },
+        {
+          id: 'o2',
+          label: 'はは',
+        },
+        {
+          id: 'o3',
+          label: 'おかあさん',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«おくさん»: این واژه همسرِ شخص دیگر است و دربارهٔ مادر نیست.',
+        o3: '«おかあさん»: این واژه مادرِ شخص دیگر است؛ وقتی از مادرِ خودت حرف می‌زنی این شکل مؤدبانه به‌کار نمی‌آید.',
+      },
+      feedback: {
+        f1Fa: 'خودت را جای گوینده بگذار و دوباره به جملهٔ فارسی نگاه کن: دربارهٔ خانوادهٔ خودِ گوینده است یا خانوادهٔ کس دیگر؟',
+        f2HintFa:
+          'هر گزینه را جداگانه به فارسی بگو؛ کدام‌یک برای خانوادهٔ خودِ گوینده به‌کار می‌رود و کدام برای خانوادهٔ دیگران؟',
+        f3ExplainFa:
+          'پاسخ: «はは». دربارهٔ مادرِ خودت «はは» و دربارهٔ مادرِ شخص دیگر «おかあさん» به‌کار می‌رود. مثال دوم: «わたしの ははです。» یعنی «مادرِ من است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-16-vocab-other-family-b1': {
+      id: 'ex-stn-l02-16-vocab-other-family-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-16-vocab-other-family:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa:
+        'عکسِ خانوادهٔ راج‌سان را به دوستت نشان می‌دهی و می‌پرسی: «این شخص مادرِ راج‌سان است؟» کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'このひとは',
+        },
+        {
+          id: 't1',
+          ja: 'ラジさんの',
+        },
+        {
+          id: 't2',
+          ja: 'おかあさん',
         },
         {
           id: 't3',
@@ -5470,184 +6621,213 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       ],
       correctOrder: ['t0', 't1', 't2', 't3'],
       feedback: {
-        f1Fa: 'به چیزی که در دست داری نگاه کن: دربارهٔ مالکِ آن می‌پرسی. در این جمله چه چیزی موضوع است و چه چیزی دربارهٔ آن پرسیده می‌شود؟',
-        f2HintFa:
-          'هر کاشی را جدا بخوان و نقشش را مشخص کن: نامِ چیز، مالک، اشاره به چیزی نزدیک خودت یا ساختِ پرسش. سپس هر ترتیب را بلند بخوان و با جمله‌های مالکیتِ این فصل مقایسه کن.',
+        f1Fa: 'جمله یک پرسش دربارهٔ یک عضو از خانوادهٔ راج‌سان است؛ هر کاشی را جداگانه به فارسی ترجمه کن.',
+        f2HintFa: 'فارسیِ جملهٔ پرسش را با کاشی‌ها بازگو کن؛ کدام کاشی «است؟» را می‌رساند و کدام کاشی مادرِ او را؟',
         f3ExplainFa:
-          'پاسخ: «これは キムさんの かばんですか。» قاعده: مالک با «の» پیش از اسم می‌آید و «ですか» پرسش را می‌سازد. مثال: «あれは キムさんの かさですか。» یعنی «آن چترِ دور، چترِ کیم‌سان است؟»',
+          'پاسخ: «このひとは ラジさんのおかあさんですか。» یعنی «این شخص مادرِ راج‌سان است؟» و «ですか» جمله را پرسش می‌کند. مثال دوم: «このひとは ラジさんのおにいさんですか。» یعنی «این شخص برادر بزرگ‌ترِ راج‌سان است؟»',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-16-transfer-b2': {
-      id: 'ex-stn-l02a-16-transfer-b2',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-16-transfer:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'کیفی آن‌طرف دفتر، روی میزِ دور است و می‌خواهی بگویی مالِ توست. کدام اشاره‌گر در جای خالی می‌نشیند؟',
-      promptJa: '＿＿ は わたしの かばんです。',
-      options: [
-        {
-          id: 'o1',
-          label: 'あれ',
-        },
-        {
-          id: 'o2',
-          label: 'それ',
-        },
-        {
-          id: 'o3',
-          label: 'この',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: [null, 'は', 'わたしの', 'かばんです。'],
-      distractorRationaleFa: {
-        o2: 'کیف نزدیک شنونده نیست؛ «それ» برای چیزی نزدیک کیم‌سان است.',
-        o3: '«この» باید پیش از اسم بیاید؛ پس از جای خالی «は» آمده و اسمی نیست.',
-      },
-      feedback: {
-        f1Fa: 'به میزِ دور نگاه کن و از خودت بپرس چیزی که روی آن است از تو و از کیم‌سان چه فاصله‌ای دارد.',
-        f2HintFa:
-          'به واژهٔ پس از جای خالی نگاه کن: اگر «は» باشد، اسمی در کار نیست. سپس هر گزینه را در جای خالی بگذار و با فاصلهٔ کیف بسنج.',
-        f3ExplainFa:
-          'پاسخ «あれ» است. قاعده: چیزی دور از هر دو، بدون اسم، با «あれ» نشان داده می‌شود. مثال: «あれは わたしの しんぶんです。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-16-transfer-b3': {
-      id: 'ex-stn-l02a-16-transfer-b3',
+    'ex-stn-l02-17-kanji-haha-r1': {
+      id: 'ex-stn-l02-17-kanji-haha-r1',
       type: 'response-select',
       targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-16-transfer:item',
+      targetConcept: 'n5-lesson-02:stn-l02-17-kanji-haha:reading',
       assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'کیم‌سان لیوان آب را به تو می‌دهد. تو لیوان را می‌گیری. در همان لحظه چه می‌گویی؟',
+      difficulty: 1,
+      promptFa: 'در واژهٔ «お母さん» کانجی «母» چگونه خوانده می‌شود؟',
       options: [
         {
           id: 'o1',
-          label: 'ありがとうございます。',
+          label: 'かあ',
         },
         {
           id: 'o2',
-          label: 'いただきます。',
+          label: 'はは',
         },
         {
           id: 'o3',
-          label: 'どうぞ はいってください。',
+          label: 'さん',
         },
       ],
       correctOptionId: 'o1',
       distractorRationaleFa: {
-        o2: 'این را درست پیش از نوشیدن می‌گویند؛ تو لیوان را تازه گرفته‌ای و هنوز به لب نبرده‌ای.',
-        o3: 'این را میزبان می‌گوید که کسی را به داخل جایی دعوت می‌کند؛ تو چیزی دریافت کرده‌ای و از کیم‌سان سپاس می‌گویی.',
+        o2: '«はは»: خوانشِ «母» است وقتی تنها می‌آید و یعنی مادرِ خودم؛ در واژهٔ پرسیده‌شده صدای کانجی تغییر می‌کند.',
+        o3: '«さん»: بخش پایانِ واژه است و به کانجی تعلق ندارد؛ پسوندِ مؤدبانه است، نه خوانشِ «母».',
       },
       feedback: {
-        f1Fa: 'در این لحظه لیوان در دست کیست و تو همین حالا با آن چه می‌کنی؟',
-        f2HintFa:
-          'هر عبارت را جدا از زبان خودت بگو و آن را با لحظه‌ای که در آن هستی بسنج: لیوان همین حالا به دستت رسیده است.',
+        f1Fa: 'واژه را بخش‌بخش صدا بزن: پیشوندِ «お»، بدنه و پایانِ مؤدبانه؛ کانجی در کدام بخش نشسته است؟',
+        f2HintFa: 'خودِ واژه را آرام در ذهنت صدا بزن؛ کانجی در آن چه صدایی می‌گیرد؟ کدام گزینه با آن می‌خواند؟',
         f3ExplainFa:
-          'پاسخ «ありがとうございます。» است. قاعده: وقتی چیزی به تو می‌دهند، در همان لحظه «ありがとうございます» می‌گویی. مثال: «ジュースです。どうぞ。» «ありがとうございます。»',
+          'پاسخ: «かあ». کانجی «母» در «お母さん» «かあ» خوانده می‌شود و در «母» تنها «はは». مثال دوم: «このひとは お母さんです。» یعنی «این شخص مادرِ شماست».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-16-transfer-x1': {
-      id: 'ex-stn-l02a-16-transfer-x1',
-      type: 'response-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-16-transfer:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'چند مجله روی میز است. کیم‌سان می‌گوید یکی از آن‌ها مجلهٔ اوست و تو می‌خواهی بدانی کدام‌یک. کدام جمله درست است؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'キムさんの ざっしは どれですか。',
-        },
-        {
-          id: 'o2',
-          label: 'キムさんの ざっしは どれです。',
-        },
-        {
-          id: 'o3',
-          label: 'どれは キムさんの ざっしですか。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'جمله با «です» تمام شده و نشانهٔ پرسش را در پایان ندارد؛ با این شکل، جمله پرسش نیست.',
-        o3: '«どれ» در جای موضوع نشسته است؛ پرسش «کدام‌یک» دربارهٔ مجله با «どれ» در جای خبر ساخته می‌شود، نه در آغاز جمله.',
-      },
-      feedback: {
-        f1Fa: 'سه جمله را بخوان و اول مشخص کن هر کدام واقعاً پرسش است یا نه؛ سپس به جایگاه واژهٔ پرسشی در هر جمله نگاه کن.',
-        f2HintFa:
-          'همان جمله‌هایی را که پرسش‌اند با هم بسنج: کدام‌یک طبیعی است و به‌درستی می‌پرسد کدام مجله مالِ کیم‌سان است؟',
-        f3ExplainFa:
-          'پاسخ «キムさんの ざっしは どれですか。» است. قاعده: «どれ» بدون اسم می‌آید و پرسشِ «کدام‌یک» را در جای خبر می‌سازد. مثال: «みずは どれですか。» یعنی «آب کدام‌یک است؟»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-17-opt-review-v1': {
-      id: 'ex-stn-l02a-17-opt-review-v1',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'چای نزدیک کیم‌سان است و او می‌پرسد کدام لیوان چایِ اوست. تو به لیوان نزدیک او اشاره می‌کنی. کدام اشاره‌گر در جای خالی می‌نشیند؟',
-      promptJa: 'キムさんの おちゃは ＿＿ です。',
-      options: [
-        {
-          id: 'o1',
-          label: 'それ',
-        },
-        {
-          id: 'o2',
-          label: 'これ',
-        },
-        {
-          id: 'o3',
-          label: 'その',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: ['キムさんの', 'おちゃは', null, 'です。'],
-      distractorRationaleFa: {
-        o2: 'چای نزدیک گوینده نیست؛ «これ» برای چیزی نزدیک خودِ گوینده است.',
-        o3: '«その» باید پیش از اسم بیاید؛ در این جمله پس از جای خالی چیزی جز «です» نمی‌آید و «その» تنها نمی‌نشیند.',
-      },
-      feedback: {
-        f1Fa: 'قبل از انتخاب، به این فکر کن که جمله را چه کسی می‌گوید و چه کسی آن را می‌شنود.',
-        f2HintFa: 'هر گزینه را در جای خالی بگذار و جمله را بلند بخوان؛ هم ساختار جمله را بسنج و هم فاصلهٔ چای را.',
-        f3ExplainFa:
-          'پاسخ «それ» است. قاعده: چیزی نزدیک شنونده، بدون اسم، با «それ» نشان داده می‌شود. مثال: «ラジさんの みずは それです。» یعنی «آبِ راج آن است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-17-opt-review-v2': {
-      id: 'ex-stn-l02a-17-opt-review-v2',
+    'ex-stn-l02-17-kanji-haha-a1': {
+      id: 'ex-stn-l02-17-kanji-haha-a1',
       type: 'word-order',
       targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
+      targetConcept: 'n5-lesson-02:stn-l02-17-kanji-haha:anchor2',
       assessesConcepts: [],
-      difficulty: 2,
+      difficulty: 1,
       promptFa:
-        'روزنامه‌ای آن‌طرف دفتر است و کیم‌سان می‌پرسد آیا آن روزنامه مالِ توست. آن روزنامه مالِ تو نیست. جملهٔ تو را بساز.',
+        'عکسِ خانوادهٔ آندو‌سان را به دوستت نشان می‌دهی و می‌گویی: «مادرِ آندو‌سان زیباست». کاشی‌ها را مرتب کن.',
       chunks: [
         {
           id: 't0',
-          ja: 'あれは',
+          ja: 'あんどうさんの',
         },
         {
           id: 't1',
-          ja: 'わたしの',
+          ja: 'お母さんは',
         },
         {
           id: 't2',
-          ja: 'しんぶんでは',
+          ja: 'きれい',
+        },
+        {
+          id: 't3',
+          ja: 'です',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'جمله دربارهٔ یک عضو از خانوادهٔ آندو‌سان است و یک صفت را به او نسبت می‌دهد؛ هر بخش را در کاشی‌ها پیدا کن.',
+        f2HintFa:
+          'هر کاشی را جداگانه به فارسی ترجمه کن؛ کدام بخش عضوِ خانواده را با نشانهٔ موضوع می‌آورد و کدام بخش صفت است؟',
+        f3ExplainFa:
+          'پاسخ: «あんどうさんのお母さんは きれいです。» یعنی «مادرِ آندو‌سان زیباست»: «あんどうさんのお母さん» موضوعِ جمله است، «きれい» صفت و «です» پایانِ مؤدبانه. مثال دوم: «ラジさんのおかあさんは きれいです。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-19-grammar-family-f1': {
+      id: 'ex-stn-l02-19-grammar-family-f1',
+      type: 'response-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-19-grammar-family:function',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'آندو می‌گوید «このひとは おとうとじゃ ありません。» او با این جمله چه می‌کند؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'تأییدِ شنونده را می‌خواهد',
+        },
+        {
+          id: 'o2',
+          label: 'چیزی را رد می‌کند',
+        },
+        {
+          id: 'o3',
+          label: 'دربارهٔ چیزی می‌پرسد',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«تأییدِ شنونده را می‌خواهد»: این کارِ ذرهٔ تأیید در پایان جمله است؛ در این جمله نیامده است.',
+        o3: '«دربارهٔ چیزی می‌پرسد»: این کارِ جملهٔ پرسشی است؛ در این جمله پرسشِ بله‌وخیر نیامده و گوینده پاسخ نمی‌خواهد.',
+      },
+      feedback: {
+        f1Fa: 'جمله را یک بار بلند بخوان و فارسیِ آن را برای خودت بگو.',
+        f2HintFa: 'به معنای جمله فکر کن: گوینده خبر می‌دهد که هست یا نیست؟',
+        f3ExplainFa:
+          'پاسخ: «چیزی را رد می‌کند». «じゃ ありません» جمله را منفی می‌کند: «このひとは おとうとじゃ ありません。» یعنی «این شخص برادر کوچک‌ترم نیست». مثال دوم: «このひとは あにじゃ ありません。» یعنی «این شخص برادر بزرگ‌ترم نیست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-19-grammar-family-m1': {
+      id: 'ex-stn-l02-19-grammar-family-m1',
+      type: 'word-order',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-19-grammar-family:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'دربارهٔ عکسِ خانوادهٔ راج‌سان می‌گویی: «این شخص برادر بزرگ‌ترِ راج‌سان نیست». کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'このひとは',
+        },
+        {
+          id: 't1',
+          ja: 'ラジさんの',
+        },
+        {
+          id: 't2',
+          ja: 'おにいさん',
+        },
+        {
+          id: 't3',
+          ja: 'じゃ ありません',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'جمله یک بخش خبری منفی دارد؛ به شکل منفی که همین حالا دیدی فکر کن.',
+        f2HintFa: 'هر کاشی را جداگانه به فارسی ترجمه کن؛ سپس جملهٔ فارسی را با آن‌ها بازگو کن.',
+        f3ExplainFa:
+          'پاسخ: «このひとは ラジさんのおにいさんじゃ ありません。» یعنی «این شخص برادر بزرگ‌ترِ راج‌سان نیست»: «じゃ ありません» جمله را منفی می‌کند. مثال دوم: «このひとは ラジさんのおかあさんじゃ ありません。» یعنی «این شخص مادرِ راج‌سان نیست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-19-grammar-family-c2': {
+      id: 'ex-stn-l02-19-grammar-family-c2',
+      type: 'response-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-19-grammar-family:contrast',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'در گفتار می‌خواهی بگویی «این شخص برادر بزرگ‌ترِ آندو‌سان نیست» کدام جمله را می‌گویی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'このひとは ラジさんのおにいさんじゃ ありません。',
+        },
+        {
+          id: 'o2',
+          label: 'このひとは おにいさんです。',
+        },
+        {
+          id: 'o3',
+          label: 'このひとは あんどうさんのおにいさんじゃ ありません。',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«このひとは ラジさんのおにいさんじゃ ありません。»: این جمله برادرِ راج‌سان را نام می‌برد؛ پرسش دربارهٔ برادرِ آندو‌سان است.',
+        o2: '«このひとは おにいさんです。»: این جمله خبریِ مثبت است و چیزی را رد نمی‌کند.',
+      },
+      feedback: {
+        f1Fa: 'جمله‌ای که می‌خواهی بگویی منفی است؛ هر گزینه را جداگانه به فارسی ترجمه کن.',
+        f2HintFa:
+          'فارسیِ هر گزینه را با جملهٔ خواسته‌شده بسنج: صاحبِ خانواده که است و جمله مثبت است یا منفی؟ کدام‌یک دقیقاً همان است؟',
+        f3ExplainFa:
+          'پاسخ: «このひとは あんどうさんのおにいさんじゃ ありません。» در گفتار «じゃ» جای «では» را می‌گیرد و «じゃ ありません» یعنی «نیست». مثال دوم: «そのひとは つまじゃ ありません。» یعنی «آن شخص همسرِ من نیست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-19-grammar-family-b1': {
+      id: 'ex-stn-l02-19-grammar-family-b1',
+      type: 'word-order',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-19-grammar-family:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'جملهٔ ژاپنیِ نمایش‌داده‌شده را منفی کن؛ یعنی «این شخص برادر بزرگ‌تر نیست» کاشی‌ها را مرتب کن.',
+      promptJa: 'このひとは おにいさんです。',
+      promptJaReading: 'kono hito wa oniisan desu',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'このひとは',
+        },
+        {
+          id: 't1',
+          ja: 'おにいさん',
+        },
+        {
+          id: 't2',
+          ja: 'じゃ',
         },
         {
           id: 't3',
@@ -5656,109 +6836,840 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       ],
       correctOrder: ['t0', 't1', 't2', 't3'],
       feedback: {
-        f1Fa: 'این جمله خبری و منفی است. اول مشخص کن به چه چیزی اشاره می‌کنی و دربارهٔ چه چیزی حرف می‌زنی.',
-        f2HintFa:
-          'هر کاشی را جدا بخوان و نقشش را پیدا کن: بخشِ منفی‌کردن، مالک، اشاره یا نامِ چیز. سپس هر ترتیب را بلند بخوان و با جملهٔ منفیِ این فصل مقایسه کن.',
+        f1Fa: 'جملهٔ نمایش‌داده‌شده خبریِ مثبت است؛ به شکل منفی که در این بخش دیدی فکر کن.',
+        f2HintFa: 'هر کاشی را جداگانه به فارسی ترجمه کن؛ سپس جملهٔ منفیِ فارسی را با آن‌ها بازگو کن.',
         f3ExplainFa:
-          'پاسخ: «あれは わたしの しんぶんでは ありません。» قاعده: برای منفی‌کردن، در پایان جمله و پس از اسمِ خبر «では ありません» می‌آید. مثال: «わたしの ざっしでは ありません。» یعنی «مجلهٔ من نیست».',
+          'پاسخ: «このひとは おにいさんじゃ ありません。» «じゃ ありません» جای «です» را می‌گیرد و جمله را منفی می‌کند. مثال دوم: «このひとは あにじゃ ありません。» یعنی «این شخص برادر بزرگ‌ترم نیست».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-17-opt-review-v3': {
-      id: 'ex-stn-l02a-17-opt-review-v3',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
+    'ex-stn-l02-20-vocab-numbers-q2': {
+      id: 'ex-stn-l02-20-vocab-numbers-q2',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-20-vocab-numbers:meaning',
       assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'چند چتر جلوی درِ دفتر است و کیم‌سان می‌گوید یکی از آن‌ها چترِ اوست. تو می‌پرسی کدام چتر. جمله را کامل کن.',
-      promptJa: '＿＿ かさですか。',
+      difficulty: 1,
+      promptFa: 'واژهٔ «に» کدام عدد است؟',
       options: [
         {
           id: 'o1',
-          label: 'どの',
+          label: 'دو',
         },
         {
           id: 'o2',
-          label: 'これ',
+          label: 'یک',
         },
         {
           id: 'o3',
-          label: 'それ',
+          label: 'سه',
         },
       ],
       correctOptionId: 'o1',
-      clozeTokens: [null, 'かさですか。'],
       distractorRationaleFa: {
-        o2: '«これ» تنها می‌آید و پرسش نمی‌سازد؛ پس از جای خالی اسم «かさ» آمده است.',
-        o3: '«それ» اشاره است، نه پرسش؛ اینجا می‌خواهی بپرسی کدام چتر.',
+        o2: '«یک»: این معنی «いち» است؛ «に» یک عدد پس از آن است.',
+        o3: '«سه»: این معنی «さん» است؛ «に» پیش از آن می‌آید.',
       },
       feedback: {
-        f1Fa: 'در پرسش اسم آمده یا نه؟',
-        f2HintFa:
-          'هر گزینه را پیش از «かさ» بگذار و پرسش را بلند بخوان؛ کدام‌یک جمله را پرسشی دربارهٔ یکی از چترها می‌کند؟',
-        f3ExplainFa:
-          'پاسخ «どの» است. قاعده: «どの» پیش از اسم می‌آید و پرسش «کدام …؟» را می‌سازد. مثال: «どのしんぶんですか。» یعنی «کدام روزنامه؟»',
+        f1Fa: 'واژه‌های عددِ آغازینِ شمارش را با خودت بلند بگو؛ هر کدام چه عددی است؟',
+        f2HintFa: 'هر گزینه را جداگانه به ژاپنی بگو و با واژهٔ پرسیده‌شده بسنج؛ کدام گزینه با آن یکی است؟',
+        f3ExplainFa: 'پاسخ: «دو». «に» در شمارشِ «いち、に、さん» عددِ دوم است. مثال دوم: «ご» یعنی «پنج».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-17-opt-review-v4': {
-      id: 'ex-stn-l02a-17-opt-review-v4',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
+    'ex-stn-l02-20-vocab-numbers-q3': {
+      id: 'ex-stn-l02-20-vocab-numbers-q3',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-20-vocab-numbers:meaning',
       assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'کیم‌سان به عکسی روی میز تو اشاره می‌کند و می‌پرسد آن چیست. تو پاسخ می‌دهی و می‌گویی عکس است. جمله را کامل کن.',
-      promptJa: 'これは ＿＿ です。',
+      difficulty: 1,
+      promptFa: 'پس از «よん» کدام عدد می‌آید؟',
       options: [
         {
           id: 'o1',
-          label: 'しゃしん',
+          label: 'さん',
         },
         {
           id: 'o2',
-          label: 'しりょう',
+          label: 'ご',
         },
         {
           id: 'o3',
-          label: 'しんぶん',
+          label: 'ろく',
         },
       ],
-      correctOptionId: 'o1',
-      clozeTokens: ['これは', null, 'です。'],
+      correctOptionId: 'o2',
       distractorRationaleFa: {
-        o2: '«しりょう» یعنی مدارک؛ این چیز تصویری است که با دوربین گرفته شده، نه برگه‌های لازم برای کار.',
-        o3: '«しんぶん» یعنی روزنامه؛ این چیز تصویری است که با دوربین گرفته شده و هر روز چاپ نمی‌شود.',
+        o1: '«さん»: این واژه «سه» است و پیش از «よん» می‌آید، نه پس از آن.',
+        o3: '«ろく»: این واژه «شش» است و دو عدد بعد از «よん» می‌آید؛ عددِ بلافاصلهٔ بعد از آن نیست.',
       },
       feedback: {
-        f1Fa: 'به چیزی که کیم‌سان به آن اشاره کرده نگاه کن؛ در جمله می‌خواهی بگویی این چیز چیست.',
-        f2HintFa:
-          'سه نامِ چیزِ کاغذی را یکی‌یکی در جای خالی بگذار و معنای هر یک را جدا بگو؛ کدام‌یک چیزی است که با دوربین گرفته شده؟',
+        f1Fa: 'خودت از یک تا ده بشمار؛ «よん» در این شمارش کجاست؟',
+        f2HintFa: 'عددِ بعد از «よん» را در ذهنت بگو و سپس شکلِ ژاپنیِ آن را در گزینه‌ها پیدا کن.',
         f3ExplainFa:
-          'پاسخ «しゃしん» است. قاعده: «しゃしん» یعنی عکس و چیزی نزدیک گوینده را با «これ» نشان می‌دهی. مثال: «ラジさんの しゃしんです。» یعنی «عکسِ راج است».',
+          'پاسخ: «ご». «ご» پنج است و بلافاصله پس از «よん» (چهار) می‌آید. مثال دوم: «ろく» شش و «さん» سه است.',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-17-opt-review-v5': {
-      id: 'ex-stn-l02a-17-opt-review-v5',
+    'ex-stn-l02-20-vocab-numbers-q4': {
+      id: 'ex-stn-l02-20-vocab-numbers-q4',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-20-vocab-numbers:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: '«はち» یعنی چه؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'هفت',
+        },
+        {
+          id: 'o2',
+          label: 'نه',
+        },
+        {
+          id: 'o3',
+          label: 'هشت',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«هفت»: معنای «なな» است؛ «はち» یک عدد پس از آن است.',
+        o2: '«نه»: معنای «きゅう» است؛ «はち» پیش از آن می‌آید.',
+      },
+      feedback: {
+        f1Fa: 'شمردنِ یک تا ده را یک بار با خودت بگو؛ به جایگاهِ این عدد در شمارش دقت کن.',
+        f2HintFa: 'این عدد در شمارش میان «なな» و «きゅう» می‌آید؛ فارسیِ آن کدام گزینه است؟',
+        f3ExplainFa:
+          'پاسخ: «هشت». «はち» عددِ هشت است: «なな、はち、きゅう» یعنی «هفت، هشت، نه». مثال دوم: «ご» یعنی «پنج».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-20-vocab-numbers-q5': {
+      id: 'ex-stn-l02-20-vocab-numbers-q5',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-20-vocab-numbers:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'کدام واژه «هزار» است؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'せん',
+        },
+        {
+          id: 'o2',
+          label: 'ひゃく',
+        },
+        {
+          id: 'o3',
+          label: 'じゅう',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«ひゃく»: این واژه «صد» است؛ از هزار کوچک‌تر است.',
+        o3: '«じゅう»: این واژه «ده» است؛ کوچک‌ترین واحدِ این سه‌تا است.',
+      },
+      feedback: {
+        f1Fa: 'سه گزینه واحدِ عدد هستند؛ هر یک را جداگانه بلند بخوان.',
+        f2HintFa:
+          'به بزرگیِ هر واحد فکر کن و فارسیِ هر گزینه را جداگانه برای خودت بگو؛ کدام‌یک با واژهٔ پرسیده‌شده یکی است؟',
+        f3ExplainFa: 'پاسخ: «せん». «せん» هزار، «ひゃく» صد و «じゅう» ده است. مثال دوم: «まん» ده‌هزار است.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-20-vocab-numbers-c2': {
+      id: 'ex-stn-l02-20-vocab-numbers-c2',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-20-vocab-numbers:collocation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: '«まん» یعنی چه؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'هزار',
+        },
+        {
+          id: 'o2',
+          label: 'ده‌هزار',
+        },
+        {
+          id: 'o3',
+          label: 'صد',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«هزار»: معنای «せん» است؛ «まん» ده برابرِ آن است.',
+        o3: '«صد»: معنای «ひゃく» است؛ «まん» از آن بسیار بزرگ‌تر است.',
+      },
+      feedback: {
+        f1Fa: 'هر گزینه را جداگانه بخوان و به خودت بپرس: این واحد چند صفر دارد؟',
+        f2HintFa:
+          'هر گزینه را جداگانه به فارسی بخوان و فارسیِ واحدِ پرسیده‌شده را در ذهنت بگو؛ کدام گزینه با آن یکی است؟',
+        f3ExplainFa: 'پاسخ: «ده‌هزار». «まん» ده‌هزار است و از «ひゃく» و «せん» بزرگ‌تر. مثال دوم: «せん» هزار است.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-20-vocab-numbers-b1': {
+      id: 'ex-stn-l02-20-vocab-numbers-b1',
       type: 'word-order',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-20-vocab-numbers:build',
       assessesConcepts: [],
       difficulty: 2,
-      promptFa:
-        'کیم‌سان می‌پرسد کدام‌یک چترِ اوست. چترِ او روی میز خودِ توست و به آن اشاره می‌کنی. جملهٔ پاسخِ تو را بساز.',
+      promptFa: 'از هفت تا ده را به ژاپنی به ترتیب بشمار؛ کاشی‌ها را مرتب کن.',
       chunks: [
         {
           id: 't0',
-          ja: 'キムさんの',
+          ja: 'なな',
         },
         {
           id: 't1',
-          ja: 'かさは',
+          ja: 'はち',
+        },
+        {
+          id: 't2',
+          ja: 'きゅう',
+        },
+        {
+          id: 't3',
+          ja: 'じゅう',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'به بازهٔ اعدادِ خواسته‌شده فکر کن: از هفت تا ده؛ هر کاشی کدام عدد است؟',
+        f2HintFa: 'هر کاشی را جدا بخوان و معنای فارسیِ آن را بگو؛ سپس شمارشِ هفت تا ده را با آن‌ها بازگو کن.',
+        f3ExplainFa:
+          'پاسخ: «なな、はち、きゅう、じゅう». «なな» هفت، «はち» هشت، «きゅう» نه و «じゅう» ده است. مثال دوم: «よん、ご、ろく» یعنی «چهار، پنج، شش».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-21-grammar-numbers-f2': {
+      id: 'ex-stn-l02-21-grammar-numbers-f2',
+      type: 'gist-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-21-grammar-numbers:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'به دنبال واژه‌ای بگرد که «پنجاه» را می‌گوید؛ کدام است؟',
+      promptJa: 'じゅうご・ごじゅう',
+      promptJaReading: 'juugo, gojuu',
+      options: [
+        {
+          id: 'o1',
+          label: 'じゅう',
+        },
+        {
+          id: 'o2',
+          label: 'ごじゅう',
+        },
+        {
+          id: 'o3',
+          label: 'じゅうご',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«じゅう»: این واژه تنها «ده» است و عددِ دیگری با آن نیامده است.',
+        o3: '«じゅうご»: این عدد «پانزده» است؛ در آن «じゅう» پیش از «ご» آمده و ده را به پنج افزوده است.',
+      },
+      feedback: {
+        f1Fa: 'هر گزینه را جداگانه به فارسی بگو؛ هر عدد چند «ده‌تا» و چند «یک‌تا» دارد؟',
+        f2HintFa: 'هر عدد را دو بخش کن و معنای هر بخش را جدا بگو؛ کدام گزینه با معنای خواسته‌شده یکی است؟',
+        f3ExplainFa:
+          'پاسخ: «ごじゅう». «じゅう» پس از عدد بیاید، ده‌تا از آن عدد می‌سازد: «ごじゅう» یعنی پنجاه. مثال دوم: «さんじゅう» یعنی سی.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-21-grammar-numbers-m2': {
+      id: 'ex-stn-l02-21-grammar-numbers-m2',
+      type: 'response-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-21-grammar-numbers:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: '«さんじゅうよん» چند است؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'چهل‌وسه',
+        },
+        {
+          id: 'o2',
+          label: 'چهارده',
+        },
+        {
+          id: 'o3',
+          label: 'سی‌وچهار',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«چهل‌وسه»: این معنی «よんじゅうさん» است؛ در آن «よん» پیش از «じゅう» آمده و چهل می‌سازد.',
+        o2: '«چهارده»: این معنی «じゅうよん» است؛ در آن «ده‌تا» نیست و فقط ده به چهار افزوده شده است.',
+      },
+      feedback: {
+        f1Fa: 'عدد را به «چند ده‌تا» و «چند یکی» بخش کن.',
+        f2HintFa: 'هر بخشِ ژاپنیِ عدد را جداگانه به فارسی بگو؛ چند ده‌تا و چند یکی شد؟',
+        f3ExplainFa:
+          'پاسخ: «سی‌وچهار». سه ده‌تا «さんじゅう» می‌شود و «よん» چهار را می‌افزاید. مثال دوم: «よんじゅうご» یعنی چهل‌وپنج.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-21-grammar-numbers-c2': {
+      id: 'ex-stn-l02-21-grammar-numbers-c2',
+      type: 'word-order',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-21-grammar-numbers:contrast',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'دربارهٔ محلِ کارِ خودت حرف می‌زنی: «شرکتِ من طبقهٔ هفتم است». کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'わたしの かいしゃは',
+        },
+        {
+          id: 't1',
+          ja: 'なな',
+        },
+        {
+          id: 't2',
+          ja: 'かいです',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'به فارسیِ جمله فکر کن: «شرکتِ من طبقهٔ هفتم است»؛ هر کاشی را جداگانه به فارسی ترجمه کن.',
+        f2HintFa:
+          'فارسیِ هر کاشی را با بخش‌های جملهٔ فارسی بسنج؛ کدام کاشی «شرکتِ من» و کدام کاشی «طبقهٔ هفتم» را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «わたしの かいしゃは ななかいです。» «なな» هفت و «かい» پسوندِ طبقه است؛ پیش از پسوندِ شمارش «なな» می‌آید، نه «しち». مثال دوم: «きゅうかい» یعنی طبقهٔ نهم.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-21-grammar-numbers-b1': {
+      id: 'ex-stn-l02-21-grammar-numbers-b1',
+      type: 'word-order',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-21-grammar-numbers:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'عددِ سی‌وهشت را با کاشی‌ها بساز؛ کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'さん',
+        },
+        {
+          id: 't1',
+          ja: 'じゅう',
+        },
+        {
+          id: 't2',
+          ja: 'はち',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'عددِ خواسته‌شده را به «چند ده‌تا» و «چند یکی» بخش کن؛ هر کاشی کدام بخش است؟',
+        f2HintFa: 'هر کاشی را جداگانه به فارسی ترجمه کن و فارسیِ هر بخش را با دو بخشِ عددِ خواسته‌شده بسنج.',
+        f3ExplainFa:
+          'پاسخ: «さんじゅうはち». «さんじゅう» سی است و «はち» هشت را می‌افزاید. مثال دوم: «ごじゅういち» یعنی پنجاه‌ویک.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-22-vocab-counting-m1': {
+      id: 'ex-stn-l02-22-vocab-counting-m1',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-22-vocab-counting:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'کدام واژهٔ این جمله «دو نفر» را می‌رساند؟',
+      promptJa: 'わたしの かぞくは ふたりです。',
+      promptJaReading: 'watashi no kazoku wa futari desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'かぞく',
+        },
+        {
+          id: 'o2',
+          label: 'わたし',
+        },
+        {
+          id: 'o3',
+          label: 'ふたり',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«かぞく»: این واژه «خانواده» است و موضوعِ جمله؛ تعدادِ اعضای آن را نمی‌گوید.',
+        o2: '«わたし»: این واژه «من» است و خانواده را به گوینده وصل می‌کند؛ عدد نیست.',
+      },
+      feedback: {
+        f1Fa: 'جمله را برای خودت بخوان و فارسیِ هر گزینه را جداگانه بگو.',
+        f2HintFa: 'فارسیِ هر گزینه را جداگانه بگو و با معنای خواسته‌شده بسنج؛ کدام واژه همان معنا را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «ふたり». «ふたり» دو نفر است و برای شمارشِ آدم‌ها به‌کار می‌رود. مثال دوم: «わたしと ははの ふたりです。» یعنی «من و مادرم، دو نفر».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-22-vocab-counting-m2': {
+      id: 'ex-stn-l02-22-vocab-counting-m2',
+      type: 'gist-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-22-vocab-counting:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'کدام واژه «در مجموع» را می‌رساند؟',
+      promptJa: 'かぞくは ぜんぶで ふたりです。',
+      promptJaReading: 'kazoku wa zenbu de futari desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'ぜんぶで',
+        },
+        {
+          id: 'o2',
+          label: 'ふたり',
+        },
+        {
+          id: 'o3',
+          label: 'かぞくは',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«ふたり»: این واژه «دو نفر» است و تعداد را می‌گوید؛ چیزی را جمع‌بندی نمی‌کند.',
+        o3: '«かぞくは»: این واژه موضوعِ جمله است و دربارهٔ کلِ گروه و جمع‌بندیِ تعداد حرف نمی‌زند.',
+      },
+      feedback: {
+        f1Fa: 'جمله را آرام بخوان و فارسیِ هر گزینه را جداگانه بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن؛ کدام‌یک با معنای خواسته‌شده یکی است؟',
+        f3ExplainFa:
+          'پاسخ: «ぜんぶで». «ぜんぶ» یعنی «همه» و «ぜんぶで» یعنی «در مجموع» و پیش از تعداد می‌آید. مثال دوم: «ラジさんの かぞくは ぜんぶで ふたりです» یعنی «خانوادهٔ راج‌سان در مجموع دو نفر است»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-22-vocab-counting-c1': {
+      id: 'ex-stn-l02-22-vocab-counting-c1',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-22-vocab-counting:collocation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'در «わたしと つま» واژهٔ «と» چه کار می‌کند؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'همه را می‌گوید',
+        },
+        {
+          id: 'o2',
+          label: 'دو اسم را به هم وصل می‌کند',
+        },
+        {
+          id: 'o3',
+          label: 'تعداد را می‌پرسد',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«همه را می‌گوید»: این کارِ «ぜんぶ» است؛ «と» میان دو اسم می‌نشیند و جمع‌بندیِ تعداد نمی‌کند.',
+        o3: '«تعداد را می‌پرسد»: این کارِ «なんにん» است؛ «と» در این جمله دو اسمِ «わたし» و «つま» را کنار هم آورده و پرسش نیست.',
+      },
+      feedback: {
+        f1Fa: 'عبارت «わたしと つま» را یک بار بلند بخوان و فارسیِ آن را برای خودت بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی بخوان و با معنای عبارت بسنج؛ کدام‌یک با آن می‌خواند؟',
+        f3ExplainFa:
+          'پاسخ: «دو اسم را به هم وصل می‌کند». «と» میان دو اسم می‌آید و آن‌ها را با هم می‌آورد. مثال دوم: «ちちと はは» یعنی «پدر و مادر».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-22-vocab-counting-b1': {
+      id: 'ex-stn-l02-22-vocab-counting-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-22-vocab-counting:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'از کاشی‌ها جمله‌ای بساز که یعنی «خانواده‌ام دو نفر است: من و مادرم»',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'かぞくは',
+        },
+        {
+          id: 't1',
+          ja: 'わたしと',
+        },
+        {
+          id: 't2',
+          ja: 'ははの',
+        },
+        {
+          id: 't3',
+          ja: 'ふたりです',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'جمله دربارهٔ خانوادهٔ توست و می‌گوید آن خانواده از چه کسانی تشکیل شده است؛ هر کاشی را جداگانه به فارسی ترجمه کن.',
+        f2HintFa:
+          'فارسیِ هر کاشی را با بخش‌های جملهٔ فارسی بسنج؛ کدام کاشی موضوع است، کدام کاشی دو نفر را نام می‌برد و کدام کاشی تعداد را می‌گوید؟',
+        f3ExplainFa:
+          'پاسخ: «かぞくは わたしと ははの ふたりです。» «かぞくは» موضوع است، «と» دو اسم را وصل می‌کند و «の» آن‌ها را به «ふたり» می‌رساند. مثال دوم: «わたしと ちちの ふたりです。» یعنی «من و پدرم، دو نفر».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-23-expr-family-m1': {
+      id: 'ex-stn-l02-23-expr-family-m1',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-23-expr-family:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: '«ごかぞくは なんにんですか。» را با چه هدفی می‌پرسی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'پرسیدنِ نامِ اعضای خانواده',
+        },
+        {
+          id: 'o2',
+          label: 'پرسیدنِ شغلِ اعضای خانواده',
+        },
+        {
+          id: 'o3',
+          label: 'پرسیدنِ تعدادِ خانوادهٔ شنونده',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«پرسیدنِ نامِ اعضای خانواده»: برای پرسیدنِ هویت از «だれ» بهره می‌گیریم؛ این عبارت دربارهٔ تعداد است، نه نام.',
+        o2: '«پرسیدنِ شغلِ اعضای خانواده»: شغل با «しごと» پرسیده می‌شود؛ در این عبارت هیچ واژه‌ای دربارهٔ کار نیست.',
+      },
+      feedback: {
+        f1Fa: 'عبارت را دوباره بلند بخوان و هر واژهٔ آن را جداگانه به فارسی بگو.',
+        f2HintFa:
+          'هر گزینه را جداگانه بخوان و از خودت بپرس: برای پاسخِ این گزینه چه چیزی لازم است — یک عدد، یک نام یا یک شغل؟ سپس معنای واژه‌های عبارت را با آن بسنج.',
+        f3ExplainFa:
+          'پاسخ: «پرسیدنِ تعدادِ خانوادهٔ شنونده». «なんにん» یعنی «چند نفر» و کلِ عبارت تعدادِ خانوادهٔ شنونده را می‌پرسد. مثال دوم: «ラジさんの ごかぞくは なんにんですか。» یعنی «خانوادهٔ راج‌سان چند نفر است؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-23-expr-family-c1': {
+      id: 'ex-stn-l02-23-expr-family-c1',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-23-expr-family:collocation',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'می‌خواهی بدانی شخصِ روی عکس کیست. کدام پرسش را به‌کار می‌بری؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'このひとは だれですか。',
+        },
+        {
+          id: 'o2',
+          label: 'ごかぞくは なんにんですか。',
+        },
+        {
+          id: 'o3',
+          label: 'おかあさんですか。',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«ごかぞくは なんにんですか。»: این پرسش تعدادِ خانواده را می‌شمارد و دربارهٔ هویتِ یک شخص نیست.',
+        o3: '«おかあさんですか。»: این یک پرسشِ بله‌وخیر دربارهٔ مادر است؛ پاسخِ آن «بله» یا «نه» است، نه نامِ شخص.',
+      },
+      feedback: {
+        f1Fa: 'به خواستهٔ خودت نگاه کن: می‌خواهی بدانی چند نفر هستند یا این شخص کیست؟',
+        f2HintFa: 'هر گزینه را به فارسی ترجمه کن؛ کدام‌یک پاسخش یک نام یا «مادر، برادر، …» است و کدام‌یک پاسخش یک عدد؟',
+        f3ExplainFa:
+          'پاسخ: «このひとは だれですか。» یعنی «این شخص کیست؟»؛ «だれ» هویت را می‌پرسد و «なんにん» تعداد را. مثال دوم: «そのひとは だれですか。» یعنی «آن شخص کیست؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-23-expr-family-b1': {
+      id: 'ex-stn-l02-23-expr-family-b1',
+      type: 'word-order',
+      targetSkill: 'vocab',
+      targetConcept: 'n5-lesson-02:stn-l02-23-expr-family:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'جمله‌ای که «خانوادهٔ راج‌سان چند نفر است؟» را می‌گوید را با کاشی‌ها بساز.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'ラジさんの',
+        },
+        {
+          id: 't1',
+          ja: 'ごかぞくは',
+        },
+        {
+          id: 't2',
+          ja: 'なんにん',
+        },
+        {
+          id: 't3',
+          ja: 'ですか',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'معنای فارسی چهار بخش دارد: صاحبِ آن، خانواده، بخشِ پرسشی و پایانِ مؤدبانه؛ هر بخش را در کاشی‌ها پیدا کن.',
+        f2HintFa:
+          'هر کاشی را جداگانه به فارسی ترجمه کن و با چهار بخشِ جملهٔ فارسی بسنج؛ کدام کاشی صاحبِ خانواده، کدام خودِ خانواده، کدام پرسش و کدام پایان است؟',
+        f3ExplainFa:
+          'پاسخ: «ラジさんの ごかぞくは なんにんですか。» یعنی «خانوادهٔ راج‌سان چند نفر است؟»: «の» خانواده را به صاحبش وصل می‌کند و «は» موضوع را نشان می‌دهد. مثال دوم: «あんどうさんの ごかぞくは なんにんですか。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-24-grammar-counting-f2': {
+      id: 'ex-stn-l02-24-grammar-counting-f2',
+      type: 'response-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-24-grammar-counting:function',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'آندو می‌گوید «ぜんぶで 4 にんです。» خانوادهٔ او در مجموع چند نفر است؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'چهار نفر',
+        },
+        {
+          id: 'o2',
+          label: 'دو نفر',
+        },
+        {
+          id: 'o3',
+          label: 'سه نفر',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«دو نفر»: این تعدادِ خانوادهٔ راج‌سان است؛ آندو دربارهٔ خانوادهٔ خودش حرف می‌زند.',
+        o3: '«سه نفر»: این تعدادِ پدر، مادر و برادر است؛ آندو خودش را هم می‌شمارد.',
+      },
+      feedback: {
+        f1Fa: 'جملهٔ آندو را دوباره بلند بخوان و فارسیِ هر بخش را جداگانه بگو.',
+        f2HintFa: 'آندو تعداد را با یک عدد گفت؛ هر گزینه را جداگانه به فارسی بخوان — کدام‌یک با آن عدد یکی است؟',
+        f3ExplainFa:
+          'پاسخ: «چهار نفر». «にん» آدم را می‌شمارد و «4» چهار است: «ぜんぶで 4 にんです» یعنی «در مجموع چهار نفر است». مثال دوم: «2 にん» یعنی «دو نفر».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-24-grammar-counting-m2': {
+      id: 'ex-stn-l02-24-grammar-counting-m2',
+      type: 'gist-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-24-grammar-counting:meaning',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'کدام واژه «هفت نفر» را می‌رساند؟',
+      promptJa:
+        'ラジさんの ごかぞくは ふたりです。あんどうさんの ごかぞくは よにんです。わたしの かぞくは ななにんです。',
+      promptJaReading:
+        'raji san no gokazoku wa futari desu. andou san no gokazoku wa yo nin desu. watashi no kazoku wa nana nin desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'ふたり',
+        },
+        {
+          id: 'o2',
+          label: 'ななにん',
+        },
+        {
+          id: 'o3',
+          label: 'よにん',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«ふたり»: این واژه «دو نفر» است و در جملهٔ نخست آمده؛ برای دو نفر به‌کار می‌رود، نه هفت نفر.',
+        o3: '«よにん»: این شکل «چهار نفر» است و در جملهٔ دوم آمده؛ عددِ خواسته‌شده هفت است.',
+      },
+      feedback: {
+        f1Fa: 'هر جمله را جداگانه بخوان و تعدادِ هر گروه را به فارسی بگو.',
+        f2HintFa: 'به عددِ خواسته‌شده فکر کن؛ در کدام جمله همین عدد آمده است و واژهٔ آن جمله کدام است؟',
+        f3ExplainFa:
+          'پاسخ: «ななにん». «なな» هفت است و «にん» پسوندِ شمارش آدم‌ها. مثال دوم: «きゅうにん» یعنی نه نفر.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-24-grammar-counting-c2': {
+      id: 'ex-stn-l02-24-grammar-counting-c2',
+      type: 'response-select',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-24-grammar-counting:contrast',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'برای «سه نفر» کدام شکل درست است؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'にんさん',
+        },
+        {
+          id: 'o2',
+          label: 'ごにん',
+        },
+        {
+          id: 'o3',
+          label: 'さんにん',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«にんさん»: ترتیب برعکس است؛ «にん» پسوند است و پس از عدد می‌آید، نه پیش از آن.',
+        o2: '«ごにん»: این شکل «پنج نفر» است؛ عددِ خواسته‌شده سه است.',
+      },
+      feedback: {
+        f1Fa: 'هر گزینه را جداگانه بلند بخوان و فارسیِ هر یک را برای خودت بگو.',
+        f2HintFa: 'عددِ خواسته‌شده را در شمارشِ یک تا ده پیدا کن و ببین در کدام گزینه همین عدد آمده است.',
+        f3ExplainFa: 'پاسخ: «さんにん». قاعده: عدد و «にん»؛ «さん» سه است. مثال دوم: «ごにん» یعنی پنج نفر.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-24-grammar-counting-b1': {
+      id: 'ex-stn-l02-24-grammar-counting-b1',
+      type: 'word-order',
+      targetSkill: 'grammar',
+      targetConcept: 'n5-lesson-02:stn-l02-24-grammar-counting:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'خانوادهٔ تو شش نفر است. با «ぜんぶで» پاسخ بده؛ کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'かぞくは',
+        },
+        {
+          id: 't1',
+          ja: 'ぜんぶで',
+        },
+        {
+          id: 't2',
+          ja: 'ろくにん',
+        },
+        {
+          id: 't3',
+          ja: 'です',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'به فارسیِ جمله فکر کن: «خانواده‌ام در مجموع شش نفر است»؛ هر بخشش در ژاپنی چه می‌شود؟',
+        f2HintFa: 'هر کاشی را جداگانه به فارسی ترجمه کن و فارسیِ هر یک را با بخش‌های جملهٔ فارسی بسنج.',
+        f3ExplainFa:
+          'پاسخ: «かぞくは ぜんぶで ろくにんです。» «かぞくは» موضوع، «ぜんぶで» «در مجموع» و «ろくにん» شش نفر است. مثال دوم: «かぞくは ぜんぶで よにんです。» یعنی «خانواده‌ام در مجموع چهار نفر است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p1': {
+      id: 'ex-stn-l02-25-practice-p1',
+      type: 'cloze',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'جای خالی را پر کن. دربارهٔ پدرِ خودت حرف می‌زنی: «پدرِ من است».',
+      promptJa: 'わたしの ＿＿ です。',
+      promptJaReading: 'watashi no ____ desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'あに',
+        },
+        {
+          id: 'o2',
+          label: 'ちち',
+        },
+        {
+          id: 'o3',
+          label: 'はは',
+        },
+      ],
+      correctOptionId: 'o2',
+      clozeTokens: ['わたしの', null, 'です。'],
+      distractorRationaleFa: {
+        o1: '«あに» یعنی «برادر بزرگ‌ترِ خودم»؛ این واژه هم دربارهٔ خانوادهٔ خودِ گوینده است، اما جمله دربارهٔ پدر است.',
+        o3: '«はは» یعنی «مادرِ خودم»؛ این واژه هم دربارهٔ خانوادهٔ خودِ گوینده است، اما جمله دربارهٔ پدر است.',
+      },
+      feedback: {
+        f1Fa: 'به فارسیِ جمله نگاه کن: دربارهٔ کدام عضو خانواده است و دربارهٔ خانوادهٔ خودِ توست یا خانوادهٔ دیگری؟',
+        f2HintFa: 'هر یک را جدا بخوان و فارسی‌اش را بگو؛ کدام واژه با معنای فارسیِ جمله یکی است؟',
+        f3ExplainFa: 'پاسخ: «ちち». «ちち» پدرِ خودِ گوینده است. مثال دوم: «わたしの つまです。» یعنی «همسرِ من است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p2': {
+      id: 'ex-stn-l02-25-practice-p2',
+      type: 'meaning-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'همکارِ تو می‌گوید «かいしゃは おなじですね。» او چه می‌خواهد؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'بپرسد که شرکتش کدام است',
+        },
+        {
+          id: 'o2',
+          label: 'بگوید که شرکتش یکسان نیست',
+        },
+        {
+          id: 'o3',
+          label: 'مطمئن شود که شرکت‌تان یکسان است',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«بپرسد که شرکتش کدام است»: این کارِ جملهٔ پرسشی با «ですか» است؛ در این جمله «か» نیامده و گوینده پاسخِ بله یا نه نمی‌خواهد.',
+        o2: '«بگوید که شرکتش یکسان نیست»: این کارِ شکل منفی با «では ありません» است؛ جمله خبری است و چیزی را رد نمی‌کند.',
+      },
+      feedback: {
+        f1Fa: 'جملهٔ ژاپنی را یک بار بلند بخوان و فارسیِ هر واژه را جداگانه بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی بخوان و با معنای جملهٔ ژاپنی بسنج؛ کدام گزینه با آن می‌خواند؟',
+        f3ExplainFa:
+          'پاسخ: «مطمئن شود که شرکت‌تان یکسان است». «ね» در پایان جمله تأیید می‌گیرد. مثال دوم: «しごとは おなじですね。» یعنی «کار یکسان است، نه؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p3': {
+      id: 'ex-stn-l02-25-practice-p3',
+      type: 'word-order',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'کیفِ راج‌سان را نشان می‌دهی: «کیفِ راج‌سان این است». کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'ラジさんの',
+        },
+        {
+          id: 't1',
+          ja: 'かばんは',
         },
         {
           id: 't2',
@@ -5771,588 +7682,26 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       ],
       correctOrder: ['t0', 't1', 't2', 't3'],
       feedback: {
-        f1Fa: 'کیم‌سان دربارهٔ چه چیزی می‌پرسد و تو به کدام چیز اشاره می‌کنی؟ هر کاشی را جدا بخوان و ببین چه چیزی را نشان می‌دهد.',
+        f1Fa: 'جمله دربارهٔ کیفِ راج‌سان است و می‌گوید آن کیف کدام چیز است؛ هر کاشی را جداگانه به فارسی ترجمه کن.',
         f2HintFa:
-          'یکی از کاشی‌ها مالکِ چیز را می‌گوید و یکی از کاشی‌ها به چیزی نزدیک خودِ تو اشاره می‌کند. سپس هر ترتیب را بلند بخوان و با جمله‌های مالکیتِ این فصل مقایسه کن.',
+          'هر کاشی را جداگانه به فارسی ترجمه کن؛ کدام بخش صاحبِ کیف را می‌گوید، کدام بخش خودِ کیف را و کدام بخش «این است» را می‌سازد؟',
         f3ExplainFa:
-          'پاسخ: «キムさんの かさは これです。» قاعده: «の» مالک را به اسم می‌چسباند و «は» نشانِ موضوع است؛ چیزی نزدیک خودِ گوینده با «これ» تنها می‌آید. مثال: «これは キムさんの しんぶんです。»',
+          'پاسخ: «ラジさんの かばんは これです。» «ラジさんの» صاحبِ کیف، «かばんは» خودِ کیف به‌عنوان موضوع و «これです» «این است». مثال دوم: «これは わたしの かさです。» یعنی «این چترِ من است».',
       },
       assessmentRole: 'practice',
     },
-    'ex-stn-l02a-17-opt-review-v6': {
-      id: 'ex-stn-l02a-17-opt-review-v6',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'کیم‌سان کیفِ گم‌شده‌اش را روی میز تو می‌بیند و آن را می‌شناسد. جمله‌اش را با یک واژهٔ کوتاه شروع می‌کند. جمله را کامل کن.',
-      promptJa: '＿＿ 、これ、わたしの かばんです。',
-      options: [
-        {
-          id: 'o1',
-          label: 'ああ',
-        },
-        {
-          id: 'o2',
-          label: 'はい',
-        },
-        {
-          id: 'o3',
-          label: 'そうですか',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: [null, '、これ、わたしの', 'かばんです。'],
-      distractorRationaleFa: {
-        o2: '«はい» یعنی «بله» و پاسخ یک پرسش است؛ کیم‌سان به پرسشی پاسخ نمی‌دهد.',
-        o3: '«そうですか» یعنی «این‌طور است؟» و واکنش به خبری تازه است؛ کیم‌سان چیزی را پیدا کرده و می‌شناسد، نه اینکه خبری شنیده باشد.',
-      },
-      feedback: {
-        f1Fa: 'کیم‌سان در این جمله چیزی را رد می‌کند، به خبری واکنش می‌دهد یا چیزی را می‌شناسد؟',
-        f2HintFa:
-          'هر گزینه را در آغاز جمله بگذار و بلند بخوان؛ کدام‌یک با لحظه‌ای که کیم‌سان چیزی را پیدا می‌کند و می‌شناسد می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ «ああ» است. قاعده: «ああ» واژهٔ شناختن و فهمیدن است و در آغاز جمله می‌آید تا نشان دهد چیزی را شناخته‌ای. مثال: «ああ、ラジさん、こんにちは。» یعنی «آه، راج‌سان، سلام».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-17-opt-review-v7': {
-      id: 'ex-stn-l02a-17-opt-review-v7',
+    'ex-stn-l02-25-practice-p4': {
+      id: 'ex-stn-l02-25-practice-p4',
       type: 'response-select',
       targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
       assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'کیم‌سان در را باز نگه می‌دارد و می‌گوید: «どうぞ はいってください。» تو در پاسخ چه می‌گویی؟',
+      difficulty: 3,
+      promptFa: 'میزبانت در را باز می‌کند و می‌گوید «どうぞ はいってください。» تو هنگام وارد شدن چه می‌گویی؟',
       options: [
         {
           id: 'o1',
           label: 'おじゃまします。',
-        },
-        {
-          id: 'o2',
-          label: 'どうぞ。',
-        },
-        {
-          id: 'o3',
-          label: 'こんにちは。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'این را میزبان هنگام تعارف چیزی می‌گوید؛ کیم‌سان تو را دعوت کرده است و اکنون پاسخ از سوی مهمان می‌آید.',
-        o3: 'این را هنگام دیدار و سلام کردن می‌گویند؛ تو در پاسخ به یک دعوت، جملهٔ ویژهٔ وارد شدن را می‌گویی.',
-      },
-      feedback: {
-        f1Fa: 'کیم‌سان با این جمله از تو چه می‌خواهد؟ تو هنوز پشت در ایستاده‌ای یا داخل هستی؟',
-        f2HintFa:
-          'هر عبارت را از زبان خودت بخوان و با وضعیت در بسنج: کیم‌سان در را باز نگه داشته و منتظر توست. کدام عبارت با این لحظه می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ «おじゃまします。» است. قاعده: مهمان هنگام وارد شدن به خانه یا اتاق کسی «おじゃまします» می‌گوید. مثال: «どうぞ はいってください。» «おじゃまします。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-17-opt-review-v8': {
-      id: 'ex-stn-l02a-17-opt-review-v8',
-      type: 'response-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'می‌خواهی بگویی «دانشگاهِ من». کدام جمله درست است؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'わたしの だいがくです。',
-        },
-        {
-          id: 'o2',
-          label: 'だいがくの わたしです。',
-        },
-        {
-          id: 'o3',
-          label: 'わたしは だいがくです。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'در ژاپنی اول مالک («わたしの») و بعد اسم («だいがく») می‌آید؛ این جمله می‌گوید «منِ دانشگاه».',
-        o3: 'در این جمله به‌جای نشانِ پیوند «の»، نشانِ موضوع «は» آمده و جمله می‌گوید «من دانشگاه هستم».',
-      },
-      feedback: {
-        f1Fa: 'هر گزینه را جدا بخوان و دو اسمِ آن را پیدا کن: کدام مالک است و کدام چیزِ متعلق به او؟',
-        f2HintFa:
-          'به نقش هر واژه در هر گزینه نگاه کن و هر ساختار را با آنچه در فارسی برای «دانشگاهِ من» به کار می‌بری مقایسه کن؛ جمله‌ای را انتخاب کن که «دانشگاهِ من» را درست برساند.',
-        f3ExplainFa:
-          'پاسخ «わたしの だいがくです。» است. قاعده: مالک، سپس «の»، سپس اسم. مثال: «ラジさんの かさです。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-17-opt-review-v9': {
-      id: 'ex-stn-l02a-17-opt-review-v9',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'کیم‌سان هم از همان شرکت کار می‌کند. جمله را کامل کن.',
-      promptJa: 'キムさんも ＿＿ かいしゃの ひとです。',
-      options: [
-        {
-          id: 'o1',
-          label: 'おなじ',
-        },
-        {
-          id: 'o2',
-          label: 'あの',
-        },
-        {
-          id: 'o3',
-          label: 'どの',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: ['キムさんも', null, 'かいしゃの', 'ひとです。'],
-      distractorRationaleFa: {
-        o2: 'کسی که به‌جای «برابر بودن» فقط اشاره کند این را انتخاب می‌کند؛ «あの» یعنی «آن» و «برابر بودن» را نمی‌رساند.',
-        o3: 'کسی که جملهٔ خبری را با پرسش اشتباه بگیرد این را انتخاب می‌کند؛ «どの» پرسش می‌سازد.',
-      },
-      feedback: {
-        f1Fa: 'کیم‌سان و یامادا از یک شرکت‌اند؛ جمله چه چیزی را دربارهٔ کیم‌سان می‌گوید؟',
-        f2HintFa: 'هر گزینه را در جای خالی بگذار و جمله را بلند بخوان؛ کدام‌یک با معنای فارسیِ جمله می‌خواند؟',
-        f3ExplainFa:
-          'پاسخ «おなじ» است. قاعده: «おなじ» پیش از اسم می‌آید و می‌گوید آن چیز با چیز دیگری یکسان است. مثال: «おなじ しごとです。» یعنی «کارِ یکسان است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-17-opt-review-v10': {
-      id: 'ex-stn-l02a-17-opt-review-v10',
-      type: 'cloze',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'روزنامه‌ای در دست خودِ توست و به آن اشاره می‌کنی و می‌گویی روزنامهٔ تو همین است. جمله را کامل کن.',
-      promptJa: 'わたしの ＿＿ は これです。',
-      options: [
-        {
-          id: 'o1',
-          label: 'しんぶん',
-        },
-        {
-          id: 'o2',
-          label: 'ざっし',
-        },
-        {
-          id: 'o3',
-          label: 'しゃしん',
-        },
-      ],
-      correctOptionId: 'o1',
-      clozeTokens: ['わたしの', null, 'は', 'これです。'],
-      distractorRationaleFa: {
-        o2: '«ざっし» یعنی مجله و نشریهٔ دیگری است؛ این چیز هر روز چاپ می‌شود و اخبار دارد.',
-        o3: '«しゃしん» یعنی عکس؛ این چیز خبر دارد و هر روز چاپ می‌شود، تصویر نیست.',
-      },
-      feedback: {
-        f1Fa: 'در این جمله جای خالی نام یک چیز است. آن چیز در دست توست؛ نام ژاپنی‌اش کدام است؟',
-        f2HintFa:
-          'سه نامِ چیزِ کاغذی را در ذهن مرور کن: کدام‌یک هر روز چاپ می‌شود و کدام هر ماه یا هر هفته؟ نامِ همان چیزی را انتخاب کن که در دست داری.',
-        f3ExplainFa:
-          'پاسخ «しんぶん» است. قاعده: «しんぶん» یعنی روزنامه و «ざっし» یعنی مجله. مثال: «わたしの しんぶんは あれです。» یعنی «روزنامهٔ من آن است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-17-opt-review-v11': {
-      id: 'ex-stn-l02a-17-opt-review-v11',
-      type: 'response-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:item',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'کیم‌سان چتری را که جا گذاشته بودی به تو می‌دهد. تو سپاس می‌گویی و او مؤدبانه پاسخ می‌دهد. او کدام واژه را می‌گوید؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'いいえ。',
-        },
-        {
-          id: 'o2',
-          label: 'はい。',
-        },
-        {
-          id: 'o3',
-          label: 'そうですか。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'این را برای تأیید حرفِ کسی یا پاسخ «بله» دادن به یک پرسش می‌گویند؛ تو چیزی نپرسیده‌ای، سپاس گفته‌ای و کیم‌سان چیزی را تأیید نمی‌کند.',
-        o3: 'این را وقتی می‌گویند که خبری تازه می‌شنوند و به آن واکنش نشان می‌دهند؛ کیم‌سان خبری نشنیده است، سپاسی شنیده و پاسخ مؤدبانهٔ آن را می‌دهد.',
-      },
-      feedback: {
-        f1Fa: 'به حرفِ خودت نگاه کن: پیش از این لحظه تو به کیم‌سان چه گفتی و او اکنون در پاسخ به چه چیزی حرف می‌زند؟',
-        f2HintFa: 'هر گزینه را در دهان کیم‌سان بگذار و بلند بخوان؛ کدام‌یک پاسخ مؤدبانهٔ درستی به حرفِ توست؟',
-        f3ExplainFa:
-          'پاسخ «いいえ。» است. قاعده: در پاسخ به سپاسگزاری همین واژه را به‌عنوان «خواهش می‌کنم» می‌گویی. مثال: «ラジさん： ありがとうございます。 キムさん： いいえ。»',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-stn-l02a-17-opt-review-x1': {
-      id: 'ex-stn-l02a-17-opt-review-x1',
-      type: 'response-select',
-      targetSkill: 'listening',
-      targetConcept: 'n5-lesson-02:stn-l02a-17-opt-review:exit',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'روزنامه‌ای نزدیک کیم‌سان است و او می‌پرسد آیا این روزنامه مالِ توست. تو تأیید می‌کنی که روزنامه مالِ توست. کدام جمله درست است؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'そのしんぶんは わたしの しんぶんです。',
-        },
-        {
-          id: 'o2',
-          label: 'このしんぶんは わたしの しんぶんです。',
-        },
-        {
-          id: 'o3',
-          label: 'あれしんぶんは わたしの しんぶんです。',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'روزنامه نزدیک گوینده نیست؛ «この» برای چیزی نزدیک خودِ گوینده است.',
-        o3: '«あれ» تنها می‌آید و به اسم نمی‌چسبد؛ برای چیزی دور با اسم «あの» می‌آید.',
-      },
-      feedback: {
-        f1Fa: 'روزنامه نسبت به تو و کیم‌سان کجاست: نزدیک تو، نزدیک او، یا دور از هر دو؟',
-        f2HintFa:
-          'هر جمله را از زبان خودت بخوان و با فاصلهٔ روزنامه بسنج؛ به شکلِ اشاره‌گرِ همراهِ اسم هم توجه کن: تنها می‌آید یا به اسم می‌چسبد؟',
-        f3ExplainFa:
-          'پاسخ «そのしんぶんは わたしの しんぶんです。» است. قاعده: «その» پیش از اسم می‌نشیند. مثال: «そのかさは キムさんの かさです。» یعنی «آن چترِ نزدیک تو، چترِ کیم‌سان است».',
-      },
-      assessmentRole: 'practice',
-    },
-    'ex-l02a-exit-01': {
-      id: 'ex-l02a-exit-01',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'voc-shiryoo',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'به مدارکِ کاری که در دست داری اشاره می‌کنی. جمله را کامل کن: «これは しごとの ＿＿ です。»',
-      clozeTokens: ['これは しごとの', null, 'です。'],
-      options: [
-        {
-          id: 'o1',
-          label: 'しりょう',
-        },
-        {
-          id: 'o2',
-          label: 'しごと',
-        },
-        {
-          id: 'o3',
-          label: 'かばん',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: '«しごと» یعنی «کار»؛ همان واژه پیش از جای خالی آمده و تکرارش معنا نمی‌دهد.',
-        o3: '«かばん» یعنی «کیف»؛ کیف چیزی است که مدارک را در آن می‌گذارند، نه خودِ مدارک.',
-      },
-      feedback: {
-        f1Fa: 'در این جمله دو اسم با «の» به هم وصل شده‌اند و جای خالی اسمِ آخر است؛ به چیزی که در دست داری نگاه کن.',
-        f2HintFa: 'به معنای فارسیِ جمله نگاه کن: اسمِ آخر همان چیزی است که برای کار لازم داری.',
-        f3ExplainFa:
-          'پاسخ «しりょう» است. قاعده: «しりょう» یعنی مدارک. مثال: «これは しりょうです。» یعنی «این مدارک است».',
-      },
-      assessmentRole: 'mastery_M2',
-    },
-    'ex-l02a-exit-19': {
-      id: 'ex-l02a-exit-19',
-      type: 'meaning-select',
-      targetSkill: 'expression',
-      targetConcept: 'chrk-itadakimasu',
-      assessesConcepts: [],
-      lineRef: 's-n5-lesson-02-l11',
-      difficulty: 2,
-      promptFa: 'جملهٔ «ありがとうございます。いただきます。» یعنی چه؟',
-      promptJa: 'ありがとうございます。いただきます。',
-      audioLineRef: 's-n5-lesson-02-l11',
-      options: [
-        {
-          id: 'o1',
-          label: 'ممنونم؛ با اجازه، می‌نوشم',
-        },
-        {
-          id: 'o2',
-          label: 'ممنونم؛ با اجازه، وارد می‌شوم',
-        },
-        {
-          id: 'o3',
-          label: 'خواهش می‌کنم؛ چای تعارف می‌کنم',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: '«いただきます» دربارهٔ خوردن و نوشیدن است؛ عبارتِ وارد شدن «おじゃまします» است و در این جمله نیامده.',
-        o3: 'این معنای گفتارِ میزبان است؛ گویندهٔ این جمله مهمان است که لیوان را گرفته و سپاس می‌گوید.',
-      },
-      feedback: {
-        f1Fa: 'گویندهٔ این جمله چه نقشی دارد: میزبان یا مهمان؟ و در همین لحظه چه چیزی به او داده شده است؟',
-        f2HintFa:
-          'جمله دو بخش دارد. معنای هر بخش را جدا بگو و بعد هر گزینه را بخوان؛ کدام گزینه هر دو بخش را با هم دارد؟',
-        f3ExplainFa:
-          'پاسخ «ممنونم؛ با اجازه، می‌نوشم» است. قاعده: «ありがとうございます» سپاسِ هنگامِ گرفتن چیزی است و «いただきます» را درست پیش از خوردن یا نوشیدن می‌گویند. مثال: «やまださん： おちゃです。どうぞ。 ラジさん： ありがとうございます。 いただきます。»',
-      },
-      assessmentRole: 'mastery_M1',
-    },
-    'ex-l02a-exit-20': {
-      id: 'ex-l02a-exit-20',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'voc-dare',
-      assessesConcepts: [],
-      lineRef: 's-n5-lesson-02-l12',
-      difficulty: 2,
-      promptFa: 'جملهٔ «このひとは だれですか。» یعنی چه؟',
-      promptJa: 'このひとは だれですか。',
-      audioLineRef: 's-n5-lesson-02-l12',
-      options: [
-        {
-          id: 'o1',
-          label: 'این شخص کیست؟',
-        },
-        {
-          id: 'o2',
-          label: 'آن شخصِ دور کیست؟',
-        },
-        {
-          id: 'o3',
-          label: 'این شخص از کجاست؟',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: '«この» به کسی نزدیک گوینده اشاره می‌کند؛ گوینده به شخصِ کنار خودش اشاره می‌کند، نه به کسی آن‌طرف.',
-        o3: '«だれ» دربارهٔ هویتِ شخص می‌پرسد؛ در این جمله خبری از کشور یا شهر نیست.',
-      },
-      feedback: {
-        f1Fa: 'گوینده به چه کسی اشاره می‌کند: کسی نزدیک خودش یا کسی آن‌طرف‌تر؟ و دربارهٔ آن شخص چه می‌پرسد؟',
-        f2HintFa: 'دو بخشِ پرسش را جدا بخوان: بخشِ اشاره و بخشِ پرسش. معنای هر بخش را جدا بگو و با گزینه‌ها بسنج.',
-        f3ExplainFa:
-          'پاسخ «این شخص کیست؟» است. قاعده: «この» پیش از اسم برای کسی یا چیزی نزدیک گوینده می‌آید و «だれ» یعنی «چه کسی». مثال: «このひとは キムさんです。» یعنی «این شخص کیم‌سان است».',
-      },
-      assessmentRole: 'mastery_M1',
-    },
-    'ex-l02a-exit-03': {
-      id: 'ex-l02a-exit-03',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'voc-kaisha',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'کیم‌سان به مدارکی که در دست دارد اشاره می‌کند و می‌گوید این مدارکِ شرکت است. جمله را کامل کن: «これは ＿＿ の しりょうです。»',
-      clozeTokens: ['これは', null, 'の しりょうです。'],
-      options: [
-        {
-          id: 'o1',
-          label: 'かいしゃ',
-        },
-        {
-          id: 'o2',
-          label: 'しごと',
-        },
-        {
-          id: 'o3',
-          label: 'あした',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: '«しごと» یعنی کار؛ جملهٔ کیم‌سان دربارهٔ مدارکِ شرکت بود، نه مدارکِ کار.',
-        o3: '«あした» یعنی فردا و زمان را می‌گوید؛ این واژه شرکت نیست.',
-      },
-      feedback: {
-        f1Fa: 'در این جمله دو اسم با «の» به هم وصل شده‌اند؛ جای خالی اسمِ اولی است.',
-        f2HintFa:
-          'به آنچه کیم‌سان گفته نگاه کن و ببین این چیزها را به چه چیزی نسبت داد؛ نام ژاپنیِ آن را میان گزینه‌ها پیدا کن.',
-        f3ExplainFa:
-          'پاسخ «かいしゃ» است. قاعده: «かいしゃ» یعنی شرکت و با «の» به اسم پس از خود وصل می‌شود. مثال: «おなじ かいしゃの ひとです。» یعنی «کارمندِ همان شرکت است».',
-      },
-      assessmentRole: 'mastery_M2',
-    },
-    'ex-l02a-exit-13': {
-      id: 'ex-l02a-exit-13',
-      type: 'meaning-select',
-      targetSkill: 'vocab',
-      targetConcept: 'voc-kaban',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'به کیفِ کیم‌سان که آن‌طرف دفتر است اشاره می‌کنی و می‌گویی آن کیف مالِ کیم‌سان است. جمله را کامل کن: «キムさんの ＿＿ は あれです。»',
-      clozeTokens: ['キムさんの', null, 'は あれです。'],
-      options: [
-        {
-          id: 'o1',
-          label: 'かばん',
-        },
-        {
-          id: 'o2',
-          label: 'かさ',
-        },
-        {
-          id: 'o3',
-          label: 'ざっし',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: '«かさ» یعنی چتر؛ چیزی که مدارک را در آن می‌گذارند چتر نیست.',
-        o3: '«ざっし» یعنی مجله و چیزی برای خواندن است، نه چیزی که در دست می‌گیرند و مدارک را در آن می‌گذارند.',
-      },
-      feedback: {
-        f1Fa: 'جای خالی نامِ یک چیز است و آن چیز را با «あれ» نشان می‌دهی؛ به معنای هر گزینه نگاه کن.',
-        f2HintFa:
-          'هر گزینه را در جای خالی بگذار و جمله را بخوان؛ سپس معنای هر نام را جدا بگو و با چیزی که نشان می‌دهی بسنج.',
-        f3ExplainFa:
-          'پاسخ «かばん» است. قاعده: «かばん» کیفی است که کاغذها و وسایل را در آن می‌گذاری و «かさ» یعنی چتر. مثال: «ラジさんの かばんです。» یعنی «کیفِ راج است».',
-      },
-      assessmentRole: 'mastery_M2',
-    },
-    'ex-l02a-exit-05': {
-      id: 'ex-l02a-exit-05',
-      type: 'meaning-select',
-      targetSkill: 'grammar',
-      targetConcept: 'gr-kono-sono-ano',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'کیم‌سان کنار میز تو ایستاده است و شخصِ دیگری کنار اوست. از کیم‌سان می‌پرسی آن شخصِ کنار او کیست. جمله را کامل کن: «＿＿ ひとは だれですか。»',
-      clozeTokens: [null, 'ひとは だれですか。'],
-      options: [
-        {
-          id: 'o1',
-          label: 'その',
-        },
-        {
-          id: 'o2',
-          label: 'これ',
-        },
-        {
-          id: 'o3',
-          label: 'この',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: '«これ» تنها می‌آید و پیش از اسم نمی‌نشیند؛ اینجا «ひと» بلافاصله پس از جای خالی آمده است.',
-        o3: 'آن شخص نزدیک گوینده نیست؛ «この» برای کسی یا چیزی نزدیک خودِ گوینده است.',
-      },
-      feedback: {
-        f1Fa: 'شخصِ موردِ پرسش کنار کیست: تو یا کیم‌سان؟',
-        f2HintFa:
-          'واژهٔ پس از جای خالی را بخوان: نامِ شخص است. هر گزینه را پیش از آن بگذار و جمله را بلند بخوان؛ ساختار و فاصله را با هم بسنج.',
-        f3ExplainFa:
-          'پاسخ «その» است. قاعده: با اسم، برای کسی یا چیزی نزدیک شنونده «その» می‌آید. مثال: «そのジュースは わたしの ジュースです。» یعنی «آب‌میوهٔ نزدیک تو، آب‌میوهٔ من است».',
-      },
-      assessmentRole: 'mastery_M3',
-    },
-    'ex-l02a-exit-06': {
-      id: 'ex-l02a-exit-06',
-      type: 'meaning-select',
-      targetSkill: 'grammar',
-      targetConcept: 'gr-kono-sono-ano',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'لیوان آب‌میوه‌ای آن‌طرف دفتر است و از کیم‌سان می‌پرسی آیا آب‌میوه مالِ اوست. جمله را کامل کن: «＿＿ ジュースは キムさんの ジュースですか。»',
-      clozeTokens: [null, 'ジュースは キムさんの ジュースですか。'],
-      options: [
-        {
-          id: 'o1',
-          label: 'あの',
-        },
-        {
-          id: 'o2',
-          label: 'あれ',
-        },
-        {
-          id: 'o3',
-          label: 'この',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: '«あれ» تنها می‌آید و به اسم نمی‌چسبد؛ در این جمله بلافاصله پس از جای خالی اسم «ジュース» آمده است.',
-        o3: 'آب‌میوه دور از تو و کیم‌سان است؛ «この» برای چیزی نزدیک خودِ گوینده است.',
-      },
-      feedback: {
-        f1Fa: 'آب‌میوه نسبت به تو و کیم‌سان کجاست: کنار تو، کنار او یا دور از هر دو؟',
-        f2HintFa:
-          'به واژهٔ بلافاصله پس از جای خالی نگاه کن و ببین واژه‌ای که می‌آید باید همراهِ اسم باشد یا تنها؛ سپس هر گزینه را در جمله بگذار.',
-        f3ExplainFa:
-          'پاسخ «あの» است. قاعده: با اسم و برای چیزی دور از هر دو «あの» می‌آید. مثال: «あのこうちゃは わたしの こうちゃです。» یعنی «آن چایِ سیاهِ دور، چایِ سیاهِ من است».',
-      },
-      assessmentRole: 'mastery_M3',
-    },
-    'ex-l02a-exit-07': {
-      id: 'ex-l02a-exit-07',
-      type: 'meaning-select',
-      targetSkill: 'grammar',
-      targetConcept: 'gr-kono-sono-ano',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'کیم‌سان می‌گوید دوستش هم در همین ساختمان کار می‌کند و تو می‌پرسی او کارمندِ کدام شرکت است. جمله را کامل کن: «＿＿ かいしゃの ひとですか。»',
-      clozeTokens: [null, 'かいしゃの ひとですか。'],
-      options: [
-        {
-          id: 'o1',
-          label: 'どの',
-        },
-        {
-          id: 'o2',
-          label: 'どれ',
-        },
-        {
-          id: 'o3',
-          label: 'この',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: '«どれ» تنها می‌ماند و پیش از اسم «かいしゃ» نمی‌نشیند.',
-        o3: '«この» پرسش نمی‌سازد؛ این جمله می‌خواهد بپرسد «کدام»، نه «این».',
-      },
-      feedback: {
-        f1Fa: 'در همین ساختمان چند شرکت است؛ به جای خالی و واژهٔ بلافاصله پس از آن نگاه کن.',
-        f2HintFa:
-          'برای پرسش دربارهٔ یک اسم، پیش از آن اسم چه شکلی می‌نشیند؟ هر گزینه را پیش از «かいしゃ» بگذار و پرسش را بلند بخوان.',
-        f3ExplainFa:
-          'پاسخ «どの» است. قاعده: «どの» پیش از اسم می‌آید و پرسش «کدام …؟» را می‌سازد. مثال: «どのおちゃですか。» یعنی «کدام چای؟»',
-      },
-      assessmentRole: 'mastery_M3',
-    },
-    'ex-l02a-exit-08': {
-      id: 'ex-l02a-exit-08',
-      type: 'meaning-select',
-      targetSkill: 'expression',
-      targetConcept: 'chrk-arigatou-gozaimasu',
-      assessesConcepts: [],
-      difficulty: 2,
-      promptFa: 'یامادا مدارکِ کار را به تو می‌دهد. در همان لحظه چه می‌گویی؟',
-      options: [
-        {
-          id: 'o1',
-          label: 'ありがとうございます。',
         },
         {
           id: 'o2',
@@ -6365,204 +7714,1185 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       ],
       correctOptionId: 'o1',
       distractorRationaleFa: {
-        o2: 'این را درست پیش از خوردن یا نوشیدن می‌گویند؛ اینجا چیزی برای خوردن یا نوشیدن در کار نیست.',
-        o3: 'این را پشت درِ بسته می‌گویند تا حضور را اعلام کنند؛ تو همین حالا از یامادا چیزی گرفته‌ای.',
+        o2: '«いただきます»: این عبارت را پیش از خوردن یا گرفتن چیزی می‌گویند، نه هنگام وارد شدن به خانهٔ کسی.',
+        o3: '«ごめんください»: این عبارت را هنگام رسیدن و در زدن می‌گویند، پیش از آن که در باز شود؛ حالا در باز شده است.',
       },
       feedback: {
-        f1Fa: 'یامادا چیزی را به تو داده است؛ در پاسخ به این لطف چه می‌گویی؟',
-        f2HintFa:
-          'هر گزینه را از زبان خودت بگو و با همین لحظه بسنج: مدارک همین حالا به دستت رسیده است. کدام عبارت به این لحظه می‌خواند؟',
+        f1Fa: 'به لحظه‌ای نگاه کن که در آن هستی: در باز شده و تو یک قدم مانده به داخل ایستاده‌ای.',
+        f2HintFa: 'هر یک را جدا بخوان و فارسی‌اش را بگو؛ کدام جمله برای همین لحظه ساخته شده است؟',
         f3ExplainFa:
-          'پاسخ «ありがとうございます。» است. قاعده: وقتی چیزی به تو می‌دهند یا برایت کاری می‌کنند، با «ありがとうございます» سپاس می‌گویی. مثال: وقتی کیم‌سان می‌گوید «これ、どうぞ。»، در پاسخ «ありがとうございます。» می‌گویی.',
+          'پاسخ: «おじゃまします。» این عبارت را هنگام وارد شدن به خانهٔ کسی می‌گویند. مثال دوم: میزبان می‌گوید «どうぞ はいってください。» و مهمان «おじゃまします。»',
       },
-      assessmentRole: 'mastery_M5',
+      assessmentRole: 'practice',
     },
-    'ex-l02a-exit-14': {
-      id: 'ex-l02a-exit-14',
-      type: 'response-select',
-      targetSkill: 'grammar',
-      targetConcept: 'gr-kore-sore-are',
+    'ex-stn-l02-25-practice-p5': {
+      id: 'ex-stn-l02-25-practice-p5',
+      type: 'cloze',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
       assessesConcepts: [],
-      difficulty: 2,
-      promptFa:
-        'کیف نزدیک کیم‌سان است و چتری آن‌طرف دفتر. هر دو را معرفی می‌کنی: کیف مالِ توست و چتر مالِ کیم‌سان. کدام جمله درست است؟',
+      difficulty: 3,
+      promptFa: 'جای خالی را پر کن. می‌خواهی بپرسی: «آن شخص کیست؟»',
+      promptJa: 'あのひとは ＿＿ ですか。',
+      promptJaReading: 'ano hito wa ____ desu ka',
       options: [
         {
           id: 'o1',
-          label: 'それは わたしの かばんです。あれは キムさんの かさです。',
+          label: 'これ',
         },
         {
           id: 'o2',
-          label: 'あれは わたしの かばんです。それは キムさんの かさです。',
+          label: 'だれ',
         },
         {
           id: 'o3',
-          label: 'これは わたしの かばんです。あれは キムさんの かさです。',
+          label: 'どれ',
+        },
+      ],
+      correctOptionId: 'o2',
+      clozeTokens: ['あのひとは', null, 'ですか。'],
+      distractorRationaleFa: {
+        o1: '«これ»: این واژهٔ اشاره‌ای «این» است و پرسش نمی‌سازد؛ به چیزِ نزدیک گوینده اشاره می‌کند.',
+        o3: '«どれ»: این واژه برای انتخاب میان چیزهاست، نه پرسش از هویت یک شخص.',
+      },
+      feedback: {
+        f1Fa: 'به نوع پرسش فکر کن: پرسشِ «چه کسی» با کدام واژهٔ پرسشی ساخته می‌شود؟',
+        f2HintFa: 'واژه‌های پرسشیِ این درس را جدا صدا بزن: یکی برای آدم‌ها و یکی برای چیزها؛ کدام واژه برای آدم‌هاست؟',
+        f3ExplainFa:
+          'پاسخ: «だれ». «あのひとは だれですか。» یعنی «آن شخص کیست؟»؛ «だれ» دربارهٔ هویت آدم می‌پرسد و «あの» به شخصِ دور اشاره می‌کند. مثال دوم: «このひとは だれですか。» یعنی «این شخص کیست؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p6': {
+      id: 'ex-stn-l02-25-practice-p6',
+      type: 'response-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa: 'میزبان چای می‌آورد و می‌گوید «おちゃです。どうぞ。» تو پیش از خوردن چه می‌گویی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'どうぞ。',
+        },
+        {
+          id: 'o2',
+          label: 'いいえ。',
+        },
+        {
+          id: 'o3',
+          label: 'いただきます。',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«どうぞ»: این را میزبان برای تعارف می‌گوید؛ مهمان در پاسخِ تعارف آن را تکرار نمی‌کند.',
+        o2: '«いいえ»: این پاسخِ «نه، قربان» است و دربارهٔ خوردن چیزی نیست؛ سپاس و قبولیِ پیش از خوردن را نمی‌گوید.',
+      },
+      feedback: {
+        f1Fa: 'تو مهمان هستی و میزبان چیزی به تو داده است؛ کدام عبارت را در همان لحظه به زبان می‌آوری؟',
+        f2HintFa:
+          'هر یک را جدا بخوان و فارسی‌اش را بگو؛ کدام عبارت را مهمان در همان لحظه‌ای که چیزی به او داده شده به زبان می‌آورد؟',
+        f3ExplainFa:
+          'پاسخ: «いただきます。» این عبارت را پیش از خوردن یا گرفتن چیزی می‌گویند. مثال دوم: «ありがとうございます。いただきます。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p7': {
+      id: 'ex-stn-l02-25-practice-p7',
+      type: 'word-order',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa:
+        'جملهٔ ژاپنیِ نمایش‌داده‌شده را به یک پرسش تبدیل کن؛ یعنی «خانوادهٔ آندو‌سان چند نفر است؟» کاشی‌ها را مرتب کن.',
+      promptJa: 'あんどうさんの ごかぞくは よにんです。',
+      promptJaReading: 'andou san no gokazoku wa yo nin desu',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'あんどうさんの',
+        },
+        {
+          id: 't1',
+          ja: 'ごかぞくは',
+        },
+        {
+          id: 't2',
+          ja: 'なんにん',
+        },
+        {
+          id: 't3',
+          ja: 'ですか',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'جملهٔ نمایش‌داده‌شده یک خبر است؛ هر کاشی را جداگانه به فارسی ترجمه کن و با بخش‌های پرسشِ فارسی بسنج.',
+        f2HintFa: 'به دو بخشِ پرسش فکر کن: «چند نفر» و «است؟»؛ فارسیِ هر کاشی را با این دو بسنج.',
+        f3ExplainFa:
+          'پاسخ: «あんどうさんの ごかぞくは なんにんですか。» «なんにん» «چند نفر» را می‌پرسد و «ですか» جمله را پرسش می‌کند. مثال دوم: «ラジさんの ごかぞくは なんにんですか。» یعنی «خانوادهٔ راج‌سان چند نفر است؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p8': {
+      id: 'ex-stn-l02-25-practice-p8',
+      type: 'response-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa: '«よんじゅうななにん» یعنی چند نفر؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'چهل‌وهفت نفر',
+        },
+        {
+          id: 'o2',
+          label: 'هفتاد‌وچهار نفر',
+        },
+        {
+          id: 'o3',
+          label: 'چهل‌وسه نفر',
         },
       ],
       correctOptionId: 'o1',
       distractorRationaleFa: {
-        o2: 'فاصله‌ها جابه‌جا شده‌اند؛ کیف نزدیک کیم‌سان است و چتر دور از هر دو، ولی در این جمله برعکس نشان داده شده‌اند.',
-        o3: 'کیف نزدیک گوینده نیست؛ «これは» را برای چیزی می‌گویی که نزدیک خودت باشد.',
+        o2: '«هفتاد‌وچهار نفر»: این معنی «ななじゅうよんにん» است؛ در آن عددِ پیش از «じゅう» هفت است.',
+        o3: '«چهل‌وسه نفر»: این معنی «よんじゅうさんにん» است؛ عددِ پایانی آن سه است، نه هفت.',
       },
       feedback: {
-        f1Fa: 'به دو چیز نگاه کن: یکی کنار کیم‌سان است و یکی دور از هر دو.',
-        f2HintFa:
-          'هر گزینه را بخوان و فاصلهٔ هر دو چیز را جدا بسنج؛ گزینه‌ای را انتخاب کن که هر دو فاصله را درست نشان دهد.',
+        f1Fa: 'عددِ ژاپنی را به بخشِ ده‌تاها و بخشِ یک‌ها تقسیم کن.',
+        f2HintFa: 'هر بخشِ عدد را جداگانه به فارسی بگو و سپس دو بخش را کنار هم بگذار.',
         f3ExplainFa:
-          'پاسخ «それは わたしの かばんです。あれは キムさんの かさです。» است. قاعده: چیزی نزدیک شنونده با «それ» و چیزی دور از هر دو با «あれ» نشان داده می‌شود. مثال: «それは キムさんの しんぶんです。»',
+          'پاسخ: «چهل‌وهفت نفر». «よんじゅう» چهل، «なな» هفت و «にん» نفر است. مثال دوم: «きゅうじゅう» یعنی نود.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p9': {
+      id: 'ex-stn-l02-25-practice-p9',
+      type: 'cloze',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa: 'جای خالی را پر کن. در گفتار می‌خواهی بگویی: «این شخص برادر کوچک‌ترِ من نیست».',
+      promptJa: 'このひとは わたしの おとうと ＿＿',
+      promptJaReading: 'kono hito wa watashi no otouto ____',
+      options: [
+        {
+          id: 'o1',
+          label: 'ですか',
+        },
+        {
+          id: 'o2',
+          label: 'じゃ ありません',
+        },
+        {
+          id: 'o3',
+          label: 'です',
+        },
+      ],
+      correctOptionId: 'o2',
+      clozeTokens: ['このひとは', 'わたしの', 'おとうと', null],
+      distractorRationaleFa: {
+        o1: '«ですか»: این شکل پرسشی است و چیزی را رد نمی‌کند.',
+        o3: '«です»: این شکل خبریِ مثبت است و «نیست» را نمی‌گوید.',
+      },
+      feedback: {
+        f1Fa: 'جمله‌ای که می‌خواهی بگویی منفی است؛ به شکل منفی که در این درس آمده فکر کن.',
+        f2HintFa: 'هر گزینه را جداگانه امتحان کن و جمله را بلند بخوان؛ کدام‌یک «این شخص … نیست» را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «じゃ ありません». در گفتار «じゃ» جای «では» را می‌گیرد: «じゃ ありません» یعنی «نیست». مثال دوم: «それは わたしの しごとじゃ ありません。» یعنی «آن کارِ من نیست».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p10': {
+      id: 'ex-stn-l02-25-practice-p10',
+      type: 'response-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa: 'خانوادهٔ تو هفت نفر است. برای جمع‌بندی چه می‌گویی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'ぜんぶで ななにんでは ありません。',
+        },
+        {
+          id: 'o2',
+          label: 'ぜんぶで しちにんです。',
+        },
+        {
+          id: 'o3',
+          label: 'ぜんぶで ななにんです。',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«ぜんぶで ななにんでは ありません。»: این جمله منفی است و می‌گوید تعداد هفت نفر نیست؛ تو گزارش می‌دهی که هفت نفر است.',
+        o2: '«ぜんぶで しちにんです。»: «しち» خوانشِ «هفت» در نام ماه‌هاست؛ پیش از پسوندِ شمارش «なな» می‌آید.',
+      },
+      feedback: {
+        f1Fa: 'به خوانشِ «هفت» پیش از پسوندِ شمارش فکر کن؛ برای این عدد دو خوانش داری.',
+        f2HintFa: 'جمله گزارشِ تعداد است یا پرسش، مثبت است یا منفی؟ کلِ هر گزینه را با آن بسنج.',
+        f3ExplainFa:
+          'پاسخ: «ぜんぶで ななにんです。» «ぜんぶで» یعنی «در مجموع» و «ななにん» هفت نفر است. مثال دوم: «ぜんぶで よにんです。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p11': {
+      id: 'ex-stn-l02-25-practice-p11',
+      type: 'word-order',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa:
+        'همکارِ تو می‌پرسد شرکت چند نفر دارد و تو با «در مجموع» پاسخ می‌دهی: «آدم‌های شرکت در مجموع سی‌ودو نفر هستند». کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'かいしゃの ひとは',
+        },
+        {
+          id: 't1',
+          ja: 'ぜんぶで さんじゅうにん',
+        },
+        {
+          id: 't2',
+          ja: 'です',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2'],
+      feedback: {
+        f1Fa: 'جمله دربارهٔ آدم‌های شرکت است و تعدادِ آن‌ها را در مجموع می‌گوید؛ هر بخش را در کاشی‌ها پیدا کن.',
+        f2HintFa:
+          'هر کاشی را جداگانه به فارسی ترجمه کن؛ کدام کاشی «در مجموع» و تعداد را می‌گوید و کدام کاشی جمله را خبری می‌کند؟',
+        f3ExplainFa:
+          'پاسخ: «かいしゃの ひとは ぜんぶで さんじゅうにんです。» «かいしゃの ひとは» آدم‌های شرکت، «ぜんぶで» در مجموع و «さんじゅうにん» سی‌ودو نفر است. مثال دوم: «かぞくは ぜんぶで ろくにんです。» یعنی «خانواده در مجموع شش نفر است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-25-practice-p12': {
+      id: 'ex-stn-l02-25-practice-p12',
+      type: 'word-order',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-25-practice:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa:
+        'همکارِ تو به عکس نگاه می‌کند و می‌پرسد: «این شخص کیست؟» تو پاسخ می‌دهی: «برادر بزرگ‌ترِ من است». پرسش و پاسخ را با کاشی‌ها بچین.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'このひとは',
+        },
+        {
+          id: 't1',
+          ja: 'だれですか',
+        },
+        {
+          id: 't2',
+          ja: 'わたしの',
+        },
+        {
+          id: 't3',
+          ja: 'あにです',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'دو جمله داری: یک پرسش و یک پاسخ؛ فارسیِ هر جمله را جداگانه به ژاپنی بگو.',
+        f2HintFa:
+          'هر کاشی را جداگانه به فارسی ترجمه کن و با بخش‌های پرسش و پاسخِ فارسی بسنج؛ کدام کاشی به «کیست» و کدام به «برادر بزرگ‌ترِ من» می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «このひとは だれですか。わたしの あにです。» «だれ» «چه کسی» را می‌پرسد و «あに» برادر بزرگ‌ترِ خودِ گوینده است؛ برای خانوادهٔ خودت شکل ساده می‌آید. مثال دوم: «このひとは だれですか。ラジさんのおにいさんです。» یعنی «این شخص کیست؟ برادر بزرگ‌ترِ راج‌سان است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-26-transfer-r1b': {
+      id: 'ex-stn-l02-26-transfer-r1b',
+      type: 'gist-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-26-transfer:pattern',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa: 'جمله را بخوان و واژهٔ «چند نفر» را نشان بده.',
+      promptJa: 'ラジさんの ごかぞくは なんにんですか。',
+      promptJaReading: 'raji san no gokazoku wa nannin desu ka',
+      options: [
+        {
+          id: 'o1',
+          label: 'ごかぞく',
+        },
+        {
+          id: 'o2',
+          label: 'ラジさんの',
+        },
+        {
+          id: 'o3',
+          label: 'なんにん',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«ごかぞく»: این واژه «خانواده» است با پیشوندِ محترمانهٔ «ご»؛ موضوعِ جمله است و تعداد را نمی‌پرسد.',
+        o2: '«ラジさんの»: این نامِ شخص و صاحبِ خانواده است؛ پرسشِ تعداد با آن ساخته نمی‌شود.',
+      },
+      feedback: {
+        f1Fa: 'جمله را یک بار بلند بخوان و هر واژه را جداگانه به فارسی ترجمه کن.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و با معنای خواسته‌شده بسنج؛ کدام‌یک همان معنا را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «なんにん». بخشِ پرسشیِ آن «چند» می‌پرسد و «にん» یعنی «نفر». مثال دوم: «ごかぞくは なんにんですか。» یعنی «خانوادهٔ شما چند نفر است؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-26-transfer-b1': {
+      id: 'ex-stn-l02-26-transfer-b1',
+      type: 'word-order',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-26-transfer:build',
+      assessesConcepts: [],
+      difficulty: 1,
+      promptFa:
+        'در شرکت، همکارِ تو می‌پرسد شرکتِ شما در طبقهٔ چندم است و تو پاسخ می‌دهی: «شرکت ما طبقهٔ چهلم است». کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'かいしゃは',
+        },
+        {
+          id: 't1',
+          ja: 'よん',
+        },
+        {
+          id: 't2',
+          ja: 'じゅう',
+        },
+        {
+          id: 't3',
+          ja: 'かいです',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'به فارسیِ جمله فکر کن: «شرکت ما طبقهٔ چهلم است»؛ هر بخشش در ژاپنی چه می‌شود؟',
+        f2HintFa: 'هر کاشی را جداگانه به فارسی ترجمه کن و با بخش‌های جملهٔ فارسی بسنج؛ «چهلم» در ژاپنی چه می‌شود؟',
+        f3ExplainFa:
+          'پاسخ: «かいしゃは よんじゅうかいです。» یعنی «شرکت ما طبقهٔ چهلم است»: «よんじゅう» چهل است و «かい» پسوندِ طبقه. مثال دوم: «かいしゃは ななかいです。» یعنی «شرکت طبقهٔ هفتم است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-26-transfer-b2': {
+      id: 'ex-stn-l02-26-transfer-b2',
+      type: 'cloze',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-26-transfer:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa:
+        'جای خالی را پر کن. همکارِ تو می‌پرسد خانوادهٔ تو در مجموع چند نفر است و تو پاسخ می‌دهی: «در مجموع دو نفر است».',
+      promptJa: '＿＿ ふたりです。',
+      promptJaReading: '____ futari desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'ぜんぶで',
+        },
+        {
+          id: 'o2',
+          label: 'わたしと ちちの',
+        },
+        {
+          id: 'o3',
+          label: 'かぞくは',
+        },
+      ],
+      correctOptionId: 'o1',
+      clozeTokens: [null, 'ふたりです。'],
+      distractorRationaleFa: {
+        o2: '«わたしと ちちの»: این عبارت دو نفر را نام می‌برد («من و پدرم»)؛ «در مجموع» را نمی‌گوید.',
+        o3: '«かぞくは»: این واژه «خانواده» را موضوع می‌کند و «در مجموع» را نمی‌گوید.',
+      },
+      feedback: {
+        f1Fa: 'به فارسیِ جمله‌ای که می‌خواهی بگویی فکر کن: «در مجموع دو نفر است».',
+        f2HintFa:
+          'هر عبارت را جداگانه امتحان کن و جمله را بلند بخوان؛ کدام‌یک جمله را به یک جمع‌بندیِ تعداد تبدیل می‌کند؟',
+        f3ExplainFa:
+          'پاسخ: «ぜんぶで ふたりです。» «ぜんぶで» یعنی «در مجموع» و «ふたり» دو نفر است. مثال دوم: «ぜんぶで さんにんです。» یعنی «در مجموع سه نفر است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-26-transfer-q1': {
+      id: 'ex-stn-l02-26-transfer-q1',
+      type: 'response-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-26-transfer:build',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'حالا از آندو دربارهٔ تعداد خانوادهٔ او بپرس. چه می‌گویی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'あんどうさんの ごかぞくは ふたりですか。',
+        },
+        {
+          id: 'o2',
+          label: 'あんどうさんの ごかぞくは なんにんですか。',
+        },
+        {
+          id: 'o3',
+          label: 'あんどうさんの ごかぞくは なんにんですね。',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«あんどうさんの ごかぞくは ふたりですか。»: این پرسشِ بله‌وخیر دربارهٔ «دو نفر» است؛ «چند نفر» را نمی‌پرسد.',
+        o3: '«あんどうさんの ごかぞくは なんにんですね。»: «ね» تأیید می‌گیرد؛ تو تعداد را نمی‌دانی و با «か» می‌پرسی.',
+      },
+      feedback: {
+        f1Fa: 'خواستهٔ خودت را یک بار دیگر بخوان: تعداد را نمی‌دانی و می‌خواهی آن را بپرسی.',
+        f2HintFa: 'هر یک را جداگانه به فارسی ترجمه کن؛ کدام‌یک «چند نفر» را می‌پرسد و کدام فقط گمان می‌کند؟',
+        f3ExplainFa:
+          'پاسخ: «あんどうさんの ごかぞくは なんにんですか。» پرسش از تعداد با «なんにん» و «ですか» ساخته می‌شود. مثال دوم: «ラジさんの ごかぞくは なんにんですか。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-opt-review-g1': {
+      id: 'ex-stn-l02-opt-review-g1',
+      type: 'gist-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-opt-review:item',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'کدام گزینه واژهٔ «مجله» در این جمله است؟',
+      promptJa: 'これは わたしの ざっしです。',
+      promptJaReading: 'kore wa watashi no zasshi desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'ざっし',
+        },
+        {
+          id: 'o2',
+          label: 'わたし',
+        },
+        {
+          id: 'o3',
+          label: 'これ',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«わたし»: این واژه «من» است و صاحبِ چیزِ نام‌برده را می‌گوید، نه خودِ آن چیز.',
+        o3: '«これ»: این واژهٔ اشاره‌ای «این» است و چیزی را نام نمی‌برد.',
+      },
+      feedback: {
+        f1Fa: 'جمله چیزی را به گوینده نسبت می‌دهد؛ خودِ آن چیز با یک اسم نام برده می‌شود.',
+        f2HintFa: 'واژه‌ها را جداگانه به فارسی ترجمه کن؛ کدام‌یک نامِ یک چیزِ چاپیِ دوره‌ای است؟',
+        f3ExplainFa: 'پاسخ: «ざっし». «ざっし» یعنی مجله. مثال دوم: «これは しんぶんです。» یعنی «این روزنامه است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-opt-review-g2': {
+      id: 'ex-stn-l02-opt-review-g2',
+      type: 'gist-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-opt-review:item',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'کدام واژه در این جمله معنای «درست است، نه؟» را می‌دهد؟',
+      promptJa: 'おかあさんは きれいですね。',
+      promptJaReading: 'okaasan wa kiree desu ne',
+      options: [
+        {
+          id: 'o1',
+          label: 'です',
+        },
+        {
+          id: 'o2',
+          label: 'ね',
+        },
+        {
+          id: 'o3',
+          label: 'は',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«です»: این واژه پایانِ مؤدبانهٔ جمله است و به صفت می‌چسبد؛ از شنونده پاسخ نمی‌خواهد.',
+        o3: '«は»: این ذره موضوعِ جمله را نشان می‌دهد و پس از آن صفت آمده است؛ تأیید نمی‌گیرد.',
+      },
+      feedback: {
+        f1Fa: 'جمله را یک بار برای خودت بخوان و فارسیِ هر گزینه را جداگانه بگو.',
+        f2HintFa:
+          'اگر شنونده بخواهد به این جمله پاسخ بدهد، با «بله» جواب می‌دهد یا یک اسم می‌گوید؟ هر گزینه را با آن بسنج.',
+        f3ExplainFa:
+          'پاسخ: «ね». «ね» در پایانِ جمله تأیید می‌گیرد: «おかあさんは きれいですね。» یعنی «مادر زیباست، نه؟» و پاسخِ آن «بله» است. مثال دوم: «かいしゃは おなじですね。» یعنی «کار یکسان است، نه؟»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-opt-review-g3': {
+      id: 'ex-stn-l02-opt-review-g3',
+      type: 'cloze',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-opt-review:item',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'جای خالی را پر کن. می‌خواهی بپرسی: «آن شخص برادر بزرگ‌ترِ شماست؟»',
+      promptJa: 'あのひとは ＿＿ ですか。',
+      promptJaReading: 'ano hito wa ____ desu ka',
+      options: [
+        {
+          id: 'o1',
+          label: 'あに',
+        },
+        {
+          id: 'o2',
+          label: 'おかあさん',
+        },
+        {
+          id: 'o3',
+          label: 'おにいさん',
+        },
+      ],
+      correctOptionId: 'o3',
+      clozeTokens: ['あのひとは', null, 'ですか。'],
+      distractorRationaleFa: {
+        o1: '«あに»: این واژه برادر بزرگ‌ترِ خودِ گوینده است؛ اینجا از خانوادهٔ شخص دیگر می‌پرسی و شکل مؤدبانه لازم است.',
+        o2: '«おかあさん»: این واژه «مادرِ شخص دیگر» است و دربارهٔ برادر نیست.',
+      },
+      feedback: {
+        f1Fa: 'به این فکر کن که پرسش دربارهٔ خانوادهٔ خودِ توست یا خانوادهٔ شخص دیگر.',
+        f2HintFa: 'جمله دربارهٔ خانوادهٔ کسی غیر از خودت است؛ کدام واژه برای پسرِ بزرگ‌تر او مناسب است؟',
+        f3ExplainFa:
+          'پاسخ: «おにいさん». برای برادر بزرگ‌ترِ شخص دیگر «おにいさん» می‌آید. مثال دوم: «このひとは おにいさんですか。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-opt-review-i1': {
+      id: 'ex-stn-l02-opt-review-i1',
+      type: 'gist-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-opt-review:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa: 'جمله را بخوان و واژهٔ «همسرِ خودم» را نشان بده.',
+      promptJa: 'このひとは わたしの つまです。',
+      promptJaReading: 'kono hito wa watashi no tsuma desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'つま',
+        },
+        {
+          id: 'o2',
+          label: 'このひと',
+        },
+        {
+          id: 'o3',
+          label: 'わたしの',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«このひと»: این عبارت «این شخص» است و عضوِ خانواده را نام نمی‌برد.',
+        o3: '«わたしの»: این عبارت «مالِ من» را می‌گوید و عضوِ خانواده را نام نمی‌برد.',
+      },
+      feedback: {
+        f1Fa: 'به این فکر کن که جمله دربارهٔ خانوادهٔ خودِ گوینده است یا خانوادهٔ کس دیگری.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی ترجمه کن و با معنای خواسته‌شده بسنج؛ کدام‌یک همان است؟',
+        f3ExplainFa:
+          'پاسخ: «つま». «つま» همسرِ زنِ خودِ گوینده است. مثال دوم: «わたしの あにです。» یعنی «برادر بزرگ‌ترم است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-opt-review-i2': {
+      id: 'ex-stn-l02-opt-review-i2',
+      type: 'cloze',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-opt-review:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa: 'جای خالی را پر کن. کسی می‌پرسد «این آب مالِ کیست؟» و تو پاسخ می‌دهی: «این آبِ من است».',
+      promptJa: 'これは ＿＿ みずです。',
+      promptJaReading: 'kore wa ____ mizu desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'それ',
+        },
+        {
+          id: 'o2',
+          label: 'わたしの',
+        },
+        {
+          id: 'o3',
+          label: 'わたしは',
+        },
+      ],
+      correctOptionId: 'o2',
+      clozeTokens: ['これは', null, 'みずです。'],
+      distractorRationaleFa: {
+        o1: '«それ»: این واژهٔ اشاره‌ای «آن» است و صاحبِ آب را نمی‌گوید.',
+        o3: '«わたしは»: «は» نشانهٔ موضوع است و مالکیت را نمی‌گوید؛ پس از آن نمی‌تواند مستقیماً «みず» بیاید.',
+      },
+      feedback: {
+        f1Fa: 'به پرسش نگاه کن: از مالک پرسیده شده. پاسخ چه چیزی را می‌گوید؟',
+        f2HintFa:
+          'هر گزینه را جداگانه امتحان کن و جمله را بلند بخوان؛ کدام‌یک به پرسشِ «این آب مالِ کیست؟» پاسخ می‌دهد؟',
+        f3ExplainFa:
+          'پاسخ: «わたしの». «わたしの» یعنی «مالِ من» و با «の» به اسمِ بعدی وصل می‌شود. مثال دوم: «それは わたしの ジュースです。» یعنی «آن آب‌میوه مالِ من است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-opt-review-i3': {
+      id: 'ex-stn-l02-opt-review-i3',
+      type: 'word-order',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-opt-review:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa:
+        'همکارِ تو از مدارک حرف می‌زند؛ تو با تأییدگیری می‌گویی: «این مدارکِ راج‌سان است، نه؟» کاشی‌ها را مرتب کن.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'これは',
+        },
+        {
+          id: 't1',
+          ja: 'ラジさんの',
+        },
+        {
+          id: 't2',
+          ja: 'しりょう',
+        },
+        {
+          id: 't3',
+          ja: 'ですね',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'به فارسیِ جمله فکر کن: «این مدارکِ راج‌سان است، نه؟»؛ هر کاشی را جداگانه به فارسی ترجمه کن و با آن بسنج.',
+        f2HintFa: 'هر کاشی را جداگانه به فارسی بگو؛ کدام کاشی «است، نه؟» را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ: «これは ラジさんの しりょうですね。» «の» صاحبِ مدارک را به مدارک وصل می‌کند و «ね» تأیید می‌گیرد. مثال دوم: «かいしゃは おなじですね。»',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-opt-review-i4': {
+      id: 'ex-stn-l02-opt-review-i4',
+      type: 'word-order',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-opt-review:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa: 'چهار واحدِ عدد را از کوچک به بزرگ با کاشی‌ها بچین: ده، صد، هزار، ده‌هزار.',
+      chunks: [
+        {
+          id: 't0',
+          ja: 'じゅう',
+        },
+        {
+          id: 't1',
+          ja: 'ひゃく',
+        },
+        {
+          id: 't2',
+          ja: 'せん',
+        },
+        {
+          id: 't3',
+          ja: 'まん',
+        },
+      ],
+      correctOrder: ['t0', 't1', 't2', 't3'],
+      feedback: {
+        f1Fa: 'این چهار واژه واحدهای عدد هستند و هر یک اندازهٔ متفاوتی دارند؛ هر یک را جدا بلند بخوان.',
+        f2HintFa: 'هر کاشی را جداگانه بلند بخوان و فارسیِ آن را بگو؛ سپس اندازهٔ چهار واحد را با هم بسنج.',
+        f3ExplainFa: 'پاسخ: «じゅう、ひゃく、せん、まん». «じゅう» ده، «ひゃく» صد، «せん» هزار و «まん» ده‌هزار است.',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-stn-l02-opt-review-i5': {
+      id: 'ex-stn-l02-opt-review-i5',
+      type: 'gist-select',
+      targetSkill: 'listening',
+      targetConcept: 'n5-lesson-02:stn-l02-opt-review:item',
+      assessesConcepts: [],
+      difficulty: 3,
+      promptFa: 'کدام گزینه واژهٔ «برادر کوچک‌ترِ خودم» در این جمله‌ها است؟',
+      promptJa: 'このひとは わたしの おとうとです。そのひとは ラジさんのおにいさんです。あのひとは わたしの あにです。',
+      promptJaReading:
+        'kono hito wa watashi no otouto desu. sono hito wa raji san no oniisan desu. ano hito wa watashi no ani desu',
+      options: [
+        {
+          id: 'o1',
+          label: 'おにいさん',
+        },
+        {
+          id: 'o2',
+          label: 'あに',
+        },
+        {
+          id: 'o3',
+          label: 'おとうと',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«おにいさん»: این واژه برادر بزرگ‌ترِ شخص دیگر است؛ در جملهٔ دوم آمده و نه برادر کوچک‌تر است و نه از خانوادهٔ خودِ گوینده.',
+        o2: '«あに»: این واژه برادر بزرگ‌ترِ خودِ گوینده است؛ در جملهٔ سوم آمده و عضوِ بزرگ‌تر را می‌گوید، نه کوچک‌تر را.',
+      },
+      feedback: {
+        f1Fa: 'خودت را جای گوینده بگذار؛ در هر جمله گوینده دربارهٔ خانوادهٔ خودش حرف می‌زند یا خانوادهٔ کس دیگر؟',
+        f2HintFa:
+          'به دو چیز توجه کن: این عضو از خانوادهٔ خودِ گوینده است یا خانوادهٔ کس دیگر، و از او بزرگ‌تر است یا کوچک‌تر؛ سپس واژهٔ هر جمله را جداگانه ترجمه کن.',
+        f3ExplainFa:
+          'پاسخ: «おとうと». «おとうと» برادر کوچک‌ترِ خودِ گوینده است. مثال دوم: «わたしの あにです。» یعنی «برادر بزرگ‌ترم است».',
+      },
+      assessmentRole: 'practice',
+    },
+    'ex-l02r-exit-01': {
+      id: 'ex-l02r-exit-01',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'voc-futari',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'این جمله چه می‌گوید؟',
+      promptJa: 'ちちと ははの ふたりです。',
+      options: [
+        {
+          id: 'o1',
+          label: 'پدر، مادر و من: سه نفر',
+        },
+        {
+          id: 'o2',
+          label: 'پدر و مادر، دو نفر',
+        },
+        {
+          id: 'o3',
+          label: 'پدر، مادر و دو نفرِ دیگر',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«پدر، مادر و من: سه نفر»: این جمله «من» را هم می‌شمارد؛ اما «ふたり» کلِ تعداد است و جمله تنها پدر و مادر را نام می‌برد.',
+        o3: '«پدر، مادر و دو نفرِ دیگر»: این تفسیر «ふたり» را «دو نفرِ دیگر» گرفته، اما «ふたり» کلِ تعداد را می‌گوید.',
+      },
+      feedback: {
+        f1Fa: 'جملهٔ ژاپنی را دوباره بخوان و هر واژه را جداگانه به فارسی بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی بخوان و با ترجمهٔ خودت از جمله بسنج؛ کدام‌یک با آن یکی است؟',
+        f3ExplainFa:
+          'پاسخ «پدر و مادر، دو نفر» است. قاعده: «と» دو اسم را وصل می‌کند و «ふたり» دو نفر است. مثال: «わたしと あにの ふたりです。» یعنی «من و برادر بزرگ‌ترم، دو نفر».',
+      },
+      assessmentRole: 'mastery_M1',
+    },
+    'ex-l02r-exit-02': {
+      id: 'ex-l02r-exit-02',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'voc-oniisan',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'این جمله چه می‌گوید؟',
+      promptJa: 'このひとは ラジさんのおにいさんですか。',
+      options: [
+        {
+          id: 'o1',
+          label: 'این شخص برادر کوچک‌ترِ راج‌سان است؟',
+        },
+        {
+          id: 'o2',
+          label: 'این شخص پدرِ راج‌سان است؟',
+        },
+        {
+          id: 'o3',
+          label: 'این شخص برادر بزرگ‌ترِ راج‌سان است؟',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«این شخص برادر کوچک‌ترِ راج‌سان است؟»: برادر کوچک‌ترِ شخص دیگر «おとうとさん» است؛ در این جمله «おにいさん» آمده که پسرِ بزرگِ خانواده را می‌گوید.',
+        o2: '«این شخص پدرِ راج‌سان است؟»: این جمله دربارهٔ پدر نیست؛ واژهٔ خانوادهٔ درونِ آن پسرِ بزرگِ خانواده را می‌گوید.',
+      },
+      feedback: {
+        f1Fa: 'برای پسرانِ یک خانواده دو واژه داریم: یکی برای پسرِ بزرگ و یکی برای پسرِ کوچک. واژهٔ خانواده در این جمله کدام است؟',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی بخوان و با واژهٔ خانوادهٔ جمله بسنج؛ کدام‌یک با آن یکی است؟',
+        f3ExplainFa:
+          'پاسخ «این شخص برادر بزرگ‌ترِ راج‌سان است؟» است. قاعده: «おにいさん» برای پسرِ بزرگِ خانوادهٔ دیگران و «おとうとさん» برای پسرِ کوچکِ آن است. مثال: «このひとは おとうとさんですか。» یعنی «این شخص برادر کوچک‌ترِ شماست؟»',
+      },
+      assessmentRole: 'mastery_M1',
+    },
+    'ex-l02r-exit-03': {
+      id: 'ex-l02r-exit-03',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'voc-shiryou',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'به چیزی که برای کارِ فردا لازم داری اشاره می‌کنی. جای خالی را پر کن: «これは あしたの ＿＿ です。»',
+      promptJa: 'これは あしたの ＿＿ です。',
+      options: [
+        {
+          id: 'o1',
+          label: 'しりょう',
+        },
+        {
+          id: 'o2',
+          label: 'かばん',
+        },
+        {
+          id: 'o3',
+          label: 'みず',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«かばん»: «かばん» یعنی «کیف»؛ کیف وسیلهٔ حملِ چیزهاست، نه چیزی که برای کار لازم داری.',
+        o3: '«みず»: «みず» یعنی «آب»؛ آب نوشیدنی است و چیزِ لازم برای کار نیست.',
+      },
+      feedback: {
+        f1Fa: 'جمله را یک بار بلند بخوان و فارسیِ هر بخش را جداگانه بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی بگو؛ کدام‌یک چیزی است که برای کارِ فردا به آن نیاز داری؟',
+        f3ExplainFa:
+          'پاسخ «しりょう» است. قاعده: «しりょう» یعنی مدارک. مثال: «これは しりょうです。» یعنی «این مدارک است».',
+      },
+      assessmentRole: 'mastery_M2',
+    },
+    'ex-l02r-exit-04': {
+      id: 'ex-l02r-exit-04',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'voc-kasa',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa:
+        'همکارِ تو به چتری که نزدیک اوست اشاره می‌کند و می‌پرسد مالِ کیست. تو می‌گویی: «それは わたしの ＿＿ です。» جای خالی را پر کن.',
+      promptJa: 'それは わたしの ＿＿ です。',
+      options: [
+        {
+          id: 'o1',
+          label: 'しんぶん',
+        },
+        {
+          id: 'o2',
+          label: 'かさ',
+        },
+        {
+          id: 'o3',
+          label: 'ざっし',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«しんぶん»: «しんぶん» یعنی «روزنامه»؛ روزنامه در برابر باران باز نمی‌شود و بالای سر را خشک نگه نمی‌دارد.',
+        o3: '«ざっし»: «ざっし» یعنی «مجله»؛ مجله در برابر باران باز نمی‌شود و بالای سر را خشک نگه نمی‌دارد.',
+      },
+      feedback: {
+        f1Fa: '«それ» به چیزی نزدیک شنونده اشاره می‌کند؛ اسمِ آن چیز پس از «わたしの» می‌آید.',
+        f2HintFa:
+          'هر گزینه را جداگانه به فارسی بگو و با چیزی که همکارِ تو به آن اشاره کرده بسنج؛ کدام واژه همان چیز است؟',
+        f3ExplainFa:
+          'پاسخ «かさ» است. قاعده: «かさ» یعنی چتر و «それ» به چیزِ نزدیک شنونده اشاره می‌کند. مثال: «それは わたしの かさです。» یعنی «آن چترِ من است».',
+      },
+      assessmentRole: 'mastery_M2',
+    },
+    'ex-l02r-exit-05': {
+      id: 'ex-l02r-exit-05',
+      type: 'meaning-select',
+      targetSkill: 'vocab',
+      targetConcept: 'voc-ani',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa:
+        'کسی از خانوادهٔ خودش حرف می‌زند و پسرِ بزرگِ خانواده را در عکس نشان می‌دهد: «برادر بزرگ‌ترم آن شخص است». جای خالی را پر کن: «わたしの ＿＿ は あのひとです。»',
+      promptJa: 'わたしの ＿＿ は あのひとです。',
+      options: [
+        {
+          id: 'o1',
+          label: 'おにいさん',
+        },
+        {
+          id: 'o2',
+          label: 'ちち',
+        },
+        {
+          id: 'o3',
+          label: 'あに',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«おにいさん»: «おにいさん» برادر بزرگ‌ترِ شخص دیگر است؛ این جمله دربارهٔ خانوادهٔ خودِ گوینده است.',
+        o2: '«ちち»: «ちち» پدرِ خودِ گوینده است؛ پسرِ بزرگِ خانواده را نمی‌گوید.',
+      },
+      feedback: {
+        f1Fa: 'هر گزینه را جداگانه به فارسی بخوان و خودت را جای گوینده بگذار.',
+        f2HintFa: 'به معنای فارسیِ جمله نگاه کن؛ کدام واژه عضوِ خانواده‌ای را می‌گوید که گوینده درباره‌اش حرف می‌زند؟',
+        f3ExplainFa:
+          'پاسخ «あに» است. قاعده: «あに» برادر بزرگ‌ترِ خودِ گوینده و «おにいさん» برادر بزرگ‌ترِ شخص دیگر است. مثال: «わたしの ちちです。» یعنی «پدرِ من است».',
+      },
+      assessmentRole: 'mastery_M2',
+    },
+    'ex-l02r-exit-06': {
+      id: 'ex-l02r-exit-06',
+      type: 'meaning-select',
+      targetSkill: 'grammar',
+      targetConcept: 'gr-l02-pointers',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa:
+        'دربارهٔ مادرِ راج‌سان حرف می‌زنی و تأیید می‌خواهی. جای خالی را پر کن: «ラジさんのおかあさんは きれいです ＿＿ 。»',
+      promptJa: 'ラジさんのおかあさんは きれいです ＿＿ 。',
+      options: [
+        {
+          id: 'o1',
+          label: 'ね',
+        },
+        {
+          id: 'o2',
+          label: 'は',
+        },
+        {
+          id: 'o3',
+          label: 'と',
+        },
+      ],
+      correctOptionId: 'o1',
+      distractorRationaleFa: {
+        o2: '«は»: این واژه نشانهٔ موضوع است و پس از اسم می‌آید؛ در پایان جمله تأیید نمی‌گیرد.',
+        o3: '«と»: «と» دو اسم را به هم وصل می‌کند؛ در پایان جمله تأیید نمی‌گیرد.',
+      },
+      feedback: {
+        f1Fa: 'خواستهٔ خودت را یک بار دیگر بخوان: دربارهٔ مادرِ راج‌سان حرف می‌زنی و چه می‌خواهی؟',
+        f2HintFa: 'جمله را با هر یک بلند بخوان؛ کدام‌یک «درست است، نه؟» را می‌رساند؟',
+        f3ExplainFa:
+          'پاسخ «ね» است. قاعده: «ね» در پایان جملهٔ خبری تأیید می‌گیرد. مثال: «しごとは おなじですね。» یعنی «کار یکسان است، نه؟»',
       },
       assessmentRole: 'mastery_M3',
     },
-    'ex-l02a-exit-11': {
-      id: 'ex-l02a-exit-11',
+    'ex-l02r-exit-07': {
+      id: 'ex-l02r-exit-07',
+      type: 'meaning-select',
+      targetSkill: 'grammar',
+      targetConcept: 'gr-l02-family-numbers',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa:
+        'در گفتار می‌خواهی بگویی «این چترِ من نیست». جای خالی را پر کن: «このかさは わたしの ＿＿ ありません。»',
+      promptJa: 'このかさは わたしの ＿＿ ありません。',
+      options: [
+        {
+          id: 'o1',
+          label: 'に',
+        },
+        {
+          id: 'o2',
+          label: 'じゃ',
+        },
+        {
+          id: 'o3',
+          label: 'は',
+        },
+      ],
+      correctOptionId: 'o2',
+      distractorRationaleFa: {
+        o1: '«に»: این شکل پس از اسم «نیست» را نمی‌سازد و جمله را منفی نمی‌کند.',
+        o3: '«は»: این ذره پس از اسم شکل منفی («نیست») نمی‌سازد.',
+      },
+      feedback: {
+        f1Fa: 'جمله منفی است؛ به شکل منفی که در گفتار به‌کار می‌رود فکر کن.',
+        f2HintFa: 'هر یک را در جمله بگذار و بلند بخوان؛ کدام ترکیب «نیست» را به جمله می‌دهد؟',
+        f3ExplainFa:
+          'پاسخ «じゃ» است. قاعده: در گفتار «じゃ ありません» و در نوشتارِ مؤدبانه «では ありません». مثال: «そのひとは おにいさんじゃ ありません。» یعنی «آن شخص برادر بزرگ‌ترِ او نیست».',
+      },
+      assessmentRole: 'mastery_M3',
+    },
+    'ex-l02r-exit-08': {
+      id: 'ex-l02r-exit-08',
+      type: 'meaning-select',
+      targetSkill: 'grammar',
+      targetConcept: 'gr-l02-family-numbers',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'کدام گزینه برای «در مجموع چهار نفر است» درست است؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'ごにん',
+        },
+        {
+          id: 'o2',
+          label: 'にんよん',
+        },
+        {
+          id: 'o3',
+          label: 'よにん',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«ごにん»: این شکل «پنج نفر» است؛ عددی که خواسته شده چهار است، نه پنج.',
+        o2: '«にんよん»: ترتیب برعکس است؛ «にん» پسوند است و پس از عدد می‌آید، نه پیش از آن.',
+      },
+      feedback: {
+        f1Fa: 'به چیزی فکر کن که بعد از عدد می‌آید؛ آن پسوند جنسِ چیزِ شمرده‌شده را می‌گوید.',
+        f2HintFa: 'هر یک را جدا بخوان و فارسیِ عددِ هر گزینه را بگو؛ کدام‌یک «چهار نفر» می‌شود؟',
+        f3ExplainFa:
+          'پاسخ «よにん» است. قاعده: برای شمارش آدم‌ها «عدد にん» می‌آید و برای چهار نفر شکلِ استاندارد «よにん» است. مثال: «ぜんぶで さんにんです。» یعنی «در مجموع سه نفر است».',
+      },
+      assessmentRole: 'mastery_M3',
+    },
+    'ex-l02r-exit-09': {
+      id: 'ex-l02r-exit-09',
       type: 'audio-meaning',
       targetSkill: 'listening',
-      targetConcept: 'chrk-doozo-haitte',
+      targetConcept: 'chrk-dozo-haitte-kudasai',
       assessesConcepts: [],
       lineRef: 's-n5-lesson-02-l8',
       difficulty: 2,
-      promptFa: 'به جمله گوش بده. گوینده از شنونده چه می‌خواهد؟',
+      promptFa: 'به جمله گوش بده و معنی آن را برگزین.',
       audioLineRef: 's-n5-lesson-02-l8',
       options: [
         {
           id: 'o1',
-          label: 'به داخل خانه بیاید',
+          label: 'بفرمایید وارد شوید',
         },
         {
           id: 'o2',
-          label: 'چایِ تعارف‌شده را بنوشد',
+          label: 'ببخشید که مزاحم می‌شوم',
         },
         {
           id: 'o3',
-          label: 'چیزی را به او بدهد',
+          label: 'ممنونم',
         },
       ],
       correctOptionId: 'o1',
       distractorRationaleFa: {
-        o2: 'در این جمله خبری از چای نیست؛ گوینده دربارهٔ نوشیدن حرف نمی‌زند.',
-        o3: 'گوینده چیزی نمی‌خواهد بگیرد؛ از شنونده می‌خواهد کاری کند.',
+        o2: '«ببخشید که مزاحم می‌شوم»: این معنای «おじゃまします» است که مهمان هنگام وارد شدن می‌گوید، نه میزبان پشت در.',
+        o3: '«ممنونم»: این معنای «ありがとうございます» است؛ در این جمله خبری از سپاس نیست و یک درخواست آمده است.',
       },
       feedback: {
-        f1Fa: 'این جمله را پشت درِ بسته می‌گویند یا وقتی در باز است؟',
-        f2HintFa: 'به دو واژهٔ پایانی جمله توجه کن؛ گوینده از شنونده می‌خواهد کاری بکند یا چیزی را تعارف می‌کند؟',
+        f1Fa: 'جمله‌ای که شنیدی دو بخش دارد؛ فارسیِ هر بخش را جداگانه بگو.',
+        f2HintFa: 'سه گزینه را با جمله مقایسه کن؛ کدام‌یک همان چیزی است که گفته شد؟',
         f3ExplainFa:
-          'پاسخ «به داخل خانه بیاید» است. قاعده: «どうぞ はいってください。» دعوت مؤدبانه به وارد شدن است؛ «どうぞ» تعارف است و «はいってください» از شنونده می‌خواهد وارد شود. مثال: در پاسخ، مهمان «おじゃまします。» را می‌گوید.',
+          'پاسخ «بفرمایید وارد شوید» است. قاعده: «どうぞ はいってください。» دعوتِ مؤدبانه به داخل شدن است. مثال: در پاسخ، مهمان «おじゃまします。» را می‌گوید.',
       },
       assessmentRole: 'mastery_M4',
     },
-    'ex-l02a-exit-12': {
-      id: 'ex-l02a-exit-12',
+    'ex-l02r-exit-10': {
+      id: 'ex-l02r-exit-10',
       type: 'audio-meaning',
       targetSkill: 'expression',
-      targetConcept: 'chrk-ojamashimasu',
-      assessesConcepts: [],
-      lineRef: 's-n5-lesson-02-l9',
-      difficulty: 2,
-      promptFa: 'به جمله گوش بده. گوینده چه می‌کند؟',
-      audioLineRef: 's-n5-lesson-02-l9',
-      options: [
-        {
-          id: 'o1',
-          label: 'عذرخواهی می‌کند که مزاحم شده',
-        },
-        {
-          id: 'o2',
-          label: 'از میزبان اجازهٔ ورود می‌خواهد',
-        },
-        {
-          id: 'o3',
-          label: 'برای چیزی سپاسگزاری می‌کند',
-        },
-      ],
-      correctOptionId: 'o1',
-      distractorRationaleFa: {
-        o2: 'این جمله را کسی می‌گوید که تازه وارد شده است، نه کسی که پشت در ایستاده و اجازه می‌خواهد.',
-        o3: 'در این جمله خبری از گرفتن چیزی نیست.',
-      },
-      feedback: {
-        f1Fa: 'این جمله را چه کسی گفت: کسی که در را باز کرد یا کسی که وارد شد؟',
-        f2HintFa: 'واژه‌های جمله را جدا کن؛ این جمله با کدام عبارتِ این فصل هم‌نوا است؟',
-        f3ExplainFa:
-          'پاسخ «عذرخواهی می‌کند که مزاحم شده» است. قاعده: «おじゃまします» را مهمان هنگام وارد شدن به خانه یا اتاق کسی می‌گوید. مثال: «ラジさん： キムさん、おじゃまします。»',
-      },
-      assessmentRole: 'mastery_M4',
-    },
-    'ex-l02a-exit-10': {
-      id: 'ex-l02a-exit-10',
-      type: 'meaning-select',
-      targetSkill: 'expression',
-      targetConcept: 'chrk-doozo',
+      targetConcept: 'chrk-dozo',
       assessesConcepts: [],
       lineRef: 's-n5-lesson-02-l10',
       difficulty: 2,
-      promptFa: 'یامادا می‌گوید «おちゃです。どうぞ。» با این جمله چه می‌خواهد؟',
-      promptJa: 'おちゃです。どうぞ。',
+      promptFa: 'به جمله گوش بده و معنی آن را برگزین.',
       audioLineRef: 's-n5-lesson-02-l10',
       options: [
         {
           id: 'o1',
-          label: 'چای را به مهمان تعارف کند',
+          label: 'این چای است؟',
         },
         {
           id: 'o2',
-          label: 'بپرسد مهمان چای می‌خواهد یا نه',
+          label: 'این چای است؛ بفرمایید',
         },
         {
           id: 'o3',
-          label: 'مهمان را به داخل دعوت کند',
+          label: 'این چای است؛ می‌خورم',
         },
       ],
-      correctOptionId: 'o1',
+      correctOptionId: 'o2',
       distractorRationaleFa: {
-        o2: '«どうぞ» تعارف است، نه پرسش؛ در این جمله هیچ پرسشی نیست.',
-        o3: 'دعوت به داخل «どうぞ はいってください。» است؛ این جمله دربارهٔ چای است.',
+        o1: '«این چای است؟»: این شکل پرسش است؛ جمله با «か» تمام نمی‌شود و چیزی را نمی‌پرسد.',
+        o3: '«این چای است؛ می‌خورم»: این معنای «いただきます» است که مهمان می‌گوید؛ در این جملهٔ میزبان خبری از خوردن نیست.',
       },
       feedback: {
-        f1Fa: 'گوینده این جمله میزبان است یا کسی که به خانهٔ او آمده است؟ و در آن لحظه چه کاری انجام می‌دهد؟',
-        f2HintFa:
-          'به شکل جمله نگاه کن: پایان آن پرسش است یا خبر؟ سپس واژهٔ کوتاهِ پایانی را جدا بخوان و ببین در این فصل آن را در چه موقعیتی به کار می‌برند.',
+        f1Fa: 'جمله دو بخش دارد؛ معنای هر بخش را جدا بگو.',
+        f2HintFa: 'هر گزینه را جداگانه به فارسی بخوان و با جمله‌ای که شنیدی بسنج؛ کدام‌یک همان است؟',
         f3ExplainFa:
-          'پاسخ «چای را به مهمان تعارف کند» است. قاعده: «どうぞ» یعنی «بفرمایید» و میزبان با آن چیزی را به مهمان تعارف می‌کند. مثال: «みずです。どうぞ。» یعنی «آب است، بفرمایید».',
+          'پاسخ «این چای است؛ بفرمایید» است. قاعده: «どうぞ» تعارف است و «おちゃ» چای. مثال: «みずです。どうぞ。» یعنی «این آب است؛ بفرمایید».',
       },
-      assessmentRole: 'mastery_M5',
+      assessmentRole: 'mastery_M4',
     },
-    'ex-l02a-exit-18': {
-      id: 'ex-l02a-exit-18',
-      type: 'meaning-select',
-      targetSkill: 'expression',
-      targetConcept: 'chrk-gomen-kudasai',
+    'ex-l02r-exit-11': {
+      id: 'ex-l02r-exit-11',
+      type: 'response-select',
+      targetSkill: 'vocab',
+      targetConcept: 'voc-futari',
       assessesConcepts: [],
-      lineRef: 's-n5-lesson-02-l1',
       difficulty: 2,
-      promptFa: 'چه کسی «ごめんください。» می‌گوید و چه زمانی؟',
-      promptJa: 'ごめんください。',
-      audioLineRef: 's-n5-lesson-02-l1',
+      promptFa: 'همکارِ تو می‌پرسد «ごかぞくは なんにんですか。» خانوادهٔ تو دو نفر است: تو و مادرت. چه پاسخ می‌دهی؟',
       options: [
         {
           id: 'o1',
-          label: 'مهمان، پشت درِ بسته، پیش از باز شدن در',
+          label: 'わたしと ははの さんにんです。',
         },
         {
           id: 'o2',
-          label: 'مهمان، بلافاصله پس از باز شدن در',
+          label: 'わたしと ははのです。',
         },
         {
           id: 'o3',
-          label: 'میزبان، هنگام باز کردن در برای مهمان',
+          label: 'わたしと ははの ふたりです。',
+        },
+      ],
+      correctOptionId: 'o3',
+      distractorRationaleFa: {
+        o1: '«わたしと ははの さんにんです。»: «さんにん» سه نفر است؛ تو و مادرت دو نفرید.',
+        o2: '«わたしと ははのです。»: این جمله تعداد را نمی‌گوید؛ «の» باید به «ふたり» برسد.',
+      },
+      feedback: {
+        f1Fa: 'تعداد کسانی را که نام برده‌ای بشمار؛ پاسخ با همان تعداد ساخته می‌شود.',
+        f2HintFa: 'هر یک را جدا بخوان؛ کدام‌یک دو نفر را می‌گوید و خبری است، نه پرسش؟',
+        f3ExplainFa:
+          'پاسخ «わたしと ははの ふたりです。» است. قاعده: «と» دو اسم را وصل می‌کند و «ふたり» دو نفر است. مثال: «わたしと あにの ふたりです。» یعنی «من و برادر بزرگ‌ترم، دو نفر».',
+      },
+      assessmentRole: 'mastery_M5',
+    },
+    'ex-l02r-exit-12': {
+      id: 'ex-l02r-exit-12',
+      type: 'response-select',
+      targetSkill: 'grammar',
+      targetConcept: 'gr-l02-family-numbers',
+      assessesConcepts: [],
+      difficulty: 2,
+      promptFa: 'میزبان مادرش را معرفی می‌کند. تو مؤدبانه می‌خواهی بگویی «مادرِ شما زیباست، نه؟» چه می‌گویی؟',
+      options: [
+        {
+          id: 'o1',
+          label: 'おかあさんは きれいですね。',
+        },
+        {
+          id: 'o2',
+          label: 'ははは きれいですね。',
+        },
+        {
+          id: 'o3',
+          label: 'おかあさんは きれいですか。',
         },
       ],
       correctOptionId: 'o1',
       distractorRationaleFa: {
-        o2: 'این عبارت پیش از باز شدن در گفته می‌شود؛ پس از باز شدن در، مهمان جملهٔ دیگری می‌گوید.',
-        o3: 'میزبان در را باز می‌کند و حضور خود را اعلام نمی‌کند؛ این عبارت از زبان کسی است که بیرون ایستاده است.',
+        o2: '«ははは きれいですね。»: «はは» مادرِ خودِ گوینده است؛ دربارهٔ مادرِ میزبان شکل مؤدبانه لازم است.',
+        o3: '«おかあさんは きれいですか。»: این پرسش است؛ تو تأیید می‌خواهی، نه پاسخِ بله یا نه.',
       },
       feedback: {
-        f1Fa: 'این عبارت را مهمان می‌گوید یا میزبان؟ در همان لحظه در باز است یا بسته؟',
-        f2HintFa:
-          'هر گزینه را جدا تصویر کن: گوینده کجای در ایستاده و در چه وضعی است؟ گویندهٔ این عبارت در کدام تصویر جا می‌گیرد؟',
+        f1Fa: 'هر گزینه را جداگانه به فارسی ترجمه کن و آن را با جمله‌ای که می‌خواهی بگویی بسنج.',
+        f2HintFa: 'جملهٔ فارسی را یک بار دیگر بخوان و هر گزینه را جداگانه به فارسی ترجمه کن؛ کدام‌یک با آن یکی است؟',
         f3ExplainFa:
-          'پاسخ «مهمان، پشت درِ بسته، پیش از باز شدن در» است. قاعده: مهمان با «ごめんください» پشت درِ بسته حضور خود را اعلام می‌کند. مثال: «ごめんください。» «はい。どなたですか。»',
+          'پاسخ «おかあさんは きれいですね。» است. قاعده: برای خانوادهٔ دیگران شکل «さん»دار و برای تأیید «ね». مثال: «ラジさんのおかあさんですね。» یعنی «مادرِ راج‌سان است، نه؟»',
       },
       assessmentRole: 'mastery_M5',
     },
@@ -6576,59 +8906,74 @@ export const CHAPTER_N5_LESSON_02: Chapter = {
       M5: 0.2,
     },
     weakPointMap: {
-      M2: ['stn-l02a-05-vocab-shigoto', 'stn-l02a-03-vocab-onaji', 'stn-l02a-08-vocab-kasa'],
-      M1: ['stn-l02a-14-thanks', 'stn-l02a-07-vocab-dare'],
-      M3: ['stn-l02a-11-grammar-kono', 'stn-l02a-13-grammar-kore'],
-      M5: ['stn-l02a-14-thanks', 'stn-l02a-12-invite', 'stn-l02a-02-door'],
-      M4: ['stn-l02a-12-invite', 'stn-l02a-02-door'],
+      M1: ['stn-l02-22-vocab-counting', 'stn-l02-16-vocab-other-family'],
+      M2: ['stn-l02-05-vocab-desk', 'stn-l02-06-vocab-bag', 'stn-l02-15-vocab-my-family'],
+      M3: ['stn-l02-10-grammar-ne', 'stn-l02-19-grammar-family', 'stn-l02-24-grammar-counting'],
+      M4: ['stn-l02-08-expr-entering', 'stn-l02-09-expr-thanks'],
+      M5: ['stn-l02-22-vocab-counting', 'stn-l02-19-grammar-family'],
     },
     measureLabelsFa: {
+      M1: 'معنای جمله',
       M2: 'واژه در جملهٔ تازه',
-      M1: 'معنای جمله‌ها و عبارت‌های مکالمه',
-      M3: 'ساختار جمله',
-      M5: 'گوینده و نیّت',
+      M3: 'ساختار و الگو',
       M4: 'شنیدن و معنا',
+      M5: 'چه می‌گویی؟',
     },
   },
   units: [
     {
-      slug: 'les-l02a-1',
-      titleFa: 'در خانهٔ یامادا: مکالمهٔ بازدید، عبارت‌های مؤدبانه و پنج واژهٔ نخست.',
-      summaryFa: 'شنیدن و فهم مکالمه، سپس عبارت‌های مؤدبانه و واژه',
-      stationSlugs: ['stn-l02a-01-anchor', 'stn-l02a-02-door', 'stn-l02a-03-vocab-onaji', 'stn-l02a-04-vocab-aa'],
-    },
-    {
-      slug: 'les-l02a-2',
-      titleFa: 'کار، مدارک و چیزها: واژه‌های محل کار، نامِ چیزها و پرسش «چه کسی».',
-      summaryFa: 'واژه در بافت مکالمه',
+      slug: 'les-l02-1',
+      titleFa: 'واژه‌های تعارفِ مهمان و میزبان و ذرهٔ ね را در جای درست به‌کار می‌برد.',
+      summaryFa: 'خواندن و شنیدن مکالمه؛ واژه‌های موقعیت؛ عبارت‌های مؤدبانه',
       stationSlugs: [
-        'stn-l02a-05-vocab-shigoto',
-        'stn-l02a-06-vocab-hairu',
-        'stn-l02a-07-vocab-dare',
-        'stn-l02a-08-vocab-kasa',
+        'stn-l02-01-anchor',
+        'stn-l02-02-vocab-host',
+        'stn-l02-03-vocab-adjectives',
+        'stn-l02-04-vocab-work',
+        'stn-l02-05-vocab-desk',
+        'stn-l02-06-vocab-bag',
+        'stn-l02-07-vocab-drinks',
+        'stn-l02-08-expr-entering',
+        'stn-l02-09-expr-thanks',
+        'stn-l02-10-grammar-ne',
       ],
     },
     {
-      slug: 'les-l02a-3',
-      titleFa: 'اشاره با نام چیز: پرسش «کدام …؟»، نامِ مجله، روزنامه و نوشیدنی‌ها، دعوت و تعارف.',
-      summaryFa: 'الگوی اشاره، سپس دعوت و تعارف',
+      slug: 'les-l02-2',
+      titleFa: 'اشاره‌کردن: این، آن، آنِ دور، کدام — با اسم و بدون اسم.',
+      summaryFa: 'اشاره‌گرها و الگوهای آن‌ها',
       stationSlugs: [
-        'stn-l02a-09-vocab-zasshi',
-        'stn-l02a-10-vocab-drinks',
-        'stn-l02a-11-grammar-kono',
-        'stn-l02a-12-invite',
+        'stn-l02-11-vocab-kono',
+        'stn-l02-12-vocab-kore',
+        'stn-l02-13-grammar-kono',
+        'stn-l02-14-grammar-kore',
       ],
     },
     {
-      slug: 'les-l02a-4',
-      titleFa: 'این، آن، کدام: اشاره‌گرهای تنها، سپاسگزاری و سپاسِ پیش از خوردن.',
-      summaryFa: 'الگوی اشارهٔ تنها، سپس سپاسگزاری، تمرین و موقعیت‌های تازه',
+      slug: 'les-l02-3',
+      titleFa: 'خانواده: نام اعضای خانوادهٔ خودم و دیگران، کانجی 母، و پرسش تعداد.',
+      summaryFa: 'واژه‌های خانواده؛ خواندن کانجی در واژه؛ عبارت پرسش',
       stationSlugs: [
-        'stn-l02a-13-grammar-kore',
-        'stn-l02a-14-thanks',
-        'stn-l02a-15-practice',
-        'stn-l02a-16-transfer',
-        'stn-l02a-17-opt-review',
+        'stn-l02-15-vocab-my-family',
+        'stn-l02-15b-vocab-family-more',
+        'stn-l02-16-vocab-other-family',
+        'stn-l02-17-kanji-haha',
+        'stn-l02-19-grammar-family',
+      ],
+    },
+    {
+      slug: 'les-l02-4',
+      titleFa: 'تعداد آدم‌ها و طبقه‌ها را با اعداد و پسوندهای にん و かい به ژاپنی می‌گوید.',
+      summaryFa: 'اعداد؛ شمارش آدم‌ها؛ استفادهٔ هم‌زمان همهٔ آموخته‌ها',
+      stationSlugs: [
+        'stn-l02-20-vocab-numbers',
+        'stn-l02-21-grammar-numbers',
+        'stn-l02-22-vocab-counting',
+        'stn-l02-23-expr-family',
+        'stn-l02-24-grammar-counting',
+        'stn-l02-25-practice',
+        'stn-l02-26-transfer',
+        'stn-l02-opt-review',
       ],
     },
   ],

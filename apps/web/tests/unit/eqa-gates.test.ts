@@ -512,9 +512,11 @@ describe('EQA report output is actionable', () => {
     // justified waiver (the kana dakuten hostword かぞく colliding by-reading with
     // the failed lesson-2 draft's registered 家族, issue #330). MISSION-5 (2026-12-31):
     // chapter 2A replaces that draft and does not register 家族 (it belongs to 2B),
-    // so the finding no longer exists and the waiver is retired (waiver hygiene) —
-    // a pass now shows ZERO waived findings.
-    expect(text).toMatch(/معاف‌شده: 0/);
+    // so the finding no longer exists and the waiver is retired (waiver hygiene).
+    // MISSION-6 (2027-01-01): the lesson-2 redesign registers 家族 again (the booklet's
+    // lesson-2 vocabulary), so the kana dakuten hostword finding returns and ONE waiver is
+    // registered under issue #345 until the kana hostword is rebuilt.
+    expect(text).toMatch(/معاف‌شده: 1/);
     expect(text).toContain('EQA'); // the gate registry is still rendered for reviewers
     /* ENGINE-REFORM §۴: the registry-integrity SECTION is GONE — the honest
      * registry now has zero course findings (the old warnings were the

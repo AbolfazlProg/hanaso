@@ -68,16 +68,22 @@ describe('the kanji teaching contract over the REAL course + specimen', () => {
     }
     /* AUDIO-UNIT/KANJI 2026-11-23 §۲ — the REAL dedicated station of chapter 02
      * (stn-fm01-23-kanji) registers its two kanji exactly at that station.
-     * MISSION-5 2026-12-31 — chapter 2A: n5-lesson-02 ships NO kanji at all — the family half of the
-     * booklet lesson (母 kj-6bcd / 父 kj-7236) belongs to chapter 2B, so the two fm01
-     * kanji are the whole shipped set; each must still be registered at its own
-     * dedicated station, and 2A must not register a kanji it never teaches. */
+     * MISSION-6 2027-01-01 — the redesigned lesson 2 teaches its own kanji: 母 (kj-6bcd) rides inside
+     * two anchor words taught earlier (母 / お母さん) and is registered at its dedicated station
+     * stn-l02-17-kanji-haha; the two fm01 kanji stay registered at their own stations. Every shipped
+     * kanji must be registered exactly at its dedicated station. */
     const shipped = registry.entries.filter((e) => e.kind === 'kanji');
-    expect(shipped.map((e) => e.id).sort()).toEqual(['kj-4eba', 'kj-56fd']);
-    expect(shipped.some((e) => e.firstTaught.chapterSlug === 'n5-lesson-02')).toBe(false);
+    expect(shipped.map((e) => e.id).sort()).toEqual(['kj-4eba', 'kj-56fd', 'kj-6bcd']);
+    expect(shipped.filter((e) => e.firstTaught.chapterSlug === 'n5-lesson-02').map((e) => e.id)).toEqual(['kj-6bcd']);
+    const home: Record<string, [string, string]> = {
+      'kj-4eba': ['first-meeting-01', 'stn-fm01-23-kanji'],
+      'kj-56fd': ['first-meeting-01', 'stn-fm01-kanji-kuni'],
+      'kj-6bcd': ['n5-lesson-02', 'stn-l02-17-kanji-haha'],
+    };
     for (const e of shipped) {
-      expect(e.firstTaught.chapterSlug).toBe('first-meeting-01');
-      expect(e.firstTaught.stationSlug).toBe(e.id === 'kj-4eba' ? 'stn-fm01-23-kanji' : 'stn-fm01-kanji-kuni');
+      expect([e.firstTaught.chapterSlug, e.firstTaught.stationSlug], `${e.id} registered at its station`).toEqual(
+        home[e.id]!,
+      );
     }
   });
 
