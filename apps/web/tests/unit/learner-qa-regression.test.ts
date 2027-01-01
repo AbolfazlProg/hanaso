@@ -70,7 +70,7 @@ describe('L3-0021 / L3-0022 — block titles and highlight labels', () => {
       }
     }
     expect(stripped).toBe(
-      115,
+      114,
     ); /* the authored lesson-2 key-sentence cards incl. transform source cards (MISSION-6 round 3) */
     expect(leakShaped).toBe(
       0,

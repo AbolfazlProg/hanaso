@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T13:57:58.001Z",
+  "generatedAt": "2027-01-01T14:45:58.047Z",
   "standard": "translit-standard.ts — ENGINE-NEXTGEN W-D (card-truth mora walk; romaji double-vowel style)",
   "kanaBankCoverage": {
     "totalKanaItems": 184,
@@ -819,9 +819,9 @@
     ]
   },
   "handRenderings": {
-    "total": 310,
+    "total": 309,
     "summary": {
-      "uncovered": 47,
+      "uncovered": 46,
       "missing-hand": 103,
       "inconsistent": 78,
       "consistent": 74,
@@ -1674,14 +1674,6 @@
         "derived": null,
         "where": ["chapter-kana-expansion.stations.ts (readingFa)"],
         "surfaceClass": "glyph",
-        "status": "uncovered"
-      },
-      {
-        "ja": "ああ、ラジさん、こんにちは。",
-        "authored": "aa, raji san, konnichiwa",
-        "derived": null,
-        "where": ["chapter-l02.ts (promptJaReading)"],
-        "surfaceClass": "word",
         "status": "uncovered"
       },
       {
