@@ -10,6 +10,7 @@ import soraManifest from './content/characters/chr-sora/manifest.json';
 import yamadaManifest from './content/characters/chr-yamada/manifest.json';
 import kimManifest from './content/characters/chr-kim/manifest.json';
 import rajiManifest from './content/characters/chr-raji/manifest.json';
+import andoManifest from './content/characters/chr-ando/manifest.json'; // MISSION-6: booklet lesson-2 host
 import type { CharacterAssetManifest, ExpressionTag } from './contracts';
 
 const EXPRESSION_TAGS: [ExpressionTag, ...ExpressionTag[]] = [
@@ -30,7 +31,7 @@ export const characterManifestSchema = z.object({
   version: z.string().regex(/^\d+\.\d+\.\d+$/, 'art semver'),
   nameJa: z.string().min(1),
   nameFa: z.string().min(1),
-  role: z.enum(['central', 'companion-1', 'companion-2', 'companion-3']),
+  role: z.enum(['central', 'companion-1', 'companion-2', 'companion-3', 'companion-4']),
   colorToken: z.string().regex(/^speaker-\d$/, 'locked DD-067 speaker tokens'),
   voiceId: z.string().min(1),
   states: z.array(z.enum(['idle', 'listening', 'speaking'])).min(1),
@@ -47,7 +48,7 @@ export const characterManifestSchema = z.object({
 
 /* N5-LESSON-02-INTEGRATION 2026-12: chr-raji — the lesson-2 visit-scene guest
  * (placeholder manifest per the chr-kim precedent; see his manifest _note). */
-const RAW_MANIFESTS: unknown[] = [mikiManifest, yamadaManifest, soraManifest, kimManifest, rajiManifest];
+const RAW_MANIFESTS: unknown[] = [mikiManifest, yamadaManifest, soraManifest, kimManifest, rajiManifest, andoManifest];
 
 function loadRegistry(): Map<string, CharacterAssetManifest> {
   const map = new Map<string, CharacterAssetManifest>();

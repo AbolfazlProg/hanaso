@@ -40,7 +40,8 @@ describe('dialogue content — cafe-morning-01 (KB dialogue-content-schema §۴)
     // TASK-LEARNING-06: chr-kim joined the cast (Ch02 unit 02-2 — Kim's entrance).
     // N5-LESSON-02-INTEGRATION 2026-12: chr-raji joins (the lesson-2 visit-scene
     // guest — a guest character, never central).
-    expect(listCharacters()).toHaveLength(5);
+    // MISSION-6 2027-01: chr-ando joins (the booklet's lesson-2 host, あんどう).
+    expect(listCharacters()).toHaveLength(6);
     expect(listCharacters().filter((c) => c.role === 'central')).toHaveLength(1);
   });
 

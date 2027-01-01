@@ -94,6 +94,17 @@ voices:
     character: chr-raji
     family: male-calm
     params: { f0Hz: 135, harmonics: [1.0, 0.55, 0.28, 0.12], speedScale: 0.95 }
+  # MISSION-6 2027-01 — chr-ando (the booklet's lesson-2 host, あんどう): the mature
+  # male host voice (玄野武宏 11 — the voice that played the host in the 2A audio);
+  # he never co-occurs with yamada in one dialogue.
+  vv-male-04-host:
+    engine: voicevox
+    speakerName: 玄野武宏
+    speakerStyleId: 11
+    credit: VOICEVOX:玄野武宏
+    character: chr-ando
+    family: male-mature
+    params: { f0Hz: 92, harmonics: [1.0, 0.5, 0.25, 0.1], speedScale: 1.05 }
 
 # Voice distinctness matrix (KB audio-ms §۳) — every co-present pair must differ on ≥2 of 3 axes.
 # Pitch axis: |Δ semitones| between F0s (≥3 semitones required).
@@ -101,7 +112,23 @@ voices:
 # speaker identities — not the same voice pitch-shifted), so the matrix holds.
 # FINAL-QUALITY CP-2: the sora pairs re-derived for 猫使アル (f0Hz 175 on the
 # legacy placeholder scale; measured real F0 ≈ 253 Hz — see the casting note).
+# MISSION-6 2027-01 — chr-ando host voice pairs (92 Hz placeholder; ≥3 st from every voice).
 distinctness_matrix:
+  - pair: [vv-female-01-normal, vv-male-04-host]
+    delta_semitones: 14.33
+    axes_passed: [pitch, timbre]
+  - pair: [vv-male-02-normal, vv-male-04-host]
+    delta_semitones: 3.11
+    axes_passed: [pitch, timbre, rhythm]
+  - pair: [vv-female-05-young, vv-male-04-host]
+    delta_semitones: 11.21
+    axes_passed: [pitch, timbre]
+  - pair: [vv-female-04-bright, vv-male-04-host]
+    delta_semitones: 17.42
+    axes_passed: [pitch, timbre]
+  - pair: [vv-male-03-calm, vv-male-04-host]
+    delta_semitones: 6.63
+    axes_passed: [pitch, timbre]
   - pair: [vv-female-01-normal, vv-male-02-normal]
     delta_semitones: 11.17
     axes_passed: [pitch, timbre, rhythm]

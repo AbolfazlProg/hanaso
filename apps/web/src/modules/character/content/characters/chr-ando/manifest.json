@@ -1,0 +1,40 @@
+{
+  "id": "chr-ando",
+  "version": "0.1.0",
+  "nameJa": "あんどう",
+  "nameFa": "آندو",
+  "role": "companion-4",
+  "colorToken": "speaker-5",
+  "voiceId": "vv-male-04-host",
+  "states": [
+    "idle",
+    "listening",
+    "speaking"
+  ],
+  "expressions": {
+    "neutral": null,
+    "happy": null,
+    "surprised": null,
+    "apologetic": null,
+    "thinking": null,
+    "sad": null,
+    "confident": null
+  },
+  "assets": {
+    "renderer": "svg-css",
+    "entry": "modules/character/renderers/svg-placeholder",
+    "layers": [
+      "base",
+      "eyes",
+      "brows",
+      "mouth"
+    ],
+    "totalBytes": 0,
+    "checksums": {}
+  },
+  "performance": {
+    "fps60Mobile": true,
+    "measuredBytes": 0
+  },
+  "_note": "MISSION-6: the booklet's lesson-2 host (あんどう), placeholder manifest per the chr-kim/chr-raji precedent."
+}
