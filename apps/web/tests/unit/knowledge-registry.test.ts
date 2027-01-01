@@ -173,6 +173,42 @@ describe('Knowledge Registry — fast, precise search', () => {
     const none = wordsInSurface(registry, 'うみは ひろい です');
     expect(none.filter((h) => h.entry.kind === 'word')).toEqual([]);
   });
+
+  /* N5-LESSON-02 REDESIGN 2027-01: a kana homograph registered later (さん = the
+   * number three) must not turn every «ラジさん» into an untaught number — the
+   * bound suffix 〜さん of chapter 1 covers its own span because it is taught first. */
+  it('wordsInSurface: a later kana homograph never overrides the earlier bound suffix (さん)', () => {
+    const suffix = registry.byId.get('voc-san');
+    const suffixHome = suffix?.firstTaught;
+    if (!suffixHome) return; // the chapter-1 suffix is the fixture this law is about
+    const later = {
+      ...registry,
+      entries: [
+        ...registry.entries,
+        { ...suffix!, id: 'voc-num-san-test', surface: 'さん', reading: 'さん', firstTaught: { ...suffixHome, globalIndex: suffixHome.globalIndex + 100000 } },
+      ],
+    } as typeof registry;
+    const hits = wordsInSurface(later, 'ラジさんは せんせいです。');
+    expect(hits.map((h) => h.entry.id)).toContain('voc-san');
+    expect(hits.map((h) => h.entry.id)).not.toContain('voc-num-san-test');
+    expect(hits.map((h) => h.entry.id)).toContain('voc-sensee');
+  });
+
+  /* N5-LESSON-02 REDESIGN 2027-01: the せん of the taught negation «ありません» is the
+   * grammar form, never the number せん (thousand) registered later in the course. */
+  it('wordsInSurface: a taught grammar form covers a later kana homograph inside it (せん inside ありません)', () => {
+    const sensee = registry.byId.get('voc-sensee');
+    if (!sensee?.firstTaught) return;
+    const later = {
+      ...registry,
+      entries: [
+        ...registry.entries,
+        { ...sensee, id: 'voc-sen-test', surface: 'せん', reading: 'せん', firstTaught: { ...sensee.firstTaught, globalIndex: sensee.firstTaught.globalIndex + 100000 } },
+      ],
+    } as typeof registry;
+    expect(wordsInSurface(later, 'わたしは がくせいでは ありません。').map((h) => h.entry.id)).not.toContain('voc-sen-test');
+    expect(wordsInSurface(later, 'ぜんぶで せんにんです。').map((h) => h.entry.id)).toContain('voc-sen-test');
+  });
 });
 
 /* ------------------------------------------------------------ synthetic courses */
