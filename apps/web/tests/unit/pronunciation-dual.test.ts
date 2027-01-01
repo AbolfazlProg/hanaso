@@ -112,7 +112,8 @@ describe('W-D — every registered word carries the CONSISTENT dual pronunciatio
   const wordEntries = registry.entries.filter((e) => e.kind === 'word');
 
   it('has words to guard (the suite is real)', () => {
-    expect(wordEntries.length).toBeGreaterThanOrEqual(11);
+    // MISSION-6 2027-01-01 — 11 fm01 words + the 56 words of the redesigned lesson 2 = 67 registered words
+    expect(wordEntries.length).toBeGreaterThanOrEqual(67);
   });
 
   it('every word entry carries reading + romaji + translitFa (none missing)', () => {

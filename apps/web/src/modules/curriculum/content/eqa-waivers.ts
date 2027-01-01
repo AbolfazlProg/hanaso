@@ -25,4 +25,18 @@ import type { EqaWaiver } from '../eqa/waivers';
  * With no finding left to waive, the waiver-hygiene rule (waivers cannot rot) requires its
  * removal. If chapter 2B registers 家族 again and the R3 finding returns, register a fresh
  * waiver with its own issue or rebuild the kana hostword (TASK-HANASO-KANAHOSTWORD330). */
-export const EQA_WAIVERS: EqaWaiver[] = [];
+/* MISSION-6 2027-01-01 — the redesign of lesson 2 registers 家族（かぞく） again (the booklet's
+ * lesson-2 vocabulary item 32, taught at stn-l02-15-vocab-my-family), so the R3 finding the note above
+ * anticipated returns in the kana-expansion chapter. Registered with its own issue; the fix is the
+ * kana host-word rebuild, not a content shortcut in lesson 2. */
+export const EQA_WAIVERS: EqaWaiver[] = [
+  {
+    key: 'EQA-8:stn-kxp-02-dakuten-rule:word-untaught',
+    issue: 345,
+    reason:
+      'واژهٔ میزبانِ داکوتنِ فصل گسترش کانا (かぞく) اکنون واژهٔ درس ۲ است و نخست در stn-l02-15-vocab-my-family تدریس می‌شود؛ ایستگاه dakuten پیش از آن از かぞく به‌عنوان واژهٔ میزبان استفاده می‌کند. تا بازسازی واژهٔ میزبان (TASK-HANASO-KANAHOSTWORD330) پذیرفته است.',
+    resolvedBy: 'TASK-HANASO-KANAHOSTWORD330',
+    registeredAt: '2027-01-01',
+    chapter: 'kana-expansion-01',
+  },
+];

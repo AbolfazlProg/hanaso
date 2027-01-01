@@ -8,542 +8,1169 @@ phaseStatus: accepted
 source:
   artifact: n5-booklet
   lesson: 2
-titleFa: 'فصل ۰۳ — پیش در خانهٔ یامادا: اشاره‌گرها'
-canDoFa: در پایان این فصل می‌توانی هنگام بازدید از خانهٔ کسی در را درست بزنی و وارد شوی، از تعارف میزبان سپاسگزاری کنی، به چیزها و اشخاص با «این/آن و نام» و با «این/آن» تنها بر اساس فاصله اشاره کنی و بپرسی «کدام …؟»
+titleFa: این شخص کیست؟
+canDoFa: هنگام بازدید از خانهٔ کسی درست سلام و تعارف می‌کند؛ با «この/その/あの» و «これ/それ/あれ» به چیزها اشاره می‌کند؛ اعضای خانوادهٔ خود و دیگران را درست می‌نامد و تعداد آدم‌ها را می‌شمارد.
 level: H1
 prerequisiteChapterSlug: first-meeting-01
 dialogue:
-- speaker: ラジ
-  textJa: ごめんください。
-  romaji: gomen kudasai
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 2
-    section: kaiwa
-    locator: turn 1
-- speaker: やまだ
-  textJa: はい。どなたですか。
-  romaji: hai donata desu ka
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 2
-    section: kaiwa
-    locator: turn 2
-- speaker: ラジ
-  textJa: こんにちは、おなじ かいしゃの ラジです。
-  romaji: konnichiwa onaji kaisha no raji desu
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 2
-    section: kaiwa
-    locator: turn 3
-- speaker: やまだ
-  textJa: ああ、ラジさん、こんにちは。
-  romaji: aa raji san konnichiwa
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 2
-    section: kaiwa
-    locator: turn 4
-- speaker: ラジ
-  textJa: これ、あしたの しごとの しりょうです。
-  romaji: kore ashita no shigoto no shiryou desu
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 2
-    section: kaiwa
-    locator: turn 5
-- speaker: やまだ
-  textJa: ああ、ありがとうございます。
-  romaji: aa arigatou gozaimasu
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 2
-    section: kaiwa
-    locator: turn 6
-- speaker: ラジ
-  textJa: いいえ。
-  romaji: iie
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 2
-    section: kaiwa
-    locator: turn 7
-- speaker: やまだ
-  textJa: どうぞ はいってください。
-  romaji: douzo haitte kudasai
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 2
-    section: kaiwa
-    locator: turn 8
-- speaker: ラジ
-  textJa: おじゃまします。
-  romaji: ojama shimasu
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 2
-    section: kaiwa
-    locator: turn 9
-- speaker: やまだ
-  textJa: おちゃです。どうぞ。
-  romaji: ocha desu douzo
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 3
-    section: kaiwa
-    locator: turn 10
-- speaker: ラジ
-  textJa: ありがとうございます。いただきます。
-  romaji: arigatou gozaimasu itadakimasu
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 3
-    section: kaiwa
-    locator: turn 11 (sentences 1-2)
-- speaker: ラジ
-  textJa: このひとは だれですか。
-  romaji: kono hito wa dare desu ka
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 3
-    section: kaiwa
-    locator: turn 11 (sentence 3)
+  - speaker: ラジ
+    textJa: ごめんください。
+    romaji: gomen kudasai
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 1
+  - speaker: あんどう
+    textJa: はい。どなたですか。
+    romaji: hai. donata desu ka
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 2
+  - speaker: ラジ
+    textJa: こんにちは、おなじ かいしゃの ラジです。
+    romaji: konnichiwa, onaji kaisha no raji desu
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 3
+  - speaker: あんどう
+    textJa: ああ、ラジさん、こんにちは。
+    romaji: aa, raji san, konnichiwa
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 4
+  - speaker: ラジ
+    textJa: これ、あしたの しごとの しりょうです。
+    romaji: kore, ashita no shigoto no shiryou desu
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 5
+  - speaker: あんどう
+    textJa: ああ、ありがとうございます。
+    romaji: aa, arigatou gozaimasu
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 6
+  - speaker: ラジ
+    textJa: いいえ。
+    romaji: iie
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 7
+  - speaker: あんどう
+    textJa: どうぞ はいってください。
+    romaji: douzo haitte kudasai
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 8
+  - speaker: ラジ
+    textJa: おじゃまします。
+    romaji: ojama shimasu
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 9
+  - speaker: あんどう
+    textJa: おちゃです。どうぞ。
+    romaji: ocha desu. douzo
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 10
+  - speaker: ラジ
+    textJa: ありがとうございます。いただきます。このひとは だれですか。
+    romaji: arigatou gozaimasu. itadakimasu. kono hito wa dare desu ka
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 11
+  - speaker: あんどう
+    textJa: このひとは わたしの ははです。
+    romaji: kono hito wa watashi no haha desu
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 12
+  - speaker: ラジ
+    textJa: おかあさんですか、きれいですね。このひとは おとうとさんですか。
+    romaji: okaasan desu ka, kiree desu ne. kono hito wa otouto san desu ka
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 13
+  - speaker: あんどう
+    textJa: このひとは おとうとじゃ ありません。このひとは あにです。
+    romaji: kono hito wa otouto ja arimasen. kono hito wa ani desu
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 14
+  - speaker: ラジ
+    textJa: ごかぞくは なんにん ですか。
+    romaji: go kazoku wa nan nin desu ka
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 15
+  - speaker: あんどう
+    textJa: ちち、はは、あにと わたしです。ぜんぶで 4 にんです。ラジさんの ごかぞくは なんにんですか。
+    romaji: chichi, haha, ani to watashi desu. zenbu de yo nin desu. raji san no go kazoku wa nan nin desu ka
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 16
+  - speaker: ラジ
+    textJa: わたしと つまの ふたりです。
+    romaji: watashi to tsuma no futari desu
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: kaiwa
+      locator: turn 17
 vocabulary:
-- id: voc-onaji
-  surface: 同じ
-  reading: おなじ
-  meaningFa: همان، یکسان، مثل هم
-  dialogueLineIndex: 2
-  teachStationId: stn-l02a-03-vocab-onaji
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 2
-- id: voc-kaisha
-  surface: 会社
-  reading: かいしゃ
-  meaningFa: شرکت
-  dialogueLineIndex: 2
-  teachStationId: stn-l02a-03-vocab-onaji
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 3
-- id: voc-no
-  surface: の
-  reading: の
-  meaningFa: نشانِ پیوند دو اسم؛ معادل «ِ» یا «از» («شرکتِ راج»، «کارِ فردا»)
-  dialogueLineIndex: 2
-  teachStationId: stn-l02a-03-vocab-onaji
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 1
-    page: 3
-    section: goi
-    locator: item 34
-- id: voc-aa
-  surface: ああ
-  reading: ああ
-  meaningFa: آه! (نشانِ فهمیدن یا شناختن کسی یا چیزی)
-  dialogueLineIndex: 3
-  teachStationId: stn-l02a-04-vocab-aa
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 12
-- id: voc-ashita
-  surface: 明日
-  reading: あした
-  meaningFa: فردا
-  dialogueLineIndex: 4
-  teachStationId: stn-l02a-04-vocab-aa
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 11
-- id: voc-shigoto
-  surface: 仕事
-  reading: しごと
-  meaningFa: کار، شغل
-  dialogueLineIndex: 4
-  teachStationId: stn-l02a-05-vocab-shigoto
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 4
-- id: voc-shiryoo
-  surface: 資料
-  reading: しりょう
-  meaningFa: مدارک، برگه‌ها و اطلاعاتی برای کار
-  dialogueLineIndex: 4
-  teachStationId: stn-l02a-05-vocab-shigoto
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 5
-- id: voc-hairu
-  surface: 入る
-  reading: はいる
-  meaningFa: وارد شدن
-  dialogueLineIndex: 7
-  teachStationId: stn-l02a-06-vocab-hairu
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 14
-- id: voc-ocha
-  surface: お茶
-  reading: おちゃ
-  meaningFa: چای
-  dialogueLineIndex: 9
-  teachStationId: stn-l02a-06-vocab-hairu
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 15
-- id: voc-dare
-  surface: 誰
-  reading: だれ
-  meaningFa: چه کسی
-  dialogueLineIndex: 11
-  teachStationId: stn-l02a-07-vocab-dare
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 5
-    section: goi
-    locator: item 46
-- id: voc-shashin
-  surface: 写真
-  reading: しゃしん
-  meaningFa: عکس، تصویر
-  teachStationId: stn-l02a-07-vocab-dare
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 8
-- id: voc-kasa
-  surface: 傘
-  reading: かさ
-  meaningFa: چتر
-  teachStationId: stn-l02a-08-vocab-kasa
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 9
-- id: voc-kaban
-  surface: 鞄
-  reading: かばん
-  meaningFa: کیف
-  teachStationId: stn-l02a-08-vocab-kasa
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 10
-- id: voc-zasshi
-  surface: 雑誌
-  reading: ざっし
-  meaningFa: مجله
-  teachStationId: stn-l02a-09-vocab-zasshi
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 6
-- id: voc-shimbun
-  surface: 新聞
-  reading: しんぶん
-  meaningFa: روزنامه
-  teachStationId: stn-l02a-09-vocab-zasshi
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 7
-- id: voc-mizu
-  surface: 水
-  reading: みず
-  meaningFa: آب
-  teachStationId: stn-l02a-10-vocab-drinks
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 16
-- id: voc-koocha
-  surface: 紅茶
-  reading: こうちゃ
-  meaningFa: چای سیاه
-  teachStationId: stn-l02a-10-vocab-drinks
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 17
-- id: voc-juusu
-  surface: ジュース
-  reading: ジュース
-  meaningFa: آب‌میوه
-  teachStationId: stn-l02a-10-vocab-drinks
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 4
-    section: goi
-    locator: item 18
+  - id: voc-iie
+    surface: いいえ
+    reading: いいえ
+    meaningFa: نه؛ قربان (پاسخ مؤدبانه)
+    dialogueLineIndex: 6
+    teachStationId: stn-l02-02-vocab-host
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 1
+  - id: voc-onaji
+    surface: おなじ
+    reading: おなじ
+    meaningFa: یکسان، همان
+    dialogueLineIndex: 2
+    teachStationId: stn-l02-03-vocab-adjectives
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 2
+  - id: voc-no
+    surface: の
+    reading: の
+    meaningFa: ِ / از (دو اسم را به هم وصل می‌کند)
+    dialogueLineIndex: 2
+    teachStationId: stn-l02-04-vocab-work
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 1
+      page: 6
+      section: goi
+      locator: item 34 (reviewed in lesson 2 dialogue)
+  - id: voc-kaisha
+    surface: かいしゃ
+    reading: かいしゃ
+    meaningFa: شرکت
+    dialogueLineIndex: 2
+    teachStationId: stn-l02-04-vocab-work
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 3
+  - id: voc-shigoto
+    surface: しごと
+    reading: しごと
+    meaningFa: کار، شغل
+    dialogueLineIndex: 4
+    teachStationId: stn-l02-04-vocab-work
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 4
+  - id: voc-shiryou
+    surface: しりょう
+    reading: しりょう
+    meaningFa: مدارک، اطلاعات
+    dialogueLineIndex: 4
+    teachStationId: stn-l02-05-vocab-desk
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 5
+  - id: voc-zasshi
+    surface: ざっし
+    reading: ざっし
+    meaningFa: مجله
+    teachStationId: stn-l02-05-vocab-desk
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 6
+  - id: voc-shimbun
+    surface: しんぶん
+    reading: しんぶん
+    meaningFa: روزنامه
+    teachStationId: stn-l02-05-vocab-desk
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 7
+  - id: voc-shashin
+    surface: しゃしん
+    reading: しゃしん
+    meaningFa: عکس
+    teachStationId: stn-l02-05-vocab-desk
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 8
+  - id: voc-kasa
+    surface: かさ
+    reading: かさ
+    meaningFa: چتر
+    teachStationId: stn-l02-06-vocab-bag
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 9
+  - id: voc-kaban
+    surface: かばん
+    reading: かばん
+    meaningFa: کیف، کیف دستی
+    teachStationId: stn-l02-06-vocab-bag
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 10
+  - id: voc-ashita
+    surface: あした
+    reading: あした
+    meaningFa: فردا
+    dialogueLineIndex: 4
+    teachStationId: stn-l02-04-vocab-work
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 11
+  - id: voc-aa
+    surface: ああ
+    reading: ああ
+    meaningFa: آه (فهمیدن/تشکر)
+    dialogueLineIndex: 3
+    teachStationId: stn-l02-02-vocab-host
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 12
+  - id: voc-doozo
+    surface: どうぞ
+    reading: どうぞ
+    meaningFa: بفرمایید؛ لطفاً
+    dialogueLineIndex: 9
+    teachStationId: stn-l02-02-vocab-host
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 13
+  - id: voc-hairu
+    surface: はいる
+    reading: はいる
+    meaningFa: وارد شدن
+    dialogueLineIndex: 7
+    teachStationId: stn-l02-08-expr-entering
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 14
+  - id: voc-ocha
+    surface: おちゃ
+    reading: おちゃ
+    meaningFa: چای
+    dialogueLineIndex: 9
+    teachStationId: stn-l02-07-vocab-drinks
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 15
+  - id: voc-mizu
+    surface: みず
+    reading: みず
+    meaningFa: آب
+    teachStationId: stn-l02-07-vocab-drinks
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 16
+  - id: voc-koocha
+    surface: こうちゃ
+    reading: こうちゃ
+    meaningFa: چای سیاه
+    teachStationId: stn-l02-07-vocab-drinks
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 17
+  - id: voc-juusu
+    surface: ジュース
+    reading: ジュース
+    meaningFa: آب‌میوه
+    teachStationId: stn-l02-07-vocab-drinks
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 18
+  - id: voc-kono
+    surface: この
+    reading: この
+    meaningFa: این (پیش از اسم)
+    dialogueLineIndex: 10
+    teachStationId: stn-l02-11-vocab-kono
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 19
+  - id: voc-sono
+    surface: その
+    reading: その
+    meaningFa: آن (نزدیک شنونده؛ پیش از اسم)
+    teachStationId: stn-l02-11-vocab-kono
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 20
+  - id: voc-ano
+    surface: あの
+    reading: あの
+    meaningFa: آن (دور از هر دو؛ پیش از اسم)
+    teachStationId: stn-l02-11-vocab-kono
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 21
+  - id: voc-dono
+    surface: どの
+    reading: どの
+    meaningFa: کدام (پیش از اسم)
+    teachStationId: stn-l02-11-vocab-kono
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 22
+  - id: voc-kore
+    surface: これ
+    reading: これ
+    meaningFa: این (تنها، بدون اسم)
+    dialogueLineIndex: 4
+    teachStationId: stn-l02-12-vocab-kore
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 23
+  - id: voc-sore
+    surface: それ
+    reading: それ
+    meaningFa: آن (نزدیک شنونده، تنها)
+    teachStationId: stn-l02-12-vocab-kore
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 24
+  - id: voc-are
+    surface: あれ
+    reading: あれ
+    meaningFa: آن (دور، تنها)
+    teachStationId: stn-l02-12-vocab-kore
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 25
+  - id: voc-dore
+    surface: どれ
+    reading: どれ
+    meaningFa: کدام‌یک (تنها)
+    teachStationId: stn-l02-12-vocab-kore
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 26
+  - id: voc-hito
+    surface: ひと
+    reading: ひと
+    meaningFa: شخص، آدم
+    dialogueLineIndex: 10
+    teachStationId: stn-l02-15-vocab-my-family
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 27
+  - id: voc-haha
+    surface: 母
+    reading: はは
+    meaningFa: مادرِ خودم
+    dialogueLineIndex: 11
+    teachStationId: stn-l02-15-vocab-my-family
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 28
+  - id: voc-okaasan
+    surface: お母さん
+    reading: おかあさん
+    meaningFa: مادرِ دیگری (خطاب مؤدبانه)
+    dialogueLineIndex: 12
+    teachStationId: stn-l02-16-vocab-other-family
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 29
+  - id: voc-kiree
+    surface: きれい
+    reading: きれい
+    meaningFa: زیبا، تمیز
+    dialogueLineIndex: 12
+    teachStationId: stn-l02-03-vocab-adjectives
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 30
+  - id: voc-otooto
+    surface: おとうと
+    reading: おとうと
+    meaningFa: برادر کوچک‌ترِ خودم
+    dialogueLineIndex: 12
+    teachStationId: stn-l02-15b-vocab-family-more
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 31
+  - id: voc-kazoku
+    surface: かぞく
+    reading: かぞく
+    meaningFa: خانواده
+    dialogueLineIndex: 14
+    teachStationId: stn-l02-15b-vocab-family-more
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 4
+      section: goi
+      locator: item 32
+  - id: voc-nannin
+    surface: なんにん
+    reading: なんにん
+    meaningFa: چند نفر
+    dialogueLineIndex: 14
+    teachStationId: stn-l02-22-vocab-counting
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 33
+  - id: voc-ani
+    surface: あに
+    reading: あに
+    meaningFa: برادر بزرگ‌ترِ خودم
+    dialogueLineIndex: 13
+    teachStationId: stn-l02-15-vocab-my-family
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 34
+  - id: voc-oniisan
+    surface: おにいさん
+    reading: おにいさん
+    meaningFa: برادر بزرگ‌ترِ دیگری
+    teachStationId: stn-l02-16-vocab-other-family
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 35
+  - id: voc-chichi
+    surface: ちち
+    reading: ちち
+    meaningFa: پدرِ خودم
+    dialogueLineIndex: 15
+    teachStationId: stn-l02-15-vocab-my-family
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 36
+  - id: voc-zenbu
+    surface: ぜんぶ
+    reading: ぜんぶ
+    meaningFa: همه، در مجموع
+    dialogueLineIndex: 15
+    teachStationId: stn-l02-22-vocab-counting
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 37
+  - id: voc-tsuma
+    surface: つま
+    reading: つま
+    meaningFa: همسرِ (خودم، زن)
+    dialogueLineIndex: 16
+    teachStationId: stn-l02-15b-vocab-family-more
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 38
+  - id: voc-okusan
+    surface: おくさん
+    reading: おくさん
+    meaningFa: همسرِ دیگری (زن)
+    teachStationId: stn-l02-16-vocab-other-family
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 39
+  - id: voc-futari
+    surface: ふたり
+    reading: ふたり
+    meaningFa: دو نفر
+    dialogueLineIndex: 16
+    teachStationId: stn-l02-22-vocab-counting
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 40
+  - id: voc-hyaku
+    surface: ひゃく
+    reading: ひゃく
+    meaningFa: صد
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 42
+  - id: voc-sen
+    surface: せん
+    reading: せん
+    meaningFa: هزار
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 43
+  - id: voc-man
+    surface: まん
+    reading: まん
+    meaningFa: ده‌هزار
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 44
+  - id: voc-to
+    surface: と
+    reading: と
+    meaningFa: و (هم‌بسته‌کنندهٔ اسم‌ها)
+    dialogueLineIndex: 15
+    teachStationId: stn-l02-22-vocab-counting
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 45
+  - id: voc-dare
+    surface: だれ
+    reading: だれ
+    meaningFa: کی، چه کسی
+    dialogueLineIndex: 10
+    teachStationId: stn-l02-15b-vocab-family-more
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 5
+      section: goi
+      locator: item 46
+  - id: voc-num-ichi
+    surface: いち
+    reading: いち
+    meaningFa: یک
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 1
+  - id: voc-num-ni
+    surface: に
+    reading: に
+    meaningFa: دو
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 2
+  - id: voc-num-san
+    surface: さん
+    reading: さん
+    meaningFa: سه
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 3
+  - id: voc-num-yon
+    surface: よん
+    reading: よん
+    meaningFa: چهار
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 4
+  - id: voc-num-go
+    surface: ご
+    reading: ご
+    meaningFa: پنج
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 5
+  - id: voc-num-roku
+    surface: ろく
+    reading: ろく
+    meaningFa: شش
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 6
+  - id: voc-num-nana
+    surface: なな
+    reading: なな
+    meaningFa: هفت
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 7
+  - id: voc-num-hachi
+    surface: はち
+    reading: はち
+    meaningFa: هشت
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 8
+  - id: voc-num-kyuu
+    surface: きゅう
+    reading: きゅう
+    meaningFa: نه
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 9
+  - id: voc-num-juu
+    surface: じゅう
+    reading: じゅう
+    meaningFa: ده
+    teachStationId: stn-l02-20-vocab-numbers
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 14
+      section: bumpoo
+      locator: numbers 1-10 row 10 (= goi item 41)
 grammar:
-- id: gr-kono-sono-ano
-  patternJa: この／その／あの＋N ・ どの＋N
-  functionFa: 'برای اشاره به چیز یا شخص با نامش، پیش از اسم یکی از این سه را می‌گذاری: «この» نزدیک گوینده، «その» نزدیک شنونده، «あの» دور از هر دو؛ با «どの» و همان اسم می‌پرسی «کدام …؟»'
-  teachStationId: stn-l02a-11-grammar-kono
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 8
-    section: bumpoo
-    locator: pattern 2
-- id: gr-kore-sore-are
-  patternJa: これ／それ／あれ ・ どれ
-  functionFa: 'برای اشاره به چیز بدون نامش: «これ» نزدیک گوینده، «それ» نزدیک شنونده، «あれ» دور از هر دو؛ با «どれ» می‌پرسی «کدام‌یک؟»'
-  teachStationId: stn-l02a-13-grammar-kore
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 9
-    section: bumpoo
-    locator: pattern 3
+  - id: gr-l02-pointers
+    patternJa: この／その／あの＋N ・ これ／それ／あれ ・ どの＋N／どれ ・ ね
+    functionFa: 'برای اشاره به چیز یا شخص: با اسم از «この/その/あの» و بدون اسم از «これ/それ/あれ»؛ فاصله از گوینده و شنونده انتخاب را تعیین می‌کند؛ «ね» در پایان جمله تأیید می‌گیرد.'
+    teachStationId: stn-l02-10-grammar-ne
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: bumpoo
+      locator: 1-3
+  - id: gr-l02-family-numbers
+    patternJa: AのB ・ ひとり・ふたり・よにん ・ 数＋にん ・ ぜんぶで ・ じゃ ありません ・ 数＋かい ・ 数＋がつ ・ し・しち・く
+    functionFa: اعضای خانوادهٔ خود را بی‌«さん» و خانوادهٔ دیگران را با «さん» نام می‌بری؛ «の» دو اسم را به هم وصل می‌کند؛ آدم‌ها را با «ひとり»، «ふたり» و «عدد + にん» می‌شمارند؛ «じゃ» شکل گفتاریِ «では» در نفی است.
+    teachStationId: stn-l02-19-grammar-family
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 1
+      section: bumpoo
+      locator: 4-6
 expressions:
-- id: chrk-gomen-kudasai
-  ja: ごめんください。
-  reading: ごめんください
-  functionFa: وقتی به در می‌زنی یا می‌خواهی وارد اتاقی شوی؛ مانند «ببخشید، ممکن است وارد شوم؟»
-  teachStationId: stn-l02a-02-door
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 6
-    section: hyoogen
-    locator: expression 1
-- id: chrk-ojamashimasu
-  ja: おじゃまします。
-  reading: おじゃまします
-  functionFa: هنگام وارد شدن به خانه یا اتاق کسی؛ یعنی «ببخشید که مزاحم می‌شوم»
-  teachStationId: stn-l02a-02-door
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 6
-    section: hyoogen
-    locator: expression 4
-- id: chrk-doozo-haitte
-  ja: どうぞ はいってください。
-  reading: どうぞ はいってください
-  functionFa: دعوت مؤدبانه برای وارد شدن؛ یعنی «بفرمایید داخل»
-  teachStationId: stn-l02a-12-invite
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 6
-    section: hyoogen
-    locator: expression 3
-- id: chrk-doozo
-  ja: どうぞ。
-  reading: どうぞ
-  functionFa: تعارف کردن چیزی یا جایی به مهمان؛ یعنی «بفرمایید»
-  teachStationId: stn-l02a-12-invite
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 6
-    section: hyoogen
-    locator: expression 5
-- id: chrk-arigatou-gozaimasu
-  ja: ありがとうございます。
-  reading: ありがとうございます
-  functionFa: سپاسگزاری مؤدبانه وقتی چیزی به تو می‌دهند یا برایت کاری می‌کنند
-  teachStationId: stn-l02a-14-thanks
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 6
-    section: hyoogen
-    locator: expression 2
-- id: chrk-itadakimasu
-  ja: いただきます。
-  reading: いただきます
-  functionFa: عبارتی که درست پیش از خوردن یا نوشیدن گفته می‌شود؛ سپاس از آنکه غذا را آماده کرده است.
-  teachStationId: stn-l02a-14-thanks
-  sourceRef:
-    artifact: n5-booklet
-    lesson: 2
-    page: 6
-    section: hyoogen
-    locator: expression 6
+  - id: chrk-gomen-kudasai
+    ja: ごめんください。
+    reading: gomen kudasai
+    functionFa: هنگام رسیدن به خانه یا اتاق کسی و در زدن؛ یعنی «اجازهٔ ورود»
+    teachStationId: stn-l02-08-expr-entering
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 7
+      section: hyoogen
+      locator: expression 1
+  - id: chrk-arigatou-gozaimasu
+    ja: ありがとうございます。
+    reading: arigatou gozaimasu
+    functionFa: سپاس مؤدبانه؛ وقتی چیزی به تو می‌دهند یا برایت کاری می‌کنند
+    teachStationId: stn-l02-09-expr-thanks
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 7
+      section: hyoogen
+      locator: expression 2
+  - id: chrk-dozo-haitte-kudasai
+    ja: どうぞ はいってください。
+    reading: douzo haitte kudasai
+    functionFa: دعوت مؤدبانهٔ میزبان برای وارد شدن به خانه
+    teachStationId: stn-l02-08-expr-entering
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 7
+      section: hyoogen
+      locator: expression 3
+  - id: chrk-ojamashimasu
+    ja: おじゃまします。
+    reading: ojama shimasu
+    functionFa: هنگام وارد شدن به خانه یا اتاق کسی؛ یعنی «ببخشید که مزاحم می‌شوم»
+    teachStationId: stn-l02-08-expr-entering
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 7
+      section: hyoogen
+      locator: expression 4
+  - id: chrk-dozo
+    ja: どうぞ。
+    reading: douzo
+    functionFa: تعارف کردن چیزی به کسی؛ یعنی «بفرمایید»
+    teachStationId: stn-l02-09-expr-thanks
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 7
+      section: hyoogen
+      locator: expression 5
+  - id: chrk-itadakimasu
+    ja: いただきます。
+    reading: itadakimasu
+    functionFa: درست پیش از خوردن یا نوشیدن؛ سپاس از کسی که آن را آماده کرده است
+    teachStationId: stn-l02-09-expr-thanks
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 7
+      section: hyoogen
+      locator: expression 6
+  - id: chrk-gokazoku-wa-nannin
+    ja: ごかぞくは なんにんですか。
+    reading: gokazoku wa nannin desu ka
+    functionFa: پرسیدن تعداد اعضای خانوادهٔ شنونده؛ «خانوادهٔ شما چند نفر است؟»
+    teachStationId: stn-l02-23-expr-family
+    sourceRef:
+      artifact: n5-booklet
+      lesson: 2
+      page: 7
+      section: hyoogen
+      locator: expression 7
 idioms: []
-kanji: []
+kanji:
+  - id: kj-6bcd
+    character: 母
+    meaningFa: مادر
+    anchorWords:
+      - 母
+      - お母さん
+    teachStationId: stn-l02-17-kanji-haha
 stations:
-- id: stn-l02a-01-anchor
-  domain: anchor
-  type: teaching
-  objectiveFa: چکیدهٔ مکالمهٔ بازدید را می‌فهمد و می‌گوید راج چرا آمده و چه چیزی آورده است.
-  order: 1
-  prerequisites: []
-- id: stn-l02a-02-door
-  domain: vocab
-  type: teaching
-  objectiveFa: دو عبارت «پشت در» و «هنگام ورود» را در موقعیت درست به‌کار می‌برد و کارکرد هر کدام را از دیگری جدا می‌کند.
-  order: 2
-  prerequisites:
-  - stn-l02a-01-anchor
-- id: stn-l02a-03-vocab-onaji
-  domain: vocab
-  type: teaching
-  objectiveFa: در جمله‌های کوتاه واژه‌های «همان»، «شرکت» و نشانِ پیوند دو اسم را به‌کار می‌برد و عبارت «کارمندِ همان شرکت» را به ژاپنی می‌سازد.
-  order: 3
-  prerequisites:
-  - stn-l02a-01-anchor
-  - stn-l02a-02-door
-- id: stn-l02a-04-vocab-aa
-  domain: vocab
-  type: teaching
-  objectiveFa: در جمله‌های کوتاه واژهٔ «آه» را با «ああ» و «فردا» را با «明日» و «は» به‌کار می‌برد و «ああ» را از «はい» و «そうですか» جدا می‌کند.
-  order: 4
-  prerequisites:
-  - stn-l02a-03-vocab-onaji
-- id: stn-l02a-05-vocab-shigoto
-  domain: vocab
-  type: teaching
-  objectiveFa: واژه‌های «کار» و «مدارک» را از هم و از «شرکت» تشخیص می‌دهد و با نشانِ پیوند عبارت «مدارکِ کار» را به ژاپنی می‌سازد.
-  order: 5
-  prerequisites:
-  - stn-l02a-04-vocab-aa
-- id: stn-l02a-06-vocab-hairu
-  domain: vocab
-  type: teaching
-  objectiveFa: در جمله‌های کوتاهِ خانهٔ یامادا، «はいる» را با معنای «وارد شدن» بازمی‌شناسد و واژهٔ «おちゃ» را در جمله‌های «…です» به‌کار می‌برد.
-  order: 6
-  prerequisites:
-  - stn-l02a-05-vocab-shigoto
-- id: stn-l02a-07-vocab-dare
-  domain: vocab
-  type: teaching
-  objectiveFa: با واژهٔ «だれ» دربارهٔ شخصِ یک عکس می‌پرسد و در جملهٔ کوتاه با نشانِ پیوند، واژهٔ «しゃしん» را به‌کار می‌برد.
-  order: 7
-  prerequisites:
-  - stn-l02a-06-vocab-hairu
-- id: stn-l02a-08-vocab-kasa
-  domain: vocab
-  type: teaching
-  objectiveFa: در جملهٔ کوتاهِ مالکیت، «かさ» و «かばん» را به‌کار می‌برد و این دو واژهٔ هم‌آغاز را از هم جدا می‌کند.
-  order: 8
-  prerequisites:
-  - stn-l02a-07-vocab-dare
-- id: stn-l02a-09-vocab-zasshi
-  domain: vocab
-  type: teaching
-  objectiveFa: در جملهٔ کوتاه، «ざっし» و «しんぶん» را به‌کار می‌برد و مجله را از روزنامه و مدارکِ کار جدا می‌کند.
-  order: 9
-  prerequisites:
-  - stn-l02a-08-vocab-kasa
-- id: stn-l02a-10-vocab-drinks
-  domain: vocab
-  type: teaching
-  objectiveFa: در جملهٔ کوتاه، نوشیدنی‌های «みず»، «こうちゃ» و «ジュース» را نام می‌برد و چای سیاه را از چایِ سبز جدا می‌کند.
-  order: 10
-  prerequisites:
-  - stn-l02a-09-vocab-zasshi
-- id: stn-l02a-11-grammar-kono
-  domain: grammar
-  type: teaching
-  objectiveFa: با یکی از سه اشاره‌گر پیش از نام چیز، بر اساس فاصلهٔ آن چیز به او اشاره می‌کند و با اشاره‌گرِ پرسش می‌پرسد کدام است.
-  order: 11
-  prerequisites:
-  - stn-l02a-10-vocab-drinks
-  - stn-l02a-07-vocab-dare
-- id: stn-l02a-12-invite
-  domain: vocab
-  type: teaching
-  objectiveFa: دو عبارت «بفرمایید داخل» و «بفرمایید» را هنگام فراخواندن مهمان به ورود و تعارف چیزی به‌کار می‌برد.
-  order: 12
-  prerequisites:
-  - stn-l02a-11-grammar-kono
-  - stn-l02a-06-vocab-hairu
-- id: stn-l02a-13-grammar-kore
-  domain: grammar
-  type: teaching
-  objectiveFa: با یکی از سه اشاره‌گرِ تنها بر اساس فاصله به چیزی اشاره می‌کند و با اشاره‌گرِ پرسشی می‌پرسد کدام‌یک است.
-  order: 13
-  prerequisites:
-  - stn-l02a-12-invite
-- id: stn-l02a-14-thanks
-  domain: vocab
-  type: teaching
-  objectiveFa: دو عبارت سپاسگزاری و سپاسِ پیش از خوردن را در جای درست، پس از گرفتن چیزی و پیش از خوردن یا نوشیدن، به‌کار می‌برد.
-  order: 14
-  prerequisites:
-  - stn-l02a-13-grammar-kore
-- id: stn-l02a-15-practice
-  domain: practice
-  type: practice
-  objectiveFa: با اشاره‌گرها، واژه‌های صحنه و عبارت‌های مؤدبانه در جمله‌های تازه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.
-  order: 15
-  prerequisites:
-  - stn-l02a-14-thanks
-- id: stn-l02a-16-transfer
-  domain: transfer
-  type: teaching
-  objectiveFa: در دفتر کار، با کیم‌سان، با اشاره‌گرهای سه‌گانه و یک عبارت مؤدبانه جمله می‌سازد و گزینهٔ درست را انتخاب می‌کند.
-  order: 16
-  prerequisites:
-  - stn-l02a-15-practice
-- id: stn-l02a-17-opt-review
-  domain: review
-  type: review
-  objectiveFa: اشاره‌گرها، واژه‌های صحنه و یک عبارت را در جمله‌های تازه یک بار دیگر به‌کار می‌برد.
-  order: 17
-  prerequisites:
-  - stn-l02a-16-transfer
+  - id: stn-l02-01-anchor
+    domain: anchor
+    type: teaching
+    objectiveFa: مکالمهٔ هفده‌نوبتی درس را از آغاز تا پایان یک بار می‌خواند و می‌داند راج برای چه کاری به خانهٔ آندو آمده است.
+    order: 1
+    prerequisites: []
+  - id: stn-l02-02-vocab-host
+    domain: vocab
+    type: teaching
+    objectiveFa: در جواب‌های کوتاهِ مهمان و میزبان، واژه‌های «نه»، «آه» و «بفرمایید» را درستی به‌کار می‌برد.
+    order: 2
+    prerequisites:
+      - stn-l02-01-anchor
+  - id: stn-l02-03-vocab-adjectives
+    domain: vocab
+    type: teaching
+    objectiveFa: دو صفت «همان» و «زیبا» را می‌شناسد و در جمله‌های کوتاه با «です» به‌کار می‌برد.
+    order: 3
+    prerequisites:
+      - stn-l02-01-anchor
+  - id: stn-l02-04-vocab-work
+    domain: vocab
+    type: teaching
+    objectiveFa: واژه‌های «شرکت»، «کار» و «فردا» را می‌شناسد و با «の» آن‌ها را به هم پیوند می‌دهد.
+    order: 4
+    prerequisites:
+      - stn-l02-01-anchor
+      - stn-l02-03-vocab-adjectives
+  - id: stn-l02-05-vocab-desk
+    domain: vocab
+    type: teaching
+    objectiveFa: واژه‌های «مجله»، «روزنامه»، «عکس» و «مدارک» را می‌شناسد و دربارهٔ آن‌ها با نشانهٔ پیوند «の» و «です» جملهٔ کوتاه می‌سازد.
+    order: 5
+    prerequisites:
+      - stn-l02-01-anchor
+      - stn-l02-04-vocab-work
+  - id: stn-l02-06-vocab-bag
+    domain: vocab
+    type: teaching
+    objectiveFa: واژه‌های «کیف» و «چتر» را می‌شناسد و در موقعیتِ رسیدن به خانهٔ کسی، آن‌ها را در جملهٔ کوتاه به‌کار می‌برد.
+    order: 6
+    prerequisites:
+      - stn-l02-01-anchor
+      - stn-l02-05-vocab-desk
+  - id: stn-l02-07-vocab-drinks
+    domain: vocab
+    type: teaching
+    objectiveFa: واژه‌های «چای»، «آب»، «چای سیاه» و «آب‌میوه» را می‌شناسد و هنگام تعارفِ یک نوشیدنی واژهٔ درست را به‌کار می‌برد.
+    order: 7
+    prerequisites:
+      - stn-l02-01-anchor
+      - stn-l02-02-vocab-host
+  - id: stn-l02-08-expr-entering
+    domain: vocab
+    type: teaching
+    objectiveFa: در موقعیت رسیدن به خانهٔ کسی، سه عبارت «ごめんください»، «おじゃまします» و «どうぞ はいってください» را در جای درست به‌کار می‌برد.
+    order: 8
+    prerequisites:
+      - stn-l02-02-vocab-host
+      - stn-l02-04-vocab-work
+  - id: stn-l02-09-expr-thanks
+    domain: vocab
+    type: teaching
+    objectiveFa: هنگام تعارف شدن چیزی و گرفتن آن، سه عبارت «ありがとうございます»، «どうぞ» و «いただきます» را در جای درست به‌کار می‌برد.
+    order: 9
+    prerequisites:
+      - stn-l02-02-vocab-host
+      - stn-l02-07-vocab-drinks
+  - id: stn-l02-10-grammar-ne
+    domain: grammar
+    type: teaching
+    objectiveFa: ذرهٔ «ね» را در پایان جملهٔ خبری می‌گذارد و جملهٔ تأییدگیری را از پرسش و از جملهٔ خبری ساده تشخیص می‌دهد.
+    order: 10
+    prerequisites:
+      - stn-l02-02-vocab-host
+      - stn-l02-03-vocab-adjectives
+      - stn-l02-04-vocab-work
+      - stn-l02-05-vocab-desk
+      - stn-l02-06-vocab-bag
+  - id: stn-l02-11-vocab-kono
+    domain: vocab
+    type: teaching
+    objectiveFa: چهار اشاره‌گر «この»، «その»، «あの» و «どの» را بر اساس فاصله تا گوینده و شنونده در موقعیت درست به‌کار می‌برد.
+    order: 11
+    prerequisites:
+      - stn-l02-01-anchor
+      - stn-l02-03-vocab-adjectives
+      - stn-l02-04-vocab-work
+      - stn-l02-05-vocab-desk
+      - stn-l02-06-vocab-bag
+  - id: stn-l02-12-vocab-kore
+    domain: vocab
+    type: teaching
+    objectiveFa: چهار اشاره‌گر «これ»، «それ»، «あれ» و «どれ» را بر اساس فاصله تا گوینده و شنونده در موقعیت درست به‌کار می‌برد.
+    order: 12
+    prerequisites:
+      - stn-l02-01-anchor
+      - stn-l02-04-vocab-work
+      - stn-l02-06-vocab-bag
+      - stn-l02-07-vocab-drinks
+  - id: stn-l02-13-grammar-kono
+    domain: grammar
+    type: teaching
+    objectiveFa: با گذاشتن «この»، «その» یا «あの» چسبیده به اسم به چیزی یا کسی اشاره می‌کند و با «どの» می‌پرسد «کدام …».
+    order: 13
+    prerequisites:
+      - stn-l02-11-vocab-kono
+      - stn-l02-12-vocab-kore
+      - stn-l02-03-vocab-adjectives
+      - stn-l02-04-vocab-work
+      - stn-l02-05-vocab-desk
+      - stn-l02-06-vocab-bag
+  - id: stn-l02-14-grammar-kore
+    domain: grammar
+    type: teaching
+    objectiveFa: با «これ»، «それ» و «あれ» به چیزی بدون نامش اشاره می‌کند و با «どれ» می‌پرسد «کدام‌یک».
+    order: 14
+    prerequisites:
+      - stn-l02-12-vocab-kore
+      - stn-l02-10-grammar-ne
+      - stn-l02-07-vocab-drinks
+      - stn-l02-06-vocab-bag
+  - id: stn-l02-15-vocab-my-family
+    domain: vocab
+    type: teaching
+    objectiveFa: واژه‌های «شخص»، «مادر»، «پدر» و «برادر بزرگ‌تر» را برای خانوادهٔ خودش در جمله می‌شناسد و دربارهٔ آن‌ها جملهٔ کوتاه می‌سازد.
+    order: 15
+    prerequisites:
+      - stn-l02-01-anchor
+      - stn-l02-11-vocab-kono
+  - id: stn-l02-15b-vocab-family-more
+    domain: vocab
+    type: teaching
+    objectiveFa: واژه‌های «خانواده»، «برادر کوچک‌تر» و «همسر» را برای خانوادهٔ خودش به‌کار می‌برد و با «だれ» از هویت یک شخص می‌پرسد.
+    order: 16
+    prerequisites:
+      - stn-l02-15-vocab-my-family
+  - id: stn-l02-16-vocab-other-family
+    domain: vocab
+    type: teaching
+    objectiveFa: واژه‌های «مادرِ شخص دیگر»، «برادر بزرگ‌ترِ شخص دیگر» و «همسرِ شخص دیگر» را از واژه‌های خانوادهٔ خودم تشخیص می‌دهد و دربارهٔ خانوادهٔ یک همکار جملهٔ کوتاه می‌سازد.
+    order: 17
+    prerequisites:
+      - stn-l02-15-vocab-my-family
+      - stn-l02-15b-vocab-family-more
+  - id: stn-l02-17-kanji-haha
+    domain: kanji
+    type: teaching
+    objectiveFa: کانجی «母» را در دو واژهٔ «はは» و «おかあさん» می‌شناسد و خوانش آن را درون همین دو واژه تشخیص می‌دهد.
+    order: 18
+    prerequisites:
+      - stn-l02-15-vocab-my-family
+      - stn-l02-15b-vocab-family-more
+      - stn-l02-16-vocab-other-family
+  - id: stn-l02-19-grammar-family
+    domain: grammar
+    type: teaching
+    objectiveFa: شکل گفتاریِ منفیِ «じゃ ありません» را با واژه‌های خانواده می‌سازد و جملهٔ منفی را از جملهٔ مثبت تشخیص می‌دهد.
+    order: 19
+    prerequisites:
+      - stn-l02-15-vocab-my-family
+      - stn-l02-15b-vocab-family-more
+      - stn-l02-16-vocab-other-family
+      - stn-l02-03-vocab-adjectives
+      - stn-l02-10-grammar-ne
+  - id: stn-l02-20-vocab-numbers
+    domain: vocab
+    type: teaching
+    objectiveFa: اعداد یک تا ده را به ترتیب با خوانش می‌شناسد و واحدهای «ده»، «صد»، «هزار» و «ده‌هزار» را از هم جدا می‌کند.
+    order: 20
+    prerequisites:
+      - stn-l02-01-anchor
+  - id: stn-l02-21-grammar-numbers
+    domain: grammar
+    type: teaching
+    objectiveFa: اعداد یازده تا نودونه را با «じゅう» می‌سازد و می‌خواند و خوانشِ درستِ چهار، هفت و نه را پیش از پسوندِ شمارش انتخاب می‌کند.
+    order: 21
+    prerequisites:
+      - stn-l02-20-vocab-numbers
+      - stn-l02-04-vocab-work
+  - id: stn-l02-22-vocab-counting
+    domain: vocab
+    type: teaching
+    objectiveFa: با «なんにん» تعداد آدم‌ها را می‌پرسد و با «と» و «ふたり» دربارهٔ دو نفر جمله می‌سازد.
+    order: 22
+    prerequisites:
+      - stn-l02-20-vocab-numbers
+      - stn-l02-15-vocab-my-family
+      - stn-l02-15b-vocab-family-more
+  - id: stn-l02-23-expr-family
+    domain: vocab
+    type: teaching
+    objectiveFa: با «ごかぞくは なんにんですか» تعداد اعضای خانوادهٔ شنونده را می‌پرسد و این پرسش را از پرسشِ هویتِ یک شخص تشخیص می‌دهد.
+    order: 23
+    prerequisites:
+      - stn-l02-22-vocab-counting
+      - stn-l02-19-grammar-family
+      - stn-l02-16-vocab-other-family
+  - id: stn-l02-24-grammar-counting
+    domain: grammar
+    type: teaching
+    objectiveFa: آدم‌ها را با «ひとり»، «ふたり» و الگوی «عدد + にん» می‌شمارد و به پرسش «なんにん» پاسخ می‌دهد.
+    order: 24
+    prerequisites:
+      - stn-l02-22-vocab-counting
+      - stn-l02-21-grammar-numbers
+      - stn-l02-23-expr-family
+  - id: stn-l02-25-practice
+    domain: practice
+    type: practice
+    objectiveFa: 'واژه‌ها و الگوهای درس را در موقعیت‌های تازه به‌کار می‌برد: از شناختن معنی تا ساختن جمله دربارهٔ خانواده، اشاره و شمارش.'
+    order: 25
+    prerequisites:
+      - stn-l02-02-vocab-host
+      - stn-l02-03-vocab-adjectives
+      - stn-l02-04-vocab-work
+      - stn-l02-05-vocab-desk
+      - stn-l02-06-vocab-bag
+      - stn-l02-07-vocab-drinks
+      - stn-l02-08-expr-entering
+      - stn-l02-09-expr-thanks
+      - stn-l02-10-grammar-ne
+      - stn-l02-11-vocab-kono
+      - stn-l02-12-vocab-kore
+      - stn-l02-13-grammar-kono
+      - stn-l02-14-grammar-kore
+      - stn-l02-15-vocab-my-family
+      - stn-l02-15b-vocab-family-more
+      - stn-l02-16-vocab-other-family
+      - stn-l02-19-grammar-family
+      - stn-l02-24-grammar-counting
+      - stn-l02-20-vocab-numbers
+      - stn-l02-21-grammar-numbers
+      - stn-l02-22-vocab-counting
+      - stn-l02-23-expr-family
+  - id: stn-l02-26-transfer
+    domain: transfer
+    type: teaching
+    objectiveFa: الگوی شمارش آدم‌ها و عددِ طبقه را در موقعیتِ تازهٔ شرکت، با همکار، به‌کار می‌برد.
+    order: 26
+    prerequisites:
+      - stn-l02-25-practice
+  - id: stn-l02-opt-review
+    domain: review
+    type: review
+    objectiveFa: واژه‌ها و الگوهای کلیدی درس را در موقعیت‌های تازه به‌کار می‌برد.
+    order: 27
+    prerequisites:
+      - stn-l02-25-practice
 notes:
-- فصل ۲A = نیمهٔ نخست درس ۲ جزوه (نوبت‌های ۱–۱۱ + پرسش عنوان)؛ نیمهٔ دوم (خانواده و شمارش) فصل ۲B است و در این طرح نیست.
-- 'قانون کیاست محصول: あんどう جزوه → やまだ؛ ラج = chr-raji.'
-- の (واژهٔ درس ۱ جزوه) در فصل قبلی رجیستری ندارد و در ایستگاه ۰۳ به‌عنوان «ترمیم پیش‌نیاز» تدریس می‌شود.
-- صدای واقعی VOICEVOX برای ۱۲ خط مکالمه؛ دو آیتم شنیدن (M4) در دروازه.
+  - 'درس ۲ جزوه به‌طور کامل (۱۷ نوبت مکالمه با شخصیت‌های جزوه: ラジ «راج» و あんどう «آندو») — بازطراحی پس از بازبینی مالک (۲۰۲۶-۱۲-۳۱).'
+  - ایستگاه نخست فقط خواندن مکالمه است؛ هر ایستگاه یک موضوع دارد؛ پرسش‌ها فقط پس از کارت آموزشی؛ cloze فقط در تمرین/انتقال/مرور.
+  - ذرهٔ «の» به‌عنوان واژهٔ voc-no در ایستگاه ۰۴ تدریس می‌شود (در فصل ۱ محصول تدریس نشده بود)؛ «がくせい» و «キム» حذف شدند.
+  - کانجی 兄 خارج از مرجع N5 محصول است و در این فصل تدریس نمی‌شود (W-02)؛ کانجی 母 با واژه‌های لنگرِ 母/お母さん.
+  - صدای واقعی VOICEVOX برای ۱۷ خط مکالمه؛ دو آیتم شنیدن (M4) در دروازه.

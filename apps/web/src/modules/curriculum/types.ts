@@ -66,6 +66,9 @@ export interface VocabItem {
   romaji: string;
   /** Persian meaning (compositional gloss, EV-281). */
   meaningFa: string;
+  /** VOCAB-IMAGE (OWN-10): local illustration path (/images/vocab/*.webp) + its Persian alt. */
+  image?: string;
+  imageAltFa?: string;
   /** Note on the word card (usage/caution). */
   noteFa?: string;
   /** Source dialogue line (first teaching encounter). */

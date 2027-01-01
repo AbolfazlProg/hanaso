@@ -1,8 +1,9 @@
 /**
  * L02-QUALITY-REMEDIATION 2026-12 — Lesson-02 content depth at the fm01 benchmark.
- * MISSION-5 2026-12-31 — chapter 2A: the corpus-size sanity floors below state the authored 2A numbers
- * (18 words · 108 teaching slides · 2 grammar stations · ~1140 learner strings);
- * the laws themselves are unchanged — every word, slide and string of the lesson is audited.
+ * MISSION-6 2027-01-01 — the redesigned lesson 2: the corpus-size sanity floors below state the authored
+ * lesson-2 numbers read off the published module (56 words · 136 teaching slides · 6 grammar stations
+ * hosting 2 clusters · ~1690 learner strings); the laws themselves are unchanged — every word, slide and
+ * string of the lesson is audited.
  *
  * Laws under test (mission §4/§5, pedagogical standard §۳.۲ and «هیچ پیش‌نیاز
  * آموزش‌داده‌نشده»):
@@ -78,10 +79,16 @@ for (const line of (l2 as unknown as { dialogue?: Array<{ ja?: string }> }).dial
  * stripped into a token, so nothing can be fused or over-peeled.
  */
 const SUFFIXES = [...GRAMMAR].sort((a, b) => b.length - a.length);
+/** A demonstrative is written glued to its noun (このかばん) — the lesson's own rule card says so and every
+ * dialogue turn and station string spells it that way (MISSION-6 review r3, A R3-07 / C R3-09). */
+const DETERMINERS = ['この', 'その', 'あの', 'どの'];
 function covered(token: string): boolean {
   if (taught.has(token)) return true;
   for (const g of SUFFIXES) {
     if (token.length > g.length && token.endsWith(g) && covered(token.slice(0, -g.length))) return true;
+  }
+  for (const d of DETERMINERS) {
+    if (taught.has(d) && token.length > d.length && token.startsWith(d) && covered(token.slice(d.length))) return true;
   }
   return false;
 }
@@ -114,8 +121,8 @@ describe('2 — authored examples use only taught vocabulary', () => {
   const sentences: Array<{ where: string; ja: string }> = [];
   for (const w of l2.words) if (w.exampleJa) sentences.push({ where: `${w.id}.exampleJa`, ja: w.exampleJa });
 
-  it('the corpus is real (every word — 2A authors an example for all 18, 10 of which also name a host line)', () => {
-    expect(sentences.length).toBeGreaterThanOrEqual(18);
+  it('the corpus is real (every word — the lesson authors an example for 30 words, 27 name a host line)', () => {
+    expect(sentences.length).toBeGreaterThanOrEqual(30);
   });
 
   it('no token outside fm01 + this lesson (no hidden prerequisite)', () => {
@@ -163,8 +170,8 @@ describe("4 — slide length: the standard's 15–35 words (max 45) on every sli
     for (const b of (st as unknown as { blocks: SlideBlock[] }).blocks ?? [])
       if (TEACHING.has(b.kind)) slides.push({ where: `${st.slug}/${b.id}`, block: b });
 
-  it('the corpus is real (every teaching slide of the lesson: 79 scene + 8 rule-card + 6 expression-card + 15 wrap-up)', () => {
-    expect(slides.length).toBeGreaterThanOrEqual(100);
+  it('the corpus is real (every teaching slide of the lesson: 70 scene + 31 rule-card + 7 expression-card + 1 kanji-card + 27 wrap-up)', () => {
+    expect(slides.length).toBeGreaterThanOrEqual(136);
   });
 
   it('Persian prose per slide ≤ 45 words (before this mission 52 slides ran 46–128)', () => {
@@ -211,14 +218,25 @@ describe('5 — grammar stations carry the Lesson-01 grammar shape', () => {
   }>;
   const clusters = (l2 as unknown as { grammar: Array<{ id: string; lineRefs: string[] }> }).grammar;
 
-  it('the lesson has its grammar stations (one per cluster) and both clusters are hosted', () => {
+  it('the lesson has its grammar stations (6 topic stations hosting the 2 clusters) and both clusters are hosted', () => {
     expect(grammarStations.length).toBeGreaterThanOrEqual(2);
-    expect(grammarStations.length).toBe(clusters.length);
+    /* MISSION-6 2027-01-01 — the redesigned lesson 2 specialises grammar by topic: ね / この / これ
+     * teach the pointer cluster, family / numbers / counting teach the family-numbers cluster — six
+     * grammar stations for two clusters (the 2A shape was one station per cluster). */
+    expect(clusters.map((g) => g.id)).toEqual(['gr-l02-pointers', 'gr-l02-family-numbers']);
+    expect(grammarStations.map((s) => s.slug)).toEqual([
+      'stn-l02-10-grammar-ne',
+      'stn-l02-13-grammar-kono',
+      'stn-l02-14-grammar-kore',
+      'stn-l02-19-grammar-family',
+      'stn-l02-21-grammar-numbers',
+      'stn-l02-24-grammar-counting',
+    ]);
     for (const g of clusters)
       expect(
-        grammarStations.some((s) => g.lineRefs.every((l) => s.lineRefs.includes(l))),
+        grammarStations.filter((s) => g.lineRefs.every((l) => s.lineRefs.includes(l))).length,
         `${g.id} unhosted`,
-      ).toBe(true);
+      ).toBeGreaterThanOrEqual(1);
   });
 
   for (const st of grammarStations) {

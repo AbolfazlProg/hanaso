@@ -35,10 +35,10 @@ const stationWords = (slug: string, chapter = 'first-meeting-01') =>
 describe('Review hub vocab coverage — the honest denominator', () => {
   beforeEach(resetStores);
 
-  // MISSION-5 2026-12-31 — chapter 2A: the lesson ships 18 words (not the old draft's 73), so the false
-  // denominator of this scenario is now 11 + 18 = 29 — the law is unchanged: never the sum of
-  // every chapter's words, only the words the learner's COMPLETED stations teach.
-  it('after Lesson-01 station 02: 4 taught, 4 enrolled — never «4 of 29»', async () => {
+  // MISSION-6 2027-01-01 — the redesigned lesson 2 ships 56 words, so the false denominator of this
+  // scenario is now 11 + 56 = 67 — the law is unchanged: never the sum of every chapter's words, only
+  // the words the learner's COMPLETED stations teach.
+  it('after Lesson-01 station 02: 4 taught, 4 enrolled — never «4 of 67»', async () => {
     const progress = getStationProgressStore();
     for (const slug of ['stn-fm01-01-anchor', 'stn-fm01-02-vocab'])
       await progress.upsert(USER, slug, { stationSlug: slug, status: 'completed', bestScore: 1, attemptCount: 2 });
@@ -52,13 +52,13 @@ describe('Review hub vocab coverage — the honest denominator', () => {
       taught: 4,
       enrolled: 4,
     });
-    // Lesson 02's 18 words are NOT «taught» by a learner who never opened it
+    // Lesson 02's 56 words are NOT «taught» by a learner who never opened it
     expect(coverage.chapters.find((c) => c.slug === 'n5-lesson-02')).toMatchObject({
-      total: 18,
+      total: 56,
       taught: 0,
       enrolled: 0,
     });
-    expect(coverage.taught + coverage.chapters.find((c) => c.slug === 'n5-lesson-02')!.taught).not.toBe(29);
+    expect(coverage.taught + coverage.chapters.find((c) => c.slug === 'n5-lesson-02')!.taught).not.toBe(67);
   });
 
   it('an in-progress station teaches nothing (completion is the gate)', async () => {

@@ -704,6 +704,8 @@ export function compileEngineChapter(draft: EngineChapter): CompileResult {
      * DERIVED for kanji-bearing surfaces (EQA-6: L2 requires full furigana) —
      * the authored reading rides verbatim. */
     termFurigana: /[\u4e00-\u9fff]/.test(v.surface) ? `${v.surface}[${v.reading}]` : undefined,
+    /* VOCAB-IMAGE (OWN-10): the authored local illustration rides onto the runtime word. */
+    ...(v.image ? { image: v.image, imageAltFa: v.imageAltFa } : {}),
     noteFa: v.noteFa ?? (v.flags.length > 0 ? `پرچم‌ها: ${v.flags.join(', ')}` : undefined),
     ...(v.example ? { exampleJa: v.example.ja, exampleReading: v.example.reading, exampleFa: v.example.fa } : {}),
     lineRef:

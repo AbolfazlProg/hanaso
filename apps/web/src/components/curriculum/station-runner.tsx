@@ -2328,6 +2328,18 @@ function BlockView({
       const audioFallback = useWordAudio ? wordAudio.m4a : undefined;
       return (
         <section className="rounded-md border border-ink-faint bg-card p-5">
+          {/* VOCAB-IMAGE (OWN-10): the authored local illustration — honest absence when none. */}
+          {word.image ? (
+            <img
+              src={word.image}
+              alt={word.imageAltFa ?? ''}
+              loading="lazy"
+              decoding="async"
+              width={240}
+              height={240}
+              className="mb-4 h-auto max-h-48 w-auto rounded-md border border-ink-faint object-contain"
+            />
+          ) : null}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               {/*

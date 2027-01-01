@@ -732,6 +732,12 @@ export function wordsInSurface(
   const found: { entry: KnowledgeEntry; start: number; length: number }[] = [];
   for (const w of words) {
     const forms = [w.surface, ...(w.reading && w.reading !== w.surface ? [w.reading] : [])];
+    /* N5-LESSON-02 REDESIGN 2027-01: a BOUND form (〜さん — the honorific suffix of
+     * chapter 1) is taught as a suffix, so it also matches without its binding
+     * mark. Without this, the first chapter that registers a kana homograph
+     * (さん = the number three) reported every «ラジさん» / «おとうとさん» as an
+     * untaught number in every earlier station (EQA-8 R3 false positive). */
+    for (const f of [...forms]) if (f.startsWith('〜')) forms.push(f.slice(1));
     for (const form of forms) {
       let from = 0;
       for (;;) {
@@ -742,15 +748,57 @@ export function wordsInSurface(
       }
     }
   }
+  /* N5-LESSON-02 REDESIGN 2027-01 (second homograph class): a TAUGHT GRAMMAR FORM is a
+   * longer reading of its span too — the negative «ありません» of chapter 1 covers the
+   * せん inside it, so the number せん (thousand) is never reported inside a negation. */
+  const grammarForms: { start: number; length: number }[] = [];
+  for (const g of registry.entries) {
+    if (g.kind !== 'grammar' || !g.surface) continue;
+    for (const form of g.surface.split(/[\s・、，]+/)) {
+      if (form.length < 2 || /[A-Za-z０-９0-9〜]/.test(form)) continue;
+      let from = 0;
+      for (;;) {
+        const at = surface.indexOf(form, from);
+        if (at < 0) break;
+        grammarForms.push({ start: at, length: form.length });
+        from = at + 1;
+      }
+    }
+  }
+  /* Two entries matching the SAME span are homographs (〜さん vs さん): the one taught
+   * EARLIEST is the learner's reading of that span — the later duplicate is dropped.
+   * A taught EXPRESSION counts as that earlier reading too: chapter 1 teaches いいえ as a
+   * reaction (chrk-iie); when a later chapter lists the same いいえ as a vocabulary word, the
+   * earlier chapter's use of it must not become «word-untaught». */
+  const taughtOrder = (e: KnowledgeEntry): number => e.firstTaught?.globalIndex ?? Number.MAX_SAFE_INTEGER;
+  const earlierForms = registry.entries
+    .filter((e) => (e.kind === 'word' || e.kind === 'expression') && e.surface && e.surface.length >= 2)
+    .map((e) => ({
+      entry: e,
+      forms: [
+        e.surface,
+        ...(e.reading && e.reading !== e.surface ? [e.reading] : []),
+        ...(e.surface.startsWith('〜') ? [e.surface.slice(1)] : []),
+      ],
+    }));
   return found.filter(
     (f) =>
+      !earlierForms.some(
+        ({ entry, forms }) =>
+          entry.id !== f.entry.id &&
+          taughtOrder(entry) < taughtOrder(f.entry) &&
+          forms.some((form) => form.length === f.length && surface.startsWith(form, f.start)),
+      ) &&
       !found.some(
         (g) =>
           g !== f &&
           g.entry.id !== f.entry.id &&
           g.start <= f.start &&
           g.start + g.length >= f.start + f.length &&
-          g.length > f.length,
-      ),
+          (g.length > f.length ||
+            (g.length === f.length && g.start === f.start && taughtOrder(g.entry) < taughtOrder(f.entry))),
+      ) &&
+      /* …and a word fully inside a longer taught grammar form is that form, not the word. */
+      !grammarForms.some((g) => g.start <= f.start && g.start + g.length >= f.start + f.length && g.length > f.length),
   );
 }

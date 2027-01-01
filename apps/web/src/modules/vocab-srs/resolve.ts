@@ -128,6 +128,9 @@ export interface VocabSrsReviewCard {
   facet: VocabSrsFacet;
   /** The kanji-form term (front of recognition; back of active-recall). */
   term: string;
+  /** VOCAB-IMAGE (OWN-10): the word's local illustration, when authored. */
+  image?: string;
+  imageAltFa?: string;
   /** REVIEW-STABILITY §3: the LEARNER's display form — the canonical term
    *  with every kanji whose station the learner has not REALLY completed
    *  substituted by its own kana (イランじん → イラン人 the day the station
@@ -406,6 +409,8 @@ export function resolveVocabSrsCardWithContext(
       wordId: entry.wordId,
       facet: entry.facet,
       term: word.term,
+      image: word.image,
+      imageAltFa: word.imageAltFa,
       displayTerm: wordForm.form,
       wordForm,
       kanaForm: word.readingKana || word.term,

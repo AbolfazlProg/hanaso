@@ -70,12 +70,15 @@ describe('seed (idempotent, deterministic ids)', () => {
      * n5-lesson-02 with the new guest character chr-raji. CHAPTER 2A (Issue
      * #341, 2026-12-31): the failed 30-station draft and its 17-turn dialogue
      * were replaced by the booklet lesson's chapter 2A — 17 stations and a
-     * 12-line anchor dialogue. Content truth: 1 anchor B_lesson
-     * + 108 stations (32 + 28 + 31 + 17); dialogue lines 10 + 13 + 3 + 3 + 12. */
-    expect(await counts('content.characters')).toBe(5);
+     * 12-line anchor dialogue. MISSION-6 2027-01-01: chapter 2A was replaced by the
+     * redesigned booklet lesson 2 — 27 stations, the full 17-line dialogue and the
+     * host character chr-ando. Content truth: 1 anchor B_lesson
+     * + 118 stations (32 + 28 + 31 + 27); dialogue lines 10 + 13 + 3 + 3 + 17;
+     * 6 characters (miki, yamada, sora, kim, raji, ando). */
+    expect(await counts('content.characters')).toBe(6);
     expect(await counts('content.dialogues')).toBe(5); // + kana-expansion-01 (Issue #146) + n5-lesson-02
-    expect(await counts('content.dialogue_lines')).toBe(41); // + the expansion anchor's 3 + chapter 2A's 12 lines
-    expect(await counts('content.lessons')).toBe(109); // 1 anchor B_lesson + 108 stations (32+28+31+17)
+    expect(await counts('content.dialogue_lines')).toBe(46); // + the expansion anchor's 3 + lesson 2's 17 lines
+    expect(await counts('content.lessons')).toBe(119); // 1 anchor B_lesson + 118 stations (32+28+31+27)
   });
 
   it('uses deterministic uuidv5 ids — re-seeding updates the same rows', async () => {
@@ -116,7 +119,7 @@ describe('seed (idempotent, deterministic ids)', () => {
       `SELECT c.slug AS speaker FROM content.dialogue_lines l
        JOIN content.characters c ON c.id = l.speaker_character_id`,
     );
-    expect(rows.length).toBe(41); // 10 (PoC) + 13 (fm01) + 3 (kana-welcome) + 3 (kana-expansion — Issue #146) + 12 (n5-lesson-02 chapter 2A — Issue #341)
-    for (const row of rows) expect(row.speaker).toMatch(/^chr-(miki|yamada|sora|kim|raji)$/);
+    expect(rows.length).toBe(46); // 10 (PoC) + 13 (fm01) + 3 (kana-welcome) + 3 (kana-expansion — Issue #146) + 17 (n5-lesson-02, the redesigned booklet lesson 2 — MISSION-6)
+    for (const row of rows) expect(row.speaker).toMatch(/^chr-(miki|yamada|sora|kim|raji|ando)$/);
   });
 });
